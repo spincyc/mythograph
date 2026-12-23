@@ -1,11 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "houses": [
     {
       "id": "circle-maybury",
       "name": "Maybury Household & Surrey Circle",
       "kind": "household",
-      "era": "turn-of-century",
       "note": "Domestic home circle anchored at Maybury Hill, Leatherhead, and London lodgings.",
       "locator": "Book I, Ch. 1, 7, 9-10, 14; Book II, Ch. 9",
       "refs": [
@@ -13,13 +12,13 @@
         "ww-b1-ch09",
         "ww-b1-ch14",
         "ww-b2-ch09"
-      ]
+      ],
+      "period": "turn-of-century"
     },
     {
       "id": "circle-astronomers",
       "name": "Woking Astronomers & Press",
       "kind": "circle",
-      "era": "turn-of-century",
       "note": "Observatory witnesses, newspaper reporters, and official delegates killed on Horsell Common.",
       "locator": "Book I, Ch. 1-5",
       "refs": [
@@ -27,13 +26,13 @@
         "ww-b1-ch02",
         "ww-b1-ch03",
         "ww-b1-ch05"
-      ]
+      ],
+      "period": "turn-of-century"
     },
     {
       "id": "circle-survivors",
       "name": "Fugitives & Fellow Travelers",
       "kind": "cohort",
-      "era": "invasion",
       "note": "Soldiers, clergy, and fleeing civilians whose paths cross the brothers during the retreat.",
       "locator": "Book I, Ch. 11-17; Book II, Ch. 1-7",
       "refs": [
@@ -41,13 +40,13 @@
         "ww-b1-ch13",
         "ww-b1-ch16",
         "ww-b2-ch07"
-      ]
+      ],
+      "period": "invasion"
     },
     {
       "id": "force-british-services",
       "name": "British Army & Royal Navy",
       "kind": "military",
-      "era": "invasion",
       "note": "Field batteries, cavalry patrols, and coastal warships resisting the Martian advance.",
       "locator": "Book I, Ch. 8-12, 15, 17",
       "refs": [
@@ -55,13 +54,13 @@
         "ww-b1-ch12",
         "ww-b1-ch15",
         "ww-b1-ch17"
-      ]
+      ],
+      "period": "invasion"
     },
     {
       "id": "force-martians",
       "name": "Martian Expeditionary Force",
       "kind": "alien",
-      "era": "invasion",
       "note": "Ten-cylinder landing party operating tripod fighting-machines, handling-machines, and bio-flora.",
       "locator": "Book I, Ch. 1-17; Book II, Ch. 1-8",
       "refs": [
@@ -69,26 +68,32 @@
         "ww-b1-ch04",
         "ww-b2-ch02",
         "ww-b2-ch08"
-      ]
+      ],
+      "period": "invasion"
     },
     {
       "id": "circle-postwar-science",
       "name": "Post-War Observers & Analysts",
       "kind": "scholarly",
-      "era": "aftermath",
       "note": "Astronomers and biologists cited in the retrospective account and Epilogue.",
       "locator": "Book I, Ch. 1; Book II, Ch. 10",
       "refs": [
         "ww-b1-ch01",
         "ww-b2-ch10"
-      ]
+      ],
+      "period": "aftermath"
     }
   ],
   "entities": [
     {
       "id": "narrator",
       "name": "The Narrator",
+      "epithet": "Unnamed philosophical writer and eyewitness",
       "kind": "person",
+      "house_id": "circle-maybury",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Writes six years post-invasion",
       "aliases": [
         "Philosophical writer of Maybury Hill"
       ],
@@ -101,8 +106,8 @@
           "name": "Maybury philosophical writer",
           "kind": "role",
           "context": "Pre-war domestic life and retrospective chronicler six years afterward",
-          "era": "turn-of-century",
           "certainty": "canonical",
+          "period": "turn-of-century",
           "refs": [
             "ww-b1-ch01",
             "ww-b2-ch10"
@@ -112,23 +117,17 @@
           "name": "Ruined-house fugitive",
           "kind": "role",
           "context": "Fifteen-day entrapment beside the fifth cylinder crater in Sheen",
-          "era": "invasion",
           "certainty": "canonical",
+          "period": "invasion",
           "refs": [
             "ww-b2-ch01",
             "ww-b2-ch05"
           ]
         }
       ],
-      "house": "circle-maybury",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Writes six years post-invasion",
-      "epithet": "Unnamed philosophical writer and eyewitness",
       "role_summary": "Tracks the landing from Ottershaw through Surrey, Sheen, and Dead London back to Maybury Hill.",
       "physical_and_visual_motifs": "Civilian walking coat, torn collar, wet mud-stained trousers after Shepperton Lock, gaunt bearded face after Sheen, selenite paperweight at his writing desk.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Balances calm scientific curiosity with panic, rage in the scullery, and lingering grief before reunion.",
       "locator": "Book I, Ch. 1-13, 15; Book II, Ch. 1-10",
@@ -142,21 +141,18 @@
     {
       "id": "narrator-wife",
       "name": "Narrator's Wife",
+      "epithet": "Wife entrusted at Leatherhead",
       "kind": "person",
+      "house_id": "circle-maybury",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Survives invasion",
       "aliases": [
         "Mistress of Maybury Hill"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-maybury",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Survives invasion",
-      "epithet": "Wife entrusted at Leatherhead",
       "role_summary": "Leaves Maybury Hill during Saturday's bombardment, escapes Leatherhead's ruin, and returns to the French window.",
       "physical_and_visual_motifs": "Pale worried face in the summerhouse, domestic shawl for the carriage drive, white fingers clasping her husband's hand in the Epilogue.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Fears the Martians will reach Maybury Hill a full day before the narrator accepts the threat.",
       "locator": "Book I, Ch. 1, 7, 9-10; Book II, Ch. 9-10",
@@ -171,23 +167,21 @@
     {
       "id": "narrator-brother",
       "name": "Narrator's Brother",
+      "epithet": "Medical student near Regent's Park",
       "kind": "person",
+      "house_id": "circle-maybury",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Survives sea evacuation",
       "aliases": [
         "Medical student in London"
       ],
       "route_names": [
         "Narrator's Brother"
       ],
-      "forms": [],
-      "house": "circle-maybury",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Survives sea evacuation",
-      "epithet": "Medical student near Regent's Park",
       "role_summary": "Witnesses London's denial turn to flight, rescues the Elphinstones, crosses Essex, and escapes aboard the Ostend steamer.",
       "physical_and_visual_motifs": "Student tweed suit dusted with road chalk, punctured looted bicycle, unfamiliar revolver held cautiously, bridle leather gripped beside the pony-chaise.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Anchors the focal shift in Book I, Ch. 14, 16, and 17 from London streets to the Blackwater coast.",
       "locator": "Book I, Ch. 14, 16-17",
@@ -200,21 +194,18 @@
     {
       "id": "narrator-cousin",
       "name": "Narrator's Cousin",
+      "epithet": "Relative sheltering the wife",
       "kind": "person",
+      "house_id": "circle-maybury",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Survives invasion",
       "aliases": [
         "Leatherhead cousin"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-maybury",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Survives invasion",
-      "epithet": "Relative sheltering the wife",
       "role_summary": "Receives the narrator's wife at Leatherhead and arrives beside her at Maybury Hill after the invasion ends.",
       "physical_and_visual_motifs": "Travel-worn suburban dress returning along the Maybury garden path.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Briefly voices the belief that no one else survived the house before spotting the narrator indoors.",
       "locator": "Book I, Ch. 10; Book II, Ch. 9",
@@ -226,21 +217,18 @@
     {
       "id": "ogilvy",
       "name": "Ogilvy",
+      "epithet": "Noted astronomer at Ottershaw",
       "kind": "person",
+      "house_id": "circle-astronomers",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Killed Day 1 dusk",
       "aliases": [
         "Ottershaw astronomer"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-astronomers",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Killed Day 1 dusk",
-      "epithet": "Noted astronomer at Ottershaw",
       "role_summary": "Shows the narrator Mars firing, discovers the first cylinder at dawn, and dies in the white-flag parley.",
       "physical_and_visual_motifs": "Clockwork telescope, sand-caked boots, hat lost running off the common, walking stick used to tap the hot hull.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Dismisses Martian life as a million-to-one chance, then leads the peaceful deputation toward the pit.",
       "locator": "Book I, Ch. 1-5",
@@ -254,21 +242,18 @@
     {
       "id": "henderson",
       "name": "Henderson",
+      "epithet": "Deaf-in-one-ear London correspondent",
       "kind": "person",
+      "house_id": "circle-astronomers",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Killed Day 1 dusk",
       "aliases": [
         "Woking journalist"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-astronomers",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Killed Day 1 dusk",
-      "epithet": "Deaf-in-one-ear London correspondent",
       "role_summary": "Inspects the unscrewing lid with Ogilvy, wires London, and dies beside Stent and Ogilvy beneath the Heat-Ray.",
       "physical_and_visual_motifs": "Discarded jacket and garden spade on the lawn, telegraph slip, dust-streaked clothes at Woking station.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "His silence after death causes London editors to write off his early wire as a hoax.",
       "locator": "Book I, Ch. 2-3, 5, 8",
@@ -282,21 +267,18 @@
     {
       "id": "stent",
       "name": "Stent",
+      "epithet": "Astronomer Royal directing excavation",
       "kind": "person",
+      "house_id": "circle-astronomers",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Killed Day 1 dusk",
       "aliases": [
         "Astronomer Royal"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-astronomers",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Killed Day 1 dusk",
-      "epithet": "Astronomer Royal directing excavation",
       "role_summary": "Orders workmen and policemen at the sand-pits, wires for soldiers, and falls leading the white-flag parley.",
       "physical_and_visual_motifs": "Tall fair-haired frame, clear high-pitched voice, formal coat on the sun-baked pit rim.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Tries to hold back two hundred onlookers before joining Ogilvy and Henderson thirty yards from the pit.",
       "locator": "Book I, Ch. 3-6",
@@ -310,7 +292,12 @@
     {
       "id": "artilleryman",
       "name": "The Artilleryman",
+      "epithet": "Practical soldier turned daydreamer",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Survives past Day 15",
       "aliases": [
         "Gunner driver",
         "Man on Putney Hill"
@@ -323,8 +310,8 @@
           "name": "Wounded gun driver",
           "kind": "role",
           "context": "Sole survivor of his battery on Horsell Common",
-          "era": "invasion",
           "certainty": "canonical",
+          "period": "invasion",
           "refs": [
             "ww-b1-ch11",
             "ww-b1-ch12"
@@ -334,22 +321,16 @@
           "name": "Putney Hill sewer visionary",
           "kind": "role",
           "context": "Self-appointed survivalist digging a ten-yard cellar tunnel",
-          "era": "aftermath",
           "certainty": "canonical",
+          "period": "aftermath",
           "refs": [
             "ww-b2-ch07"
           ]
         }
       ],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Survives past Day 15",
-      "epithet": "Practical soldier turned daydreamer",
       "role_summary": "Escapes Horsell Common, splits from the narrator at Shepperton Lock, and pitches a grand underground empire on Putney Hill.",
       "physical_and_visual_motifs": "Hatless unbuttoned tunic at Maybury Hill; later filth-caked rags, cutlass at his belt, cigars, cards, and champagne beside a shallow burrow.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Voices sharp realism on British defeat yet substitutes talk and drink for disciplined digging.",
       "locator": "Book I, Ch. 11-12; Book II, Ch. 7",
@@ -362,7 +343,12 @@
     {
       "id": "curate",
       "name": "The Curate",
+      "epithet": "Shell-shocked clergyman of Weybridge",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Killed Day 9 in Sheen",
       "aliases": [
         "Weybridge curate"
       ],
@@ -370,16 +356,9 @@
         "The Curate",
         "The Curate in the Ruined House"
       ],
-      "forms": [],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Killed Day 9 in Sheen",
-      "epithet": "Shell-shocked clergyman of Weybridge",
       "role_summary": "Travels with the narrator from Walton through Black Smoke into Sheen, collapses into apocalyptic raving, and is dragged out by a Martian.",
       "physical_and_visual_motifs": "Soiled clerical collar, bleeding cut across his brow, white trembling hands, dark crouching form by the scullery copper.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "His loud prophecies threaten to betray the hiding place, driving the narrator to strike him with the blunt meat-chopper.",
       "locator": "Book I, Ch. 13, 15; Book II, Ch. 1-4",
@@ -393,23 +372,21 @@
     {
       "id": "mrs-elphinstone",
       "name": "Mrs. Elphinstone",
+      "epithet": "Distressed passenger from Stanmore",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Reaches Ostend steamer",
       "aliases": [
         "Wife of Stanmore surgeon"
       ],
       "route_names": [
         "Mrs. & Miss Elphinstone"
       ],
-      "forms": [],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Reaches Ostend steamer",
-      "epithet": "Distressed passenger from Stanmore",
       "role_summary": "Flees north with her sister-in-law hoping her husband George will catch up, growing dazed by fear before boarding at Blackwater.",
       "physical_and_visual_motifs": "Dusty traveling cloak, basket pony-chaise seat, vacant anxious gaze watching behind for George.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Confuses Martians with invading French soldiers under severe shock near Chelmsford.",
       "locator": "Book I, Ch. 16-17",
@@ -421,23 +398,21 @@
     {
       "id": "miss-elphinstone",
       "name": "Miss Elphinstone",
+      "epithet": "Resolute revolver-armed driver",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Reaches Ostend steamer",
       "aliases": [
         "George Elphinstone's sister"
       ],
       "route_names": [
         "Mrs. & Miss Elphinstone"
       ],
-      "forms": [],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Reaches Ostend steamer",
-      "epithet": "Resolute revolver-armed driver",
       "role_summary": "Saves the narrator's brother from robbers in the High Barnet lane and drives the pony-chaise boldly through the Barnet crowd.",
       "physical_and_visual_motifs": "Slender dark-haired figure, steady grip on carriage reins, small nickel revolver borrowed from George.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Steadies the party across Essex and shares night watch beside the brother after Chelmsford.",
       "locator": "Book I, Ch. 16-17",
@@ -449,21 +424,18 @@
     {
       "id": "landlord-spotted-dog",
       "name": "Landlord of the Spotted Dog",
+      "epithet": "Owner of the hired dog cart",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Killed Day 2 night",
       "aliases": [
         "Innkeeper of Maybury"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Killed Day 2 night",
-      "epithet": "Owner of the hired dog cart",
       "role_summary": "Hires his horse and dog cart to the narrator for two pounds; his body lies beside a hedge when the narrator returns.",
       "physical_and_visual_motifs": "Black broadcloth suit, laced boots, quiet face upturned beside the Maybury lane fence.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "The promise to return his trap before midnight pulls the narrator back into danger from Leatherhead.",
       "locator": "Book I, Ch. 9-10; Book II, Ch. 9",
@@ -476,21 +448,18 @@
     {
       "id": "lord-garrick",
       "name": "Lord Garrick",
+      "epithet": "Chief Justice in closed carriage",
       "kind": "person",
+      "house_id": "circle-survivors",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Flees north through Barnet",
       "aliases": [
         "Chief Justice"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-survivors",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Flees north through Barnet",
-      "epithet": "Chief Justice in closed carriage",
       "role_summary": "Caught in the roaring Great North Road traffic jam near Barnet while the brother pushes across with the pony-chaise.",
       "physical_and_visual_motifs": "Pale legal face behind shut carriage glass amid timber waggons and brewer's drays.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Signals how thoroughly panic flattens Victorian social rank on the road north.",
       "locator": "Book I, Ch. 16",
@@ -501,21 +470,18 @@
     {
       "id": "hms-thunder-child-crew",
       "name": "HMS Thunder Child Crew",
+      "epithet": "Officers and stokers of the torpedo ram",
       "kind": "cohort",
+      "house_id": "force-british-services",
+      "world": "earth",
+      "period": "invasion",
+      "dates": "Lost Day 4-5 off Foulness",
       "aliases": [
         "Torpedo ram company"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "force-british-services",
-      "world": "earth",
-      "era": "invasion",
-      "dates": "Lost Day 4-5 off Foulness",
-      "epithet": "Officers and stokers of the torpedo ram",
       "role_summary": "Charge full steam without firing into three wading tripods off Foulness, ramming one and shelling another to save the refugee fleet.",
       "physical_and_visual_motifs": "Low ironclad hull, twin funnels pouring dense smoke, blazing deck guns silhouetted against green fire and spray.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Modeled loosely on the Royal Navy's experimental ram HMS Polyphemus, given heavier upperworks and guns.",
       "locator": "Book I, Ch. 17",
@@ -527,7 +493,12 @@
     {
       "id": "martians",
       "name": "The Martians",
+      "epithet": "Cool alien intelligences fleeing dying Mars",
       "kind": "faction",
+      "house_id": "force-martians",
+      "world": "mars",
+      "period": "invasion",
+      "dates": "Die off around Days 16-20",
       "aliases": [
         "Invaders from Mars",
         "Ten-cylinder party"
@@ -540,8 +511,8 @@
           "name": "Tripod fighting-machine operators",
           "kind": "role",
           "context": "Hundred-foot brass-hooded walkers carrying Heat-Ray and Black Smoke tubes",
-          "era": "invasion",
           "certainty": "canonical",
+          "period": "invasion",
           "refs": [
             "ww-b1-ch10",
             "ww-b1-ch15"
@@ -551,23 +522,17 @@
           "name": "Pit engineers and handling-machines",
           "kind": "role",
           "context": "Five-legged metallic spiders assembling replicas, smelting aluminium, and probing Sheen",
-          "era": "invasion",
           "certainty": "canonical",
+          "period": "invasion",
           "refs": [
             "ww-b2-ch02",
             "ww-b2-ch04"
           ]
         }
       ],
-      "house": "force-martians",
-      "world": "mars",
-      "era": "invasion",
-      "dates": "Die off around Days 16-20",
-      "epithet": "Cool alien intelligences fleeing dying Mars",
       "role_summary": "Land ten cylinders across Surrey, London, and Essex, overpower British artillery, feed on captive humans, and die of terrestrial bacteria.",
       "physical_and_visual_motifs": "Four-foot glistening brown rounded heads, dark luminous eyes, lipless V-beaks, sixteen whip-like tentacles, zero digestive organs, no wheels on any machine.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "One preserved specimen hangs in spirits at the Natural History Museum in South Kensington after the war.",
       "locator": "Book I, Ch. 1-17; Book II, Ch. 1-8, 10",
@@ -581,21 +546,18 @@
     {
       "id": "carver",
       "name": "Carver",
+      "epithet": "Authority on Martian bacterial collapse",
       "kind": "person",
+      "house_id": "circle-postwar-science",
+      "world": "earth",
+      "period": "aftermath",
+      "dates": "Post-invasion scholar",
       "aliases": [
         "Post-war biologist"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-postwar-science",
-      "world": "earth",
-      "era": "aftermath",
-      "dates": "Post-invasion scholar",
-      "epithet": "Authority on Martian bacterial collapse",
       "role_summary": "Proposes the near-certain theory that terrestrial putrefactive and disease bacteria destroyed the unimmunized invaders.",
       "physical_and_visual_motifs": "Absent from dramatic action; cited purely through post-war anatomical papers.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "The narrator reminds readers this remains strongly supported rather than conclusively tested.",
       "locator": "Book II, Ch. 10",
@@ -606,21 +568,18 @@
     {
       "id": "lessing",
       "name": "Lessing",
+      "epithet": "Analyst of Venusian alignments",
       "kind": "person",
+      "house_id": "circle-postwar-science",
+      "world": "earth",
+      "period": "aftermath",
+      "dates": "Post-invasion astronomer",
       "aliases": [
         "Astronomer citing Venus marks"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-postwar-science",
-      "world": "earth",
-      "era": "aftermath",
-      "dates": "Post-invasion astronomer",
-      "epithet": "Analyst of Venusian alignments",
       "role_summary": "Argues from simultaneous surface streaks during a Mars-Venus alignment that Martians already reached Venus.",
       "physical_and_visual_motifs": "Observatory sketches comparing dark curving markings on Mars and Venus.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Keeps the Epilogue ending open with the warning that peace on Earth may be only a reprieve.",
       "locator": "Book II, Ch. 10",
@@ -631,21 +590,18 @@
     {
       "id": "lavelle",
       "name": "Lavelle of Java",
+      "epithet": "First observer of the Martian flare",
       "kind": "person",
+      "house_id": "circle-postwar-science",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Pre-landing observer",
       "aliases": [
         "Java astronomer"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-postwar-science",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Pre-landing observer",
-      "epithet": "First observer of the Martian flare",
       "role_summary": "Wires every astronomical exchange after spotting an incandescent hydrogen jet on Mars at midnight of the twelfth.",
       "physical_and_visual_motifs": "Spectroscope readings and overnight telegram triggering Ogilvy's vigil.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Marks the opening timestamp before the ten nightly cylinder launches begin.",
       "locator": "Book I, Ch. 1",
@@ -656,21 +612,18 @@
     {
       "id": "markham",
       "name": "Markham",
+      "epithet": "Editor chasing Mars photographs",
       "kind": "person",
+      "house_id": "circle-astronomers",
+      "world": "earth",
+      "period": "turn-of-century",
+      "dates": "Pre-landing editor",
       "aliases": [
         "Illustrated paper editor"
       ],
-      "route_names": [],
-      "forms": [],
-      "house": "circle-astronomers",
-      "world": "earth",
-      "era": "turn-of-century",
-      "dates": "Pre-landing editor",
-      "epithet": "Editor chasing Mars photographs",
       "role_summary": "Obtains a prized photograph of Mars for his illustrated weekly during the ten nights of flashes.",
       "physical_and_visual_motifs": "Victorian print-room proof sheets treating planetary artillery as a novelty scoop.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Captures late-Victorian press complacency right before the first cylinder lands.",
       "locator": "Book I, Ch. 1",
@@ -682,204 +635,202 @@
   "unions": [
     {
       "id": "union-narrator-wife",
-      "partners": [
+      "partner_ids": [
         "narrator",
         "narrator-wife"
       ],
       "kind": "marriage",
       "dates": "Pre-invasion through post-war present",
       "label": "married",
-      "children": [],
-      "certainty": "canonical",
       "note": "Separated on Saturday evening at Leatherhead and reunited unexpectedly at the Maybury Hill French window.",
       "locator": "Book I, Ch. 1, 7, 10; Book II, Ch. 9-10",
       "refs": [
         "ww-b1-ch01",
         "ww-b1-ch10",
         "ww-b2-ch09"
-      ]
+      ],
+      "certainty": "canonical"
     }
   ],
   "relationships": [
     {
       "id": "rel-narrator-brother",
-      "from": "narrator",
-      "to": "narrator-brother",
+      "from_id": "narrator",
+      "to_id": "narrator-brother",
       "kind": "kin",
       "layer": "structural",
       "label": "brothers",
-      "certainty": "canonical",
       "note": "The brother wires Woking on Saturday but never reaches Surrey before Monday's exodus.",
       "locator": "Book I, Ch. 14",
       "refs": [
         "ww-b1-ch14"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-wife-cousin",
-      "from": "narrator-wife",
-      "to": "narrator-cousin",
+      "from_id": "narrator-wife",
+      "to_id": "narrator-cousin",
       "kind": "kin",
       "layer": "structural",
       "label": "cousins",
-      "certainty": "canonical",
       "note": "The cousin shelters the narrator's wife at Leatherhead and flees with her to survival.",
       "locator": "Book I, Ch. 10; Book II, Ch. 9",
       "refs": [
         "ww-b1-ch10",
         "ww-b2-ch09"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-ogilvy-narrator",
-      "from": "ogilvy",
-      "to": "narrator",
+      "from_id": "ogilvy",
+      "to_id": "narrator",
       "kind": "colleague",
       "layer": "narrative",
       "label": "scientific friend",
-      "certainty": "canonical",
       "note": "Invites the narrator to Ottershaw Observatory and asks him to fetch Lord Hilton for crowd barriers.",
       "locator": "Book I, Ch. 1, 3",
       "refs": [
         "ww-b1-ch01",
         "ww-b1-ch03"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-deputation",
-      "from": "ogilvy",
-      "to": "stent",
+      "from_id": "ogilvy",
+      "to_id": "stent",
       "kind": "ally",
       "layer": "narrative",
       "label": "parley co-leader",
-      "certainty": "canonical",
       "note": "Organizes soldiers and leads the white-flag approach with Henderson toward the sand-pit.",
       "locator": "Book I, Ch. 5-6",
       "refs": [
         "ww-b1-ch05",
         "ww-b1-ch06"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-ogilvy-henderson",
-      "from": "ogilvy",
-      "to": "henderson",
+      "from_id": "ogilvy",
+      "to_id": "henderson",
       "kind": "ally",
       "layer": "narrative",
       "label": "co-witness",
-      "certainty": "canonical",
       "note": "Run together from the cooling cylinder to Woking station and die side by side under the Heat-Ray.",
       "locator": "Book I, Ch. 2, 5",
       "refs": [
         "ww-b1-ch02",
         "ww-b1-ch05"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-narrator-artilleryman",
-      "from": "narrator",
-      "to": "artilleryman",
+      "from_id": "narrator",
+      "to_id": "artilleryman",
       "kind": "companion",
       "layer": "narrative",
       "label": "brief ally",
-      "certainty": "canonical",
       "note": "Travel together from Maybury Hill to Shepperton Lock, then part quietly on Putney Hill when fantasy replaces work.",
       "locator": "Book I, Ch. 11-12; Book II, Ch. 7",
       "refs": [
         "ww-b1-ch11",
         "ww-b1-ch12",
         "ww-b2-ch07"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-narrator-curate",
-      "from": "narrator",
-      "to": "curate",
+      "from_id": "narrator",
+      "to_id": "curate",
       "kind": "antagonist",
       "layer": "narrative",
       "label": "trapped companion",
-      "certainty": "canonical",
       "note": "Forced together from Walton into Sheen until terror and starvation provoke the fatal meat-chopper blow.",
       "locator": "Book I, Ch. 13; Book II, Ch. 1-4",
       "refs": [
         "ww-b1-ch13",
         "ww-b2-ch01",
         "ww-b2-ch04"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-elphinstones",
-      "from": "mrs-elphinstone",
-      "to": "miss-elphinstone",
+      "from_id": "mrs-elphinstone",
+      "to_id": "miss-elphinstone",
       "kind": "kin",
       "layer": "structural",
       "label": "sisters-in-law",
-      "certainty": "canonical",
       "note": "Travel together from Stanmore through Barnet and Essex toward the Blackwater steamer.",
       "locator": "Book I, Ch. 16-17",
       "refs": [
         "ww-b1-ch16",
         "ww-b1-ch17"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-brother-miss-elphinstone",
-      "from": "narrator-brother",
-      "to": "miss-elphinstone",
+      "from_id": "narrator-brother",
+      "to_id": "miss-elphinstone",
       "kind": "ally",
       "layer": "narrative",
       "label": "escape partner",
-      "certainty": "canonical",
       "note": "She saves his life with a revolver; they pool funds and guide Mrs. Elphinstone onto the Ostend boat.",
       "locator": "Book I, Ch. 16-17",
       "refs": [
         "ww-b1-ch16",
         "ww-b1-ch17"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-narrator-landlord",
-      "from": "narrator",
-      "to": "landlord-spotted-dog",
+      "from_id": "narrator",
+      "to_id": "landlord-spotted-dog",
       "kind": "bailment",
       "layer": "narrative",
       "label": "hired dog cart",
-      "certainty": "canonical",
       "note": "Two-pound cart hire and midnight return promise drag the narrator back into the night ambush.",
       "locator": "Book I, Ch. 9-10",
       "refs": [
         "ww-b1-ch09",
         "ww-b1-ch10"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-thunder-child-martians",
-      "from": "hms-thunder-child-crew",
-      "to": "martians",
+      "from_id": "hms-thunder-child-crew",
+      "to_id": "martians",
       "kind": "combat",
       "layer": "narrative",
       "label": "rams tripods",
-      "certainty": "canonical",
       "note": "Destroys at least one tripod and cripples another off Foulness before sinking under Heat-Ray fire.",
       "locator": "Book I, Ch. 17",
       "refs": [
         "ww-b1-ch17"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-martians-curate",
-      "from": "martians",
-      "to": "curate",
+      "from_id": "martians",
+      "to_id": "curate",
       "kind": "predator",
       "layer": "narrative",
       "label": "extracts body",
-      "certainty": "canonical",
       "note": "A handling-machine drags the fallen curate through the peep-hole after studying his head wound.",
       "locator": "Book II, Ch. 4",
       "refs": [
         "ww-b2-ch04"
-      ]
+      ],
+      "certainty": "canonical"
     }
-  ],
-  "tours": []
+  ]
 }

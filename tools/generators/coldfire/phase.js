@@ -14,7 +14,10 @@ const {
   resolveSheetDir,
   writeJSON,
   writeStage,
+  sheetBooks,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "coldfire-phase";
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -709,7 +712,7 @@ function renderCard(item, src) {
     tint: st.tint,
     ...(st.weight !== undefined ? { weight: st.weight } : {}),
     size: st.size,
-    ...(item.lenses ? { lens: item.lenses } : {}),
+    ...(item.lens_ids ? { lens: item.lens_ids } : {}),
     ...(item.hypothesis_ids ? { hypothesis: item.hypothesis_ids } : {}),
     ...(st.when ? { when: st.when } : {}),
     locator: item.locator,
@@ -724,14 +727,14 @@ function renderLink(lk, src) {
   if (st.anonymous) {
     return {
       mark: "link",
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       bend: st.bend,
       arrow: st.arrow,
       tint: st.tint,
       ...(st.line ? { line: st.line } : {}),
       weight: st.weight,
-      ...(lk.lenses ? { lens: lk.lenses } : {}),
+      ...(lk.lens_ids ? { lens: lk.lens_ids } : {}),
       ...(lk.hypothesis_ids ? { hypothesis: lk.hypothesis_ids } : {}),
     };
   }
@@ -739,8 +742,8 @@ function renderLink(lk, src) {
     mark: "link",
     id: lk.id,
     name: lk.name,
-    from: lk.from,
-    to: lk.to,
+    from: lk.from_id,
+    to: lk.to_id,
     ...(st.via ? { via: st.via } : {}),
     bend: st.bend,
     arrow: st.arrow,
@@ -751,7 +754,7 @@ function renderLink(lk, src) {
     ...(st.side ? { side: st.side } : {}),
     ...(st.size !== undefined ? { size: st.size } : {}),
     ...(st.when ? { when: st.when } : {}),
-    ...(lk.lenses ? { lens: lk.lenses } : {}),
+    ...(lk.lens_ids ? { lens: lk.lens_ids } : {}),
     ...(lk.hypothesis_ids ? { hypothesis: lk.hypothesis_ids } : {}),
     locator: lk.locator,
     note: lk.note,
@@ -764,7 +767,7 @@ function buildSpec(group, sheet, src) {
   const linkById = new Map(group.structures.links.map((l) => [l.id, l]));
   const card = (id) => renderCard(itemById.get(id), src);
   const link = (id) => renderLink(linkById.get(id), src);
-  const h = sheet.section_headings;
+  const h = Object.fromEntries(sheet.headings.map((x) => [x.id, x.text]));
 
   return [
     // Layer 1: Hairline section rules & sculpted copperplate emblems
@@ -855,7 +858,7 @@ function buildSpec(group, sheet, src) {
       columns: 2,
       width: 214,
       size: 11.5,
-      items: sheet.legend_entries.map((text, idx) => ({ text, ...LEGEND_SWATCHES[idx] })),
+      items: sheet.key_entries.map(({ text }, idx) => ({ text, ...LEGEND_SWATCHES[idx] })),
     },
     { mark: "text", at: [902, 42], text: h.views_heading, style: "heading", anchor: "start", tint: "violet", size: 11.5 },
     { mark: "text", at: [1135, 145], text: h.views_caption, style: "caption", anchor: "middle", tint: "violet", size: 11.5 },
@@ -868,14 +871,14 @@ function buildSpec(group, sheet, src) {
 
 function buildBooks(group, sheet) {
   const itemById = group.byId.items;
-  return group.manifest.volumes.map((vol, idx) => {
+  return sheetBooks(group, SHEET_ID).map((vol) => {
     const bSrc = buildSourceIndex(group);
-    const tours = group.structures.tours.filter((t) => t.book_title === vol.title);
+    const tours = sheetTours(group, SHEET_ID, vol.work_id);
     const routes = tours.map((t) => {
-      const visits = t.visits.map((v) => {
+      const visits = t.stops.map((v) => {
         const it = itemById.get(v.item_id);
         if (!it) throw new Error(`Unknown phase item_id in route "${t.name}": ${v.item_id}`);
-        const links = validateCrossLinks(group, v.cross_links);
+        const links = validateCrossLinks(group, v.links);
         return {
           id: v.id,
           place: it.name,
@@ -886,7 +889,7 @@ function buildBooks(group, sheet) {
           ...(links ? { links } : {}),
         };
       });
-      const slug = t.visits[0].id.split("/")[0];
+      const slug = t.stops[0].id.split("/")[0];
       const tint = TOUR_TINT[slug];
       return {
         name: t.name,
@@ -900,12 +903,12 @@ function buildBooks(group, sheet) {
       };
     });
     return [
-      sheet.book_files[idx],
+      vol.file,
       {
         title: vol.title,
         unit: "book",
         series: sheet.title,
-        limits: sheet.book_limits[vol.title],
+        limits: vol.limits,
         sources: bSrc.list,
         routes,
       },
@@ -943,17 +946,17 @@ function buildPhaseBoard(outBase) {
       modes: group.structures.hypotheses.map((h) => ({
         id: h.id,
         label: h.label,
-        note: h.mode_note,
+        note: sheet.wording.reading_notes[h.id],
       })),
       lenses: group.structures.lenses.map((l) => ({
         id: l.id,
         label: l.label,
         ...(l.note ? { note: l.note } : {}),
       })),
-      presets: group.structures.presets.map((p) => ({
+      presets: sheet.presets.map((p) => ({
         id: p.id,
         label: p.label,
-        ...(p.lens ? { lens: p.lens } : {}),
+        ...(p.lens_id ? { lens: p.lens_id } : {}),
         ...(p.focus_id ? { focusId: p.focus_id } : {}),
         ...(p.hypothesis_id ? { hypothesis: p.hypothesis_id } : {}),
         note: p.note,
@@ -965,7 +968,7 @@ function buildPhaseBoard(outBase) {
   const places = {
     settlements: {},
     titles: {},
-    regions: Object.fromEntries(sheet.region_labels.map((lbl, idx) => [lbl, REGION_BOXES[idx]])),
+    regions: Object.fromEntries(sheet.region_labels.map((r, idx) => [r.label, REGION_BOXES[idx]])),
   };
 
   const books = buildBooks(group, sheet);
@@ -985,6 +988,7 @@ function buildPhaseBoard(outBase) {
     books: bookFiles,
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), mapDoc);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

@@ -17,9 +17,12 @@ const {
   buildSourceIndex,
   writeCompactJSON,
   writeStage,
+  sheetBooks,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wuthering-heights-moors";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 const W = 1400;
 const H = 960;
 
@@ -1524,7 +1527,7 @@ function makeVia(a, b, placeAt, connNoteByPair) {
 
   if (a === "Liverpool (60 mi)" || b === "Liverpool (60 mi)" || a === "London & South (300 mi)" || b === "London & South (300 mi)") {
     const isLondon = a.includes("London") || b.includes("London");
-    const reason = connNoteByPair.get(key) || (isLondon ? "Long off-moor coaching road south." : "Off-moor road west.");
+    const reason = connNoteByPair.get(key) || (isLondon ? say("road-south") : say("road-west"));
     return { break: reason, mode: "land" };
   }
 
@@ -1615,14 +1618,7 @@ function generate(outBase) {
   const { sheet } = getSheet(SHEET_ID);
   const dir = resolveSheetDir(SHEET_ID, outBase);
 
-  const bookSpecs = sheet.scope.book_ids.map((bid) => {
-    const found = groupData.itineraries.books.find(
-      (b) => b.id === bid && Array.isArray(b.sheet_ids) && b.sheet_ids.includes(SHEET_ID),
-    );
-    if (!found) throw new Error(`Missing book ${bid} for ${SHEET_ID} in sources/wuthering-heights/itineraries.json`);
-    return found;
-  });
-
+  const bookSpecs = sheetBooks(groupData, SHEET_ID);
   const books = bookSpecs.map((bookSpec) => {
     const src = buildSourceIndex(groupData);
     const activeRoutes = bookSpec.routes.filter((r) => Array.isArray(r.visits) && r.visits.length >= 2);
@@ -1634,7 +1630,7 @@ function generate(outBase) {
         locator: v.locator,
         note: v.note,
         refs: src.refs(v.refs),
-        ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+        ...(v.links ? { links: v.links } : {}),
       }));
       return {
         name: r.name,
@@ -1755,6 +1751,7 @@ function generate(outBase) {
     books: bookFiles,
   };
 
+  tagSheet(groupData, SHEET_ID, { geography, places, books });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

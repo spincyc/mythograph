@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "solar-whorl",
   "group": "solar-cycle",
   "title": "The Solar Cycle",
@@ -168,6 +168,76 @@
       "green",
       "wick"
     ],
+    "settlement_place_ids": [
+      "sun-street-manteion",
+      "sun-street-palaestra",
+      "sun-street-manse",
+      "sun-street-cenoby",
+      "sun-street",
+      "orchids-yellow-house",
+      "the-orilla",
+      "the-cock-tavern",
+      "auks-bolthole",
+      "brick-street-manteion",
+      "viron",
+      "viron-market",
+      "master-xiphias-house",
+      "gold-street",
+      "cage-street",
+      "the-alambrera",
+      "the-alameda",
+      "the-palatine",
+      "caldes-palace",
+      "prolocutors-palace",
+      "grand-manteion",
+      "the-juzgado",
+      "ermines",
+      "bloods-villa",
+      "limna",
+      "the-rusty-lantern",
+      "pilgrims-way",
+      "shrine-of-scylla",
+      "lake-limna",
+      "endroad",
+      "mainframe-tunnels",
+      "division-headquarters",
+      "mainframe-pylon",
+      "west-pole"
+    ],
+    "estimate_place_ids": [
+      "burned-quarter",
+      "viron-talus-foundry",
+      "old-cemetery",
+      "trivigaunti-camp",
+      "ayuntamiento-submarine",
+      "lander-bays",
+      "sky-above-viron",
+      "general-sabas-airship",
+      "eastern-rocky-desert",
+      "mountains-that-look-at-mountains",
+      "outer-space-blue-orbit"
+    ],
+    "detail_place_ids": [
+      "ball-court",
+      "manteion-garden-arbor",
+      "sacred-window-sanctum",
+      "teasels-tenement",
+      "sun-street-eating-house",
+      "orchids-abandoned-manteion",
+      "mucors-room-conservatory",
+      "hyacinths-suite",
+      "scyllas-fountain",
+      "ermines-glasshouse-pool",
+      "quadrifons-iron-door",
+      "olivines-workshop",
+      "oratorium-abolitus",
+      "lyrichord-room",
+      "scyllas-cliff-cavern",
+      "tartaros-dark-shrine",
+      "crystal-observation-bubble",
+      "west-pole-reactor-viewing-room",
+      "godlings-bridge"
+    ],
     "connection_ids": [
       "conn-palaestra-ball-court",
       "conn-ball-court-manteion",
@@ -288,13 +358,216 @@
       "reg-mainframe-tunnels",
       "reg-east-pole-airships",
       "reg-landers-west-pole"
-    ],
-    "book_ids": [
-      "nightside-the-long-sun",
-      "lake-of-the-long-sun",
-      "calde-of-the-long-sun",
-      "exodus-from-the-long-sun",
-      "return-to-the-whorl"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "nightside-the-long-sun",
+      "work_id": "nightside-the-long-sun",
+      "title": "Nightside the Long Sun",
+      "unit": "book",
+      "series": "The Book of the Long Sun",
+      "limits": "All 13 chapters from Silk’s midday enlightenment on Sun Street through Master Xiphias’s fencing hall.",
+      "routes": [
+        {
+          "itinerary_id": "nightside-the-long-sun/patera-silk"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/oreb"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/auk"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/maytera-marble"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/doctor-crane"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/blood"
+        },
+        {
+          "itinerary_id": "nightside-the-long-sun/chenille"
+        }
+      ]
+    },
+    {
+      "id": "lake-of-the-long-sun",
+      "work_id": "lake-of-the-long-sun",
+      "title": "Lake of the Long Sun",
+      "unit": "book",
+      "series": "The Book of the Long Sun",
+      "limits": "Front-matter cast note and all 13 chapters from Orpine’s funeral through Lake Limna’s submarine escape.",
+      "routes": [
+        {
+          "itinerary_id": "lake-of-the-long-sun/patera-silk"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/oreb"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/chenille"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/auk"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/maytera-marble"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/doctor-crane"
+        },
+        {
+          "itinerary_id": "lake-of-the-long-sun/corporal-hammerstone"
+        }
+      ]
+    },
+    {
+      "id": "calde-of-the-long-sun",
+      "work_id": "calde-of-the-long-sun",
+      "title": "Caldé of the Long Sun",
+      "unit": "book",
+      "series": "The Book of the Long Sun",
+      "limits": "All 10 chapters, Epilogue, and cast glossary from Silk’s return to Sun Street through his vestiture as Caldé.",
+      "routes": [
+        {
+          "itinerary_id": "calde-of-the-long-sun/patera-silk"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/maytera-mint"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/auk"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/chenille"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/prolocutor-quetzal"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/maytera-marble"
+        },
+        {
+          "itinerary_id": "calde-of-the-long-sun/hyacinth"
+        }
+      ]
+    },
+    {
+      "id": "exodus-from-the-long-sun",
+      "work_id": "exodus-from-the-long-sun",
+      "title": "Exodus from the Long Sun",
+      "unit": "book",
+      "series": "The Book of the Long Sun",
+      "limits": "Cast glossary, all 16 chapters, My Defense, and Afterward through the flight to Mainframe and exodus to Blue.",
+      "routes": [
+        {
+          "itinerary_id": "exodus-from-the-long-sun/patera-silk"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/horn"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/maytera-mint"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/auk"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/patera-remora"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/general-saba"
+        },
+        {
+          "itinerary_id": "exodus-from-the-long-sun/mucor"
+        }
+      ]
+    },
+    {
+      "id": "return-to-the-whorl",
+      "work_id": "return-to-the-whorl",
+      "title": "Return to the Whorl",
+      "unit": "book",
+      "series": "The Book of the Short Sun · Whorl Arc",
+      "limits": "Whorl-setting chapters (Ch. 1 opening, Ch. 2, 4, 6, 8, 10, 12, 14, 16, 18), proper-names glossary, and Afterword.",
+      "routes": [
+        {
+          "itinerary_id": "return-to-the-whorl/silkhorn",
+          "major": true,
+          "aliases": [
+            "Horn",
+            "Caldé Silk",
+            "The Rajan"
+          ],
+          "time": "Return to the darkening Whorl from Endroad wheatfields to West Pole orbital launch",
+          "note": "Unbroken return odyssey from bleeding awakening in Endroad through Blood’s ruined villa, Viron’s palaces, Grand Manteion sermon, and West Pole surgery.",
+          "refs": [
+            "ss3-ch01",
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08",
+            "ss3-ch10",
+            "ss3-ch12",
+            "ss3-ch14",
+            "ss3-ch16",
+            "ss3-ch18",
+            "ss3-proper-names-in-the-text",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/pig",
+          "major": false,
+          "aliases": [
+            "Blind Giant Pig"
+          ],
+          "time": "East Pole mountains through Endroad, Viron, West Pole surgery, and return to Old Viron",
+          "note": "Towering blind swordsman who walks west from the East Pole, guides SilkHorn in darkness, regains sight, and visits Silk’s manse.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08",
+            "ss3-ch10",
+            "ss3-ch14",
+            "ss3-ch16",
+            "ss3-ch18",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/oreb",
+          "major": false,
+          "aliases": [
+            "Night Chough",
+            "Good Bird"
+          ],
+          "time": "Endroad gravel stream through Viron’s ruins and orbital departure from West Pole",
+          "note": "Loyal scarlet-marked corvid guiding SilkHorn and blind Pig through darkday ruins, palace halls, and the Gaonese lander launch.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08",
+            "ss3-ch10",
+            "ss3-ch14",
+            "ss3-ch16",
+            "ss3-ch18"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/hound"
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/maytera-mint"
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/hari-mau"
+        }
+      ]
+    }
+  ]
 }

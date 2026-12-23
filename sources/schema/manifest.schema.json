@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "What the group holds and in what order",
+  "type": "object",
+  "required": [
+    "version",
+    "group",
+    "subject",
+    "title",
+    "author",
+    "category",
+    "brief",
+    "provenance",
+    "volumes",
+    "sheets",
+    "revisions"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "group": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "subject": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "author": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "category": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "brief": {
+      "$ref": "common.schema.json#/$defs/text",
+      "description": "The page of docs/briefs the group is written to, or its name."
+    },
+    "companion": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "provenance": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "arcs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/arc"
+      },
+      "description": "Parts of a long series."
+    },
+    "volumes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/volume"
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sheet"
+      }
+    },
+    "revisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revision"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "arc": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "volume": {
+      "type": "object",
+      "required": [
+        "work_id",
+        "title",
+        "author",
+        "order",
+        "story_order",
+        "edition",
+        "locator_mode",
+        "units"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The only name other files use for this volume."
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "author": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Place in reading order."
+        },
+        "story_order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Place in story time."
+        },
+        "arc_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "edition": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "The edition that page numbers come from."
+        },
+        "year": {
+          "type": "integer"
+        },
+        "isbn": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator_mode": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "short_names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": "Names a locator may use for this volume."
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "unit",
+        "label",
+        "title",
+        "cite_id"
+      ],
+      "properties": {
+        "unit": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "How a locator names the unit, such as Ch. 4."
+        },
+        "also": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": "Other names a locator may use for it."
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "cite_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The citation that stands for this unit."
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "First and last page."
+        },
+        "kind": {
+          "enum": [
+            "glossary",
+            "paratext"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "sheet_id",
+        "chart",
+        "name",
+        "file"
+      ],
+      "properties": {
+        "sheet_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "chart": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "file": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "archetype": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "revision": {
+      "type": "object",
+      "required": [
+        "date",
+        "summary"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "summary": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

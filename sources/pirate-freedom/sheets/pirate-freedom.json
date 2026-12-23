@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "pirate-freedom",
   "group": "pirate-freedom",
   "title": "Pirate Freedom",
@@ -12,9 +12,7 @@
   "brief": "docs/briefs/memory.md#pirate-freedom",
   "reader_question": "Where did Chris, his crews, rivals, captives, and fleets actually sail, march, fight, and break continuity across the seventeenth-century Caribbean, Spanish Main, and Pacific approaches?",
   "recommended_form": "land",
-  "distance_label": "300 NAUTICAL MILES (ESTIMATED)",
   "note": "Maps all thirty-six units of Pirate Freedom across real Natural Earth coastlines. Nicaragua’s Pearl Islands follow Wolfe’s Glossary (p. 318), Lake Bayana notes Chris’s 1976 anachronism in Darien, and dashed breaks mark unnarrated gaps for Brother Ignacio, Lesage’s Tortuga-to-Río Hato leap, and the monastery time-seam.",
-  "limits": "Historical anchors span 1665–1692 (d’Ogeron at Tortuga, Morgan’s 1671 burning of Panama, Carteret’s New Jersey, Capt. Swan’s 1684 cruise, and the 1692 Port Royal earthquake) alongside anachronisms like Lake Bayana (1976). Fictional sites, sea battles, and off-map approaches appear as estimates.",
   "sources": [
     "pf-preface",
     "pf-ch01",
@@ -97,6 +95,75 @@
       "old-bahama-channel",
       "gulf-of-venezuela",
       "kuna-village",
+      "gulf-of-mexico",
+      "atlantic-ocean",
+      "caribbean-sea",
+      "pacific-ocean",
+      "cuba",
+      "hispaniola",
+      "jamaica",
+      "yucatan",
+      "new-spain",
+      "spanish-main",
+      "bahamas"
+    ],
+    "settlement_place_ids": [
+      "havana",
+      "miami",
+      "veracruz",
+      "port-royal",
+      "long-bay",
+      "tortuga",
+      "san-domingo",
+      "cow-island",
+      "fat-virgin-island",
+      "spanish-town-vg",
+      "curacao",
+      "pearl-islands",
+      "gulf-of-saint-blaise",
+      "portobelo",
+      "santa-maria",
+      "maracaibo",
+      "gibraltar",
+      "rio-hato",
+      "puntarenas",
+      "managua"
+    ],
+    "estimate_place_ids": [
+      "our-lady-of-bethlehem",
+      "hispaniola-buccaneer-coast",
+      "valentins-cave",
+      "parlay-clearing",
+      "big-cayemite",
+      "vanderhorsts-plantation",
+      "pigeon-island-fort",
+      "sea-lanes-capture",
+      "rosa-capture-grounds",
+      "castillo-blanco-grounds",
+      "bay-of-campeche-wreck",
+      "atlantic-passage-coruna",
+      "south-atlantic-magellan",
+      "pacific-approach-callao",
+      "northern-approach-parishes"
+    ],
+    "detail_place_ids": [
+      "castillo-del-morro",
+      "san-juan-de-ulua",
+      "panama-city",
+      "lake-bayana",
+      "lookout-island",
+      "morant-point",
+      "lady-marie-cape",
+      "gulf-of-gonave",
+      "jamaica-channel",
+      "windward-passage",
+      "yucatan-channel",
+      "florida-straits",
+      "old-bahama-channel",
+      "gulf-of-venezuela",
+      "kuna-village"
+    ],
+    "title_place_ids": [
       "gulf-of-mexico",
       "atlantic-ocean",
       "caribbean-sea",
@@ -199,8 +266,115 @@
       "reg-isthmus-darien",
       "reg-maracaibo-main"
     ],
-    "book_ids": [
-      "pirate-freedom-vol1"
+    "road_ids": [
+      "road-camino-real",
+      "road-camino-de-veracruz",
+      "road-pacific-bullion",
+      "road-camino-de-la-habana",
+      "road-flota-de-indias",
+      "road-galleon-route",
+      "road-buccaneer-windward-passage",
+      "road-florida-straits-treasure-lane"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "pirate-freedom-vol1",
+      "work_id": "pirate-freedom",
+      "title": "Pirate Freedom",
+      "unit": "book",
+      "series": "Pirate Freedom",
+      "limits": "Historical anchors span 1665–1692 (d’Ogeron at Tortuga, Morgan’s 1671 burning of Panama, Carteret’s New Jersey, Capt. Swan’s 1684 cruise, and the 1692 Port Royal earthquake) alongside anachronisms like Lake Bayana (1976). Fictional sites, sea battles, and off-map approaches appear as estimates.",
+      "routes": [
+        {
+          "itinerary_id": "pirate-freedom/chris"
+        },
+        {
+          "itinerary_id": "pirate-freedom/ignacio"
+        },
+        {
+          "itinerary_id": "pirate-freedom/novia"
+        },
+        {
+          "itinerary_id": "pirate-freedom/burt"
+        },
+        {
+          "itinerary_id": "pirate-freedom/azuka"
+        },
+        {
+          "itinerary_id": "pirate-freedom/lesage"
+        },
+        {
+          "itinerary_id": "pirate-freedom/rombeau"
+        },
+        {
+          "itinerary_id": "pirate-freedom/jarden"
+        },
+        {
+          "itinerary_id": "pirate-freedom/willy"
+        },
+        {
+          "itinerary_id": "pirate-freedom/mahu"
+        },
+        {
+          "itinerary_id": "pirate-freedom/bigneed"
+        },
+        {
+          "itinerary_id": "pirate-freedom/bouton"
+        },
+        {
+          "itinerary_id": "pirate-freedom/boucher"
+        },
+        {
+          "itinerary_id": "pirate-freedom/redjack"
+        },
+        {
+          "itinerary_id": "pirate-freedom/ben"
+        },
+        {
+          "itinerary_id": "pirate-freedom/hoodahs"
+        },
+        {
+          "itinerary_id": "pirate-freedom/harker"
+        },
+        {
+          "itinerary_id": "pirate-freedom/gosling"
+        },
+        {
+          "itinerary_id": "pirate-freedom/dobkin"
+        },
+        {
+          "itinerary_id": "pirate-freedom/cox"
+        },
+        {
+          "itinerary_id": "pirate-freedom/jaime"
+        },
+        {
+          "itinerary_id": "pirate-freedom/jose"
+        },
+        {
+          "itinerary_id": "pirate-freedom/pilar"
+        },
+        {
+          "itinerary_id": "pirate-freedom/estrellita"
+        },
+        {
+          "itinerary_id": "pirate-freedom/ojeda"
+        },
+        {
+          "itinerary_id": "pirate-freedom/valentin"
+        },
+        {
+          "itinerary_id": "pirate-freedom/senor"
+        },
+        {
+          "itinerary_id": "pirate-freedom/melind"
+        },
+        {
+          "itinerary_id": "pirate-freedom/dad"
+        }
+      ]
+    }
+  ],
+  "scale_label": "300 NAUTICAL MILES (ESTIMATED)"
 }

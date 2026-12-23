@@ -15,7 +15,9 @@ const {
   writeCompactJSON,
   writeStage,
   curly,
+  sheetBooks,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "war-worlds";
 const CANVAS = [0, 0, 1400, 960];
@@ -571,7 +573,7 @@ const ROAD_SPECS = [
   // L&SWR Main Line: Waterloo -> Nine Elms -> Clapham -> Wimbledon -> Surbiton -> Weybridge -> Byfleet -> Woking -> west edge
   // Stays cleanly south of the Battersea/Chelsea Thames curve so the blue river reads completely unobstructed.
   {
-    name: "L&SWR Main Line",
+    roadId: "road-lswr-main-line",
     kind: "rail",
     minZoom: 1.0,
     pts: [
@@ -590,7 +592,7 @@ const ROAD_SPECS = [
   },
   // Great Northern Railway: King's Cross -> East Barnet -> Hertford -> north neatline
   {
-    name: "Great Northern Railway",
+    roadId: "road-great-northern-railway",
     kind: "rail",
     minZoom: 1.0,
     pts: [
@@ -606,7 +608,7 @@ const ROAD_SPECS = [
   },
   // Great Eastern Railway: Liverpool St -> Romford -> Chelmsford -> Colchester -> north neatline
   {
-    name: "Great Eastern Railway",
+    roadId: "road-great-eastern-railway",
     kind: "rail",
     minZoom: 1.0,
     pts: [
@@ -623,7 +625,7 @@ const ROAD_SPECS = [
   },
   // Essex coastal escape highway: High Barnet -> Chipping Ongar -> Chelmsford -> Tillingham -> Blackwater Estuary
   {
-    name: "Essex Escape Road",
+    roadId: "road-essex-escape",
     kind: "highway",
     minZoom: 1.0,
     pts: [
@@ -640,7 +642,7 @@ const ROAD_SPECS = [
   },
   // Portsmouth Road (A3): Wandsworth -> Putney Hill -> Esher -> Ripley -> Guildford -> south edge
   {
-    name: "Portsmouth Road",
+    roadId: "road-portsmouth",
     kind: "highway",
     minZoom: 1.0,
     pts: [
@@ -655,7 +657,7 @@ const ROAD_SPECS = [
   },
   // Narrator's Saturday cart road: Maybury Hill -> Ripley -> Leatherhead
   {
-    name: "Leatherhead Road",
+    roadId: "road-leatherhead",
     kind: "road",
     minZoom: 1.0,
     pts: [
@@ -667,7 +669,7 @@ const ROAD_SPECS = [
   },
   // Ostend steamer sea lane exiting Blackwater Estuary closely past Foulness toward the North Sea east margin
   {
-    name: "Ostend Steamer Crossing",
+    roadId: "road-ostend-steamer-crossing",
     kind: "sealane",
     minZoom: 1.0,
     pts: [
@@ -824,12 +826,11 @@ function generate(outBase) {
   // Build route list first so unvisited real locations become places.details
   // (keeping every canonical place on the map at true WGS84 coordinates with 0 LOOK AT).
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const srcBook = group.itineraries.books.find((b) => sheet.scope.book_ids.includes(b.id));
-  if (!srcBook) throw new Error("Missing itinerary book for war-worlds");
+  const [srcBook] = sheetBooks(group, SHEET_ID);
 
   const routes = srcBook.routes.map((rt) => {
     const outVisits = rt.visits.map((v) => {
-      const validLinks = (v.cross_links || []).filter((l) => /[?&](event|item)=/.test(l.hash || ""));
+      const validLinks = (v.links || []).filter((l) => /[?&](event|item)=/.test(l.hash || ""));
       return {
         id: v.id,
         place: curly(v.place),
@@ -891,13 +892,14 @@ function generate(outBase) {
     }
   }
 
-  const scopedRegions = scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids);
+  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const regions = {};
   for (const reg of scopedRegions) {
     regions[curly(reg.name)] = regionBox(reg, placesById, 26);
   }
 
   // Project roads preserving semantic kinds (rail, highway, road, sealane).
+  const { road, say } = sheetWords(group, SHEET_ID);
   const roads = [];
   for (const spec of ROAD_SPECS) {
     const projected = projLonLat(spec.pts);
@@ -907,7 +909,7 @@ function generate(outBase) {
       const s = simplify(piece, 1.0).map((q) => [round(q[0]), round(q[1])]);
       if (s.length >= 2) {
         roads.push({
-          name: spec.name,
+          name: road(spec.roadId),
           kind: spec.kind,
           minZoom: spec.minZoom,
           points: s,
@@ -976,7 +978,7 @@ function generate(outBase) {
       if (a === b) continue;
       legIdx++;
       if (b === "Ostend" || a === "Ostend") {
-        addPassage("Blackwater Estuary", "Ostend", { mode: "sea", break: "to Ostend →" }, legIdx);
+        addPassage("Blackwater Estuary", "Ostend", { mode: "sea", break: say("to-ostend") }, legIdx);
         continue;
       }
       if ((a === "Shepperton" && b === "Wimbledon Common") || (b === "Shepperton" && a === "Wimbledon Common")) {
@@ -1054,6 +1056,7 @@ function generate(outBase) {
     books: ["war-worlds.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places, books: [book] });
   writeCompactJSON(path.join(dir, "map.json"), map);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "land.json"), land);

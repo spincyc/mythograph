@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "wizard-knight-worlds",
   "group": "wizard-knight",
   "title": "The Wizard Knight",
@@ -10,19 +10,6 @@
   "brief": "wizard-knight",
   "reader_question": "Which worlds lie above Mythgarthr and which lie beneath it, and what physical thresholds join the seven-world stack?",
   "recommended_form": "elevation",
-  "elevation_scale_caption": "SEVEN STACKED WORLDS · NOT TO SCALE",
-  "elevation_axis_heading": "WORLDS",
-  "feature_labels": [
-    "Elysion",
-    "Kleos",
-    "Skai",
-    "Western Sea",
-    "Mythgarthr",
-    "Aelfrice",
-    "Sapphire Sea",
-    "Muspel · Circle of Fire",
-    "Niflheim"
-  ],
   "note": "An illuminated vertical cutaway of Gene Wolfe’s seven worlds, drawn from Able’s letter and glossaries. Elysion stands unreachable at the zenith above Kleos (one hundredth its infinite measure) and Skai (one ten-thousandth), while outer Old Night borders Skai’s cold flank and America and fourth-level Dream touch Mythgarthr. Time runs faster above and slower below: twenty Skai years equal under two Mythgarthr months, whereas Aelfrice, Muspel, and Niflheim swallow seasons or years. Physical portals—Parka’s Cave, the Tower and Isle of Glas, the Griffin’s well, Michael’s Pool, Thortower’s buried stairs, and the Mountain of Fire crater—join the stack directly; distances and horizontal spacing are schematic.",
   "sources": [
     "wk-k-gloss",
@@ -204,10 +191,203 @@
       "reg-worlds-fire-muspel",
       "reg-worlds-thortower-niflheim",
       "reg-worlds-full-stack"
-    ],
-    "book_ids": [
-      "wk-worlds-vol1",
-      "wk-worlds-vol2"
     ]
+  },
+  "books": [
+    {
+      "id": "wk-worlds-vol1",
+      "work_id": "the-knight",
+      "title": "The Knight",
+      "unit": "book",
+      "series": "The Wizard Knight",
+      "limits": "Leads with Sir Able of the High Heart’s complete unbroken Volume 1 vertical odyssey from America to Skai, paired with solo companion arcs for Disiri, Toug, Pouk, Setr/Garsecg, Gylf, Parka, and Baki & Uri.",
+      "routes": [
+        {
+          "itinerary_id": "the-knight/able_art",
+          "major": true,
+          "time": "Ch. 1–69 · Complete vertical odyssey across The Knight",
+          "note": "Follows Able unbroken from his brother’s cabin in America through Aelfrice, Parka’s Cave, Bluestone, the fire-opal Tower of Glas, Kulili’s Abyss, Muspel’s fire floor, Michael’s Pool, and the Grotto well up to Valfather’s sky-castle.",
+          "refs": [
+            "wk-k01",
+            "wk-k02",
+            "wk-k07",
+            "wk-k09",
+            "wk-k10",
+            "wk-k16",
+            "wk-k20",
+            "wk-k21",
+            "wk-k22",
+            "wk-k23",
+            "wk-k24",
+            "wk-k26",
+            "wk-k27",
+            "wk-k28",
+            "wk-k29",
+            "wk-k30",
+            "wk-k31",
+            "wk-k34",
+            "wk-k44",
+            "wk-k67",
+            "wk-k68",
+            "wk-k69"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/disiri"
+        },
+        {
+          "itinerary_id": "the-knight/toug",
+          "major": false,
+          "time": "Ch. 8–9, 67–69 · Boy kept unaged in Aelfrice",
+          "note": "Led into Aelfrice as Ulfa’s young son, Toug stays unaged and mute across years of Mythgarthr war until Able recovers him, wins Eterne, and yields Sword Breaker beside the Griffin.",
+          "refs": [
+            "wk-k08",
+            "wk-k09",
+            "wk-k67",
+            "wk-k68",
+            "wk-k69"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/pouk",
+          "major": false,
+          "time": "Ch. 15–31 · Western Trader to Muspel’s fire floor",
+          "note": "Sailing south with Able from northern Celidon, Pouk is hurled boulder-chained into the Mountain of Fire by Lord Thunrolf and hauled broken-legged out of Muspel one Mythgarthr year later.",
+          "refs": [
+            "wk-k15",
+            "wk-k16",
+            "wk-k28",
+            "wk-k29",
+            "wk-k30",
+            "wk-k31"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/setr_garsecg"
+        },
+        {
+          "itinerary_id": "the-knight/gylf",
+          "major": false,
+          "time": "Ch. 11, 44, 67 · Wild Hunt hound across the threshold",
+          "note": "Traded to Able by the Bodachan near the Griffin watershed, Gylf tracks across Mythgarthr, guides Able to Sir Michael’s sunlit pool, and steps unafraid beneath Aelfrice’s giant trees.",
+          "refs": [
+            "wk-k11",
+            "wk-k44",
+            "wk-k67"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/parka"
+        },
+        {
+          "itinerary_id": "the-knight/baki"
+        }
+      ]
+    },
+    {
+      "id": "wk-worlds-vol2",
+      "work_id": "the-wizard",
+      "title": "The Wizard",
+      "unit": "book",
+      "series": "The Wizard Knight",
+      "limits": "Leads with Sir Able of the High Heart’s complete unbroken Volume 2 vertical odyssey from Skai down to Niflheim and into Aelfrice, paired with solo arcs for Lord Escan, Queen Disiri, Sir Toug, Setr/Garsecg, King Arnthor, Sir Michael, and Uri & Baki.",
+      "routes": [
+        {
+          "itinerary_id": "the-wizard/able_art",
+          "major": true,
+          "time": "Ch. 1–40 · Complete vertical odyssey across The Wizard",
+          "note": "Follows Able unbroken through twenty years in Skai, his return to Mythgarthr, Dream Meadow, Mag’s beach, the Aelfrice sea rescue, Thortower’s buried stairs down to Niflheim’s Ice Throne, high-summer Greenflood, and Art’s slow-time epilogue awaiting Kleos.",
+          "refs": [
+            "wk-w03",
+            "wk-w05",
+            "wk-w21",
+            "wk-w22",
+            "wk-w24",
+            "wk-w26",
+            "wk-w27",
+            "wk-w32",
+            "wk-w33",
+            "wk-w34",
+            "wk-w35",
+            "wk-w36",
+            "wk-w37",
+            "wk-w38",
+            "wk-w39",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/escan",
+          "major": true,
+          "time": "Ch. 35–36 · Earl Marshal’s descent to Niflheim & summer return",
+          "note": "Driven at swordpoint down Thortower’s railingless stairs by freed Able, Earl Marshal Escan kneels before Niflheim’s Most Low God, leaves a rapturous double seated on Aelfrice’s shore, and re-emerges into high-summer Kingsdoom.",
+          "refs": [
+            "wk-w32",
+            "wk-w35",
+            "wk-w36"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/disiri"
+        },
+        {
+          "itinerary_id": "the-wizard/toug",
+          "major": false,
+          "time": "Ch. 5, 26, 40 · Dream Meadow, Glas evacuation & Greenflood",
+          "note": "Armed with the white-griffin shield in sunlit Dream Meadow, Sir Toug is later stranded atop Glas beneath seven dragons until Able evacuates him ashore to fight through to Greenflood.",
+          "refs": [
+            "wk-w05",
+            "wk-w26",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/setr_garsecg"
+        },
+        {
+          "itinerary_id": "the-wizard/arnthor",
+          "major": false,
+          "time": "Ch. 35–40 · Sorcery beneath Thortower to death at Greenflood",
+          "note": "Shattering Able’s welded dungeon irons beneath Thortower by sorcery, King Arnthor marches to Burning Mountain, trades Eterne for the thirsting Sixth Fate blade, and dies victorious slaying Black Caan.",
+          "refs": [
+            "wk-w35",
+            "wk-w37",
+            "wk-w38",
+            "wk-w39",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/michael"
+        },
+        {
+          "itinerary_id": "the-wizard/uri"
+        }
+      ]
+    }
+  ],
+  "feature_labels": [
+    "Elysion",
+    "Kleos",
+    "Skai",
+    "Western Sea",
+    "Mythgarthr",
+    "Aelfrice",
+    "Sapphire Sea",
+    "Muspel · Circle of Fire",
+    "Niflheim"
+  ],
+  "axis_title": "WORLDS",
+  "scale_label": "SEVEN STACKED WORLDS · NOT TO SCALE",
+  "wording": {
+    "layer_labels": {
+      "world-1-elysion": "1 · ELYSION",
+      "world-2-kleos": "2 · KLEOS",
+      "world-3-skai": "3 · SKAI",
+      "world-4-mythgarthr": "4 · MYTHGARTHR",
+      "world-5-aelfrice": "5 · AELFRICE",
+      "world-6-muspel": "6 · MUSPEL",
+      "world-7-niflheim": "7 · NIFLHEIM"
+    }
   }
 }

@@ -1,11 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "sorcerers-house-letters",
   "group": "sorcerers-house",
   "title": "The Sorcerer’s House",
   "name": "Letters, Provenance & Twin-Swap",
   "subtitle": "Provenance, split accounts and Letter 44",
-  "edition_label": "Letters 1–44 · Tor, 2010",
   "author": "Gene Wolfe",
   "category": "Fantasy",
   "companion": "sorcerers-house",
@@ -13,9 +12,6 @@
   "reader_question": "Who wrote each of the forty-four letters to whom, how did each reach the Compiler, how does Bax split testimony across readers, and what weighs on Letter 44’s swap?",
   "recommended_form": "diagram:board",
   "note": "Maps all forty-four letters of The Sorcerer’s House alongside Compiler’s Note and Significant Names. Tracks how three credited donors leave fourteen incoming letters unaccounted for, refracts Bax’s incompatible accounts across correspondents through a crystal prism, and weighs six converging clues on whether Letter 44’s ‘George’ is reformed George or Bax in disguise. Toggle hypotheses in View to test each reading while keeping Letter 44’s authorship strictly disputed.",
-  "book_limits": "Indexes all forty-four undated letters, Compiler’s Note, and Significant Names from Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), preserving Letter 44’s printed signature as disputed.",
-  "default_mode": "surface-george",
-  "click_action": "trace",
   "sources": [
     "sh-l01",
     "sh-l02",
@@ -64,7 +60,622 @@
     "sh-compiler",
     "sh-names"
   ],
-  "sender_legend": [
+  "scope": {
+    "item_ids": [
+      "l01",
+      "l02",
+      "l03",
+      "l04",
+      "l05",
+      "l06",
+      "l07",
+      "l08",
+      "l09",
+      "l10",
+      "l11",
+      "l12",
+      "l13",
+      "l14",
+      "l15",
+      "l16",
+      "l17",
+      "l18",
+      "l19",
+      "l20",
+      "l21",
+      "l22",
+      "l23",
+      "l24",
+      "l25",
+      "l26",
+      "l27",
+      "l28",
+      "l29",
+      "l30",
+      "l31",
+      "l32",
+      "l33",
+      "l34",
+      "l35",
+      "l36",
+      "l37",
+      "l38",
+      "l39",
+      "l40",
+      "l41",
+      "l42",
+      "l43",
+      "l44",
+      "donor-millie",
+      "donor-orizia",
+      "donor-tina",
+      "gap-incoming",
+      "u45-compiler",
+      "u46-names",
+      "split-laptop",
+      "split-friendless",
+      "split-arrest",
+      "split-lakeshore",
+      "split-vampire",
+      "swap-winkle",
+      "swap-voice",
+      "swap-sword",
+      "swap-martha",
+      "swap-resign",
+      "swap-locker"
+    ],
+    "hypothesis_ids": [
+      "surface-george",
+      "bax-as-george",
+      "compiler-blindspots"
+    ],
+    "custody_chain_ids": [
+      "cust-triannulus-longlight",
+      "cust-catfish-ring",
+      "cust-ted-ring",
+      "cust-fox-sword",
+      "cust-flintlock-pistols",
+      "cust-limousine-trunk",
+      "cust-zwart-staff",
+      "cust-deed-geas-instructions",
+      "cust-skotos-wealth-mattress",
+      "cust-44-letter-archive"
+    ],
+    "epistemic_thread_ids": [
+      "ep-zwart-three-masks",
+      "ep-old-nick-vs-nicholas",
+      "ep-martha-motherhood",
+      "ep-winkle-winker-unified",
+      "ep-letter44-twin-swap",
+      "ep-split-testimony",
+      "ep-faerie-dilation-dates",
+      "ep-ted-ring-spirit",
+      "ep-triannulus-3x3",
+      "ep-orizia-split-competence",
+      "ep-compiler-provenance-gaps",
+      "ep-unresolved-open-threads"
+    ],
+    "system_ids": [
+      "motif-correspondence-comb",
+      "motif-tied-manuscript-bundle",
+      "motif-severed-missing-donor-cord",
+      "motif-orizia-crystal-prism",
+      "motif-split-envelope-wax-seal",
+      "motif-fox-sword-ken",
+      "motif-triannulus-three-masks",
+      "motif-twin-mirror"
+    ]
+  },
+  "books": [
+    {
+      "work_id": "sorcerers-house",
+      "limits": "Indexes all forty-four undated letters, Compiler’s Note, and Significant Names from Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), preserving Letter 44’s printed signature as disputed."
+    }
+  ],
+  "tours": [
+    {
+      "id": "board-tour-01",
+      "name": "Bax to George: fourteen unanswered letters",
+      "major": true,
+      "time": "Letters 2–41 & Compiler’s Note",
+      "note": "Follows Bax’s one-sided stream of fourteen confessional dispatches to his silent twin, Millie’s rescue of the torn pages from kitchen trash, and George’s lone challenge.",
+      "refs": [
+        "sh-l02",
+        "sh-l04",
+        "sh-l05",
+        "sh-l09",
+        "sh-l14",
+        "sh-l16",
+        "sh-l20",
+        "sh-l23",
+        "sh-l28",
+        "sh-l36",
+        "sh-l37",
+        "sh-l41",
+        "sh-compiler"
+      ],
+      "stops": [
+        {
+          "id": "shl-bg/l02",
+          "item_id": "l02",
+          "label": "First appeal from the vacant house",
+          "locator": "Letter 2, pp. 11–21",
+          "note": "Opening his campaign to win back his estranged twin, Bax describes claiming the Black House and promises to pay back every cent once the property settles.",
+          "refs": [
+            "sh-l02"
+          ]
+        },
+        {
+          "id": "shl-bg/l04",
+          "item_id": "l04",
+          "label": "Confessing the pawned laptop",
+          "locator": "Letter 4, pp. 25–29",
+          "note": "Two letters later Bax drops his genteel paper-mail pose, admits hocking his computer on Broad Street, and reports pulling an enchanted ring from a river catfish.",
+          "refs": [
+            "sh-l04"
+          ]
+        },
+        {
+          "id": "shl-bg/l05",
+          "item_id": "l05",
+          "label": "Reminding George of identical faces",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Between freeing the trapped attic fox and meeting Doris at Lakeshore, Bax casually notes how closely the brothers resemble each other—planting the twin motif early.",
+          "refs": [
+            "sh-l05"
+          ]
+        },
+        {
+          "id": "shl-bg/l09",
+          "item_id": "l09",
+          "label": "Attic lessons written into silence",
+          "locator": "Letter 9, pp. 63–77",
+          "note": "Still receiving zero replies, Bax fills fourteen pages on Emlyn’s sorcery lessons, the pantry spiral stair, and gold coins discovered inside Ieuan’s chamber.",
+          "refs": [
+            "sh-l09"
+          ]
+        },
+        {
+          "id": "shl-bg/l14",
+          "item_id": "l14",
+          "label": "Boasting of acreage and antique limousine",
+          "locator": "Letter 14, pp. 101–109",
+          "note": "Eager to impress his wealthy brother, Bax catalogs the nine-hundred-sixty-acre Skotos Strip, dueling pistols, and the six-wheeled car uncovered behind locked garage doors.",
+          "refs": [
+            "sh-l14"
+          ]
+        },
+        {
+          "id": "shl-bg/l20",
+          "item_id": "l20",
+          "label": "Reporting portals and returning limo",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Even after Millie warns him that George shreds his mail, Bax keeps addressing George directly with tall tales of talking familiars and a bedroom window onto wild woods.",
+          "refs": [
+            "sh-l20"
+          ]
+        },
+        {
+          "id": "shl-bg/l23",
+          "item_id": "l23",
+          "label": "Taunting the jailed twin",
+          "locator": "Letter 23, pp. 173–196",
+          "note": "After George strikes Officer Finn at Trelawny’s office, Bax switches tone—mixing smug legal charity with threats to testify for the arresting police officers.",
+          "refs": [
+            "sh-l23"
+          ]
+        },
+        {
+          "id": "shl-bg/l28",
+          "item_id": "l28",
+          "label": "Tracing the house back to Zwart",
+          "locator": "Letter 28, pp. 211–220",
+          "note": "Sleepless after questioning Jake Jacobs, Bax links Alexander Skotos to Mr. Black and warns George that their shared enemies have seized Cathy and Toby.",
+          "refs": [
+            "sh-l28"
+          ]
+        },
+        {
+          "id": "shl-bg/l36",
+          "item_id": "l36",
+          "label": "Writing to a fugitive brother",
+          "locator": "Letter 36, pp. 255–260",
+          "note": "With George vanished after freeing Nicholas from the limousine trunk, Bax mails a bleak warning into thin air and finally reveals the shot wolf turned human.",
+          "refs": [
+            "sh-l36"
+          ]
+        },
+        {
+          "id": "shl-bg/l41",
+          "item_id": "l41",
+          "label": "Last dispatch before the duel",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Fourteen letters culminate on the Strip as Bax narrates the werewolf ambush, the flaming Fox Sword summoning the Rivermen, and Old Nick unmasking as Zwart.",
+          "refs": [
+            "sh-l41"
+          ]
+        },
+        {
+          "id": "shl-bg/l37",
+          "item_id": "l37",
+          "label": "George’s single undisputed reply",
+          "locator": "Letter 37, pp. 261–262",
+          "note": "Only once in the entire correspondence does George unmistakably answer—boasting of an ageless gold realm and proposing a mutual-will pistol duel for total stakes.",
+          "refs": [
+            "sh-l37"
+          ]
+        },
+        {
+          "id": "shl-bg/millie",
+          "item_id": "donor-millie",
+          "label": "Taped out of kitchen garbage",
+          "locator": "Letter 16, p. 114; Compiler’s Note, p. 299",
+          "note": "Those fourteen unanswered letters survived only because Millie pulled George’s shredded scraps out of greasy trash, mended them with tape, and later lent the bundle.",
+          "refs": [
+            "sh-l16",
+            "sh-compiler"
+          ]
+        },
+        {
+          "id": "shl-bg/gap",
+          "item_id": "gap-incoming",
+          "label": "Fourteen incoming letters without a donor",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "While Millie accounts for Bax’s outgoing letters to George, nobody credited in the back matter explains how George’s challenge and thirteen other replies reached print.",
+          "refs": [
+            "sh-compiler",
+            "sh-l37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board-tour-02",
+      "name": "The GEAS deed and motherhood trail",
+      "major": false,
+      "time": "Letters 2–41 & Significant Names",
+      "note": "Traces how a mysterious house deed, a staged billionaire’s death, and newspaper clippings expose Martha Murrey and Zwart Black as the four brothers’ hidden parents.",
+      "refs": [
+        "sh-l02",
+        "sh-l05",
+        "sh-l11",
+        "sh-l12",
+        "sh-l28",
+        "sh-l34",
+        "sh-l41",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "shl-geas/l02",
+          "item_id": "l02",
+          "label": "Martha hands over the deed",
+          "locator": "Letter 2, pp. 15–19",
+          "note": "Before Bax has slept two nights on the floorboards, Martha Murrey arrives unannounced with legal title transferring the Black House directly into his name.",
+          "refs": [
+            "sh-l02"
+          ]
+        },
+        {
+          "id": "shl-geas/l05",
+          "item_id": "l05",
+          "label": "Identical brothers and watchful benefactor",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Martha’s brisk solicitude and Bax’s casual mention of twinship seed the puzzle of why a country neighbor insists on sheltering two former orphanage boys.",
+          "refs": [
+            "sh-l05"
+          ]
+        },
+        {
+          "id": "shl-geas/l11",
+          "item_id": "l11",
+          "label": "Seven miles away at Martha’s table",
+          "locator": "Letter 11, pp. 81–84",
+          "note": "Hosting Bax for a long country supper gives him an airtight alibi while Star Paxton dies next door—tightening Martha’s quiet protection around him.",
+          "refs": [
+            "sh-l11"
+          ]
+        },
+        {
+          "id": "shl-geas/l12",
+          "item_id": "l12",
+          "label": "Doris names Alexander Skotos",
+          "locator": "Letter 12, pp. 93–98",
+          "note": "Over drinks Doris reveals that local gossip identifies Bax as the long-lost heir to reclusive magnate Alexander Skotos’s abandoned fortune and riverbank tract.",
+          "refs": [
+            "sh-l12"
+          ]
+        },
+        {
+          "id": "shl-geas/l28",
+          "item_id": "l28",
+          "label": "Jake Jacobs’s V-stick clue",
+          "locator": "Letter 28, pp. 212–217",
+          "note": "Matching Jake Jacobs’s restaurant anecdote with newspaper trivia lets Bax collapse two identities into one: Greek tycoon Skotos and sorcerer Zwart Black share a single face.",
+          "refs": [
+            "sh-l28"
+          ]
+        },
+        {
+          "id": "shl-geas/l34",
+          "item_id": "l34",
+          "label": "Library clippings and Martha’s confession",
+          "locator": "Letter 34, pp. 241–250",
+          "note": "Old Sentinel files tie Martha, Zwart, and Skotos together inside GEAS; confronting Martha after meeting her twin Thelma forces the admission that she bore all four sons.",
+          "refs": [
+            "sh-l34"
+          ]
+        },
+        {
+          "id": "shl-geas/l41",
+          "item_id": "l41",
+          "label": "Old Nick unmasked on the Strip",
+          "locator": "Letter 41, pp. 283–287",
+          "note": "Amid the Three Rivermen’s storm, limping handyman Nick drops his mortal disguise as Zwart Black, while Martha begs Bax to linger among mortals before entering faerie.",
+          "refs": [
+            "sh-l41"
+          ]
+        },
+        {
+          "id": "shl-geas/u46",
+          "item_id": "u46-names",
+          "label": "A glossary that splits father from tramp",
+          "locator": "Significant Names, pp. 301–302",
+          "note": "Even after Letter 41 reveals the bloodline, the back-matter glossary still files Zwart separately from Nick and drops Mama altogether—highlighting the editor’s fractured grasp.",
+          "refs": [
+            "sh-names",
+            "sh-l41"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board-tour-03",
+      "name": "The four-way Lakeshore split",
+      "major": false,
+      "time": "Letters 23–36",
+      "note": "Compares how a single uncanny drive home from Lakeshore Inn splits into four mutually incompatible narratives tailored to each recipient’s credulity.",
+      "refs": [
+        "sh-l23",
+        "sh-l25",
+        "sh-l26",
+        "sh-l27",
+        "sh-l36"
+      ],
+      "stops": [
+        {
+          "id": "shl-lk/l23",
+          "item_id": "l23",
+          "label": "Outward drive and cased flintlocks",
+          "locator": "Letter 23, pp. 173–196",
+          "note": "Armed with Skotos’s antique pistols and silver bullets, Bax takes the warped lane past Kiki and a roadside double to reach Lakeshore Inn before turning back.",
+          "refs": [
+            "sh-l23"
+          ]
+        },
+        {
+          "id": "shl-lk/l25",
+          "item_id": "l25",
+          "label": "Ghost hitchhiker for Orizia",
+          "locator": "Letter 25, pp. 199–200",
+          "note": "Writing to an occultist, Bax serves up a textbook phantom—Mary King vanishing beside a ruined church—while stripping out gunfire, giant wolves, and silver shot.",
+          "refs": [
+            "sh-l25"
+          ]
+        },
+        {
+          "id": "shl-lk/l26",
+          "item_id": "l26",
+          "label": "Giant wolf attack for Millie",
+          "locator": "Letter 26, pp. 201–208",
+          "note": "To his sister-in-law Bax drops Mary King completely, describing instead an ambush by a colossal wolf on the rutted back road without mentioning silver bullets.",
+          "refs": [
+            "sh-l26"
+          ]
+        },
+        {
+          "id": "shl-lk/l27",
+          "item_id": "l27",
+          "label": "Vague beast and gun tips for Shell",
+          "locator": "Letter 27, pp. 209–210",
+          "note": "To a tough ex-cellmate Bax trims the monster down to a clipped phrase—calling it only ‘the animal’—and pivots straight into asking for practical flintlock tactics.",
+          "refs": [
+            "sh-l27"
+          ]
+        },
+        {
+          "id": "shl-lk/l36",
+          "item_id": "l36",
+          "label": "Writhing naked man confessed to George",
+          "locator": "Letter 36, pp. 255–260",
+          "note": "Only nine letters later does Bax drop the fourth veil, admitting to George that the wounded wolf collapsed into a naked man writhing beside the lane.",
+          "refs": [
+            "sh-l36"
+          ]
+        },
+        {
+          "id": "shl-lk/prism",
+          "item_id": "split-lakeshore",
+          "label": "Four versions held side by side",
+          "locator": "Letters 23, 25–27, 36",
+          "note": "Laid together, the four tailored dispatches expose Bax’s deepest habit: measuring every correspondent’s threshold for disbelief and reshaping each event to fit.",
+          "refs": [
+            "sh-l23",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27",
+            "sh-l36"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "board-tour-04",
+      "name": "The Letter 44 twin-swap case",
+      "major": false,
+      "time": "Letters 41, 44 & Compiler’s Note",
+      "note": "Examines six converging clues testing whether the reformed ‘George’ writing Letter 44 is genuinely George Dunn or Baxter Dunn wearing his twin’s life.",
+      "refs": [
+        "sh-l22",
+        "sh-l31",
+        "sh-l37",
+        "sh-l41",
+        "sh-l44",
+        "sh-compiler",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "shl-swap/l41",
+          "item_id": "l41",
+          "label": "Last letter in Bax’s own name",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Bax closes his final signed dispatch facing George’s duel with Winkle at his heels, the Fox Sword in hand, and Martha’s counsel ringing in his ears.",
+          "refs": [
+            "sh-l41"
+          ]
+        },
+        {
+          "id": "shl-swap/l44",
+          "item_id": "l44",
+          "label": "The contested signature “Home”",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Skipping the duel altogether, a letter signed George announces Bax vanished into faerie forever while adopting Bax’s estate, gentler temper, and literary poise.",
+          "refs": [
+            "sh-l44"
+          ]
+        },
+        {
+          "id": "shl-swap/winkle",
+          "item_id": "swap-winkle",
+          "label": "Clue 1: Winkle’s quiet allegiance",
+          "locator": "Letter 41, pp. 279–286; Letter 44, p. 297",
+          "note": "A kitsune sworn to Bax’s defense supposedly walks away from her own master to settle peacefully with George—unless she never changed masters at all.",
+          "refs": [
+            "sh-l41",
+            "sh-l44"
+          ]
+        },
+        {
+          "id": "shl-swap/voice",
+          "item_id": "swap-voice",
+          "label": "Clue 2: Bax’s bookish cadence",
+          "locator": "Letter 44, pp. 295–297; Letter 37, pp. 261–262",
+          "note": "Where George’s terse Letter 37 blusters, Letter 44 glides through Mopsa the Fairy, Dickens, Grimm tales, and a sly ex-con quip matching Doctor Baxter Dunn’s voice.",
+          "refs": [
+            "sh-l44",
+            "sh-l37",
+            "sh-names"
+          ]
+        },
+        {
+          "id": "shl-swap/sword",
+          "item_id": "swap-sword",
+          "label": "Clue 3: Keeping Winker’s ancient ken",
+          "locator": "Letter 31, p. 229; Letter 44, p. 297",
+          "note": "The priceless Japanese blade Winker entrusted specifically to Bax rides home with Letter 44’s author, lightly passed off as a brotherly parting souvenir.",
+          "refs": [
+            "sh-l31",
+            "sh-l44"
+          ]
+        },
+        {
+          "id": "shl-swap/martha",
+          "item_id": "swap-martha",
+          "label": "Clue 4: Fulfilling Martha’s mortal delay",
+          "locator": "Letter 41, pp. 286–287; Letter 44, pp. 295–296",
+          "note": "Waiting roughly eight years before vanishing matches Martha’s plea that Bax enjoy ordinary mortal years first—outlasting his own seven-year legal death declaration.",
+          "refs": [
+            "sh-l41",
+            "sh-l44",
+            "sh-compiler"
+          ]
+        },
+        {
+          "id": "shl-swap/resign",
+          "item_id": "swap-resign",
+          "label": "Clue 5: Quitting George’s office sight unseen",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Mailing a corporate resignation before ever returning prevents longtime colleagues from catching gaps in workplace memory, while priming Millie to expect a kinder husband.",
+          "refs": [
+            "sh-l44",
+            "sh-l22"
+          ]
+        },
+        {
+          "id": "shl-swap/locker",
+          "item_id": "swap-locker",
+          "label": "Clue 6: Unlocked cabinet years later",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "When ‘George’ finally disappears two years before publication, the combination-locked basement locker stands intact yet stripped of Kisho Kurofuji’s ancient blade.",
+          "refs": [
+            "sh-compiler",
+            "sh-l44"
+          ]
+        },
+        {
+          "id": "shl-swap/compiler",
+          "item_id": "u45-compiler",
+          "label": "The Compiler’s final open silence",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "Reporting both vanishings and the empty sword cabinet without drawing the swap inference, the Compiler leaves readers holding an unbroken case—yet never settles the signature.",
+          "refs": [
+            "sh-compiler",
+            "sh-l44"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "all-letters",
+      "label": "All 44 letters & clues",
+      "focus_id": "l01",
+      "note": "Full view of all forty-four letters, donor provenance, split testimonies, and Letter 44 tribunal.",
+      "lens_id": "all"
+    },
+    {
+      "id": "trace-letter-44",
+      "label": "Trace Letter 44 dispute",
+      "focus_id": "l44",
+      "note": "Isolates Letter 44, Compiler’s Note, and all six converging twin-swap clues while keeping the printed George signature disputed.",
+      "lens_id": "dispute"
+    },
+    {
+      "id": "provenance-audit",
+      "label": "Provenance & 14 missing donors",
+      "focus_id": "gap-incoming",
+      "note": "Highlights the three credited manuscript donors alongside the fourteen uncredited incoming letters.",
+      "lens_id": "provenance"
+    },
+    {
+      "id": "lakeshore-splits",
+      "label": "Four-way Lakeshore split",
+      "focus_id": "split-lakeshore",
+      "note": "Compares Bax’s four mutually incompatible versions of his return from Lakeshore Inn.",
+      "lens_id": "splits"
+    },
+    {
+      "id": "bax-as-george-case",
+      "label": "Subtext · Bax as George",
+      "mode": "bax-as-george",
+      "hypothesis_id": "bax-as-george",
+      "focus_id": "l44",
+      "note": "Tests the disputed twin-swap subtext across Letter 44 and all six tribunal clues.",
+      "lens_id": "dispute"
+    },
+    {
+      "id": "compiler-blindspots-view",
+      "label": "Editorial filter · Compiler gaps",
+      "mode": "compiler-blindspots",
+      "hypothesis_id": "compiler-blindspots",
+      "focus_id": "u45-compiler",
+      "note": "Exposes stripped dates, sequence seams (L10, L12, L14, L33–34, L41–42), and Significant Names splits.",
+      "lens_id": "provenance"
+    }
+  ],
+  "key_entries": [
     {
       "id": "key-1",
       "text": "Bax outgoing (29)"
@@ -98,7 +709,7 @@
       "text": "Contested Letter 44"
     }
   ],
-  "section_headings": [
+  "headings": [
     {
       "id": "hdr-1",
       "text": "Board key · senders & dispatch signals"
@@ -167,139 +778,39 @@
   "region_labels": [
     {
       "id": "let-reg-1",
-      "name": "Letters 1–43 correspondence comb"
+      "label": "Letters 1–43 correspondence comb"
     },
     {
       "id": "let-reg-2",
-      "name": "Provenance and Compiler’s back matter"
+      "label": "Provenance and Compiler’s back matter"
     },
     {
       "id": "let-reg-3",
-      "name": "Split-testimony refracting prism"
+      "label": "Split-testimony refracting prism"
     },
     {
       "id": "let-reg-4",
-      "name": "Letter 44 wax-seal tribunal"
+      "label": "Letter 44 wax-seal tribunal"
     }
   ],
-  "scope": {
-    "custody_chain_ids": [
-      "cust-triannulus-longlight",
-      "cust-catfish-ring",
-      "cust-ted-ring",
-      "cust-fox-sword",
-      "cust-flintlock-pistols",
-      "cust-limousine-trunk",
-      "cust-zwart-staff",
-      "cust-deed-geas-instructions",
-      "cust-skotos-wealth-mattress",
-      "cust-44-letter-archive"
-    ],
-    "epistemic_thread_ids": [
-      "ep-zwart-three-masks",
-      "ep-old-nick-vs-nicholas",
-      "ep-martha-motherhood",
-      "ep-winkle-winker-unified",
-      "ep-letter44-twin-swap",
-      "ep-split-testimony",
-      "ep-faerie-dilation-dates",
-      "ep-ted-ring-spirit",
-      "ep-triannulus-3x3",
-      "ep-orizia-split-competence",
-      "ep-compiler-provenance-gaps",
-      "ep-unresolved-open-threads"
-    ],
-    "hypothesis_ids": [
-      "surface-george",
-      "bax-as-george",
-      "compiler-blindspots"
-    ],
-    "system_ids": [
-      "motif-correspondence-comb",
-      "motif-tied-manuscript-bundle",
-      "motif-severed-missing-donor-cord",
-      "motif-orizia-crystal-prism",
-      "motif-split-envelope-wax-seal",
-      "motif-fox-sword-ken",
-      "motif-triannulus-three-masks",
-      "motif-twin-mirror"
-    ],
-    "item_ids": [
-      "l01",
-      "l02",
-      "l03",
-      "l04",
-      "l05",
-      "l06",
-      "l07",
-      "l08",
-      "l09",
-      "l10",
-      "l11",
-      "l12",
-      "l13",
-      "l14",
-      "l15",
-      "l16",
-      "l17",
-      "l18",
-      "l19",
-      "l20",
-      "l21",
-      "l22",
-      "l23",
-      "l24",
-      "l25",
-      "l26",
-      "l27",
-      "l28",
-      "l29",
-      "l30",
-      "l31",
-      "l32",
-      "l33",
-      "l34",
-      "l35",
-      "l36",
-      "l37",
-      "l38",
-      "l39",
-      "l40",
-      "l41",
-      "l42",
-      "l43",
-      "l44",
-      "donor-millie",
-      "donor-orizia",
-      "donor-tina",
-      "gap-incoming",
-      "u45-compiler",
-      "u46-names",
-      "split-laptop",
-      "split-friendless",
-      "split-arrest",
-      "split-lakeshore",
-      "split-vampire",
-      "swap-winkle",
-      "swap-voice",
-      "swap-sword",
-      "swap-martha",
-      "swap-resign",
-      "swap-locker"
-    ],
-    "preset_ids": [
-      "all-letters",
-      "trace-letter-44",
-      "provenance-audit",
-      "lakeshore-splits",
-      "bax-as-george-case",
-      "compiler-blindspots-view"
-    ],
-    "tour_names": [
-      "Bax to George: fourteen unanswered letters",
-      "The GEAS deed and motherhood trail",
-      "The four-way Lakeshore split",
-      "The Letter 44 twin-swap case"
-    ]
+  "default_mode": "surface-george",
+  "click_action": "trace",
+  "edition_label": "Letters 1–44 · Tor, 2010",
+  "wording": {
+    "reading_notes": {
+      "surface-george": "Default balanced view showing all forty-four letters, donor records, split accounts, and disputed Letter 44 clues.",
+      "bax-as-george": "Emphasizes Letter 44, the empty cabinet in Compiler’s Note, and the six converging twin-swap clues while leaving authorship open.",
+      "compiler-blindspots": "Emphasizes stripped dates, missing incoming-letter donors, Significant Names splits, and sequence seams."
+    },
+    "badge_titles": {
+      "surface-george": "Surface text",
+      "bax-as-george": "Bax as George",
+      "compiler-blindspots": "Compiler gaps"
+    },
+    "badge_texts": {
+      "surface-george": "Reformed George",
+      "bax-as-george": "Six twin-swap clues",
+      "compiler-blindspots": "Dates & donors cut"
+    }
   }
 }

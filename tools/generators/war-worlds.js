@@ -2,18 +2,19 @@
 // Pure visual renderer orchestrator for The War of the Worlds (sources/war-worlds/).
 "use strict";
 
+const { outBase } = require("../kit/source");
 const land = require("./war-worlds/land");
 const sheen = require("./war-worlds/sheen");
 const timeline = require("./war-worlds/timeline");
 
-function generateAll(outBase) {
-  land.generate(outBase);
-  sheen.generate(outBase);
-  timeline.generate(outBase);
+function generateAll(out) {
+  land.generate(out);
+  sheen.generate(out);
+  timeline.generate(out);
 }
 
 if (require.main === module) {
-  generateAll(process.argv[2]);
+  generateAll(outBase());
 }
 
 module.exports = { generateAll };

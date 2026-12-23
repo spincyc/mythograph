@@ -10,15 +10,19 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
+  getGroup,
   getSheet,
   resolveSheetDir,
   scopeFilter,
   sourceIndex,
   writeJSON,
   writeStage,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "solar-cycle-epistemic";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 const r1 = (n) => Math.round(n * 10) / 10;
 
 // =============================================================================
@@ -845,10 +849,10 @@ const KEY_ITEMS = [
   { text: "Long Sun",       tint: "blue" },
   { text: "Short Sun",      tint: "teal" },
   { text: "Mind transfer",  tint: "orange" },
-  { text: "Hybrid / host",  tint: "violet" },
-  { text: "Slip / mask",    tint: "red" },
-  { text: "Chain link",     line: "solid",  arrow: true, tint: "gold" },
-  { text: "Veil / test",    line: "dashed", arrow: true, tint: "rose" },
+  { text: say("hybrid-host"),  tint: "violet" },
+  { text: say("slip-mask"),    tint: "red" },
+  { text: say("chain-link"),     line: "solid",  arrow: true, tint: "gold" },
+  { text: say("veil-test"),    line: "dashed", arrow: true, tint: "rose" },
 ];
 
 const TOUR_TINT = {
@@ -1008,18 +1012,18 @@ function buildSpec(group, sheet, src) {
   for (const lk of struct.links) {
     const st = LINK_STYLE[lk.id];
     if (!st) throw new Error(`Missing LINK_STYLE for solar-cycle-epistemic link "${lk.id}"`);
-    const fromItem = itemById.get(lk.from);
-    const toItem = itemById.get(lk.to);
+    const fromItem = itemById.get(lk.from_id);
+    const toItem = itemById.get(lk.to_id);
     if (!fromItem || !toItem) {
-      throw new Error(`Link "${lk.id}" references missing item (${lk.from} -> ${lk.to})`);
+      throw new Error(`Link "${lk.id}" references missing item (${lk.from_id} -> ${lk.to_id})`);
     }
     const lensUnion = [...new Set([...(fromItem.lens_ids || []), ...(toItem.lens_ids || [])])];
     spec.push({
       mark: "link",
       id: lk.id,
       name: sentenceCase(lk.label),
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       ...(st.via ? { via: st.via } : {}),
       bend: st.bend,
       arrow: st.arrow,
@@ -1036,7 +1040,7 @@ function buildSpec(group, sheet, src) {
 
   // Layer 5: Masthead key & Roman-numeral register headers
   spec.push(
-    { mark: "text", at: [204, 44], text: "BOARD KEY", style: "heading", anchor: "start", tint: "gold", size: 11 },
+    { mark: "text", at: [204, 44], text: say("board-key"), style: "heading", anchor: "start", tint: "gold", size: 11 },
     {
       mark: "key",
       at: [204, 62],
@@ -1046,9 +1050,9 @@ function buildSpec(group, sheet, src) {
       items: KEY_ITEMS,
     },
     { mark: "text", at: [904, 44], text: "READINGS", style: "heading", anchor: "start", tint: "rose", size: 11 },
-    { mark: "text", at: [78, 186], text: "I. THREE NESTED MANUSCRIPTS", style: "heading", anchor: "start", tint: "gold", size: 12 },
-    { mark: "text", at: [78, 474], text: "II. FIVE TRANSFERS OF MIND", style: "heading", anchor: "start", tint: "orange", size: 12 },
-    { mark: "text", at: [78, 752], text: "III. RELICS, PROOFS & CONTRADICTIONS", style: "heading", anchor: "start", tint: "red", size: 12 },
+    { mark: "text", at: [78, 186], text: say("i-three-nested-manuscripts"), style: "heading", anchor: "start", tint: "gold", size: 12 },
+    { mark: "text", at: [78, 474], text: say("ii-five-transfers-of-mind"), style: "heading", anchor: "start", tint: "orange", size: 12 },
+    { mark: "text", at: [78, 752], text: say("iii-relics-proofs-contradictions"), style: "heading", anchor: "start", tint: "red", size: 12 },
   );
 
   return spec;
@@ -1059,7 +1063,7 @@ function buildSpec(group, sheet, src) {
 // =============================================================================
 
 function primaryPresetHypothesis(preset) {
-  const map = preset.hypotheses || {};
+  const map = preset.readings || {};
   if (map["silkhorn-convergence"]) return "silkhorn-convergence";
   if (map["first-severian-loop"]) return "first-severian-loop";
   if (map["narrator-veil"]) return "narrator-veil";
@@ -1090,8 +1094,7 @@ function generate(outBase) {
     note: l.note,
   }));
 
-  const scopedPresets = scopeFilter(struct.presets, sheet.scope.preset_ids);
-  const presets = scopedPresets.map((p) => {
+  const presets = sheet.presets.map((p) => {
     const hyp = primaryPresetHypothesis(p);
     return {
       id: p.id,
@@ -1128,8 +1131,8 @@ function generate(outBase) {
   // Curated step-through tours (book-01.json): 4 tours, 28 unique visits
   const itemById = new Map(struct.items.map((it) => [it.id, it]));
   const bookSrc = sourceIndex(group, []);
-  const routes = struct.tours.map((tour) => {
-    const visits = tour.visits.map((v) => {
+  const routes = sheetTours(group, SHEET_ID).map((tour) => {
+    const visits = tour.stops.map((v) => {
       const it = itemById.get(v.item_id);
       if (!it) throw new Error(`Unknown item_id "${v.item_id}" in tour "${tour.id}"`);
       return {
@@ -1141,9 +1144,9 @@ function generate(outBase) {
         refs: bookSrc.refs(v.refs),
       };
     });
-    const tourRefIds = [...new Set(tour.visits.flatMap((v) => v.refs || []))];
+    const tourRefIds = [...new Set(tour.stops.flatMap((v) => v.refs || []))];
     return {
-      name: tour.title,
+      name: tour.name,
       major: true,
       ...(TOUR_TINT[tour.id] ? { tint: TOUR_TINT[tour.id] } : {}),
       note: tour.note,
@@ -1153,7 +1156,7 @@ function generate(outBase) {
     };
   });
 
-  const bookMeta = sheet.book || { title: sheet.title, series: sheet.title, unit: "book" };
+  const bookMeta = sheet.books?.[0] || { title: sheet.title, series: sheet.title, unit: "book" };
   const book01 = {
     title: bookMeta.title,
     series: bookMeta.series,
@@ -1176,6 +1179,7 @@ function generate(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), mapDoc);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

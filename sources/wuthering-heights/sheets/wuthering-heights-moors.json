@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "wuthering-heights-moors",
   "group": "wuthering-heights",
   "title": "Wuthering Heights",
@@ -110,9 +110,42 @@
       "reg-gimmerton-slope",
       "reg-thrushcross-valley",
       "reg-distant-roads"
-    ],
-    "book_ids": [
-      "wuthering-heights-moors-book"
     ]
+  },
+  "books": [
+    {
+      "id": "wuthering-heights-moors-book",
+      "work_id": "wuthering-heights",
+      "title": "Wuthering Heights",
+      "unit": "book",
+      "series": "Wuthering Heights",
+      "limits": "All 34 chapters from Lockwood’s 1801 arrival through September 1802.",
+      "routes": [
+        {
+          "itinerary_id": "wuthering-heights/heathcliff"
+        },
+        {
+          "itinerary_id": "wuthering-heights/catherine-earnshaw"
+        },
+        {
+          "itinerary_id": "wuthering-heights/cathy-linton"
+        },
+        {
+          "itinerary_id": "wuthering-heights/hareton-earnshaw"
+        },
+        {
+          "itinerary_id": "wuthering-heights/nelly-dean"
+        },
+        {
+          "itinerary_id": "wuthering-heights/mr-lockwood"
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "road-south": "Long off-moor coaching road south.",
+      "road-west": "Off-moor road west."
+    }
   }
 }

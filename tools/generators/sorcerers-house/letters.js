@@ -8,7 +8,7 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const { correspondenceComb } = require("../../kit/board");
-const { loadSheetSource, buildSourceIndex, scopeFilter } = require("../../kit/source");
+const { loadSheetSource, buildSourceIndex, scopeFilter, sheetTours, tagSheet } = require("../../kit/source");
 const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
 const SHEET_ID = "sorcerers-house-letters";
@@ -318,18 +318,18 @@ function buildLetterCombItem(item, st) {
     title: item.title,
     text: item.text,
     shape: "page",
-    tint: SENDER_TINT[item.sender_code],
-    line: item.contested ? "double" : (item.incoming ? "dashed" : "solid"),
-    weight: item.contested ? 1.8 : (item.incoming ? 1.35 : 1.05),
+    tint: SENDER_TINT[item.ext.sender_code],
+    line: item.ext.contested ? "double" : (item.ext.incoming ? "dashed" : "solid"),
+    weight: item.ext.contested ? 1.8 : (item.ext.incoming ? 1.35 : 1.05),
     size: 11,
     locator: item.locator,
     note: item.note,
     refs: st.refs(item.refs),
-    lens: item.lenses,
+    lens: item.lens_ids,
   };
-  if (item.contested) {
+  if (item.ext.contested) {
     out.when = { hypothesis: "bax-as-george", tint: "red", line: "dashed", weight: 2.2 };
-  } else if (item.seam) {
+  } else if (item.ext.seam) {
     out.when = { hypothesis: "compiler-blindspots", tint: "red", line: "dashed", weight: 2.2 };
   }
   return out;
@@ -354,7 +354,7 @@ function buildCombStems(items, box, cardHeight, gap) {
 
   items.forEach((item, idx) => {
     const cx = r1(x0 + idx * (step + gap) + cardW / 2);
-    if (item.incoming) {
+    if (item.ext.incoming) {
       redCordSegs.push(`M${cx} ${r1(yBot + 2)} V${r1(spineY - 5)}`);
       redNotchSegs.push(
         `M${r1(cx - 3.5)} ${r1(spineY - 5)} H${r1(cx + 3.5)}`,
@@ -408,7 +408,7 @@ function buildStyledCard(item, st) {
     locator: item.locator,
     note: item.note,
     refs: st.refs(item.refs),
-    lens: item.lenses,
+    lens: item.lens_ids,
     ...(s.when ? { when: s.when } : {}),
   };
 }
@@ -421,7 +421,7 @@ function buildLettersBoard(outBase) {
 
   const scopedItems = scopeFilter(struct.items, sheet.scope.item_ids);
   const itemById = new Map(scopedItems.map((it) => [it.id, it]));
-  const letters = scopedItems.filter((it) => it.category === "letter").sort((a, b) => a.letter_number - b.letter_number);
+  const letters = scopedItems.filter((it) => it.category === "letter").sort((a, b) => a.ext.letter_number - b.ext.letter_number);
   const spine1Letters = letters.slice(0, 22);
   const spine2Letters = letters.slice(22, 43);
 
@@ -511,8 +511,8 @@ function buildLettersBoard(outBase) {
     spec.push({
       mark: "card",
       box: bs.box,
-      title: h.badge_title,
-      text: h.badge_text,
+      title: sheet.wording.badge_titles[h.id],
+      text: sheet.wording.badge_texts[h.id],
       shape: "box",
       tint: bs.tint,
       weight: 1.2,
@@ -540,23 +540,23 @@ function buildLettersBoard(outBase) {
     if (!ls) throw new Error(`Missing LINK_STYLE for ${lk.id}`);
     const mark = {
       mark: "link",
-      from: ls.fromPt || lk.from,
+      from: ls.fromPt || lk.from_id,
       ...(ls.via && ls.fromPt ? { via: ls.via } : {}),
-      to: lk.to,
+      to: lk.to_id,
       ...(ls.via && !ls.fromPt ? { via: ls.via } : {}),
       bend: ls.bend,
       arrow: ls.arrow,
       tint: ls.tint,
       line: ls.line,
       weight: ls.weight,
-      lens: lk.lenses,
+      lens: lk.lens_ids,
       ...(ls.when ? { when: ls.when } : {}),
     };
     spec.push(mark);
   }
 
   // Layer 8: Section headings, captions & open header key
-  const hdrById = new Map(sheet.section_headings.map((h) => [h.id, h.text]));
+  const hdrById = new Map(sheet.headings.map((h) => [h.id, h.text]));
   const pushHdr = (id) => {
     const hl = HEADING_LAYOUT[id];
     spec.push({
@@ -576,7 +576,7 @@ function buildLettersBoard(outBase) {
     columns: 2,
     width: 222,
     size: 11.5,
-    items: sheet.sender_legend.map((ki) => ({
+    items: sheet.key_entries.map((ki) => ({
       text: ki.text,
       ...(KEY_STYLE[ki.id].line ? { line: KEY_STYLE[ki.id].line } : {}),
       tint: KEY_STYLE[ki.id].tint,
@@ -608,13 +608,13 @@ function buildLettersBoard(outBase) {
       modes: scopedHyps.map((h) => ({
         id: h.id,
         label: h.label,
-        note: h.mode_note,
+        note: sheet.wording.reading_notes[h.id],
       })),
       lenses: struct.lenses,
-      presets: scopeFilter(struct.presets, sheet.scope.preset_ids).map((p) => ({
+      presets: sheet.presets.map((p) => ({
         id: p.id,
         label: p.label,
-        lens: p.lens,
+        lens: p.lens_id,
         ...(p.mode ? { mode: p.mode } : {}),
         ...(p.hypothesis_id ? { hypothesis: p.hypothesis_id } : {}),
         focusId: p.focus_id,
@@ -627,13 +627,13 @@ function buildLettersBoard(outBase) {
   const places = {
     settlements: {},
     titles: {},
-    regions: Object.fromEntries(sheet.region_labels.map((reg) => [reg.name, REGION_BOX[reg.id]])),
+    regions: Object.fromEntries(sheet.region_labels.map((reg) => [reg.label, REGION_BOX[reg.id]])),
   };
 
   const cardById = new Map(spec.filter((m) => m.id && m.name).map((m) => [m.id, m.name]));
   const bSrc = buildSourceIndex(group);
-  const routes = struct.tours.map((tour) => {
-    const visits = tour.visits.map((v) => {
+  const routes = sheetTours(group, SHEET_ID).map((tour) => {
+    const visits = tour.stops.map((v) => {
       const place = cardById.get(v.item_id);
       if (!place) throw new Error(`Unknown letters board cardId in route ${tour.name}: ${v.item_id}`);
       return {
@@ -660,7 +660,7 @@ function buildLettersBoard(outBase) {
   const book = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.book_limits,
+    limits: sheet.books[0].limits,
     sources: bSrc.list,
     routes,
   };
@@ -688,6 +688,7 @@ function buildLettersBoard(outBase) {
     throw new Error(`Canonical letterItems mismatch: missing=[${missing}] extra=[${extra}]`);
   }
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

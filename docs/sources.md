@@ -1,662 +1,256 @@
-# Non-Visual Source Layer (`sources/`)
+# The source layer
 
-Canonical specification for Mythograph’s strict separation between **non-visual literary source definitions** (`sources/<group>/`) and **pure visual sheet renderers** (`tools/generators/<group>/*.js` -> `data/<sheet>/`).
+`sources/<group>/` holds the facts a group of sheets is made from: who, where, when, what, and where the book says so. It holds nothing about drawing. The code in `tools/generators/<group>/` reads these files and adds shapes and positions. It holds no facts.
 
-## Purpose & Enforcement Scope
-
-Visual craft iterations — moving labels, redrawing coastlines, re-sculpting cutaway architecture, changing board silhouettes, tuning zoom tiers, or rebalancing timeline spacing — must never require re-reading primary texts or editing tangled data-plus-geometry monoliths.
-
-1. **Canonical Source Layer (`sources/<group>/`):** Pure, deterministic JSON documents capturing every literary, geographic, biographical, chronological, custodial, epistemic, and material-culture fact extracted from primary texts — with **zero** pixel coordinates, SVG paths, colors, layout boxes, or renderer styling.
-2. **Pure Visual Renderers (`tools/generators/<group>/*.js`):** Load semantic data strictly through [`tools/kit/source.js`](../tools/kit/source.js) and hold **only** visual composition, coordinates, geometry, SVG strokes, palettes, zoom gates, and Mythograph output formatting.
-3. **Scoped Rollout via [`sources/registry.json`](../sources/registry.json):** Enforcement is scoped strictly to cold-room revisited groups (`pirate-freedom`, `sorcerers-house`, `wizard-knight`, `coldfire`, and upcoming `solar-cycle`, `malazan`). Un-revisited legacy corpus groups are not yet governed by `sources/registry.json`.
-
-### Why JSON?
-
-- **Zero extra dependencies:** Native `JSON.parse` / `json.load` across Node 26 and Python 3 without YAML/TOML parsers.
-- **Deterministic diffs:** Stable key ordering and canonical pretty-printing make source revisions auditable line by line.
-- **Native anti-leakage scanning:** `$CORPUS_DIR/tools/check_leakage.py` scans `.json` files natively alongside `.js` and `.md` for verbatim ceiling (`< 12` consecutive words) and private path hygiene.
-- **Fail-closed schema & visual-key enforcement:** `tools/kit/source.js` and `tools/check-sources.js` recursively reject every forbidden visual key, inline SVG path, and untraced rendered ID automatically in `make check`.
-
----
-
-## Registry Schema (`sources/registry.json`)
-
-```json
-{
-  "version": 1,
-  "description": "Cold-room revisited groups governed by non-visual source separation.",
-  "groups": {
-    "pirate-freedom": {
-      "status": "pending",
-      "subject": "memory",
-      "title": "Pirate Freedom",
-      "author": "Gene Wolfe",
-      "sheets": [
-        "pirate-freedom",
-        "pirate-freedom-genealogy",
-        "pirate-freedom-timeline",
-        "pirate-freedom-board"
-      ]
-    }
-  },
-  "planned_groups": ["solar-cycle", "malazan"]
-}
-```
-
-| Field | Meaning |
-| --- | --- |
-| `version` | Always `1`. |
-| `groups.<id>.status` | `"pending"` (cold-room group awaiting migration to `sources/<group>/`; reported by `check-sources.js` without blocking CI) or `"separated"` (fully validated and enforced fail-closed by `tools/check-sources.js` and `make check`). |
-| `groups.<id>.sheets` | Exact list of Mythograph sheet IDs belonging to the group. Must match `sources/<group>/manifest.json` `sheets[]` once `"separated"`. |
-| `planned_groups` | Upcoming cold-room series that will emit `sources/<group>/` canonically during Stage 2.5 before Stage 4 visual rendering. |
-
----
-
-## Directory Layout (`sources/<group>/`)
-
-Every `"separated"` group maintains seven canonical domain files plus one non-visual view specification per sheet:
-
-```text
-sources/
-  registry.json
-  <group>/
-    manifest.json
-    citations.json
-    entities.json
-    geography.json
-    itineraries.json
-    chronology.json
-    structures.json
-    sheets/
-      <sheet-id>.json
-```
-
-All citations inside `sources/<group>/` use **symbolic `cite_id` strings** (keys of `citations.json` `sources`), never raw numeric indices (`[0, 1]`). Pure renderers convert symbolic IDs into per-file zero-based Mythograph indices via `buildSourceIndex(groupData, citeIds)`.
-
----
-
-## Canonical File Schemas
-
-### 1. `manifest.json`
-
-Group metadata, primary edition provenance, sheet roster, and append-only revision history.
-
-```json
-{
-  "version": 1,
-  "group": "pirate-freedom",
-  "subject": "memory",
-  "title": "Pirate Freedom",
-  "author": "Gene Wolfe",
-  "category": "Literary & historical",
-  "brief": "pirate-freedom",
-  "provenance": "cold-room-primary",
-  "volumes": [
-    {
-      "work_id": "pirate-freedom",
-      "title": "Pirate Freedom",
-      "edition": "Tor Books, 2007 first edition",
-      "isbn": "978-0-7653-1878-7",
-      "unit_count": 36,
-      "locator_mode": "page_and_paragraph"
-    }
-  ],
-  "sheets": [
-    {
-      "sheet_id": "pirate-freedom",
-      "chart": "land",
-      "name": "The Caribbean & Spanish Main",
-      "file": "sheets/pirate-freedom.json"
-    }
-  ],
-  "revisions": [
-    {
-      "date": "2026-12-22",
-      "summary": "Initial cold-room non-visual source extraction."
-    }
-  ]
-}
-```
-
-- `provenance` MUST be `"cold-room-primary"`.
-- For multi-book series with an explicitly bounded missing primary edition (such as absent titles in a mega-series), tag only that volume entry with `"missing_primary_text": true`.
-- Every `sheet_id` in `sheets[]` MUST match `sources/registry.json` and correspond to `sources/<group>/sheets/<sheet-id>.json`.
-
-### 2. `citations.json`
-
-Canonical Track B bibliography and primary-unit coverage ledger.
-
-```json
-{
-  "version": 1,
-  "sources": {
-    "pf-preface": "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Preface, pp. 13-15",
-    "pf-ch01": "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 1, pp. 17-25"
-  },
-  "unit_coverage": {
-    "u01-preface": {
-      "volume": "pirate-freedom",
-      "title": "Preface",
-      "place_ids": ["novitiate-parish"],
-      "visit_ids": ["chris/parish-frame"],
-      "entity_ids": ["father-chris"],
-      "event_ids": ["pf-preface"],
-      "structure_ids": ["cl-preface-michet"],
-      "covered": true
-    }
-  }
-}
-```
-
-- Every value in `sources` must be a valid Track B printed citation (`Author, Title (Edition), chapter/section`) or HTTPS URL, with zero local filesystem paths, raw ebook filenames, private repo names, or internal hashes.
-- `unit_coverage` MUST prove `>= 95%` primary unit coverage (target `100%`), excluding units marked `"missing_primary_text": true`. Note the key name `structure_ids` (never `structures`, which is a forbidden visual layer key).
-
-### 3. `entities.json`
-
-Characters, houses/factions, sequential forms/masks, unions, relationships, and optional genealogy tours.
-
-```json
-{
-  "version": 1,
-  "houses": [
-    {
-      "id": "house-chris",
-      "name": "Father Chris & Novitiate",
-      "kind": "faction",
-      "era": "modern-and-17c",
-      "note": "Clerical and family circle framing the confession.",
-      "locator": "Preface, Ch. 1",
-      "refs": ["pf-preface", "pf-ch01"]
-    }
-  ],
-  "entities": [
-    {
-      "id": "father-chris",
-      "name": "Father Chris",
-      "kind": "person",
-      "aliases": ["Christopher", "Captain Chris"],
-      "route_names": ["Chris (Captain Chris / Father Chris)"],
-      "forms": [
-        {
-          "name": "Novice Christopher",
-          "kind": "name",
-          "context": "Youth at the Cuban monastery",
-          "era": "monastery",
-          "certainty": "canonical",
-          "refs": ["pf-ch01"]
-        }
-      ],
-      "house": "house-chris",
-      "world": "earth",
-      "era": "modern-and-17c",
-      "dates": "20th-21st c. / 17th c.",
-      "epithet": "Priest and former pirate captain",
-      "role_summary": "Confesses his youth in Cuba, pirate career, and return to the modern parish.",
-      "physical_and_visual_motifs": "Cassock and parish rectory in the frame; sea boots, cutlass, and weathered coat at sea.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
-      "major": true,
-      "note": "Writes a candid yet evasive confession from an unnamed parish.",
-      "locator": "Preface, Ch. 1-34",
-      "refs": ["pf-preface", "pf-ch01"]
-    }
-  ],
-  "unions": [
-    {
-      "id": "union-chris-novia",
-      "partners": ["father-chris", "novia"],
-      "kind": "marriage",
-      "dates": "Caribbean years",
-      "label": "married",
-      "children": [],
-      "certainty": "canonical",
-      "note": "Chris marries Novia before discovering her disguises.",
-      "locator": "Ch. 18",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "relationships": [
-    {
-      "id": "rel-chris-ignacio",
-      "from": "father-chris",
-      "to": "ignacio",
-      "kind": "kin",
-      "layer": "structural",
-      "label": "brother",
-      "certainty": "canonical",
-      "note": "Ignacio appears in Havana and later in Veracruz.",
-      "locator": "Ch. 1",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "tours": []
-}
-```
-
-- `physical_and_visual_motifs` holds **non-visual textual descriptions** from the primary text (stature, scars, dress, heraldry, speech, mannerisms) to guide artists — never hex colors, pixel boxes, or SVG path strings.
-- Never fold distinct disguised people, possessed hosts, or contested counterparts into `aliases`; model them as separate `entities[]` connected by typed `relationships[]` (`disguise`, `substitution`, `possession`, `memory-transfer`, `counterpart`, `composite`).
-
-### 4. `geography.json`
-
-Theaters, non-visual spatial topology, places, topological passages/breaks, and regions of interest.
-
-```json
-{
-  "version": 1,
-  "theaters": [
-    {
-      "id": "caribbean-main",
-      "name": "The Caribbean & Spanish Main",
-      "climate": "tropical",
-      "scale_clues": "Days of sail between Cuba, Tortuga, Port Royal, and the Panamanian coast.",
-      "elevation_layers": [
-        {
-          "id": "sea-level",
-          "name": "Coastal ports & open sea",
-          "relative_position": "surface",
-          "description": "Harbors, cays, reefs, and fortified anchorage bays."
-        }
-      ],
-      "lighting_and_atmosphere": "Bright trade-wind squalls, humid nights, lantern-lit decks.",
-      "architectural_and_natural_motifs": "Whitewashed limestone forts, palm cays, coral shoals, timber careening beaches.",
-      "note": "Real 17th-century Spanish Main joined to unnamed fictional cays.",
-      "locator": "Ch. 1-34",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "places": [
-    {
-      "id": "havana",
-      "name": "Havana",
-      "aliases": ["La Habana"],
-      "theater": "caribbean-main",
-      "kind": "port",
-      "estimated": false,
-      "visited_in_text": true,
-      "within": null,
-      "major": true,
-      "real_geo": { "lat": 23.1367, "lon": -82.3589, "basis": "Real Cuban capital port" },
-      "spatial_clues": "Northwestern Cuban harbor facing the Florida Straits.",
-      "material_and_architectural_description": "Walled stone port, harbor fortress, taverns, and parish churches.",
-      "note": "Chris leaves the monastery for Havana and seeks his brother there.",
-      "locator": "Ch. 1-2",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "connections": [
-    {
-      "id": "conn-monastery-havana",
-      "from": "Monastery",
-      "to": "Havana",
-      "mode": "land",
-      "directed": false,
-      "duration_or_distance": "Walk through the Cuban countryside",
-      "note": "Chris walks out the monastery gate onto an altered road.",
-      "locator": "Ch. 1",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "regions_of_interest": [
-    {
-      "id": "reg-cuba-straits",
-      "name": "Cuba & Florida Straits",
-      "theater": "caribbean-main",
-      "place_ids": ["havana"],
-      "description": "Opening monastery, Havana harbor, and final return flight corridor.",
-      "locator": "Ch. 1, Ch. 34",
-      "refs": ["pf-ch01"]
-    }
-  ]
-}
-```
-
-- `real_geo` (`{ lat, lon, basis? }`) is permitted **ONLY** for genuine Earth latitude (`-90..90`) and longitude (`-180..180`). Invented worlds omit `real_geo` entirely and encode relative bearings, march days, elevation ordering, and containment in `spatial_clues`, `within`, `elevation_layers`, and `connections`.
-- `connections[]` records pure topological passages (`from`, `to`, `mode`, `directed`, `traveler_names`, `break`) with **zero** polyline bends (`via` belongs solely in the visual renderer).
-
-### 5. `itineraries.json`
-
-Ordered per-volume spatial routes and scene-level visits.
-
-```json
-{
-  "version": 1,
-  "books": [
-    {
-      "id": "pirate-freedom-vol1",
-      "work_id": "pirate-freedom",
-      "title": "Pirate Freedom",
-      "unit": "book",
-      "series": "Pirate Freedom",
-      "limits": "All 36 units from the Preface through the Glossary.",
-      "sheet_ids": ["pirate-freedom"],
-      "routes": [
-        {
-          "name": "Chris (Captain Chris / Father Chris)",
-          "traveler_id": "father-chris",
-          "role": "protagonist",
-          "major": true,
-          "aliases": ["Captain Chris", "Christopher"],
-          "members": [],
-          "time": "Boyhood through pirate career and return",
-          "note": "Unbroken arc from Cuba across the Caribbean, Panama, and the modern parish.",
-          "refs": ["pf-preface", "pf-ch01"],
-          "visits": [
-            {
-              "id": "chris/havana-arrival",
-              "place": "Havana",
-              "label": "Leaves the monastery",
-              "locator": "Ch. 1, pp. 17-22",
-              "note": "Chris walks out of the monastery and finds himself in seventeenth-century Cuba.",
-              "refs": ["pf-ch01"],
-              "cross_links": [
-                {
-                  "label": "Gate crossing on the timeline",
-                  "hash": "#pirate-freedom-timeline?event=pf-gate"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-- Every `visit.note` must narrate an actual scene in original prose (`< 45` words, `< 12` consecutive source words); never use templated filler.
-- Every `visit.id` uses `<route-slug>/<visit-slug>` matching Mythograph’s stable deep-link identity.
-
-### 6. `chronology.json`
-
-Triple-axis chronology (`reading_order`, `story_order`, `calendar_date`), eras, tracks, spans, frame interruptions, causal/temporal links, calendar seams, and timeline tours.
-
-```json
-{
-  "version": 1,
-  "calendar_basis": "Internal chapter sequence anchored to 17th-century Caribbean and 20th/21st-century parish markers.",
-  "uncertainty_note": "No explicit calendar year is stated for the monastery crossing; return loop stays open.",
-  "travel_note": "Follow reading order against story order to separate the parish frame from the sea memoir.",
-  "refs": ["pf-preface", "pf-ch01"],
-  "calendar_seams": [
-    {
-      "id": "seam-lesage-years",
-      "title": "Lesage’s missing years",
-      "description": "Lesage’s reported ages and dates do not align across Tortuga and Panama.",
-      "certainty": "canonical",
-      "locator": "Ch. 33",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "eras": [
-    {
-      "id": "era-frame",
-      "label": "Modern parish frame",
-      "dates": "Late 20th / early 21st c.",
-      "kind": "era",
-      "t0": 0,
-      "t1": 10
-    }
-  ],
-  "tracks": [
-    {
-      "id": "track-frame",
-      "label": "Parish confession",
-      "kind": "personal"
-    }
-  ],
-  "spans": [
-    {
-      "id": "span-sea-career",
-      "label": "Sea voyages",
-      "track": "track-frame",
-      "t0": 10,
-      "t1": 80,
-      "kind": "voyage",
-      "books": ["Pirate Freedom"],
-      "note": "Chris rises from sailor to captain across the Spanish Main.",
-      "locator": "Ch. 3-32",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "events": [
-    {
-      "id": "pf-preface",
-      "name": "Rectory confession",
-      "reading_order": 1,
-      "story_order": 37,
-      "calendar_date": "Writing present",
-      "t": 1,
-      "era": "era-frame",
-      "track": "track-frame",
-      "kind": "revelation",
-      "certainty": "canonical",
-      "books": ["Pirate Freedom"],
-      "major": true,
-      "note": "Father Chris begins his manuscript and admits killing a man.",
-      "locator": "Preface, pp. 13-15",
-      "refs": ["pf-preface"]
-    }
-  ],
-  "frame_interruptions": [
-    {
-      "id": "fi-preface",
-      "unit": "u01-preface",
-      "locator": "Preface, pp. 13-15",
-      "writing_venue": "Unnamed parish rectory",
-      "summary": "Chris introduces the manuscript and defends his memory.",
-      "interrupts_event_id": "pf-preface",
-      "refs": ["pf-preface"]
-    }
-  ],
-  "links": [
-    {
-      "id": "lnk-preface-michet",
-      "from": "pf-preface",
-      "to": "pf-ch13-michet",
-      "kind": "foreshadow",
-      "label": "echoed killing",
-      "certainty": "inferred",
-      "books": ["Pirate Freedom"],
-      "note": "The preface murder echoes Michet’s death at sea.",
-      "locator": "Preface; Ch. 13",
-      "refs": ["pf-preface"]
-    }
-  ],
-  "tours": []
-}
-```
-
-- Every event records `reading_order`, `story_order`, and optional `calendar_date` (plus semantic numeric time coordinate `t` when ordered along a timeline axis — never pixel `x` or `y`!).
-- Authorial timeline contradictions are preserved explicitly in `calendar_seams[]` rather than silently invented away.
-
-### 7. `structures.json`
-
-Non-spatial analytical structures: custody chains, epistemic threads, hypotheses, world mechanics/emblem motifs, clickable diagram items, relational links, interactive presets, and curated board/diagram tours.
-
-```json
-{
-  "version": 1,
-  "custody_chains": [
-    {
-      "id": "cust-santa-sabina",
-      "item_name": "San Vincente de Zaragozza -> Santa Sabina de Roma",
-      "category": "vessel",
-      "origin_locator": "Ch. 15",
-      "transitions": [
-        {
-          "from_holder": "Spanish captain",
-          "to_holder": "Captain Chris",
-          "event": "captured and renamed",
-          "locator": "Ch. 15-16",
-          "note": "Captured at sea and renamed for Sabina.",
-          "refs": ["pf-ch01"]
-        }
-      ],
-      "final_state": "Lost in Pacific campaign",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "epistemic_threads": [
-    {
-      "id": "ep-preface-murder",
-      "title": "Who Chris killed before writing",
-      "kind": "narrator_omission",
-      "tier": "inferred",
-      "planted_locator": "Preface, p. 13",
-      "payoff_locator": "Ch. 13; Ch. 34",
-      "surface_claim": "Chris admits one killing without naming the victim.",
-      "textual_evidence": "Parallel phrasing connects the confession to Michet and the final departure.",
-      "refs": ["pf-preface"]
-    }
-  ],
-  "hypotheses": [
-    {
-      "id": "open-return",
-      "label": "Open flight return",
-      "default": true,
-      "note": "The text leaves Chris’s intended return to Cuba unverified.",
-      "locator": "Ch. 34",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "systems_and_motifs": [
-    {
-      "id": "motif-ship-ledger",
-      "name": "Captured vessels and renaming trail",
-      "category": "material_emblem",
-      "textual_mechanics": "Each hull marks a phase of Chris’s rise from crewman to commander.",
-      "material_and_emblem_description": "Caravel, brigantine, bark, and flagship hulls with pennants and rigging silhouettes.",
-      "locator": "Ch. 3-32",
-      "refs": ["pf-ch01"]
-    }
-  ],
-  "items": [
-    {
-      "id": "cl-preface-michet",
-      "name": "Preface confession",
-      "title": "The unnamed killing",
-      "text": "Confessed before the voyage begins",
-      "category": "clue",
-      "books": ["Pirate Freedom"],
-      "hypothesis_ids": ["open-return"],
-      "note": "Chris opens his manuscript by admitting a murder without naming who died.",
-      "locator": "Preface, pp. 13-15",
-      "refs": ["pf-preface"]
-    }
-  ],
-  "links": [],
-  "presets": [],
-  "tours": []
-}
-```
-
-### 8. `sheets/<sheet-id>.json`
-
-Per-sheet non-visual view specification selecting semantic IDs and filters from the group’s domain files.
-
-```json
-{
-  "version": 1,
-  "sheet_id": "pirate-freedom",
-  "group": "pirate-freedom",
-  "title": "Pirate Freedom",
-  "name": "The Caribbean & Spanish Main",
-  "subtitle": "Voyages, ports, and unexplained leaps",
-  "kicker": "Gene Wolfe",
-  "author": "Gene Wolfe",
-  "category": "Literary & historical",
-  "companion": "pirate-freedom",
-  "brief": "pirate-freedom",
-  "reader_question": "Where does Chris actually sail across the seventeenth-century Spanish Main, and where does the narrative break?",
-  "recommended_form": "land",
-  "note": "Real Caribbean ports sit at their historical coastlines while fictional cays and battle positions remain marked as estimates.",
-  "sources": ["pf-preface", "pf-ch01"],
-  "scope": {
-    "theater_ids": ["caribbean-main"],
-    "place_ids": ["havana"],
-    "connection_ids": ["conn-monastery-havana"],
-    "region_ids": ["reg-cuba-straits"],
-    "book_ids": ["pirate-freedom-vol1"]
-  }
-}
-```
-
-Every ID listed under `scope` (`theater_ids`, `place_ids`, `connection_ids`, `region_ids`, `entity_ids`, `house_ids`, `era_ids`, `track_ids`, `span_ids`, `event_ids`, `item_ids`, `hypothesis_ids`, `custody_chain_ids`, `epistemic_thread_ids`, `system_ids`, `preset_ids`) is referentially checked against the group’s domain JSON files by `tools/check-sources.js`.
-
----
-
-## Forbidden Visual Keys & Patterns
-
-`tools/kit/source.js` (`FORBIDDEN_VISUAL_KEYS` + `validateNonVisualTree`) and `tools/check-sources.js` recursively reject every visual key and value pattern below anywhere inside `sources/<group>/**/*.json`:
-
-| Category | Forbidden Keys | Why Forbidden (Belongs in Renderer) |
-| --- | --- | --- |
-| **Pixel Coordinates & Boxes** | `at`, `box`, `x`, `y`, `x0`, `x1`, `y0`, `y1`, `xLeft`, `xRight`, `yTop`, `yBottom`, `w`, `h`, `width`, `height`, `left`, `right`, `top`, `bottom`, `r`, `radius`, `via`, `points`, `offset`, `angle`, `anchors` | Plate layout coordinates on the `1400 × 960` canvas. Real Earth geography uses `real_geo: { lat, lon }` only. |
-| **SVG Paths & Curves** | `d`, `path`, `curve`, `bend`, `viewBox`, `svg` | Vector curve instructions and SVG viewport definitions. |
-| **Map & Elevation Layers** | `coast`, `lakes`, `forests`, `deserts`, `marshes`, `rivers`, `ridges`, `hills`, `roads`, `blocks`, `structures`, `lines`, `clouds`, `vessels`, `objects`, `strata`, `ships`, `horizon`, `scale` | Drawn vector polygons, polylines, sprites, terrain strata, and scale bars. Use `elevation_layers`, `scale_clues`, `structure_ids`, `custody_chains`, and `items` semantically. |
-| **Plate Chrome & Framing** | `vignettes`, `panels`, `bands`, `cartouche`, `compass`, `preview`, `layout`, `styles`, `axis`, `axisId`, `ticks`, `secondaryTicks`, `levels`, `allLevels`, `busY`, `cell`, `gap`, `flip` | Visual containers, thumbnails, title plaques, compass roses, and pixel-positioned tier catalogs. |
-| **Color, Ink & Typography** | `color`, `tint`, `fill`, `stroke`, `weight`, `dash`, `solid`, `dotted`, `hatch`, `size`, `font`, `fontSize`, `fontFamily`, `opacity`, `alpha`, `fillOpacity`, `strokeWidth`, `strokeDasharray`, `shape`, `badge`, `mark`, `arrow`, `align` | Pigment tokens, stroke patterns, font sizes, and diagram mark primitives. |
-| **Zoom, Theme & Projection Switches** | `minZoom`, `symbolScale`, `preferDark`, `night`, `survey`, `polar`, `side`, `bridge`, `crossRow`, `pinLabel`, `labelAt`, `channel`, `shortLabel`, `orderSegment`, `segment`, `breakGap`, `topChannelHeight`, `bottomChannelHeight`, `logKnee`, `breakAfter`, `onFocus` | Renderer zoom thresholds, theme toggles, label side offsets, and timeline projection geometry. |
-
-### Forbidden Value Patterns
-
-In addition to keys, `validateNonVisualTree` rejects:
-- **Inline SVG path strings:** Any string matching SVG move/draw commands (e.g. `"M 10 20 L 30 40 Z"`, `"M0,0 C10,20 30,40 50,60"`).
-- **Inline SVG/HTML tags:** `<svg ...>`, `<path ...>`, `<polygon ...>`, `<circle ...>`, `<rect ...>`, etc.
-- **Literal CSS color values:** Standalone hex colors (`"#a5583f"`, `"#333"`, `"#11223344"`, excluding semantic `"hash"` fields) and `rgb(...)` / `rgba(...)` / `hsl(...)` strings.
-- **Invalid `real_geo` payloads:** Any `real_geo` object whose `lat` is outside `[-90, 90]`, whose `lon` is outside `[-180, 180]`, or that carries pixel-coordinate fields.
-- **Private corpus leaks:** Local filesystem paths, raw ebook filenames (`.epub`, `.mobi`, `.azw`, `.azw3`, local `.pdf`), and raw 64-character SHA-256 hashes.
-
-### Legitimate Semantic Keys (Explicitly Allowed)
-
-Standard literary and relational keys — including `id`, `name`, `title`, `subtitle`, `kicker`, `label`, `text`, `kind`, `note`, `locator`, `refs`, `from`, `to`, `mode`, `certainty`, `status`, `era`, `world`, `house`, `within`, `major`, `aliases`, `forms`, `members`, `stops`, `visits`, `books`, `routes`, `events`, `links`, `spans`, `tracks`, `eras`, `hypotheses`, `presets`, `tours`, `items`, `entities`, `unions`, `relationships`, `places`, `connections`, `theaters`, `provenance`, `real_geo` (`lat`, `lon`), `t`, `t0`, `t1`, `reading_order`, `story_order`, `calendar_date`, `directed`, `break`, `lead`, `dates`, `scope` — are explicitly permitted.
-
----
-
-## Pure Renderer Contract (`tools/generators/<group>/*.js`)
-
-For every `"separated"` group in `sources/registry.json`:
-
-1. **Import `tools/kit/source.js`:** Every group’s generator entry point (`tools/generators/<group>.js` or modules under `tools/generators/<group>/*.js`) loads semantic data via `loadSourceGroup(group)` / `loadSheetSource(group, sheetId)` and resolves citations via `buildSourceIndex(groupData, citeIds)`.
-2. **Zero hardcoded literary data in renderers:** Place names, character bios, dates, notes, locators, visits, events, hypotheses, and citations MUST come from `sources/<group>/`. Renderers map semantic IDs to visual positions (`POS[placeId]`, `CARD_BOX[itemId]`, `NODE_AT[entityId]`), geometry builders (`tools/kit/shapes.js`, `figures.js`, `buildings.js`, `board.js`), palettes, and `minZoom` tiers.
-3. **100% rendered traceability:** `node tools/check-sources.js` verifies that every rendered `places.settlements` / `places.estimates` key, every `route.name` and `visit.id` across `map.books[]`, every genealogy `node.id`, every timeline `event.id`, and every clickable diagram mark (`id` + `note`) traces back to `sources/<group>/`.
-4. **Orthogonal visual iteration:** Designers and agents iterating on visual craft edit ONLY `tools/generators/<group>/*.js` and re-run the generator + visual QA (`tools/preview.py`, `tools/review.js`) — never touching `sources/<group>/` unless a literary fact is genuinely wrong or missing.
-
-```js
-const { loadSheetSource, buildSourceIndex } = require("../../kit/source");
-
-const { group, sheet } = loadSheetSource("pirate-freedom", "pirate-freedom");
-const src = buildSourceIndex(group, sheet.sources);
-// src.list -> Track B citation strings for geography.json
-// src.refs(["pf-ch01"]) -> [1]
-```
-
----
-
-## Over-Extraction Default & Source-Revisit Feedback Loop
-
-### Over-Extraction Principle
-
-During cold-room Stage 1–2.5 extraction, **err on the side of extracting too much rather than too little** from primary texts:
-- Capture complete character rosters (including minor recurring actors and solo companion paths), short-leg / intra-building transitions, explicit vertical/containment topology (`spatial_topology`), physical/architectural/lighting/emblem prose (`material_culture_and_motifs`), world mechanics (`world_systems_and_rules`), and unresolved calendar contradictions (`calendar_seams`).
-- Rich non-visual sources allow multiple rounds of visual craft improvement without ever returning to the primary text.
-
-### Source-Revisit Feedback Loop
-
-Whenever a visual craft iteration **does** require returning to the primary text in `$CORPUS_DIR` for a missing literary fact (for example, roof material for a cutaway, heraldic colors described in prose, an exact door adjacency, or a companion’s intermediate stop):
-
-1. **Enrich `sources/<group>/`** — add the verified fact with its primary citation to the appropriate domain JSON under `sources/<group>/` and log the revision in `sources/<group>/manifest.json` `revisions[]`. **Never** hardcode the fact inside `tools/generators/<group>/*.js`.
-2. **Log the gap class** — append a structured entry to [`research/plans/cold-room/EXTRACTION-GAPS.md`](../research/plans/cold-room/EXTRACTION-GAPS.md) naming the missing category of detail and why visual craft needed it.
-3. **Promote upstream** — update [`research/plans/cold-room/templates/01-chapter-evaluation.md`](../research/plans/cold-room/templates/01-chapter-evaluation.md) and this specification (`docs/sources.md`) so all future cold-room extractions capture that class of detail automatically on the first pass.
-
----
-
-## Validation Commands
+This is stage 3 of [the algorithm](algorithm.md). Eight groups are written this way. They are listed in [`sources/registry.json`](../sources/registry.json).
 
 ```sh
-node tools/check-sources.js                      # validate all separated groups in sources/registry.json
-node tools/check-sources.js --group <group-id>   # validate one group (auto-validates pending groups once sources/<group>/ exists on disk)
-node tools/check-sources.js --group <id> --strict # fail even if a pending group has no sources/<group>/ directory yet
-node tools/check-sources.js --json               # machine-readable validation report
-make check-sources                               # Makefile alias (also wired into make check-register / make check)
+node tools/check-sources.js                  # every group
+node tools/check-sources.js --group dracula  # one group
 ```
+
+## The files
+
+| File | What it holds |
+| --- | --- |
+| `manifest.json` | Volumes, in reading order and story order, with their chapters and pages. The list of sheets. |
+| `citations.json` | The printed form of every citation. |
+| `scenes.json` | The spine: each scene, its chapter, its places and its people. |
+| `entities.json` | People, powers and groups, with marriages and other ties. |
+| `geography.json` | Theatres, places, the ways between them, regions and roads. |
+| `itineraries.json` | Who went where. |
+| `chronology.json` | Events, spans, eras, tracks, frames and clashes of date. |
+| `structures.json` | Objects and their owners, clues, readings, systems and board items. |
+| `research.json` | Optional. What scholars, maps and other editions say. |
+| `sheets/<sheet-id>.json` | One sheet: its question, the ids it shows and its own wording. |
+| `fitness.json` | Why these sheets were chosen. [The algorithm](algorithm.md#4--choose) explains it. |
+
+## The rules
+
+1. **Point by id.** A field that ends in `_id` or `_ids` holds the id of another record. Names are only for reading. If two places share a name, list it in `shared_names`. Looking that name up then throws.
+2. **Name a volume by `work_id`.** Its title is written once, in the manifest.
+3. **Give evidence.** `refs` lists citation ids. `locator` says the same thing for a reader, such as `Ch. 4, p. 38`. Both must name a chapter the volume has.
+4. **Write one scene once.** Events, visits, objects and board items point to it with `scene_id`.
+5. **Keep one journey for each volume and traveller.** Its visits count up in `seq`. A sheet picks the journeys, and shows the visits that lie in its theatres.
+6. **Leave a plain way plain.** A connection between two visits needs no note, because the visits prove it. Add a note only for something the visits do not say, and then give `refs` and a `locator`. A break always needs a note.
+7. **Say how sure it is.** `certainty` is `canonical`, `inferred`, `disputed` or `false-belief`. When one person’s word is the only support, add that person as `witness`.
+8. **Say why someone is named at an event.** Leave `role` out for a person who is there. Use `subject` for someone talked about, `teller` for the one who tells it, and `descendant` for a later relative.
+9. **Say when there is no place.** A scene has `place_ids`, or a `no_place` with the reason.
+10. **Keep change by volume.** What is true of a person only in one volume goes in `volume_states`, with a citation from that volume.
+11. **Keep research apart.** It goes in `research.json` with its own source. It never replaces what the book says.
+12. **Keep settings in the sheet file.** Short labels, tiers and the wording of a key belong to one sheet, not to the facts. Texts that only one sheet uses are in its `wording`.
+
+A road on a map has a `basis`. `text` means the book uses the name. `real` means the road is real and the book does not name it. `editor` means the label was made for the map.
+
+Nothing here may hold a coordinate, a colour, a path or a size. Real places may have `real_geo`, a latitude and longitude.
+
+## What each record holds
+
+The schemas in [`sources/schema/`](../sources/schema/) are the definition. They are closed: a field they do not list is an error. The one open object is `ext` on a board item, for what a single group needs. This list is made from the schemas. A question mark means the field may be left out.
+
+<!-- records -->
+```text
+manifest.json: version group subject title author category brief companion? provenance arcs? volumes
+    sheets revisions
+    # brief: The page of docs/briefs the group is written to, or its name.
+    # arcs: Parts of a long series.
+arc: id title
+volume: work_id title author order story_order arc_id? edition year? isbn? locator_mode short_names?
+    units
+    # work_id: The only name other files use for this volume.
+    # order: Place in reading order.
+    # story_order: Place in story time.
+    # edition: The edition that page numbers come from.
+    # short_names: Names a locator may use for this volume.
+unit: unit label also? title cite_id pages? kind?
+    # label: How a locator names the unit, such as Ch. 4.
+    # also: Other names a locator may use for it.
+    # cite_id: The citation that stands for this unit.
+    # pages: First and last page.
+sheet: sheet_id chart name file archetype?
+revision: date summary
+
+citations.json: version sources
+    # sources: Citation id to the text a sheet prints.
+
+entities.json: version eras? houses entities unions relationships shared_names?
+    # shared_names: Names that belong to more than one record. Looking one up by name throws.
+era: id order? label dates note? kind? t0? t1? locator? refs?
+house: id name kind era_id? period? world? note locator refs
+entity: id name aliases? route_names? epithet? kind house_id? world era_id? era_order? era_span?
+    generation? period? dates? role_summary physical_and_visual_motifs? fate? major? note? locator
+    refs certainty? witness? forms? volume_states? reveal_work_id?
+    # route_names: Names of routes that follow this person.
+    # witness: The person whose word is the only support.
+    # forms: Names, masks and shapes the same one takes.
+    # volume_states: What changes from volume to volume.
+    # reveal_work_id: Overrides the volume after which the wording is safe to show.
+form: name kind context era_id? era_order? period? certainty witness? refs
+state: work_id note epithet? status? refs
+union: id partner_ids child_ids? kind label? dates? note locator refs certainty? witness?
+    reveal_work_id?
+relationship: id from_id to_id kind layer? label note locator refs certainty? witness?
+    reveal_work_id?
+shared: name ids
+
+geography.json: version theaters places connections regions named_features? named_roads?
+    shared_names?
+theater: id name climate scale_clues elevation_layers lighting_and_atmosphere
+    architectural_and_natural_motifs note locator refs
+layer: id name relative_position description rank? time_rate?
+place: id name aliases? theater_id also_theater_ids? layer_id? within_id? kind estimated
+    visited_in_text major? real_geo? spatial_clues material_and_architectural_description note
+    locator refs certainty? witness? reveal_work_id?
+    # within_id: The place this one is part of.
+    # estimated: True when the text gives no firm position.
+connection: id from_id to_id mode? directed break? duration_or_distance? elevation_transition?
+    traveler_ids? note? locator? refs? certainty? witness?
+    # break: Why the text leaves this leg open.
+    # note: Only what the visits do not say. It needs its own refs and locator.
+region: id name theater_id place_ids note locator? refs?
+feature: id name kind theater_id note locator refs
+road: id name kind theater_id basis note locator? refs?
+    # basis: text: the book uses the name. real: a real road the book does not name. editor: a label made for the map.
+shared: name ids
+
+itineraries.json: version itineraries
+itinerary: id work_id traveler_ids lead_id? name aliases? role major? time? note? refs? visits
+    # id: The volume, a slash, and a key.
+    # lead_id: Whose journey it is when two travel.
+visit: id seq work_id? place_id theater_id? scene_id? label locator note refs links? break?
+    certainty? witness?
+    # work_id: Only where another volume tells this visit.
+    # theater_id: Only where a place lies in two theatres.
+    # break: True when the way here is not told.
+
+scenes.json: version scenes
+scene: id work_id unit order story_order title place_ids? no_place? other_places? entity_ids?
+    locator refs reveal_work_id?
+    # unit: A unit of that volume.
+    # order: Place in the telling.
+    # no_place: Why the scene has no place on a map.
+    # other_places: Places the text names that are not in geography.json.
+
+chronology.json: version calendar_label? calendar_basis uncertainty_note travel_note? refs
+    calendar_seams eras tracks spans events frame_interruptions links loops?
+seam: id title description locator refs certainty? witness?
+era: id label dates kind t0 t1 summary? note? refs?
+track: id label sublabel? kind description?
+span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs
+event: id scene_id name reading_order story_order calendar_date t era_id track_id kind work_ids
+    people? major? note locator refs certainty? witness? reveal_work_id?
+    # t: Position on the story clock.
+person: entity_id? label? role?
+    # label: For someone who has no record.
+    # role: Left out, it means present.
+frame: id work_id unit writing_venue voice? summary interrupts_event_id locator refs
+link: id from_id to_id kind label note work_ids locator refs certainty? witness?
+loops: closed root_event_ids loops
+loop: id label kind closed event_ids link_ids note refs
+
+structures.json: version custody_chains epistemic_threads hypotheses systems_and_motifs lenses?
+    items links?
+chain: id item_name category origin_locator final_state refs transitions
+step: from to event scene_id? locator note refs certainty? witness?
+holder: id? place_id? label kind?
+thread: id title kind planted_locator payoff_locator surface_claim textual_evidence refs certainty?
+    witness?
+hypothesis: id label group? default locator note refs
+system: id name category textual_mechanics material_and_emblem_description note? hypothesis_ids?
+    lens_ids? work_ids? locator refs
+lens: id label note? refs?
+item: id name title? label? text? category scene_id? entity_ids? work_ids? lens_ids? hypothesis_ids?
+    only_hypothesis_id? hide_hypothesis_id? highlight_hypothesis_id? custody_chain_ids? thread_ids?
+    note locator refs certainty? witness? reveal_work_id? ext?
+    # entity_ids: Whose thing it is, or who it is about.
+    # ext: The one open object: what only this group needs.
+link: id from_id to_id kind name? label? note? lens_ids? hypothesis_ids? only_hypothesis_id?
+    focus_item_id? work_ids? locator? refs certainty? witness? reveal_work_id?
+
+research.json: version layer summary? findings
+finding: id kind title? note real_geo? refs
+
+sheet.json: version sheet_id group title name subtitle? kicker? author category companion? lead?
+    brief reader_question idea? recommended_form note sources scope books? tours? presets? modes?
+    default_mode? actors? groupings? annotations? emblems? edge_lenses? node_kinds? all_estimated?
+    key_labels? key_entries? headings? region_labels? feature_labels? axis_title? axis_marks?
+    time_unit? calendar_title? edition_label? book_order? projections? default_projection?
+    scale_label? scale_units? click_action? wording?
+    # idea: The one thing the sheet should teach, in a sentence.
+scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids?
+    epistemic_thread_ids? era_ids? estimate_place_ids? event_ids? event_link_ids?
+    frame_interruption_ids? house_ids? hypothesis_ids? item_ids? place_ids? region_ids?
+    relationship_ids? road_ids? settlement_place_ids? span_ids? system_ids? theater_ids?
+    title_place_ids? track_ids? union_ids?
+book: id? work_id title? unit? series? limits? file? routes?
+route: itinerary_id name? aliases? major? time? note? refs?
+tour: id? work_id? name role? kind? major? time? note refs? stops
+stop: id? event_id? item_id? entity_id? heading? label? locator? note? refs? links?
+preset: id label note? locator? refs? default? mode? projection? domain? fit_axes? lens_id?
+    hypothesis_id? focus_id? entity_id? loop_id? band_id? edge_lens? direction? depth? era?
+    era_mode? show_forms? readings? entity_ids? union_ids? relationship_ids? house_ids? era_ids?
+    track_ids? event_ids? link_ids? item_ids?
+mode: id label summary_title summary_text note refs
+actor: id entity_id label kind? track_id?
+    # id: The key used in addresses.
+grouping: id label kind
+annotation: id kind title text? note? entity_ids? locator? refs?
+emblem: id system_id? name? heading? subheading note? locator? refs?
+labelled: id text kind? lens_ids?
+named: id label
+mark: id? t label major? era_id?
+```
+<!-- /records -->
+
+After a change to a schema, run `node tools/check-sources.js --write-docs`.
+
+## What is computed
+
+These are never typed in, so they cannot go stale. All are in [`tools/kit/source.js`](../tools/kit/source.js).
+
+| Call | Gives |
+| --- | --- |
+| `loadSourceGroup(group)` | Every file, with an index for each kind of record in `byId`. |
+| `unitCoverage(g)` | For each chapter, which files cite it. |
+| `sliceSource(g, { work_ids })` | The part of a group that rests on those volumes. |
+| `revealOf(g, record)` | `{ exists, text }`: the volume where a thing first appears, and the volume after which its text gives nothing away. |
+| `sheetBooks(g, sheetId)`, `sheetTours(g, sheetId)` | The journeys and tours one sheet draws. |
+| `sheetWords(g, sheetId)` | `say(key)` and `road(id)`: a sheet’s captions and road names. |
+| `tagSheet(g, sheetId, docs)` | Puts ids, evidence and `reveal` on a finished sheet. [The fields](maps.md#keys-into-sources) are in the map specification. |
+
+A thing exists for a reader from the first volume that cites it. Its text may use anything up to the last volume it cites, so it is safe only after that one. Volumes count in reading order. Where the citations give the wrong answer, set `reveal_work_id`.
+
+## What the checker checks
+
+- Every file fits its schema.
+- Every reference leads to a record of the right kind. A new `_id` field that the checker has no rule for stops it.
+- Ids are unique, and nothing lies inside itself.
+- Every locator names chapters and pages the volume has, and shares a chapter with its `refs`.
+- A page needs an edition with printed pages in the manifest. Without them, cite the chapter alone or a paragraph, as in `Ch. 3, ¶37`.
+- Every scene, visit, event and frame cites its own volume. At least 95 in 100 chapters of each volume are cited.
+- Story order and reading order are real orders.
+- Every text a sheet prints stands in the sources, terrain included. So does every name or note typed into a renderer.
+- Running the generator again gives the bytes that are in `data/`.
+- No file holds a local path, an ebook file name or a hash.
+
+It warns when an event falls outside the life of someone who is there, since that may be a ghost. It prints how many things it looked at. If it looked at none, it fails.
+
+It cannot know whether a note is true. `claims.py` does that, below.
+
+## Where the facts come from
+
+Nobody writes these files from memory. The books and everything close to them are in `$CORPUS`, which is private. A fact passes through three steps on its way here.
+
+1. **Units.** One file for each chapter: `$CORPUS/units/<group>/<work>/<unit>.json`. A reader who saw only that chapter wrote down its people, places, scenes, moves and objects. Every row has `p`, the numbers of its paragraphs. The schema is `$CORPUS/schema/unit.schema.json`.
+2. **The registry.** `$CORPUS/registry/<group>/` joins the units. It decides which names are one person and links scenes across chapters. Every row of every unit is kept, merged or set aside with a reason.
+3. **These files.** Each record is written fresh, in plain words, with the cited paragraphs open. It keeps the chapter and the page. The paragraph numbers stay behind.
+
+The way back is kept too. `$CORPUS/evidence/<group>.jsonl` gives the paragraphs behind each record, by the path of the record: `chronology/events/pf-abbot-gate`. So an id here should not change without a reason. `python3 $CORPUS/tools/claims.py extract --group <group>` lists every sentence a reader can open beside its paragraphs, for someone else to judge.
+
+Units in the manifest carry the same names as units in `$CORPUS`. That is why the public checker can refuse a chapter that does not exist without seeing the book.
+
+If a fact is missing, read the chapter again and add it to the unit first. Then bring it here.
+
+## Older groups
+
+The first version of this format joined records by name. `tools/migrate-sources.js` turned it into this one. It needs a table of each volume’s units, made from `$CORPUS`, so it cannot run from this repository alone. No group still uses the first version.

@@ -12,7 +12,11 @@ const {
   scopeFilter,
   writeJSON,
   writeStage,
+  resolveSheetDir,
+  sheetTours,
+  eventActors,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const TRACK_TINT = {
   "modern-frame": "#9c3543",
@@ -59,8 +63,8 @@ const REGION_BOX = {
   "tl-reg-parishes": [1090, 80, 290, 820],
 };
 
-function buildTimeline() {
-  const dir = path.join(DATA, "pirate-freedom-timeline");
+function buildTimeline(outBase) {
+  const dir = resolveSheetDir("pirate-freedom-timeline", outBase);
   const { group, sheet, buildSourceIndex } = loadPirateFreedomSheet("pirate-freedom-timeline");
   const ch = group.chronology;
   const src = buildSourceIndex(sheet.sources);
@@ -97,7 +101,7 @@ function buildTimeline() {
     ticks: scopedEras.map((era) => ({
       t: SEGMENT_LAYOUT[era.id].tickT,
       segment: era.id,
-      label: era.tick_label,
+      label: sheet.wording.era_labels[era.id],
       major: true,
     })),
   };
@@ -106,17 +110,17 @@ function buildTimeline() {
   const events = scopedEvents.map((e) => ({
     id: e.id,
     name: e.name,
-    track: e.track,
+    track: e.track_id,
     t: e.t,
     ...(EVENT_OFFSET[e.id] ? { offset: EVENT_OFFSET[e.id] } : {}),
     readingOrder: e.reading_order,
     date: e.calendar_date,
-    axisLabel: e.axis_label,
+    axisLabel: sheet.wording.event_axis_labels[e.id],
     ...(e.major ? { major: true } : {}),
     kind: e.kind,
-    ...(e.explicit_certainty ? { certainty: e.certainty } : {}),
+    ...(e.certainty !== "canonical" ? { certainty: e.certainty } : {}),
     books: e.books,
-    actors: e.actors,
+    actors: eventActors(group, "pirate-freedom-timeline", e),
     locator: e.locator,
     refs: src.refs(e.refs),
     note: e.note,
@@ -126,18 +130,18 @@ function buildTimeline() {
   const spans = scopedSpans.map((sp) => ({
     id: sp.id,
     label: sp.label,
-    track: sp.track,
+    track: sp.track_id,
     t0: sp.t0,
     t1: sp.t1,
     kind: sp.kind,
     books: sp.books,
-    actors: sp.actors,
+    actors: eventActors(group, "pirate-freedom-timeline", sp),
     note: sp.note,
   }));
 
   const links = ch.links.map((lk) => ({
-    from: lk.from,
-    to: lk.to,
+    from: lk.from_id,
+    to: lk.to_id,
     kind: lk.kind,
     label: lk.label,
     certainty: lk.certainty,
@@ -146,6 +150,8 @@ function buildTimeline() {
     refs: src.refs(lk.refs),
     note: lk.note,
   }));
+
+  const actorOf = new Map(sheet.actors.map((a) => [a.entity_id, a.id]));
 
   const geography = {
     chart: "timeline",
@@ -158,17 +164,17 @@ function buildTimeline() {
     scale,
     axis,
     cycle: {
-      closedLoop: ch.cycle_meta.closed_loop,
+      closedLoop: ch.loops.closed,
       topChannelHeight: 94,
       bottomChannelHeight: 94,
-      causalRoots: ch.cycle_meta.causal_roots,
-      loops: ch.cycle_meta.loops.map((lp) => ({
+      causalRoots: ch.loops.root_event_ids,
+      loops: ch.loops.loops.map((lp) => ({
         id: lp.id,
         label: lp.label,
         kind: lp.kind,
         closed: lp.closed,
         eventIds: lp.event_ids,
-        linkIds: lp.link_indices,
+        linkIds: lp.link_ids.map((id) => ch.links.findIndex((lk) => lk.id === id)),
         note: lp.note,
       })),
     },
@@ -183,21 +189,21 @@ function buildTimeline() {
       refs: src.refs(ch.refs),
     },
     dynamic: {
-      defaultProjection: ch.dynamic_meta.default_projection,
-      projections: ch.dynamic_meta.projections,
-      timeUnit: ch.dynamic_meta.time_unit,
-      actors: ch.actors.map((a) => ({
+      defaultProjection: sheet.default_projection,
+      projections: sheet.projections,
+      timeUnit: sheet.time_unit,
+      actors: sheet.actors.map((a) => ({
         id: a.id,
         label: a.label,
         color: ACTOR_COLOR[a.id],
         kind: a.kind,
       })),
-      presets: ch.presets.map((p) => ({
+      presets: sheet.presets.map((p) => ({
         id: p.id,
         label: p.label,
         note: p.note,
         ...(p.loop_id ? { loopId: p.loop_id } : {}),
-        ...(p.actor ? { actor: p.actor } : {}),
+        ...(p.entity_id ? { actor: actorOf.get(p.entity_id) } : {}),
         ...(p.track_ids ? { trackIds: p.track_ids } : {}),
         ...(p.projection ? { projection: p.projection } : {}),
         ...(p.domain ? { domain: p.domain } : {}),
@@ -207,8 +213,8 @@ function buildTimeline() {
   };
 
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const routes = ch.tours.map((tour) => {
-    const visits = tour.visits.map((v) => ({
+  const routes = sheetTours(group, "pirate-freedom-timeline").map((tour) => {
+    const visits = tour.stops.map((v) => ({
       id: v.id,
       place: v.place,
       label: v.label,
@@ -229,7 +235,7 @@ function buildTimeline() {
   const book = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.limits,
+    limits: sheet.books[0].limits,
     sources: bookSrc.list,
     routes,
   };
@@ -254,6 +260,7 @@ function buildTimeline() {
     books: ["vol-01-pirate-freedom.json"],
   };
 
+  tagSheet(group, "pirate-freedom-timeline", { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

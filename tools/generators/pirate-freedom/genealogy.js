@@ -15,7 +15,10 @@ const {
   scopeFilter,
   writeJSON,
   writeStage,
+  resolveSheetDir,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const HOUSE_COLOR = {
   parish: "#9c3543",
@@ -168,8 +171,8 @@ function buildVignetteMarks(id, captionTitle, captionSubtitle) {
   ];
 }
 
-function buildGenealogy() {
-  const dir = path.join(DATA, "pirate-freedom-genealogy");
+function buildGenealogy(outBase) {
+  const dir = resolveSheetDir("pirate-freedom-genealogy", outBase);
   const genealogy = require(path.join(ROOT, "atlas/render/genealogy.js"));
   const { cardRect } = genealogy;
 
@@ -183,7 +186,7 @@ function buildGenealogy() {
     color: HOUSE_COLOR[h.id],
   }));
 
-  const bandSpecs = sheet.band_labels.map((b) => ({
+  const bandSpecs = sheet.groupings.map((b) => ({
     id: b.id,
     label: b.label,
     ...BAND_BOX[b.id],
@@ -199,7 +202,7 @@ function buildGenealogy() {
       name: n.name,
       epithet: n.epithet,
       kind: n.kind,
-      house: n.house,
+      house: n.house_id,
       major: Boolean(n.major),
       ...(lay.solid ? { solid: true } : {}),
       ...(lay.size ? { size: lay.size } : {}),
@@ -216,7 +219,7 @@ function buildGenealogy() {
             })),
           }
         : {}),
-      era: n.era,
+      era: n.era_id || n.period,
       eraOrder: n.era_order,
       generation: lay.generation,
       locator: n.locator,
@@ -249,15 +252,15 @@ function buildGenealogy() {
 
   const scopedUnions = scopeFilter(group.entities.unions, sheet.scope.union_ids);
   const unions = scopedUnions.map((u) => {
-    const rA = cardRect(nodeById.get(u.partners[0]));
-    const rB = cardRect(nodeById.get(u.partners[1]));
+    const rA = cardRect(nodeById.get(u.partner_ids[0]));
+    const rB = cardRect(nodeById.get(u.partner_ids[1]));
     const leftRect = rA.x < rB.x ? rA : rB;
     const rightRect = rA.x < rB.x ? rB : rA;
-    const midY = nodeById.get(u.partners[0]).at[1];
+    const midY = nodeById.get(u.partner_ids[0]).at[1];
     return {
       id: u.id,
       kind: u.kind,
-      partners: u.partners,
+      partners: u.partner_ids,
       at: [round((leftRect.x + leftRect.w + rightRect.x) / 2), midY],
       note: u.note,
     };
@@ -265,13 +268,13 @@ function buildGenealogy() {
 
   const scopedRels = scopeFilter(group.entities.relationships, sheet.scope.relationship_ids);
   const edges = scopedRels.map((e) => {
-    const nFrom = nodeById.get(e.from);
-    const nTo = nodeById.get(e.to);
+    const nFrom = nodeById.get(e.from_id);
+    const nTo = nodeById.get(e.to_id);
     const route = EDGE_ROUTE[e.id] || {};
     const isCrossRow = e.kind === "identity" && Math.abs(nFrom.at[1] - nTo.at[1]) > 24;
     return {
-      from: e.from,
-      to: e.to,
+      from: e.from_id,
+      to: e.to_id,
       kind: e.kind,
       certainty: e.certainty,
       ...(e.layer === "overlay" ? { layer: "overlay" } : {}),
@@ -283,7 +286,7 @@ function buildGenealogy() {
     };
   });
 
-  const dynEras = group.entities.reading_eras.map((e) => ({
+  const dynEras = group.entities.eras.map((e) => ({
     id: e.id,
     order: e.order,
     label: e.label,
@@ -291,7 +294,7 @@ function buildGenealogy() {
     note: e.note,
   }));
 
-  const dynPresets = group.entities.presets.map((p) => ({
+  const dynPresets = sheet.presets.map((p) => ({
     id: p.id,
     label: p.label,
     mode: p.mode,
@@ -304,22 +307,21 @@ function buildGenealogy() {
     note: p.note,
   }));
 
-  const annotations = sheet.annotations_copy.map((a) => ({
+  const annotations = sheet.annotations.map((a) => ({
     ...ANNOTATION_LAYOUT[a.id],
     kind: a.kind,
     title: a.title,
     text: a.text,
   }));
 
-  const vignettes = sheet.vignette_ids.map((vid) => {
-    const m = group.byId.systems_and_motifs.get(vid);
-    if (!m) throw new Error(`Missing vignette motif ${vid}`);
+  const vignettes = sheet.emblems.map((emblem) => {
+    const m = group.byId.systems_and_motifs.get(emblem.system_id);
     return {
       name: m.name,
       note: m.note,
       locator: m.locator,
       refs: src.refs(m.refs),
-      marks: buildVignetteMarks(vid, m.caption_title, m.caption_subtitle),
+      marks: buildVignetteMarks(m.id, emblem.heading, emblem.subheading),
     };
   });
 
@@ -416,18 +418,17 @@ function buildGenealogy() {
   };
 
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const nodeNameById = new Map(rawNodes.map((n) => [n.id, n.name]));
   const guideBook = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.limits,
+    limits: sheet.books[0].limits,
     sources: bookSrc.list,
-    routes: group.entities.tours.map((t) => ({
+    routes: sheetTours(group, "pirate-freedom-genealogy").map((t) => ({
       name: t.name,
       time: t.time,
       ...(t.major ? { major: true } : {}),
       note: t.note,
-      stops: t.entity_ids.map((id) => nodeNameById.get(id)),
+      stops: t.stops.map((s) => s.place),
       refs: bookSrc.refs(t.refs),
     })),
   };
@@ -446,6 +447,7 @@ function buildGenealogy() {
     books: ["pirate-freedom-genealogy.json"],
   };
 
+  tagSheet(group, "pirate-freedom-genealogy", { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

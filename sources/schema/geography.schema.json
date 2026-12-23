@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "geography.schema.json",
+  "title": "Places and the ways between them",
+  "type": "object",
+  "required": [
+    "version",
+    "theaters",
+    "places",
+    "connections",
+    "regions"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "theaters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/theater"
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "named_features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/feature"
+      }
+    },
+    "named_roads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/road"
+      }
+    },
+    "shared_names": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shared"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "theater": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "climate",
+        "scale_clues",
+        "elevation_layers",
+        "lighting_and_atmosphere",
+        "architectural_and_natural_motifs",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "climate": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "scale_clues": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "elevation_layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "lighting_and_atmosphere": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "architectural_and_natural_motifs": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "relative_position",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "relative_position": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "time_rate": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "theater_id",
+        "kind",
+        "estimated",
+        "visited_in_text",
+        "spatial_clues",
+        "material_and_architectural_description",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "theater_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "also_theater_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "layer_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "within_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The place this one is part of."
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "estimated": {
+          "type": "boolean",
+          "description": "True when the text gives no firm position."
+        },
+        "visited_in_text": {
+          "type": "boolean"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "real_geo": {
+          "$ref": "common.schema.json#/$defs/real_geo"
+        },
+        "spatial_clues": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "material_and_architectural_description": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    },
+    "connection": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "directed"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "mode": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "directed": {
+          "type": "boolean"
+        },
+        "break": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the text leaves this leg open."
+        },
+        "duration_or_distance": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "elevation_transition": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "traveler_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Only what the visits do not say. It needs its own refs and locator."
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        }
+      },
+      "additionalProperties": false
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "theater_id",
+        "place_ids",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "theater_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "feature": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "theater_id",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "theater_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "road": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "theater_id",
+        "basis",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "theater_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "basis": {
+          "enum": [
+            "text",
+            "real",
+            "editor"
+          ],
+          "description": "text: the book uses the name. real: a real road the book does not name. editor: a label made for the map."
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "shared": {
+      "type": "object",
+      "required": [
+        "name",
+        "ids"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -14,7 +14,12 @@ const {
   readJSON,
   writeJSON,
   writeStage,
+  resolveSheetDir,
+  sheetBooks,
+  placeTier,
+  legNames,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 function organicCoastFromOctagon(ring) {
   if (ring.length !== 8) return ring;
@@ -197,13 +202,15 @@ const PASSAGE_VIA = {
   "conn-pigeon-island-fort-to-gibraltar": [[998, 755]],
 };
 
-function buildLandMap() {
-  const dir = path.join(DATA, "pirate-freedom");
+function buildLandMap(outBase) {
+  const dir = resolveSheetDir("pirate-freedom", outBase);
   const { group, sheet, buildSourceIndex } = loadPirateFreedomSheet("pirate-freedom");
 
   const baseLand = readJSON(path.join(__dirname, "land-base.json"));
+  const { road } = sheetWords(group, "pirate-freedom");
   const land = {
     ...baseLand,
+    roads: baseLand.roads.map(({ road_id: id, ...line }) => ({ name: road(id), ...line })),
     coast: baseLand.coast.map(organicCoastFromOctagon),
   };
 
@@ -214,7 +221,8 @@ function buildLandMap() {
   const titles = {};
 
   for (const place of scopedPlaces) {
-    if (place.map_tier === "settlement") {
+    const tier = placeTier(sheet, place.id);
+    if (tier === "settlement") {
       const lay = SETTLEMENT_LAYOUT[place.id];
       if (!lay) throw new Error(`Missing SETTLEMENT_LAYOUT for ${place.id}`);
       settlements[place.name] = {
@@ -224,11 +232,11 @@ function buildLandMap() {
         ...(lay.minZoom ? { minZoom: lay.minZoom } : {}),
         kind: place.kind,
       };
-    } else if (place.map_tier === "estimate") {
+    } else if (tier === "estimate") {
       const at = ESTIMATE_AT[place.id];
       if (!at) throw new Error(`Missing ESTIMATE_AT for ${place.id}`);
       estimates[place.name] = at;
-    } else if (place.map_tier === "detail") {
+    } else if (tier === "detail") {
       const lay = DETAIL_LAYOUT[place.id];
       if (!lay) throw new Error(`Missing DETAIL_LAYOUT for ${place.id}`);
       details[place.name] = {
@@ -237,14 +245,14 @@ function buildLandMap() {
         minZoom: lay.minZoom,
         kind: place.kind,
       };
-    } else if (place.map_tier === "title") {
+    } else if (tier === "title") {
       const lay = TITLE_LAYOUT[place.id];
       if (!lay) throw new Error(`Missing TITLE_LAYOUT for ${place.id}`);
       titles[place.name] = [...lay, place.kind];
     }
   }
 
-  const scopedRegions = scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids);
+  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const regions = {};
   for (const reg of scopedRegions) {
     const box = REGION_BOX[reg.id];
@@ -260,7 +268,7 @@ function buildLandMap() {
     symbolScale: 0.62,
     compass: [1182, 162],
     cartouche: [215, 772],
-    scale: { label: sheet.distance_label, width: 200 },
+    scale: { label: sheet.scale_label, width: 200 },
     ships: [
       [255, 198, 0.72],
       [674, 514, 0.76],
@@ -272,19 +280,18 @@ function buildLandMap() {
   };
 
   const scopedConns = scopeFilter(group.geography.connections, sheet.scope.connection_ids);
+  const [srcBook] = sheetBooks(group, "pirate-freedom");
   const passages = scopedConns.map((c) => ({
     from: c.from,
     to: c.to,
     ...(c.mode ? { mode: c.mode } : {}),
     ...(c.directed ? { directed: true } : {}),
-    ...(c.traveler_names ? { names: c.traveler_names } : {}),
+    ...(c.traveler_ids ? { names: legNames([srcBook], c) } : {}),
     ...(c.break ? { break: c.break } : {}),
     ...(PASSAGE_VIA[c.id] ? { via: PASSAGE_VIA[c.id] } : {}),
   }));
 
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const srcBook = group.itineraries.books.find((b) => sheet.scope.book_ids.includes(b.id));
-  if (!srcBook) throw new Error("Missing itinerary book for pirate-freedom");
 
   const routes = srcBook.routes.map((rt) => {
     const outVisits = rt.visits.map((v) => ({
@@ -294,7 +301,7 @@ function buildLandMap() {
       locator: v.locator,
       note: v.note,
       refs: bookSrc.refs(v.refs),
-      ...(v.cross_links ? { links: v.cross_links } : {}),
+      ...(v.links ? { links: v.links } : {}),
     }));
     const refs = [...new Set(outVisits.flatMap((v) => v.refs))];
     return {
@@ -381,6 +388,7 @@ function buildLandMap() {
     books: ["pirate-freedom.json"],
   };
 
+  tagSheet(group, "pirate-freedom", { geography, places, books: [book] });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "land.json"), land);

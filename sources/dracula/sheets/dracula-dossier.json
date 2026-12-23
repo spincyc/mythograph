@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "dracula-dossier",
   "group": "dracula",
   "title": "Dracula",
@@ -50,6 +50,28 @@
     "dr-res-guest"
   ],
   "scope": {
+    "entity_ids": [
+      "count-dracula",
+      "jonathan-harker",
+      "mina-harker",
+      "lucy-westenra",
+      "mrs-westenra",
+      "dr-seward",
+      "van-helsing",
+      "arthur-holmwood",
+      "quincey-morris",
+      "renfield",
+      "three-sisters",
+      "mr-swales",
+      "peter-hawkins",
+      "sister-agatha",
+      "thomas-snelling",
+      "joseph-smollet",
+      "sam-bloxam",
+      "immanuel-hildesheim",
+      "petrof-skinsky",
+      "capt-donelson"
+    ],
     "item_ids": [
       "doc-shorthand",
       "doc-postdated",
@@ -106,34 +128,561 @@
       "motif-blood-vial",
       "motif-wafer",
       "motif-blades"
-    ],
-    "preset_ids": [
-      "preset-all",
-      "preset-archive",
-      "preset-boxes",
-      "preset-blood"
-    ],
-    "entity_ids": [
-      "count-dracula",
-      "jonathan-harker",
-      "mina-harker",
-      "lucy-westenra",
-      "mrs-westenra",
-      "dr-seward",
-      "van-helsing",
-      "arthur-holmwood",
-      "quincey-morris",
-      "renfield",
-      "three-sisters",
-      "mr-swales",
-      "peter-hawkins",
-      "sister-agatha",
-      "thomas-snelling",
-      "joseph-smollet",
-      "sam-bloxam",
-      "immanuel-hildesheim",
-      "petrof-skinsky",
-      "capt-donelson"
     ]
+  },
+  "tours": [
+    {
+      "id": "tour-archive-fire",
+      "name": "How the Archive Survived Fire",
+      "note": "Trace how seven distinct recording media merged into Mina's safe copy before Dracula burned the study.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-archive-fire/doc-shorthand",
+          "item_id": "doc-shorthand",
+          "label": "Pitman shorthand pocketbook",
+          "locator": "Ch. 1, Ch. 4, Ch. 9",
+          "note": "Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
+          "refs": [
+            "dr-ch01",
+            "dr-ch04",
+            "dr-ch09"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-demeter-log",
+          "item_id": "doc-demeter-log",
+          "label": "Bottled addendum & storm press",
+          "locator": "Ch. 7",
+          "note": "Translated from the dead captain’s pocket and pasted alongside Whitby news dispatches detailing thirty-three fatal nights at sea.",
+          "refs": [
+            "dr-ch07"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-seward-cylinders",
+          "item_id": "doc-seward-cylinders",
+          "label": "Seward’s spoken case diary",
+          "locator": "Ch. 5, Ch. 17",
+          "note": "Metal-core dark wax cylinders capture raw emotion yet resist date lookup until Mina transcribes six, then all remaining tubes.",
+          "refs": [
+            "dr-ch05",
+            "dr-ch17"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-waybills",
+          "item_id": "doc-waybills",
+          "label": "Shipping & carter paperwork",
+          "locator": "Ch. 8, Ch. 17, Ch. 20",
+          "note": "Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
+          "refs": [
+            "dr-ch08",
+            "dr-ch17",
+            "dr-ch20"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-mina-manifold",
+          "item_id": "doc-mina-manifold",
+          "label": "Chronological manifold set",
+          "locator": "Ch. 14, Ch. 17",
+          "note": "Mina types shorthand, cylinders, letters, and cuttings simultaneously onto three carbon-backed stacks so the hunters read one shared record.",
+          "refs": [
+            "dr-ch14",
+            "dr-ch17"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-fire-ch21",
+          "item_id": "doc-fire-ch21",
+          "label": "Arson destroys originals",
+          "locator": "Ch. 21-22",
+          "note": "In Ch. XXI Dracula feeds Seward’s wax cylinders and the loose original sheets to the study fireplace; only Mina’s safe duplicate saves the case.",
+          "refs": [
+            "dr-ch21",
+            "dr-ch22"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-vanhelsing-memo",
+          "item_id": "doc-vanhelsing-memo",
+          "label": "Field records on the move",
+          "locator": "Ch. 26-27",
+          "note": "Quincey’s portable typewriter collates Galatz transcripts before Van Helsing switches to longhand notes when snow halts Mina’s pen.",
+          "refs": [
+            "dr-ch26",
+            "dr-ch27"
+          ]
+        },
+        {
+          "id": "tour-archive-fire/doc-closing-note",
+          "item_id": "doc-closing-note",
+          "label": "Hardly one authentic sheet",
+          "locator": "Closing Note",
+          "note": "Jonathan concedes no objective original stands behind the mass of typewriting, asking readers to accept love and witness over proof.",
+          "refs": [
+            "dr-note",
+            "dr-res-klinger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-fifty-boxes",
+      "name": "Counting All Fifty Earth Boxes",
+      "note": "Account for every single crate from Transylvania to Carfax, three London lairs, and sunset in the pass.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-fifty-boxes/box-castle-load",
+          "item_id": "box-castle-load",
+          "label": "50 empty boxes filled",
+          "locator": "Ch. 4",
+          "note": "Two eight-horse leiter-wagons drop empty rope-handled crates; Szgany fill all fifty with chapel earth and haul Dracula inside one.",
+          "refs": [
+            "dr-ch04"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-demeter-whitby",
+          "item_id": "box-demeter-whitby",
+          "label": "Ballast cargo at pier",
+          "locator": "Ch. 7",
+          "note": "Invoiced as common clay atop silver sand, all fifty cases reach Tate Hill Pier and are claimed by solicitor S. F. Billington.",
+          "refs": [
+            "dr-ch07"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-rail-carfax",
+          "item_id": "box-rail-carfax",
+          "label": "King’s Cross to Purfleet",
+          "locator": "Ch. 8, Ch. 17",
+          "note": "Great Northern freight carries the cases overnight from Whitby; Carter Paterson teams place all fifty inside Carfax’s ruined chapel.",
+          "refs": [
+            "dr-ch08",
+            "dr-ch17"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-carfax-29",
+          "item_id": "box-carfax-29",
+          "label": "29 left, 21 moved out",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "Counting the dusty chapel on 1 October exposes twenty-one missing crates; hunters place Sacred Wafer crumbs in all twenty-nine.",
+          "refs": [
+            "dr-ch19",
+            "dr-ch22"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-piccadilly-9",
+          "item_id": "box-piccadilly-9",
+          "label": "Bloxam’s 5 + 4 loads",
+          "locator": "Ch. 20, Ch. 22",
+          "note": "Bought in banknotes by Count de Ville; eight boxes sit in the back dining room and receive wafers, while box #50 has vanished.",
+          "refs": [
+            "dr-ch20",
+            "dr-ch22"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-mile-end-6",
+          "item_id": "box-mile-end-6",
+          "label": "197 Chicksand Street",
+          "locator": "Ch. 20, Ch. 23",
+          "note": "Smollet’s north-east cartload; Lord Godalming and Quincey Morris enter with Dracula’s own bunch of keys and sanctify all six.",
+          "refs": [
+            "dr-ch20",
+            "dr-ch23"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-bermondsey-6",
+          "item_id": "box-bermondsey-6",
+          "label": "Jamaica Lane south shore",
+          "locator": "Ch. 20, Ch. 23",
+          "note": "Smollet’s south-bank cartload; cleansed just ahead of Dracula’s slack-tide Thames crossing on midday 3 October.",
+          "refs": [
+            "dr-ch20",
+            "dr-ch23"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-czarina-1",
+          "item_id": "box-czarina-1",
+          "label": "Czarina Catherine hold",
+          "locator": "Ch. 24-26",
+          "note": "Consigned to Ristics at Varna yet labeled Galatz via Varna, the lone box clears Doolittle’s Wharf on 4 October and lands 29 October.",
+          "refs": [
+            "dr-ch24",
+            "dr-ch25",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-fifty-boxes/box-borgo-sunset",
+          "item_id": "box-borgo-sunset",
+          "label": "River boat to sunset dust",
+          "locator": "Ch. 26-27",
+          "note": "Slovak oarsmen sprint box #50 upriver before Szgany cart it uphill toward the castle; pried open at sunset, Dracula crumbles to dust.",
+          "refs": [
+            "dr-ch26",
+            "dr-ch27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-blood-bond",
+      "name": "Four Donors and the Blood Bond",
+      "note": "Contrast Lucy's four transfusions against Renfield's invitation and Mina's forced communion with Dracula.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-blood-bond/bld-donor-arthur",
+          "item_id": "bld-donor-arthur",
+          "label": "First transfusion (7 Sept)",
+          "locator": "Ch. 10, Ch. 13",
+          "note": "Stalwart young donor chosen first; afterward Arthur feels his blood bound Lucy to him like a true marriage.",
+          "refs": [
+            "dr-ch10",
+            "dr-ch13"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-donor-seward",
+          "item_id": "bld-donor-seward",
+          "label": "Second transfusion (10 Sept)",
+          "locator": "Ch. 10",
+          "note": "Performed under morphia after Lucy relapses; Van Helsing forbids telling Arthur to avoid jealous fear.",
+          "refs": [
+            "dr-ch10"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-donor-vanhelsing",
+          "item_id": "bld-donor-vanhelsing",
+          "label": "Third transfusion (13 Sept)",
+          "locator": "Ch. 11",
+          "note": "When Mrs. Westenra removes the Haarlem blossoms, exhausted Seward operates while the Professor gives his own blood.",
+          "refs": [
+            "dr-ch11"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-donor-quincey",
+          "item_id": "bld-donor-quincey",
+          "label": "Fourth transfusion (18 Sept)",
+          "locator": "Ch. 12",
+          "note": "Following Bersicker’s window smash, Quincey supplies the final blood gift and demands to know what emptied four strong men.",
+          "refs": [
+            "dr-ch12"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-lucy-staking",
+          "item_id": "bld-lucy-staking",
+          "label": "Bloofer Lady staked (29 Sept)",
+          "locator": "Ch. 12, Ch. 15-16",
+          "note": "Nine days after dying on 20 September, Lucy stalks children until Arthur stakes her heart inside the Host-sealed marble tomb.",
+          "refs": [
+            "dr-ch12",
+            "dr-ch15",
+            "dr-ch16"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-renfield-invite",
+          "item_id": "bld-renfield-invite",
+          "label": "Sash opened an inch",
+          "locator": "Ch. 21-22",
+          "note": "Confessing after emergency trephining, Renfield admits letting Dracula inside Seward’s walls before fighting to shield Mina.",
+          "refs": [
+            "dr-ch21",
+            "dr-ch22"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-mina-baptism",
+          "item_id": "bld-mina-baptism",
+          "label": "Forced chest-vein drink",
+          "locator": "Ch. 21",
+          "note": "Dracula drinks from Mina’s throat while Jonathan lies stuporous, then presses her lips to his open chest to bind her will.",
+          "refs": [
+            "dr-ch21"
+          ]
+        },
+        {
+          "id": "tour-blood-bond/bld-wafer-scar",
+          "item_id": "bld-wafer-scar",
+          "label": "Crimson mark & Holy circle",
+          "locator": "Ch. 22, Ch. 27",
+          "note": "A touch of the Host sears Mina’s forehead on 3 October; crumbled wafers later bar her and the sisters alike until Dracula turns to dust.",
+          "refs": [
+            "dr-ch22",
+            "dr-ch27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-telepathy-race",
+      "name": "The Sunrise-Sunset Telepathy Race",
+      "note": "See how Mina's trance guides the hunters toward the steamer while leaking the Varna trap back to Dracula.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-telepathy-race/bld-mina-baptism",
+          "item_id": "bld-mina-baptism",
+          "label": "Forced chest-vein drink",
+          "locator": "Ch. 21, Ch. 23, Ch. 25-26",
+          "note": "Forced mutual feeding creates a two-way sunrise/sunset sensory channel used by both sides.",
+          "refs": [
+            "dr-ch21",
+            "dr-ch23",
+            "dr-ch25",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-telepathy-race/bld-telepathy-link",
+          "item_id": "bld-telepathy-link",
+          "label": "Two-way trance race",
+          "locator": "Ch. 23, Ch. 25-26",
+          "note": "At dawn and dusk Mina hears ship sounds in Dracula’s box, yet on 25 October he spies the Varna ambush back through her mind.",
+          "refs": [
+            "dr-ch23",
+            "dr-ch25",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-telepathy-race/box-czarina-1",
+          "item_id": "box-czarina-1",
+          "label": "Czarina Catherine hold",
+          "locator": "Ch. 25–Ch. 26",
+          "note": "After Mina’s heavy noon sleep on 25 October, the steamer runs five days of fog straight to Galatz.",
+          "refs": [
+            "dr-ch25",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-telepathy-race/doc-vanhelsing-memo",
+          "item_id": "doc-vanhelsing-memo",
+          "label": "Field records on the move",
+          "locator": "Ch. 14, Ch. 17, Ch. 26",
+          "note": "Binds seven disparate media into three synchronized copies, both in Purfleet and at Galatz.",
+          "refs": [
+            "dr-ch14",
+            "dr-ch17",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-telepathy-race/box-borgo-sunset",
+          "item_id": "box-borgo-sunset",
+          "label": "River boat to sunset dust",
+          "locator": "Ch. 23, Ch. 25, Ch. 27",
+          "note": "Two frontier blades cooperate at sunset: Jonathan shears the throat while Quincey pierces the heart.",
+          "refs": [
+            "dr-ch23",
+            "dr-ch25",
+            "dr-ch27"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-all",
+      "label": "All three strands",
+      "item_ids": [
+        "doc-shorthand",
+        "doc-postdated",
+        "doc-demeter-log",
+        "doc-seward-cylinders",
+        "doc-press-clippings",
+        "doc-waybills",
+        "doc-mina-manifold",
+        "doc-fire-ch21",
+        "doc-vanhelsing-memo",
+        "doc-closing-note",
+        "box-castle-load",
+        "box-demeter-whitby",
+        "box-rail-carfax",
+        "box-carfax-29",
+        "box-piccadilly-9",
+        "box-mile-end-6",
+        "box-bermondsey-6",
+        "box-czarina-1",
+        "box-borgo-sunset",
+        "bld-donor-arthur",
+        "bld-donor-seward",
+        "bld-donor-vanhelsing",
+        "bld-donor-quincey",
+        "bld-lucy-staking",
+        "bld-renfield-invite",
+        "bld-mina-baptism",
+        "bld-wafer-scar",
+        "bld-telepathy-link"
+      ]
+    },
+    {
+      "id": "preset-archive",
+      "label": "Papers & fire",
+      "item_ids": [
+        "doc-shorthand",
+        "doc-postdated",
+        "doc-demeter-log",
+        "doc-seward-cylinders",
+        "doc-press-clippings",
+        "doc-waybills",
+        "doc-mina-manifold",
+        "doc-fire-ch21",
+        "doc-vanhelsing-memo",
+        "doc-closing-note"
+      ]
+    },
+    {
+      "id": "preset-boxes",
+      "label": "Fifty earth boxes",
+      "item_ids": [
+        "box-castle-load",
+        "box-demeter-whitby",
+        "box-rail-carfax",
+        "box-carfax-29",
+        "box-piccadilly-9",
+        "box-mile-end-6",
+        "box-bermondsey-6",
+        "box-czarina-1",
+        "box-borgo-sunset"
+      ]
+    },
+    {
+      "id": "preset-blood",
+      "label": "Blood & trance",
+      "item_ids": [
+        "bld-donor-arthur",
+        "bld-donor-seward",
+        "bld-donor-vanhelsing",
+        "bld-donor-quincey",
+        "bld-lucy-staking",
+        "bld-renfield-invite",
+        "bld-mina-baptism",
+        "bld-wafer-scar",
+        "bld-telepathy-link"
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "carfax-29": "Carfax 29",
+      "pic-8": "Pic. 8",
+      "m-e-6": "M.E. 6",
+      "berm-6": "Berm. 6",
+      "50-box-tally-29-8": "50-BOX TALLY · 29 + 8 + 6 + 6 = 49 CLEANSED + 1 ESCAPED",
+      "board-key-hues-borders-connectors": "BOARD KEY · HUES, BORDERS & CONNECTORS",
+      "archive-paper": "Archive & paper",
+      "earth-cargo-50": "Earth cargo (50)",
+      "cleansed-lair-49": "Cleansed lair (49)",
+      "escape-breach": "Escape / breach",
+      "blood-fire-rite": "Blood, fire & rite",
+      "psychic-trance": "Psychic trance",
+      "1890-loss-seam": "1890 & loss seam",
+      "1893-date-anchor": "1893 date anchor",
+      "confirmed-record": "Confirmed record",
+      "disputed-cover-flight": "Disputed, cover, flight",
+      "key-milestone-pivot": "Key milestone / pivot",
+      "sequence-flow": "Sequence / flow",
+      "cover-flight-raid": "Cover, flight, raid",
+      "sea-hold-trance": "Sea-hold trance",
+      "2-way-trance": "2-way trance",
+      "six-recording-media-bound-into": "Six recording media bound into Mina’s three manifold copies and spared inside the safe.",
+      "fifty-crates-shipped-from-castle": "Fifty crates shipped from Castle Dracula, split across four London lairs, and tracked to Borgo Pass.",
+      "four-labeled-transfusions-for-lucy": "Four labeled transfusions for Lucy beside Renfield’s invitation and Mina’s blood-and-trance bond, united by the Sacred Wafer.",
+      "50-boxes": "50 boxes",
+      "1897-7-yrs-1890": "1897 − 7 yrs → 1890?",
+      "names-347-piccadilly": "names 347 Piccadilly",
+      "three-readings": "THREE READINGS",
+      "switch-readings-in-view-1893": "Switch readings in View · 1893, 1890 & Ch. 21",
+      "i-minas-compiled-archive-how": "I. MINA’S COMPILED ARCHIVE · HOW FIRE SPARED THE COPIES",
+      "hearth-fire-ch-21-safe": "Hearth fire (Ch. 21) → safe copy lasts",
+      "pitman-curves-wax-voice": "Pitman curves & wax voice",
+      "ii-fifty-earth-boxes-transylvania": "II. FIFTY EARTH BOXES · TRANSYLVANIA TO BORGO PASS SUNSET",
+      "black-sea-steamer-launch-cart": "Black Sea steamer → launch & cart",
+      "box-50-sunset-dust-6": "Box #50 · sunset dust (6 Nov)",
+      "iii-a-lucy-westenras-four": "III-A. LUCY WESTENRA’S FOUR TRANSFUSIONS",
+      "host-rule": "HOST RULE",
+      "iii-b-minas-bond-trance": "III-B. MINA’S BOND & TRANCE",
+      "four-donors-staked-by-arthur": "Four donors · staked by Arthur",
+      "van-helsings-shared-rule": "Van Helsing’s shared rule",
+      "clears-6-nov-sunset-ch": "Clears 6 Nov sunset (Ch. 22, 27)",
+      "dawn-dusk-ship-varna": "Dawn/dusk · ship ↔ Varna",
+      "2-3-oct-renfield-opens": "2–3 Oct: Renfield opens sash → Mina’s drink → study originals burn"
+    },
+    "item_titles": {
+      "doc-postdated": "Jonathan Harker’s notes (Ch. 4)",
+      "doc-shorthand": "Jonathan Harker’s diary (Ch. 1)",
+      "doc-demeter-log": "Demeter log & press (Ch. 7)",
+      "doc-seward-cylinders": "Dr. John Seward’s wax tubes (Ch. 5)",
+      "doc-press-clippings": "Pall Mall & Westminster",
+      "doc-waybills": "Freight & sale bills (Ch. 8–20)",
+      "doc-mina-manifold": "Mina Harker’s 3-copy set (Ch. 17)",
+      "doc-vanhelsing-memo": "Field papers · Galatz (Ch. 26–27)",
+      "doc-closing-note": "Closing Note (1890 vs. 1897)",
+      "doc-fire-ch21": "Study arson (Ch. 21 · 2–3 Oct)",
+      "box-castle-load": "50 loaded · Castle (Ch. 4)",
+      "box-demeter-whitby": "Demeter → Whitby (Ch. 7)",
+      "box-rail-carfax": "King’s Cross → Carfax",
+      "box-carfax-29": "Carfax chapel (29 · Ch. 19, 22)",
+      "box-piccadilly-9": "347 Piccadilly (9 · Ch. 20, 23)",
+      "box-mile-end-6": "Mile End · 197 Chicksand (6)",
+      "box-bermondsey-6": "Bermondsey · Jamaica Ln (6)",
+      "box-czarina-1": "Czarina Catherine (#50)",
+      "box-borgo-sunset": "Borgo Pass sunset (6 Nov)",
+      "bld-donor-arthur": "#1 Arthur Holmwood (7 Sept)",
+      "bld-donor-seward": "#2 Dr. John Seward (10 Sept)",
+      "bld-donor-vanhelsing": "#3 Prof. Van Helsing (13 Sept)",
+      "bld-donor-quincey": "#4 Quincey Morris (18 Sept)",
+      "bld-lucy-staking": "Lucy Westenra staked",
+      "bld-wafer-scar": "Sacred Wafer & blood rule",
+      "bld-telepathy-link": "Mina Harker’s Trance (Ch. 23)",
+      "bld-mina-baptism": "Mina Harker forced drink",
+      "bld-renfield-invite": "R. M. Renfield opens sash"
+    },
+    "item_texts": {
+      "doc-postdated": "Post-dated 12, 19 & 29 Jun · 1893",
+      "doc-shorthand": "Pitman shorthand · unread by Count",
+      "doc-demeter-log": "Dailygraph · Whitby, 8–9 Aug",
+      "doc-seward-cylinders": "Spoken diary · typed by Mina",
+      "doc-press-clippings": "Ch. 11–14 · Wolf & Bloofer (1893)",
+      "doc-waybills": "Smollet · Billington · Mitchell",
+      "doc-mina-manifold": "Typed carbons · all 6 voices",
+      "doc-vanhelsing-memo": "Mina’s Traveller’s typewriter",
+      "doc-closing-note": "“Hardly one authentic” · 7 yrs on",
+      "doc-fire-ch21": "Originals & wax tubes burned",
+      "box-castle-load": "17–30 Jun · Slovak wagons",
+      "box-demeter-whitby": "Varna 6 Jul → Pier 8 Aug",
+      "box-rail-carfax": "17–21 Aug · £8 2s. 3d. (Ch. 8)",
+      "box-carfax-29": "All 29 wafer-sealed · 1–3 Oct",
+      "box-piccadilly-9": "Bloxam 5+4 · 8 sealed, 1 fled",
+      "box-mile-end-6": "Arthur & Quincey · keys, Ch. 23",
+      "box-bermondsey-6": "South shore · 3 Oct, Ch. 23",
+      "box-czarina-1": "Doolittle’s → Galatz · Ch. 24–26",
+      "box-borgo-sunset": "Jonathan Kukri · Quincey Bowie",
+      "bld-donor-arthur": "Fiancé · Hillingham · Ch. 10",
+      "bld-donor-seward": "Hidden from Arthur · Ch. 10",
+      "bld-donor-vanhelsing": "After garlic cleared · Ch. 11",
+      "bld-donor-quincey": "Vampire-bat clue · Ch. 12",
+      "bld-lucy-staking": "29 Sept · Bloofer Lady · Ch. 16",
+      "bld-wafer-scar": "Seals vault, 49 boxes & scar",
+      "bld-telepathy-link": "Dawn/dusk · hears ship hold",
+      "bld-mina-baptism": "Dracula’s chest · 2–3 Oct, Ch. 21",
+      "bld-renfield-invite": "Ch. 21 · moths & rats invite"
+    }
   }
 }

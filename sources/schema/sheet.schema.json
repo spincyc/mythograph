@@ -1,0 +1,802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sheet.schema.json",
+  "title": "One sheet: what it asks, what it shows and how it is worded",
+  "type": "object",
+  "required": [
+    "version",
+    "sheet_id",
+    "group",
+    "title",
+    "name",
+    "author",
+    "category",
+    "brief",
+    "reader_question",
+    "recommended_form",
+    "note",
+    "sources",
+    "scope"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "sheet_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "group": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "subtitle": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "kicker": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "author": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "category": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "companion": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "lead": {
+      "type": "boolean"
+    },
+    "brief": {
+      "$ref": "common.schema.json#/$defs/text",
+      "description": "The page of docs/briefs the group is written to, or its name."
+    },
+    "reader_question": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "idea": {
+      "$ref": "common.schema.json#/$defs/text",
+      "description": "The one thing the sheet should teach, in a sentence."
+    },
+    "recommended_form": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "note": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "books": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/book"
+      }
+    },
+    "tours": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tour"
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/preset"
+      }
+    },
+    "modes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mode"
+      }
+    },
+    "default_mode": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "groupings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grouping"
+      }
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/annotation"
+      }
+    },
+    "emblems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/emblem"
+      }
+    },
+    "edge_lenses": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "node_kinds": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "all_estimated": {
+      "type": "boolean"
+    },
+    "key_labels": {
+      "$ref": "common.schema.json#/$defs/texts"
+    },
+    "key_entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/labelled"
+      }
+    },
+    "headings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/labelled"
+      }
+    },
+    "region_labels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/named"
+      }
+    },
+    "feature_labels": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "axis_title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "axis_marks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mark"
+      }
+    },
+    "time_unit": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "calendar_title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "edition_label": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "book_order": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "projections": {
+      "$ref": "common.schema.json#/$defs/ids"
+    },
+    "default_projection": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "scale_label": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "scale_units": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "click_action": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "wording": {
+      "$ref": "#/$defs/wording"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "scope": {
+      "description": "The ids this sheet shows.",
+      "type": "object",
+      "properties": {
+        "calendar_seam_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "connection_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "custody_chain_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "detail_place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "epistemic_thread_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "era_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "estimate_place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "event_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "event_link_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "frame_interruption_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "house_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "hypothesis_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "item_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "region_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "relationship_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "road_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "settlement_place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "span_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "system_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "theater_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "title_place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "track_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "union_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    },
+    "wording": {
+      "description": "Short texts that belong to this sheet only: tables by record id, and captions by key.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/texts"
+      }
+    },
+    "book": {
+      "type": "object",
+      "required": [
+        "work_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "unit": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "series": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "limits": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "file": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/route"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "itinerary_id"
+      ],
+      "properties": {
+        "itinerary_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tour": {
+      "type": "object",
+      "required": [
+        "name",
+        "note",
+        "stops"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "role": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "time": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stop"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stop": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "event_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "item_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "heading": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/link"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "event_id"
+          ]
+        },
+        {
+          "required": [
+            "item_id"
+          ]
+        },
+        {
+          "required": [
+            "entity_id"
+          ]
+        }
+      ]
+    },
+    "preset": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "default": {
+          "type": "boolean"
+        },
+        "mode": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "projection": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "domain": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "fit_axes": {
+          "type": "boolean"
+        },
+        "lens_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "hypothesis_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "focus_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "loop_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "band_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "edge_lens": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "direction": {
+          "enum": [
+            "in",
+            "out",
+            "both"
+          ]
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "era": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "era_mode": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "show_forms": {
+          "type": "boolean"
+        },
+        "readings": {
+          "$ref": "#/$defs/flags"
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "union_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "relationship_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "house_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "era_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "track_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "event_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "link_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "item_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "mode": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "summary_title",
+        "summary_text",
+        "note",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "summary_title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "summary_text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "id",
+        "entity_id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The key used in addresses."
+        },
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "track_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "grouping": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotation": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "emblem": {
+      "type": "object",
+      "required": [
+        "id",
+        "subheading"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "system_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "heading": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "subheading": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "labelled": {
+      "type": "object",
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "lens_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    },
+    "named": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mark": {
+      "type": "object",
+      "required": [
+        "t",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "t": {
+          "type": "number"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

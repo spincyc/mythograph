@@ -10,7 +10,7 @@ const path = require("node:path");
 const { round, smooth, group, shape, line } = require("../../kit/shapes");
 const { house, bridge } = require("../../kit/buildings");
 const { faults, weigh, tidy } = require("../../kit/write");
-const { loadSheetSource, buildSourceIndex, resolveCitations, scopeFilter } = require("../../kit/source");
+const { loadSourceGroup, loadSheetSource, sheetWords, buildSourceIndex, resolveCitations, scopeFilter, sheetBooks, placeTier, legNames, tagSheet } = require("../../kit/source");
 const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
 const SHEET_ID = "sorcerers-house-medicine-man";
@@ -77,15 +77,15 @@ const REGION_BOX = {
 };
 
 const ROUTE_TINT = {
-  "sorcerers-house-valley-rt-01": "#9e3b2e",
-  "sorcerers-house-valley-rt-02": "#2e6b72",
-  "sorcerers-house-valley-rt-03": "#48598a",
-  "sorcerers-house-valley-rt-04": "#7a5328",
-  "sorcerers-house-valley-rt-05": "#6d3b66",
-  "sorcerers-house-valley-rt-06": "#3e7850",
-  "sorcerers-house-valley-rt-07": "#2e7b7e",
-  "sorcerers-house-valley-rt-08": "#946b2d",
-  "sorcerers-house-valley-rt-09": "#584b6e",
+  "sorcerers-house/bax_dunn": "#9e3b2e",
+  "sorcerers-house/doris_griffin": "#2e6b72",
+  "sorcerers-house/george_dunn": "#48598a",
+  "sorcerers-house/zwart_black": "#7a5328",
+  "sorcerers-house/lupine": "#6d3b66",
+  "sorcerers-house/kate_finn": "#3e7850",
+  "sorcerers-house/cathy_ruth": "#2e7b7e",
+  "sorcerers-house/orizia_pogach": "#946b2d",
+  "sorcerers-house/nicholas_butler": "#584b6e",
 };
 
 const PASSAGE_VIA = {
@@ -528,10 +528,11 @@ function buildValley(outBase) {
   const ridges = [];
 
   // ---- 6. ROADS & CIVIC GRID ----
+  const { road } = sheetWords(loadSourceGroup(GROUP_ID), SHEET_ID);
   const roads = [
     // Riverpath Road (south bank: Medicine Man -> Riverman -> Black House -> 2 mi downriver -> Port Saint Jude)
     {
-      name: "Riverpath Road",
+      name: road("road-riverpath"),
       kind: "road",
       points: smoothLine(
         [
@@ -555,7 +556,7 @@ function buildValley(outBase) {
     },
     // State Route 37 (crosses river north at Port Saint Jude bridge, runs upriver past Skotos Strip)
     {
-      name: "State Route 37",
+      name: road("road-state-route-37"),
       kind: "highway",
       points: smoothLine(
         [
@@ -579,7 +580,7 @@ function buildValley(outBase) {
     },
     // Eastern Regional Highway (Port Saint Jude north bank toward George & Millie's City & Lake Home)
     {
-      name: "Eastern State Highway",
+      name: road("road-eastern-state-highway"),
       kind: "highway",
       points: smoothLine(
         [
@@ -595,7 +596,7 @@ function buildValley(outBase) {
     },
     // Greenwood Road (west edge of Skotos Strip)
     {
-      name: "Greenwood Road",
+      name: road("road-greenwood"),
       kind: "road",
       points: smoothLine(
         [
@@ -609,7 +610,7 @@ function buildValley(outBase) {
     },
     // Old Willow Road (east edge of Skotos Strip)
     {
-      name: "Old Willow Road",
+      name: road("road-old-willow"),
       kind: "road",
       points: smoothLine(
         [
@@ -623,7 +624,7 @@ function buildValley(outBase) {
     },
     // Broad Street (Medicine Man downtown spine)
     {
-      name: "Broad Street",
+      name: road("road-broad"),
       kind: "avenue",
       points: smoothLine(
         [
@@ -637,7 +638,7 @@ function buildValley(outBase) {
     },
     // Wilson Street (north-south across downtown past 271 Wilson)
     {
-      name: "Wilson Street",
+      name: road("road-wilson"),
       kind: "street",
       points: smoothLine(
         [
@@ -651,7 +652,7 @@ function buildValley(outBase) {
     },
     // Railway Road (rail spur from western edge past 271 Wilson & south town)
     {
-      name: "Railway Road",
+      name: road("road-railway"),
       kind: "rail",
       points: smoothLine(
         [
@@ -669,7 +670,7 @@ function buildValley(outBase) {
     },
     // Walnut Street (south residential street passing 811 Walnut)
     {
-      name: "Walnut Street",
+      name: road("road-walnut"),
       kind: "street",
       points: smoothLine(
         [
@@ -683,7 +684,7 @@ function buildValley(outBase) {
     },
     // Western Approach & Airport Highway (Building 19 -> Medicine Man -> AAAA Autos -> Airport)
     {
-      name: "Western Highway",
+      name: road("road-western-highway"),
       kind: "highway",
       points: smoothLine(
         [
@@ -696,7 +697,7 @@ function buildValley(outBase) {
       ),
     },
     {
-      name: "Airport Road",
+      name: road("road-airport"),
       kind: "road",
       points: smoothLine(
         [
@@ -710,7 +711,7 @@ function buildValley(outBase) {
     },
     // Country Highway South to Brompton Lake (daytime paved route to Lakeshore Inn)
     {
-      name: "Brompton County Road",
+      name: road("road-brompton-county"),
       kind: "road",
       points: smoothLine(
         [
@@ -725,7 +726,7 @@ function buildValley(outBase) {
     },
     // Narrowing Unmapped Road & Warped Return Track (Kiki's path -> Lakeshore -> Ruined Church -> Wolf-Pack Road)
     {
-      name: "Narrowing Unmapped Road",
+      name: road("road-narrowing-unmapped"),
       kind: "track",
       points: smoothLine(
         [
@@ -739,7 +740,7 @@ function buildValley(outBase) {
       ),
     },
     {
-      name: "Brompton South Track",
+      name: road("road-brompton-south-track"),
       kind: "track",
       points: smoothLine(
         [
@@ -758,7 +759,7 @@ function buildValley(outBase) {
     },
     // Inland Country Road (Black House -> Martha Murrey's [~7 mi] -> Gun Range -> Port Saint Jude)
     {
-      name: "Inland Country Road",
+      name: road("road-inland-country"),
       kind: "road",
       points: smoothLine(
         [
@@ -864,9 +865,10 @@ function buildValley(outBase) {
   const details = {};
 
   for (const p of scopeFilter(srcGroup.geography.places, sheet.scope.place_ids)) {
+    const tier = placeTier(sheet, p.id);
     const lay = PLACE_LAYOUT[p.id];
     if (!lay) throw new Error(`Missing PLACE_LAYOUT for ${p.id}`);
-    if (p.place_role === "settlement") {
+    if (tier === "settlement") {
       settlements[p.name] = {
         at: lay.at,
         offset: lay.offset,
@@ -874,9 +876,9 @@ function buildValley(outBase) {
         ...(p.major ? { major: true } : {}),
         kind: p.kind,
       };
-    } else if (p.place_role === "estimate") {
+    } else if (tier === "estimate") {
       estimates[p.name] = lay.at;
-    } else if (p.place_role === "detail") {
+    } else if (tier === "detail") {
       details[p.name] = {
         at: lay.at,
         offset: lay.offset,
@@ -892,7 +894,7 @@ function buildValley(outBase) {
   }
 
   const regions = {};
-  for (const reg of scopeFilter(srcGroup.geography.regions_of_interest, sheet.scope.region_ids)) {
+  for (const reg of scopeFilter(srcGroup.geography.regions, sheet.scope.region_ids)) {
     regions[reg.name] = REGION_BOX[reg.id];
   }
 
@@ -914,13 +916,14 @@ function buildValley(outBase) {
   };
 
   // ---- 10. PASSAGES (topological records from geography.connections + visual bends) ----
+  const [bookSrc] = sheetBooks(srcGroup, SHEET_ID);
   const passages = scopeFilter(srcGroup.geography.connections, sheet.scope.connection_ids).map((c) => {
     if (c.break) {
       return {
         from: c.from,
         to: c.to,
         directed: true,
-        ...(c.traveler_names ? { names: c.traveler_names } : {}),
+        ...(c.traveler_ids ? { names: legNames([bookSrc], c) } : {}),
         break: c.break,
       };
     }
@@ -933,15 +936,13 @@ function buildValley(outBase) {
   });
 
   // ---- 11. NINE SINGLE-CHARACTER ROUTES FROM itineraries.json ----
-  const bookSrc = srcGroup.itineraries.books.find((b) => b.id === sheet.scope.book_ids[0]);
-  if (!bookSrc) throw new Error(`Missing itinerary book ${sheet.scope.book_ids[0]}`);
   const validEvents = new Set(srcGroup.chronology.events.map((e) => e.id));
   const validItems = new Set(srcGroup.structures.items.map((i) => i.id));
   const st = buildSourceIndex(srcGroup);
 
   const routes = bookSrc.routes.map((rt) => {
     const outVisits = rt.visits.map((v) => {
-      for (const lk of v.cross_links || []) {
+      for (const lk of v.links || []) {
         const ev = String(lk.hash || "").match(/^#sorcerers-house-timeline\?event=(.+)$/);
         const it = String(lk.hash || "").match(/^#sorcerers-house-letters\?item=(.+)$/);
         if (ev && !validEvents.has(ev[1])) throw new Error(`Unknown timeline event ID: ${ev[1]}`);
@@ -954,7 +955,7 @@ function buildValley(outBase) {
         locator: v.locator,
         note: v.note,
         refs: st.refs(v.refs),
-        ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+        ...(v.links && v.links.length ? { links: v.links } : {}),
       };
     });
     const refs = [...new Set(outVisits.flatMap((v) => v.refs))];
@@ -1048,6 +1049,7 @@ function buildValley(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(srcGroup, SHEET_ID, { geography, places, books: [book] });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "land.json"), land);

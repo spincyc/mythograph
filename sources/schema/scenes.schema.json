@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenes.schema.json",
+  "title": "The spine: what happens, where, and who is there",
+  "type": "object",
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "work_id",
+        "unit",
+        "order",
+        "story_order",
+        "title",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "unit": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "A unit of that volume."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Place in the telling."
+        },
+        "story_order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Place in story time."
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "place_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "no_place": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the scene has no place on a map."
+        },
+        "other_places": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": "Places the text names that are not in geography.json."
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "pirate-freedom-genealogy",
   "group": "pirate-freedom",
   "title": "Pirate Freedom",
@@ -13,7 +13,6 @@
   "reader_question": "Who are the real named figures across both centuries, how are they bound by kin, disguise, command, and murder, and which identities must never be merged?",
   "recommended_form": "genealogy",
   "note": "Forty-six named figures from Pirate Freedom across five horizontal bands and nine reading eras. Father Chris’s four lives share one card without collapsing Brother Ignacio; Sabina Guzmán and Estrellita never merge; both narrated marriages stay childless; and all sixty-two kinship, crew, and contested ties surface at overview zoom.",
-  "limits": "All forty-six cards represent named human figures from Gene Wolfe’s Pirate Freedom (Tor Books, 2007). Sabina Guzmán and Estrellita remain separate people; Father Chris’s planned crossing as Brother Ignacio ends unnarrated on the Miami flight; and neither marriage union attaches an unconfirmed child.",
   "sources": [
     "pf-ch01",
     "pf-ch09",
@@ -54,62 +53,6 @@
     "pf-ch30",
     "sec-contastorie",
     "sec-crookall"
-  ],
-  "band_labels": [
-    {
-      "id": "parish",
-      "label": "Hispaniola exiles, abbey and modern parishes",
-      "kind": "generation"
-    },
-    {
-      "id": "rivals",
-      "label": "Rival captains, Havana father and the time-seam",
-      "kind": "generation"
-    },
-    {
-      "id": "spine",
-      "label": "Captains, Chris, Coruña marriages and stowaway terror",
-      "kind": "generation"
-    },
-    {
-      "id": "crew",
-      "label": "Magdelena, Rosa crew and Castillo Blanco captives",
-      "kind": "realm"
-    },
-    {
-      "id": "outer",
-      "label": "Azuka’s circle and Sabina’s officer watch",
-      "kind": "realm"
-    }
-  ],
-  "annotations_copy": [
-    {
-      "id": "ann-four-lives",
-      "kind": "note",
-      "title": "Four lives and the seam",
-      "text": "Father Chris holds all four names on one card. Brother Ignacio stays separate while Sabina Guzmán and Estrellita never merge."
-    },
-    {
-      "id": "ann-open-return",
-      "kind": "paradox",
-      "title": "Open return and disputes",
-      "text": "Chris plans to enter the abbey as Ignacio on his Miami flight. Claims tying Burt, Lesage, or Ignacio to Chris’s father or Valentin remain disputed."
-    }
-  ],
-  "key_labels": {
-    "bootstrap": "Open return",
-    "counterpart": "Father theory?",
-    "substitution": "Cave killer?"
-  },
-  "vignette_ids": [
-    "vignette-watch-cross",
-    "vignette-twin-masks"
-  ],
-  "edge_lenses": [
-    "all",
-    "blood",
-    "political",
-    "ontological"
   ],
   "scope": {
     "house_ids": [
@@ -238,5 +181,375 @@
       "vignette-watch-cross",
       "vignette-twin-masks"
     ]
+  },
+  "books": [
+    {
+      "work_id": "pirate-freedom",
+      "limits": "All forty-six cards represent named human figures from Gene Wolfe’s Pirate Freedom (Tor Books, 2007). Sabina Guzmán and Estrellita remain separate people; Father Chris’s planned crossing as Brother Ignacio ends unnarrated on the Miami flight; and neither marriage union attaches an unconfirmed child."
+    }
+  ],
+  "tours": [
+    {
+      "name": "Abbey, parishes and open Ignacio plan",
+      "major": true,
+      "time": "Preface, Ch. 1, 14, 20–22 & 34",
+      "note": "Traces Chris’s Sicilian-American father, the Abbot, abbey teachers Fr. Luis and Fr. Patrizio, modern parish clergy Bishop Scully, Fr. Houdek, Fr. Phil, and Fr. Wahl, and silent Brother Ignacio without closing the return loop.",
+      "refs": [
+        "pf-preface",
+        "pf-ch01",
+        "pf-ch14",
+        "pf-ch20",
+        "pf-ch21",
+        "pf-ch22",
+        "pf-ch34"
+      ],
+      "stops": [
+        {
+          "entity_id": "dad"
+        },
+        {
+          "entity_id": "abbot"
+        },
+        {
+          "entity_id": "luis"
+        },
+        {
+          "entity_id": "patrizio"
+        },
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        },
+        {
+          "entity_id": "scully"
+        },
+        {
+          "entity_id": "houdek"
+        },
+        {
+          "entity_id": "phil"
+        },
+        {
+          "entity_id": "wahl"
+        },
+        {
+          "entity_id": "penitent"
+        }
+      ]
+    },
+    {
+      "name": "Coruña swap, Castillo Blanco and Veracruz",
+      "major": true,
+      "time": "Ch. 4, 10, 15–19, 23 & 34",
+      "note": "Follows how Señor’s parrot errand links Sabina Guzmán (Novia), abusive stowaway Jaime Guzmán, maid Estrellita, Don José, candid passenger Pilar, and Capt. Carlos Ojeda across the Ch. 18 unmasking and Cow Island fire.",
+      "refs": [
+        "pf-ch04",
+        "pf-ch10",
+        "pf-ch15",
+        "pf-ch16",
+        "pf-ch17",
+        "pf-ch18",
+        "pf-ch19",
+        "pf-ch23",
+        "pf-ch34"
+      ],
+      "stops": [
+        {
+          "entity_id": "senor"
+        },
+        {
+          "entity_id": "novia"
+        },
+        {
+          "entity_id": "jaime"
+        },
+        {
+          "entity_id": "estrellita"
+        },
+        {
+          "entity_id": "jose"
+        },
+        {
+          "entity_id": "pilar"
+        },
+        {
+          "entity_id": "ojeda"
+        },
+        {
+          "entity_id": "alvarez"
+        },
+        {
+          "entity_id": "vanderhorst"
+        }
+      ]
+    },
+    {
+      "name": "Magdelena and Sabina crew",
+      "major": true,
+      "time": "Preface & Ch. 6–34",
+      "note": "Tracks officers and freed hands across New Ark, Magdelena, Rosa, Castillo Blanco, and Santa Sabina de Roma—including Azuka, Mzwilili (Willy), murdered mutineer Michet, distinct mates Bouton and Boucher, Mahu, Big Ned, O’Leary, and Hoodahs.",
+      "refs": [
+        "pf-preface",
+        "pf-ch06",
+        "pf-ch10",
+        "pf-ch12",
+        "pf-ch13",
+        "pf-ch15",
+        "pf-ch20",
+        "pf-ch26",
+        "pf-ch29",
+        "pf-ch32",
+        "pf-ch33",
+        "pf-ch34"
+      ],
+      "stops": [
+        {
+          "entity_id": "rombeau"
+        },
+        {
+          "entity_id": "jarden"
+        },
+        {
+          "entity_id": "azuka"
+        },
+        {
+          "entity_id": "willy"
+        },
+        {
+          "entity_id": "michet"
+        },
+        {
+          "entity_id": "bouton"
+        },
+        {
+          "entity_id": "boucher"
+        },
+        {
+          "entity_id": "redjack"
+        },
+        {
+          "entity_id": "ben"
+        },
+        {
+          "entity_id": "pete"
+        },
+        {
+          "entity_id": "mahu"
+        },
+        {
+          "entity_id": "bigneed"
+        },
+        {
+          "entity_id": "oleary"
+        },
+        {
+          "entity_id": "hoodahs"
+        }
+      ]
+    },
+    {
+      "name": "Captain Burt’s fleet, buccaneers and rivals",
+      "time": "Ch. 3, 5, 7–10, 19, 21 & 24–33",
+      "note": "Maps Capt. Abraham Burt’s allies and rivals across Tortuga, Hispaniola, Darien, and Río Hato: Gov. d’Ogeron, Hal Harker, Gosling, Capt. Lesage, Valentin, Melind, Gagne, breakaway Dobkin and Cox, Pinkie, and Yancy.",
+      "refs": [
+        "pf-ch03",
+        "pf-ch05",
+        "pf-ch07",
+        "pf-ch08",
+        "pf-ch10",
+        "pf-ch21",
+        "pf-ch24",
+        "pf-ch25",
+        "pf-ch26",
+        "pf-ch27",
+        "pf-ch33"
+      ],
+      "stops": [
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "ogeron"
+        },
+        {
+          "entity_id": "harker"
+        },
+        {
+          "entity_id": "gosling"
+        },
+        {
+          "entity_id": "lesage"
+        },
+        {
+          "entity_id": "valentin"
+        },
+        {
+          "entity_id": "melind"
+        },
+        {
+          "entity_id": "gagne"
+        },
+        {
+          "entity_id": "dobkin"
+        },
+        {
+          "entity_id": "cox"
+        },
+        {
+          "entity_id": "pinkie"
+        },
+        {
+          "entity_id": "yancy"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "kin",
+      "label": "Kinship and childless unions",
+      "mode": "atlas",
+      "note": "Isolates Chris’s father, the two childless narrated marriages (Jaime and Sabina; Chris and Sabina), and Rosa’s romantic triangle.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch34"
+      ],
+      "edge_lens": "blood"
+    },
+    {
+      "id": "contested",
+      "label": "Masks, time-seam and disputes",
+      "mode": "atlas",
+      "show_forms": true,
+      "note": "Highlights Chris’s four attested lives, his mistaken recognition of Estrellita, his open plan to become Ignacio, and contested Urth #5248 / Contastorie theories.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch18",
+        "pf-ch21",
+        "pf-ch34",
+        "sec-urth-5248",
+        "sec-contastorie"
+      ],
+      "edge_lens": "ontological"
+    },
+    {
+      "id": "chris-cone",
+      "label": "Father Chris’s direct circle",
+      "mode": "cone",
+      "focus_id": "chris",
+      "direction": "both",
+      "depth": 1,
+      "show_forms": true,
+      "note": "Centers directly on Father Chris across Havana abbey teachers, modern parish clergy, Sabina, Brother Ignacio, Burt, Azuka, and his crew.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch34"
+      ],
+      "edge_lens": "all"
+    },
+    {
+      "id": "spine-panel",
+      "label": "Central spine and Coruña marriages",
+      "mode": "panel",
+      "band_id": "spine",
+      "show_forms": true,
+      "note": "Expands the central spine linking Capt. Burt, Dobkin, Cox, Pinkie, Father Chris, Sabina Guzmán, Jaime Guzmán, Ben Benson, and Pete.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch34"
+      ]
+    },
+    {
+      "id": "crew-panel",
+      "label": "Magdelena crew and Castillo Blanco",
+      "mode": "panel",
+      "band_id": "crew",
+      "show_forms": true,
+      "note": "Focuses on Azuka, Paul Jarden, Michet, Rombeau, Hoodahs, Estrellita’s Señora guise, Don José, Capt. Ojeda, and Pilar.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch34"
+      ]
+    },
+    {
+      "id": "parish-panel",
+      "label": "Exiles, abbey and modern parishes",
+      "mode": "panel",
+      "band_id": "parish",
+      "show_forms": true,
+      "note": "Focuses on Valentin, Melind, Gagne, abbey instructors Fr. Luis and Fr. Patrizio, the Saturday Penitent, Fr. Wahl, Bishop Scully, Fr. Houdek, and Fr. Phil.",
+      "refs": [
+        "pf-ch01",
+        "pf-ch34"
+      ]
+    }
+  ],
+  "groupings": [
+    {
+      "id": "parish",
+      "label": "Hispaniola exiles, abbey and modern parishes",
+      "kind": "generation"
+    },
+    {
+      "id": "rivals",
+      "label": "Rival captains, Havana father and the time-seam",
+      "kind": "generation"
+    },
+    {
+      "id": "spine",
+      "label": "Captains, Chris, Coruña marriages and stowaway terror",
+      "kind": "generation"
+    },
+    {
+      "id": "crew",
+      "label": "Magdelena, Rosa crew and Castillo Blanco captives",
+      "kind": "realm"
+    },
+    {
+      "id": "outer",
+      "label": "Azuka’s circle and Sabina’s officer watch",
+      "kind": "realm"
+    }
+  ],
+  "edge_lenses": [
+    "all",
+    "blood",
+    "political",
+    "ontological"
+  ],
+  "annotations": [
+    {
+      "id": "ann-four-lives",
+      "kind": "note",
+      "title": "Four lives and the seam",
+      "text": "Father Chris holds all four names on one card. Brother Ignacio stays separate while Sabina Guzmán and Estrellita never merge."
+    },
+    {
+      "id": "ann-open-return",
+      "kind": "paradox",
+      "title": "Open return and disputes",
+      "text": "Chris plans to enter the abbey as Ignacio on his Miami flight. Claims tying Burt, Lesage, or Ignacio to Chris’s father or Valentin remain disputed."
+    }
+  ],
+  "emblems": [
+    {
+      "id": "vignette-watch-cross",
+      "system_id": "vignette-watch-cross",
+      "heading": "Vanished Watch & Abbey Cross",
+      "subheading": "Four lives on one card · Ignacio apart"
+    },
+    {
+      "id": "vignette-twin-masks",
+      "system_id": "vignette-twin-masks",
+      "heading": "Twin Masks & Disputed Compass",
+      "subheading": "Forty-six cast · contested links marked"
+    }
+  ],
+  "key_labels": {
+    "bootstrap": "Open return",
+    "counterpart": "Father theory?",
+    "substitution": "Cave killer?"
   }
 }

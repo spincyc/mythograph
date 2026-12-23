@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "war-worlds",
   "group": "war-worlds",
   "title": "The War of the Worlds",
@@ -142,9 +142,6 @@
       "reg-barnet-chelmsford",
       "reg-blackwater-naval"
     ],
-    "book_ids": [
-      "war-worlds-invasion"
-    ],
     "entity_ids": [
       "narrator",
       "narrator-wife",
@@ -169,10 +166,70 @@
       "sys-tripod",
       "sys-thunder-child"
     ],
-    "preset_ids": [
-      "preset-all-routes",
-      "preset-narrator-arc",
-      "preset-brother-exodus"
+    "road_ids": [
+      "road-lswr-main-line",
+      "road-great-northern-railway",
+      "road-great-eastern-railway",
+      "road-essex-escape",
+      "road-portsmouth",
+      "road-leatherhead",
+      "road-ostend-steamer-crossing"
     ]
+  },
+  "books": [
+    {
+      "id": "war-worlds-invasion",
+      "work_id": "the-war-of-the-worlds",
+      "title": "The War of the Worlds",
+      "unit": "book",
+      "series": "The War of the Worlds",
+      "limits": "All 28 units spanning Surrey, London, and the Blackwater coast.",
+      "routes": [
+        {
+          "itinerary_id": "the-war-of-the-worlds/narrator",
+          "major": true,
+          "aliases": [
+            "Philosophical writer"
+          ],
+          "time": "Pre-landing vigil through Day 21+ return",
+          "note": "Unbroken arc from Ottershaw across Surrey, Sheen, and Dead London back to Maybury Hill.",
+          "refs": [
+            "ww-b1-ch01",
+            "ww-b1-ch12",
+            "ww-b2-ch01",
+            "ww-b2-ch09"
+          ]
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/narrator-brother"
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/artilleryman"
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/curate",
+          "major": true,
+          "aliases": [
+            "Weybridge curate"
+          ],
+          "time": "Day 3 Walton meeting through Day 9 Sheen capture",
+          "note": "Refuses calm survival from Weybridge to Sheen, collapsing inside the crater ruin.",
+          "refs": [
+            "ww-b1-ch13",
+            "ww-b1-ch15",
+            "ww-b2-ch01",
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/mrs-elphinstone"
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "to-ostend": "to Ostend →"
+    }
   }
 }

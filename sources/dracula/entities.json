@@ -1,23 +1,22 @@
 {
-  "version": 1,
+  "version": 2,
   "houses": [
     {
       "id": "circle-of-light",
       "name": "The Hunting Circle",
       "kind": "faction",
-      "era": "1890s",
       "note": "Six allies bound over Van Helsing's golden crucifix to destroy Dracula and protect Mina's soul.",
       "locator": "Ch. 18-27",
       "refs": [
         "dr-ch18",
         "dr-ch27"
-      ]
+      ],
+      "period": "1890s"
     },
     {
       "id": "dracula-circle",
       "name": "Castle Dracula & Vassals",
       "kind": "faction",
-      "era": "ancient-to-1890s",
       "note": "Voivode Dracula, the three castle women, Szgany guards, and coerced or bribed intermediaries.",
       "locator": "Ch. 1-4, Ch. 26-27",
       "refs": [
@@ -26,13 +25,13 @@
         "dr-ch04",
         "dr-ch26",
         "dr-ch27"
-      ]
+      ],
+      "period": "ancient-to-1890s"
     },
     {
       "id": "london-whitby-households",
       "name": "Westenra & Whitby Circle",
       "kind": "family",
-      "era": "1890s",
       "note": "Lucy Westenra, her ailing mother, old Mr. Swales, and Exeter benefactor Peter Hawkins.",
       "locator": "Ch. 5-14",
       "refs": [
@@ -41,13 +40,13 @@
         "dr-ch07",
         "dr-ch12",
         "dr-ch13"
-      ]
+      ],
+      "period": "1890s"
     },
     {
       "id": "logistics-and-witnesses",
       "name": "Carriers, Agents & Witnesses",
       "kind": "network",
-      "era": "1890s",
       "note": "Working-class carters, shipmasters, nuns, and middlemen whose bills and testimony expose Dracula's route.",
       "locator": "Ch. 7-9, Ch. 12, Ch. 20, Ch. 26",
       "refs": [
@@ -57,14 +56,20 @@
         "dr-ch12",
         "dr-ch20",
         "dr-ch26"
-      ]
+      ],
+      "period": "1890s"
     }
   ],
   "entities": [
     {
       "id": "count-dracula",
       "name": "Count Dracula",
+      "epithet": "Voivode and King-Vampire",
       "kind": "person",
+      "house_id": "dracula-circle",
+      "world": "earth",
+      "period": "15th c. to 1890s",
+      "dates": "Centuries old; destroyed 6 Nov",
       "aliases": [
         "Count de Ville",
         "Voivode Dracula",
@@ -79,8 +84,8 @@
           "name": "Old Boyar of Transylvania",
           "kind": "state",
           "context": "White-haired castle host with cold hands",
-          "era": "May-June",
           "certainty": "canonical",
+          "period": "May-June",
           "refs": [
             "dr-ch02",
             "dr-ch03"
@@ -90,8 +95,8 @@
           "name": "Wolf, Mist & Giant Bat",
           "kind": "state",
           "context": "Nocturnal shapeshifting across Whitby and London",
-          "era": "August-October",
           "certainty": "canonical",
+          "period": "August-October",
           "refs": [
             "dr-ch07",
             "dr-ch08",
@@ -103,23 +108,18 @@
           "name": "Count de Ville",
           "kind": "disguise",
           "context": "Rejuvenated London buyer of No. 347 Piccadilly",
-          "era": "September-October",
           "certainty": "canonical",
+          "period": "September-October",
           "refs": [
             "dr-ch13",
             "dr-ch20"
           ]
         }
       ],
-      "house": "dracula-circle",
-      "world": "earth",
-      "era": "15th c. to 1890s",
-      "dates": "Centuries old; destroyed 6 Nov",
-      "epithet": "Voivode and King-Vampire",
       "role_summary": "Transylvanian nobleman relocating fifty coffins of homeland earth to prey upon Victorian London.",
       "physical_and_visual_motifs": "Aquiline nose, heavy moustache, pointed teeth, hairy palms, red-lit eyes, black dress, no mirror reflection, shrinking brow scar after Jonathan's shovel.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "destroyed",
+      "certainty": "canonical",
+      "fate": "destroyed",
       "major": true,
       "note": "Former soldier and Scholomance scholar who retreats along his historical Danube route when trapped.",
       "locator": "Ch. 1-4, Ch. 7-13, Ch. 19-27",
@@ -135,7 +135,12 @@
     {
       "id": "jonathan-harker",
       "name": "Jonathan Harker",
+      "epithet": "Solicitor, survivor, and Kukri striker",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active throughout; Closing Note +7 yrs",
       "aliases": [
         "Mr. Harker",
         "Harker"
@@ -148,8 +153,8 @@
           "name": "Junior Solicitor Clerk",
           "kind": "role",
           "context": "Sent to Transylvania by Peter Hawkins",
-          "era": "May-June",
           "certainty": "canonical",
+          "period": "May-June",
           "refs": [
             "dr-ch01",
             "dr-ch02"
@@ -159,8 +164,8 @@
           "name": "Partner, Hawkins & Harker",
           "kind": "role",
           "context": "Heir to Exeter firm; hair turned snow-white overnight in Ch. XXI",
-          "era": "September-November",
           "certainty": "canonical",
+          "period": "September-November",
           "refs": [
             "dr-ch12",
             "dr-ch21",
@@ -168,15 +173,10 @@
           ]
         }
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active throughout; Closing Note +7 yrs",
-      "epithet": "Solicitor, survivor, and Kukri striker",
       "role_summary": "Opens the narrative in shorthand, uncovers the London earth-box trail, and shears Dracula's throat at sunset.",
       "physical_and_visual_motifs": "Shorthand pocket notebook, solicitor calling card, hair whitened overnight on 2-3 October, curved Gurkha Kukri knife.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": true,
       "note": "Writes the closing Note seven years later remarking on how few authentic original papers remain.",
       "locator": "Ch. 1-4, Ch. 8-9, Ch. 12-14, Ch. 17-27, Note",
@@ -192,7 +192,12 @@
     {
       "id": "mina-harker",
       "name": "Mina Harker",
+      "epithet": "Archivist, strategist, and unwilling beacon",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active throughout; mother of young Quincey",
       "aliases": [
         "Madam Mina",
         "Wilhelmina Murray",
@@ -206,8 +211,8 @@
           "name": "Mina Murray",
           "kind": "name",
           "context": "Assistant schoolmistress and Lucy's Whitby confidante",
-          "era": "May-August",
           "certainty": "canonical",
+          "period": "May-August",
           "refs": [
             "dr-ch05",
             "dr-ch06",
@@ -218,8 +223,8 @@
           "name": "Mina Harker",
           "kind": "name",
           "context": "Married in Buda-Pesth; chief compiler and scarred psychic link",
-          "era": "August-November",
           "certainty": "canonical",
+          "period": "August-November",
           "refs": [
             "dr-ch09",
             "dr-ch17",
@@ -228,15 +233,10 @@
           ]
         }
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active throughout; mother of young Quincey",
-      "epithet": "Archivist, strategist, and unwilling beacon",
       "role_summary": "Compiles every diary, cutting, and wax cylinder into three manifold copies and deduces the river pursuit route.",
       "physical_and_visual_motifs": "Portable typewriter, carbon manifold sheets, blue ribbon and wedding ring, crimson Sacred Wafer mark across her forehead until sunset 6 November.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": true,
       "note": "Praised by Van Helsing for pairing intellect with deep compassion, even urging pity for Dracula's soul.",
       "locator": "Ch. 5-9, Ch. 13-14, Ch. 17-27, Note",
@@ -254,19 +254,23 @@
     {
       "id": "lucy-westenra",
       "name": "Lucy Westenra",
+      "epithet": "Four-blood bride and Bloofer Lady",
       "kind": "person",
+      "house_id": "london-whitby-households",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Dies 20 Sept; staked 29 Sept",
       "aliases": [
         "Miss Westenra",
         "Bloofer Lady"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Lucy Westenra",
           "kind": "state",
           "context": "Nineteen-year-old bride-to-be courted by three suitors",
-          "era": "May-20 September",
           "certainty": "canonical",
+          "period": "May-20 September",
           "refs": [
             "dr-ch05",
             "dr-ch12"
@@ -276,8 +280,8 @@
           "name": "Un-Dead Bloofer Lady",
           "kind": "state",
           "context": "Night predator stalking Hampstead children from her vault",
-          "era": "22-29 September",
           "certainty": "canonical",
+          "period": "22-29 September",
           "refs": [
             "dr-ch13",
             "dr-ch15",
@@ -285,15 +289,10 @@
           ]
         }
       ],
-      "house": "london-whitby-households",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Dies 20 Sept; staked 29 Sept",
-      "epithet": "Four-blood bride and Bloofer Lady",
       "role_summary": "First English victim of Dracula whose four transfusions and undead stalking awaken the hunters to vampire reality.",
       "physical_and_visual_motifs": "White lawn frock, black velvet throat band hiding two ragged punctures, garlic wreath, crimson-stained grave clothes.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "redeemed_in_death",
+      "certainty": "canonical",
+      "fate": "redeemed_in_death",
       "major": true,
       "note": "Her post-mortem return in Ch. XV-XVI explains why automated trackers flag her death before later appearances.",
       "locator": "Ch. 5-16",
@@ -309,20 +308,19 @@
     {
       "id": "mrs-westenra",
       "name": "Mrs. Westenra",
+      "epithet": "Lucy's fragile mother",
       "kind": "person",
+      "house_id": "london-whitby-households",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Dies night of 17 Sept",
       "aliases": [
         "Lucy's mother"
       ],
-      "route_names": [],
-      "house": "london-whitby-households",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Dies night of 17 Sept",
-      "epithet": "Lucy's fragile mother",
       "role_summary": "Shielded from medical truth due to a weak heart, she unwittingly removes Lucy's garlic wards before dying of shock.",
       "physical_and_visual_motifs": "Dressing gown, smelling-salts, pale face frozen beneath a white sheet with garlic blossoms placed on her chest.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": false,
       "note": "Non-linear epistolary ordering places her 17 September death ahead of Lucy's unopened earlier letters and certificates.",
       "locator": "Ch. 5-6, Ch. 8-13",
@@ -336,7 +334,12 @@
     {
       "id": "dr-seward",
       "name": "Dr. John Seward",
+      "epithet": "Asylum director and phonograph diarist",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "29 years old; happily married +7 yrs",
       "aliases": [
         "Jack Seward",
         "Dr. Seward"
@@ -344,15 +347,10 @@
       "route_names": [
         "Dr. John Seward"
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "29 years old; happily married +7 yrs",
-      "epithet": "Asylum director and phonograph diarist",
       "role_summary": "Former student of Van Helsing managing Renfield, donating Lucy's second blood transfusion, and riding the eastern riverbank.",
       "physical_and_visual_motifs": "Dark wax Edison phonograph cylinders, skeleton keys, surgical lancet, scarred left wrist from Renfield's dinner-knife.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": true,
       "note": "Frequently oscillates between skeptical alienist reasoning and dread inside the Hampstead tomb.",
       "locator": "Ch. 5-6, Ch. 8-27, Note",
@@ -368,7 +366,12 @@
     {
       "id": "van-helsing",
       "name": "Abraham Van Helsing",
+      "epithet": "Dutch polymath and commander",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Elder mentor; active +7 yrs",
       "aliases": [
         "Professor Van Helsing",
         "M.D., D.Ph., D.Lit."
@@ -376,15 +379,10 @@
       "route_names": [
         "Abraham Van Helsing"
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Elder mentor; active +7 yrs",
-      "epithet": "Dutch polymath and commander",
       "role_summary": "Combines neurology, canon law, and Eastern European lore to lead the hunt, stake the sisters, and guard Mina.",
       "physical_and_visual_motifs": "Broad deep chest, clean-shaven square chin, meeting bushy brows, reddish hair, black medical bag, golden crucifix, Indulgence Hosts.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": true,
       "note": "Carries private grief over a dead son Arthur's age and an institutionalized wife.",
       "locator": "Ch. 9-27, Note",
@@ -401,7 +399,12 @@
     {
       "id": "arthur-holmwood",
       "name": "Arthur Holmwood",
+      "epithet": "Noble patron and stake-bearer",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Happily married +7 yrs",
       "aliases": [
         "Lord Godalming",
         "Art"
@@ -414,8 +417,8 @@
           "name": "Hon. Arthur Holmwood",
           "kind": "title",
           "context": "Successful suitor and Lucy's first blood donor",
-          "era": "May-20 September",
           "certainty": "canonical",
+          "period": "May-20 September",
           "refs": [
             "dr-ch05",
             "dr-ch10"
@@ -425,8 +428,8 @@
           "name": "Lord Godalming",
           "kind": "title",
           "context": "Inherits peerage on father's death; patron and launch pilot",
-          "era": "21 September onward",
           "certainty": "canonical",
+          "period": "21 September onward",
           "refs": [
             "dr-ch13",
             "dr-ch22",
@@ -434,15 +437,10 @@
           ]
         }
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Happily married +7 yrs",
-      "epithet": "Noble patron and stake-bearer",
       "role_summary": "Lucy's fiancé who drives the stake into her tomb body, unlocks Piccadilly with his rank, and pilots the Danube steam launch.",
       "physical_and_visual_motifs": "Tall curly-haired frame, silver dog-whistle with three terriers, locksmith cover story, electric launch searchlight.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": true,
       "note": "Protects Jonathan from Law Society censure during the No. 347 Piccadilly entry.",
       "locator": "Ch. 5-6, Ch. 9-10, Ch. 12-27, Note",
@@ -459,22 +457,22 @@
     {
       "id": "quincey-morris",
       "name": "Quincey Morris",
+      "epithet": "Texan adventurer and martyr",
       "kind": "person",
+      "house_id": "circle-of-light",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Dies at sunset 6 Nov",
       "aliases": [
         "Quincey P. Morris"
       ],
       "route_names": [
         "Quincey Morris"
       ],
-      "house": "circle-of-light",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Dies at sunset 6 Nov",
-      "epithet": "Texan adventurer and martyr",
       "role_summary": "Gives Lucy's fourth transfusion, names the vampire parallel, outfits repeating rifles, and plunges his bowie knife into Dracula's heart.",
       "physical_and_visual_motifs": "Winchester repeating rifles, great bowie knife, pistol shot through study glass, stoic frontier bearing.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": true,
       "note": "The Harkers' son Quincey is born on the anniversary of his death and bears his name.",
       "locator": "Ch. 5, Ch. 12-27, Note",
@@ -490,20 +488,19 @@
     {
       "id": "renfield",
       "name": "R. M. Renfield",
+      "epithet": "Zoöphagous barometer of Dracula",
       "kind": "person",
+      "house_id": "london-whitby-households",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Age 59; killed night of 2-3 Oct",
       "aliases": [
         "Zoöphagous patient"
       ],
-      "route_names": [],
-      "house": "london-whitby-households",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Age 59; killed night of 2-3 Oct",
-      "epithet": "Zoöphagous barometer of Dracula",
       "role_summary": "Asylum patient escalating from flies to spiders to sparrows who invites Dracula across Seward's threshold, then dies warning of Mina's peril.",
       "physical_and_visual_motifs": "Tea sugar lure, fly-box, columns of pencilled figures, strait-waistcoat, broken skull trephined before confession.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": true,
       "note": "His outbursts track Dracula's arrival at Carfax and departure movements almost to the hour.",
       "locator": "Ch. 5-6, Ch. 8-9, Ch. 11-12, Ch. 17-22",
@@ -520,21 +517,20 @@
     {
       "id": "three-sisters",
       "name": "The Three Sisters",
+      "epithet": "Vampire women of Castle Dracula",
       "kind": "group",
+      "house_id": "dracula-circle",
+      "world": "earth",
+      "period": "ancient-to-1890s",
+      "dates": "Staked 5 Nov",
       "aliases": [
         "Three weird sisters",
         "Three ghostly women"
       ],
-      "route_names": [],
-      "house": "dracula-circle",
-      "world": "earth",
-      "era": "ancient-to-1890s",
-      "dates": "Staked 5 Nov",
-      "epithet": "Vampire women of Castle Dracula",
       "role_summary": "Two dark, one fair bride-predators who nearly feed on Jonathan in May and lure Mina at the Holy circle before Van Helsing stakes them.",
       "physical_and_visual_motifs": "Moonbeam dust materialization, white teeth, crimson lips, silver laughter, child-filled writhing bag.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "destroyed",
+      "certainty": "canonical",
+      "fate": "destroyed",
       "major": false,
       "note": "Confined to the castle precincts until Dracula releases their prey or Van Helsing breaks into their chapel tombs.",
       "locator": "Ch. 3-4, Ch. 27",
@@ -547,20 +543,19 @@
     {
       "id": "mr-swales",
       "name": "Mr. Swales",
+      "epithet": "Whitby whaler and graveyard sceptic",
       "kind": "person",
+      "house_id": "london-whitby-households",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Nearly 100; dies 10 Aug",
       "aliases": [
         "Sir Oracle"
       ],
-      "route_names": [],
-      "house": "london-whitby-households",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Nearly 100; dies 10 Aug",
-      "epithet": "Whitby whaler and graveyard sceptic",
       "role_summary": "Former Greenland whaler who mocks lying tombstones, foresees death on the storm wind, and is found neck-broken on the cliff seat.",
       "physical_and_visual_motifs": "Tree-bark wrinkled face, Yorkshire dialect, George Canon's suicide slab overlooking the Esk.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": false,
       "note": "Anchors Whitby's maritime memory back to the Waterloo era.",
       "locator": "Ch. 6-8",
@@ -573,20 +568,19 @@
     {
       "id": "peter-hawkins",
       "name": "Peter Hawkins",
+      "epithet": "Exeter solicitor patron",
       "kind": "person",
+      "house_id": "london-whitby-households",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Dies 18 Sept",
       "aliases": [
         "Mr. Hawkins"
       ],
-      "route_names": [],
-      "house": "london-whitby-households",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Dies 18 Sept",
-      "epithet": "Exeter solicitor patron",
       "role_summary": "Takes Dracula's English land commission, dispatches Jonathan east, and leaves his firm and fortune to the Harkers.",
       "physical_and_visual_motifs": "Old cathedral-close office, forwarded post-dated letters, gout.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": false,
       "note": "His London funeral puts Jonathan on Piccadilly directly across Dracula's path.",
       "locator": "Ch. 2-4, Ch. 6, Ch. 8, Ch. 12-13",
@@ -600,20 +594,19 @@
     {
       "id": "sister-agatha",
       "name": "Sister Agatha",
+      "epithet": "Convent hospital nurse",
       "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active July-August",
       "aliases": [
         "the good Sister"
       ],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active July-August",
-      "epithet": "Convent hospital nurse",
       "role_summary": "Guards Jonathan's fever-ravings as sacred confidences in Buda-Pesth, alerts Mina via Hawkins, and arranges their bedside wedding.",
       "physical_and_visual_motifs": "Convent habit, rosary, sickroom window by Jonathan's bed.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "Bridges the gap between Jonathan's June disappearance and Mina's August rescue.",
       "locator": "Ch. 8-9",
@@ -625,18 +618,16 @@
     {
       "id": "thomas-snelling",
       "name": "Thomas Snelling",
-      "kind": "person",
-      "aliases": [],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active September-October",
       "epithet": "Bethnal Green carter",
+      "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active September-October",
       "role_summary": "Harris & Sons carrier attacked by Renfield on 20 September; too intoxicated on 1 October to talk, redirecting Jonathan to Smollet.",
       "physical_and_visual_motifs": "Heavy cart whip, Bethnal Green cottage.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "First street-level link in tracing the twenty-one boxes removed from Carfax.",
       "locator": "Ch. 12, Ch. 19-20",
@@ -649,20 +640,19 @@
     {
       "id": "joseph-smollet",
       "name": "Joseph Smollet",
+      "epithet": "Walworth lead carter",
       "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active September-October",
       "aliases": [
         "Jack Smollet"
       ],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active September-October",
-      "epithet": "Walworth lead carter",
       "role_summary": "Hauled twelve boxes to Mile End and Bermondsey; his dog-eared pencil notebook and penny-post letter identify Sam Bloxam.",
       "physical_and_visual_motifs": "Tea saucer in shirtsleeves, dog-eared carpenter-pencil notebook, phonetic handwriting.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "Solves twelve of the twenty-one relocated earth boxes in one evening interview.",
       "locator": "Ch. 12, Ch. 20",
@@ -674,20 +664,19 @@
     {
       "id": "sam-bloxam",
       "name": "Sam Bloxam",
+      "epithet": "Poplar drayman",
       "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active October",
       "aliases": [
         "Sam"
       ],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active October",
-      "epithet": "Poplar drayman",
       "role_summary": "Moved nine boxes in two trips (five then four) from Carfax to No. 347 Piccadilly for a shadowless white-moustached buyer.",
       "physical_and_visual_motifs": "Cold-storage dock boots, Cockney idiom, horse dray.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "Pinpoints the exact West End mansion where Dracula hid his last box.",
       "locator": "Ch. 20",
@@ -698,18 +687,16 @@
     {
       "id": "immanuel-hildesheim",
       "name": "Immanuel Hildesheim",
-      "kind": "person",
-      "aliases": [],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active October",
       "epithet": "Galatz forwarding agent",
+      "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active October",
       "role_summary": "Paid via English banknote through Danube International Bank, he clears Dracula's box off the Czarina Catherine before sunrise.",
       "physical_and_visual_motifs": "Burgen-strasse 16 office, fez, gold bribe coins.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "His paid testimony hands the hunters Skinsky's name and the river trail.",
       "locator": "Ch. 26",
@@ -720,18 +707,16 @@
     {
       "id": "petrof-skinsky",
       "name": "Petrof Skinsky",
-      "kind": "person",
-      "aliases": [],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Killed 29-30 Oct",
       "epithet": "Galatz river broker",
+      "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Killed 29-30 Oct",
       "role_summary": "Hands Dracula's landed box to Slovak river boatmen and is murdered inside St. Peter's churchyard wall to silence him.",
       "physical_and_visual_motifs": "English rent coins returned after disappearance, torn throat blamed locally on Slovaks.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "deceased",
+      "certainty": "canonical",
+      "fate": "deceased",
       "major": false,
       "note": "Marks the exact moment Dracula switches from sea freight to inland river craft.",
       "locator": "Ch. 26",
@@ -742,20 +727,19 @@
     {
       "id": "capt-donelson",
       "name": "Captain Donelson",
+      "epithet": "Master of Czarina Catherine",
       "kind": "person",
+      "house_id": "logistics-and-witnesses",
+      "world": "earth",
+      "period": "1890s",
+      "dates": "Active October",
       "aliases": [
         "the skipper"
       ],
-      "route_names": [],
-      "house": "logistics-and-witnesses",
-      "world": "earth",
-      "era": "1890s",
-      "dates": "Active October",
-      "epithet": "Master of Czarina Catherine",
       "role_summary": "Scottish skipper who rides uncanny tailwinds and five-day fogs straight to Galatz, beating back superstitious crewmen with a handspike.",
       "physical_and_visual_motifs": "Scots idiom, oak handspike, ship's cargo manifest marked Galatz via Varna.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "survived",
+      "certainty": "canonical",
+      "fate": "survived",
       "major": false,
       "note": "Confirms the unscheduled fog corridor bypassing Varna.",
       "locator": "Ch. 24, Ch. 26",
@@ -768,124 +752,121 @@
   "unions": [
     {
       "id": "union-harkers",
-      "partners": [
+      "partner_ids": [
         "jonathan-harker",
         "mina-harker"
       ],
       "kind": "marriage",
       "dates": "August (Buda-Pesth) onward",
       "label": "married",
-      "children": [],
-      "certainty": "canonical",
       "note": "Married beside Jonathan's hospital bed; parent of young Quincey seven years later.",
       "locator": "Ch. 9, Closing Note",
       "refs": [
         "dr-ch09",
         "dr-note"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-arthur-lucy",
-      "partners": [
+      "partner_ids": [
         "arthur-holmwood",
         "lucy-westenra"
       ],
       "kind": "betrothal",
       "dates": "24 May to 20 Sept",
       "label": "engaged",
-      "children": [],
-      "certainty": "canonical",
       "note": "Wedding planned for 28 September, broken by Lucy's death on 20 September.",
       "locator": "Ch. 5, Ch. 9, Ch. 12",
       "refs": [
         "dr-ch05",
         "dr-ch09",
         "dr-ch12"
-      ]
+      ],
+      "certainty": "canonical"
     }
   ],
   "relationships": [
     {
       "id": "rel-trans-1",
-      "from": "arthur-holmwood",
-      "to": "lucy-westenra",
+      "from_id": "arthur-holmwood",
+      "to_id": "lucy-westenra",
       "kind": "blood-donor",
       "layer": "structural",
       "label": "transfusion #1 (7 Sept)",
-      "certainty": "canonical",
       "note": "First direct pre-ABO blood transfusion; Arthur calls it a spiritual wedding.",
       "locator": "Ch. 10, Ch. 13",
       "refs": [
         "dr-ch10",
         "dr-ch13"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-trans-2",
-      "from": "dr-seward",
-      "to": "lucy-westenra",
+      "from_id": "dr-seward",
+      "to_id": "lucy-westenra",
       "kind": "blood-donor",
       "layer": "structural",
       "label": "transfusion #2 (10 Sept)",
-      "certainty": "canonical",
       "note": "Concealed from Arthur on Van Helsing's advice to spare jealousy.",
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-trans-3",
-      "from": "van-helsing",
-      "to": "lucy-westenra",
+      "from_id": "van-helsing",
+      "to_id": "lucy-westenra",
       "kind": "blood-donor",
       "layer": "structural",
       "label": "transfusion #3 (13 Sept)",
-      "certainty": "canonical",
       "note": "Given after Mrs. Westenra clears out the Haarlem garlic blossoms.",
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-trans-4",
-      "from": "quincey-morris",
-      "to": "lucy-westenra",
+      "from_id": "quincey-morris",
+      "to_id": "lucy-westenra",
       "kind": "blood-donor",
       "layer": "structural",
       "label": "transfusion #4 (18 Sept)",
-      "certainty": "canonical",
       "note": "Quincey realizes four donors fed one dying patient and suspects a vampire.",
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-dracula-lucy",
-      "from": "count-dracula",
-      "to": "lucy-westenra",
+      "from_id": "count-dracula",
+      "to_id": "lucy-westenra",
       "kind": "predation",
       "layer": "structural",
       "label": "sires as Bloofer Lady",
-      "certainty": "canonical",
       "note": "Drains Lucy at Whitby and Hillingham until she rises undead in Kingstead.",
       "locator": "Ch. 8-16",
       "refs": [
         "dr-ch08",
         "dr-ch12",
         "dr-ch16"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-dracula-mina",
-      "from": "count-dracula",
-      "to": "mina-harker",
+      "from_id": "count-dracula",
+      "to_id": "mina-harker",
       "kind": "psychic-link",
       "layer": "structural",
       "label": "blood bond & telepathy",
-      "certainty": "canonical",
       "note": "Forced mutual feeding creates a two-way sunrise/sunset sensory channel used by both sides.",
       "locator": "Ch. 21, Ch. 23, Ch. 25-26",
       "refs": [
@@ -893,158 +874,158 @@
         "dr-ch23",
         "dr-ch25",
         "dr-ch26"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-renfield-dracula",
-      "from": "renfield",
-      "to": "count-dracula",
+      "from_id": "renfield",
+      "to_id": "count-dracula",
       "kind": "invitation",
       "layer": "structural",
       "label": "threshold invite",
-      "certainty": "canonical",
       "note": "Promises of rats and souls induce Renfield to invite Dracula into Seward's asylum.",
       "locator": "Ch. 8, Ch. 21",
       "refs": [
         "dr-ch08",
         "dr-ch21"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-seward-renfield",
-      "from": "dr-seward",
-      "to": "renfield",
+      "from_id": "dr-seward",
+      "to_id": "renfield",
       "kind": "physician",
       "layer": "structural",
       "label": "ward superintendent",
-      "certainty": "canonical",
       "note": "Studies Renfield's zoophagy until Dracula breaks Renfield's spine.",
       "locator": "Ch. 5-22",
       "refs": [
         "dr-ch05",
         "dr-ch21",
         "dr-ch22"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-vh-seward",
-      "from": "van-helsing",
-      "to": "dr-seward",
+      "from_id": "van-helsing",
+      "to_id": "dr-seward",
       "kind": "mentor",
       "layer": "structural",
       "label": "Amsterdam teacher",
-      "certainty": "canonical",
       "note": "Guided Seward in medicine and summons him past rational doubt.",
       "locator": "Ch. 9-15",
       "refs": [
         "dr-ch09",
         "dr-ch14",
         "dr-ch15"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-hawkins-jonathan",
-      "from": "peter-hawkins",
-      "to": "jonathan-harker",
+      "from_id": "peter-hawkins",
+      "to_id": "jonathan-harker",
       "kind": "patron",
       "layer": "structural",
       "label": "partner & heir",
-      "certainty": "canonical",
       "note": "Sends Jonathan east, then bequeaths him the Exeter practice.",
       "locator": "Ch. 2, Ch. 12",
       "refs": [
         "dr-ch02",
         "dr-ch12"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-mrs-lucy",
-      "from": "mrs-westenra",
-      "to": "lucy-westenra",
+      "from_id": "mrs-westenra",
+      "to_id": "lucy-westenra",
       "kind": "kin",
       "layer": "structural",
       "label": "mother",
-      "certainty": "canonical",
       "note": "Unwittingly strips garlic protection before dying of shock.",
       "locator": "Ch. 11-12",
       "refs": [
         "dr-ch11",
         "dr-ch12"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-dracula-sisters",
-      "from": "count-dracula",
-      "to": "three-sisters",
+      "from_id": "count-dracula",
+      "to_id": "three-sisters",
       "kind": "lord",
       "layer": "structural",
       "label": "castle brides",
-      "certainty": "canonical",
       "note": "Claims Jonathan as his own and feeds them an abducted infant in a bag.",
       "locator": "Ch. 3-4, Ch. 27",
       "refs": [
         "dr-ch03",
         "dr-ch04",
         "dr-ch27"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-snelling-smollet",
-      "from": "thomas-snelling",
-      "to": "joseph-smollet",
+      "from_id": "thomas-snelling",
+      "to_id": "joseph-smollet",
       "kind": "colleague",
       "layer": "structural",
       "label": "lead carter",
-      "certainty": "canonical",
       "note": "Co-haulers moving twelve boxes from Carfax.",
       "locator": "Ch. 12, Ch. 20",
       "refs": [
         "dr-ch12",
         "dr-ch20"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-smollet-bloxam",
-      "from": "joseph-smollet",
-      "to": "sam-bloxam",
+      "from_id": "joseph-smollet",
+      "to_id": "sam-bloxam",
       "kind": "clue-link",
       "layer": "structural",
       "label": "names Piccadilly carter",
-      "certainty": "canonical",
       "note": "Smollet's mailed pencil note sends Jonathan to Bloxam.",
       "locator": "Ch. 20",
       "refs": [
         "dr-ch20"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-hildesheim-skinsky",
-      "from": "immanuel-hildesheim",
-      "to": "petrof-skinsky",
+      "from_id": "immanuel-hildesheim",
+      "to_id": "petrof-skinsky",
       "kind": "agent",
       "layer": "structural",
       "label": "river hand-off",
-      "certainty": "canonical",
       "note": "Clears Dracula's final box off Czarina Catherine to Skinsky and Slovaks.",
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-donelson-hildesheim",
-      "from": "capt-donelson",
-      "to": "immanuel-hildesheim",
+      "from_id": "capt-donelson",
+      "to_id": "immanuel-hildesheim",
       "kind": "shipping",
       "layer": "structural",
       "label": "Galatz delivery",
-      "certainty": "canonical",
       "note": "Releases the last earth box an hour before sunrise on 29 October.",
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "certainty": "canonical"
     }
-  ],
-  "tours": []
+  ]
 }

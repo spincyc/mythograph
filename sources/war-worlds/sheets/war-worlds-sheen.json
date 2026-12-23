@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "war-worlds-sheen",
   "group": "war-worlds",
   "title": "The War of the Worlds",
@@ -57,13 +57,14 @@
       "reg-sheen-lower-refuge",
       "reg-sheen-escape-crest"
     ],
-    "book_ids": [
-      "war-worlds-sheen-siege"
-    ],
     "entity_ids": [
       "narrator",
       "curate",
       "martians"
+    ],
+    "item_ids": [
+      "itm-aluminium-bars",
+      "itm-meat-chopper"
     ],
     "custody_chain_ids": [
       "cust-sheen-pantry"
@@ -72,13 +73,76 @@
       "sys-handling-machine",
       "sys-red-weed",
       "sys-tripod"
-    ],
-    "item_ids": [
-      "itm-aluminium-bars",
-      "itm-meat-chopper"
-    ],
-    "preset_ids": [
-      "preset-sheen-interior"
     ]
+  },
+  "books": [
+    {
+      "id": "war-worlds-sheen-siege",
+      "work_id": "the-war-of-the-worlds",
+      "title": "Ruined House at Sheen",
+      "unit": "episode",
+      "series": "The War of the Worlds",
+      "limits": "Book II, Chapters 1-6 interior cutaway across fifteen days.",
+      "routes": [
+        {
+          "itinerary_id": "the-war-of-the-worlds/narrator",
+          "name": "Narrator in the Ruined House",
+          "major": true,
+          "aliases": [
+            "Sheen fugitive"
+          ],
+          "time": "Day 4 midnight through Day 19 emergence",
+          "note": "Moves between peep-hole, utility rooms, coal cellar, and rubble crest inside the crater ruin.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02",
+            "ww-b2-ch04",
+            "ww-b2-ch05"
+          ]
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/curate",
+          "name": "The Curate in the Ruined House",
+          "major": true,
+          "aliases": [
+            "Trapped curate"
+          ],
+          "time": "Day 4 midnight through Day 9 capture",
+          "note": "Paces between pantry wine, peep-hole panic, and the copper boiler until the final strike.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02",
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "itinerary_id": "the-war-of-the-worlds/martians"
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "way-to-villa": "Approaches along the unburned street before impact",
+      "way-to-garden": "Crosses the dark street into the white house yard",
+      "way-to-kitchen": "Enters the house before the crater existed",
+      "fifth-cylinder": "Fifth Cylinder",
+      "smelter": "Smelter",
+      "aluminium-bars": "Aluminium Bars",
+      "clinker-mound": "Clinker Mound",
+      "handling-machine": "Handling-Machine",
+      "deserted-tripod": "Deserted Tripod",
+      "pale-green-dresser": "Pale-Green Dresser",
+      "meat-chopper": "Meat-Chopper",
+      "oven-handle": "Oven Handle",
+      "washing-copper": "Washing Copper",
+      "rain-water-pump": "Rain-Water Pump",
+      "two-foot-dig": "Two-Foot Dig",
+      "cellar-stairs": "Cellar Stairs",
+      "cellar-latch": "Cellar Latch",
+      "coal-heap": "Coal Heap",
+      "six-foot-wall": "Six-Foot Wall",
+      "larder-shelves": "Larder Shelves"
+    }
   }
 }

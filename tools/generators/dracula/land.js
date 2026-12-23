@@ -19,7 +19,9 @@ const {
   writeCompactJSON,
   writeStage,
   curly,
+  sheetBooks,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const COAST_FILE = path.join(ROOT, "examples", "kit", "eighty-days-coast.json");
 const SHEET_BOX = [0, 0, 1400, 960];
@@ -558,7 +560,7 @@ function generate(outBase) {
   }
 
   // Compute all 6 region boxes directly from their member places' projected coordinates.
-  const scopedRegions = scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids);
+  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const regions = {};
   for (const reg of scopedRegions) {
     const pts = reg.place_ids.map((id) => {
@@ -602,8 +604,7 @@ function generate(outBase) {
 
   // Load all 7 canonical routes verbatim from sources/dracula/itineraries.json.
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const srcBook = group.itineraries.books.find((b) => sheet.scope.book_ids.includes(b.id));
-  if (!srcBook) throw new Error("Missing itinerary book for dracula");
+  const [srcBook] = sheetBooks(group, "dracula");
 
   const breakReasons = new Map();
   const routes = srcBook.routes.map((rt) => {
@@ -625,7 +626,7 @@ function generate(outBase) {
         locator: curly(v.locator),
         note: curly(v.note),
         refs: bookSrc.refs(v.refs),
-        ...(v.cross_links ? { links: v.cross_links } : {}),
+        ...(v.links ? { links: v.links } : {}),
       };
     });
     const refs = [...new Set(visits.flatMap((v) => v.refs))];
@@ -764,6 +765,7 @@ function generate(outBase) {
     books: ["dracula.json"],
   };
 
+  tagSheet(group, "dracula", { geography, places, books: [book] });
   writeCompactJSON(path.join(outDir, "map.json"), mapDoc);
   writeCompactJSON(path.join(outDir, "geography.json"), geography);
   writeCompactJSON(path.join(outDir, "land.json"), land);

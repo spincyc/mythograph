@@ -1,46 +1,56 @@
 {
-  "version": 1,
-  "group": "war-worlds",
+  "version": 2,
+  "layer": "research",
   "summary": "Five vetted research tracks supplement the 28-unit primary extraction without overriding the 1898 text.",
-  "tracks": {
-    "edition_history": {
+  "findings": [
+    {
+      "id": "res-edition-history",
+      "kind": "edition",
       "title": "1897 magazine serial vs. 1898 Heinemann book",
-      "finding": "Wells divided the single Pearson's Magazine serial into two books after HMS Thunder Child, expanded Book II Chapter 7 on Putney Hill, revised the Epilogue, added a dedication to Frank Wells, and dropped Warwick Goble's illustrations.",
+      "note": "Wells divided the single Pearson's Magazine serial into two books after HMS Thunder Child, expanded Book II Chapter 7 on Putney Hill, revised the Epilogue, added a dedication to Frank Wells, and dropped Warwick Goble's illustrations.",
       "refs": [
         "ww-res-serial",
         "ww-res-hughes"
       ]
     },
-    "authorial_background": {
+    {
+      "id": "res-authorial-background",
+      "kind": "author",
       "title": "Wells in Woking, 1895-1896",
-      "finding": "Living at Lynton near Maybury Road, Wells cycled Horsell Common, Ottershaw, Chobham, and Byfleet choosing local landmarks for Martian fire after a walk with his brother Frank sparked the concept.",
+      "note": "Living at Lynton near Maybury Road, Wells cycled Horsell Common, Ottershaw, Chobham, and Byfleet choosing local landmarks for Martian fire after a walk with his brother Frank sparked the concept.",
       "refs": [
         "ww-res-wells-auto"
       ]
     },
-    "historical_gazetteer": {
+    {
+      "id": "res-historical-gazetteer",
+      "kind": "gazetteer",
       "title": "Verified southern England coordinates",
-      "finding": "Real WGS84 positions anchor Surrey villages, London avenues, Barnet hills, and the Blackwater Estuary; primary text governs over secondary summaries that misplace HMS Thunder Child on the River Crouch.",
+      "note": "Real WGS84 positions anchor Surrey villages, London avenues, Barnet hills, and the Blackwater Estuary; primary text governs over secondary summaries that misplace HMS Thunder Child on the River Crouch.",
       "refs": [
         "ww-b1-ch17",
         "ww-res-hughes"
       ]
     },
-    "material_parallel": {
+    {
+      "id": "res-material-parallel",
+      "kind": "consensus",
       "title": "HMS Polyphemus naval inspiration",
-      "finding": "The low-freeboard torpedo ram HMS Thunder Child echoes the Royal Navy's experimental HMS Polyphemus (1881-1903), augmented with heavier upperworks, twin funnels, and capital-ship guns.",
+      "note": "The low-freeboard torpedo ram HMS Thunder Child echoes the Royal Navy's experimental HMS Polyphemus (1881-1903), augmented with heavier upperworks, twin funnels, and capital-ship guns.",
       "refs": [
         "ww-b1-ch17",
         "ww-res-polyphemus"
       ]
     },
-    "chronology_scholarship": {
+    {
+      "id": "res-chronology-scholarship",
+      "kind": "dispute",
       "title": "Invasion clock and calendar year debate",
-      "finding": "Critical editions reconstruct an approximately twenty-one-day war and weigh 1894 sightings, 1898 publication present, and the 1907 Mars opposition without resolving the unprinted year.",
+      "note": "Critical editions reconstruct an approximately twenty-one-day war and weigh 1894 sightings, 1898 publication present, and the 1907 Mars opposition without resolving the unprinted year.",
       "refs": [
         "ww-b1-ch01",
         "ww-res-hughes"
       ]
     }
-  }
+  ]
 }

@@ -11,6 +11,9 @@ const {
   loadSheetSource,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
+  eventActors,
 } = require("../../kit/source");
 const { writeJSON: writeKitJSON } = require("../../kit/write");
 
@@ -60,6 +63,9 @@ module.exports = {
   briefPath,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
+  eventActors,
   writeJSON,
   writeCompactJSON,
   writeStage,

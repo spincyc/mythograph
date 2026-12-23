@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "coldfire",
   "group": "coldfire",
   "title": "The Coldfire Trilogy",
@@ -9,9 +9,8 @@
   "author": "C. S. Friedman",
   "category": "Fantasy",
   "companion": "coldfire",
-  "brief": "docs/briefs/annals.md#coldfire",
   "lead": true,
-  "all_estimated": true,
+  "brief": "docs/briefs/annals.md#coldfire",
   "reader_question": "How do all five volumes’ journeys span Erna’s Western, Eastern, and Southern Continents across twelve centuries?",
   "recommended_form": "land",
   "note": "Erna’s three continents are drawn from compass bearings, sea voyages, tectonic clues, and overland marches across all five volumes, so every coastal position is estimated. The Serpent Straits splits the Western Continent between the Forbidden Forest, Raksha Valley, and volcanic Mount Shaitan to the north, and Ganji-on-the-Cliffs, the Divider Mountains, Eastern Autarchy, Worldsend Mountains, and Canopy-walled Rakhlands to the south; the Year 1 Colony Plateau lies in the northwestern interior. Across volcanic Novatlantis and the Fire Islands rise the Eastern Continent’s Inland Sea, Mercia, Protectorates, Terata Island, and Esperanova, separated by the Sea of Dreams from Hellsport, Freeshore, the Wasting, and the Black Lands. Broken legs mark off-page cuts, tunnels, or metaphysical crossings.",
@@ -41,13 +40,6 @@
     "cos-ch33",
     "cos-ch36",
     "cos-ch42"
-  ],
-  "book_files": [
-    "prequel-01.json",
-    "prequel-02.json",
-    "coldfire-01.json",
-    "coldfire-02.json",
-    "coldfire-03.json"
   ],
   "scope": {
     "theater_ids": [
@@ -109,6 +101,80 @@
       "novatlantis",
       "eastern-gate",
       "sea-of-dreams",
+      "det-naigra-falls",
+      "det-gastine-pass",
+      "det-sansha-crater",
+      "det-southern-pass",
+      "det-hade",
+      "det-asmody",
+      "det-jaggonath-cathedral",
+      "det-fae-shoppe",
+      "det-temple-of-pleasure",
+      "det-greshams-shop",
+      "det-senzeis-house",
+      "det-almarand",
+      "det-lural-protectorate",
+      "det-especia",
+      "det-tranquila",
+      "det-shalona",
+      "det-inland-sea-gate",
+      "det-black-lands-canyon"
+    ],
+    "settlement_place_ids": [
+      "colony-camp",
+      "landing-module",
+      "palisade",
+      "southwest-forest",
+      "northern-woods",
+      "ians-clearing",
+      "southern-gate",
+      "mount-shaitan",
+      "black-ridge-pass",
+      "hunters-keep",
+      "rural-farmhouse",
+      "forest-borderlands",
+      "moonlit-clearing",
+      "stream-bed",
+      "deep-forest",
+      "river-lethe",
+      "sheva",
+      "raksha-valley",
+      "sattin",
+      "mordreth",
+      "morgot",
+      "ganji-on-the-cliffs",
+      "merentha",
+      "jaggonath",
+      "briand",
+      "lasta",
+      "kale",
+      "seth",
+      "faraday",
+      "rakhland-shore",
+      "achron-river",
+      "hesseths-camp",
+      "citadel-of-lema",
+      "fire-islands",
+      "mercia",
+      "guardian-mountain",
+      "penitencia",
+      "kierstaad-keep",
+      "terata-island",
+      "esperanova",
+      "hellsport",
+      "the-wasting",
+      "freeshore",
+      "citadel-undying-prince"
+    ],
+    "estimate_place_ids": [
+      "erna-orbit",
+      "tarrants-hell",
+      "the-shelf",
+      "novatlantis",
+      "eastern-gate",
+      "sea-of-dreams"
+    ],
+    "detail_place_ids": [
       "det-naigra-falls",
       "det-gastine-pass",
       "det-sansha-crater",
@@ -223,6 +289,156 @@
       "reg-rakhlands-lema",
       "reg-mercia-terata",
       "reg-wasting-black-lands"
+    ],
+    "road_ids": [
+      "road-autarchy",
+      "road-kale",
+      "road-raksha"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "bk-01-nightborn-coldfire-rising",
+      "work_id": "nightborn-coldfire-rising",
+      "title": "Nightborn: Coldfire Rising",
+      "unit": "book",
+      "series": "The Coldfire Trilogy",
+      "limits": "Covers all 23 chapters and Year 2 epilogue of Nightborn: Coldfire Rising from seedship orbit to the Year 1 Colony Plateau. Zoom into the northwestern plateau to trace every drop-pod camp, forest clearing, and palisade gate leg.",
+      "routes": [
+        {
+          "itinerary_id": "nightborn-coldfire-rising/leon-case"
+        },
+        {
+          "itinerary_id": "nightborn-coldfire-rising/ian-casca"
+        },
+        {
+          "itinerary_id": "nightborn-coldfire-rising/angela-carmelo"
+        },
+        {
+          "itinerary_id": "nightborn-coldfire-rising/annalise-perez"
+        },
+        {
+          "itinerary_id": "nightborn-coldfire-rising/pravida-rakhi"
+        }
+      ],
+      "file": "prequel-01.json"
+    },
+    {
+      "id": "bk-02-dominion",
+      "work_id": "dominion",
+      "title": "Dominion",
+      "unit": "book",
+      "series": "The Coldfire Trilogy",
+      "limits": "Originally published in 2012 and revised for Nightborn: Coldfire Rising in 2023, Dominion is set in Year 613 A.S. Covers all twelve scenes across the western approach and interior of the Forbidden Forest; zoom in to trace Gerald Tarrant, Amoril, and Knight Faith.",
+      "routes": [
+        {
+          "itinerary_id": "dominion/gerald-tarrant"
+        },
+        {
+          "itinerary_id": "dominion/amoril"
+        },
+        {
+          "itinerary_id": "dominion/faith"
+        }
+      ],
+      "file": "prequel-02.json"
+    },
+    {
+      "id": "bk-03-black-sun-rising",
+      "work_id": "black-sun-rising",
+      "title": "Black Sun Rising",
+      "unit": "book",
+      "series": "The Coldfire Trilogy",
+      "limits": "Covers all 48 chapters, prologue, and epilogue of Black Sun Rising across the Western Continent, Serpent Straits, Forbidden Forest, and Rakhlands. Every character travels solo on their own track; Damien Vryce leads as the unbroken major route.",
+      "routes": [
+        {
+          "itinerary_id": "black-sun-rising/damien-vryce"
+        },
+        {
+          "itinerary_id": "black-sun-rising/gerald-tarrant"
+        },
+        {
+          "itinerary_id": "black-sun-rising/ciani-faraday"
+        },
+        {
+          "itinerary_id": "black-sun-rising/senzei-reese"
+        },
+        {
+          "itinerary_id": "black-sun-rising/hesseth"
+        },
+        {
+          "itinerary_id": "black-sun-rising/narilka-lessing"
+        }
+      ],
+      "file": "coldfire-01.json"
+    },
+    {
+      "id": "bk-04-when-true-night-falls",
+      "work_id": "when-true-night-falls",
+      "title": "When True Night Falls",
+      "unit": "book",
+      "series": "The Coldfire Trilogy",
+      "limits": "Covers all 49 chapters, Year 1 prologue, and epilogue of When True Night Falls across Novatlantis, the Eastern Continent, Sea of Dreams, Wasting, and Black Lands. Unbroken Damien Vryce route leads solo companion, antagonist, and prologue tracks.",
+      "routes": [
+        {
+          "itinerary_id": "when-true-night-falls/damien-vryce"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/gerald-tarrant"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/hesseth"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/jenseny-kierstaad"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/karril"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/andir-toshida"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/katassah"
+        },
+        {
+          "itinerary_id": "when-true-night-falls/leon-case"
+        }
+      ],
+      "file": "coldfire-02.json"
+    },
+    {
+      "id": "bk-05-crown-of-shadows",
+      "work_id": "crown-of-shadows",
+      "title": "Crown of Shadows",
+      "unit": "book",
+      "series": "The Coldfire Trilogy",
+      "limits": "Covers all 45 chapters and prologue of Crown of Shadows across the westbound ocean return, Jaggonath, Stekkis River, Black Ridge Pass, Mount Shaitan, Forbidden Forest, River Lethe, and Merentha. Damien Vryce leads as the unbroken protagonist track.",
+      "routes": [
+        {
+          "itinerary_id": "crown-of-shadows/damien-vryce"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/gerald-tarrant"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/andrys-tarrant"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/narilka-lessing"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/patriarch-jaxom"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/amoril"
+        },
+        {
+          "itinerary_id": "crown-of-shadows/karril"
+        }
+      ],
+      "file": "coldfire-03.json"
+    }
+  ],
+  "all_estimated": true
 }

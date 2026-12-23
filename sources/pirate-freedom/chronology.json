@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "calendar_label": "Near-future Cuba and the late 17th century",
   "calendar_basis": "Events follow Christopher’s personal sequence from near-future Havana through his 17th-century voyages to his modern parish writing sessions (Preface, Saint Teresa’s, Holy Family, and the Miami flight). Chapter and page numbers follow Tor Books (2007), pp. 13–320.",
   "uncertainty_note": "Historical references span 1665–1692 (d’Ogeron at Tortuga, Morgan’s 1671 burning of Panama, Carteret’s New Jersey, Capt. Swan’s 1684 cruise, pre-1692 Port Royal) alongside anachronisms (carronades, 1749 Port-au-Prince, 1976 Lake Bayana). The crossing mechanism and Valentin’s killer remain open.",
@@ -65,7 +65,7 @@
       "title": "Pre-1692 Port Royal earthquake bracket",
       "description": "Father Chris explicitly notes Port Royal later sank in the 1692 earthquake, capping his Caribbean stays prior to June 1692.",
       "certainty": "canonical",
-      "locator": "Ch. 19, p. 188",
+      "locator": "Ch. 19, pp. 187–188",
       "refs": [
         "pf-ch19"
       ]
@@ -152,7 +152,6 @@
     {
       "id": "boyhood-cuba",
       "label": "21st-century Cuba & abbey",
-      "tick_label": "21st-c. Cuba",
       "dates": "Boyhood & novitiate",
       "kind": "era",
       "t0": 0,
@@ -165,7 +164,6 @@
     {
       "id": "brig-to-marooned",
       "label": "Colonial arrival to marooning",
-      "tick_label": "Arrival",
       "dates": "Ch. 1–8",
       "kind": "era",
       "t0": 100,
@@ -182,7 +180,6 @@
     {
       "id": "magdelena-galley",
       "label": "Captain of Magdelena & Castillo Blanco",
-      "tick_label": "Captain",
       "dates": "Ch. 9–23",
       "kind": "era",
       "t0": 200,
@@ -200,7 +197,6 @@
     {
       "id": "main-to-veracruz",
       "label": "Spanish Main, Pacific & Veracruz",
-      "tick_label": "Fleet & Pacific",
       "dates": "Ch. 24–34",
       "kind": "era",
       "t0": 300,
@@ -218,7 +214,6 @@
     {
       "id": "parishes-miami",
       "label": "Modern parishes & Miami flight",
-      "tick_label": "Modern parishes",
       "dates": "Preface & modern frame",
       "kind": "era",
       "t0": 400,
@@ -257,17 +252,9 @@
     {
       "id": "sp-frame",
       "label": "Abbey boyhood, parish writing & Miami plan",
-      "track": "modern-frame",
       "t0": 10,
       "t1": 495,
       "kind": "cycle",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "actors": [
-        "chris",
-        "ignacio"
-      ],
       "note": "Spans boyhood Havana, Valentin’s cave mystery, modern parish writing at Saint Teresa’s and Holy Family, and the open Miami flight plan.",
       "locator": "Preface, Ch. 1, 14–22, 30, 32, 34",
       "refs": [
@@ -276,24 +263,22 @@
         "pf-ch14",
         "pf-ch21",
         "pf-ch34"
+      ],
+      "track_id": "modern-frame",
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "entity_ids": [
+        "chris",
+        "ignacio"
       ]
     },
     {
       "id": "sp-voyages",
       "label": "17th-century ships, Spanish Main & Callao",
-      "track": "voyages-fleet",
       "t0": 105,
       "t1": 414,
       "kind": "voyage",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "actors": [
-        "chris",
-        "burt",
-        "rombeau",
-        "lesage"
-      ],
       "note": "Brackets 1665–1692 voyages from colonial Havana through San Domingo, Castillo Blanco, Portobello, Maracaibo, Callao, and the Gulf hurricane.",
       "locator": "Ch. 1–34",
       "refs": [
@@ -305,43 +290,43 @@
         "pf-ch30",
         "pf-ch32",
         "pf-ch34"
+      ],
+      "track_id": "voyages-fleet",
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "rombeau",
+        "lesage"
       ]
     },
     {
       "id": "sp-boyhood",
       "label": "Father’s silence",
-      "track": "households-masks",
       "t0": 16,
       "t1": 88,
       "kind": "lifespan",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "actors": [
-        "chris"
-      ],
       "note": "After paying roughly fifty thousand to board Chris, his father never returns once the boarding school closes.",
       "locator": "Ch. 1, pp. 18–21",
       "refs": [
         "pf-ch01"
+      ],
+      "track_id": "households-masks",
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "entity_ids": [
+        "chris"
       ]
     },
     {
       "id": "sp-households",
       "label": "Coruña masks, Azuka, Veracruz & modern reckoning",
-      "track": "households-masks",
       "t0": 136,
       "t1": 472,
       "kind": "quest",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "actors": [
-        "chris",
-        "novia",
-        "azuka",
-        "hoodahs"
-      ],
       "note": "Links Sabina and Estrellita’s swap, Azuka’s 27-chapter arc, Hoodahs’s name slip, Veracruz marriage, and Father Chris’s modern web research.",
       "locator": "Ch. 4, 6–19, 27–34",
       "refs": [
@@ -351,6 +336,16 @@
         "pf-ch27",
         "pf-ch29",
         "pf-ch34"
+      ],
+      "track_id": "households-masks",
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "azuka",
+        "hoodahs"
       ]
     }
   ],
@@ -361,24 +356,25 @@
       "reading_order": 2,
       "story_order": 1,
       "calendar_date": "Boyhood",
-      "axis_label": "Boyhood",
       "t": 10,
-      "era": "boyhood-cuba",
-      "track": "modern-frame",
+      "era_id": "boyhood-cuba",
+      "track_id": "modern-frame",
       "kind": "milestone",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "note": "Engineered tall for a Sicilian-American casino operator, ten-year-old Chris leaves New Jersey for post-communist Havana and boards at the abbey.",
       "locator": "Ch. 1, p. 18",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "scene_id": "scn-pf-nj-cuba"
     },
     {
       "id": "pf-summers-recall",
@@ -386,24 +382,25 @@
       "reading_order": 3,
       "story_order": 2,
       "calendar_date": "Ch. 1 correction",
-      "axis_label": "Memory check",
       "t": 30,
-      "era": "boyhood-cuba",
-      "track": "households-masks",
+      "era_id": "boyhood-cuba",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "note": "Father Chris interrupts his boyhood account to admit his father paid roughly fifty thousand and never fetched him once boarding closed.",
       "locator": "Ch. 1, p. 18",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "scene_id": "scn-pf-summers-recall"
     },
     {
       "id": "pf-monastery",
@@ -411,19 +408,21 @@
       "reading_order": 4,
       "story_order": 3,
       "calendar_date": "Novitiate",
-      "axis_label": "Novitiate",
       "t": 46,
-      "era": "boyhood-cuba",
-      "track": "modern-frame",
+      "era_id": "boyhood-cuba",
+      "track_id": "modern-frame",
       "kind": "milestone",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "ignacio"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        }
       ],
       "major": true,
       "note": "Wristwatches vanish, Fr. Patrizio disappears, and Mass turns Latin while Chris herds pigs and weeds beside silent Brother Ignacio.",
@@ -431,7 +430,8 @@
       "refs": [
         "pf-ch01",
         "pf-glossary"
-      ]
+      ],
+      "scene_id": "scn-pf-monastery"
     },
     {
       "id": "pf-abbot-gate",
@@ -439,25 +439,28 @@
       "reading_order": 5,
       "story_order": 4,
       "calendar_date": "Departure",
-      "axis_label": "The gate",
       "t": 84,
-      "era": "boyhood-cuba",
-      "track": "modern-frame",
+      "era_id": "boyhood-cuba",
+      "track_id": "modern-frame",
       "kind": "milestone",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "ignacio"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        }
       ],
       "note": "Refusing solemn vows, Chris asks the Abbot to leave at once; Brother Ignacio walks him to the gate weeping silently.",
       "locator": "Ch. 1, pp. 20–21",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "scene_id": "scn-pf-abbot-gate"
     },
     {
       "id": "pf-gate-slip",
@@ -465,18 +468,18 @@
       "reading_order": 6,
       "story_order": 5,
       "calendar_date": "Late 17th century",
-      "axis_label": "Ch. 1–2",
       "t": 108,
-      "era": "brig-to-marooned",
-      "track": "voyages-fleet",
+      "era_id": "brig-to-marooned",
+      "track_id": "voyages-fleet",
       "kind": "jump",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "major": true,
       "note": "Finding a walled colonial port whose priests still recognize the abbey, Chris steals a market roast chicken and signs aboard Santa Charita.",
@@ -484,7 +487,8 @@
       "refs": [
         "pf-ch01",
         "pf-ch02"
-      ]
+      ],
+      "scene_id": "scn-pf-gate-slip"
     },
     {
       "id": "pf-veracruz-burt",
@@ -492,25 +496,28 @@
       "reading_order": 7,
       "story_order": 6,
       "calendar_date": "Ch. 3",
-      "axis_label": "Ch. 3",
       "t": 126,
-      "era": "brig-to-marooned",
-      "track": "voyages-fleet",
+      "era_id": "brig-to-marooned",
+      "track_id": "voyages-fleet",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        }
       ],
       "note": "Taught navigation by Señor, Chris meets Capt. Bram Burt of Macérer and unwittingly divulges Veracruz fort guns, silver mules, and Santa Lucía.",
       "locator": "Ch. 3, pp. 33–41",
       "refs": [
         "pf-ch03"
-      ]
+      ],
+      "scene_id": "scn-pf-veracruz-burt"
     },
     {
       "id": "pf-spain-estrellita",
@@ -518,25 +525,28 @@
       "reading_order": 8,
       "story_order": 7,
       "calendar_date": "Ch. 4",
-      "axis_label": "Ch. 4",
       "t": 136,
-      "era": "brig-to-marooned",
-      "track": "households-masks",
+      "era_id": "brig-to-marooned",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "note": "Delivering Señor’s parrots to Sabina’s house in Coruña, Chris borrows a priest’s guitar to court maid Estrellita.",
       "locator": "Ch. 4, pp. 43–50",
       "refs": [
         "pf-ch04"
-      ]
+      ],
+      "scene_id": "scn-pf-spain-estrellita"
     },
     {
       "id": "pf-burt-captures",
@@ -544,26 +554,29 @@
       "reading_order": 9,
       "story_order": 8,
       "calendar_date": "Ch. 5",
-      "axis_label": "Ch. 5",
       "t": 152,
-      "era": "brig-to-marooned",
-      "track": "voyages-fleet",
+      "era_id": "brig-to-marooned",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        }
       ],
       "major": true,
       "note": "Burt’s Macérer captures Santa Charita, sets Señor adrift, renames the brig Weald, and hints at two buried Surrey treasure islands.",
       "locator": "Ch. 5, pp. 51–58",
       "refs": [
         "pf-ch05"
-      ]
+      ],
+      "scene_id": "scn-pf-burt-captures"
     },
     {
       "id": "pf-new-ark",
@@ -571,26 +584,31 @@
       "reading_order": 10,
       "story_order": 9,
       "calendar_date": "Ch. 6",
-      "axis_label": "Ch. 6",
       "t": 162,
-      "era": "brig-to-marooned",
-      "track": "households-masks",
+      "era_id": "brig-to-marooned",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "azuka",
-        "lesage"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "azuka"
+        },
+        {
+          "entity_id": "lesage"
+        }
       ],
       "note": "Commanding slaver Duquesa de Corruna (New Ark), Chris reads a 17th-century logbook date and secretly unchains Mahu and Big Ned; Lesage takes Azuka.",
       "locator": "Ch. 6, pp. 61–69",
       "refs": [
         "pf-ch06"
-      ]
+      ],
+      "scene_id": "scn-pf-new-ark"
     },
     {
       "id": "pf-prize",
@@ -598,27 +616,34 @@
       "reading_order": 11,
       "story_order": 10,
       "calendar_date": "Ch. 7",
-      "axis_label": "Ch. 7",
       "t": 180,
-      "era": "brig-to-marooned",
-      "track": "households-masks",
+      "era_id": "brig-to-marooned",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "azuka",
-        "lesage",
-        "burt"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "azuka"
+        },
+        {
+          "entity_id": "lesage"
+        },
+        {
+          "entity_id": "burt"
+        }
       ],
       "note": "Rationalizing the slave sale (Lesage kills a captive, buys Azuka, hoards pay), Chris buys Windward, sketches a J-I-B sail, and refuses Burt’s articles.",
       "locator": "Ch. 7, pp. 71–78",
       "refs": [
         "pf-ch07"
-      ]
+      ],
+      "scene_id": "scn-pf-prize"
     },
     {
       "id": "pf-marooned",
@@ -626,20 +651,24 @@
       "reading_order": 12,
       "story_order": 11,
       "calendar_date": "Ch. 7–8",
-      "axis_label": "Ch. 8",
       "t": 192,
-      "era": "brig-to-marooned",
-      "track": "voyages-fleet",
+      "era_id": "brig-to-marooned",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt",
-        "valentin"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "valentin"
+        }
       ],
       "note": "Marooned on Hispaniola, Chris hunts boar with Lesage’s ex-servant Valentin and Francine, leaves his spare musket, and shoots Gagne at twenty paces.",
       "locator": "Ch. 7–8, pp. 78–94",
@@ -647,7 +676,8 @@
         "pf-ch07",
         "pf-ch08",
         "sec-urth-5248"
-      ]
+      ],
+      "scene_id": "scn-pf-marooned"
     },
     {
       "id": "pf-tortuga-magdelena",
@@ -655,19 +685,21 @@
       "reading_order": 13,
       "story_order": 12,
       "calendar_date": "Ch. 9",
-      "axis_label": "Ch. 9",
       "t": 206,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "rombeau"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "rombeau"
+        }
       ],
       "major": true,
       "note": "Surviving a broken Spanish truce, buccaneers raid San Domingo and seize 22-gun Magdelena; Melind dies and a disguised boy whispers Crisóforo.",
@@ -675,7 +707,8 @@
       "refs": [
         "pf-ch09",
         "pf-glossary"
-      ]
+      ],
+      "scene_id": "scn-pf-tortuga-magdelena"
     },
     {
       "id": "pf-novia-disguise",
@@ -683,26 +716,29 @@
       "reading_order": 14,
       "story_order": 13,
       "calendar_date": "Ch. 10",
-      "axis_label": "Ch. 10",
       "t": 214,
-      "era": "magdelena-galley",
-      "track": "households-masks",
+      "era_id": "magdelena-galley",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "major": true,
       "note": "Mistaking Sabina for Estrellita, Chris names her Novia, kills rival Yancy with thrown coins, and warns he missed a vital clue at Melind’s burial.",
       "locator": "Ch. 10, pp. 101–110",
       "refs": [
         "pf-ch10"
-      ]
+      ],
+      "scene_id": "scn-pf-novia-disguise"
     },
     {
       "id": "pf-fat-virgin-azuka",
@@ -710,26 +746,31 @@
       "reading_order": 15,
       "story_order": 14,
       "calendar_date": "Ch. 11",
-      "axis_label": "Ch. 11",
       "t": 228,
-      "era": "magdelena-galley",
-      "track": "households-masks",
+      "era_id": "magdelena-galley",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "azuka",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "azuka"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "note": "Finding Azuka unexplainedly in Vanderhorst’s kitchen, Chris forces a one-doubloon bill of sale at gunpoint, writes her French freedom, and calls himself capo.",
       "locator": "Ch. 11, pp. 111–118",
       "refs": [
         "pf-ch11"
-      ]
+      ],
+      "scene_id": "scn-pf-fat-virgin-azuka"
     },
     {
       "id": "pf-michet-murder",
@@ -737,20 +778,24 @@
       "reading_order": 16,
       "story_order": 15,
       "calendar_date": "Ch. 12–13",
-      "axis_label": "Ch. 12–13",
       "t": 232,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "death",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "azuka",
-        "lesage"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "azuka"
+        },
+        {
+          "entity_id": "lesage"
+        }
       ],
       "major": true,
       "note": "Freeing Willy on Rosa, Chris hears Azuka call him rital (from Lesage) and murders Michet afterward with a handspike while Paul Jarden takes his feet.",
@@ -758,7 +803,8 @@
       "refs": [
         "pf-ch12",
         "pf-ch13"
-      ]
+      ],
+      "scene_id": "scn-pf-michet-murder"
     },
     {
       "id": "pf-burt-cape-horn",
@@ -766,25 +812,28 @@
       "reading_order": 17,
       "story_order": 16,
       "calendar_date": "Ch. 14",
-      "axis_label": "Ch. 14",
       "t": 247,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        }
       ],
       "note": "Burt lends twelve sailors, mentions Sir George Carteret of Jersey (1664–1680) and Drake a century back, and proposes rounding Cape Horn for Callao.",
       "locator": "Ch. 14, pp. 135–143",
       "refs": [
         "pf-ch14"
-      ]
+      ],
+      "scene_id": "scn-pf-burt-cape-horn"
     },
     {
       "id": "pf-pilar-testimony",
@@ -792,27 +841,32 @@
       "reading_order": 18,
       "story_order": 17,
       "calendar_date": "Ch. 15–16",
-      "axis_label": "Ch. 15–16",
       "t": 254,
-      "era": "magdelena-galley",
-      "track": "households-masks",
+      "era_id": "magdelena-galley",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "rombeau",
-        "azuka"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "rombeau"
+        },
+        {
+          "entity_id": "azuka"
+        }
       ],
       "note": "Azuka admits sleeping with Jarden, Willy, and Chris; Rombeau captures Castillo Blanco, where Pilar shatters Don José’s tale of Jaime’s suicide.",
       "locator": "Ch. 15–16, pp. 145–162",
       "refs": [
         "pf-ch15",
         "pf-ch16"
-      ]
+      ],
+      "scene_id": "scn-pf-pilar-testimony"
     },
     {
       "id": "pf-novia-reveal",
@@ -820,19 +874,21 @@
       "reading_order": 19,
       "story_order": 18,
       "calendar_date": "Ch. 17–19",
-      "axis_label": "Ch. 17–19",
       "t": 264,
-      "era": "magdelena-galley",
-      "track": "households-masks",
+      "era_id": "magdelena-galley",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "major": true,
       "note": "Chris flushes Estrellita from back-to-back shallow cabinets; her soft hands unmask Sabina (Ch. 18, p. 176), and Estrellita leaves Port Royal with Ojeda.",
@@ -841,7 +897,8 @@
         "pf-ch17",
         "pf-ch18",
         "pf-ch19"
-      ]
+      ],
+      "scene_id": "scn-pf-novia-reveal"
     },
     {
       "id": "pf-voice-santa-lucia",
@@ -849,25 +906,28 @@
       "reading_order": 20,
       "story_order": 19,
       "calendar_date": "Ch. 20",
-      "axis_label": "Ch. 20",
       "t": 266,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "note": "After Ben Benson is strangled, God’s voice speaks in Chris’s cabin (heard as thunder on deck) and Novia breaks 60-gun Santa Lucía’s foremast main yard.",
       "locator": "Ch. 20, pp. 189–197",
       "refs": [
         "pf-ch20"
-      ]
+      ],
+      "scene_id": "scn-pf-voice-santa-lucia"
     },
     {
       "id": "pf-tortuga-ogeron",
@@ -875,25 +935,28 @@
       "reading_order": 21,
       "story_order": 20,
       "calendar_date": "Ch. 21 (1665–75)",
-      "axis_label": "Ch. 21",
       "t": 282,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "rombeau"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "rombeau"
+        }
       ],
       "note": "Governor Bertrand d’Ogeron contradicts himself on his mother, reveals Burt’s corrupt gold split, and mentions Capt. Lesage’s Bretagne and bounty on Valentin.",
       "locator": "Ch. 21, pp. 199–203",
       "refs": [
         "pf-ch21"
-      ]
+      ],
+      "scene_id": "scn-pf-tortuga-ogeron"
     },
     {
       "id": "pf-valentin-dead",
@@ -901,21 +964,27 @@
       "reading_order": 22,
       "story_order": 21,
       "calendar_date": "Ch. 21 return",
-      "axis_label": "Ch. 21 · Cave",
       "t": 288,
-      "era": "magdelena-galley",
-      "track": "modern-frame",
+      "era_id": "magdelena-galley",
+      "track_id": "modern-frame",
       "kind": "death",
       "certainty": "disputed",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "valentin",
-        "lesage",
-        "ignacio"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "valentin"
+        },
+        {
+          "entity_id": "lesage"
+        },
+        {
+          "entity_id": "ignacio"
+        }
       ],
       "note": "Chris finds Valentin and Francine desiccated, shot once each, with his gifted musket present and empty—leaving Lesage, Ignacio, or suicide unsettled.",
       "locator": "Ch. 21, pp. 204–205",
@@ -923,7 +992,8 @@
         "pf-ch21",
         "sec-urth-5248",
         "sec-goodbye-old-buddy"
-      ]
+      ],
+      "scene_id": "scn-pf-valentin-dead"
     },
     {
       "id": "pf-cow-island-fire",
@@ -931,27 +1001,32 @@
       "reading_order": 23,
       "story_order": 22,
       "calendar_date": "Ch. 22–23",
-      "axis_label": "Ch. 22–23",
       "t": 293,
-      "era": "magdelena-galley",
-      "track": "voyages-fleet",
+      "era_id": "magdelena-galley",
+      "track_id": "voyages-fleet",
       "kind": "death",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia",
-        "rombeau"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        },
+        {
+          "entity_id": "rombeau"
+        }
       ],
       "note": "Novia boards San Vincente first with her Port Royal dagger; at Cow Island stowaway Jaime strangles Don José and Pete before Castillo Blanco burns.",
       "locator": "Ch. 22–23, pp. 207–222",
       "refs": [
         "pf-ch22",
         "pf-ch23"
-      ]
+      ],
+      "scene_id": "scn-pf-cow-island-fire"
     },
     {
       "id": "pf-portobello",
@@ -959,20 +1034,24 @@
       "reading_order": 24,
       "story_order": 23,
       "calendar_date": "Ch. 24–26",
-      "axis_label": "Ch. 24–26",
       "t": 318,
-      "era": "main-to-veracruz",
-      "track": "voyages-fleet",
+      "era_id": "main-to-veracruz",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt",
-        "rombeau"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "rombeau"
+        }
       ],
       "note": "Renaming Vincente as Sabina at Nicaragua’s Pearls (without Lesage), Burt takes Portobello; past 1976 Lake Bayana, Willy drowns and Dobkin splits off.",
       "locator": "Ch. 24–26, pp. 223–254",
@@ -980,7 +1059,8 @@
         "pf-ch24",
         "pf-ch25",
         "pf-ch26"
-      ]
+      ],
+      "scene_id": "scn-pf-portobello"
     },
     {
       "id": "pf-novia-council",
@@ -988,26 +1068,31 @@
       "reading_order": 25,
       "story_order": 24,
       "calendar_date": "Ch. 27",
-      "axis_label": "Ch. 27",
       "t": 322,
-      "era": "main-to-veracruz",
-      "track": "households-masks",
+      "era_id": "main-to-veracruz",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia",
-        "burt"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        },
+        {
+          "entity_id": "burt"
+        }
       ],
       "note": "Burt contradicts Ch. 24 on Dobkin’s Maracaibo vote while Harker stays silent; Novia argues three points and suspects absent Lesage.",
       "locator": "Ch. 27, pp. 255–261",
       "refs": [
         "pf-ch27"
-      ]
+      ],
+      "scene_id": "scn-pf-novia-council"
     },
     {
       "id": "pf-hoodahs-bluff",
@@ -1015,26 +1100,29 @@
       "reading_order": 26,
       "story_order": 25,
       "calendar_date": "Ch. 28–29 (~1688+)",
-      "axis_label": "Ch. 28–29",
       "t": 334,
-      "era": "main-to-veracruz",
-      "track": "households-masks",
+      "era_id": "main-to-veracruz",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "hoodahs"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "hoodahs"
+        }
       ],
       "note": "From Curaçao Chris scouts Pigeon Island as Señor de Messina; Moskito castaway Hoodahs greets him unprompted as Chris and exposes a camouflaged trench.",
       "locator": "Ch. 28–29, pp. 263–275",
       "refs": [
         "pf-ch28",
         "pf-ch29"
-      ]
+      ],
+      "scene_id": "scn-pf-hoodahs-bluff"
     },
     {
       "id": "pf-maracaibo",
@@ -1042,26 +1130,31 @@
       "reading_order": 27,
       "story_order": 26,
       "calendar_date": "Ch. 30",
-      "axis_label": "Ch. 30",
       "t": 338,
-      "era": "main-to-veracruz",
-      "track": "voyages-fleet",
+      "era_id": "main-to-veracruz",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt",
-        "hoodahs"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "hoodahs"
+        }
       ],
       "note": "Routing General Sanchez, Burt’s fleet hauls Maracaibo gold and two prizes while Hoodahs vanishes near his former master’s butchered sons.",
       "locator": "Ch. 30, pp. 277–285",
       "refs": [
         "pf-ch30"
-      ]
+      ],
+      "scene_id": "scn-pf-maracaibo"
     },
     {
       "id": "pf-callao-fight",
@@ -1069,20 +1162,24 @@
       "reading_order": 28,
       "story_order": 27,
       "calendar_date": "Ch. 31–33",
-      "axis_label": "Ch. 31–32",
       "t": 368,
-      "era": "main-to-veracruz",
-      "track": "voyages-fleet",
+      "era_id": "main-to-veracruz",
+      "track_id": "voyages-fleet",
       "kind": "battle",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt",
-        "azuka"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "azuka"
+        }
       ],
       "major": true,
       "note": "Weald sails early; seven ships muster at Nicaragua’s Pearls, round Magellan to the Saddle Islands, and fight San Felipo, Socorro, and Zumaya; Azuka dies.",
@@ -1092,7 +1189,8 @@
         "pf-ch32",
         "pf-ch33",
         "pf-glossary"
-      ]
+      ],
+      "scene_id": "scn-pf-callao-fight"
     },
     {
       "id": "pf-rio-hato",
@@ -1100,20 +1198,24 @@
       "reading_order": 29,
       "story_order": 28,
       "calendar_date": "Ch. 33 (post-1671)",
-      "axis_label": "Ch. 33",
       "t": 386,
-      "era": "main-to-veracruz",
-      "track": "voyages-fleet",
+      "era_id": "main-to-veracruz",
+      "track_id": "voyages-fleet",
       "kind": "death",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "burt",
-        "lesage"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "burt"
+        },
+        {
+          "entity_id": "lesage"
+        }
       ],
       "major": true,
       "note": "Lesage arrives with four ships despite missing Portobello, slaughters camp for Peruvian gold, and mortally wounds Burt, who smiles and gifts his Pearl maps.",
@@ -1121,7 +1223,8 @@
       "refs": [
         "pf-ch33",
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-rio-hato"
     },
     {
       "id": "pf-veracruz-wedding",
@@ -1129,26 +1232,29 @@
       "reading_order": 30,
       "story_order": 29,
       "calendar_date": "Ch. 34",
-      "axis_label": "Ch. 34 · Vows",
       "t": 390,
-      "era": "main-to-veracruz",
-      "track": "households-masks",
+      "era_id": "main-to-veracruz",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "major": true,
       "note": "Reuniting with Mahu in Puntarenas, Chris rides north through Managua, marries pregnant Sabina in Veracruz, and plans a solo run for Burt’s hoard.",
       "locator": "Ch. 34, pp. 307–310",
       "refs": [
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-veracruz-wedding"
     },
     {
       "id": "pf-ignacio-guards",
@@ -1156,27 +1262,32 @@
       "reading_order": 31,
       "story_order": 30,
       "calendar_date": "Ch. 34 · Veracruz",
-      "axis_label": "Veracruz",
       "t": 395,
-      "era": "main-to-veracruz",
-      "track": "modern-frame",
+      "era_id": "main-to-veracruz",
+      "track_id": "modern-frame",
       "kind": "paradox",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "ignacio",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "major": true,
       "note": "Hired to guard Sabina, Ignacio admits paying for Chris’s stolen Havana chicken and says ‘And the baby’s’; Sabina remarks Ignacio wears Chris’s face.",
       "locator": "Ch. 34, pp. 309–311",
       "refs": [
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-ignacio-guards"
     },
     {
       "id": "pf-gulf-return",
@@ -1184,25 +1295,26 @@
       "reading_order": 32,
       "story_order": 31,
       "calendar_date": "Modern era",
-      "axis_label": "Gulf wreck",
       "t": 409,
-      "era": "parishes-miami",
-      "track": "voyages-fleet",
+      "era_id": "parishes-miami",
+      "track_id": "voyages-fleet",
       "kind": "jump",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "major": true,
       "note": "Five days out alone for Burt’s Pearl Coast hoard, Chris wrecks in a hurricane and is pulled aboard by Mexican fishermen with a weather radio.",
       "locator": "Ch. 34, pp. 311–312",
       "refs": [
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-gulf-return"
     },
     {
       "id": "pf-seminary",
@@ -1210,18 +1322,18 @@
       "reading_order": 33,
       "story_order": 32,
       "calendar_date": "Ordained age 26",
-      "axis_label": "Saint Teresa’s",
       "t": 420,
-      "era": "parishes-miami",
-      "track": "households-masks",
+      "era_id": "parishes-miami",
+      "track_id": "households-masks",
       "kind": "milestone",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "note": "Crossing from Mexico to the US, Chris passes an FBI check, is ordained under Bishop Scully, and runs Saint Teresa’s Youth Center beside Fr. Phil.",
       "locator": "Ch. 10, p. 108; Ch. 14, p. 139; Ch. 34, p. 312",
@@ -1229,7 +1341,8 @@
         "pf-ch10",
         "pf-ch14",
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-seminary"
     },
     {
       "id": "pf-preface",
@@ -1237,18 +1350,18 @@
       "reading_order": 1,
       "story_order": 33,
       "calendar_date": "Writing opens",
-      "axis_label": "Preface",
       "t": 426,
-      "era": "parishes-miami",
-      "track": "modern-frame",
+      "era_id": "parishes-miami",
+      "track_id": "modern-frame",
       "kind": "revelation",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "major": true,
       "note": "Over ice water Father Chris confesses a shipboard handshake murder (Michet) to a Saturday visitor and begins writing after Youth Center evenings.",
@@ -1256,7 +1369,8 @@
       "refs": [
         "pf-preface",
         "pf-ch02"
-      ]
+      ],
+      "scene_id": "scn-pf-preface"
     },
     {
       "id": "pf-scully-study",
@@ -1264,18 +1378,18 @@
       "reading_order": 34,
       "story_order": 34,
       "calendar_date": "Ch. 14–22 frame",
-      "axis_label": "Parishes",
       "t": 450,
-      "era": "parishes-miami",
-      "track": "modern-frame",
+      "era_id": "parishes-miami",
+      "track_id": "modern-frame",
       "kind": "revelation",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "note": "Told at twenty-eight he will get a parish, Chris transfers from Saint Teresa’s to Fr. Wahl’s parish—calling it Our Lady of Bethlehem before Holy Family.",
       "locator": "Ch. 14, p. 139; Ch. 20, p. 191; Ch. 21, p. 205; Ch. 22, p. 209",
@@ -1285,7 +1399,8 @@
         "pf-ch20",
         "pf-ch21",
         "pf-ch22"
-      ]
+      ],
+      "scene_id": "scn-pf-scully-study"
     },
     {
       "id": "pf-capt-cos-web",
@@ -1293,18 +1408,18 @@
       "reading_order": 35,
       "story_order": 35,
       "calendar_date": "Ch. 24–32 frame",
-      "axis_label": "Capt. Cos",
       "t": 465,
-      "era": "parishes-miami",
-      "track": "households-masks",
+      "era_id": "parishes-miami",
+      "track_id": "households-masks",
       "kind": "revelation",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris"
+      "people": [
+        {
+          "entity_id": "chris"
+        }
       ],
       "note": "Finding himself online as Capt. Cos, resisting the monorail to New Jersey, and breaking off Ch. 32 for Scotch with Fr. Wahl, Chris nears departure.",
       "locator": "Ch. 24, p. 225; Ch. 30, p. 285; Ch. 32, p. 298",
@@ -1312,7 +1427,8 @@
         "pf-ch24",
         "pf-ch30",
         "pf-ch32"
-      ]
+      ],
+      "scene_id": "scn-pf-capt-cos-web"
     },
     {
       "id": "pf-priest-miami",
@@ -1320,26 +1436,29 @@
       "reading_order": 36,
       "story_order": 36,
       "calendar_date": "Flight to Miami",
-      "axis_label": "Miami flight",
       "t": 474,
-      "era": "parishes-miami",
-      "track": "modern-frame",
+      "era_id": "parishes-miami",
+      "track_id": "modern-frame",
       "kind": "revelation",
       "certainty": "canonical",
-      "explicit_certainty": false,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "ignacio"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        }
       ],
       "major": true,
       "note": "As Cuban politics shift again, Father Chris finishes his confession aboard a flight to Miami before a Havana connection.",
       "locator": "Ch. 34, p. 312",
       "refs": [
         "pf-ch34"
-      ]
+      ],
+      "scene_id": "scn-pf-priest-miami"
     },
     {
       "id": "pf-ignacio-plan",
@@ -1347,33 +1466,39 @@
       "reading_order": 37,
       "story_order": 37,
       "calendar_date": "Prospective",
-      "axis_label": "Open plan",
       "t": 493,
-      "era": "parishes-miami",
-      "track": "modern-frame",
+      "era_id": "parishes-miami",
+      "track_id": "modern-frame",
       "kind": "paradox",
       "certainty": "inferred",
-      "explicit_certainty": true,
-      "books": [
-        "Pirate Freedom"
+      "work_ids": [
+        "pirate-freedom"
       ],
-      "actors": [
-        "chris",
-        "ignacio",
-        "novia"
+      "people": [
+        {
+          "entity_id": "chris"
+        },
+        {
+          "entity_id": "ignacio"
+        },
+        {
+          "entity_id": "novia"
+        }
       ],
       "note": "Excusing his chastity vow as a future oath, Chris plans to enter Our Lady of Bethlehem as Ignacio and rejoin Sabina; the crossing remains unnarrated.",
       "locator": "Ch. 34, p. 312",
       "refs": [
         "pf-ch34",
         "sec-contastorie"
-      ]
+      ],
+      "scene_id": "scn-pf-ignacio-plan"
     }
   ],
   "frame_interruptions": [
     {
       "id": "fi-preface",
-      "unit": "u01-preface",
+      "work_id": "pirate-freedom",
+      "unit": "preface",
       "locator": "Preface, pp. 13–15",
       "writing_venue": "Saint Teresa’s rectory parlor",
       "summary": "Over glasses of ice water after the housekeeper leaves, Father Chris admits a shipboard killing to a Saturday visitor and vows to write and mail the truth once safe.",
@@ -1384,7 +1509,8 @@
     },
     {
       "id": "fi-ch01-youth",
-      "unit": "u02-ch01",
+      "work_id": "pirate-freedom",
+      "unit": "ch01",
       "locator": "Ch. 1, pp. 17–18",
       "writing_venue": "Saint Teresa’s rectory after Youth Center lockup",
       "summary": "Writing during semi-free evenings after closing the Youth Center, Chris interrupts his boyhood tale to concede his father never came back after tuition ended.",
@@ -1395,7 +1521,8 @@
     },
     {
       "id": "fi-ch02-ambush",
-      "unit": "u03-ch02",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
       "locator": "Ch. 2, p. 29",
       "writing_venue": "Saint Teresa’s rectory",
       "summary": "Chris mentions being ambushed outside the Youth Center the previous evening, chases his assailants down, and abruptly censors what happened next.",
@@ -1406,7 +1533,8 @@
     },
     {
       "id": "fi-ch05-surrey",
-      "unit": "u06-ch05",
+      "work_id": "pirate-freedom",
+      "unit": "ch05",
       "locator": "Ch. 5, p. 55",
       "writing_venue": "Saint Teresa’s rectory",
       "summary": "Recalling Burt’s longing for a Surrey estate for his grocer parents, Father Chris foreshadows that Burt never reached England.",
@@ -1417,7 +1545,8 @@
     },
     {
       "id": "fi-ch07-guns",
-      "unit": "u08-ch07",
+      "work_id": "pirate-freedom",
+      "unit": "ch07",
       "locator": "Ch. 7, p. 71",
       "writing_venue": "Saint Teresa’s rectory",
       "summary": "While recounting Port Royal’s slave auction, Chris recalls his father constantly wearing two handguns even poolside.",
@@ -1428,7 +1557,8 @@
     },
     {
       "id": "fi-ch10-penitent",
-      "unit": "u11-ch10",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
       "locator": "Ch. 10, pp. 108–109",
       "writing_venue": "Saint Teresa’s parish & Youth Center",
       "summary": "Revealing his priesthood alongside gentle Fr. Phil, Chris hears a rare British penitent who reminds him of Burt’s lost Surrey dream and warns he missed a vital clue at Melind’s burial.",
@@ -1439,7 +1569,8 @@
     },
     {
       "id": "fi-ch12-phil",
-      "unit": "u13-ch12",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
       "locator": "Ch. 12, p. 119",
       "writing_venue": "Saint Teresa’s Youth Center",
       "summary": "Fr. Phil jokes about filling in at the Youth Center so Chris can keep writing his notebooks.",
@@ -1450,7 +1581,8 @@
     },
     {
       "id": "fi-ch14-scully",
-      "unit": "u15-ch14",
+      "work_id": "pirate-freedom",
+      "unit": "ch14",
       "locator": "Ch. 14, pp. 139–140",
       "writing_venue": "Bishop Scully’s austere study",
       "summary": "Summoned at age twenty-eight to Bishop Scully’s cushionless office, Chris hears praise from Fr. Houdek and learns he will soon receive his own parish.",
@@ -1461,7 +1593,8 @@
     },
     {
       "id": "fi-ch15-houdek",
-      "unit": "u16-ch15",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
       "locator": "Ch. 15, p. 145",
       "writing_venue": "Saint Teresa’s parish",
       "summary": "Chris observes that well-liked pastor Fr. Houdek watches Sunday Mass crowds dwindle despite neighborhood goodwill.",
@@ -1472,7 +1605,8 @@
     },
     {
       "id": "fi-ch17-cross",
-      "unit": "u18-ch17",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
       "locator": "Ch. 17, pp. 163–164",
       "writing_venue": "Saint Teresa’s parish",
       "summary": "Contrasting parish fundraising with piracy, Chris links Fr. Phil’s emotion toward the gilt church cross to his own joy hoisting Castillo Blanco’s black flag.",
@@ -1483,7 +1617,8 @@
     },
     {
       "id": "fi-ch19-1692",
-      "unit": "u20-ch19",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
       "locator": "Ch. 19, pp. 185–188",
       "writing_venue": "Saint Teresa’s rectory",
       "summary": "Chris notes Bishop Scully’s corporate ‘staffing’ phrasing and observes historically that Port Royal sank in the 1692 earthquake.",
@@ -1494,7 +1629,8 @@
     },
     {
       "id": "fi-ch20-bethlehem",
-      "unit": "u21-ch20",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
       "locator": "Ch. 20, p. 191",
       "writing_venue": "Transition to Fr. Wahl’s rural parish",
       "summary": "Announcing his impending transfer to pastor emeritus Fr. Wahl’s church, Chris paradoxically names the modern parish Our Lady of Bethlehem.",
@@ -1505,7 +1641,8 @@
     },
     {
       "id": "fi-ch21-baseball",
-      "unit": "u22-ch21",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
       "locator": "Ch. 21, pp. 203–205",
       "writing_venue": "Saint Teresa’s rectory on eve of transfer",
       "summary": "Watching Pittsburgh baseball with Fr. Houdek while Fr. Phil covers the Youth Center, Chris switches his new parish’s name to Holy Family.",
@@ -1516,7 +1653,8 @@
     },
     {
       "id": "fi-ch22-assembly",
-      "unit": "u23-ch22",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
       "locator": "Ch. 22, pp. 208–210",
       "writing_venue": "Holy Family rectory & diocesan clergy assembly",
       "summary": "Installed amid farm-country parishioners’ pies beside Fr. Wahl, Chris attends Bishop Scully’s anguished assembly on clergy abuse reporting.",
@@ -1527,7 +1665,8 @@
     },
     {
       "id": "fi-ch23-candor",
-      "unit": "u24-ch23",
+      "work_id": "pirate-freedom",
+      "unit": "ch23",
       "locator": "Ch. 23, p. 215",
       "writing_venue": "Holy Family rectory",
       "summary": "Writing under mounting urgency, Chris admits he was tempted to omit his blunder with Don José before judging silence a form of lying.",
@@ -1538,7 +1677,8 @@
     },
     {
       "id": "fi-ch24-tv-cuba",
-      "unit": "u25-ch24",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
       "locator": "Ch. 24, pp. 223–226",
       "writing_venue": "Holy Family parish (four hours by monorail from New Jersey)",
       "summary": "Seeing television news announce Cuba’s ruling party losing grip, Chris resolves to reunite with Novia and resists taking the monorail toward New Jersey.",
@@ -1549,7 +1689,8 @@
     },
     {
       "id": "fi-ch25-dream",
-      "unit": "u26-ch25",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
       "locator": "Ch. 25, p. 235",
       "writing_venue": "Holy Family rectory",
       "summary": "Writing about Portobello triggers a dread-filled nightmare of fumbling his sawed-off shotgun in jungle combat while hunting his father before either kills the other.",
@@ -1560,7 +1701,8 @@
     },
     {
       "id": "fi-ch26-school",
-      "unit": "u27-ch26",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
       "locator": "Ch. 26, p. 241",
       "writing_venue": "Holy Family parish schoolroom",
       "summary": "Teaching children about saints including St. Ignatius Loyola, Chris anticipates Bishop Scully’s harsh judgment once he vanishes toward Cuba.",
@@ -1571,7 +1713,8 @@
     },
     {
       "id": "fi-ch27-capt-cos",
-      "unit": "u28-ch27",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
       "locator": "Ch. 27, p. 256",
       "writing_venue": "Holy Family rectory during winter snowstorm",
       "summary": "Snowbound with his new passport in hand, Chris searches pirate websites and discovers himself remembered online as Dutch or German ‘Capt. Cos’ or ‘Kruss’.",
@@ -1582,7 +1725,8 @@
     },
     {
       "id": "fi-ch28-ice-mass",
-      "unit": "u29-ch28",
+      "work_id": "pirate-freedom",
+      "unit": "ch28",
       "locator": "Ch. 28, p. 264",
       "writing_venue": "Unheated Holy Family church (winter dawn)",
       "summary": "Unlocking an icy church to say solitary daily Mass, Chris feels a warm divine presence waiting beside him until Communion.",
@@ -1593,7 +1737,8 @@
     },
     {
       "id": "fi-ch29-tea",
-      "unit": "u30-ch29",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
       "locator": "Ch. 29, p. 270",
       "writing_venue": "Holy Family rectory after Christmas",
       "summary": "Swearing humorously by Monkey King Jasmine Tea from a parish Christmas basket, Chris breaks in to explain the private joke shared with Fr. Wahl.",
@@ -1604,7 +1749,8 @@
     },
     {
       "id": "fi-ch32-scotch",
-      "unit": "u33-ch32",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
       "locator": "Ch. 32, pp. 293, 298",
       "writing_venue": "Holy Family rectory",
       "summary": "Certifying ten Callao days and three treasure galleons as exact amid rough estimates, Chris breaks off writing to drink Scotch with Fr. Wahl.",
@@ -1615,7 +1761,8 @@
     },
     {
       "id": "fi-ch34-flight",
-      "unit": "u35-ch34",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
       "locator": "Ch. 34, pp. 305, 312",
       "writing_venue": "Holy Family desk & commercial flight to Miami",
       "summary": "Writing through the night before his morning flight and finishing mid-air toward Miami and Havana, Chris rationalizes his chastity vow and outlines becoming Brother Ignacio.",
@@ -1626,7 +1773,8 @@
     },
     {
       "id": "fi-glossary-paratext",
-      "unit": "u36-glossary",
+      "work_id": "pirate-freedom",
+      "unit": "glossary",
       "locator": "Glossary, pp. 313–320",
       "writing_venue": "Authorial paratext",
       "summary": "Third-person authorial glossary distinguishing Boucher from Bouton, locking Pat the Rat as O’Leary, locating Nicaragua’s Pearl Islands, and naming the Cuban abbey Our Lady of Bethlehem.",
@@ -1639,261 +1787,261 @@
   "links": [
     {
       "id": "tl-lnk-01",
-      "from": "pf-nj-cuba",
-      "to": "pf-summers-recall",
+      "from_id": "pf-nj-cuba",
+      "to_id": "pf-summers-recall",
       "kind": "foreshadow",
       "label": "Memory check",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 1, p. 18",
       "note": "Father Chris interrupts his own boyhood summary to admit the promised summers stopped.",
       "refs": [
         "pf-ch01"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-02",
-      "from": "pf-monastery",
-      "to": "pf-gate-slip",
+      "from_id": "pf-monastery",
+      "to_id": "pf-gate-slip",
       "kind": "time-jump",
       "label": "Undated seam",
-      "certainty": "inferred",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 1–2, pp. 20–27",
       "note": "Watches vanish inside the abbey and colonial Havana awaits outside the gate.",
       "refs": [
         "pf-ch01",
         "pf-ch02"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-03",
-      "from": "pf-spain-estrellita",
-      "to": "pf-novia-disguise",
+      "from_id": "pf-spain-estrellita",
+      "to_id": "pf-novia-disguise",
       "kind": "causal",
       "label": "False belief",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 4 & 10",
       "note": "Courting Estrellita in Coruña causes Chris to misidentify disguised Sabina aboard Magdelena.",
       "refs": [
         "pf-ch04",
         "pf-ch10"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-04",
-      "from": "pf-pilar-testimony",
-      "to": "pf-novia-reveal",
+      "from_id": "pf-pilar-testimony",
+      "to_id": "pf-novia-reveal",
       "kind": "causal",
       "label": "Soft hands",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 16–18, pp. 157–176",
       "note": "Pilar refutes Don José’s tale before twin shallow cabinets and Estrellita’s hands expose Sabina.",
       "refs": [
         "pf-ch16",
         "pf-ch18"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-05",
-      "from": "pf-prize",
-      "to": "pf-fat-virgin-azuka",
+      "from_id": "pf-prize",
+      "to_id": "pf-fat-virgin-azuka",
       "kind": "causal",
       "label": "Unexplained gap",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 7 & 11",
       "note": "Sold to Lesage at Port Royal, Azuka turns up unexplainedly in Vanderhorst’s kitchen on Virgin Gorda.",
       "refs": [
         "pf-ch07",
         "pf-ch11"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-06",
-      "from": "pf-preface",
-      "to": "pf-michet-murder",
+      "from_id": "pf-preface",
+      "to_id": "pf-michet-murder",
       "kind": "foreshadow",
       "label": "Preface confession",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133",
       "note": "The Preface’s shipboard handshake murder with a friend taking feet proves to be Michet and Paul Jarden.",
       "refs": [
         "pf-preface",
         "pf-ch13"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-07",
-      "from": "pf-marooned",
-      "to": "pf-valentin-dead",
+      "from_id": "pf-marooned",
+      "to_id": "pf-valentin-dead",
       "kind": "causal",
       "label": "Empty musket",
-      "certainty": "disputed",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 8 & 21, pp. 86–91, 204–205",
       "note": "Chris’s gifted spare musket lies present and empty beside desiccated Valentin and Francine.",
       "refs": [
         "pf-ch08",
         "pf-ch21",
         "sec-urth-5248"
+      ],
+      "certainty": "disputed",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-08",
-      "from": "pf-portobello",
-      "to": "pf-novia-council",
+      "from_id": "pf-portobello",
+      "to_id": "pf-novia-council",
       "kind": "causal",
       "label": "Vote reversal",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 24, p. 228; Ch. 27, p. 259",
       "note": "Harker reports Dobkin backed Maracaibo in Ch. 24, then stays silent as Burt reverses the vote in Ch. 27.",
       "refs": [
         "pf-ch24",
         "pf-ch27"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-09",
-      "from": "pf-burt-captures",
-      "to": "pf-rio-hato",
+      "from_id": "pf-burt-captures",
+      "to_id": "pf-rio-hato",
       "kind": "foreshadow",
       "label": "Surrey hoard",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 5, p. 58; Ch. 31, p. 287; Ch. 33, p. 304",
       "note": "Burt’s early mention of two treasure islands pays off in Weald’s early sailing and his dying smile.",
       "refs": [
         "pf-ch05",
         "pf-ch31",
         "pf-ch33"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-10",
-      "from": "pf-rio-hato",
-      "to": "pf-veracruz-wedding",
+      "from_id": "pf-rio-hato",
+      "to_id": "pf-veracruz-wedding",
       "kind": "causal",
       "label": "Pearl maps",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 33–34, pp. 304–310",
       "note": "Burt’s Pearl Coast maps drive Chris’s solo voyage after marrying Sabina in Veracruz.",
       "refs": [
         "pf-ch33",
         "pf-ch34"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-11",
-      "from": "pf-gate-slip",
-      "to": "pf-ignacio-guards",
+      "from_id": "pf-gate-slip",
+      "to_id": "pf-ignacio-guards",
       "kind": "foreshadow",
       "label": "Paid chicken",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 1, p. 22; Ch. 34, p. 310",
       "note": "Ignacio admits in Veracruz that he paid the vendor for young Chris’s stolen Havana roast chicken.",
       "refs": [
         "pf-ch01",
         "pf-ch34"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-12",
-      "from": "pf-ignacio-guards",
-      "to": "pf-gulf-return",
+      "from_id": "pf-ignacio-guards",
+      "to_id": "pf-gulf-return",
       "kind": "time-jump",
       "label": "Weather radio",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 34, pp. 311–312",
       "note": "Five days out alone, Chris wrecks in a hurricane and returns to the age of radio.",
       "refs": [
         "pf-ch34"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-13",
-      "from": "pf-priest-miami",
-      "to": "pf-ignacio-plan",
+      "from_id": "pf-priest-miami",
+      "to_id": "pf-ignacio-plan",
       "kind": "causal",
       "label": "Open plan",
-      "certainty": "canonical",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 34, p. 312",
       "note": "Before landing in Miami, Father Chris sets out his plan to become Brother Ignacio.",
       "refs": [
         "pf-ch34"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-14",
-      "from": "pf-ignacio-plan",
-      "to": "pf-monastery",
+      "from_id": "pf-ignacio-plan",
+      "to_id": "pf-monastery",
       "kind": "time-loop",
       "label": "Brother Ignacio",
-      "certainty": "inferred",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 1 & 34, pp. 18, 312",
       "note": "Projected open loop back to Our Lady of Bethlehem as the silent gardener young Chris knew.",
       "refs": [
         "pf-ch01",
         "pf-ch34"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "pirate-freedom"
       ]
     },
     {
       "id": "tl-lnk-15",
-      "from": "pf-ignacio-plan",
-      "to": "pf-ignacio-guards",
+      "from_id": "pf-ignacio-plan",
+      "to_id": "pf-ignacio-guards",
       "kind": "time-loop",
       "label": "Return to Veracruz",
-      "certainty": "inferred",
-      "books": [
-        "Pirate Freedom"
-      ],
       "locator": "Ch. 34, pp. 310–312",
       "note": "Projected second crossing to guard Sabina and dig up Burt’s Pearl Islands hoard; unnarrated.",
       "refs": [
         "pf-ch34"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "pirate-freedom"
       ]
     }
   ],
-  "cycle_meta": {
-    "closed_loop": false,
-    "causal_roots": [
+  "loops": {
+    "closed": false,
+    "root_event_ids": [
       "pf-nj-cuba",
       "pf-monastery"
     ],
@@ -1917,14 +2065,6 @@
           "pf-priest-miami",
           "pf-ignacio-plan"
         ],
-        "link_indices": [
-          1,
-          10,
-          11,
-          12,
-          13,
-          14
-        ],
         "note": "Father Chris connects watches, paid chicken, and Veracruz likeness before planning on the Miami flight to enter Our Lady of Bethlehem as Ignacio; the crossing remains unnarrated.",
         "refs": [
           "pf-preface",
@@ -1932,6 +2072,14 @@
           "pf-ch20",
           "pf-ch21",
           "pf-ch34"
+        ],
+        "link_ids": [
+          "tl-lnk-02",
+          "tl-lnk-11",
+          "tl-lnk-12",
+          "tl-lnk-13",
+          "tl-lnk-14",
+          "tl-lnk-15"
         ]
       },
       {
@@ -1948,10 +2096,6 @@
           "pf-veracruz-wedding",
           "pf-ignacio-guards"
         ],
-        "link_indices": [
-          2,
-          3
-        ],
         "note": "Traces how courting Estrellita in Coruña leads Chris to misidentify disguised Sabina across eight chapters until Ch. 18’s soft-hands check.",
         "refs": [
           "pf-ch04",
@@ -1960,1348 +2104,12 @@
           "pf-ch18",
           "pf-ch27",
           "pf-ch34"
+        ],
+        "link_ids": [
+          "tl-lnk-03",
+          "tl-lnk-04"
         ]
       }
     ]
-  },
-  "dynamic_meta": {
-    "default_projection": "calendar-worlds",
-    "projections": [
-      "calendar-worlds",
-      "causal-loop",
-      "reading"
-    ],
-    "time_unit": "Personal sequence across two centuries & modern confession frame"
-  },
-  "actors": [
-    {
-      "id": "chris",
-      "label": "Chris / Father Chris",
-      "kind": "character"
-    },
-    {
-      "id": "ignacio",
-      "label": "Brother Ignacio",
-      "kind": "character"
-    },
-    {
-      "id": "burt",
-      "label": "Captain Abraham Burt",
-      "kind": "character"
-    },
-    {
-      "id": "novia",
-      "label": "Sabina Guzmán (Novia)",
-      "kind": "character"
-    },
-    {
-      "id": "azuka",
-      "label": "Azuka",
-      "kind": "character"
-    },
-    {
-      "id": "rombeau",
-      "label": "Captain Rombeau",
-      "kind": "character"
-    },
-    {
-      "id": "valentin",
-      "label": "Valentin",
-      "kind": "character"
-    },
-    {
-      "id": "lesage",
-      "label": "Captain Lesage",
-      "kind": "character"
-    },
-    {
-      "id": "hoodahs",
-      "label": "Hoodahs",
-      "kind": "character"
-    }
-  ],
-  "presets": [
-    {
-      "id": "pf-ignacio-loop",
-      "label": "Ignacio & the modern parishes",
-      "note": "Highlights the abbey novitiate, Veracruz chicken/likeness clues, Preface, Saint Teresa’s, Holy Family, and the open Miami flight.",
-      "loop_id": "ignacio-mobius-loop",
-      "track_ids": [
-        "modern-frame"
-      ],
-      "fit_axes": true
-    },
-    {
-      "id": "pf-spanish-main",
-      "label": "Ships, Spanish Main & Pacific",
-      "note": "Focuses on the 17th-century sea career from Santa Charita through Magdelena, Castillo Blanco, Portobello, Maracaibo, Callao, and Río Hato.",
-      "track_ids": [
-        "voyages-fleet"
-      ],
-      "domain": [
-        102,
-        416
-      ],
-      "fit_axes": true
-    },
-    {
-      "id": "pf-confession-reading",
-      "label": "Reading order (Preface first)",
-      "note": "Projects all 37 events in reading order, placing Preface’s rectory murder confession before Ch. 1’s boyhood move.",
-      "projection": "reading",
-      "fit_axes": false
-    },
-    {
-      "id": "pf-novia-thread",
-      "label": "Masks, Azuka & Veracruz vows",
-      "note": "Isolates Sabina and Estrellita’s swap, Azuka’s 27-chapter arc, Hoodahs’s rescue, and Veracruz marriage.",
-      "track_ids": [
-        "households-masks"
-      ],
-      "actor": "novia",
-      "fit_axes": true
-    }
-  ],
-  "tours": [
-    {
-      "name": "Full Confession (Personal Order)",
-      "time": "Boyhood Cuba to Miami flight",
-      "note": "Walks Christopher’s complete life in personal sequence from New Jersey and Havana through piracy, modern parishes, and the unfinished flight.",
-      "refs": [
-        "pf-ch01",
-        "pf-glossary",
-        "pf-ch02",
-        "pf-ch03",
-        "pf-ch04",
-        "pf-ch05",
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch08",
-        "sec-urth-5248",
-        "pf-ch09",
-        "pf-ch10",
-        "pf-ch11",
-        "pf-ch12",
-        "pf-ch13",
-        "pf-ch14",
-        "pf-ch15",
-        "pf-ch16",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch19",
-        "pf-ch20",
-        "pf-ch21",
-        "sec-goodbye-old-buddy",
-        "pf-ch22",
-        "pf-ch23",
-        "pf-ch24",
-        "pf-ch25",
-        "pf-ch26",
-        "pf-ch27",
-        "pf-ch28",
-        "pf-ch29",
-        "pf-ch30",
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-ch34",
-        "pf-preface",
-        "sec-contastorie"
-      ],
-      "visits": [
-        {
-          "id": "chron/nj",
-          "event_id": "pf-nj-cuba",
-          "place": "Casino move from Jersey",
-          "label": "Casino boyhood",
-          "locator": "Ch. 1, p. 18",
-          "note": "Step 1: Chris’s Sicilian-American father leaves New Jersey to open a Havana casino and boards his tall ten-year-old son.",
-          "refs": [
-            "pf-ch01"
-          ]
-        },
-        {
-          "id": "chron/summers",
-          "event_id": "pf-summers-recall",
-          "place": "The summers never came",
-          "label": "Corrected memory",
-          "locator": "Ch. 1, p. 18",
-          "note": "Step 2: Looking back mid-chapter, the adult priest undercuts his own account by admitting his father never came back.",
-          "refs": [
-            "pf-ch01"
-          ]
-        },
-        {
-          "id": "chron/monastery",
-          "event_id": "pf-monastery",
-          "place": "Watches and Ignacio",
-          "label": "Vanishing watches",
-          "locator": "Ch. 1, pp. 18–20; Glossary, p. 318",
-          "note": "Step 3: Inside the abbey watches disappear and Mass turns Latin while Chris tends pigs alongside silent Ignacio.",
-          "refs": [
-            "pf-ch01",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "chron/gate",
-          "event_id": "pf-abbot-gate",
-          "place": "Abbot and the gate",
-          "label": "Leaving the abbey",
-          "locator": "Ch. 1, pp. 20–21",
-          "note": "Step 4: Refusing vows, Chris walks out past the Abbot while Ignacio weeps at the threshold.",
-          "refs": [
-            "pf-ch01"
-          ]
-        },
-        {
-          "id": "chron/colonial",
-          "event_id": "pf-gate-slip",
-          "place": "Colonial Havana and roast chicken",
-          "label": "Stealing the chicken",
-          "locator": "Ch. 1–2 · outside the monastery",
-          "note": "Step 5: Outside the gate lies walled colonial Havana, where Chris steals a market chicken and signs onto Santa Charita.",
-          "refs": [
-            "pf-ch01",
-            "pf-ch02"
-          ]
-        },
-        {
-          "id": "chron/veracruz",
-          "event_id": "pf-veracruz-burt",
-          "place": "Veracruz pier and Macérer",
-          "label": "Meeting Burt ashore",
-          "locator": "Ch. 3, pp. 33–41",
-          "note": "Step 6: On a Veracruz pier Chris chats with Captain Burt of Macérer and naively describes the silver fleet.",
-          "refs": [
-            "pf-ch03"
-          ]
-        },
-        {
-          "id": "chron/coruna",
-          "event_id": "pf-spain-estrellita",
-          "place": "Parrots and Estrellita in Coruña",
-          "label": "Coruña courtship",
-          "locator": "Ch. 4, pp. 43–50",
-          "note": "Step 7: Carrying parrots to Sabina’s house in Coruña, Chris borrows a guitar to woo young maid Estrellita.",
-          "refs": [
-            "pf-ch04"
-          ]
-        },
-        {
-          "id": "chron/weald",
-          "event_id": "pf-burt-captures",
-          "place": "Macérer renames Santa Charita",
-          "label": "Brig renamed Weald",
-          "locator": "Ch. 5, pp. 51–58",
-          "note": "Step 8: Macérer seizes Santa Charita, turns Señor adrift, and renames the brig Weald after Burt’s Surrey home.",
-          "refs": [
-            "pf-ch05"
-          ]
-        },
-        {
-          "id": "chron/new-ark",
-          "event_id": "pf-new-ark",
-          "place": "Logbook date and Mahu freed",
-          "label": "Slaver logbook",
-          "locator": "Ch. 6, pp. 61–69",
-          "note": "Step 9: Reading a 17th-century logbook confirms the time jump; Chris unchains Mahu and Big Ned as loyal crew.",
-          "refs": [
-            "pf-ch06"
-          ]
-        },
-        {
-          "id": "chron/port-royal",
-          "event_id": "pf-prize",
-          "place": "Port Royal auction and J-I-B sail",
-          "label": "Auction and J-I-B",
-          "locator": "Ch. 7, pp. 71–78",
-          "note": "Step 10: Selling captives at Port Royal, Chris invents a triangular J-I-B sail before refusing Burt’s pirate articles.",
-          "refs": [
-            "pf-ch07"
-          ]
-        },
-        {
-          "id": "chron/hispaniola",
-          "event_id": "pf-marooned",
-          "place": "Valentin and the Gagne duel",
-          "label": "Gagne shot dead",
-          "locator": "Ch. 7–8, pp. 78–94",
-          "note": "Step 11: Sheltered by Valentin and Francine, Chris leaves a spare musket in their cave and kills bully Gagne.",
-          "refs": [
-            "pf-ch07",
-            "pf-ch08",
-            "sec-urth-5248"
-          ]
-        },
-        {
-          "id": "chron/magdelena",
-          "event_id": "pf-tortuga-magdelena",
-          "place": "San Domingo and Magdelena",
-          "label": "Taking Magdelena",
-          "locator": "Ch. 9, pp. 95–100; Glossary, p. 315",
-          "note": "Step 12: After a broken truce parlay, buccaneers storm San Domingo to seize 22-gun Magdelena; Melind dies.",
-          "refs": [
-            "pf-ch09",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "chron/novia",
-          "event_id": "pf-novia-disguise",
-          "place": "Novia’s reveal and Yancy duel",
-          "label": "Cabin-boy reveal",
-          "locator": "Ch. 10, pp. 101–110",
-          "note": "Step 13: Misreading disguised Sabina as Estrellita, Chris wins a beach cutlass duel against Yancy using thrown coins.",
-          "refs": [
-            "pf-ch10"
-          ]
-        },
-        {
-          "id": "chron/azuka",
-          "event_id": "pf-fat-virgin-azuka",
-          "place": "Azuka freed on Fat Virgin",
-          "label": "French manumission",
-          "locator": "Ch. 11, pp. 111–118",
-          "note": "Step 14: On Virgin Gorda Chris coerces Vanderhorst into a one-doubloon bill of sale and writes Azuka’s French freedom.",
-          "refs": [
-            "pf-ch11"
-          ]
-        },
-        {
-          "id": "chron/michet",
-          "event_id": "pf-michet-murder",
-          "place": "Rosa, ‘rital’ and Michet murdered",
-          "label": "Handspike killing",
-          "locator": "Ch. 12–13, pp. 119–134",
-          "note": "Step 15: After Rosa’s capture and Azuka’s ‘rital’ slur, Chris murders mutineer Michet during a handshake with Jarden’s help.",
-          "refs": [
-            "pf-ch12",
-            "pf-ch13"
-          ]
-        },
-        {
-          "id": "chron/cape-horn",
-          "event_id": "pf-burt-cape-horn",
-          "place": "Burt’s Cape Horn pact",
-          "label": "Carteret and Cape Horn",
-          "locator": "Ch. 14, pp. 135–143",
-          "note": "Step 16: Reunited with Burt at sea, Chris hears Carteret’s New Jersey mentioned and agrees to raid Callao.",
-          "refs": [
-            "pf-ch14"
-          ]
-        },
-        {
-          "id": "chron/pilar",
-          "event_id": "pf-pilar-testimony",
-          "place": "Castillo Blanco and Pilar’s account",
-          "label": "Pilar’s rebuttal",
-          "locator": "Ch. 15–16, pp. 145–162",
-          "note": "Step 17: Aboard captured Castillo Blanco, Pilar refutes Don José’s tale of Jaime’s poverty and suicide.",
-          "refs": [
-            "pf-ch15",
-            "pf-ch16"
-          ]
-        },
-        {
-          "id": "chron/unmask",
-          "event_id": "pf-novia-reveal",
-          "place": "Twin cabinets and soft hands",
-          "label": "Soft hands proof",
-          "locator": "Ch. 17–19, pp. 163–188",
-          "note": "Step 18: Flushed from back-to-back cabinets, Estrellita’s uncalloused hands prove Novia is Sabina Guzmán.",
-          "refs": [
-            "pf-ch17",
-            "pf-ch18",
-            "pf-ch19"
-          ]
-        },
-        {
-          "id": "chron/voice",
-          "event_id": "pf-voice-santa-lucia",
-          "place": "Voice of God and Santa Lucía",
-          "label": "Thunder and stern chaser",
-          "locator": "Ch. 20, pp. 189–197",
-          "note": "Step 19: God’s cabin command sounds like thunder on deck before Novia cripples the 60-gun Santa Lucía.",
-          "refs": [
-            "pf-ch20"
-          ]
-        },
-        {
-          "id": "chron/ogeron",
-          "event_id": "pf-tortuga-ogeron",
-          "place": "Gov. d’Ogeron at Tortuga",
-          "label": "Tortuga governor",
-          "locator": "Ch. 21, pp. 199–203",
-          "note": "Step 20: Governor d’Ogeron exposes Burt’s gold arrangement and reveals Lesage’s Bretagne and Valentin bounty.",
-          "refs": [
-            "pf-ch21"
-          ]
-        },
-        {
-          "id": "chron/cave",
-          "event_id": "pf-valentin-dead",
-          "place": "Valentin and empty musket",
-          "label": "Cave sealed",
-          "locator": "Ch. 21, pp. 204–205",
-          "note": "Step 21: Chris finds desiccated Valentin and Francine shot beside his own empty musket and walls the cave shut.",
-          "refs": [
-            "pf-ch21",
-            "sec-urth-5248",
-            "sec-goodbye-old-buddy"
-          ]
-        },
-        {
-          "id": "chron/cow-island",
-          "event_id": "pf-cow-island-fire",
-          "place": "Vincente seized and Jaime’s fire",
-          "label": "Galley ablaze",
-          "locator": "Ch. 22–23, pp. 207–222",
-          "note": "Step 22: After boarding San Vincente, stowaway Jaime strangles Don José and Pete before Castillo Blanco burns.",
-          "refs": [
-            "pf-ch22",
-            "pf-ch23"
-          ]
-        },
-        {
-          "id": "chron/portobello",
-          "event_id": "pf-portobello",
-          "place": "Pearls, Portobello and Santa Maria",
-          "label": "Portobello and split",
-          "locator": "Ch. 24–26, pp. 223–254",
-          "note": "Step 23: Naming Vincente after Sabina, the fleet takes Portobello before Dobkin breaks away past Lake Bayana.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch25",
-            "pf-ch26"
-          ]
-        },
-        {
-          "id": "chron/council",
-          "event_id": "pf-novia-council",
-          "place": "Novia’s three points and Dobkin slip",
-          "label": "Council reversal",
-          "locator": "Ch. 27, pp. 255–261",
-          "note": "Step 24: In Weald’s cabin Novia argues for Maracaibo while Burt rewrites Dobkin’s earlier vote unchallenged.",
-          "refs": [
-            "pf-ch27"
-          ]
-        },
-        {
-          "id": "chron/hoodahs",
-          "event_id": "pf-hoodahs-bluff",
-          "place": "Curaçao, Hoodahs and fort bluff",
-          "label": "Señor de Messina",
-          "locator": "Ch. 28–29, pp. 263–275",
-          "note": "Step 25: Rescued slave Hoodahs greets Chris by name unprompted and exposes Pigeon Island’s camouflaged ambush trench.",
-          "refs": [
-            "pf-ch28",
-            "pf-ch29"
-          ]
-        },
-        {
-          "id": "chron/maracaibo",
-          "event_id": "pf-maracaibo",
-          "place": "Sack of Maracaibo",
-          "label": "Lake Maracaibo sack",
-          "locator": "Ch. 30, pp. 277–285",
-          "note": "Step 26: Routed Spanish defenders yield gold and ships while Hoodahs vanishes near his former master’s butchered sons.",
-          "refs": [
-            "pf-ch30"
-          ]
-        },
-        {
-          "id": "chron/callao",
-          "event_id": "pf-callao-fight",
-          "place": "Callao fight and Azuka’s death",
-          "label": "Azuka dies off Callao",
-          "locator": "Ch. 31–33, pp. 287–299",
-          "note": "Step 27: Seven ships round Magellan from Nicaragua’s Pearls; Azuka falls fighting San Felipo, Socorro, and Zumaya.",
-          "refs": [
-            "pf-ch31",
-            "pf-ch32",
-            "pf-ch33",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "chron/rio-hato",
-          "event_id": "pf-rio-hato",
-          "place": "Río Hato massacre and Burt’s maps",
-          "label": "Lesage’s four ships",
-          "locator": "Ch. 33–34, pp. 300–306",
-          "note": "Step 28: Lesage arrives unexpectedly with four ships to massacre camp; dying Burt smiles and passes Chris his maps.",
-          "refs": [
-            "pf-ch33",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/wedding",
-          "event_id": "pf-veracruz-wedding",
-          "place": "Puntarenas, Managua and wedding",
-          "label": "Veracruz vows",
-          "locator": "Ch. 34, pp. 307–310",
-          "note": "Step 29: Reuniting with Mahu at Puntarenas, Chris rides north through Managua and marries pregnant Sabina.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/ignacio",
-          "event_id": "pf-ignacio-guards",
-          "place": "Ignacio’s chicken and likeness",
-          "label": "Chicken and face",
-          "locator": "Ch. 34, pp. 309–311",
-          "note": "Step 30: Newly hired guard Ignacio admits paying for Chris’s stolen chicken while Sabina notes their uncanny likeness.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/radio",
-          "event_id": "pf-gulf-return",
-          "place": "Hurricane wreck and weather radio",
-          "label": "Weather radio rescue",
-          "locator": "Ch. 34, pp. 311–312",
-          "note": "Step 31: Wrecked five days into a solo hoard run, Chris is hauled into modern times by Mexican fishermen.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/seminary",
-          "event_id": "pf-seminary",
-          "place": "Seminary and Saint Teresa’s",
-          "label": "Ordained at twenty-six",
-          "locator": "Ch. 10, p. 108; Ch. 14, p. 139; Ch. 34, p. 312",
-          "note": "Step 32: Crossing into the US, Chris clears an FBI check, enters seminary, and serves Saint Teresa’s Youth Center.",
-          "refs": [
-            "pf-ch10",
-            "pf-ch14",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/preface",
-          "event_id": "pf-preface",
-          "place": "Preface: Saturday penitent",
-          "label": "Saturday visitor",
-          "locator": "Preface, pp. 13–15; Ch. 2, p. 29",
-          "note": "Step 33: Confessing a handshake killing over ice water, Father Chris promises a written account to his rectory guest.",
-          "refs": [
-            "pf-preface",
-            "pf-ch02"
-          ]
-        },
-        {
-          "id": "chron/parishes",
-          "event_id": "pf-scully-study",
-          "place": "Scully’s study and parish slip",
-          "label": "Parish name slip",
-          "locator": "Ch. 14, p. 139; Ch. 20, p. 191; Ch. 21, p. 205; Ch. 22, p. 209",
-          "note": "Step 34: Moving from Saint Teresa’s to Fr. Wahl’s rural church, Chris calls it Our Lady of Bethlehem before Holy Family.",
-          "refs": [
-            "pf-ch14",
-            "pf-ch15",
-            "pf-ch20",
-            "pf-ch21",
-            "pf-ch22"
-          ]
-        },
-        {
-          "id": "chron/cos",
-          "event_id": "pf-capt-cos-web",
-          "place": "‘Capt. Cos’ online and Wahl’s Scotch",
-          "label": "Web lore and Scotch",
-          "locator": "Ch. 24, p. 225; Ch. 30, p. 285; Ch. 32, p. 298",
-          "note": "Step 35: Reading online lore about Capt. Cos and sharing Scotch with Fr. Wahl, Chris finishes his notebooks.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch30",
-            "pf-ch32"
-          ]
-        },
-        {
-          "id": "chron/miami",
-          "event_id": "pf-priest-miami",
-          "place": "Finished aboard the Miami flight",
-          "label": "Miami cabin draft",
-          "locator": "Ch. 34, p. 312",
-          "note": "Step 36: Aboard the Miami flight bound for Havana, Father Chris closes his manuscript as Cuba opens again.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "chron/plan",
-          "event_id": "pf-ignacio-plan",
-          "place": "Vow casuistry and open return",
-          "label": "Unnarrated return",
-          "locator": "Ch. 34, p. 312",
-          "note": "Step 37: Rationalizing his chastity vow, Chris resolves to become Brother Ignacio before landing; the loop stays open.",
-          "refs": [
-            "pf-ch34",
-            "sec-contastorie"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Modern Writing Frame (Preface & Parishes)",
-      "time": "Writing present across parishes & flight",
-      "note": "Tracks the exact modern venues where Father Chris writes, confesses, researches himself online, and prepares his return.",
-      "refs": [
-        "pf-preface",
-        "pf-ch02",
-        "pf-ch01",
-        "pf-ch10",
-        "pf-ch14",
-        "pf-ch34",
-        "pf-ch15",
-        "pf-ch20",
-        "pf-ch21",
-        "pf-ch22",
-        "pf-ch24",
-        "pf-ch30",
-        "pf-ch32",
-        "sec-contastorie"
-      ],
-      "visits": [
-        {
-          "id": "frame/preface",
-          "event_id": "pf-preface",
-          "place": "Preface: Saturday penitent",
-          "label": "Rectory ice water",
-          "locator": "Preface, pp. 13–15; Ch. 2, p. 29",
-          "note": "Frame beat 1: Over ice water Chris tells a Saturday penitent he is a murderer and promises to write the truth.",
-          "refs": [
-            "pf-preface",
-            "pf-ch02"
-          ]
-        },
-        {
-          "id": "frame/ch1",
-          "event_id": "pf-summers-recall",
-          "place": "The summers never came",
-          "label": "Youth Center evenings",
-          "locator": "Ch. 1, p. 18",
-          "note": "Frame beat 2: Writing after locking up Saint Teresa’s Youth Center, Chris interrupts himself to admit his father vanished.",
-          "refs": [
-            "pf-ch01"
-          ]
-        },
-        {
-          "id": "frame/st-teresa",
-          "event_id": "pf-seminary",
-          "place": "Seminary and Saint Teresa’s",
-          "label": "Fr. Phil and Surrey",
-          "locator": "Ch. 10, p. 108; Ch. 14, p. 139; Ch. 34, p. 312",
-          "note": "Frame beat 3: At Saint Teresa’s alongside Fr. Phil and Fr. Houdek, a British penitent confirms Burt died short of Surrey.",
-          "refs": [
-            "pf-ch10",
-            "pf-ch14",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "frame/scully",
-          "event_id": "pf-scully-study",
-          "place": "Scully’s study and parish slip",
-          "label": "Bishop Scully and Wahl",
-          "locator": "Ch. 14, p. 139; Ch. 20, p. 191; Ch. 21, p. 205; Ch. 22, p. 209",
-          "note": "Frame beat 4: Interviewed by Bishop Scully at twenty-eight, Chris transfers to Fr. Wahl’s parish and mixes its name with the abbey.",
-          "refs": [
-            "pf-ch14",
-            "pf-ch15",
-            "pf-ch20",
-            "pf-ch21",
-            "pf-ch22"
-          ]
-        },
-        {
-          "id": "frame/cos",
-          "event_id": "pf-capt-cos-web",
-          "place": "‘Capt. Cos’ online and Wahl’s Scotch",
-          "label": "Capt. Cos and Scotch",
-          "locator": "Ch. 24, p. 225; Ch. 30, p. 285; Ch. 32, p. 298",
-          "note": "Frame beat 5: Chris checks pirate websites for Capt. Cos, resists the New Jersey monorail, and drinks Scotch with Fr. Wahl.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch30",
-            "pf-ch32"
-          ]
-        },
-        {
-          "id": "frame/miami",
-          "event_id": "pf-priest-miami",
-          "place": "Finished aboard the Miami flight",
-          "label": "Plane to Miami",
-          "locator": "Ch. 34, p. 312",
-          "note": "Frame beat 6: Writing on the flight to Miami for a Havana connection, Chris completes the confession.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "frame/plan",
-          "event_id": "pf-ignacio-plan",
-          "place": "Vow casuistry and open return",
-          "label": "Vow casuistry",
-          "locator": "Ch. 34, p. 312",
-          "note": "Frame beat 7: Claiming a vow not yet taken cannot bind him in the past, Chris ends mid-flight before touchdown.",
-          "refs": [
-            "pf-ch34",
-            "sec-contastorie"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Brother Ignacio & Loop Clues",
-      "time": "Abbey gate to Veracruz & Miami",
-      "note": "Follows every direct sighting and cross-chapter clue linking Father Chris to Brother Ignacio without closing the loop.",
-      "refs": [
-        "pf-ch01",
-        "pf-glossary",
-        "pf-ch02",
-        "pf-ch34",
-        "sec-contastorie"
-      ],
-      "visits": [
-        {
-          "id": "loop/abbey",
-          "event_id": "pf-monastery",
-          "place": "Watches and Ignacio",
-          "label": "Silent gardener",
-          "locator": "Ch. 1, pp. 18–20; Glossary, p. 318",
-          "note": "Sighting 1: Silent Brother Ignacio tends pigs and weeds beside young Chris as wristwatches vanish from the monastery.",
-          "refs": [
-            "pf-ch01",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "loop/gate",
-          "event_id": "pf-abbot-gate",
-          "place": "Abbot and the gate",
-          "label": "Weeping at departure",
-          "locator": "Ch. 1, pp. 20–21",
-          "note": "Sighting 2: Ignacio walks impatient young Chris to the abbey gate and weeps without speaking a word.",
-          "refs": [
-            "pf-ch01"
-          ]
-        },
-        {
-          "id": "loop/chicken",
-          "event_id": "pf-gate-slip",
-          "place": "Colonial Havana and roast chicken",
-          "label": "Havana roast chicken",
-          "locator": "Ch. 1–2 · outside the monastery",
-          "note": "Clue planted: Starving in colonial Havana, runaway Chris steals a market roast chicken—paid for offstage.",
-          "refs": [
-            "pf-ch01",
-            "pf-ch02"
-          ]
-        },
-        {
-          "id": "loop/veracruz",
-          "event_id": "pf-ignacio-guards",
-          "place": "Ignacio’s chicken and likeness",
-          "label": "Paid chicken and likeness",
-          "locator": "Ch. 34, pp. 309–311",
-          "note": "Sighting 3: Hired in Veracruz, Ignacio reveals he paid for that chicken, mentions the baby, and mirrors Chris’s face.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "loop/radio",
-          "event_id": "pf-gulf-return",
-          "place": "Hurricane wreck and weather radio",
-          "label": "Thrown back forward",
-          "locator": "Ch. 34, pp. 311–312",
-          "note": "Seam reversal: A hurricane wreck throws Chris forward to modern Mexico, separating him from pregnant Sabina.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "loop/miami",
-          "event_id": "pf-priest-miami",
-          "place": "Finished aboard the Miami flight",
-          "label": "Cuba reopens",
-          "locator": "Ch. 34, p. 312",
-          "note": "Trigger: News of political change in Cuba puts Father Chris aboard the Miami plane toward Havana.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "loop/open",
-          "event_id": "pf-ignacio-plan",
-          "place": "Vow casuistry and open return",
-          "label": "Declared return",
-          "locator": "Ch. 34, p. 312",
-          "note": "Projection: Chris plans to become Ignacio and retrieve Burt’s gold with Sabina, yet the book closes before landing.",
-          "refs": [
-            "pf-ch34",
-            "sec-contastorie"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Sabina Guzmán (Novia) & Estrellita",
-      "time": "Coruña through Castillo Blanco to Veracruz",
-      "note": "Follows the Coruña mistress-and-maid disguise knot from parrots and guitar to soft hands, stern-chaser fire, and Veracruz marriage.",
-      "refs": [
-        "pf-ch04",
-        "pf-ch10",
-        "pf-ch11",
-        "pf-ch15",
-        "pf-ch16",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch19",
-        "pf-ch20",
-        "pf-ch22",
-        "pf-ch23",
-        "pf-ch27",
-        "pf-ch34"
-      ],
-      "visits": [
-        {
-          "id": "novia/coruna",
-          "event_id": "pf-spain-estrellita",
-          "place": "Parrots and Estrellita in Coruña",
-          "label": "Parrots and guitar",
-          "locator": "Ch. 4, pp. 43–50",
-          "note": "Coruña seed: Chris courts maid Estrellita with a borrowed guitar while barely registering mistress Sabina Guzmán.",
-          "refs": [
-            "pf-ch04"
-          ]
-        },
-        {
-          "id": "novia/boy",
-          "event_id": "pf-novia-disguise",
-          "place": "Novia’s reveal and Yancy duel",
-          "label": "Whispered Crisóforo",
-          "locator": "Ch. 10, pp. 101–110",
-          "note": "Mistaken identity: Aboard Magdelena Sabina sheds her boy’s slops; Chris calls her Novia, convinced she is Estrellita.",
-          "refs": [
-            "pf-ch10"
-          ]
-        },
-        {
-          "id": "novia/catalan",
-          "event_id": "pf-fat-virgin-azuka",
-          "place": "Azuka freed on Fat Virgin",
-          "label": "Catalan and pistol",
-          "locator": "Ch. 11, pp. 111–118",
-          "note": "Warning signs: Speaking fluent Catalan, jealous Novia slashes Chris twice before backing him with twin brass pistols.",
-          "refs": [
-            "pf-ch11"
-          ]
-        },
-        {
-          "id": "novia/pilar",
-          "event_id": "pf-pilar-testimony",
-          "place": "Castillo Blanco and Pilar’s account",
-          "label": "Denying the Guzmans",
-          "locator": "Ch. 15–16, pp. 145–162",
-          "note": "Tension spikes: Sabina stiffens at Jaime’s name on Castillo Blanco and denies any Guzmans existed.",
-          "refs": [
-            "pf-ch15",
-            "pf-ch16"
-          ]
-        },
-        {
-          "id": "novia/hands",
-          "event_id": "pf-novia-reveal",
-          "place": "Twin cabinets and soft hands",
-          "label": "Unmasked by touch",
-          "locator": "Ch. 17–19, pp. 163–188",
-          "note": "Truth forced: Trapped behind twin cabinets, Estrellita calls Novia ‘Señora’ and her soft hands expose Sabina.",
-          "refs": [
-            "pf-ch17",
-            "pf-ch18",
-            "pf-ch19"
-          ]
-        },
-        {
-          "id": "novia/gunner",
-          "event_id": "pf-voice-santa-lucia",
-          "place": "Voice of God and Santa Lucía",
-          "label": "Stern chaser mastery",
-          "locator": "Ch. 20, pp. 189–197",
-          "note": "Warship skill: Taking charge of the stern chaser, Sabina brings down Santa Lucía’s foremast main yard.",
-          "refs": [
-            "pf-ch20"
-          ]
-        },
-        {
-          "id": "novia/vincente",
-          "event_id": "pf-cow-island-fire",
-          "place": "Vincente seized and Jaime’s fire",
-          "label": "First up the rope",
-          "locator": "Ch. 22–23, pp. 207–222",
-          "note": "Boarding lead: Climbing San Vincente first with her Port Royal dagger, Sabina survives a face blow before Jaime burns the galley.",
-          "refs": [
-            "pf-ch22",
-            "pf-ch23"
-          ]
-        },
-        {
-          "id": "novia/council",
-          "event_id": "pf-novia-council",
-          "place": "Novia’s three points and Dobkin slip",
-          "label": "Three council points",
-          "locator": "Ch. 27, pp. 255–261",
-          "note": "Strategy: Speaking in Burt’s cabin at Long Bay, Sabina shapes the Maracaibo raid and suspects Lesage.",
-          "refs": [
-            "pf-ch27"
-          ]
-        },
-        {
-          "id": "novia/wedding",
-          "event_id": "pf-veracruz-wedding",
-          "place": "Puntarenas, Managua and wedding",
-          "label": "Veracruz marriage",
-          "locator": "Ch. 34, pp. 307–310",
-          "note": "Fulfillment: Having sworn her full legal name at Río Hato, pregnant Sabina weds Chris in Veracruz.",
-          "refs": [
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "novia/likeness",
-          "event_id": "pf-ignacio-guards",
-          "place": "Ignacio’s chicken and likeness",
-          "label": "Recognizing the face",
-          "locator": "Ch. 34, pp. 309–311",
-          "note": "Final clue: Sabina remarks at once that newly hired bodyguard Ignacio looks just like an older Chris.",
-          "refs": [
-            "pf-ch34"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Captain Abraham Burt",
-      "time": "Macérer through Weald to Río Hato",
-      "note": "Traces ex-Royal Navy captain Burt from Veracruz intelligence gathering to his Surrey Pearl Coast hoard and dying smile.",
-      "refs": [
-        "pf-ch03",
-        "pf-ch05",
-        "pf-ch07",
-        "pf-ch08",
-        "sec-urth-5248",
-        "pf-ch14",
-        "pf-ch24",
-        "pf-ch25",
-        "pf-ch26",
-        "pf-ch27",
-        "pf-ch30",
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-glossary",
-        "pf-ch34"
-      ],
-      "visits": [
-        {
-          "id": "burt/veracruz",
-          "event_id": "pf-veracruz-burt",
-          "place": "Veracruz pier and Macérer",
-          "label": "Channel-Island mistake",
-          "locator": "Ch. 3, pp. 33–41",
-          "note": "Opening gambit: Skipper of Macérer, Burt mistakes New Jersey for Jersey and pumps young Chris for Veracruz intelligence.",
-          "refs": [
-            "pf-ch03"
-          ]
-        },
-        {
-          "id": "burt/weald",
-          "event_id": "pf-burt-captures",
-          "place": "Macérer renames Santa Charita",
-          "label": "Capturing his own flagship",
-          "locator": "Ch. 5, pp. 51–58",
-          "note": "Flagship won: Burt captures Santa Charita, renames her Weald after Surrey, and hints at two buried treasure islands.",
-          "refs": [
-            "pf-ch05"
-          ]
-        },
-        {
-          "id": "burt/articles",
-          "event_id": "pf-prize",
-          "place": "Port Royal auction and J-I-B sail",
-          "label": "Confiscating Windward",
-          "locator": "Ch. 7, pp. 71–78",
-          "note": "Rupture: When Chris refuses pirate articles at Tortuga, Burt seizes Windward and chains him below decks.",
-          "refs": [
-            "pf-ch07"
-          ]
-        },
-        {
-          "id": "burt/maroon",
-          "event_id": "pf-marooned",
-          "place": "Valentin and the Gagne duel",
-          "label": "Marooning Chris",
-          "locator": "Ch. 7–8, pp. 78–94",
-          "note": "Exile: Burt dumps Chris on western Hispaniola with his musket and share rather than set him free.",
-          "refs": [
-            "pf-ch07",
-            "pf-ch08",
-            "sec-urth-5248"
-          ]
-        },
-        {
-          "id": "burt/alliance",
-          "event_id": "pf-burt-cape-horn",
-          "place": "Burt’s Cape Horn pact",
-          "label": "Cape Horn proposal",
-          "locator": "Ch. 14, pp. 135–143",
-          "note": "Reunion: Meeting Rosa at sea, Burt lends twelve sailors, names Carteret’s New Jersey, and pitches a Callao cruise.",
-          "refs": [
-            "pf-ch14"
-          ]
-        },
-        {
-          "id": "burt/portobello",
-          "event_id": "pf-portobello",
-          "place": "Pearls, Portobello and Santa Maria",
-          "label": "Split at Santa Maria",
-          "locator": "Ch. 24–26, pp. 223–254",
-          "note": "Leadership tested: Outvoted into Portobello, Burt refuses Dobkin’s Panama march and saves sixty loyal hands.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch25",
-            "pf-ch26"
-          ]
-        },
-        {
-          "id": "burt/dobkin",
-          "event_id": "pf-novia-council",
-          "place": "Novia’s three points and Dobkin slip",
-          "label": "Rewriting the vote",
-          "locator": "Ch. 27, pp. 255–261",
-          "note": "Memory rewrite: Burt tells his inner four that Dobkin opposed Maracaibo—reversing Ch. 24 while Harker stays quiet.",
-          "refs": [
-            "pf-ch27"
-          ]
-        },
-        {
-          "id": "burt/maracaibo",
-          "event_id": "pf-maracaibo",
-          "place": "Sack of Maracaibo",
-          "label": "Refusing retirement",
-          "locator": "Ch. 30, pp. 277–285",
-          "note": "Wealth without rest: Sacking Lake Maracaibo fills Burt’s chests, yet he refuses to retire home to Surrey.",
-          "refs": [
-            "pf-ch30"
-          ]
-        },
-        {
-          "id": "burt/pacific",
-          "event_id": "pf-callao-fight",
-          "place": "Callao fight and Azuka’s death",
-          "label": "Weald sails early",
-          "locator": "Ch. 31–33, pp. 287–299",
-          "note": "Secret stop: Sailing Weald ahead of his seven ships, Burt visits his buried Pearl Coast hoard before rounding Magellan.",
-          "refs": [
-            "pf-ch31",
-            "pf-ch32",
-            "pf-ch33",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "burt/death",
-          "event_id": "pf-rio-hato",
-          "place": "Río Hato massacre and Burt’s maps",
-          "label": "Dying smile",
-          "locator": "Ch. 33–34, pp. 300–306",
-          "note": "Final legacy: Gut-shot in Lesage’s ambush, Burt smiles as he hands Chris his Pearl Coast maps from his blue coat.",
-          "refs": [
-            "pf-ch33",
-            "pf-ch34"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Azuka’s 27-Chapter Arc",
-      "time": "New Ark wardrobe to Callao sea fight",
-      "note": "Follows Azuka from hiding on Duquesa de Corruna through Lesage, Vanderhorst, French manumission, and her death off Callao.",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch11",
-        "pf-ch12",
-        "pf-ch13",
-        "pf-ch15",
-        "pf-ch16",
-        "pf-ch24",
-        "pf-ch25",
-        "pf-ch26",
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-glossary"
-      ],
-      "visits": [
-        {
-          "id": "azuka/new-ark",
-          "event_id": "pf-new-ark",
-          "place": "Logbook date and Mahu freed",
-          "label": "Wardrobe stowaway",
-          "locator": "Ch. 6, pp. 61–69",
-          "note": "Origin: Discovered hiding in the slaver’s wardrobe and declined by Chris, Azuka shares Lesage’s cabin.",
-          "refs": [
-            "pf-ch06"
-          ]
-        },
-        {
-          "id": "azuka/auction",
-          "event_id": "pf-prize",
-          "place": "Port Royal auction and J-I-B sail",
-          "label": "Bought by Lesage",
-          "locator": "Ch. 7, pp. 71–78",
-          "note": "Port Royal sale: Lesage buys Azuka at auction and teaches her French including the modern slang ‘rital’.",
-          "refs": [
-            "pf-ch07"
-          ]
-        },
-        {
-          "id": "azuka/freed",
-          "event_id": "pf-fat-virgin-azuka",
-          "place": "Azuka freed on Fat Virgin",
-          "label": "Gunpoint paper",
-          "locator": "Ch. 11, pp. 111–118",
-          "note": "Precarious freedom: Found unexplainedly in Vanderhorst’s kitchen, Azuka receives Chris’s handwritten French manumission.",
-          "refs": [
-            "pf-ch11"
-          ]
-        },
-        {
-          "id": "azuka/rosa",
-          "event_id": "pf-michet-murder",
-          "place": "Rosa, ‘rital’ and Michet murdered",
-          "label": "‘Rital’ and cheek cross",
-          "locator": "Ch. 12–13, pp. 119–134",
-          "note": "Rosa mutiny: Azuka scars Michet’s cheek, calls Chris ‘rital’, frees him with his stolen dagger, and is ceded to Jarden.",
-          "refs": [
-            "pf-ch12",
-            "pf-ch13"
-          ]
-        },
-        {
-          "id": "azuka/triangle",
-          "event_id": "pf-pilar-testimony",
-          "place": "Castillo Blanco and Pilar’s account",
-          "label": "Moonless deck",
-          "locator": "Ch. 15–16, pp. 145–162",
-          "note": "Three partners: Beneath moonless stars Azuka tells Chris she sleeps with Jarden, Willy, and him together.",
-          "refs": [
-            "pf-ch15",
-            "pf-ch16"
-          ]
-        },
-        {
-          "id": "azuka/brawl",
-          "event_id": "pf-portobello",
-          "place": "Pearls, Portobello and Santa Maria",
-          "label": "Pearls brawl",
-          "locator": "Ch. 24–26, pp. 223–254",
-          "note": "Rivalry: At Nicaragua’s Pearls Azuka brawls violently with jealous Novia before joining the Darien march.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch25",
-            "pf-ch26"
-          ]
-        },
-        {
-          "id": "azuka/death",
-          "event_id": "pf-callao-fight",
-          "place": "Callao fight and Azuka’s death",
-          "label": "Lost off Callao",
-          "locator": "Ch. 31–33, pp. 287–299",
-          "note": "Final battle: Fighting San Felipo, Socorro, and Zumaya off Callao, Azuka dies of battle wounds—the sole woman named dead.",
-          "refs": [
-            "pf-ch31",
-            "pf-ch32",
-            "pf-ch33",
-            "pf-glossary"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Captain Lesage & the Río Hato Enigma",
-      "time": "New Ark to four ships at Río Hato",
-      "note": "Traces Lesage’s Port Royal killing, ‘rital’ anachronism, Valentin bounty, missing rudder, and unexplained four-ship Pacific arrival.",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch12",
-        "pf-ch13",
-        "pf-ch21",
-        "sec-urth-5248",
-        "sec-goodbye-old-buddy",
-        "pf-ch27",
-        "pf-ch33",
-        "pf-ch34"
-      ],
-      "visits": [
-        {
-          "id": "lesage/mate",
-          "event_id": "pf-new-ark",
-          "place": "Logbook date and Mahu freed",
-          "label": "First mate on New Ark",
-          "locator": "Ch. 6, pp. 61–69",
-          "note": "Rise: Backing Chris against Magnan, Lesage wins first mate’s berth and takes Azuka into his cabin.",
-          "refs": [
-            "pf-ch06"
-          ]
-        },
-        {
-          "id": "lesage/hoard",
-          "event_id": "pf-prize",
-          "place": "Port Royal auction and J-I-B sail",
-          "label": "Unsold captive killed",
-          "locator": "Ch. 7, pp. 71–78",
-          "note": "Warning signs: Lesage kills an unsold prisoner without consequence, buys Azuka, and alone hoards his pay.",
-          "refs": [
-            "pf-ch07"
-          ]
-        },
-        {
-          "id": "lesage/rital",
-          "event_id": "pf-michet-murder",
-          "place": "Rosa, ‘rital’ and Michet murdered",
-          "label": "Anachronistic ‘rital’",
-          "locator": "Ch. 12–13, pp. 119–134",
-          "note": "Linguistic clue: Azuka directs the 20th-century French slur ‘rital’ at Chris—learned directly from Lesage.",
-          "refs": [
-            "pf-ch12",
-            "pf-ch13"
-          ]
-        },
-        {
-          "id": "lesage/bounty",
-          "event_id": "pf-valentin-dead",
-          "place": "Valentin and empty musket",
-          "label": "100-piece bounty",
-          "locator": "Ch. 21, pp. 204–205",
-          "note": "Suspect: Commanding three-master Bretagne, Lesage posts a dead-or-alive bounty on his runaway servant Valentin.",
-          "refs": [
-            "pf-ch21",
-            "sec-urth-5248",
-            "sec-goodbye-old-buddy"
-          ]
-        },
-        {
-          "id": "lesage/absent",
-          "event_id": "pf-novia-council",
-          "place": "Novia’s three points and Dobkin slip",
-          "label": "Missing rudder excuse",
-          "locator": "Ch. 27, pp. 255–261",
-          "note": "Absence: Claiming an unshipped rudder and refusing Harker’s help, Lesage misses Long Bay, Portobello, and Maracaibo.",
-          "refs": [
-            "pf-ch27"
-          ]
-        },
-        {
-          "id": "lesage/ambush",
-          "event_id": "pf-rio-hato",
-          "place": "Río Hato massacre and Burt’s maps",
-          "label": "Four ships on the Pacific",
-          "locator": "Ch. 33–34, pp. 300–306",
-          "note": "The big hole: Absent from the seven-ship Magellan cruise, Lesage still arrives at Pacific Río Hato with four ships to steal the gold.",
-          "refs": [
-            "pf-ch33",
-            "pf-ch34"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Jaime Guzmán’s Stowaway Terror",
-      "time": "Coruña through Castillo Blanco to Cow Island",
-      "note": "Tracks how Pilar’s testimony and five bare-handed strangulations unravel Don José’s cover story about Sabina’s husband.",
-      "refs": [
-        "pf-ch04",
-        "pf-ch15",
-        "pf-ch16",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch19",
-        "pf-ch20",
-        "pf-ch22",
-        "pf-ch23"
-      ],
-      "visits": [
-        {
-          "id": "jaime/coruna",
-          "event_id": "pf-spain-estrellita",
-          "place": "Parrots and Estrellita in Coruña",
-          "label": "Coruña marriage",
-          "locator": "Ch. 4, pp. 43–50",
-          "note": "Background: Wealthy, sterile Jaime Guzmán’s cruelty in Coruña drives his wife Sabina to flee disguised as a boy.",
-          "refs": [
-            "pf-ch04"
-          ]
-        },
-        {
-          "id": "jaime/pilar",
-          "event_id": "pf-pilar-testimony",
-          "place": "Castillo Blanco and Pilar’s account",
-          "label": "Pilar refutes suicide",
-          "locator": "Ch. 15–16, pp. 145–162",
-          "note": "Cover broken: Pilar tells Novia Jaime was strong and rich, and sailors kept vanishing before Don José hid their corpses.",
-          "refs": [
-            "pf-ch15",
-            "pf-ch16"
-          ]
-        },
-        {
-          "id": "jaime/stranger",
-          "event_id": "pf-novia-reveal",
-          "place": "Twin cabinets and soft hands",
-          "label": "Vanished stranger",
-          "locator": "Ch. 17–19, pp. 163–188",
-          "note": "Sighting: Amid Estrellita’s unmasking, a tall stranger vanishes on Castillo Blanco’s deck—dismissed by Bouton.",
-          "refs": [
-            "pf-ch17",
-            "pf-ch18",
-            "pf-ch19"
-          ]
-        },
-        {
-          "id": "jaime/ben",
-          "event_id": "pf-voice-santa-lucia",
-          "place": "Voice of God and Santa Lucía",
-          "label": "Ben Benson strangled",
-          "locator": "Ch. 20, pp. 189–197",
-          "note": "First pirate killed: Ben Benson is found strangled bare-handed outside the sail locker; Pete notes the clean neck-break.",
-          "refs": [
-            "pf-ch20"
-          ]
-        },
-        {
-          "id": "jaime/fire",
-          "event_id": "pf-cow-island-fire",
-          "place": "Vincente seized and Jaime’s fire",
-          "label": "Cow Island climax",
-          "locator": "Ch. 22–23, pp. 207–222",
-          "note": "Endgame: Surviving careening in a keel void, Jaime strangles Don José and Pete before dying in Castillo Blanco’s blaze.",
-          "refs": [
-            "pf-ch22",
-            "pf-ch23"
-          ]
-        }
-      ]
-    }
-  ]
+  }
 }

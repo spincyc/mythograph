@@ -13,7 +13,10 @@ const {
   scopeFilter,
   writeJSON,
   writeStage,
+  resolveSheetDir,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -829,8 +832,8 @@ const TOUR_TINT = ["#235480", "#874009", "#9a2d22", "#623878"];
 // MAIN BUILDER
 // =============================================================================
 
-function buildLedgerBoard() {
-  const dir = path.join(DATA, "pirate-freedom-board");
+function buildLedgerBoard(outBase) {
+  const dir = resolveSheetDir("pirate-freedom-board", outBase);
   const { group, sheet, buildSourceIndex } = loadPirateFreedomSheet("pirate-freedom-board");
   const st = group.structures;
   const src = buildSourceIndex(sheet.sources);
@@ -851,7 +854,7 @@ function buildLedgerBoard() {
       locator: item.locator,
       note: item.note,
       refs: src.refs(item.refs),
-      ...(item.lenses ? { lens: item.lenses } : {}),
+      ...(item.lens_ids ? { lens: item.lens_ids } : {}),
       ...(when ? { when } : {}),
     };
   };
@@ -861,16 +864,16 @@ function buildLedgerBoard() {
     if (!lay) throw new Error(`Missing LINK_LAYOUT for ${lk.id}`);
     return {
       mark: "link",
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       ...(lay.via ? { via: lay.via } : {}),
       bend: lay.bend,
       arrow: lay.arrow,
       tint: lay.tint,
       ...(lay.line ? { line: lay.line } : {}),
       weight: lay.weight,
-      ...(lk.lenses ? { lens: lk.lenses } : {}),
-      ...(lk.focus_trigger ? { onFocus: lk.focus_trigger } : {}),
+      ...(lk.lens_ids ? { lens: lk.lens_ids } : {}),
+      ...(lk.focus_item_id ? { onFocus: lk.focus_item_id } : {}),
     };
   };
 
@@ -916,7 +919,7 @@ function buildLedgerBoard() {
   );
 
   // LAYER 2: MASTHEAD READING POSTURE SUMMARY BADGES
-  for (const m of st.modes) {
+  for (const m of sheet.modes) {
     const lay = POSTURE_BADGE_LAYOUT[m.id];
     spec.push({
       mark: "card",
@@ -933,8 +936,8 @@ function buildLedgerBoard() {
   }
 
   // LAYER 3: SECTION I — VESSEL CARDS & CUSTODY LINKS
-  const stream1Items = scopedItems.filter((it) => it.stream === "command-line");
-  const stream2Items = scopedItems.filter((it) => it.stream === "fleet-line");
+  const stream1Items = scopedItems.filter((it) => it.ext?.stream === "command-line");
+  const stream2Items = scopedItems.filter((it) => it.ext?.stream === "fleet-line");
   const custodyLinks = st.links.filter((lk) => lk.kind === "vessel_custody");
   spec.push(
     ...stream1Items.map(itemCardMark),
@@ -944,8 +947,8 @@ function buildLedgerBoard() {
   );
 
   // LAYER 4: SECTION II — CONFESSION PAGES, TIME-SEAM PILLS & HORIZONTAL RAYS
-  const leftItems = scopedItems.filter((it) => it.stream === "confession-left");
-  const rightItems = scopedItems.filter((it) => it.stream === "clues-right");
+  const leftItems = scopedItems.filter((it) => it.ext?.stream === "confession-left");
+  const rightItems = scopedItems.filter((it) => it.ext?.stream === "clues-right");
   const pairedLinks = st.links.filter((lk) => lk.kind === "confession_clue_pair");
   spec.push(
     ...leftItems.map(itemCardMark),
@@ -954,7 +957,7 @@ function buildLedgerBoard() {
   );
 
   // LAYER 5: SECTION III — FOOTER CARDS & FOCUS TRACE LINKS
-  const footerItems = scopedItems.filter((it) => it.stream === "footer-left" || it.stream === "footer-right");
+  const footerItems = scopedItems.filter((it) => it.ext?.stream === "footer-left" || it.ext?.stream === "footer-right");
   const focusLinks = st.links.filter((lk) => lk.kind === "cross_section_trace");
   spec.push(
     ...footerItems.map(itemCardMark),
@@ -962,7 +965,7 @@ function buildLedgerBoard() {
   );
 
   // LAYER 6: MASTHEAD KEY, ROMAN-NUMERAL SECTION HEADINGS & STREAM CAPTIONS
-  const headingById = new Map(sheet.headings_copy.map((h) => [h.id, h]));
+  const headingById = new Map(sheet.headings.map((h) => [h.id, h]));
   const textMark = (id) => {
     const h = headingById.get(id);
     const lay = HEADING_LAYOUT[id];
@@ -974,7 +977,7 @@ function buildLedgerBoard() {
       anchor: lay.anchor,
       ...(lay.tint ? { tint: lay.tint } : {}),
       size: lay.size,
-      ...(h.lenses ? { lens: h.lenses } : {}),
+      ...(h.lens_ids ? { lens: h.lens_ids } : {}),
     };
   };
 
@@ -1003,7 +1006,6 @@ function buildLedgerBoard() {
   );
 
   const scopedHypotheses = scopeFilter(st.hypotheses, sheet.scope.hypothesis_ids);
-  const scopedPresets = scopeFilter(st.presets, sheet.scope.preset_ids);
 
   const geography = {
     chart: "diagram",
@@ -1022,16 +1024,16 @@ function buildLedgerBoard() {
     spec,
     dynamic: {
       defaultMode: sheet.default_mode,
-      modes: st.modes.map((m) => ({ id: m.id, label: m.label, note: m.note })),
+      modes: sheet.modes.map((m) => ({ id: m.id, label: m.label, note: m.note })),
       lenses: st.lenses.map((l) => ({
         id: l.id,
         label: l.label,
         ...(l.note ? { note: l.note } : {}),
       })),
-      presets: scopedPresets.map((p) => ({
+      presets: sheet.presets.map((p) => ({
         id: p.id,
         label: p.label,
-        ...(p.lens ? { lens: p.lens } : {}),
+        ...(p.lens_id ? { lens: p.lens_id } : {}),
         ...(p.mode ? { mode: p.mode } : {}),
         ...(p.hypothesis_id ? { hypothesis: p.hypothesis_id } : {}),
         ...(p.focus_id ? { focusId: p.focus_id } : {}),
@@ -1048,8 +1050,8 @@ function buildLedgerBoard() {
   };
 
   const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const routes = st.tours.map((tour, idx) => {
-    const visits = tour.visits.map((v) => ({
+  const routes = sheetTours(group, "pirate-freedom-board").map((tour, idx) => {
+    const visits = tour.stops.map((v) => ({
       id: v.id,
       place: v.place,
       label: v.label,
@@ -1072,7 +1074,7 @@ function buildLedgerBoard() {
   const book = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.limits,
+    limits: sheet.books[0].limits,
     sources: bookSrc.list,
     routes,
   };
@@ -1091,6 +1093,7 @@ function buildLedgerBoard() {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, "pirate-freedom-board", { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

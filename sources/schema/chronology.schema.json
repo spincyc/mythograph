@@ -1,0 +1,522 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chronology.schema.json",
+  "title": "Time: events, spans, frames and clashes",
+  "type": "object",
+  "required": [
+    "version",
+    "calendar_basis",
+    "uncertainty_note",
+    "refs",
+    "calendar_seams",
+    "eras",
+    "tracks",
+    "spans",
+    "events",
+    "frame_interruptions",
+    "links"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "calendar_label": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "calendar_basis": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "uncertainty_note": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "travel_note": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "refs": {
+      "$ref": "common.schema.json#/$defs/refs"
+    },
+    "calendar_seams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/seam"
+      }
+    },
+    "eras": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/era"
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/track"
+      }
+    },
+    "spans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/span"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "frame_interruptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "loops": {
+      "$ref": "#/$defs/loops"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "seam": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        }
+      },
+      "additionalProperties": false
+    },
+    "era": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "dates",
+        "kind",
+        "t0",
+        "t1"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "dates": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "t0": {
+          "type": "number"
+        },
+        "t1": {
+          "type": "number"
+        },
+        "summary": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "track": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "sublabel": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "span": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "t0",
+        "t1",
+        "kind",
+        "track_id",
+        "work_ids",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "t0": {
+          "type": "number"
+        },
+        "t1": {
+          "type": "number"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "track_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "entity_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "scene_id",
+        "name",
+        "reading_order",
+        "story_order",
+        "calendar_date",
+        "t",
+        "era_id",
+        "track_id",
+        "kind",
+        "work_ids",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "scene_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "reading_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "story_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "calendar_date": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "t": {
+          "type": "number",
+          "description": "Position on the story clock."
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "track_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/person"
+          }
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    },
+    "person": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "For someone who has no record."
+        },
+        "role": {
+          "enum": [
+            "present",
+            "subject",
+            "teller",
+            "descendant"
+          ],
+          "description": "Left out, it means present."
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "entity_id"
+          ]
+        },
+        {
+          "required": [
+            "label"
+          ]
+        }
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "id",
+        "work_id",
+        "unit",
+        "writing_venue",
+        "summary",
+        "interrupts_event_id",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "unit": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "writing_venue": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "voice": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "summary": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "interrupts_event_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "kind",
+        "label",
+        "note",
+        "work_ids",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "work_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        }
+      },
+      "additionalProperties": false
+    },
+    "loops": {
+      "type": "object",
+      "required": [
+        "closed",
+        "root_event_ids",
+        "loops"
+      ],
+      "properties": {
+        "closed": {
+          "type": "boolean"
+        },
+        "root_event_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "loops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/loop"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "loop": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "closed",
+        "event_ids",
+        "link_ids",
+        "note",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "event_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "link_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

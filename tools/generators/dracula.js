@@ -2,18 +2,19 @@
 // Pure visual renderer orchestrator for Dracula (sources/dracula/).
 "use strict";
 
+const { outBase } = require("../kit/source");
 const land = require("./dracula/land");
 const board = require("./dracula/board");
 const timeline = require("./dracula/timeline");
 
-function generateAll(outBase) {
-  land.generate(outBase);
-  board.generate(outBase);
-  timeline.generate(outBase);
+function generateAll(out) {
+  land.generate(out);
+  board.generate(out);
+  timeline.generate(out);
 }
 
 if (require.main === module) {
-  generateAll(process.argv[2]);
+  generateAll(outBase());
 }
 
 module.exports = { generateAll };

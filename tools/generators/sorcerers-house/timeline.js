@@ -6,7 +6,7 @@
 
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
-const { loadSheetSource, buildSourceIndex, scopeFilter } = require("../../kit/source");
+const { loadSheetSource, buildSourceIndex, scopeFilter, sheetTours, eventActors, tagSheet } = require("../../kit/source");
 const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
 const SHEET_ID = "sorcerers-house-timeline";
@@ -168,7 +168,7 @@ function buildTimeline(outBase) {
   }));
 
   const axis = {
-    ticks: sheet.axis_labels.map((ax) => ({
+    ticks: sheet.axis_marks.map((ax) => ({
       t: ax.t,
       segment: AXIS_SEGMENT[ax.id],
       label: ax.label,
@@ -179,7 +179,7 @@ function buildTimeline(outBase) {
   const eras = scopeFilter(chron.eras, sheet.scope.era_ids).map((e) => ({
     id: e.id,
     label: e.label,
-    shortLabel: e.brief_label,
+    shortLabel: sheet.wording.era_labels[e.id],
     dates: e.dates,
     t0: e.t0,
     t1: e.t1,
@@ -190,17 +190,17 @@ function buildTimeline(outBase) {
   const events = scopeFilter(chron.events, sheet.scope.event_ids).map((e) => ({
     id: e.id,
     name: e.name,
-    track: e.track,
+    track: e.track_id,
     t: e.t,
     ...(EVENT_OFFSET[e.id] ? { offset: EVENT_OFFSET[e.id] } : {}),
     readingOrder: e.reading_order,
     date: e.calendar_date,
-    axisLabel: e.axis_label,
+    axisLabel: sheet.wording.event_axis_labels[e.id],
     ...(e.major ? { major: true } : {}),
     kind: e.kind,
-    ...(e.explicit_certainty ? { certainty: e.certainty } : {}),
+    ...(e.certainty !== "canonical" ? { certainty: e.certainty } : {}),
     books: e.books,
-    actors: e.actors,
+    actors: eventActors(group, SHEET_ID, e),
     locator: e.locator,
     refs: st.refs(e.refs),
     note: e.note,
@@ -209,20 +209,20 @@ function buildTimeline(outBase) {
   const spans = scopeFilter(chron.spans, sheet.scope.span_ids).map((sp) => ({
     id: sp.id,
     label: sp.label,
-    track: sp.track,
+    track: sp.track_id,
     t0: sp.t0,
     t1: sp.t1,
     kind: sp.kind,
     books: sp.books,
-    actors: sp.actors,
+    actors: eventActors(group, SHEET_ID, sp),
     note: sp.note,
   }));
 
   const links = chron.links.map((lk) => {
     const lay = LINK_LAYOUT[lk.id] || { channel: "inline" };
     return {
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       kind: lk.kind,
       channel: lay.channel,
       ...(lay.curve !== undefined ? { curve: lay.curve } : {}),
@@ -259,20 +259,20 @@ function buildTimeline(outBase) {
     dynamic: {
       defaultProjection: sheet.default_projection,
       projections: sheet.projections,
-      timeUnit: chron.time_unit_label,
-      actors: chron.actors.map((a) => ({
+      timeUnit: sheet.time_unit,
+      actors: sheet.actors.map((a) => ({
         id: a.id,
         label: a.label,
         color: ACTOR_COLOR[a.id],
         kind: a.kind,
       })),
-      presets: chron.presets.map((p) => ({
+      presets: sheet.presets.map((p) => ({
         id: p.id,
         label: p.label,
         note: p.note,
         ...(p.projection ? { projection: p.projection } : {}),
         ...(p.track_ids ? { trackIds: p.track_ids } : {}),
-        ...(p.time_range ? { domain: p.time_range } : {}),
+        ...(p.domain ? { domain: p.domain } : {}),
         fitAxes: Boolean(PRESET_FIT[p.id]),
       })),
     },
@@ -282,11 +282,11 @@ function buildTimeline(outBase) {
   const letterItemSet = new Set(group.structures.items.map((i) => i.id));
   const bookSt = buildSourceIndex(group);
 
-  const routes = chron.tours.map((tour) => {
-    const visits = tour.visits.map((v) => {
+  const routes = sheetTours(group, SHEET_ID).map((tour) => {
+    const visits = tour.stops.map((v) => {
       const ev = evById.get(v.event_id);
       if (!ev) throw new Error(`Unknown timeline event id: ${v.event_id}`);
-      for (const lk of v.cross_links || []) {
+      for (const lk of v.links || []) {
         const m = String(lk.hash || "").match(/^#sorcerers-house-letters\?item=(.+)$/);
         if (!m || !letterItemSet.has(m[1])) {
           throw new Error(`Invalid cross-sheet link in timeline route: ${lk.hash}`);
@@ -299,7 +299,7 @@ function buildTimeline(outBase) {
         locator: v.locator,
         note: v.note,
         refs: bookSt.refs(v.refs),
-        ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+        ...(v.links && v.links.length ? { links: v.links } : {}),
       };
     });
     return {
@@ -317,7 +317,7 @@ function buildTimeline(outBase) {
   const book = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.book_limits,
+    limits: sheet.books[0].limits,
     sources: bookSt.list,
     routes,
   };
@@ -325,7 +325,7 @@ function buildTimeline(outBase) {
   const places = {
     settlements: {},
     titles: {},
-    regions: Object.fromEntries(sheet.region_labels.map((reg) => [reg.name, REGION_BOX[reg.id]])),
+    regions: Object.fromEntries(sheet.region_labels.map((reg) => [reg.label, REGION_BOX[reg.id]])),
   };
 
   const map = {
@@ -343,6 +343,7 @@ function buildTimeline(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

@@ -60,8 +60,8 @@ test("Carver’s bacteria hypothesis stays unproved and Lessing’s Venus leaves
 });
 
 test("All three sheets cover 28/28 units, cite Track B primary sources, fit plate budgets, and stay pure renderers", () => {
-  const citations = require("../sources/war-worlds/citations.json");
-  const covered = Object.values(citations.unit_coverage).filter(u => u.covered !== false);
+  const { loadSourceGroup, unitCoverage } = require("../tools/kit/source");
+  const covered = unitCoverage(loadSourceGroup("war-worlds")).flatMap((volume) => volume.units).filter((unit) => unit.cited_in.length);
   assert.equal(covered.length, 28);
   for (const e of events) assert.deepEqual(e.books, ["The War of the Worlds"]);
   for (const w of [land, sheen, time]) {

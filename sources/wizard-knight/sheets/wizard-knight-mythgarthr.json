@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "wizard-knight-mythgarthr",
   "group": "wizard-knight",
   "title": "The Wizard Knight",
@@ -10,25 +10,6 @@
   "brief": "wizard-knight",
   "reader_question": "Where do Able, Toug, Svon, Idnn, Beel, Marder, Gylf, Pouk, and Arnthor travel across Celidon, Jotunland, the Western Sea, and Greenflood?",
   "recommended_form": "land",
-  "feature_labels": [
-    "THE WESTERN SEA",
-    "Bay of Forcetti",
-    "CELIDON",
-    "JOTUNLAND",
-    "OSTERLAND",
-    "Mountains of the Mice",
-    "Mountains of the Sun",
-    "The Irring",
-    "The Greenflood",
-    "The Downs"
-  ],
-  "route_corridor_names": [
-    "The War Way",
-    "River Road",
-    "Forcetti Road",
-    "Kingsdoom Road",
-    "Southern Coast Road"
-  ],
   "note": "Mythgarthr’s geography is invented and every position here is estimated from compass bearings, sailings, and overland marches across both volumes. Eastern Osterlings round Celidon’s southward peninsula to raid Irringsmouth; Bluestone Island lies a quarter-mile offshore; the Griffin and Wulfkil feed the Irring; and the War Way climbs through the Mountains of the Mice into Jotunland. East of Celidon stand the Mountains of the Sun and Osterland; southward lie Thortower, the desert river Greenflood, Sandhill, and the volcanic Mountain of Fire. Broken legs mark crossings into Aelfrice, Muspel, Skai, and Niflheim.",
   "sources": [
     "wk-k-gloss",
@@ -218,9 +199,337 @@
       "reg-myth-kingsdoom-redhall",
       "reg-myth-fire-greenflood"
     ],
-    "book_ids": [
-      "wk-mythgarthr-vol1",
-      "wk-mythgarthr-vol2"
+    "road_ids": [
+      "road-war-way",
+      "road-river",
+      "road-forcetti",
+      "road-kingsdoom",
+      "road-southern-coast"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "wk-mythgarthr-vol1",
+      "work_id": "the-knight",
+      "title": "The Knight",
+      "unit": "book",
+      "limits": "Covers all Mythgarthr sea voyages, forest paths, and northern marches in Volume 1. Crossings into Aelfrice, Muspel, and Skai appear as breaks and continue on the Seven Worlds cutaway.",
+      "routes": [
+        {
+          "itinerary_id": "the-knight/able_art",
+          "major": true,
+          "time": "Ch. 1–69 · Spring, Year 1 to autumn, Year 5",
+          "note": "Boy-Able emerges on Bluestone Island, wins Disiri’s knighthood, loses four years across Glas and Muspel, serves Duke Marder, claims Eterne in the Griffin’s grotto, and slays Grengarm aloft.",
+          "refs": [
+            "wk-k01",
+            "wk-k02",
+            "wk-k03",
+            "wk-k04",
+            "wk-k05",
+            "wk-k06",
+            "wk-k07",
+            "wk-k08",
+            "wk-k09",
+            "wk-k10",
+            "wk-k11",
+            "wk-k12",
+            "wk-k13",
+            "wk-k14",
+            "wk-k15",
+            "wk-k16",
+            "wk-k17",
+            "wk-k18",
+            "wk-k19",
+            "wk-k20",
+            "wk-k21",
+            "wk-k22",
+            "wk-k23",
+            "wk-k24",
+            "wk-k25",
+            "wk-k26",
+            "wk-k27",
+            "wk-k28",
+            "wk-k29",
+            "wk-k30",
+            "wk-k31",
+            "wk-k32",
+            "wk-k33",
+            "wk-k34",
+            "wk-k35",
+            "wk-k36",
+            "wk-k37",
+            "wk-k38",
+            "wk-k39",
+            "wk-k40",
+            "wk-k41",
+            "wk-k42",
+            "wk-k43",
+            "wk-k44",
+            "wk-k45",
+            "wk-k46",
+            "wk-k47",
+            "wk-k48",
+            "wk-k49",
+            "wk-k50",
+            "wk-k51",
+            "wk-k52",
+            "wk-k53",
+            "wk-k54",
+            "wk-k55",
+            "wk-k56",
+            "wk-k57",
+            "wk-k58",
+            "wk-k59",
+            "wk-k60",
+            "wk-k61",
+            "wk-k62",
+            "wk-k63",
+            "wk-k64",
+            "wk-k65",
+            "wk-k66",
+            "wk-k67",
+            "wk-k68",
+            "wk-k69"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/gylf",
+          "major": false,
+          "time": "Ch. 11–66 · Years 1–5",
+          "note": "Valfather’s stray Skai hound joins Able beside the Griffin, breaks Garsecg’s Aelfrice chain, leads Able to Michael’s Pool, and ranges across Jotunland scouting captives.",
+          "refs": [
+            "wk-k11",
+            "wk-k12",
+            "wk-k13",
+            "wk-k14",
+            "wk-k15",
+            "wk-k17",
+            "wk-k18",
+            "wk-k19",
+            "wk-k21",
+            "wk-k39",
+            "wk-k38",
+            "wk-k40",
+            "wk-k41",
+            "wk-k43",
+            "wk-k44",
+            "wk-k45",
+            "wk-k46",
+            "wk-k47",
+            "wk-k48",
+            "wk-k49",
+            "wk-k56",
+            "wk-k59",
+            "wk-k62",
+            "wk-k63",
+            "wk-k64",
+            "wk-k65",
+            "wk-k66"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/pouk",
+          "major": false,
+          "time": "Ch. 15–63 · Years 1–5",
+          "note": "One-eyed Irringsmouth sailor Pouk serves three years aboard Western Trader, survives Muspel’s smoking crater, seconds Able in Forcetti, and rides north into Utgard captivity.",
+          "refs": [
+            "wk-k15",
+            "wk-k16",
+            "wk-k17",
+            "wk-k18",
+            "wk-k19",
+            "wk-k20",
+            "wk-k21",
+            "wk-k28",
+            "wk-k29",
+            "wk-k30",
+            "wk-k31",
+            "wk-k33",
+            "wk-k32",
+            "wk-k34",
+            "wk-k35",
+            "wk-k36",
+            "wk-k37",
+            "wk-k38",
+            "wk-k39",
+            "wk-k40",
+            "wk-k41",
+            "wk-k43",
+            "wk-k45",
+            "wk-k53",
+            "wk-k56",
+            "wk-k59",
+            "wk-k62",
+            "wk-k63"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/lord_beel"
+        },
+        {
+          "itinerary_id": "the-knight/idnn"
+        },
+        {
+          "itinerary_id": "the-knight/garvaon"
+        },
+        {
+          "itinerary_id": "the-knight/old_man_toug"
+        },
+        {
+          "itinerary_id": "the-knight/toug",
+          "major": false,
+          "time": "Ch. 8–9, 67–69 · Years 1–5",
+          "note": "Old Man Toug’s young son hunts beside newly grown Able, stays unaged and mute inside Aelfrice across four mortal years, regains speech at the Grotto, and inherits Sword Breaker.",
+          "refs": [
+            "wk-k08",
+            "wk-k09",
+            "wk-k67",
+            "wk-k68",
+            "wk-k69"
+          ]
+        },
+        {
+          "itinerary_id": "the-knight/bold_berthold"
+        }
+      ]
+    },
+    {
+      "id": "wk-mythgarthr-vol2",
+      "work_id": "the-wizard",
+      "title": "The Wizard",
+      "unit": "book",
+      "limits": "Covers all Mythgarthr campaigns, sky-flights, and southern river warfare in Volume 2. Skai’s twenty-year arc, the Room of Lost Love, Aelfrice beaches, and Niflheim appear as breaks.",
+      "routes": [
+        {
+          "itinerary_id": "the-wizard/able_art",
+          "major": true,
+          "time": "Ch. 3–40 · Late autumn, Year 5 to high summer, Year 6",
+          "note": "Returning from twenty years in Skai astride Cloud, Able holds the High Pass, relieves Utgard, rescues Toug below Glas, descends Thortower to Niflheim, and wins on Greenflood.",
+          "refs": [
+            "wk-k69",
+            "wk-w03",
+            "wk-w04",
+            "wk-w05",
+            "wk-w07",
+            "wk-w09",
+            "wk-w11",
+            "wk-w13",
+            "wk-w14",
+            "wk-w16",
+            "wk-w17",
+            "wk-w18",
+            "wk-w19",
+            "wk-w20",
+            "wk-w21",
+            "wk-w22",
+            "wk-w23",
+            "wk-w24",
+            "wk-w25",
+            "wk-w26",
+            "wk-w27",
+            "wk-w28",
+            "wk-w30",
+            "wk-w29",
+            "wk-w31",
+            "wk-w32",
+            "wk-w33",
+            "wk-w34",
+            "wk-w35",
+            "wk-w36",
+            "wk-w37",
+            "wk-w38",
+            "wk-w39",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/toug",
+          "major": false,
+          "time": "Ch. 1–27, 36–40 · Autumn, Year 5 to high summer, Year 6",
+          "note": "Armed with Sword Breaker, Toug humbles Svon, heals Baki with his own blood, slays giant smith Logi inside Utgard, wins knighthood at Redhall, and charges Greenflood’s rear.",
+          "refs": [
+            "wk-k69",
+            "wk-w01",
+            "wk-w02",
+            "wk-w03",
+            "wk-w04",
+            "wk-w05",
+            "wk-w06",
+            "wk-w08",
+            "wk-w10",
+            "wk-w15",
+            "wk-w16",
+            "wk-w17",
+            "wk-w19",
+            "wk-w20",
+            "wk-w23",
+            "wk-w24",
+            "wk-w25",
+            "wk-w26",
+            "wk-w27",
+            "wk-w36",
+            "wk-w37",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/svon"
+        },
+        {
+          "itinerary_id": "the-wizard/idnn"
+        },
+        {
+          "itinerary_id": "the-wizard/marder"
+        },
+        {
+          "itinerary_id": "the-wizard/arnthor",
+          "major": false,
+          "time": "Ch. 11, 32–40 · Autumn, Year 5 to high summer, Year 6",
+          "note": "Aelfrice-born King Arnthor campaigns across the Mountains of the Sun, breaks Able’s irons, storms Burning Mountain, seals Smiler’s pact, and dies slaying the Black Caan at Greenflood.",
+          "refs": [
+            "wk-w32",
+            "wk-w33",
+            "wk-w11",
+            "wk-w35",
+            "wk-w38",
+            "wk-w39",
+            "wk-w37",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/escan",
+          "major": false,
+          "time": "Ch. 29–40 · Winter to high summer, Year 6",
+          "note": "Earl Marshal Lord Escan parleys at Kingsdoom, descends Thortower to Niflheim leaving an Aelfrice double behind, names Payn heir at Redhall, and rides south toward Greenflood.",
+          "refs": [
+            "wk-w29",
+            "wk-w31",
+            "wk-w32",
+            "wk-w33",
+            "wk-w35",
+            "wk-w36",
+            "wk-w37",
+            "wk-w39",
+            "wk-w40"
+          ]
+        },
+        {
+          "itinerary_id": "the-wizard/morcaine"
+        }
+      ]
+    }
+  ],
+  "feature_labels": [
+    "THE WESTERN SEA",
+    "Bay of Forcetti",
+    "CELIDON",
+    "JOTUNLAND",
+    "OSTERLAND",
+    "Mountains of the Mice",
+    "Mountains of the Sun",
+    "The Irring",
+    "The Greenflood",
+    "The Downs"
+  ]
 }

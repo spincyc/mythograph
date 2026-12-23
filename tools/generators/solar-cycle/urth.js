@@ -17,9 +17,12 @@ const {
   scopeFilter,
   writeCompactJSON,
   writeStage,
+  sheetBooks,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "urth";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 
 // ── 1. Sculpted Southern-Hemisphere Coastlines, Lakes, Relief, Rivers & Biomes ─
 // South-America-echoing deep-future continent (climate: "south"):
@@ -555,19 +558,10 @@ function buildUrthSpec() {
 
   const scopedPlaces = scopeFilter(group.geography.places, sheet.scope.place_ids);
   const scopedConns = scopeFilter(group.geography.connections, sheet.scope.connection_ids);
-  const scopedRegions = scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids);
+  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const placeById = new Map(scopedPlaces.map((p) => [p.id, p]));
 
-  const bookByWorkId = new Map(
-    (group.itineraries.books || [])
-      .filter((b) => b.sheet_id === SHEET_ID || sheet.scope.book_ids.includes(b.work_id))
-      .map((b) => [b.work_id, b]),
-  );
-  const scopedBooks = sheet.scope.book_ids.map((wid) => {
-    const bk = bookByWorkId.get(wid);
-    if (!bk) throw new Error(`Missing itinerary book for work_id "${wid}"`);
-    return bk;
-  });
+  const scopedBooks = sheetBooks(group, SHEET_ID);
 
   const visitedNames = new Set();
   for (const bk of scopedBooks) {
@@ -611,8 +605,8 @@ function buildUrthSpec() {
   }
 
   for (const p of scopedPlaces) {
-    if (!visitedNames.has(p.name) || !p.within) continue;
-    const parent = placeById.get(p.within);
+    if (!visitedNames.has(p.name) || !p.within_id) continue;
+    const parent = placeById.get(p.within_id);
     if (parent && visitedNames.has(parent.name) && parent.name !== p.name) {
       within[p.name] = parent.name;
     }
@@ -636,7 +630,7 @@ function buildUrthSpec() {
         note: v.note,
         refs: bSrc.refs(v.refs),
       }));
-      const tint = ROUTE_TINT[r.traveler_id];
+      const tint = ROUTE_TINT[r.key];
       return {
         name: r.name,
         ...(r.major ? { major: true } : {}),
@@ -681,7 +675,7 @@ function buildUrthSpec() {
   for (const c of scopedConns) {
     const fwd = `${c.from} -> ${c.to}`;
     const rev = `${c.to} -> ${c.from}`;
-    if (c.break_reason) {
+    if (c.break) {
       if (!exactBreakByKey.has(fwd)) exactBreakByKey.set(fwd, c);
     } else {
       if (!exactConnByKey.has(fwd)) exactConnByKey.set(fwd, c);
@@ -700,7 +694,7 @@ function buildUrthSpec() {
         from,
         to,
         directed: true,
-        break: brk.break_reason,
+        break: brk.break,
       });
       covered.add(key);
     }
@@ -741,7 +735,7 @@ function buildUrthSpec() {
     symbolScale: 0.94,
     compass: [284, 862],
     cartouche: [204, 86],
-    scale: { label: "100 leagues", units: "leagues", width: 108 },
+    scale: { label: say("100-leagues"), units: "leagues", width: 108 },
     ships: [
       [386, 746, 0.84],
       [1216, 756, 0.80],
@@ -799,6 +793,7 @@ function generate(outBase) {
     }
   }
 
+  tagSheet(getSheet(SHEET_ID).group, SHEET_ID, spec);
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), spec.geography);
   writeCompactJSON(path.join(dir, "land.json"), spec.land);

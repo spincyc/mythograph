@@ -9,6 +9,7 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
+  getGroup,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -16,9 +17,12 @@ const {
   writeJSON,
   writeStage,
   curly,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "war-worlds-timeline";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 
 // ── Visual Piecewise Scale Geometry (1400 x 960 plate) ──────────────────────
 const SCALE_CHROME = {
@@ -47,7 +51,7 @@ const SCALE_SEGMENTS = [
 // Uniform major ticks aligned to exact era-boundary hairlines (Day 1=0.5, Day 4=4.0, Day 19=19.0).
 const AXIS_TICKS = [
   { t: -8.5, segment: "prelude-1894", label: "1894", major: true },
-  { t: -6.0, segment: "prelude-watch", label: "Day −10", major: true },
+  { t: -6.0, segment: "prelude-watch", label: say("day-10"), major: true },
   { t: 0.5, segment: "surrey-day12", label: "Day 1", major: true },
   { t: 2.0, segment: "surrey-day12", label: "Day 2", major: true },
   { t: 3.3, segment: "surrey-day23", label: "Day 3", major: true },
@@ -57,8 +61,8 @@ const AXIS_TICKS = [
   { t: 13.0, segment: "sheen-days", label: "Day 13", major: true },
   { t: 19.0, segment: "aftermath-climax", label: "Day 19", major: true },
   { t: 21.2, segment: "aftermath-climax", label: "Day 21", major: true },
-  { t: 25.5, segment: "aftermath-recovery", label: "Day 25", major: true },
-  { t: 29.6, segment: "epilogue-frame", label: "+6 yrs", major: true },
+  { t: 25.5, segment: "aftermath-recovery", label: say("day-25"), major: true },
+  { t: 29.6, segment: "epilogue-frame", label: say("6-yrs"), major: true },
 ];
 
 // Visual lane order places sheen-captivity immediately beneath narrator-surrey
@@ -72,10 +76,10 @@ const TRACK_ORDER = [
 
 // Mid-bright cartographic pigments keep strong legibility in both parchment and dark relief.
 const TRACK_VISUAL = {
-  "martian-advance": { sublabel: "Cylinders #1–#7", ribbonLabel: "Martians", kind: "realm", weight: 1.15, tint: "#cf5b43" },
-  "narrator-surrey": { sublabel: "Woking · Thames", ribbonLabel: "Narrator", kind: "realm", weight: 1.60, tint: "#4690a3" },
-  "sheen-captivity": { sublabel: "Days 5–19 siege", ribbonLabel: "Sheen", kind: "thread", weight: 0.92, tint: "#c15f6d" },
-  "brother-exodus": { sublabel: "London · Foulness", ribbonLabel: "Brother", kind: "thread", weight: 0.85, tint: "#d48236" },
+  "martian-advance": { sublabel: say("cylinders-1-7"), ribbonLabel: "Martians", kind: "realm", weight: 1.15, tint: "#cf5b43" },
+  "narrator-surrey": { sublabel: say("woking-thames"), ribbonLabel: "Narrator", kind: "realm", weight: 1.60, tint: "#4690a3" },
+  "sheen-captivity": { sublabel: say("days-5-19-siege"), ribbonLabel: "Sheen", kind: "thread", weight: 0.92, tint: "#c15f6d" },
+  "brother-exodus": { sublabel: say("london-foulness"), ribbonLabel: "Brother", kind: "thread", weight: 0.85, tint: "#d48236" },
 };
 
 const SPAN_KIND_MAP = {
@@ -233,7 +237,6 @@ function generate(outBase) {
   const { group, sheet } = getSheet(SHEET_ID);
   const outDir = resolveSheetDir(SHEET_ID, outBase);
   const ch = group.chronology;
-  const st = group.structures;
   const geoSrc = buildSourceIndex(group);
 
   const scopedEras = scopeFilter(ch.eras, sheet.scope.era_ids);
@@ -267,9 +270,9 @@ function generate(outBase) {
   const eras = [
     {
       id: "prelude-1894",
-      label: "1894 Prelude",
+      label: say("1894-prelude"),
       shortLabel: "1894",
-      dates: "Frame & 1894",
+      dates: say("frame-1894"),
       t0: -10.8,
       t1: -7.8,
       kind: "prologue",
@@ -278,7 +281,7 @@ function generate(outBase) {
       id: preludeEra.id,
       label: curly(preludeEra.label),
       shortLabel: shortEraLabel(preludeEra.label),
-      dates: "Days −10 to −1",
+      dates: say("days-10-to-1"),
       t0: -7.8,
       t1: 0.5,
       segment: "prelude-watch",
@@ -306,7 +309,7 @@ function generate(outBase) {
       id: aftermathEra.id,
       label: curly(aftermathEra.label),
       shortLabel: shortEraLabel(aftermathEra.label),
-      dates: "Days 19–28",
+      dates: say("days-19-28"),
       t0: 19.0,
       t1: 27.2,
       kind: "epoch",
@@ -315,7 +318,7 @@ function generate(outBase) {
       id: "epilogue-frame",
       label: "Epilogue",
       shortLabel: "Epilogue",
-      dates: "+6 years",
+      dates: say("6-years"),
       t0: 27.2,
       t1: 30.4,
       segment: "epilogue-frame",
@@ -324,8 +327,6 @@ function generate(outBase) {
   ];
 
   const volumeTitle = group.manifest.volumes[0].title;
-  const mapBooks = (books) =>
-    (books || []).map((b) => (typeof b === "number" ? volumeTitle : b)).filter(Boolean);
 
   const spanById = new Map(scopedSpans.map((sp) => [sp.id, sp]));
   const spans = scopedSpans.map((sp) => {
@@ -334,12 +335,12 @@ function generate(outBase) {
     return {
       id: sp.id,
       label: curly(sp.label),
-      track: sp.track,
+      track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
       ...(s0 === s1 ? { segment: s0 } : {}),
       kind: SPAN_KIND_MAP[sp.kind] || "era",
-      books: mapBooks(sp.books),
+      books: sp.books,
       note: curly(sp.note),
     };
   });
@@ -372,11 +373,11 @@ function generate(outBase) {
     const cert = CERTAINTY_MAP[ev.certainty];
     const actors = SHEEN_JOINT_EVENTS.has(ev.id)
       ? ["rb-narrator", "rb-sheen"]
-      : ev.track === "martian-advance"
+      : ev.track_id === "martian-advance"
         ? ["rb-martians"]
-        : ev.track === "sheen-captivity"
+        : ev.track_id === "sheen-captivity"
           ? ["rb-sheen"]
-          : ev.track === "brother-exodus"
+          : ev.track_id === "brother-exodus"
             ? ["rb-brother"]
             : ["rb-narrator"];
     return {
@@ -385,11 +386,11 @@ function generate(outBase) {
       t: ev.t,
       readingOrder: ev.reading_order,
       segment: seg,
-      era: ev.era,
-      track: ev.track,
+      era: ev.era_id,
+      track: ev.track_id,
       date: curly(ev.calendar_date),
       kind: EVENT_KIND_OVERRIDE[ev.id] || EVENT_KIND_MAP[ev.kind] || "milestone",
-      books: mapBooks(ev.books),
+      books: ev.books,
       actors,
       ...(ev.major ? { major: true } : {}),
       ...(cert === "inferred" || cert === "disputed" ? { certainty: cert } : {}),
@@ -417,19 +418,19 @@ function generate(outBase) {
 
   const links = scopedLinks.map((lk) => {
     const vis = LINK_VISUAL[lk.id] || {};
-    const fromEv = eventMap.get(lk.from);
-    const toEv = eventMap.get(lk.to);
+    const fromEv = eventMap.get(lk.from_id);
+    const toEv = eventMap.get(lk.to_id);
     const linkLabel = sentenceCaseHeading(curly(lk.label), false);
     return {
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       kind: LINK_KIND_MAP[lk.kind] || "causal",
       certainty: CERTAINTY_MAP[lk.certainty] || "canonical",
       label: linkLabel,
       shortLabel: linkLabel,
       ...(vis.curve !== undefined ? { curve: vis.curve } : {}),
       ...(vis.via !== undefined ? { via: vis.via } : {}),
-      books: mapBooks(lk.books),
+      books: lk.books,
       locator: curly(lk.locator || `${fromEv.locator} ↔ ${toEv.locator}`),
       note: curly(lk.note),
       refs: geoSrc.refs(lk.refs),
@@ -445,7 +446,7 @@ function generate(outBase) {
 
   const chronology = {
     basis: curly(ch.calendar_basis),
-    uncertainty: `${curly(ch.uncertainty_note)} Key seams: unstated year and month, Ch. 14–17 jump-back, six-year frame.`,
+    uncertainty: say("uncertainty"),
     travel: jumpbackSeam
       ? curly(jumpbackSeam.description)
       : curly(ch.travel_note),
@@ -458,7 +459,7 @@ function generate(outBase) {
     color: rb.color,
   }));
 
-  const presets = (st.presets || []).map((p) => {
+  const presets = sheet.presets.map((p) => {
     const view = PRESET_VIEW[p.id] || { projection: "story", fitAxes: false };
     return {
       id: p.id,
@@ -511,35 +512,22 @@ function generate(outBase) {
 
   // Build book-01.json strictly from chronology.json tours[] (zero hardcoded prose)
   const bSrc = buildSourceIndex(group);
-  const rawEventById = new Map(scopedEvents.map((e) => [e.id, e]));
-  const routes = (ch.tours || []).map((tour, idx) => {
-    const visits = tour.stops.map((stop, sIdx) => {
-      const target = eventMap.get(stop.event_id);
-      const rawEv = rawEventById.get(stop.event_id);
-      if (!target || !rawEv) {
-        throw new Error(`[${SHEET_ID}] unknown event_id "${stop.event_id}" in tour "${tour.id}"`);
-      }
-      return {
-        id: `${tour.id}/${stop.event_id}-${sIdx + 1}`,
-        place: target.name,
-        label: sentenceCaseHeading(curly(stop.label), true),
-        locator: target.locator,
-        note: curly(stop.note),
-        refs: bSrc.refs(rawEv.refs || []),
-      };
-    });
-    const firstEv = rawEventById.get(tour.stops[0].event_id);
-    const lastEv = rawEventById.get(tour.stops[tour.stops.length - 1].event_id);
-    const routeRefs = [
-      ...new Set(tour.stops.flatMap((s) => (rawEventById.get(s.event_id) || {}).refs || [])),
-    ];
+  const routes = sheetTours(group, SHEET_ID).map((tour, idx) => {
+    const visits = tour.stops.map((stop) => ({
+      id: stop.id,
+      place: curly(stop.place),
+      label: curly(stop.label),
+      locator: curly(stop.locator),
+      note: curly(stop.note),
+      refs: bSrc.refs(stop.refs),
+    }));
     return {
       name: curly(tour.name),
-      ...(tour.kind === "overview" ? { major: true } : {}),
+      ...(tour.major ? { major: true } : {}),
       tint: ROUTE_TINTS[idx % ROUTE_TINTS.length],
-      time: curly(`${firstEv.calendar_date} – ${lastEv.calendar_date}`),
+      time: curly(tour.time),
       note: curly(tour.note),
-      refs: bSrc.refs(routeRefs),
+      refs: bSrc.refs([...new Set(tour.stops.flatMap((stop) => stop.refs))]),
       stops: visits.map((v) => v.place),
       visits,
     };
@@ -594,6 +582,7 @@ function generate(outBase) {
     books: [bookFile],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

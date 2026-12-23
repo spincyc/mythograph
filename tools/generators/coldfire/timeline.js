@@ -16,7 +16,11 @@ const {
   resolveSheetDir,
   writeJSON,
   writeStage,
+  sheetBooks,
+  sheetTours,
+  eventActors,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "coldfire-timeline";
 
@@ -163,9 +167,9 @@ function buildTimeline(outBase) {
 
   const axis = {
     label: sheet.axis_title,
-    ticks: sheet.axis_markers.map((m) => ({
+    ticks: sheet.axis_marks.map((m) => ({
       t: m.t,
-      segment: ERA_VISUAL[m.era].segment,
+      segment: ERA_VISUAL[m.era_id].segment,
       label: m.label,
       ...(m.major ? { major: true } : {}),
     })),
@@ -174,7 +178,7 @@ function buildTimeline(outBase) {
   const spans = scopeFilter(ch.spans, sheet.scope.span_ids).map((sp) => ({
     id: sp.id,
     label: sp.label,
-    track: sp.track,
+    track: sp.track_id,
     t0: sp.t0,
     t1: sp.t1,
     ...(SPAN_SEGMENT[sp.id] ? { segment: SPAN_SEGMENT[sp.id] } : {}),
@@ -183,7 +187,7 @@ function buildTimeline(outBase) {
     note: sp.note,
   }));
 
-  const dynamicActors = ch.actors.map((a) => ({
+  const dynamicActors = sheet.actors.map((a) => ({
     id: a.id,
     label: a.label,
     color: ACTOR_COLOR[a.id],
@@ -197,15 +201,15 @@ function buildTimeline(outBase) {
       id: e.id,
       name: e.name,
       t: e.t,
-      segment: ERA_VISUAL[e.era].segment,
-      track: e.track,
+      segment: ERA_VISUAL[e.era_id].segment,
+      track: e.track_id,
       date: e.calendar_date,
-      axisLabel: e.axis_label || e.calendar_date,
+      axisLabel: sheet.wording.event_axis_labels[e.id] || e.calendar_date,
       kind: e.kind,
       books: e.books,
-      actors: e.actors,
+      actors: eventActors(group, SHEET_ID, e),
       readingOrder: e.reading_order,
-      readingSegment: e.reading_segment,
+      readingSegment: sheet.wording.reading_segments[e.id] || sheet.wording.reading_segments[group.byId.scenes.get(e.scene_id).work_id],
       ...(e.major ? { major: true } : {}),
       ...(e.certainty && e.certainty !== "canonical" ? { certainty: e.certainty } : {}),
       ...(offset ? { offset } : {}),
@@ -216,8 +220,8 @@ function buildTimeline(outBase) {
   });
 
   const links = ch.links.map((lk) => ({
-    from: lk.from,
-    to: lk.to,
+    from: lk.from_id,
+    to: lk.to_id,
     kind: lk.kind,
     label: lk.label,
     ...(LINK_CURVE[lk.id] !== undefined ? { curve: LINK_CURVE[lk.id] } : {}),
@@ -253,7 +257,7 @@ function buildTimeline(outBase) {
     refs: geoSrc.refs(ch.refs),
   };
 
-  const presets = ch.presets.map((p) => ({
+  const presets = sheet.presets.map((p) => ({
     id: p.id,
     label: p.label,
     note: p.note,
@@ -280,8 +284,8 @@ function buildTimeline(outBase) {
     dynamic: {
       defaultProjection: sheet.default_projection,
       projections: sheet.projections,
-      timeUnit: ch.time_unit,
-      bookOrder: ch.book_order,
+      timeUnit: sheet.time_unit,
+      bookOrder: sheet.book_order.map((id) => group.byId.volumes.get(id).title),
       actors: dynamicActors,
       presets,
     },
@@ -290,18 +294,18 @@ function buildTimeline(outBase) {
   };
 
   const places = {
-    regions: Object.fromEntries(sheet.epoch_regions.map((lbl, idx) => [lbl, EPOCH_REGION_BOXES[idx]])),
+    regions: Object.fromEntries(sheet.region_labels.map((r, idx) => [r.label, EPOCH_REGION_BOXES[idx]])),
   };
 
   // Build 5 per-volume companion books from sources/coldfire/chronology.json tours
-  const volumeFiles = group.manifest.volumes.map((vol, idx) => {
+  const volumeFiles = sheetBooks(group, SHEET_ID).map((vol) => {
     const bSrc = buildSourceIndex(group);
-    const tours = ch.tours.filter((t) => t.book_title === vol.title);
+    const tours = sheetTours(group, SHEET_ID, vol.work_id);
     const routes = tours.map((t) => {
-      const visits = t.visits.map((v) => {
+      const visits = t.stops.map((v) => {
         const target = eventMap.get(v.event_id);
         if (!target) throw new Error(`Unknown event_id "${v.event_id}" in tour "${t.name}"`);
-        const links = validateCrossLinks(group, v.cross_links);
+        const links = validateCrossLinks(group, v.links);
         return {
           id: v.id,
           place: target.name,
@@ -312,7 +316,7 @@ function buildTimeline(outBase) {
           ...(links ? { links } : {}),
         };
       });
-      const slug = t.visits[0].id.split("/")[0];
+      const slug = t.stops[0].id.split("/")[0];
       const tint = TOUR_TINT[slug];
       return {
         name: t.name,
@@ -326,12 +330,12 @@ function buildTimeline(outBase) {
       };
     });
     return [
-      sheet.book_files[idx],
+      vol.file,
       {
         title: vol.title,
         unit: "book",
         series: sheet.title,
-        limits: sheet.book_limits[vol.title],
+        limits: vol.limits,
         sources: bSrc.list,
         routes,
       },
@@ -376,6 +380,7 @@ function buildTimeline(outBase) {
     books: volumeFiles.map(([file]) => file),
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

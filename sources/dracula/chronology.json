@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "calendar_basis": "Day-of-year axis (121 = 1 May to 310 = 6 November in non-leap year 1893), followed by an explicit time break to 327 for the seven-years-later Closing Note.",
   "uncertainty_note": "Stoker never prints a calendar year; topical clues and weekday checks favor 1893, while the Closing Note seven years before 1897 implies 1890. Preserved contradictions remain explicitly flagged rather than smoothed over.",
   "travel_note": "Read down the four parallel tracks to see Jonathan's journal, Mina's Whitby diary, Seward's cylinders, and Dracula's cargo converge at Carfax and again at Galatz.",
@@ -169,121 +169,121 @@
     {
       "id": "span-castle-prison",
       "label": "Castle captivity",
-      "track": "harker-east",
       "t0": 125,
       "t1": 181,
       "kind": "captivity",
-      "books": [
-        "Dracula"
-      ],
       "note": "Jonathan learns Dracula's secrets while confined inside Castle Dracula.",
       "locator": "Ch. 2-4",
       "refs": [
         "dr-ch02",
         "dr-ch03",
         "dr-ch04"
+      ],
+      "track_id": "harker-east",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-demeter-sail",
       "label": "Demeter voyage",
-      "track": "dracula-cargo",
       "t0": 187,
       "t1": 219,
       "kind": "voyage",
-      "books": [
-        "Dracula"
-      ],
       "note": "Thirty-three-day schooner sail from Varna to Whitby with fifty boxes.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
+      ],
+      "track_id": "dracula-cargo",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-whitby-holiday",
       "label": "Whitby summer",
-      "track": "whitby-london-women",
       "t0": 205,
       "t1": 232,
       "kind": "sojourn",
-      "books": [
-        "Dracula"
-      ],
       "note": "Mina and Lucy lodge on the Crescent amid graveyard folklore and storm.",
       "locator": "Ch. 6-8",
       "refs": [
         "dr-ch06",
         "dr-ch07",
         "dr-ch08"
+      ],
+      "track_id": "whitby-london-women",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-czarina-sail",
       "label": "Czarina Catherine",
-      "track": "dracula-cargo",
       "t0": 277,
       "t1": 301,
       "kind": "voyage",
-      "books": [
-        "Dracula"
-      ],
       "note": "Fast fog-cloaked sea flight from Doolittle's Wharf past Varna to Galatz.",
       "locator": "Ch. 24-26",
       "refs": [
         "dr-ch24",
         "dr-ch25",
         "dr-ch26"
+      ],
+      "track_id": "dracula-cargo",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-varna-wait",
       "label": "Waiting at Varna",
-      "track": "seward-vanhelsing",
       "t0": 288,
       "t1": 301,
       "kind": "watch",
-      "books": [
-        "Dracula"
-      ],
       "note": "Thirteen days awaiting Rufus Smith's Lloyd's telegrams at Hotel Odessus.",
       "locator": "Ch. 25",
       "refs": [
         "dr-ch25"
+      ],
+      "track_id": "seward-vanhelsing",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-launch-river",
       "label": "Steam launch ascent",
-      "track": "harker-east",
       "t0": 303,
       "t1": 308,
       "kind": "pursuit",
-      "books": [
-        "Dracula"
-      ],
       "note": "Jonathan and Godalming steam upriver past Fundu until rapids break the launch.",
       "locator": "Ch. 26-27",
       "refs": [
         "dr-ch26",
         "dr-ch27"
+      ],
+      "track_id": "harker-east",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "span-carriage-dash",
       "label": "Veresti carriage dash",
-      "track": "whitby-london-women",
       "t0": 304,
       "t1": 309,
       "kind": "pursuit",
-      "books": [
-        "Dracula"
-      ],
       "note": "Mina and Van Helsing race seventy-plus miles to the Borgo Pass and castle ridge.",
       "locator": "Ch. 26-27",
       "refs": [
         "dr-ch26",
         "dr-ch27"
+      ],
+      "track_id": "whitby-london-women",
+      "work_ids": [
+        "dracula"
       ]
     }
   ],
@@ -295,19 +295,20 @@
       "story_order": 1,
       "calendar_date": "1 May",
       "t": 121,
-      "era": "era-transylvania",
-      "track": "harker-east",
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
       "kind": "travel",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Jonathan opens his shorthand journal departing Munich for Vienna and Buda-Pesth.",
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "scene_id": "scn-ev-munich-depart"
     },
     {
       "id": "ev-borgo-caleche",
@@ -316,19 +317,20 @@
       "story_order": 2,
       "calendar_date": "4-5 May",
       "t": 124,
-      "era": "era-transylvania",
-      "track": "harker-east",
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
       "kind": "turning-point",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "After St. George's Eve warnings, a black calèche carries Jonathan through blue flames to Castle Dracula.",
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "scene_id": "scn-ev-borgo-caleche"
     },
     {
       "id": "ev-shave-mirror",
@@ -337,19 +339,20 @@
       "story_order": 3,
       "calendar_date": "8 May",
       "t": 128,
-      "era": "era-transylvania",
-      "track": "harker-east",
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
       "kind": "revelation",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Jonathan watches the Count behind him cast no glass image; his crucifix halts Dracula's lunge at the cut chin.",
       "locator": "Ch. 2",
       "refs": [
         "dr-ch02"
-      ]
+      ],
+      "scene_id": "scn-ev-shave-mirror"
     },
     {
       "id": "ev-three-sisters",
@@ -358,19 +361,20 @@
       "story_order": 4,
       "calendar_date": "15-16 May",
       "t": 135,
-      "era": "era-transylvania",
-      "track": "harker-east",
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
       "kind": "crisis",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Three shadowless women close upon Jonathan before Dracula intervenes with a wailing bag.",
       "locator": "Ch. 3",
       "refs": [
         "dr-ch03"
-      ]
+      ],
+      "scene_id": "scn-ev-three-sisters"
     },
     {
       "id": "ev-postdated-letters",
@@ -379,19 +383,20 @@
       "story_order": 5,
       "calendar_date": "19 May",
       "t": 139,
-      "era": "era-transylvania",
-      "track": "harker-east",
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
       "kind": "deception",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Dracula compels Jonathan to draft three post-dated letters for 12, 19, and 29 June; shorthand appeals burn on 28 May.",
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
-      ]
+      ],
+      "scene_id": "scn-ev-postdated-letters"
     },
     {
       "id": "ev-three-proposals",
@@ -400,19 +405,20 @@
       "story_order": 6,
       "calendar_date": "24 May",
       "t": 144,
-      "era": "era-transylvania",
-      "track": "whitby-london-women",
+      "era_id": "era-transylvania",
+      "track_id": "whitby-london-women",
       "kind": "bond",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Seward, Quincey Morris, and Arthur Holmwood all propose on one day; Lucy accepts Arthur.",
       "locator": "Ch. 5",
       "refs": [
         "dr-ch05"
-      ]
+      ],
+      "scene_id": "scn-ev-three-proposals"
     },
     {
       "id": "ev-seward-renfield",
@@ -421,19 +427,20 @@
       "story_order": 7,
       "calendar_date": "25 May",
       "t": 145,
-      "era": "era-transylvania",
-      "track": "seward-vanhelsing",
+      "era_id": "era-transylvania",
+      "track_id": "seward-vanhelsing",
       "kind": "record",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Seward turns from heartbreak to record patient Renfield's fly-and-spider obsession on wax cylinders.",
       "locator": "Ch. 5",
       "refs": [
         "dr-ch05"
-      ]
+      ],
+      "scene_id": "scn-ev-seward-renfield"
     },
     {
       "id": "ev-boxes-arrive-castle",
@@ -442,19 +449,20 @@
       "story_order": 8,
       "calendar_date": "17 June",
       "t": 168,
-      "era": "era-transylvania",
-      "track": "dracula-cargo",
+      "era_id": "era-transylvania",
+      "track_id": "dracula-cargo",
       "kind": "logistics",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Two eight-horse Slovak wagons deliver fifty great wooden boxes to the castle courtyard.",
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
-      ]
+      ],
+      "scene_id": "scn-ev-boxes-arrive-castle"
     },
     {
       "id": "ev-shovel-escape",
@@ -463,19 +471,20 @@
       "story_order": 9,
       "calendar_date": "30 June",
       "t": 181,
-      "era": "era-transylvania",
-      "track": "dracula-cargo",
+      "era_id": "era-transylvania",
+      "track_id": "dracula-cargo",
       "kind": "clash",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Jonathan gashes Dracula's brow in the vault before Slovaks haul away the fifty earth-filled boxes.",
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
-      ]
+      ],
+      "scene_id": "scn-ev-shovel-escape"
     },
     {
       "id": "ev-demeter-sails",
@@ -484,19 +493,20 @@
       "story_order": 10,
       "calendar_date": "6 July",
       "t": 187,
-      "era": "era-whitby",
-      "track": "dracula-cargo",
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
       "kind": "voyage",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Russian schooner sails west with silver sand and fifty invoiced earth boxes.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "scene_id": "scn-ev-demeter-sails"
     },
     {
       "id": "ev-mina-whitby",
@@ -505,19 +515,20 @@
       "story_order": 11,
       "calendar_date": "24 July",
       "t": 205,
-      "era": "era-whitby",
-      "track": "whitby-london-women",
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
       "kind": "arrival",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Mina finds Lucy rosy yet restless on the Crescent, meeting nearly centenarian Mr. Swales.",
       "locator": "Ch. 6",
       "refs": [
         "dr-ch06"
-      ]
+      ],
+      "scene_id": "scn-ev-mina-whitby"
     },
     {
       "id": "ev-demeter-wreck",
@@ -526,19 +537,20 @@
       "story_order": 12,
       "calendar_date": "7-8 Aug",
       "t": 219,
-      "era": "era-whitby",
-      "track": "dracula-cargo",
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
       "kind": "arrival",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "A dead captain lashed to the wheel brings the schooner onto Tate Hill Pier as a black hound leaps ashore.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "scene_id": "scn-ev-demeter-wreck"
     },
     {
       "id": "ev-swales-dead",
@@ -547,19 +559,20 @@
       "story_order": 13,
       "calendar_date": "10 Aug",
       "t": 222,
-      "era": "era-whitby",
-      "track": "whitby-london-women",
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
       "kind": "death",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "While townsfolk bury the captain, Mr. Swales lies neck-broken on his churchyard bench.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
-      ]
+      ],
+      "scene_id": "scn-ev-swales-dead"
     },
     {
       "id": "ev-lucy-cliff",
@@ -568,19 +581,20 @@
       "story_order": 14,
       "calendar_date": "11 Aug",
       "t": 223,
-      "era": "era-whitby",
-      "track": "whitby-london-women",
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
       "kind": "attack",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Mina spots gleaming red eyes bending over sleepwalking Lucy and blames two throat dots on her shawl pin.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
-      ]
+      ],
+      "scene_id": "scn-ev-lucy-cliff"
     },
     {
       "id": "ev-boxes-rail-london",
@@ -589,19 +603,20 @@
       "story_order": 15,
       "calendar_date": "17-21 Aug",
       "t": 229,
-      "era": "era-whitby",
-      "track": "dracula-cargo",
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
       "kind": "logistics",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Billington ships all fifty cases by Great Northern goods train and Carter Paterson carts to Carfax chapel.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
-      ]
+      ],
+      "scene_id": "scn-ev-boxes-rail-london"
     },
     {
       "id": "ev-renfield-carfax",
@@ -610,19 +625,20 @@
       "story_order": 16,
       "calendar_date": "18 Aug",
       "t": 230,
-      "era": "era-whitby",
-      "track": "seward-vanhelsing",
+      "era_id": "era-whitby",
+      "track_id": "seward-vanhelsing",
       "kind": "clue",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Matching the boxes' London arrival, Renfield breaks out and presses against Carfax chapel door.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
-      ]
+      ],
+      "scene_id": "scn-ev-renfield-carfax"
     },
     {
       "id": "ev-harker-wedding",
@@ -631,19 +647,20 @@
       "story_order": 17,
       "calendar_date": "24 Aug",
       "t": 236,
-      "era": "era-whitby",
-      "track": "whitby-london-women",
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
       "kind": "bond",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Mina marries recovering Jonathan and seals his unread shorthand notebook with wax and blue ribbon.",
       "locator": "Ch. 9",
       "refs": [
         "dr-ch09"
-      ]
+      ],
+      "scene_id": "scn-ev-harker-wedding"
     },
     {
       "id": "ev-whitby-letter-seam",
@@ -652,12 +669,12 @@
       "story_order": 18,
       "calendar_date": "30 Aug*",
       "t": 242,
-      "era": "era-whitby",
-      "track": "whitby-london-women",
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
       "kind": "seam",
       "certainty": "disputed",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Letter headed Whitby 30 August clashes with Lucy's Hillingham diary reporting attacks on 24-25 August.",
@@ -665,7 +682,8 @@
       "refs": [
         "dr-ch09",
         "dr-res-miller"
-      ]
+      ],
+      "scene_id": "scn-ev-whitby-letter-seam"
     },
     {
       "id": "ev-transfusion-1",
@@ -674,19 +692,20 @@
       "story_order": 19,
       "calendar_date": "7 Sept",
       "t": 250,
-      "era": "era-siege",
-      "track": "seward-vanhelsing",
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
       "kind": "medical",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Van Helsing leads the first direct blood transfusion at Hillingham.",
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
-      ]
+      ],
+      "scene_id": "scn-ev-transfusion-1"
     },
     {
       "id": "ev-transfusion-2",
@@ -695,19 +714,20 @@
       "story_order": 20,
       "calendar_date": "10 Sept",
       "t": 253,
-      "era": "era-siege",
-      "track": "seward-vanhelsing",
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
       "kind": "medical",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Seward donates silently; Van Helsing orders him never to tell Arthur and wires Haarlem for garlic.",
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
-      ]
+      ],
+      "scene_id": "scn-ev-transfusion-2"
     },
     {
       "id": "ev-transfusion-3",
@@ -716,19 +736,20 @@
       "story_order": 21,
       "calendar_date": "13 Sept",
       "t": 256,
-      "era": "era-siege",
-      "track": "seward-vanhelsing",
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
       "kind": "medical",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "After Mrs. Westenra clears out the garlic flowers, the Professor donates his own blood.",
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
-      ]
+      ],
+      "scene_id": "scn-ev-transfusion-3"
     },
     {
       "id": "ev-wolf-mrs-westenra",
@@ -737,19 +758,20 @@
       "story_order": 22,
       "calendar_date": "17 Sept",
       "t": 260,
-      "era": "era-siege",
-      "track": "dracula-cargo",
+      "era_id": "era-siege",
+      "track_id": "dracula-cargo",
       "kind": "attack",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "A misrouted Sussex telegram keeps Seward away while the Zoo wolf shatters Lucy's window and shocks Mrs. Westenra dead.",
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
-      ]
+      ],
+      "scene_id": "scn-ev-wolf-mrs-westenra"
     },
     {
       "id": "ev-transfusion-4",
@@ -758,19 +780,20 @@
       "story_order": 23,
       "calendar_date": "18 Sept",
       "t": 261,
-      "era": "era-siege",
-      "track": "seward-vanhelsing",
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
       "kind": "medical",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Quincey gives the fourth transfusion and points to a Pampas vampire-bat parallel.",
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
-      ]
+      ],
+      "scene_id": "scn-ev-transfusion-4"
     },
     {
       "id": "ev-lucy-dies",
@@ -779,19 +802,20 @@
       "story_order": 24,
       "calendar_date": "20 Sept",
       "t": 263,
-      "era": "era-siege",
-      "track": "whitby-london-women",
+      "era_id": "era-siege",
+      "track_id": "whitby-london-women",
       "kind": "death",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Van Helsing blocks Arthur's fatal kiss as Lucy dies; Peter Hawkins has already died two days earlier.",
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
-      ]
+      ],
+      "scene_id": "scn-ev-lucy-dies"
     },
     {
       "id": "ev-piccadilly-sighting",
@@ -800,19 +824,20 @@
       "story_order": 25,
       "calendar_date": "22 Sept",
       "t": 265,
-      "era": "era-siege",
-      "track": "harker-east",
+      "era_id": "era-siege",
+      "track_id": "harker-east",
       "kind": "revelation",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "As Lucy is buried at Hampstead, Jonathan spots a younger Dracula in Piccadilly and collapses in shock.",
       "locator": "Ch. 13",
       "refs": [
         "dr-ch13"
-      ]
+      ],
+      "scene_id": "scn-ev-piccadilly-sighting"
     },
     {
       "id": "ev-exeter-verify",
@@ -821,19 +846,20 @@
       "story_order": 26,
       "calendar_date": "25 Sept",
       "t": 268,
-      "era": "era-siege",
-      "track": "whitby-london-women",
+      "era_id": "era-siege",
+      "track_id": "whitby-london-women",
       "kind": "record",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Van Helsing validates Jonathan's typed Transylvanian journal and discovers the Bloofer Lady clippings.",
       "locator": "Ch. 14",
       "refs": [
         "dr-ch14"
-      ]
+      ],
+      "scene_id": "scn-ev-exeter-verify"
     },
     {
       "id": "ev-lucy-staked",
@@ -842,19 +868,20 @@
       "story_order": 27,
       "calendar_date": "29 Sept",
       "t": 272,
-      "era": "era-siege",
-      "track": "seward-vanhelsing",
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
       "kind": "climax",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Arthur drives the oak stake through Un-Dead Lucy's heart; the four swear to hunt the master vampire.",
       "locator": "Ch. 16",
       "refs": [
         "dr-ch16"
-      ]
+      ],
+      "scene_id": "scn-ev-lucy-staked"
     },
     {
       "id": "ev-manifold-reunion",
@@ -863,12 +890,12 @@
       "story_order": 28,
       "calendar_date": "30 Sept",
       "t": 273,
-      "era": "era-siege",
-      "track": "whitby-london-women",
+      "era_id": "era-siege",
+      "track_id": "whitby-london-women",
       "kind": "record",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Mina merges wax cylinders, journals, and waybills into three typed copies as all six hunters swear their pact.",
@@ -876,7 +903,8 @@
       "refs": [
         "dr-ch17",
         "dr-ch18"
-      ]
+      ],
+      "scene_id": "scn-ev-manifold-reunion"
     },
     {
       "id": "ev-carfax-29",
@@ -885,12 +913,12 @@
       "story_order": 29,
       "calendar_date": "1 Oct",
       "t": 274,
-      "era": "era-pursuit",
-      "track": "harker-east",
+      "era_id": "era-pursuit",
+      "track_id": "harker-east",
       "kind": "clue",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Pre-dawn raid reveals 21 missing boxes; Jonathan tracks Smollet while Dracula visits Mina as mist.",
@@ -898,7 +926,8 @@
       "refs": [
         "dr-ch19",
         "dr-ch20"
-      ]
+      ],
+      "scene_id": "scn-ev-carfax-29"
     },
     {
       "id": "ev-fire-and-blood",
@@ -907,19 +936,20 @@
       "story_order": 30,
       "calendar_date": "2-3 Oct",
       "t": 276,
-      "era": "era-pursuit",
-      "track": "dracula-cargo",
+      "era_id": "era-pursuit",
+      "track_id": "dracula-cargo",
       "kind": "crisis",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Dracula kills Renfield, forces Mina to drink his blood, burns papers and wax cylinders; safe duplicate survives.",
       "locator": "Ch. 21",
       "refs": [
         "dr-ch21"
-      ]
+      ],
+      "scene_id": "scn-ev-fire-and-blood"
     },
     {
       "id": "ev-sweep-49",
@@ -928,12 +958,12 @@
       "story_order": 31,
       "calendar_date": "3 Oct",
       "t": 276.4,
-      "era": "era-pursuit",
-      "track": "seward-vanhelsing",
+      "era_id": "era-pursuit",
+      "track_id": "seward-vanhelsing",
       "kind": "action",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Wafer sears Mina's forehead; hunters sterilize Carfax (29), Piccadilly (8), Mile End (6), Bermondsey (6), missing box #50.",
@@ -941,7 +971,8 @@
       "refs": [
         "dr-ch22",
         "dr-ch23"
-      ]
+      ],
+      "scene_id": "scn-ev-sweep-49"
     },
     {
       "id": "ev-czarina-escape",
@@ -950,12 +981,12 @@
       "story_order": 32,
       "calendar_date": "4 Oct",
       "t": 277,
-      "era": "era-pursuit",
-      "track": "dracula-cargo",
+      "era_id": "era-pursuit",
+      "track_id": "dracula-cargo",
       "kind": "turning-point",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Mina hears lapping water at sunrise; dockmen confirm Dracula carried his last box onto the Czarina Catherine.",
@@ -963,7 +994,8 @@
       "refs": [
         "dr-ch23",
         "dr-ch24"
-      ]
+      ],
+      "scene_id": "scn-ev-czarina-escape"
     },
     {
       "id": "ev-gap-oct-6-11",
@@ -972,12 +1004,12 @@
       "story_order": 33,
       "calendar_date": "6-11 Oct*",
       "t": 281,
-      "era": "era-pursuit",
-      "track": "seward-vanhelsing",
+      "era_id": "era-pursuit",
+      "track_id": "seward-vanhelsing",
       "kind": "seam",
       "certainty": "disputed",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": false,
       "note": "Ch. XXIV plans departure 'in the morning' of 7 Oct, yet Ch. XXV resumes on 11 Oct still planning tomorrow's start.",
@@ -985,7 +1017,8 @@
       "refs": [
         "dr-ch24",
         "dr-ch25"
-      ]
+      ],
+      "scene_id": "scn-ev-gap-oct-6-11"
     },
     {
       "id": "ev-orient-varna",
@@ -994,19 +1027,20 @@
       "story_order": 34,
       "calendar_date": "12-15 Oct",
       "t": 285,
-      "era": "era-pursuit",
-      "track": "whitby-london-women",
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
       "kind": "travel",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "All six hunters race across Europe from Charing Cross to Varna in three and a half days.",
       "locator": "Ch. 25",
       "refs": [
         "dr-ch25"
-      ]
+      ],
+      "scene_id": "scn-ev-orient-varna"
     },
     {
       "id": "ev-galatz-bypass",
@@ -1015,12 +1049,12 @@
       "story_order": 35,
       "calendar_date": "28 Oct",
       "t": 301,
-      "era": "era-pursuit",
-      "track": "dracula-cargo",
+      "era_id": "era-pursuit",
+      "track_id": "dracula-cargo",
       "kind": "revelation",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Dracula read Mina's mind on 25 Oct and slipped through fog straight past Varna to unload in Galatz.",
@@ -1028,7 +1062,8 @@
       "refs": [
         "dr-ch25",
         "dr-ch26"
-      ]
+      ],
+      "scene_id": "scn-ev-galatz-bypass"
     },
     {
       "id": "ev-three-prongs",
@@ -1037,19 +1072,20 @@
       "story_order": 36,
       "calendar_date": "30 Oct",
       "t": 303,
-      "era": "era-pursuit",
-      "track": "harker-east",
+      "era_id": "era-pursuit",
+      "track_id": "harker-east",
       "kind": "action",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Launch ascends Sereth, horsemen ride the bank, and Mina with Van Helsing board the 11:40 p.m. train to Veresti.",
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "scene_id": "scn-ev-three-prongs"
     },
     {
       "id": "ev-borgo-sunset",
@@ -1058,19 +1094,20 @@
       "story_order": 37,
       "calendar_date": "6 Nov",
       "t": 310,
-      "era": "era-pursuit",
-      "track": "harker-east",
+      "era_id": "era-pursuit",
+      "track_id": "harker-east",
       "kind": "climax",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "After Van Helsing stakes the three sisters (5 Nov), Jonathan and Quincey destroy Dracula at sunset; Quincey dies smiling.",
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
-      ]
+      ],
+      "scene_id": "scn-ev-borgo-sunset"
     },
     {
       "id": "ev-closing-note",
@@ -1079,12 +1116,12 @@
       "story_order": 38,
       "calendar_date": "+7 yrs",
       "t": 327,
-      "era": "era-note",
-      "track": "harker-east",
+      "era_id": "era-note",
+      "track_id": "harker-east",
       "kind": "epilogue",
       "certainty": "canonical",
-      "books": [
-        "Dracula"
+      "work_ids": [
+        "dracula"
       ],
       "major": true,
       "note": "Back from summer in Transylvania with young Quincey, Jonathan admits hardly one authentic original remains.",
@@ -1092,12 +1129,14 @@
       "refs": [
         "dr-note",
         "dr-res-klinger"
-      ]
+      ],
+      "scene_id": "scn-ev-closing-note"
     }
   ],
   "frame_interruptions": [
     {
       "id": "fi-pref",
+      "work_id": "dracula",
       "unit": "u0001",
       "locator": "Prefatory Note",
       "writing_venue": "Editorial front matter",
@@ -1109,6 +1148,7 @@
     },
     {
       "id": "fi-postdated",
+      "work_id": "dracula",
       "unit": "u0005",
       "locator": "Ch. 4",
       "writing_venue": "Castle Dracula library",
@@ -1120,6 +1160,7 @@
     },
     {
       "id": "fi-demeter-cut",
+      "work_id": "dracula",
       "unit": "u0008",
       "locator": "Ch. 7",
       "writing_venue": "Whitby cuttings book",
@@ -1131,6 +1172,7 @@
     },
     {
       "id": "fi-carter-order",
+      "work_id": "dracula",
       "unit": "u0009",
       "locator": "Ch. 8",
       "writing_venue": "Whitby invoice file",
@@ -1142,6 +1184,7 @@
     },
     {
       "id": "fi-sealed-notebook",
+      "work_id": "dracula",
       "unit": "u0010",
       "locator": "Ch. 9",
       "writing_venue": "Buda-Pesth hospital",
@@ -1153,6 +1196,7 @@
     },
     {
       "id": "fi-exeter-typed",
+      "work_id": "dracula",
       "unit": "u0015",
       "locator": "Ch. 14",
       "writing_venue": "Exeter drawing-room",
@@ -1164,6 +1208,7 @@
     },
     {
       "id": "fi-cylinders-unindexed",
+      "work_id": "dracula",
       "unit": "u0018",
       "locator": "Ch. 17",
       "writing_venue": "Seward's asylum study",
@@ -1175,6 +1220,7 @@
     },
     {
       "id": "fi-fire-safe",
+      "work_id": "dracula",
       "unit": "u0022",
       "locator": "Ch. 21",
       "writing_venue": "Seward's study fireplace",
@@ -1186,6 +1232,7 @@
     },
     {
       "id": "fi-seward-pen",
+      "work_id": "dracula",
       "unit": "u0026",
       "locator": "Ch. 25",
       "writing_venue": "Hotel Odessus, Varna",
@@ -1197,6 +1244,7 @@
     },
     {
       "id": "fi-traveller-type",
+      "work_id": "dracula",
       "unit": "u0027",
       "locator": "Ch. 26",
       "writing_venue": "Galatz hotel room",
@@ -1208,6 +1256,7 @@
     },
     {
       "id": "fi-vh-longhand",
+      "work_id": "dracula",
       "unit": "u0028",
       "locator": "Ch. 27",
       "writing_venue": "Carpathian camp",
@@ -1219,6 +1268,7 @@
     },
     {
       "id": "fi-closing-note",
+      "work_id": "dracula",
       "unit": "u0029",
       "locator": "Closing Note",
       "writing_venue": "Harkers' home safe",
@@ -1232,270 +1282,203 @@
   "links": [
     {
       "id": "clnk-shovel-scar",
-      "from": "ev-shovel-escape",
-      "to": "ev-borgo-sunset",
+      "from_id": "ev-shovel-escape",
+      "to_id": "ev-borgo-sunset",
       "kind": "cause",
       "label": "forehead mark",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "The scar from Jonathan's shovel stays open on Dracula's brow until sunset in Transylvania.",
       "locator": "Ch. 4, Ch. 27",
       "refs": [
         "dr-ch04",
         "dr-ch27"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-demeter-whitby",
-      "from": "ev-demeter-sails",
-      "to": "ev-demeter-wreck",
+      "from_id": "ev-demeter-sails",
+      "to_id": "ev-demeter-wreck",
       "kind": "sequence",
       "label": "33-day sail",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Fifty earth boxes sail from Varna to Tate Hill Pier.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-boxes-renfield",
-      "from": "ev-boxes-rail-london",
-      "to": "ev-renfield-carfax",
+      "from_id": "ev-boxes-rail-london",
+      "to_id": "ev-renfield-carfax",
       "kind": "synchrony",
       "label": "same evening",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Renfield announces the Master's arrival right as the boxes reach King's Cross and Carfax.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-postdated-mina",
-      "from": "ev-postdated-letters",
-      "to": "ev-mina-whitby",
+      "from_id": "ev-postdated-letters",
+      "to_id": "ev-mina-whitby",
       "kind": "deception",
       "label": "delayed lie",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "One coerced June note reaches Mina in late July through Hawkins, hiding Jonathan's captivity.",
       "locator": "Ch. 4, Ch. 6",
       "refs": [
         "dr-ch04",
         "dr-ch06"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-trans1-4",
-      "from": "ev-transfusion-1",
-      "to": "ev-transfusion-4",
+      "from_id": "ev-transfusion-1",
+      "to_id": "ev-transfusion-4",
       "kind": "sequence",
       "label": "4 donors / 11 days",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Escalating blood loss pushes Quincey toward the vampire-bat clue.",
       "locator": "Ch. 10-12",
       "refs": [
         "dr-ch10",
         "dr-ch12"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-lucy-stake",
-      "from": "ev-lucy-dies",
-      "to": "ev-lucy-staked",
+      "from_id": "ev-lucy-dies",
+      "to_id": "ev-lucy-staked",
       "kind": "payoff",
       "label": "true death",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Nine days after bodily death, staking frees Lucy from undead predation.",
       "locator": "Ch. 12, Ch. 16",
       "refs": [
         "dr-ch12",
         "dr-ch16"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-exeter-manifold",
-      "from": "ev-exeter-verify",
-      "to": "ev-manifold-reunion",
+      "from_id": "ev-exeter-verify",
+      "to_id": "ev-manifold-reunion",
       "kind": "cause",
       "label": "shared truth",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Verifying Jonathan's shorthand unites Exeter's papers with Seward's cylinders.",
       "locator": "Ch. 14, Ch. 17",
       "refs": [
         "dr-ch14",
         "dr-ch17"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-fire-safe",
-      "from": "ev-fire-and-blood",
-      "to": "ev-closing-note",
+      "from_id": "ev-fire-and-blood",
+      "to_id": "ev-closing-note",
       "kind": "cause",
       "label": "copies only",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Burning the originals leaves the surviving text dependent on Mina's safe duplicate.",
       "locator": "Ch. 21, Closing Note",
       "refs": [
         "dr-ch21",
         "dr-note"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-sweep-escape",
-      "from": "ev-sweep-49",
-      "to": "ev-czarina-escape",
+      "from_id": "ev-sweep-49",
+      "to_id": "ev-czarina-escape",
       "kind": "cause",
       "label": "single box left",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Sterilizing forty-nine boxes forces Dracula out of London aboard ship with box #50.",
       "locator": "Ch. 22-24",
       "refs": [
         "dr-ch22",
         "dr-ch24"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-trance-galatz",
-      "from": "ev-orient-varna",
-      "to": "ev-galatz-bypass",
+      "from_id": "ev-orient-varna",
+      "to_id": "ev-galatz-bypass",
       "kind": "telepathy",
       "label": "Varna leak",
-      "certainty": "inferred",
-      "books": [
-        "Dracula"
-      ],
       "note": "Dracula reads the Varna trap from Mina's sleeping mind on 25 October and redirects to Galatz.",
       "locator": "Ch. 25",
       "refs": [
         "dr-ch25"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-galatz-pincer",
-      "from": "ev-galatz-bypass",
-      "to": "ev-three-prongs",
+      "from_id": "ev-galatz-bypass",
+      "to_id": "ev-three-prongs",
       "kind": "cause",
       "label": "3-way split",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Bypassing Varna triggers the urgent launch, bank-ride, and Veresti carriage split.",
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     },
     {
       "id": "clnk-seam-frame",
-      "from": "ev-munich-depart",
-      "to": "ev-closing-note",
+      "from_id": "ev-munich-depart",
+      "to_id": "ev-closing-note",
       "kind": "frame",
       "label": "editorial loop",
-      "certainty": "canonical",
-      "books": [
-        "Dracula"
-      ],
       "note": "Jonathan's opening shorthand entry closes seven years later with his caveat on missing originals.",
       "locator": "Prefatory Note, Ch. 1, Closing Note",
       "refs": [
         "dr-pref",
         "dr-ch01",
         "dr-note"
-      ]
-    }
-  ],
-  "tours": [
-    {
-      "id": "tour-tl-east",
-      "title": "Captivity & Escape",
-      "note": "Follow Jonathan's May-June ordeal from Munich into Castle Dracula and the vault strike.",
-      "event_ids": [
-        "ev-munich-depart",
-        "ev-borgo-caleche",
-        "ev-shave-mirror",
-        "ev-three-sisters",
-        "ev-postdated-letters",
-        "ev-boxes-arrive-castle",
-        "ev-shovel-escape"
-      ]
-    },
-    {
-      "id": "tour-tl-whitby",
-      "title": "Demeter & Whitby",
-      "note": "Watch the fifty boxes sail from Varna while Lucy's sleepwalking begins beneath East Cliff.",
-      "event_ids": [
-        "ev-demeter-sails",
-        "ev-mina-whitby",
-        "ev-demeter-wreck",
-        "ev-swales-dead",
-        "ev-lucy-cliff",
-        "ev-boxes-rail-london",
-        "ev-renfield-carfax"
-      ]
-    },
-    {
-      "id": "tour-tl-lucy",
-      "title": "Four Transfusions",
-      "note": "Trace every blood transfer from Arthur through Quincey down to the Kingstead vault staking.",
-      "event_ids": [
-        "ev-transfusion-1",
-        "ev-transfusion-2",
-        "ev-transfusion-3",
-        "ev-wolf-mrs-westenra",
-        "ev-transfusion-4",
-        "ev-lucy-dies",
-        "ev-lucy-staked"
-      ]
-    },
-    {
-      "id": "tour-tl-seams",
-      "title": "Calendar Clashes",
-      "note": "Inspect Stoker's preserved date collisions and the open 1893-versus-1890 debate.",
-      "event_ids": [
-        "ev-whitby-letter-seam",
-        "ev-fire-and-blood",
-        "ev-gap-oct-6-11",
-        "ev-closing-note"
-      ]
-    },
-    {
-      "id": "tour-tl-pincer",
-      "title": "Race to Sunset",
-      "note": "Follow the final October-November dash from Doolittle's Wharf across Europe to the Borgo Pass.",
-      "event_ids": [
-        "ev-czarina-escape",
-        "ev-orient-varna",
-        "ev-galatz-bypass",
-        "ev-three-prongs",
-        "ev-borgo-sunset"
+      ],
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
       ]
     }
   ]

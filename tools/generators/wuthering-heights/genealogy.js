@@ -19,9 +19,12 @@ const {
   scopeFilter,
   writeCompactJSON,
   writeStage,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wuthering-heights";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 
 // ── Luminance-Separated 4-House Palette (Parchment, Relief & Ink Ramp) ───────
 // Perceived luminances (0.299R+0.587G+0.114B)/255 are evenly spaced so `ink`
@@ -39,15 +42,14 @@ const HOUSE_COLOR = {
 // Placing `Frame & Parish` chronologically BEFORE the 1803 climax lets ALL of Heathcliff's parish ties
 // fan cleanly downward with ZERO Gen III marriage-bar wall in between, keeping crossings <= 4!
 const BAND_SPECS = [
-  { id: "narrator", label: "The Narrator", left: 20, right: 222, top: 66, bottom: 888, kind: "program", dates: "1757–1802", era: false },
-  { id: "gen-1", label: "Gen I · Founders", left: 232, right: 1380, top: 66, bottom: 202, kind: "world", dates: "1757–1780", era: true },
-  { id: "gen-2", label: "Gen II · Wedge", left: 232, right: 1380, top: 208, bottom: 382, kind: "world", dates: "1757–1802", era: true },
-  { id: "frame", label: "Frame & Parish", left: 232, right: 1380, top: 390, bottom: 684, kind: "world", dates: "1771–1802", era: true },
-  { id: "gen-3", label: "Gen III · Reunion", left: 232, right: 1380, top: 692, bottom: 888, kind: "world", dates: "1778–1803", era: true },
+  { id: "narrator", label: say("the-narrator"), left: 20, right: 222, top: 66, bottom: 888, kind: "program" },
+  { id: "gen-1", left: 232, right: 1380, top: 66, bottom: 202, kind: "world" },
+  { id: "gen-2", left: 232, right: 1380, top: 208, bottom: 382, kind: "world" },
+  { id: "frame", left: 232, right: 1380, top: 390, bottom: 684, kind: "world" },
+  { id: "gen-3", left: 232, right: 1380, top: 692, bottom: 888, kind: "world" },
 ];
 
-const ERA_BANDS = BAND_SPECS.filter((b) => b.era);
-const BAND_INDEX = new Map(ERA_BANDS.map((b, i) => [b.id, i]));
+const BAND_INDEX = new Map(["gen-1", "gen-2", "frame", "gen-3"].map((id, i) => [id, i]));
 const BAND_BY_ID = new Map(BAND_SPECS.map((b) => [b.id, b]));
 
 const FORM_KIND_MAP = {
@@ -157,40 +159,6 @@ const KEY_LABELS = {
   creation: "apparition (?)",
   divine: "sermon dream",
 };
-
-// Pure typographic clause-head extractor from source `epithet` or `forms[0].context`
-const SUB_FROM_CONTEXT = new Set([
-  "cathy-linton",
-  "zillah",
-  "dr-kenneth",
-  "mr-green",
-  "gimmerton-sexton",
-  "robert",
-  "jabez-branderham",
-]);
-
-function clauseHead(s) {
-  const clean = String(s || "").trim();
-  if (!clean) return "";
-  const head = clean
-    .split(/\s+(?:who|whose|with|for|at|from|across|outside|torn|sent|raised|turned|bribed|pleading|framing|guarding|watching|establishing|used|bearing|giving|born|devoted|in|before|of\s+four)\b/i)[0]
-    .split(/[,;]/)[0]
-    .trim();
-  return head.replace(/\s+(?:the|a|an|of|to|and|or|in|on|by)$/i, "").trim();
-}
-
-// Keep `fl.` (active/narrative years) and `c.` (approximate dates) intact so servant/parish
-// cards never masquerade as birth–death spans next to Earnshaws and Lintons!
-function compactDates(dates) {
-  return String(dates || "")
-    .replace(/\b(?:Jan|Feb|Mar|Apr|May|June?|July?|Aug(?:\/Sept)?|Sept?|Oct|Nov|Dec)\.?\s*(?:\d+,\s*)?/g, "")
-    .replace(/\blate\s+/g, "")
-    .replace(/\bDream sermon only\b/i, "dream")
-    .replace(/\s*sighting\b/i, "")
-    .replace(/-/g, "–")
-    .replace(/\s{2,}/g, " ")
-    .trim();
-}
 
 // ── Node Layout: Narrator Pillar + Central Heathcliff Wedge + Frame + 1803 Reunion ──
 const NODE_LAYOUT = {
@@ -369,31 +337,19 @@ function generate(outBase) {
   const scopedEntities = scopeFilter(group.entities.entities, sheet.scope.entity_ids);
 
   // Concise single-row legend names so all houses + edge keys share one level footer baseline
-  const HOUSE_LEGEND_NAME = {
-    "house-earnshaw": "Earnshaws · Heights",
-    "house-linton": "Lintons · Grange",
-    "house-observers": "Narrator & Parish",
-  };
   const scopedHouses = scopeFilter(group.entities.houses, sheet.scope.house_ids);
-  const houses = scopedHouses.map((h) => {
-    let displayName = HOUSE_LEGEND_NAME[h.id] || h.name;
-    if (h.id === "house-heathcliff") {
-      const members = scopedEntities
-        .filter((e) => e.house === h.id)
-        .map((e) => (e.kind === "apparition" ? "Apparition" : e.name.split(/\s+/)[0]));
-      displayName = members.length === 3 ? `${members[0]}, ${members[1]} & ${members[2]}` : h.name;
-    }
-    return {
-      id: h.id,
-      name: displayName,
-      color: HOUSE_COLOR[h.id],
-      note: h.note,
-    };
-  });
+  const houses = scopedHouses.map((h) => ({
+    id: h.id,
+    name: sheet.wording.house_labels[h.id],
+    color: HOUSE_COLOR[h.id],
+    note: h.note,
+  }));
 
+  const eras = group.entities.eras;
+  const eraById = new Map(eras.map((e) => [e.id, e]));
   const bands = BAND_SPECS.map((b) => ({
     id: b.id,
-    label: b.label,
+    label: b.label || eraById.get(b.id).label,
     left: b.left,
     right: b.right,
     top: b.top,
@@ -401,7 +357,7 @@ function generate(outBase) {
     kind: b.kind,
   }));
 
-  const eraLabelById = new Map(ERA_BANDS.map((b) => [b.id, b.label.split(" · ")[0]]));
+  const eraLabelById = new Map(eras.map((e) => [e.id, e.label.split(" · ")[0]]));
   const epById = new Map((group.structures.epistemic_threads || []).map((t) => [t.id, t]));
   const epGhost = epById.get("ep-ghost-ambiguity");
   const epOrigin = epById.get("ep-heathcliff-origin");
@@ -412,21 +368,14 @@ function generate(outBase) {
     if (!lay) throw new Error(`Missing NODE_LAYOUT for entity "${e.id}"`);
     const bandId = lay.band;
     const eraId = lay.era || bandId;
-    const shortDates = compactDates(e.dates);
-    const rawSubSource = SUB_FROM_CONTEXT.has(e.id) && e.forms && e.forms[0] ? e.forms[0].context : e.epithet;
-    let shortEpithet = clauseHead(rawSubSource);
-    // Respect Heathcliff's disputed origin on his card caption (never assert Liverpool origin as settled!)
-    if (e.id === "heathcliff" && epOrigin && epOrigin.tier === "disputed") {
-      shortEpithet = `${shortEpithet} (?)`;
-    }
     return {
       id: e.id,
       name: e.name,
-      epithet: shortEpithet,
-      ...(e.major || e.dates ? { dates: shortDates } : {}),
+      epithet: sheet.wording.epithets[e.id],
+      ...(e.major || e.dates ? { dates: sheet.wording.dates[e.id] } : {}),
       kind: "person",
-      ...(e.status === "disputed" ? { status: "disputed" } : {}),
-      house: e.house,
+      ...(e.certainty === "disputed" ? { status: "disputed" } : {}),
+      house: e.house_id,
       world: e.world,
       major: Boolean(e.major),
       ...(lay.solid ? { solid: true } : {}),
@@ -440,14 +389,14 @@ function generate(outBase) {
               name: f.name,
               kind: FORM_KIND_MAP[f.kind] || "alias",
               certainty: f.certainty || "canonical",
-              ...(f.era ? { era: f.era } : {}),
+              ...(f.era_id || f.period ? { era: f.era_id || f.period } : {}),
               refs: st.refs(f.refs),
               context: f.context,
             })),
           }
         : {}),
-      era: eraLabelById.get(e.era) || eraLabelById.get(eraId) || e.era,
-      eraOrder: BAND_INDEX.has(e.era) ? BAND_INDEX.get(e.era) : BAND_INDEX.get(eraId),
+      era: eraLabelById.get(e.era_id) || eraLabelById.get(eraId),
+      eraOrder: BAND_INDEX.has(e.era_id) ? BAND_INDEX.get(e.era_id) : BAND_INDEX.get(eraId),
       generation: BAND_INDEX.get(eraId),
       locator: e.locator,
       note: e.note,
@@ -493,14 +442,14 @@ function generate(outBase) {
   const unions = group.entities.unions.map((u) => {
     const lay = UNION_LAYOUT[u.id];
     if (!lay) throw new Error(`Missing UNION_LAYOUT for union "${u.id}"`);
-    const kids = (u.children || []).filter((cid) => entitySet.has(cid));
+    const kids = (u.child_ids || []).filter((cid) => entitySet.has(cid));
     return {
       id: u.id,
       kind: u.kind === "planned" ? "marriage" : u.kind,
       certainty: u.certainty || "canonical",
-      partners: u.partners,
+      partners: u.partner_ids,
       ...(kids.length ? { children: kids } : {}),
-      at: lay.at || [midX(u.partners[0], u.partners[1]), lay.y],
+      at: lay.at || [midX(u.partner_ids[0], u.partner_ids[1]), lay.y],
       ...(lay.busY !== undefined ? { busY: lay.busY } : {}),
       ...(lay.bridge ? { bridge: true } : {}),
       ...(u.kind === "planned" ? { pinLabel: true } : {}),
@@ -511,15 +460,15 @@ function generate(outBase) {
 
   // Relationships from entities.json
   const edges = group.entities.relationships.map((r) => {
-    const nFrom = nodeById.get(r.from);
-    const nTo = nodeById.get(r.to);
-    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from} -> ${r.to}`);
+    const nFrom = nodeById.get(r.from_id);
+    const nTo = nodeById.get(r.to_id);
+    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from_id} -> ${r.to_id}`);
     const via = EDGE_VIA[r.id];
     const kind = REL_KIND_OVERRIDE[r.id] || REL_KIND_MAP[r.kind] || "bond";
     const layer = REL_LAYER_OVERRIDE[r.id] || (r.layer === "structural" ? "structural" : "overlay");
     return {
-      from: r.from,
-      to: r.to,
+      from: r.from_id,
+      to: r.to_id,
       kind,
       certainty: r.certainty || "canonical",
       layer,
@@ -537,11 +486,8 @@ function generate(outBase) {
     scopeFilter(group.structures.custody_chains || [], sheet.scope.custody_chain_ids).map((c) => [c.id, c]),
   );
   const custMortgage = custById.get("cust-wh-mortgage");
-  const custEntail = custById.get("cust-grange-entail");
-  const custWill = custById.get("cust-linton-will");
   const hypById = new Map(scopeFilter(group.structures.hypotheses, sheet.scope.hypothesis_ids).map((h) => [h.id, h]));
-  const rivalOrigin = hypById.get("earnshaw-bastard");
-  const whRevert = custMortgage && custMortgage.transitions.find((t) => t.from_holder === "Heathcliff" && t.to_holder === "Hareton Earnshaw");
+  const whRevert = custMortgage && custMortgage.transitions.find((t) => t.from.id === "heathcliff" && t.to.id === "hareton-earnshaw");
   if (whRevert) {
     edges.push({
       from: "heathcliff",
@@ -551,23 +497,20 @@ function generate(outBase) {
       layer: "structural",
       pinLabel: true,
       via: EDGE_VIA["cust-reversion-heights"],
-      label: "estates restored · Hareton & Cathy",
-      note: `${custMortgage.item_name}: ${whRevert.note} (${whRevert.locator}). ${custEntail ? `${custEntail.item_name}: ${custEntail.final_state}.` : ""}`,
+      label: say("estates-restored-hareton-cathy"),
+      note: say("heights-reversion"),
+      locator: whRevert.locator,
+      refs: st.refs(whRevert.refs),
     });
   }
 
   // Contextual annotations placed directly beside their subjects (all prose loaded from sources/)
-  const custodySummary = [custMortgage, custEntail, custWill]
-    .filter(Boolean)
-    .map((c) => `${c.item_name.replace(/\s+Heathcliff’s\b/i, "’s")}: ${c.final_state}.`)
-    .join(" ");
-
   const annotations = [
     {
       at: [32, 622],
       width: 174,
       kind: "note",
-      title: epEavesdrop.title.replace(/\bkitchen\s+/i, ""),
+      title: say("nelly-lie"),
       text: epEavesdrop.surface_claim,
     },
     {
@@ -575,14 +518,14 @@ function generate(outBase) {
       width: 154,
       kind: "note",
       title: epOrigin.title,
-      text: rivalOrigin ? `${epOrigin.surface_claim} Rival: ${rivalOrigin.label.toLowerCase()}.` : epOrigin.surface_claim,
+      text: say("heathcliff-origin"),
     },
     {
       at: [580, 758],
       width: 472,
       kind: "note",
-      title: "Custody & reversion",
-      text: custodySummary,
+      title: say("custody-reversion"),
+      text: say("custody-summary"),
     },
     {
       at: [576, 628],
@@ -603,14 +546,14 @@ function generate(outBase) {
       note: earnshawHouse.note,
       locator: earnshawHouse.locator,
       refs: st.refs(earnshawHouse.refs),
-      marks: buildVignetteMarks("left", earnshawHouse.name, `Carved 1500 · ${earnshawHouse.era.replace(/-/g, "–")}`),
+      marks: buildVignetteMarks("left", earnshawHouse.name, say("heights-dates")),
     },
     {
       name: lintonHouse.name,
       note: lintonHouse.note,
       locator: lintonHouse.locator,
       refs: st.refs(lintonHouse.refs),
-      marks: buildVignetteMarks("right", lintonHouse.name, `Entailed · ${lintonHouse.era.replace(/-/g, "–")}`),
+      marks: buildVignetteMarks("right", lintonHouse.name, say("grange-dates")),
     },
     {
       name: heathcliffHouse.name,
@@ -621,7 +564,7 @@ function generate(outBase) {
     },
   ];
 
-  const dynEras = ERA_BANDS.map((b, idx) => ({
+  const dynEras = eras.map((b, idx) => ({
     id: b.id,
     order: idx,
     label: b.label.split(" · ")[0],
@@ -630,11 +573,11 @@ function generate(outBase) {
   }));
 
   const dynPresets = [
-    { id: "full-plate", label: "Full Plate", mode: "atlas", note: sheet.subtitle },
-    { id: "earnshaw-cone", label: "Heathcliff Web", mode: "cone", focusId: "heathcliff", direction: "both", depth: 2, note: (hypById.get("foundling-outsider") || {}).note || nodeById.get("heathcliff").note },
-    { id: "cathy-cone", label: "Cathy Linton Reunion", mode: "cone", focusId: "cathy-linton", direction: "both", depth: 2, note: nodeById.get("cathy-linton").note },
-    { id: "ontological-readings", label: "Apparition & dreams", mode: "atlas", edgeLens: "ontological", note: (hypById.get("literal-ghost") || {}).note || epGhost.surface_claim },
-    { id: "gen-3-panel", label: "Third Generation", mode: "panel", panelId: "gen-3", note: BAND_BY_ID.get("gen-3").label },
+    { id: "full-plate", label: say("full-plate"), mode: "atlas", note: sheet.subtitle },
+    { id: "earnshaw-cone", label: say("heathcliff-web"), mode: "cone", focusId: "heathcliff", direction: "both", depth: 2, note: (hypById.get("foundling-outsider") || {}).note || nodeById.get("heathcliff").note },
+    { id: "cathy-cone", label: say("cathy-linton-reunion"), mode: "cone", focusId: "cathy-linton", direction: "both", depth: 2, note: nodeById.get("cathy-linton").note },
+    { id: "ontological-readings", label: say("apparition-dreams"), mode: "atlas", edgeLens: "ontological", note: (hypById.get("literal-ghost") || {}).note || epGhost.surface_claim },
+    { id: "gen-3-panel", label: say("third-generation"), mode: "panel", panelId: "gen-3", note: eraById.get("gen-3").label },
   ];
 
   const geography = {
@@ -840,29 +783,23 @@ function generate(outBase) {
     "tour-linton-entailment": HOUSE_COLOR["house-linton"],
     "tour-second-gen-reunion": HOUSE_COLOR["house-heathcliff"],
   };
-  const routes = group.entities.tours.map((t, idx) => {
-    const visits = t.stops.map((entityId) => {
-      const entity = group.byId.entities.get(entityId);
-      const node = nodeById.get(entityId);
-      if (!entity || !node) throw new Error(`Unknown tour stop: ${entityId}`);
-      return {
-        id: `${t.id}/${entityId}`,
-        place: node.name,
-        label: entity.epithet,
-        locator: entity.locator,
-        note: entity.role_summary,
-        refs: bookSt.refs(entity.refs),
-      };
-    });
-    const allRefs = [...new Set(t.stops.flatMap((eid) => (group.byId.entities.get(eid) || {}).refs || []))];
+  const routes = sheetTours(group, SHEET_ID).map((t) => {
+    const visits = t.stops.map((stop) => ({
+      id: stop.id,
+      place: stop.place,
+      label: stop.label,
+      locator: stop.locator,
+      note: stop.note,
+      refs: bookSt.refs(stop.refs),
+    }));
     return {
-      name: t.title,
-      major: idx === 0 || idx === 2,
+      name: t.name,
+      major: Boolean(t.major),
       tint: TOUR_TINT[t.id],
       note: t.note,
       stops: visits.map((v) => v.place),
       visits,
-      refs: bookSt.refs(allRefs),
+      refs: bookSt.refs([...new Set(t.stops.flatMap((stop) => stop.refs))]),
     };
   });
 
@@ -889,6 +826,7 @@ function generate(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

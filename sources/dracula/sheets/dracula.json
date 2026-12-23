@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "dracula",
   "group": "dracula",
   "title": "Dracula",
@@ -140,9 +140,39 @@
       "reg-danube-blacksea",
       "reg-galatz-pincer",
       "reg-exeter-budapesth"
-    ],
-    "book_ids": [
-      "dracula-vol1"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "dracula-vol1",
+      "work_id": "dracula",
+      "title": "Dracula",
+      "unit": "book",
+      "series": "Dracula",
+      "limits": "All 29 units from Prefatory Note through Closing Note.",
+      "routes": [
+        {
+          "itinerary_id": "dracula/jonathan-harker"
+        },
+        {
+          "itinerary_id": "dracula/count-dracula"
+        },
+        {
+          "itinerary_id": "dracula/mina-harker"
+        },
+        {
+          "itinerary_id": "dracula/van-helsing"
+        },
+        {
+          "itinerary_id": "dracula/dr-seward"
+        },
+        {
+          "itinerary_id": "dracula/arthur-holmwood"
+        },
+        {
+          "itinerary_id": "dracula/quincey-morris"
+        }
+      ]
+    }
+  ]
 }

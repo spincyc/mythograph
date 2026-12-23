@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "sorcerers-house-medicine-man",
   "group": "sorcerers-house",
   "title": "The Sorcerer’s House",
@@ -10,10 +10,7 @@
   "brief": "docs/briefs/memory.md#sorcerers-house",
   "reader_question": "How do Medicine Man, Riverpath Road, Martha Murrey’s, Brompton Lake, Port Saint Jude, and the north-bank Skotos Strip sit in space, and where do mortal and supernatural journeys run?",
   "recommended_form": "land",
-  "scale_label": "3 mi",
-  "scale_units": "mi",
   "note": "Maps the Midwestern river valley of The Sorcerer’s House using pinned textual distances: fifteen miles from Medicine Man downriver to Port Saint Jude, half a mile from Riverman Inn to the Black House, roughly seven miles to Martha Murrey’s, and the three-by-half-mile Skotos Strip along Route 37 on the rural north bank. Warped country tracks near Brompton Lake and off-sheet approaches appear as estimates, while dashed breaks mark unexplained or supernatural crossings.",
-  "book_limits": "Follows all regional itineraries across the forty-four letters and Compiler’s Note. Textual distances anchor Medicine Man, the Black House, Martha Murrey’s, Port Saint Jude, and the north-bank Skotos Strip; warped Brompton tracks and off-map approaches appear as estimates, with breaks marking unexplained crossings.",
   "sources": [
     "sh-l01",
     "sh-l02",
@@ -38,43 +35,6 @@
     "sh-l42",
     "sh-l44",
     "sh-compiler"
-  ],
-  "headings": [
-    {
-      "id": "mm-title-1",
-      "text": "The River",
-      "kind": "river"
-    },
-    {
-      "id": "mm-title-2",
-      "text": "Brompton Lake",
-      "kind": "sea"
-    },
-    {
-      "id": "mm-title-3",
-      "text": "Skotos Strip Oak Woods",
-      "kind": "forest"
-    },
-    {
-      "id": "mm-title-4",
-      "text": "South-Bank Floodplain",
-      "kind": "marsh"
-    },
-    {
-      "id": "mm-title-5",
-      "text": "Medicine Man",
-      "kind": "polity"
-    },
-    {
-      "id": "mm-title-6",
-      "text": "Port Saint Jude",
-      "kind": "polity"
-    },
-    {
-      "id": "mm-title-7",
-      "text": "Route 37 · North Bank",
-      "kind": "plain"
-    }
   ],
   "scope": {
     "theater_ids": [
@@ -107,6 +67,48 @@
       "mm-ruined-church",
       "mm-wolf-pack-road",
       "mm-george-millie-home",
+      "mm-det-all-sports",
+      "mm-det-walmart",
+      "mm-det-high-school",
+      "mm-det-post-office",
+      "mm-det-greenwood-road",
+      "mm-det-old-willow",
+      "mm-det-psj-bridge",
+      "mm-det-riverscene",
+      "mm-det-big-woods",
+      "mm-det-little-wood"
+    ],
+    "settlement_place_ids": [
+      "mm-trelawny-office",
+      "mm-police-hq",
+      "mm-library-courthouse",
+      "mm-broad-street",
+      "mm-country-hill",
+      "mm-hilton",
+      "mm-diner",
+      "mm-garden-happiness",
+      "mm-hospital",
+      "mm-finn-house",
+      "mm-aaaa-autos",
+      "mm-airport",
+      "mm-riverman-inn",
+      "mm-black-house",
+      "mm-mrs-nabers",
+      "mm-two-miles-downriver",
+      "mm-martha-star",
+      "mm-gun-range",
+      "mm-port-saint-jude",
+      "mm-lakeshore-inn",
+      "mm-skotos-strip"
+    ],
+    "estimate_place_ids": [
+      "mm-building-19",
+      "mm-kiki-woods",
+      "mm-ruined-church",
+      "mm-wolf-pack-road",
+      "mm-george-millie-home"
+    ],
+    "detail_place_ids": [
       "mm-det-all-sports",
       "mm-det-walmart",
       "mm-det-high-school",
@@ -183,19 +185,228 @@
       "reg-mm-port-saint-jude",
       "reg-mm-brompton-lake"
     ],
-    "book_ids": [
-      "sorcerers-house-valley"
-    ],
-    "route_names": [
-      "Baxter Dunn",
-      "Doris Rose Griffin",
-      "George J. Dunn",
-      "Zwart Black (Skotos / Old Nick)",
-      "Lupine (Hound of Horror)",
-      "Officer Kate Finn",
-      "Cathy Ruth (Sentinel)",
-      "Madame Orizia Pogach",
-      "Nicholas the Butler"
+    "road_ids": [
+      "road-riverpath",
+      "road-state-route-37",
+      "road-eastern-state-highway",
+      "road-greenwood",
+      "road-old-willow",
+      "road-broad",
+      "road-wilson",
+      "road-railway",
+      "road-walnut",
+      "road-western-highway",
+      "road-airport",
+      "road-brompton-county",
+      "road-narrowing-unmapped",
+      "road-brompton-south-track",
+      "road-inland-country"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "sorcerers-house-valley",
+      "work_id": "sorcerers-house",
+      "title": "The Sorcerer’s House",
+      "unit": "book",
+      "series": "The Sorcerer’s House",
+      "limits": "Follows all regional itineraries across the forty-four letters and Compiler’s Note. Textual distances anchor Medicine Man, the Black House, Martha Murrey’s, Port Saint Jude, and the north-bank Skotos Strip; warped Brompton tracks and off-map approaches appear as estimates, with breaks marking unexplained crossings.",
+      "routes": [
+        {
+          "itinerary_id": "sorcerers-house/bax_dunn",
+          "major": true,
+          "time": "January through summer · Letters 1–44",
+          "note": "Traces Bax from Building 19 parole to Room 12 at the Riverman Inn, his takeover of the Black House, town errands, warped Brompton Lake excursions, the north-bank Skotos Strip battle, and his contested Letter 44 disappearance.",
+          "refs": [
+            "sh-l01",
+            "sh-l23",
+            "sh-l02",
+            "sh-l03",
+            "sh-l04",
+            "sh-l05",
+            "sh-l07",
+            "sh-l09",
+            "sh-l08",
+            "sh-l11",
+            "sh-l12",
+            "sh-l14",
+            "sh-l18",
+            "sh-l17",
+            "sh-l20",
+            "sh-l21",
+            "sh-l22",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27",
+            "sh-l36",
+            "sh-l28",
+            "sh-l31",
+            "sh-l34",
+            "sh-l35",
+            "sh-l39",
+            "sh-l38",
+            "sh-l41",
+            "sh-l44",
+            "sh-compiler"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/doris_griffin",
+          "major": true,
+          "time": "Spring through summer · Letters 5–42",
+          "note": "Follows real-estate broker and widow Doris Rose Griffin from Country Hill through Lakeshore Inn, the Skotos Strip, the warped road, her Minneapolis breakup, and her return after Ted’s apparition.",
+          "refs": [
+            "sh-l05",
+            "sh-l12",
+            "sh-l14",
+            "sh-l18",
+            "sh-l22",
+            "sh-l23",
+            "sh-l26",
+            "sh-l28",
+            "sh-l34",
+            "sh-l31",
+            "sh-l40",
+            "sh-l42",
+            "sh-l41"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/george_dunn",
+          "major": true,
+          "time": "Summer through decade aftermath · Letters 16–45",
+          "note": "Charts twin brother George from shredding Bax’s letters at home to his arrest at 271 Wilson, releasing Nicholas, challenging Bax to a duel, helping trap the vampire, and the disputed Letter 44 return.",
+          "refs": [
+            "sh-l16",
+            "sh-l22",
+            "sh-l21",
+            "sh-l23",
+            "sh-l30",
+            "sh-l33",
+            "sh-l31",
+            "sh-l36",
+            "sh-l37",
+            "sh-l38",
+            "sh-l41",
+            "sh-l42",
+            "sh-l44",
+            "sh-compiler"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/zwart_black",
+          "name": "Zwart Black (Skotos / Old Nick)",
+          "major": true,
+          "time": "Fifteen years prior through Letter 41",
+          "note": "Unifies the master sorcerer’s three Valley masks: Zwart Black of the Black House, Alexander Skotos assembling the north-bank Strip, and limping butler Old Nick unmasked beside the river.",
+          "refs": [
+            "sh-l28",
+            "sh-l34",
+            "sh-l36",
+            "sh-l14",
+            "sh-l26",
+            "sh-l17",
+            "sh-l18",
+            "sh-l20",
+            "sh-l42",
+            "sh-l41"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/lupine"
+        },
+        {
+          "itinerary_id": "sorcerers-house/kate_finn",
+          "major": false,
+          "time": "Summer patrol & off-duty alliance · Letters 11–38",
+          "note": "Follows twenty-four-year-old Medicine Man police officer Kate Finn from Star Paxton’s homicide and George’s arrest at 271 Wilson to Biddy’s testimony and her off-duty attic tour.",
+          "refs": [
+            "sh-l11",
+            "sh-l22",
+            "sh-l38",
+            "sh-l26"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/cathy_ruth",
+          "name": "Cathy Ruth (Sentinel)",
+          "major": false,
+          "time": "Press beat to cellar rescue · Letters 12–31",
+          "note": "Traces Medicine Man Sentinel reporter Cathy Ruth from Bax’s downtown coercion through her Lakeshore extortion, Dick Quist’s silver-bullet test, and Quorn’s candlelit cellar.",
+          "refs": [
+            "sh-l12",
+            "sh-l23",
+            "sh-l26",
+            "sh-l28",
+            "sh-l31"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/orizia_pogach",
+          "major": false,
+          "time": "Late summer consultancy · Letters 19–43",
+          "note": "Traces psychic Mrs. O. Pogach’s paid visit from over a hundred miles away, mixing genuine trance sight with Quorn’s cellar terror and a padded $4,387.76 solo-credit bill.",
+          "refs": [
+            "sh-l19",
+            "sh-l20",
+            "sh-l29",
+            "sh-l33",
+            "sh-l31",
+            "sh-l42",
+            "sh-l43"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/nicholas_butler",
+          "major": false,
+          "time": "Freed from trunk & recaptured · Letters 31–42",
+          "note": "Keeps the trough-grown vampire homunculus strictly separate from Zwart Black (Old Nick), tracking his escape from the limousine trunk, downriver raid, and recapture.",
+          "refs": [
+            "sh-l31",
+            "sh-l41",
+            "sh-l42"
+          ]
+        }
+      ]
+    }
+  ],
+  "headings": [
+    {
+      "id": "mm-title-1",
+      "text": "The River",
+      "kind": "river"
+    },
+    {
+      "id": "mm-title-2",
+      "text": "Brompton Lake",
+      "kind": "sea"
+    },
+    {
+      "id": "mm-title-3",
+      "text": "Skotos Strip Oak Woods",
+      "kind": "forest"
+    },
+    {
+      "id": "mm-title-4",
+      "text": "South-Bank Floodplain",
+      "kind": "marsh"
+    },
+    {
+      "id": "mm-title-5",
+      "text": "Medicine Man",
+      "kind": "polity"
+    },
+    {
+      "id": "mm-title-6",
+      "text": "Port Saint Jude",
+      "kind": "polity"
+    },
+    {
+      "id": "mm-title-7",
+      "text": "Route 37 · North Bank",
+      "kind": "plain"
+    }
+  ],
+  "scale_label": "3 mi",
+  "scale_units": "mi"
 }

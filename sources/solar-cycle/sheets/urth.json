@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "urth",
   "group": "solar-cycle",
   "title": "The Solar Cycle",
@@ -310,6 +310,88 @@
       "ctesiphons-cross",
       "world-river-uroboros"
     ],
+    "settlement_place_ids": [
+      "citadel-of-nessus",
+      "matachin-tower",
+      "bear-tower",
+      "witches-keep",
+      "atrium-of-time",
+      "citadel-library",
+      "citadel-necropolis",
+      "nessus",
+      "gyoll-river",
+      "house-azure",
+      "botanic-gardens",
+      "inn-of-lost-loves",
+      "sanguinary-field",
+      "wall-of-nessus",
+      "piteous-gate",
+      "mouth-of-gyoll",
+      "saltus",
+      "house-absolute",
+      "stone-town",
+      "vici",
+      "gurgustii",
+      "os",
+      "thrax",
+      "vincula",
+      "archons-palace",
+      "ducks-nest",
+      "mount-typhon",
+      "lake-diuturna",
+      "baldanders-castle",
+      "tzadkiels-starship",
+      "isle-of-yesod"
+    ],
+    "estimate_place_ids": [
+      "western-nessus-inn",
+      "rag-shop",
+      "cathedral-of-the-pelerines",
+      "beech-copse-camp",
+      "southern-ruins-of-nessus",
+      "mine-of-the-man-apes",
+      "vodalus-wood",
+      "forbidden-road-of-gyoll",
+      "cephissus-river",
+      "herdsman-pampa",
+      "casdoes-cabin",
+      "sorcerers-tree-village",
+      "orithyia-glade",
+      "pelerines-lazaret",
+      "the-last-house",
+      "camp-of-eighteenth-bacele",
+      "orithyia-battle-valley",
+      "ancient-ziggurat",
+      "ascian-war-camp",
+      "western-ocean-beach",
+      "brook-madregot",
+      "flooded-ushas-sea",
+      "ushas-coastal-village"
+    ],
+    "detail_place_ids": [
+      "great-keep",
+      "old-yard",
+      "grand-court",
+      "barbican",
+      "broken-court",
+      "matachin-oubliette",
+      "corpse-door",
+      "water-way",
+      "illuminated-bridge",
+      "adamnian-steps",
+      "jungle-garden",
+      "garden-of-endless-sleep",
+      "blue-dimarchi-fortress",
+      "antechamber-of-house-absolute",
+      "chamber-of-mirrors",
+      "secret-house",
+      "hypogeum-amaranthine",
+      "acies-castle",
+      "capulus",
+      "cranial-chamber",
+      "vivarium-and-cargo-holds",
+      "examination-chamber"
+    ],
     "connection_ids": [
       "conn-gyoll-necropolis",
       "conn-necropolis-matachin",
@@ -429,13 +511,162 @@
       "ascian-front-and-lake-diuturna",
       "tzadkiels-starship-and-ushas",
       "outer-commonwealth-and-seas"
-    ],
-    "book_ids": [
-      "shadow-of-the-torturer",
-      "claw-of-the-conciliator",
-      "sword-of-the-lictor",
-      "citadel-of-the-autarch",
-      "urth-of-the-new-sun"
     ]
+  },
+  "books": [
+    {
+      "id": "shadow-of-the-torturer",
+      "work_id": "shadow-of-the-torturer",
+      "title": "The Shadow of the Torturer",
+      "unit": "book",
+      "series": "The Book of the New Sun",
+      "limits": "Covers Severian’s boyhood inside the Citadel of Nessus and his autumn-to-spring exile northward across Nessus to the Piteous Gate. Tracks every Citadel tower, the Botanic Gardens’ mirrored bioscapes, the Sanguinary Field duel, and Dr. Talos’s troupe marching to the City Wall.",
+      "routes": [
+        {
+          "itinerary_id": "shadow-of-the-torturer/severian"
+        },
+        {
+          "itinerary_id": "shadow-of-the-torturer/agia"
+        },
+        {
+          "itinerary_id": "shadow-of-the-torturer/dorcas"
+        },
+        {
+          "itinerary_id": "shadow-of-the-torturer/dr-talos"
+        },
+        {
+          "itinerary_id": "shadow-of-the-torturer/baldanders"
+        },
+        {
+          "itinerary_id": "shadow-of-the-torturer/thecla"
+        }
+      ]
+    },
+    {
+      "id": "claw-of-the-conciliator",
+      "work_id": "claw-of-the-conciliator",
+      "title": "The Claw of the Conciliator",
+      "unit": "book",
+      "series": "The Book of the New Sun",
+      "limits": "Follows Severian from the omitted Piteous Gate scattering to Saltus, northeast into the flooded man-ape mines, north to Vodalus’s Wood and subterranean House Absolute, then across the Cephissus and rolling pampas to his first visit at ruined Stone Town.",
+      "routes": [
+        {
+          "itinerary_id": "claw-of-the-conciliator/severian"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/jonas"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/dorcas"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/jolenta"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/dr-talos"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/vodalus"
+        },
+        {
+          "itinerary_id": "claw-of-the-conciliator/hethor"
+        }
+      ]
+    },
+    {
+      "id": "sword-of-the-lictor",
+      "work_id": "sword-of-the-lictor",
+      "title": "The Sword of the Lictor",
+      "unit": "book",
+      "series": "The Book of the New Sun",
+      "limits": "Follows Severian’s summer tenure as Lictor in canyon-walled Thrax, his renunciation of the guild and flight across the northern carved peaks past Casdoe’s cabin and the Sorcerers’ Tree Village to Mount Typhon, Lake Diuturna, and Baldanders’s lakeside castle.",
+      "routes": [
+        {
+          "itinerary_id": "sword-of-the-lictor/severian"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/dorcas"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/agia"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/baldanders"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/dr-talos"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/little-severian"
+        },
+        {
+          "itinerary_id": "sword-of-the-lictor/hethor"
+        }
+      ]
+    },
+    {
+      "id": "citadel-of-the-autarch",
+      "work_id": "citadel-of-the-autarch",
+      "title": "The Citadel of the Autarch",
+      "unit": "book",
+      "series": "The Book of the New Sun",
+      "limits": "Traces Severian’s northern war campaign across Orithyia, the Pelerines’ lazaret at Media Pars, Master Ash’s cliffside Last House, and the Ascian jungle camp where he inherits the Autarchy, followed by his starship landing on Ocean’s beach, twenty-day voyage up Gyoll, and return to the Citadel.",
+      "routes": [
+        {
+          "itinerary_id": "citadel-of-the-autarch/severian"
+        },
+        {
+          "itinerary_id": "citadel-of-the-autarch/old-autarch"
+        },
+        {
+          "itinerary_id": "citadel-of-the-autarch/agia"
+        },
+        {
+          "itinerary_id": "citadel-of-the-autarch/vodalus"
+        },
+        {
+          "itinerary_id": "citadel-of-the-autarch/miles"
+        },
+        {
+          "itinerary_id": "citadel-of-the-autarch/guasacht"
+        }
+      ]
+    },
+    {
+      "id": "urth-of-the-new-sun",
+      "work_id": "urth-of-the-new-sun",
+      "title": "The Urth of the New Sun",
+      "unit": "book",
+      "series": "The Book of the New Sun · Coda",
+      "limits": "Carries Autarch Severian aboard Tzadkiel’s starship into higher-universe Yesod to win the New Sun, back to earlier Urth as the wandering Conciliator through Vici, Os, Saltus, Nessus, and Mount Typhon, forward via Brook Madregot to drowned House Absolute, backward to ancient Stone Town as Apu-Punchau, and finally onward to reborn Ushas.",
+      "routes": [
+        {
+          "itinerary_id": "urth-of-the-new-sun/severian"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/gunnie"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/burgundofara"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/tzadkiel"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/valeria"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/odilo"
+        },
+        {
+          "itinerary_id": "urth-of-the-new-sun/baldanders"
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "100-leagues": "100 leagues"
+    }
   }
 }

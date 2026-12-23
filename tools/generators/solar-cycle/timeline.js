@@ -15,7 +15,11 @@ const {
   scopeFilter,
   writeJSON,
   writeStage,
+  sheetBooks,
+  sheetTours,
+  eventActors,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "solar-cycle-timeline";
 
@@ -238,14 +242,6 @@ function shortEraLabel(label) {
   return parts[0].length <= 22 ? parts[0] : String(label || "").slice(0, 20);
 }
 
-// Pure typographic caption fitter: condenses Oxford ", and " to ", " only if
-// a span pill exceeds the 7-word caption ceiling.
-function fitCaption(text, maxWords = 7) {
-  const words = String(text || "").trim().split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
-  if (words.length <= maxWords) return text;
-  return String(text || "").replace(/,\s+and\s+/i, ", ");
-}
-
 // Pure typographic sentence-case normalizer for UI preset headings.
 function sentenceCaseHeading(text) {
   const tokens = String(text || "").split(/(\s+)/);
@@ -295,8 +291,7 @@ function generate(outBase) {
   const scopedTracks = scopeFilter(ch.tracks, sheet.scope.track_ids);
   const scopedSpans = scopeFilter(ch.spans, sheet.scope.span_ids);
   const scopedEvents = scopeFilter(ch.events, sheet.scope.event_ids);
-  const scopedLinks = scopeFilter(ch.links, sheet.scope.link_ids);
-  const scopedPresets = scopeFilter(ch.presets, sheet.scope.preset_ids);
+  const scopedLinks = scopeFilter(ch.links, sheet.scope.event_link_ids);
 
   const scale = {
     ...SCALE_CHROME,
@@ -340,30 +335,13 @@ function generate(outBase) {
     ...TRACK_VISUAL[tr.id],
   }));
 
-  // Derive top recurring actors strictly from chronology.json participants (no hardcoded names)
-  const participantFreq = new Map();
-  for (const ev of scopedEvents) {
-    for (const p of ev.participants || []) {
-      participantFreq.set(p, (participantFreq.get(p) || 0) + 1);
-    }
-  }
-  const topParticipants = [...participantFreq.entries()]
-    .filter(([, count]) => count >= 4)
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, ACTOR_PALETTE.length);
-  const actorIdByName = new Map(topParticipants.map(([name]) => [name, slugify(name)]));
-  const dynamicActors = topParticipants.map(([name], idx) => ({
-    id: actorIdByName.get(name),
-    label: name,
+  const dynamicActors = sheet.actors.map((actor, idx) => ({
+    id: actor.id,
+    label: actor.label,
     color: ACTOR_PALETTE[idx % ACTOR_PALETTE.length],
   }));
 
-  const volumeTitleByNum = new Map(
-    group.manifest.volumes.map((v, idx) => [idx + 1, v.title]),
-  );
-  const mapBooks = (books) =>
-    (books || []).map((b) => (typeof b === "number" ? volumeTitleByNum.get(b) : b)).filter(Boolean);
-  const mapSpanLinkBooks = (books) => mapBooks(books).sort((a, b) => a.localeCompare(b, "en"));
+  const inOrder = (books) => [...books].sort((a, b) => a.localeCompare(b, "en"));
 
   const spans = scopedSpans.map((sp) => {
     const startEra = scopedEras.find((e) => sp.t0 >= e.t0 && sp.t0 <= e.t1);
@@ -371,13 +349,13 @@ function generate(outBase) {
     const sameSeg = startEra && endEra && startEra.id === endEra.id;
     return {
       id: sp.id,
-      label: fitCaption(sp.label, 7),
-      track: sp.track,
+      label: sheet.wording.span_labels[sp.id] || sp.label,
+      track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
       ...(sameSeg ? { segment: startEra.id } : {}),
       kind: SPAN_KIND_MAP[sp.kind] || sp.kind,
-      books: mapSpanLinkBooks(sp.books),
+      books: inOrder(sp.books),
       note: sp.note,
     };
   });
@@ -385,19 +363,17 @@ function generate(outBase) {
   const events = scopedEvents.map((ev) => {
     const cert = CERTAINTY_MAP[ev.certainty];
     const offset = EVENT_OFFSET[ev.id];
-    const evActors = (ev.participants || [])
-      .map((p) => actorIdByName.get(p))
-      .filter(Boolean);
+    const evActors = eventActors(group, SHEET_ID, ev);
     return {
       id: ev.id,
       name: ev.name,
       t: ev.t,
       readingOrder: ev.reading_order,
-      segment: ev.era,
-      track: ev.track,
+      segment: ev.era_id,
+      track: ev.track_id,
       date: ev.calendar_date,
       kind: ev.kind,
-      books: mapBooks(ev.books),
+      books: ev.books,
       ...(evActors.length ? { actors: evActors } : {}),
       ...(ev.major ? { major: true } : {}),
       ...(EVENT_MIN_ZOOM.has(ev.id) ? { minZoom: 2.0 } : {}),
@@ -413,15 +389,15 @@ function generate(outBase) {
     const vis = LINK_VISUAL[lk.id] || {};
     const cert = CERTAINTY_MAP[lk.certainty];
     return {
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       kind: lk.kind,
       label: lk.label,
       ...(vis.channel ? { channel: vis.channel } : {}),
       ...(vis.curve !== undefined ? { curve: vis.curve } : {}),
       ...(vis.via ? { via: vis.via } : {}),
       ...(cert ? { certainty: cert } : {}),
-      books: mapSpanLinkBooks(lk.books),
+      books: inOrder(lk.books),
       locator: lk.locator,
       note: lk.note,
       refs: geoSrc.refs(lk.refs),
@@ -446,12 +422,12 @@ function generate(outBase) {
     refs: geoSrc.refs(chronoRefs),
   };
 
-  const presets = scopedPresets.map((p) => {
+  const presets = sheet.presets.map((p) => {
     const view = PRESET_VIEW[p.id] || { projection: "calendar-worlds", fitAxes: false };
     return {
       id: p.id,
       label: sentenceCaseHeading(p.label),
-      note: p.description,
+      note: p.note,
       projection: view.projection,
       ...(p.track_ids ? { trackIds: p.track_ids } : {}),
       ...(view.domain ? { domain: view.domain } : {}),
@@ -504,14 +480,11 @@ function generate(outBase) {
   };
 
   // Build all 12 per-volume chronology books strictly from chronology.json tours[]
-  const tourByVolume = new Map(ch.tours.map((t) => [t.volume, t]));
-  const volumeFiles = group.manifest.volumes.map((vol, idx) => {
+  const volumeFiles = sheetBooks(group, SHEET_ID).map((vol, idx) => {
     const volNum = idx + 1;
-    const tour = tourByVolume.get(volNum);
-    mustHold(Boolean(tour), `missing chronology tour for volume ${volNum} (${vol.title})`);
     const bSrc = buildSourceIndex(group);
-    const routes = tour.routes.map((r, rIdx) => {
-      const visits = r.visits.map((v) => {
+    const routes = sheetTours(group, SHEET_ID, vol.work_id).map((r, rIdx) => {
+      const visits = r.stops.map((v) => {
         const target = eventMap.get(v.event_id);
         mustHold(Boolean(target), `unknown event_id "${v.event_id}" in visit "${v.id}"`);
         return {
@@ -523,7 +496,7 @@ function generate(outBase) {
           refs: bSrc.refs(v.refs),
         };
       });
-      const routeRefs = [...new Set([...(r.refs || []), ...r.visits.flatMap((v) => v.refs || [])])];
+      const routeRefs = [...new Set([...(r.refs || []), ...r.stops.flatMap((v) => v.refs || [])])];
       const tintIdx = (volNum <= 4 ? 0 : volNum === 5 ? 2 : volNum <= 9 ? 4 : 6) + (rIdx % 2);
       return {
         name: r.name,
@@ -541,10 +514,10 @@ function generate(outBase) {
     return [
       filename,
       {
-        title: tour.title,
+        title: vol.title,
         unit: "book",
-        series: tour.series,
-        limits: tour.limits,
+        series: vol.series,
+        limits: vol.limits,
         sources: bSrc.list,
         routes,
       },
@@ -584,6 +557,7 @@ function generate(outBase) {
     books: volumeFiles.map(([file]) => file),
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

@@ -9,6 +9,7 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
+  getGroup,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -16,9 +17,12 @@ const {
   writeJSON,
   writeStage,
   curly,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "dracula-timeline";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 
 // ── Visual Piecewise Scale Geometry (1400 x 960 plate) ──────────────────────
 const SCALE_CHROME = {
@@ -50,13 +54,13 @@ const SCALE_SEGMENTS = [
 // Uniform baseline: every displayed tick uses major: true so labels share one crisp line.
 const AXIS_TICKS = [
   { t: 121, segment: "castle-early", label: "1 May", major: true },
-  { t: 135, segment: "castle-mid", label: "15 May", major: true },
-  { t: 152, segment: "castle-june", label: "1 June", major: true },
+  { t: 135, segment: "castle-mid", label: say("15-may"), major: true },
+  { t: 152, segment: "castle-june", label: say("1-june"), major: true },
   { t: 182, segment: "castle-june", label: "1 July", major: true },
   { t: 213, segment: "whitby-july", label: "1 Aug", major: true },
-  { t: 227, segment: "whitby-aug2", label: "15 Aug", major: true },
+  { t: 227, segment: "whitby-aug2", label: say("15-aug"), major: true },
   { t: 244, segment: "siege-blood", label: "1 Sept", major: true },
-  { t: 258, segment: "siege-blood", label: "15 Sept", major: true },
+  { t: 258, segment: "siege-blood", label: say("15-sept"), major: true },
   { t: 274, segment: "siege-late", label: "1 Oct", major: true },
   { t: 288, segment: "oct-varna", label: "15 Oct", major: true },
   { t: 305, segment: "pincer-chase", label: "1 Nov", major: true },
@@ -75,7 +79,7 @@ const TRACK_ORDER = [
 const TRACK_VISUAL = {
   "harker-east": {
     displayLabel: "Jonathan & Launch",
-    sublabel: "Castle · Steam launch",
+    sublabel: say("castle-steam-launch"),
     ribbonLabel: "Jonathan",
     kind: "realm",
     weight: 1.18,
@@ -83,23 +87,23 @@ const TRACK_VISUAL = {
   },
   "whitby-london-women": {
     displayLabel: "Mina, Lucy & Carriage",
-    sublabel: "Whitby · Veresti dash",
-    ribbonLabel: "Mina & Lucy",
+    sublabel: say("whitby-veresti-dash"),
+    ribbonLabel: say("mina-lucy"),
     kind: "thread",
     weight: 1.18,
     tint: "#d46c9b",
   },
   "seward-vanhelsing": {
-    displayLabel: "Van Helsing & Crew",
-    sublabel: "Seward · Arthur · Quincey",
-    ribbonLabel: "Doctors & peers",
+    displayLabel: say("van-helsing-crew"),
+    sublabel: say("seward-arthur-quincey"),
+    ribbonLabel: say("doctors-peers"),
     kind: "thread",
     weight: 1.15,
     tint: "#35a292",
   },
   "dracula-cargo": {
     displayLabel: "Dracula & Earth Boxes",
-    sublabel: "50 Transylvanian boxes",
+    sublabel: say("50-transylvanian-boxes"),
     ribbonLabel: "Dracula",
     kind: "realm",
     weight: 1.18,
@@ -153,7 +157,8 @@ const EVENT_MAJOR_OVERRIDE = {
 
 const EVENT_DISPLAY_NAME = {
   "ev-borgo-caleche": "Bistritz & Borgo",
-  "ev-seward-renfield": "Seward records Renfield",
+  "ev-exeter-verify": say("diary-confirmed"),
+  "ev-seward-renfield": say("seward-records-renfield"),
   "ev-boxes-arrive-castle": "50 empty boxes for earth",
   "ev-transfusion-1": "Blood #1: Arthur",
   "ev-transfusion-2": "#2: Seward",
@@ -167,8 +172,8 @@ const EVENT_DISPLAY_NAME = {
 };
 
 const EVENT_DISPLAY_DATE = {
-  "ev-borgo-caleche": "3–5 May",
-  "ev-closing-note": "+7 yrs (1890?)",
+  "ev-borgo-caleche": say("3-5-may"),
+  "ev-closing-note": say("7-yrs-1890"),
 };
 
 // Keep every link on solid causal or dotted foreshadow styles so zero
@@ -213,11 +218,11 @@ const EVENT_MIN_ZOOM = new Set();
 // Visual column framing removes the double-border 1–5 July gap and aligns
 // the five era panels seamlessly with the piecewise ruler segments.
 const ERA_VISUAL = {
-  "era-transylvania": { t0: 120, t1: 182, dates: "1 May – 30 June 1893" },
-  "era-whitby": { t0: 182, t1: 243.5, dates: "1 July – 31 Aug 1893" },
-  "era-siege": { t0: 243.5, t1: 273.5, dates: "1 – 30 Sept 1893" },
-  "era-pursuit": { t0: 273.5, t1: 312, dates: "1 Oct – 6 Nov 1893" },
-  "era-note": { t0: 320, t1: 330, dates: "Closing Note · 1890?", shortLabel: "Closing Note" },
+  "era-transylvania": { t0: 120, t1: 182, dates: say("1-may-30-june-1893") },
+  "era-whitby": { t0: 182, t1: 243.5, dates: say("1-july-31-aug-1893") },
+  "era-siege": { t0: 243.5, t1: 273.5, dates: say("1-30-sept-1893") },
+  "era-pursuit": { t0: 273.5, t1: 312, dates: say("1-oct-6-nov-1893") },
+  "era-note": { t0: 320, t1: 330, dates: say("closing-note-1890"), shortLabel: "Closing Note" },
 };
 
 const EVENT_OFFSET = {
@@ -255,7 +260,7 @@ const PRESET_DEFS = [
   {
     id: "preset-all-tracks",
     tourId: null,
-    label: "All four tracks",
+    label: say("all-four-tracks"),
     projection: "story",
     fitAxes: false,
   },
@@ -338,36 +343,7 @@ function sentenceCaseHeading(text) {
 
 function displayEventName(ev) {
   if (ev && EVENT_DISPLAY_NAME[ev.id]) return curly(EVENT_DISPLAY_NAME[ev.id]);
-  return curly(String((ev && ev.name) || "").replace(/\bverified\b/gi, "confirmed"));
-}
-
-function compactLocatorSummary(locators) {
-  const nums = new Set();
-  let hasPref = false;
-  let hasNote = false;
-  for (const raw of locators) {
-    const s = String(raw || "");
-    if (/prefatory/i.test(s)) hasPref = true;
-    if (/closing note/i.test(s)) hasNote = true;
-    for (const m of s.matchAll(/(\d+)(?:\s*[-–]\s*(\d+))?/g)) {
-      const a = Number(m[1]);
-      const b = m[2] ? Number(m[2]) : a;
-      for (let n = a; n <= b && n <= 30; n++) nums.add(n);
-    }
-  }
-  const sorted = [...nums].sort((a, b) => a - b);
-  const ranges = [];
-  for (let i = 0; i < sorted.length; ) {
-    let j = i;
-    while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j++;
-    ranges.push(j === i ? `${sorted[i]}` : `${sorted[i]}–${sorted[j]}`);
-    i = j + 1;
-  }
-  const parts = [];
-  if (hasPref) parts.push("Pref.");
-  if (ranges.length) parts.push(`Ch. ${ranges.join(", ")}`);
-  if (hasNote) parts.push("Note");
-  return parts.join(", ");
+  return curly(String((ev && ev.name) || ""));
 }
 
 function sentenceCaseLabel(text) {
@@ -375,54 +351,10 @@ function sentenceCaseLabel(text) {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
 }
 
-// Derive a distinct, readable stop note strictly from canonical source records
-// without copying any event's primary note verbatim or inventing prose.
-function buildTourVisitNote(ev, ctx, usedNotes) {
-  const { framesByEvent, seamsByEvent, linksByEvent, spans, itemsByEvent, unitsByEvent, trackLabelById } = ctx;
-  const candidates = [];
-
-  for (const sm of seamsByEvent.get(ev.id) || []) {
-    candidates.push(curly(`${sm.title}: ${sm.description}`));
-    candidates.push(curly(sm.description));
-  }
-  for (const fi of framesByEvent.get(ev.id) || []) {
-    candidates.push(curly(`${fi.writing_venue} — ${fi.summary}`));
-    candidates.push(curly(fi.summary));
-  }
-  for (const lk of linksByEvent.get(ev.id) || []) {
-    candidates.push(curly(`${sentenceCaseLabel(lk.label)}: ${lk.note}`));
-    candidates.push(curly(lk.note));
-  }
-  for (const it of itemsByEvent.get(ev.id) || []) {
-    if (it.note && !BANNED_WORDS.test(it.note)) {
-      candidates.push(curly(`${it.title} — ${it.note}`));
-      candidates.push(curly(it.note));
-    }
-  }
-  for (const sp of spans) {
-    if (ev.track === sp.track && ev.t >= sp.t0 && ev.t <= sp.t1) {
-      candidates.push(curly(`${sp.label}: ${sp.note}`));
-    }
-  }
-  for (const u of unitsByEvent.get(ev.id) || []) {
-    const trLabel = trackLabelById.get(ev.track) || ev.track;
-    candidates.push(curly(`${u.title} (${ev.calendar_date}, ${trLabel}).`));
-  }
-
-  for (const c of candidates) {
-    if (c && !usedNotes.has(c) && !BANNED_WORDS.test(c)) {
-      return c;
-    }
-  }
-  const trLabel = trackLabelById.get(ev.track) || ev.track;
-  return curly(`${ev.calendar_date} on ${trLabel} (${ev.locator}).`);
-}
-
 function generate(outBase) {
   const { group, sheet } = getSheet(SHEET_ID);
   const outDir = resolveSheetDir(SHEET_ID, outBase);
   const ch = group.chronology;
-  const st = group.structures;
   const geoSrc = buildSourceIndex(group);
 
   const scopedEras = scopeFilter(ch.eras, sheet.scope.era_ids);
@@ -433,7 +365,6 @@ function generate(outBase) {
 
   const trackById = new Map(scopedTracks.map((t) => [t.id, t]));
   const orderedTracks = TRACK_ORDER.map((id) => trackById.get(id)).filter(Boolean);
-  const trackLabelById = new Map(orderedTracks.map((t) => [t.id, curly(t.label)]));
 
   const regions = orderedTracks.map((tr) => {
     const vis = TRACK_VISUAL[tr.id];
@@ -461,24 +392,22 @@ function generate(outBase) {
   });
 
   const volumeTitle = group.manifest.volumes[0].title;
-  const mapBooks = (books) =>
-    (books || []).map((b) => (typeof b === "number" ? volumeTitle : b)).filter(Boolean);
 
   const spanById = new Map(scopedSpans.map((sp) => [sp.id, sp]));
   const spans = scopedSpans.map((sp) => {
     const s0 = findSegmentForT(sp.t0);
     const s1 = findSegmentForT(sp.t1);
-    const tVis = TRACK_VISUAL[sp.track];
+    const tVis = TRACK_VISUAL[sp.track_id];
     return {
       id: sp.id,
       label: curly(sp.label),
-      track: sp.track,
+      track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
       ...(s0 === s1 ? { segment: s0 } : {}),
       kind: SPAN_KIND_MAP[sp.kind] || "era",
       tint: tVis ? tVis.tint : undefined,
-      books: mapBooks(sp.books),
+      books: sp.books,
       note: curly(sp.note),
     };
   });
@@ -526,7 +455,7 @@ function generate(outBase) {
     const cert = CERTAINTY_MAP[ev.certainty];
     const offset = EVENT_OFFSET[ev.id];
     const multi = SESSION_MULTI[ev.id];
-    const evTrack = multi ? multi.region : ev.track;
+    const evTrack = multi ? multi.region : ev.track_id;
     const memberRibbon = ribbonByTrack[evTrack] || "rb-harker";
     const isMajor = Object.hasOwn(EVENT_MAJOR_OVERRIDE, ev.id) ? EVENT_MAJOR_OVERRIDE[ev.id] : !!ev.major;
     return {
@@ -535,11 +464,11 @@ function generate(outBase) {
       t: ev.t,
       readingOrder: ev.reading_order,
       segment: seg,
-      era: ev.era,
+      era: ev.era_id,
       track: evTrack,
       date: curly(EVENT_DISPLAY_DATE[ev.id] || ev.calendar_date),
       kind: EVENT_KIND_OVERRIDE[ev.id] || EVENT_KIND_MAP[ev.kind] || "milestone",
-      books: mapBooks(ev.books),
+      books: ev.books,
       actors: multi ? multi.members : [memberRibbon],
       ...(isMajor ? { major: true } : {}),
       ...(EVENT_MIN_ZOOM.has(ev.id) ? { minZoom: 2.0 } : {}),
@@ -573,19 +502,19 @@ function generate(outBase) {
 
   const links = scopedLinks.map((lk) => {
     const vis = LINK_VISUAL[lk.id] || {};
-    const fromEv = eventMap.get(lk.from);
-    const toEv = eventMap.get(lk.to);
+    const fromEv = eventMap.get(lk.from_id);
+    const toEv = eventMap.get(lk.to_id);
     const linkLabel = sentenceCaseLabel(lk.label);
     return {
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       kind: LINK_KIND_MAP[lk.kind] || "causal",
       certainty: CERTAINTY_MAP[lk.certainty] || "canonical",
       label: linkLabel,
       shortLabel: linkLabel,
       ...(vis.curve !== undefined ? { curve: vis.curve } : {}),
       ...(vis.via !== undefined ? { via: vis.via } : {}),
-      books: mapBooks(lk.books),
+      books: lk.books,
       locator: curly(lk.locator || `${fromEv.locator} ↔ ${toEv.locator}`),
       note: curly(lk.note),
       refs: geoSrc.refs(lk.refs),
@@ -597,13 +526,10 @@ function generate(outBase) {
   const spanRefs = scopedSpans.flatMap((s) => s.refs || []);
   const chronoRefs = [...new Set([...(ch.refs || []), ...seamRefs, ...frameRefs, ...spanRefs])];
 
-  const seamLocs = compactLocatorSummary((ch.calendar_seams || []).map((s) => s.locator));
-  const frameLocs = compactLocatorSummary((ch.frame_interruptions || []).map((f) => f.locator));
-
   const chronology = {
     basis: curly(ch.calendar_basis),
-    uncertainty: `${curly(ch.uncertainty_note)} (${(ch.calendar_seams || []).length} clashes: ${seamLocs}).`,
-    travel: `${curly(ch.travel_note)} (${(ch.frame_interruptions || []).length} frame shifts: ${frameLocs}).`,
+    uncertainty: say("uncertainty"),
+    travel: say("travel"),
     refs: geoSrc.refs(chronoRefs),
   };
 
@@ -613,12 +539,13 @@ function generate(outBase) {
     color: rb.color,
   }));
 
-  const tourById = new Map((ch.tours || []).map((t) => [t.id, t]));
+  const tours = sheetTours(group, SHEET_ID);
+  const tourById = new Map(tours.map((t) => [t.id, t]));
   const presets = PRESET_DEFS.map((pd) => {
     const tour = pd.tourId ? tourById.get(pd.tourId) : null;
     return {
       id: pd.id,
-      label: curly(tour ? tour.title : pd.label),
+      label: curly(tour ? tour.name : pd.label),
       note: curly(tour ? tour.note : ch.travel_note),
       projection: pd.projection,
       ...(pd.trackIds ? { trackIds: pd.trackIds } : {}),
@@ -642,7 +569,7 @@ function generate(outBase) {
       ...SCALE_CHROME,
       segments: SCALE_SEGMENTS,
     },
-    axis: { label: "1893 Calendar (1890? · * Date slip)", ticks: AXIS_TICKS },
+    axis: { label: say("1893-calendar-1890-date-slip"), ticks: AXIS_TICKS },
     eras,
     regions,
     ribbons,
@@ -670,105 +597,22 @@ function generate(outBase) {
     ),
   };
 
-  // Index source prose strictly from sources/dracula/ for book-01.json tour visits.
-  const framesByEvent = new Map();
-  for (const fi of ch.frame_interruptions || []) {
-    if (!framesByEvent.has(fi.interrupts_event_id)) framesByEvent.set(fi.interrupts_event_id, []);
-    framesByEvent.get(fi.interrupts_event_id).push(fi);
-  }
-
-  const seamsByEvent = new Map();
-  const seamEventLinks = {
-    "seam-lucy-aug30": "ev-whitby-letter-seam",
-    "seam-oct6-11-gap": "ev-gap-oct-6-11",
-    "seam-1893-1890": "ev-closing-note",
-    "seam-oct5-collision": "ev-czarina-escape",
-    "seam-oct30-horses": "ev-three-prongs",
-    "seam-seward-aug20": "ev-renfield-carfax",
-    "seam-mitchell-oct1": "ev-carfax-29",
-    "seam-four-five-party": "ev-manifold-reunion",
-  };
-  for (const sm of ch.calendar_seams || []) {
-    const targetId = seamEventLinks[sm.id];
-    if (targetId) {
-      if (!seamsByEvent.has(targetId)) seamsByEvent.set(targetId, []);
-      seamsByEvent.get(targetId).push(sm);
-    }
-  }
-
-  const linksByEvent = new Map();
-  for (const lk of scopedLinks) {
-    for (const id of [lk.from, lk.to]) {
-      if (!linksByEvent.has(id)) linksByEvent.set(id, []);
-      linksByEvent.get(id).push(lk);
-    }
-  }
-
-  const itemById = new Map((st.items || []).map((it) => [it.id, it]));
-  const itemsByEvent = new Map();
-  const unitsByEvent = new Map();
-  for (const unit of Object.values(group.citations.unit_coverage || {})) {
-    for (const eid of unit.event_ids || []) {
-      if (!unitsByEvent.has(eid)) unitsByEvent.set(eid, []);
-      unitsByEvent.get(eid).push(unit);
-      for (const sid of unit.structure_ids || []) {
-        const it = itemById.get(sid);
-        if (it) {
-          if (!itemsByEvent.has(eid)) itemsByEvent.set(eid, []);
-          itemsByEvent.get(eid).push(it);
-        }
-      }
-    }
-  }
-
-  // Build book-01.json strictly from chronology.json tours[] (zero hardcoded prose).
   const bSrc = buildSourceIndex(group);
-  const rawEventById = new Map(scopedEvents.map((e) => [e.id, e]));
-  const usedNotes = new Set(events.map((e) => e.note));
-  const visitCtx = {
-    framesByEvent,
-    seamsByEvent,
-    linksByEvent,
-    spans: scopedSpans,
-    itemsByEvent,
-    unitsByEvent,
-    trackLabelById,
-  };
-
-  const routes = (ch.tours || []).map((tour, idx) => {
-    const eventIds = tour.event_ids || [];
-    const visits = eventIds.map((eid, sIdx) => {
-      const target = eventMap.get(eid);
-      const rawEv = rawEventById.get(eid);
-      if (!target || !rawEv) {
-        throw new Error(`[${SHEET_ID}] unknown event_id "${eid}" in tour "${tour.id}"`);
-      }
-      const note = buildTourVisitNote(rawEv, visitCtx, usedNotes);
-      usedNotes.add(note);
-      const visitRefs = new Set(rawEv.refs || []);
-      for (const fi of framesByEvent.get(eid) || []) {
-        for (const r of fi.refs || []) visitRefs.add(r);
-      }
-      for (const sm of seamsByEvent.get(eid) || []) {
-        for (const r of sm.refs || []) visitRefs.add(r);
-      }
-      return {
-        id: `${tour.id}/${eid}-${sIdx + 1}`,
-        place: target.name,
-        label: target.name,
-        locator: target.locator,
-        note,
-        refs: bSrc.refs([...visitRefs]),
-      };
-    });
-    const firstEv = rawEventById.get(eventIds[0]);
-    const lastEv = rawEventById.get(eventIds[eventIds.length - 1]);
-    const routeRefs = [...new Set(eventIds.flatMap((id) => (rawEventById.get(id) || {}).refs || []))];
+  const routes = tours.map((tour, idx) => {
+    const visits = tour.stops.map((stop) => ({
+      id: stop.id,
+      place: displayEventName(group.byId.events.get(stop.event_id)),
+      label: curly(stop.label),
+      locator: curly(stop.locator),
+      note: curly(stop.note),
+      refs: bSrc.refs(stop.refs),
+    }));
+    const routeRefs = [...new Set(tour.stops.flatMap((stop) => group.byId.events.get(stop.event_id).refs))];
     return {
-      name: curly(tour.title),
-      ...(idx === 0 ? { major: true } : {}),
+      name: curly(tour.name),
+      ...(tour.major ? { major: true } : {}),
       tint: ROUTE_TINTS[idx % ROUTE_TINTS.length],
-      time: curly(`${firstEv.calendar_date} – ${lastEv.calendar_date}`),
+      time: curly(tour.time),
       note: curly(tour.note),
       refs: bSrc.refs(routeRefs),
       stops: visits.map((v) => v.place),
@@ -824,6 +668,7 @@ function generate(outBase) {
     books: [bookFile],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

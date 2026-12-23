@@ -14,6 +14,7 @@ const DOMAIN_FILES = Object.freeze([
   "entities.json",
   "geography.json",
   "itineraries.json",
+  "scenes.json",
   "chronology.json",
   "structures.json",
 ]);
@@ -173,7 +174,8 @@ function validateNonVisualTree(value, fileLabel = "<source>") {
 }
 
 function getSourcesRoot(options = {}) {
-  return options.sourcesDir ? path.resolve(options.sourcesDir) : SOURCES_DIR;
+  // The variable lets a generator run against a copy, as check-sources.js and its tests do.
+  return path.resolve(options.sourcesDir || process.env.MYTHOGRAPH_SOURCES || SOURCES_DIR);
 }
 
 function loadRegistry(options = {}) {
@@ -193,104 +195,311 @@ function loadRegistry(options = {}) {
 }
 
 function indexById(list) {
-  const map = new Map();
-  if (!Array.isArray(list)) return map;
-  for (const item of list) {
-    if (item && typeof item === "object" && typeof item.id === "string" && item.id) {
-      map.set(item.id, item);
-    }
-  }
-  return map;
+  return new Map((list || []).map((item) => [item.id, item]));
 }
 
 function sheetIdOf(entry) {
-  if (typeof entry === "string") return entry;
-  if (entry && typeof entry === "object" && typeof entry.sheet_id === "string") return entry.sheet_id;
-  return null;
+  return (typeof entry === "string" ? entry : entry?.sheet_id) || null;
+}
+
+// Every list of records in a group, by file. byId has one index for each.
+const RECORDS = Object.freeze({
+  entities: ["eras", "houses", "entities", "unions", "relationships"],
+  geography: ["theaters", "places", "connections", "regions", "named_features", "named_roads"],
+  itineraries: ["itineraries"],
+  scenes: ["scenes"],
+  chronology: ["calendar_seams", "eras", "tracks", "spans", "events", "frame_interruptions", "links"],
+  structures: ["custody_chains", "epistemic_threads", "hypotheses", "systems_and_motifs", "lenses", "items", "links"],
+});
+
+// Lists that share a name in two files get their own index name.
+const INDEX_NAMES = { "entities.eras": "reading_eras", "chronology.links": "event_links", "structures.links": "item_links" };
+
+/**
+ * Names records answer to. Two records may share a name only when shared_names
+ * says so, and then a lookup by that name throws: use the id.
+ */
+function nameIndex(records, shared, label) {
+  const found = new Map();
+  for (const record of records || []) {
+    for (const name of new Set([record.name, ...(record.aliases || [])])) {
+      if (!found.has(name)) found.set(name, []);
+      found.get(name).push(record);
+    }
+  }
+  const declared = new Map((shared || []).map((s) => [s.name, [...s.ids].sort().join()]));
+  for (const [name, owners] of found) {
+    const ids = owners.map((o) => o.id).sort().join();
+    if (owners.length > 1 && declared.get(name) !== ids) {
+      throw new Error(`${label}: ${JSON.stringify(name)} names ${owners.map((o) => o.id).join(" and ")}; rename one or list it in shared_names`);
+    }
+  }
+  return {
+    has: (name) => found.get(name)?.length === 1,
+    get: (name) => {
+      const owners = found.get(name) || [];
+      if (owners.length > 1) throw new Error(`${label}: ${JSON.stringify(name)} is shared by ${owners.map((o) => o.id).join(", ")}; use an id`);
+      return owners[0];
+    },
+  };
+}
+
+// The renderers print names, so the ids are resolved once, here, in memory.
+function resolveNames(g) {
+  const need = (kind, id, where) => g.byId[kind].get(id)
+    || (() => { throw new Error(`sources/${g.group}: ${where} points to unknown ${kind} "${id}"`); })();
+  for (const c of g.geography.connections || []) {
+    c.from = need("places", c.from_id, c.id).name;
+    c.to = need("places", c.to_id, c.id).name;
+  }
+  for (const it of g.itineraries.itineraries || []) {
+    need("volumes", it.work_id, it.id);
+    for (const v of it.visits) v.place = need("places", v.place_id, v.id).name;
+  }
+  for (const e of g.chronology.events || []) {
+    // What a scene already says is not said again in its event.
+    const scene = e.scene_id && need("scenes", e.scene_id, e.id);
+    if (scene) for (const key of ["place_ids", "no_place"]) if (!(key in e) && key in scene) e[key] = scene[key];
+  }
+  const works = (record) => { if (record.work_ids) record.books = record.work_ids.map((id) => need("volumes", id, record.id).title); };
+  [g.chronology.events, g.chronology.spans, g.chronology.links, g.structures.items, g.structures.links, g.structures.systems_and_motifs]
+    .forEach((records) => (records || []).forEach(works));
 }
 
 function loadSourceGroup(group, options = {}) {
   if (typeof group !== "string" || !/^[a-z][a-z0-9-]*$/.test(group)) {
     throw new Error(`Invalid source group ID: ${JSON.stringify(group)}`);
   }
-  const root = getSourcesRoot(options);
-  const dir = path.join(root, group);
+  const dir = path.join(getSourcesRoot(options), group);
   if (!fs.existsSync(dir)) {
     throw new Error(`Source group directory does not exist: ${dir}`);
   }
+  const read = (rel) => validateNonVisualTree(readJSON(path.join(dir, rel)), path.posix.join("sources", group, rel));
 
-  const loaded = {};
-  for (const filename of DOMAIN_FILES) {
-    const file = path.join(dir, filename);
-    const label = path.posix.join("sources", group, filename);
-    const doc = readJSON(file);
-    validateNonVisualTree(doc, label);
-    loaded[filename.slice(0, -5)] = doc;
+  const g = { group, dir };
+  for (const filename of DOMAIN_FILES) g[filename.slice(0, -5)] = read(filename);
+  if (g.manifest.version !== 2) {
+    throw new Error(`sources/${group} is version ${g.manifest.version} of the format; run tools/migrate-sources.js`);
+  }
+  g.research = fs.existsSync(path.join(dir, "research.json")) ? read("research.json") : null;
+  g.sheets = Object.create(null);
+  for (const entry of g.manifest.sheets || []) {
+    const id = sheetIdOf(entry);
+    if (!id) throw new Error(`sources/${group}/manifest.json contains a sheet entry without sheet_id`);
+    g.sheets[id] = read(entry.file || path.posix.join("sheets", `${id}.json`));
   }
 
-  const sheets = Object.create(null);
-  const manifestSheets = Array.isArray(loaded.manifest.sheets) ? loaded.manifest.sheets : [];
-  for (const entry of manifestSheets) {
-    const sheetId = sheetIdOf(entry);
-    if (!sheetId) {
-      throw new Error(`sources/${group}/manifest.json contains a sheet entry without sheet_id`);
-    }
-    const rel = typeof entry === "object" && typeof entry.file === "string"
-      ? entry.file
-      : path.posix.join("sheets", `${sheetId}.json`);
-    const file = path.join(dir, rel);
-    const label = path.posix.join("sources", group, rel);
-    const doc = readJSON(file);
-    validateNonVisualTree(doc, label);
-    sheets[sheetId] = doc;
+  g.byId = { volumes: new Map(g.manifest.volumes.map((v) => [v.work_id, v])) };
+  for (const [file, kinds] of Object.entries(RECORDS)) {
+    for (const kind of kinds) g.byId[INDEX_NAMES[`${file}.${kind}`] || kind] = indexById(g[file][kind]);
   }
-
-  const placeByName = new Map();
-  for (const place of loaded.geography.places || []) {
-    if (!place || typeof place !== "object") continue;
-    if (typeof place.name === "string" && place.name) placeByName.set(place.name, place);
-    for (const alias of place.aliases || []) {
-      if (typeof alias === "string" && alias && !placeByName.has(alias)) placeByName.set(alias, place);
-    }
+  // Which unit a citation stands for: { work_id, unit, label, order } with the reading order of its volume.
+  g.unitOf = new Map();
+  for (const v of g.manifest.volumes) {
+    v.units.forEach((u, i) => g.unitOf.set(u.cite_id, { ...u, work_id: v.work_id, position: v.order * 1000 + i }));
   }
+  g.placeByName = nameIndex(g.geography.places, g.geography.shared_names, `sources/${group}/geography.json`);
+  g.entityByName = nameIndex(g.entities.entities, g.entities.shared_names, `sources/${group}/entities.json`);
+  resolveNames(g);
+  return g;
+}
 
-  const entityByName = new Map();
-  for (const entity of loaded.entities.entities || []) {
-    if (!entity || typeof entity !== "object") continue;
-    if (typeof entity.name === "string" && entity.name) entityByName.set(entity.name, entity);
-    for (const alias of entity.aliases || []) {
-      if (typeof alias === "string" && alias && !entityByName.has(alias)) entityByName.set(alias, entity);
-    }
-  }
+/** Where a generator writes: --out <dir>, or the first argument, or data/. */
+function outBase(argv = process.argv.slice(2)) {
+  const at = argv.indexOf("--out");
+  const dir = at >= 0 ? argv[at + 1] : argv[0]?.startsWith("-") ? undefined : argv[0];
+  if (at >= 0 && !dir) throw new Error("--out needs a directory");
+  return dir && path.resolve(dir);
+}
 
+const listed = (ids, id) => Boolean(ids && ids.includes(id));
+
+/** settlement, estimate, detail or title: how one sheet draws a place. */
+function placeTier(sheet, placeId) {
+  return ["title", "settlement", "estimate", "detail"].find((tier) => listed(sheet.scope[`${tier}_place_ids`], placeId));
+}
+
+/** The traveller or travellers as entity_id prints them: one id, or a list for a pair. */
+function entityTag(ids) {
+  return ids.length === 1 ? ids[0] : [...ids];
+}
+
+/**
+ * The journeys one sheet draws, by book. A journey belongs to a volume, not to a
+ * sheet; a sheet names the ones it wants and keeps the visits inside its theatres.
+ */
+function sheetBooks(g, sheetId) {
+  const sheet = g.sheets[sheetId];
+  const theaters = new Set(sheet.scope.theater_ids);
+  const here = (v) => theaters.has(v.theater_id || g.byId.places.get(v.place_id).theater_id);
+  return (sheet.books || []).map((book) => ({
+    title: g.byId.volumes.get(book.work_id).title,
+    ...book,
+    routes: (book.routes || []).map(({ itinerary_id: id, ...own }) => {
+      const journey = g.byId.itineraries.get(id);
+      if (!journey) throw new Error(`${sheetId}: unknown itinerary "${id}"`);
+      return { ...journey, ...own, key: id.split("/")[1], entity_id: entityTag(journey.traveler_ids), visits: journey.visits.filter(here) };
+    }),
+  }));
+}
+
+/** Names of the drawn routes that alone took a leg, for a passage's names. Empty means everyone. */
+function legNames(books, connection) {
+  const routes = books.flatMap((book) => book.routes);
+  const walks = (route, id) => route.traveler_ids.includes(id);
+  return [...new Set((connection.traveler_ids || []).map((id) =>
+    (routes.find((r) => r.traveler_ids.length === 1 && walks(r, id)) || routes.find((r) => walks(r, id)))?.name))].filter(Boolean);
+}
+
+/** The short texts of one sheet by key, from wording.captions, and road names by id. A wrong key throws. */
+function sheetWords(g, sheetId) {
+  const captions = g.sheets[sheetId].wording?.captions || {};
   return {
-    group,
-    dir,
-    ...loaded,
-    sheets,
-    placeByName,
-    entityByName,
-    byId: {
-      houses: indexById(loaded.entities.houses),
-      entities: indexById(loaded.entities.entities),
-      unions: indexById(loaded.entities.unions),
-      relationships: indexById(loaded.entities.relationships),
-      theaters: indexById(loaded.geography.theaters),
-      places: indexById(loaded.geography.places),
-      connections: indexById(loaded.geography.connections),
-      regions: indexById(loaded.geography.regions_of_interest),
-      eras: indexById(loaded.chronology.eras),
-      tracks: indexById(loaded.chronology.tracks),
-      spans: indexById(loaded.chronology.spans),
-      events: indexById(loaded.chronology.events),
-      custody_chains: indexById(loaded.structures.custody_chains),
-      epistemic_threads: indexById(loaded.structures.epistemic_threads),
-      hypotheses: indexById(loaded.structures.hypotheses),
-      systems_and_motifs: indexById(loaded.structures.systems_and_motifs),
-      items: indexById(loaded.structures.items),
-      presets: indexById(loaded.structures.presets),
-    },
+    say: (key) => captions[key] ?? (() => { throw new Error(`${sheetId}: wording.captions has no "${key}"`); })(),
+    road: (id) => (g.byId.named_roads.get(id) || (() => { throw new Error(`${sheetId}: unknown road "${id}"`); })()).name,
   };
+}
+
+/** The reading tours of one sheet, each stop with the name it shows as place. */
+function sheetTours(g, sheetId, workId) {
+  const name = (stop) => stop.heading
+    || (stop.event_id && g.byId.events.get(stop.event_id)?.name)
+    || (stop.item_id && g.byId.items.get(stop.item_id)?.name)
+    || g.byId.entities.get(stop.entity_id)?.name;
+  return (g.sheets[sheetId].tours || [])
+    .filter((tour) => !workId || tour.work_id === workId)
+    .map((tour) => ({ ...tour, stops: tour.stops.map((stop) => ({ ...stop, place: name(stop) })) }));
+}
+
+/** Who a timeline names at an event or span, by the keys its actor list uses in addresses. */
+function eventActors(g, sheetId, event) {
+  const keys = new Map((g.sheets[sheetId].actors || []).map((a) => [a.entity_id, a.id]));
+  const ids = event.entity_ids || (event.people || []).map((p) => p.entity_id);
+  return ids.map((id) => keys.get(id)).filter(Boolean);
+}
+
+/** Units cited by at least one fact, by volume. Computed, so it cannot go stale. */
+function unitCoverage(g) {
+  const cited = new Map();
+  const visit = (node, place) => {
+    if (Array.isArray(node)) node.forEach((n) => visit(n, place));
+    else if (node && typeof node === "object") {
+      for (const [key, value] of Object.entries(node)) {
+        if (key !== "refs") visit(value, place);
+        else for (const ref of value) cited.set(ref, (cited.get(ref) || new Set()).add(place));
+      }
+    }
+  };
+  for (const file of Object.keys(RECORDS)) visit(g[file], file);
+  return g.manifest.volumes.map((v) => ({
+    work_id: v.work_id,
+    units: v.units.map((u) => ({ unit: u.unit, label: u.label, cited_in: [...(cited.get(u.cite_id) || [])] })),
+  }));
+}
+
+/** The part of a group that rests on some of its volumes, for work on one book of a long series. */
+function sliceSource(g, { work_ids: workIds }) {
+  const keep = new Set(workIds);
+  for (const id of keep) if (!g.byId.volumes.has(id)) throw new Error(`sliceSource: unknown work_id "${id}"`);
+  // A record with no volume of its own, such as a track, is kept.
+  const holds = (r) => {
+    const own = [...(r.work_ids || []), ...(r.work_id ? [r.work_id] : [])];
+    const works = own.length ? own : (r.refs || []).map((ref) => g.unitOf.get(ref)?.work_id).filter(Boolean);
+    return !works.length || works.some((id) => keep.has(id));
+  };
+  const out = { ...g, manifest: { ...g.manifest, volumes: g.manifest.volumes.filter((v) => keep.has(v.work_id)) } };
+  for (const [file, kinds] of Object.entries(RECORDS)) {
+    out[file] = { ...g[file] };
+    for (const kind of kinds) if (g[file][kind]) out[file][kind] = g[file][kind].filter(holds);
+  }
+  return out;
+}
+
+/**
+ * The volume a reader must have finished before a record is safe to show.
+ *   exists  the first volume that cites it: the reader has met the thing itself
+ *   text    the last volume that cites it: its wording may use anything up to there
+ * Volumes count in reading order. A record may set reveal_work_id when its wording
+ * gives away less or more than its citations say. A group of one volume has nothing to hold back.
+ */
+function revealOf(g, record) {
+  if (g.manifest.volumes.length < 2) return null;
+  const cited = [...(record.refs || []).map((ref) => g.unitOf.get(ref)?.work_id), ...(record.work_ids || []), record.work_id];
+  const volumes = [...new Set(cited)].map((id) => g.byId.volumes.get(id)).filter(Boolean).sort((a, b) => a.order - b.order);
+  const own = record.reveal_work_id && g.byId.volumes.get(record.reveal_work_id);
+  if (!volumes.length && !own) return null;
+  return { exists: (volumes[0] || own).title, text: (own || volumes.at(-1)).title };
+}
+
+// Sheets curl their quotes and sources need not, so text is compared without either.
+const plainText = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+
+/**
+ * Copy the source keys onto a finished sheet, by id: entity_id, place_ids, refs, locator,
+ * reveal and places.ids. It runs last, so citations that already have a number keep it.
+ * docs is what a generator is about to write: { geography, places?, books? }.
+ */
+function tagSheet(g, sheetId, { geography, places, books = [] }) {
+  const sheet = g.sheets[sheetId];
+  const reveal = (record) => {
+    const safe = revealOf(g, record);
+    return safe ? { reveal: safe.text, ...(safe.exists !== safe.text ? { reveal_from: safe.exists } : {}) } : {};
+  };
+  const numbers = new Map((geography.sources || []).map((text, i) => [plainText(text), i]));
+  const cite = (ids) => resolveCitations(g, ids).map((text) => {
+    const key = plainText(text);
+    if (!numbers.has(key)) numbers.set(key, geography.sources.push(text) - 1);
+    return numbers.get(key);
+  });
+  const claim = (r) => ({ ...(r.locator ? { locator: r.locator } : {}), ...(r.refs?.length ? { refs: cite(r.refs) } : {}), ...reveal(r) });
+
+  for (const node of geography.nodes || []) {
+    const entity = g.byId.entities.get(node.id);
+    if (entity) Object.assign(node, { entity_id: entity.id }, reveal(entity));
+  }
+  const between = (records, ends, own) => {
+    const key = [...ends].sort().join();
+    const found = records.filter((r) => [...(r.partner_ids || [r.from_id, r.to_id])].sort().join() === key);
+    const one = found.length < 2 ? found[0] : found.find((r) => plainText(r.note) === plainText(own.note));
+    if (!one) throw new Error(`${sheetId}: nothing in sources stands behind the line between ${ends.join(" and ")}`);
+    return one;
+  };
+  for (const union of geography.unions || []) {
+    Object.assign(union, claim(g.byId.unions.get(union.id) || between(g.entities.unions, union.partners, union)));
+  }
+  for (const edge of geography.edges || []) {
+    // An edge made from another kind of record, such as a deed, brings its own citation.
+    if (!edge.refs) Object.assign(edge, claim(between(g.entities.relationships, [edge.from, edge.to], edge)));
+  }
+  for (const event of geography.events || []) {
+    const e = g.byId.events.get(event.id);
+    if (e) Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, reveal(e));
+  }
+  for (const mark of geography.chart === "diagram" ? geography.spec : []) {
+    const item = mark.id && ["items", "item_links", "systems_and_motifs", "hypotheses"].map((kind) => g.byId[kind].get(mark.id)).find(Boolean);
+    if (item) Object.assign(mark, item.entity_ids?.length ? { entity_id: entityTag(item.entity_ids) } : {}, reveal(item));
+  }
+  const cast = new Map((sheet.actors || []).map((a) => [a.id, a.entity_id]));
+  for (const actor of geography.dynamic?.actors || []) if (cast.get(actor.id)) actor.entity_id = cast.get(actor.id);
+
+  const journeys = sheetBooks(g, sheetId);
+  if (journeys.some((book) => book.routes.length)) {
+    books.forEach((book, i) => book.routes.forEach((route) => {
+      const own = journeys[i].routes.find((r) => plainText(r.name) === plainText(route.name));
+      if (!own) throw new Error(`${sheetId}: no itinerary in sources stands behind the route ${route.name}`);
+      route.entity_id = own.entity_id;
+    }));
+  }
+  if (sheet.scope.place_ids) {
+    const byName = new Map();
+    for (const id of sheet.scope.place_ids) {
+      const name = plainText(g.byId.places.get(id).name);
+      if (byName.has(name)) throw new Error(`${sheetId}: ${byName.get(name)} and ${id} would print the same name`);
+      byName.set(name, id);
+    }
+    const drawn = ["settlements", "estimates", "details", "titles"].flatMap((kind) => Object.keys(places[kind] || {}));
+    places.ids = Object.fromEntries(drawn.filter((name) => byName.has(plainText(name))).map((name) => [name, byName.get(plainText(name))]));
+  }
 }
 
 function getCitationMap(groupData) {
@@ -436,4 +645,18 @@ module.exports = {
   buildSourceIndex,
   scopeFilter,
   sheetIdOf,
+  RECORDS,
+  outBase,
+  placeTier,
+  entityTag,
+  sheetBooks,
+  sheetTours,
+  sheetWords,
+  legNames,
+  eventActors,
+  unitCoverage,
+  sliceSource,
+  revealOf,
+  plainText,
+  tagSheet,
 };

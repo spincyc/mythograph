@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "solar-blue-green",
   "group": "solar-cycle",
   "title": "The Solar Cycle",
@@ -79,8 +79,6 @@
     "ss3-ch20",
     "ss3-to-my-hosts",
     "ss3-proper-names-in-the-text",
-    "ss3-by-gene-wolfe-from-tom-doherty-associates",
-    "ss3-unit24",
     "ss3-afterword"
   ],
   "scope": {
@@ -167,6 +165,75 @@
       "blue-green-trivigaunte",
       "mainframe",
       "nabeanntan"
+    ],
+    "settlement_place_ids": [
+      "lizard-island",
+      "horns-paper-mill",
+      "new-viron",
+      "wichote",
+      "pajarocu",
+      "gaon",
+      "blanko",
+      "inclitos-farmhouse",
+      "moras-palaestra",
+      "soldo",
+      "dorp",
+      "qarya-sinews-village",
+      "old-viron-whorl"
+    ],
+    "estimate_place_ids": [
+      "mucors-rock",
+      "becalmed-sea-off-main",
+      "floating-green-plain",
+      "open-sea-off-blue",
+      "the-island",
+      "the-pit-on-the-island",
+      "land-of-fires",
+      "great-river-shadelow",
+      "gaon-front-line",
+      "nadi-river",
+      "orphans-forest-hovel",
+      "cuginos-forest-village",
+      "high-hills-camp",
+      "snowy-hills-camp",
+      "blanko-battlefield",
+      "neighbors-hilltop-altar",
+      "favas-grave",
+      "frozen-marsh-cave",
+      "roadside-inn-dorp",
+      "city-of-the-inhumi",
+      "inhumi-prison-pit",
+      "greens-jungle-river",
+      "inhumi-clearing",
+      "ruined-lander-green",
+      "stagnant-jungle-pool",
+      "cliff-tower-green",
+      "endroad-whorl",
+      "bloods-villa-whorl",
+      "ermines-whorl",
+      "west-pole-whorl",
+      "red-sun-dream-shore"
+    ],
+    "detail_place_ids": [
+      "tail-bay",
+      "the-tor",
+      "marrows-house",
+      "new-viron-lander-site",
+      "gyrfalcons-estate",
+      "conical-driftwood-hut",
+      "salt-tarn-green-plain",
+      "dry-cave-island",
+      "he-pen-sheeps-camp",
+      "the-bush-tavern",
+      "downriver-berry-bank",
+      "palace-of-the-rajan",
+      "gaon-market-square",
+      "nadi-river-isle",
+      "attenos-stationery-shop",
+      "blanko-earthworks",
+      "palace-of-justice-dorp",
+      "obsidian-sewer-green",
+      "qarya-gate-well"
     ],
     "connection_ids": [
       "conn-lizard-becalmed",
@@ -261,11 +328,154 @@
       "reg-dorp-gaon-nadi",
       "reg-southern-sea-mother",
       "reg-green-jungles-crossings"
-    ],
-    "book_ids": [
-      "on-blues-waters",
-      "in-greens-jungles",
-      "return-to-the-whorl"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "on-blues-waters",
+      "work_id": "on-blues-waters",
+      "title": "On Blue’s Waters",
+      "unit": "book",
+      "series": "The Book of the Short Sun",
+      "limits": "All 18 primary units from Proper Names and To Every Town through Chapter 16.",
+      "routes": [
+        {
+          "itinerary_id": "on-blues-waters/horn-silkhorn"
+        },
+        {
+          "itinerary_id": "on-blues-waters/sinew"
+        },
+        {
+          "itinerary_id": "on-blues-waters/seawrack"
+        },
+        {
+          "itinerary_id": "on-blues-waters/krait"
+        },
+        {
+          "itinerary_id": "on-blues-waters/babbie"
+        },
+        {
+          "itinerary_id": "on-blues-waters/nettle"
+        },
+        {
+          "itinerary_id": "on-blues-waters/oreb"
+        }
+      ]
+    },
+    {
+      "id": "in-greens-jungles",
+      "work_id": "in-greens-jungles",
+      "title": "In Green’s Jungles",
+      "unit": "book",
+      "series": "The Book of the Short Sun",
+      "limits": "All 26 primary units from Proper Names and Inclito’s Dispatch through Chapter 25.",
+      "routes": [
+        {
+          "itinerary_id": "in-greens-jungles/silkhorn"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/fava"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/general-inclito"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/mora"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/duko-rigoglio"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/hide"
+        },
+        {
+          "itinerary_id": "in-greens-jungles/jahlee"
+        }
+      ]
+    },
+    {
+      "id": "return-to-the-whorl",
+      "work_id": "return-to-the-whorl",
+      "title": "Return to the Whorl",
+      "unit": "book",
+      "series": "The Book of the Short Sun",
+      "limits": "All 25 primary units from Chapter 1 through To My Hosts, Glossaries, Back matter, and Afterword.",
+      "routes": [
+        {
+          "itinerary_id": "return-to-the-whorl/silkhorn",
+          "major": true,
+          "aliases": [
+            "Horn",
+            "Patera Silk",
+            "Incanto",
+            "Rajan of Gaon"
+          ],
+          "time": "Whorl return to Gaon (even chapters) and Dorp trial to final departure (odd chapters)",
+          "note": "Unbroken chronological arc tracing SilkHorn’s earlier Whorl passage from Endroad to West Pole and Gaon (told in alternating chapters) followed by his Dorp trial, Lizard homecoming, Urth voyages, and departure aboard Seanettle.",
+          "refs": [
+            "ss3-ch01",
+            "ss3-ch11",
+            "ss3-ch15",
+            "ss3-ch18",
+            "ss3-ch20",
+            "ss3-proper-names-in-the-text",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/pig",
+          "major": false,
+          "aliases": [
+            "Auld Pig"
+          ],
+          "time": "Endroad road across Old Viron to West Pole surgery",
+          "note": "Monumentally tall blind trooper from the East Pole mountains who guides SilkHorn through darkdays, channels Silk’s voice, and receives a new blue eye.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08",
+            "ss3-ch10",
+            "ss3-ch14",
+            "ss3-ch16",
+            "ss3-ch18",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/hoof"
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/hide"
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/jahlee"
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/oreb",
+          "major": false,
+          "aliases": [
+            "Good bird"
+          ],
+          "time": "Whorl return across Blue’s sea and Urth to final New Viron departure",
+          "note": "Faithful talking night chough bridging every world, delivering SilkHorn’s ring and letter, guiding blind Marble, and warning of Juganu’s swoop.",
+          "refs": [
+            "ss3-ch01",
+            "ss3-ch02",
+            "ss3-ch03",
+            "ss3-ch06",
+            "ss3-ch09",
+            "ss3-ch15",
+            "ss3-ch17",
+            "ss3-ch18",
+            "ss3-ch20",
+            "ss3-afterword"
+          ]
+        },
+        {
+          "itinerary_id": "return-to-the-whorl/daisy"
+        }
+      ]
+    }
+  ]
 }

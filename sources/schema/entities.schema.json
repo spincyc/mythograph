@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "entities.schema.json",
+  "title": "People, powers and groups, and what ties them",
+  "type": "object",
+  "required": [
+    "version",
+    "houses",
+    "entities",
+    "unions",
+    "relationships"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "eras": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/era"
+      }
+    },
+    "houses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/house"
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "unions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/union"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "shared_names": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/shared"
+      },
+      "description": "Names that belong to more than one record. Looking one up by name throws."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "era": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "dates"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "dates": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "t0": {
+          "type": "number"
+        },
+        "t1": {
+          "type": "number"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "house": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "world": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "world",
+        "role_summary",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "aliases": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "route_names": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "description": "Names of routes that follow this person."
+        },
+        "epithet": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "house_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "world": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "era_order": {
+          "type": "integer"
+        },
+        "era_span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "generation": {
+          "type": "integer"
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "dates": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "role_summary": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "physical_and_visual_motifs": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "fate": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "major": {
+          "type": "boolean"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "forms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/form"
+          },
+          "description": "Names, masks and shapes the same one takes."
+        },
+        "volume_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/state"
+          },
+          "description": "What changes from volume to volume."
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    },
+    "form": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "context",
+        "certainty",
+        "refs"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "context": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "era_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "era_order": {
+          "type": "integer"
+        },
+        "period": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "work_id",
+        "note",
+        "refs"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "epithet": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "status": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "union": {
+      "type": "object",
+      "required": [
+        "id",
+        "partner_ids",
+        "kind",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "partner_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "child_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "dates": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "kind",
+        "label",
+        "note",
+        "locator",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "layer": {
+          "enum": [
+            "structural",
+            "transmission",
+            "overlay",
+            "narrative",
+            "ontological"
+          ]
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "locator": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "refs": {
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
+        "witness": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The person whose word is the only support."
+        },
+        "reveal_work_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Overrides the volume after which the wording is safe to show."
+        }
+      },
+      "additionalProperties": false
+    },
+    "shared": {
+      "type": "object",
+      "required": [
+        "name",
+        "ids"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

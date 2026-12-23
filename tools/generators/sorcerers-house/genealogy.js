@@ -7,7 +7,7 @@
 
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
-const { loadSheetSource, buildSourceIndex, scopeFilter } = require("../../kit/source");
+const { loadSheetSource, buildSourceIndex, scopeFilter, sheetTours, tagSheet } = require("../../kit/source");
 const { ROOT, GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
 const SHEET_ID = "sorcerers-house-genealogy";
@@ -171,7 +171,7 @@ function buildGenealogy(outBase) {
     color: HOUSE_COLOR[h.id],
   }));
 
-  const bandSpecs = sheet.generational_tiers.map((tier) => ({
+  const bandSpecs = sheet.groupings.map((tier) => ({
     id: tier.id,
     label: tier.label,
     ...BAND_BOX[tier.id],
@@ -187,7 +187,7 @@ function buildGenealogy(outBase) {
       name: n.name,
       epithet: n.epithet,
       kind: n.kind || "person",
-      house: n.house,
+      house: n.house_id,
       major: Boolean(n.major),
       ...(lay.solid ? { solid: true } : {}),
       ...(lay.size ? { size: lay.size } : {}),
@@ -199,14 +199,14 @@ function buildGenealogy(outBase) {
               name: f.name,
               kind: f.kind,
               certainty: f.certainty,
-              ...(f.era ? { era: f.era } : {}),
+              ...(f.period ? { era: f.period } : {}),
               eraOrder: f.era_order,
               refs: st.refs(f.refs),
               context: f.context,
             })),
           }
         : {}),
-      era: n.era,
+      era: n.era_id || n.period,
       eraOrder: n.era_order,
       ...(n.era_span ? { eraSpan: n.era_span } : {}),
       generation: n.generation,
@@ -244,10 +244,10 @@ function buildGenealogy(outBase) {
     return {
       id: u.id,
       kind: u.kind,
-      partners: u.partners,
+      partners: u.partner_ids,
       at: ul.at,
       ...(ul.busY !== undefined ? { busY: ul.busY } : {}),
-      ...(u.children && u.children.length ? { children: u.children } : {}),
+      ...(u.child_ids && u.child_ids.length ? { children: u.child_ids } : {}),
       note: u.note,
     };
   });
@@ -255,8 +255,8 @@ function buildGenealogy(outBase) {
   const edges = scopeFilter(group.entities.relationships, sheet.scope.relationship_ids).map((e) => {
     const el = EDGE_LAYOUT[e.id] || {};
     return {
-      from: e.from,
-      to: e.to,
+      from: e.from_id,
+      to: e.to_id,
       kind: e.kind,
       certainty: e.certainty,
       ...(e.layer && e.layer !== "structural" ? { layer: e.layer } : {}),
@@ -276,7 +276,7 @@ function buildGenealogy(outBase) {
     ...(p.depth !== undefined ? { depth: p.depth } : {}),
     ...(p.era ? { era: p.era } : {}),
     ...(p.era_mode ? { eraMode: p.era_mode } : {}),
-    ...(p.tier_id ? { panelId: p.tier_id } : {}),
+    ...(p.band_id ? { panelId: p.band_id } : {}),
     ...(p.edge_lens ? { edgeLens: p.edge_lens } : {}),
     ...(p.show_forms ? { showForms: true } : {}),
     note: p.note,
@@ -314,7 +314,7 @@ function buildGenealogy(outBase) {
     vignettes,
     dynamic: {
       lenses: sheet.edge_lenses,
-      eras: sheet.reading_eras,
+      eras: group.entities.eras,
       presets: dynPresets,
     },
   };
@@ -365,18 +365,17 @@ function buildGenealogy(outBase) {
   };
 
   const bookSt = buildSourceIndex(group);
-  const nodeNameById = new Map(rawNodes.map((n) => [n.id, n.name]));
   const guideBook = {
     title: sheet.title,
     series: sheet.title,
-    limits: sheet.book_limits,
+    limits: sheet.books[0].limits,
     sources: bookSt.list,
-    routes: group.entities.tours.map((tour) => ({
+    routes: sheetTours(group, SHEET_ID).map((tour) => ({
       name: tour.name,
       time: tour.time,
       ...(tour.major ? { major: true } : {}),
       note: tour.note,
-      stops: tour.entity_ids.map((id) => nodeNameById.get(id)),
+      stops: tour.stops.map((s) => s.place),
       refs: bookSt.refs(tour.refs),
     })),
   };
@@ -396,6 +395,7 @@ function buildGenealogy(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

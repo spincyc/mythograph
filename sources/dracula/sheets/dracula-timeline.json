@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "dracula-timeline",
   "group": "dracula",
   "title": "Dracula",
@@ -50,6 +50,28 @@
     "dr-res-guest"
   ],
   "scope": {
+    "entity_ids": [
+      "count-dracula",
+      "jonathan-harker",
+      "mina-harker",
+      "lucy-westenra",
+      "mrs-westenra",
+      "dr-seward",
+      "van-helsing",
+      "arthur-holmwood",
+      "quincey-morris",
+      "renfield",
+      "three-sisters",
+      "mr-swales",
+      "peter-hawkins",
+      "sister-agatha",
+      "thomas-snelling",
+      "joseph-smollet",
+      "sam-bloxam",
+      "immanuel-hildesheim",
+      "petrof-skinsky",
+      "capt-donelson"
+    ],
     "era_ids": [
       "era-transylvania",
       "era-whitby",
@@ -111,28 +133,386 @@
       "ev-three-prongs",
       "ev-borgo-sunset",
       "ev-closing-note"
-    ],
-    "entity_ids": [
-      "count-dracula",
-      "jonathan-harker",
-      "mina-harker",
-      "lucy-westenra",
-      "mrs-westenra",
-      "dr-seward",
-      "van-helsing",
-      "arthur-holmwood",
-      "quincey-morris",
-      "renfield",
-      "three-sisters",
-      "mr-swales",
-      "peter-hawkins",
-      "sister-agatha",
-      "thomas-snelling",
-      "joseph-smollet",
-      "sam-bloxam",
-      "immanuel-hildesheim",
-      "petrof-skinsky",
-      "capt-donelson"
     ]
+  },
+  "tours": [
+    {
+      "id": "tour-tl-east",
+      "name": "Captivity & Escape",
+      "note": "Follow Jonathan's May-June ordeal from Munich into Castle Dracula and the vault strike.",
+      "time": "1 May – 30 June",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-tl-east/ev-munich-depart-1",
+          "event_id": "ev-munich-depart",
+          "label": "Leaves Munich eastbound",
+          "locator": "Ch. 1",
+          "note": "Editorial front matter — Anonymous compiler guarantees chronological arrangement and removal of useless matter.",
+          "refs": [
+            "dr-ch01",
+            "dr-pref"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-borgo-caleche-2",
+          "event_id": "ev-borgo-caleche",
+          "label": "Bistritz & Borgo",
+          "locator": "Ch. 1",
+          "note": "Pitman shorthand pocketbook — Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
+          "refs": [
+            "dr-ch01"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-shave-mirror-3",
+          "event_id": "ev-shave-mirror",
+          "label": "No reflection in mirror",
+          "locator": "Ch. 2",
+          "note": "Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
+          "refs": [
+            "dr-ch02"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-three-sisters-4",
+          "event_id": "ev-three-sisters",
+          "label": "Three sisters in south wing",
+          "locator": "Ch. 3",
+          "note": "Castle captivity: Jonathan learns Dracula’s secrets while confined inside Castle Dracula.",
+          "refs": [
+            "dr-ch03"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-postdated-letters-5",
+          "event_id": "ev-postdated-letters",
+          "label": "Coerced June letters",
+          "locator": "Ch. 4",
+          "note": "Castle Dracula library — Dracula coerces three June departure letters to mask Jonathan’s detention.",
+          "refs": [
+            "dr-ch04"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-boxes-arrive-castle-6",
+          "event_id": "ev-boxes-arrive-castle",
+          "label": "50 empty boxes for earth",
+          "locator": "Ch. 4",
+          "note": "Post-dated departure notes — Forced from Jonathan on 18 May to hide his imprisonment while his own shorthand letters to Mina go into Dracula’s lamp flame.",
+          "refs": [
+            "dr-ch04"
+          ]
+        },
+        {
+          "id": "tour-tl-east/ev-shovel-escape-7",
+          "event_id": "ev-shovel-escape",
+          "label": "Shovel blow & departure",
+          "locator": "Ch. 4",
+          "note": "Forehead mark: The scar from Jonathan’s shovel stays open on Dracula’s brow until sunset in Transylvania.",
+          "refs": [
+            "dr-ch04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-tl-whitby",
+      "name": "Demeter & Whitby",
+      "note": "Watch the fifty boxes sail from Varna while Lucy's sleepwalking begins beneath East Cliff.",
+      "time": "6 July – 18 Aug",
+      "stops": [
+        {
+          "id": "tour-tl-whitby/ev-demeter-sails-1",
+          "event_id": "ev-demeter-sails",
+          "label": "Demeter clears Varna",
+          "locator": "Ch. 7",
+          "note": "33-day sail: Fifty earth boxes sail from Varna to Tate Hill Pier.",
+          "refs": [
+            "dr-ch07"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-mina-whitby-2",
+          "event_id": "ev-mina-whitby",
+          "label": "Mina joins Lucy at Whitby",
+          "locator": "Ch. 6",
+          "note": "Delayed lie: One coerced June note reaches Mina in late July through Hawkins, hiding Jonathan’s captivity.",
+          "refs": [
+            "dr-ch06"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-demeter-wreck-3",
+          "event_id": "ev-demeter-wreck",
+          "label": "Storm wrecks Demeter",
+          "locator": "Ch. 7",
+          "note": "Whitby cuttings book — Consecutive 8 and 9 August Dailygraph dispatches appear beneath one pasted header.",
+          "refs": [
+            "dr-ch07"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-swales-dead-4",
+          "event_id": "ev-swales-dead",
+          "label": "Swales found dead",
+          "locator": "Ch. 8",
+          "note": "Shipping & carter paperwork — Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
+          "refs": [
+            "dr-ch08"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-lucy-cliff-5",
+          "event_id": "ev-lucy-cliff",
+          "label": "East Cliff attack",
+          "locator": "Ch. 8",
+          "note": "Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
+          "refs": [
+            "dr-ch08"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-boxes-rail-london-6",
+          "event_id": "ev-boxes-rail-london",
+          "label": "Fifty boxes leave Whitby",
+          "locator": "Ch. 8",
+          "note": "Whitby invoice file — Carter Paterson’s 21 August receipt sits ahead of 18-19 August journal entries.",
+          "refs": [
+            "dr-ch08"
+          ]
+        },
+        {
+          "id": "tour-tl-whitby/ev-renfield-carfax-7",
+          "event_id": "ev-renfield-carfax",
+          "label": "Renfield cries Master is near",
+          "locator": "Ch. 8",
+          "note": "Seward’s 20 Aug ‘first week’: Seward dates his entry 20 August yet mentions ‘the first week after his attack’ one day after Renfield’s 18-19 August breakout.",
+          "refs": [
+            "dr-ch08",
+            "dr-ch09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-tl-lucy",
+      "name": "Four Transfusions",
+      "note": "Trace every blood transfer from Arthur through Quincey down to the Kingstead vault staking.",
+      "time": "7 Sept – 29 Sept",
+      "stops": [
+        {
+          "id": "tour-tl-lucy/ev-transfusion-1-1",
+          "event_id": "ev-transfusion-1",
+          "label": "Blood #1: Arthur",
+          "locator": "Ch. 10",
+          "note": "4 donors / 11 days: Escalating blood loss pushes Quincey toward the vampire-bat clue.",
+          "refs": [
+            "dr-ch10"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-transfusion-2-2",
+          "event_id": "ev-transfusion-2",
+          "label": "#2: Seward",
+          "locator": "Ch. 10",
+          "note": "First transfusion (7 Sept) — Stalwart young donor chosen first; afterward Arthur feels his blood bound Lucy to him like a true marriage.",
+          "refs": [
+            "dr-ch10"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-transfusion-3-3",
+          "event_id": "ev-transfusion-3",
+          "label": "#3: Van Helsing",
+          "locator": "Ch. 11",
+          "note": "Pall Mall & Westminster papers — An 18 September zoo interview and 25 September child-bite reports connect Bersicker’s breakout and Un-Dead Lucy to the plot.",
+          "refs": [
+            "dr-ch11"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-wolf-mrs-westenra-4",
+          "event_id": "ev-wolf-mrs-westenra",
+          "label": "Bersicker attack; Mrs. Westenra dies",
+          "locator": "Ch. 11",
+          "note": "An 18 September zoo interview and 25 September child-bite reports connect Bersicker’s breakout and Un-Dead Lucy to the plot.",
+          "refs": [
+            "dr-ch11"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-transfusion-4-5",
+          "event_id": "ev-transfusion-4",
+          "label": "#4: Quincey",
+          "locator": "Ch. 12",
+          "note": "Escalating blood loss pushes Quincey toward the vampire-bat clue.",
+          "refs": [
+            "dr-ch12"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-lucy-dies-6",
+          "event_id": "ev-lucy-dies",
+          "label": "Lucy dies (Hawkins: 18 Sept)",
+          "locator": "Ch. 12",
+          "note": "True death: Nine days after bodily death, staking frees Lucy from undead predation.",
+          "refs": [
+            "dr-ch12"
+          ]
+        },
+        {
+          "id": "tour-tl-lucy/ev-lucy-staked-7",
+          "event_id": "ev-lucy-staked",
+          "label": "Lucy staked in Kingstead",
+          "locator": "Ch. 16",
+          "note": "Nine days after bodily death, staking frees Lucy from undead predation.",
+          "refs": [
+            "dr-ch16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-tl-seams",
+      "name": "Calendar Clashes",
+      "note": "Inspect Stoker's preserved date collisions and the open 1893-versus-1890 debate.",
+      "time": "30 Aug* – +7 yrs",
+      "stops": [
+        {
+          "id": "tour-tl-seams/ev-whitby-letter-seam-1",
+          "event_id": "ev-whitby-letter-seam",
+          "label": "Lucy’s Aug 30 Whitby clash",
+          "locator": "Ch. 9",
+          "note": "Whitby 30 Aug vs Hillingham: Lucy’s letter headed ‘Whitby, 30 August’ describing good health contradicts her Hillingham diary reporting attacks on 24-25 August.",
+          "refs": [
+            "dr-ch09",
+            "dr-res-miller"
+          ]
+        },
+        {
+          "id": "tour-tl-seams/ev-fire-and-blood-2",
+          "event_id": "ev-fire-and-blood",
+          "label": "Mina blood-bond; Renfield & fire",
+          "locator": "Ch. 21",
+          "note": "Seward’s study fireplace — Originals and cylinders burn; only the duplicate copy locked inside the safe preserves the story.",
+          "refs": [
+            "dr-ch21"
+          ]
+        },
+        {
+          "id": "tour-tl-seams/ev-gap-oct-6-11-3",
+          "event_id": "ev-gap-oct-6-11",
+          "label": "Unrecorded 5-day gap",
+          "locator": "Ch. 24-25",
+          "note": "Five-day unrecorded gap: Ch. XXIV ends on 6 October planning to leave the next morning, yet Ch. XXV jumps to 11 October repeating the same departure line.",
+          "refs": [
+            "dr-ch24",
+            "dr-ch25"
+          ]
+        },
+        {
+          "id": "tour-tl-seams/ev-closing-note-4",
+          "event_id": "ev-closing-note",
+          "label": "7 yrs later: safe copies only",
+          "locator": "Closing Note",
+          "note": "1893 calendar vs 1890 note: Weekday alignments, Charcot’s death, and Westminster Gazette references point to 1893, whereas ‘Seven years ago’ in an 1897 novel implies 1890.",
+          "refs": [
+            "dr-note",
+            "dr-res-klinger",
+            "dr-ch14",
+            "dr-res-miller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-tl-pincer",
+      "name": "Race to Sunset",
+      "note": "Follow the final October-November dash from Doolittle's Wharf across Europe to the Borgo Pass.",
+      "time": "4 Oct – 6 Nov",
+      "stops": [
+        {
+          "id": "tour-tl-pincer/ev-czarina-escape-1",
+          "event_id": "ev-czarina-escape",
+          "label": "Dawn trance & steamer escape",
+          "locator": "Ch. 23-24",
+          "note": "5 October three-way clash: Mina logs a 5 p.m. meeting, Seward cites a morning council knowing the steamer sailed ‘yesterday morning’, and Jonathan writes ‘this morning’ that afternoon.",
+          "refs": [
+            "dr-ch23",
+            "dr-ch24"
+          ]
+        },
+        {
+          "id": "tour-tl-pincer/ev-orient-varna-2",
+          "event_id": "ev-orient-varna",
+          "label": "Orient Express to Varna",
+          "locator": "Ch. 25",
+          "note": "Varna leak: Dracula reads the Varna trap from Mina’s sleeping mind on 25 October and redirects to Galatz.",
+          "refs": [
+            "dr-ch25"
+          ]
+        },
+        {
+          "id": "tour-tl-pincer/ev-galatz-bypass-3",
+          "event_id": "ev-galatz-bypass",
+          "label": "Ship bypasses Varna to Galatz",
+          "locator": "Ch. 25-26",
+          "note": "Hotel Odessus, Varna — Delegated drafting: Jonathan asks Seward to write 11 October, and Mina types Seward’s 28 October account.",
+          "refs": [
+            "dr-ch25",
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-tl-pincer/ev-three-prongs-4",
+          "event_id": "ev-three-prongs",
+          "label": "Galatz 3-prong launch",
+          "locator": "Ch. 26",
+          "note": "Six vs four horses on 30 Oct: Mina counts ‘half a dozen’ good horses for Seward and Quincey, while Jonathan’s entry the same night counts ‘four in all’.",
+          "refs": [
+            "dr-ch26"
+          ]
+        },
+        {
+          "id": "tour-tl-pincer/ev-borgo-sunset-5",
+          "event_id": "ev-borgo-sunset",
+          "label": "Borgo sunset: Dracula & Quincey die",
+          "locator": "Ch. 27",
+          "note": "Carpathian camp — Van Helsing takes up handwritten longhand when Mina’s exhaustion halts her stenography.",
+          "refs": [
+            "dr-ch27"
+          ]
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "15-may": "15 May",
+      "1-june": "1 June",
+      "15-aug": "15 Aug",
+      "15-sept": "15 Sept",
+      "whitby-veresti-dash": "Whitby · Veresti dash",
+      "mina-lucy": "Mina & Lucy",
+      "van-helsing-crew": "Van Helsing & Crew",
+      "doctors-peers": "Doctors & peers",
+      "50-transylvanian-boxes": "50 Transylvanian boxes",
+      "seward-records-renfield": "Seward records Renfield",
+      "3-5-may": "3–5 May",
+      "7-yrs-1890": "+7 yrs (1890?)",
+      "1-may-30-june-1893": "1 May – 30 June 1893",
+      "1-july-31-aug-1893": "1 July – 31 Aug 1893",
+      "1-30-sept-1893": "1 – 30 Sept 1893",
+      "1-oct-6-nov-1893": "1 Oct – 6 Nov 1893",
+      "closing-note-1890": "Closing Note · 1890?",
+      "all-four-tracks": "All four tracks",
+      "1893-calendar-1890-date-slip": "1893 Calendar (1890? · * Date slip)",
+      "uncertainty": "Stoker never prints a calendar year; topical clues and weekday checks favor 1893, while the Closing Note seven years before 1897 implies 1890. Preserved contradictions remain explicitly flagged rather than smoothed over. (8 clashes: Ch. 9, 14, 18–20, 24–26, Note).",
+      "travel": "Read down the four parallel tracks to see Jonathan’s journal, Mina’s Whitby diary, Seward’s cylinders, and Dracula’s cargo converge at Carfax and again at Galatz. (12 frame shifts: Pref., Ch. 4, 7–9, 14, 17, 21, 25–27, Note).",
+      "diary-confirmed": "Diary confirmed in Exeter",
+      "castle-steam-launch": "Castle · Steam launch",
+      "seward-arthur-quincey": "Seward · Arthur · Quincey"
+    }
   }
 }

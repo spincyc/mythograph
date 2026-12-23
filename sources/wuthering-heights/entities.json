@@ -1,11 +1,62 @@
 {
-  "version": 1,
+  "version": 2,
+  "shared_names": [
+    {
+      "name": "Mr. Earnshaw",
+      "ids": [
+        "old-mr-earnshaw",
+        "hareton-earnshaw"
+      ]
+    },
+    {
+      "name": "Mrs. Linton",
+      "ids": [
+        "catherine-earnshaw",
+        "old-mrs-linton"
+      ]
+    },
+    {
+      "name": "Mr. Linton",
+      "ids": [
+        "old-mr-linton",
+        "edgar-linton"
+      ]
+    },
+    {
+      "name": "Mrs. Heathcliff",
+      "ids": [
+        "isabella-linton",
+        "cathy-linton"
+      ]
+    }
+  ],
+  "eras": [
+    {
+      "id": "gen-1",
+      "label": "Gen I · Founders",
+      "dates": "1757–1780"
+    },
+    {
+      "id": "gen-2",
+      "label": "Gen II · Wedge",
+      "dates": "1757–1802"
+    },
+    {
+      "id": "frame",
+      "label": "Frame & Parish",
+      "dates": "1771–1802"
+    },
+    {
+      "id": "gen-3",
+      "label": "Gen III · Reunion",
+      "dates": "1778–1803"
+    }
+  ],
   "houses": [
     {
       "id": "house-earnshaw",
       "name": "Earnshaws of Wuthering Heights",
       "kind": "family",
-      "era": "1757-1803",
       "note": "Old yeoman line holding the windswept hilltop farmhouse carved with Hareton Earnshaw and the year 1500.",
       "locator": "Ch. 1, 4-9, 17-18, 32-34",
       "refs": [
@@ -14,13 +65,13 @@
         "wh-ch08",
         "wh-ch17",
         "wh-ch34"
-      ]
+      ],
+      "period": "1757-1803"
     },
     {
       "id": "house-linton",
       "name": "Lintons of Thrushcross Grange",
       "kind": "family",
-      "era": "1762-1803",
       "note": "Refined valley gentry governing the walled park and entailed estate four miles south-west of the Heights.",
       "locator": "Ch. 6-12, 16-29",
       "refs": [
@@ -28,13 +79,13 @@
         "wh-ch09",
         "wh-ch16",
         "wh-ch28"
-      ]
+      ],
+      "period": "1762-1803"
     },
     {
       "id": "house-heathcliff",
       "name": "Heathcliff & Second-Generation Heirs",
       "kind": "lineage",
-      "era": "1771-1802",
       "note": "The Liverpool foundling, his frail son by Isabella, and the disputed window apparition bearing Catherine’s married name.",
       "locator": "Ch. 3-4, 10-17, 19-34",
       "refs": [
@@ -43,13 +94,13 @@
         "wh-ch10",
         "wh-ch17",
         "wh-ch34"
-      ]
+      ],
+      "period": "1771-1802"
     },
     {
       "id": "house-observers",
       "name": "Narrators, Servants & Gimmerton Circle",
       "kind": "circle",
-      "era": "1771-1802",
       "note": "Tenants, housekeepers, parish clergy, physician, corrupt attorney, and dream figures who witness or bend the household fate.",
       "locator": "Ch. 1-34",
       "refs": [
@@ -59,40 +110,39 @@
         "wh-ch06",
         "wh-ch28",
         "wh-ch29"
-      ]
+      ],
+      "period": "1771-1802"
     }
   ],
   "entities": [
     {
       "id": "old-mr-earnshaw",
       "name": "Old Mr. Earnshaw",
+      "epithet": "Patriarch who walked to Liverpool",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "d. Oct 1777",
       "aliases": [
         "Mr. Earnshaw"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Old Mr. Earnshaw",
           "kind": "name",
           "context": "Master of Wuthering Heights",
-          "era": "1757-1777",
           "certainty": "canonical",
+          "period": "1757-1777",
           "refs": [
             "wh-ch04",
             "wh-ch05"
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "d. Oct 1777",
-      "epithet": "Patriarch who walked to Liverpool",
       "role_summary": "Carries young Heathcliff home inside his greatcoat, alienates Hindley, and dies in his chimney-corner chair.",
       "physical_and_visual_motifs": "Weathered greatcoat dusted from sixty-mile road walks, heavy walking stick raised in failing age.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "His impulsive adoption of Heathcliff sets every property dispute and family grievance in motion.",
       "locator": "Ch. 4-5",
@@ -104,32 +154,30 @@
     {
       "id": "old-mrs-earnshaw",
       "name": "Old Mrs. Earnshaw",
+      "epithet": "Mistress who first refused Heathcliff",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "d. c. 1773",
       "aliases": [
         "Mrs. Earnshaw"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Old Mrs. Earnshaw",
           "kind": "name",
           "context": "Mistress of Wuthering Heights",
-          "era": "1757-1773",
           "certainty": "canonical",
+          "period": "1757-1773",
           "refs": [
             "wh-ch04"
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "d. c. 1773",
-      "epithet": "Mistress who first refused Heathcliff",
       "role_summary": "Objects sharply when her husband brings home a starving child yet relents and dies within two years.",
       "physical_and_visual_motifs": "Brisk domestic bearing in the flagged farmhouse hall beside hearth and pewter dresser.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Her early death removes any moderating voice over Old Earnshaw’s favouritism.",
       "locator": "Ch. 4",
@@ -140,18 +188,22 @@
     {
       "id": "hindley-earnshaw",
       "name": "Hindley Earnshaw",
+      "epithet": "Bitter heir who mortgaged the Heights",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "1757-Sept 1784",
       "aliases": [
         "Master Hindley"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Hindley Earnshaw",
           "kind": "name",
           "context": "Resentful heir sent to college",
-          "era": "1757-1777",
           "certainty": "canonical",
+          "period": "1757-1777",
           "refs": [
             "wh-ch04",
             "wh-ch05"
@@ -161,8 +213,8 @@
           "name": "Master of the Heights",
           "kind": "title",
           "context": "Bereaved widower gambling away the farm",
-          "era": "1777-1784",
           "certainty": "canonical",
+          "period": "1777-1784",
           "refs": [
             "wh-ch06",
             "wh-ch08",
@@ -170,15 +222,9 @@
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "1757-Sept 1784",
-      "epithet": "Bitter heir who mortgaged the Heights",
       "role_summary": "Degrades Heathcliff after inheriting, collapses into drink when Frances dies, and loses every yard of land to debt.",
       "physical_and_visual_motifs": "Mourning dress at his father’s burial giving way to bloodshot eyes, carving knife, and pistol beside cards.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Dies aged twenty-seven while heavily indebted to Heathcliff, turning Wuthering Heights over by mortgage.",
       "locator": "Ch. 4-9, 13, 17",
@@ -193,33 +239,31 @@
     {
       "id": "frances-earnshaw",
       "name": "Frances Earnshaw",
+      "epithet": "Consumptive bride with no named family",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "d. late 1778",
       "aliases": [
         "Mrs. Hindley Earnshaw"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Frances Earnshaw",
           "kind": "name",
           "context": "Hindley’s delicate bride from afar",
-          "era": "1777-1778",
           "certainty": "canonical",
+          "period": "1777-1778",
           "refs": [
             "wh-ch06",
             "wh-ch08"
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "d. late 1778",
-      "epithet": "Consumptive bride with no named family",
       "role_summary": "Delights in the farmhouse’s carved hall before consumption takes her months after Hareton’s birth.",
       "physical_and_visual_motifs": "Thin hectic flush, quick laughter, nervous cough wrapped in shawls beside the hearth.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Her origin remains undisclosed; Hindley refuses Kenneth’s warning until she dies.",
       "locator": "Ch. 6, 8",
@@ -231,7 +275,12 @@
     {
       "id": "catherine-earnshaw",
       "name": "Catherine Earnshaw",
+      "epithet": "Elder Catherine torn between two worlds",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "c. 1765-Mar 20, 1784",
       "aliases": [
         "Cathy",
         "Miss Earnshaw",
@@ -245,8 +294,8 @@
           "name": "Catherine Earnshaw",
           "kind": "name",
           "context": "Youth at Wuthering Heights",
-          "era": "1765-1783",
           "certainty": "canonical",
+          "period": "1765-1783",
           "refs": [
             "wh-ch04",
             "wh-ch06",
@@ -257,8 +306,8 @@
           "name": "Catherine Linton",
           "kind": "married",
           "context": "Wife of Edgar at Thrushcross Grange",
-          "era": "1783-1784",
           "certainty": "canonical",
+          "period": "1783-1784",
           "refs": [
             "wh-ch09",
             "wh-ch10",
@@ -266,15 +315,9 @@
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "c. 1765-Mar 20, 1784",
-      "epithet": "Elder Catherine torn between two worlds",
       "role_summary": "Runs wild with Heathcliff on the moors, marries Edgar Linton for station, and dies after giving birth to Cathy.",
       "physical_and_visual_motifs": "Dark expressive eyes, flying dark curls, black riding pony, torn feather pillow during winter fever.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Kept strictly distinct from her daughter Cathy Linton and from the window apparition bearing her married name.",
       "locator": "Ch. 3-16",
@@ -290,7 +333,12 @@
     {
       "id": "hareton-earnshaw",
       "name": "Hareton Earnshaw",
+      "epithet": "Disinherited heir bearing the lintel name",
       "kind": "person",
+      "house_id": "house-earnshaw",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-3",
+      "dates": "b. June 1778",
       "aliases": [
         "Master Hareton",
         "Mr. Earnshaw"
@@ -303,8 +351,8 @@
           "name": "Hareton Earnshaw",
           "kind": "name",
           "context": "Dispossessed yeoman heir raised illiterate",
-          "era": "1778-1802",
           "certainty": "canonical",
+          "period": "1778-1802",
           "refs": [
             "wh-ch08",
             "wh-ch24",
@@ -315,23 +363,17 @@
           "name": "Heir Restored",
           "kind": "title",
           "context": "Literate suitor betrothed to Cathy",
-          "era": "1802-1803",
           "certainty": "inferred",
+          "period": "1802-1803",
           "refs": [
             "wh-ch32",
             "wh-ch34"
           ]
         }
       ],
-      "house": "house-earnshaw",
-      "world": "west-yorkshire-moors",
-      "era": "gen-3",
-      "dates": "b. June 1778",
-      "epithet": "Disinherited heir bearing the lintel name",
       "role_summary": "Born heir to Wuthering Heights, kept rough and unlettered by Heathcliff, yet learns to read and wins Cathy.",
       "physical_and_visual_motifs": "Earnshaw dark eyes, broad rustic build, coatless yard work, rough boots turned gentle over an open primer.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Bears the exact name carved above the 1500 door and reclaims both estates through his planned 1803 marriage.",
       "locator": "Ch. 8-9, 17-18, 24, 30-34",
@@ -346,33 +388,31 @@
     {
       "id": "old-mr-linton",
       "name": "Old Mr. Linton",
+      "epithet": "Magistrate who entailed the Grange",
       "kind": "person",
+      "house_id": "house-linton",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "d. c. 1780",
       "aliases": [
         "Mr. Linton"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Old Mr. Linton",
           "kind": "name",
           "context": "Magistrate and master of Thrushcross Grange",
-          "era": "1762-1780",
           "certainty": "canonical",
+          "period": "1762-1780",
           "refs": [
             "wh-ch06",
             "wh-ch09"
           ]
         }
       ],
-      "house": "house-linton",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "d. c. 1780",
-      "epithet": "Magistrate who entailed the Grange",
       "role_summary": "Bars Heathcliff from the drawing room, lectures Hindley on neglect, and settles the Grange on his male line.",
       "physical_and_visual_motifs": "Silver-framed spectacles, magistrate authority, crimson-and-gold valley parlour lit by hanging glass.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "His tail-male settlement enables Heathcliff’s eventual seizure of Thrushcross Grange through Linton Heathcliff.",
       "locator": "Ch. 6, 9, 28",
@@ -386,34 +426,32 @@
     {
       "id": "old-mrs-linton",
       "name": "Old Mrs. Linton",
+      "epithet": "Gentle hostess who caught Catherine’s fever",
       "kind": "person",
+      "house_id": "house-linton",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "d. c. 1780",
       "aliases": [
         "Mary Linton",
         "Mrs. Linton"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Mary Linton",
           "kind": "name",
           "context": "Mistress of Thrushcross Grange",
-          "era": "1762-1780",
           "certainty": "canonical",
+          "period": "1762-1780",
           "refs": [
             "wh-ch06",
             "wh-ch09"
           ]
         }
       ],
-      "house": "house-linton",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "d. c. 1780",
-      "epithet": "Gentle hostess who caught Catherine’s fever",
       "role_summary": "Refines young Catherine for five weeks and later nurses her delirium, dying shortly after her husband.",
       "physical_and_visual_motifs": "Silken dress, cushioned sofa, quiet valley drawing room kept shut from moor wind.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "First given the Christian name Mary during the fever illness that removes both elder Lintons.",
       "locator": "Ch. 6-7, 9",
@@ -426,19 +464,23 @@
     {
       "id": "edgar-linton",
       "name": "Edgar Linton",
+      "epithet": "Scholarly magistrate devoted to two Catherines",
       "kind": "person",
+      "house_id": "house-linton",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "c. 1762-Aug/Sept 1801",
       "aliases": [
         "Mr. Linton",
         "Master Edgar"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Edgar Linton",
           "kind": "name",
           "context": "Heir and husband to Catherine",
-          "era": "1762-1784",
           "certainty": "canonical",
+          "period": "1762-1784",
           "refs": [
             "wh-ch06",
             "wh-ch09",
@@ -449,8 +491,8 @@
           "name": "Widowed Magistrate",
           "kind": "title",
           "context": "Devoted father sheltering Cathy",
-          "era": "1784-1801",
           "certainty": "canonical",
+          "period": "1784-1801",
           "refs": [
             "wh-ch18",
             "wh-ch25",
@@ -458,15 +500,9 @@
           ]
         }
       ],
-      "house": "house-linton",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "c. 1762-Aug/Sept 1801",
-      "epithet": "Scholarly magistrate devoted to two Catherines",
       "role_summary": "Marries Catherine, raises young Cathy inside the Grange library, and dies before Mr. Green amends his will.",
       "physical_and_visual_motifs": "Fair hair, clear blue eyes, pale refined face, study table lined with classical and English volumes.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Attempts to place Cathy’s personal fortune in trustees’ hands, foiled by Heathcliff’s bribe of attorney Green.",
       "locator": "Ch. 6-12, 15-16, 18-28",
@@ -481,19 +517,23 @@
     {
       "id": "isabella-linton",
       "name": "Isabella Linton",
+      "epithet": "Eloped bride whose son carried the entail",
       "kind": "person",
+      "house_id": "house-linton",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "c. 1765-June 1797",
       "aliases": [
         "Miss Linton",
         "Mrs. Heathcliff"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Isabella Linton",
           "kind": "name",
           "context": "Sheltered younger sister at the Grange",
-          "era": "1765-1784",
           "certainty": "canonical",
+          "period": "1765-1784",
           "refs": [
             "wh-ch06",
             "wh-ch10"
@@ -503,8 +543,8 @@
           "name": "Isabella Heathcliff",
           "kind": "married",
           "context": "Trapped bride who flees south",
-          "era": "1784-1797",
           "certainty": "canonical",
+          "period": "1784-1797",
           "refs": [
             "wh-ch13",
             "wh-ch17",
@@ -512,15 +552,9 @@
           ]
         }
       ],
-      "house": "house-linton",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "c. 1765-June 1797",
-      "epithet": "Eloped bride whose son carried the entail",
       "role_summary": "Infatuated with Heathcliff, endures brutal weeks at the Heights, escapes to the south, and bears Linton.",
       "physical_and_visual_motifs": "Fair curls, torn white gown after flight, discarded wedding ring smashed by hearth poker, springer Fanny.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Her letter exposes the domestic terror inside Wuthering Heights and marks an Atlantic-wide distance across four miles.",
       "locator": "Ch. 6, 10-14, 17-19",
@@ -534,7 +568,12 @@
     {
       "id": "cathy-linton",
       "name": "Cathy Linton",
+      "epithet": "Daughter who restores books and garden",
       "kind": "person",
+      "house_id": "house-linton",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-3",
+      "dates": "b. Mar 20, 1784",
       "aliases": [
         "Young Catherine",
         "Mrs. Heathcliff"
@@ -547,8 +586,8 @@
           "name": "Catherine Linton",
           "kind": "name",
           "context": "Sheltered daughter born at Thrushcross Grange",
-          "era": "1784-1801",
           "certainty": "canonical",
+          "period": "1784-1801",
           "refs": [
             "wh-ch16",
             "wh-ch18",
@@ -559,8 +598,8 @@
           "name": "Mrs. Linton Heathcliff",
           "kind": "married",
           "context": "Forced bride and young widow at the Heights",
-          "era": "1801-1802",
           "certainty": "canonical",
+          "period": "1801-1802",
           "refs": [
             "wh-ch02",
             "wh-ch27",
@@ -571,22 +610,16 @@
           "name": "Mrs. Hareton Earnshaw",
           "kind": "planned",
           "context": "Planned New Year’s Day 1803 union",
-          "era": "1803",
           "certainty": "inferred",
+          "period": "1803",
           "refs": [
             "wh-ch34"
           ]
         }
       ],
-      "house": "house-linton",
-      "world": "west-yorkshire-moors",
-      "era": "gen-3",
-      "dates": "b. Mar 20, 1784",
-      "epithet": "Daughter who restores books and garden",
       "role_summary": "Coerced into marrying dying Linton Heathcliff, endures hostile widowhood, then teaches Hareton to read.",
       "physical_and_visual_motifs": "Linton fair curls paired with Earnshaw dark eyes, black mourning gown, riding habit on pony Minny, open primer.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Strictly distinct from her mother Catherine Earnshaw; Lockwood initially mistakes her for Heathcliff’s wife.",
       "locator": "Ch. 2, 16, 18-34",
@@ -602,7 +635,12 @@
     {
       "id": "heathcliff",
       "name": "Heathcliff",
+      "epithet": "Foundling who seized Heights and Grange",
       "kind": "person",
+      "house_id": "house-heathcliff",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "c. 1764-May 1802",
       "aliases": [
         "Mr. Heathcliff"
       ],
@@ -614,8 +652,8 @@
           "name": "Heathcliff",
           "kind": "name",
           "context": "Liverpool foundling raised as servant",
-          "era": "1771-1780",
           "certainty": "canonical",
+          "period": "1771-1780",
           "refs": [
             "wh-ch04",
             "wh-ch07"
@@ -625,8 +663,8 @@
           "name": "Mr. Heathcliff",
           "kind": "title",
           "context": "Returned gentleman seizing both estates",
-          "era": "1783-1802",
           "certainty": "canonical",
+          "period": "1783-1802",
           "refs": [
             "wh-ch10",
             "wh-ch17",
@@ -635,15 +673,9 @@
           ]
         }
       ],
-      "house": "house-heathcliff",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "c. 1764-May 1802",
-      "epithet": "Foundling who seized Heights and Grange",
       "role_summary": "Bears only one name, vanishes three years, captures both estates by mortgage and forced marriage, then dies staring at the open lattice.",
       "physical_and_visual_motifs": "Dark brows and deep-set eyes, severe tailored gentleman’s coat after 1783, pale unbloodied hand on rain-slick sill.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Dies intestate in May 1802; whether he was an unrelated foundling or Old Earnshaw’s illegitimate son stays unresolved.",
       "locator": "Ch. 1-17, 20-21, 27-34",
@@ -660,18 +692,22 @@
     {
       "id": "linton-heathcliff",
       "name": "Linton Heathcliff",
+      "epithet": "Dying minor used to capture the Grange",
       "kind": "person",
+      "house_id": "house-heathcliff",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-3",
+      "dates": "Sept 1784-Oct 1801",
       "aliases": [
         "Young Linton"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Linton Heathcliff",
           "kind": "name",
           "context": "Sickly pawn and brief Grange heir",
-          "era": "1784-1801",
           "certainty": "canonical",
+          "period": "1784-1801",
           "refs": [
             "wh-ch19",
             "wh-ch23",
@@ -680,15 +716,9 @@
           ]
         }
       ],
-      "house": "house-heathcliff",
-      "world": "west-yorkshire-moors",
-      "era": "gen-3",
-      "dates": "Sept 1784-Oct 1801",
-      "epithet": "Dying minor used to capture the Grange",
       "role_summary": "Lured north after Isabella’s death, wed to Cathy under duress, and pressured into willing personal property to his father.",
       "physical_and_visual_motifs": "Pale hollow cheeks, flaxen curls, frail shivering frame wrapped on cushioned settle with sugar-candy.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "As a minor he cannot devise real land, yet Thrushcross Grange vests in him briefly through entailment before passing away.",
       "locator": "Ch. 17, 19-20, 23-30",
@@ -703,34 +733,32 @@
     {
       "id": "catherine-apparition",
       "name": "Catherine Linton (Apparition)",
+      "epithet": "Disputed waif pleading at the broken pane",
       "kind": "apparition",
+      "house_id": "house-heathcliff",
+      "world": "west-yorkshire-moors",
+      "era_id": "frame",
+      "dates": "Nov 1801 sighting",
       "aliases": [
         "Window-child",
         "Ghost of Catherine"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Catherine Linton",
           "kind": "apparition",
           "context": "Ice-cold wrist outside the oak box-bed lattice",
-          "era": "1801-1802",
           "certainty": "disputed",
+          "period": "1801-1802",
           "refs": [
             "wh-ch03",
             "wh-ch34"
           ]
         }
       ],
-      "house": "house-heathcliff",
-      "world": "west-yorkshire-moors",
-      "era": "frame",
-      "dates": "Nov 1801 sighting",
-      "epithet": "Disputed waif pleading at the broken pane",
       "role_summary": "Appears in Lockwood’s fevered storm-night sleep claiming twenty years of wandering; later rumoured beneath the Nab.",
       "physical_and_visual_motifs": "Small child’s face in sleet, ice-cold wrist dragged across jagged lattice glass, weeping whisper against fir boughs.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "disputed",
+      "certainty": "disputed",
       "major": true,
       "note": "Modeled separately from living Catherine Earnshaw and Cathy Linton so readers can weigh nightmare projection against haunting.",
       "locator": "Ch. 3, 34",
@@ -742,7 +770,12 @@
     {
       "id": "mr-lockwood",
       "name": "Mr. Lockwood",
+      "epithet": "Outsider tenant framing the whole account",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "frame",
+      "dates": "fl. Nov 1801-Sept 1802",
       "aliases": [
         "Lockwood"
       ],
@@ -754,8 +787,8 @@
           "name": "Mr. Lockwood",
           "kind": "name",
           "context": "Gentleman tenant from the South",
-          "era": "1801-1802",
           "certainty": "canonical",
+          "period": "1801-1802",
           "refs": [
             "wh-ch01",
             "wh-ch02",
@@ -764,15 +797,9 @@
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "frame",
-      "dates": "fl. Nov 1801-Sept 1802",
-      "epithet": "Outsider tenant framing the whole account",
       "role_summary": "Rents Thrushcross Grange, misreads the Heights household twice, endures the storm-night bed-closet, and records Nelly’s tale.",
       "physical_and_visual_motifs": "Southern riding cloak, pocket notebook, fireplace hearth stool, snow-soaked lantern and boots.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "His dated entries anchor 1801 and 1802 explicitly while his romantic vanity blinds him to Cathy’s regard for Hareton.",
       "locator": "Ch. 1-4, 10, 14-15, 31-34",
@@ -787,7 +814,12 @@
     {
       "id": "nelly-dean",
       "name": "Nelly Dean",
+      "epithet": "Foster-sister, housekeeper, and chief narrator",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "fl. 1771-1802",
       "aliases": [
         "Ellen Dean",
         "Mrs. Dean"
@@ -800,8 +832,8 @@
           "name": "Nelly Dean",
           "kind": "name",
           "context": "Girlhood servant and Hindley’s foster-sister",
-          "era": "1771-1783",
           "certainty": "canonical",
+          "period": "1771-1783",
           "refs": [
             "wh-ch04",
             "wh-ch08"
@@ -811,8 +843,8 @@
           "name": "Mrs. Dean",
           "kind": "title",
           "context": "Housekeeper at Thrushcross Grange and narrator",
-          "era": "1783-1802",
           "certainty": "canonical",
+          "period": "1783-1802",
           "refs": [
             "wh-ch04",
             "wh-ch10",
@@ -820,15 +852,9 @@
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "fl. 1771-1802",
-      "epithet": "Foster-sister, housekeeper, and chief narrator",
       "role_summary": "Shares her childhood between the Heights and Hindley, moves to the Grange with Catherine, and edits the entire chronicle for Lockwood.",
       "physical_and_visual_motifs": "Sewing basket, cellar keys, warm gruel bowl, calm hearthside posture masking sharp interference.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Active witness rather than neutral mirror: her kitchen silence triggers Heathcliff’s flight and alters two households.",
       "locator": "Ch. 4-34",
@@ -844,33 +870,31 @@
     {
       "id": "nellys-mother",
       "name": "Nelly’s Mother",
+      "epithet": "Earnshaw nurse establishing Dean foster-kin",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "fl. 1757",
       "aliases": [
         "Hindley’s nurse"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Nelly’s Mother",
           "kind": "name",
           "context": "Wet-nurse to Hindley Earnshaw",
-          "era": "1757-1771",
           "certainty": "canonical",
+          "period": "1757-1771",
           "refs": [
             "wh-ch04",
             "wh-ch08"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "fl. 1757",
-      "epithet": "Earnshaw nurse establishing Dean foster-kin",
       "role_summary": "Nurses Hindley as an infant, creating the foster-sister bond that keeps Nelly loyal inside Wuthering Heights.",
       "physical_and_visual_motifs": "Domestic apron and cradle duty binding servant cottage directly to the farmhouse hall.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Explains why Nelly treats the Earnshaw house as family ground even while serving as housekeeper.",
       "locator": "Ch. 4, 8",
@@ -882,18 +906,22 @@
     {
       "id": "joseph",
       "name": "Joseph",
+      "epithet": "Bitter Yorkshire retainer guarding old ways",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "fl. 1771-1802",
       "aliases": [
         "Old Joseph"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Joseph",
           "kind": "name",
           "context": "Sour Calvinist farmhand and steward",
-          "era": "1771-1802",
           "certainty": "canonical",
+          "period": "1771-1802",
           "refs": [
             "wh-ch01",
             "wh-ch03",
@@ -901,15 +929,9 @@
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "fl. 1771-1802",
-      "epithet": "Bitter Yorkshire retainer guarding old ways",
       "role_summary": "Serves every master at Wuthering Heights while preaching gloom from his ladder garret and guarding cellar and currant beds.",
       "physical_and_visual_motifs": "Tall crooked frame, sour lip, heavy Yorkshire phonetic speech, stack of prayer tracts, horn lantern.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": true,
       "note": "Charlotte Brontë softened Joseph’s broad West Riding spellings in the 1850 edition for southern readers.",
       "locator": "Ch. 1-3, 9, 13, 20, 32-34",
@@ -924,18 +946,22 @@
     {
       "id": "zillah",
       "name": "Zillah",
+      "epithet": "Housekeeper who gave Lockwood the box-bed",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "fl. 1797-1802",
       "aliases": [
         "Housekeeper Zillah"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Zillah",
           "kind": "name",
           "context": "Heights housekeeper before Nelly’s return",
-          "era": "1797-1802",
           "certainty": "canonical",
+          "period": "1797-1802",
           "refs": [
             "wh-ch02",
             "wh-ch03",
@@ -943,15 +969,9 @@
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "fl. 1797-1802",
-      "epithet": "Housekeeper who gave Lockwood the box-bed",
       "role_summary": "Rescues Lockwood from the dogs, lodges him in Catherine’s forbidden oak chamber, and later paints Cathy’s widowhood harshly.",
       "physical_and_visual_motifs": "Scarlet shawl, black silk bonnet, willow basket, hot kitchen candle shaded from Heathcliff.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Her report of Cathy’s isolation contrasts sharply with Cathy’s own claim of enduring over a month upstairs.",
       "locator": "Ch. 2-3, 24, 28, 30, 32",
@@ -966,18 +986,22 @@
     {
       "id": "dr-kenneth",
       "name": "Dr. Kenneth",
+      "epithet": "Plain-spoken village doctor across generations",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "fl. 1778-1802",
       "aliases": [
         "Mr. Kenneth"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Mr. Kenneth",
           "kind": "name",
           "context": "Blunt parish doctor from Gimmerton",
-          "era": "1778-1802",
           "certainty": "canonical",
+          "period": "1778-1802",
           "refs": [
             "wh-ch08",
             "wh-ch17",
@@ -985,15 +1009,9 @@
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "fl. 1778-1802",
-      "epithet": "Plain-spoken village doctor across generations",
       "role_summary": "Foresees Frances’s decline, reports Hindley’s drunken death, treats Lockwood, and finds no clear cause for Heathcliff’s end.",
       "physical_and_visual_motifs": "Riding boots, saddle-bag, brusque moorland manner arriving through wind and rain.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "His baffled verdict leaves both Hindley’s neglect and Heathcliff’s fasting open to dispute.",
       "locator": "Ch. 8, 10, 14, 17, 30, 34",
@@ -1006,33 +1024,31 @@
     {
       "id": "mr-green",
       "name": "Mr. Green",
+      "epithet": "Solicitor bribed to stall Edgar’s will",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "fl. 1784-1802",
       "aliases": [
         "Lawyer Green"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Mr. Green",
           "kind": "name",
           "context": "Gimmerton solicitor turned partisan",
-          "era": "1784-1802",
           "certainty": "canonical",
+          "period": "1784-1802",
           "refs": [
             "wh-ch28",
             "wh-ch34"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "fl. 1784-1802",
-      "epithet": "Solicitor bribed to stall Edgar’s will",
       "role_summary": "Delays answering Edgar Linton’s dying summons so Heathcliff secures Thrushcross Grange uncontested; later dismissed before Heathcliff dies.",
       "physical_and_visual_motifs": "Dark legal satchel, village office paperwork, deliberate unhurried step up the park road.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "By arriving after Edgar dies, Green lets the tail-male entailment take effect cleanly.",
       "locator": "Ch. 28, 34",
@@ -1045,32 +1061,30 @@
     {
       "id": "curate-shielders",
       "name": "Rev. Shielders",
+      "epithet": "Parish curate watching moorland households",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "fl. 1777",
       "aliases": [
         "Curate Shielders"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Curate Shielders",
           "kind": "name",
           "context": "Curate of Gimmerton Kirk",
-          "era": "1777",
           "certainty": "canonical",
+          "period": "1777",
           "refs": [
             "wh-ch06"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "fl. 1777",
-      "epithet": "Parish curate watching moorland households",
       "role_summary": "Carries word of Hindley’s careless guardianship of young Catherine directly to magistrate Linton.",
       "physical_and_visual_motifs": "Black clerical coat and parish rounds linking Gimmerton Kirk to the valley manor.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Named in Nelly’s aside while retelling Heathcliff’s window-spying confession.",
       "locator": "Ch. 6",
@@ -1081,32 +1095,30 @@
     {
       "id": "michael-groom",
       "name": "Michael",
+      "epithet": "Groom bribed for secret winter rides",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-3",
+      "dates": "fl. 1800",
       "aliases": [
         "Groom Michael"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Michael",
           "kind": "name",
           "context": "Thrushcross Grange stable groom",
-          "era": "1800",
           "certainty": "canonical",
+          "period": "1800",
           "refs": [
             "wh-ch24"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-3",
-      "dates": "fl. 1800",
-      "epithet": "Groom bribed for secret winter rides",
       "role_summary": "Saddles pony Minny after dark for young Cathy’s forbidden visits to Wuthering Heights in exchange for books and favours.",
       "physical_and_visual_motifs": "Stable lantern, bridle leather, hushed courtyard hooves muffled by light snow.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "His silent complicity enables Cathy’s winter meetings while Nelly lies ill.",
       "locator": "Ch. 24",
@@ -1117,32 +1129,30 @@
     {
       "id": "robert",
       "name": "Robert",
+      "epithet": "Servant who loosed Skulker on trespassers",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-1",
+      "dates": "fl. 1777",
       "aliases": [
         "Grange servant Robert"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Robert",
           "kind": "name",
           "context": "Footman or guard at Thrushcross Grange",
-          "era": "1777",
           "certainty": "canonical",
+          "period": "1777",
           "refs": [
             "wh-ch06"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-1",
-      "dates": "fl. 1777",
-      "epithet": "Servant who loosed Skulker on trespassers",
       "role_summary": "Responds when bulldog Skulker bites Catherine Earnshaw beneath the drawing-room window and assumes robbers seek rent money.",
       "physical_and_visual_motifs": "Lantern, guard dog collar, heavy garden-door bolt defending Saturday’s rent chest.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "His snap suspicion splits young Catherine from Heathcliff at the Grange threshold.",
       "locator": "Ch. 6",
@@ -1153,33 +1163,31 @@
     {
       "id": "gimmerton-sexton",
       "name": "Gimmerton Sexton",
+      "epithet": "Gravedigger bribed to loosen coffin sides",
       "kind": "person",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "gen-2",
+      "dates": "fl. 1784-1802",
       "aliases": [
         "The Sexton"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Gimmerton Sexton",
           "kind": "name",
           "context": "Kirkyard gravedigger",
-          "era": "1784-1802",
           "certainty": "canonical",
+          "period": "1784-1802",
           "refs": [
             "wh-ch29",
             "wh-ch34"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "gen-2",
-      "dates": "fl. 1784-1802",
-      "epithet": "Gravedigger bribed to loosen coffin sides",
       "role_summary": "Uncovers Catherine’s grave for Heathcliff on the night of Edgar’s burial and pledges to slide both inner panels aside at death.",
       "physical_and_visual_motifs": "Iron spade, damp moorland turf, lantern shaded along the green slope beside the kirk wall.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "canonical",
+      "certainty": "canonical",
       "major": false,
       "note": "Attends Heathcliff’s quiet evening burial in May 1802 alongside Hareton and Nelly.",
       "locator": "Ch. 29, 34",
@@ -1191,32 +1199,30 @@
     {
       "id": "jabez-branderham",
       "name": "Rev. Jabez Branderham",
+      "epithet": "Dream preacher of four hundred ninety-one sins",
       "kind": "dream_figure",
+      "house_id": "house-observers",
+      "world": "west-yorkshire-moors",
+      "era_id": "frame",
+      "dates": "Dream sermon only",
       "aliases": [
         "Jabez Branderham"
       ],
-      "route_names": [],
       "forms": [
         {
           "name": "Jabez Branderham",
           "kind": "dream",
           "context": "Preacher in Lockwood’s chapel dream",
-          "era": "1801",
           "certainty": "disputed",
+          "period": "1801",
           "refs": [
             "wh-ch03"
           ]
         }
       ],
-      "house": "house-observers",
-      "world": "west-yorkshire-moors",
-      "era": "frame",
-      "dates": "Dream sermon only",
-      "epithet": "Dream preacher of four hundred ninety-one sins",
       "role_summary": "Delivers an endless four-hundred-ninety-part sermon inside Lockwood’s storm-night dream before the chapel erupts into blows.",
       "physical_and_visual_motifs": "Printed sermon tract, raised pulpit finger, Pilgrim’s stave clattering against chapel pews.",
-      "dp_vs_narrative": "narrative_only",
-      "status": "dream",
+      "certainty": "false-belief",
       "major": false,
       "note": "Appears purely inside Lockwood’s first nightmare while sleeping in Catherine’s oak-panelled box-bed.",
       "locator": "Ch. 3",
@@ -1228,99 +1234,98 @@
   "unions": [
     {
       "id": "union-old-earnshaws",
-      "partners": [
+      "partner_ids": [
         "old-mr-earnshaw",
         "old-mrs-earnshaw"
+      ],
+      "child_ids": [
+        "hindley-earnshaw",
+        "catherine-earnshaw"
       ],
       "kind": "marriage",
       "dates": "bef. 1757-c. 1773",
       "label": "married",
-      "children": [
-        "hindley-earnshaw",
-        "catherine-earnshaw"
-      ],
-      "certainty": "canonical",
       "note": "Generation-one yeoman marriage holding Wuthering Heights.",
       "locator": "Ch. 4",
       "refs": [
         "wh-ch04"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-old-lintons",
-      "partners": [
+      "partner_ids": [
         "old-mr-linton",
         "old-mrs-linton"
+      ],
+      "child_ids": [
+        "edgar-linton",
+        "isabella-linton"
       ],
       "kind": "marriage",
       "dates": "bef. 1762-c. 1780",
       "label": "married",
-      "children": [
-        "edgar-linton",
-        "isabella-linton"
-      ],
-      "certainty": "canonical",
       "note": "Generation-one gentry marriage governing Thrushcross Grange under tail-male settlement.",
       "locator": "Ch. 6, 9",
       "refs": [
         "wh-ch06",
         "wh-ch09"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-hindley-frances",
-      "partners": [
+      "partner_ids": [
         "hindley-earnshaw",
         "frances-earnshaw"
+      ],
+      "child_ids": [
+        "hareton-earnshaw"
       ],
       "kind": "marriage",
       "dates": "bef. Oct 1777-late 1778",
       "label": "married",
-      "children": [
-        "hareton-earnshaw"
-      ],
-      "certainty": "canonical",
       "note": "Secret marriage revealed when Hindley returns for his father’s funeral; ends in consumption.",
       "locator": "Ch. 6, 8",
       "refs": [
         "wh-ch06",
         "wh-ch08"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-edgar-catherine",
-      "partners": [
+      "partner_ids": [
         "edgar-linton",
         "catherine-earnshaw"
+      ],
+      "child_ids": [
+        "cathy-linton"
       ],
       "kind": "marriage",
       "dates": "Apr 1783-Mar 1784",
       "label": "married",
-      "children": [
-        "cathy-linton"
-      ],
-      "certainty": "canonical",
       "note": "Short union at Gimmerton Chapel ended by Catherine’s death at Cathy’s birth.",
       "locator": "Ch. 9, 16",
       "refs": [
         "wh-ch09",
         "wh-ch16",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-heathcliff-isabella",
-      "partners": [
+      "partner_ids": [
         "heathcliff",
         "isabella-linton"
+      ],
+      "child_ids": [
+        "linton-heathcliff"
       ],
       "kind": "marriage",
       "dates": "Feb 1784-June 1797",
       "label": "eloped",
-      "children": [
-        "linton-heathcliff"
-      ],
-      "certainty": "canonical",
       "note": "Elopement bringing Thrushcross Grange’s entailment within Heathcliff’s reach.",
       "locator": "Ch. 12-13, 17-18",
       "refs": [
@@ -1328,233 +1333,231 @@
         "wh-ch13",
         "wh-ch17",
         "wh-ch18"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-linton-cathy",
-      "partners": [
+      "partner_ids": [
         "linton-heathcliff",
         "cathy-linton"
       ],
       "kind": "marriage",
       "dates": "Aug-Oct 1801",
       "label": "forced marriage",
-      "children": [],
-      "certainty": "canonical",
       "note": "Coerced union performed during Cathy’s five-day lockup just before Edgar Linton dies.",
       "locator": "Ch. 27-28, 30",
       "refs": [
         "wh-ch27",
         "wh-ch28",
         "wh-ch30"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "union-hareton-cathy",
-      "partners": [
+      "partner_ids": [
         "hareton-earnshaw",
         "cathy-linton"
       ],
       "kind": "planned",
       "dates": "New Year’s Day 1803",
       "label": "planned union",
-      "children": [],
-      "certainty": "inferred",
       "note": "Planned marriage reported by Nelly in September 1802 reuniting both estates cleanly.",
       "locator": "Ch. 34",
       "refs": [
         "wh-ch34",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "inferred"
     }
   ],
   "relationships": [
     {
       "id": "rel-earnshaw-adopt-heathcliff",
-      "from": "old-mr-earnshaw",
-      "to": "heathcliff",
+      "from_id": "old-mr-earnshaw",
+      "to_id": "heathcliff",
       "kind": "adoption",
       "layer": "structural",
       "label": "adopted foundling",
-      "certainty": "canonical",
       "note": "Carries the unnamed boy from Liverpool and names him after a dead Earnshaw son.",
       "locator": "Ch. 4",
       "refs": [
         "wh-ch04"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-earnshaw-halfbrother",
-      "from": "old-mr-earnshaw",
-      "to": "heathcliff",
+      "from_id": "old-mr-earnshaw",
+      "to_id": "heathcliff",
       "kind": "kin",
       "layer": "structural",
       "label": "possible natural son",
-      "certainty": "disputed",
       "note": "Critical conjecture linking Heathcliff to Old Earnshaw’s Liverpool journey; unproven in the text.",
       "locator": "Ch. 4",
       "refs": [
         "wh-ch04",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "rel-nelly-hindley-foster",
-      "from": "nelly-dean",
-      "to": "hindley-earnshaw",
+      "from_id": "nelly-dean",
+      "to_id": "hindley-earnshaw",
       "kind": "foster-sibling",
       "layer": "structural",
       "label": "foster-sister",
-      "certainty": "canonical",
       "note": "Nelly’s mother nursed Hindley, explaining why Nelly lingers inside Wuthering Heights as a trusted confidante.",
       "locator": "Ch. 8",
       "refs": [
         "wh-ch08"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-mother-hindley-nurse",
-      "from": "nellys-mother",
-      "to": "hindley-earnshaw",
+      "from_id": "nellys-mother",
+      "to_id": "hindley-earnshaw",
       "kind": "service",
       "layer": "structural",
       "label": "wet-nurse",
-      "certainty": "canonical",
       "note": "Ties the Dean family across two generations to the Earnshaw house.",
       "locator": "Ch. 4, 8",
       "refs": [
         "wh-ch04",
         "wh-ch08"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-mother-nelly",
-      "from": "nellys-mother",
-      "to": "nelly-dean",
+      "from_id": "nellys-mother",
+      "to_id": "nelly-dean",
       "kind": "kin",
       "layer": "structural",
       "label": "mother",
-      "certainty": "canonical",
       "note": "Brings Nelly into the farmhouse household from childhood.",
       "locator": "Ch. 4",
       "refs": [
         "wh-ch04"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-hindley-mortgage",
-      "from": "hindley-earnshaw",
-      "to": "heathcliff",
+      "from_id": "hindley-earnshaw",
+      "to_id": "heathcliff",
       "kind": "mortgage",
       "layer": "structural",
       "label": "mortgaged Heights",
-      "certainty": "canonical",
       "note": "Every yard of Wuthering Heights is pledged to Heathcliff, who takes possession when Hindley dies.",
       "locator": "Ch. 17",
       "refs": [
         "wh-ch17",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-linton-entail-isabella",
-      "from": "old-mr-linton",
-      "to": "isabella-linton",
+      "from_id": "old-mr-linton",
+      "to_id": "isabella-linton",
       "kind": "entail",
       "layer": "structural",
       "label": "tail-male entail",
-      "certainty": "canonical",
       "note": "In default of Edgar’s son, Thrushcross Grange settles upon Isabella’s male issue.",
       "locator": "Ch. 28",
       "refs": [
         "wh-ch28",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-isabella-entail-linton",
-      "from": "isabella-linton",
-      "to": "linton-heathcliff",
+      "from_id": "isabella-linton",
+      "to_id": "linton-heathcliff",
       "kind": "entail",
       "layer": "structural",
       "label": "entail carrier",
-      "certainty": "canonical",
       "note": "Passes the settled estate claim to her frail son born in the South.",
       "locator": "Ch. 17, 28",
       "refs": [
         "wh-ch17",
         "wh-ch28",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-linton-will-heathcliff",
-      "from": "linton-heathcliff",
-      "to": "heathcliff",
+      "from_id": "linton-heathcliff",
+      "to_id": "heathcliff",
       "kind": "will",
       "layer": "structural",
       "label": "coerced will",
-      "certainty": "canonical",
       "note": "Leaves personal property to Heathcliff; minor status bars devising real estate, yet Heathcliff holds the Grange.",
       "locator": "Ch. 30",
       "refs": [
         "wh-ch30",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-heathcliff-bribe-green",
-      "from": "heathcliff",
-      "to": "mr-green",
+      "from_id": "heathcliff",
+      "to_id": "mr-green",
       "kind": "bribery",
       "layer": "structural",
       "label": "bribed solicitor",
-      "certainty": "canonical",
       "note": "Pays Green to linger in Gimmerton until Edgar dies before amending his trust.",
       "locator": "Ch. 28",
       "refs": [
         "wh-ch28",
         "wh-res-sanger"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-heathcliff-bribe-sexton",
-      "from": "heathcliff",
-      "to": "gimmerton-sexton",
+      "from_id": "heathcliff",
+      "to_id": "gimmerton-sexton",
       "kind": "bribery",
       "layer": "structural",
       "label": "coffin-panel pact",
-      "certainty": "canonical",
       "note": "Uncovers Catherine’s grave and secures a promise to slide both inner panels open after death.",
       "locator": "Ch. 29",
       "refs": [
         "wh-ch29"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-heathcliff-ward-hareton",
-      "from": "heathcliff",
-      "to": "hareton-earnshaw",
+      "from_id": "heathcliff",
+      "to_id": "hareton-earnshaw",
       "kind": "ward",
       "layer": "structural",
       "label": "dispossessed ward",
-      "certainty": "canonical",
       "note": "Keeps Hindley’s son illiterate and working the yard yet mirrors Heathcliff’s own degraded youth.",
       "locator": "Ch. 17, 24, 33",
       "refs": [
         "wh-ch17",
         "wh-ch24",
         "wh-ch33"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-heathcliff-catherine-love",
-      "from": "heathcliff",
-      "to": "catherine-earnshaw",
+      "from_id": "heathcliff",
+      "to_id": "catherine-earnshaw",
       "kind": "obsession",
       "layer": "narrative",
       "label": "soul-bond & grief",
-      "certainty": "canonical",
       "note": "Lifelong devotion driving vengeance against Hindley, Edgar, and their children.",
       "locator": "Ch. 9, 15, 29, 34",
       "refs": [
@@ -1562,235 +1565,200 @@
         "wh-ch15",
         "wh-ch29",
         "wh-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-heathcliff-apparition",
-      "from": "heathcliff",
-      "to": "catherine-apparition",
+      "from_id": "heathcliff",
+      "to_id": "catherine-apparition",
       "kind": "apparition",
       "layer": "narrative",
       "label": "window summons",
-      "certainty": "disputed",
       "note": "Cries into the storm after Lockwood’s dream and later dies gazing through the flapping lattice.",
       "locator": "Ch. 3, 34",
       "refs": [
         "wh-ch03",
         "wh-ch34"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "rel-lockwood-apparition",
-      "from": "mr-lockwood",
-      "to": "catherine-apparition",
+      "from_id": "mr-lockwood",
+      "to_id": "catherine-apparition",
       "kind": "apparition",
       "layer": "narrative",
       "label": "storm nightmare",
-      "certainty": "disputed",
       "note": "Clutches an ice-cold wrist outside the oak box-bed window during sleep.",
       "locator": "Ch. 3",
       "refs": [
         "wh-ch03"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "rel-lockwood-branderham",
-      "from": "mr-lockwood",
-      "to": "jabez-branderham",
+      "from_id": "mr-lockwood",
+      "to_id": "jabez-branderham",
       "kind": "dream",
       "layer": "narrative",
       "label": "sermon dream",
-      "certainty": "canonical",
       "note": "Dreams Joseph drags him to Gimmerden Sough chapel for an endless sermon.",
       "locator": "Ch. 3",
       "refs": [
         "wh-ch03"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-lockwood-heathcliff-tenant",
-      "from": "mr-lockwood",
-      "to": "heathcliff",
+      "from_id": "mr-lockwood",
+      "to_id": "heathcliff",
       "kind": "tenancy",
       "layer": "structural",
       "label": "tenant / landlord",
-      "certainty": "canonical",
       "note": "Rents Thrushcross Grange from November 1801 and gives notice in January 1802.",
       "locator": "Ch. 1, 31",
       "refs": [
         "wh-ch01",
         "wh-ch31"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-lockwood-nelly-narration",
-      "from": "nelly-dean",
-      "to": "mr-lockwood",
+      "from_id": "nelly-dean",
+      "to_id": "mr-lockwood",
       "kind": "narration",
       "layer": "narrative",
       "label": "oral chronicle",
-      "certainty": "canonical",
       "note": "Tells thirty years of Earnshaw and Linton history beside Lockwood’s sickroom fire.",
       "locator": "Ch. 4-34",
       "refs": [
         "wh-ch04",
         "wh-ch10",
         "wh-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-shielders-linton",
-      "from": "curate-shielders",
-      "to": "old-mr-linton",
+      "from_id": "curate-shielders",
+      "to_id": "old-mr-linton",
       "kind": "informant",
       "layer": "narrative",
       "label": "parish report",
-      "certainty": "canonical",
       "note": "Warns magistrate Linton that Hindley neglects young Catherine’s upbringing.",
       "locator": "Ch. 6",
       "refs": [
         "wh-ch06"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-robert-linton",
-      "from": "robert",
-      "to": "old-mr-linton",
+      "from_id": "robert",
+      "to_id": "old-mr-linton",
       "kind": "service",
       "layer": "narrative",
       "label": "Grange guard",
-      "certainty": "canonical",
       "note": "Looses bulldog Skulker on the two window-spies suspecting a rent robbery.",
       "locator": "Ch. 6",
       "refs": [
         "wh-ch06"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-cathy-michael",
-      "from": "cathy-linton",
-      "to": "michael-groom",
+      "from_id": "cathy-linton",
+      "to_id": "michael-groom",
       "kind": "bribery",
       "layer": "narrative",
       "label": "midnight pony bribe",
-      "certainty": "canonical",
       "note": "Trades books and favours so Michael saddles Minny for secret winter visits.",
       "locator": "Ch. 24",
       "refs": [
         "wh-ch24"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-joseph-heathcliff",
-      "from": "joseph",
-      "to": "heathcliff",
+      "from_id": "joseph",
+      "to_id": "heathcliff",
       "kind": "service",
       "layer": "narrative",
       "label": "farmhand steward",
-      "certainty": "canonical",
       "note": "Stays at the Heights through every change of owner, scolding newcomers in broad Yorkshire.",
       "locator": "Ch. 1-3, 17, 32-34",
       "refs": [
         "wh-ch01",
         "wh-ch17",
         "wh-ch32"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-zillah-heathcliff",
-      "from": "zillah",
-      "to": "heathcliff",
+      "from_id": "zillah",
+      "to_id": "heathcliff",
       "kind": "service",
       "layer": "narrative",
       "label": "housekeeper",
-      "certainty": "canonical",
       "note": "Keeps the Heights from 1797 to early 1802 before Nelly replaces her.",
       "locator": "Ch. 2-3, 30, 32",
       "refs": [
         "wh-ch02",
         "wh-ch03",
         "wh-ch32"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-kenneth-hindley",
-      "from": "dr-kenneth",
-      "to": "hindley-earnshaw",
+      "from_id": "dr-kenneth",
+      "to_id": "hindley-earnshaw",
       "kind": "physician",
       "layer": "narrative",
       "label": "village doctor",
-      "certainty": "canonical",
       "note": "Warns about Frances’s consumption and reports Hindley’s solitary death.",
       "locator": "Ch. 8, 17",
       "refs": [
         "wh-ch08",
         "wh-ch17"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-kenneth-heathcliff",
-      "from": "dr-kenneth",
-      "to": "heathcliff",
+      "from_id": "dr-kenneth",
+      "to_id": "heathcliff",
       "kind": "physician",
       "layer": "narrative",
       "label": "baffled physician",
-      "certainty": "canonical",
       "note": "Turned away from the locked door and unable to name Heathcliff’s final disorder.",
       "locator": "Ch. 34",
       "refs": [
         "wh-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "rel-cathy-hareton-tutor",
-      "from": "cathy-linton",
-      "to": "hareton-earnshaw",
+      "from_id": "cathy-linton",
+      "to_id": "hareton-earnshaw",
       "kind": "reconciliation",
       "layer": "narrative",
       "label": "teaches to read",
-      "certainty": "canonical",
       "note": "Replaces scorn with friendship beside the currant-bush garden, healing two generations’ feud.",
       "locator": "Ch. 32-33",
       "refs": [
         "wh-ch32",
         "wh-ch33"
-      ]
-    }
-  ],
-  "tours": [
-    {
-      "id": "tour-earnshaw-inheritance",
-      "title": "Earnshaw & Heights Inheritance",
-      "stops": [
-        "old-mr-earnshaw",
-        "hindley-earnshaw",
-        "heathcliff",
-        "hareton-earnshaw"
       ],
-      "note": "Trace how an impulsive Liverpool adoption turns Hindley’s debt into Heathcliff’s mortgage over the 1500 house."
-    },
-    {
-      "id": "tour-linton-entailment",
-      "title": "Linton Entailment & Capture",
-      "stops": [
-        "old-mr-linton",
-        "edgar-linton",
-        "isabella-linton",
-        "linton-heathcliff",
-        "mr-green"
-      ],
-      "note": "Follow the tail-male settlement through Isabella’s elopement, Linton’s coerced will, and Green’s paid delay."
-    },
-    {
-      "id": "tour-second-gen-reunion",
-      "title": "Second-Generation Reunion",
-      "stops": [
-        "catherine-earnshaw",
-        "cathy-linton",
-        "hareton-earnshaw",
-        "nelly-dean"
-      ],
-      "note": "Compare elder Catherine’s torn loyalties with her daughter’s quiet restoration of Hareton’s books and name."
+      "certainty": "canonical"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "custody_chains": [
     {
       "id": "cust-santa-charita",
@@ -8,8 +8,14 @@
       "origin_locator": "Ch. 2, p. 27",
       "transitions": [
         {
-          "from_holder": "Spanish merchant owners & El capitán",
-          "to_holder": "Captain Abraham Burt (via Macérer)",
+          "from": {
+            "label": "Spanish merchant owners & El capitán",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Abraham Burt (via Macérer)",
+            "kind": "group"
+          },
           "event": "captured and renamed Weald",
           "locator": "Ch. 5, pp. 51–58",
           "note": "Burt kills El capitán, sets Señor adrift, renames the brig after Surrey’s Weald, and refits her with two carronades.",
@@ -19,8 +25,14 @@
           ]
         },
         {
-          "from_holder": "Captain Abraham Burt",
-          "to_holder": "Captain Lesage’s planted ambush crew",
+          "from": {
+            "id": "burt",
+            "label": "Captain Abraham Burt"
+          },
+          "to": {
+            "label": "Captain Lesage’s planted ambush crew",
+            "kind": "group"
+          },
           "event": "seized at Río Hato",
           "locator": "Ch. 33–34, pp. 302–306",
           "note": "After sailing ahead from Port Royal to Burt’s Pearl Coast hoard and fighting off Callao, Weald is lost in Lesage’s midnight ambush.",
@@ -49,8 +61,14 @@
       "origin_locator": "Ch. 6, p. 61",
       "transitions": [
         {
-          "from_holder": "Spanish slaver captain",
-          "to_holder": "Captain Chris (prize master under Burt)",
+          "from": {
+            "label": "Spanish slaver captain",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris (prize master under Burt)",
+            "kind": "group"
+          },
           "event": "captured and renamed New Ark",
           "locator": "Ch. 6, pp. 61–69",
           "note": "Dated logbook confirms Chris’s 17th-century leap; Chris secretly frees Mahu and Big Ned while Lesage serves as first mate.",
@@ -59,8 +77,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris & prize crew",
-          "to_holder": "Port Royal buyers",
+          "from": {
+            "label": "Captain Chris & prize crew",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Port Royal buyers",
+            "kind": "group"
+          },
           "event": "sold at auction",
           "locator": "Ch. 7, pp. 71–75",
           "note": "Ship and enslaved captives (including Azuka to Lesage) are sold in Port Royal for shares.",
@@ -83,8 +107,14 @@
       "origin_locator": "Ch. 7, p. 75",
       "transitions": [
         {
-          "from_holder": "Port Royal seller",
-          "to_holder": "Captain Chris",
+          "from": {
+            "label": "Port Royal seller",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
           "event": "purchased and rigged with J-I-B sail",
           "locator": "Ch. 7, pp. 75–77",
           "note": "Chris buys the swift cutter and drafts a triangular headsail labeled J, I, and B from Fr. Luis’s geometry.",
@@ -93,8 +123,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Captain Abraham Burt",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "id": "burt",
+            "label": "Captain Abraham Burt"
+          },
           "event": "confiscated at Tortuga",
           "locator": "Ch. 7, pp. 77–79",
           "note": "When Chris refuses pirate articles, Burt seizes Windward and maroons Chris on Hispaniola.",
@@ -103,8 +139,14 @@
           ]
         },
         {
-          "from_holder": "Captain Abraham Burt",
-          "to_holder": "Captain Lesage",
+          "from": {
+            "id": "burt",
+            "label": "Captain Abraham Burt"
+          },
+          "to": {
+            "id": "lesage",
+            "label": "Captain Lesage"
+          },
           "event": "given as command",
           "locator": "Ch. 19, pp. 185–187",
           "note": "Burt hands Windward to Lesage, putting Chris’s own sail innovation under his future rival.",
@@ -126,8 +168,14 @@
       "origin_locator": "Ch. 9, p. 97",
       "transitions": [
         {
-          "from_holder": "Spanish crown (San Domingo)",
-          "to_holder": "Melind, then Captain Chris",
+          "from": {
+            "label": "Spanish crown (San Domingo)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Melind, then Captain Chris",
+            "kind": "group"
+          },
           "event": "boarded by piragua",
           "locator": "Ch. 9–10, pp. 97–108",
           "note": "22-gun warship seized at San Domingo; Melind dies and Chris defeats Yancy to win election.",
@@ -137,8 +185,14 @@
           ]
         },
         {
-          "from_holder": "Spanish merchant crew",
-          "to_holder": "Captain Paul Jarden (prize Rosa)",
+          "from": {
+            "label": "Spanish merchant crew",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Paul Jarden (prize Rosa)",
+            "kind": "group"
+          },
           "event": "captured off Hispaniola",
           "locator": "Ch. 12–13, pp. 120–133",
           "note": "Prize sloop Rosa frees Willy, hosts Azuka’s ‘rital’ warning and Michet’s execution, and is later sold.",
@@ -148,8 +202,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Captain Rombeau",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "id": "rombeau",
+            "label": "Captain Rombeau"
+          },
           "event": "promoted to command Magdelena",
           "locator": "Ch. 17, p. 168",
           "note": "Chris shifts his chest to Castillo Blanco and promotes Rombeau to captain Magdelena through Callao until Lesage’s Río Hato ambush.",
@@ -181,8 +241,14 @@
       "origin_locator": "Ch. 15, p. 149",
       "transitions": [
         {
-          "from_holder": "Don José de Santiago & Capt. Carlos Ojeda",
-          "to_holder": "Captain Rombeau, then Captain Chris",
+          "from": {
+            "label": "Don José de Santiago & Capt. Carlos Ojeda",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Rombeau, then Captain Chris",
+            "kind": "group"
+          },
           "event": "captured and claimed as flagship",
           "locator": "Ch. 15–17, pp. 149–168",
           "note": "Sleek white fore-and-aft galley concealing Estrellita behind twin shallow cabinets and Jaime inside a keel smuggling void.",
@@ -193,8 +259,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Destroyed by fire at Cow Island",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Destroyed by fire at Cow Island",
+            "kind": "lost"
+          },
           "event": "burned after Jaime’s murders",
           "locator": "Ch. 23, pp. 215–222",
           "note": "After five bare-handed strangulations including Don José and Pete, flames consume both galley and stowaway Jaime.",
@@ -220,8 +292,14 @@
       "origin_locator": "Ch. 22, p. 209",
       "transitions": [
         {
-          "from_holder": "Spanish crew off Cuba",
-          "to_holder": "Captain Chris (Novia first up rope)",
+          "from": {
+            "label": "Spanish crew off Cuba",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris (Novia first up rope)",
+            "kind": "group"
+          },
           "event": "boarded and taken to Cow Island",
           "locator": "Ch. 22–23, pp. 209–222",
           "note": "Still called Vincente through Ch. 23 as Castillo Blanco burns.",
@@ -231,8 +309,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Flagship Santa Sabina de Roma (Sabina)",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Flagship Santa Sabina de Roma (Sabina)",
+            "kind": "group"
+          },
           "event": "renamed for Sabina at Pearls",
           "locator": "Ch. 24, pp. 228–232",
           "note": "Serves as Chris’s flagship through Portobello, Maracaibo, Magellan, and Callao before Lesage’s ambush.",
@@ -262,8 +346,14 @@
       "origin_locator": "Ch. 24, p. 227",
       "transitions": [
         {
-          "from_holder": "Spanish owners",
-          "to_holder": "Captain Gosling (Snow Lady)",
+          "from": {
+            "label": "Spanish owners",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Gosling (Snow Lady)",
+            "kind": "group"
+          },
           "event": "captured and renamed",
           "locator": "Ch. 24, p. 227; Ch. 28, p. 265",
           "note": "Gosling captures Nieves, reads intercepted Maracaibo dispatches, and sails her as Snow Lady.",
@@ -273,8 +363,14 @@
           ]
         },
         {
-          "from_holder": "Maracaibo prizes & inner fleet",
-          "to_holder": "Harker (Princess), Red Jack (Fancy), Tom Jackson (Rescue)",
+          "from": {
+            "label": "Maracaibo prizes & inner fleet",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Harker (Princess), Red Jack (Fancy), Tom Jackson (Rescue)",
+            "kind": "group"
+          },
           "event": "assembled into Burt’s Pacific fleet",
           "locator": "Ch. 30–31, pp. 284–290",
           "note": "Forms Burt’s core four-captain escort squadron through Maracaibo and Magellan.",
@@ -300,8 +396,14 @@
       "origin_locator": "Ch. 31, p. 290",
       "transitions": [
         {
-          "from_holder": "Nicaragua Pearl Islands muster",
-          "to_holder": "Pacific off Callao",
+          "from": {
+            "label": "Nicaragua Pearl Islands muster",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Pacific off Callao",
+            "kind": "group"
+          },
           "event": "seven-ship Magellan crossing",
           "locator": "Ch. 31–32, pp. 288–298",
           "note": "Weald, Sabina, Magdelena, Snow Lady, Princess, Fancy, and Rescue round Magellan without Lesage and battle three Spanish treasure galleons.",
@@ -311,8 +413,14 @@
           ]
         },
         {
-          "from_holder": "Spanish treasure squadron",
-          "to_holder": "Peruvian bullion haul ashore",
+          "from": {
+            "label": "Spanish treasure squadron",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Peruvian bullion haul ashore",
+            "kind": "group"
+          },
           "event": "Callao broadside victory",
           "locator": "Ch. 32–33, pp. 295–302",
           "note": "Sabina and consorts take silver at steep cost including Azuka’s death, only to lose the haul at Río Hato.",
@@ -336,8 +444,14 @@
       "origin_locator": "Ch. 21, p. 203",
       "transitions": [
         {
-          "from_holder": "Tortuga anchorage",
-          "to_holder": "Río Hato Pacific coast",
+          "from": {
+            "label": "Tortuga anchorage",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Río Hato Pacific coast",
+            "kind": "group"
+          },
           "event": "unexplained 4-ship arrival",
           "locator": "Ch. 21, p. 203; Ch. 33–34, pp. 302–306",
           "note": "Absent from Portobello and Magellan, Lesage sweeps into Río Hato with four warships and a hundred planted crewmen.",
@@ -348,8 +462,14 @@
           ]
         },
         {
-          "from_holder": "Veracruz seller",
-          "to_holder": "Captain Chris (solo sloop)",
+          "from": {
+            "label": "Veracruz seller",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris (solo sloop)",
+            "kind": "group"
+          },
           "event": "purchased for hoard run and hurricane-wrecked",
           "locator": "Ch. 34, pp. 311–312",
           "note": "Five days out alone from Veracruz, Chris’s sloop breaks up in a hurricane and modern fishermen rescue him.",
@@ -372,8 +492,14 @@
       "origin_locator": "Ch. 8, p. 86",
       "transitions": [
         {
-          "from_holder": "Captain Chris (marooned share)",
-          "to_holder": "Valentin (mountain bone cave)",
+          "from": {
+            "label": "Captain Chris (marooned share)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Valentin (mountain bone cave)",
+            "kind": "group"
+          },
           "event": "gifted upon leaving Hispaniola",
           "locator": "Ch. 8, pp. 86–91",
           "note": "Chris leaves his spare musket with Valentin before joining Melind’s buccaneers.",
@@ -382,8 +508,14 @@
           ]
         },
         {
-          "from_holder": "Valentin’s cave",
-          "to_holder": "Sealed inside stone-walled cave",
+          "from": {
+            "label": "Valentin’s cave",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Sealed inside stone-walled cave",
+            "kind": "group"
+          },
           "event": "found present and empty beside two corpses",
           "locator": "Ch. 21, pp. 204–205",
           "note": "Single-shot gifted musket lies discharged beside desiccated Valentin and Francine, leaving ambush vs. suicide unresolved.",
@@ -408,8 +540,14 @@
       "origin_locator": "Ch. 11, p. 116",
       "transitions": [
         {
-          "from_holder": "Dutch merchant Vanderhorst",
-          "to_holder": "Captain Chris (at pistol point)",
+          "from": {
+            "label": "Dutch merchant Vanderhorst",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris (at pistol point)",
+            "kind": "group"
+          },
           "event": "coerced bill of sale",
           "locator": "Ch. 11, pp. 114–116",
           "note": "Chris forces Vanderhorst to sign over Azuka for a single doubloon outside Spanish Town.",
@@ -418,8 +556,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Azuka",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "id": "azuka",
+            "label": "Azuka"
+          },
           "event": "handwritten French freedom paper",
           "locator": "Ch. 11, pp. 116–117",
           "note": "Chris drafts Azuka’s emancipation himself in French—legally fragile on Dutch/British islands yet honored aboard ship until her death off Callao.",
@@ -442,8 +586,14 @@
       "origin_locator": "Ch. 5, p. 58",
       "transitions": [
         {
-          "from_holder": "Captain Abraham Burt (blue coat pocket)",
-          "to_holder": "Captain Chris",
+          "from": {
+            "label": "Captain Abraham Burt (blue coat pocket)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
           "event": "passed with dying smile at Río Hato",
           "locator": "Ch. 33, p. 304",
           "note": "Gut-shot in Lesage’s ambush, Burt smiles and slips his Pearl Coast charts from his blue coat into Chris’s hand.",
@@ -453,8 +603,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Read overland in Managua",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Read overland in Managua",
+            "kind": "group"
+          },
           "event": "reverse-side digging instructions decoded",
           "locator": "Ch. 34, pp. 307–309",
           "note": "Digging notes on the back locate Burt’s Surrey hoard on two cays off eastern Nicaragua, inspiring Chris’s ill-fated solo voyage.",
@@ -480,8 +636,14 @@
       "origin_locator": "Ch. 19, p. 182",
       "transitions": [
         {
-          "from_holder": "Don José de Santiago (aboard Magdelena)",
-          "to_holder": "Honest Port Royal ship chandler",
+          "from": {
+            "label": "Don José de Santiago (aboard Magdelena)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Honest Port Royal ship chandler",
+            "kind": "group"
+          },
           "event": "vetted and dispatched",
           "locator": "Ch. 19, pp. 182–186; Ch. 21, p. 202",
           "note": "Chris reviews three ransom letters to Spain before Don José is strangled by Jaime at Cow Island.",
@@ -507,8 +669,14 @@
       "origin_locator": "Ch. 25, p. 235",
       "transitions": [
         {
-          "from_holder": "Fallen sailor Paddy Quilligan",
-          "to_holder": "Captain Chris",
+          "from": {
+            "label": "Fallen sailor Paddy Quilligan",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
           "event": "kept after Quilligan’s death",
           "locator": "Ch. 25, p. 235",
           "note": "Small Catholic cross recovered from deceased Irish crewman.",
@@ -517,8 +685,14 @@
           ]
         },
         {
-          "from_holder": "Captain Chris",
-          "to_holder": "Pinkie (albino Kuna scout)",
+          "from": {
+            "label": "Captain Chris",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Pinkie (albino Kuna scout)",
+            "kind": "group"
+          },
           "event": "gifted during Darien advance",
           "locator": "Ch. 25, pp. 238–240; Ch. 26, p. 252",
           "note": "Chris hangs the gold cross around Pinkie’s neck; she treats the gift as cementing her claim as one of his wives.",
@@ -542,8 +716,14 @@
       "origin_locator": "Ch. 1, p. 22",
       "transitions": [
         {
-          "from_holder": "Colonial Havana market vendor",
-          "to_holder": "Runaway Chris",
+          "from": {
+            "label": "Colonial Havana market vendor",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Runaway Chris",
+            "kind": "group"
+          },
           "event": "snatched hungry from stall",
           "locator": "Ch. 1, p. 22",
           "note": "Starving outside the monastery gate, Chris steals a roast chicken in colonial Havana.",
@@ -552,8 +732,14 @@
           ]
         },
         {
-          "from_holder": "Brother Ignacio",
-          "to_holder": "Havana market vendor",
+          "from": {
+            "id": "ignacio",
+            "label": "Brother Ignacio"
+          },
+          "to": {
+            "label": "Havana market vendor",
+            "kind": "group"
+          },
           "event": "secretly settled afterward",
           "locator": "Ch. 34, p. 310",
           "note": "Hired in Veracruz to guard Sabina, Ignacio grins and admits he paid the Havana stall for Chris’s chicken—tightening the open time-loop clue.",
@@ -575,8 +761,14 @@
       "origin_locator": "Ch. 28, p. 266",
       "transitions": [
         {
-          "from_holder": "Long Pierre & Sabina (family surname)",
-          "to_holder": "Disguised Captain Chris",
+          "from": {
+            "label": "Long Pierre & Sabina (family surname)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Disguised Captain Chris",
+            "kind": "group"
+          },
           "event": "forged at Curaçao",
           "locator": "Ch. 28–29, pp. 266–275",
           "note": "Combining Sabina’s noble surname with Long Pierre’s carved wax stamp lets Chris pose as a Havana Spanish officer to inspect Pigeon Island Fort.",
@@ -599,11 +791,6 @@
       "id": "th-preface-michet",
       "title": "Preface handshake murder vs. Ch. 13 Michet killing",
       "kind": "narrator_contradiction",
-      "tier": "canonical",
-      "units": [
-        "u01-preface",
-        "u14-ch13"
-      ],
       "planted_locator": "Preface, pp. 14–15",
       "payoff_locator": "Ch. 13, pp. 132–133",
       "surface_claim": "Father Chris tells his Saturday guest the killing occurred amid a fifty-man deck fight and later writes Michet died in that battle.",
@@ -611,21 +798,13 @@
       "refs": [
         "pf-preface",
         "pf-ch13"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-ignacio-chicken-loop",
       "title": "Monastery watches, Ignacio’s tears, Havana chicken & Veracruz likeness",
       "kind": "foreshadow_payoff",
-      "tier": "inferred",
-      "units": [
-        "u02-ch01",
-        "u03-ch02",
-        "u16-ch15",
-        "u22-ch21",
-        "u35-ch34",
-        "u36-glossary"
-      ],
       "planted_locator": "Ch. 1, pp. 18–25",
       "payoff_locator": "Ch. 34, pp. 309–312; Glossary, p. 318",
       "surface_claim": "Watches disappear at the Cuban abbey, silent Brother Ignacio weeps at departure, and hungry Chris steals a colonial Havana roast chicken.",
@@ -637,22 +816,13 @@
         "pf-ch21",
         "pf-ch34",
         "pf-glossary"
-      ]
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "th-parish-name-slip",
       "title": "Modern parish name slip: Our Lady of Bethlehem vs. Holy Family",
       "kind": "narrator_contradiction",
-      "tier": "canonical",
-      "units": [
-        "u02-ch01",
-        "u15-ch14",
-        "u21-ch20",
-        "u22-ch21",
-        "u23-ch22",
-        "u31-ch30",
-        "u36-glossary"
-      ],
       "planted_locator": "Ch. 14, p. 139; Ch. 20, p. 191",
       "payoff_locator": "Ch. 21, p. 205; Glossary, p. 318",
       "surface_claim": "Father Chris transfers from urban Saint Teresa’s to pastor emeritus Fr. Wahl’s rural parish.",
@@ -665,26 +835,13 @@
         "pf-ch22",
         "pf-ch30",
         "pf-glossary"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-sabina-estrellita-swap",
       "title": "Coruña mistress-and-maid swap: Estrellita vs. Sabina Guzmán",
       "kind": "disguise_unmasking",
-      "tier": "canonical",
-      "units": [
-        "u05-ch04",
-        "u10-ch09",
-        "u11-ch10",
-        "u12-ch11",
-        "u13-ch12",
-        "u16-ch15",
-        "u17-ch16",
-        "u18-ch17",
-        "u19-ch18",
-        "u20-ch19",
-        "u34-ch33"
-      ],
       "planted_locator": "Ch. 4, pp. 44–50",
       "payoff_locator": "Ch. 18, p. 176; Ch. 19, pp. 183–185; Ch. 33, p. 301",
       "surface_claim": "Chris assumes the disguised boy aboard Magdelena is Coruña maid Estrellita and calls her Novia.",
@@ -701,27 +858,13 @@
         "pf-ch18",
         "pf-ch19",
         "pf-ch33"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-lesage-anachronism-hole",
       "title": "Lesage’s killings, ‘rital’ slang, missing rudder & 4-ship Río Hato hole",
       "kind": "unexplained_reappearance",
-      "tier": "disputed",
-      "units": [
-        "u07-ch06",
-        "u08-ch07",
-        "u09-ch08",
-        "u12-ch11",
-        "u14-ch13",
-        "u20-ch19",
-        "u22-ch21",
-        "u25-ch24",
-        "u28-ch27",
-        "u32-ch31",
-        "u34-ch33",
-        "u35-ch34"
-      ],
       "planted_locator": "Ch. 6–8, pp. 64–88; Ch. 13, p. 130",
       "payoff_locator": "Ch. 33–34, pp. 301–306",
       "surface_claim": "At Pacific Río Hato, Lesage claims an unshipped rudder made him miss Portobello before he pursued Burt south.",
@@ -740,17 +883,13 @@
         "pf-ch33",
         "pf-ch34",
         "sec-contastorie"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "th-valentin-cave-forensics",
       "title": "Valentin’s cave: empty gifted musket & Lesage’s uncollected bounty",
       "kind": "callback",
-      "tier": "disputed",
-      "units": [
-        "u09-ch08",
-        "u22-ch21"
-      ],
       "planted_locator": "Ch. 8, pp. 83–91",
       "payoff_locator": "Ch. 21, pp. 204–205",
       "surface_claim": "Grieving Chris seals Valentin’s limestone cave without naming who killed his friend and dog.",
@@ -760,23 +899,13 @@
         "pf-ch21",
         "sec-urth-5248",
         "sec-goodbye-old-buddy"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "th-jaime-stowaway-fire",
       "title": "Jaime Guzmán’s five-victim stowaway reign & Castillo Blanco fire",
       "kind": "foreshadow_payoff",
-      "tier": "canonical",
-      "units": [
-        "u03-ch02",
-        "u16-ch15",
-        "u17-ch16",
-        "u18-ch17",
-        "u19-ch18",
-        "u21-ch20",
-        "u23-ch22",
-        "u24-ch23"
-      ],
       "planted_locator": "Ch. 2, p. 31; Ch. 16, pp. 157–162",
       "payoff_locator": "Ch. 23, pp. 215–222",
       "surface_claim": "Don José alleges ruined Jaime Guzmán leapt overboard ten days outside Coruña.",
@@ -790,31 +919,13 @@
         "pf-ch20",
         "pf-ch22",
         "pf-ch23"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-ship-renamings",
       "title": "Complete ship custody & renaming chains",
       "kind": "custody_transfer",
-      "tier": "canonical",
-      "units": [
-        "u03-ch02",
-        "u04-ch03",
-        "u06-ch05",
-        "u07-ch06",
-        "u08-ch07",
-        "u10-ch09",
-        "u13-ch12",
-        "u16-ch15",
-        "u23-ch22",
-        "u24-ch23",
-        "u25-ch24",
-        "u29-ch28",
-        "u32-ch31",
-        "u33-ch32",
-        "u35-ch34",
-        "u36-glossary"
-      ],
       "planted_locator": "Ch. 2–5, pp. 27–58",
       "payoff_locator": "Ch. 31–34, pp. 290–312; Glossary",
       "surface_claim": "Numerous merchantmen, slavers, and warships shift captains, flags, and names across the memoir.",
@@ -836,24 +947,13 @@
         "pf-ch32",
         "pf-ch34",
         "pf-glossary"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-mahu-ned-arc",
       "title": "Mahu & Big Ned: secretly freed Ch. 6 bloc to Puntarenas survival",
       "kind": "callback",
-      "tier": "canonical",
-      "units": [
-        "u07-ch06",
-        "u08-ch07",
-        "u20-ch19",
-        "u21-ch20",
-        "u23-ch22",
-        "u27-ch26",
-        "u29-ch28",
-        "u34-ch33",
-        "u35-ch34"
-      ],
       "planted_locator": "Ch. 6, pp. 68–69",
       "payoff_locator": "Ch. 33–34, pp. 301–311",
       "surface_claim": "Chris presents unchaining two enslaved Africans on New Ark as a tactical move to balance his prize crew.",
@@ -868,24 +968,13 @@
         "pf-ch28",
         "pf-ch33",
         "pf-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-azuka-arc",
       "title": "Azuka: Port Royal auction, gunpoint French paper, triangle & Callao death",
       "kind": "custody_transfer",
-      "tier": "canonical",
-      "units": [
-        "u07-ch06",
-        "u08-ch07",
-        "u12-ch11",
-        "u13-ch12",
-        "u14-ch13",
-        "u16-ch15",
-        "u25-ch24",
-        "u33-ch32",
-        "u34-ch33"
-      ],
       "planted_locator": "Ch. 6–7, pp. 64–75",
       "payoff_locator": "Ch. 33, p. 299",
       "surface_claim": "Chris prides himself on freeing Azuka at Spanish Town and honors her as the sole woman named among Callao’s dead.",
@@ -900,18 +989,13 @@
         "pf-ch24",
         "pf-ch32",
         "pf-ch33"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-dobkin-vote-contradiction",
       "title": "Dobkin’s Long Bay vote reversal & Santa Maria headcount jump",
       "kind": "narrator_contradiction",
-      "tier": "canonical",
-      "units": [
-        "u25-ch24",
-        "u27-ch26",
-        "u28-ch27"
-      ],
       "planted_locator": "Ch. 24, p. 228",
       "payoff_locator": "Ch. 27, p. 259",
       "surface_claim": "In Weald’s cabin after Santa Maria, Capt. Burt declares breakaway captain Dobkin had opposed raiding Maracaibo.",
@@ -920,20 +1004,13 @@
         "pf-ch24",
         "pf-ch26",
         "pf-ch27"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-hoodahs-crusoe-slip",
       "title": "Hoodahs (Crusoe’s Friday) & unprompted ‘North, Chris’",
       "kind": "identity_clue",
-      "tier": "canonical",
-      "units": [
-        "u28-ch27",
-        "u29-ch28",
-        "u30-ch29",
-        "u31-ch30",
-        "u32-ch31"
-      ],
       "planted_locator": "Ch. 29, pp. 270–274",
       "payoff_locator": "Ch. 30, p. 285; Ch. 31, p. 291",
       "surface_claim": "Chris frees a beaten Moskito slave who warns him of Pigeon Island’s ambush trench.",
@@ -944,28 +1021,13 @@
         "pf-ch29",
         "pf-ch30",
         "pf-ch31"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-anachronism-brackets",
       "title": "Superimposed historical brackets & temporal anachronisms (1665–1976)",
       "kind": "unexplained_anachronism",
-      "tier": "canonical",
-      "units": [
-        "u06-ch05",
-        "u07-ch06",
-        "u08-ch07",
-        "u14-ch13",
-        "u15-ch14",
-        "u20-ch19",
-        "u21-ch20",
-        "u22-ch21",
-        "u25-ch24",
-        "u27-ch26",
-        "u30-ch29",
-        "u34-ch33",
-        "u35-ch34"
-      ],
       "planted_locator": "Ch. 5, p. 58; Ch. 7, p. 76",
       "payoff_locator": "Ch. 26, p. 251; Ch. 29, p. 272; Ch. 34, p. 312",
       "surface_claim": "Chris recounts one continuous seventeenth-century pirate career framed by modern life.",
@@ -984,23 +1046,13 @@
         "pf-ch29",
         "pf-ch33",
         "pf-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-burt-pearls-hoard",
       "title": "Burt’s two-island Surrey hoard, early Port Royal sailing & dying smile",
       "kind": "foreshadow_payoff",
-      "tier": "canonical",
-      "units": [
-        "u06-ch05",
-        "u11-ch10",
-        "u25-ch24",
-        "u31-ch30",
-        "u32-ch31",
-        "u34-ch33",
-        "u35-ch34",
-        "u36-glossary"
-      ],
       "planted_locator": "Ch. 5, p. 58; Ch. 10, p. 109",
       "payoff_locator": "Ch. 33, p. 304; Ch. 34, pp. 307–308; Glossary, p. 318",
       "surface_claim": "Mortally shot at Río Hato after Lesage steals the Peruvian silver, Capt. Burt dies smiling.",
@@ -1014,28 +1066,13 @@
         "pf-ch33",
         "pf-ch34",
         "pf-glossary"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "th-wiseguy-priest-casuistry",
       "title": "Sicilian-American ‘capo’ ethos, modern violence & temporal casuistry",
       "kind": "moral_blindspot",
-      "tier": "canonical",
-      "units": [
-        "u01-preface",
-        "u02-ch01",
-        "u03-ch02",
-        "u07-ch06",
-        "u08-ch07",
-        "u09-ch08",
-        "u11-ch10",
-        "u12-ch11",
-        "u15-ch14",
-        "u18-ch17",
-        "u23-ch22",
-        "u25-ch24",
-        "u35-ch34"
-      ],
       "planted_locator": "Preface, pp. 13–15; Ch. 1, p. 18; Ch. 2, p. 29",
       "payoff_locator": "Ch. 34, p. 312",
       "surface_claim": "Father Chris frames his manuscript as a candid penitent’s account meant to explain his life plainly.",
@@ -1054,7 +1091,8 @@
         "pf-ch22",
         "pf-ch24",
         "pf-ch34"
-      ]
+      ],
+      "certainty": "canonical"
     }
   ],
   "hypotheses": [
@@ -1282,8 +1320,6 @@
     {
       "id": "vignette-watch-cross",
       "name": "Vanished watch and abbey cross",
-      "caption_title": "Vanished Watch & Abbey Cross",
-      "caption_subtitle": "Four lives on one card · Ignacio apart",
       "category": "genealogy_vignette",
       "textual_mechanics": "Pairs Chris’s four attested names on a single card while keeping Brother Ignacio separated across the vanishing-watch seam.",
       "material_and_emblem_description": "Pocket-watch bezel enclosing an inscribed abbey cross and frozen hands flanked by a separate dashed medallion representing Brother Ignacio.",
@@ -1299,8 +1335,6 @@
     {
       "id": "vignette-twin-masks",
       "name": "Twin masks and disputed compass",
-      "caption_title": "Twin Masks & Disputed Compass",
-      "caption_subtitle": "Forty-six cast · contested links marked",
       "category": "genealogy_vignette",
       "textual_mechanics": "Separates Sabina Guzmán from maid Estrellita while flagging secondary reader conjectures on Chris’s father and Valentin’s death.",
       "material_and_emblem_description": "Solid left heraldic shield mask paired against a dashed hollow right mask divided vertically by an upright compass needle.",
@@ -1310,851 +1344,6 @@
         "sec-urth-5248",
         "sec-contastorie",
         "sec-crookall"
-      ]
-    }
-  ],
-  "items": [
-    {
-      "id": "sh-santa-charita",
-      "name": "Santa Charita becomes Weald",
-      "title": "Santa Charita to Weald",
-      "text": "Macérer takes her (Ch. 5); Surrey",
-      "category": "vessel",
-      "stream": "command-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320",
-      "note": "Burt commands Macérer when capturing Chris’s Spanish brig Santa Charita (Ch. 5, p. 58), renaming her Weald and refitting her with two quarterdeck carronades.",
-      "refs": [
-        "pf-ch02",
-        "pf-ch03",
-        "pf-ch05",
-        "pf-ch31",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "sh-new-ark",
-      "name": "Duquesa de Corruna becomes New Ark",
-      "title": "Duquesa to New Ark",
-      "text": "17th-c. logbook; Mahu freed (Ch. 7)",
-      "category": "vessel",
-      "stream": "command-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 6–7, pp. 61–75; Glossary, p. 318",
-      "note": "Captured slaver whose dated logbook confirms Chris’s century jump (Ch. 6, p. 67); Chris secretly frees Mahu and Big Ned, then sells ship and captives at Port Royal.",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "sh-windward",
-      "name": "Windward and the J-I-B sail",
-      "title": "Windward · J-I-B sail",
-      "text": "Bought Ch. 7; Burt gives to Lesage",
-      "category": "vessel",
-      "stream": "command-line",
-      "lenses": [
-        "all",
-        "ships",
-        "clues"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 7, pp. 75–79; Ch. 19, p. 185",
-      "note": "Chris rigs Windward with a triangular headsail whose vertices J, I, and B recall Fr. Luis’s geometry; Burt seizes her at Tortuga and later gives command to Lesage.",
-      "refs": [
-        "pf-ch07",
-        "pf-ch19"
-      ]
-    },
-    {
-      "id": "sh-magdelena",
-      "name": "Magdelena (22 guns) and Rosa",
-      "title": "Magdelena and Rosa",
-      "text": "22 guns (Ch. 9); Rosa prize (Ch. 12)",
-      "category": "vessel",
-      "stream": "command-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120",
-      "note": "Spelled Magdelena across every chapter and Glossary (twenty 12-pounders, two 9-pounders); prize Rosa frees Willy and hosts Michet’s murder before sale.",
-      "refs": [
-        "pf-ch09",
-        "pf-ch11",
-        "pf-ch12",
-        "pf-ch13",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "sh-castillo",
-      "name": "Castillo Blanco burned at Cow Island",
-      "title": "Castillo Blanco · burned",
-      "text": "Secret wall; Cow Island fire (Ch. 23)",
-      "category": "vessel",
-      "stream": "command-line",
-      "lenses": [
-        "all",
-        "ships",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 15–18, 23, pp. 149–180, 215–222",
-      "note": "Rombeau takes Don José’s galley in Ch. 15; shallow cabinets hide Estrellita (Ch. 17) while a keel void hides Jaime across careening until the Ch. 23 blaze.",
-      "refs": [
-        "pf-ch15",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch23"
-      ]
-    },
-    {
-      "id": "sh-vincente-sabina",
-      "name": "San Vincente becomes Santa Sabina de Roma",
-      "title": "San Vincente to Sabina",
-      "text": "Boarded Ch. 22; flagship renamed for Novia",
-      "category": "vessel",
-      "stream": "fleet-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 22–24, pp. 207–228; Glossary, p. 319",
-      "note": "Still called Vincente through Ch. 23’s close, San Vincente de Zaragozza becomes Chris’s flagship Santa Sabina de Roma (Sabina) by the Pearl Islands muster.",
-      "refs": [
-        "pf-ch22",
-        "pf-ch23",
-        "pf-ch24",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "sh-snow-lady",
-      "name": "Snow Lady, Princess, Fancy and Rescue",
-      "title": "Snow Lady · Princess · Fancy",
-      "text": "Gosling’s Nieves prize, Harker, Red Jack, Jackson",
-      "category": "vessel",
-      "stream": "fleet-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 28, p. 265; Ch. 31, p. 290",
-      "note": "Gosling’s captured Nuestra Señora de las Nieves sails as Snow Lady beside Harker’s Princess, Red Jack’s Fancy, and Tom Jackson’s Rescue (omitted from Glossary).",
-      "refs": [
-        "pf-ch28",
-        "pf-ch30",
-        "pf-ch31"
-      ]
-    },
-    {
-      "id": "sh-pacific-seven",
-      "name": "Seven Pacific ships vs. three Callao galleons",
-      "title": "Seven vs. three off Callao",
-      "text": "San Felipo, Socorro, Zumaya; Azuka dies Ch. 33",
-      "category": "vessel",
-      "stream": "fleet-line",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 31–33, pp. 290–299",
-      "note": "Without Lesage, Burt’s seven vessels round Magellan to the Saddle Islands and wait ten exact days off Callao to engage San Felipo, Socorro, and Zumaya.",
-      "refs": [
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33"
-      ]
-    },
-    {
-      "id": "sh-solo-sloop",
-      "name": "Bretagne’s four ships and Chris’s solo sloop",
-      "title": "Bretagne (4 ships) and sloop",
-      "text": "Lesage’s ambush (Ch. 33); hurricane wreck (Ch. 34)",
-      "category": "vessel",
-      "stream": "fleet-line",
-      "lenses": [
-        "all",
-        "ships",
-        "clues"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 33–34, pp. 302–312",
-      "note": "Lesage turns up on the Pacific coast with four ships (Ch. 34, p. 306) to seize Burt’s fleet; later Chris’s lone Veracruz sloop wrecks five days out in a hurricane.",
-      "refs": [
-        "pf-ch33",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "cl-preface-michet",
-      "name": "Preface vs. Ch. 13: Michet",
-      "title": "Preface vs. Ch. 13: Michet murdered",
-      "text": "Claim: ‘in the same fight’ · Text: battle over; handshake trap; Jarden takes feet",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133",
-      "note": "Preface’s rectory murder (50 men, ‘one woman — I nearly forgot her’, two-handed handspike blow, friend taking feet) matches Michet’s post-battle execution on Rosa with Jarden.",
-      "refs": [
-        "pf-preface",
-        "pf-ch13"
-      ]
-    },
-    {
-      "id": "cl-sabina-swap",
-      "name": "Ch. 4–18: Estrellita unmasks Sabina",
-      "title": "Ch. 4–18: Soft hands unmask Sabina",
-      "text": "Claim: Novia is maid Estrellita · Text: twin cabinets, Catalan, warship skill",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 4, p. 45; Ch. 10, p. 109; Ch. 17–18, pp. 168–176",
-      "note": "Chris warns in Ch. 10 he missed a clue; flushing Estrellita from Castillo Blanco’s wall proves Novia is Sabina Guzmán, who tried to shoot Estrellita dead.",
-      "refs": [
-        "pf-ch04",
-        "pf-ch10",
-        "pf-ch11",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch20"
-      ]
-    },
-    {
-      "id": "cl-jaime-stowaway",
-      "name": "Ch. 16–23: Jaime’s stowaway murders",
-      "title": "Ch. 16–23: Pilar refutes Jaime’s suicide",
-      "text": "Claim: ruined Jaime jumped · Text: five strangled; keel void; Cow Island fire",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222",
-      "note": "Pilar reveals Jaime was tall and rich; hiding through Cow Island’s careening, Jaime strangles Ben Benson, two crewmen, Don José, and Pete before the galley burns.",
-      "refs": [
-        "pf-ch16",
-        "pf-ch20",
-        "pf-ch22",
-        "pf-ch23"
-      ]
-    },
-    {
-      "id": "cl-dobkin-vote",
-      "name": "Ch. 24 vs. 27: Dobkin’s vote",
-      "title": "Ch. 24 vs. 27: Dobkin’s vote reversed",
-      "text": "Ch. 24: Harker says Dobkin backed Maracaibo · Ch. 27: Burt denies it unchallenged",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 24, p. 228; Ch. 26, p. 253; Ch. 27, p. 259",
-      "note": "After Dobkin leads Cox, Isham, Ogg, and Jarden away at Santa Maria (with a sudden headcount jump), Burt reverses Dobkin’s Long Bay vote unchallenged.",
-      "refs": [
-        "pf-ch24",
-        "pf-ch26",
-        "pf-ch27"
-      ]
-    },
-    {
-      "id": "cl-azuka-papers",
-      "name": "Ch. 6–33: Azuka’s gap and death",
-      "title": "Ch. 6–33: Azuka’s papers and Callao",
-      "text": "Unexplained move from Lesage to Vanderhorst; gunpoint French paper; dies Ch. 33",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 6, p. 64; Ch. 11, pp. 114–117; Ch. 15, p. 147; Ch. 33, p. 299",
-      "note": "Chris never learns how Azuka reached Virgin Gorda, writes her legally fragile French freedom himself, shares her with Jarden and Willy, and loses her off Callao.",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch11",
-        "pf-ch15",
-        "pf-ch33"
-      ]
-    },
-    {
-      "id": "cl-capo-casuistry",
-      "name": "Ch. 1–34: ‘Capo’ ethos and casuistry",
-      "title": "Ch. 1–34: ‘Capo’ ethos and vow casuistry",
-      "text": "Engineered tall; Youth Center chase cut; ‘Capt. Cos’; excuses chastity vow",
-      "category": "confession_claim",
-      "stream": "confession-left",
-      "lenses": [
-        "all",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 2, p. 29; Ch. 11, p. 117; Ch. 17, p. 164; Ch. 24, p. 225; Ch. 34, p. 312",
-      "note": "From cutting off his Youth Center ambush chase and cheering the black flag like a church spire cross, to claiming a future chastity vow cannot bind him in the past.",
-      "refs": [
-        "pf-ch02",
-        "pf-ch11",
-        "pf-ch17",
-        "pf-ch24",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "cl-chicken-loop",
-      "name": "Ch. 1–34: Watches, chicken and face",
-      "title": "Ch. 1–34: Watches, chicken and likeness",
-      "text": "Open flight plan · Ignacio paid for stolen chicken and wears Chris’s older face",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues"
-      ],
-      "hypothesis_highlight": "closed-loop",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 1, pp. 18–22; Ch. 34, pp. 309–312",
-      "note": "Watches vanish, Ignacio weeps at the gate, admits paying for young Chris’s stolen Havana chicken, and mirrors Chris’s face—yet the Miami crossing ends unnarrated.",
-      "refs": [
-        "pf-ch01",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "cl-parish-name-slip",
-      "name": "Ch. 20–21: Parish name slip",
-      "title": "Ch. 20–21: Our Lady vs. Holy Family",
-      "text": "Ch. 20 calls Wahl’s parish Our Lady of Bethlehem; Ch. 21 switches to Holy Family",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues",
-        "confession"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 20, p. 191; Ch. 21, p. 205; Ch. 30, p. 285; Glossary, p. 318",
-      "note": "Chris calls Fr. Wahl’s rural church Our Lady of Bethlehem in Ch. 20 before switching to Holy Family—while Glossary p. 318 assigns Our Lady of Bethlehem to the Cuban abbey.",
-      "refs": [
-        "pf-ch20",
-        "pf-ch21",
-        "pf-ch30",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "cl-lesage-hole",
-      "name": "Ch. 13 & 33: Lesage’s ‘rital’ hole",
-      "title": "Ch. 13 & 33: ‘Rital’ and Río Hato",
-      "text": "20th-c. French slang via Azuka; missed Portobello yet meets Burt with four ships",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues"
-      ],
-      "hypothesis_highlight": "closed-loop",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
-      "note": "Azuka calls Chris ‘rital’ (20th-c. slang learned from Lesage); absent from Portobello and Magellan, Lesage still arrives on the Pacific with four ships.",
-      "refs": [
-        "pf-ch13",
-        "pf-ch24",
-        "pf-ch27",
-        "pf-ch33",
-        "pf-ch34",
-        "sec-contastorie"
-      ]
-    },
-    {
-      "id": "cl-valentin-musket",
-      "name": "Ch. 8 & 21: Valentin’s empty musket",
-      "title": "Ch. 8 & 21: Valentin’s cave musket",
-      "text": "Bodies desiccated, shot once; gifted musket present and empty; bounty uncollected",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues"
-      ],
-      "hypothesis_highlight": "closed-loop",
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 8, pp. 86–91; Ch. 21, pp. 203–205",
-      "note": "Chris’s gifted musket is present and empty beside Valentin and Francine, keeping ambush (Lesage or Ignacio) versus murder-suicide genuinely unresolved.",
-      "refs": [
-        "pf-ch08",
-        "pf-ch21",
-        "sec-urth-5248",
-        "sec-goodbye-old-buddy"
-      ]
-    },
-    {
-      "id": "cl-hoodahs-slip",
-      "name": "Ch. 29–31: Hoodahs’s ‘North, Chris’",
-      "title": "Ch. 29–31: Hoodahs’s unprompted ‘Chris’",
-      "text": "Swan’s maroon (1684) greets disguised ‘Señor de Messina’ by name unnoticed",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 29, pp. 270–275; Ch. 30, p. 285; Ch. 31, p. 291",
-      "note": "A Moskito castaway who spent two years with an English Master calls Chris by name before hearing it, reveals the ambush trench, and vanishes near his master’s dead sons.",
-      "refs": [
-        "pf-ch29",
-        "pf-ch30",
-        "pf-ch31"
-      ]
-    },
-    {
-      "id": "cl-anachronisms",
-      "name": "Ch. 5–34: 1665–1692 and modern bleeds",
-      "title": "Ch. 5–34: Compressed era and Lake Bayana",
-      "text": "d’Ogeron, Morgan 1671, Swan 1684 vs. carronades, 1749 Port-au-Prince, 1976 lake",
-      "category": "time_seam_clue",
-      "stream": "clues-right",
-      "lenses": [
-        "all",
-        "clues"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 5, 7, 14, 19, 20, 21, 26, 29, 33; Glossary, p. 318",
-      "note": "Real 1665–1692 markers collide with 1770s carronades, 1749 Port-au-Prince, 1976 hydroelectric Lake Bayana, and Chris’s geometric J-I-B sail; Burt’s Pearls sit off eastern Nicaragua.",
-      "refs": [
-        "pf-ch05",
-        "pf-ch07",
-        "pf-ch14",
-        "pf-ch19",
-        "pf-ch20",
-        "pf-ch21",
-        "pf-ch26",
-        "pf-ch29",
-        "pf-ch33",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "hyp-banner-open",
-      "name": "Reading posture: open confession",
-      "title": "As narrated: open return and unsolved riddles",
-      "text": "Ends mid-flight to Miami; Lesage’s four ships and Valentin’s cave stay open",
-      "category": "reading_posture",
-      "stream": "footer-left",
-      "hypothesis_visibility": {
-        "hypothesis_id": "closed-loop",
-        "behavior": "hide"
-      },
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 21, p. 205; Ch. 33, p. 302; Ch. 34, p. 312",
-      "note": "The printed text ends before Miami touchdown and never proves how Ignacio crossed, how Lesage reached Río Hato, or who shot Valentin.",
-      "refs": [
-        "pf-ch21",
-        "pf-ch33",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "hyp-banner-closed",
-      "name": "Disputed hypothesis: closed time-loop",
-      "title": "Disputed reading: closed loop and second traveler",
-      "text": "Supposes Chris succeeds as Ignacio and Lesage crossed time; kept disputed",
-      "category": "reading_posture",
-      "stream": "footer-left",
-      "hypothesis_visibility": {
-        "hypothesis_id": "closed-loop",
-        "behavior": "only"
-      },
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Urth #5248 · Contastorie (disputed)",
-      "note": "Secondary readings argue Ignacio’s Veracruz presence proves the loop closes and Lesage’s ‘rital’ plus four ships point to another traveler; marked disputed.",
-      "refs": [
-        "sec-urth-5248",
-        "sec-contastorie"
-      ]
-    },
-    {
-      "id": "cl-burt-pearls",
-      "name": "Ch. 5–34: Burt’s Pearls and Mahu",
-      "title": "Quiet arcs: Burt’s Pearls and Mahu",
-      "text": "Weald leaves early for Nicaragua Pearls; Mahu freed Ch. 6 to Puntarenas",
-      "category": "quiet_arc",
-      "stream": "footer-right",
-      "lenses": [
-        "all",
-        "ships",
-        "clues"
-      ],
-      "books": [
-        "Pirate Freedom"
-      ],
-      "locator": "Ch. 5, p. 58; Ch. 6, p. 68; Ch. 31, p. 287; Ch. 33–34, pp. 304–308",
-      "note": "Connects two easy-to-miss cross-chapter payoffs: Burt’s Surrey hoard on eastern Nicaragua’s Pearl Islands and Mahu’s survival from New Ark to Puntarenas.",
-      "refs": [
-        "pf-ch05",
-        "pf-ch06",
-        "pf-ch31",
-        "pf-ch33",
-        "pf-ch34",
-        "pf-glossary"
-      ]
-    }
-  ],
-  "links": [
-    {
-      "id": "blnk-01-sh-santa-charita-to-sh-new-ark",
-      "from": "sh-santa-charita",
-      "to": "sh-new-ark",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Santa Charita to Weald linked to Duquesa to New Ark.",
-      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320 ↔ Ch. 6–7, pp. 61–75; Glossary, p. 318",
-      "refs": [
-        "pf-ch02",
-        "pf-ch03",
-        "pf-ch05",
-        "pf-ch31"
-      ]
-    },
-    {
-      "id": "blnk-02-sh-new-ark-to-sh-windward",
-      "from": "sh-new-ark",
-      "to": "sh-windward",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Duquesa to New Ark linked to Windward · J-I-B sail.",
-      "locator": "Ch. 6–7, pp. 61–75; Glossary, p. 318 ↔ Ch. 7, pp. 75–79; Ch. 19, p. 185",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-glossary",
-        "pf-ch19"
-      ]
-    },
-    {
-      "id": "blnk-03-sh-windward-to-sh-magdelena",
-      "from": "sh-windward",
-      "to": "sh-magdelena",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Windward · J-I-B sail linked to Magdelena and Rosa.",
-      "locator": "Ch. 7, pp. 75–79; Ch. 19, p. 185 ↔ Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120",
-      "refs": [
-        "pf-ch07",
-        "pf-ch19",
-        "pf-ch09",
-        "pf-ch11"
-      ]
-    },
-    {
-      "id": "blnk-04-sh-magdelena-to-sh-castillo",
-      "from": "sh-magdelena",
-      "to": "sh-castillo",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Magdelena and Rosa linked to Castillo Blanco · burned.",
-      "locator": "Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120 ↔ Ch. 15–18, 23, pp. 149–180, 215–222",
-      "refs": [
-        "pf-ch09",
-        "pf-ch11",
-        "pf-ch12",
-        "pf-ch13"
-      ]
-    },
-    {
-      "id": "blnk-05-sh-vincente-sabina-to-sh-snow-lady",
-      "from": "sh-vincente-sabina",
-      "to": "sh-snow-lady",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "San Vincente to Sabina linked to Snow Lady · Princess · Fancy.",
-      "locator": "Ch. 22–24, pp. 207–228; Glossary, p. 319 ↔ Ch. 28, p. 265; Ch. 31, p. 290",
-      "refs": [
-        "pf-ch22",
-        "pf-ch23",
-        "pf-ch24",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "blnk-06-sh-snow-lady-to-sh-pacific-seven",
-      "from": "sh-snow-lady",
-      "to": "sh-pacific-seven",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Snow Lady · Princess · Fancy linked to Seven vs. three off Callao.",
-      "locator": "Ch. 28, p. 265; Ch. 31, p. 290 ↔ Ch. 31–33, pp. 290–299",
-      "refs": [
-        "pf-ch28",
-        "pf-ch30",
-        "pf-ch31",
-        "pf-ch32"
-      ]
-    },
-    {
-      "id": "blnk-07-sh-pacific-seven-to-sh-solo-sloop",
-      "from": "sh-pacific-seven",
-      "to": "sh-solo-sloop",
-      "kind": "vessel_custody",
-      "lenses": [
-        "all",
-        "ships"
-      ],
-      "note": "Seven vs. three off Callao linked to Bretagne (4 ships) and sloop.",
-      "locator": "Ch. 31–33, pp. 290–299 ↔ Ch. 33–34, pp. 302–312",
-      "refs": [
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "blnk-08-cl-preface-michet-to-cl-chicken-loop",
-      "from": "cl-preface-michet",
-      "to": "cl-chicken-loop",
-      "kind": "confession_clue_pair",
-      "note": "Preface vs. Ch. 13: Michet murdered linked to Ch. 1–34: Watches, chicken and likeness.",
-      "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133 ↔ Ch. 1, pp. 18–22; Ch. 34, pp. 309–312",
-      "refs": [
-        "pf-preface",
-        "pf-ch13",
-        "pf-ch01",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "blnk-09-cl-sabina-swap-to-cl-parish-name-slip",
-      "from": "cl-sabina-swap",
-      "to": "cl-parish-name-slip",
-      "kind": "confession_clue_pair",
-      "note": "Ch. 4–18: Soft hands unmask Sabina linked to Ch. 20–21: Our Lady vs. Holy Family.",
-      "locator": "Ch. 4, p. 45; Ch. 10, p. 109; Ch. 17–18, pp. 168–176 ↔ Ch. 20, p. 191; Ch. 21, p. 205; Ch. 30, p. 285; Glossary, p. 318",
-      "refs": [
-        "pf-ch04",
-        "pf-ch10",
-        "pf-ch11",
-        "pf-ch17"
-      ]
-    },
-    {
-      "id": "blnk-10-cl-jaime-stowaway-to-cl-lesage-hole",
-      "from": "cl-jaime-stowaway",
-      "to": "cl-lesage-hole",
-      "kind": "confession_clue_pair",
-      "note": "Ch. 16–23: Pilar refutes Jaime’s suicide linked to Ch. 13 & 33: ‘Rital’ and Río Hato.",
-      "locator": "Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222 ↔ Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
-      "refs": [
-        "pf-ch16",
-        "pf-ch20",
-        "pf-ch22",
-        "pf-ch23"
-      ]
-    },
-    {
-      "id": "blnk-11-cl-dobkin-vote-to-cl-valentin-musket",
-      "from": "cl-dobkin-vote",
-      "to": "cl-valentin-musket",
-      "kind": "confession_clue_pair",
-      "note": "Ch. 24 vs. 27: Dobkin’s vote reversed linked to Ch. 8 & 21: Valentin’s cave musket.",
-      "locator": "Ch. 24, p. 228; Ch. 26, p. 253; Ch. 27, p. 259 ↔ Ch. 8, pp. 86–91; Ch. 21, pp. 203–205",
-      "refs": [
-        "pf-ch24",
-        "pf-ch26",
-        "pf-ch27",
-        "pf-ch08"
-      ]
-    },
-    {
-      "id": "blnk-12-cl-azuka-papers-to-cl-hoodahs-slip",
-      "from": "cl-azuka-papers",
-      "to": "cl-hoodahs-slip",
-      "kind": "confession_clue_pair",
-      "note": "Ch. 6–33: Azuka’s papers and Callao linked to Ch. 29–31: Hoodahs’s unprompted ‘Chris’.",
-      "locator": "Ch. 6, p. 64; Ch. 11, pp. 114–117; Ch. 15, p. 147; Ch. 33, p. 299 ↔ Ch. 29, pp. 270–275; Ch. 30, p. 285; Ch. 31, p. 291",
-      "refs": [
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch11",
-        "pf-ch15"
-      ]
-    },
-    {
-      "id": "blnk-13-cl-capo-casuistry-to-cl-anachronisms",
-      "from": "cl-capo-casuistry",
-      "to": "cl-anachronisms",
-      "kind": "confession_clue_pair",
-      "note": "Ch. 1–34: ‘Capo’ ethos and vow casuistry linked to Ch. 5–34: Compressed era and Lake Bayana.",
-      "locator": "Ch. 2, p. 29; Ch. 11, p. 117; Ch. 17, p. 164; Ch. 24, p. 225; Ch. 34, p. 312 ↔ Ch. 5, 7, 14, 19, 20, 21, 26, 29, 33; Glossary, p. 318",
-      "refs": [
-        "pf-ch02",
-        "pf-ch11",
-        "pf-ch17",
-        "pf-ch24"
-      ]
-    },
-    {
-      "id": "blnk-14-sh-santa-charita-to-cl-burt-pearls",
-      "from": "sh-santa-charita",
-      "to": "cl-burt-pearls",
-      "kind": "cross_section_trace",
-      "focus_trigger": "sh-santa-charita",
-      "note": "Santa Charita to Weald linked to Quiet arcs: Burt’s Pearls and Mahu.",
-      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320 ↔ Ch. 5, p. 58; Ch. 6, p. 68; Ch. 31, p. 287; Ch. 33–34, pp. 304–308",
-      "refs": [
-        "pf-ch02",
-        "pf-ch03",
-        "pf-ch05",
-        "pf-ch31"
-      ]
-    },
-    {
-      "id": "blnk-15-sh-castillo-to-cl-jaime-stowaway",
-      "from": "sh-castillo",
-      "to": "cl-jaime-stowaway",
-      "kind": "cross_section_trace",
-      "focus_trigger": "sh-castillo",
-      "note": "Castillo Blanco · burned linked to Ch. 16–23: Pilar refutes Jaime’s suicide.",
-      "locator": "Ch. 15–18, 23, pp. 149–180, 215–222 ↔ Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222",
-      "refs": [
-        "pf-ch15",
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch23"
-      ]
-    },
-    {
-      "id": "blnk-16-sh-solo-sloop-to-cl-lesage-hole",
-      "from": "sh-solo-sloop",
-      "to": "cl-lesage-hole",
-      "kind": "cross_section_trace",
-      "focus_trigger": "sh-solo-sloop",
-      "note": "Bretagne (4 ships) and sloop linked to Ch. 13 & 33: ‘Rital’ and Río Hato.",
-      "locator": "Ch. 33–34, pp. 302–312 ↔ Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
-      "refs": [
-        "pf-ch33",
-        "pf-ch34",
-        "pf-ch13",
-        "pf-ch24"
-      ]
-    }
-  ],
-  "modes": [
-    {
-      "id": "all",
-      "label": "As narrated (open)",
-      "summary_title": "As narrated (open)",
-      "summary_text": "Miami flight unfinished",
-      "note": "Follows the printed ending: Miami flight unfinished, Valentin’s cave killer unsettled, Lesage’s Río Hato arrival unexplained.",
-      "refs": [
-        "pf-ch21",
-        "pf-ch33",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "closed-loop",
-      "label": "Suppose loop closes",
-      "summary_title": "Suppose loop closes",
-      "summary_text": "Ignacio & Lesage crossed",
-      "note": "Highlights disputed closed-loop and second-traveler readings while keeping textual gaps explicitly flagged.",
-      "refs": [
-        "pf-ch34",
-        "sec-urth-5248",
-        "sec-contastorie"
       ]
     }
   ],
@@ -2195,507 +1384,867 @@
       ]
     }
   ],
-  "presets": [
+  "items": [
     {
-      "id": "full-ledger",
-      "label": "All ships & clues",
-      "lens": "all",
-      "focus_id": "cl-preface-michet",
-      "note": "Overview of all vessel custody streams and twelve cross-chapter confession and time-seam pairings.",
-      "refs": [
-        "pf-preface",
-        "pf-ch13",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "ship-custody",
-      "label": "Vessel custody streams",
-      "lens": "ships",
-      "focus_id": "sh-santa-charita",
-      "note": "Traces Santa Charita to Weald, New Ark, Windward, Magdelena, Castillo Blanco, Sabina, Snow Lady, and the seven Pacific ships.",
-      "refs": [
-        "pf-preface",
-        "pf-ch13",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "unreliable-confession",
-      "label": "Unreliable confession",
-      "lens": "confession",
-      "focus_id": "cl-preface-michet",
-      "note": "Compares Preface vs. Ch. 13 Michet, Estrellita’s hands, Pilar’s rebuttal, Dobkin’s vote reversal, and Chris’s vow casuistry.",
-      "refs": [
-        "pf-preface",
-        "pf-ch13",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "time-anomalies",
-      "label": "Time-seam & anachronisms",
-      "lens": "clues",
-      "focus_id": "cl-chicken-loop",
-      "note": "Highlights watches, paid chicken, the Our Lady of Bethlehem parish slip, ‘rital’, Hoodahs’s name slip, and 1976 Lake Bayana.",
-      "refs": [
-        "pf-preface",
-        "pf-ch13",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "suppose-closed",
-      "label": "Suppose the loop closes",
-      "mode": "closed-loop",
-      "hypothesis_id": "closed-loop",
-      "note": "Switches to the disputed hypothesis view highlighting closed-loop and second-traveler arguments.",
-      "refs": [
-        "pf-ch34",
-        "sec-urth-5248",
-        "sec-contastorie"
-      ]
-    }
-  ],
-  "tours": [
-    {
-      "name": "Chris’s Ship Custody Chain",
-      "major": true,
-      "time": "Ch. 2–34",
-      "note": "Follows every vessel Chris sails, buys, captures, or loses across the Caribbean and Pacific—from his Cuban novice brig to the solo sloop broken in a Veracruz hurricane.",
+      "id": "sh-santa-charita",
+      "name": "Santa Charita becomes Weald",
+      "title": "Santa Charita to Weald",
+      "text": "Macérer takes her (Ch. 5); Surrey",
+      "category": "vessel",
+      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320",
+      "note": "Burt commands Macérer when capturing Chris’s Spanish brig Santa Charita (Ch. 5, p. 58), renaming her Weald and refitting her with two quarterdeck carronades.",
       "refs": [
         "pf-ch02",
+        "pf-ch03",
         "pf-ch05",
-        "pf-ch06",
-        "pf-ch07",
-        "pf-ch09",
-        "pf-ch12",
-        "pf-ch15",
-        "pf-ch22",
-        "pf-ch23",
-        "pf-ch24",
-        "pf-ch34",
-        "pf-glossary"
-      ],
-      "visits": [
-        {
-          "id": "pfb-chris/santa-charita",
-          "item_id": "sh-santa-charita",
-          "place": "Santa Charita becomes Weald",
-          "label": "Novice deckhand on the Spanish brig",
-          "locator": "Ch. 2–5, pp. 27–58",
-          "note": "Slipping away from Havana’s monastery, Chris signs onto the merchant brig Santa Charita, learns sail handling between Veracruz and Spain, and watches pirates take her off Cuba.",
-          "refs": [
-            "pf-ch02",
-            "pf-ch03",
-            "pf-ch05"
-          ]
-        },
-        {
-          "id": "pfb-chris/new-ark",
-          "item_id": "sh-new-ark",
-          "place": "Duquesa de Corruna becomes New Ark",
-          "label": "First prize and seventeenth-century logbook",
-          "locator": "Ch. 6–7, pp. 61–75",
-          "note": "Seizing the slaver Duquesa de Corruna gives Chris his first command; her dated entries expose his jump into the 1600s before he frees Mahu and sells her at Port Royal.",
-          "refs": [
-            "pf-ch06",
-            "pf-ch07",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-chris/windward",
-          "item_id": "sh-windward",
-          "place": "Windward and the J-I-B sail",
-          "label": "Rigging the triangular J-I-B headsail",
-          "locator": "Ch. 7, pp. 75–79",
-          "note": "With Port Royal silver, Chris buys the swift cutter Windward and cuts a modern triangular jib labeled J, I, and B from Fr. Luis’s geometry before losing her at Tortuga.",
-          "refs": [
-            "pf-ch07"
-          ]
-        },
-        {
-          "id": "pfb-chris/magdelena",
-          "item_id": "sh-magdelena",
-          "place": "Magdelena (22 guns) and Rosa",
-          "label": "Twenty-two guns and the prize Rosa",
-          "locator": "Ch. 9–13, pp. 97–133",
-          "note": "Commissioned under Magdelena’s twenty-two cannon, Chris drills a French-buccaneer crew, captures the merchantman Rosa to liberate young Willy, and executes Michet on her deck.",
-          "refs": [
-            "pf-ch09",
-            "pf-ch11",
-            "pf-ch12",
-            "pf-ch13",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-chris/castillo",
-          "item_id": "sh-castillo",
-          "place": "Castillo Blanco burned at Cow Island",
-          "label": "Secret compartments burned at Cow Island",
-          "locator": "Ch. 15–23, pp. 149–222",
-          "note": "Prize galley Castillo Blanco conceals both maid Estrellita behind cabin woodwork and murderous husband Jaime inside her bilge until flames consume her at Cow Island.",
-          "refs": [
-            "pf-ch15",
-            "pf-ch17",
-            "pf-ch18",
-            "pf-ch23"
-          ]
-        },
-        {
-          "id": "pfb-chris/sabina",
-          "item_id": "sh-vincente-sabina",
-          "place": "San Vincente becomes Santa Sabina de Roma",
-          "label": "Renaming Vincente for his bride",
-          "locator": "Ch. 22–24, pp. 207–228",
-          "note": "Boarded as San Vincente de Zaragozza during the Cow Island crisis, the big Spanish warship sails into the Pearl Islands muster freshly renamed Santa Sabina de Roma.",
-          "refs": [
-            "pf-ch22",
-            "pf-ch23",
-            "pf-ch24",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-chris/solo-sloop",
-          "item_id": "sh-solo-sloop",
-          "place": "Bretagne’s four ships and Chris’s solo sloop",
-          "label": "Lone Veracruz sloop wrecked at sea",
-          "locator": "Ch. 34, pp. 308–312",
-          "note": "Stripped of ships and fortune after Pacific betrayal, Chris buys one small sloop in Veracruz, sails five days toward Cuba, and loses her beneath a hurricane.",
-          "refs": [
-            "pf-ch34"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Burt & Lesage’s Rival Fleets",
-      "time": "Ch. 5–34",
-      "note": "Traces how Captain Abraham Burt and Captain Lesage strip away Chris’s prizes, assemble a seven-ship Pacific armada, fight off Callao, and divide the plunder.",
-      "refs": [
-        "pf-ch05",
-        "pf-ch07",
-        "pf-ch19",
-        "pf-ch28",
-        "pf-ch30",
         "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-ch34",
         "pf-glossary"
       ],
-      "visits": [
-        {
-          "id": "pfb-rivals/weald",
-          "item_id": "sh-santa-charita",
-          "place": "Santa Charita becomes Weald",
-          "label": "Burt turns Santa Charita into Weald",
-          "locator": "Ch. 5, p. 58; Ch. 31, p. 287",
-          "note": "Sailing aboard Macérer, Burt captures Chris’s first brig, mounts two heavy quarterdeck carronades, and renames her Weald for his boyhood home in Surrey.",
-          "refs": [
-            "pf-ch05",
-            "pf-ch31",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-rivals/windward",
-          "item_id": "sh-windward",
-          "place": "Windward and the J-I-B sail",
-          "label": "Seized at Tortuga and given to Lesage",
-          "locator": "Ch. 7, p. 79; Ch. 19, p. 185",
-          "note": "Confiscating Chris’s newly rigged cutter at Tortuga, Burt later hands Windward’s wheel to French captain Lesage—putting Chris’s own headsail craft into a rival’s squadron.",
-          "refs": [
-            "pf-ch07",
-            "pf-ch19"
-          ]
-        },
-        {
-          "id": "pfb-rivals/snow-lady",
-          "item_id": "sh-snow-lady",
-          "place": "Snow Lady, Princess, Fancy and Rescue",
-          "label": "Burt’s four-captain buccaneer squadron",
-          "locator": "Ch. 28, p. 265; Ch. 31, p. 290",
-          "note": "To raid Maracaibo and cross south, Burt unites Gosling’s captured Snow Lady with Hal Harker’s Princess, Red Jack’s Fancy, and Tom Jackson’s Rescue.",
-          "refs": [
-            "pf-ch28",
-            "pf-ch30",
-            "pf-ch31"
-          ]
-        },
-        {
-          "id": "pfb-rivals/callao",
-          "item_id": "sh-pacific-seven",
-          "place": "Seven Pacific ships vs. three Callao galleons",
-          "label": "Seven pirate hulls off Callao",
-          "locator": "Ch. 31–33, pp. 290–299",
-          "note": "Rounding Magellan without Lesage, Burt’s seven vessels wait ten days off Peru to tackle treasure galleons San Felipo, Socorro, and Zumaya in a brutal broadside.",
-          "refs": [
-            "pf-ch31",
-            "pf-ch32",
-            "pf-ch33"
-          ]
-        },
-        {
-          "id": "pfb-rivals/bretagne",
-          "item_id": "sh-solo-sloop",
-          "place": "Bretagne’s four ships and Chris’s solo sloop",
-          "label": "Lesage ambushes Burt with four warships",
-          "locator": "Ch. 33–34, pp. 302–306",
-          "note": "At Río Hato, Lesage sweeps out of nowhere aboard Bretagne leading four fresh warships, forcing Burt’s battered Pacific survivors to yield their silver haul.",
-          "refs": [
-            "pf-ch33",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "pfb-rivals/pearls",
-          "item_id": "cl-burt-pearls",
-          "place": "Ch. 5–34: Burt’s Pearls and Mahu",
-          "label": "Weald’s hidden silver off Nicaragua",
-          "locator": "Ch. 31, p. 287; Ch. 33–34, pp. 304–308",
-          "note": "Yet Burt outwits Lesage’s ambush in advance, detaching Weald early to cache his Surrey hoard among eastern Nicaragua’s Pearl Islands where Mahu later crosses paths.",
-          "refs": [
-            "pf-ch31",
-            "pf-ch33",
-            "pf-ch34",
-            "pf-glossary"
-          ]
-        }
-      ]
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "command-line"
+      }
     },
     {
-      "name": "Six Confession Contradictions",
-      "time": "Preface & Ch. 1–34",
-      "note": "Steps through six points where Father Chris’s smooth self-justification collides directly with details he lets slip across earlier or later chapters.",
+      "id": "sh-new-ark",
+      "name": "Duquesa de Corruna becomes New Ark",
+      "title": "Duquesa to New Ark",
+      "text": "17th-c. logbook; Mahu freed (Ch. 7)",
+      "category": "vessel",
+      "locator": "Ch. 6–7, pp. 61–75; Glossary, p. 318",
+      "note": "Captured slaver whose dated logbook confirms Chris’s century jump (Ch. 6, p. 67); Chris secretly frees Mahu and Big Ned, then sells ship and captives at Port Royal.",
       "refs": [
-        "pf-preface",
-        "pf-ch02",
-        "pf-ch04",
         "pf-ch06",
-        "pf-ch10",
+        "pf-ch07",
+        "pf-glossary"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "command-line"
+      }
+    },
+    {
+      "id": "sh-windward",
+      "name": "Windward and the J-I-B sail",
+      "title": "Windward · J-I-B sail",
+      "text": "Bought Ch. 7; Burt gives to Lesage",
+      "category": "vessel",
+      "locator": "Ch. 7, pp. 75–79; Ch. 19, p. 185",
+      "note": "Chris rigs Windward with a triangular headsail whose vertices J, I, and B recall Fr. Luis’s geometry; Burt seizes her at Tortuga and later gives command to Lesage.",
+      "refs": [
+        "pf-ch07",
+        "pf-ch19"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships",
+        "clues"
+      ],
+      "ext": {
+        "stream": "command-line"
+      }
+    },
+    {
+      "id": "sh-magdelena",
+      "name": "Magdelena (22 guns) and Rosa",
+      "title": "Magdelena and Rosa",
+      "text": "22 guns (Ch. 9); Rosa prize (Ch. 12)",
+      "category": "vessel",
+      "locator": "Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120",
+      "note": "Spelled Magdelena across every chapter and Glossary (twenty 12-pounders, two 9-pounders); prize Rosa frees Willy and hosts Michet’s murder before sale.",
+      "refs": [
+        "pf-ch09",
         "pf-ch11",
+        "pf-ch12",
         "pf-ch13",
+        "pf-glossary"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "command-line"
+      }
+    },
+    {
+      "id": "sh-castillo",
+      "name": "Castillo Blanco burned at Cow Island",
+      "title": "Castillo Blanco · burned",
+      "text": "Secret wall; Cow Island fire (Ch. 23)",
+      "category": "vessel",
+      "locator": "Ch. 15–18, 23, pp. 149–180, 215–222",
+      "note": "Rombeau takes Don José’s galley in Ch. 15; shallow cabinets hide Estrellita (Ch. 17) while a keel void hides Jaime across careening until the Ch. 23 blaze.",
+      "refs": [
         "pf-ch15",
-        "pf-ch16",
         "pf-ch17",
         "pf-ch18",
-        "pf-ch20",
+        "pf-ch23"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships",
+        "confession"
+      ],
+      "ext": {
+        "stream": "command-line"
+      }
+    },
+    {
+      "id": "sh-vincente-sabina",
+      "name": "San Vincente becomes Santa Sabina de Roma",
+      "title": "San Vincente to Sabina",
+      "text": "Boarded Ch. 22; flagship renamed for Novia",
+      "category": "vessel",
+      "locator": "Ch. 22–24, pp. 207–228; Glossary, p. 319",
+      "note": "Still called Vincente through Ch. 23’s close, San Vincente de Zaragozza becomes Chris’s flagship Santa Sabina de Roma (Sabina) by the Pearl Islands muster.",
+      "refs": [
         "pf-ch22",
         "pf-ch23",
         "pf-ch24",
-        "pf-ch26",
-        "pf-ch27",
+        "pf-glossary"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "fleet-line"
+      }
+    },
+    {
+      "id": "sh-snow-lady",
+      "name": "Snow Lady, Princess, Fancy and Rescue",
+      "title": "Snow Lady · Princess · Fancy",
+      "text": "Gosling’s Nieves prize, Harker, Red Jack, Jackson",
+      "category": "vessel",
+      "locator": "Ch. 28, p. 265; Ch. 31, p. 290",
+      "note": "Gosling’s captured Nuestra Señora de las Nieves sails as Snow Lady beside Harker’s Princess, Red Jack’s Fancy, and Tom Jackson’s Rescue (omitted from Glossary).",
+      "refs": [
+        "pf-ch28",
+        "pf-ch30",
+        "pf-ch31"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "fleet-line"
+      }
+    },
+    {
+      "id": "sh-pacific-seven",
+      "name": "Seven Pacific ships vs. three Callao galleons",
+      "title": "Seven vs. three off Callao",
+      "text": "San Felipo, Socorro, Zumaya; Azuka dies Ch. 33",
+      "category": "vessel",
+      "locator": "Ch. 31–33, pp. 290–299",
+      "note": "Without Lesage, Burt’s seven vessels round Magellan to the Saddle Islands and wait ten exact days off Callao to engage San Felipo, Socorro, and Zumaya.",
+      "refs": [
+        "pf-ch31",
+        "pf-ch32",
+        "pf-ch33"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ],
+      "ext": {
+        "stream": "fleet-line"
+      }
+    },
+    {
+      "id": "sh-solo-sloop",
+      "name": "Bretagne’s four ships and Chris’s solo sloop",
+      "title": "Bretagne (4 ships) and sloop",
+      "text": "Lesage’s ambush (Ch. 33); hurricane wreck (Ch. 34)",
+      "category": "vessel",
+      "locator": "Ch. 33–34, pp. 302–312",
+      "note": "Lesage turns up on the Pacific coast with four ships (Ch. 34, p. 306) to seize Burt’s fleet; later Chris’s lone Veracruz sloop wrecks five days out in a hurricane.",
+      "refs": [
         "pf-ch33",
         "pf-ch34"
       ],
-      "visits": [
-        {
-          "id": "pfb-conf/michet",
-          "item_id": "cl-preface-michet",
-          "place": "Preface vs. Ch. 13: Michet",
-          "label": "Rectory confession vs. Michet’s killing",
-          "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133",
-          "note": "Chris tells his Saturday penitent the killing happened in battle, yet Chapter 13 shows him luring unarmed Michet into a handshake trap after Rosa’s fight ended.",
-          "refs": [
-            "pf-preface",
-            "pf-ch13"
-          ]
-        },
-        {
-          "id": "pfb-conf/sabina",
-          "item_id": "cl-sabina-swap",
-          "place": "Ch. 4–18: Estrellita unmasks Sabina",
-          "label": "Lady’s soft hands expose Novia’s alias",
-          "locator": "Ch. 4, p. 45; Ch. 10, p. 109; Ch. 17–18, pp. 168–176",
-          "note": "Chris accepts Novia’s story that she is lowly maid Estrellita until flushing the real Estrellita from Castillo Blanco’s false wall exposes Sabina Guzmán’s aristocratic swap.",
-          "refs": [
-            "pf-ch04",
-            "pf-ch10",
-            "pf-ch17",
-            "pf-ch18"
-          ]
-        },
-        {
-          "id": "pfb-conf/jaime",
-          "item_id": "cl-jaime-stowaway",
-          "place": "Ch. 16–23: Jaime’s stowaway murders",
-          "label": "Pilar shatters the drowned-husband tale",
-          "locator": "Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222",
-          "note": "After Novia paints Jaime as a poor man who leapt overboard, Pilar’s testimony unmasks a wealthy predator lurking beneath deckboards to strangle five victims.",
-          "refs": [
-            "pf-ch16",
-            "pf-ch20",
-            "pf-ch22",
-            "pf-ch23"
-          ]
-        },
-        {
-          "id": "pfb-conf/dobkin",
-          "item_id": "cl-dobkin-vote",
-          "place": "Ch. 24 vs. 27: Dobkin’s vote",
-          "label": "Reversing Dobkin’s Long Bay ballot",
-          "locator": "Ch. 24, p. 228; Ch. 26, p. 253; Ch. 27, p. 259",
-          "note": "In Chapter 24 Hal Harker reports Dobkin favored raiding Maracaibo; three chapters later Burt insists Dobkin opposed it, and neither Harker nor Chris objects.",
-          "refs": [
-            "pf-ch24",
-            "pf-ch26",
-            "pf-ch27"
-          ]
-        },
-        {
-          "id": "pfb-conf/azuka",
-          "item_id": "cl-azuka-papers",
-          "place": "Ch. 6–33: Azuka’s gap and death",
-          "label": "Missing transfer and fragile freedom paper",
-          "locator": "Ch. 6, p. 64; Ch. 11, pp. 114–117; Ch. 15, p. 147; Ch. 33, p. 299",
-          "note": "Chris glosses over how Azuka moved from Lesage to auction at Virgin Gorda, pens her flimsy manumission himself at gunpoint, and mourns her death off Callao.",
-          "refs": [
-            "pf-ch06",
-            "pf-ch11",
-            "pf-ch15",
-            "pf-ch33"
-          ]
-        },
-        {
-          "id": "pfb-conf/capo",
-          "item_id": "cl-capo-casuistry",
-          "place": "Ch. 1–34: ‘Capo’ ethos and casuistry",
-          "label": "Mob-boss pride and chastity loopholes",
-          "locator": "Ch. 2, p. 29; Ch. 11, p. 117; Ch. 17, p. 164; Ch. 34, p. 312",
-          "note": "Boasting of mob-bred height, cutting short his street-fight chase, and arguing future priesthood vows cannot restrain seventeenth-century affairs expose Chris’s self-serving logic.",
-          "refs": [
-            "pf-ch02",
-            "pf-ch11",
-            "pf-ch17",
-            "pf-ch24",
-            "pf-ch34"
-          ]
-        }
-      ]
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships",
+        "clues"
+      ],
+      "ext": {
+        "stream": "fleet-line"
+      }
     },
     {
-      "name": "Six Time-Seam Anachronisms",
-      "time": "Ch. 1–34 & Glossary",
-      "note": "Follows six temporal fractures—vanished watches, swapped church names, twentieth-century slang, an empty cave musket, a castaway’s slip, and modern engineering—ending mid-air.",
+      "id": "cl-preface-michet",
+      "name": "Preface vs. Ch. 13: Michet",
+      "title": "Preface vs. Ch. 13: Michet murdered",
+      "text": "Claim: ‘in the same fight’ · Text: battle over; handshake trap; Jarden takes feet",
+      "category": "confession_claim",
+      "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133",
+      "note": "Preface’s rectory murder (50 men, ‘one woman — I nearly forgot her’, two-handed handspike blow, friend taking feet) matches Michet’s post-battle execution on Rosa with Jarden.",
+      "refs": [
+        "pf-preface",
+        "pf-ch13"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-sabina-swap",
+      "name": "Ch. 4–18: Estrellita unmasks Sabina",
+      "title": "Ch. 4–18: Soft hands unmask Sabina",
+      "text": "Claim: Novia is maid Estrellita · Text: twin cabinets, Catalan, warship skill",
+      "category": "confession_claim",
+      "locator": "Ch. 4, p. 45; Ch. 10, p. 109; Ch. 17–18, pp. 168–176",
+      "note": "Chris warns in Ch. 10 he missed a clue; flushing Estrellita from Castillo Blanco’s wall proves Novia is Sabina Guzmán, who tried to shoot Estrellita dead.",
+      "refs": [
+        "pf-ch04",
+        "pf-ch10",
+        "pf-ch11",
+        "pf-ch17",
+        "pf-ch18",
+        "pf-ch20"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-jaime-stowaway",
+      "name": "Ch. 16–23: Jaime’s stowaway murders",
+      "title": "Ch. 16–23: Pilar refutes Jaime’s suicide",
+      "text": "Claim: ruined Jaime jumped · Text: five strangled; keel void; Cow Island fire",
+      "category": "confession_claim",
+      "locator": "Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222",
+      "note": "Pilar reveals Jaime was tall and rich; hiding through Cow Island’s careening, Jaime strangles Ben Benson, two crewmen, Don José, and Pete before the galley burns.",
+      "refs": [
+        "pf-ch16",
+        "pf-ch20",
+        "pf-ch22",
+        "pf-ch23"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-dobkin-vote",
+      "name": "Ch. 24 vs. 27: Dobkin’s vote",
+      "title": "Ch. 24 vs. 27: Dobkin’s vote reversed",
+      "text": "Ch. 24: Harker says Dobkin backed Maracaibo · Ch. 27: Burt denies it unchallenged",
+      "category": "confession_claim",
+      "locator": "Ch. 24, p. 228; Ch. 26, p. 253; Ch. 27, p. 259",
+      "note": "After Dobkin leads Cox, Isham, Ogg, and Jarden away at Santa Maria (with a sudden headcount jump), Burt reverses Dobkin’s Long Bay vote unchallenged.",
+      "refs": [
+        "pf-ch24",
+        "pf-ch26",
+        "pf-ch27"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-azuka-papers",
+      "name": "Ch. 6–33: Azuka’s gap and death",
+      "title": "Ch. 6–33: Azuka’s papers and Callao",
+      "text": "Unexplained move from Lesage to Vanderhorst; gunpoint French paper; dies Ch. 33",
+      "category": "confession_claim",
+      "locator": "Ch. 6, p. 64; Ch. 11, pp. 114–117; Ch. 15, p. 147; Ch. 33, p. 299",
+      "note": "Chris never learns how Azuka reached Virgin Gorda, writes her legally fragile French freedom himself, shares her with Jarden and Willy, and loses her off Callao.",
+      "refs": [
+        "pf-ch06",
+        "pf-ch07",
+        "pf-ch11",
+        "pf-ch15",
+        "pf-ch33"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-capo-casuistry",
+      "name": "Ch. 1–34: ‘Capo’ ethos and casuistry",
+      "title": "Ch. 1–34: ‘Capo’ ethos and vow casuistry",
+      "text": "Engineered tall; Youth Center chase cut; ‘Capt. Cos’; excuses chastity vow",
+      "category": "confession_claim",
+      "locator": "Ch. 2, p. 29; Ch. 11, p. 117; Ch. 17, p. 164; Ch. 24, p. 225; Ch. 34, p. 312",
+      "note": "From cutting off his Youth Center ambush chase and cheering the black flag like a church spire cross, to claiming a future chastity vow cannot bind him in the past.",
+      "refs": [
+        "pf-ch02",
+        "pf-ch11",
+        "pf-ch17",
+        "pf-ch24",
+        "pf-ch34"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "confession"
+      ],
+      "ext": {
+        "stream": "confession-left"
+      }
+    },
+    {
+      "id": "cl-chicken-loop",
+      "name": "Ch. 1–34: Watches, chicken and face",
+      "title": "Ch. 1–34: Watches, chicken and likeness",
+      "text": "Open flight plan · Ignacio paid for stolen chicken and wears Chris’s older face",
+      "category": "time_seam_clue",
+      "locator": "Ch. 1, pp. 18–22; Ch. 34, pp. 309–312",
+      "note": "Watches vanish, Ignacio weeps at the gate, admits paying for young Chris’s stolen Havana chicken, and mirrors Chris’s face—yet the Miami crossing ends unnarrated.",
       "refs": [
         "pf-ch01",
+        "pf-ch34"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues"
+      ],
+      "highlight_hypothesis_id": "closed-loop",
+      "ext": {
+        "stream": "clues-right"
+      }
+    },
+    {
+      "id": "cl-parish-name-slip",
+      "name": "Ch. 20–21: Parish name slip",
+      "title": "Ch. 20–21: Our Lady vs. Holy Family",
+      "text": "Ch. 20 calls Wahl’s parish Our Lady of Bethlehem; Ch. 21 switches to Holy Family",
+      "category": "time_seam_clue",
+      "locator": "Ch. 20, p. 191; Ch. 21, p. 205; Ch. 30, p. 285; Glossary, p. 318",
+      "note": "Chris calls Fr. Wahl’s rural church Our Lady of Bethlehem in Ch. 20 before switching to Holy Family—while Glossary p. 318 assigns Our Lady of Bethlehem to the Cuban abbey.",
+      "refs": [
+        "pf-ch20",
+        "pf-ch21",
+        "pf-ch30",
+        "pf-glossary"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues",
+        "confession"
+      ],
+      "ext": {
+        "stream": "clues-right"
+      }
+    },
+    {
+      "id": "cl-lesage-hole",
+      "name": "Ch. 13 & 33: Lesage’s ‘rital’ hole",
+      "title": "Ch. 13 & 33: ‘Rital’ and Río Hato",
+      "text": "20th-c. French slang via Azuka; missed Portobello yet meets Burt with four ships",
+      "category": "time_seam_clue",
+      "locator": "Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
+      "note": "Azuka calls Chris ‘rital’ (20th-c. slang learned from Lesage); absent from Portobello and Magellan, Lesage still arrives on the Pacific with four ships.",
+      "refs": [
+        "pf-ch13",
+        "pf-ch24",
+        "pf-ch27",
+        "pf-ch33",
+        "pf-ch34",
+        "sec-contastorie"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues"
+      ],
+      "highlight_hypothesis_id": "closed-loop",
+      "ext": {
+        "stream": "clues-right"
+      },
+      "certainty": "inferred",
+      "witness": "chris"
+    },
+    {
+      "id": "cl-valentin-musket",
+      "name": "Ch. 8 & 21: Valentin’s empty musket",
+      "title": "Ch. 8 & 21: Valentin’s cave musket",
+      "text": "Bodies desiccated, shot once; gifted musket present and empty; bounty uncollected",
+      "category": "time_seam_clue",
+      "locator": "Ch. 8, pp. 86–91; Ch. 21, pp. 203–205",
+      "note": "Chris’s gifted musket is present and empty beside Valentin and Francine, keeping ambush (Lesage or Ignacio) versus murder-suicide genuinely unresolved.",
+      "refs": [
+        "pf-ch08",
+        "pf-ch21",
+        "sec-urth-5248",
+        "sec-goodbye-old-buddy"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues"
+      ],
+      "highlight_hypothesis_id": "closed-loop",
+      "ext": {
+        "stream": "clues-right"
+      }
+    },
+    {
+      "id": "cl-hoodahs-slip",
+      "name": "Ch. 29–31: Hoodahs’s ‘North, Chris’",
+      "title": "Ch. 29–31: Hoodahs’s unprompted ‘Chris’",
+      "text": "Swan’s maroon (1684) greets disguised ‘Señor de Messina’ by name unnoticed",
+      "category": "time_seam_clue",
+      "locator": "Ch. 29, pp. 270–275; Ch. 30, p. 285; Ch. 31, p. 291",
+      "note": "A Moskito castaway who spent two years with an English Master calls Chris by name before hearing it, reveals the ambush trench, and vanishes near his master’s dead sons.",
+      "refs": [
+        "pf-ch29",
+        "pf-ch30",
+        "pf-ch31"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues"
+      ],
+      "ext": {
+        "stream": "clues-right"
+      }
+    },
+    {
+      "id": "cl-anachronisms",
+      "name": "Ch. 5–34: 1665–1692 and modern bleeds",
+      "title": "Ch. 5–34: Compressed era and Lake Bayana",
+      "text": "d’Ogeron, Morgan 1671, Swan 1684 vs. carronades, 1749 Port-au-Prince, 1976 lake",
+      "category": "time_seam_clue",
+      "locator": "Ch. 5, 7, 14, 19, 20, 21, 26, 29, 33; Glossary, p. 318",
+      "note": "Real 1665–1692 markers collide with 1770s carronades, 1749 Port-au-Prince, 1976 hydroelectric Lake Bayana, and Chris’s geometric J-I-B sail; Burt’s Pearls sit off eastern Nicaragua.",
+      "refs": [
         "pf-ch05",
         "pf-ch07",
-        "pf-ch08",
-        "pf-ch13",
         "pf-ch14",
         "pf-ch19",
         "pf-ch20",
         "pf-ch21",
         "pf-ch26",
         "pf-ch29",
-        "pf-ch30",
+        "pf-ch33",
+        "pf-glossary"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "clues"
+      ],
+      "ext": {
+        "stream": "clues-right"
+      }
+    },
+    {
+      "id": "hyp-banner-open",
+      "name": "Reading posture: open confession",
+      "title": "As narrated: open return and unsolved riddles",
+      "text": "Ends mid-flight to Miami; Lesage’s four ships and Valentin’s cave stay open",
+      "category": "reading_posture",
+      "locator": "Ch. 21, p. 205; Ch. 33, p. 302; Ch. 34, p. 312",
+      "note": "The printed text ends before Miami touchdown and never proves how Ignacio crossed, how Lesage reached Río Hato, or who shot Valentin.",
+      "refs": [
+        "pf-ch21",
+        "pf-ch33",
+        "pf-ch34"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "hide_hypothesis_id": "closed-loop",
+      "ext": {
+        "stream": "footer-left"
+      }
+    },
+    {
+      "id": "hyp-banner-closed",
+      "name": "Disputed hypothesis: closed time-loop",
+      "title": "Disputed reading: closed loop and second traveler",
+      "text": "Supposes Chris succeeds as Ignacio and Lesage crossed time; kept disputed",
+      "category": "reading_posture",
+      "locator": "Urth #5248 · Contastorie (disputed)",
+      "note": "Secondary readings argue Ignacio’s Veracruz presence proves the loop closes and Lesage’s ‘rital’ plus four ships point to another traveler; marked disputed.",
+      "refs": [
+        "sec-urth-5248",
+        "sec-contastorie"
+      ],
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "only_hypothesis_id": "closed-loop",
+      "ext": {
+        "stream": "footer-left"
+      }
+    },
+    {
+      "id": "cl-burt-pearls",
+      "name": "Ch. 5–34: Burt’s Pearls and Mahu",
+      "title": "Quiet arcs: Burt’s Pearls and Mahu",
+      "text": "Weald leaves early for Nicaragua Pearls; Mahu freed Ch. 6 to Puntarenas",
+      "category": "quiet_arc",
+      "locator": "Ch. 5, p. 58; Ch. 6, p. 68; Ch. 31, p. 287; Ch. 33–34, pp. 304–308",
+      "note": "Connects two easy-to-miss cross-chapter payoffs: Burt’s Surrey hoard on eastern Nicaragua’s Pearl Islands and Mahu’s survival from New Ark to Puntarenas.",
+      "refs": [
+        "pf-ch05",
+        "pf-ch06",
         "pf-ch31",
         "pf-ch33",
         "pf-ch34",
         "pf-glossary"
       ],
-      "visits": [
-        {
-          "id": "pfb-seam/watches",
-          "item_id": "cl-chicken-loop",
-          "place": "Ch. 1–34: Watches, chicken and face",
-          "label": "Missing watches and Ignacio’s mirror face",
-          "locator": "Ch. 1, pp. 18–22; Ch. 34, pp. 309–312",
-          "note": "Wristwatches vanish inside the monastery while weeping Brother Ignacio admits settling Chris’s Havana chicken debt and bears Chris’s own aged features in Veracruz.",
-          "refs": [
-            "pf-ch01",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "pfb-seam/parish",
-          "item_id": "cl-parish-name-slip",
-          "place": "Ch. 20–21: Parish name slip",
-          "label": "Abbey name bleeding into rural parish",
-          "locator": "Ch. 20, p. 191; Ch. 21, p. 205; Glossary, p. 318",
-          "note": "Mid-confession Chris names Father Wahl’s country church Our Lady of Bethlehem, then switches to Holy Family—betraying a slip with the Cuban monastery’s title.",
-          "refs": [
-            "pf-ch20",
-            "pf-ch21",
-            "pf-ch30",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-seam/lesage",
-          "item_id": "cl-lesage-hole",
-          "place": "Ch. 13 & 33: Lesage’s ‘rital’ hole",
-          "label": "Modern slang and four Pacific warships",
-          "locator": "Ch. 13, p. 130; Ch. 33, p. 302; Ch. 34, p. 306",
-          "note": "Azuka echoes Lesage’s twentieth-century French slur ‘rital’, and despite skipping Portobello and Magellan, Lesage materializes on Panama’s Pacific shore commanding four ships.",
-          "refs": [
-            "pf-ch13",
-            "pf-ch33",
-            "pf-ch34"
-          ]
-        },
-        {
-          "id": "pfb-seam/valentin",
-          "item_id": "cl-valentin-musket",
-          "place": "Ch. 8 & 21: Valentin’s empty musket",
-          "label": "Empty gifted musket beside two bodies",
-          "locator": "Ch. 8, pp. 86–91; Ch. 21, pp. 203–205",
-          "note": "Returning to Valentin’s Hispaniola cave, Chris finds both lovers dried and shot once while his own gifted musket lies spent beside them with the bounty unclaimed.",
-          "refs": [
-            "pf-ch08",
-            "pf-ch21"
-          ]
-        },
-        {
-          "id": "pfb-seam/hoodahs",
-          "item_id": "cl-hoodahs-slip",
-          "place": "Ch. 29–31: Hoodahs’s ‘North, Chris’",
-          "label": "Castaway calls disguised Chris by name",
-          "locator": "Ch. 29, pp. 270–275; Ch. 31, p. 291",
-          "note": "Marooned from Captain Swan’s 1684 voyage, Moskito guide Hoodahs greets disguised ‘Señor de Messina’ as Chris unprompted before guiding the raiders past an ambush.",
-          "refs": [
-            "pf-ch29",
-            "pf-ch30",
-            "pf-ch31"
-          ]
-        },
-        {
-          "id": "pfb-seam/anachronisms",
-          "item_id": "cl-anachronisms",
-          "place": "Ch. 5–34: 1665–1692 and modern bleeds",
-          "label": "Compressed buccaneer era and Lake Bayana",
-          "locator": "Ch. 5, 14, 19, 21, 26, 29, 33; Glossary, p. 318",
-          "note": "Governor d’Ogeron, Morgan’s 1671 raid, and Swan’s 1684 cruise share one decade with 1770s carronades, 1749 Port-au-Prince, and 1976 hydroelectric Lake Bayana.",
-          "refs": [
-            "pf-ch05",
-            "pf-ch07",
-            "pf-ch14",
-            "pf-ch19",
-            "pf-ch20",
-            "pf-ch21",
-            "pf-ch26",
-            "pf-ch29",
-            "pf-ch33",
-            "pf-glossary"
-          ]
-        },
-        {
-          "id": "pfb-seam/open-end",
-          "item_id": "hyp-banner-open",
-          "place": "Reading posture: open confession",
-          "label": "Account breaks off above the sea",
-          "locator": "Ch. 34, p. 312",
-          "note": "Father Chris closes his notebook aboard the jet bound for Miami, refusing to show whether he reaches Cuba’s gate or ever closes Ignacio’s circle.",
-          "refs": [
-            "pf-ch34"
-          ]
-        }
+      "work_ids": [
+        "pirate-freedom"
+      ],
+      "lens_ids": [
+        "all",
+        "ships",
+        "clues"
+      ],
+      "ext": {
+        "stream": "footer-right"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "blnk-01-sh-santa-charita-to-sh-new-ark",
+      "from_id": "sh-santa-charita",
+      "to_id": "sh-new-ark",
+      "kind": "vessel_custody",
+      "note": "Santa Charita to Weald linked to Duquesa to New Ark.",
+      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320 ↔ Ch. 6–7, pp. 61–75; Glossary, p. 318",
+      "refs": [
+        "pf-ch02",
+        "pf-ch03",
+        "pf-ch05",
+        "pf-ch31"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
       ]
+    },
+    {
+      "id": "blnk-02-sh-new-ark-to-sh-windward",
+      "from_id": "sh-new-ark",
+      "to_id": "sh-windward",
+      "kind": "vessel_custody",
+      "note": "Duquesa to New Ark linked to Windward · J-I-B sail.",
+      "locator": "Ch. 6–7, pp. 61–75; Glossary, p. 318 ↔ Ch. 7, pp. 75–79; Ch. 19, p. 185",
+      "refs": [
+        "pf-ch06",
+        "pf-ch07",
+        "pf-glossary",
+        "pf-ch19"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-03-sh-windward-to-sh-magdelena",
+      "from_id": "sh-windward",
+      "to_id": "sh-magdelena",
+      "kind": "vessel_custody",
+      "note": "Windward · J-I-B sail linked to Magdelena and Rosa.",
+      "locator": "Ch. 7, pp. 75–79; Ch. 19, p. 185 ↔ Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120",
+      "refs": [
+        "pf-ch07",
+        "pf-ch19",
+        "pf-ch09",
+        "pf-ch11"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-04-sh-magdelena-to-sh-castillo",
+      "from_id": "sh-magdelena",
+      "to_id": "sh-castillo",
+      "kind": "vessel_custody",
+      "note": "Magdelena and Rosa linked to Castillo Blanco · burned.",
+      "locator": "Ch. 9, pp. 97–100; Ch. 11, p. 111; Ch. 12, p. 120 ↔ Ch. 15–18, 23, pp. 149–180, 215–222",
+      "refs": [
+        "pf-ch09",
+        "pf-ch11",
+        "pf-ch12",
+        "pf-ch13"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-05-sh-vincente-sabina-to-sh-snow-lady",
+      "from_id": "sh-vincente-sabina",
+      "to_id": "sh-snow-lady",
+      "kind": "vessel_custody",
+      "note": "San Vincente to Sabina linked to Snow Lady · Princess · Fancy.",
+      "locator": "Ch. 22–24, pp. 207–228; Glossary, p. 319 ↔ Ch. 28, p. 265; Ch. 31, p. 290",
+      "refs": [
+        "pf-ch22",
+        "pf-ch23",
+        "pf-ch24",
+        "pf-glossary"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-06-sh-snow-lady-to-sh-pacific-seven",
+      "from_id": "sh-snow-lady",
+      "to_id": "sh-pacific-seven",
+      "kind": "vessel_custody",
+      "note": "Snow Lady · Princess · Fancy linked to Seven vs. three off Callao.",
+      "locator": "Ch. 28, p. 265; Ch. 31, p. 290 ↔ Ch. 31–33, pp. 290–299",
+      "refs": [
+        "pf-ch28",
+        "pf-ch30",
+        "pf-ch31",
+        "pf-ch32"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-07-sh-pacific-seven-to-sh-solo-sloop",
+      "from_id": "sh-pacific-seven",
+      "to_id": "sh-solo-sloop",
+      "kind": "vessel_custody",
+      "note": "Seven vs. three off Callao linked to Bretagne (4 ships) and sloop.",
+      "locator": "Ch. 31–33, pp. 290–299 ↔ Ch. 33–34, pp. 302–312",
+      "refs": [
+        "pf-ch31",
+        "pf-ch32",
+        "pf-ch33",
+        "pf-ch34"
+      ],
+      "lens_ids": [
+        "all",
+        "ships"
+      ]
+    },
+    {
+      "id": "blnk-08-cl-preface-michet-to-cl-chicken-loop",
+      "from_id": "cl-preface-michet",
+      "to_id": "cl-chicken-loop",
+      "kind": "confession_clue_pair",
+      "note": "Preface vs. Ch. 13: Michet murdered linked to Ch. 1–34: Watches, chicken and likeness.",
+      "locator": "Preface, pp. 14–15; Ch. 13, pp. 132–133 ↔ Ch. 1, pp. 18–22; Ch. 34, pp. 309–312",
+      "refs": [
+        "pf-preface",
+        "pf-ch13",
+        "pf-ch01",
+        "pf-ch34"
+      ]
+    },
+    {
+      "id": "blnk-09-cl-sabina-swap-to-cl-parish-name-slip",
+      "from_id": "cl-sabina-swap",
+      "to_id": "cl-parish-name-slip",
+      "kind": "confession_clue_pair",
+      "note": "Ch. 4–18: Soft hands unmask Sabina linked to Ch. 20–21: Our Lady vs. Holy Family.",
+      "locator": "Ch. 4, p. 45; Ch. 10, p. 109; Ch. 17–18, pp. 168–176 ↔ Ch. 20, p. 191; Ch. 21, p. 205; Ch. 30, p. 285; Glossary, p. 318",
+      "refs": [
+        "pf-ch04",
+        "pf-ch10",
+        "pf-ch11",
+        "pf-ch17"
+      ]
+    },
+    {
+      "id": "blnk-10-cl-jaime-stowaway-to-cl-lesage-hole",
+      "from_id": "cl-jaime-stowaway",
+      "to_id": "cl-lesage-hole",
+      "kind": "confession_clue_pair",
+      "note": "Ch. 16–23: Pilar refutes Jaime’s suicide linked to Ch. 13 & 33: ‘Rital’ and Río Hato.",
+      "locator": "Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222 ↔ Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
+      "refs": [
+        "pf-ch16",
+        "pf-ch20",
+        "pf-ch22",
+        "pf-ch23"
+      ]
+    },
+    {
+      "id": "blnk-11-cl-dobkin-vote-to-cl-valentin-musket",
+      "from_id": "cl-dobkin-vote",
+      "to_id": "cl-valentin-musket",
+      "kind": "confession_clue_pair",
+      "note": "Ch. 24 vs. 27: Dobkin’s vote reversed linked to Ch. 8 & 21: Valentin’s cave musket.",
+      "locator": "Ch. 24, p. 228; Ch. 26, p. 253; Ch. 27, p. 259 ↔ Ch. 8, pp. 86–91; Ch. 21, pp. 203–205",
+      "refs": [
+        "pf-ch24",
+        "pf-ch26",
+        "pf-ch27",
+        "pf-ch08"
+      ]
+    },
+    {
+      "id": "blnk-12-cl-azuka-papers-to-cl-hoodahs-slip",
+      "from_id": "cl-azuka-papers",
+      "to_id": "cl-hoodahs-slip",
+      "kind": "confession_clue_pair",
+      "note": "Ch. 6–33: Azuka’s papers and Callao linked to Ch. 29–31: Hoodahs’s unprompted ‘Chris’.",
+      "locator": "Ch. 6, p. 64; Ch. 11, pp. 114–117; Ch. 15, p. 147; Ch. 33, p. 299 ↔ Ch. 29, pp. 270–275; Ch. 30, p. 285; Ch. 31, p. 291",
+      "refs": [
+        "pf-ch06",
+        "pf-ch07",
+        "pf-ch11",
+        "pf-ch15"
+      ]
+    },
+    {
+      "id": "blnk-13-cl-capo-casuistry-to-cl-anachronisms",
+      "from_id": "cl-capo-casuistry",
+      "to_id": "cl-anachronisms",
+      "kind": "confession_clue_pair",
+      "note": "Ch. 1–34: ‘Capo’ ethos and vow casuistry linked to Ch. 5–34: Compressed era and Lake Bayana.",
+      "locator": "Ch. 2, p. 29; Ch. 11, p. 117; Ch. 17, p. 164; Ch. 24, p. 225; Ch. 34, p. 312 ↔ Ch. 5, 7, 14, 19, 20, 21, 26, 29, 33; Glossary, p. 318",
+      "refs": [
+        "pf-ch02",
+        "pf-ch11",
+        "pf-ch17",
+        "pf-ch24"
+      ]
+    },
+    {
+      "id": "blnk-14-sh-santa-charita-to-cl-burt-pearls",
+      "from_id": "sh-santa-charita",
+      "to_id": "cl-burt-pearls",
+      "kind": "cross_section_trace",
+      "note": "Santa Charita to Weald linked to Quiet arcs: Burt’s Pearls and Mahu.",
+      "locator": "Ch. 2–5, 31, pp. 27–58, 287; Glossary, p. 320 ↔ Ch. 5, p. 58; Ch. 6, p. 68; Ch. 31, p. 287; Ch. 33–34, pp. 304–308",
+      "refs": [
+        "pf-ch02",
+        "pf-ch03",
+        "pf-ch05",
+        "pf-ch31"
+      ],
+      "focus_item_id": "sh-santa-charita"
+    },
+    {
+      "id": "blnk-15-sh-castillo-to-cl-jaime-stowaway",
+      "from_id": "sh-castillo",
+      "to_id": "cl-jaime-stowaway",
+      "kind": "cross_section_trace",
+      "note": "Castillo Blanco · burned linked to Ch. 16–23: Pilar refutes Jaime’s suicide.",
+      "locator": "Ch. 15–18, 23, pp. 149–180, 215–222 ↔ Ch. 16, pp. 157–162; Ch. 20, p. 189; Ch. 22–23, pp. 208–222",
+      "refs": [
+        "pf-ch15",
+        "pf-ch17",
+        "pf-ch18",
+        "pf-ch23"
+      ],
+      "focus_item_id": "sh-castillo"
+    },
+    {
+      "id": "blnk-16-sh-solo-sloop-to-cl-lesage-hole",
+      "from_id": "sh-solo-sloop",
+      "to_id": "cl-lesage-hole",
+      "kind": "cross_section_trace",
+      "note": "Bretagne (4 ships) and sloop linked to Ch. 13 & 33: ‘Rital’ and Río Hato.",
+      "locator": "Ch. 33–34, pp. 302–312 ↔ Ch. 13, p. 130; Ch. 24, p. 228; Ch. 33, p. 302; Ch. 34, p. 306",
+      "refs": [
+        "pf-ch33",
+        "pf-ch34",
+        "pf-ch13",
+        "pf-ch24"
+      ],
+      "focus_item_id": "sh-solo-sloop"
     }
   ]
 }

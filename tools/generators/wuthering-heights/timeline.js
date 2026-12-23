@@ -9,15 +9,19 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
+  getGroup,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
   scopeFilter,
   writeJSON,
   writeStage,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wuthering-heights-timeline";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 
 // ── Visual Dual-Axis Warp Geometry ──────────────────────────────────────────
 // Reading axis (X): three narrative-frame segments corresponding to Ch. 1–3
@@ -75,7 +79,7 @@ const TRACK_VISUAL = {
     weight: 1.0,
     kind: "personal",
     tint: "#4c7fa3",
-    sublabel: "Ch. 1–3, 31–34 · 1801–1802",
+    sublabel: say("ch-1-3-31-34"),
   },
   "nelly-history": {
     yTop: 268,
@@ -83,7 +87,7 @@ const TRACK_VISUAL = {
     weight: 1.0,
     kind: "faction",
     tint: "#9e6940",
-    sublabel: "Oral history · Ch. 4–30",
+    sublabel: say("oral-history-ch-4-30"),
   },
   "embedded-letters": {
     yTop: 418,
@@ -91,7 +95,7 @@ const TRACK_VISUAL = {
     weight: 1.0,
     kind: "realm",
     tint: "#a57828",
-    sublabel: "Diary, letter & biased reports",
+    sublabel: say("diary-letter-biased-reports"),
   },
   "earnshaw-heights": {
     yTop: 568,
@@ -99,7 +103,7 @@ const TRACK_VISUAL = {
     weight: 1.0,
     kind: "world",
     tint: "#707f91",
-    sublabel: "Heights deeds & lineage",
+    sublabel: say("heights-deeds-lineage"),
   },
   "linton-grange": {
     yTop: 718,
@@ -107,7 +111,7 @@ const TRACK_VISUAL = {
     weight: 1.0,
     kind: "world",
     tint: "#448c64",
-    sublabel: "Grange park & entailment",
+    sublabel: say("grange-park-entailment"),
   },
 };
 
@@ -193,39 +197,6 @@ const ERA_REGIONS = {
 
 const ROUTE_TINTS = ["#3d5f78", "#7b5336", "#4b5563", "#a57828"];
 
-// Explicit structural associations tying source records in chronology.json and
-// structures.json to the 4 curated tour visit lists (IDs only — zero prose).
-const TOUR_VISIT_BINDINGS = {
-  "tour-frame-vs-history": {
-    "ev-34": { fi: "fi-ch01-seacoast", span: "span-lockwood-lease", label: "Nov 1801 opening" },
-    "ev-35": { fi: "fi-ch04-handoff", link: "cl-01", ep: "ep-ghost-ambiguity", label: "Storm & ghost" },
-    "ev-07": { fi: "fi-ch03-dream-gap", link: "cl-03", cust: "cust-testament-diary", label: "25-yr rewind" },
-    "ev-04": { ep: "ep-heathcliff-origin", label: "Liverpool arrival" },
-    "ev-38": { link: "cl-09", span: "span-planned-reunion", label: "Sept 1802 close" },
-  },
-  "tour-two-deaths-1784": {
-    "ev-17": { ep: "ep-fanny-survival", span: "span-cathy-shelter", label: "Jan 1784 crisis" },
-    "ev-18": { link: "cl-05", label: "Feb 1784 letter" },
-    "ev-20": { fi: "fi-ch15-condensed", label: "Sunday parting" },
-    "ev-21": { link: "cl-02", cust: "cust-gold-locket", label: "Mar 20, 1784" },
-    "ev-23": { ep: "ep-hindley-neglect", link: "cl-06", label: "Sept 1784 death" },
-  },
-  "tour-property-capture": {
-    "ev-23": { cust: "cust-wh-mortgage", custStep: 0, label: "Heights foreclosed" },
-    "ev-24": { cust: "cust-grange-entail", custStep: 0, label: "Tail-male heir" },
-    "ev-30": { cust: "cust-grange-entail", label: "Forced marriage" },
-    "ev-31": { cust: "cust-grange-entail", custStep: 1, link: "cl-07", label: "Entail vests" },
-    "ev-33": { cust: "cust-linton-will", custStep: 0, label: "Minor’s will" },
-  },
-  "tour-calendar-seams": {
-    "ev-06": { seam: "seam-printed-years", fi: "fi-ch08-portrait", label: "1777 anchor" },
-    "ev-10": { fi: "fi-ch07-gruel", seam: "seam-twenty-vs-twentyfive", label: "1778 printed" },
-    "ev-27": { seam: "seam-hareton-two-years", label: "Age slip (Ch. 21)" },
-    "ev-33": { seam: "seam-zillah-fortnight", label: "Fortnight vs month" },
-    "ev-37": { cust: "cust-wh-mortgage", custStep: 1, link: "cl-08", label: "May 1802 close" },
-  },
-};
-
 function findSegment(segments, t) {
   for (const s of segments) {
     if (t >= s.t0 && t <= s.t1) return s.id;
@@ -242,8 +213,8 @@ function buildReadingEraBands(readingScale) {
   const meta = [
     {
       id: "read-opening",
-      label: "Ch. 1–3 · Frame & Testament",
-      dates: "Events 1–3 (1801 → 1777) · 1500 lintel",
+      label: say("ch-1-3-frame-testament"),
+      dates: say("events-1-3-1801-1777"),
       t0: 0.5,
       t1: 3.5,
       xLeft: 164,
@@ -251,8 +222,8 @@ function buildReadingEraBands(readingScale) {
     },
     {
       id: "read-history",
-      label: "Ch. 4–30 · Nelly’s History & Embedded Letters",
-      dates: "Events 4–35 (1757–1801)",
+      label: say("ch-4-30-nellys-history"),
+      dates: say("events-4-35-1757-1801"),
       t0: 3.5,
       t1: 35.5,
       xLeft: 330,
@@ -261,7 +232,7 @@ function buildReadingEraBands(readingScale) {
     {
       id: "read-closing",
       label: "Ch. 31–34 · Reckoning",
-      dates: "Events 36–38 (1802)",
+      dates: say("events-36-38-1802"),
       t0: 35.5,
       t1: 38.5,
       xLeft: 1200,
@@ -271,64 +242,35 @@ function buildReadingEraBands(readingScale) {
   return meta.map((m) => ({ ...m, segment: m.id, kind: "era" }));
 }
 
-function fmtYearSpan(t0, t1) {
-  const y0 = Math.floor(t0);
-  const y1 = Math.floor(t1);
-  return y0 === y1 ? String(y0) : `${y0}–${y1}`;
-}
-
-function buildAnnotations(scopedSpans, scopedTracks, scopedSeams, scopedLinks) {
-  const gapSpan = scopedSpans.find((s) => s.id === "span-cathy-shelter");
-  const seamYears = scopedSeams.find((s) => s.id === "seam-printed-years");
-
-  const spanLines = scopedSpans.map(
-    (sp) => `• ${sp.label} (${fmtYearSpan(sp.t0, sp.t1)})`,
-  );
-
-  const keyLines = [
-    "Voices: Ch. 1–3, 31–34 Lockwood · Ch. 4–30 Nelly · Ch. 3, 13, 24, 30 letters & diary.",
-    "Marks: white ring + dot = birth · dot = scene · dark ring = frame beat.",
-    "Mixed deaths: Isabella (diamond), Linton (star).",
-  ];
-
-  const arcLines = [
-    "Solid: causal · Dotted: echo · ↺: looks back.",
-    ...scopedLinks
-      .filter((l) => ["cl-02", "cl-04", "cl-06", "cl-08"].includes(l.id))
-      .map((l) => `• ${l.label[0].toUpperCase()}${l.label.slice(1)}.`),
-    ...(seamYears ? ["Printed yrs: 1500 lintel; 1777, 1778, 1801, 1802 (months derived)."] : []),
-  ];
-
+function buildAnnotations() {
   return [
     {
       at: [340, 386],
       width: 248,
       kind: "era",
-      title: "1784–1797 · Quiet interval",
-      text: gapSpan
-        ? `${gapSpan.label} (full years 1785–1796). ${gapSpan.note}`
-        : "Twelve full quiet years (1785–1796) compressed across one axis break.",
+      title: say("1784-1797-quiet-interval"),
+      text: say("quiet-interval"),
     },
     {
       at: [792, 606],
       width: 332,
       kind: "note",
-      title: "Recorded spans (1780–1803)",
-      text: spanLines.join("\n"),
+      title: say("recorded-spans-1780-1803"),
+      text: say("recorded-spans"),
     },
     {
       at: [792, 680],
       width: 332,
       kind: "note",
-      title: "Narrators & marks",
-      text: keyLines.join("\n"),
+      title: say("narrators-marks"),
+      text: say("narrators"),
     },
     {
       at: [792, 770],
       width: 332,
       kind: "note",
-      title: "Cross-arcs & printed years",
-      text: arcLines.join("\n"),
+      title: say("cross-arcs-printed-years"),
+      text: say("arcs"),
     },
   ];
 }
@@ -349,13 +291,6 @@ function generate(outBase) {
   const scopedSeams = ch.calendar_seams;
   const scopedFrames = ch.frame_interruptions;
 
-  const trackById = new Map(scopedTracks.map((t) => [t.id, t]));
-  const seamById = new Map(scopedSeams.map((s) => [s.id, s]));
-  const frameById = new Map(scopedFrames.map((f) => [f.id, f]));
-  const spanById = new Map(scopedSpans.map((s) => [s.id, s]));
-  const linkById = new Map(scopedLinks.map((l) => [l.id, l]));
-  const custById = new Map(st.custody_chains.map((c) => [c.id, c]));
-  const epById = new Map(st.epistemic_threads.map((e) => [e.id, e]));
 
   const storyScale = {
     unit: "year",
@@ -395,7 +330,7 @@ function generate(outBase) {
     return {
       id: sp.id,
       label: sp.label,
-      track: sp.track,
+      track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
       ...(s0 === s1 ? { segment: s0 } : {}),
@@ -409,8 +344,7 @@ function generate(outBase) {
     const seg = findSegment(STORY_SEGMENTS, ev.t);
     const orderSeg = findSegment(READING_SCALE.segments, ev.reading_order);
     const isPrinted = /\(printed/i.test(ev.calendar_date || "");
-    const displayDate = String(ev.calendar_date || "").replace(/\(printed(?:\s+anchor)?\)/i, "(printed yr)");
-    const bookEra = eras.find((e) => e.id === orderSeg);
+    const displayDate = sheet.wording.event_dates[ev.id] || ev.calendar_date || "";
     return {
       id: ev.id,
       name: ev.name,
@@ -422,7 +356,7 @@ function generate(outBase) {
       readingOrder: ev.reading_order,
       date: displayDate,
       era: seg,
-      track: ev.track,
+      track: ev.track_id,
       kind: EVENT_KIND_OVERRIDES[ev.id] || EVENT_KIND_MAP[ev.kind] || "milestone",
       certainty: isPrinted ? "canonical" : CERTAINTY_MAP[ev.certainty] || "inferred",
       books: [group.manifest.title],
@@ -434,8 +368,8 @@ function generate(outBase) {
   });
 
   const links = scopedLinks.map((lk) => ({
-    from: lk.from,
-    to: lk.to,
+    from: lk.from_id,
+    to: lk.to_id,
     kind: LINK_KIND_MAP[lk.kind] || "causal",
     certainty: CERTAINTY_MAP[lk.certainty] || "canonical",
     label: lk.label,
@@ -446,20 +380,17 @@ function generate(outBase) {
     refs: geoSrc.refs(lk.refs),
   }));
 
-  const annotations = buildAnnotations(scopedSpans, scopedTracks, scopedSeams, scopedLinks);
+  const annotations = buildAnnotations();
 
   const seamRefs = scopedSeams.flatMap((s) => s.refs || []);
   const frameRefs = scopedFrames.flatMap((f) => f.refs || []);
   const spanRefs = scopedSpans.flatMap((s) => s.refs || []);
   const chronoRefs = [...new Set([...(ch.refs || []), ...seamRefs, ...frameRefs, ...spanRefs])];
 
-  const seamTitles = scopedSeams.map((s) => s.title).join("; ");
-  const frameChapters = [...new Set(scopedFrames.map((f) => f.locator.split(",")[0].trim()))].join(", ");
-
   const chronology = {
     basis: ch.calendar_basis,
-    uncertainty: `${ch.uncertainty_note} Seams: ${seamTitles}.`,
-    travel: `${ch.travel_note} ${scopedFrames.length} frame pauses mark ${frameChapters}.`,
+    uncertainty: say("uncertainty"),
+    travel: say("travel"),
     refs: geoSrc.refs(chronoRefs),
   };
 
@@ -467,21 +398,21 @@ function generate(outBase) {
     {
       id: "preset-story-order",
       label: "Story order",
-      note: "Unwinds the nested frame across five tracks from 1757 to planned 1803 marriage.",
+      note: say("unwinds-the-nested-frame-across"),
       projection: "story",
       fitAxes: false,
     },
     {
       id: "preset-reading-order",
       label: "Reading order",
-      note: "Flattens Ch. 1–34 left to right so the Ch. 3 diary jump and closing frame stand clear.",
+      note: say("flattens-ch-1-34-left"),
       projection: "reading",
       fitAxes: false,
     },
     {
       id: "preset-inheritance-arc",
-      label: "Inheritance arc",
-      note: "Isolates Heights deeds, Grange entailment, and embedded documents across 1783–1803.",
+      label: say("inheritance-arc"),
+      note: say("isolates-heights-deeds-grange-entailment"),
       projection: "story",
       trackIds: ["earnshaw-heights", "linton-grange", "embedded-letters"],
       domain: [1783, 1803.2],
@@ -489,8 +420,8 @@ function generate(outBase) {
     },
     {
       id: "preset-calendar-seams",
-      label: "Calendar seams",
-      note: "Focuses on printed 1777–1778 and 1801–1802 anchors alongside contested dates and slips.",
+      label: say("calendar-seams"),
+      note: say("focuses-on-printed-1777-1778"),
       projection: "curve-2d",
       fitAxes: false,
     },
@@ -511,7 +442,7 @@ function generate(outBase) {
       storyTicks: STORY_TICKS,
     },
     axis: {
-      label: "Order of narration →",
+      label: say("order-of-narration"),
       ticks: [
         { t: 2, segment: "read-opening", label: "Ch. 1–3", major: false },
         { t: 4, segment: "read-history", label: "Ch. 4", major: false },
@@ -536,7 +467,7 @@ function generate(outBase) {
     dynamic: {
       defaultProjection: "curve-2d",
       projections: ["curve-2d", "story", "reading"],
-      timeUnit: "Reading order (Ch. 1–34) × Story years (1757–1803)",
+      timeUnit: say("two-clocks"),
       playheadLabel: "Chapter sequence",
       bookOrder: eras.map((e) => e.label),
       presets,
@@ -550,72 +481,23 @@ function generate(outBase) {
   };
 
   // Build book-01.json from ALL 4 curated timeline tours strictly via source records
-  const eventById = new Map(scopedEvents.map((e) => [e.id, e]));
   const bSrc = buildSourceIndex(group);
-  const routes = ch.tours.map((tour, idx) => {
-    const bindings = TOUR_VISIT_BINDINGS[tour.id] || {};
-    const visits = tour.stops.map((evId, sIdx) => {
-      const ev = eventById.get(evId);
-      if (!ev) throw new Error(`[${SHEET_ID}] unknown stop ${evId} in ${tour.id}`);
-      const bind = bindings[evId] || {};
-      const parts = [];
-      const refIds = [...(ev.refs || [])];
-      let loc = ev.locator;
-
-      if (bind.seam && seamById.has(bind.seam)) {
-        const sm = seamById.get(bind.seam);
-        parts.push(`${sm.title}: ${sm.description}`);
-        refIds.push(...(sm.refs || []));
-      } else if (bind.cust && custById.has(bind.cust)) {
-        const cc = custById.get(bind.cust);
-        if (typeof bind.custStep === "number" && cc.transitions[bind.custStep]) {
-          const tr = cc.transitions[bind.custStep];
-          parts.push(`${cc.item_name} (${tr.from_holder} → ${tr.to_holder}): ${tr.note}`);
-          refIds.push(...(tr.refs || []));
-        } else {
-          parts.push(`${cc.item_name} (${cc.origin_locator}): ${cc.final_state}.`);
-          refIds.push(...(cc.refs || []));
-        }
-      } else if (bind.fi && frameById.has(bind.fi)) {
-        const fi = frameById.get(bind.fi);
-        parts.push(`${fi.locator} (${fi.writing_venue}): ${fi.summary}`);
-        refIds.push(...(fi.refs || []));
-      } else if (bind.ep && epById.has(bind.ep)) {
-        const ep = epById.get(bind.ep);
-        parts.push(`${ep.title}: ${ep.textual_evidence}`);
-        refIds.push(...(ep.refs || []));
-      } else if (bind.link && linkById.has(bind.link)) {
-        const lk = linkById.get(bind.link);
-        parts.push(`${lk.label}: ${lk.note}`);
-        refIds.push(...(lk.refs || []));
-      } else if (bind.span && spanById.has(bind.span)) {
-        const sp = spanById.get(bind.span);
-        parts.push(`${sp.label}: ${sp.note}`);
-        refIds.push(...(sp.refs || []));
-      } else {
-        const trLabel = trackById.get(ev.track)?.label || ev.track;
-        parts.push(`${ev.calendar_date} on ${trLabel}, read #${ev.reading_order}, story #${ev.story_order}.`);
-      }
-
-      const uniqueRefs = [...new Set(refIds)];
-      return {
-        id: `${tour.id}/${ev.id}`,
-        place: ev.name,
-        label: bind.label || ev.calendar_date,
-        locator: loc,
-        note: `Read #${ev.reading_order}, story #${ev.story_order}. ${parts.join(" ")}`,
-        refs: bSrc.refs(uniqueRefs),
-      };
-    });
-
-    const routeRefs = [...new Set(visits.flatMap((v) => v.refs))];
+  const routes = sheetTours(group, SHEET_ID).map((tour, idx) => {
+    const visits = tour.stops.map((stop) => ({
+      id: stop.id,
+      place: stop.place,
+      label: stop.label,
+      locator: stop.locator,
+      note: stop.note,
+      refs: bSrc.refs(stop.refs),
+    }));
     return {
-      name: tour.title,
-      major: idx === 0 || idx === 1,
+      name: tour.name,
+      major: Boolean(tour.major),
       tint: ROUTE_TINTS[idx % ROUTE_TINTS.length],
-      time: `${visits.length} stops · ${eventById.get(tour.stops[0]).calendar_date} → ${eventById.get(tour.stops[tour.stops.length - 1]).calendar_date}`,
+      time: tour.time,
       note: tour.note,
-      refs: routeRefs,
+      refs: [...new Set(visits.flatMap((v) => v.refs))],
       stops: visits.map((v) => v.place),
       visits,
     };
@@ -638,8 +520,8 @@ function generate(outBase) {
   const book01 = {
     title: group.manifest.title,
     unit: "book",
-    series: `${group.manifest.title} — Chronology Tours`,
-    limits: `${ch.calendar_basis} ${ch.uncertainty_note}`,
+    series: say("series"),
+    limits: say("limits"),
     sources: bSrc.list,
     routes,
   };
@@ -659,6 +541,7 @@ function generate(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

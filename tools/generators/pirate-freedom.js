@@ -9,17 +9,18 @@
 // Byte-idempotent: running twice produces zero git diff.
 "use strict";
 
+const { outBase } = require("../kit/source");
 const { buildLandMap } = require("./pirate-freedom/land");
 const { buildGenealogy } = require("./pirate-freedom/genealogy");
 const { buildTimeline } = require("./pirate-freedom/timeline");
 const { buildLedgerBoard } = require("./pirate-freedom/ledger");
 
-function main() {
+function main(out) {
   const weights = {
-    "pirate-freedom": buildLandMap(),
-    "pirate-freedom-genealogy": buildGenealogy(),
-    "pirate-freedom-timeline": buildTimeline(),
-    "pirate-freedom-board": buildLedgerBoard(),
+    "pirate-freedom": buildLandMap(out),
+    "pirate-freedom-genealogy": buildGenealogy(out),
+    "pirate-freedom-timeline": buildTimeline(out),
+    "pirate-freedom-board": buildLedgerBoard(out),
   };
   for (const [id, w] of Object.entries(weights)) {
     const kb = ((w.bytes ?? w.kilobytes * 1024 ?? 0) / 1024).toFixed(1);
@@ -28,6 +29,6 @@ function main() {
   }
 }
 
-if (require.main === module) main();
+if (require.main === module) main(outBase());
 
 module.exports = { main };

@@ -11,6 +11,10 @@ const {
   loadSheetSource,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
+  placeTier,
+  eventActors,
 } = require("../../kit/source");
 
 const GROUP = "coldfire";
@@ -74,6 +78,10 @@ module.exports = {
   loadColdfireSheet,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
+  placeTier,
+  eventActors,
   validateCrossLinks,
   resolveSheetDir,
   writeJSON,

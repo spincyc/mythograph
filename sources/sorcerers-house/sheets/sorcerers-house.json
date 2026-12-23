@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "sorcerers-house",
   "group": "sorcerers-house",
   "title": "The Sorcerer’s House",
@@ -7,13 +7,11 @@
   "author": "Gene Wolfe",
   "category": "Fantasy",
   "companion": "sorcerers-house",
-  "brief": "docs/briefs/memory.md#sorcerers-house",
   "lead": true,
+  "brief": "docs/briefs/memory.md#sorcerers-house",
   "reader_question": "What lies inside 1300 Riverpath Road, how do its four vertical strata and three lateral portal realms connect, and who crosses each threshold?",
   "recommended_form": "elevation",
-  "scale_label": "1300 Riverpath · 4 strata & 3 portals",
   "note": "Cutaway elevation of 1300 Riverpath Road (the Black House), whose interior swells from five bare rooms to forty or more chambers when inhabited. Ground-floor room order, the butler’s pantry helical shaft, the cellar cavern loop, the three-bay garage with six-wheeled limousine AQ1313, and the three eastern portal thresholds follow the letters closely; exact room proportions and exterior grounds are drawn schematically to show vertical alignments.",
-  "book_limits": "Covers every indoor, yard, garage, cellar, and portal episode at 1300 Riverpath Road across Letters 2 through 44 and the decade-later Compiler’s Note. External Medicine Man valley journeys appear on the regional sheet.",
   "sources": [
     "sh-l02",
     "sh-l03",
@@ -42,33 +40,6 @@
     "sh-l43",
     "sh-l44",
     "sh-compiler"
-  ],
-  "headings": [
-    {
-      "id": "bh-title-1",
-      "text": "1300 RIVERPATH ROAD",
-      "kind": "chamber"
-    },
-    {
-      "id": "bh-title-2",
-      "text": "VAST SUBTERRANEAN CAVERN",
-      "kind": "chamber"
-    },
-    {
-      "id": "bh-title-3",
-      "text": "ENDLESS TREETOPS & GOLDWURM’S SPIRE",
-      "kind": "region"
-    },
-    {
-      "id": "bh-title-4",
-      "text": "PRIMEVAL FAERIE FOREST",
-      "kind": "forest"
-    },
-    {
-      "id": "bh-title-5",
-      "text": "MOONLESS JAPAN & CRIMSON SEA",
-      "kind": "region"
-    }
   ],
   "scope": {
     "theater_ids": [
@@ -99,6 +70,50 @@
       "bh-goldwurms-spire",
       "bh-primeval-forest",
       "bh-manjushri-shrine",
+      "bh-det-triannulus",
+      "bh-det-catfish-ring",
+      "bh-det-forged-instructions",
+      "bh-det-fox-sword-pillow",
+      "bh-det-locked-trunk",
+      "bh-det-dragon-screen",
+      "bh-det-needle-spire",
+      "bh-det-attic-coins",
+      "bh-det-wire-cage",
+      "bh-det-dwarf-staple",
+      "bh-det-front-stairs",
+      "bh-det-musashi-ridge",
+      "bh-det-crimson-sunrise",
+      "bh-det-impossible-lab"
+    ],
+    "settlement_place_ids": [
+      "bh-mailbox-driveway",
+      "bh-fairy-ring",
+      "bh-garage",
+      "bh-edison-box",
+      "bh-wooded-slope",
+      "bh-river",
+      "bh-attic",
+      "bh-closed-window-room",
+      "bh-side-door-stairs",
+      "bh-nicks-room",
+      "bh-helical-stair",
+      "bh-ieuans-bedroom",
+      "bh-front-porch",
+      "bh-living-room",
+      "bh-dining-room",
+      "bh-butlers-pantry",
+      "bh-kitchen",
+      "bh-master-bedroom",
+      "bh-laundry-room",
+      "bh-candlelit-room"
+    ],
+    "estimate_place_ids": [
+      "bh-subterranean-cavern",
+      "bh-goldwurms-spire",
+      "bh-primeval-forest",
+      "bh-manjushri-shrine"
+    ],
+    "detail_place_ids": [
       "bh-det-triannulus",
       "bh-det-catfish-ring",
       "bh-det-forged-instructions",
@@ -177,23 +192,170 @@
       "reg-bh-second-floor",
       "reg-bh-ground-portals",
       "reg-bh-cellar-garage"
-    ],
-    "book_ids": [
-      "sorcerers-house-interior"
-    ],
-    "route_names": [
-      "Baxter Dunn",
-      "Winkle / Winker Inari",
-      "Old Nick (Zwart Black)",
-      "George J. Dunn",
-      "Emlyn Black",
-      "Ieuan Black",
-      "Quorn",
-      "Nicholas the Butler",
-      "Doris Rose Griffin",
-      "Madame Orizia Pogach",
-      "Cathy Ruth",
-      "Officer Kate Finn"
     ]
-  }
+  },
+  "books": [
+    {
+      "id": "sorcerers-house-interior",
+      "work_id": "sorcerers-house",
+      "title": "The Sorcerer’s House",
+      "unit": "book",
+      "series": "The Sorcerer’s House",
+      "limits": "Covers every indoor, yard, garage, cellar, and portal episode at 1300 Riverpath Road across Letters 2 through 44 and the decade-later Compiler’s Note. External Medicine Man valley journeys appear on the regional sheet.",
+      "routes": [
+        {
+          "itinerary_id": "sorcerers-house/bax_dunn",
+          "major": true,
+          "time": "Letters 2 to 41 · Squatting to sorcerous mastery",
+          "note": "From squatting in five bare rooms to commanding an expanding house of forty chambers, Bax charts every stairwell, hidden shaft, cellar cavern, and outer threshold.",
+          "refs": [
+            "sh-l02",
+            "sh-l04",
+            "sh-l05",
+            "sh-l07",
+            "sh-l09",
+            "sh-l11",
+            "sh-l14",
+            "sh-l18",
+            "sh-l20",
+            "sh-l31",
+            "sh-l35",
+            "sh-l36",
+            "sh-l38",
+            "sh-l41"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/winkle_winker"
+        },
+        {
+          "itinerary_id": "sorcerers-house/zwart_black",
+          "major": true,
+          "time": "Letters 17 to 42 · Master sorcerer in disguise",
+          "note": "Disguised as a limping tramp on a forked crutch-staff, the house’s true builder quietly reclaims his rooms, installs appliances, swaps windows, and traps Nicholas.",
+          "refs": [
+            "sh-l17",
+            "sh-l18",
+            "sh-l20",
+            "sh-l36",
+            "sh-l41",
+            "sh-l42"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/george_dunn",
+          "major": false,
+          "time": "Letters 31 to 44 & Compiler’s Note · Confrontation and aftermath",
+          "note": "Arriving skeptical after bail, George unstraps Nicholas’s trunk, inspects the flintlock pistol case, issues a woods duel, and leaves a contested legacy.",
+          "refs": [
+            "sh-l31",
+            "sh-l36",
+            "sh-l37",
+            "sh-l41",
+            "sh-l42",
+            "sh-l44",
+            "sh-compiler"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/emlyn_black"
+        },
+        {
+          "itinerary_id": "sorcerers-house/ieuan_black"
+        },
+        {
+          "itinerary_id": "sorcerers-house/quorn"
+        },
+        {
+          "itinerary_id": "sorcerers-house/nicholas_butler",
+          "major": false,
+          "time": "Letters 14 to 42 · Trough-grown vampire butler",
+          "note": "Kept separate from Zwart Black, the skeletal homunculus sealed inside AQ1313’s rear trunk breaks loose on George’s arrival before being cornered and locked back inside.",
+          "refs": [
+            "sh-l14",
+            "sh-l28",
+            "sh-l31",
+            "sh-l36",
+            "sh-l41",
+            "sh-l42"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/doris_griffin",
+          "major": false,
+          "time": "Letters 5 to 42 · Country Hill realtor and ally",
+          "note": "Shrewd tattooed realtor Doris picks Bax up along the driveway, braves spiders and a giant rat in the cellar abyss, and returns armed to help lock Nicholas’s trunk.",
+          "refs": [
+            "sh-l05",
+            "sh-l12",
+            "sh-l31",
+            "sh-l41",
+            "sh-l42"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/orizia_pogach",
+          "major": false,
+          "time": "Letters 20 to 43 · Astral psychic and claimant",
+          "note": "Combining genuine astral sight with shameless invoicing, Madame Orizia crosses the bedroom portal in trance, survives Quorn’s cellar, and joins the trunk capture before billing solo credit.",
+          "refs": [
+            "sh-l20",
+            "sh-l31",
+            "sh-l41",
+            "sh-l42",
+            "sh-l43"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/cathy_ruth",
+          "major": false,
+          "time": "Letters 12 to 31 · Sentinel reporter",
+          "note": "Medicine Man Sentinel reporter Cathy Ruth fences with Bax in the parlor, rashly returns for a solo tour, endures Quorn’s cellar captivity, and escapes to emergency care.",
+          "refs": [
+            "sh-l12",
+            "sh-l26",
+            "sh-l31"
+          ]
+        },
+        {
+          "itinerary_id": "sorcerers-house/kate_finn",
+          "major": false,
+          "time": "Letters 11 & 38 · Patrol officer and ally",
+          "note": "Driving Bax home on Star Paxton’s murder night, young Officer Kate Finn returns off-duty per Manjushri’s oracle to inspect the expanding house and Goldwurm’s Spire.",
+          "refs": [
+            "sh-l11",
+            "sh-l38"
+          ]
+        }
+      ]
+    }
+  ],
+  "headings": [
+    {
+      "id": "bh-title-1",
+      "text": "1300 RIVERPATH ROAD",
+      "kind": "chamber"
+    },
+    {
+      "id": "bh-title-2",
+      "text": "VAST SUBTERRANEAN CAVERN",
+      "kind": "chamber"
+    },
+    {
+      "id": "bh-title-3",
+      "text": "ENDLESS TREETOPS & GOLDWURM’S SPIRE",
+      "kind": "region"
+    },
+    {
+      "id": "bh-title-4",
+      "text": "PRIMEVAL FAERIE FOREST",
+      "kind": "forest"
+    },
+    {
+      "id": "bh-title-5",
+      "text": "MOONLESS JAPAN & CRIMSON SEA",
+      "kind": "region"
+    }
+  ],
+  "scale_label": "1300 Riverpath · 4 strata & 3 portals"
 }

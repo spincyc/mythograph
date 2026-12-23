@@ -11,6 +11,8 @@ const {
   resolveCitations,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
 } = require("../../kit/source");
 
 const ROOT = path.resolve(__dirname, "../../..");
@@ -64,6 +66,8 @@ module.exports = {
   resolveCitations,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
   writeJSON,
   writeCompactJSON,
   writeStage,

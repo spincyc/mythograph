@@ -18,9 +18,12 @@ const {
   buildSourceIndex,
   writeCompactJSON,
   writeStage,
+  sheetBooks,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "war-worlds-sheen";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 const BOOK_FILE = "books/sheen-siege.json";
 
 const {
@@ -236,23 +239,23 @@ const SETTLEMENT_LAYOUT = {
 
 // Zoom-gated prop micro-labels aligned precisely to redrawn props
 const DETAIL_LAYOUT = {
-  "Fifth Cylinder": { at: [298, 694], minZoom: 1.35, offset: [-10, -28] },
-  "Smelter": { at: [428, 742], minZoom: 1.35, offset: [0, -28] },
-  "Aluminium Bars": { at: [531, 752], minZoom: 1.7, offset: [10, -22] },
-  "Clinker Mound": { at: [338, 770], minZoom: 1.9, offset: [-10, -18] },
-  "Handling-Machine": { at: [496, 608], minZoom: 1.4, offset: [24, -14] },
-  "Deserted Tripod": { at: [166, 174], minZoom: 1.45, offset: [44, -18] },
-  "Pale-Green Dresser": { at: [832, 488], minZoom: 1.65, offset: [8, -34] },
-  "Meat-Chopper": { at: [770, 454], minZoom: 1.85, offset: [0, -18] },
-  "Oven Handle": { at: [720, 524], minZoom: 1.9, offset: [-14, -22] },
-  "Washing Copper": { at: [946, 524], minZoom: 1.65, offset: [0, -28] },
-  "Rain-Water Pump": { at: [1106, 504], minZoom: 1.8, offset: [10, -26] },
-  "Two-Foot Dig": { at: [1144, 548], minZoom: 1.35, offset: [-12, -32] },
-  "Cellar Stairs": { at: [1018, 650], minZoom: 1.5, offset: [10, -14] },
-  "Cellar Latch": { at: [924, 698], minZoom: 1.7, offset: [-16, -14] },
-  "Coal Heap": { at: [770, 720], minZoom: 1.35, offset: [-14, -28] },
-  "Six-Foot Wall": { at: [1277, 434], minZoom: 1.55, offset: [12, -18] },
-  "Larder Shelves": { at: [1152, 646], minZoom: 1.75, offset: [8, -18] },
+  [say("fifth-cylinder")]: { at: [298, 694], minZoom: 1.35, offset: [-10, -28] },
+  [say("smelter")]: { at: [428, 742], minZoom: 1.35, offset: [0, -28] },
+  [say("aluminium-bars")]: { at: [531, 752], minZoom: 1.7, offset: [10, -22] },
+  [say("clinker-mound")]: { at: [338, 770], minZoom: 1.9, offset: [-10, -18] },
+  [say("handling-machine")]: { at: [496, 608], minZoom: 1.4, offset: [24, -14] },
+  [say("deserted-tripod")]: { at: [166, 174], minZoom: 1.45, offset: [44, -18] },
+  [say("pale-green-dresser")]: { at: [832, 488], minZoom: 1.65, offset: [8, -34] },
+  [say("meat-chopper")]: { at: [770, 454], minZoom: 1.85, offset: [0, -18] },
+  [say("oven-handle")]: { at: [720, 524], minZoom: 1.9, offset: [-14, -22] },
+  [say("washing-copper")]: { at: [946, 524], minZoom: 1.65, offset: [0, -28] },
+  [say("rain-water-pump")]: { at: [1106, 504], minZoom: 1.8, offset: [10, -26] },
+  [say("two-foot-dig")]: { at: [1144, 548], minZoom: 1.35, offset: [-12, -32] },
+  [say("cellar-stairs")]: { at: [1018, 650], minZoom: 1.5, offset: [10, -14] },
+  [say("cellar-latch")]: { at: [924, 698], minZoom: 1.7, offset: [-16, -14] },
+  [say("coal-heap")]: { at: [770, 720], minZoom: 1.35, offset: [-14, -28] },
+  [say("six-foot-wall")]: { at: [1277, 434], minZoom: 1.55, offset: [12, -18] },
+  [say("larder-shelves")]: { at: [1152, 646], minZoom: 1.75, offset: [8, -18] },
 };
 
 // All 4 canonical regions from sources/war-worlds/geography.json
@@ -1712,13 +1715,13 @@ function drawForegroundFramePolish() {
 function buildPassages(books, placeAt) {
   const VIA_BY_PAIR = {
     "Mortlake Road Bend||Shattered First Villa": {
-      break: "Approaches along the unburned street before impact",
+      break: say("way-to-villa"),
     },
     "Shattered First Villa||Walled Garden & Red Weed": {
-      break: "Crosses the dark street into the white house yard",
+      break: say("way-to-garden"),
     },
     "Shattered First Villa||Wash-up Kitchen": {
-      break: "Enters the house before the crater existed",
+      break: say("way-to-kitchen"),
     },
     "Walled Garden & Red Weed||Wash-up Kitchen": [
       [1174, 464], [1110, 488], [1006, 512], [912, 534], [884, 534],
@@ -1808,14 +1811,7 @@ function generate(outBase) {
   const { sheet } = getSheet(SHEET_ID);
   const dir = resolveSheetDir(SHEET_ID, outBase);
 
-  const bookSpecs = sheet.scope.book_ids.map((bid) => {
-    const found = groupData.itineraries.books.find(
-      (b) => b.id === bid && (b.sheet_id === SHEET_ID || (Array.isArray(b.sheet_ids) && b.sheet_ids.includes(SHEET_ID))),
-    );
-    if (!found) throw new Error(`Missing book ${bid} for ${SHEET_ID} in sources/war-worlds/itineraries.json`);
-    return found;
-  });
-
+  const bookSpecs = sheetBooks(groupData, SHEET_ID);
   const books = bookSpecs.map((bookSpec) => {
     const src = buildSourceIndex(groupData);
     const routes = bookSpec.routes
@@ -1828,7 +1824,7 @@ function generate(outBase) {
           locator: v.locator,
           note: v.note,
           refs: src.refs(v.refs),
-          ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+          ...(v.links ? { links: v.links } : {}),
         }));
         return {
           name: r.name,
@@ -1953,6 +1949,7 @@ function generate(outBase) {
     books: [BOOK_FILE],
   };
 
+  tagSheet(groupData, SHEET_ID, { geography, places, books });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

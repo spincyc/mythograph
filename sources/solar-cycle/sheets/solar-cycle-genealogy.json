@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "solar-cycle-genealogy",
   "group": "solar-cycle",
   "title": "The Solar Cycle",
@@ -230,12 +230,6 @@
       "whorl-mainframe",
       "blue-green-silkhorn"
     ],
-    "era_ids": [
-      "age-of-typhon",
-      "age-of-severian",
-      "whorl-long-sun",
-      "blue-green-short-sun"
-    ],
     "entity_ids": [
       "typhon",
       "piaton",
@@ -389,21 +383,856 @@
       "rel-silkhorn-hide-foster",
       "rel-silkhorn-hoof-foster"
     ],
-    "preset_ids": [
-      "all-solar-cycle",
-      "blue-green-silkhorn-panel",
-      "severian-identity-web",
-      "typhon-pas-mainframe"
-    ],
-    "annotation_ids": [
-      "ann-non-collapse",
-      "ann-tussah-blood-lineage"
-    ],
-    "tour_ids": [
-      "tour-arc1-severian",
-      "tour-arc2-whorl",
-      "tour-arc3-short-sun",
-      "tour-cross-cycle-bridge"
+    "era_ids": [
+      "age-of-typhon",
+      "age-of-severian",
+      "whorl-long-sun",
+      "blue-green-short-sun"
     ]
+  },
+  "tours": [
+    {
+      "id": "tour-arc1-severian",
+      "name": "Arc I: Blood, Alzabo & Time Loops",
+      "note": "Follow Severian’s hidden bloodline from Dorcas through his alzabo hosts into his time-looped incarnations.",
+      "stops": [
+        {
+          "id": "t1-01-dorcas",
+          "entity_id": "dorcas",
+          "label": "Dorcas rises from the burial lake",
+          "locator": "Shadow Ch. 22–23; Citadel Ch. 37",
+          "note": "Raised amnesiac from Nessus’s burial lake, Dorcas travels as Severian’s lover without knowing she is his biological grandmother.",
+          "refs": [
+            "ns1-ch23",
+            "ns4-ch37"
+          ]
+        },
+        {
+          "id": "t1-02-ouen",
+          "entity_id": "ouen",
+          "label": "Ouen guards his mother’s locket",
+          "locator": "Shadow Ch. 25–26; Citadel Ch. 37",
+          "note": "Waiter Ouen carries Dorcas’s portrait beneath his shirt, shares Severian’s exact profile and sharp memory, and loves runaway monial Catherine.",
+          "refs": [
+            "ns1-ch26",
+            "ns4-ch37"
+          ]
+        },
+        {
+          "id": "t1-03-catherine",
+          "entity_id": "catherine",
+          "label": "Catherine bears Severian in prison",
+          "locator": "Citadel Ch. 37; Urth Ch. 44",
+          "note": "Arrested after fleeing her monial order, dark-haired Catherine gives birth to flesh-and-bone Severian inside Matachin Tower’s oubliette.",
+          "refs": [
+            "ns4-ch37",
+            "ns5-ch44"
+          ]
+        },
+        {
+          "id": "t1-04-severian",
+          "entity_id": "severian",
+          "label": "Severian gathers minds and crowns",
+          "locator": "Shadow Ch. 14; Citadel Ch. 29",
+          "note": "Reared by torturers, Severian carries Terminus Est and the Claw from apprentice to Autarch while remaining distinct from his foster namesake.",
+          "refs": [
+            "ns1-ch14",
+            "ns4-ch29"
+          ]
+        },
+        {
+          "id": "t1-05-thecla",
+          "entity_id": "thecla",
+          "label": "Thecla endures through alzabo",
+          "locator": "Claw Ch. 11, Ch. 18",
+          "note": "After dying in Matachin Tower, Chatelaine Thecla persists as an autonomous memory-persona inside Severian following Vodalus’s feast.",
+          "refs": [
+            "ns2-ch11",
+            "ns2-ch18"
+          ]
+        },
+        {
+          "id": "t1-06-old-autarch",
+          "entity_id": "old-autarch",
+          "label": "Legion passes to a new ruler",
+          "locator": "Citadel Ch. 25, Ch. 29",
+          "note": "The emasculated Old Autarch monitors rebels in disguise and transfers a hundred royal lives to Severian as he dies.",
+          "refs": [
+            "ns4-ch25",
+            "ns4-ch29"
+          ]
+        },
+        {
+          "id": "t1-07-apu-punchau",
+          "entity_id": "apu-punchau",
+          "label": "Tzadkiel shapes Apu-Punchau",
+          "locator": "Claw Ch. 31; Urth Ch. 50",
+          "note": "Condensing a second body from Severian’s dying mind aboard ship, Tzadkiel sends Apu-Punchau backward to ancient Stone Town.",
+          "refs": [
+            "ns2-ch31",
+            "ns5-ch50"
+          ]
+        },
+        {
+          "id": "t1-08-first-severian",
+          "entity_id": "first-severian",
+          "label": "The clawless First Severian",
+          "locator": "Citadel Ch. 38",
+          "note": "Severian deduces an earlier clawless self rose to the throne, entered Time’s corridors, and bent fate toward the Claw.",
+          "refs": [
+            "ns4-ch38"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-arc2-whorl",
+      "name": "Arc II: Mainframe Gods & Viron’s Heirs",
+      "note": "Trace Viron’s hidden parentage, frozen embryos, divine riders, and the chem-cyborg bond from Sun Street to Mainframe.",
+      "stops": [
+        {
+          "id": "t2-01-outsider",
+          "entity_id": "the-outsider",
+          "label": "The Outsider breaks into Viron",
+          "locator": "Nightside Ch. 1–2",
+          "note": "Standing beyond Mainframe’s nine digitized gods, the Outsider answers Pike’s prayer by enlightening young Silk on the ball court.",
+          "refs": [
+            "ls1-ch01",
+            "ls1-ch02"
+          ]
+        },
+        {
+          "id": "t2-02-tussah",
+          "entity_id": "calde-tussah",
+          "label": "Caldé Tussah’s two heirs",
+          "locator": "Exodus Glossary, Ch. 13",
+          "note": "Murdered by the councillors, male Caldé Tussah leaves behind natural daughter Chenille and a purchased frozen embryo grown into Silk.",
+          "refs": [
+            "ls4-gods-persons-and-animals-mentioned-in-the-text",
+            "ls4-ch13"
+          ]
+        },
+        {
+          "id": "t2-03-chenille",
+          "entity_id": "chenille",
+          "label": "Chenille ridden by two goddesses",
+          "locator": "Lake Ch. 2, Ch. 11; Exodus Ch. 13",
+          "note": "Tussah’s biological daughter endures gentle riding by Kypris and brutal possession by Scylla before sailing with Auk to Green.",
+          "refs": [
+            "ls2-ch02",
+            "ls2-ch11",
+            "ls4-ch13"
+          ]
+        },
+        {
+          "id": "t2-04-kypris",
+          "entity_id": "kypris",
+          "label": "Kypris wages love from exile",
+          "locator": "Nightside Ch. 12; Lake Ch. 5",
+          "note": "Hunted by Echidna’s family for thirty years, Pas’s lover Kypris rides Hyacinth, Chenille, and a fragment of Mint to champion Silk.",
+          "refs": [
+            "ls1-ch12",
+            "ls2-ch05"
+          ]
+        },
+        {
+          "id": "t2-05-hyacinth",
+          "entity_id": "hyacinth",
+          "label": "Hyacinth binds Silk to the Whorl",
+          "locator": "Exodus Ch. 12, Ch. 14; Return Ch. 4",
+          "note": "Courtesan Hyacinth passes her azoth to Silk, marries him on Exodus eve, and keeps him aboard the Whorl until her death.",
+          "refs": [
+            "ls4-ch12",
+            "ls4-ch14",
+            "ss3-ch04"
+          ]
+        },
+        {
+          "id": "t2-06-rose",
+          "entity_id": "maytera-rose",
+          "label": "Maytera Rose hides Blood’s birth",
+          "locator": "Caldé Ch. 4, Ch. 10",
+          "note": "Elderly cyborg sibyl Maytera Rose secretly bears Blood at forty by an unnamed lover before dying as her prosthetics fail.",
+          "refs": [
+            "ls3-ch04",
+            "ls3-ch10"
+          ]
+        },
+        {
+          "id": "t2-07-marble",
+          "entity_id": "maytera-marble",
+          "label": "Marble salvages Rose’s hands",
+          "locator": "Caldé Ch. 10; Exodus Ch. 11",
+          "note": "Chem Maytera Marble remains strictly separate from Rose while wearing her salvaged limbs, wedding Hammerstone, and sheltering Mucor.",
+          "refs": [
+            "ls3-ch10",
+            "ls4-ch11"
+          ]
+        },
+        {
+          "id": "t2-08-mucor",
+          "entity_id": "mucor",
+          "label": "Mucor rides minds across worlds",
+          "locator": "Lake Ch. 11; Exodus Ch. 15; Blue Ch. 3",
+          "note": "Bought as a frozen psychic embryo and adopted by Blood, emaciated Mucor rides distant hosts and gifts Babbie to Horn.",
+          "refs": [
+            "ls2-ch11",
+            "ls4-ch15",
+            "ss1-ch03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-arc3-short-sun",
+      "name": "Arc III: Blue, Green & SilkHorn",
+      "note": "Chart Horn’s family, Blue’s sea-goddess, blood-imprinted inhumi, and blind Pig across Blue, Green, and the dying Whorl.",
+      "stops": [
+        {
+          "id": "t3-01-horn",
+          "entity_id": "horn",
+          "label": "Horn sails to fetch Silk",
+          "locator": "Blue Ch. 1; Green Ch. 8",
+          "note": "Sworn by Remora to bring Silk home to New Viron, papermaker Horn sails Blue’s waters and dies mortally wounded on Green.",
+          "refs": [
+            "ss1-ch01",
+            "ss2-ch08"
+          ]
+        },
+        {
+          "id": "t3-02-nettle",
+          "entity_id": "nettle",
+          "label": "Nettle holds Lizard Island",
+          "locator": "Blue Ch. 1; Return Ch. 15",
+          "note": "Horn’s wife and co-author raises three sons, teaches Daisy, and hears the inhumi’s secret from dying Jahlee on the beach.",
+          "refs": [
+            "ss1-ch01",
+            "ss3-ch15"
+          ]
+        },
+        {
+          "id": "t3-03-sinew",
+          "entity_id": "sinew",
+          "label": "Sinew carries the first bite",
+          "locator": "Blue Ch. 13; Green Ch. 10, Ch. 24",
+          "note": "Bitten as an infant by Krait’s mother on Lizard, bitter eldest son Sinew leaves Horn in Green’s jungle to rule Qarya.",
+          "refs": [
+            "ss1-ch13",
+            "ss2-ch10",
+            "ss2-ch24"
+          ]
+        },
+        {
+          "id": "t3-04-krait",
+          "entity_id": "krait",
+          "label": "Krait mirrors Sinew in blood",
+          "locator": "Blue Ch. 9–11; Green Ch. 8",
+          "note": "Blood-imprinted from Lizard Island, inhumu Krait rescues Horn from the pit, calls him Father, and dies imparting his kind’s secret.",
+          "refs": [
+            "ss1-ch09",
+            "ss1-ch11",
+            "ss2-ch08"
+          ]
+        },
+        {
+          "id": "t3-05-mother",
+          "entity_id": "the-mother",
+          "label": "The Mother rules Blue’s deeps",
+          "locator": "Blue Ch. 6; Green Ch. 25; Return Ch. 20",
+          "note": "Former sea-goddess of the Vanished People and sister to Urth’s Greater Scylla, the Mother rears Seawrack beneath crushing tides.",
+          "refs": [
+            "ss1-ch06",
+            "ss2-ch25",
+            "ss3-ch20"
+          ]
+        },
+        {
+          "id": "t3-06-seawrack",
+          "entity_id": "seawrack",
+          "label": "Seawrack gives the Neighbors’ ring",
+          "locator": "Blue Ch. 6, Ch. 10; Green Ch. 8",
+          "note": "One-armed siren Seawrack slips a white-stone ring onto Horn’s hand—the very token that summons a Neighbor when Horn dies.",
+          "refs": [
+            "ss1-ch06",
+            "ss1-ch10",
+            "ss2-ch08"
+          ]
+        },
+        {
+          "id": "t3-07-jahlee",
+          "entity_id": "jahlee",
+          "label": "Jahlee bridges dream-travel to Urth",
+          "locator": "Blue Ch. 13; Green Ch. 21; Return Ch. 15",
+          "note": "Freed from Gaon’s pit and posed as SilkHorn’s daughter, inhuma Jahlee carries travelers into Urth’s night until attacking Nettle.",
+          "refs": [
+            "ss1-ch13",
+            "ss2-ch21",
+            "ss3-ch15"
+          ]
+        },
+        {
+          "id": "t3-08-pig",
+          "entity_id": "pig",
+          "label": "Blind Pig speaks with Silk’s voice",
+          "locator": "Return Ch. 2, Ch. 8, Ch. 18",
+          "note": "Sworn partner of SilkHorn across the dark Whorl, giant Pig regains his eyes at the West Pole while silent Silk briefly speaks through him.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch08",
+            "ss3-ch18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-cross-cycle-bridge",
+      "name": "Cross-Cycle Thread: Typhon to SilkHorn",
+      "note": "Walk the twelve-book spine linking ancient Urth’s two-headed tyrant through Mainframe uploads directly into SilkHorn.",
+      "stops": [
+        {
+          "id": "t4-01-typhon",
+          "entity_id": "typhon",
+          "label": "Typhon launches the Whorl",
+          "locator": "Sword Ch. 25; Return Proper Names",
+          "note": "Ancient tyrant of Urth who launches the generation starship and scans his family’s minds into Mainframe before entering stasis.",
+          "refs": [
+            "ns3-ch25",
+            "ss3-proper-names-in-the-text"
+          ]
+        },
+        {
+          "id": "t4-02-piaton",
+          "entity_id": "piaton",
+          "label": "Piaton endures beside Typhon",
+          "locator": "Sword Ch. 25–26; Urth Ch. 39",
+          "note": "Grafted beneath Typhon’s head on Mount Typhon, slave Piaton quietly urges Severian to strike and end their shared heartbeat.",
+          "refs": [
+            "ns3-ch25",
+            "ns3-ch26",
+            "ns5-ch39"
+          ]
+        },
+        {
+          "id": "t4-03-pas",
+          "entity_id": "pas",
+          "label": "Typhon’s scan reigns as Pas",
+          "locator": "Lake Ch. 11; Exodus Ch. 15; Return Ch. 5",
+          "note": "Inside the Whorl’s Mainframe, Typhon’s digitized double rules as two-headed Great Pas and engineers frozen human embryos for leadership.",
+          "refs": [
+            "ls2-ch11",
+            "ls4-ch15",
+            "ss3-ch05"
+          ]
+        },
+        {
+          "id": "t4-04-cilinia",
+          "entity_id": "cilinia",
+          "label": "Cilinia lies in Nessus’s Necropolis",
+          "locator": "Return Ch. 17, Ch. 19",
+          "note": "Typhon’s mortal eldest daughter secretly swore herself to Greater Scylla and rests inside a lead casket beneath Urth’s Necropolis.",
+          "refs": [
+            "ss3-ch17",
+            "ss3-ch19"
+          ]
+        },
+        {
+          "id": "t4-05-scylla",
+          "entity_id": "scylla",
+          "label": "Cilinia’s upload rules as Scylla",
+          "locator": "Lake Ch. 11; Return Ch. 17",
+          "note": "Digitized from Cilinia’s mind, Mainframe Scylla patronizes Viron, helps erase Pas, and flees Mainframe to seek Urth’s sea-god.",
+          "refs": [
+            "ls2-ch11",
+            "ss3-ch17"
+          ]
+        },
+        {
+          "id": "t4-06-oreb",
+          "entity_id": "oreb",
+          "label": "Oreb carries Scylla back to Urth",
+          "locator": "Return Ch. 17, Ch. 19",
+          "note": "Silk’s talking night chough unwittingly carries Scylla inside his bird brain across Blue and into boy Severian’s Necropolis.",
+          "refs": [
+            "ss3-ch17",
+            "ss3-ch19"
+          ]
+        },
+        {
+          "id": "t4-07-silk",
+          "entity_id": "patera-silk",
+          "label": "Silk bears Pas’s engineered gift",
+          "locator": "Exodus Ch. 15; Return Ch. 4–5",
+          "note": "Grown from a Pas-engineered embryo bought by Tussah, Patera Silk saves Viron’s people yet stays behind until Hyacinth’s death.",
+          "refs": [
+            "ls4-ch15",
+            "ss3-ch04",
+            "ss3-ch05"
+          ]
+        },
+        {
+          "id": "t4-08-silkhorn",
+          "entity_id": "silkhorn",
+          "label": "SilkHorn closes the Solar Cycle",
+          "locator": "Green Ch. 8; Return Ch. 13, Ch. 19–20",
+          "note": "Fusing Horn’s spirit into Silk’s body, SilkHorn dream-visits young Severian in Matachin Tower and finally nods to Remora as Silk.",
+          "refs": [
+            "ss2-ch08",
+            "ss3-ch13",
+            "ss3-ch19",
+            "ss3-ch20"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "all-solar-cycle",
+      "label": "All Twelve Books",
+      "entity_ids": [
+        "typhon",
+        "piaton",
+        "cilinia",
+        "tzadkiel",
+        "father-inire",
+        "the-cumaean",
+        "baldanders",
+        "dr-talos",
+        "dorcas",
+        "ouen",
+        "catherine",
+        "severian",
+        "valeria",
+        "little-severian",
+        "thecla",
+        "thea",
+        "vodalus",
+        "old-autarch",
+        "apu-punchau",
+        "first-severian",
+        "the-conciliator",
+        "jonas",
+        "miles",
+        "jolenta",
+        "gunnie",
+        "burgundofara",
+        "the-outsider",
+        "pas",
+        "echidna",
+        "scylla",
+        "kypris",
+        "tartaros",
+        "calde-tussah",
+        "patera-silk",
+        "hyacinth",
+        "chenille",
+        "auk",
+        "maytera-rose",
+        "maytera-marble",
+        "blood",
+        "mucor",
+        "maytera-mint",
+        "corporal-hammerstone",
+        "prolocutor-quetzal",
+        "horn",
+        "silkhorn",
+        "nettle",
+        "sinew",
+        "hide",
+        "hoof",
+        "oreb",
+        "babbie",
+        "the-mother",
+        "seawrack",
+        "krait",
+        "jahlee",
+        "fava",
+        "pig"
+      ],
+      "union_ids": [
+        "union-ouen-catherine",
+        "union-severian-valeria",
+        "union-vodalus-thea",
+        "union-pas-echidna",
+        "union-pas-kypris",
+        "union-silk-hyacinth",
+        "union-auk-chenille",
+        "union-marble-hammerstone",
+        "union-horn-nettle"
+      ],
+      "relationship_ids": [
+        "rel-dorcas-ouen-bio",
+        "rel-dorcas-severian-ancestor",
+        "rel-dorcas-severian-liaison",
+        "rel-severian-little-severian",
+        "rel-thecla-thea-kin",
+        "rel-severian-vodalus-oath",
+        "rel-thecla-severian-memory",
+        "rel-old-autarch-severian-memory",
+        "rel-severian-old-autarch-sub",
+        "rel-valeria-severian-sub",
+        "rel-first-severian-severian",
+        "rel-severian-apu-punchau-loop",
+        "rel-tzadkiel-apu-punchau-reclone",
+        "rel-tzadkiel-severian-divine",
+        "rel-severian-conciliator-loop",
+        "rel-cumaean-apu-punchau-loop",
+        "rel-gunnie-burgundofara-loop",
+        "rel-severian-gunnie-liaison",
+        "rel-severian-burgundofara-liaison",
+        "rel-inire-old-autarch-patron",
+        "rel-inire-severian-patron",
+        "rel-inire-jonas-split",
+        "rel-jonas-miles-composite",
+        "rel-severian-miles-reinc",
+        "rel-jonas-jolenta-bond",
+        "rel-baldanders-talos-creation",
+        "rel-talos-jolenta-creation",
+        "rel-typhon-piaton-composite",
+        "rel-typhon-conciliator-counterpart",
+        "rel-typhon-pas-reclone",
+        "rel-typhon-cilinia-bio",
+        "rel-cilinia-scylla-reclone",
+        "rel-outsider-pas-divine",
+        "rel-outsider-silk-divine",
+        "rel-outsider-kypris-patron",
+        "rel-pas-silk-eugenics",
+        "rel-tussah-chenille-bio",
+        "rel-tussah-silk-adoptive",
+        "rel-silk-tussah-sub",
+        "rel-silk-chenille-kin",
+        "rel-mint-silk-sub",
+        "rel-rose-blood-bio",
+        "rel-blood-mucor-adoptive",
+        "rel-blood-silk-patron",
+        "rel-marble-rose-sub",
+        "rel-rose-marble-memory",
+        "rel-marble-mucor-kin",
+        "rel-quetzal-silk-patron",
+        "rel-silk-auk-oath",
+        "rel-kypris-hyacinth-possess",
+        "rel-kypris-chenille-possess",
+        "rel-kypris-mint-possess",
+        "rel-scylla-chenille-possess",
+        "rel-scylla-oreb-possess",
+        "rel-echidna-marble-possess",
+        "rel-tartaros-auk-possess",
+        "rel-mucor-horn-possess",
+        "rel-silk-pig-possess",
+        "rel-horn-silkhorn-composite",
+        "rel-silk-silkhorn-composite",
+        "rel-silk-horn-patron",
+        "rel-outsider-silkhorn-divine",
+        "rel-silkhorn-severian-loop",
+        "rel-silk-oreb-bond",
+        "rel-silkhorn-oreb-bond",
+        "rel-mucor-babbie-patron",
+        "rel-horn-babbie-foster",
+        "rel-mother-seawrack-foster",
+        "rel-scylla-mother-counterpart",
+        "rel-horn-seawrack-liaison",
+        "rel-silkhorn-seawrack-bond",
+        "rel-horn-krait-adoptive",
+        "rel-jahlee-krait-parent",
+        "rel-silkhorn-jahlee-adoptive",
+        "rel-quetzal-krait-counterpart",
+        "rel-silkhorn-fava-oath",
+        "rel-silkhorn-pig-oath",
+        "rel-silkhorn-hide-foster",
+        "rel-silkhorn-hoof-foster"
+      ],
+      "refs": [
+        "ns1-ch01",
+        "ls1-ch01",
+        "ss1-ch01",
+        "ss3-ch20"
+      ],
+      "note": "Complete fifty-eight-node core lineage spanning Urth, the Whorl, Blue, and Green in one connected web.",
+      "house_ids": [
+        "urth-typhon",
+        "severian-commonwealth",
+        "whorl-mainframe",
+        "blue-green-silkhorn"
+      ]
+    },
+    {
+      "id": "blue-green-silkhorn-panel",
+      "label": "Blue, Green & SilkHorn",
+      "entity_ids": [
+        "horn",
+        "silkhorn",
+        "patera-silk",
+        "nettle",
+        "sinew",
+        "hide",
+        "hoof",
+        "babbie",
+        "oreb",
+        "seawrack",
+        "the-mother",
+        "krait",
+        "jahlee",
+        "fava",
+        "pig",
+        "scylla",
+        "prolocutor-quetzal",
+        "mucor",
+        "maytera-marble",
+        "hyacinth",
+        "the-outsider",
+        "calde-tussah"
+      ],
+      "union_ids": [
+        "union-silk-hyacinth",
+        "union-horn-nettle"
+      ],
+      "relationship_ids": [
+        "rel-outsider-silk-divine",
+        "rel-tussah-silk-adoptive",
+        "rel-silk-tussah-sub",
+        "rel-marble-mucor-kin",
+        "rel-quetzal-silk-patron",
+        "rel-scylla-oreb-possess",
+        "rel-mucor-horn-possess",
+        "rel-silk-pig-possess",
+        "rel-horn-silkhorn-composite",
+        "rel-silk-silkhorn-composite",
+        "rel-silk-horn-patron",
+        "rel-outsider-silkhorn-divine",
+        "rel-silk-oreb-bond",
+        "rel-silkhorn-oreb-bond",
+        "rel-mucor-babbie-patron",
+        "rel-horn-babbie-foster",
+        "rel-mother-seawrack-foster",
+        "rel-scylla-mother-counterpart",
+        "rel-horn-seawrack-liaison",
+        "rel-silkhorn-seawrack-bond",
+        "rel-horn-krait-adoptive",
+        "rel-jahlee-krait-parent",
+        "rel-silkhorn-jahlee-adoptive",
+        "rel-quetzal-krait-counterpart",
+        "rel-silkhorn-fava-oath",
+        "rel-silkhorn-pig-oath",
+        "rel-silkhorn-hide-foster",
+        "rel-silkhorn-hoof-foster"
+      ],
+      "refs": [
+        "ss1-ch01",
+        "ss1-ch06",
+        "ss2-ch08",
+        "ss2-ch25",
+        "ss3-ch17",
+        "ss3-ch20"
+      ],
+      "note": "Focuses on Horn’s family, composite SilkHorn, Oreb’s hidden rider Scylla, Blue’s sea-goddess, Green’s inhumi, and blind Pig.",
+      "house_ids": [
+        "blue-green-silkhorn",
+        "whorl-mainframe"
+      ]
+    },
+    {
+      "id": "severian-identity-web",
+      "label": "Severian’s Blood & Loops",
+      "entity_ids": [
+        "dorcas",
+        "ouen",
+        "catherine",
+        "severian",
+        "valeria",
+        "little-severian",
+        "thecla",
+        "thea",
+        "vodalus",
+        "old-autarch",
+        "apu-punchau",
+        "first-severian",
+        "the-conciliator",
+        "jonas",
+        "miles",
+        "jolenta",
+        "baldanders",
+        "dr-talos",
+        "father-inire",
+        "tzadkiel",
+        "the-cumaean",
+        "gunnie",
+        "burgundofara"
+      ],
+      "union_ids": [
+        "union-ouen-catherine",
+        "union-severian-valeria",
+        "union-vodalus-thea"
+      ],
+      "relationship_ids": [
+        "rel-dorcas-ouen-bio",
+        "rel-dorcas-severian-ancestor",
+        "rel-dorcas-severian-liaison",
+        "rel-severian-little-severian",
+        "rel-thecla-thea-kin",
+        "rel-severian-vodalus-oath",
+        "rel-thecla-severian-memory",
+        "rel-old-autarch-severian-memory",
+        "rel-severian-old-autarch-sub",
+        "rel-valeria-severian-sub",
+        "rel-first-severian-severian",
+        "rel-severian-apu-punchau-loop",
+        "rel-tzadkiel-apu-punchau-reclone",
+        "rel-tzadkiel-severian-divine",
+        "rel-severian-conciliator-loop",
+        "rel-cumaean-apu-punchau-loop",
+        "rel-gunnie-burgundofara-loop",
+        "rel-severian-gunnie-liaison",
+        "rel-severian-burgundofara-liaison",
+        "rel-inire-old-autarch-patron",
+        "rel-inire-severian-patron",
+        "rel-inire-jonas-split",
+        "rel-jonas-miles-composite",
+        "rel-severian-miles-reinc",
+        "rel-jonas-jolenta-bond",
+        "rel-baldanders-talos-creation",
+        "rel-talos-jolenta-creation"
+      ],
+      "refs": [
+        "ns1-ch22",
+        "ns2-ch11",
+        "ns4-ch29",
+        "ns4-ch37",
+        "ns4-ch38",
+        "ns5-ch50"
+      ],
+      "note": "Separates Severian’s biological line from his alzabo hosts, namesake foster boy, mirror-altered companions, and time-loop selves.",
+      "house_ids": [
+        "urth-typhon",
+        "severian-commonwealth"
+      ]
+    },
+    {
+      "id": "typhon-pas-mainframe",
+      "label": "Typhon, Pas & Riders",
+      "entity_ids": [
+        "typhon",
+        "piaton",
+        "cilinia",
+        "pas",
+        "echidna",
+        "scylla",
+        "kypris",
+        "tartaros",
+        "the-outsider",
+        "calde-tussah",
+        "patera-silk",
+        "hyacinth",
+        "chenille",
+        "auk",
+        "maytera-rose",
+        "maytera-marble",
+        "blood",
+        "mucor",
+        "maytera-mint",
+        "corporal-hammerstone",
+        "prolocutor-quetzal",
+        "oreb"
+      ],
+      "union_ids": [
+        "union-pas-echidna",
+        "union-pas-kypris",
+        "union-silk-hyacinth",
+        "union-auk-chenille",
+        "union-marble-hammerstone"
+      ],
+      "relationship_ids": [
+        "rel-typhon-piaton-composite",
+        "rel-typhon-pas-reclone",
+        "rel-typhon-cilinia-bio",
+        "rel-cilinia-scylla-reclone",
+        "rel-outsider-pas-divine",
+        "rel-outsider-silk-divine",
+        "rel-outsider-kypris-patron",
+        "rel-pas-silk-eugenics",
+        "rel-tussah-chenille-bio",
+        "rel-tussah-silk-adoptive",
+        "rel-silk-tussah-sub",
+        "rel-silk-chenille-kin",
+        "rel-mint-silk-sub",
+        "rel-rose-blood-bio",
+        "rel-blood-mucor-adoptive",
+        "rel-blood-silk-patron",
+        "rel-marble-rose-sub",
+        "rel-rose-marble-memory",
+        "rel-marble-mucor-kin",
+        "rel-quetzal-silk-patron",
+        "rel-silk-auk-oath",
+        "rel-kypris-hyacinth-possess",
+        "rel-kypris-chenille-possess",
+        "rel-kypris-mint-possess",
+        "rel-scylla-chenille-possess",
+        "rel-scylla-oreb-possess",
+        "rel-echidna-marble-possess",
+        "rel-tartaros-auk-possess",
+        "rel-silk-oreb-bond"
+      ],
+      "refs": [
+        "ns3-ch25",
+        "ls1-ch01",
+        "ls2-ch11",
+        "ls3-ch10",
+        "ls4-ch15",
+        "ss3-ch17"
+      ],
+      "note": "Traces Typhon and Cilinia’s Mainframe scans into Pas and Scylla alongside Viron’s divine riders, cyborgs, chems, and embryo heirs.",
+      "house_ids": [
+        "urth-typhon",
+        "whorl-mainframe"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ann-non-collapse",
+      "title": "Separate Minds, Shared Flesh",
+      "kind": "editorial",
+      "note": "Every alzabo host, divine rider, salvaged chem donor, composite spirit, and time-loop return stays a distinct node so transmission never collapses two lives.",
+      "locator": "Claw Ch. 11; Caldé Ch. 10; Green Ch. 8; Urth Ch. 50",
+      "refs": [
+        "ns2-ch11",
+        "ls3-ch10",
+        "ss2-ch08",
+        "ns5-ch50"
+      ],
+      "entity_ids": [
+        "severian",
+        "thecla",
+        "old-autarch",
+        "maytera-marble",
+        "maytera-rose",
+        "silkhorn"
+      ]
+    },
+    {
+      "id": "ann-tussah-blood-lineage",
+      "title": "Tussah’s Heirs & Rose’s Son",
+      "kind": "editorial",
+      "note": "Male Caldé Tussah sires Chenille and adopts frozen-embryo Silk, while Maytera Rose bears Blood by an unnamed lover and Blood adopts frozen-embryo Mucor.",
+      "locator": "Lake Ch. 11; Caldé Ch. 10; Exodus Glossary, Ch. 13; Return Proper Names",
+      "refs": [
+        "ls2-ch11",
+        "ls3-ch10",
+        "ls4-gods-persons-and-animals-mentioned-in-the-text",
+        "ls4-ch13",
+        "ss3-proper-names-in-the-text"
+      ],
+      "entity_ids": [
+        "calde-tussah",
+        "chenille",
+        "patera-silk",
+        "maytera-rose",
+        "blood",
+        "mucor"
+      ]
+    }
+  ],
+  "key_labels": {
+    "possession": "riding",
+    "substitution": "succeeds"
   }
 }

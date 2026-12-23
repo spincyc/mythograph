@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "sorcerers-house-timeline",
   "group": "sorcerers-house",
   "title": "The Sorcerer’s House",
@@ -11,7 +11,6 @@
   "reader_question": "What unfolded from Martha’s elopement to the decade-later Compiler’s Note, where does Compiler order diverge from story time, and how does faerie dilation corrupt Bax’s dates?",
   "recommended_form": "timeline:chronicle",
   "note": "Forty milestones across four tracks align story time, Compiler reading order, and faerie dilation across all forty-six units of The Sorcerer’s House. Stripped letter dates conceal seasonal drift (summer sunshine versus July appliance payments), backward ordering (Letter 34 occurs before mailed Letter 33), the simultaneous Letter 41/42 trunk phone call, and the disputed Letter 44 twin swap.",
-  "book_limits": "All forty-four letters carry no dates because the Compiler discarded them after finding over half inconsistent. Relative sequence is fixed by internal cross-references, leaving faerie dilation intervals and Letter 44’s authorship explicitly open.",
   "sources": [
     "sh-l34",
     "sh-l41",
@@ -59,73 +58,6 @@
     "sh-l44",
     "sh-compiler",
     "sh-names"
-  ],
-  "projections": [
-    "calendar-worlds",
-    "reading"
-  ],
-  "default_projection": "calendar-worlds",
-  "axis_labels": [
-    {
-      "id": "ax-1",
-      "t": 18,
-      "label": "~90 yrs prior",
-      "major": true
-    },
-    {
-      "id": "ax-2",
-      "t": 74,
-      "label": "−3 yrs",
-      "major": false
-    },
-    {
-      "id": "ax-3",
-      "t": 126,
-      "label": "Jan (L1–5)",
-      "major": true
-    },
-    {
-      "id": "ax-4",
-      "t": 172,
-      "label": "Summer (L9–19)",
-      "major": false
-    },
-    {
-      "id": "ax-5",
-      "t": 226,
-      "label": "July drift (L20–30)",
-      "major": true
-    },
-    {
-      "id": "ax-6",
-      "t": 276,
-      "label": "Unmasking (L34–43)",
-      "major": false
-    },
-    {
-      "id": "ax-7",
-      "t": 350,
-      "label": "+7 to +9+ yrs",
-      "major": true
-    }
-  ],
-  "region_labels": [
-    {
-      "id": "tl-reg-1",
-      "name": "Backstory & hidden decades"
-    },
-    {
-      "id": "tl-reg-2",
-      "name": "Early letters (L1–19)"
-    },
-    {
-      "id": "tl-reg-3",
-      "name": "Climax & unmasking (L20–43)"
-    },
-    {
-      "id": "tl-reg-4",
-      "name": "Aftermath & archive"
-    }
   ],
   "scope": {
     "era_ids": [
@@ -189,19 +121,2815 @@
       "sh-bax-dead",
       "sh-george-vanished",
       "sh-compiler-note"
-    ],
-    "tour_names": [
-      "The Sorcerer’s House — Complete Chronology",
-      "Baxter Dunn",
-      "Zwart Black (three masks)",
-      "Martha Murrey",
-      "George J. Dunn",
-      "Millicent Dunn",
-      "Winkle / Winker Inari",
-      "Lupine",
-      "Doris Rose Griffin",
-      "Madame Orizia Pogach",
-      "The Compiler’s Archive"
     ]
+  },
+  "books": [
+    {
+      "work_id": "sorcerers-house",
+      "limits": "All forty-four letters carry no dates because the Compiler discarded them after finding over half inconsistent. Relative sequence is fixed by internal cross-references, leaving faerie dilation intervals and Letter 44’s authorship explicitly open."
+    }
+  ],
+  "tours": [
+    {
+      "id": "tl-tour-01",
+      "name": "The Sorcerer’s House — Complete Chronology",
+      "major": true,
+      "time": "Letters 1–44, Compiler’s Note & Significant Names (reading order)",
+      "note": "Steps through all forty milestones in the Compiler’s reading order so readers watch flashbacks, mail lags (Letter 34 before Letter 33), simultaneous calls (Letters 41 and 42), and decade-long silences unfold across the four tracks.",
+      "refs": [
+        "sh-l01",
+        "sh-l23",
+        "sh-l38",
+        "sh-l11",
+        "sh-l02",
+        "sh-l03",
+        "sh-l04",
+        "sh-l05",
+        "sh-l06",
+        "sh-l07",
+        "sh-l08",
+        "sh-l09",
+        "sh-l10",
+        "sh-l12",
+        "sh-l13",
+        "sh-l14",
+        "sh-l26",
+        "sh-l36",
+        "sh-l15",
+        "sh-l16",
+        "sh-l17",
+        "sh-l18",
+        "sh-l19",
+        "sh-l20",
+        "sh-l21",
+        "sh-l22",
+        "sh-l24",
+        "sh-l25",
+        "sh-l27",
+        "sh-l28",
+        "sh-l34",
+        "sh-l29",
+        "sh-l30",
+        "sh-l31",
+        "sh-l32",
+        "sh-l33",
+        "sh-l41",
+        "sh-l35",
+        "sh-l37",
+        "sh-l39",
+        "sh-l40",
+        "sh-l42",
+        "sh-l43",
+        "sh-l44",
+        "sh-compiler",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "chron/v01-prison",
+          "event_id": "sh-bax-prison",
+          "label": "1 · Building 19 fraud background",
+          "locator": "Letter 1, p. 9; Letter 23, p. 193; Letter 38, p. 267",
+          "note": "Opening the correspondence from Room 12, Bax recalls his Building 19 stretch alongside cellmate Shell—establishing his double register before the house enters view.",
+          "refs": [
+            "sh-l01",
+            "sh-l23",
+            "sh-l38"
+          ],
+          "links": [
+            {
+              "label": "Letter 1 · Your Old Cellmate",
+              "hash": "#sorcerers-house-letters?item=l01"
+            }
+          ]
+        },
+        {
+          "id": "chron/v02-riverman",
+          "event_id": "sh-riverman-arrival",
+          "label": "2 · January arrival at Riverman Inn",
+          "locator": "Letter 1, pp. 9–10; Letter 11, p. 84",
+          "note": "Paroled and short of funds in winter, Bax lodges half a mile upriver from 1300 Riverpath and tests Shell for quick street capital.",
+          "refs": [
+            "sh-l01",
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Letter 1 · Riverman lodging",
+              "hash": "#sorcerers-house-letters?item=l01"
+            }
+          ]
+        },
+        {
+          "id": "chron/v03-squat",
+          "event_id": "sh-squat-deed",
+          "label": "3 · Moving into 1300 Riverpath",
+          "locator": "Letters 2–3, pp. 11–24",
+          "note": "Claiming the vacant white house as a squatter, Bax sees Emlyn slip past latched glass, takes the GEAS deed from Martha, and refuses Mr. Black’s rules.",
+          "refs": [
+            "sh-l02",
+            "sh-l03"
+          ],
+          "links": [
+            {
+              "label": "Letter 2 · GEAS deed",
+              "hash": "#sorcerers-house-letters?item=l02"
+            }
+          ]
+        },
+        {
+          "id": "chron/v04-triannulus",
+          "event_id": "sh-triannulus-fish",
+          "label": "4 · Laptop confession and catfish opal",
+          "locator": "Letter 4, pp. 25–29",
+          "note": "After admitting he pawned his laptop on Broad Street, Bax aligns three fish on Emlyn’s bronze rings and recovers an enchanted stone from a river catfish.",
+          "refs": [
+            "sh-l04"
+          ],
+          "links": [
+            {
+              "label": "Letter 4 · Fisherman’s Luck",
+              "hash": "#sorcerers-house-letters?item=l04"
+            }
+          ]
+        },
+        {
+          "id": "chron/v05-winkle",
+          "event_id": "sh-lakeshore-winkle",
+          "label": "5 · Wedding band and freed attic fox",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Doris gives Bax late Ted’s wedding ring over lakeside lunch; back upstairs, Bax opens an unsoiled wire cage and frees speaking fox Winkle.",
+          "refs": [
+            "sh-l05"
+          ],
+          "links": [
+            {
+              "label": "Letter 5 · So Many Shades of Black",
+              "hash": "#sorcerers-house-letters?item=l05"
+            }
+          ]
+        },
+        {
+          "id": "chron/v06-shell",
+          "event_id": "sh-shell-sept",
+          "label": "6 · First counter-voice from prison",
+          "locator": "Letter 6, pp. 43–44",
+          "note": "Shell’s uncredited incoming reply addresses Bax as Prof, aims for September parole, and introduces the word haunted despite Letter 3 avoiding it.",
+          "refs": [
+            "sh-l06"
+          ],
+          "links": [
+            {
+              "label": "Letter 6 · Missing donor",
+              "hash": "#sorcerers-house-letters?item=l06"
+            }
+          ]
+        },
+        {
+          "id": "chron/v07-beating",
+          "event_id": "sh-ieuan-beating",
+          "label": "7 · Fairy ring and nocturnal rescue",
+          "locator": "Letter 7, pp. 45–50",
+          "note": "Spotting moonlit lawn mushrooms and endless green canopy from the attic, Bax endures Ieuan’s beating until a vanishing ringed giant intervenes.",
+          "refs": [
+            "sh-l07"
+          ],
+          "links": [
+            {
+              "label": "Letter 7 · Bax Takes a Beating",
+              "hash": "#sorcerers-house-letters?item=l07"
+            }
+          ]
+        },
+        {
+          "id": "chron/v08-parley",
+          "event_id": "sh-emlyn-parley",
+          "label": "8 · Five corners and upstairs truce",
+          "locator": "Letter 8, pp. 51–62",
+          "note": "Counting an impossible five-cornered ground floor after Martha tends his bruises, Bax parleys with Emlyn while Winkle lifts the longlight.",
+          "refs": [
+            "sh-l08"
+          ],
+          "links": [
+            {
+              "label": "Letter 8 · The Good Boy",
+              "hash": "#sorcerers-house-letters?item=l08"
+            }
+          ]
+        },
+        {
+          "id": "chron/v09-helical",
+          "event_id": "sh-helical-coins",
+          "label": "9 · Pantry shaft and Greek gold",
+          "locator": "Letters 9–10, pp. 63–80",
+          "note": "Under warm summer sun, Emlyn explains three-by-three craft before Bax ascends a hidden helical stair, sights a distant needle tower, and pawns one coin.",
+          "refs": [
+            "sh-l09",
+            "sh-l10"
+          ],
+          "links": [
+            {
+              "label": "Letter 9 · Sorcery",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "chron/v10-ambrosius",
+          "event_id": "sh-ambrosius-murder",
+          "label": "10 · Backstory of Goldwurm’s crime",
+          "locator": "Letter 9, p. 71; Letter 38, p. 269",
+          "note": "Staring out the attic dormer toward Goldwurm’s Spire, Emlyn discloses that the rival warlock strangled old sorcerer Ambrosius for his tower and lost weapon.",
+          "refs": [
+            "sh-l09",
+            "sh-l38"
+          ],
+          "links": [
+            {
+              "label": "Letter 9 · Spire backstory",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "chron/v11-paxton",
+          "event_id": "sh-star-paxton",
+          "label": "11 · Severed limb and forty rooms",
+          "locator": "Letter 11, pp. 81–88",
+          "note": "Returning from Martha’s dinner after Lupine kills Star Paxton next door, Bax buries evidence in the river, splits a cash mattress, and wakes to forty chambers.",
+          "refs": [
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Letter 11 · Of Various Women",
+              "hash": "#sorcerers-house-letters?item=l11"
+            }
+          ]
+        },
+        {
+          "id": "chron/v12-cathy",
+          "event_id": "sh-cathy-hardaway",
+          "label": "12 · Reporter leveraged and estate named",
+          "locator": "Letters 12–13, pp. 89–99",
+          "note": "Bax fences with Sentinel reporter Cathy Ruth, buys a white silk robe, and hears from Doris and Country Hill that he is Alexander Skotos’s lost heir.",
+          "refs": [
+            "sh-l12",
+            "sh-l13"
+          ],
+          "links": [
+            {
+              "label": "Letter 12 · A Big Deal in Prospect",
+              "hash": "#sorcerers-house-letters?item=l12"
+            }
+          ]
+        },
+        {
+          "id": "chron/v13-nicholas-past",
+          "event_id": "sh-nicholas-house-vacated",
+          "label": "13 · Backstory of the vacant decade",
+          "locator": "Letter 14, p. 106; Letter 26, p. 205; Letter 36, p. 257",
+          "note": "Local ghost lore revealed alongside the estate file traces fourteen empty years after Zwart discharged vampire Nicholas and sealed him away.",
+          "refs": [
+            "sh-l14",
+            "sh-l26",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 14 · House lore",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "chron/v14-strip-past",
+          "event_id": "sh-skotos-strip-assembled",
+          "label": "14 · Backstory of the 960-acre Strip",
+          "locator": "Letter 14, pp. 102–104; Letter 36, p. 258",
+          "note": "Jim Hardaway explains how elusive collector Alexander Skotos spent over a decade buying three miles of north-bank oak woods before vanishing abroad.",
+          "refs": [
+            "sh-l14",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 14 · Strip history",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "chron/v15-garage",
+          "event_id": "sh-garage-limousine",
+          "label": "15 · Padlocks torched on Bay Three",
+          "locator": "Letters 14–15, pp. 101–112",
+          "note": "Locksmith Les Nilsen cuts the rusted garage locks, revealing a six-wheeled touring limousine strapped to a massive trunk that later scratches from inside.",
+          "refs": [
+            "sh-l14",
+            "sh-l15"
+          ],
+          "links": [
+            {
+              "label": "Letter 14 · Is It a Ghost?",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "chron/v16-millie",
+          "event_id": "sh-millie-tapes",
+          "label": "16 · Taped mail and genuine crystal",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "Millie breaks silence to tell Bax she salvages his letters from George’s greasy garbage and relays Madame Orizia’s real-crystal danger warning.",
+          "refs": [
+            "sh-l16"
+          ],
+          "links": [
+            {
+              "label": "Letter 16 · Be Careful",
+              "hash": "#sorcerers-house-letters?item=l16"
+            }
+          ]
+        },
+        {
+          "id": "chron/v17-nick",
+          "event_id": "sh-evict-nick",
+          "label": "17 · Chained dwarf and evicted tramp",
+          "locator": "Letter 17, pp. 117–119",
+          "note": "Pitching himself to Millie as friendless despite Shell, Bax sweeps upstairs past collared Quorn and marches limping Nick and terrier Toby out the door.",
+          "refs": [
+            "sh-l17"
+          ],
+          "links": [
+            {
+              "label": "Letter 17 · A Tramp",
+              "hash": "#sorcerers-house-letters?item=l17"
+            }
+          ]
+        },
+        {
+          "id": "chron/v18-strip",
+          "event_id": "sh-strip-lupine",
+          "label": "18 · Dilated oak slope and werewolf",
+          "locator": "Letters 18–19, pp. 121–136",
+          "note": "After paying Nick to weight a severed head, Bax loses hours walking half a mile down the Skotos Strip past Ted’s ghost and a wolf riding as Doris.",
+          "refs": [
+            "sh-l18",
+            "sh-l19"
+          ],
+          "links": [
+            {
+              "label": "Letter 18 · Lupine",
+              "hash": "#sorcerers-house-letters?item=l18"
+            }
+          ]
+        },
+        {
+          "id": "chron/v19-forest",
+          "event_id": "sh-forest-portal",
+          "label": "19 · Bedroom sill into primeval wood",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Nick installs laundry gear on July credit that contradicts earlier summer weather before Bax steps out his bedroom window with Winker and blind astral Orizia.",
+          "refs": [
+            "sh-l20"
+          ],
+          "links": [
+            {
+              "label": "Letter 20 · window portal",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "chron/v20-will",
+          "event_id": "sh-will-arrest",
+          "label": "20 · Three proofs and George jailed",
+          "locator": "Letters 21–22, pp. 155–171",
+          "note": "At 271 Wilson, Bax clears Urban Trelawny’s three tests when George bursts in, strikes Officer Kate Finn, and goes to jail—triggering opposite accounts to Shell and Millie.",
+          "refs": [
+            "sh-l21",
+            "sh-l22"
+          ],
+          "links": [
+            {
+              "label": "Letter 22 · will and arrest",
+              "hash": "#sorcerers-house-letters?item=l22"
+            }
+          ]
+        },
+        {
+          "id": "chron/v21-lakeshore",
+          "event_id": "sh-warped-lakeshore",
+          "label": "21 · Warped drive and silver bullets",
+          "locator": "Letter 23, pp. 173–196",
+          "note": "Hauling Skotos’s cased pistols south in AQ1313, Bax passes barefoot Kiki and an armed twin of his own car before Dick Quist certifies coin-silver balls.",
+          "refs": [
+            "sh-l23"
+          ],
+          "links": [
+            {
+              "label": "Letter 23 · warped Lakeshore drive",
+              "hash": "#sorcerers-house-letters?item=l23"
+            }
+          ]
+        },
+        {
+          "id": "chron/v22-greek",
+          "event_id": "sh-iron-mike-greek",
+          "label": "22 · Flashback to the diner interrogation",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Shell’s Letter 24 leaps backward six months: Iron Mike was paid in a diner by ‘the Greek’ and a silent torpedo years after Skotos’s supposed death.",
+          "refs": [
+            "sh-l24"
+          ],
+          "links": [
+            {
+              "label": "Letter 24 · Never Trust",
+              "hash": "#sorcerers-house-letters?item=l24"
+            }
+          ]
+        },
+        {
+          "id": "chron/v23-splits",
+          "event_id": "sh-return-splits",
+          "label": "23 · One return night told three ways",
+          "locator": "Letters 24–27, pp. 197–210",
+          "note": "Letters 25, 26, and 27 split a single drive home into ghost Mary King for Orizia, giant wolves for Millie, and an unnamed animal for Shell.",
+          "refs": [
+            "sh-l24",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27"
+          ],
+          "links": [
+            {
+              "label": "Split testimony · Lakeshore night",
+              "hash": "#sorcerers-house-letters?item=split-lakeshore"
+            }
+          ]
+        },
+        {
+          "id": "chron/v24-funeral",
+          "event_id": "sh-skotos-funeral",
+          "label": "24 · Backstory of the three-person burial",
+          "locator": "Letter 23, p. 191; Letter 28, pp. 216–218; Letter 34, p. 242; Letter 36, p. 258",
+          "note": "Over Chinese dinner, retiring agent Jake Jacobs recalls Skotos’s closed-casket burial attended only by Hardaway, Martha, and a V-sticked stranger.",
+          "refs": [
+            "sh-l23",
+            "sh-l28",
+            "sh-l34",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 28 · Cherchez la Femme",
+              "hash": "#sorcerers-house-letters?item=l28"
+            }
+          ]
+        },
+        {
+          "id": "chron/v25-garden",
+          "event_id": "sh-garden-zwart",
+          "label": "25 · Zwart linked to Skotos; guests missing",
+          "locator": "Letters 28–30, pp. 211–224",
+          "note": "Jake’s memories tie Zwart Black to Skotos while Toby warns Les picked the trunk, Orizia flies to the Hilton, and George posts bail.",
+          "refs": [
+            "sh-l28",
+            "sh-l29",
+            "sh-l30"
+          ],
+          "links": [
+            {
+              "label": "Letters 28–30 · Convergence",
+              "hash": "#sorcerers-house-letters?item=l28"
+            }
+          ]
+        },
+        {
+          "id": "chron/v26-cellar",
+          "event_id": "sh-cellar-nicholas",
+          "label": "26 · Cavern rescue and trunk unstrapped",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "Descending beneath the laundry vault, Bax banishes Quorn by house ownership and receives the Fox Sword right as furious George frees vampire Nicholas outside.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Letter 31 · Get Out—and Got Out",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "chron/v27-millie-photo",
+          "event_id": "sh-millie-photo",
+          "label": "27 · Mailed reply printed out of sequence",
+          "locator": "Letter 33, pp. 237–239",
+          "note": "Days after the cellar raid, Millie mails a swimsuit photograph and reports Orizia mistook George for Bax—placed ahead of earlier Letter 34 by the Compiler.",
+          "refs": [
+            "sh-l33"
+          ],
+          "links": [
+            {
+              "label": "Letter 33 · On the Home Front",
+              "hash": "#sorcerers-house-letters?item=l33"
+            }
+          ]
+        },
+        {
+          "id": "chron/v28-geas",
+          "event_id": "sh-geas-motherhood",
+          "label": "28 · Same-morning GEAS breakthrough",
+          "locator": "Letter 34, pp. 241–250",
+          "note": "Chronologically preceding Letter 33, Bax checks library corporate files, meets aged twin Thelma, and hears Martha admit forging instructions.",
+          "refs": [
+            "sh-l34"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 · Fox and Wolf",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "chron/v29-murray-past",
+          "event_id": "sh-murray-twins",
+          "label": "29 · Backstory of the Murray sisters",
+          "locator": "Letter 34, pp. 244–245; Letter 41, p. 275",
+          "note": "Thelma’s black-and-white portrait anchors ninety mortal years back to identical girls raised in Medicine Man before one vanished from mortal aging.",
+          "refs": [
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 · Murray portrait",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "chron/v30-elopement-past",
+          "event_id": "sh-martha-elopes",
+          "label": "30 · Backstory of four ageless decades",
+          "locator": "Letter 34, pp. 247–250; Letter 41, pp. 275, 281",
+          "note": "Martha’s confession reveals her elopement into faerie with Zwart Black, pausing her age for forty years while rearing Emlyn and Ieuan apart.",
+          "refs": [
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 · Faerie elopement",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "chron/v31-orphanage-past",
+          "event_id": "sh-orphanage-twins",
+          "label": "31 · Backstory of the orphaned brothers",
+          "locator": "Letter 26, p. 205; Letter 34, pp. 249–250; Letter 41, p. 275",
+          "note": "Leaving infant Baxter and George at an orphanage gave them Mama’s mortal upbringing while hiding their shared blood with Emlyn and Ieuan.",
+          "refs": [
+            "sh-l26",
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 · Biological parents",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "chron/v32-duel-prep",
+          "event_id": "sh-duel-prep",
+          "label": "32 · Flintlock practice and false alibi",
+          "locator": "Letters 35–36, pp. 251–260",
+          "note": "Clearing clogged vents for an expected showdown, Bax hears Old Nick claim trough origins, admits his shot wolf turned human, and spots Winker’s fan.",
+          "refs": [
+            "sh-l35",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 36 · Wherever You Are",
+              "hash": "#sorcerers-house-letters?item=l36"
+            }
+          ]
+        },
+        {
+          "id": "chron/v33-challenge",
+          "event_id": "sh-george-challenge",
+          "label": "33 · George’s lone undisputed dispatch",
+          "locator": "Letter 37, pp. 261–262",
+          "note": "Boasting of an ageless golden realm shown by an unnamed woman, George demands a woods pistol shootout backed by reciprocal wills.",
+          "refs": [
+            "sh-l37"
+          ],
+          "links": [
+            {
+              "label": "Letter 37 · The Challenge",
+              "hash": "#sorcerers-house-letters?item=l37"
+            }
+          ]
+        },
+        {
+          "id": "chron/v34-manjushri",
+          "event_id": "sh-manjushri-spire",
+          "label": "34 · Dragon screen oracle and police tour",
+          "locator": "Letters 38–40, pp. 263–274",
+          "note": "Beyond the hearth screen, Manjushri directs Bax to ally with Officer Kate Finn, who arrests George and confirms the real wind off Goldwurm’s Spire.",
+          "refs": [
+            "sh-l38",
+            "sh-l39",
+            "sh-l40"
+          ],
+          "links": [
+            {
+              "label": "Letter 38 · Manjushri",
+              "hash": "#sorcerers-house-letters?item=l38"
+            }
+          ]
+        },
+        {
+          "id": "chron/v35-battle",
+          "event_id": "sh-riverman-battle",
+          "label": "35 · Three Rivermen and Zwart unmasked",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Surrounded by Lupine’s pack on the Strip, Bax raises the blazing Fox Sword to call three river giants, answers Nicholas’s call, and sees Old Nick drop his mask.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 · The Riverman",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        },
+        {
+          "id": "chron/v36-capture",
+          "event_id": "sh-nicholas-capture",
+          "label": "36 · Simultaneous trunk trap at 1300 Riverpath",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Reversed by weeping Ted’s monogrammed cloth, Doris helps George, Zwart, and Orizia re-lock Nicholas during the exact hour of Letter 41—refuting Orizia’s invoice.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Letter 42 · Simultaneous postscript",
+              "hash": "#sorcerers-house-letters?item=l42"
+            }
+          ]
+        },
+        {
+          "id": "chron/v37-home",
+          "event_id": "sh-letter44-home",
+          "label": "37 · Disputed closing letter signed George",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "After an unnarrated non-duel, a letter signed George resigns executive work, adopts Dickensian prose, keeps Winkle and the Fox Sword, and leaves authorship contested.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Letter 44 · Disputed swap",
+              "hash": "#sorcerers-house-letters?item=l44"
+            }
+          ]
+        },
+        {
+          "id": "chron/v38-bax-dead",
+          "event_id": "sh-bax-dead",
+          "label": "38 · Seven-year legal death ruling",
+          "locator": "Letter 44, p. 296; Compiler’s Note, p. 299",
+          "note": "Seven years post-departure, probate declares Baxter Dunn legally dead while residential suburb Riverscene covers his old Skotos Strip tract.",
+          "refs": [
+            "sh-l44",
+            "sh-compiler"
+          ],
+          "links": [
+            {
+              "label": "Compiler’s Note · Probate record",
+              "hash": "#sorcerers-house-letters?item=u45-compiler"
+            }
+          ]
+        },
+        {
+          "id": "chron/v39-george-gone",
+          "event_id": "sh-george-vanished",
+          "label": "39 · Second twin vanishes with sword",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "Two years before compilation, George disappears cleanly and his combination-locked basement cabinet holds no trace of the antique Japanese ken.",
+          "refs": [
+            "sh-compiler"
+          ],
+          "links": [
+            {
+              "label": "Clue 6 · Empty combination locker",
+              "hash": "#sorcerers-house-letters?item=swap-locker"
+            }
+          ]
+        },
+        {
+          "id": "chron/v40-compiler",
+          "event_id": "sh-compiler-note",
+          "label": "40 · Undated edition and split glossary",
+          "locator": "Compiler’s Note & Significant Names, pp. 299–302",
+          "note": "Publishing papers from Millie, Orizia, and Tina Kojac, the skeptical Compiler cuts warped dates, omits fourteen incoming donors, and splits Zwart and Winkle in his list.",
+          "refs": [
+            "sh-compiler",
+            "sh-names"
+          ],
+          "links": [
+            {
+              "label": "Significant Names · Editorial split",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-02",
+      "name": "Baxter Dunn",
+      "major": true,
+      "time": "Orphanage through Black House to +7 yrs",
+      "note": "Follows ex-convict scholar Baxter Dunn from anonymous adoption and Building 19 through sorcerous awakening, split testimony, unmasking, and contested disappearance.",
+      "refs": [
+        "sh-l26",
+        "sh-l34",
+        "sh-l41",
+        "sh-l01",
+        "sh-l23",
+        "sh-l38",
+        "sh-l11",
+        "sh-l02",
+        "sh-l03",
+        "sh-l04",
+        "sh-l05",
+        "sh-l09",
+        "sh-l10",
+        "sh-l14",
+        "sh-l15",
+        "sh-l20",
+        "sh-l21",
+        "sh-l22",
+        "sh-l31",
+        "sh-l32",
+        "sh-l39",
+        "sh-l40",
+        "sh-l44",
+        "sh-compiler"
+      ],
+      "stops": [
+        {
+          "id": "bax/orphanage",
+          "event_id": "sh-orphanage-twins",
+          "label": "Raised without birth surname",
+          "locator": "Letter 26, p. 205; Letter 34, pp. 249–250; Letter 41, p. 275",
+          "note": "Growing up beside identical twin George under adoptive Mama leaves Bax unaware of his birth name or sorcerous parents for forty-one years.",
+          "refs": [
+            "sh-l26",
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Baxter Dunn in glossary",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        },
+        {
+          "id": "bax/prison",
+          "event_id": "sh-bax-prison",
+          "label": "Fraud term in Building 19",
+          "locator": "Letter 1, p. 9; Letter 23, p. 193; Letter 38, p. 267",
+          "note": "Three years behind bars sharpen Bax’s eye for forged handwriting and bond him loyally to cellmate Shell, despite later disguising that past.",
+          "refs": [
+            "sh-l01",
+            "sh-l23",
+            "sh-l38"
+          ],
+          "links": [
+            {
+              "label": "Letter 1 from Riverman Inn",
+              "hash": "#sorcerers-house-letters?item=l01"
+            }
+          ]
+        },
+        {
+          "id": "bax/riverman",
+          "event_id": "sh-riverman-arrival",
+          "label": "Room 12 on Riverpath Road",
+          "locator": "Letter 1, pp. 9–10; Letter 11, p. 84",
+          "note": "Broke in January, Bax pitches honest street slang to Shell while plotting a three-for-two ‘investment’ plea for wealthy brother George.",
+          "refs": [
+            "sh-l01",
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Split-voice laptop lie",
+              "hash": "#sorcerers-house-letters?item=split-laptop"
+            }
+          ]
+        },
+        {
+          "id": "bax/deed",
+          "event_id": "sh-squat-deed",
+          "label": "Owner of 1300 Riverpath",
+          "locator": "Letters 2–3, pp. 11–24",
+          "note": "Squatting half a mile down Riverpath earns Bax an instant deed from Martha; declining Mr. Black’s instructions keeps him blind to house rules.",
+          "refs": [
+            "sh-l02",
+            "sh-l03"
+          ],
+          "links": [
+            {
+              "label": "Letter 2 to George",
+              "hash": "#sorcerers-house-letters?item=l02"
+            }
+          ]
+        },
+        {
+          "id": "bax/triannulus",
+          "event_id": "sh-triannulus-fish",
+          "label": "Unintended 3×3 alignments",
+          "locator": "Letter 4, pp. 25–29",
+          "note": "Handling Emlyn’s dropped bronze rings casually sets three-by-three magic in motion, drawing catfish suppers and Ambrosius’s shifting opal into his hands.",
+          "refs": [
+            "sh-l04"
+          ],
+          "links": [
+            {
+              "label": "Letter 4 confession",
+              "hash": "#sorcerers-house-letters?item=l04"
+            }
+          ]
+        },
+        {
+          "id": "bax/winkle",
+          "event_id": "sh-lakeshore-winkle",
+          "label": "Ted’s band and attic cage",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Wearing Doris’s late husband’s wedding band gives Bax quiet supernatural protection on the very afternoon he opens Winkle’s spotless attic cage.",
+          "refs": [
+            "sh-l05"
+          ],
+          "links": [
+            {
+              "label": "Letter 5 house growth",
+              "hash": "#sorcerers-house-letters?item=l05"
+            }
+          ]
+        },
+        {
+          "id": "bax/coins",
+          "event_id": "sh-helical-coins",
+          "label": "Pawning Corinthian gold",
+          "locator": "Letters 9–10, pp. 63–80",
+          "note": "Learning Emlyn’s craft under summer sunshine, Bax pockets antique gold from the attic escritoire and conceals his pawnshop sale from Shell.",
+          "refs": [
+            "sh-l09",
+            "sh-l10"
+          ],
+          "links": [
+            {
+              "label": "Letter 10 omission",
+              "hash": "#sorcerers-house-letters?item=l10"
+            }
+          ]
+        },
+        {
+          "id": "bax/porch-leg",
+          "event_id": "sh-star-paxton",
+          "label": "Hiding evidence in the river",
+          "locator": "Letter 11, pp. 81–88",
+          "note": "Dumping Star Paxton’s severed leg down the wooded slope implicates Bax before dawn, even as burst mattress cash makes him suddenly solvent.",
+          "refs": [
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Letter 11 forty rooms",
+              "hash": "#sorcerers-house-letters?item=l11"
+            }
+          ]
+        },
+        {
+          "id": "bax/limousine",
+          "event_id": "sh-garage-limousine",
+          "label": "Torched bay and antique car",
+          "locator": "Letters 14–15, pp. 101–112",
+          "note": "Learning about the 960-acre Strip from Jim Hardaway, Bax watches locksmith Les Nilsen cut open the garage to uncover the locked limousine trunk.",
+          "refs": [
+            "sh-l14",
+            "sh-l15"
+          ],
+          "links": [
+            {
+              "label": "Letter 14 garage find",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "bax/forest",
+          "event_id": "sh-forest-portal",
+          "label": "Stepping past the window",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Crossing his bedroom sill into a primeval forest marks Bax’s first bodily entry into another realm, ending with Winker’s platform shoes left indoors.",
+          "refs": [
+            "sh-l20"
+          ],
+          "links": [
+            {
+              "label": "Letter 20 window fold",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "bax/will",
+          "event_id": "sh-will-arrest",
+          "label": "Three proofs at 271 Wilson",
+          "locator": "Letters 21–22, pp. 155–171",
+          "note": "Ambidexterity, dual doctorates, and George’s sudden appearance secure the 960-acre Strip while Bax writes opposite emotions about the arrest to Shell and Millie.",
+          "refs": [
+            "sh-l21",
+            "sh-l22"
+          ],
+          "links": [
+            {
+              "label": "Arrest split testimony",
+              "hash": "#sorcerers-house-letters?item=split-arrest"
+            }
+          ]
+        },
+        {
+          "id": "bax/fox-sword",
+          "event_id": "sh-cellar-nicholas",
+          "label": "Expelling Quorn by ownership",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "Claiming mastership of 1300 Riverpath drives dwarf Quorn away and earns Bax the ceremonial Fox Sword—which he almost draws against George outside.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Fox Sword swap clue",
+              "hash": "#sorcerers-house-letters?item=swap-sword"
+            }
+          ]
+        },
+        {
+          "id": "bax/geas",
+          "event_id": "sh-geas-motherhood",
+          "label": "Recognizing forged handwriting",
+          "locator": "Letter 34, pp. 241–250",
+          "note": "Prison forgery lessons let Bax spot Martha’s hand on Mr. Black’s instructions, forcing out the truth of his parents and twin brothers.",
+          "refs": [
+            "sh-l34"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 revelation",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "bax/manjushri",
+          "event_id": "sh-manjushri-spire",
+          "label": "Oracle behind the screen",
+          "locator": "Letters 38–40, pp. 263–274",
+          "note": "Guided past the hinged dragon screen to Musashi and lion-headed Manjushri, Bax obeys the oracle by hiring off-duty Officer Kate Finn.",
+          "refs": [
+            "sh-l38",
+            "sh-l39",
+            "sh-l40"
+          ],
+          "links": [
+            {
+              "label": "Letter 38 screen portal",
+              "hash": "#sorcerers-house-letters?item=l38"
+            }
+          ]
+        },
+        {
+          "id": "bax/rivermen",
+          "event_id": "sh-riverman-battle",
+          "label": "Diplomacy with blazing blade",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Heeding Martha’s rule that magic is diplomacy, Bax raises the blue-flaming Fox Sword to summon three Rivermen and hears Martha urge him to stay mortal.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Martha’s plea clue",
+              "hash": "#sorcerers-house-letters?item=swap-martha"
+            }
+          ]
+        },
+        {
+          "id": "bax/swap-question",
+          "event_id": "sh-letter44-home",
+          "label": "Absent or wearing George’s name",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Surface text leaves Bax permanently in faerie, yet literary reading habits, Winkle, and resignation mirror Bax closely enough to hold a twin swap open.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Letter 44 swap tribunal",
+              "hash": "#sorcerers-house-letters?item=l44"
+            }
+          ]
+        },
+        {
+          "id": "bax/legal-death",
+          "event_id": "sh-bax-dead",
+          "label": "Declared dead after seven years",
+          "locator": "Letter 44, p. 296; Compiler’s Note, p. 299",
+          "note": "Probate closes Baxter Dunn’s mortal estate seven years later while his inherited Strip becomes Riverscene—leaving open whether he vanished first or last.",
+          "refs": [
+            "sh-l44",
+            "sh-compiler"
+          ],
+          "links": [
+            {
+              "label": "Compiler’s Note epilogue",
+              "hash": "#sorcerers-house-letters?item=u45-compiler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-03",
+      "name": "Zwart Black (three masks)",
+      "major": true,
+      "time": "Faerie elopement through Skotos & Old Nick to unmasking",
+      "note": "Traces one master sorcerer across his three hidden personas—Zwart Black, Alexander Skotos, and limping butler Old Nick—kept strictly separate from vampire Nicholas.",
+      "refs": [
+        "sh-l34",
+        "sh-l41",
+        "sh-l09",
+        "sh-l38",
+        "sh-l14",
+        "sh-l26",
+        "sh-l36",
+        "sh-l23",
+        "sh-l28",
+        "sh-l24",
+        "sh-l17",
+        "sh-l20",
+        "sh-l21",
+        "sh-l22",
+        "sh-l35",
+        "sh-l42",
+        "sh-l43"
+      ],
+      "stops": [
+        {
+          "id": "zwart/elopement",
+          "event_id": "sh-martha-elopes",
+          "label": "Sorcerer husband in faerie",
+          "locator": "Letter 34, pp. 247–250; Letter 41, pp. 275, 281",
+          "note": "Zwart Black carries Martha Murray into ageless faerie, fathering both mortal-raised twins and faerie-raised Emlyn and Ieuan across two realms.",
+          "refs": [
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Zwart and Nick glossary split",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        },
+        {
+          "id": "zwart/rival-ambrosius",
+          "event_id": "sh-ambrosius-murder",
+          "label": "Fall of rival sorcerer Ambrosius",
+          "locator": "Letter 9, p. 71; Letter 38, p. 269",
+          "note": "While Zwart and Martha spar with rival Ambrosius, warlock Goldwurm strangles him for his Spire—sending Ambrosius’s opal ring toward Bax’s future river.",
+          "refs": [
+            "sh-l09",
+            "sh-l38"
+          ],
+          "links": [
+            {
+              "label": "Letter 9 Spire lore",
+              "hash": "#sorcerers-house-letters?item=l09"
+            }
+          ]
+        },
+        {
+          "id": "zwart/trough",
+          "event_id": "sh-nicholas-house-vacated",
+          "label": "Sealing his first homunculus",
+          "locator": "Letter 14, p. 106; Letter 26, p. 205; Letter 36, p. 257",
+          "note": "Having grown vampire Nicholas in a basement trough and dismissed him, Zwart traps the creature inside a limousine trunk before vacating the castle.",
+          "refs": [
+            "sh-l14",
+            "sh-l26",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 36 trough cover story",
+              "hash": "#sorcerers-house-letters?item=l36"
+            }
+          ]
+        },
+        {
+          "id": "zwart/skotos",
+          "event_id": "sh-skotos-strip-assembled",
+          "label": "Mask 2: Alexander Skotos",
+          "locator": "Letter 14, pp. 102–104; Letter 36, p. 258",
+          "note": "Adopting the Greek surname Skotos (‘dark’), Zwart spends over a decade buying riverfront acres with Jim Hardaway and walking with a V-topped shooting stick.",
+          "refs": [
+            "sh-l14",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 14 Strip history",
+              "hash": "#sorcerers-house-letters?item=l14"
+            }
+          ]
+        },
+        {
+          "id": "zwart/funeral",
+          "event_id": "sh-skotos-funeral",
+          "label": "Mourner at his own casket",
+          "locator": "Letter 23, p. 191; Letter 28, pp. 216–218; Letter 34, p. 242; Letter 36, p. 258",
+          "note": "Faking death abroad, Zwart attends his own closed-casket burial as Mr. Black alongside Martha and Hardaway, anchoring Bax’s eventual inheritance.",
+          "refs": [
+            "sh-l23",
+            "sh-l28",
+            "sh-l34",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 28 funeral clue",
+              "hash": "#sorcerers-house-letters?item=l28"
+            }
+          ]
+        },
+        {
+          "id": "zwart/diner",
+          "event_id": "sh-iron-mike-greek",
+          "label": "Vetting Bax through Iron Mike",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Two years after his staged burial, ‘the Greek’ questions Bax’s fellow convict at a diner to gauge his son before handing over the deed.",
+          "refs": [
+            "sh-l24"
+          ],
+          "links": [
+            {
+              "label": "Letter 24 Shell warning",
+              "hash": "#sorcerers-house-letters?item=l24"
+            }
+          ]
+        },
+        {
+          "id": "zwart/old-nick",
+          "event_id": "sh-evict-nick",
+          "label": "Mask 3: limping tramp Nick",
+          "locator": "Letter 17, pp. 117–119",
+          "note": "Testing his newly empowered son firsthand, Zwart lets himself be thrown out with terrier Toby and a rag-wrapped crutch disguising his staff.",
+          "refs": [
+            "sh-l17"
+          ],
+          "links": [
+            {
+              "label": "Letter 17 eviction",
+              "hash": "#sorcerers-house-letters?item=l17"
+            }
+          ]
+        },
+        {
+          "id": "zwart/butler",
+          "event_id": "sh-forest-portal",
+          "label": "Household mastery and window swap",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Returning as hired butler, Old Nick refurnishes the house, cooks Arabic dishes, and swaps the forest portal window so astral Orizia vanishes behind him.",
+          "refs": [
+            "sh-l20"
+          ],
+          "links": [
+            {
+              "label": "Letter 20 household shift",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "zwart/proof-three",
+          "event_id": "sh-will-arrest",
+          "label": "Timing George’s arrival",
+          "locator": "Letters 21–22, pp. 155–171",
+          "note": "To satisfy the third inheritance proof—producing an identical twin—Old Nick dispatches George to 271 Wilson at the decisive moment.",
+          "refs": [
+            "sh-l21",
+            "sh-l22"
+          ],
+          "links": [
+            {
+              "label": "Letter 22 will reading",
+              "hash": "#sorcerers-house-letters?item=l22"
+            }
+          ]
+        },
+        {
+          "id": "zwart/cover-story",
+          "event_id": "sh-duel-prep",
+          "label": "False trough-origin alibi",
+          "locator": "Letters 35–36, pp. 251–260",
+          "note": "Pressed over morning coffee, Old Nick invents a cover story claiming Zwart grew both Nick and Nicholas in the same trough, misleading Bax.",
+          "refs": [
+            "sh-l35",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 36 false alibi",
+              "hash": "#sorcerers-house-letters?item=l36"
+            }
+          ]
+        },
+        {
+          "id": "zwart/trunk-trap",
+          "event_id": "sh-nicholas-capture",
+          "label": "Re-locking Nicholas at home",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Arming Doris with a shotgun and turning the lock himself, the butler subdues his rogue homunculus before somehow reaching the Strip within minutes.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Vampire hunt accounts",
+              "hash": "#sorcerers-house-letters?item=split-vampire"
+            }
+          ]
+        },
+        {
+          "id": "zwart/unmasked",
+          "event_id": "sh-riverman-battle",
+          "label": "Gold-headed staff revealed",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Striding briskly onto the riverbank without a limp, Zwart drops his rag disguise, embraces Martha, and confirms all three masks belong to one sorcerer.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 unmasking",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-04",
+      "name": "Martha Murrey",
+      "major": false,
+      "time": "Murray birth through forty faerie years to riverbank reunion",
+      "note": "Follows Martha Murrey alone from her Medicine Man childhood and ageless faerie elopement through GEAS Inc., forged instructions, biological motherhood, and parting counsel.",
+      "refs": [
+        "sh-l34",
+        "sh-l41",
+        "sh-l26",
+        "sh-l23",
+        "sh-l28",
+        "sh-l36",
+        "sh-l02",
+        "sh-l03",
+        "sh-l08"
+      ],
+      "stops": [
+        {
+          "id": "martha/birth",
+          "event_id": "sh-murray-twins",
+          "label": "Twin girl in Medicine Man",
+          "locator": "Letter 34, pp. 244–245; Letter 41, p. 275",
+          "note": "Born identical to sister Thelma in Medicine Man, Martha later alters her surname to Murrey so townsfolk never connect her ageless face to her aging twin.",
+          "refs": [
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Murrey spelling gloss",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        },
+        {
+          "id": "martha/faerie",
+          "event_id": "sh-martha-elopes",
+          "label": "Forty ageless years away",
+          "locator": "Letter 34, pp. 247–250; Letter 41, pp. 275, 281",
+          "note": "Eloping with Zwart Black into timeless faerie leaves Martha physically youthful four decades later when she returns to mourn slain childhood friend Nina O’Brien.",
+          "refs": [
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 forty faerie years",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        },
+        {
+          "id": "martha/orphanage",
+          "event_id": "sh-orphanage-twins",
+          "label": "Entrusting twins to mortal care",
+          "locator": "Letter 26, p. 205; Letter 34, pp. 249–250; Letter 41, p. 275",
+          "note": "Wanting a human upbringing for Baxter and George, Martha places both infants in an orphanage while raising Emlyn and Ieuan inside faerie.",
+          "refs": [
+            "sh-l26",
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 confession",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "martha/geas",
+          "event_id": "sh-skotos-funeral",
+          "label": "President of GEAS Inc.",
+          "locator": "Letter 23, p. 191; Letter 28, pp. 216–218; Letter 34, p. 242; Letter 36, p. 258",
+          "note": "Serving as GEAS president alongside Zwart and Skotos, Martha stands among three mourners at the staged funeral and maintains the corporate paper trail.",
+          "refs": [
+            "sh-l23",
+            "sh-l28",
+            "sh-l34",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 28 mourner guess",
+              "hash": "#sorcerers-house-letters?item=l28"
+            }
+          ]
+        },
+        {
+          "id": "martha/deed",
+          "event_id": "sh-squat-deed",
+          "label": "Breakfast and forged instructions",
+          "locator": "Letters 2–3, pp. 11–24",
+          "note": "Driving out to greet newly squatted Bax, Martha serves breakfast, delivers the GEAS deed naming him owner, and slips in her own forged Black instructions.",
+          "refs": [
+            "sh-l02",
+            "sh-l03"
+          ],
+          "links": [
+            {
+              "label": "Letter 2 breakfast",
+              "hash": "#sorcerers-house-letters?item=l02"
+            }
+          ]
+        },
+        {
+          "id": "martha/bruises",
+          "event_id": "sh-emlyn-parley",
+          "label": "Tending bruised Bax",
+          "locator": "Letter 8, pp. 51–62",
+          "note": "Doctoring Ieuan’s blows and driving Bax for a free cell phone, Martha watches quietly as her mortal and faerie sons collide under one roof.",
+          "refs": [
+            "sh-l08"
+          ],
+          "links": [
+            {
+              "label": "Letter 8 bruises",
+              "hash": "#sorcerers-house-letters?item=l08"
+            }
+          ]
+        },
+        {
+          "id": "martha/truth",
+          "event_id": "sh-geas-motherhood",
+          "label": "Morning motherhood confession",
+          "locator": "Letter 34, pp. 241–250",
+          "note": "Confronted after Bax examines GEAS filings and speaks with ninety-year-old Thelma, Martha confesses her forgery, her twinship, and her biological motherhood.",
+          "refs": [
+            "sh-l34"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 GEAS record",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "martha/reunion",
+          "event_id": "sh-riverman-battle",
+          "label": "Coaching diplomacy at Strip",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Firing both flintlocks and guiding Bax to summon the Rivermen, Martha begs him to spend mortal years in his hometown before departing with Zwart.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Martha’s parting plea",
+              "hash": "#sorcerers-house-letters?item=swap-martha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-05",
+      "name": "George J. Dunn",
+      "major": false,
+      "time": "Orphanage through arrest and duel challenge to vanishing",
+      "note": "Follows wealthy twin George J. Dunn alone from adoption and shredded mail through his Wilson Street arrest, freeing Nicholas, his woods duel note, and contested Letter 44.",
+      "refs": [
+        "sh-l26",
+        "sh-l34",
+        "sh-l41",
+        "sh-l16",
+        "sh-l21",
+        "sh-l22",
+        "sh-l28",
+        "sh-l29",
+        "sh-l30",
+        "sh-l31",
+        "sh-l32",
+        "sh-l37",
+        "sh-l42",
+        "sh-l43",
+        "sh-l44",
+        "sh-compiler"
+      ],
+      "stops": [
+        {
+          "id": "george/twins",
+          "event_id": "sh-orphanage-twins",
+          "label": "The respectable twin brother",
+          "locator": "Letter 26, p. 205; Letter 34, pp. 249–250; Letter 41, p. 275",
+          "note": "Adopted beside Bax by Mama, George builds corporate stature and marries Millicent while harbouring bitter contempt for his felon twin.",
+          "refs": [
+            "sh-l26",
+            "sh-l34",
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 5 identical-twin reveal",
+              "hash": "#sorcerers-house-letters?item=l05"
+            }
+          ]
+        },
+        {
+          "id": "george/shredder",
+          "event_id": "sh-millie-tapes",
+          "label": "Tearing letters into kitchen trash",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "Furious at Bax’s sudden letters, George rips each page into greasy kitchen garbage and books a flight to Medicine Man intending to commit his brother.",
+          "refs": [
+            "sh-l16"
+          ],
+          "links": [
+            {
+              "label": "Letter 16 shredder habit",
+              "hash": "#sorcerers-house-letters?item=l16"
+            }
+          ]
+        },
+        {
+          "id": "george/arrest",
+          "event_id": "sh-will-arrest",
+          "label": "Striking Officer Finn",
+          "locator": "Letters 21–22, pp. 155–171",
+          "note": "Steered to 271 Wilson by Old Nick, George loses his temper at Trelawny’s flintless pistol bluff, strikes Officer Kate Finn, and lands in jail.",
+          "refs": [
+            "sh-l21",
+            "sh-l22"
+          ],
+          "links": [
+            {
+              "label": "Letter 22 confrontation",
+              "hash": "#sorcerers-house-letters?item=l22"
+            }
+          ]
+        },
+        {
+          "id": "george/bail",
+          "event_id": "sh-garden-zwart",
+          "label": "Bailed to Medicine Man Hilton",
+          "locator": "Letters 28–30, pp. 211–224",
+          "note": "Released on bail and barred from leaving the jurisdiction, George fumes at the Medicine Man Hilton while hunting leverage over his twin.",
+          "refs": [
+            "sh-l28",
+            "sh-l29",
+            "sh-l30"
+          ],
+          "links": [
+            {
+              "label": "Letter 30 bail notice",
+              "hash": "#sorcerers-house-letters?item=l30"
+            }
+          ]
+        },
+        {
+          "id": "george/trunk",
+          "event_id": "sh-cellar-nicholas",
+          "label": "Unstrapping Nicholas’s trunk",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "Blocking Doris’s car on the dark driveway, George throws open the rattling limousine trunk, charges indoors after skeletal Nicholas, and vanishes into the shadows.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Letter 31 driveway chaos",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "george/duel",
+          "event_id": "sh-george-challenge",
+          "label": "Gold realm and mutual wills",
+          "locator": "Letter 37, pp. 261–262",
+          "note": "Claiming an unnamed woman showed him an ageless gold realm, George leaves his one indisputable letter demanding a fatal duel in the woods.",
+          "refs": [
+            "sh-l37"
+          ],
+          "links": [
+            {
+              "label": "Letter 37 challenge",
+              "hash": "#sorcerers-house-letters?item=l37"
+            }
+          ]
+        },
+        {
+          "id": "george/re-lock",
+          "event_id": "sh-nicholas-capture",
+          "label": "Strapping the trunk shut",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Back on the grounds while Bax fights on the Strip, George joins Doris, Orizia, and the butler to corner Nicholas and strap the trunk shut.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Letter 42 postscript",
+              "hash": "#sorcerers-house-letters?item=l42"
+            }
+          ]
+        },
+        {
+          "id": "george/home-letter",
+          "event_id": "sh-letter44-home",
+          "label": "Sudden corporate resignation",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "The letter signed George quits executive work, welcomes thirty days reading fairy tales, and assumes Bax’s fortune, fox, and sword—inviting twin-swap scrutiny.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Resignation swap clue",
+              "hash": "#sorcerers-house-letters?item=swap-resign"
+            }
+          ]
+        },
+        {
+          "id": "george/vanished",
+          "event_id": "sh-george-vanished",
+          "label": "Gone with the locked sword",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "Two years before compilation, George disappears cleanly and his combination-locked basement cabinet yields neither dust nor the ancient Japanese sword.",
+          "refs": [
+            "sh-compiler"
+          ],
+          "links": [
+            {
+              "label": "Locked cabinet clue",
+              "hash": "#sorcerers-house-letters?item=swap-locker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-06",
+      "name": "Millicent Dunn",
+      "major": false,
+      "time": "Salvaged letters through Hilton warning to primary manuscript donor",
+      "note": "Follows perceptive wife Millicent Kay Dunn alone as she tapes shredded mail, decodes Bax’s shifting stories, catches Orizia’s skepticism, receives Letter 44, and supplies the archive.",
+      "refs": [
+        "sh-l16",
+        "sh-l17",
+        "sh-l21",
+        "sh-l22",
+        "sh-l24",
+        "sh-l25",
+        "sh-l26",
+        "sh-l27",
+        "sh-l28",
+        "sh-l29",
+        "sh-l30",
+        "sh-l33",
+        "sh-l44",
+        "sh-compiler",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "millie/tape",
+          "event_id": "sh-millie-tapes",
+          "label": "Rescuing letters from garbage",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "Fishing Bax’s torn pages out of greasy trash and consulting Madame Orizia, Millie establishes a secret afternoon-mail channel to warn her brother-in-law.",
+          "refs": [
+            "sh-l16"
+          ],
+          "links": [
+            {
+              "label": "Millie as primary donor",
+              "hash": "#sorcerers-house-letters?item=donor-millie"
+            }
+          ]
+        },
+        {
+          "id": "millie/friendless",
+          "event_id": "sh-evict-nick",
+          "label": "Targeted by friendless flattery",
+          "locator": "Letter 17, pp. 117–119",
+          "note": "Bax pitches himself to Millie as an isolated man with only one friend—concealing his warm prison loyalty to Shell—while begging her to keep writing.",
+          "refs": [
+            "sh-l17"
+          ],
+          "links": [
+            {
+              "label": "Friendless split testimony",
+              "hash": "#sorcerers-house-letters?item=split-friendless"
+            }
+          ]
+        },
+        {
+          "id": "millie/grief-version",
+          "event_id": "sh-will-arrest",
+          "label": "Fed Bax’s grieving arrest tale",
+          "locator": "Letters 21–22, pp. 155–171",
+          "note": "While Bax gloats to Shell about Trelawny aiming a pistol at George, he writes Millie an elaborate show of brotherly distress over George’s arrest.",
+          "refs": [
+            "sh-l21",
+            "sh-l22"
+          ],
+          "links": [
+            {
+              "label": "Arrest split testimony",
+              "hash": "#sorcerers-house-letters?item=split-arrest"
+            }
+          ]
+        },
+        {
+          "id": "millie/wolf-story",
+          "event_id": "sh-return-splits",
+          "label": "Told of giant wolves alone",
+          "locator": "Letters 24–27, pp. 197–210",
+          "note": "Reading Letter 26, Millie receives the giant-wolf version of Bax’s return from Brompton Lake—omitting both hitchhiker Mary King and silver bullets.",
+          "refs": [
+            "sh-l24",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27"
+          ],
+          "links": [
+            {
+              "label": "Lakeshore four-way split",
+              "hash": "#sorcerers-house-letters?item=split-lakeshore"
+            }
+          ]
+        },
+        {
+          "id": "millie/disbelief",
+          "event_id": "sh-garden-zwart",
+          "label": "Catching Orizia’s werewolf doubt",
+          "locator": "Letters 28–30, pp. 211–224",
+          "note": "Reporting George’s bail at the Hilton, sharp-eyed Millie catches Orizia’s private disbelief in werewolves—corroborating Letter 29—and offers Bax her spare room.",
+          "refs": [
+            "sh-l28",
+            "sh-l29",
+            "sh-l30"
+          ],
+          "links": [
+            {
+              "label": "Letter 30 Freedom",
+              "hash": "#sorcerers-house-letters?item=l30"
+            }
+          ]
+        },
+        {
+          "id": "millie/photo",
+          "event_id": "sh-millie-photo",
+          "label": "Swimsuit snapshot and lobby error",
+          "locator": "Letter 33, pp. 237–239",
+          "note": "Days after the cellar raid, Millie mails Bax a revealing swimsuit photograph and relays how Orizia mistook George for Bax in the Hilton lobby.",
+          "refs": [
+            "sh-l33"
+          ],
+          "links": [
+            {
+              "label": "Letter 33 mail lag",
+              "hash": "#sorcerers-house-letters?item=l33"
+            }
+          ]
+        },
+        {
+          "id": "millie/home",
+          "event_id": "sh-letter44-home",
+          "label": "Promised a gentler husband",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Millie receives closing Letter 44 promising retirement, travel, and a softer personality—leaving readers to ask whether she knowingly welcomes Bax home.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Letter 44 Home",
+              "hash": "#sorcerers-house-letters?item=l44"
+            }
+          ]
+        },
+        {
+          "id": "millie/archive-loan",
+          "event_id": "sh-compiler-note",
+          "label": "Loaning the taped spine",
+          "locator": "Compiler’s Note & Significant Names, pp. 299–302",
+          "note": "Roughly a decade onward, Millie loans the Compiler her taped letters and George’s remaining papers, creating the physical foundation of the published volume.",
+          "refs": [
+            "sh-compiler",
+            "sh-names"
+          ],
+          "links": [
+            {
+              "label": "Compiler’s Note donor credit",
+              "hash": "#sorcerers-house-letters?item=u45-compiler"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-07",
+      "name": "Winkle / Winker Inari",
+      "major": false,
+      "time": "Attic cage through Fox Sword bestowal to lakeside companion",
+      "note": "Follows single shapeshifting Japanese facefox Winkle / Winker Inari alone across her liberation, longlight theft, midnight visits, portal guidance, riverbank judo, and Letter 44.",
+      "refs": [
+        "sh-l05",
+        "sh-l08",
+        "sh-l11",
+        "sh-l20",
+        "sh-l31",
+        "sh-l32",
+        "sh-l35",
+        "sh-l36",
+        "sh-l38",
+        "sh-l39",
+        "sh-l40",
+        "sh-l41",
+        "sh-l44"
+      ],
+      "stops": [
+        {
+          "id": "winkle/cage",
+          "event_id": "sh-lakeshore-winkle",
+          "label": "Unsoiled attic fox released",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Unclipping the clean attic cage frees Winkle, a speaking kitsune whose single dual-form identity Significant Names later splits misleadingly in two.",
+          "refs": [
+            "sh-l05"
+          ],
+          "links": [
+            {
+              "label": "Winkle/Winker glossary split",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        },
+        {
+          "id": "winkle/longlight",
+          "event_id": "sh-emlyn-parley",
+          "label": "Sibilant voice and stolen taper",
+          "locator": "Letter 8, pp. 51–62",
+          "note": "Speaking plainly beside the living-room hearth, Winkle drops all animal pretense, steals Emlyn’s longlight during the standoff, and hides it atop a kitchen cabinet.",
+          "refs": [
+            "sh-l08"
+          ],
+          "links": [
+            {
+              "label": "Letter 8 speaking fox",
+              "hash": "#sorcerers-house-letters?item=l08"
+            }
+          ]
+        },
+        {
+          "id": "winkle/midnight",
+          "event_id": "sh-star-paxton",
+          "label": "Human midnight visitor",
+          "locator": "Letter 11, pp. 81–88",
+          "note": "Entering Bax’s bed in human form on the night of forty rooms, she splits the cash mattress and slips footprintless out the high bathroom window.",
+          "refs": [
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Letter 11 midnight guest",
+              "hash": "#sorcerers-house-letters?item=l11"
+            }
+          ]
+        },
+        {
+          "id": "winkle/shoes",
+          "event_id": "sh-forest-portal",
+          "label": "Guide in silk robe and clogs",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Named a familiar beside terrier Toby, Winker Inari conducts Bax miles through the primeval forest portal and leaves Japanese platform shoes inside his closet.",
+          "refs": [
+            "sh-l20"
+          ],
+          "links": [
+            {
+              "label": "Letter 20 Winker Inari",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "winkle/fox-sword",
+          "event_id": "sh-cellar-nicholas",
+          "label": "Scarlet pillow ceremony",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "After Quorn flees the candlelit cellar, Winker kneels bearing a scarlet silk pillow to present the pre-thirteenth-century Fox Sword to her chosen master.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Letter 31 bestowal",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "winkle/fan",
+          "event_id": "sh-duel-prep",
+          "label": "Painted fan in bolted room",
+          "locator": "Letters 35–36, pp. 251–260",
+          "note": "Slipping past Bax’s barricaded bedroom door overnight, Winker leaves her painted folding fan as quiet proof no lock excludes her.",
+          "refs": [
+            "sh-l35",
+            "sh-l36"
+          ],
+          "links": [
+            {
+              "label": "Letter 36 bedroom visit",
+              "hash": "#sorcerers-house-letters?item=l36"
+            }
+          ]
+        },
+        {
+          "id": "winkle/screen",
+          "event_id": "sh-manjushri-spire",
+          "label": "Guide into moonless Japan",
+          "locator": "Letters 38–40, pp. 263–274",
+          "note": "Swinging open the hinged Oriental fireplace screen, Winker hires a lantern-bearer, outwits three young swordsmen, and guides Bax past Musashi to Manjushri.",
+          "refs": [
+            "sh-l38",
+            "sh-l39",
+            "sh-l40"
+          ],
+          "links": [
+            {
+              "label": "Letter 38 Japan portal",
+              "hash": "#sorcerers-house-letters?item=l38"
+            }
+          ]
+        },
+        {
+          "id": "winkle/judo",
+          "event_id": "sh-riverman-battle",
+          "label": "Judo throw on the riverbank",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Leaping into the Strip melee beside Bax, Winker judo-throws Lupine onto the mud as the blazing Fox Sword summons three Rivermen.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 pack defeat",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        },
+        {
+          "id": "winkle/lake-fox",
+          "event_id": "sh-letter44-home",
+          "label": "Loyal fox at lakeside cabin",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "A sleek red fox voluntarily staying beside Letter 44’s writer supplies one of the sharpest textual clues pointing toward Bax wearing George’s name.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Winkle swap clue",
+              "hash": "#sorcerers-house-letters?item=swap-winkle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-08",
+      "name": "Lupine",
+      "major": false,
+      "time": "Star Paxton ambush through Strip guise to burned wolf-skin",
+      "note": "Follows werewolf Lupine alone from Emlyn’s accidental summoning and Star Paxton’s killing through her false-Doris guise, Brompton wolf pack, and soul-forfeited defeat.",
+      "refs": [
+        "sh-l11",
+        "sh-l18",
+        "sh-l19",
+        "sh-l24",
+        "sh-l25",
+        "sh-l26",
+        "sh-l27",
+        "sh-l41"
+      ],
+      "stops": [
+        {
+          "id": "lupine/paxton",
+          "event_id": "sh-star-paxton",
+          "label": "First kill next door to Martha’s",
+          "locator": "Letter 11, pp. 81–88",
+          "note": "Summoned when Emlyn mistook wolf for fox on the triannulus, Lupine kills Star Paxton on her lawn and deposits her severed leg on Bax’s dark porch.",
+          "refs": [
+            "sh-l11"
+          ],
+          "links": [
+            {
+              "label": "Letter 11 Star Paxton",
+              "hash": "#sorcerers-house-letters?item=l11"
+            }
+          ]
+        },
+        {
+          "id": "lupine/false-doris",
+          "event_id": "sh-strip-lupine",
+          "label": "Crawling limb and passenger guise",
+          "locator": "Letters 18–19, pp. 121–136",
+          "note": "Following a severed head behind the house, Lupine stalks Bax down the dilated Skotos Strip and rides in Doris’s seat disguised as her until challenged.",
+          "refs": [
+            "sh-l18",
+            "sh-l19"
+          ],
+          "links": [
+            {
+              "label": "Letter 18 Strip horror",
+              "hash": "#sorcerers-house-letters?item=l18"
+            }
+          ]
+        },
+        {
+          "id": "lupine/wolf-pack",
+          "event_id": "sh-return-splits",
+          "label": "Pack ambush on rutted track",
+          "locator": "Letters 24–27, pp. 197–210",
+          "note": "Leading six giant wolves onto the narrow road from Brompton Lake, Lupine’s pack besieges AQ1313 until Bax’s silver shot reverts one attacker to a naked man.",
+          "refs": [
+            "sh-l24",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27"
+          ],
+          "links": [
+            {
+              "label": "Lakeshore wolf report",
+              "hash": "#sorcerers-house-letters?item=l26"
+            }
+          ]
+        },
+        {
+          "id": "lupine/burned-skin",
+          "event_id": "sh-riverman-battle",
+          "label": "Wolf-skin burned on riverbank",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Thrown by Winker and shattered by the Rivermen, Lupine loses her pledged wolf-skin to fire—prompting Emlyn and Ieuan’s open quest to win back her soul.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 riverbank battle",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-09",
+      "name": "Doris Rose Griffin",
+      "major": false,
+      "time": "Lakeshore ring through cavern raid and breakup to TAG handkerchief",
+      "note": "Follows practical realtor Doris Rose Griffin alone from gifting late Ted’s ring through Country Hill, the temporal double, the cellar rat attack, her Letter 40 breakup, and Ted’s wet cloth.",
+      "refs": [
+        "sh-l05",
+        "sh-l12",
+        "sh-l13",
+        "sh-l18",
+        "sh-l19",
+        "sh-l23",
+        "sh-l28",
+        "sh-l29",
+        "sh-l30",
+        "sh-l31",
+        "sh-l32",
+        "sh-l38",
+        "sh-l39",
+        "sh-l40",
+        "sh-l42",
+        "sh-l43"
+      ],
+      "stops": [
+        {
+          "id": "doris/ted-ring",
+          "event_id": "sh-lakeshore-winkle",
+          "label": "Gift of Ted’s wedding band",
+          "locator": "Letter 5, pp. 31–42",
+          "note": "Two years widowed, tattooed realtor Doris slips late Ted’s ring onto Bax over lunch at Brompton Lake—unknowingly arming him against Ieuan’s assault.",
+          "refs": [
+            "sh-l05"
+          ],
+          "links": [
+            {
+              "label": "Letter 5 Lakeshore lunch",
+              "hash": "#sorcerers-house-letters?item=l05"
+            }
+          ]
+        },
+        {
+          "id": "doris/country-hill",
+          "event_id": "sh-cathy-hardaway",
+          "label": "Revealing Skotos’s missing heir",
+          "locator": "Letters 12–13, pp. 89–99",
+          "note": "Driving Bax to Country Hill Real Estate, Doris lays out newspaper clippings identifying him as the sought heir to Alexander Skotos’s riverfront estate.",
+          "refs": [
+            "sh-l12",
+            "sh-l13"
+          ],
+          "links": [
+            {
+              "label": "Letter 12 Skotos heir",
+              "hash": "#sorcerers-house-letters?item=l12"
+            }
+          ]
+        },
+        {
+          "id": "doris/photos",
+          "event_id": "sh-strip-lupine",
+          "label": "Confirming Ted’s apparition",
+          "locator": "Letters 18–19, pp. 121–136",
+          "note": "After Lupine impersonates her on the dilated Strip, real Doris compares apartment snapshots confirming Bax saw her late husband’s warning spirit.",
+          "refs": [
+            "sh-l18",
+            "sh-l19"
+          ],
+          "links": [
+            {
+              "label": "Letter 18 apartment photos",
+              "hash": "#sorcerers-house-letters?item=l18"
+            }
+          ]
+        },
+        {
+          "id": "doris/double",
+          "event_id": "sh-warped-lakeshore",
+          "label": "Roadside double and thumbs-down",
+          "locator": "Letter 23, pp. 173–196",
+          "note": "Riding south past barefoot Kiki, Doris spots an armed roadside copy of Bax and herself and flashes a wry thumbs-down at Bax’s police bargain.",
+          "refs": [
+            "sh-l23"
+          ],
+          "links": [
+            {
+              "label": "Letter 23 Lakeshore drive",
+              "hash": "#sorcerers-house-letters?item=l23"
+            }
+          ]
+        },
+        {
+          "id": "doris/garden",
+          "event_id": "sh-garden-zwart",
+          "label": "Chinese dinner with Jake Jacobs",
+          "locator": "Letters 28–30, pp. 211–224",
+          "note": "Bringing retiring colleague Jake Jacobs to Garden of Happiness, Doris helps Bax connect Zwart Black’s face and shooting stick straight to Skotos’s funeral.",
+          "refs": [
+            "sh-l28",
+            "sh-l29",
+            "sh-l30"
+          ],
+          "links": [
+            {
+              "label": "Letter 28 dinner clues",
+              "hash": "#sorcerers-house-letters?item=l28"
+            }
+          ]
+        },
+        {
+          "id": "doris/cavern-er",
+          "event_id": "sh-cellar-nicholas",
+          "label": "Rat attack and lawn escape",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "Descending into the spider-choked cavern in borrowed trousers and heels, Doris survives a giant rat in her hair and rams past George to get Cathy to hospital care.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Letter 31 cellar rescue",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "doris/dear-john",
+          "event_id": "sh-manjushri-spire",
+          "label": "Quitting Country Hill for Minneapolis",
+          "locator": "Letters 38–40, pp. 263–274",
+          "note": "Exhausted by ex-con secrecy and uncanny parallels to wandering Kiki, Doris writes a blunt Dear John letter leaving Ted’s ring behind temporarily.",
+          "refs": [
+            "sh-l38",
+            "sh-l39",
+            "sh-l40"
+          ],
+          "links": [
+            {
+              "label": "Letter 40 Dear John",
+              "hash": "#sorcerers-house-letters?item=l40"
+            }
+          ]
+        },
+        {
+          "id": "doris/tag-cloth",
+          "event_id": "sh-nicholas-capture",
+          "label": "Weeping Ted and trunk postscript",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Reversed by weeping Ted leaving a wet TAG handkerchief, Doris joins the butler, George, and Orizia to lock Nicholas in the trunk and lends him her phone.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Letter 42 Terrible Mistake",
+              "hash": "#sorcerers-house-letters?item=l42"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-10",
+      "name": "Madame Orizia Pogach",
+      "major": false,
+      "time": "Real crystal warning through astral forest and cellar to $4,387.76 invoice",
+      "note": "Follows half-clairvoyant, half-mercenary Madame Orizia Pogach alone across Millie’s reading, her astral woodland trance, Quorn’s cellar, Hilton twin error, padded bill, and letter donation.",
+      "refs": [
+        "sh-l16",
+        "sh-l18",
+        "sh-l19",
+        "sh-l20",
+        "sh-l24",
+        "sh-l25",
+        "sh-l26",
+        "sh-l27",
+        "sh-l28",
+        "sh-l29",
+        "sh-l30",
+        "sh-l31",
+        "sh-l32",
+        "sh-l33",
+        "sh-l42",
+        "sh-l43",
+        "sh-compiler",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "orizia/crystal",
+          "event_id": "sh-millie-tapes",
+          "label": "Setting aside the plastic globe",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "When worried Millie seeks advice over shredded mail, Orizia turns to her small genuine crystal and warns that both Dunn twins stand in mortal danger.",
+          "refs": [
+            "sh-l16"
+          ],
+          "links": [
+            {
+              "label": "Letter 16 crystal warning",
+              "hash": "#sorcerers-house-letters?item=l16"
+            }
+          ]
+        },
+        {
+          "id": "orizia/node-fee",
+          "event_id": "sh-strip-lupine",
+          "label": "Occult node quote by mail",
+          "locator": "Letters 18–19, pp. 121–136",
+          "note": "Writing uncredited Letter 19, Mrs. O. Pogach diagnoses 1300 Riverpath as an occult node, quotes up to five thousand dollars, and promises astral arrival.",
+          "refs": [
+            "sh-l18",
+            "sh-l19"
+          ],
+          "links": [
+            {
+              "label": "Letter 19 The Professional",
+              "hash": "#sorcerers-house-letters?item=l19"
+            }
+          ]
+        },
+        {
+          "id": "orizia/astral",
+          "event_id": "sh-forest-portal",
+          "label": "Blind trance in primeval woods",
+          "locator": "Letter 20, pp. 137–153",
+          "note": "Groping blindly in spirit form until Bax takes her arm, Orizia mistakes him for George, identifies Winker as a fox spirit, and vanishes behind Old Nick.",
+          "refs": [
+            "sh-l20"
+          ],
+          "links": [
+            {
+              "label": "Letter 20 astral contact",
+              "hash": "#sorcerers-house-letters?item=l20"
+            }
+          ]
+        },
+        {
+          "id": "orizia/mary-king",
+          "event_id": "sh-return-splits",
+          "label": "Fed vanishing hitchhiker tale",
+          "locator": "Letters 24–27, pp. 197–210",
+          "note": "Writing Letter 25 solely to flatter her psychic trade, Bax feeds Orizia the Mary King ghost story while concealing silver bullets and wolves.",
+          "refs": [
+            "sh-l24",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27"
+          ],
+          "links": [
+            {
+              "label": "Letter 25 The Hitchhiker",
+              "hash": "#sorcerers-house-letters?item=l25"
+            }
+          ]
+        },
+        {
+          "id": "orizia/hilton-flight",
+          "event_id": "sh-garden-zwart",
+          "label": "Flying into Medicine Man",
+          "locator": "Letters 28–30, pp. 211–224",
+          "note": "Booking a room at the Medicine Man Hilton, Orizia proposes Bax himself is the occult locus and privately mocks Millie’s werewolf fears.",
+          "refs": [
+            "sh-l28",
+            "sh-l29",
+            "sh-l30"
+          ],
+          "links": [
+            {
+              "label": "Letter 29 Help Is on the Way",
+              "hash": "#sorcerers-house-letters?item=l29"
+            }
+          ]
+        },
+        {
+          "id": "orizia/quorn-captive",
+          "event_id": "sh-cellar-nicholas",
+          "label": "Rescued from Quorn in cellar",
+          "locator": "Letters 31–32, pp. 225–236",
+          "note": "Cornered half-clothed by escaped dwarf Quorn inside the locked candlelit vault, shaken Orizia waives her fee on the spot once Bax expels him.",
+          "refs": [
+            "sh-l31",
+            "sh-l32"
+          ],
+          "links": [
+            {
+              "label": "Letter 31 cellar rescue",
+              "hash": "#sorcerers-house-letters?item=l31"
+            }
+          ]
+        },
+        {
+          "id": "orizia/hilton-error",
+          "event_id": "sh-millie-photo",
+          "label": "Mistaking George for Bax",
+          "locator": "Letter 33, pp. 237–239",
+          "note": "Spotting furious bailed George in the Hilton lobby, Orizia mistakes him for the brother she met in trance—inadvertently proving her genuine twin sight.",
+          "refs": [
+            "sh-l33"
+          ],
+          "links": [
+            {
+              "label": "Letter 33 lobby mistake",
+              "hash": "#sorcerers-house-letters?item=l33"
+            }
+          ]
+        },
+        {
+          "id": "orizia/padded-bill",
+          "event_id": "sh-nicholas-capture",
+          "label": "Refuted solo-capture invoice",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Ignoring Zwart, George, and Doris’s decisive role, Orizia advises mailing Nicholas to a museum and mails Bax a bogus $4,387.76 solo-credit bill.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Vampire capture split",
+              "hash": "#sorcerers-house-letters?item=split-vampire"
+            }
+          ]
+        },
+        {
+          "id": "orizia/donor",
+          "event_id": "sh-compiler-note",
+          "label": "Donating Bax’s correspondence",
+          "locator": "Compiler’s Note & Significant Names, pp. 299–302",
+          "note": "Years afterward, Orizia hands the Compiler the letters she received from Bax—accounting for Letter 25 while leaving her three incoming letters uncredited.",
+          "refs": [
+            "sh-compiler",
+            "sh-names"
+          ],
+          "links": [
+            {
+              "label": "Orizia donor record",
+              "hash": "#sorcerers-house-letters?item=donor-orizia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tl-tour-11",
+      "name": "The Compiler’s Archive",
+      "major": false,
+      "time": "How forty-four undated letters survived and diverged from story time",
+      "note": "Traces every letter donor, incoming-letter gap, split account, out-of-order placement, and glossary split exposed by the decade-later Compiler’s Note.",
+      "refs": [
+        "sh-l06",
+        "sh-l16",
+        "sh-l24",
+        "sh-l25",
+        "sh-l26",
+        "sh-l27",
+        "sh-l34",
+        "sh-l33",
+        "sh-l41",
+        "sh-l42",
+        "sh-l43",
+        "sh-l44",
+        "sh-compiler",
+        "sh-names"
+      ],
+      "stops": [
+        {
+          "id": "archive/incoming-gap",
+          "event_id": "sh-shell-sept",
+          "label": "First unaccounted incoming mail",
+          "locator": "Letter 6, pp. 43–44",
+          "note": "Shell’s Letter 6 initiates fourteen incoming-to-Bax letters whose donor the Compiler’s Note never names—likely gathered from 1300 Riverpath afterward.",
+          "refs": [
+            "sh-l06"
+          ],
+          "links": [
+            {
+              "label": "Unexplained incoming mail",
+              "hash": "#sorcerers-house-letters?item=gap-incoming"
+            }
+          ]
+        },
+        {
+          "id": "archive/millie-tape",
+          "event_id": "sh-millie-tapes",
+          "label": "Taped bulk from garbage",
+          "locator": "Letter 16, pp. 113–115",
+          "note": "Millie’s rescue of George’s shredded mail supplies the spine of the book, explaining why Bax’s letters to George survive alongside Millie’s own papers.",
+          "refs": [
+            "sh-l16"
+          ],
+          "links": [
+            {
+              "label": "Millie donor record",
+              "hash": "#sorcerers-house-letters?item=donor-millie"
+            }
+          ]
+        },
+        {
+          "id": "archive/tina-donor",
+          "event_id": "sh-iron-mike-greek",
+          "label": "Prison correspondence bought later",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Shell’s warnings and Bax’s prison-slang replies reach print only because Shell’s daughter Tina Hawes Kojac sells her late father’s bundle to the Compiler.",
+          "refs": [
+            "sh-l24"
+          ],
+          "links": [
+            {
+              "label": "Tina Kojac donor card",
+              "hash": "#sorcerers-house-letters?item=donor-tina"
+            }
+          ]
+        },
+        {
+          "id": "archive/triangulation",
+          "event_id": "sh-return-splits",
+          "label": "Incompatible testimony exposed",
+          "locator": "Letters 24–27, pp. 197–210",
+          "note": "Placing Letters 25, 26, and 27 side by side exposes Bax as a selective storyteller tailoring one return night to three distinct audiences.",
+          "refs": [
+            "sh-l24",
+            "sh-l25",
+            "sh-l26",
+            "sh-l27"
+          ],
+          "links": [
+            {
+              "label": "Lakeshore split comparison",
+              "hash": "#sorcerers-house-letters?item=split-lakeshore"
+            }
+          ]
+        },
+        {
+          "id": "archive/l34-morning",
+          "event_id": "sh-geas-motherhood",
+          "label": "Morning after cellar raid",
+          "locator": "Letter 34, pp. 241–250",
+          "note": "Internal cues fix Letter 34 to the exact morning after Letter 31’s ending—days before Millie could have received Letter 31 and mailed a reply.",
+          "refs": [
+            "sh-l34"
+          ],
+          "links": [
+            {
+              "label": "Letter 34 story anchor",
+              "hash": "#sorcerers-house-letters?item=l34"
+            }
+          ]
+        },
+        {
+          "id": "archive/l33-reversal",
+          "event_id": "sh-millie-photo",
+          "label": "Placed backward in logical order",
+          "locator": "Letter 33, pp. 237–239",
+          "note": "By printing Letter 33 ahead of Letter 34, the Compiler’s ‘logical’ sequencing reverses physical chronology and hides Bax’s 136-paragraph silence over missing George.",
+          "refs": [
+            "sh-l33"
+          ],
+          "links": [
+            {
+              "label": "Letter 33 placement",
+              "hash": "#sorcerers-house-letters?item=l33"
+            }
+          ]
+        },
+        {
+          "id": "archive/l41-call",
+          "event_id": "sh-riverman-battle",
+          "label": "Phone call locks simultaneity",
+          "locator": "Letter 41, pp. 275–287",
+          "note": "Nicholas’s mid-battle call from the trunk synchronizes Letter 41 to the exact hour of Letter 42’s postscript despite sequential book numbering.",
+          "refs": [
+            "sh-l41"
+          ],
+          "links": [
+            {
+              "label": "Letter 41 battle",
+              "hash": "#sorcerers-house-letters?item=l41"
+            }
+          ]
+        },
+        {
+          "id": "archive/unedited-slips",
+          "event_id": "sh-nicholas-capture",
+          "label": "Unedited shorthand & refuted boast",
+          "locator": "Letters 42–43, pp. 289–294",
+          "note": "Abbreviations left inside Doris’s Letter 42 undercut the Compiler’s claim of standardizing prose, while Doris’s postscript refutes Orizia’s Letter 43.",
+          "refs": [
+            "sh-l42",
+            "sh-l43"
+          ],
+          "links": [
+            {
+              "label": "Vampire hunt contradiction",
+              "hash": "#sorcerers-house-letters?item=split-vampire"
+            }
+          ]
+        },
+        {
+          "id": "archive/voice-shift",
+          "event_id": "sh-letter44-home",
+          "label": "Scholarly diction under George’s name",
+          "locator": "Letter 44, pp. 295–297",
+          "note": "Signed ‘George,’ Letter 44 cites Dickens, Grimm, and Mopsa during a thirty-day jail stretch—supplying textual evidence for an unstated twin switch.",
+          "refs": [
+            "sh-l44"
+          ],
+          "links": [
+            {
+              "label": "Voice-shift clue",
+              "hash": "#sorcerers-house-letters?item=swap-voice"
+            }
+          ]
+        },
+        {
+          "id": "archive/blindspots",
+          "event_id": "sh-compiler-note",
+          "label": "Stripped dates & glossary splits",
+          "locator": "Compiler’s Note & Significant Names, pp. 299–302",
+          "note": "Discarding Bax’s ‘incorrect’ dates erases primary proof of faerie time dilation, while Significant Names splits Zwart/Nick and Winker/Winkle and omits Nicholas altogether.",
+          "refs": [
+            "sh-compiler",
+            "sh-names"
+          ],
+          "links": [
+            {
+              "label": "Significant Names omissions",
+              "hash": "#sorcerers-house-letters?item=u46-names"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "bax",
+      "entity_id": "bax_dunn",
+      "label": "Baxter Dunn",
+      "kind": "character"
+    },
+    {
+      "id": "zwart",
+      "entity_id": "zwart_black",
+      "label": "Zwart Black (three masks)",
+      "kind": "character"
+    },
+    {
+      "id": "martha",
+      "entity_id": "martha_murrey",
+      "label": "Martha Murrey",
+      "kind": "character"
+    },
+    {
+      "id": "thelma",
+      "entity_id": "thelma_naber",
+      "label": "Thelma Naber",
+      "kind": "character"
+    },
+    {
+      "id": "george",
+      "entity_id": "george_dunn",
+      "label": "George J. Dunn",
+      "kind": "character"
+    },
+    {
+      "id": "millie",
+      "entity_id": "millie_dunn",
+      "label": "Millicent Kay Dunn",
+      "kind": "character"
+    },
+    {
+      "id": "winkle",
+      "entity_id": "winkle_winker",
+      "label": "Winkle / Winker Inari",
+      "kind": "character"
+    },
+    {
+      "id": "doris",
+      "entity_id": "doris_griffin",
+      "label": "Doris Rose Griffin",
+      "kind": "character"
+    },
+    {
+      "id": "shell",
+      "entity_id": "sheldon_hawes",
+      "label": "Sheldon ‘Shotgun’ Hawes",
+      "kind": "character"
+    },
+    {
+      "id": "orizia",
+      "entity_id": "orizia_pogach",
+      "label": "Madame Orizia Pogach",
+      "kind": "character"
+    },
+    {
+      "id": "lupine",
+      "entity_id": "lupine",
+      "label": "Lupine",
+      "kind": "character"
+    },
+    {
+      "id": "nicholas",
+      "entity_id": "nicholas_butler",
+      "label": "Nicholas the Butler",
+      "kind": "character"
+    },
+    {
+      "id": "compiler",
+      "entity_id": "compiler",
+      "label": "Anonymous Compiler",
+      "kind": "character"
+    }
+  ],
+  "presets": [
+    {
+      "id": "sh-reading-order",
+      "label": "Compiler’s reading order (L1–44)",
+      "note": "Projects all forty events in epistolary disclosure order, moving Letter 33 ahead of Letter 34 and placing backstory disclosures where the reader learns them.",
+      "projection": "reading"
+    },
+    {
+      "id": "sh-house-portals",
+      "label": "Black House & faerie portals",
+      "note": "Isolates 1300 Riverpath’s room growth alongside the triannulus, Strip dilation, primeval forest window, Manjushri fireplace screen, and riverbank battle.",
+      "track_ids": [
+        "bax-house",
+        "faerie-portals"
+      ]
+    },
+    {
+      "id": "sh-counter-voices",
+      "label": "Counter-voices & archive seams",
+      "note": "Focuses on Shell, Millie, Orizia, George, Doris, and the Compiler—highlighting stripped dates, L33/L34 mail lag, and the simultaneous L41/L42 call.",
+      "track_ids": [
+        "letters-archive"
+      ]
+    },
+    {
+      "id": "sh-climax-window",
+      "label": "Climax & unmasking (L20–43)",
+      "note": "Frames the high-density climax from the forest window portal through George’s arrest, Quorn’s cellar, GEAS motherhood, Manjushri, and Zwart’s unmasking.",
+      "domain": [
+        200,
+        300
+      ]
+    }
+  ],
+  "region_labels": [
+    {
+      "id": "tl-reg-1",
+      "label": "Backstory & hidden decades"
+    },
+    {
+      "id": "tl-reg-2",
+      "label": "Early letters (L1–19)"
+    },
+    {
+      "id": "tl-reg-3",
+      "label": "Climax & unmasking (L20–43)"
+    },
+    {
+      "id": "tl-reg-4",
+      "label": "Aftermath & archive"
+    }
+  ],
+  "axis_marks": [
+    {
+      "id": "ax-1",
+      "t": 18,
+      "label": "~90 yrs prior",
+      "major": true
+    },
+    {
+      "id": "ax-2",
+      "t": 74,
+      "label": "−3 yrs",
+      "major": false
+    },
+    {
+      "id": "ax-3",
+      "t": 126,
+      "label": "Jan (L1–5)",
+      "major": true
+    },
+    {
+      "id": "ax-4",
+      "t": 172,
+      "label": "Summer (L9–19)",
+      "major": false
+    },
+    {
+      "id": "ax-5",
+      "t": 226,
+      "label": "July drift (L20–30)",
+      "major": true
+    },
+    {
+      "id": "ax-6",
+      "t": 276,
+      "label": "Unmasking (L34–43)",
+      "major": false
+    },
+    {
+      "id": "ax-7",
+      "t": 350,
+      "label": "+7 to +9+ yrs",
+      "major": true
+    }
+  ],
+  "time_unit": "Reconstructed story order vs. Compiler reading order",
+  "projections": [
+    "calendar-worlds",
+    "reading"
+  ],
+  "default_projection": "calendar-worlds",
+  "wording": {
+    "era_labels": {
+      "era-backstory": "Backstory",
+      "era-early": "Letters 1–19",
+      "era-climax": "Letters 20–43",
+      "era-aftermath": "Aftermath"
+    },
+    "event_axis_labels": {
+      "sh-murray-twins": "~90 yrs",
+      "sh-martha-elopes": "Elopement",
+      "sh-orphanage-twins": "Orphanage",
+      "sh-ambrosius-murder": "Ambrosius",
+      "sh-nicholas-house-vacated": "Empty 14+ yrs",
+      "sh-skotos-strip-assembled": "Skotos Strip",
+      "sh-skotos-funeral": "−3 yrs",
+      "sh-bax-prison": "Building 19",
+      "sh-iron-mike-greek": "−6 mo",
+      "sh-riverman-arrival": "L1 · Jan",
+      "sh-squat-deed": "L2–3",
+      "sh-triannulus-fish": "L4",
+      "sh-lakeshore-winkle": "L5",
+      "sh-shell-sept": "L6 · Shell",
+      "sh-ieuan-beating": "L7",
+      "sh-emlyn-parley": "L8",
+      "sh-helical-coins": "L9–10",
+      "sh-star-paxton": "L11",
+      "sh-cathy-hardaway": "L12–13",
+      "sh-garage-limousine": "L14–15",
+      "sh-millie-tapes": "L16 · Millie",
+      "sh-evict-nick": "L17",
+      "sh-strip-lupine": "L18–19",
+      "sh-forest-portal": "L20 · Portal",
+      "sh-will-arrest": "L21–22",
+      "sh-warped-lakeshore": "L23",
+      "sh-return-splits": "L25–27",
+      "sh-garden-zwart": "L28–30",
+      "sh-cellar-nicholas": "L31",
+      "sh-geas-motherhood": "L34 · Pre-L33",
+      "sh-millie-photo": "L33 · Post lag",
+      "sh-duel-prep": "L35–36",
+      "sh-george-challenge": "L37 · Duel",
+      "sh-manjushri-spire": "L38–40",
+      "sh-riverman-battle": "L41 · Battle",
+      "sh-nicholas-capture": "L42–43 · Trunk",
+      "sh-letter44-home": "L44 · ‘Home’",
+      "sh-bax-dead": "+7 yrs",
+      "sh-george-vanished": "−2 yrs",
+      "sh-compiler-note": "Compiler"
+    }
   }
 }

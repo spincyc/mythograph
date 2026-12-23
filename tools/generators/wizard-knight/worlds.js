@@ -16,7 +16,9 @@ const {
   writeCompactJSON,
   writeStage,
   resolveSheetDir,
+  sheetBooks,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wizard-knight-worlds";
 
@@ -1106,22 +1108,22 @@ const PASSAGE_VIA = {
 };
 
 const ROUTE_TINT = {
-  "worlds-v1-sir-able-of-the-high-heart": "#8c4a26",
-  "worlds-v1-queen-disiri": "#447350",
-  "worlds-v1-sir-toug": "#617c4c",
-  "worlds-v1-pouk-badeye": "#b56132",
-  "worlds-v1-setr-garsecg": "#2e6b82",
-  "worlds-v1-gylf": "#8e733b",
-  "worlds-v1-parka-of-kleos": "#946476",
-  "worlds-v1-baki-uri": "#b84434",
-  "worlds-v2-sir-able-of-the-high-heart": "#6d4e8c",
-  "worlds-v2-lord-escan": "#963c36",
-  "worlds-v2-queen-disiri": "#447350",
-  "worlds-v2-sir-toug": "#617c4c",
-  "worlds-v2-setr-garsecg": "#2e6b82",
-  "worlds-v2-king-arnthor": "#a87932",
-  "worlds-v2-sir-michael": "#9c8044",
-  "worlds-v2-uri-baki": "#b84434",
+  "the-knight/able_art": "#8c4a26",
+  "the-knight/disiri": "#447350",
+  "the-knight/toug": "#617c4c",
+  "the-knight/pouk": "#b56132",
+  "the-knight/setr_garsecg": "#2e6b82",
+  "the-knight/gylf": "#8e733b",
+  "the-knight/parka": "#946476",
+  "the-knight/baki": "#b84434",
+  "the-wizard/able_art": "#6d4e8c",
+  "the-wizard/escan": "#963c36",
+  "the-wizard/disiri": "#447350",
+  "the-wizard/toug": "#617c4c",
+  "the-wizard/setr_garsecg": "#2e6b82",
+  "the-wizard/arnthor": "#a87932",
+  "the-wizard/michael": "#9c8044",
+  "the-wizard/uri": "#b84434",
 };
 
 function renderBook(group, buildSourceIndex, bookSpec) {
@@ -1135,7 +1137,7 @@ function renderBook(group, buildSourceIndex, bookSpec) {
       locator: v.locator,
       note: v.note,
       refs: src.refs(v.refs),
-      ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+      ...(v.links ? { links: v.links } : {}),
     }));
     return {
       name: r.name,
@@ -1181,15 +1183,15 @@ function buildWorlds(outBase) {
     horizon: 958,
     cartouche: [1202, 92],
     allEstimated: true,
-    scale: { label: sheet.elevation_scale_caption },
+    scale: { label: sheet.scale_label },
     axis: {
       x: 46,
       top: 44,
       bottom: 926,
-      label: sheet.elevation_axis_heading,
+      label: sheet.axis_title,
       ticks: theater.elevation_layers.map((layer) => ({
         y: AXIS_Y[layer.id],
-        label: layer.axis_label,
+        label: sheet.wording.layer_labels[layer.id],
       })),
     },
     structures: scene.structures,
@@ -1251,9 +1253,7 @@ function buildWorlds(outBase) {
     };
   });
 
-  const bookSpecs = sheet.scope.book_ids.map((bid) =>
-    group.itineraries.books.find((b) => b.id === bid),
-  );
+  const bookSpecs = sheetBooks(group, SHEET_ID);
   const [book01, book02] = bookSpecs.map((b) => renderBook(group, buildSourceIndex, b));
 
   const checkErrs = faults({
@@ -1285,6 +1285,7 @@ function buildWorlds(outBase) {
     books: ["books/wk-01.json", "books/wk-02.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places, books: [book01, book02] });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

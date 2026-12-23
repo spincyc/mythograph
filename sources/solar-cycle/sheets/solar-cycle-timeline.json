@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "solar-cycle-timeline",
   "group": "solar-cycle",
   "title": "The Solar Cycle",
@@ -341,7 +341,7 @@
       "sc-wedding-silk",
       "sc-editors-afterword"
     ],
-    "link_ids": [
+    "event_link_ids": [
       "lnk-stonetown-apu-loop",
       "lnk-typhon-whorl-launch",
       "lnk-dis-conciliator-retro",
@@ -360,13 +360,6 @@
       "lnk-dream-red-sun",
       "lnk-dream-young-severian",
       "lnk-notebooks-afterword"
-    ],
-    "preset_ids": [
-      "preset-full-cycle",
-      "preset-reading-vs-story",
-      "preset-retrograde-jumps",
-      "preset-whorl-exodus",
-      "preset-short-sun-braid"
     ],
     "calendar_seam_ids": [
       "seam-katharine-year",
@@ -421,20 +414,2055 @@
       "fi-ss3-bandit-bale",
       "fi-ss3-hoof-scribe",
       "fi-ss3-four-editors"
-    ],
-    "book_titles": [
-      "shadow-of-the-torturer",
-      "claw-of-the-conciliator",
-      "sword-of-the-lictor",
-      "citadel-of-the-autarch",
-      "urth-of-the-new-sun",
-      "nightside-the-long-sun",
-      "lake-of-the-long-sun",
-      "calde-of-the-long-sun",
-      "exodus-from-the-long-sun",
-      "on-blues-waters",
-      "in-greens-jungles",
-      "return-to-the-whorl"
     ]
+  },
+  "books": [
+    {
+      "work_id": "shadow-of-the-torturer",
+      "series": "The Book of the New Sun",
+      "limits": "Epigraph through Chapter 35 and G.W.’s Appendix."
+    },
+    {
+      "work_id": "claw-of-the-conciliator",
+      "series": "The Book of the New Sun",
+      "limits": "Epigraph through Chapter 31 and G.W.’s Glossary Appendix."
+    },
+    {
+      "work_id": "sword-of-the-lictor",
+      "series": "The Book of the New Sun",
+      "limits": "Epigraph through Chapter 38 and Provincial Administration Appendix."
+    },
+    {
+      "work_id": "citadel-of-the-autarch",
+      "series": "The Book of the New Sun",
+      "limits": "Chapter 1 through Chapter 38 and the Arms & Starships Appendix."
+    },
+    {
+      "work_id": "urth-of-the-new-sun",
+      "series": "The Book of the New Sun · Coda",
+      "limits": "Epigraph through Chapter 51 and G.W.’s Apu-Punchau Appendix."
+    },
+    {
+      "work_id": "nightside-the-long-sun",
+      "series": "The Book of the Long Sun",
+      "limits": "Chapter 1 through Chapter 13 (Phaesday noon through Sphigxday night)."
+    },
+    {
+      "work_id": "lake-of-the-long-sun",
+      "series": "The Book of the Long Sun",
+      "limits": "Cast Roster through Chapter 13 (Scylsday through Tarsday night)."
+    },
+    {
+      "work_id": "calde-of-the-long-sun",
+      "series": "The Book of the Long Sun",
+      "limits": "Chapter 1 through Chapter 10, Epilogue, and Cast Roster."
+    },
+    {
+      "work_id": "exodus-from-the-long-sun",
+      "series": "The Book of the Long Sun",
+      "limits": "Cast Roster through Chapter 16, My Defense, and Afterward."
+    },
+    {
+      "work_id": "on-blues-waters",
+      "series": "The Book of the Short Sun",
+      "limits": "Proper Names, Pajarocu Circular, and Chapters 1 through 16."
+    },
+    {
+      "work_id": "in-greens-jungles",
+      "series": "The Book of the Short Sun",
+      "limits": "Proper Names, Inclito’s Olmo Dispatch, and Chapters 1 through 25."
+    },
+    {
+      "work_id": "return-to-the-whorl",
+      "series": "The Book of the Short Sun",
+      "limits": "Chapters 1 through 20, Jahlee’s Letter, Glossary, and Co-Editors’ Afterword."
+    }
+  ],
+  "tours": [
+    {
+      "work_id": "shadow-of-the-torturer",
+      "name": "Volume 1 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Late autumn through early spring",
+      "note": "Follows Severian’s final apprentice year in Matachin Tower, Thecla’s tragedy, and his first days of exile across Nessus.",
+      "refs": [
+        "ns1-ch01",
+        "ns1-ch12",
+        "ns1-ch22",
+        "ns1-ch35"
+      ],
+      "stops": [
+        {
+          "id": "b01-chrono/necropolis",
+          "event_id": "sc-necropolis",
+          "label": "Locked gate and grave skirmish",
+          "locator": "NS1 Ch. 1–3",
+          "note": "Locked beyond the necropolis wall, Severian saves rebel Vodalus from armed citizens and hides the smooth gold chrisos inside a tomb.",
+          "refs": [
+            "ns1-ch01",
+            "ns1-ch03"
+          ]
+        },
+        {
+          "id": "b01-chrono/triskele",
+          "event_id": "sc-triskele-valeria",
+          "label": "Three-legged hound and snow court",
+          "locator": "NS1 Ch. 4",
+          "note": "Severian amputates and tends the pit hound Triskele, follows him through forgotten passages, and meets secluded Valeria beneath faceted sundials.",
+          "refs": [
+            "ns1-ch04"
+          ]
+        },
+        {
+          "id": "b01-chrono/picture",
+          "event_id": "sc-starfaring-age",
+          "label": "Apollo painting in the pinakotheken",
+          "locator": "NS1 Ch. 5",
+          "note": "Picture-cleaner Rudesind shows Severian a gold-visored warrior on an arid gray moon, exposing Urth’s forgotten spacefaring antiquity.",
+          "refs": [
+            "ns1-ch05"
+          ]
+        },
+        {
+          "id": "b01-chrono/thecla",
+          "event_id": "sc-thecla-exile",
+          "label": "Knife smuggled into the oubliette",
+          "locator": "NS1 Ch. 7–14",
+          "note": "Moved by doomed Chatelaine Thecla’s terror of the Revolutionary, Severian grants her a blade and accepts banishment to Thrax.",
+          "refs": [
+            "ns1-ch07",
+            "ns1-ch12",
+            "ns1-ch14"
+          ]
+        },
+        {
+          "id": "b01-chrono/gardens",
+          "event_id": "sc-botanic-dorcas",
+          "label": "Mirrors and drowned woman raised",
+          "locator": "NS1 Ch. 18–22",
+          "note": "After fleeing the ruined Pelerine altar, Severian walks through Father Inire’s glass domes and raises Dorcas from the peat-dark fen.",
+          "refs": [
+            "ns1-ch18",
+            "ns1-ch20",
+            "ns1-ch22"
+          ]
+        },
+        {
+          "id": "b01-chrono/wall",
+          "event_id": "sc-agilus-wall",
+          "label": "Avern duel and passage north",
+          "locator": "NS1 Ch. 27–35",
+          "note": "Severian survives Agia’s poisoned plant, executes her twin brother on the scaffold, joins Talos’s troupe, and crosses the black Wall.",
+          "refs": [
+            "ns1-ch27",
+            "ns1-ch31",
+            "ns1-ch35"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "shadow-of-the-torturer",
+      "name": "Thecla & Dorcas Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Winter captivity to spring awakening",
+      "note": "Traces the two women whose fates anchor Severian’s guilt and his unsuspected miraculous power in Nessus.",
+      "refs": [
+        "ns1-ch07",
+        "ns1-ch12",
+        "ns1-ch22",
+        "ns1-ch35"
+      ],
+      "stops": [
+        {
+          "id": "b01-women/captive",
+          "event_id": "sc-thecla-exile",
+          "label": "Thecla’s winter captivity and death",
+          "locator": "NS1 Ch. 7–12",
+          "note": "Confined below Matachin Tower as hostage for her half-sister Thea, Chatelaine Thecla reads aloud to Severian before ending her own life.",
+          "refs": [
+            "ns1-ch07",
+            "ns1-ch10",
+            "ns1-ch12"
+          ]
+        },
+        {
+          "id": "b01-women/fen",
+          "event_id": "sc-botanic-dorcas",
+          "label": "Dorcas pulled from endless sleep",
+          "locator": "NS1 Ch. 22–24",
+          "note": "Decades after drowning in the Garden of Endless Sleep, Dorcas wakes dazed beside Severian without knowing he is her grandson.",
+          "refs": [
+            "ns1-ch22",
+            "ns1-ch23",
+            "ns1-ch24"
+          ]
+        },
+        {
+          "id": "b01-women/gate",
+          "event_id": "sc-agilus-wall",
+          "label": "Dorcas leaves Nessus with Severian",
+          "locator": "NS1 Ch. 34–35",
+          "note": "Still shaken by half-remembered Nessus lanes, Dorcas follows Severian through the Wall’s outer gate alongside Jonas and Dr. Talos.",
+          "refs": [
+            "ns1-ch34",
+            "ns1-ch35"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "claw-of-the-conciliator",
+      "name": "Volume 2 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Spring from Saltus to Stone Town",
+      "note": "Tracks Severian from Saltus Fair and Vodalus’s woodland camp through subterranean House Absolute to the Cumaean’s hilltop séance.",
+      "refs": [
+        "ns2-ch01",
+        "ns2-ch11",
+        "ns2-ch24",
+        "ns2-ch31"
+      ],
+      "stops": [
+        {
+          "id": "b02-chrono/saltus",
+          "event_id": "sc-saltus-alzabo",
+          "label": "Fairground green man and cave fight",
+          "locator": "NS2 Ch. 1–11",
+          "note": "Severian frees a photosynthetic traveler from the future, fights blind man-apes beneath Saltus, and consumes Thecla’s memories at Vodalus’s camp.",
+          "refs": [
+            "ns2-ch03",
+            "ns2-ch06",
+            "ns2-ch11"
+          ]
+        },
+        {
+          "id": "b02-chrono/absolute",
+          "event_id": "sc-house-absolute",
+          "label": "Antechamber escape and Hierodule play",
+          "locator": "NS2 Ch. 14–26",
+          "note": "Arrested as Vodalus’s courier, Severian watches Jonas step into Father Inire’s mirrors and plays Meschia before unmasked Hierodules.",
+          "refs": [
+            "ns2-ch14",
+            "ns2-ch18",
+            "ns2-ch24",
+            "ns2-ch25"
+          ]
+        },
+        {
+          "id": "b02-chrono/stonetown",
+          "event_id": "sc-stone-town-ruin",
+          "label": "Time reversed on the ruined roof",
+          "locator": "NS2 Ch. 29–31",
+          "note": "Reaching the space-bending ruins on the pampas, Severian sees the Cumaean fold back the ages and summon ancient Apu-Punchau.",
+          "refs": [
+            "ns2-ch29",
+            "ns2-ch30",
+            "ns2-ch31"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "claw-of-the-conciliator",
+      "name": "Jonas & Jolenta Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Spring road from Saltus to Stone Town",
+      "note": "Follows cyborg sailor Jonas’s search for wholeness and waitress Jolenta’s tragic collapse under Talos’s surgical glamour.",
+      "refs": [
+        "ns2-ch08",
+        "ns2-ch16",
+        "ns2-ch18",
+        "ns2-ch31"
+      ],
+      "stops": [
+        {
+          "id": "b02-jj/jonas-saltus",
+          "event_id": "sc-saltus-alzabo",
+          "label": "Jonas reveals his steel beneath flesh",
+          "locator": "NS2 Ch. 8, Ch. 16",
+          "note": "Wounded beside Severian, former starship sailor Jonas raves of zero gravity and exposes the shining metal chassis patching his body.",
+          "refs": [
+            "ns2-ch08",
+            "ns2-ch16"
+          ]
+        },
+        {
+          "id": "b02-jj/jonas-mirrors",
+          "event_id": "sc-house-absolute",
+          "label": "Jonas steps through Inire’s mirrors",
+          "locator": "NS2 Ch. 18",
+          "note": "Whispering a command word in House Absolute’s hidden hall, Jonas vanishes into a ring of alien mirrors seeking repair for Jolenta.",
+          "refs": [
+            "ns2-ch18"
+          ]
+        },
+        {
+          "id": "b02-jj/jolenta-fades",
+          "event_id": "sc-stone-town-ruin",
+          "label": "Jolenta’s glamour fails in the ruins",
+          "locator": "NS2 Ch. 26–31",
+          "note": "Struck by a blood-bat and abandoned by Talos, Jolenta shrivels as her artificial beauty unravels, dying beside the ancient stones.",
+          "refs": [
+            "ns2-ch26",
+            "ns2-ch29",
+            "ns2-ch31"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "sword-of-the-lictor",
+      "name": "Volume 3 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Early to late summer",
+      "note": "Follows Severian’s brief tenure in Thrax, his flight through the northern peaks, Mount Typhon’s confrontation, and Baldanders’s fall.",
+      "refs": [
+        "ns3-ch01",
+        "ns3-ch16",
+        "ns3-ch25",
+        "ns3-ch37"
+      ],
+      "stops": [
+        {
+          "id": "b03-chrono/thrax",
+          "event_id": "sc-thrax-flight",
+          "label": "Mercy in Thrax and mountain flight",
+          "locator": "NS3 Ch. 1–13",
+          "note": "Refusing to execute Cyriaca inside the Vincula, Severian leaves Dorcas behind after Hethor’s salamander burns the inn and flees north.",
+          "refs": [
+            "ns3-ch01",
+            "ns3-ch09",
+            "ns3-ch12"
+          ]
+        },
+        {
+          "id": "b03-chrono/cabin",
+          "event_id": "sc-alzabo-cabin",
+          "label": "Alzabo siege and orphaned boy",
+          "locator": "NS3 Ch. 14–21",
+          "note": "After slaying the composite alzabo that kills widow Casdoe, Severian takes Little Severian northward through a duel of mountain sorcerers.",
+          "refs": [
+            "ns3-ch16",
+            "ns3-ch17",
+            "ns3-ch21"
+          ]
+        },
+        {
+          "id": "b03-chrono/typhon-lore",
+          "event_id": "sc-typhon-empire",
+          "label": "Typhon remembers solar collapse",
+          "locator": "NS3 Ch. 25",
+          "note": "Revived in his silver dome, ancient Typhon recalls ruling many stars until Urth’s sun cooled abruptly and his captains fled.",
+          "refs": [
+            "ns3-ch25"
+          ]
+        },
+        {
+          "id": "b03-chrono/typhon-death",
+          "event_id": "sc-typhon-awakening",
+          "label": "Temptation in the carved mountain eye",
+          "locator": "NS3 Ch. 24–26",
+          "note": "Grieving Little Severian’s incineration by the statue’s ring, Severian rejects Typhon’s vassal oath and strikes grafted host Piaton down.",
+          "refs": [
+            "ns3-ch24",
+            "ns3-ch26"
+          ]
+        },
+        {
+          "id": "b03-chrono/castle",
+          "event_id": "sc-baldanders-castle",
+          "label": "Hierodules and duel on Diuturna",
+          "locator": "NS3 Ch. 31–38",
+          "note": "At Baldanders’s lakeside castle, backward-moving Hierodules salute Severian; combat snaps Terminus Est and cracks the Claw’s sapphire shell.",
+          "refs": [
+            "ns3-ch33",
+            "ns3-ch37",
+            "ns3-ch38"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "sword-of-the-lictor",
+      "name": "Typhon & Baldanders Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Ancient monarchy to Lake Diuturna",
+      "note": "Contrasts two titans seeking immortality on Urth: surgical monarch Typhon and ever-growing savant Baldanders.",
+      "refs": [
+        "ns3-ch25",
+        "ns3-ch26",
+        "ns3-ch31",
+        "ns3-ch37"
+      ],
+      "stops": [
+        {
+          "id": "b03-titans/typhon-graft",
+          "event_id": "sc-typhon-empire",
+          "label": "Typhon’s head grafted onto Piaton",
+          "locator": "NS3 Ch. 25",
+          "note": "Centuries before the Autarchy, dying Typhon seizes a strong slave’s body and lies desiccated in automated suspension awaiting renewal.",
+          "refs": [
+            "ns3-ch25"
+          ]
+        },
+        {
+          "id": "b03-titans/typhon-end",
+          "event_id": "sc-typhon-awakening",
+          "label": "Cataphracts salute the Claw, not Typhon",
+          "locator": "NS3 Ch. 26",
+          "note": "When Typhon shields only his own face, Severian kills Piaton’s heart, ending the ancient emperor before his own metal automata.",
+          "refs": [
+            "ns3-ch26"
+          ]
+        },
+        {
+          "id": "b03-titans/baldanders",
+          "event_id": "sc-baldanders-castle",
+          "label": "Baldanders plunges into Lake Diuturna",
+          "locator": "NS3 Ch. 34–37",
+          "note": "Still growing to escape death, Baldanders battles Severian with a singing mace before dropping into the lake to join ocean powers.",
+          "refs": [
+            "ns3-ch34",
+            "ns3-ch37"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "citadel-of-the-autarch",
+      "name": "Volume 4 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Midsummer through autumn and ten-year reign",
+      "note": "Charts Severian’s lazaret recovery, Master Ash’s glacial observatory, the Orithyia battle, his ascension, and his memoir’s dawn finish.",
+      "refs": [
+        "ns4-ch02",
+        "ns4-ch17",
+        "ns4-ch29",
+        "ns4-ch38"
+      ],
+      "stops": [
+        {
+          "id": "b04-chrono/lazaret",
+          "event_id": "sc-lazaret-last-house",
+          "label": "Lazaret tales and glacial Last House",
+          "locator": "NS4 Ch. 1–18",
+          "note": "After reviving dead Miles and listening to ward stories, Severian climbs to Master Ash’s time-stacked house and returns to a cratered camp.",
+          "refs": [
+            "ns4-ch02",
+            "ns4-ch06",
+            "ns4-ch17",
+            "ns4-ch18"
+          ]
+        },
+        {
+          "id": "b04-chrono/orithyia",
+          "event_id": "sc-orithyia-ascension",
+          "label": "Orithyia charge and alzabo succession",
+          "locator": "NS4 Ch. 19–30",
+          "note": "Fighting beside Guasacht and Daria, Severian is rescued by the Autarch, shot down, and inherits Legion inside the Ascian camp.",
+          "refs": [
+            "ns4-ch22",
+            "ns4-ch25",
+            "ns4-ch29"
+          ]
+        },
+        {
+          "id": "b04-chrono/triskele-proof",
+          "event_id": "sc-triskele-valeria",
+          "label": "Proof the power preceded the Claw",
+          "locator": "NS4 Ch. 18, Ch. 38",
+          "note": "Recalling Triskele waking two years before he ever touched the sapphire gem, Severian grasps that the miracle rose from himself.",
+          "refs": [
+            "ns4-ch18",
+            "ns4-ch38"
+          ]
+        },
+        {
+          "id": "b04-chrono/homecoming",
+          "event_id": "sc-autarch-memoir",
+          "label": "Samru homecoming and clerestory dawn",
+          "locator": "NS4 Ch. 31–38",
+          "note": "Told of the coming starship trial by aquastor Malrubius, Severian returns up Gyoll, finds Valeria, and closes his memoir before embarkation.",
+          "refs": [
+            "ns4-ch31",
+            "ns4-ch32",
+            "ns4-ch38"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "citadel-of-the-autarch",
+      "name": "Miles & Old Autarch Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Orithyia front to Ascian camp",
+      "note": "Follows Jonas’s return inside resurrected Miles and the Old Autarch’s final passage of Legion to Severian.",
+      "refs": [
+        "ns4-ch02",
+        "ns4-ch06",
+        "ns4-ch24",
+        "ns4-ch29"
+      ],
+      "stops": [
+        {
+          "id": "b04-mo/miles",
+          "event_id": "sc-lazaret-last-house",
+          "label": "Jonas’s memories surface in Miles",
+          "locator": "NS4 Ch. 2–6",
+          "note": "Raised by a prick of the hidden thorn, country soldier Miles recalls endless mirrors and Jolenta before walking off into the war.",
+          "refs": [
+            "ns4-ch02",
+            "ns4-ch06"
+          ]
+        },
+        {
+          "id": "b04-mo/old-autarch",
+          "event_id": "sc-orithyia-ascension",
+          "label": "Old Autarch passes Legion in captivity",
+          "locator": "NS4 Ch. 23–29",
+          "note": "Crushed beneath his downed flier, the maimed Autarch waits in Vodalus’s shadow until Severian ingests his mind and becomes sovereign.",
+          "refs": [
+            "ns4-ch24",
+            "ns4-ch29"
+          ]
+        },
+        {
+          "id": "b04-mo/legion-reign",
+          "event_id": "sc-autarch-memoir",
+          "label": "Legion guides the new Autarch home",
+          "locator": "NS4 Ch. 31–35",
+          "note": "Hundreds of predecessor minds counsel Severian up Gyoll, unlock lost Citadel chambers by voice, and prepare him for Yesod’s test.",
+          "refs": [
+            "ns4-ch32",
+            "ns4-ch35"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "urth-of-the-new-sun",
+      "name": "Volume 5 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Reading sequence across Briah, Yesod, deep past, and Ushas",
+      "note": "Tracks Severian’s starship crossing, Yesod verdict, retrograde Conciliator ministry, Flood of Ushas, and Stone Town origin loop.",
+      "refs": [
+        "ns5-ch01",
+        "ns5-ch21",
+        "ns5-ch39",
+        "ns5-ch44",
+        "ns5-ch51"
+      ],
+      "stops": [
+        {
+          "id": "b05-chrono/ship",
+          "event_id": "sc-tzadkiel-ship",
+          "label": "Lead coffer cast from the rigging",
+          "locator": "NS5 Ch. 1–14",
+          "note": "Climbing Tzadkiel’s vast sails, Severian throws his copied memoir into time, survives Idas’s blade, and battles mutists beside Sidero and Zak.",
+          "refs": [
+            "ns5-ch01",
+            "ns5-ch07",
+            "ns5-ch13"
+          ]
+        },
+        {
+          "id": "b05-chrono/yesod",
+          "event_id": "sc-yesod-trial",
+          "label": "Tzadkiel unmasked on World-Ship Yesod",
+          "locator": "NS5 Ch. 15–24",
+          "note": "On sail-less world-ship Yesod, Apheta guides Severian to winged Tzadkiel’s judgment, securing the White Fountain that will renew Urth.",
+          "refs": [
+            "ns5-ch17",
+            "ns5-ch21",
+            "ns5-ch24"
+          ]
+        },
+        {
+          "id": "b05-chrono/dis",
+          "event_id": "sc-dis-tender-jump",
+          "label": "Burgundofara descends past Dis",
+          "locator": "NS5 Ch. 25–28",
+          "note": "Leaving older Gunnie aboard ship outside Dis, Severian lands with younger Burgundofara on frost-killed fields far upstream of his reign.",
+          "refs": [
+            "ns5-ch26",
+            "ns5-ch27",
+            "ns5-ch28"
+          ]
+        },
+        {
+          "id": "b05-chrono/conciliator",
+          "event_id": "sc-conciliator-gyoll",
+          "label": "Miracles from Vici to Matachin Tower",
+          "locator": "NS5 Ch. 28–37",
+          "note": "Healing Herena and Declan, raising Zama against Ceryx, and riding the Alcyone to wooden Saltus, Severian is jailed in upright Matachin Tower.",
+          "refs": [
+            "ns5-ch29",
+            "ns5-ch31",
+            "ns5-ch36",
+            "ns5-ch27-2"
+          ]
+        },
+        {
+          "id": "b05-chrono/ymar",
+          "event_id": "sc-ymar-commonwealth",
+          "label": "Ragged Reechy revealed as Ymar",
+          "locator": "NS5 Ch. 38",
+          "note": "Before Praetorians fly Severian to the mountains, the lantern boy who smuggled his bread names himself Ymar and asks for blessing.",
+          "refs": [
+            "ns5-ch38"
+          ]
+        },
+        {
+          "id": "b05-chrono/typhon",
+          "event_id": "sc-conciliator-typhon",
+          "label": "Thorn given beneath Typhon’s cliff",
+          "locator": "NS5 Ch. 39",
+          "note": "Facing living Typhon on his unfinished peak, Severian frees a smilodon, hands his bloody thorn to defectors, and steps into new directions.",
+          "refs": [
+            "ns5-ch39"
+          ]
+        },
+        {
+          "id": "b05-chrono/madregot",
+          "event_id": "sc-madregot-return",
+          "label": "Seven downstream strides to cenotaph",
+          "locator": "NS5 Ch. 40–42",
+          "note": "Tiny winged Tzadkiel sends Severian down Brook Madregot into his own blue obelisk, decades after his starship departure.",
+          "refs": [
+            "ns5-ch40",
+            "ns5-ch41",
+            "ns5-ch42"
+          ]
+        },
+        {
+          "id": "b05-chrono/flood",
+          "event_id": "sc-ushas-flood",
+          "label": "Ocean bursts into House Absolute",
+          "locator": "NS5 Ch. 43–44",
+          "note": "As the White Fountain ignites the New Sun, roaring seas drown Nessus and House Absolute, slaying Valeria while Severian wakes healed.",
+          "refs": [
+            "ns5-ch43",
+            "ns5-ch44"
+          ]
+        },
+        {
+          "id": "b05-chrono/nessus-dive",
+          "event_id": "sc-sunken-nessus",
+          "label": "Eata’s sail and emerald abyss",
+          "locator": "NS5 Ch. 45–48",
+          "note": "Old guildmate Eata sails raft survivors away from the storm; plunging into drowned Nessus pulls Severian backward through time.",
+          "refs": [
+            "ns5-ch46",
+            "ns5-ch47",
+            "ns5-ch48"
+          ]
+        },
+        {
+          "id": "b05-chrono/apu",
+          "event_id": "sc-apu-punchau-reign",
+          "label": "Apu-Punchau’s years in Stone Town",
+          "locator": "NS5 Ch. 49–50",
+          "note": "Emerging naked on primeval pampas, Severian heals autochthons, rules Stone Town, suffers murder, and meets the three Hierodules inside his tomb.",
+          "refs": [
+            "ns5-ch49",
+            "ns5-ch50"
+          ]
+        },
+        {
+          "id": "b05-chrono/bower",
+          "event_id": "sc-ushas-bower",
+          "label": "Hill of three bowers on Ushas",
+          "locator": "NS5 Ch. 51",
+          "note": "Breaching Stone Town’s cyclopean wall, Severian crosses the Corridors of Time to green Ushas two generations later, honored as Oannes.",
+          "refs": [
+            "ns5-ch51"
+          ]
+        },
+        {
+          "id": "b05-chrono/frame",
+          "event_id": "sc-ushas-chronicle",
+          "label": "Second memoir and G.W.’s eclipse note",
+          "locator": "NS5 Ch. 1; Appendix",
+          "note": "From his breezy Ushas bower Severian recounts the whole voyage, followed by G.W.’s astronomical note on equinoctial precession.",
+          "refs": [
+            "ns5-ch01",
+            "ns5-unit53"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "urth-of-the-new-sun",
+      "name": "Gunnie & Burgundofara Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Multiple shipboard voyages weaving through Briah and Urth",
+      "note": "Follows one sailor split across time by Tzadkiel’s darning-needle voyages: veteran Gunnie aboard ship and younger Burgundofara on Urth.",
+      "refs": [
+        "ns5-ch02",
+        "ns5-ch10",
+        "ns5-ch26",
+        "ns5-ch27-2"
+      ],
+      "stops": [
+        {
+          "id": "b05-gb/gunnie-crew",
+          "event_id": "sc-tzadkiel-ship",
+          "label": "Veteran Gunnie rescues Severian aboard ship",
+          "locator": "NS5 Ch. 2, Ch. 9–10",
+          "note": "Having already sailed to Yesod in the Old Autarch’s day, muscular Gunnie tends injured Severian inside a mechanical crevice.",
+          "refs": [
+            "ns5-ch02",
+            "ns5-ch09",
+            "ns5-ch10"
+          ]
+        },
+        {
+          "id": "b05-gb/yesod-fight",
+          "event_id": "sc-yesod-trial",
+          "label": "Gunnie fights beside Severian on Yesod",
+          "locator": "NS5 Ch. 16, Ch. 21–23",
+          "note": "Explaining how the starship weaves in and out of time, Gunnie defends Severian in the Examination Hall and rides the void portal back.",
+          "refs": [
+            "ns5-ch16",
+            "ns5-ch21",
+            "ns5-ch23"
+          ]
+        },
+        {
+          "id": "b05-gb/split-dis",
+          "event_id": "sc-dis-tender-jump",
+          "label": "Older Gunnie meets younger Burgundofara",
+          "locator": "NS5 Ch. 26–27",
+          "note": "Outside Dis, veteran Gunnie names her younger self Burgundofara and stays aboard ship while Burgundofara sails down toward Urth with Severian.",
+          "refs": [
+            "ns5-ch26",
+            "ns5-ch27"
+          ]
+        },
+        {
+          "id": "b05-gb/farewell",
+          "event_id": "sc-conciliator-gyoll",
+          "label": "Burgundofara parts at Matachin bars",
+          "locator": "NS5 Ch. 32, Ch. 37",
+          "note": "Sailing down Gyoll with Captain Hadelin after pointing out Severian in Saltus, Burgundofara kneels outside Matachin’s bars to ask pardon.",
+          "refs": [
+            "ns5-ch32",
+            "ns5-ch27-2"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "nightside-the-long-sun",
+      "name": "Volume 6 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Two consecutive days (Phaesday and Sphigxday)",
+      "note": "Follows Patera Silk from his noon ball-court vision through his night burglary of Blood’s villa to Kypris’s theophany and Xiphias’s foil.",
+      "refs": [
+        "ls1-ch01",
+        "ls1-ch05",
+        "ls1-ch10",
+        "ls1-ch13"
+      ],
+      "stops": [
+        {
+          "id": "b06-chrono/vision",
+          "event_id": "sc-silk-enlightenment",
+          "label": "Ball-court enlightenment and Oreb bought",
+          "locator": "LS1 Ch. 1–3",
+          "note": "Struck by the Outsider’s vision while playing Horn at ball, Silk buys talking chough Oreb and learns Blood bought Sun Street’s manteion.",
+          "refs": [
+            "ls1-ch01",
+            "ls1-ch02",
+            "ls1-ch03"
+          ]
+        },
+        {
+          "id": "b06-chrono/villa",
+          "event_id": "sc-blood-villa",
+          "label": "Roof fall, Mucor, and Blood’s bargain",
+          "locator": "LS1 Ch. 4–8",
+          "note": "Scaling Blood’s estate with Auk’s help, Silk meets astral Mucor, breaks his ankle leaping from Hyacinth’s room, and becomes Blood’s reluctant factor.",
+          "refs": [
+            "ls1-ch04",
+            "ls1-ch05",
+            "ls1-ch07"
+          ]
+        },
+        {
+          "id": "b06-chrono/yellow-house",
+          "event_id": "sc-orchid-kypris",
+          "label": "Orpine’s death, Kypris, and Xiphias",
+          "locator": "LS1 Ch. 10–13",
+          "note": "Summoned to exorcise Orchid’s house, Silk hears Chenille confess to killing Orpine, sees Kypris in the monitor, and trains with Master Xiphias.",
+          "refs": [
+            "ls1-ch10",
+            "ls1-ch11",
+            "ls1-ch12",
+            "ls1-ch13"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "nightside-the-long-sun",
+      "name": "Blood & Mucor Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Phaesday afternoon through Sphigxday",
+      "note": "Tracks crime lord Blood’s foreclosure scheme and his captive adopted daughter Mucor’s astral intrusions across Viron.",
+      "refs": [
+        "ls1-ch01",
+        "ls1-ch05",
+        "ls1-ch09",
+        "ls1-ch10"
+      ],
+      "stops": [
+        {
+          "id": "b06-bm/sale",
+          "event_id": "sc-silk-enlightenment",
+          "label": "Blood forecloses on Sun Street",
+          "locator": "LS1 Ch. 1",
+          "note": "Arriving in a black floater with rough cant and a cryptic greeting for Maytera Rose, Blood informs Marble he already owns the manteion.",
+          "refs": [
+            "ls1-ch01"
+          ]
+        },
+        {
+          "id": "b06-bm/attic",
+          "event_id": "sc-blood-villa",
+          "label": "Astral Mucor speaks from an empty room",
+          "locator": "LS1 Ch. 5, Ch. 7",
+          "note": "Locked naked beneath the villa roof, emaciated Mucor appears like smoke to Silk while Blood and Musk torture Silk into service.",
+          "refs": [
+            "ls1-ch05",
+            "ls1-ch07"
+          ]
+        },
+        {
+          "id": "b06-bm/brothel",
+          "event_id": "sc-orchid-kypris",
+          "label": "Blood bullies Orchid while Mucor watches",
+          "locator": "LS1 Ch. 9–10",
+          "note": "After Mucor hijacks Marten on a stairwell to warn Silk, Blood storms Orchid’s courtyard to cover up Orpine’s killing.",
+          "refs": [
+            "ls1-ch09",
+            "ls1-ch10"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "lake-of-the-long-sun",
+      "name": "Volume 7 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Three days (Scylsday, Molpsday, Tarsday)",
+      "note": "Traces Silk’s descent beneath Lake Limna, the revelation of the Whorl’s 300-year voyage, Rose’s passing, and Lemur’s sunken capital.",
+      "refs": [
+        "ls2-ch02",
+        "ls2-ch09",
+        "ls2-ch11",
+        "ls2-ch13"
+      ],
+      "stops": [
+        {
+          "id": "b07-chrono/tunnels",
+          "event_id": "sc-limna-tunnels",
+          "label": "Orpine’s funeral to shiprock tunnels",
+          "locator": "LS2 Ch. 2, Ch. 6–10",
+          "note": "Following Kypris’s funeral manifestation in Chenille, Silk enters Scylla’s cliff door above Lake Limna and meets chem Corporal Hammerstone below.",
+          "refs": [
+            "ls2-ch02",
+            "ls2-ch06",
+            "ls2-ch08",
+            "ls2-ch09"
+          ]
+        },
+        {
+          "id": "b07-chrono/whorl-past",
+          "event_id": "sc-whorl-launch",
+          "label": "Mamelta recalls the Loganstone launch",
+          "locator": "LS2 Ch. 9, Ch. 11",
+          "note": "Three-century sleeper Mamelta recalls forced boarding onto the lifter ship Loganstone from the Short Sun, and Scylla names Pas as Typhon.",
+          "refs": [
+            "ls2-ch09",
+            "ls2-ch11"
+          ]
+        },
+        {
+          "id": "b07-chrono/submarine",
+          "event_id": "sc-rose-lemur",
+          "label": "Rose’s parts swapped and Lemur killed",
+          "locator": "LS2 Ch. 11–13",
+          "note": "Marble salvages dead Rose’s chem organs on Sun Street while Silk and Crane escape Ayuntamiento councillor Lemur’s submarine into Lake Limna.",
+          "refs": [
+            "ls2-ch11",
+            "ls2-ch12",
+            "ls2-ch13"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "lake-of-the-long-sun",
+      "name": "Auk, Chenille & Marble Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Scylsday through Tarsday morning",
+      "note": "Follows Auk and Chenille’s lakeside search for Silk alongside Maytera Marble’s overheating crisis at the Sun Street cenoby.",
+      "refs": [
+        "ls2-ch02",
+        "ls2-ch08",
+        "ls2-ch10",
+        "ls2-ch11"
+      ],
+      "stops": [
+        {
+          "id": "b07-acm/limna-search",
+          "event_id": "sc-limna-tunnels",
+          "label": "Auk tracks amnesiac Chenille at Limna",
+          "locator": "LS2 Ch. 8–10",
+          "note": "After Kypris leaves Chenille dazed in Limna’s taverns, Auk carries Oreb up the Pilgrims’ Way and inspects Scylla’s cliffside shrine.",
+          "refs": [
+            "ls2-ch08",
+            "ls2-ch09",
+            "ls2-ch10"
+          ]
+        },
+        {
+          "id": "b07-acm/scylla-dive",
+          "event_id": "sc-rose-lemur",
+          "label": "Scylla dives off the cliff; Marble heals",
+          "locator": "LS2 Ch. 11",
+          "note": "Possessed Chenille leaps into Lake Limna to seize a fishing boat as Marble swaps dead Maytera Rose’s working eyes and limbs into herself.",
+          "refs": [
+            "ls2-ch11"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "calde-of-the-long-sun",
+      "name": "Volume 8 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Hieraxday (30th Nemesis 332) through Phaesday and the Alameda vigil",
+      "note": "Follows Viron’s revolution from the storm that breaks the drought through Mint’s Cage Street charge, Trivigaunte’s bombs, and Blood’s death.",
+      "refs": [
+        "ls3-ch01",
+        "ls3-ch05",
+        "ls3-ch08",
+        "ls3-ch10",
+        "ls3-epilogue"
+      ],
+      "stops": [
+        {
+          "id": "b08-chrono/revolt",
+          "event_id": "sc-viron-revolt",
+          "label": "Storm breaks drought; Mint leads revolt",
+          "locator": "LS3 Ch. 1–6",
+          "note": "On 30th Nemesis 332, Echidna drives timid Mint to charge Civil Guard floaters on Cage Street while wounded Silk rallies the quarters.",
+          "refs": [
+            "ls3-ch01",
+            "ls3-ch02",
+            "ls3-ch05"
+          ]
+        },
+        {
+          "id": "b08-chrono/airships",
+          "event_id": "sc-calde-silk",
+          "label": "Alambrera bombed and Blood’s villa falls",
+          "locator": "LS3 Ch. 7–10, Epilogue",
+          "note": "Trivigaunte airships bomb Viron; Silk floats overhead granting amnesty, Blood dies confronting mother Marble, and Caldé Silk awaits Siyuf under a dimming sun.",
+          "refs": [
+            "ls3-ch08",
+            "ls3-ch09",
+            "ls3-ch10",
+            "ls3-epilogue"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "calde-of-the-long-sun",
+      "name": "Auk & Mint Parallel War Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Hieraxday morning through Thelxday afternoon",
+      "note": "Synchronizes Auk’s blind subterranean trek with Chenille and Hammerstone against General Mint’s street battles above Viron.",
+      "refs": [
+        "ls3-ch02",
+        "ls3-ch03",
+        "ls3-ch06",
+        "ls3-ch08",
+        "ls3-ch09"
+      ],
+      "stops": [
+        {
+          "id": "b08-am/tunnel-march",
+          "event_id": "sc-viron-revolt",
+          "label": "Concussed Auk wanders tunnels; Mint charges",
+          "locator": "LS3 Ch. 2–6",
+          "note": "As Mint shatters armored floaters on Cage Street, concussed Auk loses Chenille and Hammerstone in shiprock tunnels until blind Tartaros clasps his hand.",
+          "refs": [
+            "ls3-ch02",
+            "ls3-ch03",
+            "ls3-ch05",
+            "ls3-ch06"
+          ]
+        },
+        {
+          "id": "b08-am/alambrera",
+          "event_id": "sc-calde-silk",
+          "label": "Auk breaches Alambrera as Mint holds Viron",
+          "locator": "LS3 Ch. 8–9",
+          "note": "Auk breaks into the Alambrera convict pit beneath falling airship bombs while Mint rides her white stallion against landing Trivigaunti troopers.",
+          "refs": [
+            "ls3-ch08",
+            "ls3-ch09"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "exodus-from-the-long-sun",
+      "name": "Volume 9 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Early winter occupation through Landing Day and fifteen years on Blue",
+      "note": "Charts Siyuf’s entry, Sand’s restoration of Pas, the hijacked airship flight to Mainframe, Viron’s tunnel exodus, and Horn’s defense on Lizard.",
+      "refs": [
+        "ls4-ch04",
+        "ls4-ch10",
+        "ls4-ch15",
+        "ls4-ch16",
+        "ls4-my-defense",
+        "ls4-afterward"
+      ],
+      "stops": [
+        {
+          "id": "b09-chrono/siyuf",
+          "event_id": "sc-siyuf-fliers",
+          "label": "Trivigaunte parade and Sciathan ambushed",
+          "locator": "LS4 Ch. 1–5",
+          "note": "Generalissimo Siyuf claims the center seat beside Caldé Silk on the Alameda while her cavalry ambush Mainframe Flier Sciathan outside Viron.",
+          "refs": [
+            "ls4-ch04",
+            "ls4-ch05"
+          ]
+        },
+        {
+          "id": "b09-chrono/pas",
+          "event_id": "sc-pas-resurrection",
+          "label": "Oratorium Abolitus and double wedding",
+          "locator": "LS4 Ch. 8–12",
+          "note": "Beneath Viron, Sergeant Sand sacrifices himself so twice-headed Pas speaks again; above, Silk weds Hyacinth and Auk weds Chenille in the Grand Manteion.",
+          "refs": [
+            "ls4-ch10",
+            "ls4-ch11",
+            "ls4-ch12"
+          ]
+        },
+        {
+          "id": "b09-chrono/mainframe",
+          "event_id": "sc-airship-mainframe",
+          "label": "Saba’s airship hijacked to Mainframe",
+          "locator": "LS4 Ch. 13–16",
+          "note": "Captured after Siyuf raids the palace, Silk, Hyacinth, Horn, Nettle, and Sciathan seize Saba’s airship and watch Auk’s lander depart Mainframe.",
+          "refs": [
+            "ls4-ch14",
+            "ls4-ch15",
+            "ls4-ch16"
+          ]
+        },
+        {
+          "id": "b09-chrono/exodus",
+          "event_id": "sc-exodus-landing",
+          "label": "Snowstorm crater descent and Blue landfall",
+          "locator": "LS4 Ch. 16; My Defense",
+          "note": "In burning snowbound Viron, Silk resigns to Mint and vanishes while Quetzal leads refugees to the landers, dying as the ship turns toward Blue.",
+          "refs": [
+            "ls4-ch16",
+            "ls4-my-defense"
+          ]
+        },
+        {
+          "id": "b09-chrono/defense",
+          "event_id": "sc-book-of-silk",
+          "label": "Horn signs My Defense on Lizard",
+          "locator": "LS4 My Defense; Afterward",
+          "note": "Roughly fifteen years past Landing Day, Horn corks his homemade ink on Lizard Island and spots a swift winged silhouette before rising Green.",
+          "refs": [
+            "ls4-my-defense",
+            "ls4-afterward"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "exodus-from-the-long-sun",
+      "name": "Horn & Nettle Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Winter palace errands through Lizard Island maturity",
+      "note": "Follows young messenger Horn and sweetheart Nettle from renting parade stools through Mainframe’s roof to writing The Book of Silk.",
+      "refs": [
+        "ls4-ch02",
+        "ls4-ch04",
+        "ls4-ch13",
+        "ls4-ch16",
+        "ls4-my-defense",
+        "ls4-afterward"
+      ],
+      "stops": [
+        {
+          "id": "b09-hn/parade",
+          "event_id": "sc-siyuf-fliers",
+          "label": "Palace messenger and rented parade stools",
+          "locator": "LS4 Ch. 2, Ch. 4",
+          "note": "Former palaestra boy Horn runs dispatches for Caldé Silk while Nettle rents folding stools to Silk and Quetzal on the windy Alameda.",
+          "refs": [
+            "ls4-ch02",
+            "ls4-ch04"
+          ]
+        },
+        {
+          "id": "b09-hn/roof",
+          "event_id": "sc-airship-mainframe",
+          "label": "Horn interviews Silk over Mainframe",
+          "locator": "LS4 Ch. 13–16",
+          "note": "After bursting into Silk’s parley to warn of Trivigaunti soldiers, Horn and Nettle float tethered outside the airship interviewing Silk for their chronicle.",
+          "refs": [
+            "ls4-ch13",
+            "ls4-ch16"
+          ]
+        },
+        {
+          "id": "b09-hn/tunnel-birth",
+          "event_id": "sc-exodus-landing",
+          "label": "Tunnel march with Quetzal to Blue",
+          "locator": "LS4 My Defense",
+          "note": "Delivering Silk’s parting word to Quetzal, Horn and Nettle survive the tunnel skirmish and cross the abyss to settle Blue.",
+          "refs": [
+            "ls4-my-defense"
+          ]
+        },
+        {
+          "id": "b09-hn/lizard-mill",
+          "event_id": "sc-book-of-silk",
+          "label": "Nettle edits and Sinew hunts offshore",
+          "locator": "LS4 My Defense; Afterward",
+          "note": "With Sinew grown old enough to paddle a coracle solo, Horn and Nettle finish copying their chronicle as Green nears conjunction.",
+          "refs": [
+            "ls4-my-defense",
+            "ls4-afterward"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "on-blues-waters",
+      "name": "Volume 10 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Reading braid: present-tense Gaon framing Horn’s two-year-earlier sea quest",
+      "note": "Follows Book 10’s interleaved chapters as the Rajan writes from Gaon while reconstructing Horn’s sail from Lizard Island to Pajarocu.",
+      "refs": [
+        "ss1-unit02",
+        "ss1-ch01",
+        "ss1-ch04",
+        "ss1-ch09",
+        "ss1-ch14",
+        "ss1-ch16"
+      ],
+      "stops": [
+        {
+          "id": "b10-chrono/gaon-open",
+          "event_id": "sc-rajan-gaon",
+          "label": "Rajan opens Horn’s Book in Gaon",
+          "locator": "SS1 Ch. 1, Ch. 12–16",
+          "note": "Writing with Oreb’s black quill at an inlaid Gaon table, the Rajan reforms courts, fights Han, exhumes Jahlee, and flees down the Nadi.",
+          "refs": [
+            "ss1-ch01",
+            "ss1-ch12",
+            "ss1-ch15"
+          ]
+        },
+        {
+          "id": "b10-chrono/lizard",
+          "event_id": "sc-lizard-departure",
+          "label": "New Viron’s five leaders visit Lizard",
+          "locator": "SS1 Epigraph; Ch. 1–2",
+          "note": "Twenty years after Landing Day, Gyrfalcon, Marrow, and Remora show Horn Pajarocu’s lander letter; Horn swears to fetch Silk and sails away.",
+          "refs": [
+            "ss1-unit02",
+            "ss1-ch01",
+            "ss1-ch02"
+          ]
+        },
+        {
+          "id": "b10-chrono/mucor",
+          "event_id": "sc-new-viron-mucor",
+          "label": "Blind Marble and Wijzer’s coastal chart",
+          "locator": "SS1 Ch. 3–5",
+          "note": "After sailing south to leave Nettle’s fair copy with Marble and Mucor, Horn boards loyal hus Babbie and seals Wijzer’s map.",
+          "refs": [
+            "ss1-ch03",
+            "ss1-ch04",
+            "ss1-ch05"
+          ]
+        },
+        {
+          "id": "b10-chrono/seawrack",
+          "event_id": "sc-seawrack-pit",
+          "label": "Floating green plain and twelve-cubit pit",
+          "locator": "SS1 Ch. 6–9",
+          "note": "Storms carry Horn to one-armed Seawrack and the sea Mother; days later he breaks his legs in a Neighbor pit until Krait rescues him.",
+          "refs": [
+            "ss1-ch06",
+            "ss1-ch08",
+            "ss1-ch09"
+          ]
+        },
+        {
+          "id": "b10-chrono/pajarocu",
+          "event_id": "sc-shadelow-pajarocu",
+          "label": "Land of Fires and Pajarocu lander",
+          "locator": "SS1 Ch. 10–14",
+          "note": "Beaching on western Shadelow, Horn rows past Wichote with Seawrack and Krait, finds Sinew at Pajarocu, and boards Auk’s space lander.",
+          "refs": [
+            "ss1-ch11",
+            "ss1-ch13",
+            "ss1-ch14"
+          ]
+        },
+        {
+          "id": "b10-chrono/green-hint",
+          "event_id": "sc-green-pit-silkhorn",
+          "label": "Krait’s warning in Freight Bay One",
+          "locator": "SS1 Ch. 16",
+          "note": "Lost in Blue’s northwest woods after fleeing Gaon, the narrator remembers Krait’s weeping warning aboard the lander about blood and Green.",
+          "refs": [
+            "ss1-ch16"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "on-blues-waters",
+      "name": "Horn’s Past Voyage Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Continuous past-tense voyage from Lizard Island to space launch",
+      "note": "Extracts Horn’s unbroken physical sea journey out of Book 10’s interleaved Gaon writing frame.",
+      "refs": [
+        "ss1-ch01",
+        "ss1-ch03",
+        "ss1-ch06",
+        "ss1-ch09",
+        "ss1-ch14"
+      ],
+      "stops": [
+        {
+          "id": "b10-horn/tail-bay",
+          "event_id": "sc-lizard-departure",
+          "label": "Midnight departure from Tail Bay",
+          "locator": "SS1 Ch. 1–2",
+          "note": "Parting tensely from Nettle and hostile son Sinew, Horn slips out of Tail Bay in his sloop and survives a leatherskin raid.",
+          "refs": [
+            "ss1-ch01",
+            "ss1-ch02"
+          ]
+        },
+        {
+          "id": "b10-horn/rock",
+          "event_id": "sc-new-viron-mucor",
+          "label": "Mucor confirms Silk lives elsewhere",
+          "locator": "SS1 Ch. 3–4",
+          "note": "On Mucor’s barren island rock, Mucor reports Silk still lives with Hyacinth while declining to reveal where or lead New Viron.",
+          "refs": [
+            "ss1-ch03",
+            "ss1-ch04"
+          ]
+        },
+        {
+          "id": "b10-horn/island-pit",
+          "event_id": "sc-seawrack-pit",
+          "label": "Neighbor dream-visit and Krait’s rope",
+          "locator": "SS1 Ch. 8–9",
+          "note": "Licking dew inside the island ruin pit, Horn senses a tall Neighbor dreaming toward Nettle before Krait lowers rope in exchange for oaths.",
+          "refs": [
+            "ss1-ch08",
+            "ss1-ch09"
+          ]
+        },
+        {
+          "id": "b10-horn/lander",
+          "event_id": "sc-shadelow-pajarocu",
+          "label": "Smuggled knives aboard Auk’s lander",
+          "locator": "SS1 Ch. 14",
+          "note": "Leaving weeping Seawrack behind at Pajarocu’s ceremonial shadow town, Horn boards the refitted lander with Sinew, Krait, and hidden blades.",
+          "refs": [
+            "ss1-ch14"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "in-greens-jungles",
+      "name": "Volume 11 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Reading braid: Blanko autumn-winter war interwoven with Green’s jungles and Red Sun dream-travel",
+      "note": "Traces SilkHorn’s arrival in Blanko, his oral tales of Green’s horrors, the Battle of Blanko, and his dream-jump to ruined Nessus.",
+      "refs": [
+        "ss2-proper-names-in-the-text",
+        "ss2-ch01",
+        "ss2-ch08",
+        "ss2-ch17",
+        "ss2-ch21",
+        "ss2-ch24"
+      ],
+      "stops": [
+        {
+          "id": "b11-chrono/blanko",
+          "event_id": "sc-blanko-battle",
+          "label": "Incanto in Atteno’s shop and Blanko war",
+          "locator": "SS2 Epigraph; Ch. 1–3, Ch. 11–19",
+          "note": "Hired by Inclito during Soldo’s invasion, Incanto wins mercenaries, defeats Duko Rigoglio in winter snow, and recognizes Private Cuoio as son Hide.",
+          "refs": [
+            "ss2-proper-names-in-the-text",
+            "ss2-ch01",
+            "ss2-ch17",
+            "ss2-ch19"
+          ]
+        },
+        {
+          "id": "b11-chrono/green-pit",
+          "event_id": "sc-green-pit-silkhorn",
+          "label": "City of the Inhumi and ruined lander",
+          "locator": "SS2 Ch. 4–8",
+          "note": "Over Inclito’s dinner table and in manuscript asides, SilkHorn reveals Horn’s sewer raid, Krait’s death, Horn’s death on Green, and his own awakening.",
+          "refs": [
+            "ss2-ch04",
+            "ss2-ch05",
+            "ss2-ch08"
+          ]
+        },
+        {
+          "id": "b11-chrono/red-sun",
+          "event_id": "sc-red-sun-dream",
+          "label": "Nessus under Red Sun and Sinew’s village",
+          "locator": "SS2 Ch. 21–25",
+          "note": "Using captive sleeper Rigoglio as anchor, SilkHorn, Hide, and Jahlee dream-travel to Nessus’s Citadel before visiting Sinew’s Trivigaunti village Qarya.",
+          "refs": [
+            "ss2-ch21",
+            "ss2-ch22",
+            "ss2-ch24",
+            "ss2-ch25"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "in-greens-jungles",
+      "name": "Horn & Krait on Green Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Earlier Green campaign reconstructed in Blanko stories",
+      "note": "Separates the chronological tragedy on Green—from City of the Inhumi through Horn’s death—out of Book 11’s Blanko frame.",
+      "refs": [
+        "ss2-ch01",
+        "ss2-ch04",
+        "ss2-ch05",
+        "ss2-ch06",
+        "ss2-ch08"
+      ],
+      "stops": [
+        {
+          "id": "b11-green/sewer",
+          "event_id": "sc-green-pit-silkhorn",
+          "label": "Black sword clearing the obsidian sewer",
+          "locator": "SS2 Ch. 1, Ch. 4, Ch. 6",
+          "note": "Freed from inhumi prison by a Neighbor honoring Seawrack’s ring, the swordsman hacks through corpses in Green’s sewer and recovers his blade.",
+          "refs": [
+            "ss2-ch01",
+            "ss2-ch04",
+            "ss2-ch06"
+          ]
+        },
+        {
+          "id": "b11-green/krait-secret",
+          "event_id": "sc-green-pit-silkhorn",
+          "label": "Krait’s death and Neighbor’s bargain",
+          "locator": "SS2 Ch. 5, Ch. 8",
+          "note": "Dying beneath giant roots, Krait reveals humane blood shapes inhumi; days later mortally wounded Horn consents to a Neighbor’s bargain inside a ruined lander.",
+          "refs": [
+            "ss2-ch05",
+            "ss2-ch08"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "in-greens-jungles",
+      "name": "Hide & Rigoglio Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Winter hills of Blanko to Nessus and the marsh",
+      "note": "Follows Hide’s reunion with SilkHorn and sleeper Duko Rigoglio’s fateful return to his native Urth.",
+      "refs": [
+        "ss2-ch14",
+        "ss2-ch18",
+        "ss2-ch19",
+        "ss2-ch21",
+        "ss2-ch22"
+      ],
+      "stops": [
+        {
+          "id": "b11-hr/capture",
+          "event_id": "sc-blanko-battle",
+          "label": "Duko Rigoglio captured and Hide unmasked",
+          "locator": "SS2 Ch. 14, Ch. 18–19",
+          "note": "After dream-raiding Soldo’s palace, SilkHorn captures wounded Rigoglio in the hills and questions young cavalry courier Cuoio until Hide emerges.",
+          "refs": [
+            "ss2-ch14",
+            "ss2-ch18",
+            "ss2-ch19"
+          ]
+        },
+        {
+          "id": "b11-hr/nessus-death",
+          "event_id": "sc-red-sun-dream",
+          "label": "Rigoglio stabbed in ancestral Nessus",
+          "locator": "SS2 Ch. 21–22",
+          "note": "Drawn back to his native Red Sun city in dream, Rigoglio is stabbed by an omophagist and left for guild burial near Bear Tower.",
+          "refs": [
+            "ss2-ch21",
+            "ss2-ch22"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "return-to-the-whorl",
+      "name": "Volume 12 Chronological Tour",
+      "role": "chronology",
+      "major": true,
+      "time": "Reading braid: Dorp-to-New Viron homecoming interleaved with earlier Whorl return",
+      "note": "Tracks Book 12’s alternating chapters from Dorp’s winter trial and earlier darkday Viron through young Severian’s tower to the Afterword.",
+      "refs": [
+        "ss3-ch01",
+        "ss3-ch02",
+        "ss3-ch10",
+        "ss3-ch15",
+        "ss3-ch18",
+        "ss3-ch19",
+        "ss3-ch20",
+        "ss3-afterword"
+      ],
+      "stops": [
+        {
+          "id": "b12-chrono/dorp",
+          "event_id": "sc-dorp-trial",
+          "label": "Bandit paper, Dorp arrest, and trial",
+          "locator": "SS3 Ch. 1, Ch. 3, Ch. 5, Ch. 7, Ch. 9, Ch. 11",
+          "note": "Detained near Dorp over merchant Nat’s complaint, SilkHorn engineers his own trial before Judge Hamer until Hoof’s ruse and outraged citizens topple the bench.",
+          "refs": [
+            "ss3-ch01",
+            "ss3-ch07",
+            "ss3-ch09",
+            "ss3-ch11"
+          ]
+        },
+        {
+          "id": "b12-chrono/darkday",
+          "event_id": "sc-whorl-darkday",
+          "label": "Earlier darkday landing and Pas’s godling",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "note": "Alternating third-person chapters flash back before Gaon to SilkHorn waking on the dark Whorl, meeting blind Pig and Hound, and defying Pas’s godling.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08"
+          ]
+        },
+        {
+          "id": "b12-chrono/viron-palace",
+          "event_id": "sc-quadrifons-viron",
+          "label": "Quadrifons’ Door and Mint’s azoth",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "note": "Walking through Quadrifons’ Door into depopulated Viron, SilkHorn dines with Caldé Bison and General Mint, receives Hyacinth’s azoth, and preaches at the Grand Manteion.",
+          "refs": [
+            "ss3-ch10",
+            "ss3-ch14",
+            "ss3-ch16"
+          ]
+        },
+        {
+          "id": "b12-chrono/lizard",
+          "event_id": "sc-lizard-jahlee",
+          "label": "Marble off the Rock and Jahlee slain",
+          "locator": "SS3 Ch. 13, Ch. 15",
+          "note": "Returning to Blue’s New Viron in Marrow’s bequeathed yawl Seanettle, SilkHorn rescues frightened Marble from Mucor’s Rock and kills attacking Jahlee on Lizard.",
+          "refs": [
+            "ss3-ch13",
+            "ss3-ch15"
+          ]
+        },
+        {
+          "id": "b12-chrono/severian",
+          "event_id": "sc-severian-cilinia",
+          "label": "Samru voyage and Cilinia’s lead casket",
+          "locator": "SS3 Ch. 13, Ch. 17, Ch. 19",
+          "note": "Guided by Hoof’s chronicle, SilkHorn bargains with Greater Scylla off Gyoll, opens Cilinia’s crypt with young Severian, and visits wounded hound Triskele.",
+          "refs": [
+            "ss3-ch13",
+            "ss3-ch17",
+            "ss3-ch19"
+          ]
+        },
+        {
+          "id": "b12-chrono/west-pole",
+          "event_id": "sc-west-pole-gaon",
+          "label": "Pig’s new sight and lander to Gaon",
+          "locator": "SS3 Ch. 16, Ch. 18",
+          "note": "Closing the pre-Gaon Whorl strand, SilkHorn removes Pig’s eye bandages at the West Pole before Hari Mau flies him down to Gaon.",
+          "refs": [
+            "ss3-ch16",
+            "ss3-ch18"
+          ]
+        },
+        {
+          "id": "b12-chrono/wedding",
+          "event_id": "sc-wedding-silk",
+          "label": "Waterhorse augury, raid, and Silk’s nod",
+          "locator": "SS3 Ch. 20; To My Hosts",
+          "note": "Inhumi storm Hide and Vadsig’s wedding; afterward in New Viron’s garden, Remora opens the scorched Writings and Silk finally acknowledges himself.",
+          "refs": [
+            "ss3-ch20",
+            "ss3-to-my-hosts"
+          ]
+        },
+        {
+          "id": "b12-chrono/afterword",
+          "event_id": "sc-editors-afterword",
+          "label": "Seanettle departure and fading Whorl",
+          "locator": "SS3 Afterword",
+          "note": "Daisy recounts Silk sailing off with Babbie on the Seanettle, closes the four-editor manuscript in Blazingstar’s second year, and views the receding Whorl.",
+          "refs": [
+            "ss3-afterword"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "return-to-the-whorl",
+      "name": "Pre-Gaon Whorl Return Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Unbroken story-order return to the Whorl prior to Gaon",
+      "note": "Reassembles Book 12’s even-numbered third-person chapters in strict story order between Horn’s death on Green and SilkHorn’s entry into Gaon.",
+      "refs": [
+        "ss3-ch02",
+        "ss3-ch04",
+        "ss3-ch06",
+        "ss3-ch08",
+        "ss3-ch10",
+        "ss3-ch14",
+        "ss3-ch16",
+        "ss3-ch18"
+      ],
+      "stops": [
+        {
+          "id": "b12-whorl/endroad",
+          "event_id": "sc-whorl-darkday",
+          "label": "Endroad farmhouse, Pig, and Blood’s ruin",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "note": "Waking cut and confused on the darkened Whorl, SilkHorn joins blind Pig and Hound at Endroad and camps in Blood’s villa until sunlight returns.",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08"
+          ]
+        },
+        {
+          "id": "b12-whorl/viron",
+          "event_id": "sc-quadrifons-viron",
+          "label": "Olivine, Bison, Mint, and stallion rite",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "note": "In quiet Viron, SilkHorn learns Silk stepped down years earlier, accepts Mint’s hidden azoth, and delivers a stallion sermon before Hari Mau interrupts.",
+          "refs": [
+            "ss3-ch10",
+            "ss3-ch12",
+            "ss3-ch14",
+            "ss3-ch16"
+          ]
+        },
+        {
+          "id": "b12-whorl/gaon-launch",
+          "event_id": "sc-west-pole-gaon",
+          "label": "West Pole hospital to Gaon tonga",
+          "locator": "SS3 Ch. 18",
+          "note": "Watching healed Pig read Silk’s own voice back to him, SilkHorn straps into Hari Mau’s patched lander and rides a tonga into Gaon.",
+          "refs": [
+            "ss3-ch18"
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "return-to-the-whorl",
+      "name": "Hoof & Daisy Editorial Lifeline",
+      "role": "character",
+      "major": false,
+      "time": "Dorp courtroom through Blazingstar’s second year",
+      "note": "Tracks twin brother Hoof and co-editor Daisy as they step into the action and assemble the Short Sun trilogy.",
+      "refs": [
+        "ss3-ch07",
+        "ss3-ch17",
+        "ss3-ch19",
+        "ss3-ch20",
+        "ss3-afterword"
+      ],
+      "stops": [
+        {
+          "id": "b12-hd/twin-ruse",
+          "event_id": "sc-dorp-trial",
+          "label": "Hide and Hoof swap names in Dorp",
+          "locator": "SS3 Ch. 7, Ch. 11",
+          "note": "Arriving in Dorp with Vadsig, twin brothers Hide and Hoof confuse Judge Hamer’s court and help carry the manuscript toward New Viron.",
+          "refs": [
+            "ss3-ch07",
+            "ss3-ch11"
+          ]
+        },
+        {
+          "id": "b12-hd/hoof-urth",
+          "event_id": "sc-severian-cilinia",
+          "label": "Hoof chronicles sea dream-jumps to Urth",
+          "locator": "SS3 Ch. 17, Ch. 19",
+          "note": "Taking up the quill at sea, Hoof records Greater Scylla’s pact, Cilinia’s grave, and young Severian’s injured hound before returning to Capsicum’s house.",
+          "refs": [
+            "ss3-ch17",
+            "ss3-ch19"
+          ]
+        },
+        {
+          "id": "b12-hd/daisy-dock",
+          "event_id": "sc-editors-afterword",
+          "label": "Daisy bids farewell at New Viron dock",
+          "locator": "SS3 Afterword",
+          "note": "Days after the wedding ambush, Daisy meets the white-haired traveler provisioning the Seanettle before helping edit the notebooks in Blazingstar’s second year.",
+          "refs": [
+            "ss3-afterword"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-full-cycle",
+      "label": "Full 12-Book Solar Cycle",
+      "era_ids": [
+        "epoch-deep-time",
+        "epoch-new-sun",
+        "epoch-ushas",
+        "epoch-long-sun",
+        "epoch-short-sun"
+      ],
+      "track_ids": [
+        "urth-commonwealth",
+        "tzadkiel-ushas",
+        "whorl",
+        "blue-green"
+      ],
+      "event_ids": [
+        "sc-apu-punchau-reign",
+        "sc-starfaring-age",
+        "sc-typhon-empire",
+        "sc-whorl-launch",
+        "sc-conciliator-gyoll",
+        "sc-conciliator-typhon",
+        "sc-ymar-commonwealth",
+        "sc-necropolis",
+        "sc-triskele-valeria",
+        "sc-thecla-exile",
+        "sc-botanic-dorcas",
+        "sc-agilus-wall",
+        "sc-saltus-alzabo",
+        "sc-house-absolute",
+        "sc-stone-town-ruin",
+        "sc-thrax-flight",
+        "sc-alzabo-cabin",
+        "sc-typhon-awakening",
+        "sc-baldanders-castle",
+        "sc-lazaret-last-house",
+        "sc-orithyia-ascension",
+        "sc-autarch-memoir",
+        "sc-tzadkiel-ship",
+        "sc-yesod-trial",
+        "sc-dis-tender-jump",
+        "sc-madregot-return",
+        "sc-ushas-flood",
+        "sc-sunken-nessus",
+        "sc-ushas-bower",
+        "sc-ushas-chronicle",
+        "sc-silk-enlightenment",
+        "sc-blood-villa",
+        "sc-orchid-kypris",
+        "sc-limna-tunnels",
+        "sc-rose-lemur",
+        "sc-viron-revolt",
+        "sc-calde-silk",
+        "sc-siyuf-fliers",
+        "sc-pas-resurrection",
+        "sc-airship-mainframe",
+        "sc-exodus-landing",
+        "sc-book-of-silk",
+        "sc-lizard-departure",
+        "sc-new-viron-mucor",
+        "sc-seawrack-pit",
+        "sc-shadelow-pajarocu",
+        "sc-green-pit-silkhorn",
+        "sc-whorl-darkday",
+        "sc-quadrifons-viron",
+        "sc-west-pole-gaon",
+        "sc-rajan-gaon",
+        "sc-blanko-battle",
+        "sc-red-sun-dream",
+        "sc-dorp-trial",
+        "sc-lizard-jahlee",
+        "sc-severian-cilinia",
+        "sc-wedding-silk",
+        "sc-editors-afterword"
+      ],
+      "link_ids": [
+        "lnk-stonetown-apu-loop",
+        "lnk-typhon-whorl-launch",
+        "lnk-dis-conciliator-retro",
+        "lnk-claw-bootstrap",
+        "lnk-ymar-autarchy",
+        "lnk-madregot-forward",
+        "lnk-juturna-bootstrap",
+        "lnk-sunken-apu-retro",
+        "lnk-apu-ushas-jump",
+        "lnk-memoir-coffer",
+        "lnk-whorl-pas-awakening",
+        "lnk-exodus-blue-hop",
+        "lnk-silk-gospel-quest",
+        "lnk-green-whorl-hop",
+        "lnk-west-pole-gaon-hop",
+        "lnk-dream-red-sun",
+        "lnk-dream-young-severian",
+        "lnk-notebooks-afterword"
+      ],
+      "default": true,
+      "note": "Every major milestone from primeval Stone Town and Typhon’s Whorl launch through Ushas, Viron’s exodus, and the Short Sun notebooks."
+    },
+    {
+      "id": "preset-reading-vs-story",
+      "label": "Reading Order vs. Story Order",
+      "era_ids": [
+        "epoch-deep-time",
+        "epoch-new-sun",
+        "epoch-ushas",
+        "epoch-long-sun",
+        "epoch-short-sun"
+      ],
+      "track_ids": [
+        "urth-commonwealth",
+        "tzadkiel-ushas",
+        "whorl",
+        "blue-green"
+      ],
+      "event_ids": [
+        "sc-apu-punchau-reign",
+        "sc-typhon-empire",
+        "sc-whorl-launch",
+        "sc-conciliator-gyoll",
+        "sc-conciliator-typhon",
+        "sc-necropolis",
+        "sc-stone-town-ruin",
+        "sc-autarch-memoir",
+        "sc-tzadkiel-ship",
+        "sc-dis-tender-jump",
+        "sc-madregot-return",
+        "sc-ushas-bower",
+        "sc-lizard-departure",
+        "sc-green-pit-silkhorn",
+        "sc-whorl-darkday",
+        "sc-quadrifons-viron",
+        "sc-west-pole-gaon",
+        "sc-rajan-gaon",
+        "sc-red-sun-dream",
+        "sc-dorp-trial",
+        "sc-severian-cilinia",
+        "sc-editors-afterword"
+      ],
+      "link_ids": [
+        "lnk-stonetown-apu-loop",
+        "lnk-typhon-whorl-launch",
+        "lnk-dis-conciliator-retro",
+        "lnk-madregot-forward",
+        "lnk-sunken-apu-retro",
+        "lnk-apu-ushas-jump",
+        "lnk-green-whorl-hop",
+        "lnk-west-pole-gaon-hop",
+        "lnk-dream-red-sun",
+        "lnk-dream-young-severian"
+      ],
+      "default": false,
+      "note": "Highlights every non-linear inversion across the twelve books: Apu-Punchau, the Conciliator, Typhon’s Whorl launch, Gaon’s desk, and the pre-Gaon Whorl return."
+    },
+    {
+      "id": "preset-retrograde-jumps",
+      "label": "Retrograde Jumps & Time Loops",
+      "era_ids": [
+        "epoch-deep-time",
+        "epoch-new-sun",
+        "epoch-ushas",
+        "epoch-short-sun"
+      ],
+      "track_ids": [
+        "urth-commonwealth",
+        "tzadkiel-ushas",
+        "blue-green"
+      ],
+      "event_ids": [
+        "sc-apu-punchau-reign",
+        "sc-conciliator-gyoll",
+        "sc-conciliator-typhon",
+        "sc-ymar-commonwealth",
+        "sc-necropolis",
+        "sc-triskele-valeria",
+        "sc-botanic-dorcas",
+        "sc-stone-town-ruin",
+        "sc-baldanders-castle",
+        "sc-lazaret-last-house",
+        "sc-tzadkiel-ship",
+        "sc-yesod-trial",
+        "sc-dis-tender-jump",
+        "sc-madregot-return",
+        "sc-ushas-flood",
+        "sc-sunken-nessus",
+        "sc-ushas-bower",
+        "sc-red-sun-dream",
+        "sc-severian-cilinia"
+      ],
+      "link_ids": [
+        "lnk-stonetown-apu-loop",
+        "lnk-dis-conciliator-retro",
+        "lnk-claw-bootstrap",
+        "lnk-ymar-autarchy",
+        "lnk-madregot-forward",
+        "lnk-juturna-bootstrap",
+        "lnk-sunken-apu-retro",
+        "lnk-apu-ushas-jump",
+        "lnk-dream-red-sun",
+        "lnk-dream-young-severian"
+      ],
+      "default": false,
+      "note": "Traces causal paradoxes, bootstrap loops, Brook Madregot crossings, Corridors of Time, and Short Sun dream-travel back to Urth."
+    },
+    {
+      "id": "preset-whorl-exodus",
+      "label": "Whorl Launch to Blue Exodus",
+      "era_ids": [
+        "epoch-deep-time",
+        "epoch-long-sun",
+        "epoch-short-sun"
+      ],
+      "track_ids": [
+        "urth-commonwealth",
+        "whorl",
+        "blue-green"
+      ],
+      "event_ids": [
+        "sc-typhon-empire",
+        "sc-whorl-launch",
+        "sc-silk-enlightenment",
+        "sc-blood-villa",
+        "sc-orchid-kypris",
+        "sc-limna-tunnels",
+        "sc-rose-lemur",
+        "sc-viron-revolt",
+        "sc-calde-silk",
+        "sc-siyuf-fliers",
+        "sc-pas-resurrection",
+        "sc-airship-mainframe",
+        "sc-exodus-landing",
+        "sc-book-of-silk",
+        "sc-whorl-darkday",
+        "sc-quadrifons-viron",
+        "sc-west-pole-gaon",
+        "sc-editors-afterword"
+      ],
+      "link_ids": [
+        "lnk-typhon-whorl-launch",
+        "lnk-whorl-pas-awakening",
+        "lnk-exodus-blue-hop",
+        "lnk-silk-gospel-quest",
+        "lnk-green-whorl-hop",
+        "lnk-west-pole-gaon-hop"
+      ],
+      "default": false,
+      "note": "Follows Typhon’s starship from Mainframe upload through Silk’s enlightenment, Viron’s civil war, Blue landfall, and the Whorl’s final departure."
+    },
+    {
+      "id": "preset-short-sun-braid",
+      "label": "Short Sun Interleaved Voices",
+      "era_ids": [
+        "epoch-long-sun",
+        "epoch-short-sun"
+      ],
+      "track_ids": [
+        "urth-commonwealth",
+        "whorl",
+        "blue-green"
+      ],
+      "event_ids": [
+        "sc-book-of-silk",
+        "sc-lizard-departure",
+        "sc-new-viron-mucor",
+        "sc-seawrack-pit",
+        "sc-shadelow-pajarocu",
+        "sc-green-pit-silkhorn",
+        "sc-whorl-darkday",
+        "sc-quadrifons-viron",
+        "sc-west-pole-gaon",
+        "sc-rajan-gaon",
+        "sc-blanko-battle",
+        "sc-red-sun-dream",
+        "sc-dorp-trial",
+        "sc-lizard-jahlee",
+        "sc-severian-cilinia",
+        "sc-wedding-silk",
+        "sc-editors-afterword"
+      ],
+      "link_ids": [
+        "lnk-silk-gospel-quest",
+        "lnk-green-whorl-hop",
+        "lnk-west-pole-gaon-hop",
+        "lnk-dream-red-sun",
+        "lnk-dream-young-severian",
+        "lnk-notebooks-afterword"
+      ],
+      "default": false,
+      "note": "Untangles Horn’s Lizard departure, SilkHorn’s pre-Gaon Whorl return, Gaon and Blanko journals, Hoof’s sea chapters, and the four-editor Afterword."
+    }
+  ],
+  "actors": [
+    {
+      "id": "severian",
+      "entity_id": "severian",
+      "label": "Severian"
+    },
+    {
+      "id": "silkhorn",
+      "entity_id": "silkhorn",
+      "label": "SilkHorn"
+    },
+    {
+      "id": "patera-silk",
+      "entity_id": "patera-silk",
+      "label": "Patera Silk"
+    },
+    {
+      "id": "horn",
+      "entity_id": "horn",
+      "label": "Horn"
+    },
+    {
+      "id": "hide",
+      "entity_id": "hide",
+      "label": "Hide"
+    },
+    {
+      "id": "maytera-marble",
+      "entity_id": "maytera-marble",
+      "label": "Maytera Marble"
+    },
+    {
+      "id": "nettle",
+      "entity_id": "nettle",
+      "label": "Nettle"
+    },
+    {
+      "id": "hoof",
+      "entity_id": "hoof",
+      "label": "Hoof"
+    },
+    {
+      "id": "oreb",
+      "entity_id": "oreb",
+      "label": "Oreb"
+    },
+    {
+      "id": "patera-remora",
+      "entity_id": "patera-remora",
+      "label": "Patera Remora"
+    },
+    {
+      "id": "agia",
+      "entity_id": "agia",
+      "label": "Agia"
+    },
+    {
+      "id": "auk",
+      "entity_id": "auk",
+      "label": "Auk"
+    },
+    {
+      "id": "baldanders",
+      "entity_id": "baldanders",
+      "label": "Baldanders"
+    },
+    {
+      "id": "dorcas",
+      "entity_id": "dorcas",
+      "label": "Dorcas"
+    },
+    {
+      "id": "sinew",
+      "entity_id": "sinew",
+      "label": "Sinew"
+    },
+    {
+      "id": "barbatus",
+      "entity_id": "barbatus",
+      "label": "Barbatus"
+    },
+    {
+      "id": "chenille",
+      "entity_id": "chenille",
+      "label": "Chenille"
+    },
+    {
+      "id": "famulimus",
+      "entity_id": "famulimus",
+      "label": "Famulimus"
+    }
+  ],
+  "wording": {
+    "span_labels": {
+      "span-horn-quest": "Horn’s sea quest, Green ordeal, Whorl return"
+    }
   }
 }

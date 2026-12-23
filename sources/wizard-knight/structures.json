@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "custody_chains": [
     {
       "id": "cust-eterne",
@@ -8,8 +8,14 @@
       "origin_locator": "The Knight · Glossary; Ch. 68",
       "transitions": [
         {
-          "from_holder": "Grengarm / Griffin Well",
-          "to_holder": "Sir Able",
+          "from": {
+            "label": "Grengarm / Griffin Well",
+            "kind": "group"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "hauled from freezing Aelfrice well",
           "locator": "The Knight · Ch. 68–69",
           "note": "Able dives six times ballasted with stones to raise golden mail and Eterne.",
@@ -19,18 +25,31 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "King Arnthor",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "id": "arnthor",
+            "label": "King Arnthor"
+          },
           "event": "seized after Trial by Arms",
           "locator": "The Wizard · Ch. 33",
           "note": "King Arnthor confiscates Eterne yet cannot draw the blade himself.",
           "refs": [
             "wk-w33"
-          ]
+          ],
+          "scene_id": "scn-wk-w-trial-arms"
         },
         {
-          "from_holder": "King Arnthor",
-          "to_holder": "Black Caan’s eastern camp",
+          "from": {
+            "id": "arnthor",
+            "label": "King Arnthor"
+          },
+          "to": {
+            "label": "Black Caan’s eastern camp",
+            "kind": "group"
+          },
           "event": "lost in eastern passes and recaptured",
           "locator": "The Wizard · Ch. 35, 39",
           "note": "Lost during Celidon’s eastern defeat and recovered by Arnthor in the Forest Fight.",
@@ -40,8 +59,14 @@
           ]
         },
         {
-          "from_holder": "King Arnthor",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "arnthor",
+            "label": "King Arnthor"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "swapped for Sixth Fate blade",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Restored to Able inside the royal pavilion to summon Aelf hosts at Greenflood.",
@@ -69,8 +94,14 @@
       "origin_locator": "The Wizard · Ch. 34, 37",
       "transitions": [
         {
-          "from_holder": "Seven-chained Ice-Aelf iron chest",
-          "to_holder": "Uri",
+          "from": {
+            "label": "Seven-chained Ice-Aelf iron chest",
+            "kind": "group"
+          },
+          "to": {
+            "id": "uri",
+            "label": "Uri"
+          },
           "event": "stolen from Aelfrice",
           "locator": "The Wizard · Ch. 34",
           "note": "Fire Aelf Uri raids an ancient chained chest and smuggles the thirsting sword into Thortower.",
@@ -79,8 +110,14 @@
           ]
         },
         {
-          "from_holder": "Uri",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "uri",
+            "label": "Uri"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "used in Niflheim descent",
           "locator": "The Wizard · Ch. 34–36",
           "note": "Able drives Escan downward with the blade, blinds a Muspel dragon, and recovers it via the cliff tunnel.",
@@ -91,8 +128,14 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "King Arnthor",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "id": "arnthor",
+            "label": "King Arnthor"
+          },
           "event": "swapped for Eterne",
           "locator": "The Wizard · Ch. 39–40",
           "note": "Blazes gray light in Arnthor’s grip to fulfill the old Caan’s sixth fate and slay the Black Caan.",
@@ -119,8 +162,14 @@
       "origin_locator": "The Knight · Ch. 15",
       "transitions": [
         {
-          "from_holder": "Master Mori",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "mori",
+            "label": "Master Mori"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "purchased in Irringsmouth",
           "locator": "The Knight · Ch. 15, 18, 20",
           "note": "Unfileable Lothuring steel bar shatters the Osterling pirate’s blade and the mutinous captain’s sword.",
@@ -131,8 +180,14 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "Captain Kerl",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "id": "kerl",
+            "label": "Captain Kerl"
+          },
           "event": "kept oiled in cedar for three years",
           "locator": "The Knight · Ch. 21, 28",
           "note": "Preserved aboard Western Trader through Able’s lost Aelfrice years and returned upon surfacing.",
@@ -142,8 +197,14 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "Sir Toug",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "id": "toug",
+            "label": "Sir Toug"
+          },
           "event": "gifted after drawing Eterne",
           "locator": "The Knight · Ch. 69; The Wizard · Ch. 15, 36",
           "note": "Passed to young Toug at the Griffin Grotto, anchoring Toug’s parallel rise through Utgard and Redhall.",
@@ -172,8 +233,14 @@
       "origin_locator": "The Knight · Ch. 1",
       "transitions": [
         {
-          "from_holder": "Parka of Kleos",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "parka",
+            "label": "Parka of Kleos"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "bitten off living fate-threads",
           "locator": "The Knight · Ch. 1, 51–52",
           "note": "Murmurs living American voices when strung onto the spiny-orange bow and collapses a mountain cliff.",
@@ -184,19 +251,32 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "Vil",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "id": "vil",
+            "label": "Vil"
+          },
           "event": "lent and gifted on Aelfrice’s shore",
           "locator": "The Wizard · Ch. 19, 26",
           "note": "Blind smith Vil and Etela cinch the fate-thread around Setr’s neck to strangle the blue dragon.",
           "refs": [
             "wk-w19",
             "wk-w26"
-          ]
+          ],
+          "scene_id": "scn-wk-w-sea-dragons"
         },
         {
-          "from_holder": "Vil",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "vil",
+            "label": "Vil"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "returned after healing at Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Restored to sight at Greenflood, Vil hands Parka’s whispering cord back to Able.",
@@ -222,8 +302,14 @@
       "origin_locator": "The Wizard · Ch. 27",
       "transitions": [
         {
-          "from_holder": "Dragon Setr / Jotunland spoils",
-          "to_holder": "Borda & Wistan",
+          "from": {
+            "label": "Dragon Setr / Jotunland spoils",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Borda & Wistan",
+            "kind": "group"
+          },
           "event": "carried south to Redhall",
           "locator": "The Wizard · Ch. 27–28",
           "note": "Giantess Borda brings the rusty iron helm to Redhall where Wistan fastens it onto Able.",
@@ -233,8 +319,14 @@
           ]
         },
         {
-          "from_holder": "Borda",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "borda",
+            "label": "Borda"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "worn from Redhall to Greenflood",
           "locator": "The Wizard · Ch. 28, 30, 37, 40",
           "note": "Recognized by King Arnthor as Setr’s; exposes Uri, Baki, Org, Gylf, Valfather, Disiri, and Ben beside Gerda.",
@@ -246,8 +338,14 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "Greenflood River",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "label": "Greenflood River",
+            "kind": "group"
+          },
           "event": "discarded in dawn water",
           "locator": "The Wizard · Ch. 40",
           "note": "Cast into Greenflood once Disiri’s blood-embodied reflection holds steady as a mortal woman.",
@@ -273,8 +371,14 @@
       "origin_locator": "The Knight · Ch. 4",
       "transitions": [
         {
-          "from_holder": "Smith Lut",
-          "to_holder": "Sir Ravd",
+          "from": {
+            "label": "Smith Lut",
+            "kind": "group"
+          },
+          "to": {
+            "id": "ravd",
+            "label": "Sir Ravd"
+          },
           "event": "forged with gold lion pommel",
           "locator": "The Knight · Ch. 4, 6",
           "note": "Stamped lettering exposes boy-Able’s script illiteracy while teaching him chivalric honor.",
@@ -284,8 +388,14 @@
           ]
         },
         {
-          "from_holder": "Sir Ravd",
-          "to_holder": "Ulfa (via Jer’s cave)",
+          "from": {
+            "id": "ravd",
+            "label": "Sir Ravd"
+          },
+          "to": {
+            "label": "Ulfa (via Jer’s cave)",
+            "kind": "group"
+          },
           "event": "recovered broken after ambush",
           "locator": "The Knight · Ch. 14–15",
           "note": "Ulfa pulls the broken lion-pommeled hilt from Jer’s outlaw plunder before it vanishes unmentioned.",
@@ -313,8 +423,14 @@
       "origin_locator": "The Knight · Ch. 1",
       "transitions": [
         {
-          "from_holder": "America / Aelfrice border",
-          "to_holder": "Sir Able",
+          "from": {
+            "label": "America / Aelfrice border",
+            "kind": "group"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "branch shaped into bow & seeds given",
           "locator": "The Knight · Ch. 1–3",
           "note": "First black seed watered on Bluestone Island; cut white-barked stump reappears beside ruined Griffinsford.",
@@ -325,8 +441,14 @@
           ]
         },
         {
-          "from_holder": "Skai / high air",
-          "to_holder": "Sir Able",
+          "from": {
+            "label": "Skai / high air",
+            "kind": "group"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "spiny-orange lance cut aloft",
           "locator": "The Wizard · Ch. 9, 13, 32",
           "note": "Able cuts a living lance aloft for his jousts against Sir Leort, Black Knight Marder, and undead Sir Loth.",
@@ -356,8 +478,14 @@
       "origin_locator": "The Wizard · Ch. 3",
       "transitions": [
         {
-          "from_holder": "Valfather",
-          "to_holder": "Sir Able",
+          "from": {
+            "id": "valfather",
+            "label": "Valfather"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "gifted in Skai",
           "locator": "The Wizard · Ch. 3, 5, 28",
           "note": "Telepathic winged-speed steed explicitly not a horse; grows a white forehead horn in Mythgarthr.",
@@ -368,8 +496,14 @@
           ]
         },
         {
-          "from_holder": "Lothur’s wish",
-          "to_holder": "Sir Able",
+          "from": {
+            "label": "Lothur’s wish",
+            "kind": "group"
+          },
+          "to": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
           "event": "restored before Coastal Cliff Road",
           "locator": "The Wizard · Ch. 37–38",
           "note": "Lothur returns Cloud in time to catch Able midair below the sea cliff and kidnap Smiler.",
@@ -379,8 +513,14 @@
           ]
         },
         {
-          "from_holder": "Sir Able",
-          "to_holder": "Valfather / Skai",
+          "from": {
+            "id": "able_art",
+            "label": "Sir Able"
+          },
+          "to": {
+            "label": "Valfather / Skai",
+            "kind": "group"
+          },
           "event": "recalled skyward before Greenflood",
           "locator": "The Wizard · Ch. 40",
           "note": "Answers Valfather’s booming recall overhead, sealing the cost of Able’s broken weather compact.",
@@ -409,8 +549,14 @@
       "origin_locator": "The Knight · Ch. 16",
       "transitions": [
         {
-          "from_holder": "Unnamed Mutinous Captain",
-          "to_holder": "Captain Kerl",
+          "from": {
+            "label": "Unnamed Mutinous Captain",
+            "kind": "group"
+          },
+          "to": {
+            "id": "kerl",
+            "label": "Captain Kerl"
+          },
           "event": "command transferred after cabin duel",
           "locator": "The Knight · Ch. 16–20",
           "note": "After Osterling boarding and the captain’s betrayal, Able promotes honest first mate Kerl.",
@@ -421,8 +567,14 @@
           ]
         },
         {
-          "from_holder": "Captain Kerl",
-          "to_holder": "Needam refit & southern coast",
+          "from": {
+            "id": "kerl",
+            "label": "Captain Kerl"
+          },
+          "to": {
+            "label": "Needam refit & southern coast",
+            "kind": "group"
+          },
           "event": "three-year voyage & coastal ferry",
           "locator": "The Knight · Ch. 28, 31",
           "note": "Sails three mortal years during Able’s Glas stay, then carries Able and Pouk north to Forcetti.",
@@ -448,8 +600,14 @@
       "origin_locator": "The Knight · Glossary, Ch. 1",
       "transitions": [
         {
-          "from_holder": "Arthur Ormsby (in Aelfrice)",
-          "to_holder": "Sir Michael of Kleos",
+          "from": {
+            "label": "Arthur Ormsby (in Aelfrice)",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Sir Michael of Kleos",
+            "kind": "group"
+          },
           "event": "entrusted for courier delivery",
           "locator": "The Knight · Ch. 1; The Wizard · Ch. 40",
           "note": "Written slowly in Aelfrice after seeing Ben through Setr’s helm, complete with both glossaries.",
@@ -477,7 +635,6 @@
       "id": "ep-01-changeling-ben",
       "title": "Able, Art, Lost Able, and Ben",
       "kind": "identity_mirror",
-      "tier": "disputed",
       "planted_locator": "The Knight · Ch. 1, 3",
       "payoff_locator": "The Wizard · Glossary, Ch. 22, 38, 40",
       "surface_claim": "Able treats Ben as his Earth brother and supposes Bold Berthold mistook him for another boy.",
@@ -490,13 +647,13 @@
         "wk-w22",
         "wk-w38",
         "wk-w40"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "ep-02-dead-drakoritter",
       "title": "Able’s death and Skai return",
       "kind": "ontological_ambiguity",
-      "tier": "inferred",
       "planted_locator": "The Knight · Ch. 69",
       "payoff_locator": "The Wizard · Ch. 3, 20, 22",
       "surface_claim": "Able insists he lives because he eats, bleeds, and rides mortal roads.",
@@ -506,13 +663,13 @@
         "wk-w03",
         "wk-w20",
         "wk-w22"
-      ]
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "ep-03-disiri-embodiment",
       "title": "Disiri’s clay substrate and blood embodiment",
       "kind": "transformation",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 7, 27",
       "payoff_locator": "The Wizard · Ch. 8, 40",
       "surface_claim": "Disiri first appears as an ethereal Moss-Aelf queen wearing mortal pink skin.",
@@ -522,13 +679,13 @@
         "wk-k27",
         "wk-w08",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-04-garsecg-setr",
       "title": "Garsecg versus Setr duality",
       "kind": "aspect_split",
-      "tier": "disputed",
       "planted_locator": "The Knight · Ch. 22, 26",
       "payoff_locator": "The Knight · Ch. 66; The Wizard · Ch. 11, 26",
       "surface_claim": "Both glossaries equate Garsecg with dragon Setr’s Aelfrice alias.",
@@ -540,13 +697,13 @@
         "wk-w11",
         "wk-w26",
         "wk-w33"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "ep-05-royal-dragon-blood",
       "title": "Royal dragon parentage and Arnthor’s pyre",
       "kind": "hidden_lineage",
-      "tier": "canonical",
       "planted_locator": "The Knight · Glossary, Ch. 22",
       "payoff_locator": "The Wizard · Ch. 28, 32, 37, 40",
       "surface_claim": "Celidon regards King Arnthor and Princess Morcaine as ordinary royal heirs of Uthor.",
@@ -557,13 +714,13 @@
         "wk-w32",
         "wk-w37",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-06-gilling-murder",
       "title": "King Gilling’s double stabbing",
       "kind": "unsolved_murder",
-      "tier": "inferred",
       "planted_locator": "The Wizard · Ch. 12, 20",
       "payoff_locator": "The Wizard · Ch. 25–27",
       "surface_claim": "Gilling falls during dark hall brawling and dies at noon without named executioner.",
@@ -574,13 +731,13 @@
         "wk-w25",
         "wk-w26",
         "wk-w27"
-      ]
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "ep-07-sixth-fate-chain",
       "title": "The Sixth Fate sword propulsion chain",
       "kind": "prophecy_payoff",
-      "tier": "canonical",
       "planted_locator": "The Wizard · Ch. 34, 37",
       "payoff_locator": "The Wizard · Ch. 39–40",
       "surface_claim": "Uri merely smuggles a strange stolen blade into Thortower’s cellar.",
@@ -590,13 +747,13 @@
         "wk-w37",
         "wk-w39",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-08-mimir-self-summoning",
       "title": "Bluestone Dragon Knight self-summoning loop",
       "kind": "time_loop",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 2",
       "payoff_locator": "The Knight · Ch. 44; The Wizard · Ch. 5",
       "surface_claim": "Boy-Able meets a mysterious mailed stranger watching across Bluestone’s ruined yard.",
@@ -605,13 +762,13 @@
         "wk-k02",
         "wk-k44",
         "wk-w05"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-09-mag-scroll-lynnet",
       "title": "Mag’s unread scroll and presence within Lynnet",
       "kind": "delayed_payoff",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 24",
       "payoff_locator": "The Wizard · Ch. 22, 38, 40",
       "surface_claim": "An unreadable scroll rests beside anonymous bones under Glas’s lime tree.",
@@ -621,13 +778,13 @@
         "wk-w22",
         "wk-w38",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-10-multiworld-clock-engine",
       "title": "Uncalibrated seven-world time dilation",
       "kind": "world_rule",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 3, 9, 26",
       "payoff_locator": "The Wizard · Ch. 3, 31, 35–36",
       "surface_claim": "Upper realms run fast and lower realms run slow according to stacked height.",
@@ -642,13 +799,13 @@
         "wk-w31",
         "wk-w35",
         "wk-w36"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-11-composite-pov-slips",
       "title": "Third-person Utgard chapters and first-person slips",
       "kind": "narrator_seam",
-      "tier": "canonical",
       "planted_locator": "The Wizard · Ch. 1–2",
       "payoff_locator": "The Wizard · Ch. 16, 20, 40",
       "surface_claim": "Able claims he assembled Toug and Svon’s northern chapters from witnesses’ reports.",
@@ -659,13 +816,13 @@
         "wk-w16",
         "wk-w20",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-12-valfather-bright-shadow",
       "title": "Valfather as bright shadow and Kleos supremacy",
       "kind": "cosmological_hierarchy",
-      "tier": "disputed",
       "planted_locator": "The Knight · Ch. 44",
       "payoff_locator": "The Wizard · Ch. 35, 40",
       "surface_claim": "Mortals venerate Skai’s Valfather as supreme sky king.",
@@ -675,13 +832,13 @@
         "wk-w26",
         "wk-w35",
         "wk-w40"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "ep-13-escan-aelfrice-double",
       "title": "Lord Escan’s seated double and Niflheim whisper",
       "kind": "spiritual_split",
-      "tier": "canonical",
       "planted_locator": "The Wizard · Ch. 29, 31",
       "payoff_locator": "The Wizard · Ch. 35–36",
       "surface_claim": "Earl Marshal Escan appears merely a worldly courtier climbing back to Kingsdoom.",
@@ -691,13 +848,13 @@
         "wk-w31",
         "wk-w35",
         "wk-w36"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-14-kulili-human-gods",
       "title": "Kulili’s shaping of the Aelf and human old gods",
       "kind": "world_origin",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 24, 27",
       "payoff_locator": "The Knight · Ch. 63; The Wizard · Ch. 33",
       "surface_claim": "Mortals imagine the Aelf as aloof timeless spirits independent of human history.",
@@ -707,13 +864,13 @@
         "wk-k27",
         "wk-k63",
         "wk-w33"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-15-toug-able-blood-mirror",
       "title": "Toug and Able structural doubling and blood circuit",
       "kind": "structural_mirror",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 8–9, 33",
       "payoff_locator": "The Wizard · Ch. 4, 12, 36, 40",
       "surface_claim": "Toug begins as a mute northern country boy trailing Sir Able.",
@@ -727,13 +884,13 @@
         "wk-w12",
         "wk-w36",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "ep-16-unresolved-endings",
       "title": "Narrator omissions and Celidon’s open succession",
       "kind": "open_ending",
-      "tier": "canonical",
       "planted_locator": "The Knight · Ch. 41, 43",
       "payoff_locator": "The Wizard · Ch. 36, 40",
       "surface_claim": "Greenflood concludes the Osterling war cleanly.",
@@ -744,14 +901,14 @@
         "wk-w36",
         "wk-w38",
         "wk-w40"
-      ]
+      ],
+      "certainty": "canonical"
     }
   ],
   "hypotheses": [
     {
       "id": "surface-knight",
       "label": "Surface chronicle",
-      "group": "Reading",
       "default": true,
       "locator": "The Knight ch. 1–69; The Wizard ch. 1–40",
       "note": "Reads the letter as Art’s straightforward account of his manhood, oaths, blades, and return to Disiri across Mythgarthr and Aelfrice.",
@@ -759,12 +916,12 @@
         "wk-k01",
         "wk-k34",
         "wk-w40"
-      ]
+      ],
+      "group": "Reading"
     },
     {
       "id": "dead-drakoritter",
       "label": "Dead Skai Hero",
-      "group": "Reading",
       "default": false,
       "locator": "The Knight ch. 69; The Wizard ch. 3, 20, 35, 40",
       "note": "Emphasizes Able’s fall to Alvit, twenty unshown Skai years, Mani and Uri calling him dead, Valfather’s bright shadow, and composite third-person slips.",
@@ -775,12 +932,12 @@
         "wk-w22",
         "wk-w35",
         "wk-w40"
-      ]
+      ],
+      "group": "Reading"
     },
     {
       "id": "changeling-ben",
       "label": "Changeling and helm",
-      "group": "Reading",
       "default": false,
       "locator": "The Knight ch. 1, 3; The Wizard Glossary, ch. 22, 40",
       "note": "Centers Disiri’s swap of Mag’s son, four mirrored blood covenants, Escan’s Aelfrice double, and Setr’s helm revealing Ben beside young Gerda.",
@@ -791,7 +948,8 @@
         "wk-w22",
         "wk-w35",
         "wk-w40"
-      ]
+      ],
+      "group": "Reading"
     }
   ],
   "systems_and_motifs": [
@@ -799,13 +957,6 @@
       "id": "emblem-greenflood-swap",
       "name": "Greenflood pavilion blade swap",
       "category": "material_emblem",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
       "hypothesis_ids": [
         "surface-knight",
         "dead-drakoritter"
@@ -817,17 +968,19 @@
       "refs": [
         "wk-w39",
         "wk-w40"
+      ],
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
       ]
     },
     {
       "id": "emblem-blood-inversion",
       "name": "Circular blood covenant inversion",
       "category": "blood_covenant_law",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
       "hypothesis_ids": [
         "surface-knight",
         "changeling-ben"
@@ -841,19 +994,16 @@
         "wk-w04",
         "wk-w12",
         "wk-w40"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
       ]
     },
     {
       "id": "emblem-setr-visor",
       "name": "Setr’s iron great-helm visor",
       "category": "true_sight_optics",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [],
       "textual_mechanics": "Setr’s weathered Jotunland iron helm bifurcates outward mortal glamour on the left from unsparing spiritual substrate on the right.",
       "material_and_emblem_description": "Winged Nordic great-helm split vertically down the nasal ridge between luminous glamour and dark riveted iron T-visor.",
       "locator": "The Wizard ch. 27–30, 36–40",
@@ -864,6 +1014,12 @@
         "wk-w36",
         "wk-w37",
         "wk-w40"
+      ],
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
       ]
     },
     {
@@ -901,1708 +1057,6 @@
       ]
     }
   ],
-  "items": [
-    {
-      "id": "lens-surface-knight",
-      "name": "Surface chronicle",
-      "category": "lens_card",
-      "books": [],
-      "lenses": [],
-      "hypothesis_ids": [
-        "surface-knight"
-      ],
-      "locator": "The Knight ch. 1; The Wizard ch. 40",
-      "note": "Reads the two volumes as Art’s direct report from Aelfrice: a living boy grown into a knight, keeping oaths until love and blood claim him.",
-      "refs": [
-        "wk-k01",
-        "wk-k34",
-        "wk-w40"
-      ],
-      "title": "Surface chronicle",
-      "text": "Able’s letter to Ben"
-    },
-    {
-      "id": "lens-dead-drakoritter",
-      "name": "Dead Skai Hero",
-      "category": "lens_card",
-      "books": [],
-      "lenses": [],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 69; The Wizard ch. 3, 20, 40",
-      "note": "Tracks Alvit’s lift, Mani and Uri calling Able dead, Valfather letting him return, and the helm shrinking Valfather into a bright shadow.",
-      "refs": [
-        "wk-k69",
-        "wk-w03",
-        "wk-w20",
-        "wk-w22",
-        "wk-w40"
-      ],
-      "title": "Dead Skai Hero",
-      "text": "Returned from Skai",
-      "emphasis_hypothesis": "dead-drakoritter"
-    },
-    {
-      "id": "lens-changeling-ben",
-      "name": "Changeling and helm",
-      "category": "lens_card",
-      "books": [],
-      "lenses": [],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 3; The Wizard Glossary, ch. 22, 40",
-      "note": "Follows Disiri’s cradle swap, Mag’s scroll on Glas, four blood covenants, and the campfire helm vision replacing Bold Berthold with Ben.",
-      "refs": [
-        "wk-k03",
-        "wk-w-gloss",
-        "wk-w22",
-        "wk-w38",
-        "wk-w40"
-      ],
-      "title": "Changeling and helm",
-      "text": "Swapped brothers",
-      "emphasis_hypothesis": "changeling-ben"
-    },
-    {
-      "id": "relic-eterne",
-      "name": "Eterne",
-      "category": "relic",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 68–69; The Wizard ch. 26, 33, 39",
-      "note": "Mother of Swords pulled from the Grotto well; summons spectral knights and phantom longships, resists King Arnthor’s hand, and returns for Greenflood.",
-      "refs": [
-        "wk-k-gloss",
-        "wk-k68",
-        "wk-k69",
-        "wk-w26",
-        "wk-w33",
-        "wk-w39",
-        "wk-w40"
-      ],
-      "title": "Eterne",
-      "text": "Well → Able → Arnthor"
-    },
-    {
-      "id": "custody-eterne",
-      "name": "Eterne · River battle",
-      "category": "custody_outcome",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 39–40",
-      "note": "Swapped back to Able in the royal pavilion, Eterne deals bloodless twilight wounds at Greenflood and leads phantom knights against the Osterling dragon.",
-      "refs": [
-        "wk-w39",
-        "wk-w40"
-      ],
-      "label": "River battle"
-    },
-    {
-      "id": "relic-sixth-fate",
-      "name": "Sixth Fate blade",
-      "category": "relic",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 34, 36, 37, 39–40",
-      "note": "Blood-thirsting Ice-Aelf blade stolen by Uri from a seven-chained chest; blazes gray light in Arnthor’s grip to fulfill the old Caan’s sixth fate.",
-      "refs": [
-        "wk-w34",
-        "wk-w35",
-        "wk-w36",
-        "wk-w37",
-        "wk-w39",
-        "wk-w40"
-      ],
-      "title": "Sixth Fate blade",
-      "text": "Chest → Uri → Arnthor"
-    },
-    {
-      "id": "custody-sixth-fate",
-      "name": "Sixth Fate Blade · Slays Black Caan",
-      "category": "custody_outcome",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 39–40",
-      "note": "Dreaming of a lake of blood, the swapped sword cuts down the Black Caan at Greenflood’s shore moments before King Arnthor dies.",
-      "refs": [
-        "wk-w39",
-        "wk-w40"
-      ],
-      "label": "Slays Black Caan"
-    },
-    {
-      "id": "relic-bow",
-      "name": "Spiny-Orange Bow",
-      "category": "relic",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1–3, 31, 51",
-      "note": "Self-shaping bow cut from a Mossmen tree on the America–Aelfrice border, linking Able’s first debt to Berthold’s cut stump and both campaigns.",
-      "refs": [
-        "wk-k01",
-        "wk-k02",
-        "wk-k03",
-        "wk-k31",
-        "wk-k51"
-      ],
-      "title": "Spiny-Orange Bow",
-      "text": "America → Celidon"
-    },
-    {
-      "id": "custody-bow",
-      "name": "Spiny-Orange Bow · Three Seeds",
-      "category": "custody_outcome",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1–3",
-      "note": "Alongside the bow, Parka’s three black seeds root Mythgarthr in Aelfrice soil—starting with the hidden seed Able waters on Bluestone Island.",
-      "refs": [
-        "wk-k01",
-        "wk-k02",
-        "wk-k03"
-      ],
-      "label": "Three seeds"
-    },
-    {
-      "id": "relic-swordbreaker",
-      "name": "Sword Breaker",
-      "category": "relic",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 15, 20, 69; The Wizard ch. 15",
-      "note": "Unfileable Lothuring steel-bar mace bought from Master Mori; shatters the Osterling captain’s blade, survives in Kerl’s cedar chest, and passes to Sir Toug.",
-      "refs": [
-        "wk-k15",
-        "wk-k18",
-        "wk-k20",
-        "wk-k28",
-        "wk-k69",
-        "wk-w15"
-      ],
-      "title": "Sword Breaker",
-      "text": "Mori → Able → Toug"
-    },
-    {
-      "id": "custody-swordbreaker",
-      "name": "Sword Breaker · Sir Toug’s Arm",
-      "category": "custody_outcome",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 69; The Wizard ch. 15, 36",
-      "note": "Reclaimed after Wistan confiscates it, the mace anchors Toug’s rise as Able’s knightly double through Utgard, Glas, and the Redhall gate.",
-      "refs": [
-        "wk-k69",
-        "wk-w15",
-        "wk-w36"
-      ],
-      "label": "Sir Toug’s arm"
-    },
-    {
-      "id": "relic-bowstring",
-      "name": "Parka’s Bowstring",
-      "category": "relic",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1, 51–52; The Wizard ch. 19, 26, 40",
-      "note": "Fate-thread bitten off living human lives by Parka of Kleos; murmurs modern American voices, collapses a mountain cliff, and returns to Able at Greenflood.",
-      "refs": [
-        "wk-k01",
-        "wk-k51",
-        "wk-k52",
-        "wk-w19",
-        "wk-w26",
-        "wk-w40"
-      ],
-      "title": "Parka’s Bowstring",
-      "text": "Parka → Able → Vil"
-    },
-    {
-      "id": "custody-bowstring",
-      "name": "Parka’s Bowstring · Strangles Setr",
-      "category": "custody_outcome",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 26, 40",
-      "note": "Taken and later gifted to blind conjurer Vil, the fate-thread strangles Setr on Aelfrice’s shore before Vil hands it back once healed.",
-      "refs": [
-        "wk-w26",
-        "wk-w40"
-      ],
-      "label": "Strangles Setr"
-    },
-    {
-      "id": "relic-battlemaid",
-      "name": "Battlemaid",
-      "category": "relic",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 4, 6, 14, 34",
-      "note": "Lion-pommeled blade forged by Lut for Sir Ravd; exposes boy-Able’s illiteracy, proves Ravd’s ambush death when Ulfa finds it broken, and vanishes.",
-      "refs": [
-        "wk-k-gloss",
-        "wk-k04",
-        "wk-k06",
-        "wk-k14",
-        "wk-k34"
-      ],
-      "title": "Battlemaid",
-      "text": "Lut → Ravd → Ulfa"
-    },
-    {
-      "id": "custody-battlemaid",
-      "name": "Battlemaid · Lost After Outlaws’ Cave",
-      "category": "custody_outcome",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 14–15; The Wizard ch. 19",
-      "note": "Unmentioned after Glennidam, the broken blade echoes later when Sir Toug sights a golden-lion phantom after Svon invokes Ravd.",
-      "refs": [
-        "wk-k14",
-        "wk-k15",
-        "wk-w19"
-      ],
-      "label": "Lost · Knight 15"
-    },
-    {
-      "id": "relic-cloud",
-      "name": "Cloud",
-      "category": "relic",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 3, 5, 28, 38, 40",
-      "note": "Horned white flying steed gifted by Valfather—explicitly not a horse—who crosses air and Dream, returns via Lothur, and measures Able’s Skai favor.",
-      "refs": [
-        "wk-w-gloss",
-        "wk-w03",
-        "wk-w05",
-        "wk-w28",
-        "wk-w38",
-        "wk-w40"
-      ],
-      "title": "Cloud",
-      "text": "Valfather → Able → Skai"
-    },
-    {
-      "id": "custody-cloud",
-      "name": "Cloud · Recalled to Skai",
-      "category": "custody_outcome",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 36, 40",
-      "note": "When Valfather’s voice booms overhead at Greenflood’s ford, Cloud leaps skyward forever, sealing the price of Able’s broken weather-oath.",
-      "refs": [
-        "wk-w36",
-        "wk-w40"
-      ],
-      "label": "Recalled to Skai"
-    },
-    {
-      "id": "relic-helm",
-      "name": "Setr’s Old Helm",
-      "category": "relic",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 27–30, 36–40",
-      "note": "Rusty Jotunland helm brought via giantess Borda and recognized by Arnthor as Setr’s; grants unsparing spiritual true-sight across every world.",
-      "refs": [
-        "wk-w27",
-        "wk-w28",
-        "wk-w30",
-        "wk-w36",
-        "wk-w37",
-        "wk-w40"
-      ],
-      "title": "Setr’s Old Helm",
-      "text": "Setr → Borda → Able"
-    },
-    {
-      "id": "custody-helm",
-      "name": "Setr’s Old Helm · Cast in River",
-      "category": "custody_outcome",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "Only when Disiri’s dawn reflection remains a flesh-and-blood woman beneath the iron visor does Art toss the helm into Greenflood.",
-      "refs": [
-        "wk-w40"
-      ],
-      "label": "Cast in river"
-    },
-    {
-      "id": "oath-disiri",
-      "name": "Disiri’s Accolade",
-      "category": "oath",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 7, 9",
-      "note": "After taking a drop of Able’s blood to release his manhood, Queen Disiri binds him to win Eterne and obey her in all things, then knights him.",
-      "refs": [
-        "wk-k07",
-        "wk-k08",
-        "wk-k09"
-      ],
-      "title": "Disiri’s Accolade",
-      "text": "Knight 7, 9 · Quest & fealty"
-    },
-    {
-      "id": "oath-kulili",
-      "name": "Sea Aelf Vow",
-      "category": "oath",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 21, 27, 30",
-      "note": "Wounded on the Western Sea, Able leaps to Aelfrice and nods to Garsecg, swearing to fight root-mother Kulili—only to withhold enmity when meeting her.",
-      "refs": [
-        "wk-k21",
-        "wk-k22",
-        "wk-k27",
-        "wk-k30"
-      ],
-      "title": "Sea Aelf Vow",
-      "text": "Knight 21, 30 · War on Kulili"
-    },
-    {
-      "id": "oath-alvit",
-      "name": "Alvit’s battle oath",
-      "category": "oath",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 69",
-      "note": "Falling from Grengarm’s sky, Able pledges to defend Skai against Winter and Old Night even if every leader falls, sealed by Alvit’s iron-and-fire kiss.",
-      "refs": [
-        "wk-k69"
-      ],
-      "title": "Alvit’s battle oath",
-      "text": "Knight 69 · Winter & Old Night"
-    },
-    {
-      "id": "oath-valfather",
-      "name": "Valfather’s Compact",
-      "category": "oath",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 5, 24, 36–37, 40",
-      "note": "Forbids Able from using Skai power in Mythgarthr; he breaks it to chill Redhall for Idnn’s Skjaldmeyjar and again to heal eight companions at Greenflood.",
-      "refs": [
-        "wk-w05",
-        "wk-w24",
-        "wk-w36",
-        "wk-w37",
-        "wk-w40"
-      ],
-      "title": "Valfather’s Compact",
-      "text": "Wizard 5–37 · Broken at Redhall"
-    },
-    {
-      "id": "oath-marder",
-      "name": "Marder’s pass oath",
-      "category": "oath",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 34, 48; The Wizard ch. 13–14",
-      "note": "Able swears fealty at Sheerwall and vows to hold the northern pass until ice seals Forcetti Bay; Marder releases him only after riding as Black Knight.",
-      "refs": [
-        "wk-k34",
-        "wk-k48",
-        "wk-w13",
-        "wk-w14"
-      ],
-      "title": "Marder’s pass oath",
-      "text": "Knight 34–Wizard 14 · Hold pass"
-    },
-    {
-      "id": "oath-garvaon",
-      "name": "Garvaon’s Boon",
-      "category": "oath",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 53, 57–58",
-      "note": "Winning an archery wager on the mountain trail, Sir Garvaon spends his reserved boon to bar Able from courting Lady Idnn—exposing his own quiet devotion.",
-      "refs": [
-        "wk-k53",
-        "wk-k57",
-        "wk-k58"
-      ],
-      "title": "Garvaon’s Boon",
-      "text": "Knight 53, 57 · Bars Idnn suit"
-    },
-    {
-      "id": "oath-baki-skai",
-      "name": "Baki’s Skai Oath",
-      "category": "oath",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 10, 15",
-      "note": "Baki coaches Toug and Ulfa to claim her as worshipper while swearing by Skai and the Lady, freeing herself from Setr to enlist Able against Glas.",
-      "refs": [
-        "wk-w10",
-        "wk-w15"
-      ],
-      "title": "Baki’s Skai Oath",
-      "text": "Wizard 10 · Hearts’ desires"
-    },
-    {
-      "id": "oath-thiazi",
-      "name": "Thiazi’s Slave Boon",
-      "category": "oath",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 19, 21",
-      "note": "Refusing wholesale emancipation under Utgard law, minister Thiazi awards Toug and Svon alternating picks of Logi’s slaves—freeing Etela, Lynnet, and Vil for Celidon.",
-      "refs": [
-        "wk-w19",
-        "wk-w21"
-      ],
-      "title": "Thiazi’s Slave Boon",
-      "text": "Wizard 19 · Alternating picks"
-    },
-    {
-      "id": "blood-baki-able",
-      "name": "1 · Baki → Able",
-      "category": "blood_covenant",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 33",
-      "note": "Battered in Forcetti’s lists, Able drinks Fire Aelf Baki’s hot blood at Sheerwall; he heals overnight as his diction shifts toward formal knightly gravity.",
-      "refs": [
-        "wk-k33",
-        "wk-k34"
-      ],
-      "title": "1 · Baki → Able",
-      "text": "Knight 33 · Lists healing"
-    },
-    {
-      "id": "blood-toug-baki",
-      "name": "2 · Toug → Baki",
-      "category": "blood_covenant",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 4",
-      "note": "Able directs young Toug to feed Baki human blood at Bymir’s Farm, instantly mending her broken spine and softening her coppery skin toward human flesh.",
-      "refs": [
-        "wk-w04"
-      ],
-      "title": "2 · Toug → Baki",
-      "text": "Wizard 4 · Fire-blood repaid"
-    },
-    {
-      "id": "blood-baki-svon",
-      "name": "3 · Baki → Svon",
-      "category": "blood_covenant",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 12, 36",
-      "note": "Baki pours her own fire-blood into wine meant for Toug during Utgard’s dark melee; Toug gives the cup to wounded Svon, fueling Svon’s golden stature.",
-      "refs": [
-        "wk-w12",
-        "wk-w36"
-      ],
-      "title": "3 · Baki → Svon",
-      "text": "Wizard 12 · Utgard wine cup"
-    },
-    {
-      "id": "blood-art-disiri",
-      "name": "4 · Art → Disiri",
-      "category": "blood_covenant",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "After Setr’s helm shows Disiri as mud and leaves by Greenflood’s fire, Art opens his arm and feeds her deep gulps until she stands embodied.",
-      "refs": [
-        "wk-w40"
-      ],
-      "title": "4 · Art → Disiri",
-      "text": "Wizard 40 · Embodies Queen"
-    },
-    {
-      "id": "sight-valfather",
-      "name": "Helm witness · diminished Skai light",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 44; The Wizard ch. 35, 40",
-      "note": "Echoes Valfather kneeling before Kleos exile Michael and Escan’s scale placing Skai at a ten-thousandth fraction of Elysion.",
-      "refs": [
-        "wk-k44",
-        "wk-w35",
-        "wk-w40"
-      ],
-      "label": "One-eyed Skai king"
-    },
-    {
-      "id": "helm-valfather",
-      "name": "Valfather · bright shadow",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "At Greenflood’s campfire, the mighty one-eyed lord of Skai dwindles under Setr’s helm into a bright shadow and nothing more, then fades from sight.",
-      "refs": [
-        "wk-w40"
-      ],
-      "title": "Valfather · bright shadow"
-    },
-    {
-      "id": "sight-gylf",
-      "name": "Helm witness · Wild Hunt hound",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 11; The Wizard ch. 39–40",
-      "note": "Gylf’s golden true form explains why double chains barely hold him and why Valfather personally thanks Able for healing the hound.",
-      "refs": [
-        "wk-k11",
-        "wk-w39",
-        "wk-w40"
-      ],
-      "label": "Gaunt black storm-dog"
-    },
-    {
-      "id": "helm-gylf",
-      "name": "Gylf · golden Skai hound",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 30, 39",
-      "note": "Where mortals see a huge storm-found dog, the helm shows a golden Skai hound with carnelian eyes—and later reveals how sorely battle drained his jaws.",
-      "refs": [
-        "wk-w30",
-        "wk-w39"
-      ],
-      "title": "Gylf · golden Skai hound"
-    },
-    {
-      "id": "sight-uri-baki",
-      "name": "Helm witness · molded by Kulili",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 27; The Wizard ch. 28, 36",
-      "note": "Baki vanishes the moment Able puts the helm on at Redhall, confirming Kulili’s confession that she sculpted Aelf from clay, trees, and beasts.",
-      "refs": [
-        "wk-k27",
-        "wk-w28",
-        "wk-w36"
-      ],
-      "label": "Fire Aelf glamour"
-    },
-    {
-      "id": "helm-uri-baki",
-      "name": "Uri & Baki · coals and flame",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 30, 36",
-      "note": "Beneath the iron visor, radiant Fire Aelf collapse into their base stuff: Uri burns as flame and rotting tripes, while Baki shows earth, coals, and beast-flesh.",
-      "refs": [
-        "wk-w30",
-        "wk-w36"
-      ],
-      "title": "Uri & Baki · coals and flame"
-    },
-    {
-      "id": "sight-org",
-      "name": "Helm witness · cellar predator",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 40–41; The Wizard ch. 30, 33",
-      "note": "Even when unseen in Utgard’s dark or Thortower’s lowest cell, Org’s swarming nature accounts for King Arnthor’s instant retreat up the dungeon stair.",
-      "refs": [
-        "wk-k40",
-        "wk-k41",
-        "wk-w30",
-        "wk-w33"
-      ],
-      "label": "Unseen cellar shadow"
-    },
-    {
-      "id": "helm-org",
-      "name": "Org · swarming cellar vermin",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 30",
-      "note": "The chameleon cellar ogre who guarded Svon and ate Able’s jailer stands exposed beneath Setr’s helm as a creeping mass of swarming vermin.",
-      "refs": [
-        "wk-k41",
-        "wk-w12",
-        "wk-w30",
-        "wk-w33"
-      ],
-      "title": "Org · swarming cellar vermin"
-    },
-    {
-      "id": "sight-disiri",
-      "name": "Helm witness · river holds human",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "Because the river glass still reflects a young woman and grim warrior before and after he discards the helm, the blood-embodiment is real.",
-      "refs": [
-        "wk-w40"
-      ],
-      "label": "Moss-Aelf queen"
-    },
-    {
-      "id": "helm-disiri",
-      "name": "Disiri · mud → living bride",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "First shown as a mud-and-leaves scarecrow, Disiri drinks Art’s arm-blood until dawn’s river reflection holds a living woman even while the helm stays on.",
-      "refs": [
-        "wk-k07",
-        "wk-w08",
-        "wk-w40"
-      ],
-      "title": "Disiri · mud → living bride"
-    },
-    {
-      "id": "sight-berthold-ben",
-      "name": "Helm witness · opens The Knight",
-      "category": "helm_glamour_witness",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1; The Wizard ch. 40",
-      "note": "Pays off the letter’s opening sentence—glimpsing Ben by a campfire after battle—and compels Art to compose both volumes from Aelfrice.",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ],
-      "label": "Healed Bold Berthold"
-    },
-    {
-      "id": "helm-berthold-ben",
-      "name": "Berthold → Ben & Gerda",
-      "category": "helm_true_sight",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "true-sight",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1; The Wizard ch. 40",
-      "note": "Looking past the flames through Setr’s helm, Art sees healed Bold Berthold vanish and his own Earth brother Ben sitting beside rejuvenated Gerda.",
-      "refs": [
-        "wk-k01",
-        "wk-k03",
-        "wk-w40"
-      ],
-      "title": "Berthold → Ben & Gerda"
-    },
-    {
-      "id": "hyp-dead-drakoritter",
-      "name": "Dead Hero Returned",
-      "category": "letter_folio",
-      "books": [],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 69; The Wizard ch. 3, 20, 22",
-      "note": "Able insists he lives because he bleeds and eats, yet valkyrie Alvit lifts the slain, Mani and Uri call him dead, and Valfather says he let him return.",
-      "refs": [
-        "wk-k69",
-        "wk-w03",
-        "wk-w20",
-        "wk-w22"
-      ],
-      "title": "Dead Hero Returned",
-      "text": "Living knight or Skai revenant"
-    },
-    {
-      "id": "claim-pov-slips",
-      "name": "Composite POV Slips",
-      "category": "letter_folio",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 1–2, 5, 16, 20",
-      "note": "Third-person Utgard chapters focalize Toug, Svon, and Mani, yet slips like “my old sword belt” and “we were silhouetted” betray Art writing every page.",
-      "refs": [
-        "wk-w01",
-        "wk-w02",
-        "wk-w05",
-        "wk-w16",
-        "wk-w20"
-      ],
-      "title": "Composite POV Slips",
-      "text": "“My old sword belt” in Toug"
-    },
-    {
-      "id": "hyp-gilling-murder",
-      "name": "Gilling’s Two Wounds",
-      "category": "letter_folio",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 12, 20, 25–27",
-      "note": "King Gilling takes two stabs in Utgard’s dark; Able declines to name a culprit already lifted to Skai and nods to Mani’s whisper: “Wasn’t it for love?”",
-      "refs": [
-        "wk-w12",
-        "wk-w20",
-        "wk-w25",
-        "wk-w26",
-        "wk-w27"
-      ],
-      "title": "Gilling’s Two Wounds",
-      "text": "Garvaon’s love or dark melee"
-    },
-    {
-      "id": "claim-open-endings",
-      "name": "Unresolved succession",
-      "category": "letter_folio",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 36, 40",
-      "note": "Arnthor’s hidden pyre leaves Celidon crownless while the fates of Gaynor, Morcaine, Woddet, Hela, Leort, Smiler, and Org stay deliberately unclosed.",
-      "refs": [
-        "wk-w36",
-        "wk-w38",
-        "wk-w40"
-      ],
-      "title": "Unresolved succession",
-      "text": "Vacant throne & open fates"
-    },
-    {
-      "id": "hyp-garsecg-setr",
-      "name": "Garsecg vs. Setr",
-      "category": "letter_folio",
-      "books": [],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 22, 26, 66; The Wizard ch. 11, 26",
-      "note": "Glossaries equate Garsecg with Setr’s Aelf alias, yet blue-glass wingless Garsecg holds flying Setr in his jaws in dream and splits royal witness accounts.",
-      "refs": [
-        "wk-k22",
-        "wk-k26",
-        "wk-k66",
-        "wk-w11",
-        "wk-w26",
-        "wk-w33"
-      ],
-      "title": "Garsecg vs. Setr",
-      "text": "One dragon or two aspects"
-    },
-    {
-      "id": "claim-escan-double",
-      "name": "Escan’s Aelfrice Double",
-      "category": "letter_folio",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 35–36",
-      "note": "After kneeling to Niflheim’s most low god, Earl Marshal Escan leaves a rapturous counterpart feasting in Aelfrice and quietly names bastard Payn heir to Sevengates.",
-      "refs": [
-        "wk-w29",
-        "wk-w35",
-        "wk-w36"
-      ],
-      "title": "Escan’s Aelfrice Double",
-      "text": "Seated self & Payn’s heirship"
-    },
-    {
-      "id": "hyp-changeling",
-      "name": "Art / Able / Ben",
-      "category": "letter_folio",
-      "books": [],
-      "lenses": [
-        "open-mysteries",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1, 3, 44; The Wizard ch. 22, 38, 40",
-      "note": "Michael says Able’s mother never knew him, Mag’s Glas scroll claims both sons, Lynnet carries Mag’s voice, and Art signs the letter Arthur Ormsby.",
-      "refs": [
-        "wk-k01",
-        "wk-k03",
-        "wk-k44",
-        "wk-w22",
-        "wk-w38",
-        "wk-w40"
-      ],
-      "title": "Art / Able / Ben",
-      "text": "Changeling swap vs. helm sight"
-    },
-    {
-      "id": "claim-glossaries",
-      "name": "Two Aelfrice Glossaries",
-      "category": "letter_folio",
-      "books": [],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight Glossary; The Wizard Glossary",
-      "note": "Compiled after Greenflood, both glossaries spoil Arnthor’s dragon blood, define Nerthis before Able meets her, and admit Disiri swapped Berthold’s brother for Able.",
-      "refs": [
-        "wk-k-gloss",
-        "wk-w-gloss",
-        "wk-w03"
-      ],
-      "title": "Two Aelfrice Glossaries",
-      "text": "Post-plot frame & swap note"
-    }
-  ],
-  "links": [
-    {
-      "id": "link-eterne-swordbreaker",
-      "name": "Eterne → Sword Breaker · Toug Doubling",
-      "from": "relic-eterne",
-      "to": "relic-swordbreaker",
-      "kind": "custody",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 68–69",
-      "note": "Moments after drawing Eterne from the Griffin well, Able passes Sword Breaker to mute Toug, launching Toug’s parallel rise as a knight.",
-      "refs": [
-        "wk-k68",
-        "wk-k69"
-      ]
-    },
-    {
-      "id": "link-eterne-sixth-fate",
-      "name": "Eterne ⇄ Sixth Fate · Royal Pavilion Swap",
-      "from": "relic-eterne",
-      "to": "relic-sixth-fate",
-      "kind": "custody",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 39",
-      "note": "Inside the royal pavilion before Greenflood, King Arnthor returns Eterne and takes Uri’s thirsting Ice-Aelf sword, which blazes gray in his hand.",
-      "refs": [
-        "wk-w39"
-      ],
-      "label": "swap"
-    },
-    {
-      "id": "link-bow-bowstring",
-      "name": "Spiny-Orange Bow ⇄ Parka’s Bowstring",
-      "from": "relic-bow",
-      "to": "relic-bowstring",
-      "kind": "custody",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 51–52",
-      "note": "Strung onto the self-forming spiny-orange bow during Beel’s archery match, Parka’s humming fate-thread splits solid rock and drops a cliff face.",
-      "refs": [
-        "wk-k51",
-        "wk-k52"
-      ]
-    },
-    {
-      "id": "link-aelf-oaths",
-      "name": "Aelfrice Covenants · Disiri to Kulili",
-      "from": "oath-disiri",
-      "to": "oath-kulili",
-      "kind": "oath",
-      "books": [
-        "The Knight"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 9, 21, 27",
-      "note": "Both Aelfrice oaths bind Able downward: Disiri’s quest sends him across the Western Sea, where the Sea Aelf extract his vow against Kulili.",
-      "refs": [
-        "wk-k09",
-        "wk-k21",
-        "wk-k27"
-      ],
-      "label": "sea vow"
-    },
-    {
-      "id": "link-skai-oaths",
-      "name": "Skai Covenants · Alvit to Valfather",
-      "from": "oath-alvit",
-      "to": "oath-valfather",
-      "kind": "oath",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 69; The Wizard ch. 5, 24",
-      "note": "Alvit’s battle oath wins Able twenty years in Skai, whose strict non-power compact then strips him of divine aid upon returning to Mythgarthr.",
-      "refs": [
-        "wk-k69",
-        "wk-w05",
-        "wk-w24"
-      ],
-      "label": "Skai return"
-    },
-    {
-      "id": "link-celidon-oaths",
-      "name": "Celidon Compacts · Marder to Garvaon",
-      "from": "oath-marder",
-      "to": "oath-garvaon",
-      "kind": "oath",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Knight ch. 34, 48, 57",
-      "note": "Duke Marder’s feudal service puts Able on Lord Beel’s northern road, where Garvaon’s reserved boon walls off any courtship of Lady Idnn.",
-      "refs": [
-        "wk-k34",
-        "wk-k48",
-        "wk-k57"
-      ],
-      "label": "north road"
-    },
-    {
-      "id": "link-utgard-oaths",
-      "name": "Utgard Liberation · Baki to Thiazi",
-      "from": "oath-baki-skai",
-      "to": "oath-thiazi",
-      "kind": "oath",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 10, 19",
-      "note": "Toug’s Utgard pact with Baki and Ulfa prepares his duel with Logi and his legal bargain with Thiazi to free the smith’s human slaves.",
-      "refs": [
-        "wk-w10",
-        "wk-w16",
-        "wk-w19"
-      ],
-      "label": "slave picks"
-    },
-    {
-      "id": "link-blood-1-2",
-      "name": "Blood Chain 1→2 · Fire Blood Repaid",
-      "from": "blood-baki-able",
-      "to": "blood-toug-baki",
-      "kind": "blood",
-      "books": [],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 33; The Wizard ch. 4",
-      "note": "Having drunk Baki’s Fire Aelf blood at Sheerwall, Able repays the debt through Toug’s human vein—turning the blood flow back toward Aelfrice.",
-      "refs": [
-        "wk-k33",
-        "wk-w04"
-      ],
-      "label": "repaid"
-    },
-    {
-      "id": "link-blood-2-3",
-      "name": "Blood Chain 2→3 · Cup Passed to Svon",
-      "from": "blood-toug-baki",
-      "to": "blood-baki-svon",
-      "kind": "blood",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 4, 12",
-      "note": "Restored by Toug, Baki later bleeds into Utgard wine for Toug’s sake; Toug gives the cup to wounded Svon instead, altering the young prince.",
-      "refs": [
-        "wk-w04",
-        "wk-w12"
-      ],
-      "label": "wine cup"
-    },
-    {
-      "id": "link-blood-3-4",
-      "name": "Blood Chain 3→4 · Embodiment at Greenflood",
-      "from": "blood-baki-svon",
-      "to": "blood-art-disiri",
-      "kind": "blood",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 12, 40",
-      "note": "From secret healing cups in Utgard’s dark, the blood cycle culminates openly beside Greenflood as Art’s blood gives Queen Disiri lasting human body.",
-      "refs": [
-        "wk-w12",
-        "wk-w40"
-      ],
-      "label": "final"
-    },
-    {
-      "id": "link-blood-1-4",
-      "name": "Blood Inversion · Aelf to Human Reversed",
-      "from": "blood-art-disiri",
-      "to": "blood-baki-able",
-      "kind": "blood",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 33; The Wizard ch. 40",
-      "note": "Closes the symmetry across both volumes: Aelf blood that made Able more than mortal in Sheerwall reverses into human blood making Disiri human.",
-      "refs": [
-        "wk-k33",
-        "wk-w40"
-      ],
-      "label": "inverted"
-    },
-    {
-      "id": "link-seam-drakoritter",
-      "name": "Post-Skai Voice · Revenant and POV Slips",
-      "from": "claim-pov-slips",
-      "to": "hyp-dead-drakoritter",
-      "kind": "seam",
-      "books": [],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 3, 16, 20",
-      "note": "Able’s twenty unshown Skai years coincide with the novel’s sudden shift into third-person Toug and Svon chapters, punctured by first-person narrator slips.",
-      "refs": [
-        "wk-w03",
-        "wk-w16",
-        "wk-w20"
-      ]
-    },
-    {
-      "id": "link-seam-open",
-      "name": "Withheld Justice · Gilling and Vacant Crown",
-      "from": "claim-open-endings",
-      "to": "hyp-gilling-murder",
-      "kind": "seam",
-      "books": [
-        "The Wizard"
-      ],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 27, 40",
-      "note": "Just as Able declines to convict Garvaon for Gilling’s death, his closing letter leaves Celidon’s succession and surviving rivals unjudged.",
-      "refs": [
-        "wk-w27",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "link-seam-split",
-      "name": "Split Beings · Garsecg and Escan’s Double",
-      "from": "claim-escan-double",
-      "to": "hyp-garsecg-setr",
-      "kind": "seam",
-      "books": [],
-      "lenses": [
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 66; The Wizard ch. 35",
-      "note": "Escan leaving a seated rapturous self behind in Aelfrice illuminates how one royal dragon can walk both Aelfrice’s stairs as Garsecg and Muspel as Setr.",
-      "refs": [
-        "wk-k66",
-        "wk-w11",
-        "wk-w35"
-      ]
-    },
-    {
-      "id": "link-seam-changeling",
-      "name": "Frame Admission · Changeling and Glossaries",
-      "from": "claim-glossaries",
-      "to": "hyp-changeling",
-      "kind": "seam",
-      "books": [],
-      "lenses": [
-        "open-mysteries",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "surface-knight",
-        "changeling-ben"
-      ],
-      "locator": "The Wizard Glossary, ch. 22, 40",
-      "note": "The second volume’s own glossary states flatly that Disiri swapped Bold Berthold’s brother for Able, anchoring the helm’s final campfire revelation.",
-      "refs": [
-        "wk-w-gloss",
-        "wk-w22",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "link-hyp-drak-skai",
-      "name": "Skai Arc · Compact to Bright Shadow",
-      "from": "oath-valfather",
-      "to": "helm-valfather",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "open-mysteries",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 24, 36, 40",
-      "note": "Under the dead-hero reading, breaking Valfather’s non-power oath leads straight to Greenflood’s iron visor stripping the Skai king down to light.",
-      "refs": [
-        "wk-w24",
-        "wk-w36",
-        "wk-w40"
-      ],
-      "only_in_hypothesis": "dead-drakoritter"
-    },
-    {
-      "id": "link-hyp-drak-hero",
-      "name": "Shadow God to Returned Hero",
-      "from": "helm-valfather",
-      "to": "hyp-dead-drakoritter",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "open-mysteries",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 22, 40",
-      "note": "If Skai stands ten-thousandfold below Elysion, Valfather’s gift of return leaves Able walking between living knighthood and spectral afterlife.",
-      "refs": [
-        "wk-w22",
-        "wk-w35",
-        "wk-w40"
-      ],
-      "only_in_hypothesis": "dead-drakoritter"
-    },
-    {
-      "id": "link-hyp-drak-gylf",
-      "name": "Broken Oath to Wild Hunt Hound",
-      "from": "oath-valfather",
-      "to": "helm-gylf",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "open-mysteries",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "dead-drakoritter"
-      ],
-      "locator": "The Wizard ch. 39–40",
-      "note": "Defying Valfather’s compact to heal the drained golden Skai hound draws Valfather’s personal gratitude at Greenflood’s fire.",
-      "refs": [
-        "wk-w39",
-        "wk-w40"
-      ],
-      "only_in_hypothesis": "dead-drakoritter"
-    },
-    {
-      "id": "link-hyp-ben-oath-blood",
-      "name": "Baki’s Pact to First Blood Debt",
-      "from": "oath-baki-skai",
-      "to": "blood-baki-able",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 33; The Wizard ch. 4, 10",
-      "note": "Baki’s Utgard worship oath weaves Toug and Able into one mirrored blood circuit, linking Aelf liberation to human embodiment.",
-      "refs": [
-        "wk-k33",
-        "wk-w04",
-        "wk-w10"
-      ],
-      "only_in_hypothesis": "changeling-ben"
-    },
-    {
-      "id": "link-hyp-ben-blood-helm",
-      "name": "Art’s Blood to Disiri’s True Sight",
-      "from": "blood-art-disiri",
-      "to": "helm-disiri",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "blood-blades",
-        "true-sight"
-      ],
-      "hypothesis_ids": [
-        "changeling-ben"
-      ],
-      "locator": "The Wizard ch. 40",
-      "note": "Art’s arm-blood overturns what Setr’s helm first reveals, converting Kulili’s mud-and-leaves maiden into a bride whose reflection holds steady.",
-      "refs": [
-        "wk-w40"
-      ],
-      "only_in_hypothesis": "changeling-ben"
-    },
-    {
-      "id": "link-hyp-ben-frame",
-      "name": "Campfire Vision to Changeling Knot",
-      "from": "helm-berthold-ben",
-      "to": "hyp-changeling",
-      "kind": "conditional",
-      "books": [],
-      "lenses": [
-        "true-sight",
-        "open-mysteries"
-      ],
-      "hypothesis_ids": [
-        "changeling-ben"
-      ],
-      "locator": "The Knight ch. 1; The Wizard ch. 40",
-      "note": "Replacing Bold Berthold with Ben beside young Gerda under Setr’s helm binds the changeling cradle swap directly to the letter’s opening campfire.",
-      "refs": [
-        "wk-k01",
-        "wk-w-gloss",
-        "wk-w40"
-      ],
-      "only_in_hypothesis": "changeling-ben"
-    }
-  ],
   "lenses": [
     {
       "id": "all",
@@ -2621,397 +1075,1763 @@
       "label": "Readings and seams"
     }
   ],
-  "presets": [
+  "items": [
     {
-      "id": "all-ledger",
-      "label": "Full board",
-      "lens_id": "all",
-      "hypothesis_id": "surface-knight",
-      "note": "Board preset highlighting Full board under the surface-knight reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "blood-and-blades",
-      "label": "Blood and blades",
-      "lens_id": "blood-blades",
-      "hypothesis_id": "surface-knight",
-      "note": "Board preset highlighting Blood and blades under the surface-knight reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "true-sight-helm",
-      "label": "True-sight helm",
-      "lens_id": "true-sight",
-      "hypothesis_id": "changeling-ben",
-      "note": "Board preset highlighting True-sight helm under the changeling-ben reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "open-mysteries",
-      "label": "Open mysteries",
-      "lens_id": "open-mysteries",
-      "hypothesis_id": "dead-drakoritter",
-      "note": "Board preset highlighting Open mysteries under the dead-drakoritter reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    }
-  ],
-  "tours": [
-    {
-      "id": "oaths-tour-the-knight-weapons-and-relics-of-the-knight",
-      "volume": "the-knight",
-      "book_title": "The Knight",
-      "name": "Weapons and relics of The Knight",
-      "major": true,
-      "time": "The Knight · Ch. 1–69",
-      "note": "Follows Able’s cut bow, Parka’s fate-thread bowstring, Ravd’s broken sword, Mori’s steel mace, and the drawing of Eterne from the Griffin’s well.",
-      "refs": [
-        "wk-k01",
-        "wk-k04",
-        "wk-k16",
-        "wk-k51",
-        "wk-k68",
-        "wk-k69"
+      "id": "lens-surface-knight",
+      "name": "Surface chronicle",
+      "category": "lens_card",
+      "hypothesis_ids": [
+        "surface-knight"
       ],
-      "visits": [
-        {
-          "id": "ob1-rel/bow",
-          "item_id": "relic-bow",
-          "place": "Spiny-Orange Bow",
-          "label": "Spiny-orange bow and three seeds",
-          "locator": "The Knight · Ch. 1–2",
-          "note": "Parka turns the boy’s cut stave into an unstrung bow and hands him three seeds that carry his fate across Mythgarthr.",
-          "refs": [
-            "wk-k01",
-            "wk-k02"
-          ]
-        },
-        {
-          "id": "ob1-rel/bowstring",
-          "item_id": "relic-bowstring",
-          "place": "Parka’s Bowstring",
-          "label": "Parka’s whispering cord",
-          "locator": "The Knight · Ch. 1, 51",
-          "note": "Wound from Parka’s loom in Aelfrice, the cord splits a target boulder and brings down a mountain cliff before Beel’s embassy.",
-          "refs": [
-            "wk-k01",
-            "wk-k51"
-          ]
-        },
-        {
-          "id": "ob1-rel/battlemaid",
-          "item_id": "relic-battlemaid",
-          "place": "Battlemaid",
-          "label": "Ravd’s stamped blade",
-          "locator": "The Knight · Ch. 4, 14",
-          "note": "Sir Ravd’s sword breaks in the outlaw raid; Able recovers the hilt from Jer’s cave before turning south toward the sea.",
-          "refs": [
-            "wk-k04",
-            "wk-k14"
-          ]
-        },
-        {
-          "id": "ob1-rel/swordbreaker",
-          "item_id": "relic-swordbreaker",
-          "place": "Sword Breaker",
-          "label": "Mori’s steel mace",
-          "locator": "The Knight · Ch. 16, 20, 69",
-          "note": "Bought in Irringsmouth and kept oiled in cedar aboard Western Trader, the mace shatters a mutinous captain’s blade and passes to Toug.",
-          "refs": [
-            "wk-k16",
-            "wk-k20",
-            "wk-k69"
-          ]
-        },
-        {
-          "id": "ob1-rel/eterne",
-          "item_id": "relic-eterne",
-          "place": "Eterne",
-          "label": "Eterne drawn from cold water",
-          "locator": "The Knight · Ch. 68–69",
-          "note": "Diving beneath the Grotto of the Griffin yields golden armor and the mother of swords just before Grengarm strikes aloft.",
-          "refs": [
-            "wk-k68",
-            "wk-k69"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "oaths-tour-the-knight-oaths-and-first-blood-of-the-knight",
-      "volume": "the-knight",
-      "book_title": "The Knight",
-      "name": "Oaths and first blood of The Knight",
-      "major": false,
-      "time": "The Knight · Ch. 7–69",
-      "note": "Traces the sworn promises binding Able to Disiri, Kulili, Fire Aelf Baki, Duke Marder, Sir Garvaon, and Valkyrie Alvit.",
+      "locator": "The Knight ch. 1; The Wizard ch. 40",
+      "note": "Reads the two volumes as Art’s direct report from Aelfrice: a living boy grown into a knight, keeping oaths until love and blood claim him.",
       "refs": [
-        "wk-k09",
-        "wk-k27",
-        "wk-k33",
+        "wk-k01",
         "wk-k34",
-        "wk-k57",
-        "wk-k69"
+        "wk-w40"
       ],
-      "visits": [
-        {
-          "id": "ob1-oath/disiri",
-          "item_id": "oath-disiri",
-          "place": "Disiri’s Accolade",
-          "label": "Moss-Aelf accolade",
-          "locator": "The Knight · Ch. 7–9",
-          "note": "Moss-Aelf Queen Disiri restores Able’s held-back years, dubs him knight in Aelfrice, and claims young Toug out of mortal seasons.",
-          "refs": [
-            "wk-k07",
-            "wk-k09"
-          ]
-        },
-        {
-          "id": "ob1-oath/kulili",
-          "item_id": "oath-kulili",
-          "place": "Sea Aelf Vow",
-          "label": "Root truce in the abyss",
-          "locator": "The Knight · Ch. 27",
-          "note": "Floating under Glas’s freezing pool, Able bargains with coiled Kulili and learns how the Aelf were shaped after humans above.",
-          "refs": [
-            "wk-k27"
-          ]
-        },
-        {
-          "id": "ob1-oath/baki-blood",
-          "item_id": "blood-baki-able",
-          "place": "1 · Baki → Able",
-          "label": "Midnight blood at Sheerwall",
-          "locator": "The Knight · Ch. 33",
-          "note": "Broken in Sheerwall’s Marshal’s Tower, Able drinks Fire Aelf Baki’s burning blood and heals overnight, opening the four-part blood chain.",
-          "refs": [
-            "wk-k33"
-          ]
-        },
-        {
-          "id": "ob1-oath/marder",
-          "item_id": "oath-marder",
-          "place": "Marder’s pass oath",
-          "label": "Holding the pass until ice",
-          "locator": "The Knight · Ch. 34, 43",
-          "note": "Swearing fealty to Duke Marder commits the green knight to guard Celidon’s northern mountain pass until harbor ice forms.",
-          "refs": [
-            "wk-k34",
-            "wk-k43"
-          ]
-        },
-        {
-          "id": "ob1-oath/garvaon",
-          "item_id": "oath-garvaon",
-          "place": "Garvaon’s Boon",
-          "label": "Boon barring courtship",
-          "locator": "The Knight · Ch. 57",
-          "note": "Spending an owed boon beside Pouk’s pass ashes, widower Garvaon forbids Able from courting bride-tribute Lady Idnn.",
-          "refs": [
-            "wk-k57"
-          ]
-        },
-        {
-          "id": "ob1-oath/alvit",
-          "item_id": "oath-alvit",
-          "place": "Alvit’s battle oath",
-          "label": "Alvit catches falling Able",
-          "locator": "The Knight · Ch. 69",
-          "note": "Tumbling inverted from dying Grengarm’s back, Able falls straight into Valkyrie Alvit’s saddle and rides upward into Skai.",
-          "refs": [
-            "wk-k69"
-          ]
-        }
-      ]
+      "title": "Surface chronicle",
+      "text": "Able’s letter to Ben"
     },
     {
-      "id": "oaths-tour-the-wizard-blood-chain-and-greenflood-swap",
-      "volume": "the-wizard",
-      "book_title": "The Wizard",
-      "name": "Blood chain and Greenflood swap",
-      "major": true,
-      "time": "The Wizard · Ch. 3–40",
-      "note": "Follows Cloud’s sky gift, the three Volume 2 blood covenants, Uri’s stolen Sixth Fate blade, and King Arnthor’s fatal swap at Greenflood.",
+      "id": "lens-dead-drakoritter",
+      "name": "Dead Skai Hero",
+      "category": "lens_card",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 69; The Wizard ch. 3, 20, 40",
+      "note": "Tracks Alvit’s lift, Mani and Uri calling Able dead, Valfather letting him return, and the helm shrinking Valfather into a bright shadow.",
       "refs": [
+        "wk-k69",
         "wk-w03",
-        "wk-w04",
-        "wk-w12",
-        "wk-w34",
+        "wk-w20",
+        "wk-w22",
+        "wk-w40"
+      ],
+      "title": "Dead Skai Hero",
+      "text": "Returned from Skai",
+      "highlight_hypothesis_id": "dead-drakoritter"
+    },
+    {
+      "id": "lens-changeling-ben",
+      "name": "Changeling and helm",
+      "category": "lens_card",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 3; The Wizard Glossary, ch. 22, 40",
+      "note": "Follows Disiri’s cradle swap, Mag’s scroll on Glas, four blood covenants, and the campfire helm vision replacing Bold Berthold with Ben.",
+      "refs": [
+        "wk-k03",
+        "wk-w-gloss",
+        "wk-w22",
+        "wk-w38",
+        "wk-w40"
+      ],
+      "title": "Changeling and helm",
+      "text": "Swapped brothers",
+      "highlight_hypothesis_id": "changeling-ben"
+    },
+    {
+      "id": "relic-eterne",
+      "name": "Eterne",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 68–69; The Wizard ch. 26, 33, 39",
+      "note": "Mother of Swords pulled from the Grotto well; summons spectral knights and phantom longships, resists King Arnthor’s hand, and returns for Greenflood.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k68",
+        "wk-k69",
+        "wk-w26",
+        "wk-w33",
         "wk-w39",
         "wk-w40"
       ],
-      "visits": [
-        {
-          "id": "ob2-bld/valfather",
-          "item_id": "oath-valfather",
-          "place": "Valfather’s Compact",
-          "label": "Restraint compact from Skai",
-          "locator": "The Wizard · Ch. 3, 36",
-          "note": "Valfather lends winged Cloud on condition Able restrain his Skai powers, a promise Able breaks to raise snow at Redhall’s besieged gate.",
-          "refs": [
-            "wk-w03",
-            "wk-w36"
-          ]
-        },
-        {
-          "id": "ob2-bld/toug-baki",
-          "item_id": "blood-toug-baki",
-          "place": "2 · Toug → Baki",
-          "label": "Toug revives wounded Baki",
-          "locator": "The Wizard · Ch. 4",
-          "note": "In Bymir’s dark barn, Toug cups his own human blood for dying Baki, reversing Sheerwall’s debt and binding her oath to him.",
-          "refs": [
-            "wk-w04"
-          ]
-        },
-        {
-          "id": "ob2-bld/baki-svon",
-          "item_id": "blood-baki-svon",
-          "place": "3 · Baki → Svon",
-          "label": "Blood slipped into Svon’s cup",
-          "locator": "The Wizard · Ch. 12",
-          "note": "During Utgard’s winter siege, Baki drops Fire Aelf blood into Sir Svon’s wine to mend him before the dark hall melee.",
-          "refs": [
-            "wk-w12"
-          ]
-        },
-        {
-          "id": "ob2-bld/sixth-fate",
-          "item_id": "relic-sixth-fate",
-          "place": "Sixth Fate blade",
-          "label": "Ice-Aelf sword traded for Eterne",
-          "locator": "The Wizard · Ch. 34, 39–40",
-          "note": "Uri steals the thirsting blade from seven chains; Arnthor trades Eterne back for it at Greenflood and dies slaying the Black Caan.",
-          "refs": [
-            "wk-w34",
-            "wk-w39",
-            "wk-w40"
-          ]
-        },
-        {
-          "id": "ob2-bld/art-disiri",
-          "item_id": "blood-art-disiri",
-          "place": "4 · Art → Disiri",
-          "label": "Art feeds Disiri lasting flesh",
-          "locator": "The Wizard · Ch. 40",
-          "note": "After Greenflood’s victory, Art feeds Disiri his own blood until Setr’s helm reflects a living woman beside the stream.",
-          "refs": [
-            "wk-w40"
-          ]
-        }
+      "title": "Eterne",
+      "text": "Well → Able → Arnthor",
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
       ]
     },
     {
-      "id": "oaths-tour-the-wizard-setrs-old-helm-visions",
-      "volume": "the-wizard",
-      "book_title": "The Wizard",
-      "name": "Setr’s Old Helm visions",
-      "major": false,
-      "time": "The Wizard · Ch. 27–40",
-      "note": "Steps through every glamour stripped away by Setr’s iron helm across Redhall, Kingsdoom’s lists, and the Greenflood ford.",
+      "id": "custody-eterne",
+      "name": "Eterne · River battle",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 39–40",
+      "note": "Swapped back to Able in the royal pavilion, Eterne deals bloodless twilight wounds at Greenflood and leads phantom knights against the Osterling dragon.",
       "refs": [
-        "wk-w27",
-        "wk-w30",
-        "wk-w31",
+        "wk-w39",
         "wk-w40"
       ],
-      "visits": [
-        {
-          "id": "ob2-hlm/helm",
-          "item_id": "relic-helm",
-          "place": "Setr’s Old Helm",
-          "label": "Borda brings Setr’s iron helm",
-          "locator": "The Wizard · Ch. 27, 40",
-          "note": "Received at Redhall and finally sunk into dawn-lit Greenflood, the battered iron helm strips illusions from spirits, beasts, and gods.",
-          "refs": [
-            "wk-w27",
-            "wk-w40"
-          ]
-        },
-        {
-          "id": "ob2-hlm/uri-baki",
-          "item_id": "helm-uri-baki",
-          "place": "Uri & Baki · coals and flame",
-          "label": "Fire Aelf exposed as coal",
-          "locator": "The Wizard · Ch. 28, 30",
-          "note": "Looking through the visor exposes glowing Uri and Baki as dark coals and offal shaped by Kulili’s craft.",
-          "refs": [
-            "wk-w28",
-            "wk-w30"
-          ]
-        },
-        {
-          "id": "ob2-hlm/org",
-          "item_id": "helm-org",
-          "place": "Org · swarming cellar vermin",
-          "label": "Cellar ogre seen as vermin",
-          "locator": "The Wizard · Ch. 30–31",
-          "note": "Beneath the helm’s gaze, unseen cellar servant Org shifts into a swarming predator that sends King Arnthor fleeing upstairs.",
-          "refs": [
-            "wk-w30",
-            "wk-w31"
-          ]
-        },
-        {
-          "id": "ob2-hlm/gylf",
-          "item_id": "helm-gylf",
-          "place": "Gylf · golden Skai hound",
-          "label": "Shaggy dog revealed in gold",
-          "locator": "The Wizard · Ch. 31",
-          "note": "Where mortals see a gaunt black hound, the iron helm shows Skai’s golden hunter walking at Able’s heel.",
-          "refs": [
-            "wk-w31"
-          ]
-        },
-        {
-          "id": "ob2-hlm/valfather",
-          "item_id": "helm-valfather",
-          "place": "Valfather · bright shadow",
-          "label": "Valfather’s bright shadow",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Above Greenflood’s battlefield, the helm reduces even Skai’s high sovereign to a bright shadow cast down from higher realms.",
-          "refs": [
-            "wk-w40"
-          ]
-        },
-        {
-          "id": "ob2-hlm/disiri",
-          "item_id": "helm-disiri",
-          "place": "Disiri · mud → living bride",
-          "label": "Mud spirit turned living bride",
-          "locator": "The Wizard · Ch. 40",
-          "note": "First revealed as mossy river clay, Disiri stands reflected as a true mortal bride once she drinks Art’s blood.",
-          "refs": [
-            "wk-w40"
-          ]
-        },
-        {
-          "id": "ob2-hlm/ben",
-          "item_id": "helm-berthold-ben",
-          "place": "Berthold → Ben & Gerda",
-          "label": "Berthold glimpsed as Ben",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Seeing rejuvenated Bold Berthold beside young Gerda as Ben by a campfire triggers the opening sentence of Volume 1.",
-          "refs": [
-            "wk-w40"
-          ]
-        }
+      "label": "River battle",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
       ]
+    },
+    {
+      "id": "relic-sixth-fate",
+      "name": "Sixth Fate blade",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 34, 36, 37, 39–40",
+      "note": "Blood-thirsting Ice-Aelf blade stolen by Uri from a seven-chained chest; blazes gray light in Arnthor’s grip to fulfill the old Caan’s sixth fate.",
+      "refs": [
+        "wk-w34",
+        "wk-w35",
+        "wk-w36",
+        "wk-w37",
+        "wk-w39",
+        "wk-w40"
+      ],
+      "title": "Sixth Fate blade",
+      "text": "Chest → Uri → Arnthor",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "custody-sixth-fate",
+      "name": "Sixth Fate Blade · Slays Black Caan",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 39–40",
+      "note": "Dreaming of a lake of blood, the swapped sword cuts down the Black Caan at Greenflood’s shore moments before King Arnthor dies.",
+      "refs": [
+        "wk-w39",
+        "wk-w40"
+      ],
+      "label": "Slays Black Caan",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "relic-bow",
+      "name": "Spiny-Orange Bow",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1–3, 31, 51",
+      "note": "Self-shaping bow cut from a Mossmen tree on the America–Aelfrice border, linking Able’s first debt to Berthold’s cut stump and both campaigns.",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k03",
+        "wk-k31",
+        "wk-k51"
+      ],
+      "title": "Spiny-Orange Bow",
+      "text": "America → Celidon",
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "custody-bow",
+      "name": "Spiny-Orange Bow · Three Seeds",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1–3",
+      "note": "Alongside the bow, Parka’s three black seeds root Mythgarthr in Aelfrice soil—starting with the hidden seed Able waters on Bluestone Island.",
+      "refs": [
+        "wk-k01",
+        "wk-k02",
+        "wk-k03"
+      ],
+      "label": "Three seeds",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "relic-swordbreaker",
+      "name": "Sword Breaker",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 15, 20, 69; The Wizard ch. 15",
+      "note": "Unfileable Lothuring steel-bar mace bought from Master Mori; shatters the Osterling captain’s blade, survives in Kerl’s cedar chest, and passes to Sir Toug.",
+      "refs": [
+        "wk-k15",
+        "wk-k18",
+        "wk-k20",
+        "wk-k28",
+        "wk-k69",
+        "wk-w15"
+      ],
+      "title": "Sword Breaker",
+      "text": "Mori → Able → Toug",
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "custody-swordbreaker",
+      "name": "Sword Breaker · Sir Toug’s Arm",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 69; The Wizard ch. 15, 36",
+      "note": "Reclaimed after Wistan confiscates it, the mace anchors Toug’s rise as Able’s knightly double through Utgard, Glas, and the Redhall gate.",
+      "refs": [
+        "wk-k69",
+        "wk-w15",
+        "wk-w36"
+      ],
+      "label": "Sir Toug’s arm",
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "relic-bowstring",
+      "name": "Parka’s Bowstring",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1, 51–52; The Wizard ch. 19, 26, 40",
+      "note": "Fate-thread bitten off living human lives by Parka of Kleos; murmurs modern American voices, collapses a mountain cliff, and returns to Able at Greenflood.",
+      "refs": [
+        "wk-k01",
+        "wk-k51",
+        "wk-k52",
+        "wk-w19",
+        "wk-w26",
+        "wk-w40"
+      ],
+      "title": "Parka’s Bowstring",
+      "text": "Parka → Able → Vil",
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "custody-bowstring",
+      "name": "Parka’s Bowstring · Strangles Setr",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 26, 40",
+      "note": "Taken and later gifted to blind conjurer Vil, the fate-thread strangles Setr on Aelfrice’s shore before Vil hands it back once healed.",
+      "refs": [
+        "wk-w26",
+        "wk-w40"
+      ],
+      "label": "Strangles Setr",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "relic-battlemaid",
+      "name": "Battlemaid",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 4, 6, 14, 34",
+      "note": "Lion-pommeled blade forged by Lut for Sir Ravd; exposes boy-Able’s illiteracy, proves Ravd’s ambush death when Ulfa finds it broken, and vanishes.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-k04",
+        "wk-k06",
+        "wk-k14",
+        "wk-k34"
+      ],
+      "title": "Battlemaid",
+      "text": "Lut → Ravd → Ulfa",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "custody-battlemaid",
+      "name": "Battlemaid · Lost After Outlaws’ Cave",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 14–15; The Wizard ch. 19",
+      "note": "Unmentioned after Glennidam, the broken blade echoes later when Sir Toug sights a golden-lion phantom after Svon invokes Ravd.",
+      "refs": [
+        "wk-k14",
+        "wk-k15",
+        "wk-w19"
+      ],
+      "label": "Lost · Knight 15",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "relic-cloud",
+      "name": "Cloud",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 3, 5, 28, 38, 40",
+      "note": "Horned white flying steed gifted by Valfather—explicitly not a horse—who crosses air and Dream, returns via Lothur, and measures Able’s Skai favor.",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w03",
+        "wk-w05",
+        "wk-w28",
+        "wk-w38",
+        "wk-w40"
+      ],
+      "title": "Cloud",
+      "text": "Valfather → Able → Skai",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "cloud"
+      ]
+    },
+    {
+      "id": "custody-cloud",
+      "name": "Cloud · Recalled to Skai",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 36, 40",
+      "note": "When Valfather’s voice booms overhead at Greenflood’s ford, Cloud leaps skyward forever, sealing the price of Able’s broken weather-oath.",
+      "refs": [
+        "wk-w36",
+        "wk-w40"
+      ],
+      "label": "Recalled to Skai",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "cloud"
+      ]
+    },
+    {
+      "id": "relic-helm",
+      "name": "Setr’s Old Helm",
+      "category": "relic",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 27–30, 36–40",
+      "note": "Rusty Jotunland helm brought via giantess Borda and recognized by Arnthor as Setr’s; grants unsparing spiritual true-sight across every world.",
+      "refs": [
+        "wk-w27",
+        "wk-w28",
+        "wk-w30",
+        "wk-w36",
+        "wk-w37",
+        "wk-w40"
+      ],
+      "title": "Setr’s Old Helm",
+      "text": "Setr → Borda → Able",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "custody-helm",
+      "name": "Setr’s Old Helm · Cast in River",
+      "category": "custody_outcome",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "Only when Disiri’s dawn reflection remains a flesh-and-blood woman beneath the iron visor does Art toss the helm into Greenflood.",
+      "refs": [
+        "wk-w40"
+      ],
+      "label": "Cast in river",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "oath-disiri",
+      "name": "Disiri’s Accolade",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 7, 9",
+      "note": "After taking a drop of Able’s blood to release his manhood, Queen Disiri binds him to win Eterne and obey her in all things, then knights him.",
+      "refs": [
+        "wk-k07",
+        "wk-k08",
+        "wk-k09"
+      ],
+      "title": "Disiri’s Accolade",
+      "text": "Knight 7, 9 · Quest & fealty",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "able_art",
+        "disiri"
+      ]
+    },
+    {
+      "id": "oath-kulili",
+      "name": "Sea Aelf Vow",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 21, 27, 30",
+      "note": "Wounded on the Western Sea, Able leaps to Aelfrice and nods to Garsecg, swearing to fight root-mother Kulili—only to withhold enmity when meeting her.",
+      "refs": [
+        "wk-k21",
+        "wk-k22",
+        "wk-k27",
+        "wk-k30"
+      ],
+      "title": "Sea Aelf Vow",
+      "text": "Knight 21, 30 · War on Kulili",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "able_art",
+        "kulili"
+      ]
+    },
+    {
+      "id": "oath-alvit",
+      "name": "Alvit’s battle oath",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 69",
+      "note": "Falling from Grengarm’s sky, Able pledges to defend Skai against Winter and Old Night even if every leader falls, sealed by Alvit’s iron-and-fire kiss.",
+      "refs": [
+        "wk-k69"
+      ],
+      "title": "Alvit’s battle oath",
+      "text": "Knight 69 · Winter & Old Night",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ],
+      "entity_ids": [
+        "able_art",
+        "alvit"
+      ]
+    },
+    {
+      "id": "oath-valfather",
+      "name": "Valfather’s Compact",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 5, 24, 36–37, 40",
+      "note": "Forbids Able from using Skai power in Mythgarthr; he breaks it to chill Redhall for Idnn’s Skjaldmeyjar and again to heal eight companions at Greenflood.",
+      "refs": [
+        "wk-w05",
+        "wk-w24",
+        "wk-w36",
+        "wk-w37",
+        "wk-w40"
+      ],
+      "title": "Valfather’s Compact",
+      "text": "Wizard 5–37 · Broken at Redhall",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ],
+      "entity_ids": [
+        "able_art",
+        "valfather"
+      ]
+    },
+    {
+      "id": "oath-marder",
+      "name": "Marder’s pass oath",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 34, 48; The Wizard ch. 13–14",
+      "note": "Able swears fealty at Sheerwall and vows to hold the northern pass until ice seals Forcetti Bay; Marder releases him only after riding as Black Knight.",
+      "refs": [
+        "wk-k34",
+        "wk-k48",
+        "wk-w13",
+        "wk-w14"
+      ],
+      "title": "Marder’s pass oath",
+      "text": "Knight 34–Wizard 14 · Hold pass",
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "able_art",
+        "marder"
+      ]
+    },
+    {
+      "id": "oath-garvaon",
+      "name": "Garvaon’s Boon",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 53, 57–58",
+      "note": "Winning an archery wager on the mountain trail, Sir Garvaon spends his reserved boon to bar Able from courting Lady Idnn—exposing his own quiet devotion.",
+      "refs": [
+        "wk-k53",
+        "wk-k57",
+        "wk-k58"
+      ],
+      "title": "Garvaon’s Boon",
+      "text": "Knight 53, 57 · Bars Idnn suit",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "able_art",
+        "garvaon"
+      ]
+    },
+    {
+      "id": "oath-baki-skai",
+      "name": "Baki’s Skai Oath",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 10, 15",
+      "note": "Baki coaches Toug and Ulfa to claim her as worshipper while swearing by Skai and the Lady, freeing herself from Setr to enlist Able against Glas.",
+      "refs": [
+        "wk-w10",
+        "wk-w15"
+      ],
+      "title": "Baki’s Skai Oath",
+      "text": "Wizard 10 · Hearts’ desires",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "baki",
+        "toug"
+      ]
+    },
+    {
+      "id": "oath-thiazi",
+      "name": "Thiazi’s Slave Boon",
+      "category": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 19, 21",
+      "note": "Refusing wholesale emancipation under Utgard law, minister Thiazi awards Toug and Svon alternating picks of Logi’s slaves—freeing Etela, Lynnet, and Vil for Celidon.",
+      "refs": [
+        "wk-w19",
+        "wk-w21"
+      ],
+      "title": "Thiazi’s Slave Boon",
+      "text": "Wizard 19 · Alternating picks",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "toug",
+        "lord_thiazi"
+      ]
+    },
+    {
+      "id": "blood-baki-able",
+      "name": "1 · Baki → Able",
+      "category": "blood_covenant",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 33",
+      "note": "Battered in Forcetti’s lists, Able drinks Fire Aelf Baki’s hot blood at Sheerwall; he heals overnight as his diction shifts toward formal knightly gravity.",
+      "refs": [
+        "wk-k33",
+        "wk-k34"
+      ],
+      "title": "1 · Baki → Able",
+      "text": "Knight 33 · Lists healing",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "baki",
+        "able_art"
+      ]
+    },
+    {
+      "id": "blood-toug-baki",
+      "name": "2 · Toug → Baki",
+      "category": "blood_covenant",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 4",
+      "note": "Able directs young Toug to feed Baki human blood at Bymir’s Farm, instantly mending her broken spine and softening her coppery skin toward human flesh.",
+      "refs": [
+        "wk-w04"
+      ],
+      "title": "2 · Toug → Baki",
+      "text": "Wizard 4 · Fire-blood repaid",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "toug",
+        "baki"
+      ]
+    },
+    {
+      "id": "blood-baki-svon",
+      "name": "3 · Baki → Svon",
+      "category": "blood_covenant",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 12, 36",
+      "note": "Baki pours her own fire-blood into wine meant for Toug during Utgard’s dark melee; Toug gives the cup to wounded Svon, fueling Svon’s golden stature.",
+      "refs": [
+        "wk-w12",
+        "wk-w36"
+      ],
+      "title": "3 · Baki → Svon",
+      "text": "Wizard 12 · Utgard wine cup",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "baki",
+        "svon"
+      ]
+    },
+    {
+      "id": "blood-art-disiri",
+      "name": "4 · Art → Disiri",
+      "category": "blood_covenant",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "After Setr’s helm shows Disiri as mud and leaves by Greenflood’s fire, Art opens his arm and feeds her deep gulps until she stands embodied.",
+      "refs": [
+        "wk-w40"
+      ],
+      "title": "4 · Art → Disiri",
+      "text": "Wizard 40 · Embodies Queen",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ],
+      "entity_ids": [
+        "able_art",
+        "disiri"
+      ]
+    },
+    {
+      "id": "sight-valfather",
+      "name": "Helm witness · diminished Skai light",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 44; The Wizard ch. 35, 40",
+      "note": "Echoes Valfather kneeling before Kleos exile Michael and Escan’s scale placing Skai at a ten-thousandth fraction of Elysion.",
+      "refs": [
+        "wk-k44",
+        "wk-w35",
+        "wk-w40"
+      ],
+      "label": "One-eyed Skai king",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "open-mysteries"
+      ],
+      "entity_ids": [
+        "valfather"
+      ]
+    },
+    {
+      "id": "helm-valfather",
+      "name": "Valfather · bright shadow",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "At Greenflood’s campfire, the mighty one-eyed lord of Skai dwindles under Setr’s helm into a bright shadow and nothing more, then fades from sight.",
+      "refs": [
+        "wk-w40"
+      ],
+      "title": "Valfather · bright shadow",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "open-mysteries"
+      ],
+      "entity_ids": [
+        "valfather"
+      ]
+    },
+    {
+      "id": "sight-gylf",
+      "name": "Helm witness · Wild Hunt hound",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 11; The Wizard ch. 39–40",
+      "note": "Gylf’s golden true form explains why double chains barely hold him and why Valfather personally thanks Able for healing the hound.",
+      "refs": [
+        "wk-k11",
+        "wk-w39",
+        "wk-w40"
+      ],
+      "label": "Gaunt black storm-dog",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "gylf"
+      ]
+    },
+    {
+      "id": "helm-gylf",
+      "name": "Gylf · golden Skai hound",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 30, 39",
+      "note": "Where mortals see a huge storm-found dog, the helm shows a golden Skai hound with carnelian eyes—and later reveals how sorely battle drained his jaws.",
+      "refs": [
+        "wk-w30",
+        "wk-w39"
+      ],
+      "title": "Gylf · golden Skai hound",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "gylf"
+      ]
+    },
+    {
+      "id": "sight-uri-baki",
+      "name": "Helm witness · molded by Kulili",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 27; The Wizard ch. 28, 36",
+      "note": "Baki vanishes the moment Able puts the helm on at Redhall, confirming Kulili’s confession that she sculpted Aelf from clay, trees, and beasts.",
+      "refs": [
+        "wk-k27",
+        "wk-w28",
+        "wk-w36"
+      ],
+      "label": "Fire Aelf glamour",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "uri",
+        "baki"
+      ]
+    },
+    {
+      "id": "helm-uri-baki",
+      "name": "Uri & Baki · coals and flame",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 30, 36",
+      "note": "Beneath the iron visor, radiant Fire Aelf collapse into their base stuff: Uri burns as flame and rotting tripes, while Baki shows earth, coals, and beast-flesh.",
+      "refs": [
+        "wk-w30",
+        "wk-w36"
+      ],
+      "title": "Uri & Baki · coals and flame",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "uri",
+        "baki"
+      ]
+    },
+    {
+      "id": "sight-org",
+      "name": "Helm witness · cellar predator",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 40–41; The Wizard ch. 30, 33",
+      "note": "Even when unseen in Utgard’s dark or Thortower’s lowest cell, Org’s swarming nature accounts for King Arnthor’s instant retreat up the dungeon stair.",
+      "refs": [
+        "wk-k40",
+        "wk-k41",
+        "wk-w30",
+        "wk-w33"
+      ],
+      "label": "Unseen cellar shadow",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "org"
+      ]
+    },
+    {
+      "id": "helm-org",
+      "name": "Org · swarming cellar vermin",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 30",
+      "note": "The chameleon cellar ogre who guarded Svon and ate Able’s jailer stands exposed beneath Setr’s helm as a creeping mass of swarming vermin.",
+      "refs": [
+        "wk-k41",
+        "wk-w12",
+        "wk-w30",
+        "wk-w33"
+      ],
+      "title": "Org · swarming cellar vermin",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight"
+      ],
+      "entity_ids": [
+        "org"
+      ]
+    },
+    {
+      "id": "sight-disiri",
+      "name": "Helm witness · river holds human",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "Because the river glass still reflects a young woman and grim warrior before and after he discards the helm, the blood-embodiment is real.",
+      "refs": [
+        "wk-w40"
+      ],
+      "label": "Moss-Aelf queen",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "disiri"
+      ]
+    },
+    {
+      "id": "helm-disiri",
+      "name": "Disiri · mud → living bride",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "First shown as a mud-and-leaves scarecrow, Disiri drinks Art’s arm-blood until dawn’s river reflection holds a living woman even while the helm stays on.",
+      "refs": [
+        "wk-k07",
+        "wk-w08",
+        "wk-w40"
+      ],
+      "title": "Disiri · mud → living bride",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "blood-blades"
+      ],
+      "entity_ids": [
+        "disiri"
+      ]
+    },
+    {
+      "id": "sight-berthold-ben",
+      "name": "Helm witness · opens The Knight",
+      "category": "helm_glamour_witness",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1; The Wizard ch. 40",
+      "note": "Pays off the letter’s opening sentence—glimpsing Ben by a campfire after battle—and compels Art to compose both volumes from Aelfrice.",
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "label": "Healed Bold Berthold",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "helm-berthold-ben",
+      "name": "Berthold → Ben & Gerda",
+      "category": "helm_true_sight",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1; The Wizard ch. 40",
+      "note": "Looking past the flames through Setr’s helm, Art sees healed Bold Berthold vanish and his own Earth brother Ben sitting beside rejuvenated Gerda.",
+      "refs": [
+        "wk-k01",
+        "wk-k03",
+        "wk-w40"
+      ],
+      "title": "Berthold → Ben & Gerda",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "hyp-dead-drakoritter",
+      "name": "Dead Hero Returned",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 69; The Wizard ch. 3, 20, 22",
+      "note": "Able insists he lives because he bleeds and eats, yet valkyrie Alvit lifts the slain, Mani and Uri call him dead, and Valfather says he let him return.",
+      "refs": [
+        "wk-k69",
+        "wk-w03",
+        "wk-w20",
+        "wk-w22"
+      ],
+      "title": "Dead Hero Returned",
+      "text": "Living knight or Skai revenant",
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "claim-pov-slips",
+      "name": "Composite POV Slips",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 1–2, 5, 16, 20",
+      "note": "Third-person Utgard chapters focalize Toug, Svon, and Mani, yet slips like “my old sword belt” and “we were silhouetted” betray Art writing every page.",
+      "refs": [
+        "wk-w01",
+        "wk-w02",
+        "wk-w05",
+        "wk-w16",
+        "wk-w20"
+      ],
+      "title": "Composite POV Slips",
+      "text": "“My old sword belt” in Toug",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "hyp-gilling-murder",
+      "name": "Gilling’s Two Wounds",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 12, 20, 25–27",
+      "note": "King Gilling takes two stabs in Utgard’s dark; Able declines to name a culprit already lifted to Skai and nods to Mani’s whisper: “Wasn’t it for love?”",
+      "refs": [
+        "wk-w12",
+        "wk-w20",
+        "wk-w25",
+        "wk-w26",
+        "wk-w27"
+      ],
+      "title": "Gilling’s Two Wounds",
+      "text": "Garvaon’s love or dark melee",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "claim-open-endings",
+      "name": "Unresolved succession",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 36, 40",
+      "note": "Arnthor’s hidden pyre leaves Celidon crownless while the fates of Gaynor, Morcaine, Woddet, Hela, Leort, Smiler, and Org stay deliberately unclosed.",
+      "refs": [
+        "wk-w36",
+        "wk-w38",
+        "wk-w40"
+      ],
+      "title": "Unresolved succession",
+      "text": "Vacant throne & open fates",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "hyp-garsecg-setr",
+      "name": "Garsecg vs. Setr",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 22, 26, 66; The Wizard ch. 11, 26",
+      "note": "Glossaries equate Garsecg with Setr’s Aelf alias, yet blue-glass wingless Garsecg holds flying Setr in his jaws in dream and splits royal witness accounts.",
+      "refs": [
+        "wk-k22",
+        "wk-k26",
+        "wk-k66",
+        "wk-w11",
+        "wk-w26",
+        "wk-w33"
+      ],
+      "title": "Garsecg vs. Setr",
+      "text": "One dragon or two aspects",
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "claim-escan-double",
+      "name": "Escan’s Aelfrice Double",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 35–36",
+      "note": "After kneeling to Niflheim’s most low god, Earl Marshal Escan leaves a rapturous counterpart feasting in Aelfrice and quietly names bastard Payn heir to Sevengates.",
+      "refs": [
+        "wk-w29",
+        "wk-w35",
+        "wk-w36"
+      ],
+      "title": "Escan’s Aelfrice Double",
+      "text": "Seated self & Payn’s heirship",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "hyp-changeling",
+      "name": "Art / Able / Ben",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1, 3, 44; The Wizard ch. 22, 38, 40",
+      "note": "Michael says Able’s mother never knew him, Mag’s Glas scroll claims both sons, Lynnet carries Mag’s voice, and Art signs the letter Arthur Ormsby.",
+      "refs": [
+        "wk-k01",
+        "wk-k03",
+        "wk-k44",
+        "wk-w22",
+        "wk-w38",
+        "wk-w40"
+      ],
+      "title": "Art / Able / Ben",
+      "text": "Changeling swap vs. helm sight",
+      "lens_ids": [
+        "open-mysteries",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "claim-glossaries",
+      "name": "Two Aelfrice Glossaries",
+      "category": "letter_folio",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight Glossary; The Wizard Glossary",
+      "note": "Compiled after Greenflood, both glossaries spoil Arnthor’s dragon blood, define Nerthis before Able meets her, and admit Disiri swapped Berthold’s brother for Able.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss",
+        "wk-w03"
+      ],
+      "title": "Two Aelfrice Glossaries",
+      "text": "Post-plot frame & swap note",
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "link-eterne-swordbreaker",
+      "from_id": "relic-eterne",
+      "to_id": "relic-swordbreaker",
+      "name": "Eterne → Sword Breaker · Toug Doubling",
+      "kind": "custody",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 68–69",
+      "note": "Moments after drawing Eterne from the Griffin well, Able passes Sword Breaker to mute Toug, launching Toug’s parallel rise as a knight.",
+      "refs": [
+        "wk-k68",
+        "wk-k69"
+      ],
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-eterne-sixth-fate",
+      "from_id": "relic-eterne",
+      "to_id": "relic-sixth-fate",
+      "name": "Eterne ⇄ Sixth Fate · Royal Pavilion Swap",
+      "kind": "custody",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 39",
+      "note": "Inside the royal pavilion before Greenflood, King Arnthor returns Eterne and takes Uri’s thirsting Ice-Aelf sword, which blazes gray in his hand.",
+      "refs": [
+        "wk-w39"
+      ],
+      "label": "swap",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "link-bow-bowstring",
+      "from_id": "relic-bow",
+      "to_id": "relic-bowstring",
+      "name": "Spiny-Orange Bow ⇄ Parka’s Bowstring",
+      "kind": "custody",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 51–52",
+      "note": "Strung onto the self-forming spiny-orange bow during Beel’s archery match, Parka’s humming fate-thread splits solid rock and drops a cliff face.",
+      "refs": [
+        "wk-k51",
+        "wk-k52"
+      ],
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-aelf-oaths",
+      "from_id": "oath-disiri",
+      "to_id": "oath-kulili",
+      "name": "Aelfrice Covenants · Disiri to Kulili",
+      "kind": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 9, 21, 27",
+      "note": "Both Aelfrice oaths bind Able downward: Disiri’s quest sends him across the Western Sea, where the Sea Aelf extract his vow against Kulili.",
+      "refs": [
+        "wk-k09",
+        "wk-k21",
+        "wk-k27"
+      ],
+      "label": "sea vow",
+      "work_ids": [
+        "the-knight"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-skai-oaths",
+      "from_id": "oath-alvit",
+      "to_id": "oath-valfather",
+      "name": "Skai Covenants · Alvit to Valfather",
+      "kind": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 69; The Wizard ch. 5, 24",
+      "note": "Alvit’s battle oath wins Able twenty years in Skai, whose strict non-power compact then strips him of divine aid upon returning to Mythgarthr.",
+      "refs": [
+        "wk-k69",
+        "wk-w05",
+        "wk-w24"
+      ],
+      "label": "Skai return",
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "link-celidon-oaths",
+      "from_id": "oath-marder",
+      "to_id": "oath-garvaon",
+      "name": "Celidon Compacts · Marder to Garvaon",
+      "kind": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Knight ch. 34, 48, 57",
+      "note": "Duke Marder’s feudal service puts Able on Lord Beel’s northern road, where Garvaon’s reserved boon walls off any courtship of Lady Idnn.",
+      "refs": [
+        "wk-k34",
+        "wk-k48",
+        "wk-k57"
+      ],
+      "label": "north road",
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-utgard-oaths",
+      "from_id": "oath-baki-skai",
+      "to_id": "oath-thiazi",
+      "name": "Utgard Liberation · Baki to Thiazi",
+      "kind": "oath",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 10, 19",
+      "note": "Toug’s Utgard pact with Baki and Ulfa prepares his duel with Logi and his legal bargain with Thiazi to free the smith’s human slaves.",
+      "refs": [
+        "wk-w10",
+        "wk-w16",
+        "wk-w19"
+      ],
+      "label": "slave picks",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-blood-1-2",
+      "from_id": "blood-baki-able",
+      "to_id": "blood-toug-baki",
+      "name": "Blood Chain 1→2 · Fire Blood Repaid",
+      "kind": "blood",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 33; The Wizard ch. 4",
+      "note": "Having drunk Baki’s Fire Aelf blood at Sheerwall, Able repays the debt through Toug’s human vein—turning the blood flow back toward Aelfrice.",
+      "refs": [
+        "wk-k33",
+        "wk-w04"
+      ],
+      "label": "repaid",
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-blood-2-3",
+      "from_id": "blood-toug-baki",
+      "to_id": "blood-baki-svon",
+      "name": "Blood Chain 2→3 · Cup Passed to Svon",
+      "kind": "blood",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 4, 12",
+      "note": "Restored by Toug, Baki later bleeds into Utgard wine for Toug’s sake; Toug gives the cup to wounded Svon instead, altering the young prince.",
+      "refs": [
+        "wk-w04",
+        "wk-w12"
+      ],
+      "label": "wine cup",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades"
+      ]
+    },
+    {
+      "id": "link-blood-3-4",
+      "from_id": "blood-baki-svon",
+      "to_id": "blood-art-disiri",
+      "name": "Blood Chain 3→4 · Embodiment at Greenflood",
+      "kind": "blood",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 12, 40",
+      "note": "From secret healing cups in Utgard’s dark, the blood cycle culminates openly beside Greenflood as Art’s blood gives Queen Disiri lasting human body.",
+      "refs": [
+        "wk-w12",
+        "wk-w40"
+      ],
+      "label": "final",
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "link-blood-1-4",
+      "from_id": "blood-art-disiri",
+      "to_id": "blood-baki-able",
+      "name": "Blood Inversion · Aelf to Human Reversed",
+      "kind": "blood",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 33; The Wizard ch. 40",
+      "note": "Closes the symmetry across both volumes: Aelf blood that made Able more than mortal in Sheerwall reverses into human blood making Disiri human.",
+      "refs": [
+        "wk-k33",
+        "wk-w40"
+      ],
+      "label": "inverted",
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "link-seam-drakoritter",
+      "from_id": "claim-pov-slips",
+      "to_id": "hyp-dead-drakoritter",
+      "name": "Post-Skai Voice · Revenant and POV Slips",
+      "kind": "seam",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 3, 16, 20",
+      "note": "Able’s twenty unshown Skai years coincide with the novel’s sudden shift into third-person Toug and Svon chapters, punctured by first-person narrator slips.",
+      "refs": [
+        "wk-w03",
+        "wk-w16",
+        "wk-w20"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "link-seam-open",
+      "from_id": "claim-open-endings",
+      "to_id": "hyp-gilling-murder",
+      "name": "Withheld Justice · Gilling and Vacant Crown",
+      "kind": "seam",
+      "hypothesis_ids": [
+        "surface-knight",
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 27, 40",
+      "note": "Just as Able declines to convict Garvaon for Gilling’s death, his closing letter leaves Celidon’s succession and surviving rivals unjudged.",
+      "refs": [
+        "wk-w27",
+        "wk-w40"
+      ],
+      "work_ids": [
+        "the-wizard"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "link-seam-split",
+      "from_id": "claim-escan-double",
+      "to_id": "hyp-garsecg-setr",
+      "name": "Split Beings · Garsecg and Escan’s Double",
+      "kind": "seam",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 66; The Wizard ch. 35",
+      "note": "Escan leaving a seated rapturous self behind in Aelfrice illuminates how one royal dragon can walk both Aelfrice’s stairs as Garsecg and Muspel as Setr.",
+      "refs": [
+        "wk-k66",
+        "wk-w11",
+        "wk-w35"
+      ],
+      "lens_ids": [
+        "open-mysteries"
+      ]
+    },
+    {
+      "id": "link-seam-changeling",
+      "from_id": "claim-glossaries",
+      "to_id": "hyp-changeling",
+      "name": "Frame Admission · Changeling and Glossaries",
+      "kind": "seam",
+      "hypothesis_ids": [
+        "surface-knight",
+        "changeling-ben"
+      ],
+      "locator": "The Wizard Glossary, ch. 22, 40",
+      "note": "The second volume’s own glossary states flatly that Disiri swapped Bold Berthold’s brother for Able, anchoring the helm’s final campfire revelation.",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w22",
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "open-mysteries",
+        "true-sight"
+      ]
+    },
+    {
+      "id": "link-hyp-drak-skai",
+      "from_id": "oath-valfather",
+      "to_id": "helm-valfather",
+      "name": "Skai Arc · Compact to Bright Shadow",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 24, 36, 40",
+      "note": "Under the dead-hero reading, breaking Valfather’s non-power oath leads straight to Greenflood’s iron visor stripping the Skai king down to light.",
+      "refs": [
+        "wk-w24",
+        "wk-w36",
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "open-mysteries",
+        "true-sight"
+      ],
+      "only_hypothesis_id": "dead-drakoritter"
+    },
+    {
+      "id": "link-hyp-drak-hero",
+      "from_id": "helm-valfather",
+      "to_id": "hyp-dead-drakoritter",
+      "name": "Shadow God to Returned Hero",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 22, 40",
+      "note": "If Skai stands ten-thousandfold below Elysion, Valfather’s gift of return leaves Able walking between living knighthood and spectral afterlife.",
+      "refs": [
+        "wk-w22",
+        "wk-w35",
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "open-mysteries",
+        "true-sight"
+      ],
+      "only_hypothesis_id": "dead-drakoritter"
+    },
+    {
+      "id": "link-hyp-drak-gylf",
+      "from_id": "oath-valfather",
+      "to_id": "helm-gylf",
+      "name": "Broken Oath to Wild Hunt Hound",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "dead-drakoritter"
+      ],
+      "locator": "The Wizard ch. 39–40",
+      "note": "Defying Valfather’s compact to heal the drained golden Skai hound draws Valfather’s personal gratitude at Greenflood’s fire.",
+      "refs": [
+        "wk-w39",
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "open-mysteries",
+        "true-sight"
+      ],
+      "only_hypothesis_id": "dead-drakoritter"
+    },
+    {
+      "id": "link-hyp-ben-oath-blood",
+      "from_id": "oath-baki-skai",
+      "to_id": "blood-baki-able",
+      "name": "Baki’s Pact to First Blood Debt",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 33; The Wizard ch. 4, 10",
+      "note": "Baki’s Utgard worship oath weaves Toug and Able into one mirrored blood circuit, linking Aelf liberation to human embodiment.",
+      "refs": [
+        "wk-k33",
+        "wk-w04",
+        "wk-w10"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "open-mysteries"
+      ],
+      "only_hypothesis_id": "changeling-ben"
+    },
+    {
+      "id": "link-hyp-ben-blood-helm",
+      "from_id": "blood-art-disiri",
+      "to_id": "helm-disiri",
+      "name": "Art’s Blood to Disiri’s True Sight",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "changeling-ben"
+      ],
+      "locator": "The Wizard ch. 40",
+      "note": "Art’s arm-blood overturns what Setr’s helm first reveals, converting Kulili’s mud-and-leaves maiden into a bride whose reflection holds steady.",
+      "refs": [
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "blood-blades",
+        "true-sight"
+      ],
+      "only_hypothesis_id": "changeling-ben"
+    },
+    {
+      "id": "link-hyp-ben-frame",
+      "from_id": "helm-berthold-ben",
+      "to_id": "hyp-changeling",
+      "name": "Campfire Vision to Changeling Knot",
+      "kind": "conditional",
+      "hypothesis_ids": [
+        "changeling-ben"
+      ],
+      "locator": "The Knight ch. 1; The Wizard ch. 40",
+      "note": "Replacing Bold Berthold with Ben beside young Gerda under Setr’s helm binds the changeling cradle swap directly to the letter’s opening campfire.",
+      "refs": [
+        "wk-k01",
+        "wk-w-gloss",
+        "wk-w40"
+      ],
+      "lens_ids": [
+        "true-sight",
+        "open-mysteries"
+      ],
+      "only_hypothesis_id": "changeling-ben"
     }
   ]
 }

@@ -1,83 +1,67 @@
 {
-  "version": 1,
-  "group": "dracula",
+  "version": 2,
+  "layer": "research",
   "summary": "Secondary scholarship, working notes, real gazetteer coordinates, and Whitby site records cross-checked against the frozen 29-unit Constable 1897 primary baseline.",
-  "tracks": {
-    "R1_variant_editions": [
-      {
-        "id": "r1-draculas-guest",
-        "finding": "Excised opening chapter published posthumously as Dracula's Guest (1914) sets a Walpurgis Nacht storm outside Munich; Stoker's typeset Closing Note changed 'Eleven years ago' to 'Seven years ago' late in proofing.",
-        "layer": "variant_edition",
-        "adopted_in_primary_text": false,
-        "refs": [
-          "dr-res-guest",
-          "dr-note"
-        ]
-      }
-    ],
-    "R2_authorial_paratexts": [
-      {
-        "id": "r2-rosenbach",
-        "finding": "Stoker's 1890-1896 working notes at the Rosenbach Museum confirm real Victorian railway timetables, Whitby churchyard epitaphs, and British Museum folklore research — without a personal visit to Transylvania.",
-        "layer": "authorial_paratext",
-        "adopted_in_primary_text": false,
-        "refs": [
-          "dr-res-rosenbach"
-        ]
-      }
-    ],
-    "R3_historical_gazetteer": [
-      {
-        "id": "r3-castle-location",
-        "finding": "Castle Dracula is explicitly set above the Borgo/Tihuța Pass in northern Transylvania near Bukovina and Moldavia — not Bran Castle in southern Transylvania.",
-        "layer": "historical_gazetteer",
-        "adopted_in_primary_text": true,
-        "refs": [
-          "dr-ch01",
-          "dr-ch27",
-          "dr-res-miller"
-        ]
-      }
-    ],
-    "R4_material_culture": [
-      {
-        "id": "r4-dmitry-whitby",
-        "finding": "The October 1885 wreck of the Russian schooner Dmitry on Whitby's Tate Hill Sands carrying silver sand inspired the Demeter. Stoker studied East Cliff, Abbey ruins, and the 199 steps in 1890.",
-        "layer": "scholarly_consensus",
-        "adopted_in_primary_text": true,
-        "refs": [
-          "dr-ch07",
-          "dr-res-whitby",
-          "dr-res-rosenbach"
-        ]
-      },
-      {
-        "id": "r4-victorian-tech",
-        "finding": "Pitman shorthand, portable typewriter with manifold carbon paper, Edison wax-cylinder phonograph, Bradshaw's Guide, Great Northern freight, and Orient Express ground every document and leg.",
-        "layer": "scholarly_consensus",
-        "adopted_in_primary_text": true,
-        "refs": [
-          "dr-ch05",
-          "dr-ch08",
-          "dr-ch17",
-          "dr-ch25",
-          "dr-res-rosenbach"
-        ]
-      }
-    ],
-    "R5_scholarly_disputes": [
-      {
-        "id": "r5-year-debate",
-        "finding": "Elizabeth Miller favors 1893 from weekday matches and topical references (Charcot, Westminster Gazette); Leslie Klinger highlights 'Seven years ago' in an 1897 novel implying 1890. Both hypotheses remain visible.",
-        "layer": "scholarly_dispute",
-        "adopted_in_primary_text": true,
-        "refs": [
-          "dr-ch14",
-          "dr-note",
-          "dr-res-miller",
-          "dr-res-klinger"
-        ]
-      }
-    ]
-  }
+  "findings": [
+    {
+      "id": "r1-draculas-guest",
+      "kind": "edition",
+      "note": "Excised opening chapter published posthumously as Dracula's Guest (1914) sets a Walpurgis Nacht storm outside Munich; Stoker's typeset Closing Note changed 'Eleven years ago' to 'Seven years ago' late in proofing.",
+      "refs": [
+        "dr-res-guest",
+        "dr-note"
+      ]
+    },
+    {
+      "id": "r2-rosenbach",
+      "kind": "author",
+      "note": "Stoker's 1890-1896 working notes at the Rosenbach Museum confirm real Victorian railway timetables, Whitby churchyard epitaphs, and British Museum folklore research — without a personal visit to Transylvania.",
+      "refs": [
+        "dr-res-rosenbach"
+      ]
+    },
+    {
+      "id": "r3-castle-location",
+      "kind": "gazetteer",
+      "note": "Castle Dracula is explicitly set above the Borgo/Tihuța Pass in northern Transylvania near Bukovina and Moldavia — not Bran Castle in southern Transylvania.",
+      "refs": [
+        "dr-ch01",
+        "dr-ch27",
+        "dr-res-miller"
+      ]
+    },
+    {
+      "id": "r4-dmitry-whitby",
+      "kind": "consensus",
+      "note": "The October 1885 wreck of the Russian schooner Dmitry on Whitby's Tate Hill Sands carrying silver sand inspired the Demeter. Stoker studied East Cliff, Abbey ruins, and the 199 steps in 1890.",
+      "refs": [
+        "dr-ch07",
+        "dr-res-whitby",
+        "dr-res-rosenbach"
+      ]
+    },
+    {
+      "id": "r4-victorian-tech",
+      "kind": "consensus",
+      "note": "Pitman shorthand, portable typewriter with manifold carbon paper, Edison wax-cylinder phonograph, Bradshaw's Guide, Great Northern freight, and Orient Express ground every document and leg.",
+      "refs": [
+        "dr-ch05",
+        "dr-ch08",
+        "dr-ch17",
+        "dr-ch25",
+        "dr-res-rosenbach"
+      ]
+    },
+    {
+      "id": "r5-year-debate",
+      "kind": "dispute",
+      "note": "Elizabeth Miller favors 1893 from weekday matches and topical references (Charcot, Westminster Gazette); Leslie Klinger highlights 'Seven years ago' in an 1897 novel implying 1890. Both hypotheses remain visible.",
+      "refs": [
+        "dr-ch14",
+        "dr-note",
+        "dr-res-miller",
+        "dr-res-klinger"
+      ]
+    }
+  ]
 }

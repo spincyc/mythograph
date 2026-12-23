@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "wuthering-heights",
   "group": "wuthering-heights",
   "title": "Wuthering Heights",
@@ -102,5 +102,290 @@
       "ep-ghost-ambiguity",
       "ep-nelly-eavesdrop"
     ]
+  },
+  "tours": [
+    {
+      "id": "tour-earnshaw-inheritance",
+      "name": "Earnshaw & Heights Inheritance",
+      "note": "Trace how an impulsive Liverpool adoption turns Hindley’s debt into Heathcliff’s mortgage over the 1500 house.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-earnshaw-inheritance/old-mr-earnshaw",
+          "entity_id": "old-mr-earnshaw",
+          "label": "Patriarch who walked to Liverpool",
+          "locator": "Ch. 4-5",
+          "note": "Carries young Heathcliff home inside his greatcoat, alienates Hindley, and dies in his chimney-corner chair.",
+          "refs": [
+            "wh-ch04",
+            "wh-ch05"
+          ]
+        },
+        {
+          "id": "tour-earnshaw-inheritance/hindley-earnshaw",
+          "entity_id": "hindley-earnshaw",
+          "label": "Bitter heir who mortgaged the Heights",
+          "locator": "Ch. 4-9, 13, 17",
+          "note": "Degrades Heathcliff after inheriting, collapses into drink when Frances dies, and loses every yard of land to debt.",
+          "refs": [
+            "wh-ch04",
+            "wh-ch06",
+            "wh-ch09",
+            "wh-ch17",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-earnshaw-inheritance/heathcliff",
+          "entity_id": "heathcliff",
+          "label": "Foundling who seized Heights and Grange",
+          "locator": "Ch. 1-17, 20-21, 27-34",
+          "note": "Bears only one name, vanishes three years, captures both estates by mortgage and forced marriage, then dies staring at the open lattice.",
+          "refs": [
+            "wh-ch01",
+            "wh-ch04",
+            "wh-ch10",
+            "wh-ch17",
+            "wh-ch29",
+            "wh-ch34",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-earnshaw-inheritance/hareton-earnshaw",
+          "entity_id": "hareton-earnshaw",
+          "label": "Disinherited heir bearing the lintel name",
+          "locator": "Ch. 8-9, 17-18, 24, 30-34",
+          "note": "Born heir to Wuthering Heights, kept rough and unlettered by Heathcliff, yet learns to read and wins Cathy.",
+          "refs": [
+            "wh-ch08",
+            "wh-ch17",
+            "wh-ch24",
+            "wh-ch32",
+            "wh-ch34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-linton-entailment",
+      "name": "Linton Entailment & Capture",
+      "note": "Follow the tail-male settlement through Isabella’s elopement, Linton’s coerced will, and Green’s paid delay.",
+      "stops": [
+        {
+          "id": "tour-linton-entailment/old-mr-linton",
+          "entity_id": "old-mr-linton",
+          "label": "Magistrate who entailed the Grange",
+          "locator": "Ch. 6, 9, 28",
+          "note": "Bars Heathcliff from the drawing room, lectures Hindley on neglect, and settles the Grange on his male line.",
+          "refs": [
+            "wh-ch06",
+            "wh-ch09",
+            "wh-ch28",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-linton-entailment/edgar-linton",
+          "entity_id": "edgar-linton",
+          "label": "Scholarly magistrate devoted to two Catherines",
+          "locator": "Ch. 6-12, 15-16, 18-28",
+          "note": "Marries Catherine, raises young Cathy inside the Grange library, and dies before Mr. Green amends his will.",
+          "refs": [
+            "wh-ch06",
+            "wh-ch09",
+            "wh-ch15",
+            "wh-ch28",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-linton-entailment/isabella-linton",
+          "entity_id": "isabella-linton",
+          "label": "Eloped bride whose son carried the entail",
+          "locator": "Ch. 6, 10-14, 17-19",
+          "note": "Infatuated with Heathcliff, endures brutal weeks at the Heights, escapes to the south, and bears Linton.",
+          "refs": [
+            "wh-ch10",
+            "wh-ch13",
+            "wh-ch17",
+            "wh-ch18"
+          ]
+        },
+        {
+          "id": "tour-linton-entailment/linton-heathcliff",
+          "entity_id": "linton-heathcliff",
+          "label": "Dying minor used to capture the Grange",
+          "locator": "Ch. 17, 19-20, 23-30",
+          "note": "Lured north after Isabella’s death, wed to Cathy under duress, and pressured into willing personal property to his father.",
+          "refs": [
+            "wh-ch17",
+            "wh-ch19",
+            "wh-ch27",
+            "wh-ch30",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-linton-entailment/mr-green",
+          "entity_id": "mr-green",
+          "label": "Solicitor bribed to stall Edgar’s will",
+          "locator": "Ch. 28, 34",
+          "note": "Delays answering Edgar Linton’s dying summons so Heathcliff secures Thrushcross Grange uncontested; later dismissed before Heathcliff dies.",
+          "refs": [
+            "wh-ch28",
+            "wh-ch34",
+            "wh-res-sanger"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-second-gen-reunion",
+      "name": "Second-Generation Reunion",
+      "note": "Compare elder Catherine’s torn loyalties with her daughter’s quiet restoration of Hareton’s books and name.",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-second-gen-reunion/catherine-earnshaw",
+          "entity_id": "catherine-earnshaw",
+          "label": "Elder Catherine torn between two worlds",
+          "locator": "Ch. 3-16",
+          "note": "Runs wild with Heathcliff on the moors, marries Edgar Linton for station, and dies after giving birth to Cathy.",
+          "refs": [
+            "wh-ch03",
+            "wh-ch06",
+            "wh-ch09",
+            "wh-ch12",
+            "wh-ch16",
+            "wh-res-sanger"
+          ]
+        },
+        {
+          "id": "tour-second-gen-reunion/cathy-linton",
+          "entity_id": "cathy-linton",
+          "label": "Daughter who restores books and garden",
+          "locator": "Ch. 2, 16, 18-34",
+          "note": "Coerced into marrying dying Linton Heathcliff, endures hostile widowhood, then teaches Hareton to read.",
+          "refs": [
+            "wh-ch02",
+            "wh-ch16",
+            "wh-ch24",
+            "wh-ch27",
+            "wh-ch32",
+            "wh-ch34"
+          ]
+        },
+        {
+          "id": "tour-second-gen-reunion/hareton-earnshaw",
+          "entity_id": "hareton-earnshaw",
+          "label": "Disinherited heir bearing the lintel name",
+          "locator": "Ch. 8-9, 17-18, 24, 30-34",
+          "note": "Born heir to Wuthering Heights, kept rough and unlettered by Heathcliff, yet learns to read and wins Cathy.",
+          "refs": [
+            "wh-ch08",
+            "wh-ch17",
+            "wh-ch24",
+            "wh-ch32",
+            "wh-ch34"
+          ]
+        },
+        {
+          "id": "tour-second-gen-reunion/nelly-dean",
+          "entity_id": "nelly-dean",
+          "label": "Foster-sister, housekeeper, and chief narrator",
+          "locator": "Ch. 4-34",
+          "note": "Shares her childhood between the Heights and Hindley, moves to the Grange with Catherine, and edits the entire chronicle for Lockwood.",
+          "refs": [
+            "wh-ch04",
+            "wh-ch08",
+            "wh-ch09",
+            "wh-ch27",
+            "wh-ch32",
+            "wh-ch34"
+          ]
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "the-narrator": "The Narrator",
+      "estates-restored-hareton-cathy": "estates restored · Hareton & Cathy",
+      "custody-reversion": "Custody & reversion",
+      "full-plate": "Full Plate",
+      "heathcliff-web": "Heathcliff Web",
+      "cathy-linton-reunion": "Cathy Linton Reunion",
+      "apparition-dreams": "Apparition & dreams",
+      "third-generation": "Third Generation",
+      "nelly-lie": "Nelly’s eavesdropping lie",
+      "heathcliff-origin": "Nelly calls him a starving Liverpool orphan; later he dreams of royal ancestry. Rival: illegitimate half-brother.",
+      "custody-summary": "Wuthering Heights Mortgage Deeds: Reunited through planned 1803 marriage. Thrushcross Grange Entailment: Descends cleanly to Cathy and Hareton after May 1802. Linton’s Coerced Will: Shown once to widow Cathy after Linton dies.",
+      "heights-reversion": "Wuthering Heights Mortgage Deeds: Heathcliff leaves no new will in May 1802; Hareton reclaims his ancestral house. (Ch. 34). Thrushcross Grange Entailment: Descends cleanly to Cathy and Hareton after May 1802.",
+      "heights-dates": "Carved 1500 · 1757–1803",
+      "grange-dates": "Entailed · 1762–1803"
+    },
+    "epithets": {
+      "old-mr-earnshaw": "Patriarch",
+      "old-mrs-earnshaw": "Mistress",
+      "hindley-earnshaw": "Bitter heir",
+      "frances-earnshaw": "Consumptive bride",
+      "catherine-earnshaw": "Elder Catherine",
+      "hareton-earnshaw": "Disinherited heir",
+      "old-mr-linton": "Magistrate",
+      "old-mrs-linton": "Gentle hostess",
+      "edgar-linton": "Scholarly magistrate",
+      "isabella-linton": "Eloped bride",
+      "cathy-linton": "Sheltered daughter",
+      "heathcliff": "Foundling (?)",
+      "linton-heathcliff": "Dying minor",
+      "catherine-apparition": "Disputed waif",
+      "mr-lockwood": "Outsider tenant",
+      "nelly-dean": "Foster-sister",
+      "nellys-mother": "Earnshaw nurse",
+      "joseph": "Bitter Yorkshire retainer",
+      "zillah": "Heights housekeeper",
+      "dr-kenneth": "Blunt parish doctor",
+      "mr-green": "Gimmerton solicitor",
+      "curate-shielders": "Parish curate",
+      "michael-groom": "Groom",
+      "robert": "Footman or guard",
+      "gimmerton-sexton": "Kirkyard gravedigger",
+      "jabez-branderham": "Preacher"
+    },
+    "dates": {
+      "old-mr-earnshaw": "d. 1777",
+      "old-mrs-earnshaw": "d. c. 1773",
+      "hindley-earnshaw": "1757–1784",
+      "frances-earnshaw": "d. 1778",
+      "catherine-earnshaw": "c. 1765–1784",
+      "hareton-earnshaw": "b. 1778",
+      "old-mr-linton": "d. c. 1780",
+      "old-mrs-linton": "d. c. 1780",
+      "edgar-linton": "c. 1762–1801",
+      "isabella-linton": "c. 1765–1797",
+      "cathy-linton": "b. 1784",
+      "heathcliff": "c. 1764–1802",
+      "linton-heathcliff": "1784–1801",
+      "catherine-apparition": "1801",
+      "mr-lockwood": "fl. 1801–1802",
+      "nelly-dean": "fl. 1771–1802",
+      "nellys-mother": "fl. 1757",
+      "joseph": "fl. 1771–1802",
+      "zillah": "fl. 1797–1802",
+      "dr-kenneth": "fl. 1778–1802",
+      "mr-green": "fl. 1784–1802",
+      "curate-shielders": "fl. 1777",
+      "michael-groom": "fl. 1800",
+      "robert": "fl. 1777",
+      "gimmerton-sexton": "fl. 1784–1802",
+      "jabez-branderham": "dream"
+    },
+    "house_labels": {
+      "house-earnshaw": "Earnshaws · Heights",
+      "house-linton": "Lintons · Grange",
+      "house-heathcliff": "Heathcliff, Linton & Apparition",
+      "house-observers": "Narrator & Parish"
+    }
   }
 }

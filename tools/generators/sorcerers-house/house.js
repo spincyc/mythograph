@@ -10,7 +10,7 @@ const K = require("../../kit/shapes");
 const F = require("../../kit/figures");
 const B = require("../../kit/buildings");
 const { tidy, faults, weigh } = require("../../kit/write");
-const { loadSheetSource, buildSourceIndex, resolveCitations, scopeFilter } = require("../../kit/source");
+const { loadSheetSource, buildSourceIndex, resolveCitations, scopeFilter, sheetBooks, placeTier, tagSheet } = require("../../kit/source");
 const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
 
 const SHEET_ID = "sorcerers-house";
@@ -1017,12 +1017,12 @@ function buildScene() {
 
   // 4B. Second Floor Interior (y=325..468, 6 architectural chambers with clean timber wainscoting)
   const F2_BAYS = [
-    { name: "Closed-Window Room", l: 308, r: 430, hue: "#dad5c0" },
-    { name: "Side-Door Stairs", l: 430, r: 514, hue: "#d1c2a6" },
-    { name: "Nick’s Upstairs Room", l: 514, r: 622, hue: "#dfd0ad" },
-    { name: "Hidden Helical Stair", l: 622, r: 686, hue: "#bda989" },
-    { name: "Ieuan’s Bedroom", l: 686, r: 842, hue: "#cfb8a8" },
-    { name: "Expanding Wing", l: 842, r: 940, hue: "#c8d5cc" },
+    { room: "Closed-Window Room", l: 308, r: 430, hue: "#dad5c0" },
+    { room: "Side-Door Stairs", l: 430, r: 514, hue: "#d1c2a6" },
+    { room: "Nick’s Upstairs Room", l: 514, r: 622, hue: "#dfd0ad" },
+    { room: "Hidden Helical Stair", l: 622, r: 686, hue: "#bda989" },
+    { room: "Ieuan’s Bedroom", l: 686, r: 842, hue: "#cfb8a8" },
+    { room: "Expanding Wing", l: 842, r: 940, hue: "#c8d5cc" },
   ];
   const f2Rooms = [
     ...F2_BAYS.map((b) => [
@@ -1555,18 +1555,18 @@ const REGION_BOX = {
 };
 
 const ROUTE_TINT = {
-  "sorcerers-house-interior-rt-01": "#9d3b2d",
-  "sorcerers-house-interior-rt-02": "#c66c2b",
-  "sorcerers-house-interior-rt-03": "#3d5c5c",
-  "sorcerers-house-interior-rt-04": "#4e6c45",
-  "sorcerers-house-interior-rt-05": "#5b487a",
-  "sorcerers-house-interior-rt-06": "#733955",
-  "sorcerers-house-interior-rt-07": "#6c4a3a",
-  "sorcerers-house-interior-rt-08": "#4a3b47",
-  "sorcerers-house-interior-rt-09": "#3c6e7a",
-  "sorcerers-house-interior-rt-10": "#7e5185",
-  "sorcerers-house-interior-rt-11": "#9e6d36",
-  "sorcerers-house-interior-rt-12": "#2e5e7a",
+  "sorcerers-house/bax_dunn": "#9d3b2d",
+  "sorcerers-house/winkle_winker": "#c66c2b",
+  "sorcerers-house/zwart_black": "#3d5c5c",
+  "sorcerers-house/george_dunn": "#4e6c45",
+  "sorcerers-house/emlyn_black": "#5b487a",
+  "sorcerers-house/ieuan_black": "#733955",
+  "sorcerers-house/quorn": "#6c4a3a",
+  "sorcerers-house/nicholas_butler": "#4a3b47",
+  "sorcerers-house/doris_griffin": "#3c6e7a",
+  "sorcerers-house/orizia_pogach": "#7e5185",
+  "sorcerers-house/cathy_ruth": "#9e6d36",
+  "sorcerers-house/kate_finn": "#2e5e7a",
 };
 
 const PASSAGE_VIA = {
@@ -1634,17 +1634,18 @@ function buildPlaces(group, sheet) {
   const details = {};
 
   for (const p of scopeFilter(group.geography.places, sheet.scope.place_ids)) {
+    const tier = placeTier(sheet, p.id);
     const lay = PLACE_LAYOUT[p.id];
     if (!lay) throw new Error(`Missing PLACE_LAYOUT for ${p.id}`);
-    if (p.place_role === "settlement") {
+    if (tier === "settlement") {
       settlements[p.name] = {
         at: lay.at,
         offset: lay.offset,
         ...(p.major ? { major: true } : {}),
       };
-    } else if (p.place_role === "estimate") {
+    } else if (tier === "estimate") {
       estimates[p.name] = lay.at;
-    } else if (p.place_role === "detail") {
+    } else if (tier === "detail") {
       details[p.name] = {
         at: lay.at,
         minZoom: lay.minZoom,
@@ -1661,7 +1662,7 @@ function buildPlaces(group, sheet) {
   }
 
   const regions = {};
-  for (const reg of scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids)) {
+  for (const reg of scopeFilter(group.geography.regions, sheet.scope.region_ids)) {
     regions[reg.name] = REGION_BOX[reg.id];
   }
 
@@ -1669,8 +1670,7 @@ function buildPlaces(group, sheet) {
 }
 
 function buildRoutes(group, sheet, st) {
-  const bookSrc = group.itineraries.books.find((b) => b.id === sheet.scope.book_ids[0]);
-  if (!bookSrc) throw new Error(`Missing itinerary book ${sheet.scope.book_ids[0]}`);
+  const [bookSrc] = sheetBooks(group, SHEET_ID);
   const validEvents = new Set(group.chronology.events.map((e) => e.id));
   const validItems = new Set(group.structures.items.map((i) => i.id));
 
@@ -1678,7 +1678,7 @@ function buildRoutes(group, sheet, st) {
     bookSrc,
     routes: bookSrc.routes.map((rt) => {
       const visits = rt.visits.map((v) => {
-        for (const lk of v.cross_links || []) {
+        for (const lk of v.links || []) {
           const ev = String(lk.hash || "").match(/^#sorcerers-house-timeline\?event=(.+)$/);
           const it = String(lk.hash || "").match(/^#sorcerers-house-letters\?item=(.+)$/);
           if (ev && !validEvents.has(ev[1])) throw new Error(`Unknown timeline event ID: ${ev[1]}`);
@@ -1691,7 +1691,7 @@ function buildRoutes(group, sheet, st) {
           locator: v.locator,
           note: v.note,
           refs: st.refs(v.refs),
-          ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+          ...(v.links && v.links.length ? { links: v.links } : {}),
         };
       });
       return {
@@ -1799,6 +1799,7 @@ function buildHouse(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places, books: [book] });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

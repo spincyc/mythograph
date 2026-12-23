@@ -13,7 +13,11 @@ const {
   writeJSON,
   writeStage,
   resolveSheetDir,
+  sheetBooks,
+  sheetTours,
+  eventActors,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wizard-knight-timeline";
 
@@ -120,22 +124,22 @@ const TOUR_TINT = {
   "tl-tour-the-wizard-arts-letter-hidden-frame": "#7a5b32",
 };
 
-function renderVolumeBook(group, buildSourceIndex, volumeId) {
+function renderVolumeBook(group, buildSourceIndex, volume) {
   const bSrc = buildSourceIndex();
-  const volTours = group.chronology.tours.filter((t) => t.volume === volumeId);
+  const volTours = sheetTours(group, SHEET_ID, volume.work_id);
 
   // Preserve exact source indexing order: individual lifelines (indices 1..N-1)
   // populate visit refs first, then complete-chronology (index 0), then route refs.
   const builtVisitsByTour = new Map();
   const buildVisits = (tr) =>
-    tr.visits.map((v) => ({
+    tr.stops.map((v) => ({
       id: v.id,
       place: v.place,
       label: v.label,
       locator: v.locator,
       note: v.note,
       refs: bSrc.refs(v.refs),
-      ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+      ...(v.links ? { links: v.links } : {}),
     }));
 
   for (const tr of volTours.slice(1)) {
@@ -160,10 +164,10 @@ function renderVolumeBook(group, buildSourceIndex, volumeId) {
   });
 
   return {
-    title: volTours[0].book_title,
+    title: volume.title,
     unit: "book",
     series: group.manifest.title,
-    limits: group.chronology.book_limits[volumeId],
+    limits: volume.limits,
     sources: bSrc.list,
     routes,
   };
@@ -191,7 +195,7 @@ function buildTimeline(outBase) {
     return {
       id: er.id,
       label: er.label,
-      shortLabel: er.short_label,
+      shortLabel: sheet.wording.era_labels[er.id],
       dates: er.dates,
       t0: er.t0,
       t1: er.t1,
@@ -201,10 +205,10 @@ function buildTimeline(outBase) {
   });
 
   const axis = {
-    label: ch.axis_label,
-    ticks: sheet.clock_markers.map((tk) => ({
+    label: sheet.axis_title,
+    ticks: sheet.axis_marks.map((tk) => ({
       t: tk.t,
-      segment: ERA_TO_SEGMENT[tk.era],
+      segment: ERA_TO_SEGMENT[tk.era_id],
       label: tk.label,
       ...(tk.major ? { major: true } : {}),
     })),
@@ -215,10 +219,10 @@ function buildTimeline(outBase) {
     return {
       id: sp.id,
       label: sp.label,
-      track: sp.track,
+      track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
-      segment: ERA_TO_SEGMENT[sp.era],
+      segment: ERA_TO_SEGMENT[sp.era_id],
       kind: sp.kind,
       books: sp.books,
       note: sp.note,
@@ -232,11 +236,11 @@ function buildTimeline(outBase) {
       name: ev.name,
       t: ev.t,
       readingOrder: ev.reading_order,
-      segment: ERA_TO_SEGMENT[ev.era],
-      track: ev.track,
+      segment: ERA_TO_SEGMENT[ev.era_id],
+      track: ev.track_id,
       date: ev.calendar_date,
       kind: ev.kind,
-      actors: ev.actors,
+      actors: eventActors(group, SHEET_ID, ev),
       books: ev.books,
       ...(ev.major ? { major: true } : {}),
       ...(EVENT_MIN_ZOOM.has(eid) ? { minZoom: 1.5 } : {}),
@@ -250,8 +254,8 @@ function buildTimeline(outBase) {
   const links = ch.links.map((lk) => {
     const geom = LINK_GEOM[lk.id] || {};
     return {
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       kind: lk.kind,
       label: lk.label,
       ...(geom.curve !== undefined ? { curve: geom.curve } : {}),
@@ -270,20 +274,20 @@ function buildTimeline(outBase) {
     refs: geoSrc.refs(ch.refs),
   };
 
-  const dynamicActors = ch.actors.map((a) => ({
+  const dynamicActors = sheet.actors.map((a) => ({
     id: a.id,
     label: a.label,
     color: ACTOR_COLOR[a.id],
     kind: a.kind,
   }));
 
-  const presets = ch.presets.map((p) => ({
+  const presets = sheet.presets.map((p) => ({
     id: p.id,
     label: p.label,
     note: p.note,
     ...(p.projection ? { projection: p.projection } : {}),
     ...(p.track_ids ? { trackIds: p.track_ids } : {}),
-    ...(p.time_domain ? { domain: p.time_domain } : {}),
+    ...(p.domain ? { domain: p.domain } : {}),
     fitAxes: p.fit_axes,
   }));
 
@@ -292,7 +296,7 @@ function buildTimeline(outBase) {
     archetype: "chronicle",
     brief: briefPath(group.manifest, sheet),
     cartouche: [700, 44],
-    calendar: ch.calendar_title,
+    calendar: sheet.calendar_title,
     scale: SCALE,
     axis,
     eras,
@@ -304,7 +308,7 @@ function buildTimeline(outBase) {
     dynamic: {
       defaultProjection: "calendar-worlds",
       projections: ["calendar-worlds", "reading"],
-      timeUnit: ch.time_unit_label,
+      timeUnit: sheet.time_unit,
       actors: dynamicActors,
       presets,
     },
@@ -313,13 +317,12 @@ function buildTimeline(outBase) {
   };
 
   const regions = {};
-  sheet.region_labels.forEach((label, idx) => {
+  sheet.region_labels.forEach(({ label }, idx) => {
     regions[label] = REGION_BOX[idx];
   });
   const places = { regions };
 
-  const book01 = renderVolumeBook(group, buildSourceIndex, "the-knight");
-  const book02 = renderVolumeBook(group, buildSourceIndex, "the-wizard");
+  const [book01, book02] = sheetBooks(group, SHEET_ID).map((volume) => renderVolumeBook(group, buildSourceIndex, volume));
 
   // Editorial invariants check
   const evNotes = new Set(events.map((e) => e.note));
@@ -354,6 +357,7 @@ function buildTimeline(outBase) {
     books: ["vol-01-the-knight.json", "vol-02-the-wizard.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

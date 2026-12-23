@@ -5,7 +5,17 @@
 
 const fs = require("fs");
 const path = require("path");
-const { loadSourceGroup, loadSheetSource, buildSourceIndex, scopeFilter } = require("../../kit/source");
+const {
+  loadSourceGroup,
+  loadSheetSource,
+  buildSourceIndex,
+  scopeFilter,
+  sheetBooks,
+  sheetTours,
+  legNames,
+  placeTier,
+  eventActors,
+} = require("../../kit/source");
 
 const ROOT = path.resolve(__dirname, "../../..");
 const DATA = path.join(ROOT, "data");
@@ -23,11 +33,12 @@ const writeStage = (dir, stage = "live") => {
 
 const curly = (s) =>
   String(s || "")
-    .replace(/Magdalena/g, "Magdelena")
     .replace(/(^|[\s(\[—–-])'/g, "$1‘")
     .replace(/'/g, "’")
     .replace(/(^|[\s(\[—–-])"/g, "$1“")
     .replace(/"/g, "”");
+
+const resolveSheetDir = (sheetId, outBase) => path.join(outBase || DATA, sheetId);
 
 function loadPirateFreedomSheet(sheetId) {
   return loadSheetSource(GROUP, sheetId);
@@ -42,6 +53,12 @@ module.exports = {
   loadPirateFreedomSheet,
   buildSourceIndex,
   scopeFilter,
+  sheetBooks,
+  sheetTours,
+  legNames,
+  placeTier,
+  eventActors,
+  resolveSheetDir,
   readJSON,
   writeJSON,
   writeStage,

@@ -94,7 +94,7 @@ function book(source, at, title, places, chart, companion) {
   const optional = companion && ["diagram", "genealogy"].includes(chart);
   b.routes = list(source.routes, at + ".routes", optional ? 0 : 1).map((route, i) => {
     const loc = at + ".routes[" + i + "]";
-    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits", "major", "tint"]);
+    record(route, loc, ["name", "stops", "refs", "note", "time", "members", "aliases", "visits", "major", "tint", "entity_id"]);
     const name = string(route.name, loc + ".name");
     const stops = list(route.stops, loc + ".stops", 1);
     for (const [j, k] of stops.entries()) {
@@ -122,6 +122,12 @@ function book(source, at, title, places, chart, companion) {
       ...(route.tint === undefined ? {} : { tint: color(route.tint, loc + ".tint") }),
       note: route.note === undefined ? "" : string(route.note, loc + ".note"),
       refs,
+      // The person, or for a pair the people, in the source layer.
+      ...(route.entity_id === undefined ? {} : {
+        entity_id: Array.isArray(route.entity_id)
+          ? unique(list(route.entity_id, loc + ".entity_id", 2).map((v, j) => string(v, loc + ".entity_id[" + j + "]")), loc + ".entity_id")
+          : string(route.entity_id, loc + ".entity_id"),
+      }),
     };
     // A stop name identifies a place. An optional visit identifies this
     // occurrence, even if a new stop is inserted before it in a later edition.

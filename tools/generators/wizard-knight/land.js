@@ -13,7 +13,9 @@ const {
   writeCompactJSON,
   writeStage,
   resolveSheetDir,
+  sheetBooks,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wizard-knight-mythgarthr";
 
@@ -94,11 +96,11 @@ const DESERTS = [
 ];
 
 const ROAD_GEOM = [
-  { nameIndex: 0, kind: "highway", points: [[588, 548], [622, 496], [668, 446], [684, 424], [736, 376], [808, 328], [832, 266], [836, 204], [856, 144], [846, 102], [836, 66]] },
-  { nameIndex: 1, kind: "road", points: [[526, 294], [576, 284], [622, 262], [682, 272], [748, 268], [842, 274], [948, 276]] },
-  { nameIndex: 2, kind: "road", points: [[562, 404], [590, 438], [614, 456], [654, 444], [684, 424]] },
-  { nameIndex: 3, kind: "road", points: [[588, 548], [606, 562], [728, 546], [816, 514], [872, 498], [868, 438], [840, 366], [808, 328]] },
-  { nameIndex: 4, kind: "road", points: [[606, 562], [608, 648], [604, 718], [592, 822], [658, 804], [728, 788], [702, 892], [836, 876], [956, 846], [934, 786], [914, 728]] },
+  { roadId: "road-war-way", kind: "highway", points: [[588, 548], [622, 496], [668, 446], [684, 424], [736, 376], [808, 328], [832, 266], [836, 204], [856, 144], [846, 102], [836, 66]] },
+  { roadId: "road-river", kind: "road", points: [[526, 294], [576, 284], [622, 262], [682, 272], [748, 268], [842, 274], [948, 276]] },
+  { roadId: "road-forcetti", kind: "road", points: [[562, 404], [590, 438], [614, 456], [654, 444], [684, 424]] },
+  { roadId: "road-kingsdoom", kind: "road", points: [[588, 548], [606, 562], [728, 546], [816, 514], [872, 498], [868, 438], [840, 366], [808, 328]] },
+  { roadId: "road-southern-coast", kind: "road", points: [[606, 562], [608, 648], [604, 718], [592, 822], [658, 804], [728, 788], [702, 892], [836, 876], [956, 846], [934, 786], [914, 728]] },
   { kind: "sealane", points: [[526, 294], [444, 326], [374, 356], [332, 468], [326, 616], [364, 774], [468, 826], [592, 822]] },
   { kind: "sealane", points: [[592, 822], [494, 788], [488, 672], [498, 546], [476, 446], [562, 404]] },
 ];
@@ -223,23 +225,23 @@ const PASSAGE_VIA = {
 };
 
 const ROUTE_TINT = {
-  "mythgarthr-v1-sir-able-of-the-high-heart": "#2b5c8a",
-  "mythgarthr-v1-gylf": "#b87628",
-  "mythgarthr-v1-pouk-badeye": "#5f6e78",
-  "mythgarthr-v1-lord-beel": "#7b4c8e",
-  "mythgarthr-v1-lady-idnn": "#9a4c6e",
-  "mythgarthr-v1-sir-garvaon": "#4d6b53",
-  "mythgarthr-v1-old-man-toug": "#7a5b32",
-  "mythgarthr-v1-sir-toug": "#3d7a5c",
-  "mythgarthr-v1-bold-berthold": "#8a4b38",
-  "mythgarthr-v2-sir-able-of-the-high-heart": "#2b5c8a",
-  "mythgarthr-v2-sir-toug": "#3d7a5c",
-  "mythgarthr-v2-prince-svon": "#3b6d8c",
-  "mythgarthr-v2-queen-idnn": "#9a4c6e",
-  "mythgarthr-v2-duke-marder": "#445e4b",
-  "mythgarthr-v2-king-arnthor": "#8c5f20",
-  "mythgarthr-v2-lord-escan": "#525a82",
-  "mythgarthr-v2-princess-morcaine": "#7a3b5c",
+  "the-knight/able_art": "#2b5c8a",
+  "the-knight/gylf": "#b87628",
+  "the-knight/pouk": "#5f6e78",
+  "the-knight/lord_beel": "#7b4c8e",
+  "the-knight/idnn": "#9a4c6e",
+  "the-knight/garvaon": "#4d6b53",
+  "the-knight/old_man_toug": "#7a5b32",
+  "the-knight/toug": "#3d7a5c",
+  "the-knight/bold_berthold": "#8a4b38",
+  "the-wizard/able_art": "#2b5c8a",
+  "the-wizard/toug": "#3d7a5c",
+  "the-wizard/svon": "#3b6d8c",
+  "the-wizard/idnn": "#9a4c6e",
+  "the-wizard/marder": "#445e4b",
+  "the-wizard/arnthor": "#8c5f20",
+  "the-wizard/escan": "#525a82",
+  "the-wizard/morcaine": "#7a3b5c",
 };
 
 function renderBook(buildSourceIndex, bookSpec) {
@@ -252,7 +254,7 @@ function renderBook(buildSourceIndex, bookSpec) {
       locator: v.locator,
       note: v.note,
       refs: src.refs(v.refs),
-      ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+      ...(v.links ? { links: v.links } : {}),
     }));
     const allCiteIds = r.visits.flatMap((v) => v.refs);
     return {
@@ -277,6 +279,7 @@ function renderBook(buildSourceIndex, bookSpec) {
 
 function buildLandSpec() {
   const { group, sheet, buildSourceIndex } = loadWKSheet(SHEET_ID);
+  const { road } = sheetWords(group, SHEET_ID);
   const geoSrc = buildSourceIndex(sheet.sources);
 
   const land = {
@@ -287,7 +290,7 @@ function buildLandSpec() {
     forests: FORESTS,
     deserts: DESERTS,
     roads: ROAD_GEOM.map((r) => ({
-      ...(r.nameIndex !== undefined ? { name: sheet.route_corridor_names[r.nameIndex] } : {}),
+      ...(r.roadId ? { name: road(r.roadId) } : {}),
       kind: r.kind,
       points: r.points,
     })),
@@ -305,7 +308,7 @@ function buildLandSpec() {
       ...(isMajor ? { major: true } : {}),
       kind: place.kind,
     };
-    if (place.within) within[place.name] = place.within;
+    if (place.within_id) within[place.name] = group.byId.places.get(place.within_id).name;
   }
 
   const estimates = {};
@@ -344,9 +347,7 @@ function buildLandSpec() {
     return out;
   });
 
-  const bookSpecs = sheet.scope.book_ids.map((bid) =>
-    group.itineraries.books.find((b) => b.id === bid),
-  );
+  const bookSpecs = sheetBooks(group, SHEET_ID);
   const [book01, book02] = bookSpecs.map((b) => renderBook(buildSourceIndex, b));
 
   const geography = {
@@ -465,6 +466,7 @@ function buildLand(outBase) {
     passages: "passages.json",
     books: ["books/wk-01.json", "books/wk-02.json"],
   };
+  tagSheet(loadWKSheet(SHEET_ID).group, SHEET_ID, sheet);
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), sheet.geography);
   writeCompactJSON(path.join(dir, "land.json"), sheet.land);

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "war-worlds-timeline",
   "group": "war-worlds",
   "title": "The War of the Worlds",
@@ -48,6 +48,22 @@
     "ww-res-polyphemus"
   ],
   "scope": {
+    "entity_ids": [
+      "narrator",
+      "narrator-brother",
+      "narrator-wife",
+      "ogilvy",
+      "stent",
+      "henderson",
+      "artilleryman",
+      "curate",
+      "miss-elphinstone",
+      "mrs-elphinstone",
+      "hms-thunder-child-crew",
+      "martians",
+      "carver",
+      "lessing"
+    ],
     "era_ids": [
       "astronomical-prelude",
       "surrey-outbreak",
@@ -106,41 +122,6 @@
       "ev-reunion",
       "ev-epilogue"
     ],
-    "epistemic_thread_ids": [
-      "ep-heat-ray",
-      "ep-black-smoke",
-      "ep-gravity-error",
-      "ep-carver-bacteria",
-      "ep-sewer-delusion",
-      "ep-venus-markings"
-    ],
-    "hypothesis_ids": [
-      "bacteria-hypothesis",
-      "venus-outpost",
-      "open-reprieve",
-      "heat-ray-mirror"
-    ],
-    "entity_ids": [
-      "narrator",
-      "narrator-brother",
-      "narrator-wife",
-      "ogilvy",
-      "stent",
-      "henderson",
-      "artilleryman",
-      "curate",
-      "miss-elphinstone",
-      "mrs-elphinstone",
-      "hms-thunder-child-crew",
-      "martians",
-      "carver",
-      "lessing"
-    ],
-    "custody_chain_ids": [
-      "cust-ten-cylinders",
-      "cust-thunder-child",
-      "cust-martian-specimen"
-    ],
     "item_ids": [
       "itm-kepler-lens",
       "itm-cyl1-screw",
@@ -150,6 +131,377 @@
       "itm-aluminium-bars",
       "itm-meat-chopper",
       "itm-venus-sketch"
+    ],
+    "hypothesis_ids": [
+      "bacteria-hypothesis",
+      "venus-outpost",
+      "open-reprieve",
+      "heat-ray-mirror"
+    ],
+    "custody_chain_ids": [
+      "cust-ten-cylinders",
+      "cust-thunder-child",
+      "cust-martian-specimen"
+    ],
+    "epistemic_thread_ids": [
+      "ep-heat-ray",
+      "ep-black-smoke",
+      "ep-gravity-error",
+      "ep-carver-bacteria",
+      "ep-sewer-delusion",
+      "ep-venus-markings"
     ]
+  },
+  "tours": [
+    {
+      "id": "tour-complete-invasion",
+      "name": "Complete 21-Day Invasion",
+      "kind": "overview",
+      "note": "Track every major flare, battle, panic shift, and reversal from Ottershaw to the Epilogue.",
+      "time": "Day -10, midnight – Six years later",
+      "major": true,
+      "stops": [
+        {
+          "id": "tour-complete-invasion/ev-ottershaw-vigil-1",
+          "event_id": "ev-ottershaw-vigil",
+          "label": "Night sky warning",
+          "note": "Begin at Ogilvy’s dome watching silent green flashes streak off the Martian disk.",
+          "locator": "Book I, Ch. 1",
+          "refs": [
+            "ww-b1-ch01"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-cyl1-impact-2",
+          "event_id": "ev-cyl1-impact",
+          "label": "First landing",
+          "note": "Dawn brings a scorched metal hull half-buried in the heather pits outside Woking.",
+          "locator": "Book I, Ch. 2",
+          "refs": [
+            "ww-b1-ch02"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-heat-ray-deputation-3",
+          "event_id": "ev-heat-ray-deputation",
+          "label": "Parley incinerated",
+          "note": "Victorian faith in white flags evaporates in one invisible flash across Horsell Common.",
+          "locator": "Book I, Ch. 5",
+          "refs": [
+            "ww-b1-ch05"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-shepperton-kill-4",
+          "event_id": "ev-shepperton-kill",
+          "label": "First tripod down",
+          "note": "Ambush artillery finally pierces a hood, proving the brass giants can be destroyed.",
+          "locator": "Book I, Ch. 12",
+          "refs": [
+            "ww-b1-ch12"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-halliford-smoke-5",
+          "event_id": "ev-halliford-smoke",
+          "label": "Black Smoke falls",
+          "note": "Heavy chemical mist closes Surrey roads and pushes defeat across the Thames valley.",
+          "locator": "Book I, Ch. 15",
+          "refs": [
+            "ww-b1-ch15"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-london-alarm-6",
+          "event_id": "ev-london-alarm",
+          "label": "Great panic erupts",
+          "note": "Before Monday sunup, church bells spill six million Londoners onto every outbound lane.",
+          "locator": "Book I, Ch. 14, 16",
+          "refs": [
+            "ww-b1-ch14",
+            "ww-b1-ch16"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-thunder-child-7",
+          "event_id": "ev-thunder-child",
+          "label": "Naval last stand",
+          "note": "Off Foulness, one fearless torpedo ram buys open sea for the fleeing steamers.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-curate-death-8",
+          "event_id": "ev-curate-death",
+          "label": "Sheen turning point",
+          "note": "Starvation and panic collide inside one kitchen wall until a metal probe sweeps the house.",
+          "locator": "Book II, Ch. 4",
+          "refs": [
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-primrose-hill-9",
+          "event_id": "ev-primrose-hill",
+          "label": "Silent deliverance",
+          "note": "Microscopic Earth life succeeds where ninety-five-ton guns and fleets could not.",
+          "locator": "Book II, Ch. 8",
+          "refs": [
+            "ww-b2-ch08"
+          ]
+        },
+        {
+          "id": "tour-complete-invasion/ev-epilogue-10",
+          "event_id": "ev-epilogue",
+          "label": "Restless peace",
+          "note": "Human recovery shares a shadow with bright markings glimpsed across the evening sky.",
+          "locator": "Book II, Ch. 10",
+          "refs": [
+            "ww-b2-ch10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-narrator-lifeline",
+      "name": "Narrator’s Path",
+      "kind": "character",
+      "note": "Follow the unnamed writer from calm stargazing through burial, ruin, and quiet recovery.",
+      "time": "Day -10, midnight – Days 22-28",
+      "stops": [
+        {
+          "id": "tour-narrator-lifeline/ev-ottershaw-vigil-1",
+          "event_id": "ev-ottershaw-vigil",
+          "label": "Curious observer",
+          "note": "Starts out as a philosophical neighbour enjoying late-night astronomy with tea-time comfort.",
+          "locator": "Book I, Ch. 1",
+          "refs": [
+            "ww-b1-ch01"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-chobham-stampede-2",
+          "event_id": "ev-chobham-stampede",
+          "label": "Humbled witness",
+          "note": "Narrow escape along the common strips away casual curiosity and fuels desperate flight.",
+          "locator": "Book I, Ch. 6",
+          "refs": [
+            "ww-b1-ch06"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-leatherhead-drive-3",
+          "event_id": "ev-leatherhead-drive",
+          "label": "Painful parting",
+          "note": "Duty to his wife pulls him east; duty to a borrowed horse lures him straight back.",
+          "locator": "Book I, Ch. 10",
+          "refs": [
+            "ww-b1-ch10"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-walton-curate-4",
+          "event_id": "ev-walton-curate",
+          "label": "Burdened survivor",
+          "note": "Emerging scalded from the Thames, he inherits a collapsing companion across Middlesex.",
+          "locator": "Book I, Ch. 13",
+          "refs": [
+            "ww-b1-ch13"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-sheen-escape-5",
+          "event_id": "ev-sheen-escape",
+          "label": "Animal emergence",
+          "note": "Half a month underground leaves him blinking at a reddened suburb emptied of masters.",
+          "locator": "Book II, Ch. 5-6",
+          "refs": [
+            "ww-b2-ch05",
+            "ww-b2-ch06"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-putney-hill-6",
+          "event_id": "ev-putney-hill",
+          "label": "Refuses illusion",
+          "note": "Watching the Artilleryman drink breaks the spell of heroic underground daydreams.",
+          "locator": "Book II, Ch. 7",
+          "refs": [
+            "ww-b2-ch07"
+          ]
+        },
+        {
+          "id": "tour-narrator-lifeline/ev-reunion-7",
+          "event_id": "ev-reunion",
+          "label": "Unexpected grace",
+          "note": "Returning to cold rubble turns grief upside down beside his open French window.",
+          "locator": "Book II, Ch. 9",
+          "refs": [
+            "ww-b2-ch09"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-brother-lifeline",
+      "name": "Brother’s Sea Escape",
+      "kind": "character",
+      "note": "Trace the medical student's brisk sprint from London skepticism to the North Sea.",
+      "time": "Day 3, Sat-Sun – Day 6, Wed 5 PM",
+      "stops": [
+        {
+          "id": "tour-brother-lifeline/ev-london-sunday-1",
+          "event_id": "ev-london-sunday",
+          "label": "Paper-fed calm",
+          "note": "Sunday streets still shrug at Surrey headlines until real carts pour over Westminster.",
+          "locator": "Book I, Ch. 14",
+          "refs": [
+            "ww-b1-ch14"
+          ]
+        },
+        {
+          "id": "tour-brother-lifeline/ev-london-alarm-2",
+          "event_id": "ev-london-alarm",
+          "label": "Roused before dawn",
+          "note": "Drums from Albany Street end delay and hurl him toward packed northern tracks.",
+          "locator": "Book I, Ch. 14, 16",
+          "refs": [
+            "ww-b1-ch14",
+            "ww-b1-ch16"
+          ]
+        },
+        {
+          "id": "tour-brother-lifeline/ev-barnet-crossing-3",
+          "event_id": "ev-barnet-crossing",
+          "label": "Grit on the highway",
+          "note": "Teaming up with Miss Elphinstone keeps both sisters upright inside the crushing traffic.",
+          "locator": "Book I, Ch. 16",
+          "refs": [
+            "ww-b1-ch16"
+          ]
+        },
+        {
+          "id": "tour-brother-lifeline/ev-cyl6-wimbledon-4",
+          "event_id": "ev-cyl6-wimbledon",
+          "label": "Night sky omen",
+          "note": "Even miles north in quiet grass, green fire cuts eastward across the capital.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        },
+        {
+          "id": "tour-brother-lifeline/ev-thunder-child-5",
+          "event_id": "ev-thunder-child",
+          "label": "Foam & sacrifice",
+          "note": "Watching the torpedo ram disappear into spray closes his share of the invasion.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-artillery-curate",
+      "name": "Artilleryman & Curate",
+      "kind": "contrast",
+      "note": "Compare two human breakdowns: religious terror in Sheen versus boastful dreaming on Putney Hill.",
+      "time": "Day 3, pre-dawn – Day 20",
+      "stops": [
+        {
+          "id": "tour-artillery-curate/ev-artilleryman-window-1",
+          "event_id": "ev-artilleryman-window",
+          "label": "Sober gunner",
+          "note": "Exhausted at Maybury Hill, the driver still offers clear tactical warnings about tripods.",
+          "locator": "Book I, Ch. 11",
+          "refs": [
+            "ww-b1-ch11"
+          ]
+        },
+        {
+          "id": "tour-artillery-curate/ev-walton-curate-2",
+          "event_id": "ev-walton-curate",
+          "label": "Apocalyptic shock",
+          "note": "Weybridge’s fallen steeple convinces the clergyman resistance is hopeless sin.",
+          "locator": "Book I, Ch. 13",
+          "refs": [
+            "ww-b1-ch13"
+          ]
+        },
+        {
+          "id": "tour-artillery-curate/ev-sheen-watch-3",
+          "event_id": "ev-sheen-watch",
+          "label": "Pressure cooker",
+          "note": "Two incompatible minds share one crack in the wall while blood-feeding happens outside.",
+          "locator": "Book II, Ch. 2-3",
+          "refs": [
+            "ww-b2-ch02",
+            "ww-b2-ch03"
+          ]
+        },
+        {
+          "id": "tour-artillery-curate/ev-curate-death-4",
+          "event_id": "ev-curate-death",
+          "label": "Clergyman breaks",
+          "note": "Terror turns loud enough to summon the spider arm probing past the hearth.",
+          "locator": "Book II, Ch. 4",
+          "refs": [
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "id": "tour-artillery-curate/ev-putney-hill-5",
+          "event_id": "ev-putney-hill",
+          "label": "Gunner drifts",
+          "note": "A week of boastful planning yields only shallow mud beside cellar burgundy.",
+          "locator": "Book II, Ch. 7",
+          "refs": [
+            "ww-b2-ch07"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-all-routes",
+      "label": "All routes",
+      "note": "Display every mapped Surrey, London, and Essex journey together."
+    },
+    {
+      "id": "preset-narrator-arc",
+      "label": "Narrator only",
+      "note": "Trace the unnamed writer from Ottershaw to Maybury Hill reunion."
+    },
+    {
+      "id": "preset-brother-exodus",
+      "label": "Brother & sea",
+      "note": "Follow Regent's Park through Barnet and Chelmsford to Blackwater."
+    },
+    {
+      "id": "preset-sheen-interior",
+      "label": "Sheen siege",
+      "note": "Isolate the narrator, curate, and spider probe across the ruined house."
+    }
+  ],
+  "wording": {
+    "captions": {
+      "day-10": "Day −10",
+      "day-25": "Day 25",
+      "6-yrs": "+6 yrs",
+      "cylinders-1-7": "Cylinders #1–#7",
+      "days-5-19-siege": "Days 5–19 siege",
+      "1894-prelude": "1894 Prelude",
+      "frame-1894": "Frame & 1894",
+      "days-10-to-1": "Days −10 to −1",
+      "days-19-28": "Days 19–28",
+      "6-years": "+6 years",
+      "uncertainty": "No exact calendar year or month is printed in Book I, Ch. 1-5; Day 1 starts on a Friday morning, with Sheen spanning fifteen days inside Book II. Key seams: unstated year and month, Ch. 14–17 jump-back, six-year frame.",
+      "woking-thames": "Woking · Thames",
+      "london-foulness": "London · Foulness"
+    }
   }
 }

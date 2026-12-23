@@ -16,7 +16,10 @@ const {
   writeCompactJSON,
   writeStage,
   curly,
+  legNames,
+  sheetBooks,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "solar-blue-green";
 const PANEL_X = 960;
@@ -548,25 +551,15 @@ function buildSpec() {
   const scopedPlaces = scopeFilter(group.geography.places, sheet.scope.place_ids);
   const byPlaceId = new Map(scopedPlaces.map((p) => [p.id, p]));
   const byPlaceName = new Map(scopedPlaces.map((p) => [p.name, p]));
-  const scopedRegions = scopeFilter(group.geography.regions_of_interest, sheet.scope.region_ids);
+  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const byRegionId = new Map(scopedRegions.map((r) => [r.id, r]));
 
-  // Filter connections strictly to blue-green theater before applying sheet scope
-  // (avoids colliding with same-ID whorl connection conn-endroad-bloods-villa).
-  const bgConnsAll = group.geography.connections.filter((c) => c.theater === "blue-green");
-  const scopedConns = scopeFilter(bgConnsAll, sheet.scope.connection_ids);
+  const scopedConns = scopeFilter(group.geography.connections, sheet.scope.connection_ids);
   const connById = new Map(scopedConns.map((c) => [c.id, c]));
 
   // Build books strictly from itineraries.json in canonical manifest order.
-  const srcBooks = group.itineraries.books.filter(
-    (b) => b.sheet_id === SHEET_ID && sheet.scope.book_ids.includes(b.work_id),
-  );
-  const booksByWorkId = new Map(srcBooks.map((b) => [b.work_id, b]));
-  const orderedBooks = sheet.scope.book_ids.map((wid) => {
-    const bk = booksByWorkId.get(wid);
-    if (!bk) throw new Error(`Missing itinerary book "${wid}" for ${SHEET_ID}`);
-    return bk;
-  });
+  const orderedBooks = sheetBooks(group, SHEET_ID);
+  const booksByWorkId = new Map(orderedBooks.map((b) => [b.work_id, b]));
 
   const books = orderedBooks.map((bk) => {
     const bSrc = buildSourceIndex(group);
@@ -581,7 +574,7 @@ function buildSpec() {
         refs: bSrc.refs(v.refs),
       }));
       const routeRefs = bSrc.refs(r.refs || []);
-      const tint = ROUTE_TINT[r.traveler_id];
+      const tint = ROUTE_TINT[r.key];
       return {
         name: curly(r.name),
         ...(r.major ? { major: true } : {}),
@@ -646,9 +639,9 @@ function buildSpec() {
   // Containment dictionary for visited stop pairs (places.within).
   const allStops = new Set([...Object.keys(settlements), ...Object.keys(estimates)]);
   for (const p of scopedPlaces) {
-    if (!p.within) continue;
+    if (!p.within_id) continue;
     const childName = curly(p.name);
-    const parent = byPlaceId.get(p.within);
+    const parent = byPlaceId.get(p.within_id);
     if (!parent) continue;
     const parentName = curly(parent.name);
     if (allStops.has(childName) && allStops.has(parentName)) {
@@ -682,7 +675,7 @@ function buildSpec() {
     const to = curly(c.to);
     if (!allStops.has(from) || !allStops.has(to)) continue;
     const isAirOverride = AIR_OVERRIDE_IDS.has(c.id);
-    const names = isAirOverride ? (c.traveler_names || []).map(curly) : null;
+    const names = isAirOverride ? legNames(orderedBooks, c).map(curly) : null;
 
     const walkedFwd = walkedByLeg.get(`${from}||${to}`);
     const walkedRev = !c.directed ? walkedByLeg.get(`${to}||${from}`) : null;
@@ -698,7 +691,7 @@ function buildSpec() {
         to,
         ...(c.directed ? { directed: true } : {}),
         ...(names ? { names } : {}),
-        break: curly(c.break_reason),
+        break: curly(c.break),
       });
     } else {
       const via = PASSAGE_VIA[c.id];
@@ -738,14 +731,14 @@ function buildSpec() {
 
     if (idPair in SUPPLEMENTAL_BREAK_ALIAS) {
       const refConn = connById.get(SUPPLEMENTAL_BREAK_ALIAS[idPair]);
-      if (!refConn || !refConn.break_reason) {
+      if (!refConn || !refConn.break) {
         throw new Error(`Invalid break alias "${SUPPLEMENTAL_BREAK_ALIAS[idPair]}" for ${idPair}`);
       }
       passages.push({
         from,
         to,
         directed: true,
-        break: curly(refConn.break_reason),
+        break: curly(refConn.break),
       });
       coveredGeneral.add(legKey);
     } else if (idPair in SUPPLEMENTAL_VIA) {
@@ -845,6 +838,7 @@ function generate(outBase) {
     books: bookFiles,
   };
 
+  tagSheet(getSheet(SHEET_ID).group, SHEET_ID, spec);
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), spec.geography);
   writeCompactJSON(path.join(dir, "land.json"), spec.land);

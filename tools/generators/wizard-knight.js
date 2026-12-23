@@ -9,25 +9,25 @@
 //   5. wizard-knight-oaths      (Blades, Oaths & Setr's Helm v2 analytical board)
 "use strict";
 
+const { outBase } = require("../kit/source");
 const { buildLand } = require("./wizard-knight/land");
 const { buildWorlds } = require("./wizard-knight/worlds");
 const { buildGenealogy } = require("./wizard-knight/genealogy");
 const { buildTimeline } = require("./wizard-knight/timeline");
 const { buildOathsBoard } = require("./wizard-knight/oaths");
 
-function buildAll(outBase) {
+function buildAll(out) {
   return {
-    mythgarthr: buildLand(outBase),
-    worlds: buildWorlds(outBase),
-    genealogy: buildGenealogy(outBase),
-    timeline: buildTimeline(outBase),
-    oaths: buildOathsBoard(outBase),
+    mythgarthr: buildLand(out),
+    worlds: buildWorlds(out),
+    genealogy: buildGenealogy(out),
+    timeline: buildTimeline(out),
+    oaths: buildOathsBoard(out),
   };
 }
 
 if (require.main === module) {
-  const outBase = process.argv[2];
-  const res = buildAll(outBase);
+  const res = buildAll(outBase());
   for (const [k, v] of Object.entries(res)) {
     const kb =
       v && typeof v.bytes === "number"

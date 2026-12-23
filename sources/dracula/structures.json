@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "custody_chains": [
     {
       "id": "cust-50-boxes",
@@ -8,8 +8,14 @@
       "origin_locator": "Ch. 4",
       "transitions": [
         {
-          "from_holder": "Slovak wagon drivers",
-          "to_holder": "Szgany & Count Dracula",
+          "from": {
+            "label": "Slovak wagon drivers",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Szgany & Count Dracula",
+            "kind": "group"
+          },
           "event": "50 empty boxes delivered and filled",
           "locator": "Ch. 4",
           "note": "June 17 delivery, June 30 departure.",
@@ -18,8 +24,14 @@
           ]
         },
         {
-          "from_holder": "Demeter at Varna",
-          "to_holder": "S. F. Billington at Whitby",
+          "from": {
+            "label": "Demeter at Varna",
+            "kind": "group"
+          },
+          "to": {
+            "label": "S. F. Billington at Whitby",
+            "kind": "group"
+          },
           "event": "wreck landfall and rail consignment",
           "locator": "Ch. 7-8",
           "note": "Shipped Great Northern to King's Cross.",
@@ -29,8 +41,14 @@
           ]
         },
         {
-          "from_holder": "Carter Paterson & Co.",
-          "to_holder": "Carfax chapel",
+          "from": {
+            "label": "Carter Paterson & Co.",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Carfax chapel",
+            "kind": "group"
+          },
           "event": "21 split out, 29 stay",
           "locator": "Ch. 8, Ch. 19-20",
           "note": "Piccadilly 9, Mile End 6, Bermondsey 6.",
@@ -41,8 +59,14 @@
           ]
         },
         {
-          "from_holder": "Four London lairs",
-          "to_holder": "Hunters (49 sterilized)",
+          "from": {
+            "label": "Four London lairs",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Hunters (49 sterilized)",
+            "kind": "group"
+          },
           "event": "Sacred Wafer sanctification",
           "locator": "Ch. 22-23",
           "note": "Single missing box #50 leaves London.",
@@ -52,8 +76,14 @@
           ]
         },
         {
-          "from_holder": "Czarina Catherine & Slovaks",
-          "to_holder": "Szgany wagon",
+          "from": {
+            "label": "Czarina Catherine & Slovaks",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Szgany wagon",
+            "kind": "group"
+          },
           "event": "river ascent and interception",
           "locator": "Ch. 24-27",
           "note": "Pried open below castle at sunset 6 Nov.",
@@ -78,8 +108,14 @@
       "origin_locator": "Ch. 1, Ch. 5",
       "transitions": [
         {
-          "from_holder": "Diarists & newspapers",
-          "to_holder": "Mina Harker",
+          "from": {
+            "label": "Diarists & newspapers",
+            "kind": "group"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
           "event": "collation into three manifold sets",
           "locator": "Ch. 14, Ch. 17",
           "note": "Shorthand, wax cylinders, press clippings, bills.",
@@ -89,8 +125,14 @@
           ]
         },
         {
-          "from_holder": "Seward's open study",
-          "to_holder": "Study fireplace",
+          "from": {
+            "label": "Seward's open study",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Study fireplace",
+            "kind": "group"
+          },
           "event": "arson destroys loose sheets and wax",
           "locator": "Ch. 21",
           "note": "Dracula torches originals while escaping.",
@@ -99,8 +141,14 @@
           ]
         },
         {
-          "from_holder": "Harkers' locked safe",
-          "to_holder": "Jonathan Harker (+7 yrs)",
+          "from": {
+            "label": "Harkers' locked safe",
+            "kind": "group"
+          },
+          "to": {
+            "label": "Jonathan Harker (+7 yrs)",
+            "kind": "group"
+          },
           "event": "sole safe duplicate endures",
           "locator": "Ch. 22, Closing Note",
           "note": "Hardly one authentic document remains.",
@@ -124,8 +172,14 @@
       "origin_locator": "Ch. 1",
       "transitions": [
         {
-          "from_holder": "Jonathan Harker",
-          "to_holder": "Mina Harker (Buda-Pesth)",
+          "from": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker"
+          },
+          "to": {
+            "label": "Mina Harker (Buda-Pesth)",
+            "kind": "group"
+          },
           "event": "sealed with blue ribbon and ring",
           "locator": "Ch. 9",
           "note": "Given unread as a pledge of trust.",
@@ -134,8 +188,14 @@
           ]
         },
         {
-          "from_holder": "Mina Harker (Exeter)",
-          "to_holder": "Abraham Van Helsing",
+          "from": {
+            "label": "Mina Harker (Exeter)",
+            "kind": "group"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
           "event": "opened and typed after Piccadilly",
           "locator": "Ch. 13-14",
           "note": "Validation restores Jonathan's confidence.",
@@ -157,7 +217,6 @@
       "id": "thr-archive-truth",
       "title": "Originals lost to fire",
       "kind": "frame_limit",
-      "tier": "canonical",
       "planted_locator": "Prefatory Note",
       "payoff_locator": "Ch. 21; Closing Note",
       "surface_claim": "Front note promises exact contemporary records in order.",
@@ -166,13 +225,13 @@
         "dr-pref",
         "dr-ch21",
         "dr-note"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "thr-calendar-year",
       "title": "1893 vs 1890 year",
       "kind": "chronology_conflict",
-      "tier": "disputed",
       "planted_locator": "Ch. 14",
       "payoff_locator": "Closing Note",
       "surface_claim": "No year number appears anywhere in the text.",
@@ -182,13 +241,13 @@
         "dr-note",
         "dr-res-miller",
         "dr-res-klinger"
-      ]
+      ],
+      "certainty": "disputed"
     },
     {
       "id": "thr-count-deville",
       "title": "Count de Ville buyer",
       "kind": "identity_mask",
-      "tier": "canonical",
       "planted_locator": "Ch. 13",
       "payoff_locator": "Ch. 20",
       "surface_claim": "Executors sell No. 347 Piccadilly for cash to a foreign nobleman.",
@@ -196,13 +255,13 @@
       "refs": [
         "dr-ch13",
         "dr-ch20"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "thr-renfield-taboo",
       "title": "Renfield's word taboo",
       "kind": "omitted_word",
-      "tier": "canonical",
       "planted_locator": "Ch. 20",
       "payoff_locator": "Ch. 21",
       "surface_claim": "Renfield speaks calmly of avoiding souls and fears no asylum ward.",
@@ -210,26 +269,26 @@
       "refs": [
         "dr-ch20",
         "dr-ch21"
-      ]
+      ],
+      "certainty": "canonical"
     },
     {
       "id": "thr-skinsky-murder",
       "title": "Who tore Skinsky's throat",
       "kind": "false_accusation",
-      "tier": "inferred",
       "planted_locator": "Ch. 26",
       "payoff_locator": "Ch. 26",
       "surface_claim": "Galatz townswomen blame a Slovak rival for Skinsky's corpse.",
       "textual_evidence": "English rent money returned after dark and a torn throat echo Dracula eliminating his river broker.",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "certainty": "inferred"
     },
     {
       "id": "thr-trance-leak",
       "title": "Why Czarina skipped Varna",
       "kind": "asymmetric_channel",
-      "tier": "inferred",
       "planted_locator": "Ch. 25",
       "payoff_locator": "Ch. 26",
       "surface_claim": "Ship manifest names Varna consignee Ristics.",
@@ -237,7 +296,8 @@
       "refs": [
         "dr-ch25",
         "dr-ch26"
-      ]
+      ],
+      "certainty": "inferred"
     }
   ],
   "hypotheses": [
@@ -377,10 +437,6 @@
       "title": "Pitman shorthand pocketbook",
       "text": "Unreadable to Dracula",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "archive-copy"
       ],
@@ -390,6 +446,15 @@
         "dr-ch01",
         "dr-ch04",
         "dr-ch09"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      },
+      "entity_ids": [
+        "jonathan-harker"
       ]
     },
     {
@@ -398,10 +463,6 @@
       "title": "Post-dated departure notes",
       "text": "Dated 12, 19 & 29 June",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893",
         "archive-copy"
@@ -411,6 +472,16 @@
       "refs": [
         "dr-ch04",
         "dr-ch06"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      },
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
       ]
     },
     {
@@ -419,10 +490,6 @@
       "title": "Bottled addendum & storm press",
       "text": "Dailygraph 8-9 Aug",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -430,7 +497,13 @@
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      }
     },
     {
       "id": "doc-seward-cylinders",
@@ -438,10 +511,6 @@
       "title": "Seward's spoken case diary",
       "text": "Unindexed audio tubes",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "archive-copy"
       ],
@@ -450,6 +519,15 @@
       "refs": [
         "dr-ch05",
         "dr-ch17"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      },
+      "entity_ids": [
+        "dr-seward"
       ]
     },
     {
@@ -458,10 +536,6 @@
       "title": "Pall Mall & Westminster papers",
       "text": "Wolf & Bloofer reports",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -471,7 +545,13 @@
         "dr-ch11",
         "dr-ch13",
         "dr-ch14"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      }
     },
     {
       "id": "doc-waybills",
@@ -479,10 +559,6 @@
       "title": "Shipping & carter paperwork",
       "text": "Billington, Paterson, Mitchell",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -492,7 +568,13 @@
         "dr-ch08",
         "dr-ch17",
         "dr-ch20"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      }
     },
     {
       "id": "doc-mina-manifold",
@@ -500,10 +582,6 @@
       "title": "Chronological manifold set",
       "text": "All voices merged",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "archive-copy"
       ],
@@ -512,6 +590,15 @@
       "refs": [
         "dr-ch14",
         "dr-ch17"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      },
+      "entity_ids": [
+        "mina-harker"
       ]
     },
     {
@@ -520,10 +607,6 @@
       "title": "Arson destroys originals",
       "text": "Safe duplicate survives",
       "category": "crisis",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "archive-copy"
       ],
@@ -532,7 +615,13 @@
       "refs": [
         "dr-ch21",
         "dr-ch22"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      }
     },
     {
       "id": "doc-vanhelsing-memo",
@@ -540,10 +629,6 @@
       "title": "Field records on the move",
       "text": "Traveller's machine + pen",
       "category": "media",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "archive-copy"
       ],
@@ -552,6 +637,15 @@
       "refs": [
         "dr-ch26",
         "dr-ch27"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      },
+      "entity_ids": [
+        "van-helsing"
       ]
     },
     {
@@ -560,10 +654,6 @@
       "title": "Hardly one authentic sheet",
       "text": "Seven years in the safe",
       "category": "seam",
-      "arena": "archive",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1890",
         "archive-copy"
@@ -573,7 +663,13 @@
       "refs": [
         "dr-note",
         "dr-res-klinger"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "archive"
+      }
     },
     {
       "id": "box-castle-load",
@@ -581,10 +677,6 @@
       "title": "50 empty boxes filled",
       "text": "June 17-30, Slovak wagons",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -592,7 +684,13 @@
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-demeter-whitby",
@@ -600,10 +698,6 @@
       "title": "Ballast cargo at pier",
       "text": "Varna 6 Jul → Whitby 8 Aug",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -611,7 +705,13 @@
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-rail-carfax",
@@ -619,10 +719,6 @@
       "title": "King's Cross to Purfleet",
       "text": "17-21 Aug (£8 2s. 3d.)",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -631,7 +727,13 @@
       "refs": [
         "dr-ch08",
         "dr-ch17"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-carfax-29",
@@ -639,10 +741,6 @@
       "title": "29 left, 21 moved out",
       "text": "Sterilized Oct 3",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -651,7 +749,13 @@
       "refs": [
         "dr-ch19",
         "dr-ch22"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-piccadilly-9",
@@ -659,10 +763,6 @@
       "title": "Bloxam's 5 + 4 loads",
       "text": "8 cleansed, 1 missing",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -671,7 +771,13 @@
       "refs": [
         "dr-ch20",
         "dr-ch22"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-mile-end-6",
@@ -679,10 +785,6 @@
       "title": "197 Chicksand Street",
       "text": "Sterilized Oct 3",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -691,7 +793,13 @@
       "refs": [
         "dr-ch20",
         "dr-ch23"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-bermondsey-6",
@@ -699,10 +807,6 @@
       "title": "Jamaica Lane south shore",
       "text": "Sterilized Oct 3",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -711,7 +815,13 @@
       "refs": [
         "dr-ch20",
         "dr-ch23"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-czarina-1",
@@ -719,10 +829,6 @@
       "title": "Czarina Catherine hold",
       "text": "Doolittle's Wharf → Galatz",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -732,7 +838,13 @@
         "dr-ch24",
         "dr-ch25",
         "dr-ch26"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "box-borgo-sunset",
@@ -740,10 +852,6 @@
       "title": "River boat to sunset dust",
       "text": "Intercepted 6 Nov",
       "category": "custody",
-      "arena": "boxes",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -752,7 +860,13 @@
       "refs": [
         "dr-ch26",
         "dr-ch27"
-      ]
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "boxes"
+      }
     },
     {
       "id": "bld-donor-arthur",
@@ -760,10 +874,6 @@
       "title": "First transfusion (7 Sept)",
       "text": "Hillingham, fiancé",
       "category": "blood",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -772,6 +882,15 @@
       "refs": [
         "dr-ch10",
         "dr-ch13"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "arthur-holmwood"
       ]
     },
     {
@@ -780,10 +899,6 @@
       "title": "Second transfusion (10 Sept)",
       "text": "Concealed from Arthur",
       "category": "blood",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -791,6 +906,15 @@
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "dr-seward"
       ]
     },
     {
@@ -799,10 +923,6 @@
       "title": "Third transfusion (13 Sept)",
       "text": "After garlic cleared",
       "category": "blood",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -810,6 +930,15 @@
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "van-helsing"
       ]
     },
     {
@@ -818,10 +947,6 @@
       "title": "Fourth transfusion (18 Sept)",
       "text": "Sparks vampire-bat clue",
       "category": "blood",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -829,6 +954,15 @@
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "quincey-morris"
       ]
     },
     {
@@ -837,10 +971,6 @@
       "title": "Bloofer Lady staked (29 Sept)",
       "text": "True death & oath",
       "category": "ritual",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -850,6 +980,15 @@
         "dr-ch12",
         "dr-ch15",
         "dr-ch16"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "lucy-westenra"
       ]
     },
     {
@@ -858,10 +997,6 @@
       "title": "Sash opened an inch",
       "text": "Death-head moths & rats",
       "category": "ritual",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -870,6 +1005,15 @@
       "refs": [
         "dr-ch21",
         "dr-ch22"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "renfield"
       ]
     },
     {
@@ -878,10 +1022,6 @@
       "title": "Forced chest-vein drink",
       "text": "Night of 2-3 Oct",
       "category": "blood",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -889,6 +1029,16 @@
       "locator": "Ch. 21",
       "refs": [
         "dr-ch21"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "mina-harker",
+        "count-dracula"
       ]
     },
     {
@@ -897,10 +1047,6 @@
       "title": "Crimson mark & Holy circle",
       "text": "Clears 6 Nov sunset",
       "category": "ritual",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893",
         "archive-copy"
@@ -910,6 +1056,15 @@
       "refs": [
         "dr-ch22",
         "dr-ch27"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "mina-harker"
       ]
     },
     {
@@ -918,10 +1073,6 @@
       "title": "Two-way trance race",
       "text": "Capstan & Varna leak",
       "category": "telepathy",
-      "arena": "blood",
-      "books": [
-        "Dracula"
-      ],
       "hypothesis_ids": [
         "cal-1893"
       ],
@@ -931,14 +1082,24 @@
         "dr-ch23",
         "dr-ch25",
         "dr-ch26"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "ext": {
+        "arena": "blood"
+      },
+      "entity_ids": [
+        "mina-harker",
+        "count-dracula"
       ]
     }
   ],
   "links": [
     {
       "id": "sl-doc-1",
-      "from": "doc-shorthand",
-      "to": "doc-mina-manifold",
+      "from_id": "doc-shorthand",
+      "to_id": "doc-mina-manifold",
       "kind": "transcribed",
       "label": "typed clean",
       "refs": [
@@ -947,8 +1108,8 @@
     },
     {
       "id": "sl-doc-2",
-      "from": "doc-postdated",
-      "to": "doc-shorthand",
+      "from_id": "doc-postdated",
+      "to_id": "doc-shorthand",
       "kind": "contrasts",
       "label": "coerced cover",
       "refs": [
@@ -957,8 +1118,8 @@
     },
     {
       "id": "sl-doc-3",
-      "from": "doc-demeter-log",
-      "to": "doc-mina-manifold",
+      "from_id": "doc-demeter-log",
+      "to_id": "doc-mina-manifold",
       "kind": "compiled",
       "label": "pasted in order",
       "refs": [
@@ -968,8 +1129,8 @@
     },
     {
       "id": "sl-doc-4",
-      "from": "doc-seward-cylinders",
-      "to": "doc-mina-manifold",
+      "from_id": "doc-seward-cylinders",
+      "to_id": "doc-mina-manifold",
       "kind": "transcribed",
       "label": "indexed by Mina",
       "refs": [
@@ -978,8 +1139,8 @@
     },
     {
       "id": "sl-doc-5",
-      "from": "doc-press-clippings",
-      "to": "doc-mina-manifold",
+      "from_id": "doc-press-clippings",
+      "to_id": "doc-mina-manifold",
       "kind": "compiled",
       "label": "cross-checked",
       "refs": [
@@ -989,8 +1150,8 @@
     },
     {
       "id": "sl-doc-6",
-      "from": "doc-waybills",
-      "to": "doc-mina-manifold",
+      "from_id": "doc-waybills",
+      "to_id": "doc-mina-manifold",
       "kind": "compiled",
       "label": "freight trail",
       "refs": [
@@ -1000,8 +1161,8 @@
     },
     {
       "id": "sl-doc-7",
-      "from": "doc-mina-manifold",
-      "to": "doc-fire-ch21",
+      "from_id": "doc-mina-manifold",
+      "to_id": "doc-fire-ch21",
       "kind": "endangered",
       "label": "originals burned",
       "refs": [
@@ -1010,8 +1171,8 @@
     },
     {
       "id": "sl-doc-8",
-      "from": "doc-fire-ch21",
-      "to": "doc-vanhelsing-memo",
+      "from_id": "doc-fire-ch21",
+      "to_id": "doc-vanhelsing-memo",
       "kind": "survived-by",
       "label": "safe copy lives",
       "refs": [
@@ -1021,8 +1182,8 @@
     },
     {
       "id": "sl-doc-9",
-      "from": "doc-vanhelsing-memo",
-      "to": "doc-closing-note",
+      "from_id": "doc-vanhelsing-memo",
+      "to_id": "doc-closing-note",
       "kind": "framed-by",
       "label": "copies only",
       "refs": [
@@ -1031,8 +1192,8 @@
     },
     {
       "id": "sl-box-1",
-      "from": "box-castle-load",
-      "to": "box-demeter-whitby",
+      "from_id": "box-castle-load",
+      "to_id": "box-demeter-whitby",
       "kind": "shipment",
       "label": "50 loaded",
       "refs": [
@@ -1042,8 +1203,8 @@
     },
     {
       "id": "sl-box-2",
-      "from": "box-demeter-whitby",
-      "to": "box-rail-carfax",
+      "from_id": "box-demeter-whitby",
+      "to_id": "box-rail-carfax",
       "kind": "shipment",
       "label": "50 by rail",
       "refs": [
@@ -1052,8 +1213,8 @@
     },
     {
       "id": "sl-box-3",
-      "from": "box-rail-carfax",
-      "to": "box-carfax-29",
+      "from_id": "box-rail-carfax",
+      "to_id": "box-carfax-29",
       "kind": "remainder",
       "label": "29 kept",
       "refs": [
@@ -1062,8 +1223,8 @@
     },
     {
       "id": "sl-box-4",
-      "from": "box-rail-carfax",
-      "to": "box-piccadilly-9",
+      "from_id": "box-rail-carfax",
+      "to_id": "box-piccadilly-9",
       "kind": "split",
       "label": "9 via Bloxam",
       "refs": [
@@ -1072,8 +1233,8 @@
     },
     {
       "id": "sl-box-5",
-      "from": "box-rail-carfax",
-      "to": "box-mile-end-6",
+      "from_id": "box-rail-carfax",
+      "to_id": "box-mile-end-6",
       "kind": "split",
       "label": "6 via Smollet",
       "refs": [
@@ -1082,8 +1243,8 @@
     },
     {
       "id": "sl-box-6",
-      "from": "box-rail-carfax",
-      "to": "box-bermondsey-6",
+      "from_id": "box-rail-carfax",
+      "to_id": "box-bermondsey-6",
       "kind": "split",
       "label": "6 via Smollet",
       "refs": [
@@ -1092,8 +1253,8 @@
     },
     {
       "id": "sl-box-7",
-      "from": "box-piccadilly-9",
-      "to": "box-czarina-1",
+      "from_id": "box-piccadilly-9",
+      "to_id": "box-czarina-1",
       "kind": "escaped",
       "label": "1 box missing",
       "refs": [
@@ -1103,8 +1264,8 @@
     },
     {
       "id": "sl-box-8",
-      "from": "box-czarina-1",
-      "to": "box-borgo-sunset",
+      "from_id": "box-czarina-1",
+      "to_id": "box-borgo-sunset",
       "kind": "flight",
       "label": "river & cart",
       "refs": [
@@ -1114,8 +1275,8 @@
     },
     {
       "id": "sl-bld-1",
-      "from": "bld-donor-arthur",
-      "to": "bld-lucy-staking",
+      "from_id": "bld-donor-arthur",
+      "to_id": "bld-lucy-staking",
       "kind": "donation",
       "label": "blood #1",
       "refs": [
@@ -1124,8 +1285,8 @@
     },
     {
       "id": "sl-bld-2",
-      "from": "bld-donor-seward",
-      "to": "bld-lucy-staking",
+      "from_id": "bld-donor-seward",
+      "to_id": "bld-lucy-staking",
       "kind": "donation",
       "label": "blood #2",
       "refs": [
@@ -1134,8 +1295,8 @@
     },
     {
       "id": "sl-bld-3",
-      "from": "bld-donor-vanhelsing",
-      "to": "bld-lucy-staking",
+      "from_id": "bld-donor-vanhelsing",
+      "to_id": "bld-lucy-staking",
       "kind": "donation",
       "label": "blood #3",
       "refs": [
@@ -1144,8 +1305,8 @@
     },
     {
       "id": "sl-bld-4",
-      "from": "bld-donor-quincey",
-      "to": "bld-lucy-staking",
+      "from_id": "bld-donor-quincey",
+      "to_id": "bld-lucy-staking",
       "kind": "donation",
       "label": "blood #4",
       "refs": [
@@ -1154,8 +1315,8 @@
     },
     {
       "id": "sl-bld-5",
-      "from": "bld-renfield-invite",
-      "to": "bld-mina-baptism",
+      "from_id": "bld-renfield-invite",
+      "to_id": "bld-mina-baptism",
       "kind": "enables",
       "label": "threshold opened",
       "refs": [
@@ -1164,8 +1325,8 @@
     },
     {
       "id": "sl-bld-6",
-      "from": "bld-mina-baptism",
-      "to": "bld-wafer-scar",
+      "from_id": "bld-mina-baptism",
+      "to_id": "bld-wafer-scar",
       "kind": "brands",
       "label": "taint & scar",
       "refs": [
@@ -1174,8 +1335,8 @@
     },
     {
       "id": "sl-bld-7",
-      "from": "bld-mina-baptism",
-      "to": "bld-telepathy-link",
+      "from_id": "bld-mina-baptism",
+      "to_id": "bld-telepathy-link",
       "kind": "forges",
       "label": "2-way link",
       "refs": [
@@ -1185,8 +1346,8 @@
     },
     {
       "id": "sl-cross-1",
-      "from": "doc-waybills",
-      "to": "box-piccadilly-9",
+      "from_id": "doc-waybills",
+      "to_id": "box-piccadilly-9",
       "kind": "exposes",
       "label": "uncovers #347",
       "refs": [
@@ -1195,8 +1356,8 @@
     },
     {
       "id": "sl-cross-2",
-      "from": "bld-telepathy-link",
-      "to": "box-czarina-1",
+      "from_id": "bld-telepathy-link",
+      "to_id": "box-czarina-1",
       "kind": "tracks",
       "label": "hears sea hold",
       "refs": [
@@ -1206,154 +1367,12 @@
     },
     {
       "id": "sl-cross-3",
-      "from": "bld-renfield-invite",
-      "to": "doc-fire-ch21",
+      "from_id": "bld-renfield-invite",
+      "to_id": "doc-fire-ch21",
       "kind": "same-night",
       "label": "arson raid",
       "refs": [
         "dr-ch21"
-      ]
-    }
-  ],
-  "presets": [
-    {
-      "id": "preset-all",
-      "label": "All three strands",
-      "item_ids": [
-        "doc-shorthand",
-        "doc-postdated",
-        "doc-demeter-log",
-        "doc-seward-cylinders",
-        "doc-press-clippings",
-        "doc-waybills",
-        "doc-mina-manifold",
-        "doc-fire-ch21",
-        "doc-vanhelsing-memo",
-        "doc-closing-note",
-        "box-castle-load",
-        "box-demeter-whitby",
-        "box-rail-carfax",
-        "box-carfax-29",
-        "box-piccadilly-9",
-        "box-mile-end-6",
-        "box-bermondsey-6",
-        "box-czarina-1",
-        "box-borgo-sunset",
-        "bld-donor-arthur",
-        "bld-donor-seward",
-        "bld-donor-vanhelsing",
-        "bld-donor-quincey",
-        "bld-lucy-staking",
-        "bld-renfield-invite",
-        "bld-mina-baptism",
-        "bld-wafer-scar",
-        "bld-telepathy-link"
-      ]
-    },
-    {
-      "id": "preset-archive",
-      "label": "Papers & fire",
-      "item_ids": [
-        "doc-shorthand",
-        "doc-postdated",
-        "doc-demeter-log",
-        "doc-seward-cylinders",
-        "doc-press-clippings",
-        "doc-waybills",
-        "doc-mina-manifold",
-        "doc-fire-ch21",
-        "doc-vanhelsing-memo",
-        "doc-closing-note"
-      ]
-    },
-    {
-      "id": "preset-boxes",
-      "label": "Fifty earth boxes",
-      "item_ids": [
-        "box-castle-load",
-        "box-demeter-whitby",
-        "box-rail-carfax",
-        "box-carfax-29",
-        "box-piccadilly-9",
-        "box-mile-end-6",
-        "box-bermondsey-6",
-        "box-czarina-1",
-        "box-borgo-sunset"
-      ]
-    },
-    {
-      "id": "preset-blood",
-      "label": "Blood & trance",
-      "item_ids": [
-        "bld-donor-arthur",
-        "bld-donor-seward",
-        "bld-donor-vanhelsing",
-        "bld-donor-quincey",
-        "bld-lucy-staking",
-        "bld-renfield-invite",
-        "bld-mina-baptism",
-        "bld-wafer-scar",
-        "bld-telepathy-link"
-      ]
-    }
-  ],
-  "tours": [
-    {
-      "id": "tour-archive-fire",
-      "title": "How the Archive Survived Fire",
-      "note": "Trace how seven distinct recording media merged into Mina's safe copy before Dracula burned the study.",
-      "item_ids": [
-        "doc-shorthand",
-        "doc-demeter-log",
-        "doc-seward-cylinders",
-        "doc-waybills",
-        "doc-mina-manifold",
-        "doc-fire-ch21",
-        "doc-vanhelsing-memo",
-        "doc-closing-note"
-      ]
-    },
-    {
-      "id": "tour-fifty-boxes",
-      "title": "Counting All Fifty Earth Boxes",
-      "note": "Account for every single crate from Transylvania to Carfax, three London lairs, and sunset in the pass.",
-      "item_ids": [
-        "box-castle-load",
-        "box-demeter-whitby",
-        "box-rail-carfax",
-        "box-carfax-29",
-        "box-piccadilly-9",
-        "box-mile-end-6",
-        "box-bermondsey-6",
-        "box-czarina-1",
-        "box-borgo-sunset"
-      ]
-    },
-    {
-      "id": "tour-blood-bond",
-      "title": "Four Donors and the Blood Bond",
-      "note": "Contrast Lucy's four transfusions against Renfield's invitation and Mina's forced communion with Dracula.",
-      "item_ids": [
-        "bld-donor-arthur",
-        "bld-donor-seward",
-        "bld-donor-vanhelsing",
-        "bld-donor-quincey",
-        "bld-lucy-staking",
-        "bld-renfield-invite",
-        "bld-mina-baptism",
-        "bld-wafer-scar"
-      ]
-    },
-    {
-      "id": "tour-telepathy-race",
-      "title": "The Sunrise-Sunset Telepathy Race",
-      "note": "See how Mina's trance guides the hunters toward the steamer while leaking the Varna trap back to Dracula.",
-      "item_ids": [
-        "bld-mina-baptism",
-        "bld-telepathy-link",
-        "box-czarina-1",
-        "doc-vanhelsing-memo",
-        "box-borgo-sunset"
       ]
     }
   ]

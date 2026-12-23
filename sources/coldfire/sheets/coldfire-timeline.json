@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "coldfire-timeline",
   "group": "coldfire",
   "title": "The Coldfire Trilogy",
@@ -185,124 +185,6 @@
     "cos-ch44",
     "cos-ch45"
   ],
-  "key_labels": {
-    "apocalypse": "Pattern shift",
-    "world-hop": "Realm crossing"
-  },
-  "axis_title": "Erna reckoning (A.S.)",
-  "axis_markers": [
-    {
-      "t": 1,
-      "era": "era-landing",
-      "label": "Orbit",
-      "major": true
-    },
-    {
-      "t": 13,
-      "era": "era-landing",
-      "label": "Day 13"
-    },
-    {
-      "t": 22,
-      "era": "era-landing",
-      "label": "Yr 2",
-      "major": true
-    },
-    {
-      "t": 119,
-      "era": "era-centuries",
-      "label": "41 A.S.",
-      "major": true
-    },
-    {
-      "t": 146,
-      "era": "era-centuries",
-      "label": "~347 A.S.",
-      "major": true
-    },
-    {
-      "t": 176,
-      "era": "era-centuries",
-      "label": "613 A.S.",
-      "major": true
-    },
-    {
-      "t": 214,
-      "era": "era-centuries",
-      "label": "1047 A.S."
-    },
-    {
-      "t": 240,
-      "era": "era-centuries",
-      "label": "1243 A.S.",
-      "major": true
-    },
-    {
-      "t": 270,
-      "era": "era-bsr",
-      "label": "Oct 1246",
-      "major": true
-    },
-    {
-      "t": 316,
-      "era": "era-bsr",
-      "label": "Winter 1247"
-    },
-    {
-      "t": 342,
-      "era": "era-wtnf",
-      "label": "Mid-1247",
-      "major": true
-    },
-    {
-      "t": 388,
-      "era": "era-wtnf",
-      "label": "Late 1247"
-    },
-    {
-      "t": 414,
-      "era": "era-cos",
-      "label": "Early 1248",
-      "major": true
-    },
-    {
-      "t": 458,
-      "era": "era-cos",
-      "label": "Autumn 1248"
-    },
-    {
-      "t": 494,
-      "era": "era-cos",
-      "label": "Dawn",
-      "major": true
-    }
-  ],
-  "epoch_regions": [
-    "Epoch I · Colony landing (Yr 0–2)",
-    "Epoch II · Twelve centuries (41–1243)",
-    "Epoch III-A · Black Sun Rising",
-    "Epoch III-B · When True Night Falls",
-    "Epoch III-C · Crown of Shadows"
-  ],
-  "default_projection": "calendar-worlds",
-  "projections": [
-    "calendar-worlds",
-    "reading"
-  ],
-  "book_limits": {
-    "Nightborn: Coldfire Rising": "Covers all 24 units of Nightborn: Coldfire Rising (Ch. 1–23 and Year 2 Epilogue), bridging orbital arrival to the first free election and proto-rakh sighting.",
-    "Dominion": "Covers the Year 613 A.S. novella Dominion (published 2012, revised 2023 in Nightborn: Coldfire Rising), bridging Tarrant’s Merentha compact to the ~747 A.S. Forest Crusade.",
-    "Black Sun Rising": "Covers all 48 units of Black Sun Rising (Prologue, Ch. 1–46, Epilogue), spanning Merentha’s ancient compact and Oct 1246–Mar 1247 across the Western Continent.",
-    "When True Night Falls": "Covers all 51 units of When True Night Falls (Prologue, Ch. 1–49, Epilogue), opening with Casca’s Day 13 flashback and crossing the Eastern and Southern Continents.",
-    "Crown of Shadows": "Covers all 46 units of Crown of Shadows (Prologue and Ch. 1–45), closing the trilogy from Faraday’s tsunami and Hell through Mount Shaitan, River Lethe, and Black Ridge Pass."
-  },
-  "book_files": [
-    "vol-01-nightborn-coldfire-rising.json",
-    "vol-02-dominion.json",
-    "vol-03-black-sun-rising.json",
-    "vol-04-when-true-night-falls.json",
-    "vol-05-crown-of-shadows.json"
-  ],
   "scope": {
     "era_ids": [
       "era-landing",
@@ -377,5 +259,3354 @@
       "cf-riven-born",
       "cf-cos-black-ridge-dawn"
     ]
+  },
+  "books": [
+    {
+      "work_id": "nightborn-coldfire-rising",
+      "limits": "Covers all 24 units of Nightborn: Coldfire Rising (Ch. 1–23 and Year 2 Epilogue), bridging orbital arrival to the first free election and proto-rakh sighting.",
+      "file": "vol-01-nightborn-coldfire-rising.json"
+    },
+    {
+      "work_id": "dominion",
+      "limits": "Covers the Year 613 A.S. novella Dominion (published 2012, revised 2023 in Nightborn: Coldfire Rising), bridging Tarrant’s Merentha compact to the ~747 A.S. Forest Crusade.",
+      "file": "vol-02-dominion.json"
+    },
+    {
+      "work_id": "black-sun-rising",
+      "limits": "Covers all 48 units of Black Sun Rising (Prologue, Ch. 1–46, Epilogue), spanning Merentha’s ancient compact and Oct 1246–Mar 1247 across the Western Continent.",
+      "file": "vol-03-black-sun-rising.json"
+    },
+    {
+      "work_id": "when-true-night-falls",
+      "limits": "Covers all 51 units of When True Night Falls (Prologue, Ch. 1–49, Epilogue), opening with Casca’s Day 13 flashback and crossing the Eastern and Southern Continents.",
+      "file": "vol-04-when-true-night-falls.json"
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "limits": "Covers all 46 units of Crown of Shadows (Prologue and Ch. 1–45), closing the trilogy from Faraday’s tsunami and Hell through Mount Shaitan, River Lethe, and Black Ridge Pass.",
+      "file": "vol-05-crown-of-shadows.json"
+    }
+  ],
+  "tours": [
+    {
+      "work_id": "nightborn-coldfire-rising",
+      "name": "Leon Case & the Colony Landing",
+      "major": true,
+      "time": "Years 0–2 A.S.",
+      "note": "Follows Commander Leon Case and Erna’s first founders from the Halos III bypass and Day 1 touchdown past Casca’s sacrifice to Year 2’s free election.",
+      "refs": [
+        "nb-ch01",
+        "nb-ch02",
+        "nb-ch03",
+        "nb-ch04",
+        "nb-ch05",
+        "nb-ch06",
+        "nb-ch07",
+        "nb-ch08",
+        "nb-ch09",
+        "nb-ch10",
+        "nb-ch11",
+        "nb-ch12",
+        "nb-ch13",
+        "nb-ch14",
+        "nb-ch15",
+        "nb-ch16",
+        "nb-ch17",
+        "nb-ch18",
+        "nb-ch19",
+        "nb-ch20",
+        "nb-ch21",
+        "nb-ch22",
+        "nb-ch23",
+        "nb-epi"
+      ],
+      "stops": [
+        {
+          "id": "nb-leo/halos",
+          "event_id": "cf-halos",
+          "label": "Seedship stalls above Erna",
+          "locator": "Nightborn · Ch. 1; When True Night Falls · Prologue",
+          "note": "Bypassing Halos III after ninety stalled orbital years leaves Leon Case committing survivors to an unmapped seismic world.",
+          "refs": [
+            "nb-ch01"
+          ],
+          "links": [
+            {
+              "label": "Colony census & distance seams",
+              "hash": "#coldfire-phase?item=seam-census"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/landing",
+          "event_id": "cf-landing",
+          "label": "First touch on Monday",
+          "locator": "Nightborn · Ch. 2–4",
+          "note": "Touchdown brings crisp seas, frequent quakes, and ring-identical timber while Leon bans waste and names the world Erna.",
+          "refs": [
+            "nb-ch02",
+            "nb-ch03",
+            "nb-ch04"
+          ],
+          "links": [
+            {
+              "label": "Phase I responsive Fae",
+              "hash": "#coldfire-phase?item=phase-1-responsive"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/true-night",
+          "event_id": "cf-true-night",
+          "label": "Four minutes without moons",
+          "locator": "Nightborn · Ch. 5–9",
+          "note": "When Domina and retrograde Loki sink together, four dark minutes let personal terrors take flesh and kill Tia and Wayne.",
+          "refs": [
+            "nb-ch05",
+            "nb-ch06",
+            "nb-ch07",
+            "nb-ch08",
+            "nb-ch09"
+          ],
+          "links": [
+            {
+              "label": "Dark Fae & True Night",
+              "hash": "#coldfire-phase?item=fae-dark"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/fae-named",
+          "event_id": "cf-fae-named",
+          "label": "Council names the Fae",
+          "locator": "Nightborn · Ch. 10–16",
+          "note": "Ian’s name for Erna’s blue ground-currents wins approval just as anxious dreams drain batteries and a false son nearly murders Leon.",
+          "refs": [
+            "nb-ch10",
+            "nb-ch11",
+            "nb-ch12",
+            "nb-ch13",
+            "nb-ch14",
+            "nb-ch15",
+            "nb-ch16"
+          ],
+          "links": [
+            {
+              "label": "Earth Fae web",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/casca",
+          "event_id": "cf-casca-sacrifice",
+          "label": "Landing Module destroyed",
+          "locator": "When True Night Falls · Prologue; Nightborn · Ch. 17–18",
+          "note": "Destroying the colony’s sole link to Earth locks magic to deep emotional cost, forcing Commander Case to execute his botanist at sunrise.",
+          "refs": [
+            "nb-ch17",
+            "nb-ch18"
+          ],
+          "links": [
+            {
+              "label": "Landing Module blast",
+              "hash": "#coldfire-phase?item=work-landing-blast"
+            },
+            {
+              "label": "Phase II Sacrifice pattern",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/angie",
+          "event_id": "cf-angie-ward",
+          "label": "Blood sigils on timber",
+          "locator": "Nightborn · Ch. 19–21",
+          "note": "Painting her own blood onto palisade symbols proves ordinary humans can shape wards as pen-and-paper journals replace failing computers.",
+          "refs": [
+            "nb-ch19",
+            "nb-ch20",
+            "nb-ch21"
+          ],
+          "links": [
+            {
+              "label": "Sacrifice pattern rules",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/gate",
+          "event_id": "cf-leo-sacrifice",
+          "label": "Southern Gate offering",
+          "locator": "Nightborn · Ch. 22–23",
+          "note": "Opening his veins by Southern Gate empowers lasting camp defenses; Leon forbids monuments so Dr. Angela Carmelo inherits duty without shrines.",
+          "refs": [
+            "nb-ch22",
+            "nb-ch23"
+          ],
+          "links": [
+            {
+              "label": "Southern Gate blood-ward",
+              "hash": "#coldfire-phase?item=work-gate-blood"
+            },
+            {
+              "label": "River Lethe mirror",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "nb-leo/year2",
+          "event_id": "cf-proto-rakh",
+          "label": "First election & watcher",
+          "locator": "Nightborn · Epilogue (Year 2)",
+          "note": "Twelve months later, log cabins frame an unnamed phoenix sculpture as elected leader Sky takes office and Pravida spots a watching forest creature.",
+          "refs": [
+            "nb-epi"
+          ],
+          "links": [
+            {
+              "label": "Pravida’s 41 A.S. study",
+              "hash": "#coldfire-timeline?event=cf-pravida-41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "nightborn-coldfire-rising",
+      "name": "Ian Casca & Dr. Angela Carmelo",
+      "major": true,
+      "time": "Year 1 Days 1–20 & Year 2",
+      "note": "Contrasts botanist Ian Casca’s violent imposition of the Sacrifice pattern against symbologist Angela Carmelo’s disciplined blood-wards and peaceful transition of command.",
+      "refs": [
+        "nb-ch04",
+        "nb-ch09",
+        "nb-ch10",
+        "nb-ch11",
+        "nb-ch13",
+        "nb-ch17",
+        "nb-ch18",
+        "nb-ch19",
+        "nb-ch21",
+        "nb-ch22",
+        "nb-ch23",
+        "nb-epi"
+      ],
+      "stops": [
+        {
+          "id": "nb-ca/day1",
+          "event_id": "cf-landing",
+          "label": "Botanical rings warn Ian",
+          "locator": "Nightborn · Ch. 2–4",
+          "note": "Drilling uniform annual rings from local trees alerts Ian Casca immediately that Erna’s biosphere answers subtle mental signals.",
+          "refs": [
+            "nb-ch04"
+          ],
+          "links": [
+            {
+              "label": "Phase I responsive Fae",
+              "hash": "#coldfire-phase?item=phase-1-responsive"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/night",
+          "event_id": "cf-true-night",
+          "label": "Blue currents sighted awake",
+          "locator": "Nightborn · Ch. 5–9",
+          "note": "Staying awake through True Night, Ian observes luminous blue ground-threads before council adopts his name for the energy.",
+          "refs": [
+            "nb-ch09"
+          ],
+          "links": [
+            {
+              "label": "Earth Fae currents",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/named",
+          "event_id": "cf-fae-named",
+          "label": "Symbologist tracks failing tech",
+          "locator": "Nightborn · Ch. 10–16",
+          "note": "While Lise fights off Faux-Julian, Angie Carmelo links nightly nightmares directly to dead solar batteries across the camp ring.",
+          "refs": [
+            "nb-ch10",
+            "nb-ch11",
+            "nb-ch13"
+          ],
+          "links": [
+            {
+              "label": "Nightmare feedback",
+              "hash": "#coldfire-phase?item=fae-dark"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/blast",
+          "event_id": "cf-casca-sacrifice",
+          "label": "Heartsblood of Earth burned",
+          "locator": "When True Night Falls · Prologue; Nightborn · Ch. 17–18",
+          "note": "Convinced fear alone must stay too costly to wield casually, Ian rigs the Landing Module to explode and stamps Phase II across Erna.",
+          "refs": [
+            "nb-ch17",
+            "nb-ch18"
+          ],
+          "links": [
+            {
+              "label": "Landing Module blast",
+              "hash": "#coldfire-phase?item=work-landing-blast"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/ward",
+          "event_id": "cf-angie-ward",
+          "label": "Angie codifies repeatable wards",
+          "locator": "Nightborn · Ch. 19–21",
+          "note": "Turning Ian’s brutal rule into practical shelter, Angie tests blood-painted palisade marks and accepts selection as Leon’s successor.",
+          "refs": [
+            "nb-ch19",
+            "nb-ch21"
+          ],
+          "links": [
+            {
+              "label": "Phase II Sacrifice pattern",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/succession",
+          "event_id": "cf-leo-sacrifice",
+          "label": "Second Commander takes watch",
+          "locator": "Nightborn · Ch. 22–23",
+          "note": "Following Leon’s arterial self-sacrifice at Southern Gate, Angie records her inaugural log without raising any relic or shrine.",
+          "refs": [
+            "nb-ch22",
+            "nb-ch23"
+          ],
+          "links": [
+            {
+              "label": "Southern Gate blood-ward",
+              "hash": "#coldfire-phase?item=work-gate-blood"
+            }
+          ]
+        },
+        {
+          "id": "nb-ca/expedition",
+          "event_id": "cf-proto-rakh",
+          "label": "Handing office to Sky",
+          "locator": "Nightborn · Epilogue (Year 2)",
+          "note": "At midnight ending Year 1, Angie yields command to elected leader Sky so she can lead a dawn wilderness expedition beside Pravida.",
+          "refs": [
+            "nb-epi"
+          ],
+          "links": [
+            {
+              "label": "41 A.S. rakh shift",
+              "hash": "#coldfire-timeline?event=cf-pravida-41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "nightborn-coldfire-rising",
+      "name": "Phase I to Phase II Pattern Shift",
+      "major": false,
+      "time": "Year 1 Days 1–17 A.S.",
+      "note": "Traces how seventeen traumatic days convert Erna’s unfiltered responsive web into twelve centuries of sacrificial sorcery.",
+      "refs": [
+        "nb-ch03",
+        "nb-ch04",
+        "nb-ch05",
+        "nb-ch06",
+        "nb-ch17",
+        "nb-ch18",
+        "nb-ch22"
+      ],
+      "stops": [
+        {
+          "id": "nb-pat/open",
+          "event_id": "cf-landing",
+          "label": "Unfiltered planetary bio-web",
+          "locator": "Nightborn · Ch. 2–4",
+          "note": "Landing gear glitches and identical growth rings demonstrate an open feedback loop between human nerves and Erna’s ecology.",
+          "refs": [
+            "nb-ch03",
+            "nb-ch04"
+          ],
+          "links": [
+            {
+              "label": "Phase I responsive Fae",
+              "hash": "#coldfire-phase?item=phase-1-responsive"
+            }
+          ]
+        },
+        {
+          "id": "nb-pat/dark",
+          "event_id": "cf-true-night",
+          "label": "Dark currents take flesh",
+          "locator": "Nightborn · Ch. 5–9",
+          "note": "Four moonless minutes reveal how Dark Fae translates buried trauma into lethal physical forms stalking camp perimeters.",
+          "refs": [
+            "nb-ch05",
+            "nb-ch06"
+          ],
+          "links": [
+            {
+              "label": "Dark Fae & True Night",
+              "hash": "#coldfire-phase?item=fae-dark"
+            }
+          ]
+        },
+        {
+          "id": "nb-pat/shift",
+          "event_id": "cf-casca-sacrifice",
+          "label": "Power bound to deep loss",
+          "locator": "When True Night Falls · Prologue; Nightborn · Ch. 17–18",
+          "note": "Sacrificing Earth’s irreplaceable vessel rewrites Erna’s global current so future workings scale strictly with emotional cost.",
+          "refs": [
+            "nb-ch17",
+            "nb-ch18"
+          ],
+          "links": [
+            {
+              "label": "Phase II Sacrifice pattern",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "nb-pat/seal",
+          "event_id": "cf-leo-sacrifice",
+          "label": "Willing blood outweighs coercion",
+          "locator": "Nightborn · Ch. 22–23",
+          "note": "Leon Case’s voluntary death at the gate anchors camp safety and plants the quiet precedent Patriarch Jaxom IV will echo at River Lethe.",
+          "refs": [
+            "nb-ch22"
+          ],
+          "links": [
+            {
+              "label": "River Lethe seal",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "dominion",
+      "name": "Gerald Tarrant’s Forest Dominion",
+      "major": true,
+      "time": "Year 613",
+      "note": "Originally published in 2012 and revised for the 2023 collection, this Year 613 A.S. novella follows Gerald Tarrant mastering the Forbidden Forest, binding Amoril, and releasing Faith.",
+      "refs": [
+        "dom-613"
+      ],
+      "stops": [
+        {
+          "id": "dom-gt/amoril",
+          "event_id": "cf-dominion-amoril",
+          "label": "Taming Forest & binding Amoril",
+          "locator": "Dominion · Year 613",
+          "note": "Drawn twelve miles from Serpent Straits into nightmare-warped woods, Tarrant breaks Amoril’s wolf curse under blue-blood oath and shifts from blood to direct fear-feeding.",
+          "refs": [
+            "dom-613"
+          ],
+          "links": [
+            {
+              "label": "Forest twilight canopy",
+              "hash": "#coldfire-phase?item=work-dominion-canopy"
+            },
+            {
+              "label": "Amoril’s 630-year betrayal",
+              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
+            }
+          ]
+        },
+        {
+          "id": "dom-gt/faith",
+          "event_id": "cf-dominion-faith",
+          "label": "Releasing Fae-immune bait south",
+          "locator": "Dominion · Year 613",
+          "note": "Marvelling at Church knight Faith’s total immunity to Fae, Tarrant frees her southward deliberately so future crusaders will feed his planned twilight canopy.",
+          "refs": [
+            "dom-613"
+          ],
+          "links": [
+            {
+              "label": "Crusade of ~747 A.S.",
+              "hash": "#coldfire-timeline?event=cf-forest-crusade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "dominion",
+      "name": "Amoril & Faith Under the Canopy",
+      "major": false,
+      "time": "Year 613 A.S.",
+      "note": "Examines Year 613 from the Forest’s two mortal captives: cursed sorcerer Amoril bound for six centuries and rare Fae-immune knight Faith sent back to warn the Church.",
+      "refs": [
+        "dom-613"
+      ],
+      "stops": [
+        {
+          "id": "dom-af/wolf",
+          "event_id": "cf-dominion-amoril",
+          "label": "White wolf restored as servant",
+          "locator": "Dominion · Year 613",
+          "note": "Trapped in beast shape after forgetting his Sattin origins, albino sorcerer Amoril accepts human form back at the cost of centuries of blue-blood obedience.",
+          "refs": [
+            "dom-613"
+          ],
+          "links": [
+            {
+              "label": "Amoril bargains with Unnamed",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            }
+          ]
+        },
+        {
+          "id": "dom-af/knight",
+          "event_id": "cf-dominion-faith",
+          "label": "Earth’s blessing spares Faith",
+          "locator": "Dominion · Year 613",
+          "note": "Unmoved by Fae terrors that shatter ordinary minds, wounded knight Faith wakes beneath canopy gloom carrying the Hunter’s deliberate challenge southward.",
+          "refs": [
+            "dom-613"
+          ],
+          "links": [
+            {
+              "label": "Fae-immune anomaly",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "black-sun-rising",
+      "name": "Black Sun Rising — Complete Sequence",
+      "major": true,
+      "time": "41 A.S.–Mar 1247 A.S.",
+      "note": "Links Black Sun Rising’s historical roots (rakh sketches, Revival orthodoxy, Merentha’s blood pact, failed crusade, Lema’s founding) directly to Damien and Tarrant’s winter campaign.",
+      "refs": [
+        "bsr-ch12",
+        "bsr-pro",
+        "bsr-ch02",
+        "bsr-ch13",
+        "bsr-ch29",
+        "bsr-ch37",
+        "bsr-ch42",
+        "bsr-ch01",
+        "bsr-ch03",
+        "bsr-ch04",
+        "bsr-ch05",
+        "bsr-ch06",
+        "bsr-ch07",
+        "bsr-ch08",
+        "bsr-ch09",
+        "bsr-ch10",
+        "bsr-ch11",
+        "bsr-ch14",
+        "bsr-ch15",
+        "bsr-ch16",
+        "bsr-ch17",
+        "bsr-ch18",
+        "bsr-ch19",
+        "bsr-ch20",
+        "bsr-ch21",
+        "bsr-ch22",
+        "bsr-ch23",
+        "bsr-ch24",
+        "bsr-ch25",
+        "bsr-ch26",
+        "bsr-ch27",
+        "bsr-ch28",
+        "bsr-ch30",
+        "bsr-ch31",
+        "bsr-ch32",
+        "bsr-ch33",
+        "bsr-ch34",
+        "bsr-ch35",
+        "bsr-ch36",
+        "bsr-ch38",
+        "bsr-ch39",
+        "bsr-ch40",
+        "bsr-ch41",
+        "bsr-ch43",
+        "bsr-ch44",
+        "bsr-ch45",
+        "bsr-ch46",
+        "bsr-epi"
+      ],
+      "stops": [
+        {
+          "id": "bsr-all/pravida41",
+          "event_id": "cf-pravida-41",
+          "label": "41 A.S. xenobiology proclamation",
+          "locator": "Black Sun Rising · Ch. 12",
+          "note": "Jaggonath archives preserve Pravida Rakhi’s early declaration naming western rakh Erna’s foremost native minds, seeding centuries of unconscious shaping.",
+          "refs": [
+            "bsr-ch12"
+          ],
+          "links": [
+            {
+              "label": "131 A.S. skulls",
+              "hash": "#coldfire-timeline?event=cf-rakh-131"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/rakh131",
+          "event_id": "cf-rakh-131",
+          "label": "Sketches show upright anatomy",
+          "locator": "Black Sun Rising · Ch. 12; When True Night Falls · Ch. 6, 16",
+          "note": "Comparing colonial sketches from 2 A.S. through 131 A.S. confirms human expectation drove bipedal posture long before border wars drove rakh behind the Canopy.",
+          "refs": [
+            "bsr-ch12"
+          ],
+          "links": [
+            {
+              "label": "Human Fae impression",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/schism",
+          "event_id": "cf-schism",
+          "label": "Revival bans private magic",
+          "locator": "Black Sun Rising · Prologue, Ch. 2; Crown of Shadows · Ch. 6",
+          "note": "King Gannon’s Revival and the Church of the Unification consolidate human doctrine, condemning unsanctioned adepts while enshrining the Prophet’s texts.",
+          "refs": [
+            "bsr-pro",
+            "bsr-ch02"
+          ],
+          "links": [
+            {
+              "label": "Church Fire orthodoxy",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/merentha",
+          "event_id": "cf-merentha-sacrifice",
+          "label": "Prologue: Merentha cellar pact",
+          "locator": "Black Sun Rising · Prologue, Ch. 2; Crown of Shadows · Ch. 6, 9",
+          "note": "Facing cardiac arrest at twenty-nine, Gerald Tarrant trades wife Almea and young children Tory and Alix for unlife while eleven-year-old Eric flees.",
+          "refs": [
+            "bsr-pro"
+          ],
+          "links": [
+            {
+              "label": "Merentha blood compact",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/crusade",
+          "event_id": "cf-forest-crusade",
+          "label": "Church relics lost in woods",
+          "locator": "Black Sun Rising · Ch. 13; Crown of Shadows · Ch. 24, 42–43",
+          "note": "Subterranean cathedral vaults still guard consecrated Fire left from the shattered crusade that left the Hunter unchallenged for five centuries.",
+          "refs": [
+            "bsr-ch13"
+          ],
+          "links": [
+            {
+              "label": "Later crusade",
+              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/lema-built",
+          "event_id": "cf-lema-built",
+          "label": "House of Storms over faults",
+          "locator": "Black Sun Rising · Ch. 29, 37, 42",
+          "note": "Three centuries before Damien’s quest, a human sorcerer allied to Calesta erects Lema’s crystalline spire over three colliding tectonic plates.",
+          "refs": [
+            "bsr-ch29",
+            "bsr-ch37",
+            "bsr-ch42"
+          ],
+          "links": [
+            {
+              "label": "Triple-fault Earth Fae",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/jaggonath",
+          "event_id": "cf-bsr-jaggonath",
+          "label": "Warrior-priest arrives in Jaggonath",
+          "locator": "Black Sun Rising · Ch. 1–7",
+          "note": "Riding across the Divider Mountains from Ganji, Damien Vryce enters Jaggonath just as inhuman northern scouts slip ashore beneath coastal wards.",
+          "refs": [
+            "bsr-ch01",
+            "bsr-ch02",
+            "bsr-ch03",
+            "bsr-ch04",
+            "bsr-ch05",
+            "bsr-ch06",
+            "bsr-ch07"
+          ],
+          "links": [
+            {
+              "label": "Church fire & solar fae",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/shoppe",
+          "event_id": "cf-bsr-shoppe",
+          "label": "True Night blast & sacrifice",
+          "locator": "Black Sun Rising · Ch. 8–13",
+          "note": "When midnight attackers blank Ciani’s memory, shopkeeper Senzei burns his own Fae Shoppe to block the Hunter’s Sight through pure personal loss.",
+          "refs": [
+            "bsr-ch08",
+            "bsr-ch09",
+            "bsr-ch10",
+            "bsr-ch11",
+            "bsr-ch12",
+            "bsr-ch13"
+          ],
+          "links": [
+            {
+              "label": "Fae Shoppe block",
+              "hash": "#coldfire-phase?item=work-shoppe-block"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/keep",
+          "event_id": "cf-bsr-forest-keep",
+          "label": "Truce inside the Forest keep",
+          "locator": "Black Sun Rising · Ch. 14–28",
+          "note": "Tracking leads north through Briand, Kale, Morgot, and Mordreth, Damien accepts a psychic bond with Gerald Tarrant to heal Ciani and ride east.",
+          "refs": [
+            "bsr-ch14",
+            "bsr-ch15",
+            "bsr-ch16",
+            "bsr-ch17",
+            "bsr-ch18",
+            "bsr-ch19",
+            "bsr-ch20",
+            "bsr-ch21",
+            "bsr-ch22",
+            "bsr-ch23",
+            "bsr-ch24",
+            "bsr-ch25",
+            "bsr-ch26",
+            "bsr-ch27",
+            "bsr-ch28"
+          ],
+          "links": [
+            {
+              "label": "Keep & twilight canopy",
+              "hash": "#coldfire-phase?item=work-dominion-canopy"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/achron",
+          "event_id": "cf-bsr-achron-camp",
+          "label": "Achron canyon & Hesseth’s camp",
+          "locator": "Black Sun Rising · Ch. 29–33",
+          "note": "Sailing from Sattin across Serpent Straits, the party survives canyon tremors and gains rakh shaman Hesseth sa-Restrath as plains guide.",
+          "refs": [
+            "bsr-ch29",
+            "bsr-ch30",
+            "bsr-ch31",
+            "bsr-ch32",
+            "bsr-ch33"
+          ],
+          "links": [
+            {
+              "label": "Pravida’s 41 A.S. legacy",
+              "hash": "#coldfire-timeline?event=cf-pravida-41"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/senzei",
+          "event_id": "cf-senzei",
+          "label": "Hijacked working kills Senzei",
+          "locator": "Black Sun Rising · Ch. 34–39",
+          "note": "Lema’s Master twists Tarrant’s working into a fatal illusion in the eastern pass, killing Senzei and driving Tarrant into Lost Ones’ caves.",
+          "refs": [
+            "bsr-ch34",
+            "bsr-ch35",
+            "bsr-ch36",
+            "bsr-ch37",
+            "bsr-ch38",
+            "bsr-ch39"
+          ],
+          "links": [
+            {
+              "label": "Rescue beneath Lema",
+              "hash": "#coldfire-timeline?event=cf-bsr-lema-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/lema",
+          "event_id": "cf-bsr-lema-fall",
+          "label": "Quake-wards break at Lema",
+          "locator": "Black Sun Rising · Ch. 40–46",
+          "note": "Led underground by the Pierced Lost One, Damien saves scorched Tarrant from flame, cracks the quake-wards, and slays the Master as Lema collapses.",
+          "refs": [
+            "bsr-ch40",
+            "bsr-ch41",
+            "bsr-ch42",
+            "bsr-ch43",
+            "bsr-ch44",
+            "bsr-ch45",
+            "bsr-ch46"
+          ],
+          "links": [
+            {
+              "label": "Triple-fault Earth Fae",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "bsr-all/faraday",
+          "event_id": "cf-bsr-faraday-sail",
+          "label": "Calesta exposed; Golden Glory sails",
+          "locator": "Black Sun Rising · Epilogue; When True Night Falls · Ch. 1",
+          "note": "Forcing symbiote Calesta into sight sends Tarrant, Damien, and Hesseth aboard Faraday’s Golden Glory after Damien dispatches his Sattin report.",
+          "refs": [
+            "bsr-epi"
+          ],
+          "links": [
+            {
+              "label": "Arrival at Mercia",
+              "hash": "#coldfire-timeline?event=cf-wtnf-mercia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "black-sun-rising",
+      "name": "Damien Vryce — Black Sun Rising",
+      "major": false,
+      "time": "Oct 1246–Mar 1247 A.S.",
+      "note": "Follows Warrior-Priest Damien Vryce from crossing the Dividers into Jaggonath through the Forbidden Forest, Achron rapids, and the collapse of Lema to Faraday harbor.",
+      "refs": [
+        "bsr-ch01",
+        "bsr-ch02",
+        "bsr-ch03",
+        "bsr-ch04",
+        "bsr-ch05",
+        "bsr-ch06",
+        "bsr-ch07",
+        "bsr-ch08",
+        "bsr-ch09",
+        "bsr-ch10",
+        "bsr-ch11",
+        "bsr-ch12",
+        "bsr-ch13",
+        "bsr-ch14",
+        "bsr-ch15",
+        "bsr-ch16",
+        "bsr-ch17",
+        "bsr-ch18",
+        "bsr-ch19",
+        "bsr-ch20",
+        "bsr-ch21",
+        "bsr-ch22",
+        "bsr-ch23",
+        "bsr-ch24",
+        "bsr-ch25",
+        "bsr-ch26",
+        "bsr-ch27",
+        "bsr-ch28",
+        "bsr-ch29",
+        "bsr-ch30",
+        "bsr-ch31",
+        "bsr-ch32",
+        "bsr-ch33",
+        "bsr-ch34",
+        "bsr-ch35",
+        "bsr-ch36",
+        "bsr-ch37",
+        "bsr-ch38",
+        "bsr-ch39",
+        "bsr-ch40",
+        "bsr-ch41",
+        "bsr-ch42",
+        "bsr-ch43",
+        "bsr-ch44",
+        "bsr-ch45",
+        "bsr-ch46",
+        "bsr-epi"
+      ],
+      "stops": [
+        {
+          "id": "bsr-dv/jaggonath",
+          "event_id": "cf-bsr-jaggonath",
+          "label": "Priest enters eastern capital",
+          "locator": "Black Sun Rising · Ch. 1–7",
+          "note": "Fresh from months riding across the Divider Mountains, Damien rejects clerical luxury and warns Patriarch Jaxom IV as northern raiders approach.",
+          "refs": [
+            "bsr-ch01",
+            "bsr-ch02",
+            "bsr-ch03",
+            "bsr-ch04",
+            "bsr-ch05",
+            "bsr-ch06",
+            "bsr-ch07"
+          ],
+          "links": [
+            {
+              "label": "Church fire & Solar Fae",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/shoppe",
+          "event_id": "cf-bsr-shoppe",
+          "label": "Vow to heal Ciani",
+          "locator": "Black Sun Rising · Ch. 8–13",
+          "note": "Waking at 3:05 a.m. to True Night’s blast, Damien refuses to abandon mindless Ciani and allies with bereaved shopkeeper Senzei Reese.",
+          "refs": [
+            "bsr-ch08",
+            "bsr-ch09",
+            "bsr-ch10",
+            "bsr-ch11",
+            "bsr-ch12",
+            "bsr-ch13"
+          ],
+          "links": [
+            {
+              "label": "Fae Shoppe block",
+              "hash": "#coldfire-phase?item=work-shoppe-block"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/keep",
+          "event_id": "cf-bsr-forest-keep",
+          "label": "Unlikely pact in shadow",
+          "locator": "Black Sun Rising · Ch. 14–28",
+          "note": "Guided north through Briand, Kale, Morgot, and Mordreth into the obsidian Keep, Damien shares blood and mind-link with Gerald Tarrant to restore Ciani.",
+          "refs": [
+            "bsr-ch14",
+            "bsr-ch15",
+            "bsr-ch16",
+            "bsr-ch17",
+            "bsr-ch18",
+            "bsr-ch19",
+            "bsr-ch20",
+            "bsr-ch21",
+            "bsr-ch22",
+            "bsr-ch23",
+            "bsr-ch24",
+            "bsr-ch25",
+            "bsr-ch26",
+            "bsr-ch27",
+            "bsr-ch28"
+          ],
+          "links": [
+            {
+              "label": "Keep & twilight canopy",
+              "hash": "#coldfire-phase?item=work-dominion-canopy"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/achron",
+          "event_id": "cf-bsr-achron-camp",
+          "label": "Hypothermia & rakh parley",
+          "locator": "Black Sun Rising · Ch. 29–33",
+          "note": "Swept down icy Achron rapids during a canyon tremor, Damien wins shaman Hesseth’s respect by addressing rakh elders with honest restraint.",
+          "refs": [
+            "bsr-ch29",
+            "bsr-ch30",
+            "bsr-ch31",
+            "bsr-ch32",
+            "bsr-ch33"
+          ],
+          "links": [
+            {
+              "label": "Pravida’s 41 A.S. legacy",
+              "hash": "#coldfire-timeline?event=cf-pravida-41"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/senzei",
+          "event_id": "cf-senzei",
+          "label": "Grief in snowbound hills",
+          "locator": "Black Sun Rising · Ch. 34–39",
+          "note": "Finding Senzei slain by a hijacked working forces Damien to hold the bruised party together through winter snows and staked pit traps.",
+          "refs": [
+            "bsr-ch34",
+            "bsr-ch35",
+            "bsr-ch36",
+            "bsr-ch37",
+            "bsr-ch38",
+            "bsr-ch39"
+          ],
+          "links": [
+            {
+              "label": "Rescue beneath Lema",
+              "hash": "#coldfire-timeline?event=cf-bsr-lema-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/lema",
+          "event_id": "cf-bsr-lema-fall",
+          "label": "Pulling an enemy from fire",
+          "locator": "Black Sun Rising · Ch. 40–46",
+          "note": "Guided underground by the Pierced Lost One, Damien hauls burned Tarrant from volcanic flame, breaks Lema’s quake-wards, and slays the Master.",
+          "refs": [
+            "bsr-ch40",
+            "bsr-ch41",
+            "bsr-ch42",
+            "bsr-ch43",
+            "bsr-ch44",
+            "bsr-ch45",
+            "bsr-ch46"
+          ],
+          "links": [
+            {
+              "label": "Triple-fault Earth Fae",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "bsr-dv/faraday",
+          "event_id": "cf-bsr-faraday-sail",
+          "label": "Report filed; voyage begun",
+          "locator": "Black Sun Rising · Epilogue; When True Night Falls · Ch. 1",
+          "note": "Unmasking symbiote Calesta convinces Damien to file his March 5, 1247 Sattin dispatch before boarding Golden Glory beside Tarrant and Hesseth.",
+          "refs": [
+            "bsr-epi"
+          ],
+          "links": [
+            {
+              "label": "Arrival at Mercia",
+              "hash": "#coldfire-timeline?event=cf-wtnf-mercia"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "black-sun-rising",
+      "name": "Gerald Tarrant — Merentha to Faraday",
+      "major": true,
+      "time": "c. 315–1247 A.S.",
+      "note": "Traces the Founding Prophet from Church orthodoxy and Merentha’s blood compact through the failed crusade, Senzei’s block, and Lema’s subterranean fire.",
+      "refs": [
+        "bsr-pro",
+        "bsr-ch02",
+        "bsr-ch13",
+        "bsr-ch10",
+        "bsr-ch11",
+        "bsr-ch25",
+        "bsr-ch27",
+        "bsr-ch28",
+        "bsr-ch34",
+        "bsr-ch35",
+        "bsr-ch41",
+        "bsr-ch43",
+        "bsr-ch45",
+        "bsr-ch46",
+        "bsr-epi"
+      ],
+      "stops": [
+        {
+          "id": "bsr-gt/schism",
+          "event_id": "cf-schism",
+          "label": "Founding Prophet’s orthodoxy",
+          "locator": "Black Sun Rising · Prologue, Ch. 2; Crown of Shadows · Ch. 6",
+          "note": "Before his fall, Merentha’s Neocount crafts Church scripture alongside King Gannon’s Revival, outlawing the very private sorcery he later masters.",
+          "refs": [
+            "bsr-pro",
+            "bsr-ch02"
+          ],
+          "links": [
+            {
+              "label": "Church Fire orthodoxy",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/merentha",
+          "event_id": "cf-merentha-sacrifice",
+          "label": "Dying Prophet chooses power",
+          "locator": "Black Sun Rising · Prologue, Ch. 2; Crown of Shadows · Ch. 6, 9",
+          "note": "Refusing a fatal heart attack at twenty-nine, Gerald sacrifices Almea, Tory, and Alix in Merentha’s cellar while eleven-year-old Eric escapes.",
+          "refs": [
+            "bsr-pro"
+          ],
+          "links": [
+            {
+              "label": "Merentha blood compact",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/crusade",
+          "event_id": "cf-forest-crusade",
+          "label": "Breaking his own Church’s army",
+          "locator": "Black Sun Rising · Ch. 13; Crown of Shadows · Ch. 24, 42–43",
+          "note": "Five centuries before Jaggonath, Tarrant shatters a massive Church host beneath his twilight canopy, buying five hundred years of solitude.",
+          "refs": [
+            "bsr-ch13"
+          ],
+          "links": [
+            {
+              "label": "Keep’s eventual fall",
+              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/shoppe",
+          "event_id": "cf-bsr-shoppe",
+          "label": "Halted by non-adept grief",
+          "locator": "Black Sun Rising · Ch. 8–13",
+          "note": "Tracking Ciani’s assailant into Jaggonath, Tarrant recoils when Senzei Reese burns his prized shoppe to throw an unbreakable sacrificial shield.",
+          "refs": [
+            "bsr-ch10",
+            "bsr-ch11"
+          ],
+          "links": [
+            {
+              "label": "Fae Shoppe block",
+              "hash": "#coldfire-phase?item=work-shoppe-block"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/keep",
+          "event_id": "cf-bsr-forest-keep",
+          "label": "Link forged with a priest",
+          "locator": "Black Sun Rising · Ch. 14–28",
+          "note": "Intrigued by Damien’s courage inside his Forest, Tarrant heals Ciani, forges a psychic tether, and rides east leaving Amoril over the Keep.",
+          "refs": [
+            "bsr-ch25",
+            "bsr-ch27",
+            "bsr-ch28"
+          ],
+          "links": [
+            {
+              "label": "Amoril’s 613 A.S. oath",
+              "hash": "#coldfire-timeline?event=cf-dominion-amoril"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/senzei",
+          "event_id": "cf-senzei",
+          "label": "Plunging into Lost Ones’ caves",
+          "locator": "Black Sun Rising · Ch. 34–39",
+          "note": "Outmaneuvered when Lema’s Master subverts his working to kill Senzei, furious Tarrant abandons camp to hunt underground beneath the Worldsend.",
+          "refs": [
+            "bsr-ch34",
+            "bsr-ch35"
+          ],
+          "links": [
+            {
+              "label": "Saved from fire cavern",
+              "hash": "#coldfire-timeline?event=cf-bsr-lema-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/lema",
+          "event_id": "cf-bsr-lema-fall",
+          "label": "Coldfire blasts sunlit crater",
+          "locator": "Black Sun Rising · Ch. 40–46",
+          "note": "Pulled scorched from a subterranean blaze by Damien’s stubborn aid, Tarrant cleaves Lema’s mountain wall with his stored Earth-Fae sword.",
+          "refs": [
+            "bsr-ch41",
+            "bsr-ch43",
+            "bsr-ch45",
+            "bsr-ch46"
+          ],
+          "links": [
+            {
+              "label": "Coldfire sword",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "bsr-gt/faraday",
+          "event_id": "cf-bsr-faraday-sail",
+          "label": "Forcing Calesta into view",
+          "locator": "Black Sun Rising · Epilogue; When True Night Falls · Ch. 1",
+          "note": "Threatening Banishment in his underground workroom compels faceted Calesta to show itself, sending Tarrant aboard Golden Glory toward the east.",
+          "refs": [
+            "bsr-epi"
+          ],
+          "links": [
+            {
+              "label": "Iezu symbiotes",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "black-sun-rising",
+      "name": "Rakhlands & the House of Storms",
+      "major": false,
+      "time": "41 A.S.–Winter 1247 A.S.",
+      "note": "Follows western rakh evolution from Pravida’s archive sketches through the raising of Lema’s triple-fault citadel to Hesseth’s alliance and Ciani’s stay.",
+      "refs": [
+        "bsr-ch12",
+        "bsr-ch29",
+        "bsr-ch37",
+        "bsr-ch42",
+        "bsr-ch32",
+        "bsr-ch33",
+        "bsr-ch40",
+        "bsr-ch44",
+        "bsr-ch46"
+      ],
+      "stops": [
+        {
+          "id": "bsr-rk/pravida41",
+          "event_id": "cf-pravida-41",
+          "label": "Highest native species named",
+          "locator": "Black Sun Rising · Ch. 12",
+          "note": "Declaring rakh Erna’s peak native intelligence channels human Fae expectation directly into western borderland populations.",
+          "refs": [
+            "bsr-ch12"
+          ],
+          "links": [
+            {
+              "label": "131 A.S. skull sketches",
+              "hash": "#coldfire-timeline?event=cf-rakh-131"
+            }
+          ]
+        },
+        {
+          "id": "bsr-rk/rakh131",
+          "event_id": "cf-rakh-131",
+          "label": "Archive skulls show upright shift",
+          "locator": "Black Sun Rising · Ch. 12; When True Night Falls · Ch. 6, 16",
+          "note": "Chronological archive drawings from 2 A.S. to 131 A.S. prove human belief reshaped western rakh into bipedal hunters behind the Canopy.",
+          "refs": [
+            "bsr-ch12"
+          ],
+          "links": [
+            {
+              "label": "Belief & Fae shaping",
+              "hash": "#coldfire-phase?item=phase-2-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "bsr-rk/lema-built",
+          "event_id": "cf-lema-built",
+          "label": "Calesta’s first human host",
+          "locator": "Black Sun Rising · Ch. 29, 37, 42",
+          "note": "Paired with sadistic Iezu Calesta, the human Master raises Lema atop three restless tectonic seams to farm agony across the eastern plains.",
+          "refs": [
+            "bsr-ch29",
+            "bsr-ch37",
+            "bsr-ch42"
+          ],
+          "links": [
+            {
+              "label": "Tectonic Earth Fae",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "bsr-rk/camp",
+          "event_id": "cf-bsr-achron-camp",
+          "label": "Hesseth guides across plains",
+          "locator": "Black Sun Rising · Ch. 29–33",
+          "note": "Hearing a traumatized eastern refugee recount Lema’s horrors persuades shaman Hesseth sa-Restrath to lead the human travelers eastward.",
+          "refs": [
+            "bsr-ch32",
+            "bsr-ch33"
+          ],
+          "links": [
+            {
+              "label": "Lema wards cracked",
+              "hash": "#coldfire-timeline?event=cf-bsr-lema-fall"
+            }
+          ]
+        },
+        {
+          "id": "bsr-rk/fall",
+          "event_id": "cf-bsr-lema-fall",
+          "label": "Lost Ones open inner tunnels",
+          "locator": "Black Sun Rising · Ch. 40–46",
+          "note": "The Pierced Lost One guides Damien beneath stone; after Lema falls, healed adept Ciani chooses to stay among rakh as loremaster.",
+          "refs": [
+            "bsr-ch40",
+            "bsr-ch44",
+            "bsr-ch46"
+          ],
+          "links": [
+            {
+              "label": "Hesseth’s later sacrifice",
+              "hash": "#coldfire-timeline?event=cf-hesseth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "when-true-night-falls",
+      "name": "When True Night Falls — Complete Sequence",
+      "major": true,
+      "time": "Year 1 Prologue & 1247 A.S.",
+      "note": "Starts with the Prologue’s Day 13 Sacrifice before tracing Eastern Continent origins, Karril’s long tie, and the voyage across Mercia, Terata, the Wasting, and the Crystal Palace.",
+      "refs": [
+        "wtnf-pro",
+        "wtnf-ch09",
+        "wtnf-ch26",
+        "wtnf-ch04",
+        "wtnf-ch06",
+        "wtnf-ch07",
+        "wtnf-ch27",
+        "wtnf-ch46",
+        "wtnf-ch01",
+        "wtnf-ch02",
+        "wtnf-ch03",
+        "wtnf-ch05",
+        "wtnf-ch08",
+        "wtnf-ch10",
+        "wtnf-ch11",
+        "wtnf-ch12",
+        "wtnf-ch13",
+        "wtnf-ch14",
+        "wtnf-ch15",
+        "wtnf-ch16",
+        "wtnf-ch17",
+        "wtnf-ch18",
+        "wtnf-ch19",
+        "wtnf-ch20",
+        "wtnf-ch21",
+        "wtnf-ch22",
+        "wtnf-ch23",
+        "wtnf-ch24",
+        "wtnf-ch25",
+        "wtnf-ch28",
+        "wtnf-ch29",
+        "wtnf-ch30",
+        "wtnf-ch31",
+        "wtnf-ch32",
+        "wtnf-ch33",
+        "wtnf-ch34",
+        "wtnf-ch35",
+        "wtnf-ch36",
+        "wtnf-ch37",
+        "wtnf-ch38",
+        "wtnf-ch39",
+        "wtnf-ch40",
+        "wtnf-ch41",
+        "wtnf-ch42",
+        "wtnf-ch43",
+        "wtnf-ch44",
+        "wtnf-ch45",
+        "wtnf-ch47",
+        "wtnf-ch48",
+        "wtnf-ch49",
+        "wtnf-epi"
+      ],
+      "stops": [
+        {
+          "id": "wtnf-all/prologue",
+          "event_id": "cf-casca-sacrifice",
+          "label": "Prologue: Casca’s Day 13 blast",
+          "locator": "When True Night Falls · Prologue; Nightborn · Ch. 17–18",
+          "note": "Opening with Commander Leonid Case shooting Ian Casca beside the burning colony ship anchors the twelve-century Sacrifice law governing both continents.",
+          "refs": [
+            "wtnf-pro"
+          ],
+          "links": [
+            {
+              "label": "Landing Module blast",
+              "hash": "#coldfire-phase?item=work-landing-blast"
+            },
+            {
+              "label": "Colony census seam",
+              "hash": "#coldfire-phase?item=seam-census"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/karril",
+          "event_id": "cf-karril-contact",
+          "label": "Nine centuries of Iezu speech",
+          "locator": "Black Sun Rising · Ch. 11; When True Night Falls · Ch. 9, 26; Crown of Shadows · Ch. 19",
+          "note": "Atop Guardian Mountain, Karril recalls becoming the first human-speaking Iezu to meet Gerald Tarrant roughly nine centuries earlier.",
+          "refs": [
+            "wtnf-ch09",
+            "wtnf-ch26"
+          ],
+          "links": [
+            {
+              "label": "Iezu & Unnamed boundary",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/east",
+          "event_id": "cf-east-colony",
+          "label": "Mercia’s eight-century settlement",
+          "locator": "When True Night Falls · Ch. 4, 6–7",
+          "note": "Octecentennial coinage and Sanctuary murals celebrate the surviving hull from Lopescu’s expedition and Nyquist ten years afterward.",
+          "refs": [
+            "wtnf-ch04",
+            "wtnf-ch06",
+            "wtnf-ch07"
+          ],
+          "links": [
+            {
+              "label": "Mercia under Toshida",
+              "hash": "#coldfire-timeline?event=cf-wtnf-mercia"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/third",
+          "event_id": "cf-third-exp",
+          "label": "536 A.S. expedition survivors",
+          "locator": "When True Night Falls · Ch. 27, 46",
+          "note": "Out of the Third Western Expedition in 536 A.S., roughly a hundred survivors escaped eastern slaughter, including Iso Rashi’s parents.",
+          "refs": [
+            "wtnf-ch27",
+            "wtnf-ch46"
+          ],
+          "links": [
+            {
+              "label": "Iso Rashi’s glass tank",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/mercia",
+          "event_id": "cf-wtnf-mercia",
+          "label": "Five midmonths to Mercia Bay",
+          "locator": "When True Night Falls · Ch. 1–12",
+          "note": "Golden Glory crosses volcanic Novatlantis into Mercia’s inland sea, where Damien escapes the Matria’s surveillance and Regent Toshida’s plots.",
+          "refs": [
+            "wtnf-ch01",
+            "wtnf-ch02",
+            "wtnf-ch03",
+            "wtnf-ch04",
+            "wtnf-ch05",
+            "wtnf-ch06",
+            "wtnf-ch07",
+            "wtnf-ch08",
+            "wtnf-ch09",
+            "wtnf-ch10",
+            "wtnf-ch11",
+            "wtnf-ch12"
+          ],
+          "links": [
+            {
+              "label": "Ocean Earth-Fae dead zone",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/terata",
+          "event_id": "cf-wtnf-terata",
+          "label": "Terata Island & Jenseny freed",
+          "locator": "When True Night Falls · Ch. 13–28",
+          "note": "Fleeing shapeshifting Protectorate invaders, Damien and Hesseth are freed from Terata’s lake prison alongside hunted adept Jenseny Kierstaad.",
+          "refs": [
+            "wtnf-ch13",
+            "wtnf-ch14",
+            "wtnf-ch15",
+            "wtnf-ch16",
+            "wtnf-ch17",
+            "wtnf-ch18",
+            "wtnf-ch19",
+            "wtnf-ch20",
+            "wtnf-ch21",
+            "wtnf-ch22",
+            "wtnf-ch23",
+            "wtnf-ch24",
+            "wtnf-ch25",
+            "wtnf-ch26",
+            "wtnf-ch27",
+            "wtnf-ch28"
+          ],
+          "links": [
+            {
+              "label": "Church Fire endurance",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/esperanova",
+          "event_id": "cf-wtnf-esperanova",
+          "label": "Desert Queen crosses Sea of Dreams",
+          "locator": "When True Night Falls · Ch. 29–35",
+          "note": "Escaping Esperanova’s veiled rakh Matria aboard smuggler Moskovan’s cutter, the companions brave siren currents to reach southern Hellsport.",
+          "refs": [
+            "wtnf-ch29",
+            "wtnf-ch30",
+            "wtnf-ch31",
+            "wtnf-ch32",
+            "wtnf-ch33",
+            "wtnf-ch34",
+            "wtnf-ch35"
+          ],
+          "links": [
+            {
+              "label": "Sea of Dreams Fae",
+              "hash": "#coldfire-phase?item=fae-tidal"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/hesseth",
+          "event_id": "cf-hesseth",
+          "label": "Hesseth falls in the Wasting",
+          "locator": "When True Night Falls · Ch. 36–42",
+          "note": "Exhausted crossing black lava plains and canyon ambushes without Tarrant beside them, Hesseth dies fighting as Katassah captures Damien and Jenseny.",
+          "refs": [
+            "wtnf-ch36",
+            "wtnf-ch37",
+            "wtnf-ch38",
+            "wtnf-ch39",
+            "wtnf-ch40",
+            "wtnf-ch41",
+            "wtnf-ch42"
+          ],
+          "links": [
+            {
+              "label": "Dungeon breakout",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/prince",
+          "event_id": "cf-wtnf-prince-bound",
+          "label": "Soft tide traps Undying Prince",
+          "locator": "When True Night Falls · Ch. 43–48",
+          "note": "Deep inside the Crystal Palace, Jenseny channels lunar soft tide to bind body-hopping Iso Rashi away from his fungal tank and dies in victory.",
+          "refs": [
+            "wtnf-ch43",
+            "wtnf-ch44",
+            "wtnf-ch45",
+            "wtnf-ch46",
+            "wtnf-ch47",
+            "wtnf-ch48"
+          ],
+          "links": [
+            {
+              "label": "Soft-tide lunar binding",
+              "hash": "#coldfire-phase?item=work-soft-tide"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-all/toshida",
+          "event_id": "cf-wtnf-toshida-compact",
+          "label": "Mercia saved; compact broken",
+          "locator": "When True Night Falls · Ch. 49–Epilogue",
+          "note": "Reaching Mercia aboard Silver Siren, Damien and Tarrant unite in Divining to thwart newly crowned Patriarch Toshida, breaking Tarrant’s dark bargain.",
+          "refs": [
+            "wtnf-ch49",
+            "wtnf-epi"
+          ],
+          "links": [
+            {
+              "label": "Tarrant’s compact broken",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "when-true-night-falls",
+      "name": "Damien Vryce — When True Night Falls",
+      "major": false,
+      "time": "Year 1 Prologue & 1247 A.S.",
+      "note": "Follows Damien from Novatlantis and Mercia’s cathedral walls across Terata Island, Esperanova, the Wasting, and the Crystal Palace back to Mercia.",
+      "refs": [
+        "wtnf-pro",
+        "wtnf-ch01",
+        "wtnf-ch02",
+        "wtnf-ch03",
+        "wtnf-ch04",
+        "wtnf-ch05",
+        "wtnf-ch06",
+        "wtnf-ch07",
+        "wtnf-ch08",
+        "wtnf-ch09",
+        "wtnf-ch10",
+        "wtnf-ch11",
+        "wtnf-ch12",
+        "wtnf-ch13",
+        "wtnf-ch14",
+        "wtnf-ch15",
+        "wtnf-ch16",
+        "wtnf-ch17",
+        "wtnf-ch18",
+        "wtnf-ch19",
+        "wtnf-ch20",
+        "wtnf-ch21",
+        "wtnf-ch22",
+        "wtnf-ch23",
+        "wtnf-ch24",
+        "wtnf-ch25",
+        "wtnf-ch26",
+        "wtnf-ch27",
+        "wtnf-ch28",
+        "wtnf-ch29",
+        "wtnf-ch30",
+        "wtnf-ch31",
+        "wtnf-ch32",
+        "wtnf-ch33",
+        "wtnf-ch34",
+        "wtnf-ch35",
+        "wtnf-ch36",
+        "wtnf-ch37",
+        "wtnf-ch38",
+        "wtnf-ch39",
+        "wtnf-ch40",
+        "wtnf-ch41",
+        "wtnf-ch42",
+        "wtnf-ch43",
+        "wtnf-ch44",
+        "wtnf-ch45",
+        "wtnf-ch46",
+        "wtnf-ch47",
+        "wtnf-ch48",
+        "wtnf-ch49",
+        "wtnf-epi"
+      ],
+      "stops": [
+        {
+          "id": "wtnf-dv/prologue",
+          "event_id": "cf-casca-sacrifice",
+          "label": "Prologue: Day 13 Sacrifice root",
+          "locator": "When True Night Falls · Prologue; Nightborn · Ch. 17–18",
+          "note": "Remembering Commander Case and Lise Perez beneath Year 1’s dark trench frames how Ian Casca’s Sacrifice pattern still binds Erna twelve centuries later.",
+          "refs": [
+            "wtnf-pro"
+          ],
+          "links": [
+            {
+              "label": "Landing Module blast",
+              "hash": "#coldfire-phase?item=work-landing-blast"
+            },
+            {
+              "label": "Colony census seam",
+              "hash": "#coldfire-phase?item=seam-census"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/mercia",
+          "event_id": "cf-wtnf-mercia",
+          "label": "Losing Rasya & escaping walls",
+          "locator": "When True Night Falls · Ch. 1–12",
+          "note": "After five ocean midmonths and brief romance with pilot Rasya Maradez, Damien flees Mercia’s cathedral intrigue ahead of Toshida’s coup.",
+          "refs": [
+            "wtnf-ch01",
+            "wtnf-ch02",
+            "wtnf-ch03",
+            "wtnf-ch04",
+            "wtnf-ch05",
+            "wtnf-ch06",
+            "wtnf-ch07",
+            "wtnf-ch08",
+            "wtnf-ch09",
+            "wtnf-ch10",
+            "wtnf-ch11",
+            "wtnf-ch12"
+          ],
+          "links": [
+            {
+              "label": "Ocean Earth-Fae dead zone",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/terata",
+          "event_id": "cf-wtnf-terata",
+          "label": "Holy Fire held in mud",
+          "locator": "When True Night Falls · Ch. 13–28",
+          "note": "Dodging impostor Protectors and earthquakes, Damien clutches his nearly spent vial of Church Fire inside Terata’s cave beside captive Jenseny Kierstaad.",
+          "refs": [
+            "wtnf-ch13",
+            "wtnf-ch14",
+            "wtnf-ch15",
+            "wtnf-ch16",
+            "wtnf-ch17",
+            "wtnf-ch18",
+            "wtnf-ch19",
+            "wtnf-ch20",
+            "wtnf-ch21",
+            "wtnf-ch22",
+            "wtnf-ch23",
+            "wtnf-ch24",
+            "wtnf-ch25",
+            "wtnf-ch26",
+            "wtnf-ch27",
+            "wtnf-ch28"
+          ],
+          "links": [
+            {
+              "label": "Church Fire endurance",
+              "hash": "#coldfire-phase?item=fae-solar"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/esperanova",
+          "event_id": "cf-wtnf-esperanova",
+          "label": "Slum prayer & Sea of Dreams",
+          "locator": "When True Night Falls · Ch. 29–35",
+          "note": "Testing foreign Earth-Fae inside a poor-quarter chapel, Damien guides companions aboard Moskovan’s Desert Queen past singing marine faeborn into Hellsport.",
+          "refs": [
+            "wtnf-ch29",
+            "wtnf-ch30",
+            "wtnf-ch31",
+            "wtnf-ch32",
+            "wtnf-ch33",
+            "wtnf-ch34",
+            "wtnf-ch35"
+          ],
+          "links": [
+            {
+              "label": "Sea of Dreams Fae",
+              "hash": "#coldfire-phase?item=fae-tidal"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/wasting",
+          "event_id": "cf-hesseth",
+          "label": "Mourning Hesseth in black rock",
+          "locator": "When True Night Falls · Ch. 36–42",
+          "note": "Waking from white-tree root-sleep across the Wasting’s lava flats, Damien fights beside doomed Hesseth before Katassah’s riverboats haul him into dungeons.",
+          "refs": [
+            "wtnf-ch36",
+            "wtnf-ch37",
+            "wtnf-ch38",
+            "wtnf-ch39",
+            "wtnf-ch40",
+            "wtnf-ch41",
+            "wtnf-ch42"
+          ],
+          "links": [
+            {
+              "label": "Dungeon breakout",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/prince",
+          "event_id": "cf-wtnf-prince-bound",
+          "label": "Climbing a hundred stone steps",
+          "locator": "When True Night Falls · Ch. 43–48",
+          "note": "Suffering kidney pain in darkness, Damien snaps his ankle chain, climbs back into live Earth-Fae, and witnesses Jenseny’s selfless lunar victory.",
+          "refs": [
+            "wtnf-ch43",
+            "wtnf-ch44",
+            "wtnf-ch45",
+            "wtnf-ch46",
+            "wtnf-ch47",
+            "wtnf-ch48"
+          ],
+          "links": [
+            {
+              "label": "Soft-tide lunar binding",
+              "hash": "#coldfire-phase?item=work-soft-tide"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-dv/toshida",
+          "event_id": "cf-wtnf-toshida-compact",
+          "label": "Shared Divining saves Mercia",
+          "locator": "When True Night Falls · Ch. 49–Epilogue",
+          "note": "Sailing north on Silver Siren after burying Jenseny near Kierstaad Keep, Damien links faith with Tarrant’s sorcery to stop Toshida’s crowd working.",
+          "refs": [
+            "wtnf-ch49",
+            "wtnf-epi"
+          ],
+          "links": [
+            {
+              "label": "Tarrant’s compact broken",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "when-true-night-falls",
+      "name": "Gerald Tarrant — Mercia to Broken Pact",
+      "major": true,
+      "time": "Mar–late 1247 A.S.",
+      "note": "Follows Tarrant from Guardian Mountain’s ocean-spanning call to Karril through Terata’s statue fight and his fatal choice to save Mercia.",
+      "refs": [
+        "wtnf-ch09",
+        "wtnf-ch26",
+        "wtnf-ch02",
+        "wtnf-ch10",
+        "wtnf-ch14",
+        "wtnf-ch24",
+        "wtnf-ch27",
+        "wtnf-ch28",
+        "wtnf-ch31",
+        "wtnf-ch33",
+        "wtnf-ch34",
+        "wtnf-ch43",
+        "wtnf-ch45",
+        "wtnf-ch46",
+        "wtnf-ch48",
+        "wtnf-ch49",
+        "wtnf-epi"
+      ],
+      "stops": [
+        {
+          "id": "wtnf-gt/karril",
+          "event_id": "cf-karril-contact",
+          "label": "Old Iezu tie tested east",
+          "locator": "Black Sun Rising · Ch. 11; When True Night Falls · Ch. 9, 26; Crown of Shadows · Ch. 19",
+          "note": "Atop silent Guardian Mountain, Tarrant calls Karril across unfamiliar eastern currents to gauge whether his nine-century powers still hold.",
+          "refs": [
+            "wtnf-ch09",
+            "wtnf-ch26"
+          ],
+          "links": [
+            {
+              "label": "Iezu & Unnamed boundary",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-gt/mercia",
+          "event_id": "cf-wtnf-mercia",
+          "label": "Freezing the gully stream",
+          "locator": "When True Night Falls · Ch. 1–12",
+          "note": "Crossing the dead ocean hold aboard Golden Glory, Tarrant drops onto winged patrols outside Mercia and freezes a gully stream in blue coldfire.",
+          "refs": [
+            "wtnf-ch02",
+            "wtnf-ch10",
+            "wtnf-ch14"
+          ],
+          "links": [
+            {
+              "label": "Ocean Earth-Fae dead zone",
+              "hash": "#coldfire-phase?item=fae-earth"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-gt/terata",
+          "event_id": "cf-wtnf-terata",
+          "label": "Shattering Calesta’s island trap",
+          "locator": "When True Night Falls · Ch. 13–28",
+          "note": "Sweeping mist-bound valleys for days without rest, Tarrant smashes Calesta’s Terata idol and draws Jenseny safely across the hidden lake bridge.",
+          "refs": [
+            "wtnf-ch24",
+            "wtnf-ch27",
+            "wtnf-ch28"
+          ],
+          "links": [
+            {
+              "label": "Jenseny’s tidal triumph",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-gt/esperanova",
+          "event_id": "cf-wtnf-esperanova",
+          "label": "Sheltering from southern sun",
+          "locator": "When True Night Falls · Ch. 29–35",
+          "note": "Hiding by daylight while Damien negotiates harbor passage, Tarrant steadies Desert Queen through storm squalls into Hellsport’s flooded woods.",
+          "refs": [
+            "wtnf-ch31",
+            "wtnf-ch33",
+            "wtnf-ch34"
+          ],
+          "links": [
+            {
+              "label": "Palace confrontation",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-gt/palace",
+          "event_id": "cf-wtnf-prince-bound",
+          "label": "Facing Iso Rashi in crystal",
+          "locator": "When True Night Falls · Ch. 43–48",
+          "note": "Bypassing crystal solar wards at dusk, Tarrant parleys with the aging Undying Prince and weaves UnSeeing onto a clan knife before Jenseny strikes.",
+          "refs": [
+            "wtnf-ch43",
+            "wtnf-ch45",
+            "wtnf-ch46",
+            "wtnf-ch48"
+          ],
+          "links": [
+            {
+              "label": "Soft-tide lunar binding",
+              "hash": "#coldfire-phase?item=work-soft-tide"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-gt/compact",
+          "event_id": "cf-wtnf-toshida-compact",
+          "label": "Nine centuries snapped for Mercia",
+          "locator": "When True Night Falls · Ch. 49–Epilogue",
+          "note": "Helping Damien shield Mercia’s crowds violates the Merentha blood bargain, leaving Calesta gloating as The Unnamed claims its due.",
+          "refs": [
+            "wtnf-ch49",
+            "wtnf-epi"
+          ],
+          "links": [
+            {
+              "label": "Dragged to Hell",
+              "hash": "#coldfire-timeline?event=cf-cos-tarrant-hell"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "when-true-night-falls",
+      "name": "Eastern Colonies, Hesseth & Jenseny",
+      "major": false,
+      "time": "~447–late 1247 A.S.",
+      "note": "Traces eight centuries of Eastern settlement from Lopescu and the 536 A.S. Third Expedition to Hesseth’s canyon stand and Jenseny’s soft-tide triumph.",
+      "refs": [
+        "wtnf-ch04",
+        "wtnf-ch06",
+        "wtnf-ch07",
+        "wtnf-ch27",
+        "wtnf-ch46",
+        "wtnf-ch05",
+        "wtnf-ch13",
+        "wtnf-ch15",
+        "wtnf-ch32",
+        "wtnf-ch33",
+        "wtnf-ch40",
+        "wtnf-ch41",
+        "wtnf-ch42",
+        "wtnf-ch44",
+        "wtnf-ch47",
+        "wtnf-ch49"
+      ],
+      "stops": [
+        {
+          "id": "wtnf-es/mercia-found",
+          "event_id": "cf-east-colony",
+          "label": "Eight centuries of eastern cities",
+          "locator": "When True Night Falls · Ch. 4, 6–7",
+          "note": "One surviving hull from Lopescu’s fleet and Nyquist’s ship plant Mercia’s Five Cities behind coastal cannon straits and an inland sea.",
+          "refs": [
+            "wtnf-ch04",
+            "wtnf-ch06",
+            "wtnf-ch07"
+          ],
+          "links": [
+            {
+              "label": "Mercia under Toshida",
+              "hash": "#coldfire-timeline?event=cf-wtnf-mercia"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-es/third",
+          "event_id": "cf-third-exp",
+          "label": "Forebears of the Undying Prince",
+          "locator": "When True Night Falls · Ch. 27, 46",
+          "note": "Escaping coastal slaughter in 536 A.S., roughly a hundred western survivors unknowingly seed Iso Rashi’s future southern empire.",
+          "refs": [
+            "wtnf-ch27",
+            "wtnf-ch46"
+          ],
+          "links": [
+            {
+              "label": "Iso Rashi’s fungal vessel",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-es/cliffs",
+          "event_id": "cf-wtnf-mercia",
+          "label": "Clawed invaders strike Kierstaad",
+          "locator": "When True Night Falls · Ch. 1–12",
+          "note": "As western travelers reach Mercia, chalk-white shapeshifters climb Kierstaad Keep’s cliff rungs, murder Protector Leman, and send Jenseny fleeing south.",
+          "refs": [
+            "wtnf-ch05",
+            "wtnf-ch13",
+            "wtnf-ch15"
+          ],
+          "links": [
+            {
+              "label": "Jenseny captured on Terata",
+              "hash": "#coldfire-timeline?event=cf-wtnf-terata"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-es/esperanova",
+          "event_id": "cf-wtnf-esperanova",
+          "label": "Secret rakh Matria’s harbor",
+          "locator": "When True Night Falls · Ch. 29–35",
+          "note": "Esperanova exposes a hidden rakhene matriarchy governing submissive human Regents before Desert Queen carries Hesseth and Jenseny south.",
+          "refs": [
+            "wtnf-ch32",
+            "wtnf-ch33"
+          ],
+          "links": [
+            {
+              "label": "Crossing the Wasting",
+              "hash": "#coldfire-timeline?event=cf-hesseth"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-es/hesseth",
+          "event_id": "cf-hesseth",
+          "label": "Hesseth falls; Katassah strikes",
+          "locator": "When True Night Falls · Ch. 36–42",
+          "note": "Wearing human form since Faraday, Hesseth dies fighting eastern rakh troopers while Captain Katassah ferries Damien and Jenseny down the canyon.",
+          "refs": [
+            "wtnf-ch40",
+            "wtnf-ch41",
+            "wtnf-ch42"
+          ],
+          "links": [
+            {
+              "label": "Katassah switches sides",
+              "hash": "#coldfire-timeline?event=cf-wtnf-prince-bound"
+            }
+          ]
+        },
+        {
+          "id": "wtnf-es/jenseny",
+          "event_id": "cf-wtnf-prince-bound",
+          "label": "Soft tide traps body-hopper",
+          "locator": "When True Night Falls · Ch. 43–48",
+          "note": "Drawing lunar currents even deep underground, Jenseny binds Iso Rashi away from his glass-tank body and dies as Katassah charters Silver Siren.",
+          "refs": [
+            "wtnf-ch44",
+            "wtnf-ch47",
+            "wtnf-ch49"
+          ],
+          "links": [
+            {
+              "label": "Soft-tide lunar binding",
+              "hash": "#coldfire-phase?item=work-soft-tide"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "name": "Crown of Shadows — Complete Sequence",
+      "major": true,
+      "time": "846–1248 A.S.",
+      "note": "Follows Merentha’s historical purges and Forest reprisals into the 1248 finale across Faraday, Jaggonath, Tarrant’s Hell, Mount Shaitan, River Lethe, and Black Ridge Pass.",
+      "refs": [
+        "cos-pro",
+        "cos-ch18",
+        "cos-ch32",
+        "cos-ch05",
+        "cos-ch09",
+        "cos-ch01",
+        "cos-ch02",
+        "cos-ch03",
+        "cos-ch04",
+        "cos-ch06",
+        "cos-ch07",
+        "cos-ch08",
+        "cos-ch10",
+        "cos-ch11",
+        "cos-ch12",
+        "cos-ch14",
+        "cos-ch15",
+        "cos-ch16",
+        "cos-ch17",
+        "cos-ch19",
+        "cos-ch21",
+        "cos-ch22",
+        "cos-ch23",
+        "cos-ch24",
+        "cos-ch25",
+        "cos-ch26",
+        "cos-ch27",
+        "cos-ch28",
+        "cos-ch29",
+        "cos-ch30",
+        "cos-ch31",
+        "cos-ch33",
+        "cos-ch34",
+        "cos-ch35",
+        "cos-ch37",
+        "cos-ch36",
+        "cos-ch38",
+        "cos-ch39",
+        "cos-ch40",
+        "cos-ch41",
+        "cos-ch42",
+        "cos-ch43",
+        "cos-ch44",
+        "cos-ch45"
+      ],
+      "stops": [
+        {
+          "id": "cos-all/war846",
+          "event_id": "cf-war-846",
+          "label": "Merentha wall & 846 legacy",
+          "locator": "Crown of Shadows · Prologue; When True Night Falls · Ch. 4",
+          "note": "Andrys’s return home passes crumbling perimeter masonry raised during the War of 846, dating four centuries of family dread behind stone walls.",
+          "refs": [
+            "cos-pro"
+          ],
+          "links": [
+            {
+              "label": "Eighth Tarrant purge",
+              "hash": "#coldfire-timeline?event=cf-merentha-massacre"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/breach",
+          "event_id": "cf-breach-1047",
+          "label": "Autumn 1047 Forest warning",
+          "locator": "Crown of Shadows · Ch. 18",
+          "note": "Jaggonath chronicles cite autumn 1047’s twenty severed heads impaled at northern gates as proof of the Hunter’s ruthless territorial boundary.",
+          "refs": [
+            "cos-ch18"
+          ],
+          "links": [
+            {
+              "label": "Mordreth Massacre",
+              "hash": "#coldfire-timeline?event=cf-mordreth-1183"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/mordreth",
+          "event_id": "cf-mordreth-1183",
+          "label": "1183 port wiped out overnight",
+          "locator": "Crown of Shadows · Ch. 18, 32",
+          "note": "Retaliation for 1182 border arson emptied prosperous Mordreth in a single night, leaving ruins the 1248 crusade still crosses in dread.",
+          "refs": [
+            "cos-ch18",
+            "cos-ch32"
+          ],
+          "links": [
+            {
+              "label": "Crusade passes Mordreth",
+              "hash": "#coldfire-timeline?event=cf-cos-flight-north"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/purge",
+          "event_id": "cf-merentha-massacre",
+          "label": "Five years prior: Samiel slain",
+          "locator": "Crown of Shadows · Prologue, Ch. 5, 9",
+          "note": "Five years before Crown of Shadows, Samiel dons the forbidden coronet and triggers the eighth purge, sparing childless Andrys for a year-long trial.",
+          "refs": [
+            "cos-pro",
+            "cos-ch05",
+            "cos-ch09"
+          ],
+          "links": [
+            {
+              "label": "Replica coronet ordered",
+              "hash": "#coldfire-timeline?event=cf-cos-faraday-return"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/faraday",
+          "event_id": "cf-cos-faraday-return",
+          "label": "Tsunami port & golden armor",
+          "locator": "Crown of Shadows · Ch. 1–7",
+          "note": "Rozca’s eleven-month return reaches wrecked Faraday while Andrys hires Narilka at Gresham’s shop to forge replica Tarrant regalia under Calesta’s grip.",
+          "refs": [
+            "cos-ch01",
+            "cos-ch02",
+            "cos-ch03",
+            "cos-ch04",
+            "cos-ch05",
+            "cos-ch06"
+          ],
+          "links": [
+            {
+              "label": "Hate-wraiths in Jaggonath",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/riots",
+          "event_id": "cf-cos-andrys-riots",
+          "label": "Anti-pagan riots & basement ward",
+          "locator": "Crown of Shadows · Ch. 8–16",
+          "note": "Hate-wraiths prowl Jaggonath’s Street of Gods as Patriarch Jaxom IV’s unconscious sorcery surges and Calesta tightens his hold over Andrys.",
+          "refs": [
+            "cos-ch07",
+            "cos-ch08",
+            "cos-ch09",
+            "cos-ch10",
+            "cos-ch11",
+            "cos-ch12",
+            "cos-ch14",
+            "cos-ch15",
+            "cos-ch16"
+          ],
+          "links": [
+            {
+              "label": "Entering Tarrant’s Hell",
+              "hash": "#coldfire-timeline?event=cf-cos-tarrant-hell"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/hell",
+          "event_id": "cf-cos-tarrant-hell",
+          "label": "Karril opens Hell for reprieve",
+          "locator": "Crown of Shadows · Ch. 17–22",
+          "note": "Stepping through an oily cellar threshold guided by Karril, Damien braves Tarrant’s victim plain to secure one final longmonth reprieve.",
+          "refs": [
+            "cos-ch17",
+            "cos-ch19",
+            "cos-ch21",
+            "cos-ch22"
+          ],
+          "links": [
+            {
+              "label": "Karril’s 900-year tie",
+              "hash": "#coldfire-timeline?event=cf-karril-contact"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/flight",
+          "event_id": "cf-cos-flight-north",
+          "label": "Race across Serpent to Black Ridge",
+          "locator": "Crown of Shadows · Ch. 23–35",
+          "note": "While Jaxom IV marches crusaders and Andrys toward the Forest, Damien and Tarrant steal a Seth craft and ride across Raksha Valley to Black Ridge.",
+          "refs": [
+            "cos-ch23",
+            "cos-ch24",
+            "cos-ch25",
+            "cos-ch26",
+            "cos-ch27",
+            "cos-ch28",
+            "cos-ch29",
+            "cos-ch30",
+            "cos-ch31",
+            "cos-ch32",
+            "cos-ch33",
+            "cos-ch34",
+            "cos-ch35",
+            "cos-ch37"
+          ],
+          "links": [
+            {
+              "label": "Climbing Mount Shaitan",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/shaitan",
+          "event_id": "cf-mount-shaitan",
+          "label": "Self-sacrifice before alien Mother",
+          "locator": "Crown of Shadows · Ch. 36–38",
+          "note": "High on volcanic Mount Shaitan beside the stranded alien starship-mother, Tarrant’s voluntary self-offering destroys Calesta and shifts planetary magic.",
+          "refs": [
+            "cos-ch36",
+            "cos-ch38"
+          ],
+          "links": [
+            {
+              "label": "Shaitan self-sacrifice",
+              "hash": "#coldfire-phase?item=work-shaitan-binding"
+            },
+            {
+              "label": "Phase III Self-sacrifice",
+              "hash": "#coldfire-phase?item=phase-3-self-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/keep",
+          "event_id": "cf-cos-keep-fall",
+          "label": "Keep demolished at solar noon",
+          "locator": "Crown of Shadows · Ch. 39–41",
+          "note": "Emerging through Tarrant’s secret tunnel library, Damien sees Andrys rescue Narilka and claim the Hunter’s head before Church charges level the Keep.",
+          "refs": [
+            "cos-ch39",
+            "cos-ch40",
+            "cos-ch41"
+          ],
+          "links": [
+            {
+              "label": "River Lethe blood seal",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/lethe",
+          "event_id": "cf-cos-lethe-seal",
+          "label": "Jaxom IV seals Self-sacrifice",
+          "locator": "Crown of Shadows · Ch. 42",
+          "note": "Steadied upright by Damien inside icy River Lethe, Patriarch Jaxom IV sheds his arterial blood to lock casual sorcery out of Erna permanently.",
+          "refs": [
+            "cos-ch42"
+          ],
+          "links": [
+            {
+              "label": "River Lethe arterial seal",
+              "hash": "#coldfire-phase?item=work-lethe-seal"
+            },
+            {
+              "label": "Leon Case’s Day 17 parallel",
+              "hash": "#coldfire-timeline?event=cf-leo-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/wedding",
+          "event_id": "cf-cos-merentha-wedding",
+          "label": "Dual-ring wedding at Merentha",
+          "locator": "Crown of Shadows · Ch. 43",
+          "note": "Repairing Merentha’s wall, Neocount Andrys weds converted Narilka beneath Earth customs while Karril and Saris contemplate mortal children.",
+          "refs": [
+            "cos-ch43"
+          ],
+          "links": [
+            {
+              "label": "Hunt Shoppe echo",
+              "hash": "#coldfire-timeline?event=cf-riven-born"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/riven",
+          "event_id": "cf-riven-born",
+          "label": "Hunt Shoppe detective’s toast",
+          "locator": "Crown of Shadows · Ch. 44",
+          "note": "Months later in Jaggonath, fear-attuned blood-drinker Riven Forrest tracks missing children and raises a quiet toast to the Hunter’s portrait.",
+          "refs": [
+            "cos-ch44"
+          ],
+          "links": [
+            {
+              "label": "Hunter’s legacy",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        },
+        {
+          "id": "cos-all/dawn",
+          "event_id": "cf-cos-black-ridge-dawn",
+          "label": "Burning woods & nameless stranger",
+          "locator": "Crown of Shadows · Ch. 45",
+          "note": "Above twelve Forest firelines and booming Black Ridge decks, an ancient-eyed stranger explains identity-suicide and flicks phantom ash before departing.",
+          "refs": [
+            "cos-ch45"
+          ],
+          "links": [
+            {
+              "label": "Identity-suicide loophole",
+              "hash": "#coldfire-phase?item=work-identity-loophole"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "name": "Damien Vryce — Crown of Shadows",
+      "major": false,
+      "time": "1248 A.S.",
+      "note": "Traces Damien from tsunami-hit Faraday and Tarrant’s Hell across Serpent Straits to Mount Shaitan, Tarrant’s secret tunnel, River Lethe, and Black Ridge Pass.",
+      "refs": [
+        "cos-ch01",
+        "cos-ch04",
+        "cos-ch06",
+        "cos-ch08",
+        "cos-ch10",
+        "cos-ch15",
+        "cos-ch17",
+        "cos-ch19",
+        "cos-ch21",
+        "cos-ch22",
+        "cos-ch25",
+        "cos-ch26",
+        "cos-ch29",
+        "cos-ch31",
+        "cos-ch33",
+        "cos-ch36",
+        "cos-ch38",
+        "cos-ch40",
+        "cos-ch41",
+        "cos-ch42",
+        "cos-ch45"
+      ],
+      "stops": [
+        {
+          "id": "cos-dv/faraday",
+          "event_id": "cf-cos-faraday-return",
+          "label": "Cold welcome at Jaggonath",
+          "locator": "Crown of Shadows · Ch. 1–7",
+          "note": "Returning sun-worn after eleven months past Fire Islands aboard God’s Mercy (also called God’s Glory), Damien endures Jaxom IV’s Fae-thick rage.",
+          "refs": [
+            "cos-ch01",
+            "cos-ch04",
+            "cos-ch06"
+          ],
+          "links": [
+            {
+              "label": "Unrest inside Jaggonath",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/riots",
+          "event_id": "cf-cos-andrys-riots",
+          "label": "Hate-wraiths & locked basement",
+          "locator": "Crown of Shadows · Ch. 8–16",
+          "note": "As riots erupt across Jaggonath and Tarrant’s basement door bolts shut from within, Damien refuses to surrender his ally to The Unnamed.",
+          "refs": [
+            "cos-ch08",
+            "cos-ch10",
+            "cos-ch15"
+          ],
+          "links": [
+            {
+              "label": "Entering Tarrant’s Hell",
+              "hash": "#coldfire-timeline?event=cf-cos-tarrant-hell"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/hell",
+          "event_id": "cf-cos-tarrant-hell",
+          "label": "Walking into another man’s Hell",
+          "locator": "Crown of Shadows · Ch. 17–22",
+          "note": "Crossing Karril’s oily threshold over molten crust and endless plains of victims, Damien wins Gerald Tarrant a single longmonth reprieve.",
+          "refs": [
+            "cos-ch17",
+            "cos-ch19",
+            "cos-ch21",
+            "cos-ch22"
+          ],
+          "links": [
+            {
+              "label": "Karril’s 900-year tie",
+              "hash": "#coldfire-timeline?event=cf-karril-contact"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/flight",
+          "event_id": "cf-cos-flight-north",
+          "label": "Altar prayer & stolen boat",
+          "locator": "Crown of Shadows · Ch. 23–35",
+          "note": "Kneeling alone before Jaggonath’s altar before riding through Lasta and Seth, Damien sails a stolen craft across Serpent Straits toward Black Ridge.",
+          "refs": [
+            "cos-ch25",
+            "cos-ch26",
+            "cos-ch29",
+            "cos-ch31",
+            "cos-ch33"
+          ],
+          "links": [
+            {
+              "label": "Climbing Mount Shaitan",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/shaitan",
+          "event_id": "cf-mount-shaitan",
+          "label": "Witness above volcanic clouds",
+          "locator": "Crown of Shadows · Ch. 36–38",
+          "note": "Donating blood despite blocked Healing, Damien watches Tarrant’s free self-offering destroy Calesta and rewrite Erna’s magic before the alien Mother.",
+          "refs": [
+            "cos-ch36",
+            "cos-ch38"
+          ],
+          "links": [
+            {
+              "label": "Shaitan self-sacrifice",
+              "hash": "#coldfire-phase?item=work-shaitan-binding"
+            },
+            {
+              "label": "Phase III Self-sacrifice",
+              "hash": "#coldfire-phase?item=phase-3-self-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/keep",
+          "event_id": "cf-cos-keep-fall",
+          "label": "Tunnel march beneath Jahanna",
+          "locator": "Crown of Shadows · Ch. 39–41",
+          "note": "Trudging two subterranean days on a last canteen, Damien climbs out through Tarrant’s hidden library moments before Church powder levels the Keep.",
+          "refs": [
+            "cos-ch40",
+            "cos-ch41"
+          ],
+          "links": [
+            {
+              "label": "Meeting at River Lethe",
+              "hash": "#coldfire-timeline?event=cf-cos-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/lethe",
+          "event_id": "cf-cos-lethe-seal",
+          "label": "Holding the dying Patriarch",
+          "locator": "Crown of Shadows · Ch. 42",
+          "note": "Wading into icy current to steady seventy-two-year-old Jaxom IV, Damien witnesses the repressed adept give his life to seal Self-sacrifice forever.",
+          "refs": [
+            "cos-ch42"
+          ],
+          "links": [
+            {
+              "label": "River Lethe arterial seal",
+              "hash": "#coldfire-phase?item=work-lethe-seal"
+            },
+            {
+              "label": "Leon Case’s Day 17 parallel",
+              "hash": "#coldfire-timeline?event=cf-leo-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-dv/dawn",
+          "event_id": "cf-cos-black-ridge-dawn",
+          "label": "Choosing hope on the pass",
+          "locator": "Crown of Shadows · Ch. 45",
+          "note": "Unwilling to believe Tarrant wholly gone, Damien steps onto Black Ridge’s deck above burning trees to greet a strangely familiar traveler.",
+          "refs": [
+            "cos-ch45"
+          ],
+          "links": [
+            {
+              "label": "Identity-suicide loophole",
+              "hash": "#coldfire-phase?item=work-identity-loophole"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "name": "Gerald Tarrant — Hell, Shaitan & Dawn",
+      "major": true,
+      "time": "~1243–1248 A.S.",
+      "note": "Follows Tarrant from Samiel’s purge through Amoril’s betrayal, thirty borrowed days out of Hell, Mount Shaitan’s self-offering, and two post-seal enigmas.",
+      "refs": [
+        "cos-pro",
+        "cos-ch09",
+        "cos-ch03",
+        "cos-ch07",
+        "cos-ch12",
+        "cos-ch19",
+        "cos-ch21",
+        "cos-ch29",
+        "cos-ch31",
+        "cos-ch33",
+        "cos-ch36",
+        "cos-ch38",
+        "cos-ch44",
+        "cos-ch45"
+      ],
+      "stops": [
+        {
+          "id": "cos-gt/purge",
+          "event_id": "cf-merentha-massacre",
+          "label": "Enforcing Merentha’s two laws",
+          "locator": "Crown of Shadows · Prologue, Ch. 5, 9",
+          "note": "Slaying Samiel’s household over a forbidden coronet while leaving Andrys alive shows how fiercely Tarrant guards his dynasty’s prohibitions.",
+          "refs": [
+            "cos-pro",
+            "cos-ch09"
+          ],
+          "links": [
+            {
+              "label": "Andrys claims title",
+              "hash": "#coldfire-timeline?event=cf-cos-merentha-wedding"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/home",
+          "event_id": "cf-cos-faraday-return",
+          "label": "Returning to betrayed Keep",
+          "locator": "Crown of Shadows · Ch. 1–7",
+          "note": "Flying home along River Lethe after a year away, Tarrant senses Amoril’s shifting loyalty before descending to Jaggonath’s basement shelter.",
+          "refs": [
+            "cos-ch03",
+            "cos-ch07",
+            "cos-ch12"
+          ],
+          "links": [
+            {
+              "label": "Amoril’s 613 A.S. oath",
+              "hash": "#coldfire-timeline?event=cf-dominion-amoril"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/hell",
+          "event_id": "cf-cos-tarrant-hell",
+          "label": "Scarred return for one month",
+          "locator": "Crown of Shadows · Ch. 17–22",
+          "note": "Dragged bleeding from his victims’ plain through Damien’s loyalty and Karril’s passage, Tarrant wakes with thirty days to confront Calesta’s source.",
+          "refs": [
+            "cos-ch19",
+            "cos-ch21"
+          ],
+          "links": [
+            {
+              "label": "Final climb up Shaitan",
+              "hash": "#coldfire-timeline?event=cf-mount-shaitan"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/flight",
+          "event_id": "cf-cos-flight-north",
+          "label": "Redirecting west to Black Ridge",
+          "locator": "Crown of Shadows · Ch. 23–35",
+          "note": "Stoking the stolen boat’s furnace after sunset and racing northern foothills, Tarrant reveals his long-built escape tunnel linking Keep and volcano.",
+          "refs": [
+            "cos-ch29",
+            "cos-ch31",
+            "cos-ch33"
+          ],
+          "links": [
+            {
+              "label": "Secret tunnel saves Damien",
+              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/shaitan",
+          "event_id": "cf-mount-shaitan",
+          "label": "Free offering atop volcano",
+          "locator": "Crown of Shadows · Ch. 36–38",
+          "note": "With his mortal heart restarted before the alien Mother of the Iezu, Tarrant surrenders himself freely to annihilate Calesta and tip planetary magic.",
+          "refs": [
+            "cos-ch36",
+            "cos-ch38"
+          ],
+          "links": [
+            {
+              "label": "Shaitan self-sacrifice",
+              "hash": "#coldfire-phase?item=work-shaitan-binding"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/riven",
+          "event_id": "cf-riven-born",
+          "label": "A cryptic toast to ‘Dad’",
+          "locator": "Crown of Shadows · Ch. 44",
+          "note": "After sorcery wanes, blood-drinking detective Riven Forrest tracks killers by resonant fear and privately salutes the Hunter’s portrait as ‘Dad’.",
+          "refs": [
+            "cos-ch44"
+          ],
+          "links": [
+            {
+              "label": "Tarrant’s legacy",
+              "hash": "#coldfire-phase?item=work-merentha-pact"
+            }
+          ]
+        },
+        {
+          "id": "cos-gt/stranger",
+          "event_id": "cf-cos-black-ridge-dawn",
+          "label": "Unconfirmed ash-flicking coda",
+          "locator": "Crown of Shadows · Ch. 45",
+          "note": "Flicking phantom ash twice on Black Ridge Pass, a quiet nameless stranger hints that extinguishing Gerald Tarrant’s identity satisfied Erna’s law.",
+          "refs": [
+            "cos-ch45"
+          ],
+          "links": [
+            {
+              "label": "Identity-suicide loophole",
+              "hash": "#coldfire-phase?item=work-identity-loophole"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "name": "House Tarrant, Andrys & Narilka",
+      "major": false,
+      "time": "846–1248 A.S.",
+      "note": "Follows Merentha’s cursed heirs and borderland reprisals from the War of 846 and Mordreth through Calesta’s grooming to Andrys and Narilka’s wedding.",
+      "refs": [
+        "cos-pro",
+        "cos-ch18",
+        "cos-ch32",
+        "cos-ch05",
+        "cos-ch09",
+        "cos-ch02",
+        "cos-ch11",
+        "cos-ch14",
+        "cos-ch16",
+        "cos-ch20",
+        "cos-ch23",
+        "cos-ch24",
+        "cos-ch27",
+        "cos-ch28",
+        "cos-ch30",
+        "cos-ch34",
+        "cos-ch35",
+        "cos-ch37",
+        "cos-ch39",
+        "cos-ch41",
+        "cos-ch43",
+        "cos-ch44"
+      ],
+      "stops": [
+        {
+          "id": "cos-hn/war846",
+          "event_id": "cf-war-846",
+          "label": "Gallery of seven Survivors",
+          "locator": "Crown of Shadows · Prologue; When True Night Falls · Ch. 4",
+          "note": "Across wars and centuries behind Merentha’s wall, portrait after portrait records heirs spared solely to keep Gerald Tarrant’s bloodline alive.",
+          "refs": [
+            "cos-pro"
+          ],
+          "links": [
+            {
+              "label": "Eighth Survivor joins gallery",
+              "hash": "#coldfire-timeline?event=cf-merentha-massacre"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/breach",
+          "event_id": "cf-breach-1047",
+          "label": "Heads at northern gates",
+          "locator": "Crown of Shadows · Ch. 18",
+          "note": "Press histories recall autumn 1047, when twenty Forest trespassers ended impaled along northern town gates to keep border fear keen.",
+          "refs": [
+            "cos-ch18"
+          ],
+          "links": [
+            {
+              "label": "Mordreth reprisal",
+              "hash": "#coldfire-timeline?event=cf-mordreth-1183"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/mordreth",
+          "event_id": "cf-mordreth-1183",
+          "label": "Port emptied in one night",
+          "locator": "Crown of Shadows · Ch. 18, 32",
+          "note": "Answering 1182 treeline arson by wiping out Mordreth overnight still chills Church crusaders marching past five decades later.",
+          "refs": [
+            "cos-ch18",
+            "cos-ch32"
+          ],
+          "links": [
+            {
+              "label": "Crusade passes Kale",
+              "hash": "#coldfire-timeline?event=cf-cos-flight-north"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/samiel",
+          "event_id": "cf-merentha-massacre",
+          "label": "Andrys survives eighth massacre",
+          "locator": "Crown of Shadows · Prologue, Ch. 5, 9",
+          "note": "Stumbling home drunk past seven portraits five years before Crown of Shadows, Andrys finds Samiel and Betrise dead for claiming the crown.",
+          "refs": [
+            "cos-pro",
+            "cos-ch05",
+            "cos-ch09"
+          ],
+          "links": [
+            {
+              "label": "Replica coronet ordered",
+              "hash": "#coldfire-timeline?event=cf-cos-faraday-return"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/coronet",
+          "event_id": "cf-cos-faraday-return",
+          "label": "Gold hairband & sun armor",
+          "locator": "Crown of Shadows · Ch. 1–7",
+          "note": "Traveling five days from Merentha with pillboxes and dread, Andrys hires Gresham Alder’s shop where silversmith Narilka crafts his regalia.",
+          "refs": [
+            "cos-ch02",
+            "cos-ch05"
+          ],
+          "links": [
+            {
+              "label": "Calesta whispers to Andrys",
+              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/groomed",
+          "event_id": "cf-cos-andrys-riots",
+          "label": "Calesta binds heir & smith",
+          "locator": "Crown of Shadows · Ch. 8–16",
+          "note": "At Hotel Paradisio and Saris’s temple, Calesta twists Andrys’s trauma and Narilka’s longing while stirring hate-wraiths across Jaggonath’s streets.",
+          "refs": [
+            "cos-ch09",
+            "cos-ch11",
+            "cos-ch14",
+            "cos-ch16",
+            "cos-ch20"
+          ],
+          "links": [
+            {
+              "label": "Calesta & Saris",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/crusade",
+          "event_id": "cf-cos-flight-north",
+          "label": "Marching north in golden sun",
+          "locator": "Crown of Shadows · Ch. 23–35",
+          "note": "Chosen by Jaxom IV to front the crusade in Gresham’s radiant breastplate, Andrys rides north while devoted Narilka slips after him on foot.",
+          "refs": [
+            "cos-ch23",
+            "cos-ch24",
+            "cos-ch27",
+            "cos-ch28",
+            "cos-ch30",
+            "cos-ch32",
+            "cos-ch34",
+            "cos-ch35",
+            "cos-ch37"
+          ],
+          "links": [
+            {
+              "label": "Keep assault",
+              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/keep",
+          "event_id": "cf-cos-keep-fall",
+          "label": "Pit survival & claimed kill",
+          "locator": "Crown of Shadows · Ch. 39–41",
+          "note": "Once Calesta falls permanently silent atop Shaitan, Andrys pushes into the Keep to save pit-trapped Narilka and claims the Hunter’s fall.",
+          "refs": [
+            "cos-ch39",
+            "cos-ch41"
+          ],
+          "links": [
+            {
+              "label": "Return to Merentha",
+              "hash": "#coldfire-timeline?event=cf-cos-merentha-wedding"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/wedding",
+          "event_id": "cf-cos-merentha-wedding",
+          "label": "Neocount weds outside Church",
+          "locator": "Crown of Shadows · Ch. 43",
+          "note": "Claiming Merentha’s title freely at last, Andrys marries Narilka beneath Earth-born roses while Karril and Saris debate mortal futures.",
+          "refs": [
+            "cos-ch43"
+          ],
+          "links": [
+            {
+              "label": "Unexpected house echo",
+              "hash": "#coldfire-timeline?event=cf-riven-born"
+            }
+          ]
+        },
+        {
+          "id": "cos-hn/forrest",
+          "event_id": "cf-riven-born",
+          "label": "Hunt Shoppe echoes the Forest",
+          "locator": "Crown of Shadows · Ch. 44",
+          "note": "Far from Merentha’s silk canopy, Riven Forrest complicates Tarrant’s procreation ban by hunting through fear harmonics and toasting ‘Dad’.",
+          "refs": [
+            "cos-ch44"
+          ],
+          "links": [
+            {
+              "label": "Post-sorcery dawn",
+              "hash": "#coldfire-phase?item=phase-3-self-sacrifice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "crown-of-shadows",
+      "name": "From Mount Shaitan to Post-Sorcery Dawn",
+      "major": false,
+      "time": "Autumn–late 1248 A.S.",
+      "note": "Tracks the planetary finale from the alien ship-mother on Shaitan and River Lethe’s blood seal to safe firearms and a quieter Erna.",
+      "refs": [
+        "cos-ch13",
+        "cos-ch27",
+        "cos-ch36",
+        "cos-ch38",
+        "cos-ch41",
+        "cos-ch42",
+        "cos-ch43",
+        "cos-ch45"
+      ],
+      "stops": [
+        {
+          "id": "cos-ps/mother",
+          "event_id": "cf-mount-shaitan",
+          "label": "Alien ship-mother & Phase III",
+          "locator": "Crown of Shadows · Ch. 36–38",
+          "note": "For a millennium the creature-that-is-a-ship bred half-human Iezu atop volcanic Shaitan until Tarrant’s self-offering shifts Erna’s magic onto the caster.",
+          "refs": [
+            "cos-ch13",
+            "cos-ch27",
+            "cos-ch36",
+            "cos-ch38"
+          ],
+          "links": [
+            {
+              "label": "Mother of the Iezu",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            },
+            {
+              "label": "Phase III Self-sacrifice",
+              "hash": "#coldfire-phase?item=phase-3-self-sacrifice"
+            }
+          ]
+        },
+        {
+          "id": "cos-ps/keep",
+          "event_id": "cf-cos-keep-fall",
+          "label": "Obsidian keep blown down",
+          "locator": "Crown of Shadows · Ch. 39–41",
+          "note": "Without Calesta or Tarrant sustaining its shadows, Church demolition charges turn the legendary Keep into rubble dunes overnight.",
+          "refs": [
+            "cos-ch41"
+          ],
+          "links": [
+            {
+              "label": "Obsidian keep standing",
+              "hash": "#coldfire-timeline?event=cf-bsr-forest-keep"
+            }
+          ]
+        },
+        {
+          "id": "cos-ps/lethe",
+          "event_id": "cf-cos-lethe-seal",
+          "label": "Closing the 1,247-year circle",
+          "locator": "Crown of Shadows · Ch. 42",
+          "note": "Echoing Leon Case’s Year 1 gate sacrifice unknowingly, Patriarch Jaxom IV bleeds into River Lethe to extinguish casual sorcery worldwide.",
+          "refs": [
+            "cos-ch42"
+          ],
+          "links": [
+            {
+              "label": "River Lethe arterial seal",
+              "hash": "#coldfire-phase?item=work-lethe-seal"
+            }
+          ]
+        },
+        {
+          "id": "cos-ps/saris",
+          "event_id": "cf-cos-merentha-wedding",
+          "label": "Surviving Iezu weigh mortality",
+          "locator": "Crown of Shadows · Ch. 43",
+          "note": "Standing beside Merentha’s bridal crowd as magic ebbs, Karril and Saris consider biological children in a newly quiet human age.",
+          "refs": [
+            "cos-ch43"
+          ],
+          "links": [
+            {
+              "label": "Iezu reproduction debate",
+              "hash": "#coldfire-phase?item=seam-iezu-origin"
+            }
+          ]
+        },
+        {
+          "id": "cos-ps/dawn",
+          "event_id": "cf-cos-black-ridge-dawn",
+          "label": "Safe steel & burning Forest",
+          "locator": "Crown of Shadows · Ch. 45",
+          "note": "With reliable pistols, shrinking leftover horrors, and burning woodland, Erna steps toward flight and starships beside one unconfirmed survivor.",
+          "refs": [
+            "cos-ch45"
+          ],
+          "links": [
+            {
+              "label": "Identity-suicide loophole",
+              "hash": "#coldfire-phase?item=work-identity-loophole"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actors": [
+    {
+      "id": "leo",
+      "entity_id": "leon-case",
+      "label": "Leon Case",
+      "kind": "character",
+      "track_id": "colony-fae"
+    },
+    {
+      "id": "casca",
+      "entity_id": "ian-casca",
+      "label": "Ian Casca",
+      "kind": "character",
+      "track_id": "colony-fae"
+    },
+    {
+      "id": "angie",
+      "entity_id": "angela-carmelo",
+      "label": "Dr. Angela Carmelo",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "pravida",
+      "entity_id": "pravida-rakhi",
+      "label": "Pravida Rakhi",
+      "kind": "character",
+      "track_id": "rakh-east-south"
+    },
+    {
+      "id": "tarrant",
+      "entity_id": "gerald-tarrant",
+      "label": "Gerald Tarrant",
+      "kind": "character",
+      "track_id": "tarrant-forest"
+    },
+    {
+      "id": "faith",
+      "entity_id": "faith",
+      "label": "Faith",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "damien",
+      "entity_id": "damien-vryce",
+      "label": "Damien Vryce",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "patriarch",
+      "entity_id": "patriarch-jaxom",
+      "label": "Patriarch Jaxom IV",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "ciani",
+      "entity_id": "ciani-faraday",
+      "label": "Ciani of Faraday",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "senzei",
+      "entity_id": "senzei-reese",
+      "label": "Senzei Reese",
+      "kind": "character",
+      "track_id": "church-west"
+    },
+    {
+      "id": "hesseth",
+      "entity_id": "hesseth",
+      "label": "Hesseth sa-Restrath",
+      "kind": "character",
+      "track_id": "rakh-east-south"
+    },
+    {
+      "id": "jenseny",
+      "entity_id": "jenseny-kierstaad",
+      "label": "Jenseny Kierstaad",
+      "kind": "character",
+      "track_id": "rakh-east-south"
+    },
+    {
+      "id": "andrys",
+      "entity_id": "andrys-tarrant",
+      "label": "Andrys Tarrant",
+      "kind": "character",
+      "track_id": "tarrant-forest"
+    },
+    {
+      "id": "narilka",
+      "entity_id": "narilka-lessing",
+      "label": "Narilka Lessing",
+      "kind": "character",
+      "track_id": "tarrant-forest"
+    },
+    {
+      "id": "calesta",
+      "entity_id": "calesta",
+      "label": "Calesta & Iezu",
+      "kind": "faction",
+      "track_id": "rakh-east-south"
+    },
+    {
+      "id": "amoril",
+      "entity_id": "amoril",
+      "label": "Amoril",
+      "kind": "character",
+      "track_id": "tarrant-forest"
+    },
+    {
+      "id": "riven",
+      "entity_id": "riven-forrest",
+      "label": "Riven Forrest",
+      "kind": "character",
+      "track_id": "rakh-east-south"
+    }
+  ],
+  "presets": [
+    {
+      "id": "cf-publication-order",
+      "label": "Publication order (1991–2023)",
+      "note": "Projects all forty-six milestones in publication order from Black Sun Rising (1991) and When True Night Falls (1993) through Crown of Shadows (1995) to Dominion (2012/2023) and Nightborn (2023).",
+      "projection": "reading"
+    },
+    {
+      "id": "cf-fae-patterns",
+      "label": "Colony & Fae pattern",
+      "note": "Isolates Erna’s planetary Fae history from Halos III, Day 13’s Sacrifice pattern, and Jenseny’s soft-tide binding to Mount Shaitan, River Lethe, and Black Ridge dawn.",
+      "track_ids": [
+        "colony-fae"
+      ]
+    },
+    {
+      "id": "cf-tarrant-centuries",
+      "label": "Gerald Tarrant’s nine centuries",
+      "note": "Focuses on House Tarrant and the Forest from Merentha’s compact and Year 613 Dominion through Mordreth, Samiel’s purge, Hell, and the Keep’s fall.",
+      "track_ids": [
+        "tarrant-forest"
+      ]
+    },
+    {
+      "id": "cf-trilogy-years",
+      "label": "Trilogy years (1246–1248)",
+      "note": "Zooms across Black Sun Rising, When True Night Falls, and Crown of Shadows from Damien’s arrival in Jaggonath to Black Ridge Pass.",
+      "domain": [
+        260,
+        500
+      ]
+    },
+    {
+      "id": "cf-rakh-far-realms",
+      "label": "Rakh, east & south",
+      "note": "Tracks Western rakh evolution, Mercia’s founding, the Citadel of Lema, Esperanova, the Wasting, and post-sorcery Erna.",
+      "track_ids": [
+        "rakh-east-south"
+      ]
+    }
+  ],
+  "key_labels": {
+    "apocalypse": "Pattern shift",
+    "world-hop": "Realm crossing"
+  },
+  "region_labels": [
+    {
+      "id": "region-1",
+      "label": "Epoch I · Colony landing (Yr 0–2)"
+    },
+    {
+      "id": "region-2",
+      "label": "Epoch II · Twelve centuries (41–1243)"
+    },
+    {
+      "id": "region-3",
+      "label": "Epoch III-A · Black Sun Rising"
+    },
+    {
+      "id": "region-4",
+      "label": "Epoch III-B · When True Night Falls"
+    },
+    {
+      "id": "region-5",
+      "label": "Epoch III-C · Crown of Shadows"
+    }
+  ],
+  "axis_title": "Erna reckoning (A.S.)",
+  "axis_marks": [
+    {
+      "t": 1,
+      "label": "Orbit",
+      "major": true,
+      "era_id": "era-landing"
+    },
+    {
+      "t": 13,
+      "label": "Day 13",
+      "era_id": "era-landing"
+    },
+    {
+      "t": 22,
+      "label": "Yr 2",
+      "major": true,
+      "era_id": "era-landing"
+    },
+    {
+      "t": 119,
+      "label": "41 A.S.",
+      "major": true,
+      "era_id": "era-centuries"
+    },
+    {
+      "t": 146,
+      "label": "~347 A.S.",
+      "major": true,
+      "era_id": "era-centuries"
+    },
+    {
+      "t": 176,
+      "label": "613 A.S.",
+      "major": true,
+      "era_id": "era-centuries"
+    },
+    {
+      "t": 214,
+      "label": "1047 A.S.",
+      "era_id": "era-centuries"
+    },
+    {
+      "t": 240,
+      "label": "1243 A.S.",
+      "major": true,
+      "era_id": "era-centuries"
+    },
+    {
+      "t": 270,
+      "label": "Oct 1246",
+      "major": true,
+      "era_id": "era-bsr"
+    },
+    {
+      "t": 316,
+      "label": "Winter 1247",
+      "era_id": "era-bsr"
+    },
+    {
+      "t": 342,
+      "label": "Mid-1247",
+      "major": true,
+      "era_id": "era-wtnf"
+    },
+    {
+      "t": 388,
+      "label": "Late 1247",
+      "era_id": "era-wtnf"
+    },
+    {
+      "t": 414,
+      "label": "Early 1248",
+      "major": true,
+      "era_id": "era-cos"
+    },
+    {
+      "t": 458,
+      "label": "Autumn 1248",
+      "era_id": "era-cos"
+    },
+    {
+      "t": 494,
+      "label": "Dawn",
+      "major": true,
+      "era_id": "era-cos"
+    }
+  ],
+  "time_unit": "Erna A.S. years vs. publication order",
+  "book_order": [
+    "black-sun-rising",
+    "when-true-night-falls",
+    "crown-of-shadows",
+    "dominion",
+    "nightborn-coldfire-rising"
+  ],
+  "projections": [
+    "calendar-worlds",
+    "reading"
+  ],
+  "default_projection": "calendar-worlds",
+  "wording": {
+    "reading_segments": {
+      "nightborn-coldfire-rising": "Nightborn (2023)",
+      "when-true-night-falls": "When True Night Falls (1993)",
+      "black-sun-rising": "Black Sun Rising (1991)",
+      "cf-karril-contact": "When True Night Falls (1993)",
+      "dominion": "Dominion (2012 / rev. 2023)",
+      "crown-of-shadows": "Crown of Shadows (1995)"
+    },
+    "event_axis_labels": {
+      "cf-casca-sacrifice": "Day 13"
+    }
   }
 }

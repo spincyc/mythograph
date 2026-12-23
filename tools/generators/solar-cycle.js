@@ -7,6 +7,7 @@
 //   node tools/generators/solar-cycle.js --only urth,solar-whorl
 "use strict";
 
+const { outBase } = require("../kit/source");
 const MODULES = [
   ["urth", "./solar-cycle/urth"],
   ["solar-whorl", "./solar-cycle/whorl"],
@@ -16,29 +17,17 @@ const MODULES = [
   ["solar-cycle-epistemic", "./solar-cycle/epistemic"],
 ];
 
-function parseArgs(argv) {
-  let outBase = null;
-  let only = null;
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--out" && argv[i + 1]) {
-      outBase = argv[++i];
-    } else if (argv[i] === "--only" && argv[i + 1]) {
-      only = new Set(argv[++i].split(",").map((s) => s.trim()).filter(Boolean));
-    }
-  }
-  return { outBase, only };
-}
-
-function main() {
-  const { outBase, only } = parseArgs(process.argv.slice(2));
+function main(out) {
+  const at = process.argv.indexOf("--only");
+  const only = at >= 0 ? new Set(process.argv[at + 1].split(",")) : null;
   for (const [id, modPath] of MODULES) {
     if (only && !only.has(id)) continue;
     const mod = require(modPath);
-    const res = mod.generate(outBase);
+    const res = mod.generate(out);
     const label = typeof res === "string" ? res : (res && (res.dir || res.outDir)) || id;
     console.log(`Generated ${id} -> ${label}`);
   }
 }
 
-if (require.main === module) main();
+if (require.main === module) main(outBase());
 module.exports = { MODULES };

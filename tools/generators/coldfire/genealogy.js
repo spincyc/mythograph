@@ -18,7 +18,10 @@ const {
   resolveSheetDir,
   writeJSON,
   writeStage,
+  sheetBooks,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "coldfire-genealogy";
 
@@ -206,7 +209,7 @@ function buildGenealogy(outBase) {
       name: e.name,
       epithet: e.epithet,
       kind: e.kind || "person",
-      house: e.house,
+      house: e.house_id,
       major: Boolean(e.major),
       ...(lay.solid ? { solid: true } : {}),
       ...(lay.size ? { size: lay.size } : {}),
@@ -224,7 +227,7 @@ function buildGenealogy(outBase) {
             })),
           }
         : {}),
-      era: e.era,
+      era: e.era_id || e.period,
       ...(e.era_order !== undefined ? { eraOrder: e.era_order } : {}),
       ...(e.era_span ? { eraSpan: e.era_span } : {}),
       generation: lay.generation,
@@ -272,9 +275,9 @@ function buildGenealogy(outBase) {
     return {
       id: u.id,
       kind: u.kind,
-      partners: u.partners,
-      ...(u.children && u.children.length ? { children: u.children } : {}),
-      at: [midX(u.partners[0], u.partners[1]), lay.y],
+      partners: u.partner_ids,
+      ...(u.child_ids && u.child_ids.length ? { children: u.child_ids } : {}),
+      at: [midX(u.partner_ids[0], u.partner_ids[1]), lay.y],
       ...(lay.busY !== undefined ? { busY: lay.busY } : {}),
       note: u.note,
     };
@@ -282,14 +285,14 @@ function buildGenealogy(outBase) {
 
   const scopedRels = scopeFilter(group.entities.relationships, sheet.scope.relationship_ids);
   const edges = scopedRels.map((r) => {
-    const nFrom = nodeById.get(r.from);
-    const nTo = nodeById.get(r.to);
-    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from} -> ${r.to}`);
+    const nFrom = nodeById.get(r.from_id);
+    const nTo = nodeById.get(r.to_id);
+    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from_id} -> ${r.to_id}`);
     const isCrossRow = r.kind === "identity" && Math.abs(nFrom.at[1] - nTo.at[1]) > 24;
     const via = EDGE_VIA[r.id];
     return {
-      from: r.from,
-      to: r.to,
+      from: r.from_id,
+      to: r.to_id,
       kind: r.kind,
       certainty: r.certainty,
       ...(r.layer ? { layer: r.layer } : {}),
@@ -308,17 +311,17 @@ function buildGenealogy(outBase) {
     note: e.note,
   }));
 
-  const dynPresets = group.entities.presets.map((p) => ({
+  const dynPresets = sheet.presets.map((p) => ({
     id: p.id,
     label: p.label,
     mode: p.mode,
-    ...(p.target_group ? { panelId: p.target_group } : {}),
+    ...(p.band_id ? { panelId: p.band_id } : {}),
     ...(p.edge_lens ? { edgeLens: p.edge_lens } : {}),
     ...(p.show_forms !== undefined ? { showForms: p.show_forms } : {}),
     note: p.note,
   }));
 
-  const annotations = group.entities.editorial_notes.map((a) => {
+  const annotations = sheet.annotations.map((a) => {
     const lay = ANNOTATION_LAYOUT[a.id];
     if (!lay) throw new Error(`Missing ANNOTATION_LAYOUT for "${a.id}"`);
     return {
@@ -330,15 +333,14 @@ function buildGenealogy(outBase) {
     };
   });
 
-  const vignettes = sheet.emblem_motif_ids.map((mid) => {
-    const motif = group.byId.systems_and_motifs.get(mid);
-    if (!motif) throw new Error(`Missing motif "${mid}" in structures.systems_and_motifs`);
+  const vignettes = sheet.emblems.map((emblem) => {
+    const motif = group.byId.systems_and_motifs.get(emblem.system_id);
     return {
       name: motif.name,
       note: motif.material_and_emblem_description,
       locator: motif.locator,
       refs: st.refs(motif.refs),
-      marks: buildVignetteMarks(mid, motif.name, motif.subtitle),
+      marks: buildVignetteMarks(motif.id, motif.name, emblem.subheading),
     };
   });
 
@@ -357,7 +359,7 @@ function buildGenealogy(outBase) {
     keyLabels: sheet.key_labels,
     vignettes,
     dynamic: {
-      lenses: sheet.lenses,
+      lenses: sheet.edge_lenses,
       eras: dynEras,
       presets: dynPresets,
     },
@@ -505,14 +507,14 @@ function buildGenealogy(outBase) {
   };
 
   // Build 5 per-volume books from sources/coldfire/entities.json tours
-  const volumeBooks = group.manifest.volumes.map((vol) => {
+  const volumeBooks = sheetBooks(group, SHEET_ID).map((vol) => {
     const bookSt = buildSourceIndex(group);
-    const tours = group.entities.tours.filter((t) => t.book_title === vol.title);
+    const tours = sheetTours(group, SHEET_ID, vol.work_id);
     const routes = tours.map((t) => {
-      const visits = t.visits.map((v) => {
+      const visits = t.stops.map((v) => {
         const node = nodeById.get(v.entity_id);
         if (!node) throw new Error(`Unknown stop entity_id: ${v.entity_id}`);
-        const links = validateCrossLinks(group, v.cross_links);
+        const links = validateCrossLinks(group, v.links);
         return {
           id: v.id,
           place: node.name,
@@ -536,13 +538,13 @@ function buildGenealogy(outBase) {
     return {
       title: vol.title,
       series: sheet.title,
-      limits: sheet.book_limits[vol.title],
+      limits: vol.limits,
       sources: bookSt.list,
       routes,
     };
   });
 
-  const bookFiles = sheet.book_files;
+  const bookFiles = sheet.books.map((b) => b.file);
   const map = {
     version: 1,
     id: sheet.sheet_id,
@@ -560,6 +562,7 @@ function buildGenealogy(outBase) {
   const staleBook = path.join(dir, "coldfire-genealogy.json");
   if (fs.existsSync(staleBook)) fs.unlinkSync(staleBook);
 
+  tagSheet(group, SHEET_ID, { geography, places, books: volumeBooks });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

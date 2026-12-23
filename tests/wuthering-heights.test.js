@@ -99,8 +99,8 @@ test("The 2D warp timeline untangles Lockwood’s 1801–1802 frame from Sanger�
   assert.equal(timeline.geography.events[0].id, "ev-34");
   assert.equal(timeline.geography.events.at(-1).id, "ev-38");
   for (const e of timeline.geography.events) assert.deepEqual(e.books, ["Wuthering Heights"]);
-  const citations = require("../sources/wuthering-heights/citations.json");
-  const covered = Object.values(citations.unit_coverage).filter(u => u.covered !== false);
+  const { loadSourceGroup, unitCoverage } = require("../tools/kit/source");
+  const covered = unitCoverage(loadSourceGroup("wuthering-heights")).flatMap((volume) => volume.units).filter((unit) => unit.cited_in.length);
   assert.equal(covered.length, 34);
   for (const w of [sheet, moors, timeline]) {
     assert.equal(w.title, "Wuthering Heights");

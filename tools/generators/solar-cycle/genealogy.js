@@ -16,7 +16,9 @@ const {
   scopeFilter,
   writeCompactJSON,
   writeStage,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "solar-cycle-genealogy";
 
@@ -414,8 +416,8 @@ function generate(outBase) {
       name: e.name,
       epithet: cardEpithet(e.epithet),
       kind: nodeKind,
-      ...(e.status && e.status !== "canonical" ? { status: e.status } : {}),
-      house: e.house,
+      ...(e.certainty !== "canonical" ? { status: e.certainty } : {}),
+      house: e.house_id,
       world: e.world,
       major: Boolean(e.major),
       ...(lay.solid ? { solid: true } : {}),
@@ -429,15 +431,15 @@ function generate(outBase) {
               name: f.name,
               kind: FORM_KIND_MAP[f.kind] || "alias",
               certainty: f.certainty || "canonical",
-              ...(f.era ? { era: eraLabelById.get(f.era) || f.era } : {}),
-              ...(f.era && eraOrderById.has(f.era) ? { eraOrder: eraOrderById.get(f.era) } : {}),
+              ...(f.era_id || f.period ? { era: eraLabelById.get(f.era_id) || f.period } : {}),
+              ...(eraOrderById.has(f.era_id) ? { eraOrder: eraOrderById.get(f.era_id) } : {}),
               refs: st.refs(f.refs),
               context: f.context,
             })),
           }
         : {}),
-      era: eraLabelById.get(e.era) || e.era,
-      eraOrder: eraOrderById.get(e.era),
+      era: eraLabelById.get(e.era_id) || e.period,
+      eraOrder: eraOrderById.get(e.era_id),
       generation: lay.generation,
       locator: e.locator,
       note: e.note,
@@ -482,14 +484,14 @@ function generate(outBase) {
   const unions = scopeFilter(group.entities.unions, sheet.scope.union_ids).map((u) => {
     const lay = UNION_LAYOUT[u.id];
     if (!lay) throw new Error(`Missing UNION_LAYOUT for union "${u.id}"`);
-    const kids = (u.children || []).filter((cid) => entitySet.has(cid));
+    const kids = (u.child_ids || []).filter((cid) => entitySet.has(cid));
     return {
       id: u.id,
       kind: u.kind,
       certainty: u.certainty || "canonical",
-      partners: u.partners,
+      partners: u.partner_ids,
       ...(kids.length ? { children: kids } : {}),
-      at: [midX(u.partners[0], u.partners[1]), lay.y],
+      at: [midX(u.partner_ids[0], u.partner_ids[1]), lay.y],
       ...(lay.busY !== undefined ? { busY: lay.busY } : {}),
       note: u.note,
     };
@@ -497,16 +499,16 @@ function generate(outBase) {
 
   const scopedRels = scopeFilter(group.entities.relationships, sheet.scope.relationship_ids);
   const edges = scopedRels.map((r) => {
-    const nFrom = nodeById.get(r.from);
-    const nTo = nodeById.get(r.to);
-    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from} -> ${r.to}`);
+    const nFrom = nodeById.get(r.from_id);
+    const nTo = nodeById.get(r.to_id);
+    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from_id} -> ${r.to_id}`);
     const route = EDGE_VIA[r.id];
     const via = Array.isArray(route) ? route : route && route.via;
     const curve = route && !Array.isArray(route) ? route.curve : undefined;
     const minZoom = OVERLAY_MIN_ZOOM[r.id];
     return {
-      from: r.from,
-      to: r.to,
+      from: r.from_id,
+      to: r.to_id,
       kind: r.kind,
       certainty: r.certainty || "canonical",
       layer: r.layer === "structural" ? "structural" : "overlay",
@@ -526,20 +528,18 @@ function generate(outBase) {
     note: er.note,
   }));
 
-  const scopedPresets = scopeFilter(group.entities.presets, sheet.scope.preset_ids);
-  const dynPresets = scopedPresets.map((p) => {
+  const dynPresets = sheet.presets.map((p) => {
     const pm = PRESET_MODE[p.id] || { mode: "atlas" };
     return {
       id: p.id,
       label: p.label,
       mode: pm.mode,
       ...(pm.panelId ? { panelId: pm.panelId } : {}),
-      note: p.summary,
+      note: p.note,
     };
   });
 
-  const scopedAnnotations = scopeFilter(group.entities.annotations, sheet.scope.annotation_ids);
-  const annotations = scopedAnnotations.map((a) => {
+  const annotations = sheet.annotations.map((a) => {
     const lay = ANNOTATION_LAYOUT[a.id];
     if (!lay) throw new Error(`Missing ANNOTATION_LAYOUT for "${a.id}"`);
     return {
@@ -582,7 +582,7 @@ function generate(outBase) {
     unions,
     edges,
     annotations,
-    keyLabels: group.entities.key_labels,
+    keyLabels: sheet.key_labels,
     vignettes,
     dynamic: {
       eras: dynEras,
@@ -742,17 +742,16 @@ function generate(outBase) {
 
   // Curated companion lineage tours from sources/solar-cycle/entities.json
   const bookSt = loaded.buildSourceIndex([]);
-  const scopedTours = scopeFilter(group.entities.tours, sheet.scope.tour_ids);
   const TOUR_TINT = {
     "tour-arc1-severian": "#4b3e72",
     "tour-arc2-whorl": "#9c6816",
     "tour-arc3-short-sun": "#246e68",
     "tour-cross-cycle-bridge": "#8f352e",
   };
-  const routes = scopedTours.map((t, idx) => {
-    const visits = t.steps.map((step) => {
-      const node = nodeById.get(step.target_id);
-      if (!node) throw new Error(`Unknown tour stop target_id: ${step.target_id}`);
+  const routes = sheetTours(group, SHEET_ID).map((t, idx) => {
+    const visits = t.stops.map((step) => {
+      const node = nodeById.get(step.entity_id);
+      if (!node) throw new Error(`Unknown tour stop target_id: ${step.entity_id}`);
       return {
         id: `${t.id}/${step.id}`,
         place: node.name,
@@ -762,12 +761,12 @@ function generate(outBase) {
         refs: bookSt.refs(step.refs),
       };
     });
-    const allRefs = [...new Set(t.steps.flatMap((step) => step.refs || []))];
+    const allRefs = [...new Set(t.stops.flatMap((step) => step.refs || []))];
     return {
-      name: t.title,
+      name: t.name,
       major: idx === 0 || idx === 3,
       tint: TOUR_TINT[t.id],
-      note: t.summary,
+      note: t.note,
       stops: visits.map((v) => v.place),
       visits,
       refs: bookSt.refs(allRefs),
@@ -796,6 +795,7 @@ function generate(outBase) {
     books: ["lineages.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

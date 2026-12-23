@@ -18,7 +18,10 @@ const {
   scopeFilter,
   writeCompactJSON,
   writeStage,
+  legNames,
+  sheetBooks,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "solar-whorl";
 
@@ -1755,7 +1758,7 @@ function routeVia(fromName, toName, ptA, ptB, mode) {
   return [[Math.round(mx), Math.round(my - lift)]];
 }
 
-function buildPassages(groupData, sheet, books, placeAt) {
+function buildPassages(groupData, sheet, bookSpecs, books, placeAt) {
   const conns = scopeFilter(groupData.geography.connections, sheet.scope.connection_ids);
   const connByDir = new Map();
   const connByUndir = new Map();
@@ -1789,8 +1792,8 @@ function buildPassages(groupData, sheet, books, placeAt) {
     const dk = `${c.from}||${c.to}`;
     const walkers = walkedDir.get(dk);
     if (!walkers || !walkers.size) continue;
-    const reason = c.break_reason || c.note;
-    const matchingNamed = (c.traveler_names || []).filter((n) => walkers.has(n));
+    const reason = c.break;
+    const matchingNamed = legNames(bookSpecs, c).filter((n) => walkers.has(n));
     const hasOtherWalkers = matchingNamed.length > 0 && [...walkers].some((w) => !matchingNamed.includes(w));
     if (hasOtherWalkers) {
       passages.push({ from: c.from, to: c.to, directed: true, names: matchingNamed, break: reason });
@@ -1836,12 +1839,7 @@ function generate(outBase) {
   const theater = groupData.byId.theaters.get(sheet.scope.theater_ids[0]);
 
   // 1. Render all 5 books (LS1-LS4 + SS3 Whorl Arc) strictly from sources/solar-cycle/itineraries.json
-  const bookSpecs = sheet.scope.book_ids.map((bid) => {
-    const found = groupData.itineraries.books.find((b) => b.id === bid && b.sheet_id === SHEET_ID);
-    if (!found) throw new Error(`Missing book ${bid} for ${SHEET_ID} in sources/solar-cycle/itineraries.json`);
-    return found;
-  });
-
+  const bookSpecs = sheetBooks(groupData, SHEET_ID);
   const books = bookSpecs.map((bookSpec) => {
     const src = buildSourceIndex(groupData);
     const activeRoutes = bookSpec.routes.filter((r) => Array.isArray(r.visits) && r.visits.length >= 2);
@@ -1853,7 +1851,7 @@ function generate(outBase) {
         locator: v.locator,
         note: v.note,
         refs: src.refs(v.refs),
-        ...(v.cross_links && v.cross_links.length ? { links: v.cross_links } : {}),
+        ...(v.links ? { links: v.links } : {}),
       }));
       return {
         name: r.name,
@@ -1925,7 +1923,7 @@ function generate(outBase) {
   const places = { settlements, titles, details, regions };
 
   // 3. Build architecturally routed passages for all walked legs + canonical breaks
-  const passages = buildPassages(groupData, sheet, books, placeAt);
+  const passages = buildPassages(groupData, sheet, bookSpecs, books, placeAt);
 
   // 4. Assemble full-bleed illuminated cutaway scene back-to-front
   const rawScene = group(
@@ -1988,6 +1986,7 @@ function generate(outBase) {
     books: bookFiles,
   };
 
+  tagSheet(groupData, SHEET_ID, { geography, places, books });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);

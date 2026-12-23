@@ -14,7 +14,10 @@ const {
   writeCompactJSON,
   writeStage,
   resolveSheetDir,
+  sheetBooks,
+  placeTier,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "coldfire";
 
@@ -323,15 +326,12 @@ function buildLandSpec() {
   const { group, sheet, buildSourceIndex: makeIndex } = loadColdfireSheet(SHEET_ID);
   const geoSrc = makeIndex(sheet.sources);
 
-  const roadById = new Map((group.geography.named_roads || []).map((r) => [r.id, r]));
-  const roads = ROAD_GEOM.map((rg) => {
-    const named = rg.roadId ? roadById.get(rg.roadId) : null;
-    return {
-      ...(named ? { name: named.name } : {}),
-      kind: rg.kind,
-      points: rg.points,
-    };
-  });
+  const { road } = sheetWords(group, SHEET_ID);
+  const roads = ROAD_GEOM.map((rg) => ({
+    ...(rg.roadId ? { name: road(rg.roadId) } : {}),
+    kind: rg.kind,
+    points: rg.points,
+  }));
 
   const land = { ...TERRAIN_GEOMETRY, roads };
 
@@ -339,7 +339,8 @@ function buildLandSpec() {
   const estimates = {};
   const details = {};
   for (const p of group.geography.places) {
-    if (p.place_role === "settlement") {
+    const tier = placeTier(sheet, p.id);
+    if (tier === "settlement") {
       const lay = SETTLEMENT_LAYOUT[p.id];
       if (!lay) throw new Error(`Missing SETTLEMENT_LAYOUT for place "${p.id}"`);
       settlements[p.name] = {
@@ -349,11 +350,11 @@ function buildLandSpec() {
         ...(p.major ? { major: true } : {}),
         kind: p.kind,
       };
-    } else if (p.place_role === "estimate") {
+    } else if (tier === "estimate") {
       const at = ESTIMATE_AT[p.id];
       if (!at) throw new Error(`Missing ESTIMATE_AT for place "${p.id}"`);
       estimates[p.name] = at;
-    } else if (p.place_role === "detail") {
+    } else if (tier === "detail") {
       const d = DETAIL_LAYOUT[p.id];
       if (!d) throw new Error(`Missing DETAIL_LAYOUT for place "${p.id}"`);
       details[p.name] = d;
@@ -368,7 +369,7 @@ function buildLandSpec() {
   }
 
   const regions = {};
-  for (const reg of group.geography.regions_of_interest || []) {
+  for (const reg of group.geography.regions || []) {
     const box = REGION_BOX[reg.id];
     if (!box) throw new Error(`Missing REGION_BOX for region "${reg.id}"`);
     regions[reg.name] = box;
@@ -391,11 +392,11 @@ function buildLandSpec() {
     };
   });
 
-  const books = group.itineraries.books.map((bk) => {
+  const books = sheetBooks(group, SHEET_ID).map((bk) => {
     const bSrc = buildSourceIndex(group);
     const routes = bk.routes.map((r) => {
       const visits = r.visits.map((v) => {
-        const links = validateCrossLinks(group, v.cross_links);
+        const links = validateCrossLinks(group, v.links);
         return {
           id: v.id,
           place: v.place,
@@ -406,7 +407,7 @@ function buildLandSpec() {
           ...(links ? { links } : {}),
         };
       });
-      const tint = ROUTE_TINT[`${bk.work_id}::${r.traveler_id}`] || ROUTE_TINT[r.traveler_id];
+      const tint = ROUTE_TINT[`${bk.work_id}::${r.key}`] || ROUTE_TINT[r.key];
       return {
         name: r.name,
         ...(r.major ? { major: true } : {}),
@@ -564,7 +565,7 @@ function buildLand(outBase) {
   const wrong = faults({ ...sheet, geography: sheet.geography });
   if (wrong.length) throw new Error("coldfire land faults:\n  " + wrong.join("\n  "));
   const dir = resolveSheetDir(SHEET_ID, outBase);
-  const bookFiles = sheet.sheet.book_files;
+  const bookFiles = sheet.sheet.books.map((b) => b.file);
   const mapDoc = {
     version: 1,
     id: sheet.id,
@@ -582,6 +583,7 @@ function buildLand(outBase) {
     books: bookFiles,
   };
   fs.rmSync(path.join(dir, "books"), { recursive: true, force: true });
+  tagSheet(sheet.group, SHEET_ID, sheet);
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), sheet.geography);
   writeCompactJSON(path.join(dir, "land.json"), sheet.land);

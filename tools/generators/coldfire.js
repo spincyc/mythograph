@@ -10,18 +10,18 @@
 // Byte-idempotent: running twice produces zero git diff.
 "use strict";
 
-const path = require("path");
+const { outBase } = require("../kit/source");
 const { buildLand } = require("./coldfire/land");
 const { buildGenealogy } = require("./coldfire/genealogy");
 const { buildPhaseBoard } = require("./coldfire/phase");
 const { buildTimeline } = require("./coldfire/timeline");
 
-function main(outBase) {
+function main(out) {
   const weights = {
-    coldfire: buildLand(outBase),
-    "coldfire-genealogy": buildGenealogy(outBase),
-    "coldfire-phase": buildPhaseBoard(outBase),
-    "coldfire-timeline": buildTimeline(outBase),
+    coldfire: buildLand(out),
+    "coldfire-genealogy": buildGenealogy(out),
+    "coldfire-phase": buildPhaseBoard(out),
+    "coldfire-timeline": buildTimeline(out),
   };
   for (const [id, w] of Object.entries(weights)) {
     const kb = ((w.bytes ?? 0) / 1024).toFixed(1);
@@ -31,8 +31,7 @@ function main(outBase) {
 }
 
 if (require.main === module) {
-  const outBase = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
-  main(outBase);
+  main(outBase());
 }
 
 module.exports = { main };

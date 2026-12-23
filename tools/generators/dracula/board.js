@@ -24,6 +24,7 @@
 const path = require("node:path");
 const { weigh } = require("../../kit/write");
 const {
+  getGroup,
   getSheet,
   resolveSheetDir,
   buildSourceIndex,
@@ -31,9 +32,12 @@ const {
   writeJSON,
   writeStage,
   curly,
+  sheetTours,
 } = require("./common");
+const { sheetWords, tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "dracula-dossier";
+const { say } = sheetWords(getGroup(), SHEET_ID);
 const r1 = (n) => Math.round(n * 10) / 10;
 
 // =============================================================================
@@ -938,17 +942,17 @@ function cargoTallyBarMarks() {
   const h = 28;
   const boxW = 10.4; // 50 boxes * 10.4 = 520px (x: 44..564)
   const segments = [
-    { n: 29, tint: "blue",   label: "Carfax 29" },
-    { n: 8,  tint: "blue",   label: "Pic. 8" },
-    { n: 6,  tint: "blue",   label: "M.E. 6" },
-    { n: 6,  tint: "blue",   label: "Berm. 6" },
+    { n: 29, tint: "blue",   label: say("carfax-29") },
+    { n: 8,  tint: "blue",   label: say("pic-8") },
+    { n: 6,  tint: "blue",   label: say("m-e-6") },
+    { n: 6,  tint: "blue",   label: say("berm-6") },
     { n: 1,  tint: "orange", label: "#50" },
   ];
   const marks = [
     {
       mark: "text",
       at: [r1(x0 + 260), y0 - 7],
-      text: "50-BOX TALLY · 29 + 8 + 6 + 6 = 49 CLEANSED + 1 ESCAPED",
+      text: say("50-box-tally-29-8"),
       style: "heading",
       anchor: "middle",
       tint: "teal",
@@ -1031,7 +1035,7 @@ function cargoTallyBarMarks() {
 
 function customBoardKeyMarks() {
   const out = [
-    { mark: "text", at: [414, 44], text: "BOARD KEY · HUES, BORDERS & CONNECTORS", style: "heading", anchor: "start", tint: "gold", size: 11 },
+    { mark: "text", at: [414, 44], text: say("board-key-hues-borders-connectors"), style: "heading", anchor: "start", tint: "gold", size: 11 },
     { mark: "rule", points: [[414, 52], [902, 52]], tint: "gold", line: "dotted", weight: 1.0 },
     finial(414, 52, "gold"),
     finial(902, 52, "gold"),
@@ -1039,14 +1043,14 @@ function customBoardKeyMarks() {
 
   // Hue swatches (Col 1: x=414, Col 2: x=562)
   const hueRows = [
-    [414, 70,  "gold",   "Archive & paper"],
-    [414, 92,  "teal",   "Earth cargo (50)"],
-    [414, 114, "blue",   "Cleansed lair (49)"],
-    [414, 136, "orange", "Escape / breach"],
-    [562, 70,  "red",    "Blood, fire & rite"],
-    [562, 92,  "violet", "Psychic trance"],
-    [562, 114, "rose",   "1890 & loss seam"],
-    [562, 136, "green",  "1893 date anchor"],
+    [414, 70,  "gold",   say("archive-paper")],
+    [414, 92,  "teal",   say("earth-cargo-50")],
+    [414, 114, "blue",   say("cleansed-lair-49")],
+    [414, 136, "orange", say("escape-breach")],
+    [562, 70,  "red",    say("blood-fire-rite")],
+    [562, 92,  "violet", say("psychic-trance")],
+    [562, 114, "rose",   say("1890-loss-seam")],
+    [562, 136, "green",  say("1893-date-anchor")],
   ];
   for (const [x, y, tint, label] of hueRows) {
     out.push(...ribbonTextureMarks(x, y - 6, 22, 12, tint));
@@ -1056,9 +1060,9 @@ function customBoardKeyMarks() {
 
   // Borders (Col 3: x=716, rows 1-3)
   const borderRows = [
-    [716, 70,  "solid",  "gold",   "Confirmed record"],
-    [716, 92,  "dashed", "orange", "Disputed, cover, flight"],
-    [716, 114, "double", "red",    "Key milestone / pivot"],
+    [716, 70,  "solid",  "gold",   say("confirmed-record")],
+    [716, 92,  "dashed", "orange", say("disputed-cover-flight")],
+    [716, 114, "double", "red",    say("key-milestone-pivot")],
   ];
   for (const [x, y, line, tint, label] of borderRows) {
     out.push({ mark: "shape", path: rectPath(x, y - 6, 22, 12), fill: "paper", tint, line, weight: 1.25 });
@@ -1072,10 +1076,10 @@ function customBoardKeyMarks() {
   // Let's keep super clean y=136 for two lines? Even better: expand masthead rule down 10px (divider at y=184)
   // so Row 5 at y=156 cleanly holds all 4 connector arrows in ONE balanced row across x=414..902!
   const connRow = [
-    [414, 156, 34, "solid",  "gold",   "end",  "Sequence / flow"],
-    [538, 156, 34, "dashed", "orange", "end",  "Cover, flight, raid"],
-    [676, 156, 38, "dotted", "violet", "both", "Sea-hold trance"],
-    [806, 156, 38, "solid",  "violet", "both", "2-way trance"],
+    [414, 156, 34, "solid",  "gold",   "end",  say("sequence-flow")],
+    [538, 156, 34, "dashed", "orange", "end",  say("cover-flight-raid")],
+    [676, 156, 38, "dotted", "violet", "both", say("sea-hold-trance")],
+    [806, 156, 38, "solid",  "violet", "both", say("2-way-trance")],
   ];
   for (const [x, y, len, line, tint, arrow, label] of connRow) {
     out.push({
@@ -1183,9 +1187,9 @@ const HYPOTHESIS_STRIP_STYLE = {
 };
 
 const LENS_DEFS = [
-  { id: "archive", label: "Papers & fire",     note: "Six recording media bound into Mina’s three manifold copies and spared inside the safe." },
-  { id: "boxes",   label: "Fifty earth boxes", note: "Fifty crates shipped from Castle Dracula, split across four London lairs, and tracked to Borgo Pass." },
-  { id: "blood",   label: "Blood & trance",    note: "Four labeled transfusions for Lucy beside Renfield’s invitation and Mina’s blood-and-trance bond, united by the Sacred Wafer." },
+  { id: "archive", label: "Papers & fire",     note: say("six-recording-media-bound-into") },
+  { id: "boxes",   label: "Fifty earth boxes", note: say("fifty-crates-shipped-from-castle") },
+  { id: "blood",   label: "Blood & trance",    note: say("four-labeled-transfusions-for-lucy") },
 ];
 
 const TOUR_TINT = {
@@ -1206,42 +1210,6 @@ const REGIONS = {
 // =============================================================================
 // SOURCE-GROUNDED LABEL & STATE HELPERS (reads entities + structures directly)
 // =============================================================================
-
-function buildDisplayLabels(item, ent) {
-  const map = {
-    "doc-postdated":        [`${ent("jonathan-harker")}’s notes (Ch. 4)`,   "Post-dated 12, 19 & 29 Jun · 1893"],
-    "doc-shorthand":        [`${ent("jonathan-harker")}’s diary (Ch. 1)`,   "Pitman shorthand · unread by Count"],
-    "doc-demeter-log":      ["Demeter log & press (Ch. 7)",                  "Dailygraph · Whitby, 8–9 Aug"],
-    "doc-seward-cylinders": [`${ent("dr-seward")}’s wax tubes (Ch. 5)`,     "Spoken diary · typed by Mina"],
-    "doc-press-clippings":  ["Pall Mall & Westminster",                    "Ch. 11–14 · Wolf & Bloofer (1893)"],
-    "doc-waybills":         ["Freight & sale bills (Ch. 8–20)",              "Smollet · Billington · Mitchell"],
-    "doc-mina-manifold":    [`${ent("mina-harker")}’s 3-copy set (Ch. 17)`, "Typed carbons · all 6 voices"],
-    "doc-vanhelsing-memo":  ["Field papers · Galatz (Ch. 26–27)",            "Mina’s Traveller’s typewriter"],
-    "doc-closing-note":     ["Closing Note (1890 vs. 1897)",                 "“Hardly one authentic” · 7 yrs on"],
-    "doc-fire-ch21":        ["Study arson (Ch. 21 · 2–3 Oct)",               "Originals & wax tubes burned"],
-
-    "box-castle-load":      ["50 loaded · Castle (Ch. 4)",                   "17–30 Jun · Slovak wagons"],
-    "box-demeter-whitby":   ["Demeter → Whitby (Ch. 7)",                     "Varna 6 Jul → Pier 8 Aug"],
-    "box-rail-carfax":      ["King’s Cross → Carfax",                        "17–21 Aug · £8 2s. 3d. (Ch. 8)"],
-    "box-carfax-29":        ["Carfax chapel (29 · Ch. 19, 22)",              "All 29 wafer-sealed · 1–3 Oct"],
-    "box-piccadilly-9":     ["347 Piccadilly (9 · Ch. 20, 23)",              "Bloxam 5+4 · 8 sealed, 1 fled"],
-    "box-mile-end-6":       ["Mile End · 197 Chicksand (6)",                 "Arthur & Quincey · keys, Ch. 23"],
-    "box-bermondsey-6":     ["Bermondsey · Jamaica Ln (6)",                  "South shore · 3 Oct, Ch. 23"],
-    "box-czarina-1":        ["Czarina Catherine (#50)",                      "Doolittle’s → Galatz · Ch. 24–26"],
-    "box-borgo-sunset":     ["Borgo Pass sunset (6 Nov)",                    "Jonathan Kukri · Quincey Bowie"],
-
-    "bld-donor-arthur":     [`#1 ${ent("arthur-holmwood")} (7 Sept)`,       "Fiancé · Hillingham · Ch. 10"],
-    "bld-donor-seward":     [`#2 ${ent("dr-seward")} (10 Sept)`,            "Hidden from Arthur · Ch. 10"],
-    "bld-donor-vanhelsing": [`#3 Prof. Van Helsing (13 Sept)`,               "After garlic cleared · Ch. 11"],
-    "bld-donor-quincey":    [`#4 ${ent("quincey-morris")} (18 Sept)`,       "Vampire-bat clue · Ch. 12"],
-    "bld-lucy-staking":     [`${ent("lucy-westenra")} staked`,               "29 Sept · Bloofer Lady · Ch. 16"],
-    "bld-wafer-scar":       ["Sacred Wafer & blood rule",                    "Seals vault, 49 boxes & scar"],
-    "bld-telepathy-link":   [`${ent("mina-harker")}’s Trance (Ch. 23)`,     "Dawn/dusk · hears ship hold"],
-    "bld-mina-baptism":     [`${ent("mina-harker")} forced drink`,          "Dracula’s chest · 2–3 Oct, Ch. 21"],
-    "bld-renfield-invite":  [`${ent("renfield")} opens sash`,               "Ch. 21 · moths & rats invite"],
-  };
-  return map[item.id] || [item.title, item.text];
-}
 
 function buildCardWhen(item) {
   const hyps = item.hypothesis_ids || [];
@@ -1269,8 +1237,6 @@ function buildSpec(group, sheet, src) {
   const scopedItems = scopeFilter(struct.items, sheet.scope.item_ids);
   const itemById = new Map(scopedItems.map((it) => [it.id, it]));
   const motifById = new Map(struct.systems_and_motifs.map((m) => [m.id, m]));
-  const entityById = new Map(group.entities.entities.map((e) => [e.id, e]));
-  const ent = (id) => (entityById.get(id) ? entityById.get(id).name : id);
   const scopedHyps = scopeFilter(struct.hypotheses, sheet.scope.hypothesis_ids);
 
   const spec = [];
@@ -1359,7 +1325,7 @@ function buildSpec(group, sheet, src) {
         line: st.line,
         weight: st.weight,
         ribbonH: 7,
-        lens: [item.arena],
+        lens: [item.ext.arena],
         when,
         accentTint: st.accentTint,
       }),
@@ -1375,7 +1341,7 @@ function buildSpec(group, sheet, src) {
     ...fireSafeEmblem(1235, 314),
 
     // Band II emblems
-    ...earthBoxCrateEmblem(106, 464, 0.88, motifById.get("motif-earth-box"), src, "gold", "50 boxes", 5),
+    ...earthBoxCrateEmblem(106, 464, 0.88, motifById.get("motif-earth-box"), src, "gold", say("50-boxes"), 5),
     ...demeterShipEmblem(309, 463),
     ...locomotiveEmblem(491, 464),
     ...riverSteamerEmblem(960, 586),
@@ -1394,7 +1360,7 @@ function buildSpec(group, sheet, src) {
   // ── Layer 4: Interactive Card Labels (plain shape inside Layer 2 frames) ───
   const readingSub = {
     "cal-1893":     "Ch. 14 · Weekdays",
-    "cal-1890":     "1897 − 7 yrs → 1890?",
+    "cal-1890":     say("1897-7-yrs-1890"),
     "archive-copy": "Ch. 21 · Safe copy",
   };
   for (const h of scopedHyps) {
@@ -1414,7 +1380,7 @@ function buildSpec(group, sheet, src) {
 
   for (const item of scopedItems) {
     const st = CARD_STYLE[item.id];
-    const [dispTitle, dispText] = buildDisplayLabels(item, ent);
+    const { item_titles: titles, item_texts: texts } = sheet.wording;
     const when = buildCardWhen(item);
     spec.push({
       mark: "card",
@@ -1422,13 +1388,13 @@ function buildSpec(group, sheet, src) {
       name: curly(item.name),
       // Full horizontal span keeps every link anchored flush on the outer frame border!
       box: [st.box[0], st.box[1] + 9, st.box[2], st.box[3] - 11],
-      title: curly(dispTitle),
-      text: curly(dispText),
+      title: titles[item.id] || curly(item.title),
+      text: texts[item.id] || curly(item.text),
       shape: "plain",
       align: "middle",
       ...(when ? { when } : {}),
       size: 11,
-      lens: [item.arena],
+      lens: [item.ext.arena],
       locator: curly(item.locator),
       note: curly(item.note),
       refs: src.refs(item.refs),
@@ -1439,19 +1405,19 @@ function buildSpec(group, sheet, src) {
   for (const lk of struct.links) {
     const st = LINK_STYLE[lk.id];
     if (!st) throw new Error(`Missing LINK_STYLE for dracula-dossier link "${lk.id}"`);
-    const fromItem = itemById.get(lk.from);
-    const toItem = itemById.get(lk.to);
+    const fromItem = itemById.get(lk.from_id);
+    const toItem = itemById.get(lk.to_id);
     if (!fromItem || !toItem) {
-      throw new Error(`Link "${lk.id}" references missing item (${lk.from} -> ${lk.to})`);
+      throw new Error(`Link "${lk.id}" references missing item (${lk.from_id} -> ${lk.to_id})`);
     }
-    const lensUnion = [...new Set([fromItem.arena, toItem.arena])];
+    const lensUnion = [...new Set([fromItem.ext.arena, toItem.ext.arena])];
     const labelText =
-      lk.id === "sl-cross-1" ? "names 347 Piccadilly"
+      lk.id === "sl-cross-1" ? say("names-347-piccadilly")
         : lk.id === "sl-cross-3" ? "2–3 Oct · arson raid"
           : lk.id === "sl-doc-2" ? "post-dated"
             : lk.label;
-    const fromId = st.flip ? lk.to : lk.from;
-    const toId = st.flip ? lk.from : lk.to;
+    const fromId = st.flip ? lk.to_id : lk.from_id;
+    const toId = st.flip ? lk.from_id : lk.to_id;
     spec.push({
       mark: "link",
       from: fromId,
@@ -1500,29 +1466,29 @@ function buildSpec(group, sheet, src) {
 
   // ── Layer 6: Headings & Clean Architectural Sub-Captions ───────────────────
   spec.push(
-    { mark: "text", at: [932, 44], text: "THREE READINGS", style: "heading", anchor: "start", tint: "rose", size: 11 },
-    { mark: "text", at: [1149, 142], text: "Switch readings in View · 1893, 1890 & Ch. 21", style: "caption", anchor: "middle", tint: "rose", size: 11 },
+    { mark: "text", at: [932, 44], text: say("three-readings"), style: "heading", anchor: "start", tint: "rose", size: 11 },
+    { mark: "text", at: [1149, 142], text: say("switch-readings-in-view-1893"), style: "caption", anchor: "middle", tint: "rose", size: 11 },
 
     // Band I
-    { mark: "text", at: [44, 180], text: "I. MINA’S COMPILED ARCHIVE · HOW FIRE SPARED THE COPIES", style: "heading", anchor: "start", tint: "gold", size: 11.5, lens: ["archive"] },
-    { mark: "text", at: [1235, 360], text: "Hearth fire (Ch. 21) → safe copy lasts", style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["archive"] },
-    { mark: "text", at: [690, 380], text: "Pitman curves & wax voice", style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["archive"] },
+    { mark: "text", at: [44, 180], text: say("i-minas-compiled-archive-how"), style: "heading", anchor: "start", tint: "gold", size: 11.5, lens: ["archive"] },
+    { mark: "text", at: [1235, 360], text: say("hearth-fire-ch-21-safe"), style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["archive"] },
+    { mark: "text", at: [690, 380], text: say("pitman-curves-wax-voice"), style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["archive"] },
 
     // Band II
-    { mark: "text", at: [44, 416], text: "II. FIFTY EARTH BOXES · TRANSYLVANIA TO BORGO PASS SUNSET", style: "heading", anchor: "start", tint: "teal", size: 11.5, lens: ["boxes"] },
-    { mark: "text", at: [960, 622], text: "Black Sea steamer → launch & cart", style: "caption", anchor: "middle", tint: "orange", size: 11, lens: ["boxes"] },
-    { mark: "text", at: [1241, 638], text: "Box #50 · sunset dust (6 Nov)", style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["boxes"] },
+    { mark: "text", at: [44, 416], text: say("ii-fifty-earth-boxes-transylvania"), style: "heading", anchor: "start", tint: "teal", size: 11.5, lens: ["boxes"] },
+    { mark: "text", at: [960, 622], text: say("black-sea-steamer-launch-cart"), style: "caption", anchor: "middle", tint: "orange", size: 11, lens: ["boxes"] },
+    { mark: "text", at: [1241, 638], text: say("box-50-sunset-dust-6"), style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["boxes"] },
 
     // Band III — Twin headings + central shared rule label (fixes D-06 & D-13!)
-    { mark: "text", at: [44, 672], text: "III-A. LUCY WESTENRA’S FOUR TRANSFUSIONS", style: "heading", anchor: "start", tint: "red", size: 11.2, lens: ["blood"] },
-    { mark: "text", at: [686, 672], text: "HOST RULE", style: "heading", anchor: "middle", tint: "gold", size: 11.2, lens: ["blood"] },
-    { mark: "text", at: [794, 672], text: "III-B. MINA’S BOND & TRANCE", style: "heading", anchor: "start", tint: "violet", size: 11.2, lens: ["blood"] },
+    { mark: "text", at: [44, 672], text: say("iii-a-lucy-westenras-four"), style: "heading", anchor: "start", tint: "red", size: 11.2, lens: ["blood"] },
+    { mark: "text", at: [686, 672], text: say("host-rule"), style: "heading", anchor: "middle", tint: "gold", size: 11.2, lens: ["blood"] },
+    { mark: "text", at: [794, 672], text: say("iii-b-minas-bond-trance"), style: "heading", anchor: "start", tint: "violet", size: 11.2, lens: ["blood"] },
 
-    { mark: "text", at: [467, 860], text: "Four donors · staked by Arthur", style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["blood"] },
-    { mark: "text", at: [686, 860], text: "Van Helsing’s shared rule", style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["blood"] },
-    { mark: "text", at: [686, 876], text: "Clears 6 Nov sunset (Ch. 22, 27)", style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["blood"] },
-    { mark: "text", at: [1240, 766], text: "Dawn/dusk · ship ↔ Varna", style: "caption", anchor: "middle", tint: "violet", size: 11, lens: ["blood"] },
-    { mark: "text", at: [1110, 878], text: "2–3 Oct: Renfield opens sash → Mina’s drink → study originals burn", style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["blood"] },
+    { mark: "text", at: [467, 860], text: say("four-donors-staked-by-arthur"), style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["blood"] },
+    { mark: "text", at: [686, 860], text: say("van-helsings-shared-rule"), style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["blood"] },
+    { mark: "text", at: [686, 876], text: say("clears-6-nov-sunset-ch"), style: "caption", anchor: "middle", tint: "gold", size: 11, lens: ["blood"] },
+    { mark: "text", at: [1240, 766], text: say("dawn-dusk-ship-varna"), style: "caption", anchor: "middle", tint: "violet", size: 11, lens: ["blood"] },
+    { mark: "text", at: [1110, 878], text: say("2-3-oct-renfield-opens"), style: "caption", anchor: "middle", tint: "red", size: 11, lens: ["blood"] },
   );
 
   return spec;
@@ -1555,8 +1521,7 @@ function generate(outBase) {
     "preset-boxes": "boxes",
     "preset-blood": "blood",
   };
-  const scopedPresets = scopeFilter(struct.presets, sheet.scope.preset_ids);
-  const presets = scopedPresets.map((p) => ({
+  const presets = sheet.presets.map((p) => ({
     id: p.id,
     label: curly(p.label),
     ...(arenaMap[p.id] ? { lens: arenaMap[p.id] } : {}),
@@ -1586,59 +1551,22 @@ function generate(outBase) {
   };
 
   // Curated step-through tours (book-01.json): 4 tours, 30 visits, 100% source-driven
-  const itemById = new Map(struct.items.map((it) => [it.id, it]));
-  const motifById = new Map(struct.systems_and_motifs.map((m) => [m.id, m]));
-  const threadById = new Map(struct.epistemic_threads.map((t) => [t.id, t]));
-  const relById = new Map((group.entities.relationships || []).map((r) => [r.id, r]));
-  const altTourVisit = {
-    "tour-telepathy-race/bld-mina-baptism": () => {
-      const rel = relById.get("rel-dracula-mina");
-      return { note: rel.note, locator: rel.locator, refs: rel.refs };
-    },
-    "tour-telepathy-race/box-czarina-1": () => {
-      const thr = threadById.get("thr-trance-leak");
-      return { note: thr.textual_evidence, locator: `${thr.planted_locator}–${thr.payoff_locator}`, refs: thr.refs };
-    },
-    "tour-telepathy-race/doc-vanhelsing-memo": () => {
-      const m = motifById.get("motif-typewriter");
-      return { note: m.textual_mechanics, locator: m.locator, refs: m.refs };
-    },
-    "tour-telepathy-race/box-borgo-sunset": () => {
-      const m = motifById.get("motif-blades");
-      return { note: m.textual_mechanics, locator: m.locator, refs: m.refs };
-    },
-  };
   const bookSrc = buildSourceIndex(group, []);
-  const routes = struct.tours.map((tour) => {
-    const visits = tour.item_ids.map((itemId) => {
-      const it = itemById.get(itemId);
-      if (!it) throw new Error(`Unknown item_id "${itemId}" in tour "${tour.id}"`);
-      const visitKey = `${tour.id}/${itemId}`;
-      const alt = altTourVisit[visitKey] ? altTourVisit[visitKey]() : null;
-      return {
-        id: visitKey,
-        place: curly(it.name),
-        label: curly(it.title),
-        locator: curly(alt ? alt.locator : it.locator),
-        note: curly(alt ? alt.note : it.note),
-        refs: bookSrc.refs(alt ? alt.refs : it.refs),
-      };
-    });
-    const tourRefIds = [
-      ...new Set(
-        tour.item_ids.flatMap((id) => {
-          const visitKey = `${tour.id}/${id}`;
-          if (altTourVisit[visitKey]) return altTourVisit[visitKey]().refs || [];
-          return (itemById.get(id) || {}).refs || [];
-        }),
-      ),
-    ];
+  const routes = sheetTours(group, SHEET_ID).map((tour) => {
+    const visits = tour.stops.map((stop) => ({
+      id: stop.id,
+      place: curly(stop.place),
+      label: curly(stop.label),
+      locator: curly(stop.locator),
+      note: curly(stop.note),
+      refs: bookSrc.refs(stop.refs),
+    }));
     return {
-      name: curly(tour.title),
+      name: curly(tour.name),
       major: true,
       ...(TOUR_TINT[tour.id] ? { tint: TOUR_TINT[tour.id] } : {}),
       note: curly(tour.note),
-      refs: bookSrc.refs(tourRefIds),
+      refs: bookSrc.refs([...new Set(tour.stops.flatMap((stop) => stop.refs))]),
       stops: visits.map((v) => v.place),
       visits,
     };
@@ -1668,6 +1596,7 @@ function generate(outBase) {
     books: ["book-01.json"],
   };
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), mapDoc);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);

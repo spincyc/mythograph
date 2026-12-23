@@ -1,119 +1,107 @@
 {
-  "version": 1,
-  "group": "wuthering-heights",
-  "sources": [
-    "wh-res-sanger",
-    "wh-res-charlotte",
-    "wh-res-topwithens",
-    "wh-res-architecture"
-  ],
-  "tracks": {
-    "R1_variant_editions": [
-      {
-        "id": "res-editions",
-        "title": "1847 Newby vs 1850 Smith, Elder",
-        "finding": "Thomas Cautley Newby issued the 1847 three-volume first edition under Ellis Bell; Charlotte Brontë edited the 1850 second edition, softening Joseph’s broad Yorkshire spellings for southern readers and adding her Biographical Notice.",
-        "layer_type": "variant_edition",
-        "refs": [
-          "wh-res-charlotte"
-        ]
-      }
-    ],
-    "R2_authorial_paratexts": [
-      {
-        "id": "res-charlotte-preface",
-        "title": "Charlotte Brontë’s 1850 Preface",
-        "finding": "Disclosed Ellis Bell as Emily Brontë and explained dialect adjustments while casting her sister as a fierce, solitary moorland artist.",
-        "layer_type": "authorial_paratext",
-        "refs": [
-          "wh-res-charlotte"
-        ]
-      }
-    ],
-    "R3_historical_gazetteer": {
-      "layer_type": "historical_gazetteer",
-      "note": "Real West Yorkshire moorland sites inspire mood and gritstone detail; fictional estates in geography.json intentionally omit latitude and longitude.",
-      "prototypes": [
-        {
-          "name": "Top Withens",
-          "inspires": "Wuthering Heights situation",
-          "real_geo": {
-            "lat": 53.8169,
-            "lon": -2.0114,
-            "basis": "Haworth Moor ruin at 420 m"
-          },
-          "refs": [
-            "wh-res-topwithens"
-          ]
-        },
-        {
-          "name": "Ponden Hall",
-          "inspires": "Oak box-bed window and library manor",
-          "real_geo": {
-            "lat": 53.8294,
-            "lon": -2.0056,
-            "basis": "1634 West Riding gritstone manor"
-          },
-          "refs": [
-            "wh-res-architecture"
-          ]
-        },
-        {
-          "name": "Ponden Kirk",
-          "inspires": "Penistone Crags & Fairy Cave",
-          "real_geo": {
-            "lat": 53.8256,
-            "lon": -2.0258,
-            "basis": "Exposed millstone grit outcrop"
-          },
-          "refs": [
-            "wh-res-architecture"
-          ]
-        },
-        {
-          "name": "High Sunderland Hall",
-          "inspires": "Carved stonework and lintel motifs",
-          "real_geo": {
-            "lat": 53.733,
-            "lon": -1.842,
-            "basis": "Demolished Halifax yeoman hall"
-          },
-          "refs": [
-            "wh-res-architecture"
-          ]
-        }
+  "version": 2,
+  "layer": "research",
+  "findings": [
+    {
+      "id": "res-editions",
+      "kind": "edition",
+      "title": "1847 Newby vs 1850 Smith, Elder",
+      "note": "Thomas Cautley Newby issued the 1847 three-volume first edition under Ellis Bell; Charlotte Brontë edited the 1850 second edition, softening Joseph’s broad Yorkshire spellings for southern readers and adding her Biographical Notice.",
+      "refs": [
+        "wh-res-charlotte"
       ]
     },
-    "R4_material_culture": [
-      {
-        "id": "res-laith-house",
-        "title": "West Riding gritstone farmhouse",
-        "finding": "Sixteenth- and seventeenth-century yeoman hall entered straight off the causeway, with deep-set narrow mullioned panes, carved date lintel, oak-panelled box-bed closet under the eaves, pewter dresser, and back-kitchen settle contrasted against a sheltered valley manor.",
-        "layer_type": "scholarly_consensus",
-        "refs": [
-          "wh-res-architecture"
-        ]
-      }
-    ],
-    "R5_scholarly_consensus_and_disputes": [
-      {
-        "id": "res-sanger",
-        "title": "Sanger’s 1926 legal and date study",
-        "finding": "C. P. Sanger reconstructed Brontë’s 1757-1803 internal calendar and verified pre-1837 English property law across mortgage possession, tail-male entailment, minor incapacity, and intestacy.",
-        "layer_type": "scholarly_consensus",
-        "refs": [
-          "wh-res-sanger"
-        ]
+    {
+      "id": "res-charlotte-preface",
+      "kind": "author",
+      "title": "Charlotte Brontë’s 1850 Preface",
+      "note": "Disclosed Ellis Bell as Emily Brontë and explained dialect adjustments while casting her sister as a fierce, solitary moorland artist.",
+      "refs": [
+        "wh-res-charlotte"
+      ]
+    },
+    {
+      "id": "res-top-withens",
+      "kind": "gazetteer",
+      "title": "Top Withens",
+      "note": "A real site behind Wuthering Heights situation.",
+      "real_geo": {
+        "lat": 53.8169,
+        "lon": -2.0114,
+        "basis": "Haworth Moor ruin at 420 m"
       },
-      {
-        "id": "res-disputes",
-        "title": "Open critical questions",
-        "finding": "Three questions stay unsettled in the novel: Heathcliff’s literal birth origin, whether Lockwood’s window waif is dream or spirit, and whether Heathcliff murdered Hindley or simply withheld aid.",
-        "layer_type": "scholarly_dispute",
-        "refs": [
-          "wh-res-sanger"
-        ]
-      }
-    ]
-  }
+      "refs": [
+        "wh-res-topwithens"
+      ]
+    },
+    {
+      "id": "res-ponden-hall",
+      "kind": "gazetteer",
+      "title": "Ponden Hall",
+      "note": "A real site behind Oak box-bed window and library manor.",
+      "real_geo": {
+        "lat": 53.8294,
+        "lon": -2.0056,
+        "basis": "1634 West Riding gritstone manor"
+      },
+      "refs": [
+        "wh-res-architecture"
+      ]
+    },
+    {
+      "id": "res-ponden-kirk",
+      "kind": "gazetteer",
+      "title": "Ponden Kirk",
+      "note": "A real site behind Penistone Crags & Fairy Cave.",
+      "real_geo": {
+        "lat": 53.8256,
+        "lon": -2.0258,
+        "basis": "Exposed millstone grit outcrop"
+      },
+      "refs": [
+        "wh-res-architecture"
+      ]
+    },
+    {
+      "id": "res-high-sunderland-hall",
+      "kind": "gazetteer",
+      "title": "High Sunderland Hall",
+      "note": "A real site behind Carved stonework and lintel motifs.",
+      "real_geo": {
+        "lat": 53.733,
+        "lon": -1.842,
+        "basis": "Demolished Halifax yeoman hall"
+      },
+      "refs": [
+        "wh-res-architecture"
+      ]
+    },
+    {
+      "id": "res-laith-house",
+      "kind": "consensus",
+      "title": "West Riding gritstone farmhouse",
+      "note": "Sixteenth- and seventeenth-century yeoman hall entered straight off the causeway, with deep-set narrow mullioned panes, carved date lintel, oak-panelled box-bed closet under the eaves, pewter dresser, and back-kitchen settle contrasted against a sheltered valley manor.",
+      "refs": [
+        "wh-res-architecture"
+      ]
+    },
+    {
+      "id": "res-sanger",
+      "kind": "consensus",
+      "title": "Sanger’s 1926 legal and date study",
+      "note": "C. P. Sanger reconstructed Brontë’s 1757-1803 internal calendar and verified pre-1837 English property law across mortgage possession, tail-male entailment, minor incapacity, and intestacy.",
+      "refs": [
+        "wh-res-sanger"
+      ]
+    },
+    {
+      "id": "res-disputes",
+      "kind": "dispute",
+      "title": "Open critical questions",
+      "note": "Three questions stay unsettled in the novel: Heathcliff’s literal birth origin, whether Lockwood’s window waif is dream or spirit, and whether Heathcliff murdered Hindley or simply withheld aid.",
+      "refs": [
+        "wh-res-sanger"
+      ]
+    }
+  ]
 }

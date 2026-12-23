@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "sheet_id": "wizard-knight-genealogy",
   "group": "wizard-knight",
   "title": "The Wizard Knight",
@@ -11,44 +11,6 @@
   "brief": "wizard-knight",
   "reader_question": "Who is kin to whom across gods, giants, dragons, royal hybrids, changelings, and mortals, and which masks belong to one being?",
   "recommended_form": "genealogy",
-  "tier_band_labels": [
-    {
-      "id": "band-upper",
-      "label": "Worlds 1–2 · Elysion, Kleos & First Progenitors",
-      "kind": "world"
-    },
-    {
-      "id": "band-elders",
-      "label": "Skai hall, giant roots and royal kin",
-      "kind": "realm"
-    },
-    {
-      "id": "band-courts",
-      "label": "Skai Kin, Utgard, Jotunhome & Griffinsford Parents",
-      "kind": "generation"
-    },
-    {
-      "id": "band-heirs",
-      "label": "Dragon heirs, captors and changeling kin",
-      "kind": "generation"
-    },
-    {
-      "id": "band-principal",
-      "label": "Principal generation · Sir Able and companions",
-      "kind": "generation"
-    },
-    {
-      "id": "band-below",
-      "label": "Worlds 5–7 · Aelfrice, Muspel and Niflheim",
-      "kind": "world"
-    }
-  ],
-  "region_labels": [
-    "The Changeling Knot",
-    "Royal House of Celidon",
-    "Skai & Jotunland",
-    "Aelfrice & Blood Covenants"
-  ],
   "note": "Traces fifty-six named figures across the seven worlds of Gene Wolfe’s The Wizard Knight, ordered from Elysion and Kleos down through Skai, Jotunland, Celidon, Griffinsford, and Aelfrice to Muspel and Niflheim. Multi-form beings occupy single cards with ordered guise histories, while contested identities remain visibly separate: Old Man Toug from Sir Toug, Lost Able from Art, Bold Berthold from Ben, and Mag from Lady Lynnet. Dotted and dashed links separate unconfirmed claims from sworn kin, marking Lothur’s parentage, Vil’s probable paternity of Etela, and the bond between Garsecg and Setr.",
   "sources": [
     "wk-k-gloss",
@@ -243,5 +205,1094 @@
       "rel-kulili-baki",
       "rel-baki-uri"
     ]
+  },
+  "books": [
+    {
+      "work_id": "the-knight",
+      "limits": "Follows lineages, oaths, and identity disclosures revealed across Volume 1 from Parka’s cave to Able’s midair ascent to Skai."
+    },
+    {
+      "work_id": "the-wizard",
+      "limits": "Follows the changeling revelations, Utgard’s giant dynasty, royal dragon bloodlines, and Greenflood’s helm visions across Volume 2."
+    }
+  ],
+  "tours": [
+    {
+      "id": "gen-tour-the-knight-ables-seven-world-ascent",
+      "work_id": "the-knight",
+      "name": "Able’s Seven-World Ascent",
+      "major": true,
+      "time": "The Knight · Ch. 1–69",
+      "note": "Traces the patrons, lovers, beasts, and dragons who reshape boy Able across Kleos, Mythgarthr, Aelfrice, and Skai.",
+      "refs": [
+        "wk-k01",
+        "wk-k09",
+        "wk-k27",
+        "wk-k44",
+        "wk-k69"
+      ],
+      "stops": [
+        {
+          "id": "ascent/parka",
+          "entity_id": "parka",
+          "label": "Naming in Parka’s cave",
+          "locator": "The Knight · Ch. 1",
+          "note": "Kleos-born Parka names the boy Able of the High Heart and gives him three seeds plus a fate-thread bowstring.",
+          "refs": [
+            "wk-k01"
+          ],
+          "links": [
+            {
+              "label": "Parka’s cave crossing",
+              "hash": "#wizard-knight-timeline?event=wk-k-crossing"
+            },
+            {
+              "label": "Parka’s fate-thread bowstring",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            }
+          ]
+        },
+        {
+          "id": "ascent/berthold",
+          "entity_id": "bold_berthold",
+          "label": "Adopted woodsman brother",
+          "locator": "The Knight · Ch. 2–3",
+          "note": "Outlaw Bold Berthold welcomes the stranger as his lost brother Able and schools him in forest craft beside the Griffin.",
+          "refs": [
+            "wk-k02",
+            "wk-k03"
+          ],
+          "links": [
+            {
+              "label": "Shelter at Berthold’s hut",
+              "hash": "#wizard-knight-timeline?event=wk-k-berthold"
+            },
+            {
+              "label": "Changeling mirror thesis",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "ascent/disiri",
+          "entity_id": "disiri",
+          "label": "Manhood and Moss Aelf accolade",
+          "locator": "The Knight · Ch. 7, 9",
+          "note": "Queen Disiri releases Able’s hidden stature for a drop of blood and dubs him knight inside slow-time Aelfrice.",
+          "refs": [
+            "wk-k07",
+            "wk-k09"
+          ],
+          "links": [
+            {
+              "label": "Disiri’s accolade in Aelfrice",
+              "hash": "#wizard-knight-timeline?event=wk-k-accolade"
+            },
+            {
+              "label": "Disiri’s blood and knighthood oath",
+              "hash": "#wizard-knight-oaths?item=oath-disiri"
+            }
+          ]
+        },
+        {
+          "id": "ascent/gylf",
+          "entity_id": "gylf",
+          "label": "Trade for Valfather’s hound",
+          "locator": "The Knight · Ch. 11",
+          "note": "Bodachan trade the storm-strayed Skai hound Gylf to Able for infant Ossar until Valfather whistles his pack home.",
+          "refs": [
+            "wk-k11"
+          ],
+          "links": [
+            {
+              "label": "Bodachan trade for Gylf",
+              "hash": "#wizard-knight-timeline?event=wk-k-gylf-trade"
+            },
+            {
+              "label": "Gylf under Setr’s helm",
+              "hash": "#wizard-knight-oaths?item=helm-gylf"
+            }
+          ]
+        },
+        {
+          "id": "ascent/setr",
+          "entity_id": "setr_garsecg",
+          "label": "Unmasking on the Glas roof",
+          "locator": "The Knight · Ch. 22–26",
+          "note": "Dappled light atop the Tower of Glas reveals the blue-glass Aelf Garsecg as Setr, dragon son of a Mythgarthr king.",
+          "refs": [
+            "wk-k22",
+            "wk-k26"
+          ],
+          "links": [
+            {
+              "label": "Setr unmasked in sunlight",
+              "hash": "#wizard-knight-timeline?event=wk-k-setr-sun"
+            },
+            {
+              "label": "Garsecg and Setr duality",
+              "hash": "#wizard-knight-oaths?item=hyp-garsecg-setr"
+            }
+          ]
+        },
+        {
+          "id": "ascent/kulili",
+          "entity_id": "kulili",
+          "label": "Creator beneath Aelfrice’s waves",
+          "locator": "The Knight · Ch. 27",
+          "note": "Abyssal root-mother Kulili displays how she molded Disiri and the Aelf from forest and pearl after humans overhead.",
+          "refs": [
+            "wk-k27"
+          ],
+          "links": [
+            {
+              "label": "Descent to Kulili’s abyss",
+              "hash": "#wizard-knight-timeline?event=wk-k-kulili-abyss"
+            },
+            {
+              "label": "Able’s vow against Kulili",
+              "hash": "#wizard-knight-oaths?item=oath-kulili"
+            }
+          ]
+        },
+        {
+          "id": "ascent/michael",
+          "entity_id": "michael",
+          "label": "Kleos knight humbles Valfather",
+          "locator": "The Knight · Ch. 44",
+          "note": "Exiled Sir Michael forces Valfather to kneel at his woodland pool and hints that Able’s earthly mother never knew him.",
+          "refs": [
+            "wk-k44"
+          ],
+          "links": [
+            {
+              "label": "Parley at Michael’s pool",
+              "hash": "#wizard-knight-timeline?event=wk-k-michael-pool"
+            }
+          ]
+        },
+        {
+          "id": "ascent/alvit",
+          "entity_id": "alvit",
+          "label": "Valkyrie catch above Grengarm",
+          "locator": "The Knight · Ch. 69",
+          "note": "After Able slays Grengarm midair with Eterne, Alvit catches him, seals his battle vow by kiss, and bears him to Skai.",
+          "refs": [
+            "wk-k69"
+          ],
+          "links": [
+            {
+              "label": "Grengarm slain and Skai ascent",
+              "hash": "#wizard-knight-timeline?event=wk-k-grengarm-skai"
+            },
+            {
+              "label": "Alvit’s battle oath",
+              "hash": "#wizard-knight-oaths?item=oath-alvit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-tour-the-knight-blood-steel-sworn-circles",
+      "work_id": "the-knight",
+      "name": "Blood, Steel & Sworn Circles",
+      "major": true,
+      "time": "The Knight · Ch. 8–69",
+      "note": "Follows Able’s mortal allies from Glennidam and Sheerwall alongside the first blood covenant with Fire Aelf Baki.",
+      "refs": [
+        "wk-k08",
+        "wk-k12",
+        "wk-k15",
+        "wk-k33",
+        "wk-k34",
+        "wk-k69"
+      ],
+      "stops": [
+        {
+          "id": "circles/able",
+          "entity_id": "able_art",
+          "label": "Knightly household in the making",
+          "locator": "The Knight · Ch. 8, 15",
+          "note": "Newly grown Able gathers allies across northern Celidon while awaiting the sword Disiri promised him.",
+          "refs": [
+            "wk-k08",
+            "wk-k15"
+          ],
+          "links": [
+            {
+              "label": "Manhood beside the Griffin",
+              "hash": "#wizard-knight-timeline?event=wk-k-disiri-manhood"
+            },
+            {
+              "label": "Spiny-orange bow",
+              "hash": "#wizard-knight-oaths?item=relic-bow"
+            }
+          ]
+        },
+        {
+          "id": "circles/old-toug",
+          "entity_id": "old_man_toug",
+          "label": "Glennidam father and namesake",
+          "locator": "The Knight · Ch. 12, 14",
+          "note": "Old Man Toug guides Able to the outlaws’ cave, expressly distinguishing himself from his vanished boy namesake.",
+          "refs": [
+            "wk-k12",
+            "wk-k14"
+          ],
+          "links": [
+            {
+              "label": "Battle at the outlaws’ cave",
+              "hash": "#wizard-knight-timeline?event=wk-k-caesura-cave"
+            }
+          ]
+        },
+        {
+          "id": "circles/ulfa",
+          "entity_id": "ulfa",
+          "label": "Recovery of broken Battlemaid",
+          "locator": "The Knight · Ch. 8, 14",
+          "note": "Old Man Toug’s elder daughter fights beside Able and pulls Sir Ravd’s shattered sword Battlemaid from outlaw spoils.",
+          "refs": [
+            "wk-k08",
+            "wk-k14"
+          ],
+          "links": [
+            {
+              "label": "Broken Battlemaid",
+              "hash": "#wizard-knight-oaths?item=relic-battlemaid"
+            }
+          ]
+        },
+        {
+          "id": "circles/pouk",
+          "entity_id": "pouk",
+          "label": "Topman and sword breaker",
+          "locator": "The Knight · Ch. 15, 28",
+          "note": "Dockhand Pouk helps Able buy the Lothuring mace Sword Breaker and later quits his berth to serve him loyally.",
+          "refs": [
+            "wk-k15",
+            "wk-k28"
+          ],
+          "links": [
+            {
+              "label": "Pouk and Western Trader",
+              "hash": "#wizard-knight-timeline?event=wk-k-pouk-trader"
+            },
+            {
+              "label": "Sword Breaker custody",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        },
+        {
+          "id": "circles/baki",
+          "entity_id": "baki",
+          "label": "Fire Aelf healing blood",
+          "locator": "The Knight · Ch. 23, 33",
+          "note": "Freed from Glas’s stair, Baki heals bruised Able overnight in Sheerwall with a draught of Fire Aelf blood.",
+          "refs": [
+            "wk-k23",
+            "wk-k33"
+          ],
+          "links": [
+            {
+              "label": "Baki’s blood at Sheerwall",
+              "hash": "#wizard-knight-timeline?event=wk-k-sheerwall-blood"
+            },
+            {
+              "label": "Baki’s blood into Able",
+              "hash": "#wizard-knight-oaths?item=blood-baki-able"
+            }
+          ]
+        },
+        {
+          "id": "circles/marder",
+          "entity_id": "marder",
+          "label": "Fealty at Sheerwall Castle",
+          "locator": "The Knight · Ch. 34, 43",
+          "note": "Duke Marder accepts Able’s homage, adopts him among Sheerwall’s knights, and sets him to guard the northern pass.",
+          "refs": [
+            "wk-k34",
+            "wk-k43"
+          ],
+          "links": [
+            {
+              "label": "Fealty to Duke Marder",
+              "hash": "#wizard-knight-timeline?event=wk-k-marder-fealty"
+            },
+            {
+              "label": "Marder’s feudal oath",
+              "hash": "#wizard-knight-oaths?item=oath-marder"
+            }
+          ]
+        },
+        {
+          "id": "circles/woddet",
+          "entity_id": "woddet",
+          "label": "Comrade in Sheerwall’s hall",
+          "locator": "The Knight · Ch. 35, 42",
+          "note": "East Hall champion Sir Woddet rescues Able from lists injury and makes room for him at the knights’ table.",
+          "refs": [
+            "wk-k35",
+            "wk-k42"
+          ]
+        },
+        {
+          "id": "circles/toug",
+          "entity_id": "toug",
+          "label": "Mute return and mace gift",
+          "locator": "The Knight · Ch. 67–69",
+          "note": "Unaged Toug emerges mute from Aelfrice, receives Sword Breaker from Able, and accepts the white-griffin shield boon.",
+          "refs": [
+            "wk-k67",
+            "wk-k69"
+          ],
+          "links": [
+            {
+              "label": "Eterne drawn from the grotto",
+              "hash": "#wizard-knight-timeline?event=wk-k-eterne-grotto"
+            },
+            {
+              "label": "Sword Breaker gifted to Toug",
+              "hash": "#wizard-knight-oaths?item=relic-swordbreaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-tour-the-knight-northern-embassy-giant-captives",
+      "work_id": "the-knight",
+      "name": "Northern Embassy & Giant Captives",
+      "major": false,
+      "time": "The Knight · Ch. 47–69",
+      "note": "Traces King Pholsung’s royal kin, Beel’s tribute embassy toward Jotunland, and the captives found beyond the High Pass.",
+      "refs": [
+        "wk-k48",
+        "wk-k54",
+        "wk-k57",
+        "wk-k64",
+        "wk-k69"
+      ],
+      "stops": [
+        {
+          "id": "embassy/pholsung",
+          "entity_id": "pholsung",
+          "label": "Old royal blood of Celidon",
+          "locator": "The Knight · Ch. 48",
+          "note": "Lord Beel invokes his grandfather King Pholsung to establish his cousinship with Celidon’s reigning king.",
+          "refs": [
+            "wk-k48"
+          ],
+          "links": [
+            {
+              "label": "Embassy into the Mountains of Mice",
+              "hash": "#wizard-knight-timeline?event=wk-k-beel-mice"
+            }
+          ]
+        },
+        {
+          "id": "embassy/beel",
+          "entity_id": "lord_beel",
+          "label": "Adept envoy to Jotunland",
+          "locator": "The Knight · Ch. 48–50",
+          "note": "Widowed Baron Beel leads Arnthor’s peace embassy north, hoping to marry Idnn to a giant king.",
+          "refs": [
+            "wk-k48",
+            "wk-k50"
+          ]
+        },
+        {
+          "id": "embassy/idnn",
+          "entity_id": "idnn",
+          "label": "Tribute bride to King Gilling",
+          "locator": "The Knight · Ch. 54",
+          "note": "Idnn confesses she rides north as a silver goblet meant to become Queen of Jotunland.",
+          "refs": [
+            "wk-k54"
+          ],
+          "links": [
+            {
+              "label": "Idnn confesses her betrothal",
+              "hash": "#wizard-knight-timeline?event=wk-k-idnn-boon"
+            }
+          ]
+        },
+        {
+          "id": "embassy/garvaon",
+          "entity_id": "garvaon",
+          "label": "Widower’s boon over Idnn",
+          "locator": "The Knight · Ch. 57–58",
+          "note": "Still mourning late wife Volla, Sir Garvaon redeems his boon to keep Able from courting Idnn.",
+          "refs": [
+            "wk-k57",
+            "wk-k58"
+          ],
+          "links": [
+            {
+              "label": "Garvaon’s sworn boon",
+              "hash": "#wizard-knight-oaths?item=oath-garvaon"
+            }
+          ]
+        },
+        {
+          "id": "embassy/hymir",
+          "entity_id": "hymir",
+          "label": "Angrborn sire of Mice",
+          "locator": "The Knight · Ch. 64",
+          "note": "Giant Hymir abducted Gerda years earlier and fathered both full-giant Hyndle and half-giant Mice Heimir and Hela.",
+          "refs": [
+            "wk-k64"
+          ],
+          "links": [
+            {
+              "label": "Gerda and blinded Berthold found",
+              "hash": "#wizard-knight-timeline?event=wk-k-gerda-berthold"
+            }
+          ]
+        },
+        {
+          "id": "embassy/gerda",
+          "entity_id": "gerda",
+          "label": "Enslaved mother on the plain",
+          "locator": "The Knight · Ch. 64–65",
+          "note": "Shackled by Hyndle, Gerda meets blinded Bold Berthold by moonlight and recounts bearing Heimir and Hela.",
+          "refs": [
+            "wk-k64",
+            "wk-k65"
+          ]
+        },
+        {
+          "id": "embassy/morcaine",
+          "entity_id": "morcaine",
+          "label": "Unidentified captive on the altar",
+          "locator": "The Knight · Ch. 69",
+          "note": "Able frees a flame-fingered woman bound naked on Grengarm’s altar before learning she is Celidon’s princess.",
+          "refs": [
+            "wk-k69"
+          ],
+          "links": [
+            {
+              "label": "Eterne and the grotto altar",
+              "hash": "#wizard-knight-timeline?event=wk-k-eterne-grotto"
+            },
+            {
+              "label": "Eterne lifted from the well",
+              "hash": "#wizard-knight-oaths?item=relic-eterne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-tour-the-wizard-the-changeling-helm-mirror",
+      "work_id": "the-wizard",
+      "name": "The Changeling & Helm Mirror",
+      "major": true,
+      "time": "The Wizard · Ch. 22–40",
+      "note": "Unpacks Mag’s testament on Glas, Lynnet’s cohabitation with Mag, Vil’s probable paternity of Etela, and Setr’s helm vision at Greenflood.",
+      "refs": [
+        "wk-w-gloss",
+        "wk-w22",
+        "wk-w26",
+        "wk-w35",
+        "wk-w38",
+        "wk-w40"
+      ],
+      "stops": [
+        {
+          "id": "mirror/black-berthold",
+          "entity_id": "berthold_black",
+          "label": "Griffinsford father recalled",
+          "locator": "The Wizard · Ch. 22, 38",
+          "note": "Under Lynnet’s questioning on the march, Bold Berthold recalls Black Berthold as the woodsman father he shared with lost Able.",
+          "refs": [
+            "wk-w22",
+            "wk-w38"
+          ]
+        },
+        {
+          "id": "mirror/mag",
+          "entity_id": "mag",
+          "label": "Mag’s testament under the lime",
+          "locator": "The Wizard · Ch. 22",
+          "note": "Inside the Room of Lost Love, Able reads Mag’s scroll on the Isle of Glas and buries her bones beneath the lime tree.",
+          "refs": [
+            "wk-w22"
+          ],
+          "links": [
+            {
+              "label": "Room of Lost Love and Mag’s scroll",
+              "hash": "#wizard-knight-timeline?event=wk-w-lost-love"
+            },
+            {
+              "label": "Changeling mirror evidence",
+              "hash": "#wizard-knight-oaths?item=hyp-changeling"
+            }
+          ]
+        },
+        {
+          "id": "mirror/lost-able",
+          "entity_id": "lost_able",
+          "label": "Disiri’s swapped infant",
+          "locator": "The Wizard · Glossary; Ch. 38",
+          "note": "The glossary admits Disiri swapped Berthold’s infant brother for Art, while Lynnet distinguishes her own chained visitor from Sir Able.",
+          "refs": [
+            "wk-w-gloss",
+            "wk-w38"
+          ],
+          "links": [
+            {
+              "label": "Vol. 2 glossary disclosures",
+              "hash": "#wizard-knight-timeline?event=wk-w-glossary"
+            }
+          ]
+        },
+        {
+          "id": "mirror/lynnet",
+          "entity_id": "lynnet",
+          "label": "Mag lingers in healed Lynnet",
+          "locator": "The Wizard · Ch. 35, 40",
+          "note": "Cured at Greenflood, Lady Lynnet remains herself yet whispers softly that Mag arrived on the sea isle and stays with her.",
+          "refs": [
+            "wk-w35",
+            "wk-w40"
+          ]
+        },
+        {
+          "id": "mirror/vil",
+          "entity_id": "vil",
+          "label": "Blind smith strangles Setr",
+          "locator": "The Wizard · Ch. 26, 35",
+          "note": "Guided by Etela atop Setr’s back, blind Vil strangles the dragon with Parka’s bowstring before wedding Lynnet at Goldenlawn.",
+          "refs": [
+            "wk-w26",
+            "wk-w35"
+          ],
+          "links": [
+            {
+              "label": "Sea dragons at the Tower of Glas",
+              "hash": "#wizard-knight-timeline?event=wk-w-sea-dragons"
+            },
+            {
+              "label": "Bowstring slays Setr",
+              "hash": "#wizard-knight-oaths?item=relic-bowstring"
+            }
+          ]
+        },
+        {
+          "id": "mirror/etela",
+          "entity_id": "etela",
+          "label": "Lynnet’s child and Vil’s ward",
+          "locator": "The Wizard · Glossary; Ch. 26, 35",
+          "note": "Daughter of Lady Lynnet and probably blind Vil; grows to womanhood beside Toug after escaping Logi’s forge.",
+          "refs": [
+            "wk-w-gloss",
+            "wk-w26",
+            "wk-w35"
+          ]
+        },
+        {
+          "id": "mirror/bold-berthold",
+          "entity_id": "bold_berthold",
+          "label": "Rejuvenated slayer of Schildstarr",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Restored to sight and youth beside Gerda by Greenflood’s campfire, Bold Berthold later rides north to slay King Schildstarr.",
+          "refs": [
+            "wk-w40"
+          ],
+          "links": [
+            {
+              "label": "River Battle and campfire healings",
+              "hash": "#wizard-knight-timeline?event=wk-w-river-battle"
+            }
+          ]
+        },
+        {
+          "id": "mirror/ben",
+          "entity_id": "ben",
+          "label": "Ben glimpsed through Setr’s helm",
+          "locator": "The Wizard · Ch. 40",
+          "note": "Setr’s truth-revealing helm replaces Bold Berthold with Art’s Earth brother Ben beside young Gerda, closing the letter’s opening vision.",
+          "refs": [
+            "wk-w40"
+          ],
+          "links": [
+            {
+              "label": "Art signs his letter from Aelfrice",
+              "hash": "#wizard-knight-timeline?event=wk-letter"
+            },
+            {
+              "label": "Berthold and Ben helm vision",
+              "hash": "#wizard-knight-oaths?item=helm-berthold-ben"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-tour-the-wizard-utgards-crown-blood-covenants",
+      "work_id": "the-wizard",
+      "name": "Utgard’s Crown & Blood Covenants",
+      "major": true,
+      "time": "The Wizard · Ch. 4–36",
+      "note": "Maps giant ancestry from Ymir through Utgard’s kings alongside Idnn’s sovereignty over Jotunhome and Toug’s mirrored blood ties.",
+      "refs": [
+        "wk-w04",
+        "wk-w12",
+        "wk-w14",
+        "wk-w16",
+        "wk-w20",
+        "wk-w21",
+        "wk-w36"
+      ],
+      "stops": [
+        {
+          "id": "utgard/ymir",
+          "entity_id": "ymir",
+          "label": "First giant of Old Night",
+          "locator": "The Wizard · Glossary; Ch. 4",
+          "note": "Ymir’s slain body becomes Mythgarthr while his surviving blood anchors Utgard’s giant kings.",
+          "refs": [
+            "wk-w-gloss",
+            "wk-w04"
+          ]
+        },
+        {
+          "id": "utgard/bergelmir",
+          "entity_id": "bergelmir",
+          "label": "Royal root cited in council",
+          "locator": "The Wizard · Glossary; Ch. 14",
+          "note": "Giant nobles invoke surviving remnant Bergelmir as the royal founder behind King Gilling’s crown.",
+          "refs": [
+            "wk-w-gloss",
+            "wk-w14"
+          ]
+        },
+        {
+          "id": "utgard/angr",
+          "entity_id": "angr",
+          "label": "Mother of all Angrborn",
+          "locator": "The Wizard · Ch. 4, 21",
+          "note": "Thiazi confirms every Angrborn descends from mother Angr, whom Overcyn Lothur met in Skai.",
+          "refs": [
+            "wk-w04",
+            "wk-w21"
+          ]
+        },
+        {
+          "id": "utgard/gilling",
+          "entity_id": "king_gilling",
+          "label": "Double stabbing in Utgard",
+          "locator": "The Wizard · Ch. 12, 20, 27",
+          "note": "Wounded during the dark melee and stabbed a second time at noon, King Gilling dies leaving his killer unpunished in Skai.",
+          "refs": [
+            "wk-w12",
+            "wk-w20",
+            "wk-w27"
+          ],
+          "links": [
+            {
+              "label": "King Gilling dies at Utgard",
+              "hash": "#wizard-knight-timeline?event=wk-w-gilling-dies"
+            },
+            {
+              "label": "Gilling regicide record",
+              "hash": "#wizard-knight-oaths?item=hyp-gilling-murder"
+            }
+          ]
+        },
+        {
+          "id": "utgard/thiazi",
+          "entity_id": "lord_thiazi",
+          "label": "Minister’s alternating slave boon",
+          "locator": "The Wizard · Ch. 19, 21",
+          "note": "Wizard-minister Thiazi grants Svon and Toug alternating picks of Logi’s slaves and admits Able to the Room of Lost Love.",
+          "refs": [
+            "wk-w19",
+            "wk-w21"
+          ],
+          "links": [
+            {
+              "label": "Toug’s alternating slave boon",
+              "hash": "#wizard-knight-timeline?event=wk-w-tougs-boon"
+            },
+            {
+              "label": "Thiazi’s bargain",
+              "hash": "#wizard-knight-oaths?item=oath-thiazi"
+            }
+          ]
+        },
+        {
+          "id": "utgard/idnn",
+          "entity_id": "idnn",
+          "label": "Monarch of hidden Jotunhome",
+          "locator": "The Wizard · Ch. 16, 24",
+          "note": "Marrying Gilling crowns Idnn sovereign over the giantesses of Jotunhome, whom she leads south under a vow to the Wanderer.",
+          "refs": [
+            "wk-w16",
+            "wk-w24"
+          ],
+          "links": [
+            {
+              "label": "Jotunhome sovereignty revealed",
+              "hash": "#wizard-knight-timeline?event=wk-w-jotunhome-logi"
+            }
+          ]
+        },
+        {
+          "id": "utgard/svon",
+          "entity_id": "svon",
+          "label": "Fire Aelf wine and royal wedding",
+          "locator": "The Wizard · Ch. 12, 36",
+          "note": "Bruised Svon unknowingly drinks Baki’s blood-wine from Toug in Utgard and later marries Queen Idnn as Prince Svon.",
+          "refs": [
+            "wk-w12",
+            "wk-w36"
+          ],
+          "links": [
+            {
+              "label": "Utgard combat and blood-wine",
+              "hash": "#wizard-knight-timeline?event=wk-w-utgard-combat"
+            },
+            {
+              "label": "Baki’s blood into Svon",
+              "hash": "#wizard-knight-oaths?item=blood-baki-svon"
+            }
+          ]
+        },
+        {
+          "id": "utgard/toug",
+          "entity_id": "toug",
+          "label": "Blood-healer dubbed Sir Toug",
+          "locator": "The Wizard · Ch. 4, 36",
+          "note": "Toug reverses Able’s debt by healing broken-backed Baki with his own blood and earns knighthood from Prince Svon at Redhall.",
+          "refs": [
+            "wk-w04",
+            "wk-w36"
+          ],
+          "links": [
+            {
+              "label": "Toug’s blood-miracle",
+              "hash": "#wizard-knight-timeline?event=wk-w-toug-miracle"
+            },
+            {
+              "label": "Toug’s blood into Baki",
+              "hash": "#wizard-knight-oaths?item=blood-toug-baki"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gen-tour-the-wizard-dragon-blood-niflheim-greenflood",
+      "work_id": "the-wizard",
+      "name": "Dragon Blood, Niflheim & Greenflood",
+      "major": true,
+      "time": "The Wizard · Ch. 28–40",
+      "note": "Reveals King Uthor’s dragon-blooded dynasty at Thortower, Lord Escan’s Niflheim secret and double, and Arnthor’s fatal triumph on Greenflood.",
+      "refs": [
+        "wk-w28",
+        "wk-w32",
+        "wk-w33",
+        "wk-w35",
+        "wk-w36",
+        "wk-w39",
+        "wk-w40"
+      ],
+      "stops": [
+        {
+          "id": "dragon/uthor",
+          "entity_id": "uthor",
+          "label": "Royal father named at court",
+          "locator": "The Wizard · Ch. 33",
+          "note": "Thortower’s herald announces Morcaine as Daughter of Uthor, anchoring the three dragon-blooded siblings to Celidon’s late king.",
+          "refs": [
+            "wk-w33"
+          ],
+          "links": [
+            {
+              "label": "Dungeon beneath Thortower",
+              "hash": "#wizard-knight-timeline?event=wk-w-dungeon-sword"
+            }
+          ]
+        },
+        {
+          "id": "dragon/muspel-mother",
+          "entity_id": "muspel_dragon",
+          "label": "Muspel water-dragon mother",
+          "locator": "The Wizard · Ch. 28, 32",
+          "note": "Morcaine confirms a Muspel water-dragon bore Setr, Arnthor, and herself, pictured on Loth’s margygr barding.",
+          "refs": [
+            "wk-w28",
+            "wk-w32"
+          ],
+          "links": [
+            {
+              "label": "Escan and Morcaine at court",
+              "hash": "#wizard-knight-timeline?event=wk-w-escan-morcaine"
+            }
+          ]
+        },
+        {
+          "id": "dragon/arnthor",
+          "entity_id": "arnthor",
+          "label": "Sixth Fate swap and river death",
+          "locator": "The Wizard · Ch. 39–40",
+          "note": "Arnthor returns Eterne for Uri’s thirsting blade, turns Osterling dragons, slays the Black Caan, and is swiftly cremated.",
+          "refs": [
+            "wk-w39",
+            "wk-w40"
+          ],
+          "links": [
+            {
+              "label": "Sword swap before Greenflood",
+              "hash": "#wizard-knight-timeline?event=wk-w-sword-swap"
+            },
+            {
+              "label": "Sixth Fate blade custody",
+              "hash": "#wizard-knight-oaths?item=relic-sixth-fate"
+            }
+          ]
+        },
+        {
+          "id": "dragon/gaynor",
+          "entity_id": "gaynor",
+          "label": "Unconsummated queen’s champion",
+          "locator": "The Wizard · Ch. 32, 38",
+          "note": "Defended by Able in Trial by Arms, virgin Queen Gaynor offers consort partnership before Celidon’s throne falls vacant.",
+          "refs": [
+            "wk-w32",
+            "wk-w38"
+          ],
+          "links": [
+            {
+              "label": "Trial by Arms at Thortower",
+              "hash": "#wizard-knight-timeline?event=wk-w-trial-arms"
+            },
+            {
+              "label": "Unresolved endings record",
+              "hash": "#wizard-knight-oaths?item=claim-open-endings"
+            }
+          ]
+        },
+        {
+          "id": "dragon/escan",
+          "entity_id": "escan",
+          "label": "Earl Marshal’s Aelfrice double",
+          "locator": "The Wizard · Ch. 35",
+          "note": "Driven down Thortower’s twelfth stair by Able, Lord Escan leaves a rapturous seated double behind beside Aelfrice’s sea.",
+          "refs": [
+            "wk-w35"
+          ],
+          "links": [
+            {
+              "label": "Descent under Thortower to Niflheim",
+              "hash": "#wizard-knight-timeline?event=wk-w-down-niflheim"
+            },
+            {
+              "label": "Escan’s seated double",
+              "hash": "#wizard-knight-oaths?item=claim-escan-double"
+            }
+          ]
+        },
+        {
+          "id": "dragon/payn",
+          "entity_id": "payn",
+          "label": "Unlawful son named heir",
+          "locator": "The Wizard · Ch. 36–37",
+          "note": "Queen Idnn creates Escan’s secret son by Wiliga Baron of Jotunhome, allowing Escan to name Payn heir to Sevengates.",
+          "refs": [
+            "wk-w36",
+            "wk-w37"
+          ],
+          "links": [
+            {
+              "label": "Sally before Redhall gate",
+              "hash": "#wizard-knight-timeline?event=wk-w-redhall-gate"
+            }
+          ]
+        },
+        {
+          "id": "dragon/most-low",
+          "entity_id": "most_low_god",
+          "label": "Blasphemer routed in World 7",
+          "locator": "The Wizard · Ch. 35",
+          "note": "In freezing Niflheim, the entity worshipped by Escan claims to be Elysion’s sovereign and flees in quake and flame.",
+          "refs": [
+            "wk-w35"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "all-realms",
+      "label": "All realms & reveals",
+      "note": "Full seven-world pedigree showing bloodlines, unions, oaths, and identity masks.",
+      "mode": "atlas",
+      "show_forms": false,
+      "edge_lens": "all"
+    },
+    {
+      "id": "vol1-knight",
+      "label": "Vol. 1: The Knight",
+      "note": "Isolates lineages and disguises disclosed before Able returns from Skai.",
+      "mode": "era",
+      "show_forms": true,
+      "era": "knight-arc",
+      "era_mode": "cumulative",
+      "edge_lens": "all"
+    },
+    {
+      "id": "bloodlines-hybrids",
+      "label": "Bloodlines & hybrids",
+      "note": "Focuses on royal dragon descent, giant ancestry, marriages, and concealed parentage.",
+      "mode": "atlas",
+      "show_forms": false,
+      "edge_lens": "blood"
+    },
+    {
+      "id": "oaths-mirrors",
+      "label": "Oaths, masks & mirrors",
+      "note": "Isolates changeling swaps, blood covenants, possession, creation, and helm counterparts.",
+      "mode": "atlas",
+      "show_forms": true,
+      "edge_lens": "ontological"
+    },
+    {
+      "id": "able-cone",
+      "label": "Sir Able’s lineage cone",
+      "note": "Centers on Art’s changeling knot, sworn companions, and blood covenants.",
+      "mode": "cone",
+      "show_forms": true,
+      "focus_id": "able_art",
+      "direction": "both",
+      "depth": 2,
+      "edge_lens": "all"
+    }
+  ],
+  "node_kinds": {
+    "parka": "god",
+    "most_high_god": "god",
+    "michael": "god",
+    "alvit": "god",
+    "valfather": "god",
+    "frigg": "god",
+    "lothur": "god",
+    "thunor": "god",
+    "the_lady": "god",
+    "most_low_god": "god",
+    "gylf": "animal",
+    "cloud": "animal",
+    "kulili": "god"
+  },
+  "groupings": [
+    {
+      "id": "band-upper",
+      "label": "Worlds 1–2 · Elysion, Kleos & First Progenitors",
+      "kind": "world"
+    },
+    {
+      "id": "band-elders",
+      "label": "Skai hall, giant roots and royal kin",
+      "kind": "realm"
+    },
+    {
+      "id": "band-courts",
+      "label": "Skai Kin, Utgard, Jotunhome & Griffinsford Parents",
+      "kind": "generation"
+    },
+    {
+      "id": "band-heirs",
+      "label": "Dragon heirs, captors and changeling kin",
+      "kind": "generation"
+    },
+    {
+      "id": "band-principal",
+      "label": "Principal generation · Sir Able and companions",
+      "kind": "generation"
+    },
+    {
+      "id": "band-below",
+      "label": "Worlds 5–7 · Aelfrice, Muspel and Niflheim",
+      "kind": "world"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "ann-authority",
+      "kind": "note",
+      "title": "Seven-world authority",
+      "text": "Elysion and Kleos outrank Skai, where Valfather kneels to Michael and serves Parka. Below, four blood covenants bind Baki, Able, Toug, Svon, and Disiri."
+    },
+    {
+      "id": "ann-changeling",
+      "kind": "paradox",
+      "title": "The changeling and helm mirror",
+      "text": "Disiri swapped Mag’s infant Able for Art. Under Setr’s helm at Greenflood, Bold Berthold appears as Ben beside young Gerda, while Mag lingers within Lady Lynnet."
+    },
+    {
+      "id": "ann-dragon",
+      "kind": "warning",
+      "title": "Dragon heirs and regicide",
+      "text": "Uthor and a Muspel dragon bore Setr (Garsecg in Aelf form), Morcaine, and Arnthor, whose marriage to Gaynor went unconsummated. Garvaon’s hand in Gilling’s death stays inferred."
+    }
+  ],
+  "emblems": [
+    {
+      "id": "vig-seven-world-stack",
+      "name": "The Seven-World Stack",
+      "locator": "The Knight · Glossary; The Wizard · Glossary",
+      "note": "Orders the seven stacked worlds from Elysion and Kleos down through Skai, Mythgarthr, Aelfrice, Muspel, and Niflheim, where upper clocks race and lower realms slow.",
+      "refs": [
+        "wk-k-gloss",
+        "wk-w-gloss"
+      ],
+      "subheading": "Elysion to Niflheim · fast skies, slow depths"
+    },
+    {
+      "id": "vig-helm-changeling-knot",
+      "name": "The Helm & Changeling Knot",
+      "locator": "The Knight · Ch. 1; The Wizard · Ch. 40",
+      "note": "Emblem of Setr’s true-sight helm and Disiri’s changeling swap, where Art replaces Lost Able and Greenflood’s campfire mirrors Bold Berthold as Earth brother Ben.",
+      "refs": [
+        "wk-k01",
+        "wk-w40"
+      ],
+      "subheading": "Art & Lost Able · Berthold mirrored as Ben"
+    }
+  ],
+  "key_labels": {
+    "possession": "cohabitation",
+    "substitution": "changeling swap"
+  },
+  "region_labels": [
+    {
+      "id": "region-1",
+      "label": "The Changeling Knot"
+    },
+    {
+      "id": "region-2",
+      "label": "Royal House of Celidon"
+    },
+    {
+      "id": "region-3",
+      "label": "Skai & Jotunland"
+    },
+    {
+      "id": "region-4",
+      "label": "Aelfrice & Blood Covenants"
+    }
+  ],
+  "wording": {
+    "era_labels": {
+      "ancient-roots": "Elder age",
+      "knight-arc": "The Knight",
+      "wizard-utgard": "Utgard & Glas",
+      "greenflood-reveals": "Greenflood"
+    }
   }
 }

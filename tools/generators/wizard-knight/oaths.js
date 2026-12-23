@@ -13,7 +13,9 @@ const {
   writeJSON,
   writeStage,
   resolveSheetDir,
+  sheetTours,
 } = require("./common");
+const { tagSheet } = require("../../kit/source");
 
 const SHEET_ID = "wizard-knight-oaths";
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -344,7 +346,7 @@ function buildSpec(group, sheet, src) {
       line: "solid",
       weight: 1.4,
       books: swapEmblem.books,
-      lens: swapEmblem.lenses,
+      lens: swapEmblem.lens_ids,
       hypothesis: swapEmblem.hypothesis_ids,
       locator: swapEmblem.locator,
       note: swapEmblem.note,
@@ -368,7 +370,7 @@ function buildSpec(group, sheet, src) {
       tint: "red",
       line: "solid",
       weight: 1.15,
-      lens: bloodEmblem.lenses,
+      lens: bloodEmblem.lens_ids,
       hypothesis: bloodEmblem.hypothesis_ids,
       locator: bloodEmblem.locator,
       note: bloodEmblem.note,
@@ -388,7 +390,7 @@ function buildSpec(group, sheet, src) {
       line: "solid",
       weight: 1.65,
       books: visorEmblem.books,
-      lens: visorEmblem.lenses,
+      lens: visorEmblem.lens_ids,
       locator: visorEmblem.locator,
       note: visorEmblem.note,
       refs: src.refs(visorEmblem.refs),
@@ -414,7 +416,7 @@ function buildSpec(group, sheet, src) {
       weight: 1.25,
       size: 13,
       hypothesis: it.hypothesis_ids,
-      ...(it.emphasis_hypothesis ? { when: { hypothesis: it.emphasis_hypothesis, weight: 2.3 } } : {}),
+      ...(it.highlight_hypothesis_id ? { when: { hypothesis: it.highlight_hypothesis_id, weight: 2.3 } } : {}),
       locator: it.locator,
       note: it.note,
       refs: src.refs(it.refs),
@@ -437,7 +439,7 @@ function buildSpec(group, sheet, src) {
       weight: lay.weight,
       size: 13,
       ...(rel.books && rel.books.length ? { books: rel.books } : {}),
-      lens: rel.lenses,
+      lens: rel.lens_ids,
       hypothesis: rel.hypothesis_ids,
       locator: rel.locator,
       note: rel.note,
@@ -455,7 +457,7 @@ function buildSpec(group, sheet, src) {
       side: lay.dotSide,
       size: 11.5,
       ...(dot.books && dot.books.length ? { books: dot.books } : {}),
-      lens: dot.lenses,
+      lens: dot.lens_ids,
       hypothesis: dot.hypothesis_ids,
       locator: dot.locator,
       note: dot.note,
@@ -478,7 +480,7 @@ function buildSpec(group, sheet, src) {
       weight: 1.2,
       size: 12.5,
       ...(it.books && it.books.length ? { books: it.books } : {}),
-      lens: it.lenses,
+      lens: it.lens_ids,
       hypothesis: it.hypothesis_ids,
       locator: it.locator,
       note: it.note,
@@ -501,7 +503,7 @@ function buildSpec(group, sheet, src) {
       weight: 1.35,
       size: 12.5,
       books: it.books,
-      lens: it.lenses,
+      lens: it.lens_ids,
       hypothesis: it.hypothesis_ids,
       locator: it.locator,
       note: it.note,
@@ -525,7 +527,7 @@ function buildSpec(group, sheet, src) {
       side: "left",
       size: 12,
       books: dot.books,
-      lens: dot.lenses,
+      lens: dot.lens_ids,
       hypothesis: dot.hypothesis_ids,
       locator: dot.locator,
       note: dot.note,
@@ -542,7 +544,7 @@ function buildSpec(group, sheet, src) {
       weight: 1.25,
       size: 12.5,
       books: card.books,
-      lens: card.lenses,
+      lens: card.lens_ids,
       hypothesis: card.hypothesis_ids,
       locator: card.locator,
       note: card.note,
@@ -566,7 +568,7 @@ function buildSpec(group, sheet, src) {
       weight: 1.2,
       size: 12.5,
       ...(it.books && it.books.length ? { books: it.books } : {}),
-      lens: it.lenses,
+      lens: it.lens_ids,
       hypothesis: it.hypothesis_ids,
       locator: it.locator,
       note: it.note,
@@ -586,7 +588,7 @@ function buildSpec(group, sheet, src) {
       tint: lay.tint === "ink" ? "gold" : lay.tint,
       weight: 1.3,
       ...(rel.books && rel.books.length ? { books: rel.books } : {}),
-      lens: rel.lenses,
+      lens: rel.lens_ids,
       hypothesis: rel.hypothesis_ids,
     });
   }
@@ -598,8 +600,8 @@ function buildSpec(group, sheet, src) {
       mark: "link",
       id: lk.id,
       name: lk.name,
-      from: lk.from,
-      to: lk.to,
+      from: lk.from_id,
+      to: lk.to_id,
       ...(st.via ? { via: st.via } : {}),
       bend: st.bend,
       arrow: st.arrow,
@@ -609,9 +611,9 @@ function buildSpec(group, sheet, src) {
       ...(lk.label ? { label: lk.label } : {}),
       ...(st.side ? { side: st.side } : {}),
       ...(st.size ? { size: st.size } : {}),
-      ...(lk.only_in_hypothesis ? { when: { hypothesis: lk.only_in_hypothesis, show: "only" } } : {}),
+      ...(lk.only_hypothesis_id ? { when: { hypothesis: lk.only_hypothesis_id, show: "only" } } : {}),
       ...(lk.books && lk.books.length ? { books: lk.books } : {}),
-      lens: lk.lenses,
+      lens: lk.lens_ids,
       hypothesis: lk.hypothesis_ids,
       locator: lk.locator,
       note: lk.note,
@@ -620,7 +622,7 @@ function buildSpec(group, sheet, src) {
   }
 
   // LAYER 9: SECTION HEADINGS & BOARD KEY
-  sheet.section_headings.forEach((text, idx) => {
+  sheet.headings.forEach(({ text }, idx) => {
     const lay = HEADING_LAYOUT[idx];
     spec.push({
       mark: "text",
@@ -639,7 +641,7 @@ function buildSpec(group, sheet, src) {
     columns: 2,
     width: 234,
     size: 12,
-    items: sheet.legend_entries.map((text, idx) => ({
+    items: sheet.key_entries.map(({ text }, idx) => ({
       text,
       ...KEY_ITEM_STYLES[idx],
     })),
@@ -668,8 +670,7 @@ function buildOathsBoard(outBase) {
     };
   });
 
-  const presets = sheet.scope.preset_ids.map((pid) => {
-    const p = group.byId.presets.get(pid);
+  const presets = sheet.presets.map((p) => {
     return {
       id: p.id,
       label: p.label,
@@ -695,7 +696,7 @@ function buildOathsBoard(outBase) {
   };
 
   const regions = {};
-  sheet.region_labels.forEach((label, idx) => {
+  sheet.region_labels.forEach(({ label }, idx) => {
     regions[label] = REGION_BOX[idx];
   });
   const places = { regions };
@@ -715,11 +716,11 @@ function buildOathsBoard(outBase) {
   };
 
   const cardById = new Map(spec.filter((m) => m.id && m.name).map((m) => [m.id, m.name]));
-  const renderBoardBook = (volumeId) => {
+  const renderBoardBook = (volume) => {
     const bSrc = buildSourceIndex();
-    const volTours = group.structures.tours.filter((tr) => tr.volume === volumeId);
+    const volTours = sheetTours(group, SHEET_ID, volume.work_id);
     const routes = volTours.map((tr) => {
-      const visits = tr.visits.map((v) => {
+      const visits = tr.stops.map((v) => {
         const place = cardById.get(v.item_id);
         if (!place) throw new Error(`Unknown oaths board item_id in route ${tr.name}: ${v.item_id}`);
         return {
@@ -743,16 +744,16 @@ function buildOathsBoard(outBase) {
       };
     });
     return {
-      title: volTours[0].book_title,
+      title: volume.title,
       unit: "book",
       sources: bSrc.list,
       routes,
     };
   };
 
-  const book01 = renderBoardBook("the-knight");
-  const book02 = renderBoardBook("the-wizard");
+  const [book01, book02] = group.manifest.volumes.map(renderBoardBook);
 
+  tagSheet(group, SHEET_ID, { geography, places });
   writeJSON(path.join(dir, "map.json"), mapDoc);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);
