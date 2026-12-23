@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
-const { compile, defaultSpec } = require("../engine/spec");
+const { compile, defaultSpec, discoverMaps } = require("../engine/spec");
 const { weakDomain, weakLinks } = require("./citation-domains");
 const { isPrintCitation } = require("./cite-check");
 
@@ -14,9 +14,6 @@ const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
 const length = a => a?.length || 0;
 const distinct = a => [...new Set(a)];
 const summaryKeys = ["routes", "stops", "events", "spec", "relief", "sources"];
-// Lower decile of each graph dimension in the original 28 genealogies.
-// This is the compact-graph alternative to the 28 KiB floor.
-const graph = { nodes: 24, unions: 3, houses: 4, edges: 11 };
 // The compiler checks types and references. Require the content layers of
 // each analytical form as well, even when a schema permits an empty array.
 const layers = {
@@ -240,26 +237,17 @@ function thresholds(rows) {
 }
 function floors(chart, m) {
   switch (family(chart)) {
-    case "land": return m.survey ? { routes: 8, stops: 60, passages: 30, sources: 5 }
-      : { routes: 8, stops: 40, passages: 18, sources: 5, relief: 6, coastVertices: 5 };
-    case "timeline": return { events: 28, [chart === "timeline:braid" ? "strands" : "tracks"]: 3, links: 4, routesOrStops: [5, 40], sources: 6 };
-    case "genealogy": {
-      if (m?.brief) return { nodes: 12, edges: 8, edgeKinds: 2, sources: 6 };
-      const compact = m?.dirBytes < 28 * 1024 && Object.entries(graph).every(([k, n]) =>
-        (k === "edges" ? m.edges + (m.unionLinks || 0) : m[k]) >= n);
-      return { nodes: 10, edges: 6, edgeKinds: 2, sources: 6, ...(compact ? graph : { dirBytes: 28 * 1024 }) };
-    }
-    case "elevation": return m?.brief
-      ? { routes: 4, stops: 16, passages: 8, sources: 5 }
-      : { structures: 350, routes: 6, stops: 30, passages: 15, sources: 5 };
-    case "stars": return { routes: 10, stops: 45, passages: 15, sources: 6 };
-    case "diagram:board": return { spec: 50, sources: 4 };
-    case "diagram:*": return { dirBytes: 20 * 1024, sources: 4,
-      layers: Object.fromEntries(Object.keys(m.layers).map(k => [k, core.has(k) ? 4 : 1])) };
-    default: throw Error("No depth floor for " + chart);
+    case "land": return m.survey ? { routes: 8, stops: 60, passages: 30 }
+      : { routes: 8, stops: 40, passages: 18, relief: 6, coastVertices: 5 };
+    case "timeline": return { events: 28, [chart === "timeline:braid" ? "strands" : "tracks"]: 3, links: 4, routesOrStops: [5, 40] };
+    case "genealogy": return m?.brief ? { nodes: 12, edges: 8, edgeKinds: 2 } : { nodes: 10, edges: 6, edgeKinds: 2 };
+    case "elevation": return m?.brief ? { routes: 4, stops: 16, passages: 8 } : { structures: 350, routes: 6, stops: 30, passages: 15 };
+    case "stars": return { routes: 10, stops: 45, passages: 15 };
+    case "diagram:board": return { spec: 50 };
+    case "diagram:*": return { layers: Object.fromEntries(Object.keys(m.layers).map(k => [k, core.has(k) ? 4 : 1])) };
+    default: throw Error("No usual counts for " + chart);
   }
 }
-
 function evaluate(metrics, required) {
   const failed = [], ratios = [];
   let missing = 0;
@@ -300,8 +288,6 @@ function integrity(w, metrics, required) {
       failures.push("distinct " + key + ": " + count + " < " + required[key]);
   }
   const g = w.geography;
-  const distinctSources = trackBSources(w) ?? distinct((g.sources || []).map(normSpace)).length;
-  verify("sources", distinctSources);
   if (required.routes || required.routesOrStops) {
     // The same places can carry two readings. Keep both only when the
     // evidence differs. A two-stop scene counts only with separate cited
@@ -335,21 +321,6 @@ function integrity(w, metrics, required) {
 // Only individually documented readings can receive a reduced narrative
 // floor. A short excerpt, an episode or a small directory is never evidence
 // of the length of the complete work. No exemptions have been granted.
-const shortStories = {};
-function storyFloors(entry, w, works, sheetCount, required) {
-  if (entry.form !== "short story" || !Number.isInteger(entry.words) || entry.words < 1 || entry.words >= 15000 ||
-      !entry.edition?.trim() || !entry.evidence?.trim() || weakLinks(entry.evidence).length ||
-      sheetCount !== 1 || works.length !== 1 || works[0].id !== entry.work || w.books.length > 1)
-    throw Error("Invalid short-story evidence for " + w.id);
-  const adjusted = { ...required };
-  for (const [key, n] of Object.entries(entry.minimum)) {
-    if (!["routes", "stops", "events", "links", "passages", "structures", "spec"].includes(key) ||
-        !Number.isInteger(n) || n < 1 || !(n < required[key])) throw Error("Invalid short-story floor for " + w.id);
-    adjusted[key] = n;
-  }
-  return adjusted;
-}
-
 function polygonStats(points) {
   if (!Array.isArray(points) || !points.length) return { area: 0, vertices: 0 };
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -844,7 +815,7 @@ function scopeCoverage(w, m, group) {
     const texts = (g.spec || []).flatMap(mk => [mk.locator, mk.label, mk.title, mk.name, mk.text, mk.note].filter(Boolean));
     const letters = distinct(texts.flatMap(s => [...String(s).matchAll(/\bLetter\s+(\d+)\b/gi)].map(match => +match[1]))
       .filter(n => n >= 1 && n <= 44));
-    if (letters.length < 44) failed.push("letter coverage: " + letters.length + " < 44");
+    if (letters.length < 44) failed.push("letter coverage: only " + letters.length + " of 44");
     if (!texts.some(s => /\bcompiler[’']?s?\s+note\b/i.test(String(s)))) {
       failed.push("letter coverage: missing Compiler’s Note");
     }
@@ -864,18 +835,11 @@ function directoryBytes(dir) {
 function measureAll(worlds, data) {
   return worlds.map(w => measure(w, directoryBytes(path.join(data, w.id))));
 }
-// The same family p25 and structural floors apply before registration.
-// Keep p25 separate from depthScore so bytes cannot offset a missing layer.
-let registrationLimits;
+// A new map must have no fault before it is registered.
 function checkNewMap(spec) {
   const [w] = compile({ spec, reliefTier: "none" }).worlds;
   const row = measure(w, directoryBytes(path.dirname(spec)));
-  const required = floors(row.archetype, row.metrics);
-  const result = evaluate(row.metrics, required);
-  result.failed.push(...integrity(w, row.metrics, required));
-  result.failed.push(...craftChecks(w));
-  registrationLimits ??= thresholds(read(referenceFile).sheets);
-  const { deficits } = classify(row, "new", registrationLimits[row.chart], result);
+  const { deficits } = classify(row, "new", null, { failed: [...craftChecks(w), ...unlocated(w)] });
   if (deficits.length) throw Error("Depth check failed for " + w.id + " — " + deficits.join(", "));
 }
 // Freeze the original IDs and the file sizes observed in the cold audit.
@@ -944,32 +908,49 @@ function coverage(text, ids) {
   return gaps;
 }
 
-function classify(row, origin, limits, result, exception = false) {
-  const { chart, archetype, metrics: m, weak } = row;
-  const { failed, missing, depthScore } = result;
-  const { p10, p25 } = limits;
-  const band = m.dirBytes < p10 ? "belowP10" : m.dirBytes < p25 ? "belowP25" : "atOrAboveP25";
-  const stub = depthScore < 0.5 || (!m.brief && band === "belowP10") ||
-    (!exception && ((chart === "land" && m.routes <= 2) || (archetype === "diagram:board" && m.spec < 25)));
-  const historical = !m.brief && band !== "atOrAboveP25";
-  // "Minor" means the original is one item shy on a single floor.
-  // Evidence, scope and integrity findings do not benefit from that rule.
-  const minor = origin === "orig" && missing === 1 && failed.length === 1;
-  const priority = stub ? "P0" : historical || (failed.length && !minor) ? "P1" : "P2";
-  const deficits = [...failed];
-  if (historical) deficits.push("dirBytes: " + m.dirBytes + " < historical p25 " + p25);
-  deficits.push(...citationFailures(weak));
-  return { status: stub ? "stub" : deficits.length ? "thin" : "pass", priority, depthScore, band, deficits };
+// How full a sheet is says nothing about how good it is, and a number to reach only
+// teaches authors to pad. So counts and bytes are told and never fail a sheet. What
+// fails it is a fault a reader meets: a note said twice, a fact with no place in the
+// book, a person tied to no one, a part of the book left out, a source not worth citing.
+const isCount = line => / < \d/.test(line);
+
+// Facts that say something and do not say where the book says it.
+function unlocated(w) {
+  const g = w.geography, says = /\b(?:ch(?:ap(?:ter)?)?s?|pp?|bk|vol|no|sect?)\.\s*[\divxlc]|\b(?:book|chapter|part|act|scene|canto|letters?|prologue|epilogue|preface|appendix)\b/i;
+  const kinds = { visit: w.books.flatMap(b => b.routes.flatMap(r => r.visits || [])), event: g.events, span: g.spans, link: g.links, person: g.nodes, tie: [...(g.edges || []), ...(g.unions || [])], mark: Array.isArray(g.spec) ? g.spec : [] };
+  return Object.entries(kinds).flatMap(([kind, rows]) => {
+    const lost = (rows || []).filter(r => r?.note && !r.locator && !r.refs?.length && !says.test(r.note));
+    return lost.length ? [`locator: ${lost.length} ${kind}${lost.length === 1 ? " has" : "s have"} a note and no locator, such as ${JSON.stringify((lost[0].name || lost[0].label || lost[0].id || lost[0].note).slice(0, 50))}`] : [];
+  });
 }
 
-function audit(model, data = path.dirname(defaultSpec), baseline = read(referenceFile)) {
+// origin and limits place a sheet among the 288 first ones. They do not judge it.
+function classify(row, origin, limits, { failed, depthScore }) {
+  const { metrics: m, weak } = row;
+  const band = !limits ? undefined : m.dirBytes < limits.p10 ? "belowP10" : m.dirBytes < limits.p25 ? "belowP25" : "atOrAboveP25";
+  const faults = failed.filter(line => !isCount(line)), warnings = failed.filter(isCount), copied = faults.some(line => /^craft: (?:duplicate|templated)/.test(line));
+  const deficits = [...faults, ...citationFailures(weak)];
+  return { status: deficits.length ? "fail" : "pass", priority: copied ? "P0" : faults.length ? "P1" : "P2", depthScore, band, deficits, warnings };
+}
+
+// The works and sheets of one group, without compiling the library.
+const worksIn = data => ({ entries: read(path.join(data, "works/index.json")).subjects.flatMap(s => read(path.join(data, "works", s.file))) });
+function groupOf(name, data) {
+  const works = worksIn(data);
+  const { owner } = owners(works, data), all = discoverMaps(path.join(data, "collection.json")).map(ref => ({ id: path.dirname(ref), ...read(path.join(data, ref)) }));
+  const ids = all.filter(m => owner(m) === name).map(m => m.id);
+  if (!ids.length) throw Error("No sheet belongs to the group " + name);
+  return { works, ids, all: all.map(m => m.id) };
+}
+
+function audit(model, data = path.dirname(defaultSpec), baseline = read(referenceFile), known = model.worlds.map(w => w.id)) {
   const { worlds, works } = model;
   const { groups, owner } = owners(works, data);
   const byGroup = Object.groupBy(worlds, owner);
   const access = path.resolve(data, "../research/volume-review/reading-access.md");
   // A data-only historical export does not have the later reading notes.
   const gaps = data === path.dirname(defaultSpec) || fs.existsSync(access) ?
-    coverage(fs.readFileSync(access, "utf8"), new Set(worlds.map(w => w.id))) : new Map();
+    coverage(fs.readFileSync(access, "utf8"), new Set(known)) : new Map();
   const orig = new Set(baseline.sheets.map(r => r.sheet));
   if (orig.size !== 288 || baseline.revision !== original) throw Error("Invalid reference population");
   const thresholdsByFamily = thresholds(baseline.sheets);
@@ -977,20 +958,17 @@ function audit(model, data = path.dirname(defaultSpec), baseline = read(referenc
     const { sheet, chart, archetype, metrics: m } = row;
     const w = worlds[i], group = owner(w);
     const origin = orig.has(sheet) ? "orig" : "new";
-    const exception = Object.hasOwn(shortStories, sheet) && shortStories[sheet];
-    const standard = floors(archetype, m);
-    const required = exception ? storyFloors(exception, w, works.entries.filter(x => x.group === group),
-      byGroup[group].length, standard) : standard;
-    const result = evaluate(m, required);
+    const required = floors(archetype, m), result = evaluate(m, required);
     const { failed } = result;
     failed.push(...integrity(w, m, required));
     failed.push(...craftChecks(w));
+    if (w.geography.standard === 3) failed.push(...unlocated(w));
     const redundant = redundantRegionalLandCheck(w, byGroup[group]);
     if (redundant) failed.push(redundant);
     if (gaps.has(sheet)) failed.push("reading access: " + gaps.get(sheet));
     failed.push(...scopeCoverage(w, m, group));
-    const { status, priority, ...details } = classify(row, origin, thresholdsByFamily[chart], result, exception);
-    return { ...row, group, origin, status, priority, required, ...details, ...(exception ? { exception } : {}) };
+    const { status, priority, ...details } = classify(row, origin, thresholdsByFamily[chart], result);
+    return { ...row, group, origin, status, priority, required, ...details };
   });
   const plates = plateFindings(data, groups);
   return { reference: baseline.revision, measuredAt: baseline.measuredAt, thresholds: thresholdsByFamily, counts: summary(sheets),
@@ -1005,20 +983,32 @@ function format(result) {
     '\n  ]' + (plates ? ',\n  "plates": [\n' + list(plates) + '\n  ]' : "") + '\n}\n';
 }
 
-if (require.main === module) {
-  const { values } = parseArgs({ options: { write: { type: "string" }, reference: { type: "string" },
-    spec: { type: "string", default: defaultSpec }, check: { type: "boolean" } } });
-  if (values.reference) {
-    fs.writeFileSync(referenceFile, format(reference(path.resolve(values.spec), path.resolve(values.reference))));
-  } else {
-    const spec = path.resolve(values.spec);
-    const result = audit(compile({ reliefTier: "none", spec }), path.dirname(spec));
-    const { sheets, pass, P0, P1, P2 } = result.counts;
-    console.log(sheets, "sheets,", pass, "pass,", sheets - pass, "failing,", { P0, P1, P2 }, result.plates.length, "flagged plates");
-    if (values.write) fs.writeFileSync(values.write, format(result));
-    if (values.check && format(result) !== fs.readFileSync(manifestFile, "utf8"))
-      throw Error("Stale depth audit. Review the changes and run node tools/depth.js --write research/depth-audit.json");
-    if (!values.write && !values.check && (pass !== sheets || result.plates.length)) process.exitCode = 1;
-  }
+// One line for each sheet with something to say, faults first.
+function lines(rows) {
+  const out = rows.filter(r => r.status !== "pass").map(r => `  FIX  ${r.sheet || r.file + " " + r.work}: ${r.deficits.join("; ")}`);
+  return out.concat(rows.filter(r => r.warnings?.length).map(r => `  LOOK ${r.sheet} holds less than its form usually does: ${r.warnings.join("; ")}`));
 }
-module.exports = { audit, boilerplateVisits, checkNewMap, classify, countZoomedPlaces, coverage, craftChecks, directoryBytes, duplicateGenealogyNotes, duplicateVisits, evaluate, floatingBlobCoastStats, floors, genealogyComponents, genealogyOrphans, integrity, pebbleIslandCoastStats, rectangularBiomeStats, redundantRegionalLandCheck, scopeCoverage, storyFloors, trackBSources, unionLinkCount, visitNoteSkeleton, measure, medians, report, summary, format, thresholds, pct, family };
+
+function main() {
+  const { values } = parseArgs({ options: { write: { type: "string" }, reference: { type: "string" }, group: { type: "string" },
+    spec: { type: "string", default: defaultSpec }, check: { type: "boolean" } } });
+  if (values.reference) return fs.writeFileSync(referenceFile, format(reference(path.resolve(values.spec), path.resolve(values.reference))));
+  if (values.group && (values.write || values.check)) throw Error("--group reads one group and cannot be used with --write or --check");
+  const spec = path.resolve(values.spec), data = path.dirname(spec), one = values.group ? groupOf(values.group, data) : null;
+  const model = compile({ spec, reliefTier: "none", ...(one ? { ids: one.ids } : {}) });
+  const result = audit(one ? { ...model, works: one.works } : model, data, undefined, one?.all);
+  const { sheets } = result, plates = result.plates.filter(p => !one || p.group === values.group);
+  if (!sheets.length) throw Error("There is no sheet to check");
+  const { pass, P0, P1, P2 } = summary(sheets);
+  if (values.group || !values.write && !values.check) for (const line of lines([...sheets, ...plates])) console.log(line);
+  console.log(sheets.length, "sheets,", pass, "pass,", sheets.length - pass, "failing,", { P0, P1, P2 }, sheets.filter(r => r.warnings.length).length, "below the usual counts,", plates.length, "flagged plates");
+  if (values.write) fs.writeFileSync(values.write, format(result));
+  if (values.check && format(result) !== fs.readFileSync(manifestFile, "utf8"))
+    throw Error("Stale depth audit. Review the changes and run node tools/depth.js --write research/depth-audit.json");
+  if (!values.write && !values.check && (pass !== sheets.length || plates.length)) process.exitCode = 1;
+}
+
+if (require.main === module) {
+  try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
+}
+module.exports = { audit, boilerplateVisits, checkNewMap, classify, countZoomedPlaces, coverage, craftChecks, directoryBytes, duplicateGenealogyNotes, duplicateVisits, evaluate, floatingBlobCoastStats, floors, genealogyComponents, genealogyOrphans, groupOf, integrity, pebbleIslandCoastStats, rectangularBiomeStats, redundantRegionalLandCheck, scopeCoverage, trackBSources, unionLinkCount, unlocated, visitNoteSkeleton, worksIn, measure, medians, report, summary, format, thresholds, pct, family };

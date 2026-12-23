@@ -60,7 +60,7 @@ $(FONT_FILES) &: $(FONTS) engine/assets.js $(BUILDER)
 	@$(EMIT) fonts $(SITE)
 $(BUILD)/worlds/%.json: $(COMPILER) tools/emit.js
 	@$(EMIT) world $@ $*
-$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js tools/tasks.js tools/type.js
+$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js $(wildcard tools/review/*) tools/tasks.js tools/type.js
 	@$(EMIT) check $@ $* $^ >/dev/null
 $(SITE)/thumbs/%.svg.json: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
 	@$(EMIT) thumb $@ $*
@@ -92,7 +92,7 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
 
-.PHONY: status check check-sheets check-register check-sources test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
+.PHONY: status check check-sheets check-register check-sources check-fitness check-verdicts check-citations review-library test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
 status:
 	@$(NODE) tools/status.js
 # The suites load the whole corpus or start Chromium; under -j they must not
@@ -106,7 +106,18 @@ check-register: $(WORLDS)
 	$(EMIT) register
 	$(NODE) tools/lint-canon.js
 	$(NODE) tools/check-sources.js
+	$(NODE) tools/check-verdicts.js
 	$(NODE) tools/check.js --spec examples/collection.json --engine examples/custom-engine
+# Stages 4 to 6 of docs/algorithm.md for one group: make check-fitness GROUP=coldfire
+check-fitness:
+	$(NODE) tools/check-fitness.js --group $(or $(GROUP),$(error Name a group: make $@ GROUP=coldfire))
+check-verdicts:
+	$(NODE) tools/check-verdicts.js
+check-citations:
+	$(NODE) tools/cite-check.js --group $(or $(GROUP),$(error Name a group: make $@ GROUP=coldfire))
+# How many faults of the full review each older sheet has. LOWER=1 writes down what has improved.
+review-library:
+	$(NODE) tools/review.js --library $(if $(LOWER),--lower)
 test:
 	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js
 # Expects an already built $(SITE) and standalone reader, so CI can run it on
@@ -122,7 +133,7 @@ verify: check
 tasks:
 	$(NODE) tools/tasks.js
 depth-audit:
-	$(NODE) tools/depth.js
+	$(NODE) tools/depth.js $(if $(GROUP),--group $(GROUP))
 merge-patches:
 	$(NODE) tools/merge-patches.js
 	$(MAKE) check

@@ -679,8 +679,10 @@ const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars
 
 // An illustrated map includes the cutaway drawing layer as well as terrain.
 function plateLimit(world) {
-  const { chart = "land", structures, lines } = world.geography || {};
+  const { chart = "land", structures, lines, standard, survey } = world.geography || {};
   const illustrated = chart === "land" && (structures?.length || lines?.length);
+  // An engraved city plan draws every block, about twice the outlines of a map.
+  if (illustrated && standard === 3 && survey) return plateBudget.diagram * 1024;
   return (illustrated ? 128 : plateBudget[chart]) * 1024;
 }
 
@@ -1045,8 +1047,8 @@ function renderLand(world, [vx, vy, vw, vh]) {
     // A town can contain a thousand shapes in just a few colours and
     // pen widths. Share styles without combining overlapping filled paths.
     const paints = new Map();
-    const paintClass = (color, width, fill) => {
-      const rule = `stroke:${esc(color)};stroke-width:${width}` + (fill ? `;fill:${esc(fill)}` : "");
+    const paintClass = (color, width, fill, fillOp) => {
+      const rule = `stroke:${esc(color)};stroke-width:${width}` + (fill ? `;fill:${esc(fill)}` : "") + (fillOp ? `;fill-opacity:${fillOp}` : "");
       if (!paints.has(rule)) paints.set(rule, "p" + paints.size);
       return paints.get(rule);
     };
@@ -1054,7 +1056,9 @@ function renderLand(world, [vx, vy, vw, vh]) {
       if (!visible(s)) continue;
       const style = elevation.structureStyle(palette, s.kind, s.tint);
       const d = pathFrom(s.points, true);
-      body += `<path d="${d}" class="${paintClass(style.stroke, style.width, style.fill)}"/>`;
+      // Light and shadow lie over what they fall on. Solid, they would hide it.
+      const sheer = s.kind === "glow" || s.kind === "shade" ? style.fillOp : 0;
+      body += `<path d="${d}" class="${paintClass(style.stroke, style.width, style.fill, sheer)}"/>`;
     }
     // Many adjacent pen strokes share the same ink and width.
     let last, paths = "", lines = "";

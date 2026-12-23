@@ -273,9 +273,47 @@ function checkGroupDiversity(group, entries) {
   return findings;
 }
 
+// Every citation and locator on a sheet, read against the units its volumes have.
+// A chapter that is not in the book is the one mistake a reader can catch at once.
+function checkUnits(world, group, reader) {
+  const findings = [], seen = new Set();
+  const look = text => {
+    if (seen.has(text)) return;
+    seen.add(text);
+    for (const problem of reader(text, []).problems)
+      findings.push({ level: "error", rule: "no-such-unit", group, sheet: world.id, url: text, what: `${JSON.stringify(text)}: ${problem}`, fix: "Give the chapter and pages as the book has them." });
+  };
+  const go = node => {
+    if (Array.isArray(node)) node.forEach(go);
+    else if (node && typeof node === "object") for (const [key, value] of Object.entries(node)) {
+      if (key === "sources" && Array.isArray(value)) value.filter(v => typeof v === "string" && !extractUrl(v)).forEach(look);
+      else if (key === "locator" && typeof value === "string") look(value);
+      else if (key !== "relief") go(value);
+    }
+  };
+  go([world.geography, world.books, world.passages, world.places]);
+  return findings;
+}
+
+// How to read a locator of each group that has its volumes and units in sources/.
+function locatorReaders() {
+  // Loaded here because these read citations with this file themselves.
+  const { loadRegistry, loadSourceGroup } = require("./kit/source"), { makeLocatorReader } = require("./check-sources");
+  const known = loadRegistry().groups, readers = new Map();
+  return group => {
+    if (!Object.hasOwn(known, group)) return null;
+    if (!readers.has(group)) readers.set(group, makeLocatorReader(loadSourceGroup(group)));
+    return readers.get(group);
+  };
+}
+
 function checkCorpus({ spec = defaultSpec, group: groupFilter = null, sheets: sheetFilter = [] } = {}) {
-  const model = compile({ spec, reliefTier: "none" });
+  const { groupOf, worksIn } = require("./depth");
   const dataDir = path.dirname(path.resolve(spec));
+  const ids = groupFilter ? groupOf(groupFilter, dataDir).ids.filter(id => !sheetFilter.length || sheetFilter.includes(id)) : sheetFilter;
+  if (groupFilter && !ids.length) throw new Error(`None of ${sheetFilter.join(", ")} belongs to the group ${groupFilter}`);
+  const model = compile({ spec, reliefTier: "none", ids });
+  model.works ||= worksIn(dataDir);
   const citations = model.citations || {};
   const taxonomy = new Map(read(path.join(dataDir, "taxonomy.json")).collections.map(c => [c.title, c.id]));
   const plateProofsByWork = collectPlateProofs(dataDir);
@@ -292,13 +330,10 @@ function checkCorpus({ spec = defaultSpec, group: groupFilter = null, sheets: sh
     groupProofs.set(w.group, merged);
   }
 
-  const sheetSet = new Set(sheetFilter);
-  const worlds = model.worlds.filter(w => {
-    const grp = w.companion || taxonomy.get(w.title) || w.id;
-    if (groupFilter && grp !== groupFilter) return false;
-    if (sheetSet.size && !sheetSet.has(w.id)) return false;
-    return true;
-  });
+  const { worlds } = model;
+  if (!worlds.length) throw new Error("There is no sheet to check");
+  const readerOf = locatorReaders();
+  let withUnits = 0;
 
   const findings = [];
   const groupNonPrimary = new Map();
@@ -324,6 +359,11 @@ function checkCorpus({ spec = defaultSpec, group: groupFilter = null, sheets: sh
       });
     };
 
+    const reader = readerOf(group);
+    if (reader) {
+      withUnits++;
+      findings.push(...checkUnits(w, group, reader));
+    }
     inspectList(w.geography?.sources, byGeoRef);
     (w.books || []).forEach((b, bi) => inspectList(b.sources, byBook[bi]));
     groupNonPrimary.set(group, groupList);
@@ -339,6 +379,7 @@ function checkCorpus({ spec = defaultSpec, group: groupFilter = null, sheets: sh
   const uniq = [...new Map(findings.map(f => [JSON.stringify([f.level, f.rule, f.group, f.sheet, f.url]), f])).values()];
   return {
     checkedSheets: worlds.length,
+    withUnits,
     errors: uniq.filter(f => f.level === "error").length,
     warnings: uniq.filter(f => f.level === "warn").length,
     findings: uniq,
@@ -365,7 +406,7 @@ function main() {
   if (values.json) {
     console.log(JSON.stringify(res, null, 2));
   } else {
-    console.log(`Checked ${res.checkedSheets} sheets: ${res.errors} error${res.errors === 1 ? "" : "s"}, ${res.warnings} warning${res.warnings === 1 ? "" : "s"}`);
+    console.log(`Checked ${res.checkedSheets} sheet${res.checkedSheets === 1 ? "" : "s"}, ${res.withUnits} of them against the chapters and pages of their volumes: ${res.errors} error${res.errors === 1 ? "" : "s"}, ${res.warnings} warning${res.warnings === 1 ? "" : "s"}`);
     for (const f of res.findings.slice(0, targeted ? 100 : 25)) {
       console.log(`  [${f.level.toUpperCase()}] ${f.rule} (${f.sheet || f.group}): ${f.what}`);
     }
@@ -376,14 +417,17 @@ function main() {
   if ((targeted || values.strict) && res.errors > 0) process.exitCode = 1;
 }
 
-if (require.main === module) main();
-
 module.exports = {
   checkCitationEntry,
   checkCorpus,
   checkGroupDiversity,
+  checkUnits,
   collectPlateProofs,
   googleBooksInfo,
   isLateBookLocator,
   isPrintCitation,
 };
+
+if (require.main === module) {
+  try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
+}

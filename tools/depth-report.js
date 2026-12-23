@@ -19,7 +19,7 @@ function report(cold, start, current) {
     row(headers.map((_, i) => i < labels ? "---" : "---:"));
   };
   lines.push("# Corpus depth review", "",
-    "The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inventory on `feature/mythograph` includes earlier source and terrain repairs. All three rows use the same priority rules. The starting inventory is available at `f94fd117:research/depth-audit.json`.",
+    "The cold audit covers the 759 sheets on `main` at `e7d32d1c`. The starting inventory on `feature/mythograph` includes earlier source and terrain repairs. The first two rows were sorted by older rules, which also failed a sheet for its bytes and its number of sources. The starting inventory is available at `f94fd117:research/depth-audit.json`.",
     "", "## Open work", "");
   table(["Revision", "Sheets", "Passing", "Failing", "P0", "P1", "P2", "Sheets with blocked sources", "Plate entries with blocked sources"]);
   for (const [name, audit] of audits) {

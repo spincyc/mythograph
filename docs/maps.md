@@ -78,7 +78,7 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
 - On an `elevation` chart (vertical architectural cross-sections, towers, or stacked tiers), provide optional:
   - `horizon` (sky/ground y-coordinate) and `axis` (vertical altitude ruler with labeled `ticks`),
   - `strata` (horizontal zone/tier bands `{ "top", "bottom", "left?", "right?", "label?", "kind?", "tint?" }` with `kind` in `sky`, `cloud`, `tier`, `ground`, `subterranean`),
-  - `structures` (crisp un-subdivided architectural polygons `{ "points", "kind?", "hatch?", "tint?", "curve?" }` with `kind` in `masonry`, `cutaway`, `interior`, `roof`, `foundation`, `water`, `glass`, `metal`, `scaffold`, `hatch` in `none`, `horizontal`, `diagonal`, `cross`, `brick`, `wave`, and optional `curve` in `-400..400` specifying a quadratic arc sagitta on horizontal spans—positive arches upward, negative bows downward),
+  - `structures` (crisp un-subdivided architectural polygons `{ "points", "kind?", "hatch?", "tint?", "curve?" }` with `kind` in `masonry`, `cutaway`, `interior`, `roof`, `foundation`, `water`, `glass`, `metal`, `scaffold`, or one without an outline: `facet` (a tinted plane), `shade` (a shadow), `glow` (a pool of light) and `pen` (a stroke of the pen), `hatch` in `none`, `horizontal`, `diagonal`, `cross`, `brick`, `wave`, and optional `curve` in `-400..400` specifying a quadratic arc sagitta on horizontal spans—positive arches upward, negative bows downward; `soft: true` draws a curve through the points and keeps every corner sharper than 62 degrees),
   - `lines` (polylines or `{ "points", "kind?", "weight?", "minZoom?", "name?" }` with `kind` in `wall`, `deck`, `shaft`, `cable`, `canal`, `rail`, `guide`),
   - `clouds` (`[x, y, scale?, foreground?]` or `{ "at", "scale?", "foreground?" }`; `foreground: true` draws mist in front of structures),
   - `vessels` (either legacy `[x, y, scale?]` tuples or object form `{ "at", "scale?", "kind?", "flip?" }` with `kind` in `dirigible`, `skiff`, `ship`, `locomotive`, `cutter`, `submersible`),
@@ -89,12 +89,13 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
 - On a `genealogy` chart (two-layer pedigree & ontological lineage diagrams: structural bloodlines/unions/breeding/cloning/divine descent plus toggleable ontological/temporal overlays for fusions, riding, identity capsules, reincarnation, and bootstrap paradoxes), provide:
   - `houses` (`[{ "id", "name", "color?", "badge?", "note?" }]`) and `bands` (`[{ "id?", "label", "left"|"x", "right"|"w", "top"|"y", "bottom"|"h", "kind"?: "world"|"house"|"era"|"realm"|"generation"|"program", "tint?" }]`),
   - `nodes` (`[{ "id", "name", "at", "kind"?: "person"|"god"|"composite"|"clone"|"ai"|"lineage"|"paradox"|"animal"|"artifact", "house?", "world?", "dates?", "epithet?", "aliases?", "forms?", "routeNames?", "locator?", "era?", "generation?", "eraOrder?", "eraSpan?", "eraOrders?", "faction?", "activeForms?", "capsule?", "status"?: "canonical"|"inferred"|"disputed"|"erased", "major?", "solid?", "size?", "minZoom?", "w?", "h?", "note?", "refs?" }]`; shared `capsule` IDs enclose same-person identity cards inside one dashed horizontal capsule),
-  - `unions` (`[{ "id?", "partners": [nodeId, ...], "at?", "busY?", "bridge?", "color?", "weight?", "kind"?: "marriage"|"liaison"|"breeding"|"secret"|"incest"|"crossworld", "dates?", "label?", "pinLabel?", "children?", "certainty?", "note?" }]`),
+  - `unions` (`[{ "id?", "partners": [nodeId, ...], "at?", "busY?", "drops?", "legs?", "bridge?", "color?", "weight?", "kind"?: "marriage"|"liaison"|"breeding"|"secret"|"incest"|"crossworld", "dates?", "label?", "pinLabel?", "children?", "certainty?", "note?" }]`),
   - `edges` (`[{ "from", "to", "kind"?: "parent"|"biological"|"adoptive"|"foster"|"marriage"|"liaison"|"secret-parent"|"eugenics"|"clone"|"reclone"|"memory-transfer"|"blood-imprint"|"doppelganger"|"counterpart"|"oath"|"patronage"|"professed"|"composite"|"possession"|"reincarnation"|"identity"|"substitution"|"ancestor"|"kin"|"bond"|"time-loop"|"bootstrap"|"world-split"|"divine"|"creation"|"recursive-liaison", "layer"?: "structural"|"overlay", "label?", "pinLabel?", "crossRow?", "dotted?", "via?", "certainty"?: "canonical"|"inferred"|"disputed"|"false-belief", "curve?", "minZoom?", "note?" }]` — non-genealogical `mentorship` edges are disallowed; cycles and self-loops are supported for time-travel bootstrap paradoxes; resting plates display compact glyph medallions and reveal full captions on hover or when `edgeLabels` is enabled),
   - A node can use its house colour as the card background with `solid: true`. Set `size` between 11 and 18 for a larger name. A union with `bridge: true` runs horizontally through its `at` point above or below the partners, turning at right angles to meet their cards. An edge can use `dotted: true` for a second kind of broken line.
   - Optional `vignettes` add illustrations behind the family on the atlas. They disappear when the reader rearranges the cards. Each has a `name`, `note`, `locator`, `refs` and a list of `marks` in drawing order. Use a board-style `path` with `fill` or `stroke` and optional `weight` and `dash` (a pair of stroke and gap lengths). Set centred `text` at a baseline point `at` with `size` from 11 to 48 and optional `italic`, `spacing` and `fill`. Colours take hex values or the style’s `pen`, `paper`, `trim` or `card`. See [the two houses](../data/wuthering-heights/geography.json).
   - To emphasize a couple, set the union’s `color` (hex, ignored in Ink) and `weight` (partner stroke width from 1 to 8). Use a dashed `bond` edge with a pinned label for a tie outside the family, such as blackmail in [Middlemarch](../data/middlemarch/geography.json).
   - optional `keyLabels` (`{ "possession?", "substitution?" }`), the book's own word for those two validated key entries (such as "riding" in the Solar Cycle or "succeeds" for an office; other transmission edge kinds use built-in renderer labels),
+  - at [`"standard": 3`](kit.md#sheetsgenealogyjs) the tree is an engraved plate: no type under 11, a key made from the kinds that are drawn, and links with `minZoom` above 1 shown only as arcs when a person is chosen. A union may then give `drops`, the bends of the line to each child in the order of `children`, and `legs`, the bends from each partner in the order of `partners`,
   - optional `dynamic` (`{ "eras?", "lenses?", "presets?" }`) for era-gated progressive disclosure and edge-channel lenses (see [kit.md](kit.md#genealogy-primitives-cookbook)),
   - optional `annotations`, `cartouche`, `subtitle` for the title box, and `panels`. All `nodes` auto-register as routable stops for lineage/paradox traces without double-labeling. On a companion genealogy the Explorer lists each book’s routes as tours. Selecting one returns to the full tree and numbers the cards in tour order. Accepts no nonempty land features. See [The Winden Knot](../data/dark-genealogy/geography.json) and [The Solar Cycle · Genealogy](../data/solar-cycle-genealogy/geography.json).
 - On a `timeline` chart (five-archetype chronological engine powered by shared deterministic layout in `atlas/render/timeline-layout.js`), provide:
@@ -107,6 +108,7 @@ A point is `[x,y]` on a 1,400 × 960 design grid. The origin is at the upper lef
   - `spans` (`[{ "id?", "label", "track?", "t0?"|"x0?", "t1?"|"x1?", "t0Range?", "t1Range?", "segment?", "y?", "h?", "kind"?: "reign"|"war"|"voyage"|"hibernation"|"lifespan"|"era"|"cycle"|"location"|"quest"|"exile"|"dilation", "books?", "tint?", "note?", "minZoom?" }]` — interval-packed into non-overlapping sub-lanes with optional Priestley fuzzy uncertainty wings),
   - `events` (`[{ "id", "name", "at?"|"t?", "tRange?", "tAlt?", "altDate?", "order?", "orderSegment?", "segment?", "prologue?", "date?", "era?", "track?", "kind"?: "milestone"|"apocalypse"|"birth"|"death"|"jump"|"convergence"|"divergence"|"battle"|"discovery"|"revelation"|"paradox", "certainty?", "books?", "major?", "minZoom?", "offset?", "note?", "locator?", "refs?" }]` — `books[]` powers volume dimming via `focusActiveBooks`),
   - `links` (`[{ "from", "to", "kind"?: "causal"|"time-jump"|"time-loop"|"world-hop"|"divergence"|"convergence"|"retrograde"|"hibernation"|"bootstrap"|"foreshadow", "label?", "shortLabel?", "channel"?: "top"|"bottom"|"inline", "method?", "via?", "curve?", "certainty?", "books?", "minZoom?", "note?", "locator?", "refs?" }]`),
+  - at [`"standard": 3`](kit.md#sheetstimelinejs) a `chronicle`, `cycle` or `braid` is an engraved chart. The layout sets every position, so `yTop`, `weight`, `offset`, `curve`, `via` and `channel` are not used. An event dated outside its era is an error. A link may be `"major": true`, which draws it heavy. In a `braid` a session of two or more threads is a knot, any other event is a numbered mark with a line in the index, a ribbon may have a `weight` for an army, and an era’s `shortLabel` of up to five letters is set large as its reading number. A braid draws no `spans`, and it shows `links` only on the cards. `clock` and `warp` are not drawn to standard 3 yet,
   - optional `annotations`, `cartouche`, and `panels`. All `events` auto-register at their exact projected `at` coordinates as routable stops for per-volume character lifelines. Accepts no nonempty land features. See [The 33-Year Cycles](../data/dark-timeline/geography.json), [Ulysses · Timeline](../data/ulysses-timeline/geography.json), [The Broken Earth · Timeline](../data/broken-earth-timeline/geography.json), and [Reading the diagrams](representations.md).
 - On a `diagram` chart (fifteen-archetype analytical diagram engine powered by the shared `AtlasScene` declarative SVG/Canvas2D command stream in `atlas/render/diagram-00-scene.js` and `atlas/canvas/diagram.js`), provide:
   - `archetype`: one of the 14 structured analytical archetypes (`"matrix"` | `"flow"` | `"cosmology"` | `"epistemic"` | `"faction-board"` | `"phase-space"` | `"mandala"` | `"cast-hierarchy"` | `"itinerary"` | `"ledger"` | `"testimony"` | `"forks"` | `"score"` | `"concordance"`) or `"board"` (mark-based bespoke composition, preferred for new work — see [Boards](#boards) and [forms.md](briefs/forms.md#board)),
@@ -124,6 +126,21 @@ Give a single person one node when only the name changes. Each ordered item in `
 Only a unique name, an exact spelling in `routeNames`, or an explicit canonical `identity` edge connects a traveler to another map identity. Keep separate cards for distinct hosts, clones and substitutes. Use `ancestor` when generations intervene and `kin` for relatives outside a parent-child line. `substitution` records one person replacing another. A list of aliases informs search and never merges travelers by itself.
 
 
+### Keys into sources
+
+A sheet built from [`sources/`](sources.md) repeats the ids and evidence of its records. A reader can then join two sheets without comparing names. All these fields are optional.
+
+| Field | Where | Value |
+| --- | --- | --- |
+| `entity_id` | nodes, routes, `dynamic.actors`, clickable board marks | The id of a person, power or group. A list of ids when a route or a mark stands for several. |
+| `place_ids` | events | Places where the event happens. |
+| `places.ids` | `places` | Place name, as drawn, to place id. |
+| `refs`, `locator` | unions and edges | As on a node: indices into `geography.sources`, and the chapter or page. |
+| `reveal` | nodes, unions, edges, events, clickable board marks | The volume a reader should have finished before seeing the text, by its title in `books[].title`. |
+| `reveal_from` | the same | The volume where the thing first appears. Given only when it differs from `reveal`. |
+
+A series has `reveal`. A single book has none.
+
 ### Terrain and labels
 
 Land features are arrays of shapes. Polygons use at least three vertices and close automatically. Polylines use at least two. The renderer clips inland features to the coast. A map with no coastline uses full-sheet land.
@@ -138,10 +155,12 @@ Land features are arrays of shapes. Polygons use at least three vertices and clo
 | `geography.structures`, `geography.lines` | Optional [illustrations](kit.md#parts) using the polygons and strokes of an elevation chart. They draw above land and water, beneath labels and journeys. The terrain switch hides both lists. |
 | `places.settlements` | Name to a point, an anchor, or `{"at":[x,y],"offset":[dx,dy],"major":true,"minZoom":1,"kind":"capital"}`. Offset defaults to `[9,4]`. Negative horizontal offsets place text to the left. Optional `minZoom` hides lower-tier addresses until zoomed in. Optional `kind` selects a semantic emblem (`capital`, `city`, `fortress`, `port`, `ruin`, `temple`, `camp`, `pass`, `battlefield`, `landmark`, or `cross` for a mark in red ink on a chart inside the story). Set `kind: "illustrated"` when the terrain drawing already marks the place. Hiding terrain restores its marker. The compact tuple form is `[x,y,dx,dy]` with optional `major` (`0`/`1`), `minZoom`, and `kind`. |
 | `places.estimates` | Name to a point or anchor. These sites receive dashed badges on journeys. |
-| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `desert`, `marsh`, `polity`, `arm`, `nebula`, `region`, `tier`, `chamber` and `warning`. `plain` is a topographic plain/lowland kind (mixed-case italic trim lettering, like `range` and `desert`). A `warning` uses red italics in colour and black italics in Ink. Omit kind for an upright uppercase political or general heading. |
+| `places.titles` | Name to a point, an anchor, or `{"at":[x,y],"angle":0,"size":18,"kind":"sea"}`. Angle, size and kind are optional. The compact form is `[x,y,angle,size]` with an optional final kind. Kinds are `river`, `sea`, `forest`, `range`, `plain`, `desert`, `marsh`, `polity`, `arm`, `nebula`, `region`, `tier`, `chamber` and `warning`. `plain` is a topographic plain/lowland kind (mixed-case italic trim lettering, like `range` and `desert`). A `warning` uses red italics in colour and black italics in Ink. Omit kind for an upright uppercase political or general heading. At `"standard": 3` a title with a kind may also give `along`, a line of 2 or more points that it follows, and `wrap`, the most letters in one line. |
 | `places.details` | Optional dictionary of progressive zoom-gated minor landmarks: `[x, y, minZoom?, kind?]` or `{"at":[x,y],"minZoom":2.0,"kind":"town","offset":[dx,dy]}`. Kinds are `town`, `village`, `fort`, `ruin`, `port`, `bridge`, `pass`, `landmark`, `station`, and `battlefield`. |
 | `places.within` | Optional containment dictionary mapping a child stop name to a parent area stop name (e.g. `{"Drassil":"FornForest"}`). Contiguous visits between parent and child suppress artificial back-and-forth legs and draw a soft dashed presence ring. Cyclic chains are rejected. |
 | `places.regions` | Name to a box. The reader generates a region menu and the exporter creates a sheet for each region and style. |
+
+At `"standard": 3` a land map is drawn with more care. Coasts and rivers are used as given, so give them their own detail, as [`tools/kit/terrain.js`](kit.md#terrainjs) does. Rivers widen steadily to the mouth. Ranges are staggered and keep inside the frame. A name moves off a coast, river or road when there is room near its place, and no name at rest is under 11.
 
 ### Journeys and sources
 
@@ -156,6 +175,10 @@ When the narrative cuts between scenes, keep both stops and supply a passage suc
 #### Linking to a particular visit
 
 In [Piranesi’s torn pages route](../data/piranesi/piranesi.json#L330), the first and third stops both name the Second Northern Hall. Open `#piranesi?visit=pages%2Fdeparture` for the missing pages or `#piranesi?visit=pages%2Freturn` for the restored journal. The reader encodes the slash in each visit ID as `%2F`. Keep the ID when inserting earlier stops so existing links still reach the same scene.
+
+A shared link names volumes and places by their titles: `#coldfire/b:black-sun-rising,when-true-night-falls/j:damien-vryce/at:jaggonath`. Two dots join a run of volumes, as in `b:first-title..last-title`, and `~2` after a place means the second visit there. `#coldfire?place=jaggonath` opens a place. Older links count volumes from zero in the order of the `books` list, as in `b2,3`. Add new volumes only at the end of that list so those links keep their meaning.
+
+In a series the reader can choose “I have read up to…”. The reader then hides everything with a later `reveal`, on every sheet and in search. It takes the reading order from `dynamic.bookOrder` on the timeline, or else from the longest `books` list. A person found by a shared `entity_id` is linked across sheets even when each sheet uses another name.
 
 To give a route these addresses, add a `visits` array with one record per stop in the same order. Each `place` must exactly match its corresponding stop. This example shows the third record with two of its companion links.
 
@@ -221,9 +244,39 @@ Each finding names the element and its position on the grid, then suggests a fix
 | Content | A card or event has no `locator` and no `refs`. | A card, event, journey or selectable item has no note. A journey has one stop. No journey visits a place. A source is never cited. Most places are estimates but `allEstimated` is unset. |
 | Words | A note talks about the data, for example "verified" or "high confidence". Templated or boilerplate visit notes reach 40% or more of visits (with 10+ visits). | A note runs over 45 words, or 150 for the sheet's note and a book's `limits`. A caption runs over 7 words. A heading capitalises common words. Straight quotes or jargon appear. Templated or boilerplate visit notes reach 25% or more of visits (with 10+ visits). |
 | Land geometry | On a non-survey `land` map, the largest floating coast polygon (area > 30,000, < 5% border vertices and perimeter) is a near-oval blob (`Q ≥ 0.70`, solidity `≥ 0.93`) inflated to 100+ vertices, or 90%+ of forest/desert patches (≥ 2 polygons) are near-rectangles (`rectFill ≥ 0.80`, solidity `≥ 0.88`). | On a non-survey `land` map, the largest floating coast polygon is a near-oval blob (`Q ≥ 0.70`, solidity `≥ 0.93`) with fewer than 100 vertices, or over 75% of forest/desert patches (≥ 2 polygons) are near-rectangles. |
-| Size | The library plate reaches its budget, in KiB: land 48 (128 when the land map includes `geography.structures` or `geography.lines`), genealogy and timeline 96, diagram and stars 224, elevation 320. | |
+| Size | The library plate reaches its budget, in KiB: land 48 (128 when the land map includes `geography.structures` or `geography.lines`, 224 when it also has `"survey": true` at `"standard": 3`), genealogy and timeline 96, diagram and stars 224, elevation 320. | |
 
 The review cannot tell whether a sheet is true to its book or good to look at. Neither can it see type that is hard to read against busy ground. Look at the picture first.
+
+### The full review at standard 3
+
+A sheet with `"standard": 3` is held to this list as well. `--strict` applies it to an older sheet, which shows how far that sheet is from the bar.
+
+| Check | MUST FIX when | LOOK AT when |
+| --- | --- | --- |
+| Type | Anything visible at rest is set under 11 units. | |
+| Lines | A line lies on another, runs through words or crosses a sign that belongs to another line. A sign is cut by a card or lies on a second sign. | Over 40% of all line runs in bundles. A line goes a long way round to join two near cards. |
+| Key | A kind, colour or line that is drawn is not in the key. One sign stands for two things. | The key has more than 12 entries. |
+| Names | A name stands in the wrong era or row, or over 40 units from its mark with no leader. A leader runs through words. A tick has no label. | A name stands over 22 units from its mark. Many marks have no name. |
+| Frame | The title box or any words touch the frame or the corner ornament. | |
+| Land | A river reaches no water. A land journey goes over 14 units of water. A journey leaves the road that joins its two places. A name covers a ship. | A river crosses a range. A boundary ends nowhere. A ship crosses land. A name or the title box hides a coast, an island or a river mouth. |
+| Story | A map or cutaway has journeys, and neither one of them nor 3 captioned events are drawn at rest. | |
+| Family | Fewer than 60% of a tree’s links pass on life or self: parents, copies, rebirth. | The tree falls into pieces. One card holds several people. |
+| Composition | Two bands that show one measure have different scales. | Over half the places where a row meets an era are empty. More than 8 boxes have one size. Boxes are half empty. One shape is stamped many times. The frame of boxes is the same as on 3 sheets of other collections. |
+| Words | A caption or note speaks of the data, the program or the reader’s buttons. | |
+
+When equal boxes are truly a sequence, such as the hours of a day, say why in `geography.uniform`: `"uniform": "One box for each of the 24 letters"`. The check for boxes of one size then passes.
+
+### Older sheets may only get better
+
+`tools/review/baseline.json` holds, for each older sheet, how many faults of the full list it has. A sheet with more than that fails with “Worse than before”. The counts may only fall:
+
+```sh
+node tools/review.js --library           # every sheet against its count, and how common each fault is
+node tools/review.js --library --lower   # write down the counts that have fallen
+```
+
+Run the second command after an improvement. It never raises a count. A sheet rebuilt to standard 3 leaves the file.
 
 ## Boards
 

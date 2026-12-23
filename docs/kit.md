@@ -55,6 +55,20 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `candle`, `brazier`, `chandelier`, `clock({ hour })`, `curtains({ w, h })` | Light and hangings. A chandelier and curtains hang from y. |
 | `tree({ kind })`, `rock`, `grave`, `well`, `barrow`, `cave` | Ground. Trees are `oak`, `pine`, `poplar`, `palm`, `bare` or `bush`. |
 
+#### Engraved figures, for standard 3
+
+`engraved` in the same file draws people and animals with tapered pen strokes, light and shadow. Wrong names throw and list the choices.
+
+| Call | Draws |
+| --- | --- |
+| `cast(x, y, { stance, build, dress, head, beard, cloak, arm, shield, tint, scale })` | One person. `STANCES` has 18, `BUILDS` 8. Dress is `tunic`, `mail`, `plate`, `leathers`, `robe`, `gown`, `rags` or `furs`. |
+| `throng(x, y, { w, n, rows, arms, banners })` | A crowd or a rank of soldiers. Keep it small and without names. |
+| `horseman({ gait, … })`, `steed({ gait, saddle, barding })` | A rider takes the options of `cast`. `STEEDS` lists five gaits. |
+| `dragon({ pose, wing, fire, rider })`, `serpent({ pose })`, `saurian({ pose })` | Large creatures. `DRAGONS` has five poses, the others three. |
+| `hound({ pose, collar })`, `raven({ pose })` | Four poses and three |
+
+Give a named person one sign that the book gives them, at 24 units or more. A creature that appears twice takes two poses.
+
 ### buildings.js
 
 | Call | Draws |
@@ -76,6 +90,32 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `path(p, stops)` | A soft line through points in degrees, for roads, rails and sea lanes |
 | `panel(x0, y0, x1, y1)` | The box of one panel of a sheet split by `geography.panels` |
 | `range(points, { rows })`, `wood(outline, clearings)`, `town(at, { cols, rows, skip, civic })` | Short ridges along a line, a forest with clearings, a town of street blocks for `land.blocks` |
+| `pins(p, places, { nudge, most })` | `at`, the point of every place with `real_geo`, and `moved`, a list of those you nudged and by how far. A nudge over 14 units is refused |
+| `contradictions(relations, at)` | What the drawing gets wrong. A relation is `{ from_id, to_id, bearing, distance, unit }`. A bearing may be 60 degrees out. Distances in one unit are compared with each other |
+| `rose(x, y, r, { kind })`, `bar(x, y, width)`, `plaque(x, y, w, h, { kind })` | A compass (`star`, `wind`, `needle`), a scale bar, and a title piece (`plate`, `scroll`, `stone`) |
+| `seaMark(kind, x, y, { scale, flip })` | One of `serpent`, `whale`, `galleon`, `longship`, `dhow`, `kraken`, `gulls`, `whirl`. Two are plenty for a sheet, and sibling maps should not share them |
+| `swords(x, y, r)`, `flag(x, y)`, `volcano(x, y)` | Marks for a battle, a camp and a burning mountain |
+
+### terrain.js
+
+Invented ground with the character of a surveyed coast. Give a few points and a `seed`; the same seed always draws the same land. Do not use it for a real coast.
+
+| Call | Gives |
+| --- | --- |
+| `coastline(points, { seed, rough, capes, spits, firths })` | A coast with bays at several scales. Each cape, spit and firth is `{ path, width }` |
+| `islands([x, y], { n, spread, size })`, `skerries(coast, { n })` | A group of islands, and rocks off a coast |
+| `ground(land)` | What the other calls ask about the land: `dry`, `inland`, `high`, `shore`, `bank` |
+| `river(points, { on, into, swing })` | A river that wanders more as it nears the sea and ends on the shore, or in the river `into` |
+| `delta(mouth, toward, { size, arms })` | `limb` for the coast, `arms` for the rivers, `flats` for the marsh |
+| `range(points, { passes, spurs })` | `ridges` and `hills` for one range. A pass is `[x, y, width]` |
+| `lake`, `cover(points, { patches })`, `ice` | A lake; a wood, marsh or desert with an uneven edge; pack ice |
+| `beside(line, { off, from, to })` | A soft line beside a coast, range or river, for a title to follow |
+| `harbour(on, [x, y])` | The nearest point of the shore, for a port |
+| `groundFaults(land, { gorges })` | Rivers that end on dry land, run over a range or are as straight as a canal. Name a gorge `[x, y, width]` where the book has one |
+
+### route.js
+
+`road(points, { on, kind })` leads a road or sea lane through places, round hills and bays. `network({ on, roads })` then gives `way(from, to, mode, { via })`, the bends of a leg that follows those roads and lanes, and `faults(legs)`: a walk over more than 12 units of water, a ship on land, and a leg that leaves a road which joins both its ends. A drawn lane may carry a leg by land, as a ferry. Use `via` when the book says which way they went, not to mend a line.
 
 ### tree.js
 
@@ -87,6 +127,166 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `layout()` | `nodes`, `unions` and `edges` for the sheet, and `crossings`, a list of every line that crosses another or runs through a card |
 | `bands(rows, labels, { half })`, `regions(bands)` | A tinted strip behind each generation, and the same strips as `places.regions` |
 
+### sheets/genealogy.js
+
+This builds a whole family tree from [sources](sources.md). You give the bands and say who the main people are. It works out the generations, keeps couples side by side, orders each row so that few lines cross, sizes each card to its words and routes every line.
+
+```js
+const { genealogySheet, writeGenealogy } = require("../kit/sheets/genealogy");
+const built = genealogySheet("coldfire", "coldfire-genealogy", {
+  bands: [{ id: "colony", houses: ["colony"] }, { id: "tarrant", label: "House Tarrant", houses: ["tarrant"], people: ["the-unnamed"] }],
+  heroes: ["gerald-tarrant"],
+  colors: { tarrant: "#8f2d38" },
+});
+writeGenealogy("data/coldfire-genealogy", built);
+console.log(built.report);
+```
+
+| Option | What it does |
+| --- | --- |
+| `bands` | `{ id, label, houses, people, tint }`, top to bottom. `people` wins over `houses`. The label comes from the sheet's `groupings` when you leave it out |
+| `families` | The order of the houses from left to right, as a wish |
+| `pins` | `{ id: { x, row } }`. `x` runs from 0 to 1 across the sheet, and `row` counts down inside the band. Two to four are plenty |
+| `heroes`, `colors`, `houseNames` | The solid cards, the colour of each house, a shorter name for the key |
+| `scope` | `{ houses, people, volumes, without }` cuts one lineage or some volumes out of a large cast. Give the sheet its own `id` and `name` |
+| `rest`, `focus` | Kinds or link ids to draw at rest, or to keep for focus |
+| `keep` | People to show although no tie of descent, marriage or succession holds them |
+| `emblems` | `[{ id, marks }]`, with the id of an emblem in the sources |
+| `lens` | `"volumes"` or `"eras"`. A group of several volumes gets a volume lens |
+| `via` | `{ linkId: points }`, your own bends for one link |
+| `seed`, `runs`, `effort` | Another seed gives another arrangement. The same input always gives the same sheet |
+
+Bonds, oaths, patronage, vows, possession and counterparts are company, not descent. They wait until the reader chooses a person, and then appear as light arcs with their words. Someone tied to the tree only by company is left off. `report` lists who was left off and why, the crossings, the size of each unconnected family (`islands`) and any note that found no room.
+
+The builder refuses a sheet on which one line lies on another, or runs through a card, a band title or a sign. It also refuses a tree that is too tall or too wide. Split such a tree by lineage with `scope`.
+
+`arrange` in `tree.js` is the layout alone, and `auditLinks` in `route-links.js` checks any set of lines.
+
+### sheets/timeline.js
+
+This builds a whole timeline from [sources](sources.md). You say what to follow and in which colours. It sizes each era by what happens in it, gives a band only to the eras where something happens, sets every name beside its own mark and leads each link out by the empty side.
+
+```js
+const { timelineSheet, writeTimeline } = require("../kit/sheets/timeline");
+const built = timelineSheet("solar-cycle", "solar-cycle-timeline", {
+  tints: { whorl: "#9c6a22" },
+  breaks: ["epoch-deep-time"],
+  lead: ["lnk-claw-bootstrap", "lnk-juturna-bootstrap"],
+});
+writeTimeline("data/solar-cycle-timeline", built);
+console.log(built.report);
+```
+
+| Option | What it does |
+| --- | --- |
+| `form` | `"chronicle"`, `"cycle"` or `"braid"`. By default what the sheet recommends |
+| `tints` | A colour for each track, region or actor |
+| `lead` | The few links that carry the argument, drawn heavy |
+| `major` | The few events to set large. By default what the sources call major |
+| `breaks` | Eras after which years are passed over |
+| `omit`, `names` | Ids to leave out, and shorter names by id |
+| `threads` | For a braid: `[{ id, label, entities, region, weight, color, ends }]`. A thread follows the entity it is named after, or the ones in `entities`. `ends`, such as `"death"`, cuts it at its last event |
+| `regions` | For a braid: `[{ id, label, tint }]`, the sides the threads belong to |
+| `knots`, `lasts` | For a braid: which events are knots, and `{ eventId: [t0, t1] }` for those that last |
+
+A person counts at an event only when the sources say they were there. Someone with the role `subject`, `teller` or `descendant` gets no lifeline through it.
+
+When an era holds too much, its lesser dates wait for a closer view first. Then runs of small events are gathered under one numbered mark, and a line at the foot names each of them. If that is still too much, the builder refuses the sheet and says which era is too full. It also refuses an event dated outside its era, and a thread tied into a knot after its end.
+
+`report` lists the numbered marks, any link without its words and, for a braid, how often threads cross.
+
+### sheets/land.js
+
+This builds a whole map from [sources](sources.md). You draw the ground and say where places stand. It leads the roads and journeys over the ground, finds room for every name and says what is still wrong.
+
+```js
+const { landSheet, writeLand } = require("../kit/sheets/land");
+const built = landSheet("coldfire", "coldfire", {
+  ground: { coast, lakes, rivers, ridges, hills, forests },
+  at: { jaggonath: [312, 692], kale: [304, 532] },
+  roads: [{ id: "road-kale", through: ["jaggonath", "briand", "kale"] }],
+  features: { "feat-divider-mtns": { along: beside(spine, { off: 12 }), size: 13 } },
+  story: { from: "bsr-damien/ganji", to: "bsr-damien/lema", key: "Damien’s road", captions: { "bsr-damien/briand": "Tarrant comes by night" } },
+  block: { at: [664, 34], width: 214, kind: "scroll" },
+});
+writeLand("data/coldfire", built);
+console.log(built.report);
+```
+
+| Option | What it does |
+| --- | --- |
+| `ground` | The land. It may also hold `gorges` for `groundFaults` |
+| `at`, or `project` and `nudge` | Where places stand: points, or a projection that places all with `real_geo` |
+| `roads` | `{ id or name, kind, through }`. `through` mixes place ids and points |
+| `features` | A title for each named feature: `at`, or `along` a line, with `size` and `wrap`. `false` leaves it out |
+| `legs` | `{ connection_id: { via, mode, off } }`, for the few legs that need it |
+| `story` | One stretch of one journey, drawn on the plate, with 4 to 7 captions at its turning points |
+| `march` | `{ unit, widest, columns: [{ from, to, tint }] }`. Each visit gives `count: { value, said }`. All columns share one scale. The band is solid where the text gives a number and hatched between. It needs 5 counts |
+| `battles`, `arrows` | A mark with a date, and a sweep with words |
+| `insets` | `{ title, box, ground, at }`: framed ground of its own for another scale or another world. `ground` is land, `"void"` or `"dream"`. A leg between it and the map becomes a break |
+| `block`, `scale`, `compass`, `marks`, `scene` | The title piece, the scale or a sentence about it, a compass, sea marks, and parts of your own |
+
+Names keep off coasts, rivers, roads and each other. The choice is made once, here, and saved as each place's `offset`. `report.faults` should be empty before the sheet is published. `report.numbers` gives the wrong legs, the names still on a shore and the usual bend of the rivers.
+
+### city.js
+
+A walled or open town, grown from a few points. The same `seed` always gives the same town.
+
+```js
+const { city } = require("../kit/city");
+const plan = city({
+  seed: 4, style: "canal", // medieval, planned, desert, canal or hill
+  wall: { line, tower: "bastion", ditch: { width: 16, water: true } }, // or bounds, for an open town
+  water: [{ id: "ouder", line: [[620, 230], [640, 960]], width: 22 }],
+  gates: [{ id: "west", at: [222, 488], road: [[120, 540], [-20, 556]] }],
+  squares: [{ id: "dam", at: [700, 344], size: [70, 46], kind: "market" }],
+  streets: [{ id: "high", name: "High Street", line: ["west", "dam", [1030, 536]] }],
+  quarters: [{ id: "old", name: "Old Side", at: [640, 384], kind: "tenement" }],
+  landmarks: [{ id: "minster", at: [558, 330], kind: "church" }],
+});
+const part = plan.draw({ night: false });
+const { titles, missing } = plan.titles();
+```
+
+- Quarters are `mixed`, `tenement`, `craft`, `estate`, `garden`, `temple`, `camp`, `ruin`, `burnt` or `waste`. Each ground belongs to the nearest quarter, or give an `outline`.
+- Landmarks are `church`, `temple`, `palace`, `keep`, `tower`, `hall`, `theatre`, `arena`, `barracks`, `mound`, `steps`, `house` or `monument`.
+- `terraces`, `piers`, `grid`, `fields`, `suburb` and `land` are in the comment at the head of the function.
+- A bridge appears wherever a street crosses water.
+- `plan.walk(a, b)` finds a way through the streets, gates and bridges, or gives `null`. `plan.along(a, b)` gives the wall between two points.
+- `plan.faults` names what contradicts itself, such as a street that goes through the wall with no gate. It should be empty.
+- `draw({ plain: true, loss: ["old"] })` gives a small plan with a burnt quarter. House walls that do not fit the `budget` wait for a closer view.
+
+### sheets/city.js
+
+`citySheet(group, sheetId, layout)` and `writeCity(folder, built)` build the whole sheet from [sources](sources.md). `layout.city` is what `city` takes. The rest is what [`landSheet`](#sheetslandjs) takes.
+
+- Give a part the id of a place, feature, road or region of the sources. Its name comes from there, and a `name` in the layout is refused.
+- A part whose id is in no source is drawn without a name.
+- Each leg of a journey is led through the streets. `by: { connection_id: "water" }` sends one by boat.
+- `night: true` draws the town by lamplight, with a dark title piece.
+
+### phases.js
+
+`phases({ plan, window, sides, phases, lead, heading })` draws 3 to 6 states of one plan. A state is `{ id, title, date, note, marks }`. A mark is `{ id, kind, side, points, name, locator, quarter }`. The kinds are `held`, `attack`, `sortie`, `move`, `breach`, `loss`, `camp`, `battery`, `trench`, `fleet`, `fire` and `note`. It throws for a state without a date and for a mark without a locator. `lead` is the number, from 0, of a state to draw large.
+
+### sheets/phases.js
+
+`phasesSheet(group, sheetId, layout)` and `writePhases(folder, built)` build that sheet from [sources](sources.md).
+
+```js
+const built = phasesSheet(group, "holt-siege", {
+  city: spec, window: [290, 150, 860, 640], // or plan, for one of your own
+  at: { "west-camp": [335, 570] },          // places that are not parts of the city
+  sides: { town: {}, crown: {} },           // house ids. The second is drawn with a pale core
+  marks: { "gate-stormed": { via: [[700, 740]] } },
+});
+```
+
+- The states are the sheet’s `presets`, with their `label` and `event_ids`. Each event needs a `calendar_date`, `place_ids` and `refs`.
+- The kind of a mark comes from the event’s `kind`. A kind it cannot draw becomes a number only, listed in `report.numbersOnly`.
+- The side is the house of the first person of the event. Set `marks[id].side` where that is wrong.
+- The reader gets a journey through all states, the sheet’s `tours`, and a region for each frame.
+
 ### board.js
 
 Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). Each helper returns an array of valid mark objects that compose directly into `geography.spec`.
@@ -97,6 +297,75 @@ Declarative mark generators for `diagram:board` plates (`tools/kit/board.js`). E
 | `nestedFrames({ box, frames, inset })` | Concentric framed bands for stories-within-stories or nested architectural shells |
 | `foldingInset({ box, title, stations, folds })` | Framed inset for non-Euclidean interiors or portal folds with threshold stations and curved cross-fold links |
 | `chordWheel({ center, rx, ry, nodes, chords })` | Polar ring of stations with inward-bowed quadratic chords — reserve strictly for genuinely cyclic or interlaced structures, never a decorative wheel (see [forms.md](briefs/forms.md#board)) |
+
+#### Drawn structures, for standard 3
+
+Each is a picture that carries a claim. An entry may carry `id`, `name`, `note`, `locator` and `refs`, and then a reader can open it. `emblem` is a name from [emblems.js](#emblemsjs).
+
+| Call | Draws |
+| --- | --- |
+| `cardSpread({ at, size, spread, cards })` | A hand of cards. A card with `hidden` lies face down. |
+| `gateRing({ at, rx, ry, gates, core })` | Gates to other realms about one middle. A gate can be `closed`. |
+| `custodyRibbon({ stops, tint, emblem, end })` | One thing on its way from hand to hand. `end` is `held`, `lost` or `given`. |
+| `tornTrunk({ at, height, halves })` | One stock torn in two, with the boughs of each half. A bough can be `withered`. |
+| `roster({ box, volumes, members })` | A company that shrinks. It counts who is left in each volume. |
+
+`meaning(marks)` lets a mark say what it means and not which colour it has. Give a key item `means` and a `tint`, and give the marks the same `means`. A card without `means` keeps the colour of the paper. It throws when a colour says something else than the key. `misprints(marks, { title })` returns `faults` (a heading that counts wrong, an arrow that says nothing, words about the screen, a title box on the frame, a card over a sign) and `looks` (more than eight boxes of one size).
+
+### sheets/board.js
+
+`boardSheet(group, sheetId, layout)` and `writeBoard(folder, built)` build a whole board from [sources](sources.md).
+
+```js
+const built = boardSheet("wizard-knight", "wizard-knight-oaths", {
+  structure: "two swords change places at the river", // the one picture that carries the claim
+  cartouche: [218, 116],
+  omit: { "lens-surface-knight": "a way of reading, not a thing" },
+  marks: ({ item, chain }) => [
+    ...custodyRibbon({ ...chain("cust-eterne", spots), tint: "gold" }),
+    { mark: "dot", at: [148, 404], r: 5, means: "oath", ...item("oath-disiri") },
+  ],
+});
+```
+
+- `item(id)` gives the name, note, locator and refs. `chain(id, spots)` gives the stops of a custody ribbon, one spot for each hand.
+- Every item, motif and chain in the scope is drawn, or has its reason in `omit`.
+- `report` lists the looks, the links that are not drawn and the tour stops that lost their mark.
+
+### sheets/cutaway.js
+
+`cutawaySheet(group, sheetId, layout)` and `writeCutaway(folder, built)` build a whole cutaway from sources.
+
+```js
+const built = cutawaySheet("wizard-knight", "wizard-knight-worlds", {
+  scene, cartouche: [1236, 86],
+  worlds: { "1 · Elysion": 52, "2 · Kleos": 134 },
+  places: { "round-tower": { thing: [1150, 328, 20, 48], side: "left" } },
+  figures: [{ entity: "valfather", look: ["horned helm"], height: 58 }],
+});
+```
+
+- `thing` is the box of what the place names. The marker stands beside it, with a short tick. Use `at` for a stretch of ground.
+- `figures` lists who is drawn and the words of the sources that say how they look. `report.figures` gives the locator.
+- It refuses rectangles of water or ground, a marker on its thing, a title box on the frame, a scale bar on a sheet that is not to scale, a named figure under 24 units, and one creature drawn twice in one pose. List a building in `buildings` when its cellar floor is a rectangle.
+
+### paths.js, emblems.js, scene.js and palette.js
+
+#### paths.js
+
+Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flame`, `blade`, `limb`), as path strings for boards (`d`, `circlePath`, `ellipsePath`, `starPath`, `diamondPath`, `polyPath`) and as parts (`soft`, `facet`, `shadow`, `glow`, `pen`, `strokes`, `hatch`, `contour`).
+
+#### emblems.js
+
+`EMBLEMS` lists 63 signs, such as `sword`, `flame`, `moon`, `raven` and `gate`. Each has three values and works in every style. `emblem(name, { at, size, tint, turn })` is a part. `emblemMarks` gives the same as board marks. `boardFromPart(part, { tint, at, scale })` turns any part into board marks.
+
+#### scene.js
+
+`atmosphere`, `mist`, `pool`, `shaft` and `rays` are air and light. `terrain`, `sward` and `cavern` are ground with lit and shaded slopes. `pondOn` lays water in a hollow, `stream` runs it along rock, and `shoreline` lets land go under it. `steps` names a stack of worlds.
+
+#### palette.js
+
+`paletteFor(group)` holds one palette for each group. `tint(id, { sheet })` gives the colour of a person or house. It is the same on every sheet, unless an override says why. `check()` tests the contrast in all three styles. `audit(sheet, { id: hex })` lists the colours that a sheet got wrong.
 
 `diagram:board` marks also accept optional `lens` (string or list of strings), `hypothesis` (string or list of strings), and `when` (`{ lens, hypothesis, mode, focus, show: "only" | "hide", tint, line, weight, alpha }`). Paired with top-level `geography.hypotheses` and `geography.dynamic.presets`, one plate can toggle competing readings or isolate thematic layers cleanly across SVG and Canvas2D.
 
@@ -149,8 +418,9 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 
 ## Limits and traps
 
-- The library allows 48 KiB for a plain land map, **128 KiB** for an illustrated land map that includes `geography.structures` or `geography.lines` (`tools/build.js:plateLimit()` and `tools/review.js`), 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. Note that `tools/kit/write.js`'s `LIMIT.land` constant prints against the 48 KiB base figure even on illustrated land maps, whereas `tools/review.js` and the site builder enforce 128 KiB when structures or lines are present. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
+- The library allows 48 KiB for a plain land map, **128 KiB** for an illustrated land map that includes `geography.structures` or `geography.lines`, 224 KiB when it is a city plan with `"survey": true` at `"standard": 3` (`tools/build.js:plateLimit()` and `tools/review.js`), 96 KiB for a tree or timeline, 224 KiB for a diagram or star chart and 320 KiB for an elevation. Note that `tools/kit/write.js`'s `LIMIT.land` constant prints against the 48 KiB base figure even on illustrated land maps, whereas `tools/review.js` and the site builder enforce 128 KiB when structures or lines are present. A dressed person costs about 3 KB, a plain one under half a KB, a rank of a crowd about 1 KB. Save weight with crowds, plain figures or `minZoom` on small lines.
 - Land maps clip roads to the land. A frame or scale bar drawn as roads over the sea does not show. Use `geography.panels` for frames and `geography.scale` for the one scale bar, which sits in the cartouche.
+- At `"standard": 3` an elevation keeps the tint of every shape in all three styles, turned to blue or grey of the same lightness. An engraved dragon costs 10 to 30 KB, a person 8 to 10 KB and an emblem about 3 KB. Set `fine: false` on small ones.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.
 - **`smooth` + `rough` adds jitter, not geography:** Never wrap a sparse 20–30-point oval in `smooth(..., closed)` + `rough()` to manufacture a 100–200-vertex floating coastline, and never pass 4-point axis-aligned rectangles into `smooth`/`rough` to fabricate `land.forests` or `land.deserts`. Both `tools/review.js` and `tools/depth.js` fail over-subdivided floating blob coastlines and rectangular biome patches. For any justified sub-regional `land` sheet (see [forms.md](briefs/forms.md#map)), crop and affine-project verified polygons from the parent `land.json` rather than redrawing freehand ovals.
 - **Illuminated-folio `elevation` plates vs. flat clipart:** Top reference elevations (`beowulf`, `yggdrasil`, `xibalba`) use the same `atlas/render/elevation.js` renderer and `tools/kit/shapes.js` primitives without special engine modes: they set `horizon: 958` (pushing the rigid groundline off-canvas) and omit flat `strata` bars, painting full-bleed atmospheric skies, overlapping curved mountain or cloud ridges, and carved subterranean strata across `0..1400 × 0..960`. Build depth back-to-front with dark-ground chiaroscuro, `shade(tint, k)` three-value (light/mid/shadow) facets, `hatch` textures, 5–6 cohesive pigment families, and `smooth()` / `ribbon()` organic curves for creatures, waves, and trees (using `200–300 KiB` of the `320 KiB` plate budget when a layered world merits real illustration density). Never ship flat horizontal rectangle bands, lollipop circle-on-stick tree rows, sawtooth zigzag icicles, or cloned geometric stick creatures.

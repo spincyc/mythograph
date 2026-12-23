@@ -2,14 +2,20 @@
 """Capture the full visual review pack for a sheet with nothing but Chromium.
 
     python3 tools/shots.py coldfire
-    python3 tools/shots.py coldfire --reader --select node=gerald_tarrant
+    python3 tools/shots.py coldfire --reader --contact --select "journey=Black Sun Rising"
     python3 tools/shots.py coldfire --only plate --styles relief --crop 700,0,350,240
     python3 tools/shots.py --spec data/coldfire/map.json --only plate
 
 For each sheet the pack holds the plate in every style, four enlarged quarters
 of the first style and, with --reader, the live reader at the size of a desk
-and of a phone, at rest and with each --select applied. A pack.json beside the
-pictures lists every file with its size and any page errors.
+and of a phone, at rest and with each --select applied. --contact adds one
+picture that shows the whole pack. A pack.json beside the pictures lists every
+file with its size, and every problem.
+
+A selection is node=ID, event=ID, item=ID, visit=ID, place=NAME, journey=NAME
+or another key of the reader's address. The tool fails when the reader does not
+open it, when the traveller is not on the road, or when nothing on the page
+changes. It then prints the selections that come nearest.
 
 tools/preview.py does more and needs Playwright. This tool speaks to Chromium
 directly, so it runs wherever tools/world.py does.
@@ -17,16 +23,21 @@ directly, so it runs wherever tools/world.py does.
 
 import argparse
 import base64
+import difflib
 import functools
 import http.server
 import json
 import os
+import select
 import subprocess
 import sys
 import threading
 import time
+from collections import deque
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / "tools"))
@@ -65,19 +76,53 @@ const out = worlds.map(w => {
 fs.writeSync(1, JSON.stringify(out));
 """
 
+# The page asks for a face only once it draws with it, and ready does not wait
+# for what nobody asked for. So ask for both, and say whether they came.
+FONTS = """(async () => {
+  await Promise.all(['italic 600 12px Cartographer', '700 12px Cartographer'].map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  return [...document.fonts].every(f => f.status === 'loaded');
+})()"""
+
 READY = """(async () => {
   const errors = window.__errors || [];
   for (let i = 0; i < 120; i++) {
     const m = document.querySelector('main:not([hidden])');
     if (m && m.querySelector('svg, canvas')) {
-      await document.fonts.ready;
+      if (!await FONTS) errors.push('a font did not load');
       await new Promise(r => setTimeout(r, WAIT));
       return { ok: true, hash: location.hash, title: document.title, errors };
     }
     await new Promise(r => setTimeout(r, 100));
   }
   return { ok: false, hash: location.hash, errors };
+})()""".replace("FONTS", FONTS)
+
+# Every address the sheet has, with the name a person would type.
+PICKS = """(() => {
+  const w = _MR.data, g = w.geography, routes = w.books.flatMap(b => b.routes), out = [];
+  const add = (key, id, name) => id && out.push([key + '=' + id, name || id]);
+  for (const n of g.nodes || []) add('node', n.id, n.name);
+  for (const e of g.events || []) add('event', e.id, e.name);
+  if (g.chart === 'diagram') for (const [id, h] of _MR.diagramHits(w)) add('item', id, h.label || h.name);
+  for (const r of routes) add('journey', r.name);
+  for (const r of routes) for (const v of r.visits || []) add('visit', v.id, v.label);
+  for (const p of w.places ? _MR.drawnPlaces(w.places) : []) add('place', _MR.placeId(w, p) || p, p);
+  return out;
 })()"""
+
+# A journey has no address of its own, so it is started as the reader's own list starts it.
+SELECT = """(async pick => {
+  if (!pick.startsWith('journey=')) return { opened: await _MR.openReading('#' + _MR.data.id + '?' + pick) === true };
+  const name = pick.slice(8);
+  for (const book of _MR.data.books) for (const route of book.routes) {
+    if (route.name !== name) continue;
+    _MR.selectVisit({ book, route, index: 0 });
+    const on = _MR.routes[_MR.activeRoute], mark = _MR.selectedDiagHit;
+    return { opened: true, traveller: on && _MR.current >= 0 ? on.name : mark ? name : null };
+  }
+  return { opened: false };
+})(PICK)"""
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -95,35 +140,127 @@ def node(script, options):
     return json.loads(done.stdout)
 
 
+class Browser(ChromiumCDP):
+    """Chromium that is not waited for without end: a tab that was killed never answers."""
+    patience = 90
+
+    def _recv(self):
+        if b"\0" not in self._buf and not select.select([self._p_read], [], [], self.patience)[0]:
+            raise TimeoutError(f"Chromium has said nothing for {self.patience} seconds. Is the machine short of memory?")
+        return super()._recv()
+
+
 class Camera:
+    """One tab. Each step is a generator of protocol calls, so that several tabs can take turns."""
+
     def __init__(self, cdp):
         self.cdp = cdp
-        self.target = cdp.call("Target.createTarget", {"url": "about:blank"})["targetId"]
+        self.target = cdp.call("Target.createTarget", {"url": "about:blank", "newWindow": True})["targetId"]
         self.sid = cdp.call("Target.attachToTarget", {"targetId": self.target, "flatten": True})["sessionId"]
+        self.loaded = False
         for domain in ("Page", "Runtime"):
             cdp.call(domain + ".enable", session_id=self.sid)
+        # A page behind another draws no frames, so each has its own window and believes somebody looks at it.
+        cdp.call("Emulation.setFocusEmulationEnabled", {"enabled": True}, self.sid)
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source":
             "window.__errors=[];addEventListener('error',e=>__errors.push(e.message));"
             "addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));"}, self.sid)
 
-    def size(self, view):
-        self.cdp.call("Emulation.setDeviceMetricsOverride", view, self.sid)
-        self.cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": view["mobile"]}, self.sid)
+    def sizing(self, view):
+        yield "Emulation.setDeviceMetricsOverride", view
+        yield "Emulation.setTouchEmulationEnabled", {"enabled": view["mobile"]}
 
-    def visit(self, url):
-        self.cdp.call("Page.navigate", {"url": url}, self.sid)
-        self.cdp._wait_event("Page.loadEventFired", self.sid)
+    def visiting(self, url):
+        self.loaded = False
+        yield "Page.navigate", {"url": url}
+        yield None
 
-    def evaluate(self, expression):
-        return self.cdp._eval(self.sid, expression)
+    def evaluating(self, expression):
+        done = yield "Runtime.evaluate", {"expression": expression, "awaitPromise": True, "returnByValue": True}
+        if "exceptionDetails" in done:
+            thrown = done["exceptionDetails"]
+            raise RuntimeError(thrown.get("exception", {}).get("description") or thrown["text"])
+        return done["result"].get("value")
 
-    def shoot(self, dest):
-        data = self.cdp.call("Page.captureScreenshot", {"format": "png"}, self.sid)["data"]
+    def shooting(self, dest):
+        data = (yield "Page.captureScreenshot", {"format": "png"})["data"]
         dest.write_bytes(base64.b64decode(data))
         return dest
 
+    # The same steps one at a time, for a script that drives the reader itself.
+    def _now(self, steps):
+        return together([self], [lambda camera: steps])[0]
+
+    def size(self, view):
+        self._now(self.sizing(view))
+
+    def visit(self, url):
+        self._now(self.visiting(url))
+
+    def evaluate(self, expression):
+        return self._now(self.evaluating(expression))
+
+    def shoot(self, dest):
+        return self._now(self.shooting(dest))
+
     def close(self):
         self.cdp.call("Target.closeTarget", {"targetId": self.target})
+
+
+def together(cameras, jobs):
+    """Run the jobs, one per free tab, and give back what each returns, in order.
+
+    A job takes a camera and yields protocol calls, or None to wait for the page to load.
+    """
+    cdp = cameras[0].cdp
+    results, todo = [None] * len(jobs), deque(enumerate(jobs))
+    free, busy, asked = list(cameras), {}, {}
+
+    def ask(camera, method, params, tries=3):
+        number, cdp._next_id = cdp._next_id, cdp._next_id + 1
+        asked[number] = camera, method, params, tries
+        cdp._send({"id": number, "method": method, "params": params, "sessionId": camera.sid})
+
+    def step(camera, answer):
+        index, steps = busy[camera.sid]
+        try:
+            wish = steps.send(answer)
+            while wish is None and camera.loaded:
+                wish = steps.send(None)
+        except StopIteration as end:
+            results[index] = end.value
+            del busy[camera.sid]
+            free.append(camera)
+            return
+        if wish is not None:
+            ask(camera, *wish)
+
+    by_sid = {camera.sid: camera for camera in cameras}
+    while todo or busy:
+        while todo and free:
+            camera = free.pop(0)
+            index, job = todo.popleft()
+            busy[camera.sid] = index, job(camera)
+            step(camera, None)
+        if not busy:
+            continue
+        message = cdp._recv()
+        if message.get("id") in asked:
+            camera, method, params, tries = asked.pop(message["id"])
+            if "error" not in message:
+                step(camera, message.get("result", {}))
+            elif tries > 1 and method == "Page.captureScreenshot":
+                # A machine short of memory refuses a picture and gives it a moment later.
+                time.sleep(1)
+                ask(camera, method, params, tries - 1)
+            else:
+                raise SystemExit(f"Chromium refused {method}: {message['error'].get('message')}")
+        elif message.get("method") == "Page.loadEventFired" and message.get("sessionId") in by_sid:
+            camera = by_sid[message["sessionId"]]
+            camera.loaded = True
+            if camera.sid in busy and all(camera is not a[0] for a in asked.values()):
+                step(camera, None)
+    return results
 
 
 def box(value):
@@ -136,65 +273,143 @@ def box(value):
     return x, y, w, h
 
 
-def plates(cdp, args, out, pack):
+def plates(cameras, args, out):
     sheets = node(DRAW, {"ids": args.sheets, "spec": args.spec, "styles": args.styles})
     with TemporaryDirectory(prefix="mythograph-shots.") as tmp:
-        page = Path(tmp) / "plate.html"
-        camera = Camera(cdp)
-
-        def snap(svg, name, width, crop=(0, 0, 1400, 960)):
-            x, y, w, h = crop
-            camera.size({"width": width, "height": max(1, round(width * h / w)), "deviceScaleFactor": 1, "mobile": False})
+        def shoot(drawing, stem, crops):
+            page = Path(tmp) / f"{stem}.html"
             page.write_text("<!doctype html><meta charset=utf-8><style>html,body{margin:0;overflow:hidden}"
                             "svg{display:block;width:100vw;height:100vh;font-family:Cartographer,Georgia,serif}</style>"
-                            + svg.replace('viewBox="0 0 1400 960"', f'viewBox="{x:g} {y:g} {w:g} {h:g}"', 1),
-                            encoding="utf-8")
-            camera.visit(page.as_uri())
-            camera.evaluate("document.fonts.ready.then(() => true)")
-            pack.append({"file": camera.shoot(out / name).name, "kind": "plate"})
-            print(out / name)
+                            + drawing["svg"], encoding="utf-8")
 
+            def steps(camera):
+                shots = []
+                yield from camera.visiting(page.as_uri())
+                fonts = yield from camera.evaluating(FONTS)
+                for tail, (x, y, w, h) in crops:
+                    yield from camera.sizing({"width": args.width, "height": max(1, round(args.width * h / w)),
+                                              "deviceScaleFactor": 1, "mobile": False})
+                    yield from camera.evaluating(f"document.querySelector('svg').setAttribute('viewBox', '{x:g} {y:g} {w:g} {h:g}')")
+                    dest = yield from camera.shooting(out / f"{stem}{tail}.png")
+                    shots.append({"file": dest.name, "kind": "plate", **({} if fonts else {"problem": "a font did not load"})})
+                return shots
+            return steps
+
+        jobs = []
         for sheet in sheets:
             for i, drawing in enumerate(sheet["drawings"]):
-                stem = f"{sheet['id']}-{drawing['style']}"
-                snap(drawing["svg"], f"{stem}.png", args.width)
-                if i == 0 and not args.no_quarters:
-                    for name, crop in QUARTERS.items():
-                        snap(drawing["svg"], f"{stem}-{name}.png", args.width, crop)
-                for crop in args.crop:
-                    snap(drawing["svg"], f"{stem}-crop-{'-'.join(f'{n:g}' for n in crop)}.png", args.width, crop)
-        camera.close()
+                quarters = QUARTERS.items() if i == 0 and not args.no_quarters else ()
+                jobs.append(shoot(drawing, f"{sheet['id']}-{drawing['style']}", [
+                    ("", (0, 0, 1400, 960)), *((f"-{name}", crop) for name, crop in quarters),
+                    *((f"-crop-{'-'.join(f'{n:g}' for n in crop)}", crop) for crop in args.crop)]))
+        return [shot for shots in together(cameras, jobs) for shot in shots]
 
 
-def reader(cdp, args, out, pack):
-    problems = []
-    with TemporaryDirectory(prefix="mythograph-shots-site.") as site:
-        env = dict(os.environ)
-        env.setdefault("PYTHON", sys.executable)
-        subprocess.run(["node", "tools/build.js", "--site", site, *args.sheets], cwd=root, env=env,
-                       check=True, stdout=subprocess.DEVNULL)
-        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=site))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        base = f"http://127.0.0.1:{server.server_address[1]}/index.html"
-        try:
-            for sheet in args.sheets:
-                for view, metrics in VIEWS.items():
-                    for pick in [None, *args.select]:
-                        camera = Camera(cdp)
-                        camera.size(metrics)
-                        camera.visit(f"{base}#{sheet}" + (f"?{pick}" if pick else ""))
-                        state = camera.evaluate(READY.replace("WAIT", str(args.wait))) or {"ok": False}
-                        tail = "" if pick is None else "-" + "".join(c if c.isalnum() else "-" for c in pick)[:60]
-                        dest = camera.shoot(out / f"{sheet}-reader-{view}{tail}.png")
-                        camera.close()
-                        pack.append({"file": dest.name, "kind": "reader", **state})
-                        print(dest)
-                        if not state.get("ok") or state.get("errors"):
-                            problems.append(f"{dest.name}: {state}")
-        finally:
-            server.shutdown()
-            server.server_close()
-    return problems
+def near(pick, picks, most=6):
+    """The selections of a sheet that look most like the one asked for."""
+    key, _, value = pick.partition("=")
+    value = value.casefold()
+
+    def score(entry):
+        own_key, _, own = entry[0].partition("=")
+        words = [own.casefold(), entry[1].casefold()]
+        best = max(difflib.SequenceMatcher(None, value, word).ratio() for word in words)
+        return best + (0.5 if any(len(value) > 2 and value in word for word in words) else 0) + (0.1 if own_key == key else 0)
+    ranked = sorted({tuple(p) for p in picks}, key=lambda entry: (-score(entry), entry))
+    return [address for address, _ in ranked if score((address, _)) > 0.5][:most]
+
+
+def alike(a, b):
+    """Whether two pictures show the same page. A few stray pixels are not a change."""
+    one, two = Image.open(a).convert("RGB"), Image.open(b).convert("RGB")
+    if one.size != two.size:
+        return False
+    changed = ImageChops.difference(one, two).convert("L").histogram()
+    return sum(changed[17:]) < 60
+
+
+def judge(shot, rest, out):
+    """What is wrong with one picture of the reader, or None."""
+    pick = shot.get("select")
+    if not shot["ok"]:
+        return "the reader did not open the sheet"
+    if shot["errors"]:
+        return "page errors: " + "; ".join(shot["errors"])
+    if not pick:
+        return None
+    if not shot["opened"]:
+        return f"the sheet has no {pick}"
+    if pick.startswith("journey=") and not shot["traveller"]:
+        return f"{pick} opened, and no traveller is on the road"
+    if alike(out / shot["file"], out / rest["file"]):
+        return f"{pick} changed nothing on the page"
+    return None
+
+
+def build_site(site, sheets):
+    env = dict(os.environ)
+    env.setdefault("PYTHON", sys.executable)
+    return subprocess.Popen(["node", "tools/build.js", "--site", site, *sheets], cwd=root, env=env,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, encoding="utf-8")
+
+
+def reader(cameras, args, out, site):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=site))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}/index.html"
+
+    def shoot(sheet, view, pick):
+        tail = "" if pick is None else "-" + "".join(c if c.isalnum() else "-" for c in pick)[:60]
+        wait = READY.replace("WAIT", str(args.wait))
+
+        def steps(camera):
+            yield from camera.sizing(VIEWS[view])
+            # The same address with another hash would not load the page again.
+            yield from camera.visiting("about:blank")
+            yield from camera.visiting(f"{base}#{sheet}")
+            state = yield from camera.evaluating(wait)
+            shot = {"file": f"{sheet}-reader-{view}{tail}.png", "kind": "reader", "view": view, "sheet": sheet, **state}
+            if state["ok"] and pick is not None:
+                shot["select"] = pick
+                shot.update((yield from camera.evaluating(SELECT.replace("PICK", json.dumps(pick)))))
+                shot.update((yield from camera.evaluating(wait)))
+                if not shot["opened"]:
+                    shot["near"] = near(pick, (yield from camera.evaluating(PICKS)))
+            yield from camera.shooting(out / shot["file"])
+            return shot
+        return steps
+
+    try:
+        shots = together(cameras, [shoot(sheet, view, pick) for sheet in args.sheets for view in VIEWS
+                                   for pick in [None, *args.select]])
+    finally:
+        server.shutdown()
+        server.server_close()
+    rest = {(s["sheet"], s["view"]): s for s in shots if "select" not in s}
+    for shot in shots:
+        problem = judge(shot, rest[shot["sheet"], shot["view"]], out)
+        if problem:
+            shot["problem"] = problem
+    return shots
+
+
+def contact(files, dest, cell=(460, 330), across=4):
+    """One picture of the whole pack, each with its file name under it."""
+    rows, (w, h), line = -(-len(files) // across), cell, 22
+    page = Image.new("RGB", (across * w, rows * (h + line)), "#2b2b2b")
+    draw, font = ImageDraw.Draw(page), ImageFont.load_default(13)
+    for i, file in enumerate(files):
+        x, y = i % across * w, i // across * (h + line)
+        with Image.open(file) as picture:
+            small = picture.convert("RGB")
+        small.thumbnail((w - 8, h - 8), Image.Resampling.LANCZOS)
+        page.paste(small, (x + (w - small.width) // 2, y + 4 + (h - 8 - small.height) // 2))
+        name = file.stem
+        while draw.textlength(name, font=font) > w - 12:
+            name = name[:-2]
+        draw.text((x + 6, y + h), name, fill="#f0f0f0", font=font)
+    page.save(dest)
+    return dest
 
 
 def main():
@@ -204,9 +419,11 @@ def main():
     ap.add_argument("--styles", default="", help="comma-separated: parchment, relief, ink (default all)")
     ap.add_argument("--only", choices=("plate", "reader"), help="capture one half of the pack")
     ap.add_argument("--reader", action="store_true", help="also open each sheet in the live reader")
-    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection (repeat)")
+    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID or journey=NAME (repeat)")
     ap.add_argument("--crop", action="append", default=[], type=box, metavar="X,Y,W,H", help="extra enlargement (repeat)")
     ap.add_argument("--no-quarters", action="store_true", help="skip the four enlarged quarters")
+    ap.add_argument("--contact", action="store_true", help="also put the whole pack on one picture, contact.png")
+    ap.add_argument("--tabs", type=int, default=4, help="pages open at once (default 4)")
     ap.add_argument("--width", type=int, default=1400)
     ap.add_argument("--wait", type=int, default=700, help="milliseconds for the reader to settle")
     ap.add_argument("--out", help="default .scratch/shots/<sheet>")
@@ -216,22 +433,48 @@ def main():
         ap.error("name at least one sheet, or give --spec")
     if args.spec and (args.reader or args.only == "reader"):
         ap.error("the reader needs a registered sheet ID")
+    live = args.reader or args.only == "reader"
+    if args.select and not live:
+        ap.error("--select is for the reader: add --reader")
+    if any("=" not in pick for pick in args.select):
+        ap.error("write a selection as KEY=VALUE")
     name = args.sheets[0] if args.sheets else Path(args.spec).resolve().parent.name
     out = Path(args.out) if args.out else root / ".scratch" / "shots" / name
     out.mkdir(parents=True, exist_ok=True)
 
-    pack, problems, started = [], [], time.time()
-    with ChromiumCDP() as cdp:
-        if args.only != "reader":
-            plates(cdp, args, out, pack)
-        if args.reader or args.only == "reader":
-            problems = reader(cdp, args, out, pack)
+    pack, started = [], time.time()
+    with TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:
+        building = build_site(site, args.sheets) if live else None
+        cameras = [Camera(cdp) for _ in range(max(1, args.tabs))]
+        try:
+            if args.only != "reader":
+                pack += plates(cameras, args, out)
+            if live:
+                _, wrong = building.communicate()
+                if building.returncode:
+                    raise SystemExit(wrong.strip() or "the site was not built")
+                pack += reader(cameras, args, out, site)
+        finally:
+            if building and building.poll() is None:
+                building.terminate()
+                building.wait()
+    for shot in pack:
+        with Image.open(out / shot["file"]) as picture:
+            shot["size"] = list(picture.size)
+        print(out / shot["file"])
+    if args.contact:
+        print(contact([out / shot["file"] for shot in pack], out / "contact.png"))
+    problems = [f"{shot['file']}: {shot['problem']}" + (f". Near: {', '.join(shot['near'])}" if shot.get("near") else "")
+                for shot in pack if shot.get("problem")]
     (out / "pack.json").write_text(json.dumps({"sheets": args.sheets or [args.spec], "seconds": round(time.time() - started, 1),
                                                "files": pack, "problems": problems}, indent=2) + "\n", encoding="utf-8")
     if problems:
-        print("\n".join(["PAGE ERRORS", *problems]), file=sys.stderr)
+        print("\n".join(["PROBLEMS", *problems]), file=sys.stderr)
         raise SystemExit(1)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except TimeoutError as stuck:
+        raise SystemExit(str(stuck))

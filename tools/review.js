@@ -3,11 +3,19 @@
 //
 //   node tools/review.js treasure-island dune-genealogy
 //   node tools/review.js --spec my-map.json
+//   node tools/review.js --strict dune-genealogy     hold an old sheet to standard 3
+//   node tools/review.js --library                   every sheet, and how often each fault occurs
+//
+// A sheet at standard 3 must pass the whole list, review/strict.js included. An older
+// sheet is compared with review/baseline.json and may only get better.
 //
 // tools/preview.py shows the picture. Look at it first: this list cannot say
 // whether a sheet is true to its book or good to look at.
+const fs = require("node:fs");
+const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { compile } = require("./data");
+const { discoverMaps } = require("../engine/spec");
 const { renderThumbSVG, plateLimit, plateStyle } = require("./build");
 const {
   boilerplateVisits,
@@ -18,6 +26,10 @@ const {
   rectangularBiomeStats,
 } = require("./depth");
 const { typeWidth } = require("./type");
+const { marks, strokes, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared } = require("./review/geometry");
+const { strict } = require("./review/strict");
+const baseline = require("./review/baseline");
+const { frame, frames, sameMould } = require("./review/alike");
 const map = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
 const board = require("../atlas/render/diagram-15-board");
@@ -25,270 +37,6 @@ const board = require("../atlas/render/diagram-15-board");
 const [, , W, H] = map.world;
 const MAPS = new Set(["land", "stars", "elevation"]);
 const COLS = 7, ROWS = 5;
-
-// ── What was drawn ─────────────────────────────────────────────────────────
-
-const times = ([a, b, c, d, e, f], [g, h, i, j, k, l]) =>
-  [a * g + c * h, b * g + d * h, a * i + c * j, b * i + d * j, a * k + c * l + e, b * k + d * l + f];
-const put = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f];
-const extent = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])),
-  Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
-const decode = s => s.replace(/&(lt|gt|quot|amp);/g, (_, k) => ({ lt: "<", gt: ">", quot: '"', amp: "&" })[k]);
-
-function transform(value) {
-  let m = [1, 0, 0, 1, 0, 0];
-  for (const [, name, args] of (value || "").matchAll(/(\w+)\(([^)]*)\)/g)) {
-    const [a, b = 0, c = 0] = args.split(/[\s,]+/).filter(Boolean).map(Number);
-    if (name === "translate") m = times(m, [1, 0, 0, 1, a, b]);
-    if (name === "scale") m = times(m, [a, 0, 0, b || a, 0, 0]);
-    if (name === "rotate") {
-      const r = (a * Math.PI) / 180, cos = Math.cos(r), sin = Math.sin(r);
-      m = times(times(times(m, [1, 0, 0, 1, b, c]), [cos, sin, -sin, cos, 0, 0]), [1, 0, 0, 1, -b, -c]);
-    }
-  }
-  return m;
-}
-
-// Sample an SVG elliptical arc (W3C SVG 1.1 F.6.5/F.6.6) into polyline points.
-function sampleArc(x1, y1, rxIn, ryIn, phiDeg, largeArc, sweep, x2, y2, go) {
-  if (Math.hypot(x2 - x1, y2 - y1) < 1e-9) return;
-  let rx = Math.abs(rxIn), ry = Math.abs(ryIn);
-  if (rx < 1e-9 || ry < 1e-9) { go(x2, y2); return; }
-  const phi = (phiDeg * Math.PI) / 180, cos = Math.cos(phi), sin = Math.sin(phi);
-  const dx2 = (x1 - x2) / 2, dy2 = (y1 - y2) / 2;
-  const x1p = cos * dx2 + sin * dy2, y1p = -sin * dx2 + cos * dy2;
-  const lambda = (x1p * x1p) / (rx * rx) + (y1p * y1p) / (ry * ry);
-  if (lambda > 1) { const s = Math.sqrt(lambda); rx *= s; ry *= s; }
-  const rx2 = rx * rx, ry2 = ry * ry, x1p2 = x1p * x1p, y1p2 = y1p * y1p;
-  const num = Math.max(0, rx2 * ry2 - rx2 * y1p2 - ry2 * x1p2);
-  const den = rx2 * y1p2 + ry2 * x1p2;
-  const coef = (Boolean(largeArc) === Boolean(sweep) ? -1 : 1) * Math.sqrt(den > 1e-12 ? num / den : 0);
-  const cxp = (coef * rx * y1p) / ry, cyp = (-coef * ry * x1p) / rx;
-  const cx = cos * cxp - sin * cyp + (x1 + x2) / 2, cy = sin * cxp + cos * cyp + (y1 + y2) / 2;
-  const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
-  const ux = (x1p - cxp) / rx, uy = (y1p - cyp) / ry;
-  const vx = (-x1p - cxp) / rx, vy = (-y1p - cyp) / ry;
-  const theta1 = ang(1, 0, ux, uy);
-  let dTheta = ang(ux, uy, vx, vy);
-  if (!sweep && dTheta > 0) dTheta -= 2 * Math.PI;
-  if (sweep && dTheta < 0) dTheta += 2 * Math.PI;
-  const steps = Math.max(4, Math.ceil((Math.abs(dTheta) / (Math.PI / 2)) * 8));
-  for (let k = 1; k <= steps; k++) {
-    if (k === steps) { go(x2, y2); break; }
-    const a = theta1 + (dTheta * k) / steps;
-    const ca = rx * Math.cos(a), sa = ry * Math.sin(a);
-    go(cx + cos * ca - sin * sa, cy + sin * ca + cos * sa);
-  }
-}
-
-// Parse numbers for an SVG path command, supporting compact 0/1 flags on A/a.
-function pathNumbers(op, args) {
-  if (op !== "A") return (args.match(/-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/gi) || []).map(Number);
-  const out = [];
-  let i = 0;
-  const skip = () => { while (i < args.length && /[\s,]/.test(args[i])) i++; };
-  const readNum = () => {
-    skip();
-    const m = /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/i.exec(args.slice(i));
-    if (!m) return null;
-    i += m[0].length;
-    return Number(m[0]);
-  };
-  const readFlag = () => {
-    skip();
-    if (args[i] !== "0" && args[i] !== "1") return null;
-    return Number(args[i++]);
-  };
-  while (i < args.length) {
-    skip();
-    if (i >= args.length) break;
-    const rx = readNum(), ry = readNum(), rot = readNum(), la = readFlag(), sw = readFlag(), ex = readNum(), ey = readNum();
-    if ([rx, ry, rot, la, sw, ex, ey].some(v => v === null)) break;
-    out.push(rx, ry, rot, la, sw, ex, ey);
-  }
-  return out;
-}
-
-function sampleBezier(p, go) {
-  for (let t = 0.125; t <= 1; t += 0.125) {
-    let q = p;
-    while (q.length > 1) q = q.slice(1).map((b, k) => [q[k][0] + (b[0] - q[k][0]) * t, q[k][1] + (b[1] - q[k][1]) * t]);
-    go(...q[0]);
-  }
-}
-
-// The renderers write absolute commands, with a few relative ones in symbols.
-function strokes(d) {
-  const out = [];
-  let pts = null, x = 0, y = 0, cp = null, prevOp = "";
-  const go = (a, b) => pts.push([x = a, y = b]);
-  for (const [, letter, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
-    const op = letter.toUpperCase(), rel = letter !== op;
-    const size = { M: 2, L: 2, T: 2, H: 1, V: 1, Q: 4, S: 4, C: 6, A: 7, Z: 0 }[op];
-    if (size === undefined) continue;
-    if (op === "Z") {
-      if (pts?.length) go(...pts[0]);
-      cp = null;
-      prevOp = "Z";
-      continue;
-    }
-    const n = pathNumbers(op, args);
-    for (let i = 0; i + size <= n.length; i += size) {
-      const v = n.slice(i, i + size), ox = rel ? x : 0, oy = rel ? y : 0;
-      if (op === "M" && !i) {
-        x = v[0] + ox;
-        y = v[1] + oy;
-        out.push(pts = [[x, y]]);
-        cp = null;
-        prevOp = "M";
-      } else if (!pts) return out;
-      else if (op === "H") { go(v[0] + ox, y); cp = null; prevOp = "H"; }
-      else if (op === "V") { go(x, v[0] + oy); cp = null; prevOp = "V"; }
-      else if (op === "Q") {
-        const c = [v[0] + ox, v[1] + oy], end = [v[2] + ox, v[3] + oy];
-        sampleBezier([[x, y], c, end], go);
-        cp = c;
-        prevOp = "Q";
-      } else if (op === "T") {
-        const c = prevOp === "Q" || prevOp === "T" ? [2 * x - cp[0], 2 * y - cp[1]] : [x, y];
-        const end = [v[0] + ox, v[1] + oy];
-        sampleBezier([[x, y], c, end], go);
-        cp = c;
-        prevOp = "T";
-      } else if (op === "C") {
-        const c1 = [v[0] + ox, v[1] + oy], c2 = [v[2] + ox, v[3] + oy], end = [v[4] + ox, v[5] + oy];
-        sampleBezier([[x, y], c1, c2, end], go);
-        cp = c2;
-        prevOp = "C";
-      } else if (op === "S") {
-        const c1 = prevOp === "C" || prevOp === "S" ? [2 * x - cp[0], 2 * y - cp[1]] : [x, y];
-        const c2 = [v[0] + ox, v[1] + oy], end = [v[2] + ox, v[3] + oy];
-        sampleBezier([[x, y], c1, c2, end], go);
-        cp = c2;
-        prevOp = "S";
-      } else if (op === "A") {
-        sampleArc(x, y, v[0], v[1], v[2], v[3], v[4], v[5] + ox, v[6] + oy, go);
-        cp = null;
-        prevOp = "A";
-      } else {
-        go(v.at(-2) + ox, v.at(-1) + oy);
-        cp = null;
-        prevOp = "L";
-      }
-    }
-  }
-  return out;
-}
-
-// Every mark on the sheet in the order it was painted, in grid units.
-function marks(svg) {
-  const out = [];
-  const stack = [{ m: [1, 0, 0, 1, 0, 0], opacity: 1, style: {} }];
-  let skip = 0;
-  for (const [, close, name, body, self, content] of svg.matchAll(/<(\/?)([\w:]+)((?:\s[^<>]*?)?)(\/?)>([^<]*)/g)) {
-    const hides = /^(defs|symbol|pattern|clipPath|style|title)$/.test(name);
-    if (skip || hides) {
-      if (hides && !self) skip += close ? -1 : 1;
-      continue;
-    }
-    if (close) {
-      if (name === "g") stack.pop();
-      continue;
-    }
-    const a = {};
-    for (const [, key, value] of body.matchAll(/([\w:-]+)="([^"]*)"/g)) a[key] = value;
-    const top = stack.at(-1);
-    const m = a.transform ? times(top.m, transform(a.transform)) : top.m;
-    const style = { ...top.style, ...a }, opacity = top.opacity * (a.opacity ?? 1);
-    if (name === "g") {
-      for (const k of ["transform", "opacity", "clip-path"]) delete style[k];
-      stack.push({ m, opacity, style });
-      continue;
-    }
-    const num = k => Number(a[k] ?? 0), at = out.length;
-    const solid = style.fill && style.fill !== "none" && !style.fill.startsWith("url(") ? opacity * (style["fill-opacity"] ?? 1) : 0;
-    const line = style.stroke && style.stroke !== "none" ? Number(style["stroke-width"] ?? 1) : 0;
-    if (name === "text" && content.trim()) {
-      const text = decode(content).trim(), size = Number(style["font-size"]), italic = style["font-style"] === "italic";
-      const w = typeWidth(text, size, italic, Number(style["letter-spacing"] || 0)), anchor = style["text-anchor"] || "middle";
-      const x = num("x") - (anchor === "end" ? w : anchor === "start" ? 0 : w / 2);
-      const y = num("y") + (a["dominant-baseline"] === "central" ? 0.3 * size : 0);
-      const y0 = y - 0.64 * size, y1 = y + (/[gjpqy,;()]/.test(text) ? 0.2 : 0.02) * size;
-      const quad = [put(m, x, y0), put(m, x + w, y0), put(m, x + w, y1), put(m, x, y1)];
-      out.push({ kind: "text", at, text, size: size * Math.hypot(m[0], m[1]), quad, box: extent(quad), opacity,
-        upright: !m[1], halo: style["paint-order"] === "stroke" });
-    } else if (name === "rect") {
-      const p = [put(m, num("x"), num("y")), put(m, num("x") + num("width"), num("y") + num("height"))];
-      out.push({ kind: "box", at, box: extent(p), solid, line, opacity });
-    } else if (name === "circle" || name === "ellipse") {
-      const [x, y] = put(m, num("cx"), num("cy")), s = Math.hypot(m[0], m[1]);
-      const rx = num(name === "circle" ? "r" : "rx") * s, ry = num(name === "circle" ? "r" : "ry") * s;
-      out.push({ kind: "disc", at, box: [x - rx, y - ry, x + rx, y + ry], solid, line, opacity });
-    } else if (name === "use") {
-      out.push({ kind: "symbol", at, id: (a.href || "").slice(1), point: put(m, 0, 0), line, opacity });
-    } else if (name === "path" || name === "line") {
-      const d = name === "path" ? a.d || "" : `M${a.x1} ${a.y1}L${a.x2} ${a.y2}`;
-      const lines = strokes(d).map(pts => pts.map(([x, y]) => put(m, x, y)));
-      if (lines.length) out.push({ kind: "path", at, lines, solid, line, opacity });
-    }
-  }
-  return out;
-}
-
-// ── Geometry ───────────────────────────────────────────────────────────────
-
-const corners = ([x0, y0, x1, y1]) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-const rect = r => [r.x, r.y, r.x + r.w, r.y + r.h];
-const grow = ([x0, y0, x1, y1], n) => [x0 - n, y0 - n, x1 + n, y1 + n];
-const inside = (a, b, slack = 0) =>
-  a[0] >= b[0] - slack && a[1] >= b[1] - slack && a[2] <= b[2] + slack && a[3] <= b[3] + slack;
-const mid = b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
-const shared = (a, b) => [Math.min(a[2], b[2]) - Math.max(a[0], b[0]), Math.min(a[3], b[3]) - Math.max(a[1], b[1])];
-
-// How far two convex shapes run into each other, or 0 when they are apart.
-function depth(a, b) {
-  let least = Infinity;
-  for (const shape of [a, b]) {
-    for (let i = 0; i < shape.length; i++) {
-      const [x0, y0] = shape[i], [x1, y1] = shape[(i + 1) % shape.length];
-      const n = Math.hypot(x1 - x0, y1 - y0);
-      if (n < 1e-6) continue;
-      const along = pts => pts.map(([x, y]) => (x * (y1 - y0) - y * (x1 - x0)) / n);
-      const p = along(a), q = along(b);
-      least = Math.min(least, Math.min(Math.max(...p), Math.max(...q)) - Math.max(Math.min(...p), Math.min(...q)));
-      if (least <= 0) return 0;
-    }
-  }
-  return least;
-}
-
-// How much of a line lies inside a box, and the middle of that part.
-function passage(pts, [x0, y0, x1, y1]) {
-  let total = 0, at = null;
-  for (let i = 1; i < pts.length; i++) {
-    const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay;
-    let t0 = 0, t1 = 1;
-    for (const [p, q] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]]) {
-      if (Math.abs(p) < 1e-9) {
-        if (q < 0) t1 = -1;
-      } else if (p < 0) t0 = Math.max(t0, q / p);
-      else t1 = Math.min(t1, q / p);
-    }
-    const long = (t1 - t0) * Math.hypot(dx, dy);
-    if (t1 <= t0) continue;
-    if (!at || long > at.long) at = { long, x: ax + (dx * (t0 + t1)) / 2, y: ay + (dy * (t0 + t1)) / 2 };
-    total += long;
-  }
-  return { total, at };
-}
-
-function crossing([a, b], [c, d]) {
-  const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
-  const den = rx * sy - ry * sx;
-  if (Math.abs(den) < 1e-6) return null;
-  const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den, u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
-  return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null;
-}
 
 // ── Findings ───────────────────────────────────────────────────────────────
 
@@ -559,7 +307,7 @@ function reviewLines(world, plate, drawn, cards, add) {
     for (const [level, names] of Object.entries(hit))
       if (names.length) add(level, "Line through a card", `${line.name} runs through ${list(names)}`, line.fix);
   }
-  if (!geom.nodes) return;
+  if (!geom.nodes) return lines;
   const found = [];
   for (const [i, a] of lines.entries()) {
     for (const b of lines.slice(i + 1)) {
@@ -623,7 +371,7 @@ function reviewLines(world, plate, drawn, cards, add) {
         "Place related cards closer together instead of routing long wires round the sheet perimeter.");
     }
   }
-  return found.length;
+  return lines;
 }
 
 function reviewBoard(world, add) {
@@ -1129,7 +877,8 @@ function reviewTimeline(world, plate, add, tag = "") {
       if (curY) coveredY += curY[1] - curY[0];
       usedArea += coveredX * Math.min(th, Math.max(coveredY, th * 0.35));
     }
-    if (totalArea > 0) {
+    // A braid's threads fill the plate, though no row does.
+    if (totalArea > 0 && !geom.engraving) {
       const emptyRatio = 1 - usedArea / totalArea;
       if (emptyRatio > 0.70) {
         add("look", "Empty timeline canvas",
@@ -1179,17 +928,22 @@ function reviewDynamicAndInk(world, add) {
   }
 }
 
-function review(source) {
+// The strict list replaces these, which ask for less.
+const REPLACED = new Set(["Small type", "Crossing link-slices"]);
+const known = baseline.read();
+
+function review(source, { full = source.geography.standard === 3 } = {}) {
   const world = { ...source, assets: { grain: "", font: "" } };
   const findings = [], id = world.id;
-  const add = (level, kind, what, fix) => findings.push({ sheet: id, level, kind, what, fix });
+  const into = to => (level, kind, what, fix, n) => to.push({ sheet: id, level, kind, what, fix, ...(n > 1 ? { n } : {}) });
+  const add = into(findings);
   const plate = map.plate(world, plateStyle(world));
   const drawn = marks(plate.ground + plate.labels);
   const cards = cardsOf(world, plate, drawn);
   reviewPlaces(world, plate, drawn, add);
   reviewType(world, plate, drawn, cards, add);
   reviewCards(cards, add);
-  reviewLines(world, plate, drawn, cards, add);
+  const lines = reviewLines(world, plate, drawn, cards, add);
   reviewBoard(world, add);
   reviewSpace(world, drawn, add);
   reviewLandGeometry(world, add);
@@ -1200,6 +954,16 @@ function review(source) {
     "Use fewer objects and simpler outlines.");
   reviewContent(world, plate, add);
   reviewWords(world, add);
+  const before = known[id];
+  if (!full && !before) return findings;
+  const extra = [];
+  strict({ world, plate, drawn, cards, lines, said: wording(world), add: into(extra), quote, spot, where, list });
+  if (full) return findings.filter(f => !REPLACED.has(f.kind)).concat(extra);
+  for (const { kind, n, before: had } of baseline.worse(baseline.tally(extra), before)) {
+    const rows = extra.filter(f => f.level === "must" && f.kind === kind);
+    add("must", "Worse than before", `${kind}: ${n} now, ${had} when the sheet was last measured: ${rows.slice(0, 3).map(f => f.what).join("; ")}`,
+      "An old sheet may keep its faults but not gain any. Undo the change that added this one.");
+  }
   return findings;
 }
 
@@ -1218,13 +982,50 @@ function print(world, findings, all) {
   }
 }
 
-function main() {
+// Whether a sheet shares its frame with sheets of other collections. This reads the
+// whole library, so it is asked once a run and only of sheets on the strict list.
+let others;
+function mould(world) {
+  const own = frame(world.geography), same = own ? sameMould({ id: world.id, title: world.title, frame: own }, others ||= frames()) : [];
+  return same.length ? [{ sheet: world.id, level: "look", kind: "One mould", what: `${own}, as on ${list(same, 5)}`, fix: "Let the subject shape the sheet. Say in one sentence what this one looks like and no other does." }] : [];
+}
+
+// How often each fault occurs, and on how many sheets: a check that fires everywhere
+// says little, and one that never fires says nothing.
+async function overview({ lower, json }) {
+  const rows = await baseline.survey(discoverMaps().map(ref => path.dirname(ref)));
+  if (json) return console.log(JSON.stringify(rows, null, 1));
+  for (const level of ["must", "look"]) {
+    const kinds = new Map();
+    for (const r of rows) for (const [kind, n] of Object.entries(r[level])) kinds.set(kind, [...(kinds.get(kind) || []), n]);
+    console.log(`\n${level === "must" ? "MUST FIX" : "LOOK AT"} at standard 3${" ".repeat(9)}sheets  faults`);
+    for (const [kind, ns] of [...kinds].sort((a, b) => b[1].length - a[1].length)) console.log("  " + kind.padEnd(30) + String(ns.length).padStart(5) + String(ns.reduce((a, b) => a + b)).padStart(8));
+  }
+  console.log(`\n${count(rows.length, "sheet")}, ${rows.filter(r => !Object.keys(r.must).length).length} with nothing that must be fixed.`);
+  const old = rows.filter(r => r.standard !== 3), before = baseline.read(), rose = old.filter(r => before[r.id] && baseline.worse(r.must, before[r.id]).length);
+  for (const r of rose) console.log(`  ${r.id} is worse: ${baseline.worse(r.must, before[r.id]).map(w => `${w.kind} ${w.before} to ${w.n}`).join(", ")}`);
+  if (lower) baseline.write(baseline.settle(before, Object.fromEntries(old.map(r => [r.id, r.must]))));
+  if (rose.length) process.exitCode = 1;
+}
+
+async function main() {
   const { values, positionals: ids } = parseArgs({ allowPositionals: true, options: {
-    spec: { type: "string" }, quiet: { type: "boolean" }, json: { type: "boolean" }, all: { type: "boolean" }, help: { type: "boolean" } } });
+    spec: { type: "string" }, quiet: { type: "boolean" }, json: { type: "boolean" }, all: { type: "boolean" }, help: { type: "boolean" },
+    strict: { type: "boolean" }, library: { type: "boolean" }, lower: { type: "boolean" }, tally: { type: "boolean" } } });
+  if (values.library) return overview(values);
   if (values.help || !ids.length && !values.spec)
-    return console.log("node tools/review.js SHEET... [--spec FILE] [--json] [--all] [--quiet]\n\nLists what is wrong with a sheet. Exits with 1 when something must be fixed.");
-  const { worlds } = compile({ ids, spec: values.spec });
-  const results = worlds.map(world => [world, review(world)]);
+    return console.log("node tools/review.js SHEET... [--spec FILE] [--strict] [--json] [--all] [--quiet]\nnode tools/review.js --library [--lower]\n\n" +
+      "Lists what is wrong with a sheet. Exits with 1 when something must be fixed.\n--strict holds an older sheet to standard 3. --library counts each fault over every sheet,\nand --lower then writes the smaller counts to tools/review/baseline.json.");
+  const { worlds } = compile({ ids, spec: values.spec, ...(values.tally ? { reliefTier: "none" } : {}) });
+  if (!worlds.length) throw new Error("There is no sheet to review.");
+  if (values.tally) return console.log(JSON.stringify(worlds.map(w => {
+    const rows = [...review(w, { full: true }), ...mould(w)], of = level => baseline.tally(rows, level);
+    return { id: w.id, standard: w.geography.standard, form: w.geography.archetype || w.geography.chart || "land", must: of("must"), look: of("look") };
+  })));
+  const results = worlds.map(world => {
+    const full = values.strict || world.geography.standard === 3;
+    return [world, review(world, { full }).concat(full ? mould(world) : [])];
+  });
   if (values.json) console.log(JSON.stringify(results.flatMap(([, f]) => f), null, 2));
   else for (const [world, findings] of results) {
     if (!values.quiet || findings.some(f => f.level === "must")) print(world, findings, values.all);
@@ -1233,11 +1034,9 @@ function main() {
 }
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (e) {
+  main().catch(e => {
     console.error(e.message);
     process.exitCode = 1;
-  }
+  });
 }
 module.exports = { review, marks, strokes };
