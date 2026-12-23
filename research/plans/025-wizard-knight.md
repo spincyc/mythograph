@@ -1,5 +1,7 @@
 # Plan 025: The Wizard Knight (`wizard-knight`)
 
+> **Kept as a record. Do not follow it.** The full text of this work is now held, so [docs/algorithm.md](../../docs/algorithm.md) applies instead.
+
 > **MANDATORY FIRST STEP:** Read [`research/plans/PROTOCOL.md`](PROTOCOL.md) in full before reading or editing any repository file. Every ownership law, citation ban, integrity rule, visual inspection loop, and verification gate in `PROTOCOL.md` applies strictly to this plan.
 
 ## Mission Card
@@ -392,7 +394,7 @@ Execute these phases strictly in order. Do **NOT** skip visual rendering or auto
 
 ### Phase 0 — Environment, Baseline & Benchmark Preview
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/wizard-knight patches
@@ -415,7 +417,7 @@ git status --short
 ### Phase 3 — Mandatory 4-Round Render & Visual Inspection Loop
 Run this for **EVERY** modified sheet `<ID>`, and **ACTUALLY VIEW EVERY GENERATED PNG** with your image viewer across **at least 4 iteration rounds** (fixing structural/layout problems first, answering all 7 critique questions in `PROTOCOL.md` §4.4):
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 # Sheet: wizard-knight-worlds (elevation)

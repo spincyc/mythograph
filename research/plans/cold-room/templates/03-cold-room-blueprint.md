@@ -1,5 +1,7 @@
 # Template 03 — Cold-Room Artifact Blueprint & Chapter-Coverage Contract
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 Execute Stage 3 **strictly from `cross-index.json`, `cross-index.md`, and the Stage 2.5 non-visual domain files in `sources/<group>/`**, with zero reference to any pre-existing Mythograph sheets, legacy generators, or pre-crawl web summaries.
 
 Deliverables:

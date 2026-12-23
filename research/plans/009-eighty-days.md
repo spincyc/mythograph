@@ -19,9 +19,9 @@
 | **Focused Test(s)** | `tests/eighty-days.test.js` |
 | **Existing Drawing Brief** | [`docs/briefs/travel.md#eighty-days`](../../docs/briefs/travel.md#eighty-days) |
 | **Readings Guide** | `docs/readings/travel.md` (read-only; recommend prose updates in `.scratch/report.md`) |
-| **Existing Worktree State** | **Clean Staged Worktree** at `/home/ksh/git/worktrees/codex/mythograph/.scratch/depth-wt/eighty-days` (detached `0a650d9a`) |
+| **Existing Worktree State** | **Clean Staged Worktree** at `$PWD/../../.scratch/depth-wt/eighty-days` (detached `0a650d9a`) |
 
-> **Worktree Note:** A clean staged worktree exists at `/home/ksh/git/worktrees/codex/mythograph/.scratch/depth-wt/eighty-days` on older commit `0a650d9a`. Start from a fresh worktree based on current `feature/mythograph` HEAD so you have the latest corpus fixes and `tools/lint-canon.js` rules.
+> **Worktree Note:** A clean staged worktree exists at `$PWD/../../.scratch/depth-wt/eighty-days` on older commit `0a650d9a`. Start from a fresh worktree based on current `feature/mythograph` HEAD so you have the latest corpus fixes and `tools/lint-canon.js` rules.
 
 ## 1. Strict Scope, File Ownership & ID Preservation
 
@@ -292,7 +292,7 @@ Execute these phases strictly in order. Do **NOT** skip visual rendering or auto
 
 ### Phase 0 — Environment, Baseline & Benchmark Preview
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/eighty-days patches
@@ -321,7 +321,7 @@ git status --short
 ### Phase 3 — Mandatory 4-Round Render & Visual Inspection Loop
 Run this for **EVERY** modified sheet `<ID>`, and **ACTUALLY VIEW EVERY GENERATED PNG** with your image viewer across **at least 4 iteration rounds** (fixing structural/layout problems first, answering all 7 critique questions in `PROTOCOL.md` §4.4):
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 # Sheet: eighty-days-timeline (timeline:chronicle)

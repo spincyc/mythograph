@@ -173,7 +173,7 @@ Cover the title: three sharply differentiated strategic zones encircle a central
 
 ```sh
 # Phase 0 — Environment & Benchmark Preview
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/operation-ares .scratch/benchmarks patches research/gene-wolfe

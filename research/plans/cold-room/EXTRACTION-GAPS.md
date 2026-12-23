@@ -1,5 +1,7 @@
 # Cold-Room Extraction Gaps & Source-Revisit Log
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 Append-only operational log governing Mythograph’s **Source-Revisit Feedback Loop** (see [`docs/sources.md`](../../../docs/sources.md) and [`PROTOCOL.md`](PROTOCOL.md)).
 
 ## Source-Revisit Feedback Loop Contract

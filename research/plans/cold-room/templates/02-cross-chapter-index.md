@@ -1,5 +1,7 @@
 # Template 02 — Master Sequencing & Cross-Chapter Index
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 Stage 2 transforms the isolated atomic unit files (`u01`..`uNN`) into a single reconciled **cross-chapter relational graph** before a single pixel or Mythograph JSON line is authored.
 
 Deliverables in the private corpus repository:

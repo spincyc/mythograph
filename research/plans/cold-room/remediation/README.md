@@ -1,5 +1,7 @@
 # Cold-Room Visual Craft & Route UX Remediation Plan (Books #1–#3)
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 - **Created:** 2026-12-21
 - **Scope:** Post-review remediation for all three completed cold-room books — *The Wizard Knight* (`P0`), *The Sorcerer’s House* (`P1`), and *Pirate Freedom* (`P2`) — based on direct real-pixel visual inspection across all `14` live plates and full route-table audits.
 - **Triggering Audit:** Direct review of *The Wizard Knight* exposed two severe failures that automated gates (`review.js`, `depth.js`, `cite-check.js`, `lint-canon.js`, `node --test`) did not catch: (1) shattering a protagonist’s journey into disconnected chapter-chunk sub-routes instead of one continuous single-character path per volume, and (2) flat, clipart-grade elevation artwork ("MS Paint by children") on `wizard-knight-worlds`. Auditing Books #1 and #2 with the same hostility revealed shared systemic craft flaws across all three cold-room groups.

@@ -146,7 +146,7 @@ Execute these phases strictly in order. Do **NOT** skip visual rendering or auto
 
 ### Phase 0 — Environment, Baseline & Benchmark Preview
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/essays patches

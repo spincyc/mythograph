@@ -6,7 +6,7 @@ This file is the **single entrypoint** for running a cold AI agent on the next o
 
 Copy-paste one line to launch a cold agent:
 
-- From the workspace root (`/home/ksh/git/worktrees/codex/mythograph`):
+- From the workspace root (`$PWD/../..`):
   ```text
   Follow spincyc/mythograph/research/plans/BOOTSTRAP.md
   ```

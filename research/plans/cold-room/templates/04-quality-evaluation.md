@@ -1,5 +1,7 @@
 # Template 04 — Cold-Room Rewrite Quality Evaluation Scorecard
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 Complete this candid evaluation in Stage 5 **after** building, visually inspecting, and verifying the cold-room artifacts — and **after** comparing them against legacy `HEAD` artifacts.
 
 Never inflate scores or conceal regressions. A candid critique that pinpoints what the new protocol improved AND where it fell short is far more valuable than a rubber-stamp pass.

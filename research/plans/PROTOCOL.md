@@ -253,7 +253,7 @@ Before designing or modifying any sheet, render and inspect at least two passing
 
 Set the environment variables once in every shell invocation:
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 ```

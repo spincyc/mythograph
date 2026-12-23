@@ -8,13 +8,16 @@ The brief names the form. This table shows why, in case the brief has to change.
 
 | The book turns on… | Form | Open these |
 | --- | --- | --- |
-| Where people go, over real or invented ground | [Map](#map) | `treasure-island`, `tain`, `solar-blue-green` |
+| Where people go, over real or invented ground | [Map](#map) | `treasure-island`, `tain` |
 | A city you could walk | [City map](#city-map) | `sherlock-holmes`, `mrs-dalloway`, `bas-lag-new-crobuzon` |
+| How one place changes under attack, hour by hour or week by week | [Phases](#phases) | `chickamauga-land` |
 | What is above, below, inside or behind: a house, ship, tower, hill, underworld | [Cutaway](#cutaway) | `beowulf`, `yggdrasil`, `xibalba`, `necromancers`, `piranesi` |
 | Who is whose child, wife, heir, copy or murderer | [Family tree](#family-tree) | `dune-genealogy`, `asoiaf-genealogy`, `gormenghast-genealogy` |
 | Travel between worlds or stars | [Star chart](#star-chart) | `dune-imperium`, `sun-eater` |
-| When things happen, and the order in which we are told | [Timeline](#timeline) | `aeneid-timeline`, `ulysses-timeline`, `dark-timeline` |
+| When things happen, and the order in which we are told | [Timeline](#timeline) | no model yet: start from [`timelineSheet`](../kit.md#sheetstimelinejs) |
 | Things passing from hand to hand, tales inside tales, a pattern the author built on purpose | [Board](#board) | `examples/board/` |
+
+Learn the arrangement from these sheets, not the size of the type: nearly all were drawn before type had to be 11. [The craft guide](README.md#what-good-looks-like) says what else is wrong with the main ones. The older timelines are the weakest. They show how to bend time to a book, and the table under [Timeline](#timeline) names them for that. But their links run through words and their events cannot be read at rest.
 
 Choose one form and do it well. A second sheet for the same work is worth making only when it answers a different question just as strongly. A timeline is the form most often chosen for want of an idea. Use one only when the shape of time is the point.
 
@@ -45,18 +48,33 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Invented ground.** Write down every statement of direction, distance and travelling time in the book, and place things so that all of them hold. Add a test for them. Then give the land a reason: rivers run from hills to the sea, roads go round mountains, towns stand at crossings and harbours. Everything you made up is an `estimate`, and the note says so.
 
-**Zoom first, split last.** Never split a world map into separate continent- or region-scale `land` sheets when the theater already zooms inside `<= 4×` on the collection’s parent map: the reader zooms smoothly to `44×` with 3-tier vector LOD, and `relief-hd` renders natively at `4×` (`5600 × 3840`). Refine `places.regions`, `places.details`, and `minZoom` tiers on the world map instead. Add a second geographic sheet **only** when it crosses one of four qualitative thresholds that camera zoom cannot solve:
+**Zoom first, split last.** Never split a world map into separate continent- or region-scale `land` sheets when the theater already zooms inside `<= 4×` on the collection’s parent map: the reader zooms smoothly to `44×` with 3-tier vector LOD, and `relief-hd` renders natively at `4×` (`5600 × 3840`). Refine `places.regions`, `places.details`, and `minZoom` tiers on the world map instead. Add a second geographic sheet **only** when it crosses one of five qualitative thresholds that camera zoom cannot solve:
 
-1. **Urban street plan (`>= 10×`, `survey: true`):** Streets, walls, canals, quarters, and foot-travel geography.
+1. **Urban street plan (4 times the scale of the map or more, `survey: true`):** Streets, walls, canals, quarters, and foot-travel geography.
 2. **Projection change (`elevation` cutaway):** Vertical interior or cross-sectional space.
 3. **Distinct epoch or sunk landmass:** A coastline that physically cannot coexist on the parent world plate.
-4. **True raster/polygon ceiling (`> 6×` zoom):** A small bay, island, or fortress precinct whose parent polygon lacks geometric resolution for individual approaches or siege lines.
+4. **A story that stays in one town:** When one settlement holds over 40% of the protagonist’s stops in a volume, in 12 or more distinct places, draw its plan at 4 times the scale of the map or more. On the map those stops lie on one dot.
+5. **True raster/polygon ceiling (`> 6×` zoom):** A small bay, island, or fortress precinct whose parent polygon lacks geometric resolution for individual approaches or siege lines.
 
 **Coastline inheritance and biome shape.** Any justified sub-regional `land` map must crop and affine-project verified coordinates from its parent `land.json` rather than redrawing coastlines freehand. Never wrap a sparse 20–30-point ellipse in `smooth` and `rough` to fabricate a 200-vertex floating coastline, and never build `land.forests` or `land.deserts` from 4-point axis-aligned rectangles.
 
 **Journeys.** Lead every volume with **one continuous protagonist route** (`routes[0]`) tracing their complete arc across the sheet, followed by individual single-character routes for each major companion or antagonist whose path diverges. Never split a protagonist’s journey into partial chapter-chunk sub-routes (“Act I”, “Part II”, “Early travels”), and never bundle characters who travel separately into one grab-bag route. Name each route for the traveller (“Jim Hawkins”, “Sir Able of the High Heart”). Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
 
-**Goes wrong** as: an egg-shaped island in the middle of an empty sea; an over-subdivided oval coast or 4-corner rectangular forests; a duplicate regional sheet for a theater already zoomable on the world map; a protagonist fractured into chapter-chunk sub-routes; unrelated travellers bundled into one route; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
+**The story at rest.** A map of a journey or an event should tell something before anyone clicks. At `"standard": 3`, choose one stretch of the main journey, draw it on the plate, and put 4 to 7 captions at its turning points. Each says what happened, not where. A map whose subject is the land itself needs none. For a siege or a battle, show the phases: number them, tint each side, and date each mark.
+
+**Other scales and other worlds.** Give a place of another world, or a street the map cannot show, a framed inset with its own ground and title. Never stand it in the sea of the map. A journey breaks at the frame.
+
+**Variety.** Give each map of a set its own compass, title piece and sea marks. Use two marks at most.
+
+### A march with a measured column
+
+**Use it** when the text gives a number, such as the strength of an army, at 5 or more points along one route. The benchmark is Minard’s 1869 map of Napoleon’s march on Moscow. With fewer numbers, draw a journey.
+
+**Compose.** Make the band as wide as the number, on one scale for every column of the sheet, and show that scale in the key. Draw it solid at the points the text gives and hatched between them. Never invent a number to fill a gap. Give the return its own tint. Write each number once, in figures, beside its place. Say so if the stages are not spaced by distance. Use the kit’s [`march`](../kit.md#sheetslandjs).
+
+**Goes wrong** as: two columns on two scales; a smooth taper with no sign of what is known; a band that hides the towns.
+
+**Goes wrong**, for any map, as: an egg-shaped island in the middle of an empty sea; an over-subdivided oval coast or 4-corner rectangular forests; a duplicate regional sheet for a theater already zoomable on the world map; a protagonist fractured into chapter-chunk sub-routes; unrelated travellers bundled into one route; mountains in a straight row; names scattered evenly; every place the same size; journeys as straight lines crossing the sea; a compass larger than the country.
 
 ```json
 { "chart": "land", "allEstimated": true, "compass": [1130, 790], "cartouche": [1130, 120],
@@ -80,11 +98,33 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Use it** when streets, distances on foot and districts matter: London, Petersburg, Dublin, an invented city with known quarters.
 
-**Compose.** Set `"survey": true` and `"layout": "urban"`. Draw the river and the main streets first, because they carry the eye. Show blocks only around the streets the book uses and let the rest fade out. Use an inset for the two or three streets where most of the story happens. Keep the city north-up whenever you use `geography.compass`, which always draws north at the top and cannot be rotated; if a long river or avenue genuinely calls for turning the plan, omit `geography.compass`, draw a rotated north arrow in `geography.structures`/`geography.lines`, and state the orientation in the note.
+**Compose.** Set `"survey": true` and `"layout": "urban"`. Draw the river and the main streets first, because they carry the eye. A plan of a real city shows blocks around the streets the book uses and lets the rest fade out. Use an inset for the two or three streets where most of the story happens. Keep the city north-up whenever you use `geography.compass`, which always draws north at the top. If a long river or avenue calls for turning the plan, leave the compass out, draw a turned north arrow in `geography.structures` or `geography.lines`, and say so in the note.
+
+**Invented cities** start with [`citySheet`](../kit.md#sheetscityjs). You give what the book fixes: the wall, the gates, the water, the main streets, the quarters and a few buildings, with a few points each. The kit grows the blocks between them. Take the fixed things from the text, one by one, and say in the note that the rest is conjecture. The aim is an engraved plan of the 17th or 18th century.
+
+**Numbers.** 4 to 8 named streets, 4 to 8 quarters, 5 to 15 landmarks, 2 to 5 gates. Quarters differ in kind: tenements, workshops, estates, gardens, ruins. A name lies along its street or across its quarter. A plan of this kind may weigh 224 KiB in the library at `"standard": 3`.
+
+**The story.** The traveller goes through gates and over bridges, never through a house or a wall. When a journey is the subject, draw it at rest with 4 to 7 captions. For a siege, use [phases](#phases).
+
+**Night.** For a city known by its lights, set `night`. The field goes dark and the lamps are lit points along the streets. Draw flames as lit points too. Do not make a new style for it.
 
 **Real cities** come from open map data with its licence line, or from a dated public-domain map you cite. Use the street plan of the book’s own time. Say which streets no longer exist.
 
-**Goes wrong** as: a grid of identical blocks; a district name in each corner and nothing between; modern streets in an old book; forty addresses crowded into one corner at a scale chosen to fit one villa outside the town.
+**Goes wrong** as: a grid of identical blocks, or one grid bent to fit the wall; streets that stop at a river with no bridge; a wall with no gate where the road meets it; the same density from the centre to the edge; a district name in each corner and nothing between; modern streets in an old book; forty addresses crowded into one corner at a scale chosen to fit one villa outside the town.
+
+## Phases
+
+**Use it** when one place changes in steps that the text dates: a siege, a battle, a fire, a flood. **Do not use it** when only one state is described. Draw that as a plan with captions.
+
+**Compose.** Draw one base plan and repeat it 3 to 6 times, always at the same window. Each state has a title and a date, and shows only what is new in it. What was lost stays lost in the states after it. Use equal frames, or one large state with small ones below when one moment outweighs the rest. Give each side a colour and a second difference that survives in Ink. Number the marks through the whole sheet and explain each number in the caption of its frame. Start with [`phasesSheet`](../kit.md#sheetsphasesjs).
+
+**Evidence.** Every line, attack, breach and loss needs a date, a place and a locator. An hour or a chapter can serve as the date. If the text does not say where a line ran, leave the line out and give the event a number. Say in the note which part of the plan is conjecture.
+
+**Numbers.** 3 to 6 states, 2 to 5 marks in each, 2 or 3 sides. Captions of up to seven words. The names of streets and quarters appear once, in the first state or the large one.
+
+**Benchmark.** The nearest published sheet is `chickamauga-land`, which shows one brook crossed twice. It has two states on one plan. No published sheet has all of this yet.
+
+**Goes wrong** as: one frozen moment called a siege; a base plan that shifts between frames; arrows with no date; a front line nobody wrote about; a burnt quarter that is whole again in the next frame.
 
 ## Cutaway
 
@@ -99,6 +139,8 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 **Make it** from `shapes.js` and `figures.js` in [the kit](../kit.md). Write one function for each scene. Keep the whole sheet under the 320 KiB elevation plate budget (aim under ~300 KiB for breathing room), which `review.js` and `tools/kit/write.js` report.
 
 **Goes wrong** as: labelled empty boxes; flat clipart silhouettes (copy-pasted stick creatures, lollipop trees, sawtooth zigzags, stacked horizontal `strata` bars); furniture floating; people all in the same pose; horizontal bands named “Tier III”; a single protagonist split into partial sub-routes; decoration that comes from no page of the book; a building nobody could enter.
+
+**At standard 3,** start with [`cutawaySheet`](../kit.md#sheetscutawayjs). Lay the ground, water and light with `scene.js`, and draw the people and creatures with `engraved`. Put each marker beside the thing that it names. Give each named person one sign from the book, and each creature its own pose. Write the names of the worlds with `worlds` when the sheet is not to scale.
 
 ```json
 { "chart": "elevation", "horizon": 735, "note": "…", "sources": ["…"],
@@ -118,12 +160,14 @@ Places, regions and journeys follow the same [single-character continuous route 
 
 | Thing | Size |
 | --- | --- |
-| People | 25 to 85. Under 20 is usually too thin to be worth a sheet. |
+| People | 25 to 50 on a new sheet (`"standard": 3`), about 40 at best. Older sheets hold up to 85 in smaller type. Under 20 is usually too thin to be worth a sheet. Split a larger cast by lineage, never by quarter of the page. |
 | Rows | 72 to 80 apart, 110 where a couple’s line needs a label |
 | Cards | about 34 high and 90 to 150 wide. Leave 16 between neighbours, 40 where a marriage sign sits between two. |
 | Main people | `major: true`, 6 to 12 of them |
 | Second line of a card (`epithet`) | two to four words that say who this is: “Leto’s father” |
 | Colours | 4 to 8 houses |
+
+For a new tree start with [`genealogySheet`](../kit.md#sheetsgenealogyjs). It lays out the rows and routes the lines, and you choose the bands, the main people and a few pins. Keep company, such as oaths and bonds, for focus.
 
 Use `unions` for every couple with children, so that the children hang from one line. Use single `edges` for everything else, and lay rows out with `tree.js` in [the kit](../kit.md#treejs). Work out on paper which couple links which families before you place a card. Most crossings are decided there. Count them with `review.js`. Below one for every ten people is good.
 
@@ -180,7 +224,7 @@ Choose the kind by the shape of time in the book:
 | Several parties who part and meet | `braid` | `asoiaf-timeline` |
 | A long history | `chronicle` | `middle-earth-timeline` |
 
-**Numbers.** 25 to 60 events, 2 to 5 rows, 3 to 8 `major`. Event names of two to five words. At most 12 links, each of which shows something the reader would not see otherwise. Every event has a date or place in the story, a note, a locator and a source.
+**Numbers.** 25 to 45 events on a new sheet (`"standard": 3`), 60 at most. Type at rest is never under 11, so every event needs room for its words. Older sheets hold more in smaller type. 2 to 5 rows, 3 to 8 `major`. Event names of two to five words. At most 12 links, each of which shows something the reader would not see otherwise. Every event has a date or place in the story, a note, a locator and a source.
 
 **Goes wrong** as: a row of dots with diagonal names; events spread evenly though the story crowds them; links everywhere; a scale in “steps”.
 
@@ -202,6 +246,10 @@ Choose the kind by the shape of time in the book:
   "note": "Major dates follow Appendix B.", "sources": ["J. R. R. Tolkien, The Lord of the Rings (1955), Appendix B"] }
 ```
 
+For a new timeline start with [`timelineSheet`](../kit.md#sheetstimelinejs). It takes the facts from the sources and works out every position. Name one to three `lead` links, the ones the sheet is about, and it draws them heavy.
+
+**A series of many volumes** wants the convergence form: `braid` at standard 3. Take 12 to 16 threads, each a person or an army, and one knot for the climax of each volume. The threads run, meet, and part again round the name of the event. Set the volumes in the order of the story and give each its number in the order of reading. Put smaller events on their own thread as numbered marks. Leave out threads that meet nobody.
+
 Every event auto-registers as a routable stop for `books[].routes` lifelines. See [Coordinates and geography](../maps.md#coordinates-and-geography) for `clock`, `warp`, `cycle`, `braid`, `spans`, and `synchronies`.
 
 ## Board
@@ -216,7 +264,25 @@ The program gives you plain marks (bands, cards, dots, links, rules, text, shape
 
 **Goes wrong** as: a slide of boxes and arrows; identical stacked rectangular bands repeated across works; empty `routes: []` on a sequential board; every box full of text; a wheel; a grid in which each cell says “Primary”; a legend longer than the picture.
 
+### A cosmology
+
+**Use it** when the order of the worlds, or what lets one reach another, is what the reader has to learn. It needs 5 realms or more that the text puts in relation, each with a locator. If the worlds stand above each other like floors, draw a [cutaway](#cutaway) such as `yggdrasil`.
+
+**Compose.** Let the position say the relation: inside, above, opposite, joined. Draw rings only if one realm really contains the next. When later volumes change the order, show at least one such change, with its volume. The benchmark is the left half of `divine-comedy-cosmology`, where each circle lies in the one before. Leave out the table beside it.
+
+**Goes wrong** as: a wheel for worlds that have no centre; a list of gods in boxes; a realm with no link.
+
+### A roster
+
+**Use it** for a company, crew or council whose members change. It needs 8 named members or more, and 3 or more changes that the text dates by volume or chapter: joined, promoted, left, dead.
+
+**Compose.** One row for each member, in their squads or ranks, and one column for each volume. A bar runs from joining to leaving, and a sign at its end says how it ended. Leave a gap where the text is silent. The benchmark for the grouping is `moby-dick-hierarchy`, with its three mates and three harpooneers. Its many text boxes are not the model.
+
+**Goes wrong** as: portraits without changes; a pyramid that shows rank and nothing else; a death with no locator.
+
 **Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`, with optional `lens`, `hypothesis` and `when` fields paired with top-level `geography.hypotheses` and `geography.dynamic` for interactive layers. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards), and reusable mark generators (`correspondenceComb`, `nestedFrames`, `foldingInset`, and `chordWheel` — reserve `chordWheel` strictly for genuinely cyclic or interlaced structures, never a decorative wheel) live in [tools/kit/board.js](../kit.md#boardjs). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python3 tools/preview.py --spec <file>`.
+
+**At standard 3,** start with [`boardSheet`](../kit.md#sheetsboardjs) and name the one picture that carries the claim. Give marks `means` and let the key choose the colour. A heading that counts says what it counts. A label never speaks of the reader’s buttons. More than eight boxes of one size are a table, unless they are truly a sequence.
 
 - **Order.** Bands first, then rules, then cards and dots, then links, then text. Whatever comes later is drawn on top.
 - **Grids.** For anything in rows and columns, declare a `grid` and place marks by `cell`. Never work out boxes by hand.

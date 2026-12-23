@@ -1,5 +1,7 @@
 # Mythograph Full-Text Cold-Room Artifact Creation Protocol
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 > [!IMPORTANT]
 > **Unified Iterative Algorithm (v2.0):** For the complete 10-stage agent-agnostic pipeline — incorporating corpus ingestion, post-distillation deep internet & multi-source research enrichment, the recursive Volume-Intimate + Series-Spanning Visual Fitness Sequence, model/effort tier routing, and context-isolated Cold Visual Review — see [`docs/algorithm.md`](../../../docs/algorithm.md). This document remains the detailed Stage 0–5 primary-text cold-room reference and template index.
 

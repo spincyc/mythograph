@@ -1,5 +1,7 @@
 # Template 01 — Atomic Per-Chapter Evaluation
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 Use this template for **every single structural unit** of a book (`Preface`, `Prologue`, `Ch. 1`..`Ch. N`, `Epilogue`, `Appendix`, `Glossary`). **Never combine two chapters into one file.**
 
 Write two sibling files per unit in the private corpus repository:

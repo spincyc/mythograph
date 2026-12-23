@@ -165,7 +165,7 @@ Cover the title: one great Midwestern house stands cut open from attic roof-ridg
 ## 5. Deterministic Phase 0–5 Execution Commands
 
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/peace .scratch/benchmarks patches research/gene-wolfe

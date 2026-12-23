@@ -1,5 +1,7 @@
 # Cold-Room Mega-Series Execution Plan — *The Malazan World*
 
+> **Kept as a record. Do not follow it.** [docs/algorithm.md](../../../../docs/algorithm.md) replaced this page on 23 December 2026.
+
 - **Group:** `malazan` · **Subject:** `malazan` · **Authors:** Steven Erikson & Ian C. Esslemont
 - **Scaling Tier:** **Tier 3 Mega-Series (4-Tier Sharded Hierarchical Cross-Reference + Domain-Sharded Entity Registry + Military Formation Ledger + Calendar-Seam Audit)**
 - **Corpus Coverage (`30` of `32` Registered Works Complete in `$CORPUS_DIR/books/malazan/`):**

@@ -189,7 +189,7 @@ Cover the title: four distinct vertical houses/bands stand side by side across g
 
 ```sh
 # Phase 0 — Environment & Benchmark Preview
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/fifth-head-of-cerberus .scratch/benchmarks patches research/gene-wolfe

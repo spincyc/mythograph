@@ -19,11 +19,11 @@
 | **Focused Test(s)** | `tests/space-trilogy.test.js` |
 | **Existing Drawing Brief** | [`docs/briefs/pilgrims.md#space-trilogy`](../../docs/briefs/pilgrims.md#space-trilogy) |
 | **Readings Guide** | `docs/readings/pilgrims.md` (read-only; recommend prose updates in `.scratch/report.md`) |
-| **Existing Worktree State** | **IN-FLIGHT DIRTY WORKTREE** at `/home/ksh/git/worktrees/codex/mythograph/.scratch/depth-wt/space-trilogy` (detached `8523c3ee`; WARNING: contains dirty `tools/kit/write.js`) |
+| **Existing Worktree State** | **IN-FLIGHT DIRTY WORKTREE** at `$PWD/../../.scratch/depth-wt/space-trilogy` (detached `8523c3ee`; WARNING: contains dirty `tools/kit/write.js`) |
 
 ### WARNING — Existing In-Flight Worktree Diagnostic
 
-A prior agent partially edited `/home/ksh/git/worktrees/codex/mythograph/.scratch/depth-wt/space-trilogy` (based on older commit `8523c3ee`) and stopped before finishing all sheets in this group:
+A prior agent partially edited `$PWD/../../.scratch/depth-wt/space-trilogy` (based on older commit `8523c3ee`) and stopped before finishing all sheets in this group:
 - **Changed files in that worktree:** `M data/space-trilogy/book-01.json`, `M data/space-trilogy/book-02.json`, `M data/space-trilogy/book-03.json`, `M data/space-trilogy/geography.json`, `M data/space-trilogy/map.json`, `M data/space-trilogy/passages.json`, `M data/space-trilogy/places.json`, `M tests/space-trilogy.test.js`, `M tools/generators/space-trilogy.js`, `M tools/kit/write.js`, `?? patches/`
 - **Shared-file trap:** That worktree modified `tools/kit/write.js` (a shared file). Do **NOT** carry over edits to `tools/kit/write.js` — current `feature/mythograph` already owns `tools/kit/write.js`.
 - **Existing draft patch present:** `patches/space-trilogy.json` — inspect and verify every citation/plate before keeping or regenerating.
@@ -364,7 +364,7 @@ Execute these phases strictly in order. Do **NOT** skip visual rendering or auto
 
 ### Phase 0 — Environment, Baseline & Benchmark Preview
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 mkdir -p .scratch/space-trilogy patches
@@ -393,7 +393,7 @@ git status --short
 ### Phase 3 — Mandatory 4-Round Render & Visual Inspection Loop
 Run this for **EVERY** modified sheet `<ID>`, and **ACTUALLY VIEW EVERY GENERATED PNG** with your image viewer across **at least 4 iteration rounds** (fixing structural/layout problems first, answering all 7 critique questions in `PROTOCOL.md` §4.4):
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 # Sheet: space-trilogy (stars)

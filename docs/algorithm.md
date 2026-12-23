@@ -30,7 +30,18 @@ Four rules carry the weight.
 | 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` |
 | 7 · Publish | the registers and the library | `make check`, `check_leakage.py` |
 
-`python3 $CORPUS/tools/status.py --group <group>` shows which stages are done, stale or missing. Work may stop and resume at any point, because state lives only in these files.
+### One job at a time
+
+The stages are cut into jobs, and each job is one unit of work with one output and one check: one chapter read, one volume’s names decided, the notes on one chapter judged, one sheet drawn. `$CORPUS/tools/dag.py` holds the graph and `$CORPUS/Makefile` is its front door.
+
+```sh
+make status GROUP=<group>                     # what is done, ready or waiting
+make run    GROUP=<group>                     # everything that needs no judgement
+make take   GROUP=<group> ME=<name> KIND=read # lease the next jobs, with their instructions
+make finish ME=<name> JOB=<job>               # check it, record it, give the lease back
+```
+
+Work is remembered by content, so nothing is done twice. A chapter whose text did not change is not read again after a new extraction. When a checker changes, the work is checked again and not done again. A verdict on a note stands until the note changes. Agents share the graph through leases, so work may stop and resume at any point, with any number of hands.
 
 A single novel and a thirty-volume series use the same stages. `$CORPUS/series/<group>.json` lists the volumes with their reading order, story order, arc and author. A one-volume group has one entry. Stages 0 and 1 run volume by volume, stage 2 joins volumes, and from stage 3 on a group is one body of facts that can be sliced to any volume or arc.
 

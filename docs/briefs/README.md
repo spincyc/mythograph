@@ -10,17 +10,20 @@ The brief has already made the hard choices: what the picture is, why, where thi
 
 Open these model sheets before you start. They set the level. `python tools/preview.py <id>` draws any of them.
 
-| Sheet | What to learn from it |
-| --- | --- |
-| `beowulf` | Full-bleed dark-ground chiaroscuro (`horizon: 958`), faceted stone relief, lit hall and barrow interiors, and an organic coiled dragon sculpted with `smooth` and `ribbon` curves. |
-| `yggdrasil` | Layered mythic realms painted as one continuous illustrated landscape — atmospheric sky, carved subterranean geology, and cohesive pigment families instead of stacked horizontal rectangles. |
-| `xibalba` | Vertical descent through carved caverns with strong light-against-dark contrast and crisp, followable subterranean routes. |
-| `necromancers` | Seven tales, seven scenes. Each shows the one place that makes that tale what it is, cut open so you can see who is where. |
-| `dune-genealogy` | Three ages read downward. Couples share one line to their children. The plan that failed is drawn beside the son who was born. |
-| `solar-blue-green` | One man’s map. Detail only where he went, numbers for the order of events, and the shores run off the sheet where nobody knows more. |
-| `red-rising-mercury` | A campaign with broad arrows, and a city plan beside it at another scale. |
-| `outer-dark` | Two roads in page order, because the book’s country cannot be placed. A strip for each traveller, and one clearing where both end. |
-| `treasure-island` | Nine miles by five, because the book says so. |
+| Sheet | What to learn from it | What not to copy |
+| --- | --- | --- |
+| `beowulf` | Full-bleed dark-ground chiaroscuro (`horizon: 958`), faceted stone relief, lit hall and barrow interiors, and an organic coiled dragon sculpted with `smooth` and `ribbon` curves. | 4 of 38 lines are under 11, the words of the title box among them. “The stream” stands far from its water. |
+| `yggdrasil` | Layered mythic realms painted as one continuous illustrated landscape — atmospheric sky, carved subterranean geology, and cohesive pigment families instead of stacked horizontal rectangles. | The small words of the title box are under 11. |
+| `xibalba` | Vertical descent through carved caverns with strong light-against-dark contrast and crisp, followable subterranean routes. | The small words of the title box are under 11. |
+| `necromancers` | Seven tales, seven scenes. Each shows the one place that makes that tale what it is, cut open so you can see who is where. | 20 of 72 lines are under 11. The list of tales is the worst part. |
+| `dune-genealogy` | Three ages read downward. Couples share one line to their children. The plan that failed is drawn beside the son who was born. | 146 of 147 lines are under 11, the smallest 7.7. Copy the arrangement, never the size. |
+| `red-rising-mercury` | A campaign with broad arrows, and a city plan beside it at another scale. | “Bay of Sirens” and the scale note are under 11. |
+| `outer-dark` | Two roads in page order, because the book’s country cannot be placed. A strip for each traveller, and one clearing where both end. | 32 of 79 lines are under 11. Two names stand over 90 units from their marks. |
+| `treasure-island` | Nine miles by five, because the book says so. | The scale note and three names are under 11. |
+
+`review.js <id> --strict` lists the known faults of an older sheet. They were drawn before `"standard": 3`, so a new sheet that is only as good as its model does not pass.
+
+Two old plates in the public domain set the level where no sheet here does yet. Charles Joseph Minard’s map of the march on Moscow (1869) carries six kinds of fact and can be read at once. Joseph Priestley’s *Chart of Biography* (1765) shows 2,000 lives as plain lines on one scale of years. Find them in a library’s open collection and look at them beside your own.
 
 They have eight things in common. Your sheet needs all eight.
 
@@ -28,7 +31,7 @@ They have eight things in common. Your sheet needs all eight.
 2. **One idea, seen in five seconds.** The largest thing on the sheet is the thing the book turns on.
 3. **Everything on it is true to the text.** Each place, person and link has a source you read and a chapter or scene. A guess is marked as a guess.
 4. **Someone who loves the book finds what they look for.** The main people and places are all there, under the names the book uses.
-5. **It is easy to read.** No label touches another. No line crosses a card it does not belong to. Nothing important is smaller than the labels on the model sheets.
+5. **It is easy to read.** No label touches another. No line crosses a card it does not belong to. No type at rest is smaller than 11.
 6. **It is composed.** Related things are close together. There is one clear way through. There is room to breathe, and no large empty quarter.
 7. **The words are plain.** A note says what happens, in two or three short sentences.
 8. **It works in the reader.** Choosing a volume, a person or a journey lights up something worth seeing, on a desktop and on a phone. On a map or cutaway, selecting the protagonist follows one unbroken path per volume, never fractured chapter-chunk sub-routes.
@@ -120,9 +123,9 @@ Open the picture at full size. Then look at each quarter enlarged, with `--crop 
 6. What would someone who loves this book say is missing or wrong?
 7. Which part looks drawn by a machine in a hurry? Straight coasts, evenly spaced hills, ten identical boxes, a line through a word.
 8. Does the silhouette match the parent map and canonical cartography? Compare any regional sheet side by side against its collection’s world map, and inspect zoomed `--crop` renders of major `places.regions` boxes.
-9. Put the rendered PNG side by side with the strongest model sheet of the same form (`beowulf` / `yggdrasil` / `xibalba` for cutaways, `treasure-island` / `solar-blue-green` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Does the craft hold up at arm’s length, or does it read like flat clipart, a repeated slide of boxes and arrows, a severed zoom-1 tree grid, or a protagonist’s path shattered into sub-routes?
+9. Put the rendered PNG side by side with the strongest model sheet of the same form (`beowulf` / `yggdrasil` / `xibalba` for cutaways, `treasure-island` / `tain` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Does the craft hold up at arm’s length, or does it read like flat clipart, a repeated slide of boxes and arrows, a severed zoom-1 tree grid, or a protagonist’s path shattered into sub-routes?
 
-`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. It cannot tell you whether the picture is good. The nine questions can — never let clean `review.js` or `depth.js` output rubber-stamp flat clipart artwork or broken route UX.
+`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. At `"standard": 3` the list is much longer: see [what it checks](../maps.md#the-full-review-at-standard-3). It cannot tell you whether the picture is good. The nine questions can — never let clean `review.js` or `depth.js` output rubber-stamp flat clipart artwork or broken route UX.
 
 ### 7. Redraw
 
@@ -171,7 +174,7 @@ For a **new sheet**, in this order:
 3. Update shared registers according to your workflow:
    - **Parallel wave (`make tasks`):** Do not edit `data/works/`, `data/plates/`, `data/taxonomy.json`, `data/citations.json` or `README.md` directly. Keep changes to your sheet directories, `tools/generators/`, your regression test and `patches/<group>.json`, then integrate once with `make merge-patches` (see [Drawing in parallel](../../README.md#drawing-in-parallel)).
    - **Direct single-sheet registration:** In `data/works/<subject>.json`, give each work of the group `"sheet": "<id>"` and `"book": "<its title exactly as in books/>"`. Add a licence line in `docs/volume-plates.md` only if you used external map data that requires attribution. **Never hand-edit `<!-- guide ... -->` blocks** in `README.md` — run `node tools/guide.js` to regenerate catalog tables and counts automatically from the live `STAGE` sheets.
-4. Check structural depth with `make depth-audit` (or `node tools/depth.js`). Meet depth floors with substantive, sourced literary additions — never pad JSON with smoothed oval coastlines, 4-corner rectangular biomes, unsupported routes, or programmatic fallback / templated visit notes merely to raise byte counts.
+4. Check structural depth with `make depth-audit` (or `node tools/depth.js`). It fails on repeated notes, broken joins and cards that nothing links. It also says where a sheet holds less than others of its form. That is a hint and not a fault: a small sheet that answers its question is finished. Never add marks to raise a count.
 
 For a **redrawn sheet**, keep the sheet’s id and every place, person and event id that is still right. People have linked to them. List the ones you drop.
 

@@ -132,7 +132,7 @@ Every sheet must pass ALL EIGHT criteria from `docs/briefs/README.md`:
 Because new sheets are not yet in `data/collection.json` while inside the worktree, run **both** direct `--spec` PNG renders AND a standalone HTML reader build for **EVERY** new sheet across **at least 4 iteration rounds**, visually opening and critiquing EVERY generated PNG:
 
 ```sh
-export PYTHONPATH=/home/ksh/git/worktrees/codex/mythograph/spincyc/mythograph/.scratch/depth/python
+export PYTHONPATH=$PWD/.scratch/depth/python
 export PYTHON=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1
 
