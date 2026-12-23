@@ -60,12 +60,12 @@ function clippedCoast(lonLatPts, { simplifyReach = 1.0 } = {}) {
   ].map((q) => [round(q[0]), round(q[1])]);
 }
 
-function clippedLines(lonLatLines, { step = 10, reach = 0.9 } = {}) {
+function clippedLines(lonLatLines, { step = 10, reach = 0.9, box = FRAME } = {}) {
   const out = [];
   for (const line of lonLatLines) {
     const projected = projLonLat(line);
     const curved = smooth(projected, step);
-    for (const piece of cut(curved, FRAME)) {
+    for (const piece of cut(curved, box)) {
       const s = simplify(piece, reach).map((q) => [round(q[0]), round(q[1])]);
       if (s.length >= 2) out.push(s);
     }
@@ -153,18 +153,23 @@ const MAINLAND_LONLAT = [
   [0.432, 51.466],
   [0.392, 51.454],
   [0.352, 51.457],
-  // Smoothly widening north tidal Thames: Purfleet -> Rainham -> Barking -> Woolwich -> Blackwall head
+  // Smoothly tapering north tidal Thames bank: Purfleet -> Barking -> Woolwich -> Greenwich ->
+  // Isle of Dogs -> clean V-taper into the bold blue River Thames at Tower/Wapping (zero pinched banks!)
   [0.305, 51.472],
   [0.252, 51.484],
   [0.198, 51.496],
   [0.145, 51.504],
   [0.095, 51.505],
   [0.056, 51.504],
-  [0.032, 51.503],
-  // Rounded open tidal estuary head east of Blackwall/Isle of Dogs (never pinched!)
-  [0.024, 51.4995],
-  [0.024, 51.4945],
-  [0.032, 51.491],
+  [0.015, 51.503],
+  [-0.024, 51.504],
+  [-0.054, 51.505],
+  // Smooth tapered estuary apex right at Tower / East City meeting the bold mainstem River Thames
+  [-0.072, 51.503],
+  // South tidal bank returning east: Rotherhithe -> Greenwich -> Woolwich -> Erith
+  [-0.052, 51.499],
+  [-0.022, 51.494],
+  [0.015, 51.491],
   [0.056, 51.490],
   [0.095, 51.488],
   [0.145, 51.485],
@@ -255,53 +260,55 @@ const THAMES_CONFLUENCE = {
   bourne: [-0.486, 51.404],
   wey: [-0.459, 51.383],
   mole: [-0.340, 51.401],
-  wandle: [-0.188, 51.468],
-  lea: [0.018, 51.497],
+  wandle: [-0.190, 51.471],
+  lea: [0.014, 51.500],
   roding: [0.100, 51.505],
   darent: [0.214, 51.474],
 };
 
-// Fully connected, continuous river network — zero floating stubs anywhere.
-// Each tributary terminates slightly inside the mainstem centerline so organic jitter never opens a gap.
+// Upper & Middle River Thames (clipped to off-map west bleed so the headwater taper stays off-map
+// toward Reading/Oxford and the river enters the western border at Windsor already at full navigable
+// mainstem width, flowing bold and unbroken through Surrey, Richmond, Kew, Putney, Chelsea,
+// Westminster, and the City straight into the open tidal Thames estuary).
+const THAMES_MAINSTEM_LONLAT = [
+  [-2.20, 51.560],
+  [-1.70, 51.525],
+  [-1.25, 51.498],
+  [-0.90, 51.480],
+  [-0.78, 51.482],
+  [-0.68, 51.486],
+  [-0.618, 51.474],
+  [-0.562, 51.452],
+  [-0.525, 51.438],
+  THAMES_CONFLUENCE.colne,
+  THAMES_CONFLUENCE.bourne,
+  [-0.484, 51.388],
+  THAMES_CONFLUENCE.wey,
+  [-0.446, 51.388],
+  [-0.418, 51.396],
+  [-0.388, 51.402],
+  THAMES_CONFLUENCE.mole,
+  [-0.312, 51.410],
+  [-0.312, 51.434],
+  [-0.318, 51.458],
+  [-0.305, 51.482],
+  [-0.285, 51.488],
+  [-0.265, 51.483],
+  [-0.236, 51.490],
+  [-0.214, 51.468],
+  THAMES_CONFLUENCE.wandle,
+  [-0.162, 51.483],
+  [-0.132, 51.490],
+  [-0.120, 51.503],
+  [-0.098, 51.509],
+  [-0.068, 51.503],
+  [-0.032, 51.499],
+  [0.008, 51.497],
+];
+
+// Fully connected, continuous tributary river network — zero floating stubs anywhere.
+// Tributaries entering from north/south borders run cleanly to the neatline edge.
 const RIVERS_LONLAT = [
-  // River Thames: continuous from west edge (Windsor/Runnymede/Staines) -> Chertsey -> Weybridge ->
-  // Shepperton -> Hampton -> Richmond -> Kew -> Mortlake (strictly NORTH of East Sheen!) -> Putney ->
-  // Westminster -> City -> Blackwall/Greenwich -> center of wide open tidal estuary mouth.
-  [
-    [-0.90, 51.478],
-    [-0.78, 51.482],
-    [-0.68, 51.486],
-    [-0.618, 51.474],
-    [-0.562, 51.452],
-    [-0.525, 51.438],
-    THAMES_CONFLUENCE.colne,
-    THAMES_CONFLUENCE.bourne,
-    [-0.484, 51.388],
-    THAMES_CONFLUENCE.wey,
-    [-0.446, 51.388],
-    [-0.418, 51.396],
-    [-0.388, 51.402],
-    THAMES_CONFLUENCE.mole,
-    [-0.312, 51.410],
-    [-0.312, 51.434],
-    [-0.318, 51.458],
-    [-0.305, 51.482],
-    [-0.285, 51.488],
-    [-0.265, 51.483],
-    [-0.236, 51.490],
-    [-0.214, 51.468],
-    THAMES_CONFLUENCE.wandle,
-    [-0.162, 51.482],
-    [-0.132, 51.489],
-    [-0.120, 51.502],
-    [-0.106, 51.509],
-    [-0.072, 51.505],
-    [-0.044, 51.500],
-    [-0.022, 51.506],
-    [-0.002, 51.497],
-    THAMES_CONFLUENCE.lea,
-    [0.045, 51.497],
-  ],
   // River Bourne (Chobham -> Addlestone -> exact Thames confluence at Chertsey; clears Cylinder 1 cleanly)
   [
     [-0.680, 51.374],
@@ -321,6 +328,7 @@ const RIVERS_LONLAT = [
   ],
   // River Wey (south neatline past Guildford -> Ripley -> Pyrford -> Byfleet -> exact Thames confluence)
   [
+    [-0.630, 51.020],
     [-0.618, 51.105],
     [-0.592, 51.185],
     [-0.576, 51.236],
@@ -333,6 +341,7 @@ const RIVERS_LONLAT = [
   ],
   // River Mole (south neatline -> Box Hill -> Leatherhead -> Cobham -> Esher -> exact Thames confluence)
   [
+    [-0.262, 51.020],
     [-0.278, 51.105],
     [-0.308, 51.188],
     [-0.322, 51.244],
@@ -344,16 +353,17 @@ const RIVERS_LONLAT = [
     [-0.354, 51.390],
     [-0.340, 51.403],
   ],
-  // River Wandle (Croydon -> Wimbledon -> exact Thames confluence near Putney/Wandsworth)
+  // River Wandle (Croydon -> Wimbledon -> exact Thames confluence at Wandsworth)
   [
     [-0.095, 51.342],
     [-0.125, 51.374],
     [-0.168, 51.404],
     [-0.184, 51.434],
-    [-0.188, 51.470],
+    [-0.190, 51.472],
   ],
   // River Lea (north neatline past Hertford -> Cheshunt -> Hackney -> Bow -> Blackwall/Leamouth EAST of London)
   [
+    [-0.078, 51.960],
     [-0.072, 51.905],
     [-0.062, 51.812],
     [-0.022, 51.766],
@@ -361,10 +371,11 @@ const RIVERS_LONLAT = [
     [-0.014, 51.648],
     [0.002, 51.588],
     [0.012, 51.538],
-    [0.018, 51.495],
+    [0.014, 51.498],
   ],
-  // River Roding (north Essex -> Chipping Ongar -> Loughton -> Ilford -> widened Barking mouth)
+  // River Roding (north neatline -> Chipping Ongar -> Loughton -> Ilford -> widened Barking mouth)
   [
+    [0.285, 51.960],
     [0.282, 51.905],
     [0.278, 51.832],
     [0.262, 51.768],
@@ -382,8 +393,9 @@ const RIVERS_LONLAT = [
     [0.208, 51.418],
     THAMES_CONFLUENCE.darent,
   ],
-  // River Chelmer / Blackwater (NW Essex -> Chelmsford -> Maldon -> Blackwater Estuary head; clears Roding)
+  // River Chelmer / Blackwater (north neatline -> Chelmsford -> Maldon -> Blackwater Estuary head; clears Roding)
   [
+    [0.365, 51.960],
     [0.378, 51.905],
     [0.402, 51.842],
     [0.432, 51.784],
@@ -392,8 +404,9 @@ const RIVERS_LONLAT = [
     [0.625, 51.728],
     [0.688, 51.730],
   ],
-  // River Brain / Blackwater tributary (Braintree -> Witham -> Maldon confluence)
+  // River Brain / Blackwater tributary (north neatline -> Braintree -> Witham -> Maldon confluence)
   [
+    [0.530, 51.960],
     [0.545, 51.905],
     [0.578, 51.842],
     [0.635, 51.792],
@@ -408,8 +421,9 @@ const RIVERS_LONLAT = [
     [0.580, 51.608],
     [0.632, 51.615],
   ],
-  // River Colne (Halstead -> Colchester -> Colne Estuary head)
+  // River Colne (north neatline -> Halstead -> Colchester -> Colne Estuary head)
   [
+    [0.620, 51.960],
     [0.655, 51.905],
     [0.768, 51.884],
     [0.882, 51.874],
@@ -418,6 +432,7 @@ const RIVERS_LONLAT = [
   ],
   // River Medway (south neatline -> Tonbridge -> Maidstone -> Rochester -> Medway Estuary head)
   [
+    [0.340, 51.020],
     [0.375, 51.105],
     [0.448, 51.188],
     [0.508, 51.244],
@@ -425,8 +440,9 @@ const RIVERS_LONLAT = [
     [0.488, 51.345],
     [0.508, 51.378],
   ],
-  // Great Stour (Ashford -> Canterbury -> curves cleanly NORTH of Kent Downs toward east neatline)
+  // Great Stour (south neatline -> Ashford -> Canterbury -> curves cleanly NORTH of Kent Downs toward east neatline)
   [
+    [0.835, 51.020],
     [0.865, 51.105],
     [0.935, 51.192],
     [1.018, 51.246],
@@ -436,23 +452,23 @@ const RIVERS_LONLAT = [
   ],
 ];
 
-// Soft, organic Victorian London parish clusters following the Thames banks (hatch: "none",
-// kind: "district" — zero rigid tilted CAD boxes or dark civic squares cutting under LONDON).
+// Soft, organic Victorian London parish clusters cleanly flanking BOTH banks of the tidal River Thames
+// (hatch: "none", kind: "district" — parted cleanly around the blue-green water channel).
 const LONDON_BLOCKS = [
-  // Westminster, Soho, Bloomsbury & City core (north bank, clearing river bend & Primrose Hill)
+  // Westminster, Soho, Bloomsbury & City core (north bank, cleanly NORTH of tidal Thames)
   {
     pts: [
-      [-0.168, 51.518], [-0.132, 51.525], [-0.092, 51.527], [-0.066, 51.519],
-      [-0.070, 51.510], [-0.104, 51.512], [-0.124, 51.506], [-0.148, 51.494], [-0.172, 51.492],
+      [-0.166, 51.518], [-0.132, 51.526], [-0.092, 51.528], [-0.066, 51.522],
+      [-0.068, 51.514], [-0.098, 51.516], [-0.124, 51.510], [-0.144, 51.497], [-0.168, 51.492],
     ],
     kind: "district",
     hatch: "none",
   },
-  // Whitechapel, Stepney & Poplar (east north-bank, staying cleanly WEST of River Lea!)
+  // Whitechapel, Stepney & Poplar (east north-bank, cleanly NORTH of Thames and WEST of River Lea!)
   {
     pts: [
-      [-0.064, 51.524], [-0.024, 51.528], [-0.004, 51.518], [0.002, 51.503],
-      [-0.022, 51.509], [-0.046, 51.504], [-0.066, 51.511],
+      [-0.062, 51.525], [-0.024, 51.529], [-0.002, 51.520], [0.002, 51.508],
+      [-0.025, 51.510], [-0.062, 51.514],
     ],
     kind: "district",
     hatch: "none",
@@ -460,8 +476,8 @@ const LONDON_BLOCKS = [
   // Islington, Clerkenwell & Hackney (northern parish arc, clear of Primrose Hill & Lea)
   {
     pts: [
-      [-0.132, 51.539], [-0.094, 51.541], [-0.048, 51.540], [-0.024, 51.534],
-      [-0.042, 51.524], [-0.092, 51.529], [-0.130, 51.528],
+      [-0.132, 51.540], [-0.094, 51.542], [-0.048, 51.541], [-0.024, 51.535],
+      [-0.042, 51.526], [-0.092, 51.530], [-0.130, 51.529],
     ],
     kind: "district",
     hatch: "none",
@@ -469,25 +485,25 @@ const LONDON_BLOCKS = [
   // Kensington, Chelsea & Paddington (west north-bank fringe, clear of river)
   {
     pts: [
-      [-0.212, 51.516], [-0.184, 51.519], [-0.174, 51.500], [-0.180, 51.484],
-      [-0.204, 51.480], [-0.218, 51.496],
+      [-0.212, 51.516], [-0.184, 51.519], [-0.174, 51.502], [-0.178, 51.489],
+      [-0.204, 51.484], [-0.218, 51.498],
     ],
     kind: "district",
     hatch: "none",
   },
-  // Lambeth, Waterloo & Southwark (south bank anchor)
+  // Lambeth, Waterloo & Southwark (south bank anchor, cleanly SOUTH of tidal Thames)
   {
     pts: [
-      [-0.156, 51.474], [-0.128, 51.485], [-0.106, 51.502], [-0.072, 51.499],
-      [-0.066, 51.480], [-0.096, 51.466], [-0.136, 51.464],
+      [-0.158, 51.475], [-0.134, 51.482], [-0.116, 51.494], [-0.096, 51.500], [-0.068, 51.496],
+      [-0.066, 51.479], [-0.096, 51.465], [-0.136, 51.463],
     ],
     kind: "district",
     hatch: "none",
   },
-  // Bermondsey, Rotherhithe & Deptford (south bank east, clear of Thames loop)
+  // Bermondsey, Rotherhithe & Deptford (south bank east, cleanly SOUTH of tidal Thames)
   {
     pts: [
-      [-0.062, 51.493], [-0.024, 51.490], [0.008, 51.486], [0.012, 51.472],
+      [-0.062, 51.495], [-0.024, 51.491], [0.008, 51.487], [0.012, 51.472],
       [-0.028, 51.468], [-0.062, 51.476],
     ],
     kind: "district",
@@ -552,14 +568,16 @@ const MARSH_SPECS = [
 // Narrative-germane Victorian railways, escape highways, and Ostend steamer sea lane.
 // Every exiting rail/highway runs cleanly to the frame border; zero dead-end unrelated lines.
 const ROAD_SPECS = [
-  // L&SWR Main Line: Waterloo -> Wimbledon -> Surbiton -> Weybridge -> Byfleet -> Woking -> west edge
+  // L&SWR Main Line: Waterloo -> Nine Elms -> Clapham -> Wimbledon -> Surbiton -> Weybridge -> Byfleet -> Woking -> west edge
+  // Stays cleanly south of the Battersea/Chelsea Thames curve so the blue river reads completely unobstructed.
   {
     name: "L&SWR Main Line",
     kind: "rail",
     minZoom: 1.0,
     pts: [
-      [-0.113, 51.503],
-      [-0.168, 51.464],
+      [-0.113, 51.498],
+      [-0.145, 51.472],
+      [-0.175, 51.456],
       [-0.206, 51.421],
       [-0.304, 51.393],
       [-0.376, 51.376],
@@ -570,7 +588,7 @@ const ROAD_SPECS = [
       [-0.860, 51.288],
     ],
   },
-  // Great Northern Railway: King's Cross -> East Barnet -> Hertford -> north edge
+  // Great Northern Railway: King's Cross -> East Barnet -> Hertford -> north neatline
   {
     name: "Great Northern Railway",
     kind: "rail",
@@ -583,9 +601,10 @@ const ROAD_SPECS = [
       [-0.188, 51.718],
       [-0.195, 51.805],
       [-0.198, 51.905],
+      [-0.200, 51.960],
     ],
   },
-  // Great Eastern Railway: Liverpool St -> Romford -> Chelmsford -> Colchester -> north edge
+  // Great Eastern Railway: Liverpool St -> Romford -> Chelmsford -> Colchester -> north neatline
   {
     name: "Great Eastern Railway",
     kind: "rail",
@@ -599,6 +618,7 @@ const ROAD_SPECS = [
       [0.469, 51.736],
       [0.642, 51.805],
       [0.888, 51.898],
+      [1.040, 51.960],
     ],
   },
   // Essex coastal escape highway: High Barnet -> Chipping Ongar -> Chelmsford -> Tillingham -> Blackwater Estuary
@@ -618,13 +638,13 @@ const ROAD_SPECS = [
       [0.935, 51.733],
     ],
   },
-  // Portsmouth Road (A3): London -> Putney Hill -> Esher -> Ripley -> Guildford -> south edge
+  // Portsmouth Road (A3): Wandsworth -> Putney Hill -> Esher -> Ripley -> Guildford -> south edge
   {
     name: "Portsmouth Road",
     kind: "highway",
     minZoom: 1.0,
     pts: [
-      [-0.198, 51.472],
+      [-0.195, 51.460],
       [-0.233, 51.441],
       [-0.292, 51.406],
       [-0.365, 51.369],
@@ -772,10 +792,11 @@ function buildTitles() {
     const [x, y] = PROJ.at(lon, lat);
     titles[text] = [round(x), round(y), rot, size, kind];
   };
-  // Seas, estuaries & river
+  // Seas, estuaries & continuous River Thames (both upstream west of London and tidal lower reach)
   put("Thames Estuary", 0.78, 51.490, -7, 17, "sea");
   put("North Sea", 1.09, 51.725, 0, 18.5, "sea");
-  put("River Thames", 0.54, 51.494, -9, 13, "river");
+  put("River Thames", -0.66, 51.498, -3, 12, "river");
+  put("Tidal Thames", 0.54, 51.494, -9, 12.5, "river");
   put("To Ostend →", 1.115, 51.594, 24, 13.5, "sea");
 
   // Counties, metropolis & landscape features (zero river/road/tree white-out clashes)
@@ -900,7 +921,10 @@ function generate(outBase) {
       clippedCoast(MAINLAND_LONLAT, { simplifyReach: 0.95 }),
       ...Object.values(ISLANDS_LONLAT).map((ring) => clippedCoast(ring, { simplifyReach: 0.7 })),
     ].filter((poly) => poly.length >= 4),
-    rivers: clippedLines(RIVERS_LONLAT, { step: 9, reach: 0.85 }),
+    rivers: [
+      ...clippedLines([THAMES_MAINSTEM_LONLAT], { step: 9, reach: 0.85, box: [-1100, -100, 1500, 1060] }),
+      ...clippedLines(RIVERS_LONLAT, { step: 9, reach: 0.85, box: EDGE_FRAME }),
+    ],
     forests: WOOD_SPECS.map((spec) =>
       organicPoly(spec.pts, { amp: spec.amp, seed: spec.seed, levels: 2, simplifyReach: 1.4 })
     ).filter((poly) => poly.length >= 5),

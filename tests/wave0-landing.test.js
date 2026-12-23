@@ -143,7 +143,7 @@ test("full corpus collections and 694 works receive deterministic certification 
   const colMetaEntries = Object.entries(catalogue.meta);
   assert.equal(colMetaEntries.length, new Set(worlds.map((w) => w.title)).size + 1);
   assert.equal(catalogue.fullTextCount, certification.fullText.length);
-  assert.equal(catalogue.fullTextCount, 7);
+  assert.equal(catalogue.fullTextCount, 10);
 
   for (const title of certification.fullText) {
     assert.equal(catalogue.meta[title]?.cert, "full-text", title);
@@ -151,7 +151,7 @@ test("full corpus collections and 694 works receive deterministic certification 
   }
 
   // Known primary-text classics vs secondary guide-synthesized collections
-  for (const title of ["Dracula", "Hamlet", "Pride and Prejudice", "The Odyssey", "Ulysses"]) {
+  for (const title of ["Hamlet", "Pride and Prejudice", "The Odyssey", "Ulysses"]) {
     assert.equal(catalogue.meta[title]?.cert, "primary", title);
     assert.equal(catalogue.meta[title]?.certRank, 2, title);
   }
@@ -160,21 +160,24 @@ test("full corpus collections and 694 works receive deterministic certification 
     assert.equal(catalogue.meta[title]?.certRank, 1, title);
   }
 
-  // Sorting collections by certification highest-first places all 7 full-text collections first, then primary, then secondary
+  // Sorting collections by certification highest-first places all 10 full-text collections first, then primary, then secondary
   const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const sortedCols = colMetaEntries
     .map(([title, m]) => ({ title, sortTitle: title.replace(/^(?:An?|The) /i, ""), ...m }))
     .sort((a, b) => b.certRank - a.certRank || collator.compare(a.sortTitle, b.sortTitle));
   assert.deepEqual(
-    sortedCols.slice(0, 7).map((c) => c.title),
+    sortedCols.slice(0, 10).map((c) => c.title),
     [
       "The Coldfire Trilogy",
       "Douay-Rheims Bible",
+      "Dracula",
       "Malazan",
       "Pirate Freedom",
       "The Solar Cycle",
       "The Sorcerer’s House",
+      "The War of the Worlds",
       "The Wizard Knight",
+      "Wuthering Heights",
     ],
   );
   for (let i = 1; i < sortedCols.length; i++) {
@@ -249,7 +252,7 @@ test("manifest.json stays well below the 350 KiB payload budget with certificati
     ? Object.assign({}, raw, JSON.parse(gunzipSync(Buffer.from(raw._gzip, "base64")).toString("utf8")))
     : raw;
   assert.equal(unpacked.catalogue.certifications.length, 4);
-  assert.equal(unpacked.catalogue.fullTextCount, 7);
+  assert.equal(unpacked.catalogue.fullTextCount, 10);
   assert.equal(unpacked.catalogue.meta["The Sorcerer’s House"].cert, "full-text");
   assert.equal(unpacked.catalogue.meta["The Sorcerer’s House"].certRank, 3);
 });
