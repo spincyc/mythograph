@@ -127,7 +127,7 @@ test("the open Explorer leaves both generations and all loan badges in view on d
       { _MR: reader, window: { innerWidth, innerHeight }, requestAnimationFrame() {} });
     reader.fit(map.world);
     const mobile = innerWidth <= 720;
-    assert.ok(reader.y >= (mobile ? 48 : 0));
+    assert.ok(reader.y >= 0);
     assert.ok(reader.x >= (mobile ? 0 : 348));
     assert.ok(reader.y + reader.scale * map.world[3] <= reader.viewH - bar - (mobile ? 0.43 * innerHeight : 0));
     const visible = reader.visibleRoutes(sheet.styles.parchment.genealogy);

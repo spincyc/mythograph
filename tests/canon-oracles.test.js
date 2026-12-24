@@ -224,10 +224,12 @@ test("Wave 21 · all added sheets and their preset projections, including swappe
     "malazan-yghatan",
   ]);
   for (const id of postWave21) assert.ok(worlds.has(id), id);
+  // Painted sheets are later than all of these. One that was drawn again as a painting leaves both lists.
+  const painted = id => require(`../data/${id}/map.json`).standard === 3;
   const added = [...worlds].filter(
-    id => !previous.has(id) && !postWave21.has(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief,
+    id => !previous.has(id) && !postWave21.has(id) && !painted(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief,
   );
-  const liveFixtures = sheets.fixtures.filter(({ id }) => !retiredAliases.has(id) && worlds.has(id) && !geography(id).brief);
+  const liveFixtures = sheets.fixtures.filter(({ id }) => !retiredAliases.has(id) && worlds.has(id) && !geography(id).brief && !painted(id));
   assert.deepEqual(added.sort(), ids(liveFixtures));
   let count = 0;
   let expectedCount = 0;
@@ -460,8 +462,16 @@ for (const [i, line] of dra.trimEnd().split(/\r?\n/).entries()) {
 }
 
 const assembly = { eventLocator: "Book II · Butler (PG 1727), lines 777, 970, 1070, 1083, 1089" };
+// Sheets drawn from newly read sources: the event is fixed, and its date and passage come from the sheet.
+const onSheet = (world, id) => {
+  const { date, locator } = byId(geography(world).events, id);
+  return { date, eventLocator: locator };
+};
+const visitsOf = world => require(`../data/${world}/map.json`).books
+  .flatMap(file => require(`../data/${world}/${file}`).routes).flatMap(route => route.visits);
 const destinations = {
   "succession/10": { eventLocator: "Midnight Tides, Ch. 11 & 25" },
+  "bootstrap/6": { ...onSheet("pirate-freedom-timeline", "pf-gate-slip"), label: "The road is dirt, and Havana is a small wooden town" },
   "bootstrap/8": { date: "Briah transit outside linear time", eventLocator: "NS5 Ch. 1–14" },
   "voyages/0": { eventLocator: "Book X · Butler (PG 1727), lines 4312, 4322, 4336" },
   "calendar/2": { eventLocator: "Inferno XXXIV.76–90, 94–118" },
@@ -469,7 +479,11 @@ const destinations = {
   "selves/5": { eventLocator: "House of Chains, Prologue" },
   "siege/7": { state: { lens: "secondary" } },
   "patronage/8": { state: { focusId: "buckkeep-crown", hops: 1 } },
-  "flight/0": { date: "Year 0 · Orbit", eventLocator: "Nightborn · Ch. 1; When True Night Falls · Prologue" },
+  "flight/0": {
+    route: "#coldfire-timeline?event=cf-casca-sacrifice", ...onSheet("coldfire-timeline", "cf-casca-sacrifice"),
+    label: "The ship burns (Day 13)", scope: `${geography("coldfire-timeline").calendar} · Primary witness`,
+    locator: "Nightborn, Ch. 1 and Ch. 17", claimWindow: "On the thirteenth day the landing ship burns",
+  },
   "flight/3": { date: "Galaxy year 409", eventLocator: "Death’s End · Part VI, Our Star" },
   "calendar/9": { step: 930 },
   "houses/4": { state: { lens: "departures" } },
@@ -478,8 +492,13 @@ const destinations = {
   "archive/1": { date: "Late autumn, apprentice year", eventLocator: "NS1 Ch. 1–3" },
   "archive/2": { date: "Tenth reign year, eve of voyage", eventLocator: "NS4 Ch. 31–38" },
   "archive/3": { state: { lens: "lens-memory-traps", hypothesis: "narrator-veil", focusId: "ms-house-absolute" } },
-  "frames/2": { eventLocator: "The Wizard · Ch. 40 (framing letter; The Knight, Ch. 1)" },
-  "frames/3": { route: "#sorcerers-house-letters?preset=all-letters", state: { lens: "all", focusId: "l01" } },
+  "frames/2": {
+    ...onSheet("wizard-knight-timeline", "wk-letter"),
+    scope: `${geography("wizard-knight-timeline").calendar} · Primary witness`,
+  },
+  // Both cards lead to a letter on the painted sheet. The last letter stays under the name that it is signed with.
+  "frames/3": { chart: "elevation", route: "#sorcerers-house-letters?visit=order%2Fl01", visit: "Your Old Cellmate", label: "Your Old Cellmate (Letter 1)" },
+  "frames/4": { chart: "elevation", route: "#sorcerers-house-letters?visit=george%2Fletter", visit: "Home" },
 };
 
 // A valid link can still be the wrong witness. Keep the resolved target
@@ -506,11 +525,12 @@ function checkTarget(entry, card, { page = card.standalone, target } = {}) {
   assert.ok(worlds.has(worldId), card.id);
   const g = geography(worldId);
   assert.equal(chart, g.chart, card.id);
-  const selector = chart === "timeline" ? "event" : card.step ? "step" : "preset";
+  const selector = chart === "timeline" ? "event" : card.step ? "step" : card.visit ? "visit" : "preset";
   const [head, query, extra] = deepLinkHash.split("?");
   check(head === "#" + worldId && extra === undefined, "SHAPE");
   const [key, value, duplicate] = query?.split("=") ?? [];
-  const singleSelector = key === selector && duplicate === undefined && /^[a-z0-9-]+$/i.test(value ?? "");
+  const singleSelector = key === selector && duplicate === undefined
+    && (card.visit ? /^[a-z0-9-]+%2F[a-z0-9-]+$/i : /^[a-z0-9-]+$/i).test(value ?? "");
   check(card.places ? query === undefined : singleSelector, "SHAPE");
   check(!card.route || card.route === deepLinkHash, "DESTINATION");
   if (chart === "timeline") {
@@ -525,6 +545,9 @@ function checkTarget(entry, card, { page = card.standalone, target } = {}) {
   } else if (card.places) {
     const places = target ?? require(`../data/${worldId}/places.json`);
     check(card.places.every(key => pointer(places, "/" + key)), "TARGET");
+  } else if (card.visit) {
+    const visit = target ?? byId(visitsOf(worldId), decodeURIComponent(value));
+    check(visit.label === card.visit && entry.targetLabel.startsWith(visit.label), "TARGET");
   } else if (card.step) {
     const stops = target ?? g.dynamic.scrubber.stops;
     check(stops.some(s => s.value === card.step && String(s.value) === value), "TARGET");
@@ -552,13 +575,14 @@ function checkCard(card, entry, index, options) {
 function reviewedCard(card) {
   const patch = byId(witnesses, card.id).replaceFields ?? {};
   return {
-    ...card, ...destinations[card.id],
-    route: destinations[card.id]?.route ?? patch.deepLinkHash ?? card.route,
+    ...card,
+    route: patch.deepLinkHash ?? card.route,
     label: patch.targetLabel ?? card.label,
     scope: patch.localCalendarOrScope ?? card.scope,
     badge: patch.evidence ?? card.badge,
     locator: patch.locator ?? card.locator,
     claimWindow: patch.quoteOrFact ?? card.claimWindow,
+    ...destinations[card.id],
   };
 }
 
@@ -636,15 +660,16 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
       } else {
         const g = geography(card.world);
         const [head, value] = card.route.split("=");
-        const group = card.step ? g.dynamic.scrubber.stops : card.event ? g.events : g.dynamic.presets;
-        const alternate = group.find(e => String(card.step ? e.value : e.id) !== value);
-        mutate("DESTINATION", { deepLinkHash: head + "=" + (card.step ? alternate.value : alternate.id) });
+        const group = card.step ? g.dynamic.scrubber.stops : card.visit ? visitsOf(card.world) : card.event ? g.events : g.dynamic.presets;
+        const alternate = group.find(e => encodeURIComponent(card.step ? e.value : e.id) !== value);
+        mutate("DESTINATION", { deepLinkHash: head + "=" + (card.step ? alternate.value : card.visit ? encodeURIComponent(alternate.id) : alternate.id) });
         mutate("SHAPE", { deepLinkHash: card.route + "&" + card.route.split("?")[1] });
         if (card.step) {
           mutate("TARGET", {}, { target: group.filter(e => e.value !== card.step) });
         } else {
-          const target = { ...byId(group, value) };
-          if (card.event) target.date = group.find(e => e.date && e.date !== target.date).date;
+          const target = { ...byId(group, decodeURIComponent(value)) };
+          if (card.visit) target.label = group.find(e => e.label !== target.label).label;
+          else if (card.event) target.date = group.find(e => e.date && e.date !== target.date).date;
           else delete target[Object.keys(card.state)[0]];
           mutate("TARGET", {}, { target });
         }
@@ -738,15 +763,16 @@ const cohorts = ["journeys", "kingdoms", "futures", "thresholds"].map(
 const rules = cohorts.flatMap(c => c.oracles);
 
 test("Wave 14 · timeline precedence, simultaneous bands and separate realm clocks", () => {
-  // wk-minnesota was purged as an unattested U.S. state name; wk-cabin-walk is the opening America cabin event.
-  // cf-seedship-awake merged into cf-halos (Orbit · 90 yrs), which precedes cf-landing (Yr 1, Day 1).
-  const renamedEvents = { "wk-minnesota": "wk-k-crossing" };
+  // The book names no state for the cabin, so its first event is called after the cabin itself.
+  // The sheet of Coldfire shows its sacrifices only. The sources still tell of the waking before the landing.
+  const renamedEvents = { "wk-minnesota": "wk-k-cabin" };
   for (const r of rules.filter(r => r.sheet.endsWith("-timeline"))) {
     const g = geography(r.sheet);
     const event = id => byId(g.events, renamedEvents[id] ?? id);
     if (r.kind === "must_precede") {
       if (r.id === "coldfire.must_precede.1") {
-        assert.ok(event("cf-halos").t < event("cf-landing").t, r.id);
+        const { events } = require("../sources/coldfire/chronology.json");
+        assert.ok(byId(events, "cf-halos").t < byId(events, "cf-landing").t, r.id);
         continue;
       }
       // A composite scene has one passage locator and no independent ranks.
@@ -883,10 +909,7 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
     // On Blue's Waters (cold-room): Horn / SilkHorn reaches New Viron at stop 3; Nettle lands at New Viron at stop 1.
     "books/short-01.json#/routes/0/stops/1": "books/short-01.json#/routes/0/stops/3",
     "books/short-01.json#/routes/2/stops/1": "books/short-01.json#/routes/5/stops/1",
-    // Sir Able stops at Bluestone Island (stop 3) before Irringsmouth & Celidon (stop 4).
-    "books/wk-01.json#/routes/0/stops/3": "books/wk-01.json#/routes/0/stops/4",
-    // Damien Vryce arrives at Jaggonath from Ganji-on-the-Cliffs (stop 1); Gerald Tarrant departs Merentha (stop 0) to Jaggonath (stop 1).
-    "coldfire-01.json#/routes/0/stops/2": "coldfire-01.json#/routes/0/stops/1",
+    // Gerald Tarrant departs Merentha (stop 0) to Jaggonath (stop 1).
     "coldfire-01.json#/routes/1/stops/0": "coldfire-01.json#/routes/1/stops/1",
   };
   const places = rules.filter(r => r.kind === "must_be_co_located" && r.register === "places.json");
@@ -924,21 +947,21 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       continue;
     }
     if (r.id === "pirate-freedom.must_be_co_located.1") {
+      // Chris knows the coast from Valentin, who lies dead there. Ignacio never comes to it: the two meet again in Veracruz.
       const { routes } = require("../data/pirate-freedom/pirate-freedom.json");
-      const [chris, ignacio] = routes;
-      // The coast is shared with Valentin. Ignacio's presence there is conjectural.
-      const valentin = routes.find(route => route.name.startsWith("Valentin"));
-      assert.ok(valentin, "expected Valentin route");
-      assert.ok(gazetteer[r.index][r.place]);
-      assert.ok(chris.stops.includes(r.control[0]), "Chris stops at shared Hispaniola coast");
-      assert.equal(valentin.stops[0], r.control[1]);
-      assert.ok(!ignacio.stops.includes(r.place));
+      const [chris, ignacio] = ["Chris", "Brother Ignacio"].map(name => routes.find(route => route.name === name));
+      const cave = "Valentin’s cave", coast = "Buccaneer coast of Hispaniola", port = "Veracruz";
+      for (const place of [cave, coast]) {
+        assert.ok(gazetteer.estimates[place], place);
+        assert.ok(chris.stops.includes(place), `Chris stops at ${place}`);
+        assert.ok(!ignacio.stops.includes(place), `Ignacio is never at ${place}`);
+      }
       const meeting = byId(geography("pirate-freedom-timeline").events, "pf-ignacio-guards");
-      assert.equal(meeting.axisLabel, "Veracruz");
-      assert.ok(gazetteer.settlements[meeting.axisLabel]);
-      assert.ok(chris.stops.includes(meeting.axisLabel), "Chris stops in Veracruz");
-      assert.equal(ignacio.stops.at(-1), meeting.axisLabel);
-      assert.ok(chris.visits.some(v => v.place === meeting.axisLabel && /Ignacio/.test(v.label || v.note)), "Chris meets Ignacio in Veracruz");
+      assert.deepEqual(meeting.place_ids, ["veracruz"]);
+      assert.ok(gazetteer.settlements[port]);
+      assert.equal(ignacio.stops.at(-1), port);
+      const [his] = ignacio.visits.slice(-1);
+      assert.ok(chris.visits.some(v => v.place === port && v.locator === his.locator), "both journeys tell the same meeting");
       continue;
     }
     if (r.id === "inherent-vice.must_be_co_located.1") {
@@ -951,12 +974,13 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       continue;
     }
     if (r.id === "sorcerers-house.must_be_co_located.1") {
-      // The Hall was renamed to the canonical Living Room on the elevation sheet.
-      const [bax, winker] = require("../data/sorcerers-house/book-01.json").routes;
-      const room = "Living Room";
+      // Bax sleeps in the living room, and there the fox comes to him as a woman. She does not say who she is.
+      const { routes } = require("../data/sorcerers-house/book-01.json");
+      const room = "Living Room", visit = routes.flatMap(route => route.visits).find(v => v.place === room);
       assert.ok(gazetteer.settlements[room]);
-      assert.ok(bax.stops.includes(room), "Bax stops in the Living Room");
-      assert.ok(winker.stops.includes(room), "Winkle / Winker stops in the Living Room");
+      const { scenes } = require("../sources/sorcerers-house/scenes.json");
+      const scene = scenes.find(s => s.locator === visit.locator && s.place_ids.includes("bh-living-room"));
+      assert.deepEqual([...scene.entity_ids].sort(), ["bax_dunn", "winkle_winker"]);
       continue;
     }
     if (r.id === "solar-cycle.must_be_co_located.2") {
@@ -972,23 +996,22 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       continue;
     }
     if (r.id === "wizard-knight.must_be_co_located.1") {
-      // Rebuilt seven-worlds cutaway keeps Mythgarthr thresholds distinct from bundled Irringsmouth & Celidon,
-      // and follows Sir Able continuously across Aelfrice Forest (arrival, knighting, and late Toug recovery).
-      const routes = require("../data/wizard-knight-worlds/books/wk-01.json").routes;
-      const shore = "Aelfrice Forest";
-      assert.ok(gazetteer.settlements[shore]);
-      assert.equal(routes[0].name, "Sir Able of the High Heart");
-      assert.ok(routes[0].stops.filter((s) => s === shore).length >= 2, "Continuous Book 1 Able crosses Aelfrice Forest on arrival and Toug recovery");
-      assert.ok(routes.find((rt) => rt.name === "Sir Toug").stops.includes(shore), "Sir Toug shares Aelfrice Forest");
+      // Able takes Toug along into Aelfrice, and finds him there again years later.
+      const { itineraries } = require("../sources/wizard-knight/itineraries.json");
+      const [able, toug] = ["the-knight/able_art", "the-knight/toug"].map(id => byId(itineraries, id).visits
+        .filter(v => v.place_id === "aelfrice-forest").map(v => v.scene_id));
+      assert.ok(gazetteer.settlements["the forest of Aelfrice"]);
+      assert.ok(toug.length >= 2 && toug.filter(id => able.includes(id)).length >= 2, "both are there on two occasions");
       continue;
     }
     if (r.id === "wizard-knight.must_be_co_located.2") {
-      const b1 = require("../data/wizard-knight-mythgarthr/books/wk-01.json").routes;
-      const b2 = require("../data/wizard-knight-mythgarthr/books/wk-02.json").routes;
+      // The embassy sets out from the king’s city before the first book shows it. In the second the king and Able are there.
+      const { routes } = require("../data/wizard-knight-mythgarthr/books/wk-02.json");
       const city = "Kingsdoom";
-      assert.ok(gazetteer.settlements[city]);
-      assert.ok(b1.some((rt) => rt.stops.includes(city)), "Book 1 embassy route departs Kingsdoom");
-      assert.ok(b2.some((rt) => rt.stops.includes(city)), "Book 2 campaign route enters Kingsdoom");
+      assert.ok(gazetteer.estimates[city]);
+      for (const name of ["Sir Able of the High Heart", "King Arnthor"]) {
+        assert.ok(routes.find(route => route.name === name).stops.includes(city), `${name} is in ${city}`);
+      }
       continue;
     }
     if (r.id === "red-rising.must_be_co_located.3") {
@@ -1003,7 +1026,7 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const [file, ref] = (corrected[operand] ?? operand).split("#");
       return pointer(require(`../data/${r.sheet}/${file}`), ref);
     });
-    assert.ok(gazetteer[r.index][r.place], r.id);
+    assert.ok(gazetteer[r.index][r.place] || require(`../data/${r.sheet}/map.json`).standard === 3 && gazetteer.estimates[r.place], r.id);
     if (r.id === "firefall.must_be_co_located.1") {
       assert.deepEqual(stops, ["Earth", "Siri Keeton Return Drift"]);
       const siri = require("../data/firefall/ff-01.json").routes[1];

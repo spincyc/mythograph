@@ -93,11 +93,11 @@ test("the plate index and Canvas select the same witness and trace, including Ad
   let trace;
   const mr = {
     $, style: "parchment", esc: String, clamp: Math.max, viewW: 1400, viewH: 960, scale: 1, x: 0, y: 0,
-    drawerInsetLeft: () => 0, fit() {}, clampBoxToWorldAndPanel: b => b,
+    drawerInsetLeft: () => 0, fit() {}, clampBoxToWorldAndPanel: b => b, roomyBox: b => b,
     handleDynamicHit(hit) { trace = hit.item.meta.clickPatch; },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/reader/journeys-ui"), "utf8"),
-    { _MR: mr, window: { innerWidth: 1400 } });
+    { _MR: mr, document: {}, window: { innerWidth: 1400 } });
   mr.bindJourneyEvents();
   for (const w of worlds) {
     mr.data = w;

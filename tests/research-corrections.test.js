@@ -91,19 +91,21 @@ test("The final disappearance in Blood Meridian stays uncounted", () => {
 });
 
 test("Bax reports the deed twice, while the final signature stays disputed", () => {
-  const { spec, sources } = require("../data/sorcerers-house-letters/geography.json");
-  const mark = id => spec.find(m => m.id === id);
-  const l02 = mark("l02");
-  const l34 = mark("l34");
-  assert.match(l02.note, /deed from Martha Murrey/);
-  assert.match(l34.note, /GEAS.*Martha to admit/i);
-  assert.ok(l02.refs.some(i => /Letter 2/.test(sources[i])), "Letter 2 cites primary Letter 2");
-  assert.ok(l34.refs.some(i => /Letter 34/.test(sources[i])), "Letter 34 cites primary Letter 34");
-  const l44 = mark("l44");
-  assert.match(l44.name, /Signed George/);
-  assert.match(l44.note, /authorship is disputed/);
-  assert.match(mark("swap-voice").note, /scholar Baxter Dunn/);
-  assert.match(mark("u45-compiler").note, /empty sword cabinet/);
+  const { byId } = require("../tools/kit/source").loadSourceGroup("sorcerers-house");
+  const given = byId.events.get("sh-squat-deed"), explained = byId.events.get("sh-how-he-knew");
+  assert.match(given.locator, /^Letter 2,/);
+  assert.match(given.note, /Martha gives him the deed/);
+  assert.match(explained.locator, /^Letter 34,/);
+  assert.match(explained.note, /Martha owns that she gave him the house/);
+  const last = byId.items.get("l44");
+  assert.match(last.name, /Signed George/);
+  assert.equal(byId.epistemic_threads.get("ep-letter44-twin-swap").certainty, "disputed");
+  // The clues for either twin stand on the sheet, and the compiler finds only an empty cabinet.
+  const { routes, sources } = require("../data/sorcerers-house-letters/book-01.json");
+  const visit = id => routes.flatMap(r => r.visits).find(v => v.id === id);
+  assert.match(visit("bax/hands").note, /one with each hand/);
+  assert.match(visit("after/cabinet").note, /empty cabinet/);
+  assert.ok(visit("after/cabinet").refs.some(i => /Compiler’s Note/.test(sources[i])));
 });
 
 test("The flood north of Culvern follows the earlier fighting at Silver Lake", () => {

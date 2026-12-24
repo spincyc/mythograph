@@ -21,6 +21,7 @@ function intersects(b, [left, top, right, bottom]) {
 test("every genealogy tour places each distinct stop beside a card, clear of all cards", () => {
   for (const id of genealogies) {
     const data = chart(id);
+    if (data.geography.chart !== "genealogy") continue; // a painting of a family has no cards
     const cards = map.prepareWorld(data).nodes.map(({ _rect: r }) => [r.x, r.y, r.x + r.w, r.y + r.h]);
     for (const route of data.books.flatMap((b) => b.routes)) {
       const box = trips.bounds(data, [route]);

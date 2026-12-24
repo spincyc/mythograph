@@ -75,7 +75,7 @@ test("the board fits each revealed path clear of the open note and the explorer"
         drawerToggle: { hidden: !mobile, offsetTop: 8, offsetHeight: 34 },
       };
       const reader = {
-        viewW, viewH, world: [0, 0, 1400, 960], $: id => ui[id],
+        viewW, viewH, world: [0, 0, 1400, 960], $: id => ui[id], clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
         dom: { main: {}, drawer: { classList: { contains: () => mobile } } },
       };
       vm.runInNewContext(compositor, { _MR: reader, window: { innerWidth: viewW }, requestAnimationFrame: () => 1 });

@@ -11,6 +11,8 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
   for (const id of ["second-apocalypse","covenant","elric","empire-of-salt","green-bone","wizard-knight","gormenghast","babel"]) {
     const g = data(id);
     const vols = books(id);
+    // A painted sheet may show scenes that none of its tours visits.
+    const painted = data(id, "map.json").standard === 3;
     const titles = new Set(vols.map((b) => b.title));
     function sourced(item) {
       assert.ok(
@@ -19,12 +21,12 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
       );
     }
     sourced(g.chronology);
-    for (const entry of [...g.events, ...g.links, ...g.sessions || [], ...g.spans]) {
+    for (const entry of [...g.events, ...g.links, ...g.sessions || [], ...g.spans || []]) {
       assert.ok(entry.books.length && entry.books.every((s) => titles.has(s)), id + " " + entry.id);
     }
     for (const e of g.events) {
       sourced(e);
-      assert.ok(e.locator.startsWith(e.books[0] + " · "), e.id);
+      assert.ok(e.locator.startsWith(e.books[0] + (painted ? ", Ch. " : " · ")), e.id);
     }
     for (const s of g.sessions || []) {
       const e = event(id, s.eventId);
@@ -39,10 +41,12 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
     }
     for (const book of vols) {
       const expected = new Set(g.events.filter((e) => e.books.includes(book.title)).map((e) => e.name));
-      assert.deepEqual(new Set(book.routes[0].stops), expected, book.title);
+      if (!painted) assert.deepEqual(new Set(book.routes[0].stops), expected, book.title);
       assert.ok(expected.size >= 4, book.title);
+      // A tour of a painted sheet may end in a later volume, and the reader hides that stop until it is read.
+      const told = painted ? new Set(g.events.map((e) => e.name)) : expected;
       for (const r of book.routes) {
-        assert.ok(r.stops.every((s) => expected.has(s)), book.title + " " + r.name);
+        assert.ok(r.stops.every((s) => told.has(s)), book.title + " " + r.name);
         assert.ok(r.refs.length && r.refs.every((n) => book.sources[n]));
       }
     }
@@ -84,7 +88,10 @@ test("Independent witnesses and framing devices keep their own dates", () => {
   assert.ok(event("babel", "bab-adam-nebos-trial").t < event("babel", "bab-pelphia-secret").t);
   assert.equal(books("babel")[3].routes[0].stops[0], event("babel", "bab-adam-nebos-trial").name);
   assert.match(event("wizard-knight", "wk-k-three-years").name, /Three years/i);
-  assert.match(event("wizard-knight", "wk-w-able-returns").note, /two Mythgarthr months/i);
+  // Able counts twenty years in Skai and his friends a few days, and the thread between the two scenes says so.
+  const skai = link("wizard-knight", "wk-w-20yr-skai", "wk-w-able-returns");
+  assert.equal(skai.kind, "time-jump");
+  assert.match(skai.note, /about twenty years.*a few days/);
   assert.match(event("gormenghast", "gh-flay-swelter").date, /Four nights/);
   assert.match(event("gormenghast", "gh-fuchsia").note, /slips/);
 });

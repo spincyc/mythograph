@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { compile, library } = require("../tools/data");
+const { proved } = require("../tools/compiled");
 const { plan, sheets } = require("../tools/export");
 const { renderHTML, renderThumbSVG, plateBudget, plateLimit, buildSite } = require("../tools/build");
 const journeys = require("../atlas/journeys");
@@ -64,25 +65,29 @@ test("shape and data omissions compile to a complete offline map with no raster 
 
 test("every library plate is complete, repeatable and within the budget for its kind", (t) => {
   const { worlds } = compile();
-  assert.equal(worlds.length, 773);
+  assert.ok(worlds.length >= 773);
   const largest = {};
+  // A plate that passed and has not changed since is not drawn again. A fresh checkout draws them all.
   for (const world of worlds) {
-    const svg = renderThumbSVG(world);
-    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
-    assert.equal(new Set(ids).size, ids.length, world.id + " duplicate thumbnail ID");
-    for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) {
-      assert.ok(ids.includes(ref), world.id + " missing thumbnail reference " + ref);
-    }
-    const paint = [...svg.matchAll(/ class="(paint[0-9a-z]+)"/g)].map(m => m[1]);
-    const rules = [...svg.matchAll(/\.(paint[0-9a-z]+)\{([^}]+)\}/g)];
-    assert.deepEqual(new Set(paint), new Set(rules.map(m => m[1])), world.id);
-    for (const [, , declarations] of rules) assert.doesNotMatch(declarations, /font-size|letter-spacing/);
-    if (world.id === "poe") assert.ok(paint.length > 1000 && rules.length < paint.length / 2);
-    const bytes = Buffer.byteLength(svg, "utf8");
+    const bytes = proved("plate", world.id, ["tools/build.js", "tests/platform.test.js"], () => {
+      const svg = renderThumbSVG(world);
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(new Set(ids).size, ids.length, world.id + " duplicate thumbnail ID");
+      for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) {
+        assert.ok(ids.includes(ref), world.id + " missing thumbnail reference " + ref);
+      }
+      const paint = [...svg.matchAll(/ class="(paint[0-9a-z]+)"/g)].map(m => m[1]);
+      const rules = [...svg.matchAll(/\.(paint[0-9a-z]+)\{([^}]+)\}/g)];
+      assert.deepEqual(new Set(paint), new Set(rules.map(m => m[1])), world.id);
+      for (const [, , declarations] of rules) assert.doesNotMatch(declarations, /font-size|letter-spacing/);
+      if (world.id === "poe") assert.ok(paint.length > 1000 && rules.length < paint.length / 2);
+      const size = Buffer.byteLength(svg, "utf8");
+      assert.ok(size < plateLimit(world), `${world.id} plate takes ${size} bytes`);
+      assert.equal(renderThumbSVG(world), svg, `${world.id} thumbnail is deterministic`);
+      return size;
+    });
     const { chart } = world.geography;
     if (!(largest[chart]?.bytes > bytes)) largest[chart] = { id: world.id, bytes };
-    assert.ok(bytes < plateLimit(world), `${world.id} plate takes ${bytes} bytes`);
-    assert.equal(renderThumbSVG(world), svg, `${world.id} thumbnail is deterministic`);
   }
   t.diagnostic("Largest plates: " + JSON.stringify(largest));
 });
@@ -1460,7 +1465,8 @@ test("Genealogy and timeline geometry across collections and companions", () => 
           `${d}: event label overlap ${g.events[i].id} vs ${g.events[j].id}`,
         );
       }
-      if (g.archetype !== "warp" && g.events[i].t !== undefined && !g.events[i].prologue) {
+      // A painted timeline runs along its own path, which may turn back.
+      if (mapJson.standard !== 3 && g.archetype !== "warp" && g.events[i].t !== undefined && !g.events[i].prologue) {
         for (let j = i + 1; j < g.events.length; j++) {
           if (g.events[j].t !== undefined && !g.events[j].prologue) {
             if (g.events[i].t < g.events[j].t - 0.1) assert.ok(g.events[i].at[0] <= g.events[j].at[0] + 0.5, `${d}: X(t) inversion`);

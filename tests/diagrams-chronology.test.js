@@ -5,7 +5,7 @@ const load = (id, file = "geography.json") => require("../data/" + id + "-timeli
 const event = (g, id) => g.events.find((e) => e.id === id);
 const link = (g, from, to) => g.links.find((l) => l.from === from && l.to === to);
 
-test("Each chronology and its links point to identifiable scenes, and the volume tour covers its own events", () => {
+test("Each chronology and its links point to identifiable scenes, and the volume tour keeps to its own events", () => {
   for (const id of ["firefall", "rifters", "sun-eater", "dark", "solar-cycle", "pirate-freedom"]) {
     const g = load(id);
     for (const item of [...g.events, ...g.links, g.chronology]) {
@@ -13,10 +13,14 @@ test("Each chronology and its links point to identifiable scenes, and the volume
       assert.ok(item.refs.length > 0);
       for (const index of item.refs) assert.match(g.sources[index], /^https?:\/\/|; checked against an unofficial |\([^)]*\d{4}[^)]*\)/);
     }
-    for (const file of load(id, "map.json").books) {
+    const { books, standard } = load(id, "map.json");
+    for (const file of books) {
       const { title, routes } = load(id, file);
       const events = g.events.filter((e) => e.books.includes(title));
-      assert.deepEqual(new Set(routes[0].stops), new Set(events.map((e) => e.name)), title);
+      const names = new Set(events.map((e) => e.name));
+      // A painted sheet may show scenes that no tour visits. Every stop of its tours is still one of them.
+      if (standard === 3) for (const r of routes) assert.deepEqual(r.stops.filter((s) => !names.has(s)), [], `${title}: ${r.name}`);
+      else assert.deepEqual(new Set(routes[0].stops), names, title);
     }
   }
 });

@@ -24,9 +24,11 @@ test("Each scene has evidence, a locator and a stop in the correct volume", () =
     }
     for (const book of books) {
       const stops = g.events.filter(e => e.books.includes(book.title)).map(e => e.name);
-      assert.deepEqual([...book.routes[0].stops].sort(), stops.sort(), book.title);
+      // A painted sheet may show scenes that none of its tours visits, and its tours go through several volumes.
+      const painted = require("../data/" + id + "-timeline/map.json").standard === 3;
+      if (!painted) assert.deepEqual([...book.routes[0].stops].sort(), stops.sort(), book.title);
       for (const route of book.routes) {
-        for (const stop of route.stops) assert.ok(stops.includes(stop), book.title + " / " + stop);
+        for (const stop of route.stops) assert.ok(painted ? g.events.some(e => e.name === stop) : stops.includes(stop), book.title + " / " + stop);
         for (const i of route.refs) assert.ok(book.sources[i], route.name);
       }
     }
@@ -78,14 +80,14 @@ test("The return to Normandy follows the damaged Avignon, with no assumed reset"
   assert.ok(!g.links.some(l => l.kind === "time-loop"));
 });
 
-test("Coldfire uses the author's A.S. calendar and separates the two family massacres", () => {
-  const { event, books } = sheet("coldfire");
-  assert.equal(event("cf-casca-sacrifice").date, "Day 13 (0/1 A.S.)");
-  assert.equal(event("cf-schism").date, "c. 315 A.S.");
-  assert.equal(event("cf-dominion-amoril").date, "613 A.S.");
-  assert.ok(event("cf-merentha-sacrifice").t < event("cf-merentha-massacre").t);
-  assert.ok(event("cf-mount-shaitan").t < event("cf-riven-born").t);
-  assert.equal(books[3].routes[0].stops[0], event("cf-casca-sacrifice").name);
+test("Coldfire tells its sacrifices in order and gives a year only where the books do", () => {
+  const { event, g } = sheet("coldfire");
+  assert.equal(event("cf-casca-sacrifice").date, "Day 13 of the first year, as true night falls");
+  assert.match(event("cf-dominion-amoril").date, /^Year 613/);
+  const order = ["cf-casca-sacrifice", "cf-leo-sacrifice", "cf-merentha-sacrifice", "cf-dominion-amoril", "cf-senzei", "cf-wtnf-prince-bound", "cf-mount-shaitan", "cf-cos-black-ridge-dawn"].map(id => event(id).t);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  // The author's notes give years to the Revival and to the schism. No book does.
+  for (const e of g.events) assert.doesNotMatch(e.date || "", /\b(?:305|315|418|673|719)\b/, e.id);
 });
 
 test("Cugel goes into deep time and back before the pilgrims, then loses a spell and travels north", () => {

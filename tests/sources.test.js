@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const S = require("../tools/kit/source");
 const { loadSchemas } = require("../tools/kit/schema");
-const { checkSources, makeLocatorReader, documentRecords, isValidCitation } = require("../tools/check-sources");
+const { checkSources, literals, makeLocatorReader, documentRecords, isValidCitation } = require("../tools/check-sources");
 
 const ROOT = path.resolve(__dirname, "..");
 const groups = Object.keys(S.loadRegistry().groups);
@@ -40,6 +40,19 @@ function copy(t) {
 }
 
 const journey = (d) => d.itineraries[0].visits;
+// A stop in a scene with one place and with company, told by an event, which stays such a stop whatever is corrected in the sources.
+const HOME = path.join(ROOT, "sources", G);
+const told = read(path.join(HOME, "chronology.json")).events, scenes = new Map(read(path.join(HOME, "scenes.json")).scenes.map((s) => [s.id, s]));
+const [STOP, HERE, WHO] = read(path.join(HOME, "itineraries.json")).itineraries.flatMap((it) => it.visits.map((v) => [v, scenes.get(v.scene_id), it.traveler_ids[0]]))
+  .find(([v, s, who]) => s?.place_ids?.length === 1 && s.place_ids[0] === v.place_id && !v.allow && !s.allow && s.entity_ids.length > 2 && s.entity_ids.includes(who) && told.some((e) => e.scene_id === s.id));
+const ELSEWHERE = "mercia", OTHER = told.map((e) => scenes.get(e.scene_id)).find((s) => s && s.work_id !== HERE.work_id);
+const stop = (d) => d.itineraries.flatMap((it) => it.visits).find((v) => v.id === STOP.id);
+// A thing that goes from one named hand to the next.
+const CHAIN = read(path.join(HOME, "structures.json")).custody_chains.find((one) => one.transitions.length > 2 && one.transitions.every((s) => s.from.id && s.to.id) && one.transitions[1].to.id === one.transitions[2].from.id);
+const STRANGER = read(path.join(HOME, "entities.json")).entities.find((e) => !JSON.stringify(CHAIN).includes(e.id));
+const typed = (c, code) => fs.appendFileSync(path.join(c.generatorsDir, G, "timeline.js"), `\n${code}\n`);
+const turned = (list, key) => { const first = list[0][key]; list.forEach((r, i) => (r[key] = i + 1 < list.length ? list[i + 1][key] : first)); };
+const crowned = (d) => d.unions.find((u) => u.child_ids?.length);
 
 // What the review planted, and the words the checker must answer with.
 const PLANTED = [
@@ -60,6 +73,7 @@ const PLANTED = [
   ["a marriage to nobody", (c) => c.source("entities", (d) => (d.unions[0].partner_ids[0] = "nobody")), /"nobody", which is not in entities/],
   ["an event on no track", (c) => c.source("chronology", (d) => (d.events[0].track_id = "notrack")), /"notrack", which is not in tracks/],
   ["an event in no era", (c) => c.source("chronology", (d) => (d.events[0].era_id = "noera")), /"noera", which is not in eras/],
+  ["an event of an unknown kind", (c) => c.source("chronology", (d) => (d.events[0].kind = "picnic")), /an event cannot be "picnic"/],
   ["an event with a stranger", (c) => c.source("chronology", (d) => (d.events[0].people = [{ entity_id: "nobody" }])), /"nobody", which is not in entities/],
   ["an event of another book", (c) => c.source("chronology", (d) => (d.events[0].work_ids = ["war-and-peace"])), /unknown volumes "war-and-peace"/],
   ["an event named by title", (c) => c.source("chronology", (d) => (d.events[0].books = ["War and Peace"])), /books is not a field/],
@@ -103,6 +117,45 @@ const PLANTED = [
   ["a new road on the terrain", (c) => c.sheet(`${FIRST}/land`, (d) => (d.roads[0].name = "Highway of Atlantis")), /prints "Highway of Atlantis"/],
   ["a fact typed into a renderer", (c) => fs.appendFileSync(path.join(c.generatorsDir, G, "timeline.js"), '\nconst NOTE = { name: "Duel at Dawn", note: "The hero dies at dawn beside the northern gate." };\n'), /types "Duel at Dawn"/],
   ["a renderer that never loads sources", (c) => fs.writeFileSync(path.join(c.generatorsDir, G, "extra.js"), "module.exports = { places: {} };\n"), /extra\.js: never loads sources/],
+  ["a son who is his father's father", (c) => c.source("entities", (d) => { const u = crowned(d); d.relationships.push({ ...d.relationships[0], id: "new", from_id: u.child_ids[0], to_id: u.partner_ids[0], kind: "biological" }); }), /is both ancestor and descendant of/],
+  ["a second set of birth parents", (c) => c.source("entities", (d) => { const u = crowned(d); d.unions.push({ ...u, id: "new", partner_ids: d.unions.find((one) => one !== u).partner_ids }); }), /is already the child of/],
+  ["a third birth parent", (c) => c.source("entities", (d) => { const u = crowned(d); const [from] = d.entities.map((e) => e.id).filter((id) => ![...u.partner_ids, ...u.child_ids].includes(id)); d.relationships.push({ ...d.relationships[0], id: "new", from_id: from, to_id: u.child_ids[0], kind: "biological" }); }), /already has the birth parents/],
+  ["an event outside its era", (c) => c.source("chronology", (d) => (d.events[0].t += 5000)), /outside its era/],
+  ["an event given another era", (c) => c.source("chronology", (d) => (d.events[0].era_id = d.eras.at(-1).id)), /outside its era/],
+  ["a visit at a place its scene does not have", (c) => c.source("itineraries", (d) => (stop(d).place_id = ELSEWHERE)), new RegExp(`is at ${ELSEWHERE}, but the scene ${HERE.id} is at`)],
+  ["a visit given another scene", (c) => c.source("itineraries", (d) => (stop(d).scene_id = OTHER.id)), new RegExp(`cites no unit of its scene ${OTHER.id}`)],
+  ["a traveller missing from the scene", (c) => { c.source("scenes", (d) => { const s = d.scenes.find((one) => one.id === HERE.id); s.entity_ids = s.entity_ids.filter((id) => id !== WHO); }); c.source("chronology", (d) => { for (const e of d.events) if (e.scene_id === HERE.id) e.people = e.people.filter((p) => p.entity_id !== WHO); }); }, new RegExp(`${WHO} is not in the scene ${HERE.id}`)],
+  ["the places of all scenes moved on by one", (c) => c.source("scenes", (d) => { const own = d.scenes.filter((s) => s.place_ids); turned(own, "place_ids"); own.forEach((s) => (s.place_id = s.place_ids[0])); }), /but the scene \S+ is at/],
+  ["the people of all scenes moved on by one", (c) => c.source("scenes", (d) => turned(d.scenes.filter((s) => s.entity_ids), "entity_ids")), /is present, but not in the scene/],
+  ["someone only mentioned who stands in the scene", (c) => c.source("chronology", (d) => (d.events[0].people[0].role = "mentioned")), /is only mentioned, but the scene/],
+  ["a person of the scene the event leaves out", (c) => c.source("chronology", (d) => d.events[0].people.shift()), /leaves out/],
+  ["a scene of two places without a main one", (c) => c.source("scenes", (d) => delete d.scenes.find((s) => s.place_ids?.length > 1).place_id), /does not say which is the main one/],
+  ["a main place the scene does not have", (c) => c.source("scenes", (d) => (d.scenes.find((s) => s.place_ids?.length === 1).place_id = "mercia")), /its main place mercia is not in place_ids/],
+  ["custody told backwards", (c) => c.source("structures", (d) => d.custody_chains.forEach((chain) => chain.transitions.reverse())), /starts with .* but step \d ended with/],
+  ["a holder nobody passed the thing to", (c) => c.source("structures", (d) => (d.custody_chains.find((one) => one.id === CHAIN.id).transitions[2].from = { id: STRANGER.id, label: STRANGER.name })), /step 3 starts with "[^"]+", but step 2 ended with "[^"]+"/],
+  ["the reading order turned round", (c) => c.source("manifest", (d) => { const n = d.volumes.length + 1; d.volumes.forEach((v) => (v.order = n - v.order)); }), /is read before .* but its scenes are told after/],
+  ["evidence from a volume after the record is shown", (c) => c.source("entities", (d) => { const r = d.relationships.find((one) => one.id === "rel-25"); r.refs = r.refs.slice(0, 1); }), /names Crown of Shadows, but the record shows from Black Sun Rising on/],
+  ["an exception nobody needs", (c) => c.source("chronology", (d) => (d.events[0].allow = { era: "The year is counted from another start here." })), /allow\.era excuses nothing/],
+  ["an exception that says nothing", (c) => c.source("chronology", (d) => Object.assign(d.events[0], { t: 9999, allow: { era: "It is so." } })), /is no reason/],
+  ["one reason pasted onto many records", (c) => c.source("chronology", (d) => d.events.slice(0, 5).forEach((e) => Object.assign(e, { t: 9999, allow: { era: "The year is counted from another start here." } }))), /5 records give the one reason/],
+  ["one reason with each record's own name in it", (c) => c.source("chronology", (d) => d.events.forEach((e) => { e.era_id = d.eras.find((era) => e.t < era.t0 || e.t > era.t1).id; e.allow = { era: `${e.name} lies outside its era on purpose.` }; })), /records give the one reason/],
+  ["a different reason for every event", (c) => c.source("chronology", (d) => { const words = "red blue green black white grey brown pink gold rose".split(" "); d.events.forEach((e, i) => { e.era_id = d.eras.find((era) => e.t < era.t0 || e.t > era.t1).id; e.allow = { era: `The ${words[i % 8]} clock of ${words[(i >> 3) % 8]} sand of ${words[i >> 6]} runs otherwise here.` }; }); }), /events break the rule era with a reason, and \d+ may/],
+  ["people who cite every chapter", (c) => c.source("entities", (d) => { const all = read(path.join(c.sourcesDir, G, "manifest.json")).volumes.flatMap((v) => v.units.map((u) => u.cite_id)); d.entities.forEach((e) => (e.refs = [...new Set([...e.refs, ...all])])); }), /cites 170 units, and its locator .* names \d+ of them/],
+  ["every journey told from its end", (c) => c.source("itineraries", (d) => d.itineraries.forEach((it) => { it.visits.reverse(); it.visits.forEach((v, i) => (v.seq = i + 1)); })), /is after \S+, but its scene \S+ happens before/],
+  ["a journey without scenes told from its end", (c) => c.source("itineraries", (d) => { const it = d.itineraries.reduce((a, b) => (b.visits.length > a.visits.length ? b : a)); it.visits.reverse(); it.visits.forEach((v, i) => { v.seq = i + 1; delete v.scene_id; }); }), /as most of this journey does/],
+  ["the clock turned round inside each era", (c) => c.source("chronology", (d) => { for (const era of d.eras) { const own = d.events.filter((e) => e.era_id === era.id), t = own.map((e) => e.t).reverse(); own.forEach((e, i) => (e.t = t[i])); } }), /but the story has it after/],
+  ["the story turned round", (c) => { const n = read(path.join(c.sourcesDir, G, "scenes.json")).scenes.length + 1; for (const [file, list] of [["scenes", "scenes"], ["chronology", "events"]]) c.source(file, (d) => d[list].forEach((s) => (s.story_order = n - s.story_order))); }, /but the story has it after/],
+  ["scenes that are only counted", (c) => c.source("scenes", (d) => d.scenes.forEach((s, i) => (s.title = `Scene ${i + 1}`))), /records share the title "Scene 1"/],
+  ["one note for every visit", (c) => c.source("itineraries", (d) => d.itineraries.forEach((it) => it.visits.forEach((v) => (v.note = "He is here.")))), /records share the note "He is here\."/],
+  ["a position hidden in ext", (c) => c.source("structures", (d) => ((d.items ||= []).push({ id: "new", name: "New", category: "x", ext: { pos: "120,40" } }))), /ext\.pos contains a position/],
+  ["a colour hidden in ext", (c) => c.source("structures", (d) => ((d.items ||= []).push({ id: "new", name: "New", category: "x", ext: { hue: "rebeccapurple" } }))), /ext\.hue contains a colour/],
+  ["a false author on a sheet", (c) => c.sheet(`${FIRST}/map`, (d) => (d.author = "Jane Nobody")), /prints "Jane Nobody"/],
+  ["an invented name on a sheet", (c) => c.sheet(`${CLOCK}/geography`, (d) => (d.events[0].name = "The Lord of Nowhere")), /prints "The Lord of Nowhere"/],
+  ["a fact under a key nobody has met", (c) => c.sheet(`${CLOCK}/geography`, (d) => (d.events[0].rumour = "He never died at all.")), /prints "He never died at all\."/],
+  ["a country nobody named on a map", (c) => c.sheet(`${FIRST}/places`, (d) => (d.titles.LEMURIA = { at: [1, 1], kind: "polity" })), /draws "LEMURIA", which is no place or region/],
+  ["a fact in single quotes", (c) => typed(c, "const NOTE = { name: 'Duel at Dawn' };"), /types "Duel at Dawn"/],
+  ["a fact in a template", (c) => typed(c, "const NOTE = (who) => ({ text: `${who} dies at dawn beside the northern gate` });"), /types " dies at dawn beside the northern gate"/],
+  ["a renderer that loads a finished sheet", (c) => typed(c, `const old = () => require("../../../data/${CLOCK}/geography.json");`), /a finished sheet; facts come from sources/],
   ["a missing sheet", (c) => fs.rmSync(path.join(c.dataDir, CLOCK), { recursive: true }), /the sheet is missing/],
 ];
 
@@ -128,6 +181,56 @@ test("a sheet edited by hand, even with words from sources, differs from its gen
   c.sheet(`${CLOCK}/geography`, (d) => ([d.events[0].note, d.events[1].note] = [d.events[1].note, d.events[0].note]));
   assert.deepEqual(c.check().errors, []);
   assert.match(c.check({ generate: true }).errors.join("\n"), /geography\.json: differs from what the generator writes/);
+});
+
+test("a generator that reads its own last output fails", (t) => {
+  for (const read of [`require("node:fs").readFileSync(require("node:path").join(process.env.HERE, "map.json"))`, `require(process.env.HERE + "/map.json")`]) {
+    const c = copy(t);
+    process.env.HERE = path.join(c.dataDir, CLOCK);
+    t.after(() => delete process.env.HERE);
+    typed(c, read + ";");
+    assert.match(c.check({ generate: true }).errors.join("\n"), /the generator reads .*map\.json, a finished sheet/);
+  }
+});
+
+test("an honest exception with a reason passes, and a room stands for its house", (t) => {
+  const c = copy(t);
+  c.source("chronology", (d) => Object.assign(d.events[0], { t: -9999, allow: { era: "The ship counts its own years, and nobody on Erna shares them." } }));
+  c.source("geography", (d) => d.places.push({ ...d.places.find((p) => p.id === HERE.place_id), id: "room-of-the-stop", name: "The Room of the Stop", aliases: [], within_id: HERE.place_id }));
+  c.source("itineraries", (d) => (stop(d).place_id = "room-of-the-stop"));
+  assert.deepEqual(c.check().errors.filter((e) => /allow|outside its era/.test(e) || e.includes(HERE.id)), []);
+});
+
+test("a step back in time, a full citation list and a few such reasons are honest when they are explained", (t) => {
+  const c = copy(t);
+  const all = read(path.join(c.sourcesDir, G, "manifest.json")).volumes[0].units.map((u) => u.cite_id).slice(0, 12);
+  c.source("entities", (d) => { const e = d.entities.find((one) => one.id === "damien-vryce"); e.refs = [...new Set([...e.refs, ...all])]; e.locator = "Black Sun Rising, Ch. 1"; });
+  const cites = () => c.check().errors.filter((e) => /damien-vryce: cites/.test(e)).length;
+  const before = cites();
+  c.source("entities", (d) => (d.entities.find((one) => one.id === "damien-vryce").allow = { cites: "He is on nearly every page of the first volume." }));
+  assert.deepEqual([before, cites()], [1, 0]);
+  assert.ok(Object.values(S.loadRegistry().groups).length > 0);
+  for (const group of groups) assert.deepEqual(checkSources({ group, generate: false }).errors.filter((e) => /allow|break the rule|share the/.test(e)), [], group);
+});
+
+test("before there are sheets the facts are checked alone, and one volume at a time", (t) => {
+  const c = copy(t);
+  fs.rmSync(c.dataDir, { recursive: true });
+  fs.rmSync(c.generatorsDir, { recursive: true });
+  assert.deepEqual(c.check({ facts: true }).errors, []);
+  c.source("manifest", (d) => { const v = d.volumes.find((one) => one.work_id === "dominion"); for (let i = 0; i < 40; i++) v.units.push({ ...v.units[0], unit: `extra-${i}`, label: `Extra ${i}`, cite_id: `extra-${i}` }); });
+  c.source("citations", (d) => { for (let i = 0; i < 40; i++) d.sources[`extra-${i}`] = `${Object.values(d.sources)[0]} ${i}`; });
+  assert.match(c.check({ facts: true }).errors.join("\n"), /dominion: records cite \d+ of \d+ units/);
+  assert.deepEqual(c.check({ facts: true, work: "crown-of-shadows" }).errors, []);
+  assert.match(c.check({ facts: true, work: "nowhere" }).errors.join("\n"), /has no volume nowhere/);
+});
+
+test("the strings of a renderer are read whatever their quotes, and code is not", () => {
+  const said = (code) => literals(code).map((one) => one.text).filter(Boolean);
+  assert.deepEqual(said(`a("one", 'two "x"', \`three \${b("four")} five\`); // "no"\n/* 'no' */`), ["one", 'two "x"', "three ", "four", " five"]);
+  assert.deepEqual(said(`x.replace(/["'\`]/g, "six"); y = a / b; z = "se\\u0076en";`), ["six", "seven"]);
+  assert.deepEqual(literals("fail(`bad ${x} here`)").map((one) => one.calls.at(-1)), ["fail", "fail"]);
+  assert.equal(literals("({ note: 'dies' })").find((one) => one.text).key, "note");
 });
 
 test("a check that looked at nothing fails", (t) => {
@@ -225,6 +328,16 @@ test("a name two places share throws unless it is declared, and then only ids wo
   assert.throws(() => load().placeByName.get(name), /is shared by .*; use an id/);
 });
 
+test("events show those on stage, name the others' roles, and begin with the main place", () => {
+  const g = S.loadSourceGroup(G);
+  const drawn = read(path.join(ROOT, "data", CLOCK, "geography.json")).events, shown = drawn.find((one) => one.roles);
+  const e = g.byId.events.get(shown.id), away = e.people.filter((p) => p.role);
+  assert.equal(e.place_ids[0], g.byId.scenes.get(e.scene_id).place_id);
+  for (const { entity_id } of away) assert.ok(!S.eventActors(g, CLOCK, e).includes(entity_id), "whom they only speak of is not on stage");
+  assert.deepEqual(shown.roles, Object.fromEntries(away.map((p) => [p.entity_id, p.role])));
+  assert.deepEqual(shown.place_ids, e.place_ids);
+});
+
 test("sliceSource keeps one volume and what rests on it", () => {
   const g = S.loadSourceGroup(G);
   const part = S.sliceSource(g, { work_ids: ["dominion"] });
@@ -269,6 +382,7 @@ test("sheets carry the ids and evidence of their records", () => {
   for (const group of groups) {
     const g = S.loadSourceGroup(group);
     const titles = new Set(g.manifest.volumes.map((v) => v.title));
+    const known = new Set([g.geography, g.chronology, g.entities, g.itineraries, g.structures].flatMap((part) => [...JSON.stringify(part).matchAll(/"id":"([^"]+)"/g)].map((m) => m[1])));
     for (const id of Object.keys(g.sheets)) {
       const geography = read(path.join(ROOT, "data", id, "geography.json"));
       for (const node of geography.nodes || []) assert.equal(node.entity_id, node.id, `${id} ${node.id}`);
@@ -282,7 +396,8 @@ test("sheets carry the ids and evidence of their records", () => {
       for (const r of marked) assert.ok(titles.has(r.reveal), `${id}: ${r.reveal} is no volume`);
       if (titles.size === 1) assert.equal(marked.length, 0, `${id} has one volume`);
       const names = read(path.join(ROOT, "data", id, "places.json")).ids || {};
-      for (const place of Object.values(names)) assert.ok(g.byId.places.has(place), `${id} ${place}`);
+      // A room of a cutaway may be known by what happens in it, or by who is there.
+      for (const place of Object.values(names)) assert.ok(known.has(place), `${id} ${place}`);
     }
   }
 });

@@ -47,8 +47,10 @@ test("long scale captions wrap into the rail in both clock rows", () => {
 });
 
 test("cycles give unused channels back to the event rows", () => {
-  for (const [id, top, bottom] of [["elric", false, false], ["pirate-freedom", true, false], ["dark", true, true]]) {
-    const geom = prepare(id);
+  // Dark without the links below its rows has the upper channel alone.
+  const dark = worlds.find(w => w.id === "dark-timeline").geography, low = new Set(prepare("dark").links.filter(l => l._highway === "bottom").map(l => l.label));
+  const over = { ...dark, links: dark.links.filter(l => !low.has(l.label)) };
+  for (const [id, top, bottom, geom] of [["elric", false, false, prepare("elric")], ["dark, above", true, false, timeline.prepare(over)], ["dark", true, true, prepare("dark")]]) {
     assert.equal(Boolean(geom.channels.top), top, id);
     assert.equal(Boolean(geom.channels.bottom), bottom, id);
     if (!bottom) assert.equal(geom.tracks.at(-1).yBottom, 922);

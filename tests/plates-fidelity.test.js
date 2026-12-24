@@ -106,3 +106,15 @@ test("badge placement receives visible local names, estimate markers and rotated
   const hidden = labels.layout(c, places, map.world, 1, { ...opts, showDetails: false });
   assert.equal(hidden.boxes.labels.length + hidden.boxes.markers.length, 0);
 });
+
+test("an estimate waits for its own minZoom and stays an estimate", () => {
+  const c = worlds["dune-arrakis"].styles.parchment;
+  const places = { estimates: { Oasis: [720, 610], Camp: [300, 300, 6] } };
+  const seen = (zoomRatio) => labels.layout(c, places, map.world, 1, { showDetails: true, zoomRatio }).details.map((d) => [d.name, d.kind]);
+  assert.deepEqual(seen(2), []);
+  assert.deepEqual(seen(4), [["Oasis", "estimate"]]);
+  assert.deepEqual(seen(6), [["Oasis", "estimate"], ["Camp", "estimate"]]);
+  const { places: read } = compile({ ids: ["pirate-freedom"] }).worlds[0], camp = "Buccaneer coast of Hispaniola";
+  assert.equal(read.estimates[camp][2], 6);
+  assert.ok(!read.settlements[camp]);
+});

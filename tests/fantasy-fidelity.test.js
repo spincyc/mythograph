@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { loadSourceGroup } = require("../tools/kit/source");
 
 const data = (path) => require("../data/" + path + ".json");
 const timeline = (id) => data(id + "-timeline/geography");
@@ -89,61 +90,50 @@ test("The eve of Sen’s burial opens Jade War, sixteen months after Lan’s bur
   }
 });
 
-test("Gylf and Old Man Toug join Able before his ascent to Skai", () => {
-  const landB1 = data("wizard-knight-mythgarthr/books/wk-01");
-  const comp = route(landB1, "Gylf");
-  assert.match(comp.note, /hound/);
-  const gylfVisit = comp.visits.find((v) => /Gylf/.test(v.label) && /Bodachan|hound/i.test(v.note));
-  assert.ok(gylfVisit, "Gylf’s Bodachan trade appears in Book 1");
-  cited(landB1, gylfVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 11");
-  const ableB1 = route(landB1, "Sir Able of the High Heart");
-  const oldTougVisit = ableB1.visits.find((v) => /Old Man Toug/.test(v.note));
-  assert.ok(oldTougVisit, "Old Man Toug appears before sea departure in Book 1");
-  cited(landB1, oldTougVisit, "The Knight (Tor Essentials omnibus, 2020), Chapter 12");
-  const g = timeline("wizard-knight");
-  assert.ok(event(g, "wk-k-gylf-trade").t < event(g, "wk-k-grengarm-skai").t);
-  assert.doesNotMatch(event(g, "wk-w-20yr-skai").note, /winning.*Gylf/);
+test("Gylf and old man Toug join Able before his ascent to Skai", () => {
+  const { byId } = loadSourceGroup("wizard-knight");
+  const scene = (id) => byId.events.get(id);
+  const people = (id) => scene(id).people.map((p) => p.entity_id);
+  const guide = scene("wk-k-old-toug-guide"), dog = scene("wk-k-gylf-trade"), ascent = scene("wk-k-grengarm-skai");
+  assert.ok(people(dog.id).includes("gylf") && people(dog.id).includes("bodachan_spokesman"));
+  assert.ok(people(guide.id).includes("old_man_toug"));
+  for (const e of [dog, guide]) {
+    assert.ok(e.story_order < ascent.story_order, e.name);
+    assert.ok(!people(ascent.id).includes(e === dog ? "gylf" : "old_man_toug"), e.name);
+  }
+  const land = data("wizard-knight-mythgarthr/books/wk-01");
+  const { visits } = route(land, "Sir Able of the High Heart");
+  const cave = visits.find((v) => /frees old man Toug/i.test(v.note));
+  assert.ok(cave, "Able’s journey tells how he frees old man Toug");
+  cited(land, cave, "Chapter 14");
+  precedes(visits.map((v) => v.locator), cave.locator, scene("wk-k-griffin-offers").locator);
+  assert.doesNotMatch(event(timeline("wizard-knight"), "wk-w-20yr-skai").note, /Gylf/);
 });
 
-test("the 2010 Sorcerer's House letters dossier and chronology separate correspondence from event time", () => {
-  const g = data("sorcerers-house-letters/geography");
-  const tl = timeline("sorcerers-house");
-  const house = data("sorcerers-house/book-01");
-  assert.doesNotMatch(JSON.stringify([g, tl, house]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
-  const letters = g.spec.filter((m) => /^l\d\d$/.test(m.id || ""));
+test("the Sorcerer's House sheets separate the correspondence from the time of the events", () => {
+  const { structures, byId } = loadSourceGroup("sorcerers-house");
+  const doc = data("sorcerers-house-letters/book-01"), tl = timeline("sorcerers-house");
+  assert.doesNotMatch(JSON.stringify([doc, tl, data("sorcerers-house/book-01")]), /sixty-five|65[- ]letter|LXV|letters? [IVXL]+\b/i);
+  const order = route(doc, "In the compiler’s order").visits;
+  const letters = structures.items.filter((x) => x.ext?.letter_number).sort((a, b) => a.ext.letter_number - b.ext.letter_number);
   assert.equal(letters.length, 44);
-  for (const m of letters) {
-    const n = Number(m.id.slice(1));
-    assert.match(m.locator, new RegExp(`^Letter ${n},`), m.id + " carries its verified locator");
-    assert.equal(m.title, "L" + n, m.id + " carries its printed letter number");
-    assert.ok(m.name.startsWith("Letter " + n + " · "), m.id + " name carries its number");
-    assert.ok(m.refs.length >= 1, m.id + " cites its Tor 2010 letter");
+  assert.equal(order.length, letters.length);
+  letters.forEach((letter, i) => {
+    assert.match(order[i].locator, new RegExp("^Letter " + (i + 1) + ","), letter.name);
+    assert.ok(order[i].refs.length, letter.name + " is cited");
+  });
+  // George writes one letter to Bax that nobody disputes. The last letter carries his name and goes to Millie.
+  const from = (pair) => letters.filter((x) => x.name.includes(pair));
+  assert.ok(from("Bax to George").length > 1);
+  assert.deepEqual(from("George to Bax").map((x) => x.ext.letter_number), [37]);
+  assert.match(letters.at(-1).name, /Signed George to Millie/);
+
+  // Some letters look back: what Letter 24 and Letter 34 tell lies before what the letter in front of each has told.
+  for (const [first, later] of [["sh-warped-lakeshore", "sh-iron-mike-greek"], ["sh-millie-photo", "sh-geas-motherhood"]]) {
+    const [a, b] = [first, later].map((id) => byId.events.get(id));
+    assert.ok(b.story_order < a.story_order && b.reading_order > a.reading_order, b.name);
+    assert.ok(event(tl, later).readingOrder > event(tl, "sh-riverman-arrival").readingOrder, b.name);
   }
-  // Exact epistolary sender breakdown: 14 outgoing Bax->George letters vs. 1 lone uncontested incoming George->Bax (#37).
-  const baxToGeorge = letters.filter((m) => m.name.includes("Bax to George"));
-  assert.equal(baxToGeorge.length, 14, "14 outgoing letters from Bax to George");
-  const georgeToBax = letters.filter((m) => m.name.includes("George to Bax"));
-  assert.deepEqual(georgeToBax.map((m) => m.id), ["l37"], "only Letter 37 is indisputably from George to Bax");
-  assert.match(g.spec.find((m) => m.id === "l02").note, /deed/);
-  assert.match(g.spec.find((m) => m.id === "l24").note, /Iron Mike/);
-  assert.match(g.spec.find((m) => m.id === "l37").note, /duel/);
-  // The closing letter stays signed George & disputed, and the Compiler's Note stays separate from it.
-  const l44 = letters.find((m) => m.id === "l44");
-  assert.match(l44.name, /“Home” · Signed George/);
-  assert.match(l44.note, /authorship is disputed/);
-  const compiler = g.spec.find((m) => m.id === "u45-compiler");
-  assert.match(compiler.locator, /pp\. 299–300/);
-  assert.ok(compiler.refs.some((i) => /Compiler’s Note/.test(g.sources[i])));
-  assert.ok(g.spec.some((m) => m.id === "u46-names"), "Significant Names glossary card is indexed separately");
-  // Companion chronicle timeline separates Shell's L24 flashback, exposes L34 before L33, and synchronizes L41 & L42.
-  assert.equal(tl.events.length, 40, "chronicle spans all 40 canonical events across 46 units");
-  const e23 = event(tl, "sh-warped-lakeshore"), e24 = event(tl, "sh-iron-mike-greek"), eSplits = event(tl, "sh-return-splits");
-  assert.ok(e24.t < e23.t && e23.t < eSplits.t, "Shell’s L24 flashback (−6 mos) precedes Lakeshore drive & split reports in story time");
-  assert.ok(e23.readingOrder < e24.readingOrder && e24.readingOrder < eSplits.readingOrder, "readingOrder preserves L23 < L24 < L25–27");
-  const e33 = event(tl, "sh-millie-photo"), e34 = event(tl, "sh-geas-motherhood");
-  assert.ok(e34.t < e33.t && e34.readingOrder > e33.readingOrder, "L34 morning precedes L33 mail lag in story time while printed after it");
-  const siege = event(tl, "sh-riverman-battle"), capture = event(tl, "sh-nicholas-capture");
-  assert.ok(Math.abs(capture.t - siege.t) <= 2 && capture.readingOrder > siege.readingOrder, "Doris’s L42 postscript converges with L41’s battle while printed after it");
 });
 
 test("Flay returns from exile to face Swelter", () => {

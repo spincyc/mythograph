@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { library } = require("../tools/data");
+const { loadSourceGroup } = require("../tools/kit/source");
 const { breakBefore } = require("../atlas/journeys");
 
 const ids = [
@@ -12,30 +13,37 @@ const sheet = id => worlds.find(w => w.id === id);
 const route = (id, name, book = -1) => sheet(id).books.at(book).routes.find(r => r.name === name);
 
 test("the elder guides Able while the younger Toug waits at the grotto and rides the Griffin", () => {
-  const { events, dynamic } = sheet("wizard-knight-timeline").geography;
-  assert.ok(dynamic.actors.some(a => a.id === "old-toug" && a.label === "Old Man Toug"));
-  for (const id of ["wk-k-gylf-trade", "wk-k-eterne-grotto", "wk-k-grengarm-skai"]) {
-    const { actors } = events.find(e => e.id === id);
-    assert.equal(actors.includes("toug"), id !== "wk-k-gylf-trade");
-    assert.equal(actors.includes("old-toug"), id === "wk-k-gylf-trade");
+  const { byId } = loadSourceGroup("wizard-knight");
+  const present = id => byId.events.get(id).people.filter(p => p.role !== "subject").map(p => p.entity_id);
+  for (const [id, elder] of [["wk-k-old-toug-guide", true], ["wk-k-to-the-cave", true], ["wk-k-white-griffin", false], ["wk-k-grengarm-skai", false]]) {
+    assert.equal(present(id).includes("old_man_toug"), elder, id);
+    assert.equal(present(id).includes("toug"), !elder, id);
   }
+  const toug = route("wizard-knight-mythgarthr", "Toug", 0);
+  assert.equal(toug.entity_id, "toug");
+  assert.match(toug.visits.find(v => v.locator === byId.events.get("wk-k-tougs-voice").locator).note, /stays with the horse/);
 });
 
-test("Able and Escan return to Kingsdoom after the descent on both sheets", () => {
-  const wEscan = route("wizard-knight-worlds", "Lord Escan");
-  const wEscanIdx = wEscan.stops.indexOf("Niflheim Ice Throne");
-  assert.ok(wEscanIdx >= 0);
-  assert.equal(wEscan.stops.at(-1), "Thortower Upper Hall");
-  const wAble = route("wizard-knight-worlds", "Sir Able of the High Heart");
-  const wAbleIdx = wAble.stops.indexOf("Niflheim Ice Throne");
-  assert.ok(wAbleIdx >= 0);
-  assert.ok(wAble.stops.indexOf("Thortower Upper Hall", wAbleIdx) > wAbleIdx);
-  const lRoute = route("wizard-knight-mythgarthr", "Sir Able of the High Heart");
-  const lIdx = lRoute.stops.indexOf("Thortower");
-  assert.ok(lIdx >= 0);
-  assert.equal(lRoute.stops[lIdx + 1], "Kingsdoom");
-  assert.ok(lRoute.stops.indexOf("Mountain of Fire") > lIdx + 1);
-  assert.match(breakBefore(sheet("wizard-knight-mythgarthr"), lRoute, lIdx + 1), /lower worlds/);
+test("Able returns to Kingsdoom after the descent on both sheets, and the Earl Marshal’s return stays in doubt", () => {
+  const { byId } = loadSourceGroup("wizard-knight");
+  const descent = route("wizard-knight-worlds", "To the most low god and back").stops;
+  const deepest = descent.indexOf("Niflheim");
+  assert.ok(deepest > 0);
+  assert.equal(descent.at(-1), "Thortower");
+
+  // The map of the coast shows nothing of the way down. Able is in the city before it, and in its ruins after it.
+  const coast = route("wizard-knight-mythgarthr", "Sir Able of the High Heart");
+  const at = id => coast.visits.findIndex(v => v.locator === byId.events.get(id).locator);
+  const before = at("w-escan-at-swords-point"), after = at("w-kingsdoom-has-fallen");
+  assert.ok(before >= 0 && after === before + 1);
+  assert.deepEqual([coast.stops[before], coast.stops[after]], ["Kingsdoom", "Kingsdoom"]);
+  assert.ok(byId.events.get("wk-w-down-niflheim").story_order > byId.events.get("w-escan-at-swords-point").story_order);
+  assert.ok(byId.events.get("wk-w-down-niflheim").story_order < byId.events.get("w-kingsdoom-has-fallen").story_order);
+
+  // Escan walks beside him, and yet Able sees him still sitting by the sea.
+  const escan = byId.itineraries.get("the-wizard/escan").visits;
+  assert.match(escan.findLast(v => v.place_id === "aelfrice-shore").note, /sits there still/);
+  assert.notEqual(byId.epistemic_threads.get("ep-13-escan-aelfrice-double").certainty, "canonical");
 });
 
 test("Jahlee's final crossing ends on Lizard before the family continues the manuscript", () => {
@@ -74,6 +82,7 @@ test("years of growing up do not become travel segments for Elisabeth or Alicia"
 test("an unproven suspicion never places Ignacio at the site of Valentin's death", () => {
   const r = route("pirate-freedom", "Brother Ignacio");
   assert.deepEqual(r.stops, ["Our Lady of Bethlehem", "Havana", "Veracruz"]);
-  assert.ok(!r.stops.includes("Valentin’s Cave"));
-  assert.match(breakBefore(sheet("pirate-freedom"), r, 2), /intervening itinerary/);
+  assert.ok(route("pirate-freedom", "Chris").stops.includes("Valentin’s cave"));
+  // How he came from Havana to Veracruz the book does not show, and the sheet says so.
+  assert.match(breakBefore(sheet("pirate-freedom"), r, 2), /no scene of the voyage/);
 });

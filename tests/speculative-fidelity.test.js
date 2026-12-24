@@ -79,11 +79,11 @@ test("The plague reaches Marseille by January, ahead of the spring events", () =
 });
 
 test("Dominion distinguishes publication, revision and Erna dates", () => {
-  const b = book("coldfire-timeline", 2);
-  assert.equal(b.routes[0].time, "Year 613");
-  assert.match(b.routes[0].note, /2012.*revised.*2023/);
-  assert.match(book("coldfire", 2).limits, /2012.*revised.*2023/);
-  cited(b, b.routes[0], /Dominion, in Nightborn: Coldfire Rising \(DAW Books, 2023\)/);
+  const g = data("coldfire-timeline"), told = g.events.filter(e => e.books.includes("Dominion"));
+  assert.ok(told.length);
+  for (const e of told) assert.match(e.locator, /^Dominion/);
+  assert.match(event("coldfire-timeline".replace(/-timeline$/, ""), "cf-dominion-amoril").date, /^Year 613/);
+  assert.ok(g.sources.some(s => /Dominion.*Nightborn: Coldfire Rising.*2023/.test(s)));
 });
 
 test("Cugel encounters Pharesm between Magnatz and the pilgrims", () => {

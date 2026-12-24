@@ -104,24 +104,21 @@ test("Avan joins after the gate, and the three Tower rescuers differ from the ea
   assert.ok(route("elric", "Stormbringer", "Melnibonéan Fleet").members.includes("Moonglum"));
 });
 
-test("Casca’s sacrifice has one date shared across both volumes while Nightborn continues past Day 13", () => {
-  const casca = event("cf-casca-sacrifice");
-  assert.equal(casca.t, 13);
-  assert.equal(casca.date, "Day 13 (0/1 A.S.)");
+test("Casca’s sacrifice is one event of two volumes, and Nightborn goes on after it", () => {
+  const casca = event("cf-casca-sacrifice"), { events } = require("../data/coldfire-timeline/geography.json");
+  assert.match(casca.date, /^Day 13/);
   assert.deepEqual(casca.books, ["Nightborn: Coldfire Rising", "When True Night Falls"]);
-  assert.equal(book("coldfire-timeline", "When True Night Falls").routes[0].stops[0], casca.name);
-  const nightbornStops = book("coldfire-timeline", "Nightborn: Coldfire Rising").routes[0].stops;
-  assert.ok(nightbornStops.includes(casca.name), "Nightborn includes Casca’s sacrifice");
-  assert.ok(nightbornStops.indexOf(casca.name) < nightbornStops.length - 1, "Nightborn spans past Day 13 into Year 1–2");
-  assert.ok(casca.readingOrder < event("cf-dominion-faith").readingOrder);
-  assert.ok(event("cf-dominion-faith").readingOrder < event("cf-true-night").readingOrder);
-  assert.ok(event("cf-true-night").readingOrder < event("cf-proto-rakh").readingOrder);
-  assert.match(event("cf-dominion-faith").readingSegment, /2012/);
+  const nightborn = events.filter(e => e.books.includes("Nightborn: Coldfire Rising"));
+  assert.ok(nightborn.some(e => e.t > casca.t), "Leo dies after the ship has burned");
 });
 
-test("Coldfire indexes the people present at the escape, trap, sacrifice and birth", () => {
-  for (const [key, who] of [["dominion-faith", "faith"], ["senzei", "senzei"], ["hesseth", "damien"], ["riven-born", "riven"]]) {
-    assert.ok(event("cf-" + key).actors.includes(who));
+test("Coldfire shows whoever is there at a death, and not whom it is only told of", () => {
+  const { events } = require("../sources/coldfire/chronology.json");
+  const present = key => events.find(e => e.id === key).people.filter(p => !p.role || p.role === "present").map(p => p.entity_id);
+  for (const [key, who] of [["cf-senzei", "senzei-reese"], ["cf-leo-sacrifice", "leon-case"], ["cf-dominion-amoril", "gerald-tarrant"], ["cf-wtnf-prince-bound", "jenseny-kierstaad"]]) {
+    assert.ok(present(key).includes(who), key + " " + who);
   }
-  assert.ok(!event("cf-hesseth").actors.includes("tarrant"));
+  assert.ok(!present("cf-senzei").includes("ciani-faraday"));
+  assert.ok(!present("cf-cos-black-ridge-dawn").includes("gerald-tarrant"), "nobody can say that the stranger is Tarrant");
+  assert.equal(event("cf-senzei").roles["ciani-faraday"], "mentioned");
 });
