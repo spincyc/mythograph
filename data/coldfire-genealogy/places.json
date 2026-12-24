@@ -1,30 +1,156 @@
 {
-  "settlements": {},
-  "titles": {},
-  "regions": {
-    "Colony founders (Year 1–2 A.S.)": [
-      20,
-      66,
-      1360,
-      118
-    ],
-    "House Tarrant of Merentha (347–1248 A.S.)": [
-      20,
-      190,
-      1360,
-      232
-    ],
-    "Church, companions and three-continent cast": [
-      20,
-      428,
-      1360,
-      316
-    ],
-    "The Unnamed and Iezu brood": [
-      20,
-      750,
-      1360,
-      150
-    ]
+  "settlements": {
+    "The Neocount gives his family for time": { "at": [272, 618], "minZoom": 16, "kind": "illustrated" },
+    "The Neocount’s brothers": { "at": [752, 842], "minZoom": 16, "kind": "illustrated" },
+    "The Hunter is the Prophet": { "at": [726, 440], "minZoom": 16, "kind": "illustrated" },
+    "The Neocount of Merentha is Gerald Tarrant": { "at": [318, 384], "minZoom": 16, "kind": "illustrated" },
+    "The Iezu have a maker": { "at": [1088, 420], "minZoom": 16, "kind": "illustrated" },
+    "Tarrant explains what the Iezu are": { "at": [972, 208], "minZoom": 16, "kind": "illustrated" },
+    "One of his sons lived": { "at": [242, 452], "minZoom": 16, "kind": "illustrated" },
+    "The first Neocount spares one": { "at": [588, 180], "minZoom": 16, "kind": "illustrated" },
+    "Andrys comes home to an empty castle": { "at": [676, 50], "minZoom": 16, "kind": "illustrated" },
+    "Narilka knows whom Andrys looks like": { "at": [336, 90], "minZoom": 16, "kind": "illustrated" },
+    "The armor and the coronet": { "at": [342, 132], "minZoom": 16, "kind": "illustrated" },
+    "Andrys aims a springbolt at Gerald Tarrant": { "at": [386, 156], "minZoom": 16, "kind": "illustrated" },
+    "Andrys burns the head": { "at": [426, 160], "minZoom": 16, "kind": "illustrated" },
+    "Andrys and Narilka are married": { "at": [436, 84], "minZoom": 16, "kind": "illustrated" },
+    "Andrys takes up his family’s title": { "at": [404, 56], "minZoom": 16, "kind": "illustrated" },
+    "The mother decides to wait": { "at": [1140, 430], "minZoom": 16, "kind": "illustrated" },
+    "The Iezu gather on the mountain": { "at": [960, 500], "minZoom": 16, "kind": "illustrated" },
+    "The mother makes herself understood": { "at": [1110, 300], "minZoom": 16, "kind": "illustrated" },
+    "She brings Tarrant back from death": { "at": [1050, 440], "minZoom": 16, "kind": "illustrated" },
+    "Karril asks Saris for a child": { "at": [1240, 176], "minZoom": 16, "kind": "illustrated" },
+    "Riven Forrest drinks to the Hunter": { "at": [850, 508], "minZoom": 16, "kind": "illustrated" },
+    "How a legend might die": { "at": [1290, 734], "minZoom": 16, "kind": "illustrated" }
+  },
+  "titles": {
+    "One Is Always Left": { "at": [182, 70], "size": 38, "kind": "polity", "wrap": 11 },
+    "The house of Tarrant, and the children of the mountain": { "at": [182, 124], "size": 17, "kind": "plain", "wrap": 30 },
+    "The Coldfire Trilogy · C. S. Friedman": { "at": [182, 168], "size": 15.6, "kind": "plain" },
+    "Gerald Tarrant": { "at": [446, 716], "size": 26, "kind": "polity", "wrap": 8 },
+    "Almea": { "at": [188, 793], "size": 19, "kind": "plain" },
+    "Tory": { "at": [100, 903], "size": 17, "kind": "plain" },
+    "Alix": { "at": [262, 893], "size": 17, "kind": "plain" },
+    "Eric": { "at": [212, 512], "size": 19, "kind": "plain" },
+    "Reginal": { "at": [446, 247], "size": 17, "kind": "plain" },
+    "Samiel": { "at": [648, 108], "size": 17, "kind": "plain" },
+    "Betrise": { "at": [752, 107], "size": 17, "kind": "plain" },
+    "Dianna": { "at": [696, 213], "size": 17, "kind": "plain" },
+    "Imelia": { "at": [806, 202], "size": 17, "kind": "plain" },
+    "Mark": { "at": [786, 310], "size": 17, "kind": "plain" },
+    "Abechar": { "at": [702, 298], "size": 17, "kind": "plain" },
+    "Andrys": { "at": [382, 42], "size": 19, "kind": "plain" },
+    "Narilka": { "at": [482, 42], "size": 19, "kind": "plain" },
+    "The Church of the Unification": { "at": [684, 524], "size": 17, "kind": "plain", "wrap": 15 },
+    "The white beasts of the Forest": { "at": [676, 668], "size": 17, "kind": "plain", "wrap": 18 },
+    "Riven Forrest": { "at": [806, 576], "size": 17, "kind": "plain" },
+    "Karril": { "at": [934, 283], "size": 17, "kind": "plain" },
+    "Saris": { "at": [1270, 246], "size": 17, "kind": "plain" },
+    "Calesta": { "at": [1294, 366], "size": 17, "kind": "plain" },
+    "The mother of the Iezu": { "at": [1216, 404], "size": 19, "kind": "plain", "wrap": 12 },
+    "The seekers of Shaitan": { "at": [812, 768], "size": 17, "kind": "plain" },
+    "The son who was away": { "at": [92, 502], "size": 16.5, "kind": "warning", "wrap": 12 },
+    "Then his eight brothers": { "at": [776, 808], "size": 16.5, "kind": "warning" },
+    "Brothers, sisters, cousins, all for one coronet": { "at": [838, 74], "size": 16.5, "kind": "warning", "wrap": 18 },
+    "A new Neocount": { "at": [374, 174], "size": 16.5, "kind": "warning" },
+    "Nine centuries, seven Survivors, and the book names none of them": { "at": [226, 330], "size": 16.5, "kind": "warning", "wrap": 18 },
+    "First his wife and two of his children": { "at": [110, 660], "size": 16.5, "kind": "warning", "wrap": 19 },
+    "She needed voices": { "at": [1216, 448], "size": 16.5, "kind": "warning" },
+    "Whose child is he?": { "at": [806, 599], "size": 16.5, "kind": "warning" },
+    "He gives no name": { "at": [1250, 792], "size": 16.5, "kind": "warning" },
+    "cut by his blade": { "at": [1074, 891], "size": 15.6, "kind": "plain" },
+    "made, not born": { "at": [1067, 929], "size": 15.6, "kind": "plain" },
+    "left open in the book": { "at": [1291.5, 891], "size": 15.6, "kind": "plain" },
+    "a strand of a human soul": { "at": [1302, 929], "size": 15.6, "kind": "plain" }
+  },
+  "ids": {},
+  "reveal": {
+    "Gerald Tarrant": "Black Sun Rising",
+    "Almea": "Black Sun Rising",
+    "Tory": "Black Sun Rising",
+    "Alix": "Black Sun Rising",
+    "Eric": "Nightborn: Coldfire Rising",
+    "Reginal": "Crown of Shadows",
+    "Samiel": "Crown of Shadows",
+    "Betrise": "Crown of Shadows",
+    "Dianna": "Crown of Shadows",
+    "Imelia": "Crown of Shadows",
+    "Mark": "Crown of Shadows",
+    "Abechar": "Crown of Shadows",
+    "Andrys": "Crown of Shadows",
+    "Narilka": "Black Sun Rising",
+    "The Church of the Unification": "Black Sun Rising",
+    "The white beasts of the Forest": "Crown of Shadows",
+    "Riven Forrest": "Crown of Shadows",
+    "Karril": "Black Sun Rising",
+    "Saris": "Crown of Shadows",
+    "Calesta": "Black Sun Rising",
+    "The mother of the Iezu": "When True Night Falls",
+    "The seekers of Shaitan": "Crown of Shadows",
+    "The son who was away": "When True Night Falls",
+    "Then his eight brothers": "Black Sun Rising",
+    "Brothers, sisters, cousins, all for one coronet": "Crown of Shadows",
+    "A new Neocount": "Crown of Shadows",
+    "Nine centuries, seven Survivors, and the book names none of them": "Crown of Shadows",
+    "First his wife and two of his children": "Black Sun Rising",
+    "She needed voices": "Black Sun Rising",
+    "Whose child is he?": "Crown of Shadows",
+    "He gives no name": "Crown of Shadows",
+    "cut by his blade": "Black Sun Rising",
+    "made, not born": "Crown of Shadows",
+    "left open in the book": "Crown of Shadows",
+    "a strand of a human soul": "Crown of Shadows"
+  },
+  "about": {
+    "Gerald Tarrant": {
+      "note": "He eats fear and pain, for a bargain with nameless powers keeps him alive. Because he broke his promise never to harm Ciani, he goes with her to Lema, burns in the fire under the citadel, and opens the roof to the sun so that her attacker dies.",
+      "locator": "Black Sun Rising, Ch. 3; Black Sun Rising, Ch. 11; Black Sun Rising, Ch. 15; Black Sun Rising, Ch. 19; Black Sun Rising, Ch. 25; Black Sun Rising, Ch. 28; Black Sun Rising, Ch. 33; Black Sun Rising, Ch. 41; Black Sun Rising, Ch. 45; Black Sun Rising, Ch. 46; When True Night Falls, Ch. 2; When True Night Falls, Ch. 41; When True Night Falls, Ch. 45; When True Night Falls, Ch. 46; When True Night Falls, Ch. 49; Crown of Shadows, Ch. 19; Crown of Shadows, Ch. 25; Crown of Shadows, Ch. 36; Crown of Shadows, Ch. 38; Crown of Shadows, Ch. 40; Dominion, Year 613",
+      "reveal": "Dominion"
+    },
+    "Tory": {
+      "note": "His mother finds him dead beside his sister in the cave under the castle.",
+      "locator": "Black Sun Rising, Prologue",
+      "reveal": "Black Sun Rising"
+    },
+    "Alix": {
+      "note": "Her mother finds her dead beside her brother in the cave under the castle.",
+      "locator": "Black Sun Rising, Prologue",
+      "reveal": "Black Sun Rising"
+    },
+    "The Church of the Unification": {
+      "note": "It is led by a Matriarch in the west and a Patriarch in the east. The Neocount of Merentha gave it much of its doctrine before it cast him out. It lost its great war against the Forest.",
+      "locator": "Black Sun Rising, Prologue; Black Sun Rising, Ch. 2; Black Sun Rising, Ch. 12; Black Sun Rising, Ch. 13; Black Sun Rising, Ch. 25; When True Night Falls, Ch. 4; When True Night Falls, Ch. 8; When True Night Falls, Ch. 10; When True Night Falls, Ch. 14; Crown of Shadows, Ch. 4; Crown of Shadows, Ch. 18; Crown of Shadows, Ch. 28; Crown of Shadows, Ch. 42; Dominion, Year 613",
+      "reveal": "Dominion"
+    },
+    "The white beasts of the Forest": {
+      "note": "They kill a camp near Jahanna and fall upon the Patriarch’s soldiers.",
+      "locator": "Crown of Shadows, Ch. 7; Crown of Shadows, Ch. 18; Crown of Shadows, Ch. 35; Crown of Shadows, Ch. 37",
+      "reveal": "Crown of Shadows"
+    },
+    "Riven Forrest": {
+      "note": "He drinks something warm and red to a portrait of the Hunter, and calls him his father.",
+      "locator": "Crown of Shadows, Ch. 44",
+      "reveal": "Crown of Shadows"
+    },
+    "Karril": {
+      "note": "He tells Damien and Senzei what befell Ciani under the rakhlands. Before he tells Tarrant the same, he makes him swear never to harm her.",
+      "locator": "Black Sun Rising, Ch. 10; Black Sun Rising, Ch. 11; When True Night Falls, Ch. 9; When True Night Falls, Ch. 24; When True Night Falls, Ch. 27; When True Night Falls, Ch. 48; Crown of Shadows, Ch. 17; Crown of Shadows, Ch. 33; Crown of Shadows, Ch. 36; Crown of Shadows, Ch. 38; Crown of Shadows, Ch. 19",
+      "reveal": "Crown of Shadows"
+    },
+    "Saris": {
+      "note": "She is one of the Iezu. She may not interfere, but she promises to shield Narilka from the illusions of her brother Calesta.",
+      "locator": "Crown of Shadows, Ch. 14; Crown of Shadows, Ch. 43",
+      "reveal": "Crown of Shadows"
+    },
+    "Calesta": {
+      "note": "He serves the Master of Lema, lures Senzei to his death in Ciani’s shape, and plans the fire for Tarrant. After her fall he offers the Hunter peace and a woman to hunt; she is the one whom the Hunter had sworn to spare.",
+      "locator": "Black Sun Rising, Ch. 29; Black Sun Rising, Ch. 34; Black Sun Rising, Ch. 37; Black Sun Rising, Ch. 42; Black Sun Rising, Epilogue; When True Night Falls, Ch. 23; When True Night Falls, Ch. 26; When True Night Falls, Ch. 28; When True Night Falls, Ch. 48; Crown of Shadows, Prologue; Crown of Shadows, Ch. 8; Crown of Shadows, Ch. 9; Crown of Shadows, Ch. 36; Crown of Shadows, Ch. 38",
+      "reveal": "Crown of Shadows"
+    },
+    "The mother of the Iezu": {
+      "note": "Few of the Iezu know anything of her. One of them claims that he was born and not made.",
+      "locator": "When True Night Falls, Ch. 24; When True Night Falls, Ch. 26; When True Night Falls, Ch. 28; Crown of Shadows, Ch. 27; Crown of Shadows, Ch. 38",
+      "reveal": "Crown of Shadows"
+    }
   }
 }

@@ -2,107 +2,30 @@
   "title": "Dominion",
   "unit": "book",
   "series": "The Coldfire Trilogy",
-  "limits": "Covers the Year 613 A.S. novella Dominion (published 2012, revised 2023 in Nightborn: Coldfire Rising), bridging Tarrant’s Merentha compact to the ~747 A.S. Forest Crusade.",
-  "sources": [
-    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613"
-  ],
+  "limits": "Amoril’s bargain is a small light beside the others. He gives his service and gets back a human shape. What was done at Merentha is told in another volume, and here it is only remembered.",
+  "sources": ["C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613"],
   "routes": [
     {
-      "name": "Gerald Tarrant’s Forest Dominion",
-      "major": true,
-      "tint": "#80303b",
-      "time": "Year 613",
-      "note": "Originally published in 2012 and revised for the 2023 collection, this Year 613 A.S. novella follows Gerald Tarrant mastering the Forbidden Forest, binding Amoril, and releasing Faith.",
-      "refs": [
-        0
-      ],
-      "stops": [
-        "Dominion & Amoril’s oath",
-        "Faith freed from Forest"
-      ],
+      "name": "A shape for a service",
+      "tint": "#2c688a",
+      "note": "Long after he paid with others for his own life, Tarrant finds a wolf bleeding in the moonlight and sees in a vision that it once was a man. This time he takes a service and gives a shape for it.",
+      "refs": [0],
+      "stops": ["The Neocount gives his family", "Amoril becomes a man again"],
       "visits": [
         {
-          "id": "dom-gt/amoril",
-          "place": "Dominion & Amoril’s oath",
-          "label": "Taming Forest & binding Amoril",
+          "id": "servant/long-ago",
+          "place": "The Neocount gives his family",
+          "label": "A true night in the age of the Revival, nearly a thousand years before the story",
           "locator": "Dominion · Year 613",
-          "note": "Drawn twelve miles from Serpent Straits into nightmare-warped woods, Tarrant breaks Amoril’s wolf curse under blue-blood oath and shifts from blood to direct fear-feeding.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Forest twilight canopy",
-              "hash": "#coldfire-phase?item=work-dominion-canopy"
-            },
-            {
-              "label": "Amoril’s 630-year betrayal",
-              "hash": "#coldfire-timeline?event=cf-cos-keep-fall"
-            }
-          ]
+          "note": "In the Forest Tarrant remembers the home in Merentha that he had to leave, and the dark powers with which he struck a bargain long ago.",
+          "refs": [0]
         },
         {
-          "id": "dom-gt/faith",
-          "place": "Faith freed from Forest",
-          "label": "Releasing Fae-immune bait south",
+          "id": "servant/wolf",
+          "place": "Amoril becomes a man again",
+          "label": "Year 613, the night in which Tarrant walks into the Forest",
           "locator": "Dominion · Year 613",
-          "note": "Marvelling at Church knight Faith’s total immunity to Fae, Tarrant frees her southward deliberately so future crusaders will feed his planned twilight canopy.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Crusade of ~747 A.S.",
-              "hash": "#coldfire-timeline?event=cf-forest-crusade"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Amoril & Faith Under the Canopy",
-      "tint": "#6c7a52",
-      "time": "Year 613 A.S.",
-      "note": "Examines Year 613 from the Forest’s two mortal captives: cursed sorcerer Amoril bound for six centuries and rare Fae-immune knight Faith sent back to warn the Church.",
-      "refs": [
-        0
-      ],
-      "stops": [
-        "Dominion & Amoril’s oath",
-        "Faith freed from Forest"
-      ],
-      "visits": [
-        {
-          "id": "dom-af/wolf",
-          "place": "Dominion & Amoril’s oath",
-          "label": "White wolf restored as servant",
-          "locator": "Dominion · Year 613",
-          "note": "Trapped in beast shape after forgetting his Sattin origins, albino sorcerer Amoril accepts human form back at the cost of centuries of blue-blood obedience.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Amoril bargains with Unnamed",
-              "hash": "#coldfire-timeline?event=cf-cos-andrys-riots"
-            }
-          ]
-        },
-        {
-          "id": "dom-af/knight",
-          "place": "Faith freed from Forest",
-          "label": "Earth’s blessing spares Faith",
-          "locator": "Dominion · Year 613",
-          "note": "Unmoved by Fae terrors that shatter ordinary minds, wounded knight Faith wakes beneath canopy gloom carrying the Hunter’s deliberate challenge southward.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Fae-immune anomaly",
-              "hash": "#coldfire-phase?item=fae-earth"
-            }
-          ]
+          "refs": [0]
         }
       ]
     }

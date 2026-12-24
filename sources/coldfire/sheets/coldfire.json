@@ -3,442 +3,485 @@
   "sheet_id": "coldfire",
   "group": "coldfire",
   "title": "The Coldfire Trilogy",
-  "name": "Erna",
-  "subtitle": "Three-Continent Erna Atlas & Five-Volume Journeys",
+  "former": [
+    "Nightborn: Coldfire Rising",
+    "Dominion",
+    "Black Sun Rising",
+    "When True Night Falls",
+    "Crown of Shadows"
+  ],
+  "name": "The Black Sun in the North",
+  "subtitle": "The western lands of Erna, with the currents of the earth-power",
   "kicker": "C. S. Friedman",
   "author": "C. S. Friedman",
   "category": "Fantasy",
-  "companion": "coldfire",
   "lead": true,
   "brief": "docs/briefs/annals.md#coldfire",
-  "reader_question": "How do all five volumes’ journeys span Erna’s Western, Eastern, and Southern Continents across twelve centuries?",
+  "reader_question": "What draws all the power of the West, and every traveler sooner or later, to the Forbidden Forest?",
   "recommended_form": "land",
-  "note": "Erna’s three continents are drawn from compass bearings, sea voyages, tectonic clues, and overland marches across all five volumes, so every coastal position is estimated. The Serpent Straits splits the Western Continent between the Forbidden Forest, Raksha Valley, and volcanic Mount Shaitan to the north, and Ganji-on-the-Cliffs, the Divider Mountains, Eastern Autarchy, Worldsend Mountains, and Canopy-walled Rakhlands to the south; the Year 1 Colony Plateau lies in the northwestern interior. Across volcanic Novatlantis and the Fire Islands rise the Eastern Continent’s Inland Sea, Mercia, Protectorates, Terata Island, and Esperanova, separated by the Sea of Dreams from Hellsport, Freeshore, the Wasting, and the Black Lands. Broken legs mark off-page cuts, tunnels, or metaphysical crossings.",
+  "idea": "This is a map of the kind that Ciani draws, with the currents of the earth-fae as pale threads over a dark land. South and east of the Serpent they wander, and then they all bend north, cross the water and run together into the Forbidden Forest as into a whirlpool. In the middle of it they are too thick to read, and there the map is black, a sun that drinks light. One warm thread leaves Jaggonath, crosses the straits at Kale, goes through the black, and comes round far in the east to the House of Storms.",
+  "note": "For readers of the first volume: it gives away nothing of how the series ends. Ciani has mapped the earth-power around Jaggonath, and on her map it runs north, to a wood that people do not enter if they can help it. Dominion and Crown of Shadows bring their own ways when their book is chosen.",
   "sources": [
-    "nb-ch01",
-    "nb-ch02",
-    "nb-ch04",
     "dom-613",
     "bsr-pro",
     "bsr-ch01",
+    "bsr-ch03",
+    "bsr-ch04",
+    "bsr-ch05",
+    "bsr-ch06",
     "bsr-ch12",
+    "bsr-ch13",
+    "bsr-ch14",
+    "bsr-ch15",
     "bsr-ch19",
     "bsr-ch21",
+    "bsr-ch22",
+    "bsr-ch24",
+    "bsr-ch25",
     "bsr-ch28",
     "bsr-ch30",
+    "bsr-ch32",
+    "bsr-ch33",
     "bsr-ch34",
-    "wtnf-ch01",
-    "wtnf-ch06",
-    "wtnf-ch16",
-    "wtnf-ch23",
-    "wtnf-ch34",
-    "wtnf-ch37",
-    "wtnf-ch49",
+    "bsr-ch35",
+    "bsr-ch36",
+    "bsr-ch40",
+    "bsr-ch43",
+    "bsr-ch44",
+    "bsr-ch46",
+    "bsr-epi",
+    "cos-pro",
     "cos-ch01",
+    "cos-ch02",
+    "cos-ch03",
+    "cos-ch11",
+    "cos-ch18",
+    "cos-ch23",
+    "cos-ch25",
     "cos-ch29",
     "cos-ch31",
+    "cos-ch32",
     "cos-ch33",
     "cos-ch36",
-    "cos-ch42"
+    "cos-ch37",
+    "cos-ch38",
+    "cos-ch39",
+    "cos-ch40",
+    "cos-ch41",
+    "cos-ch42",
+    "cos-ch45"
   ],
   "scope": {
     "theater_ids": [
-      "colony-plateau",
-      "western-continent",
-      "novatlantic-ocean",
-      "eastern-continent",
-      "southern-continent",
-      "orbit-and-abyss"
+      "western-continent"
     ],
     "place_ids": [
-      "colony-camp",
-      "landing-module",
-      "palisade",
-      "southwest-forest",
-      "northern-woods",
-      "ians-clearing",
-      "southern-gate",
-      "mount-shaitan",
-      "black-ridge-pass",
-      "hunters-keep",
-      "rural-farmhouse",
-      "forest-borderlands",
-      "moonlit-clearing",
-      "stream-bed",
-      "deep-forest",
-      "river-lethe",
-      "sheva",
-      "raksha-valley",
-      "sattin",
-      "mordreth",
-      "morgot",
       "ganji-on-the-cliffs",
+      "the-dividers",
       "merentha",
       "jaggonath",
       "briand",
+      "trade-road-daes",
+      "stekkis-river",
       "lasta",
-      "kale",
-      "seth",
-      "faraday",
-      "rakhland-shore",
-      "achron-river",
-      "hesseths-camp",
-      "citadel-of-lema",
-      "fire-islands",
-      "mercia",
-      "guardian-mountain",
-      "penitencia",
-      "kierstaad-keep",
-      "terata-island",
-      "esperanova",
-      "hellsport",
-      "the-wasting",
-      "freeshore",
-      "citadel-undying-prince",
-      "erna-orbit",
-      "tarrants-hell",
-      "the-shelf",
-      "novatlantis",
-      "eastern-gate",
-      "sea-of-dreams",
       "det-naigra-falls",
-      "det-gastine-pass",
-      "det-sansha-crater",
-      "det-southern-pass",
-      "det-hade",
-      "det-asmody",
-      "det-jaggonath-cathedral",
-      "det-fae-shoppe",
-      "det-temple-of-pleasure",
-      "det-greshams-shop",
-      "det-senzeis-house",
-      "det-almarand",
-      "det-lural-protectorate",
-      "det-especia",
-      "det-tranquila",
-      "det-shalona",
-      "det-inland-sea-gate",
-      "det-black-lands-canyon"
-    ],
-    "settlement_place_ids": [
-      "colony-camp",
-      "landing-module",
-      "palisade",
-      "southwest-forest",
-      "northern-woods",
-      "ians-clearing",
-      "southern-gate",
-      "mount-shaitan",
-      "black-ridge-pass",
+      "seth",
+      "kale",
+      "serpent-straits",
+      "morgot",
+      "mordreth",
+      "forest-camp-of-the-church",
+      "forbidden-forest",
       "hunters-keep",
+      "hunters-mountain",
+      "yamas",
       "rural-farmhouse",
       "forest-borderlands",
-      "moonlit-clearing",
-      "stream-bed",
-      "deep-forest",
-      "river-lethe",
       "sheva",
       "raksha-valley",
+      "river-lethe",
       "sattin",
-      "mordreth",
-      "morgot",
-      "ganji-on-the-cliffs",
-      "merentha",
-      "jaggonath",
-      "briand",
-      "lasta",
-      "kale",
-      "seth",
-      "faraday",
+      "det-hade",
+      "det-asmody",
+      "landing-between-hade-and-asmody",
+      "black-ridge",
+      "black-ridge-pass",
+      "det-gastine-pass",
+      "shaitans-valley",
+      "mount-shaitan",
+      "tunnel-under-tarrants-keep",
+      "worldsend-mountains",
+      "canopy",
+      "rakhlands",
       "rakhland-shore",
       "achron-river",
       "hesseths-camp",
+      "rakhland-plains",
+      "lowland-pass-of-the-east",
+      "eastern-range",
+      "forest-camp-in-the-east",
+      "lema",
       "citadel-of-lema",
-      "fire-islands",
-      "mercia",
-      "guardian-mountain",
-      "penitencia",
-      "kierstaad-keep",
-      "terata-island",
-      "esperanova",
-      "hellsport",
-      "the-wasting",
-      "freeshore",
-      "citadel-undying-prince"
-    ],
-    "estimate_place_ids": [
-      "erna-orbit",
-      "tarrants-hell",
-      "the-shelf",
-      "novatlantis",
-      "eastern-gate",
-      "sea-of-dreams"
-    ],
-    "detail_place_ids": [
-      "det-naigra-falls",
-      "det-gastine-pass",
-      "det-sansha-crater",
-      "det-southern-pass",
-      "det-hade",
-      "det-asmody",
-      "det-jaggonath-cathedral",
-      "det-fae-shoppe",
-      "det-temple-of-pleasure",
-      "det-greshams-shop",
-      "det-senzeis-house",
-      "det-almarand",
-      "det-lural-protectorate",
-      "det-especia",
-      "det-tranquila",
-      "det-shalona",
-      "det-inland-sea-gate",
-      "det-black-lands-canyon"
+      "faraday"
     ],
     "connection_ids": [
-      "conn-001",
-      "conn-002",
-      "conn-003",
-      "conn-004",
-      "conn-005",
-      "conn-006",
-      "conn-007",
-      "conn-008",
-      "conn-009",
-      "conn-010",
-      "conn-011",
-      "conn-012",
-      "conn-013",
-      "conn-014",
-      "conn-015",
-      "conn-016",
-      "conn-017",
-      "conn-018",
-      "conn-019",
-      "conn-020",
-      "conn-021",
-      "conn-022",
-      "conn-023",
-      "conn-024",
-      "conn-025",
-      "conn-026",
-      "conn-027",
-      "conn-028",
-      "conn-029",
-      "conn-030",
-      "conn-031",
-      "conn-032",
-      "conn-033",
-      "conn-034",
-      "conn-035",
-      "conn-036",
-      "conn-037",
-      "conn-038",
-      "conn-039",
-      "conn-040",
-      "conn-041",
-      "conn-042",
-      "conn-043",
-      "conn-044",
-      "conn-045",
-      "conn-046",
-      "conn-047",
-      "conn-048",
-      "conn-049",
-      "conn-050",
-      "conn-051",
-      "conn-052",
-      "conn-053",
-      "conn-054",
-      "conn-055",
-      "conn-056",
-      "conn-057",
-      "conn-058",
-      "conn-059",
-      "conn-060",
-      "conn-061",
-      "conn-062",
-      "conn-063",
-      "conn-064",
-      "conn-065",
-      "conn-066",
-      "conn-067",
-      "conn-068",
-      "conn-069",
-      "conn-070",
-      "conn-071",
-      "conn-072",
-      "conn-073",
-      "conn-074",
-      "conn-075",
-      "conn-076",
-      "conn-077",
-      "conn-078",
-      "conn-079",
-      "conn-080",
-      "conn-081",
-      "conn-082",
-      "conn-083",
-      "conn-084",
-      "conn-085",
-      "conn-086"
+      "way-merentha-jaggonath",
+      "way-jaggonath-briand",
+      "way-jaggonath-kale",
+      "way-jaggonath-lasta",
+      "way-lasta-naigra",
+      "way-lasta-seth",
+      "way-kale-morgot",
+      "way-morgot-mordreth",
+      "way-kale-mordreth",
+      "way-mordreth-forest-camp",
+      "way-keep-sheva",
+      "way-sheva-sattin",
+      "way-sattin-rakhland-shore",
+      "way-shore-achron",
+      "way-camp-east",
+      "way-seth-landing",
+      "way-landing-ridge-pass",
+      "way-pass-shaitan",
+      "way-keep-shaitan-tunnel",
+      "way-farmhouse-forest"
     ],
     "region_ids": [
-      "reg-colony-plateau",
       "reg-forest-shaitan",
       "reg-eastern-autarchy",
-      "reg-rakhlands-lema",
-      "reg-mercia-terata",
-      "reg-wasting-black-lands"
+      "reg-rakhlands-lema"
     ],
     "road_ids": [
-      "road-autarchy",
       "road-kale",
-      "road-raksha"
+      "road-north-mordreth"
+    ],
+    "item_ids": [
+      "fae-earth",
+      "maps-of-the-first-journey"
+    ],
+    "system_ids": [
+      "law-of-the-forest",
+      "canopy-of-the-rakhlands"
+    ],
+    "event_ids": [
+      "cf-bsr-jaggonath",
+      "cf-bsr-map-for-news",
+      "cf-bsr-departure",
+      "cf-bsr-boy-of-briand",
+      "cf-bsr-black-sun",
+      "cf-bsr-attack-on-morgot",
+      "cf-bsr-albino-guide",
+      "cf-bsr-forest-keep",
+      "cf-bsr-canopy",
+      "cf-bsr-tarrant-saves-damien",
+      "cf-bsr-achron-camp",
+      "cf-bsr-senzeis-grave",
+      "cf-bsr-lema-fall",
+      "cf-bsr-faraday-sail",
+      "dom-girl-fills-the-cup",
+      "dom-tarrant-enters-the-forest",
+      "dom-forest-storms-into-tarrant",
+      "cf-dominion-faith",
+      "cf-cos-flight-north",
+      "cs-the-trap-at-seth",
+      "cs-aground",
+      "cs-two-dead-horses",
+      "cs-shaitans-valley-opens",
+      "cf-mount-shaitan",
+      "cs-for-a-pile-of-books",
+      "cs-the-forest-burns",
+      "cs-eighty-seven",
+      "cs-thousands-at-kale",
+      "cs-the-face-of-our-enemy",
+      "cs-trust-in-god",
+      "cs-the-black-merentha",
+      "cf-cos-keep-fall",
+      "cf-cos-lethe-seal"
     ]
   },
   "books": [
     {
-      "id": "bk-01-nightborn-coldfire-rising",
-      "work_id": "nightborn-coldfire-rising",
-      "title": "Nightborn: Coldfire Rising",
-      "unit": "book",
-      "series": "The Coldfire Trilogy",
-      "limits": "Covers all 23 chapters and Year 2 epilogue of Nightborn: Coldfire Rising from seedship orbit to the Year 1 Colony Plateau. Zoom into the northwestern plateau to trace every drop-pod camp, forest clearing, and palisade gate leg.",
-      "routes": [
-        {
-          "itinerary_id": "nightborn-coldfire-rising/leon-case"
-        },
-        {
-          "itinerary_id": "nightborn-coldfire-rising/ian-casca"
-        },
-        {
-          "itinerary_id": "nightborn-coldfire-rising/angela-carmelo"
-        },
-        {
-          "itinerary_id": "nightborn-coldfire-rising/annalise-perez"
-        },
-        {
-          "itinerary_id": "nightborn-coldfire-rising/pravida-rakhi"
-        }
-      ],
-      "file": "prequel-01.json"
-    },
-    {
-      "id": "bk-02-dominion",
-      "work_id": "dominion",
-      "title": "Dominion",
-      "unit": "book",
-      "series": "The Coldfire Trilogy",
-      "limits": "Originally published in 2012 and revised for Nightborn: Coldfire Rising in 2023, Dominion is set in Year 613 A.S. Covers all twelve scenes across the western approach and interior of the Forbidden Forest; zoom in to trace Gerald Tarrant, Amoril, and Knight Faith.",
-      "routes": [
-        {
-          "itinerary_id": "dominion/gerald-tarrant"
-        },
-        {
-          "itinerary_id": "dominion/amoril"
-        },
-        {
-          "itinerary_id": "dominion/faith"
-        }
-      ],
-      "file": "prequel-02.json"
-    },
-    {
-      "id": "bk-03-black-sun-rising",
       "work_id": "black-sun-rising",
       "title": "Black Sun Rising",
       "unit": "book",
       "series": "The Coldfire Trilogy",
-      "limits": "Covers all 48 chapters, prologue, and epilogue of Black Sun Rising across the Western Continent, Serpent Straits, Forbidden Forest, and Rakhlands. Every character travels solo on their own track; Damien Vryce leads as the unbroken major route.",
+      "limits": "The book gives directions and days on the road, and no map. Every distance here is an estimate. What the currents do inside the rakhlands, behind the Canopy, is told for a few places only, and between them the threads break off.",
       "routes": [
         {
-          "itinerary_id": "black-sun-rising/damien-vryce"
+          "itinerary_id": "black-sun-rising/damien-vryce",
+          "name": "Damien Vryce",
+          "major": true
         },
         {
-          "itinerary_id": "black-sun-rising/gerald-tarrant"
+          "itinerary_id": "black-sun-rising/gerald-tarrant",
+          "name": "Gerald Tarrant"
         },
         {
-          "itinerary_id": "black-sun-rising/ciani-faraday"
+          "itinerary_id": "black-sun-rising/ciani-faraday",
+          "name": "Ciani of Faraday"
         },
         {
-          "itinerary_id": "black-sun-rising/senzei-reese"
+          "itinerary_id": "black-sun-rising/senzei-reese",
+          "name": "Senzei Reese"
         },
         {
-          "itinerary_id": "black-sun-rising/hesseth"
+          "itinerary_id": "black-sun-rising/hesseth",
+          "name": "Hesseth"
         },
         {
-          "itinerary_id": "black-sun-rising/narilka-lessing"
+          "itinerary_id": "black-sun-rising/narilka-lessing",
+          "name": "Narilka Lessing"
         }
-      ],
-      "file": "coldfire-01.json"
+      ]
     },
     {
-      "id": "bk-04-when-true-night-falls",
-      "work_id": "when-true-night-falls",
-      "title": "When True Night Falls",
+      "work_id": "dominion",
+      "title": "Dominion",
       "unit": "book",
       "series": "The Coldfire Trilogy",
-      "limits": "Covers all 49 chapters, Year 1 prologue, and epilogue of When True Night Falls across Novatlantis, the Eastern Continent, Sea of Dreams, Wasting, and Black Lands. Unbroken Damien Vryce route leads solo companion, antagonist, and prologue tracks.",
+      "limits": "The story of the year 613 has one farmhouse, west of the Forest, and the wood itself. How far the house stands from the trees is not told.",
       "routes": [
         {
-          "itinerary_id": "when-true-night-falls/damien-vryce"
+          "itinerary_id": "dominion/gerald-tarrant",
+          "name": "Gerald Tarrant",
+          "major": true
         },
         {
-          "itinerary_id": "when-true-night-falls/gerald-tarrant"
+          "itinerary_id": "dominion/amoril",
+          "name": "Amoril"
         },
         {
-          "itinerary_id": "when-true-night-falls/hesseth"
-        },
-        {
-          "itinerary_id": "when-true-night-falls/jenseny-kierstaad"
-        },
-        {
-          "itinerary_id": "when-true-night-falls/karril"
-        },
-        {
-          "itinerary_id": "when-true-night-falls/andir-toshida"
-        },
-        {
-          "itinerary_id": "when-true-night-falls/katassah"
-        },
-        {
-          "itinerary_id": "when-true-night-falls/leon-case"
+          "itinerary_id": "dominion/faith",
+          "name": "Faith"
         }
-      ],
-      "file": "coldfire-02.json"
+      ]
     },
     {
-      "id": "bk-05-crown-of-shadows",
       "work_id": "crown-of-shadows",
       "title": "Crown of Shadows",
       "unit": "book",
       "series": "The Coldfire Trilogy",
-      "limits": "Covers all 45 chapters and prologue of Crown of Shadows across the westbound ocean return, Jaggonath, Stekkis River, Black Ridge Pass, Mount Shaitan, Forbidden Forest, River Lethe, and Merentha. Damien Vryce leads as the unbroken protagonist track.",
+      "limits": "Hade and Asmody lie on the northern shore, and which of them lies farther east is inferred. Of the two passes over the Black Ridge only the western one is used.",
       "routes": [
         {
-          "itinerary_id": "crown-of-shadows/damien-vryce"
+          "itinerary_id": "crown-of-shadows/damien-vryce",
+          "name": "Damien Vryce",
+          "major": true
         },
         {
-          "itinerary_id": "crown-of-shadows/gerald-tarrant"
+          "itinerary_id": "crown-of-shadows/andrys-tarrant",
+          "name": "Andrys Tarrant"
         },
         {
-          "itinerary_id": "crown-of-shadows/andrys-tarrant"
+          "itinerary_id": "crown-of-shadows/the-churchs-army",
+          "name": "The Church’s army"
         },
         {
-          "itinerary_id": "crown-of-shadows/narilka-lessing"
-        },
-        {
-          "itinerary_id": "crown-of-shadows/patriarch-jaxom"
-        },
-        {
-          "itinerary_id": "crown-of-shadows/amoril"
-        },
-        {
-          "itinerary_id": "crown-of-shadows/karril"
+          "itinerary_id": "crown-of-shadows/narilka-lessing",
+          "name": "Narilka Lessing"
         }
-      ],
-      "file": "coldfire-03.json"
+      ]
     }
   ],
-  "all_estimated": true
+  "tours": [
+    {
+      "id": "west-round",
+      "work_id": "black-sun-rising",
+      "name": "Into the black and round to the east",
+      "major": true,
+      "note": "Damien rides alone over the mountains to Jaggonath. When he leaves it there are three of them, and the way to the enemy in the east goes north first.",
+      "stops": [
+        {
+          "id": "round/arrives",
+          "event_id": "cf-bsr-jaggonath"
+        },
+        {
+          "id": "round/map",
+          "event_id": "cf-bsr-map-for-news"
+        },
+        {
+          "id": "round/leaves",
+          "event_id": "cf-bsr-departure"
+        },
+        {
+          "id": "round/briand",
+          "event_id": "cf-bsr-boy-of-briand"
+        },
+        {
+          "id": "round/kale",
+          "event_id": "cf-bsr-black-sun"
+        },
+        {
+          "id": "round/morgot",
+          "event_id": "cf-bsr-attack-on-morgot"
+        },
+        {
+          "id": "round/wolves",
+          "event_id": "cf-bsr-albino-guide"
+        },
+        {
+          "id": "round/keep",
+          "event_id": "cf-bsr-forest-keep"
+        },
+        {
+          "id": "round/canopy",
+          "event_id": "cf-bsr-canopy"
+        },
+        {
+          "id": "round/achron",
+          "event_id": "cf-bsr-tarrant-saves-damien"
+        },
+        {
+          "id": "round/camp",
+          "event_id": "cf-bsr-achron-camp"
+        },
+        {
+          "id": "round/grave",
+          "event_id": "cf-bsr-senzeis-grave"
+        },
+        {
+          "id": "round/storms",
+          "event_id": "cf-bsr-lema-fall"
+        },
+        {
+          "id": "round/sails",
+          "event_id": "cf-bsr-faraday-sail"
+        }
+      ]
+    },
+    {
+      "id": "west-first",
+      "work_id": "dominion",
+      "name": "The first night in the wood",
+      "major": true,
+      "note": "Six centuries before Damien a tired man wakes in a cellar within sight of the trees. A power that no sorcerer has come home from is calling him.",
+      "stops": [
+        {
+          "id": "first/cellar",
+          "event_id": "dom-girl-fills-the-cup"
+        },
+        {
+          "id": "first/enters",
+          "event_id": "dom-tarrant-enters-the-forest"
+        },
+        {
+          "id": "first/storm",
+          "event_id": "dom-forest-storms-into-tarrant"
+        },
+        {
+          "id": "first/spares",
+          "event_id": "cf-dominion-faith"
+        }
+      ]
+    },
+    {
+      "id": "west-mountain",
+      "work_id": "crown-of-shadows",
+      "name": "The road to the mountain of fire",
+      "major": true,
+      "note": "Two riders go north against the clock, and come to the pass by the way that they had said they would not take.",
+      "stops": [
+        {
+          "id": "mountain/leaves-again",
+          "event_id": "cf-cos-flight-north"
+        },
+        {
+          "id": "mountain/seth",
+          "event_id": "cs-the-trap-at-seth"
+        },
+        {
+          "id": "mountain/aground",
+          "event_id": "cs-aground"
+        },
+        {
+          "id": "mountain/pass",
+          "event_id": "cs-two-dead-horses"
+        },
+        {
+          "id": "mountain/valley",
+          "event_id": "cs-shaitans-valley-opens"
+        },
+        {
+          "id": "mountain/mountain",
+          "event_id": "cf-mount-shaitan"
+        },
+        {
+          "id": "mountain/tunnel",
+          "event_id": "cs-for-a-pile-of-books"
+        },
+        {
+          "id": "mountain/burns",
+          "event_id": "cs-the-forest-burns"
+        }
+      ]
+    },
+    {
+      "id": "west-army",
+      "work_id": "crown-of-shadows",
+      "name": "Eighty-seven against the Forest",
+      "note": "The Church has broken an army on these trees before. This one is small, and it brings a man with the Hunter’s face.",
+      "stops": [
+        {
+          "id": "army/ride",
+          "event_id": "cs-eighty-seven"
+        },
+        {
+          "id": "army/crowd",
+          "event_id": "cs-thousands-at-kale"
+        },
+        {
+          "id": "army/mordreth",
+          "event_id": "cs-the-face-of-our-enemy"
+        },
+        {
+          "id": "army/trees",
+          "event_id": "cs-trust-in-god"
+        },
+        {
+          "id": "army/black",
+          "event_id": "cs-the-black-merentha"
+        },
+        {
+          "id": "army/falls",
+          "event_id": "cf-cos-keep-fall"
+        },
+        {
+          "id": "army/river",
+          "event_id": "cf-cos-lethe-seal"
+        }
+      ]
+    }
+  ],
+  "all_estimated": true,
+  "wording": {
+    "captions": {
+      "arrives": "Damien rides in from the west",
+      "kale": "Senzei sees a black sun",
+      "canopy": "No Working passes here",
+      "achron": "The river takes Damien",
+      "storms": "Three faults meet here",
+      "key-fae": "The earth-fae runs north",
+      "key-broken": "Broken inside the Canopy",
+      "key-way": "Damien’s way in the first book"
+    },
+    "volumes": {
+      "black-sun-rising": [
+        "arrives",
+        "kale",
+        "canopy",
+        "achron",
+        "storms",
+        "key-fae",
+        "key-broken",
+        "key-way"
+      ]
+    },
+    "tells": {
+      "arrives": "cf-bsr-jaggonath",
+      "kale": "cf-bsr-black-sun",
+      "canopy": "cf-bsr-canopy",
+      "achron": "cf-bsr-tarrant-saves-damien",
+      "storms": "cf-bsr-lema-fall"
+    }
+  }
 }

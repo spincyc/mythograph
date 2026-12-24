@@ -1,605 +1,144 @@
-// Pure visual cartographic renderer for Sheet 1: coldfire (land chart).
-// Holds ONLY coastline/terrain geometry, visual coordinates, route tints, passage bends,
-// zoom thresholds, and plate chrome. All literary prose, places metadata, connections,
-// itineraries, visits, and citations load exclusively from sources/coldfire/ via tools/kit/source.js.
+// The Black Sun in the North: the west of Erna by moonlight, on the plan of the map that Ciani
+// draws in the first volume. The power of the earth runs over it in pale threads, bends north,
+// passes under the Serpent and winds into the Forest, which is black.
+// Facts and words come from sources/coldfire by id. This file says where things stand; what is
+// drawn there is in the files beside it that begin with land-.
+//
+// The books have no map. This is what they say, and what the ground follows (I is Black Sun
+// Rising, II Crown of Shadows, D Dominion):
+//   Damien comes from Ganji in the west over the Dividers (I ch. 1). Merentha is five days west of
+//     Jaggonath. The road to Kale takes five days north along the west bank of the Stekkis, with a
+//     dae for every night (I chs. 14-19, II ch. 29). Lasta is two hours east of the city on that bank,
+//     and Naigra Falls a hundred miles north of it. Kale and Seth face each other over the river.
+//   Morgot lies just north of Kale, Mordreth across a mere channel (I ch. 21). From there it is some
+//     hours over dead grass to the trees. Mountains stand on the north side of the Forest, and the keep
+//     breaks through its roof. The farmhouse is less than twelve miles west of it (D). Sheva is five
+//     miles east of its edge; then come the Raksha Valley and the Lethe, which runs southeast to Sattin (I ch. 28).
+//   From west to east the north shore has Mordreth, Asmody, the landing, Hade and Sattin; the order of the
+//     two in the middle is inferred (II ch. 31). Gastine Pass is north and a little east of the landing,
+//     Black Ridge Pass a hundred miles west of that and close to the Forest. Shaitan is behind it (II ch. 33).
+//   The Worldsend is the western wall of the rakhlands. The landing beach is east of the mouth of the
+//     Achron, which comes from the south through a canyon. The camp is above it on the plain, the low pass
+//     southeast of that, and the House of Storms some three hundred miles east of the beach (I chs. 30-44).
+//   Faraday is on the eastern ocean, east of Sattin (I ch. 46, II ch. 3).
+// All distances are guesses. The south of both countries is not told, so the sheet ends there.
 "use strict";
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { faults, weigh } = require("../../kit/write");
-const {
-  loadColdfireSheet,
-  buildSourceIndex,
-  validateCrossLinks,
-  writeCompactJSON,
-  writeStage,
-  resolveSheetDir,
-  sheetBooks,
-  placeTier,
-} = require("./common");
+const K = require("../../kit/shapes");
+const M = require("../../kit/map");
+const { weigh } = require("../../kit/write");
+const labels = require("../../../atlas/render/labels");
 const { sheetWords, tagSheet } = require("../../kit/source");
+const { loadColdfireGroup, buildSourceIndex, scopeFilter, sheetBooks, sheetTours, resolveSheetDir, writeCompactJSON: writeText, writeStage } = require("./common");
+const G = require("./land-ground");
+const F = require("./land-fae");
+const H = require("./land-heights");
+const C = require("./land-canopy");
+const B = require("./land-places");
+const Y = require("./land-way");
 
-const SHEET_ID = "coldfire";
+const { group, round, times } = K;
+const ID = "coldfire";
 
-// ── 1. Sculpted Three-Continent Coastlines, Relief, Rivers & Biomes ──────────
-const WEST_NORTH_COAST = [
-  [572, -40], [130, -40], [108, 22], [76, 64], [98, 110], [60, 152], [76, 198],
-  [48, 246], [74, 296], [68, 346], [106, 386], [156, 412], [204, 444], [236, 424],
-  [264, 412], [304, 420], [348, 434], [392, 424], [442, 436], [488, 420], [536, 412],
-  [578, 424], [606, 400], [620, 366], [594, 330], [614, 288], [586, 246], [618, 202],
-  [592, 160], [568, 118], [594, 72], [554, 28],
-];
-
-const WEST_SOUTH_COAST = [
-  [56, 516], [110, 496], [168, 516], [224, 494], [268, 514], [312, 510], [336, 526],
-  [358, 508], [390, 516], [434, 492], [478, 506], [510, 490], [546, 494], [598, 474],
-  [646, 498], [664, 544], [642, 588], [668, 636], [646, 684], [658, 734], [628, 782],
-  [594, 818], [554, 840], [512, 818], [474, 842], [436, 804], [396, 824], [364, 868],
-  [318, 842], [276, 884], [226, 864], [176, 890], [122, 856], [76, 814], [52, 764],
-  [74, 718], [48, 668], [74, 622], [50, 574],
-];
-
-const MORGOT_COAST = [
-  [256, 456], [262, 444], [276, 440], [290, 446], [294, 458],
-  [286, 468], [276, 464], [272, 456], [268, 466], [258, 466],
-];
-
-const NOVATLANTIS_NORTH = [
-  [728, 468], [738, 452], [752, 456], [762, 446], [766, 466], [756, 478], [744, 472], [734, 480],
-];
-const NOVATLANTIS_MID = [
-  [756, 526], [766, 512], [784, 518], [790, 532], [776, 542], [766, 534], [754, 540],
-];
-const FIRE_ISLANDS_COAST = [
-  [742, 668], [752, 650], [768, 654], [782, 646], [788, 668], [776, 684], [762, 676], [750, 686],
-];
-
-const EAST_CONTINENT_COAST = [
-  [1440, -40], [920, -40], [914, 24], [894, 76], [918, 128], [898, 178], [916, 214],
-  [964, 218], [1014, 198], [1078, 192], [1124, 206], [1146, 232], [1134, 256], [1088, 268],
-  [1024, 274], [966, 264], [924, 254], [892, 286], [912, 324], [898, 366], [928, 404],
-  [962, 442], [986, 478], [1040, 504], [1096, 526], [1138, 512], [1166, 524], [1198, 508],
-  [1246, 526], [1298, 514], [1354, 534], [1404, 518], [1440, 524],
-];
-
-const SOUTH_EAST_COAST = [
-  [1440, 616], [1382, 628], [1326, 612], [1268, 634], [1212, 618], [1164, 628], [1132, 616],
-  [1088, 634], [1042, 658], [1004, 686], [968, 722], [946, 764], [962, 812], [934, 862],
-  [954, 912], [986, 954], [1016, 990], [1440, 990],
-];
-
-const TERRAIN_GEOMETRY = {
-  coast: [
-    WEST_NORTH_COAST,
-    WEST_SOUTH_COAST,
-    MORGOT_COAST,
-    NOVATLANTIS_NORTH,
-    NOVATLANTIS_MID,
-    FIRE_ISLANDS_COAST,
-    EAST_CONTINENT_COAST,
-    SOUTH_EAST_COAST,
-  ],
-  lakes: [
-    [[1184, 414], [1192, 400], [1208, 398], [1222, 408], [1224, 424], [1212, 438], [1194, 438], [1182, 428]],
-    [[1124, 858], [1132, 846], [1150, 846], [1162, 858], [1158, 872], [1142, 878], [1126, 870]],
-  ],
-  ridges: [
-    [[218, 194], [258, 186], [298, 188], [334, 184]],
-    [[372, 184], [406, 180], [446, 182]],
-    [[492, 184], [534, 192], [572, 206]],
-    [[324, 114], [356, 94], [390, 112]],
-    [[272, 266], [306, 272], [342, 264]],
-    [[102, 96], [142, 128], [188, 146]],
-    [[188, 524], [196, 566], [192, 608]],
-    [[190, 668], [194, 742], [184, 818]],
-    [[462, 524], [472, 598], [464, 676], [474, 748], [462, 804]],
-    [[612, 514], [632, 572], [636, 628], [616, 686], [592, 742]],
-    [[1170, 126], [1196, 166], [1222, 206], [1272, 228]],
-    [[1106, 286], [1098, 354], [1114, 422], [1102, 476]],
-    [[1268, 324], [1284, 396], [1276, 466]],
-    [[1054, 684], [1042, 748], [1066, 818], [1052, 892]],
-    [[1354, 678], [1368, 756], [1352, 838], [1366, 908]],
-  ],
-  hills: [
-    [[448, 62], [496, 52], [544, 70]],
-    [[104, 314], [152, 326], [192, 314]],
-    [[406, 396], [454, 386], [502, 392]],
-    [[218, 588], [254, 574], [282, 590]],
-    [[244, 796], [304, 782], [362, 794]],
-    [[534, 536], [574, 548], [602, 534]],
-    [[968, 96], [1036, 86], [1102, 102]],
-    [[1284, 286], [1342, 272], [1388, 292]],
-    [[1128, 488], [1178, 476], [1234, 488]],
-    [[1104, 672], [1168, 664], [1238, 674]],
-  ],
-  rivers: [
-    [[204, 158], [182, 206], [164, 262], [144, 316], [124, 376]],
-    [[314, 278], [354, 316], [394, 332], [442, 356], [492, 382], [534, 412]],
-    [[328, 796], [354, 718], [368, 646], [352, 566], [338, 520]],
-    [[542, 668], [528, 606], [516, 554], [510, 492]],
-    [[1366, 94], [1294, 134], [1218, 174], [1148, 204], [1118, 212]],
-    [[1198, 294], [1214, 354], [1204, 400]],
-    [[1206, 438], [1222, 482], [1244, 522]],
-    [[1246, 792], [1184, 804], [1144, 846], [1102, 814], [1056, 774], [1012, 742], [972, 722]],
-  ],
-  forests: [
-    [[226, 248], [256, 222], [298, 232], [342, 214], [384, 234], [404, 268], [384, 296], [398, 336], [368, 366], [334, 386], [294, 376], [258, 392], [228, 368], [216, 332], [232, 294]],
-    [[114, 172], [146, 152], [184, 158], [208, 182], [192, 204], [158, 198], [136, 216], [110, 206]],
-    [[104, 254], [134, 248], [148, 274], [132, 296], [102, 286], [96, 268]],
-    [[234, 568], [272, 548], [308, 564], [324, 594], [296, 622], [264, 610], [236, 626], [222, 594]],
-    [[942, 304], [996, 290], [1054, 304], [1082, 338], [1062, 374], [1082, 418], [1048, 448], [1014, 426], [992, 386], [934, 358]],
-    [[1138, 344], [1178, 332], [1224, 346], [1258, 372], [1246, 414], [1260, 456], [1224, 476], [1184, 462], [1146, 472], [1132, 434], [1148, 392]],
-    [[1304, 358], [1346, 344], [1382, 372], [1368, 414], [1384, 452], [1342, 466], [1302, 444], [1316, 402]],
-    [[1084, 642], [1138, 630], [1196, 642], [1226, 664], [1186, 678], [1136, 668], [1092, 676], [1070, 658]],
-  ],
-  deserts: [
-    [[252, 96], [306, 68], [362, 82], [424, 74], [478, 114], [446, 158], [394, 146], [342, 162], [288, 148], [244, 134]],
-    [[1092, 712], [1148, 688], [1214, 712], [1282, 688], [1336, 724], [1308, 764], [1334, 806], [1274, 824], [1212, 796], [1150, 822], [1096, 788], [1078, 746]],
-    [[1108, 842], [1174, 818], [1238, 842], [1308, 820], [1336, 864], [1296, 908], [1234, 892], [1172, 912], [1112, 896], [1090, 866]],
-  ],
-  marshes: [
-    [[478, 782], [522, 764], [572, 774], [594, 802], [562, 826], [514, 810], [474, 818]],
-    [[1078, 198], [1118, 186], [1164, 198], [1156, 222], [1114, 218], [1074, 214]],
-  ],
+// ---- where everything stands: the spot, and where its name is set. A fifth number is the zoom the name waits for ----
+const SPOT = {
+  "ganji-on-the-cliffs": [66, 744, 4, 16, 2], "the-dividers": [130, 800, 0, 14, 2], merentha: [230, 748, 0, 18, 1.4], jaggonath: [392, 806, 0, 44], briand: [406, 738, 34, 2, 2], "trade-road-daes": [398, 688, 34, 0, 3], "stekkis-river": [502, 890, 32, 0, 2], lasta: [478, 808, 16, 12, 2.4], "det-naigra-falls": [474, 702, 20, 0, 2.4],
+  seth: [494, 590, 26, 6, 1.7], kale: [386, 594, -67, 12], "serpent-straits": [690, 492, -98, 18], morgot: [348, 512, -74, 6], mordreth: [404, 438, 80, -10], "forest-camp-of-the-church": [408, 396, 0, 0, 4],
+  "forbidden-forest": [382, 328, 0, 0], "hunters-keep": [338, 268, -18, 42], "hunters-mountain": [370, 290, 0, 0, 5], yamas: [612, 218, 0, 16, 2.4], "rural-farmhouse": [124, 288, -22, -26, 2.4], "forest-borderlands": [196, 412, 0, 16, 2.4], sheva: [566, 262, 0, 16], "raksha-valley": [742, 342, 112, 6, 1.7], "river-lethe": [506, 128, 0, 0, 3], sattin: [904, 426, 6, -26],
+  "det-hade": [704, 464, 0, -8, 2.4], "det-asmody": [540, 464, 0, -8, 2.4], "landing-between-hade-and-asmody": [626, 458, 0, -10, 4], "black-ridge": [712, 120, 74, 62], "black-ridge-pass": [600, 134, 0, 16, 2.4], "det-gastine-pass": [796, 134, 0, 16, 2.4], "shaitans-valley": [634, 100, 0, 0, 5], "mount-shaitan": [664, 66, -72, -18, 1.7], "tunnel-under-tarrants-keep": [476, 128, 0, 0, 5],
+  "worldsend-mountains": [646, 740, 76, 24], canopy: [908, 506, -30, 356], rakhlands: [994, 712, 0, -10], "rakhland-shore": [892, 552, 0, 16, 3], "achron-river": [806, 584, -42, 4, 2.4], "hesseths-camp": [846, 704, 0, 14, 2.4], "rakhland-plains": [956, 756, 0, 0, 2.4], "lowland-pass-of-the-east": [1124, 798, -46, 20, 3], "eastern-range": [1140, 720, 0, 14, 2.4], "forest-camp-in-the-east": [1174, 786, 0, 14, 5], lema: [1236, 726, 0, 14, 2.4], "citadel-of-lema": [1190, 632, -78, -30],
+  faraday: [1282, 366, 48, 42],
 };
-
-const ROAD_GEOM = [
-  { roadId: "road-autarchy", kind: "highway", points: [[78, 622], [138, 642], [192, 656], [228, 668], [270, 678], [312, 688], [348, 738], [378, 784], [394, 818]] },
-  { roadId: "road-kale", kind: "road", points: [[312, 688], [306, 646], [302, 608], [304, 560], [308, 514]] },
-  { kind: "road", points: [[312, 688], [344, 668], [368, 648], [382, 584], [390, 518]] },
-  { roadId: "road-raksha", kind: "road", points: [[264, 408], [318, 374], [378, 326], [426, 304], [484, 344], [536, 404]] },
-  { kind: "sealane", points: [[394, 818], [484, 864], [614, 796], [704, 638], [748, 502], [814, 404], [854, 318], [912, 236], [1032, 242], [1134, 242]] },
-  { kind: "sealane", points: [[1134, 242], [1008, 250], [886, 258], [856, 464], [822, 594], [762, 668], [646, 756], [518, 836], [394, 818]] },
-  { kind: "sealane", points: [[1166, 514], [1152, 574], [1134, 634]] },
-  { kind: "sealane", points: [[974, 724], [918, 624], [944, 504], [996, 434], [916, 362], [892, 274], [986, 244], [1134, 242]] },
-];
-
-const CANOPY_BOUNDARY = [
-  [454, 808], [460, 684], [456, 534], [496, 480], [562, 468],
-  [636, 480], [674, 548], [676, 654], [654, 756], [596, 834],
-];
-
-// ── 2. Visual Coordinates & Zoom Tiers Keyed Strictly by Semantic IDs ────────
-const SETTLEMENT_LAYOUT = {
-  "colony-camp": { at: [154, 234], offset: [-10, 4] },
-  "landing-module": { at: [186, 214], offset: [10, 4], minZoom: 1.8 },
-  palisade: { at: [124, 224], offset: [-10, -6], minZoom: 2.0 },
-  "southwest-forest": { at: [126, 266], offset: [-10, 6], minZoom: 2.0 },
-  "northern-woods": { at: [154, 182], offset: [-10, -4], minZoom: 2.0 },
-  "ians-clearing": { at: [190, 174], offset: [10, -4], minZoom: 2.0 },
-  "southern-gate": { at: [156, 268], offset: [10, 8], minZoom: 2.0 },
-  "mount-shaitan": { at: [356, 102], offset: [12, 4] },
-  "black-ridge-pass": { at: [352, 184], offset: [-8, -16] },
-  "hunters-keep": { at: [304, 294], offset: [-12, 4] },
-  "rural-farmhouse": { at: [196, 344], offset: [-10, 4], minZoom: 2.0 },
-  "forest-borderlands": { at: [234, 356], offset: [-10, 10], minZoom: 2.0 },
-  "moonlit-clearing": { at: [262, 322], offset: [-10, -6], minZoom: 2.0 },
-  "stream-bed": { at: [288, 352], offset: [10, 8], minZoom: 2.0 },
-  "deep-forest": { at: [328, 248], offset: [10, -4], minZoom: 2.0 },
-  "river-lethe": { at: [378, 326], offset: [-10, 16] },
-  sheva: { at: [426, 304], offset: [10, -4] },
-  "raksha-valley": { at: [484, 344], offset: [10, 4] },
-  sattin: { at: [536, 404], offset: [10, -4] },
-  mordreth: { at: [264, 408], offset: [-10, -4] },
-  morgot: { at: [274, 456], offset: [-12, 4] },
-  "ganji-on-the-cliffs": { at: [78, 628], offset: [12, 4] },
-  merentha: { at: [228, 668], offset: [10, -8] },
-  jaggonath: { at: [312, 688], offset: [12, 6] },
-  briand: { at: [302, 608], offset: [-10, 4] },
-  lasta: { at: [368, 648], offset: [10, 4] },
-  kale: { at: [308, 514], offset: [-12, 12] },
-  seth: { at: [390, 518], offset: [10, 10] },
-  faraday: { at: [394, 818], offset: [-12, 6] },
-  "rakhland-shore": { at: [546, 494], offset: [10, 4], minZoom: 1.5 },
-  "achron-river": { at: [514, 544], offset: [10, 4] },
-  "hesseths-camp": { at: [546, 654], offset: [-10, 12] },
-  "citadel-of-lema": { at: [616, 606], offset: [-12, -12] },
-  "fire-islands": { at: [762, 668], offset: [12, 4] },
-  mercia: { at: [1134, 242], offset: [12, 6] },
-  "guardian-mountain": { at: [1196, 184], offset: [10, -4], minZoom: 1.6 },
-  penitencia: { at: [966, 348], offset: [10, 4] },
-  "kierstaad-keep": { at: [1014, 418], offset: [-12, 6] },
-  "terata-island": { at: [1202, 418], offset: [12, 4] },
-  esperanova: { at: [1166, 514], offset: [12, 6] },
-  hellsport: { at: [1134, 634], offset: [12, 4] },
-  "the-wasting": { at: [1192, 742], offset: [10, 4] },
-  freeshore: { at: [974, 724], offset: [-12, 4] },
-  "citadel-undying-prince": { at: [1144, 862], offset: [14, 6] },
+const LARGE = ["jaggonath"];
+const spot = (id) => SPOT[id].slice(0, 2);
+// Rooms, camps and paths that this sheet does not show are at the place beside them.
+const BESIDE = {
+  "stream-camp": "eastern-range", "parting-point": "lowland-pass-of-the-east", "winter-camps-in-the-east": "forest-camp-in-the-east", "hunting-pit": "lema", "lost-ones-caverns": "lema", "granite-ridge-in-lema": "lema", "dark-ones-warren": "citadel-of-lema", "cave-of-recovery": "lema", "lema-escape-tunnel": "citadel-of-lema",
+  "det-southern-pass": "worldsend-mountains", "underground-shelter-by-the-stekkis": "lasta", "raksha-hills": "raksha-valley", "gods-mercy": "faraday",
 };
+// Where a tour stops for its scene.
+const STOP = { "round/kale": "kale" };
+const TINT = { "damien-vryce": "#ffc24d", "gerald-tarrant": "#8fd6f7", "west-round": "#ffc24d", "west-first": "#bfe9ff", "west-mountain": "#ff8a5c", "west-army": "#f4ead2" };
+const FIELD = "#201d2d"; // the ground of the key
 
-const ESTIMATE_AT = {
-  "erna-orbit": [76, 128],
-  "tarrants-hell": [234, 774],
-  "the-shelf": [484, 864],
-  novatlantis: [748, 502],
-  "eastern-gate": [854, 318],
-  "sea-of-dreams": [1152, 574],
-};
-
-const DETAIL_LAYOUT = {
-  "det-naigra-falls": [350, 566, 1.4, "landmark"],
-  "det-gastine-pass": [472, 182, 1.4, "pass"],
-  "det-sansha-crater": [596, 696, 1.5, "landmark"],
-  "det-southern-pass": [466, 706, 1.6, "pass"],
-  "det-hade": [392, 424, 1.6, "port"],
-  "det-asmody": [448, 434, 1.6, "port"],
-  "det-jaggonath-cathedral": [320, 680, 2.0, "fort"],
-  "det-fae-shoppe": [302, 694, 2.1, "town"],
-  "det-temple-of-pleasure": [292, 672, 2.0, "ruin"],
-  "det-greshams-shop": [324, 698, 2.2, "town"],
-  "det-senzeis-house": [306, 706, 2.2, "town"],
-  "det-almarand": [944, 314, 1.5, "port"],
-  "det-lural-protectorate": [1054, 344, 1.6, "town"],
-  "det-especia": [1006, 464, 1.7, "port"],
-  "det-tranquila": [1034, 488, 1.7, "port"],
-  "det-shalona": [1068, 508, 1.7, "port"],
-  "det-inland-sea-gate": [918, 236, 1.5, "port"],
-  "det-black-lands-canyon": [1178, 796, 1.6, "pass"],
-};
-
-const FEATURE_TITLE_LAYOUT = {
-  "feat-west-matriarchy": [122, 774, 0, 10, "polity"],
-  "feat-east-autarchy": [290, 748, 0, 15, "polity"],
-  "feat-rakhlands": [562, 728, 0, 14, "polity"],
-  "feat-east-continent": [1262, 66, 0, 18, "polity"],
-  "feat-south-continent": [1266, 926, 0, 16, "polity"],
-  "feat-novatlantic": [746, 366, -12, 21, "sea"],
-  "feat-serpent-straits": [440, 464, -8, 12, "sea"],
-  "feat-inland-sea": [1016, 236, -4, 13, "sea"],
-  "feat-sea-of-dreams": [1268, 576, 2, 14, "sea"],
-  "feat-forbidden-forest": [288, 222, -4, 14, "forest"],
-  "feat-divider-mtns": [174, 566, -86, 11, "range"],
-  "feat-worldsend-mtns": [448, 634, -86, 11, "range"],
-  "feat-black-ridge": [448, 162, 2, 13, "range"],
-  "feat-the-canopy": [676, 548, 84, 11, "warning"],
-  "feat-stekkis-river": [372, 594, -76, 11, "river"],
-  "feat-plain-sheva": [468, 266, -3, 11, "plain"],
-  "feat-novatlantis-range": [754, 564, -8, 12, "range"],
-  "feat-black-lands": [1262, 816, 0, 13, "desert"],
-  "feat-black-lands-river": [1100, 796, 30, 10, "river"],
-};
-
-const REGION_BOX = {
-  "reg-colony-plateau": [56, 112, 210, 200],
-  "reg-forest-shaitan": [178, 56, 424, 396],
-  "reg-eastern-autarchy": [64, 486, 392, 386],
-  "reg-rakhlands-lema": [444, 460, 244, 388],
-  "reg-mercia-terata": [872, 148, 434, 404],
-  "reg-wasting-black-lands": [920, 526, 456, 404],
-};
-
-const PASSAGE_VIA = {
-  "conn-001": [[174, 654], [254, 676]], "conn-002": [[264, 678]], "conn-003": [[306, 646]],
-  "conn-004": [[304, 560]], "conn-005": [[284, 608], [292, 558]], "conn-006": [[342, 668]],
-  "conn-007": [[382, 584]], "conn-008": [[296, 484]], "conn-009": [[270, 432]],
-  "conn-010": [[294, 462]], "conn-011": [[272, 392], [286, 344]], "conn-012": [[282, 356]],
-  "conn-013": [[364, 294]], "conn-014": [[394, 336], [472, 376]], "conn-015": [[482, 356]],
-  "conn-016": [[422, 464], [454, 404]], "conn-017": [[442, 248], [394, 208]], "conn-018": [[354, 144]],
-  "conn-019": [[344, 310]], "conn-020": [[366, 256]], "conn-021": [[322, 456], [268, 568]],
-  "conn-022": [[274, 346], [238, 514]], "conn-023": [[428, 608], [368, 412]], "conn-024": [[356, 754]],
-  "conn-025": [[332, 434]], "conn-026": [[542, 452]], "conn-027": [[524, 524]],
-  "conn-028": [[530, 598]], "conn-029": [[468, 538], [392, 544]], "conn-030": [[442, 466], [428, 636]],
-  "conn-031": [[292, 558], [284, 468]], "conn-032": [[402, 474], [496, 488]], "conn-033": [[588, 622]],
-  "conn-035": [[482, 742], [434, 796]], "conn-036": [[462, 464], [386, 362]], "conn-042": [[440, 844]],
-  "conn-043": [[614, 788], [704, 636]], "conn-044": [[558, 766], [678, 616]], "conn-045": [[812, 406]],
-  "conn-046": [[912, 236], [1032, 242]], "conn-047": [[904, 344]], "conn-048": [[1094, 266]],
-  "conn-049": [[1166, 212]], "conn-050": [[686, 434], [954, 246]], "conn-051": [[918, 248], [848, 496]],
-  "conn-052": [[638, 762], [516, 838]], "conn-053": [[1072, 318], [1046, 368]], "conn-054": [[1112, 416]],
-  "conn-055": [[1214, 304]], "conn-056": [[1186, 466]], "conn-057": [[1158, 544]],
-  "conn-058": [[1142, 604]], "conn-059": [[1164, 686]], "conn-060": [[1184, 798]],
-  "conn-061": [[1248, 634]], "conn-063": [[918, 604], [946, 488]], "conn-064": [[908, 566], [898, 326], [998, 246]],
-  "conn-065": [[128, 166]], "conn-066": [[96, 198]], "conn-067": [[168, 224]],
-  "conn-068": [[138, 248]], "conn-069": [[124, 244]], "conn-070": [[118, 212]],
-  "conn-071": [[156, 240]], "conn-072": [[138, 228]], "conn-073": [[136, 200]],
-  "conn-074": [[154, 206]], "conn-075": [[172, 178]], "conn-076": [[172, 202]],
-  "conn-077": [[188, 194]], "conn-078": [[138, 250]], "conn-079": [[154, 250]],
-  "conn-080": [[174, 224]], "conn-081": [[214, 350]], "conn-082": [[246, 338]],
-  "conn-083": [[260, 356]], "conn-084": [[276, 338]], "conn-085": [[312, 304]],
-  "conn-086": [[294, 282]],
-};
-
-const ROUTE_TINT = {
-  "leon-case": "#285884",
-  "when-true-night-falls::leon-case": "#4c6d75",
-  "ian-casca": "#5c2734",
-  "angela-carmelo": "#7a5388",
-  "annalise-perez": "#2e7a62",
-  "pravida-rakhi": "#b06a2b",
-  "gerald-tarrant": "#5c2734",
-  amoril: "#6d757a",
-  faith: "#b88a2e",
-  "damien-vryce": "#285884",
-  "ciani-faraday": "#2e7a62",
-  "senzei-reese": "#b06a2b",
-  hesseth: "#7a5388",
-  "narilka-lessing": "#a8446c",
-  "jenseny-kierstaad": "#3e8b9c",
-  karril: "#b88a2e",
-  "crown-of-shadows::karril": "#4f7c58",
-  "andir-toshida": "#8e4d3a",
-  katassah: "#607340",
-  "andrys-tarrant": "#8e4d3a",
-  "patriarch-jaxom": "#b88a2e",
-};
-
-function buildLandSpec() {
-  const { group, sheet, buildSourceIndex: makeIndex } = loadColdfireSheet(SHEET_ID);
-  const geoSrc = makeIndex(sheet.sources);
-
-  const { road } = sheetWords(group, SHEET_ID);
-  const roads = ROAD_GEOM.map((rg) => ({
-    ...(rg.roadId ? { name: road(rg.roadId) } : {}),
-    kind: rg.kind,
-    points: rg.points,
-  }));
-
-  const land = { ...TERRAIN_GEOMETRY, roads };
-
-  const settlements = {};
-  const estimates = {};
-  const details = {};
-  for (const p of group.geography.places) {
-    const tier = placeTier(sheet, p.id);
-    if (tier === "settlement") {
-      const lay = SETTLEMENT_LAYOUT[p.id];
-      if (!lay) throw new Error(`Missing SETTLEMENT_LAYOUT for place "${p.id}"`);
-      settlements[p.name] = {
-        at: lay.at,
-        offset: lay.offset,
-        ...(lay.minZoom !== undefined ? { minZoom: lay.minZoom } : {}),
-        ...(p.major ? { major: true } : {}),
-        kind: p.kind,
-      };
-    } else if (tier === "estimate") {
-      const at = ESTIMATE_AT[p.id];
-      if (!at) throw new Error(`Missing ESTIMATE_AT for place "${p.id}"`);
-      estimates[p.name] = at;
-    } else if (tier === "detail") {
-      const d = DETAIL_LAYOUT[p.id];
-      if (!d) throw new Error(`Missing DETAIL_LAYOUT for place "${p.id}"`);
-      details[p.name] = d;
-    }
-  }
-
-  const titles = {};
-  for (const f of group.geography.named_features || []) {
-    const t = FEATURE_TITLE_LAYOUT[f.id];
-    if (!t) throw new Error(`Missing FEATURE_TITLE_LAYOUT for feature "${f.id}"`);
-    titles[f.name] = t;
-  }
-
-  const regions = {};
-  for (const reg of group.geography.regions || []) {
-    const box = REGION_BOX[reg.id];
-    if (!box) throw new Error(`Missing REGION_BOX for region "${reg.id}"`);
-    regions[reg.name] = box;
-  }
-
-  const places = { settlements, estimates, details, titles, regions };
-
-  const passages = group.geography.connections.map((c) => {
-    if (c.break) {
-      return { from: c.from, to: c.to, directed: true, break: c.break };
-    }
-    const via = PASSAGE_VIA[c.id];
-    if (!via) throw new Error(`Missing PASSAGE_VIA for connection "${c.id}"`);
-    return {
-      from: c.from,
-      to: c.to,
-      ...(c.directed ? { directed: true } : {}),
-      mode: c.mode,
-      via,
-    };
-  });
-
-  const books = sheetBooks(group, SHEET_ID).map((bk) => {
-    const bSrc = buildSourceIndex(group);
-    const routes = bk.routes.map((r) => {
-      const visits = r.visits.map((v) => {
-        const links = validateCrossLinks(group, v.links);
-        return {
-          id: v.id,
-          place: v.place,
-          label: v.label,
-          locator: v.locator,
-          note: v.note,
-          refs: bSrc.refs(v.refs),
-          ...(links ? { links } : {}),
-        };
-      });
-      const tint = ROUTE_TINT[`${bk.work_id}::${r.key}`] || ROUTE_TINT[r.key];
-      return {
-        name: r.name,
-        ...(r.major ? { major: true } : {}),
-        ...(tint ? { tint } : {}),
-        time: r.time,
-        note: r.note,
-        refs: bSrc.refs(r.refs),
-        stops: visits.map((v) => v.place),
-        visits,
-      };
-    });
-    return {
-      title: bk.title,
-      unit: bk.unit || "book",
-      limits: bk.limits,
-      sources: bSrc.list,
-      routes,
-    };
-  });
-
-  const geography = {
-    chart: "land",
-    allEstimated: Boolean(sheet.all_estimated),
-    climate: "north",
-    symbolScale: 0.96,
-    compass: [736, 845],
-    cartouche: [745, 72],
-    ships: [
-      [518, 892, 0.84],
-      [852, 774, 0.82],
-    ],
-    boundaries: [CANOPY_BOUNDARY],
-    note: sheet.note,
-    sources: geoSrc.list,
-  };
-
-  return {
-    group,
-    sheet,
-    id: sheet.sheet_id,
-    name: sheet.name,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    layout: "dense",
-    preview: [44, 34, 1312, 892],
-    note: sheet.note,
-    sources: geoSrc.list,
-    geography,
-    land,
-    places,
-    passages,
-    books,
-  };
-}
-
-function validateInternalInvariants(sheet) {
-  const { group } = sheet;
-  const expectedBooks = group.manifest.volumes.map((v) => v.title);
-  const allPlaces = new Set([
-    ...Object.keys(sheet.places.settlements),
-    ...Object.keys(sheet.places.estimates),
-  ]);
-  const visited = new Set();
-  const walkedLegs = new Set();
-  const visitIds = new Set();
-  const citedSources = new Set();
-  const seenNotes = new Map();
-  const forbidden =
-    /\b(verified|unverified|high confidence|low confidence|medium confidence|canonical|matrix|epistemic|ledger|dataset|metadata|ontology|ontological|taxonomy|provenance|telemetry|topological|topology|heuristic|paradigm|dialectic|dichotomy|dossier|substrate|trajectory|typology|vector|apparatus|archetype|archetypal|archival|audit|analytical|evidenced|interlocking|invariant|liminal|regime|schema|tapestry)\b/i;
-
-  const errs = [];
-  const fail = (msg) => errs.push(msg);
-
-  const checkProse = (text, ctx, maxWords) => {
-    if (!text) return;
-    if (text.includes("!")) fail(`Exclamation mark in ${ctx}: ${text}`);
-    const m = forbidden.exec(text);
-    if (m) fail(`Forbidden jargon "${m[0]}" in ${ctx}: ${text}`);
-    const wc = text.trim().split(/\s+/).length;
-    if (wc > maxWords) fail(`Word count ${wc} > ${maxWords} in ${ctx}`);
-  };
-
-  checkProse(sheet.geography.note, "geography.note", 140);
-
-  for (const book of sheet.books) {
-    checkProse(book.limits, `${book.title}.limits`, 140);
-    const usedRefs = new Set();
-    for (const route of book.routes) {
-      checkProse(route.note, `${route.name}.note`, 42);
-      if (route.stops.length < 2) fail(`Single-stop route in ${book.title}: ${route.name}`);
-      for (const r of route.refs) usedRefs.add(r);
-      for (let i = 0; i < route.visits.length; i++) {
-        const v = route.visits[i];
-        if (visitIds.has(v.id)) fail(`Duplicate visit id: ${v.id}`);
-        visitIds.add(v.id);
-        visited.add(v.place);
-        checkProse(v.note, `${v.id}.note`, 42);
-        const capWords = v.label.trim().split(/\s+/).length;
-        if (capWords > 7) fail(`Caption > 7 words (${capWords}) in ${v.id}: ${v.label}`);
-        const normNote = v.note.trim().toLowerCase();
-        if (seenNotes.has(normNote)) {
-          fail(`Duplicate visit note across ${seenNotes.get(normNote)} and ${v.id}`);
-        }
-        seenNotes.set(normNote, v.id);
-        for (const r of v.refs) {
-          usedRefs.add(r);
-          citedSources.add(book.sources[r]);
-        }
-        if (i > 0) walkedLegs.add(`${route.stops[i - 1]} -> ${route.stops[i]}`);
-      }
-    }
-    for (let i = 0; i < book.sources.length; i++) {
-      if (!usedRefs.has(i)) fail(`Unused source ${i} in ${book.title}: ${book.sources[i]}`);
-    }
-  }
-
-  const actualTitles = sheet.books.map((b) => b.title);
-  if (JSON.stringify(actualTitles) !== JSON.stringify(expectedBooks)) {
-    fail(`Book order mismatch: expected ${expectedBooks.join(", ")}, got ${actualTitles.join(", ")}`);
-  }
-
-  const missingUnits = [];
-  for (const [key, citeStr] of Object.entries(group.citations.sources)) {
-    if (!citedSources.has(citeStr)) missingUnits.push(`${key} (${citeStr})`);
-  }
-  if (missingUnits.length) {
-    fail(`Missing unit coverage (${missingUnits.length}/${Object.keys(group.citations.sources).length}): ` + missingUnits.join(", "));
-  }
-
-  for (const p of allPlaces) {
-    if (!visited.has(p)) fail(`Unvisited place on land map: ${p}`);
-  }
-
-  const covered = new Set();
-  for (const p of sheet.passages) {
-    const fwd = `${p.from} -> ${p.to}`;
-    const rev = `${p.to} -> ${p.from}`;
-    if (covered.has(fwd)) fail(`Duplicate passage direction: ${fwd}`);
-    covered.add(fwd);
-    if (!p.directed) {
-      if (covered.has(rev)) fail(`Duplicate reverse passage: ${rev}`);
-      covered.add(rev);
-    }
-  }
-  for (const leg of walkedLegs) {
-    if (!covered.has(leg)) fail(`Walked route leg missing explicit passage: ${leg}`);
-  }
-  if (errs.length) throw new Error("Internal invariant errors:\n  " + errs.join("\n  "));
-}
-
-function buildLand(outBase) {
-  const sheet = buildLandSpec();
-  validateInternalInvariants(sheet);
-  const wrong = faults({ ...sheet, geography: sheet.geography });
-  if (wrong.length) throw new Error("coldfire land faults:\n  " + wrong.join("\n  "));
-  const dir = resolveSheetDir(SHEET_ID, outBase);
-  const bookFiles = sheet.sheet.books.map((b) => b.file);
-  const mapDoc = {
-    version: 1,
-    id: sheet.id,
-    name: sheet.name,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    lead: Boolean(sheet.sheet.lead),
-    layout: sheet.layout,
-    preview: sheet.preview,
-    geography: "geography.json",
-    land: "land.json",
-    places: "places.json",
-    passages: "passages.json",
-    books: bookFiles,
-  };
-  fs.rmSync(path.join(dir, "books"), { recursive: true, force: true });
-  tagSheet(sheet.group, SHEET_ID, sheet);
-  writeCompactJSON(path.join(dir, "map.json"), mapDoc);
-  writeCompactJSON(path.join(dir, "geography.json"), sheet.geography);
-  writeCompactJSON(path.join(dir, "land.json"), sheet.land);
-  writeCompactJSON(path.join(dir, "places.json"), sheet.places);
-  writeCompactJSON(path.join(dir, "passages.json"), sheet.passages);
-  sheet.books.forEach((b, i) => writeCompactJSON(path.join(dir, bookFiles[i]), b));
-  writeStage(dir, "live");
-  return { dir, spec: path.join(dir, "map.json"), ...weigh(path.join(dir, "map.json")) };
-}
-
-if (require.main === module) {
-  const outBase = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
-  const res = buildLand(outBase);
-  console.log(
-    `${SHEET_ID} built -> ${res.dir} (${(res.bytes / 1024).toFixed(1)} KiB / ${(res.limit / 1024).toFixed(0)} KiB)`,
+const TITLE = [120, 93], KEY = [1112, 30, 246, 90], ROSE = [1352, 902, 24];
+// Low ground: swells of the plain, tilled land by the Lethe, hills south of the valley, grass.
+const swellsAndFields = () => group(
+  G.swells([[640, 330, 120, 34], [980, 300, 190, 40, 30], [1190, 300, 90, 30], [760, 250, 90, 22], [300, 900, 120, 40], [540, 760, 60, 70], [246, 700, 70, 40], [900, 640, 150, 34], [1010, 790, 170, 40, 40], [760, 860, 80, 30]], G.LAND.mid),
+  G.fields(K.smooth(G.RIVERS.lethe.slice(3), 9), 9), H.hills([[590, 446, 34, 13], [648, 440, 38, 15], [716, 446, 40, 14], [780, 436, 34, 12], [560, 436, 24, 10], [1010, 250, 36, 12], [1120, 262, 30, 11], [1200, 340, 34, 12], [1140, 350, 28, 10], [230, 640, 30, 10], [540, 700, 24, 12], [560, 640, 26, 13], [728, 640, 22, 10], [742, 780, 26, 10], [1060, 700, 30, 12], [1040, 850, 34, 12], [330, 936, 32, 11], [430, 900, 28, 10]]),
+  G.grass([[444, 396], [880, 742], [946, 716], [1016, 742], [896, 812], [984, 832], [828, 812], [1030, 668], [736, 716], [930, 660], [1064, 838]], G.LAND.lit),
+);
+function plate({ say, tell, visitors }) {
+  const of = (id, ...parts) => { const names = visitors(id); return names.length ? K.belongs(names, group(parts)) : group(parts); }, at = (id, f, ...more) => of(id, f(...spot(id), ...more));
+  const t = F.threads(), whole = (part) => ({ ...part, structures: part.structures.map((s) => ({ ...s, points: s.points.map((p) => p.map(Math.round)) })) });
+  const [kx, ky, kw, kh] = KEY, rows = [["key-fae", (y) => G.flat(G.band(K.smooth(times(5, (i) => [kx + 12 + i * 9, y + (i % 2 ? -2 : 2)]), 5), (u) => 1.6 + 3 * u), F.FAE.light)], ["key-broken", (y) => K.group(times(3, (i) => G.flat(G.band([[kx + 12 + i * 13, y], [kx + 17 + i * 13, y - 1.4], [kx + 22 + i * 13, y]], () => 1.8), F.FAE.sunk)))], ["key-way", (y) => Y.stitches([[kx + 11, y], [kx + 30, y], [kx + 50, y]])]];
+  const key = group(G.flat(K.box(kx, ky, kw, kh), FIELD), rows.map(([word, draw], i) => { const y = ky + 19 + i * 26, text = say(word); tell(text, { at: [round(kx + 67 + labels.typeWidth(text, 14.5, true) / 2), y + 4.2], size: 14.5, kind: "plain" }); return draw(y); }));
+  const near = ["Damien Vryce", "Into the black and round to the east"];
+  return group(
+    whole(G.sea()), G.shelf(G.SOUTH, 8), G.shelf(G.NORTH, 9), swellsAndFields(), G.river("stekkis", 2, 6), G.delta(), G.river("lethe", 1.4, 4), G.river("achron", 1.6, 4), F.gloom(), at("mount-shaitan", H.shaitan), of("black-ridge-pass", H.ridge()), whole(H.behind()),
+    t.under, t.over, of("forbidden-forest", F.forest(), t.inner), F.faults([[880, 676, 1108, 712], [1070, 580, 1156, 656]]), H.crags([[694, 562], [716, 552], [740, 540], [764, 545], [822, 556], [846, 548], [872, 549], [930, 530], [956, 536], [980, 544], [1006, 534], [1030, 522], [1090, 534], [1116, 522], [1142, 512], [1168, 516], [1196, 526], [1222, 542]]), of("canopy", C.curtain(0, 0.42, { seed: 3 })), of("the-dividers", whole(H.dividers())), whole(H.worldsend()), whole(H.east()),
+    K.belongs(near, Y.journey(spot).map((l) => Y.stitches(l)), B.riders([[210, 826, 0.9]]), B.riders([[1000, 768, 0.8], [972, 760, 0.8], [944, 750, 0.8], [916, 741, 0.8], [1030, 779, 0.8]])),
+    at("hunters-keep", B.keep), at("citadel-of-lema", B.storms), of("morgot", B.morgot(G.MORGOT)), at("mordreth", B.mordreth), at("sheva", B.town, 6, { n: 5 }), B.hamlets([[596, 284], [642, 268], [634, 322], [690, 316], [682, 356], [726, 362], [752, 326], [790, 372], [778, 408], [838, 424], [848, 384]]), at("sattin", B.town, 4, { n: 6 }), at("ganji-on-the-cliffs", B.town, 8, { n: 5 }), at("faraday", B.faraday), at("hesseths-camp", B.tents),
+    at("kale", B.kale), at("seth", B.town, 3), at("trade-road-daes", B.dae, 0.8), at("briand", B.dae), at("merentha", B.castle, 0.62, { body: "#b9ab98", lit: "#f7efdc", pane: "#4b4157" }), of("rural-farmhouse", B.farm(126, 303)), at("forest-borderlands", B.dead), of("landing-between-hade-and-asmody", B.wreck(628, 474)), of("forest-camp-of-the-church", B.pale(438, 398)), at("forest-camp-in-the-east", B.clearing), at("yamas", B.dead), at("lasta", B.town, 2, { n: 2, rows: 1 }), at("jaggonath", B.jaggonath),
+    of("canopy", C.curtain(0.42, 1, { seed: 4 })), M.rose(...ROSE, { tint: "#c9bfe6" }), key,
   );
 }
 
-module.exports = { buildLand };
+function buildLand(out) {
+  const dir = resolveSheetDir(ID, out), g = loadColdfireGroup(), sheet = g.sheets[ID], { say } = sheetWords(g, ID), here = new Set(sheet.scope.place_ids);
+  const scoped = scopeFilter(g.geography.places, sheet.scope.place_ids), nameOf = new Map(scoped.map((p) => [p.id, p.name])), strayed = [...scoped.filter((p) => !SPOT[p.id]).map((p) => p.id), ...Object.keys(SPOT).filter((id) => !here.has(id))];
+  if (strayed.length) throw Error(`${ID}: the view and the plate differ on ${strayed.join(", ")}`);
+  const titles = {}, tell = (text, spec) => { if (titles[text]) throw Error(`${ID}: "${text}" would stand twice`); titles[text] = spec; };
+  // Journeys and tours, and the ways between their stops.
+  const walk = Y.network(spot), legs = new Map();
+  const home = (id) => { if (BESIDE[id]) return BESIDE[id]; for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) if (here.has(p.id)) return p.id; return null; };
+  const route = (index, name, tint, visits, more) => {
+    visits.slice(1).forEach((v, i) => { const a = visits[i].at, b = v.at, key = `${a}>${b}`; if (a !== b && !legs.has(key)) legs.set(key, { from: nameOf.get(a), to: nameOf.get(b), directed: true, ...walk(a, b) }); });
+    return { name, ...(tint && { tint }), ...(more.major && { major: true }), ...(more.time && { time: more.time }), note: more.note, stops: visits.map((v) => nameOf.get(v.at)), refs: [...new Set(visits.flatMap((v) => index.refs(v.refs)))], visits: visits.map((v) => ({ id: v.id.replaceAll("_", "-"), place: nameOf.get(v.at), label: v.label, locator: v.locator, note: v.note, refs: index.refs(v.refs), ...(v.links && { links: v.links }) })) };
+  };
+  const tours = sheetTours(g, ID), books = sheetBooks(g, ID).map((volume) => {
+    const index = buildSourceIndex(g), routes = [
+      ...volume.routes.map((r) => route(index, r.name, TINT[r.key], g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id); return at ? [{ ...v, at }] : []; }), r)),
+      ...tours.filter((t) => t.work_id === volume.work_id).map((t) => route(index, t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, at: STOP[s.id] || home(e.place_id) }; }), t)),
+    ];
+    return { title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: index.list, routes };
+  });
+  const passages = [...legs.values()], visited = new Set(books.flatMap((b) => b.routes.flatMap((r) => r.stops)));
+
+  // Every place is a guess. The names that are seen at once are set by hand, the others come nearer in.
+  const settlements = {}, estimates = {}, details = {}, SET = { "serpent-straits": { kind: "sea", size: 18, wrap: 11 }, "worldsend-mountains": { kind: "range", size: 16, angle: -90 }, canopy: { size: 17 }, rakhlands: { kind: "polity", size: 21 }, "citadel-of-lema": { size: 16, wrap: 9 }, "black-ridge": { size: 17 }, "forbidden-forest": { size: 17, along: times(19, (i) => F.about(F.R - 25, 196 + i * 8.2).map(round)) } };
+  for (const { id, name } of scoped) {
+    const [x, y, dx, dy, zoom] = SPOT[id];
+    if (!visited.has(name)) details[name] = { at: [x, y], minZoom: zoom, kind: "landmark", offset: [dx, dy] };
+    else if (zoom) settlements[name] = { at: [x, y], offset: [dx, dy], kind: "illustrated", minZoom: zoom };
+    else { estimates[name] = [x, y]; tell(name, { at: [x + dx, y + dy], size: LARGE.includes(id) ? 21 : 16, kind: "chamber", ...SET[id] }); }
+  }
+
+  // The words of the plate.
+  tell(sheet.name, { at: TITLE, size: 27, kind: "polity", wrap: 10 });
+  tell(`${sheet.title}, by ${sheet.author.replaceAll(" ", "\u00a0")}`, { at: [TITLE[0] - 16, TITLE[1] + 70], size: 14.5, kind: "plain", wrap: 20 });
+  for (const [word, spec] of Object.entries({ arrives: { at: [229, 864], wrap: 13 }, kale: { at: [324, 630], wrap: 12 }, canopy: { at: [876, 880] }, achron: { at: [750, 634], wrap: 10 }, storms: { at: [1112, 645], wrap: 12 } })) tell(say(word), { size: 14.5, kind: "warning", ...spec });
+  const visitors = (id) => [...new Set(books.flatMap((b) => b.routes).filter((r) => r.stops.includes(nameOf.get(id))).map((r) => r.name))];
+  const drawn = plate({ say, tell, visitors });
+
+  const index = buildSourceIndex(g, sheet.sources), road = (id, points) => ({ name: g.byId.named_roads.get(id).name, kind: "road", points }), stretch = (...ids) => ids.flatMap((id, i) => (i ? [...Y.STRETCHES.find(([a, b]) => a === ids[i - 1] && b === id)[2], spot(id)] : [spot(id)]));
+  const land = { coast: [G.NORTH, G.SOUTH].map((o) => M.simplify([...o, o[0]], 3).slice(0, -1).map((p) => p.map(Math.round))), rivers: Object.values(G.RIVERS), roads: [road("road-kale", stretch("jaggonath", "briand", "trade-road-daes", "kale")), road("road-north-mordreth", stretch("mordreth", "forest-camp-of-the-church", "forbidden-forest"))] };
+  const box = (r) => { const pts = [...new Set(r.place_ids.map(home).filter(Boolean))].map(spot), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.max(16, Math.min(...xs) - 70), y0 = Math.max(16, Math.min(...ys) - 80); return [round(x0), round(y0), round(Math.min(1384, Math.max(...xs) + 70) - x0), round(Math.min(944, Math.max(...ys) + 40) - y0)]; };
+  const geography = { chart: "land", climate: "none", night: true, allEstimated: true, symbolScale: 0.5, note: sheet.note, sources: index.list, structures: drawn.structures.map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) })).filter((s) => s.points.length > 2), ...(drawn.lines.length && { lines: drawn.lines }) };
+  const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
+  tagSheet(g, ID, { geography, places, books });
+  const files = books.map((_, i) => `coldfire-0${i + 1}.json`), map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), ...(sheet.former && { former: sheet.former }), layout: "dense", ...(sheet.companion !== ID && { companion: sheet.companion }), ...(sheet.lead && { lead: true }), preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: files };
+  for (const [file, doc] of Object.entries({ "map.json": map, "geography.json": geography, "land.json": land, "places.json": places, "passages.json": passages, ...Object.fromEntries(files.map((f, i) => [f, books[i]])) })) writeText(path.join(dir, file), doc);
+  for (const f of fs.readdirSync(dir)) if (/\.json$/.test(f) && !["map.json", "geography.json", "land.json", "places.json", "passages.json", ...files].includes(f)) fs.rmSync(path.join(dir, f));
+  writeStage(dir);
+  return { dir, spec: path.join(dir, "map.json"), ...weigh(path.join(dir, "map.json")) };
+}
+
+module.exports = { buildLand, SPOT };
+
+if (require.main === module) {
+  const { bytes, limit } = buildLand(process.argv[2]);
+  console.log(`${ID}: ${(bytes / 1024).toFixed(1)} of ${limit / 1024} KiB`);
+}

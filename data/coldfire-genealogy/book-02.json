@@ -1,73 +1,45 @@
 {
-  "title": "Dominion",
+  "title": "When True Night Falls",
   "series": "The Coldfire Trilogy",
-  "limits": "Covers the Year 613 A.S. novella Dominion (in Nightborn: Coldfire Rising, DAW Books, 2023), bridging Gerald Tarrant’s Merentha fall to his five-century rule over the Forbidden Forest.",
+  "limits": "That Eric lived is told only in the second volume, in one conversation. There we also hear for the first time that the Iezu have a maker.",
   "sources": [
-    "C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613"
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 24",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 28",
+    "C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 31"
   ],
   "routes": [
     {
-      "name": "Forbidden Forest oath and knight",
-      "time": "Year 613 A.S.",
-      "major": true,
-      "note": "Traces Gerald Tarrant’s entry into the Forbidden Forest, his blood-marked restoration of wolf-bound Amoril, and his calculated release of Fae-immune knight Faith.",
-      "stops": [
-        "Gerald Tarrant",
-        "Amoril",
-        "Faith"
-      ],
+      "name": "Two things told in the east",
+      "tint": "#d9823a",
+      "major": false,
+      "note": "Far from home the Hunter says that one of his sons lived. A demon says that his kind have a maker, and are afraid of her.",
+      "refs": [0, 1, 2],
+      "stops": ["The Iezu have a maker", "Tarrant explains what the Iezu are", "One of his sons lived"],
       "visits": [
         {
-          "id": "dom-forest/gerald-tarrant",
-          "place": "Gerald Tarrant",
-          "label": "Subduing the Forest maelstrom",
-          "locator": "DOM Year 613",
-          "note": "Nearly three centuries into undeath, Tarrant tames the chaotic woods, shifts from blood to fear, and conceives his twilight canopy.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Forest canopy symbiosis",
-              "hash": "#coldfire-phase?item=work-dominion-canopy"
-            }
-          ]
+          "id": "east/maker",
+          "place": "The Iezu have a maker",
+          "label": "The Iezu have a maker",
+          "locator": "When True Night Falls, Ch. 24",
+          "note": "The Iezu may not fight one another. Someone bore them, Karril says, and whoever bore them can also kill them. He cannot lift the veil and will only ask the one who made it. As he fades Tarrant tells him that he is sorry, and the demon calls him an old friend.",
+          "refs": [0]
         },
         {
-          "id": "dom-forest/amoril",
-          "place": "Amoril",
-          "label": "Restored under blood oath",
-          "locator": "DOM Year 613",
-          "note": "Freed from white-wolf shape by Tarrant’s coldfire blade, vain albino sorcerer Amoril ingests his master’s blood in permanent fealty.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Amoril’s Year 613 oath",
-              "hash": "#coldfire-timeline?event=cf-dominion-amoril"
-            }
-          ]
+          "id": "east/kind",
+          "place": "Tarrant explains what the Iezu are",
+          "label": "Tarrant explains what the Iezu are",
+          "locator": "When True Night Falls, Ch. 28",
+          "note": "The Iezu live on what people feel, they hardly ever kill, and they can deceive every sense. No man has yet killed one. Tarrant saw through the illusion on the island only because he had bargained for that. Whoever binds himself to such a demon is never free again, he says.",
+          "refs": [1]
         },
         {
-          "id": "dom-forest/faith",
-          "place": "Faith",
-          "label": "Fae-immune knight released",
-          "locator": "DOM Year 613",
-          "note": "Snared in forest vines yet untouched by sorcery, Church huntress Faith walks south bearing Tarrant’s challenge to her order.",
-          "refs": [
-            0
-          ],
-          "links": [
-            {
-              "label": "Faith freed southward",
-              "hash": "#coldfire-timeline?event=cf-dominion-faith"
-            }
-          ]
+          "id": "east/eldest",
+          "place": "One of his sons lived",
+          "label": "One of his sons lived",
+          "locator": "When True Night Falls, Ch. 31",
+          "note": "Along the channel that binds them Damien finds Tarrant on a heap of boulders outside the city. His oldest son was away on the night of the murders, he says, and two deaths were enough. Damien does not believe in chance: he thinks that the Hunter wanted his line to go on, as one more experiment.",
+          "refs": [2]
         }
-      ],
-      "refs": [
-        0
       ]
     }
   ]
