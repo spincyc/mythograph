@@ -1,6 +1,6 @@
 # Memory & identity: briefs
 
-Each brief below grounds its claims in verified primary editions, checked against `research/verification-v6`, `research/verification-v7`, and `docs/readings/memory.md`. For *The Sorcerer’s House*, all five sheets (`sorcerers-house`, `sorcerers-house-medicine-man`, `sorcerers-house-genealogy`, `sorcerers-house-timeline`, `sorcerers-house-letters`) are rebuilt ground-up under the 46-unit cold-room protocol (`research/plans/cold-room/books/sorcerers-house.md`) directly from the Tor Books 2010 first edition (ISBN 978-0-7653-2458-0, Letters 1–44 pp. 9–297, Compiler’s Note pp. 299–300, Significant Names pp. 301–302), with pure Track B letter-and-page citations throughout.
+Each brief below names the sheets of one group, the question that each answers, and what must stay open. The facts themselves live in `sources/<group>/`, each with its chapter, and are not repeated here.
 
 ## The shared ground
 
@@ -23,270 +23,180 @@ Read this before any brief on this page that names the book. *The Sorcerer’s H
 <a id="sorcerers-house"></a>
 ## The Sorcerer’s House
 
-**Works** `the-sorcerers-house` · **Sheet** `sorcerers-house` redrawn · **Form** cutaway · **Order** B · **Size** M
+**Works** `the-sorcerers-house` · **Sheet** `sorcerers-house`, `sorcerers-house-medicine-man`, `sorcerers-house-genealogy`, `sorcerers-house-timeline`, `sorcerers-house-letters` redrawn · **Form** cutaway · **Order** B · **Size** M
 
 ### The picture
 
-Five coordinated cold-room sheets, one group, each carrying what the others cannot: the architectural cutaway (`sorcerers-house`), the inland Midwestern river-valley map (`sorcerers-house-medicine-man`), the 42-figure family and disguise tree (`sorcerers-house-genealogy`), the triple-sequence chronicle timeline (`sorcerers-house-timeline`), and the four-band epistolary letters board (`sorcerers-house-letters`).
+Five sheets, one question each. None repeats what another tells.
 
-The elevation (`sorcerers-house`) cuts open 1300 Riverpath Road across four vertical strata (attic dormer & open fox cage, upstairs bedrooms & portals, expanding ground floor & hidden helical pantry stair, subterranean cavern & candlelit Quorn chamber), flanked west by the Riverman Inn and detached three-bay garage holding six-wheeled antique limousine `AQ1313` and east by three portal realm vignettes (Goldwurm’s Spire, Primeval Faerie Forest, and moonless Japan / Manjushri’s Shrine & Crimson Sea).
+| Sheet | Question | What one sees |
+| --- | --- | --- |
+| `sorcerers-house` | How does a plain white house of nine rooms come to hold forty, and what do its windows and doors open on? | A small white house. The attic, the winding stair, the master bedroom and the cellar swell out round it and no longer fit under its roof. |
+| `sorcerers-house-medicine-man` | What goes into the river behind the Black House, and where does it come out again? | A town on letter paper, and night spilt over it like ink wherever faerie comes near. |
+| `sorcerers-house-genealogy` | Which of the strangers whom Bax meets belong to his own family? | A family cut from paper stands hand in hand, with the strangers of the first letters round it in lamplight. A thread ties each to the figure whom he or she proves to be. |
+| `sorcerers-house-timeline` | What happened before the first letter, and how long must Bax wait until somebody tells him? | Old events along the top, letters along the foot. The threads between them cross, because what came first is told almost last. |
+| `sorcerers-house-letters` | Is the last letter written by George, who signs it, or by Bax? | Two likenesses cut from one pattern look at each other across the last letter, and both hold the same number of threads. |
 
-The regional map (`sorcerers-house-medicine-man`) plots the inland Midwestern river valley (`coast: []`, `allEstimated: true`) using pinned textual distances: 15 miles from Medicine Man downriver to Port Saint Jude, half a mile from Riverman Inn to 1300 Riverpath, ~7 miles inland to Martha Murrey’s and Star Paxton’s, and the 3-by-½-mile Skotos Strip along north-bank Route 37, tracking nine single-character routes (`86` visits) across twenty-one settlements and five warped/off-map estimates.
-
-The letters board (`sorcerers-house-letters`) organizes all forty-four letters (`l01`–`l44`), three credited manuscript donors plus the fourteen uncredited incoming letters (`gap-incoming`), Compiler’s Note (`u45-compiler`) and Significant Names (`u46-names`), five split-testimony prisms across recipients, and six converging twin-swap clues around disputed Letter 44, preserving Wave 21 presets (`all-letters`, `trace-letter-44`) alongside live `surface-george`, `bax-as-george`, and `compiler-blindspots` hypothesis toggles.
-
-Its companion chronicle (`sorcerers-house-timeline`) tracks forty canonical events across all forty-six units on four tracks and four piecewise-linear segments with two era breaks, exposing Shell’s Letter 24 six-month flashback, the Letter 34-before-Letter 33 mail reversal, and Letter 41 / Letter 42’s simultaneous phone-call convergence across seven lifelines (`77` unique visits, `0%` duplicate notes).
-
-The genealogy (`sorcerers-house-genealogy`) maps forty-two named figures across four bands (`Black & Dunn`, `Faerie powers`, `Archive & road`, `Medicine Man`) with four unions, zero zoom-1 crossings, and zero card piercings: Zwart Black holds all four attested names (`Zwart Black`, `Mr. Black`, `Alexander Skotos`, `Old Nick`) while trough-grown vampire homunculus Nicholas stands separate; Winkle and Winker Inari unify on one kitsune card; Toby holds terrier and sharp-eyed footman forms; Goldwurm stands beside murdered Ambrosius; and Letter 44’s twin-swap edge stays openly contested.
-
-**Why this one.** The book is one expanding house, one inland river valley, one correspondence with missing incoming donors, and one tangled estate. Rebuilding all five sheets ground-up from the 46-unit cold-room index keeps reports distinct from nights, masks distinct from homunculi, and editorial blind spots visible without resolving Letter 44’s hand.
-
-**What there is now.** The orphaned legacy levels file and obsolete `sorcerers-house-testimony` sheet remain retired. All five live sheets regenerate byte-identically from modular `tools/generators/sorcerers-house.js` (`tools/generators/sorcerers-house/{common,house,valley,genealogy,timeline,letters}.js`) with zero legacy reads and pure Track B Tor Books 2010 primary-text citations across all 46 units.
+**Why these.** The book is a bundle of letters about a house that grows, a family that hides and a last page that nobody can vouch for.
 
 ### Composition
 
-1400 × 960. The house is the largest thing on the sheet and fills the middle, cut open from the side.
-
-| Part | Box (x, y, w, h) | What fills it |
-| --- | --- | --- |
-| Road and Riverman Inn | 14, 14, 240, 932 | A strip down the left edge: the inn at the top, the road running half a mile, drawn short to say it is long, Bax’s first walk upon it (Letter 1). |
-| Title box | 30, 40, 210, 150 | In the trees above the inn |
-| Black House, cut open | 290, 14, 700, 820 | Ground line at y = 770, cavernous Letter 31 cellar below it. Two storeys and an attic, five rooms down plus bath, four bedrooms up plus bath, hidden helical pantry stair (Letter 9), and bedroom fireplace screen portal (Letter 38). |
-| The garage, detached | 1010, 300, 240, 220 | Set apart from the house at the right, holding the 6-door, 3-axle antique limousine (`AQ1313`) and its strapped-on rear trunk (Letters 14, 20). |
-| Faerie, past the window | 1010, 60, 240, 200 | Pale green Faerie meadow with the white deer beyond the master-bedroom window (Letter 20, pp. 146–148). |
-| Folding inset | 1010, 560, 240, 360 | The ground floor drawn twice at small scale, expanding between Bax’s counts (Letters 2, 8, and 11). |
-
-Inside the house, from left to right: the broken side door, the five downstairs rooms and bath, fireplaces on the inner wall, the main stair and the hidden helical pantry stair (Letter 9). Upstairs, four bedrooms and the bath, with the bedroom fireplace screen portal to Manjushri (Letter 38) and the master-bedroom window opening onto Faerie (Letter 20). Above, the attic with Winker’s open cage (Letter 5) and painted-shut dormer facing Goldwurm’s Spire (Letters 9, 38). Below the ground line, the cavernous cellar with its second uneven stair where Bax and Doris banish Quorn (Letter 31). Draw people at unified human scale: Bax on his first night, Martha at the door with the deed, Emlyn startled fleeing out an upstairs window, Old Nick and Toby at the fence, Winker at the attic cage, and for the siege George, Doris, and Madame Orizia beside Zwart walking with his gold-headed crutch.
-
-Colours: the house is white body and ink line. **The one strong colour is green**, for Faerie past the window and the light it lays on the sill and the stair head; nothing else is green. Gold appears twice only, on the deed in Letter 2 and on Zwart’s gold-headed crutch in Letter 41: the father’s two interventions. The cellar is ink-dark. The road and the inn are grey.
-
-The eye enters at the broken side door, climbs the stair to the window and the green, drops past the folding inset to the garage and the six-door limousine’s trunk, and ends in the cavernous cellar.
+Night, letter paper and lamplight hold the five together, and so does one cast of figures in `tools/generators/sorcerers-house/folk.js`. Faerie always has the same mark, an edge that is green on one side and fire-red on the other, like an opal. Red is for twins and for blood kin. A broken line or an outline is hearsay or a guess.
 
 ### What must be on it
 
-**The house** (Letters 1–2 unless noted)
-
-| Thing | Draw | Where in the book |
-| --- | --- | --- |
-| Two storeys, white, good repair | Clapboard, modest, half a mile from the inn in Medicine Man (unnamed state) | Letter 2, pp. 12, 19–20 |
-| Five rooms downstairs, plus bath | Five rooms and a bath, fireplaces on the inner wall, hidden helical pantry stair | Letter 2; Letter 9, p. 70 |
-| Four bedrooms upstairs, plus bath | Four bedrooms and a bath, plus bedroom fireplace screen portal | Letter 2; Letter 38, p. 264 |
-| The broken side door | Standing open, the way Bax comes in | Letter 2, pp. 12–13 |
-| The attic, cage, and painted dormer | Open cage with Winker beside it; painted-shut dormer looking toward Goldwurm’s Spire | Letter 5; Letter 9; Letter 38 |
-| The cavernous cellar | Below the ground line, dark, uneven second stair, Quorn banished | Letter 31, pp. 226–230 |
-| The upstairs window onto Faerie | Master-bedroom window opening on green country and a white deer | Letter 20, pp. 146–148 |
-| Rooms that shift | The folding inset, showing rooms expanding between counts | Letters 2, 8, 11, 41 |
-
-**The ground**
-
-| Thing | Draw | Where in the book |
-| --- | --- | --- |
-| The Riverman Inn and the road | At the left edge, the road drawn short to say it is long | Letter 1, pp. 9–10 |
-| Martha Murrey at the door | With the deed, Bax’s name already upon it | Letter 2, p. 20 |
-| Emlyn startled | A boy dropping the Longlight and the Triannulus and fleeing out an upstairs window | Letter 2, pp. 14–15 |
-| Old Nick and Toby | Tramp evicted in L17, returning in L18, formally hired as butler in L20 | Letters 17, 18, 20 (pp. 140–141) |
-| Mrs. Naber at the fence | Thelma Naber (née Murray), Martha’s 90-year-old twin | Letter 34, pp. 242–245 |
-| The siege | George, Doris, and Madame Orizia at Black House; Zwart with his gold-headed crutch | Letter 41, pp. 284–286 |
-
-**The garage and the trunk**
-
-| Thing | Draw | Where in the book |
-| --- | --- | --- |
-| Les Nilsen, locksmith | At the house and garage doors with his tools | Letter 17, p. 117 |
-| The six-door antique limousine (`AQ1313`) | Three axles, six doors, folding leather driver top, strapped-on rear luggage trunk | Letter 14, pp. 108–109; Letter 20, p. 151 |
-| Nicholas freed | The luggage trunk broken open once by George | Letter 31, pp. 231–233 |
-| Nicholas forced back | The trunk shut again by Zwart/Nick, George, Doris, and Madame Orizia | Letters 41–42, pp. 282–283, 289–291 |
-
-### Journeys
-
-One volume. Six routes.
-
-| Route | Stops |
-| --- | --- |
-| Bax’s first night | The road → The side door → Ground rooms → The stair → Bedroom upstairs |
-| Winker’s release | Attic cage → Attic stair → Ground rooms |
-| Through the window | Master bedroom → Upstairs window → Faerie (plus L38 bedroom fireplace screen to Manjushri) |
-| The trunk | Garage door → Six-door antique limousine → Rear luggage trunk (opened L31, relocked L41–42) |
-| Emlyn’s flight | Bedroom upstairs → Closed upstairs window → Gone (Letter 2, p. 15) |
-| Cellar banishing | Pantry / stair → Cavernous cellar (Quorn banished, Letter 31) |
-
-Regions for the menu: The road, The ground floor, Upstairs, The attic, The cellar, The garage, Faerie.
-
-Passages are doors and stairs, drawn with bends, not straight cuts. The route through the window breaks the wall of the house: draw it crossing the sill into the green.
-
-### The letters board
-
-**Works** `the-sorcerers-house` · **Sheet** `sorcerers-house-letters` new · **Form** board · **Order** B · **Size** M
-
-A four-band epistolary letters board (`61` clickable items, `46/46` primary units): all forty-four letters (`l01`–`l44`) in two reading-order rows color-coded by sender (29 Bax, 5 Shell, 3 Millie, 3 Orizia, 2 Doris, 1 George, 1 contested Letter 44, dashed borders on the 14 uncredited incoming dispatches); archival provenance & editorial apparatus (`donor-millie`, `donor-orizia`, `donor-tina`, `gap-incoming`, `u45-compiler`, `u46-names`); five split-testimony prisms (`split-vampire`, `split-laptop`, `split-arrest`, `split-friendless`, `split-lakeshore`); and the Letter 44 twin-swap tribunal (`swap-winkle`, `swap-voice`, `swap-sword`, `swap-martha`, `swap-resign`, `swap-locker`).
-
-Presets and lenses: `all-letters` opens the full board focused on Letter 1; `trace-letter-44` isolates the `dispute` lens focused on Letter 44 without altering its printed George signature; `provenance-audit`, `lakeshore-splits`, `bax-as-george-case`, and `compiler-blindspots-view` switch lenses and hypotheses (`surface-george`, `bax-as-george`, `compiler-blindspots`). Story-time vs. reading-order separation lives cleanly on the companion `sorcerers-house-timeline` chronicle across 40 canonical events.
-
-### The genealogy
-
-**Works** `the-sorcerers-house` · **Sheet** `sorcerers-house-genealogy` new · **Form** family tree · **Order** B · **Size** M
-
-Forty-two named cast figures arranged across four balanced bands (`Black & Dunn`, `Faerie powers`, `Archive & road`, `Medicine Man`) with four unions, zero zoom-1 edge crossings, zero card piercings, and zero prop cards. Zwart Black holds all four attested names (`Zwart Black`, `Mr. Black`, `Alexander Skotos`, `Old Nick`) while trough-grown vampire homunculus Nicholas stands separate; Winkle and Winker Inari unify on one shapeshifting kitsune card; Toby carries both terrier and sharp-eyed little footman forms; Bax carries his `Henry Parkhill` alias; Lupine holds `Lupine`, `Hound of Horror`, and `False Doris`; Goldwurm stands beside murdered Ambrosius; and Letter 44’s twin-swap edge remains openly contested.
-
-Certainties on every edge: canonical where the book says it, disputed for Letter 44, false-belief for mistakes Bax reports that later letters correct.
+- The house with five rooms down and four up as Bax first counts them, and the parts that he finds later.
+- The three pairs of twins: Bax and George, Emlyn and Ieuan, Martha and her sister Thelma, who is Mrs. Naber.
+- The tramp Nick, Zwart Black and Alexander Skotos as one man. Nicholas is somebody else.
+- The letter in which each thing is told, beside the time at which it happened.
+- The last letter with its printed signature.
 
 ### Words
 
-- Elevation. Name: “Black House · Medicine Man”. Title box: “The Sorcerer’s House”, “Gene Wolfe”, “Five rooms down, four up, and still more inside.” Sheet note: “Bax writes to his brother from a house his name was already on. The rooms expand between his counts, the attic cage stands open, and upstairs portals open onto another country. The detached garage holds a 6-door, 3-axle antique limousine and its strapped-on luggage trunk.”
-- Note for the side door: “Bax comes in through the broken side door on his first night out of prison. Martha shows him the deed next day: his name is already on it (p. 20).”
-- Note for the window: “Winker leads Bax through the master-bedroom window into Faerie (Letter 20) and through the bedroom fireplace screen to Manjushri’s shrine (Letter 38). The way in is upstairs, never the cellar.”
-- Note for the trunk: “Nicholas travels in the strapped-on rear luggage trunk of the 6-door antique limousine. George breaks it open once (Letter 31); Zwart/Nick, George, Doris, and Madame Orizia shut him back inside on siege night (Letters 41–42).”
-- Board. Name: “Forty-Four Letters”. Title: “The Sorcerer’s House, the correspondence”, “Gene Wolfe”, “29 out, 14 in, and one letter the compiler signs for someone else”. Sheet note: “Bax writes or receives 43 of the 44 letters. George never answers fourteen of them; his challenge in Letter 37 is his only uncontested word. Letter 44 is signed George and addressed to “My Darling Millie:”; the Compiler omits all dates and leaves its authorship open. The signature stays as printed.”
-- Tree. Name: “The Sorcerer’s House · The Families”. Title: “The Sorcerer’s House, the families”, “Gene Wolfe”, “Three pairs of twins, four names for one father, and one signature in dispute”.
-- Captions: “The first walk”, “The deed, p. 20”, “The cage open”, “The window on Faerie”, “The trunk, once open”, “The folding floor”, “Lakeshore, told three times”, “Two nights: 41 and 42”.
+A note names the letter that it rests on, and says whose word it is when only one person says so. Captions are short and in the present tense: “It crawls out at Lupine’s feet”, “Martha tells of faerie”.
 
 ### Sources
 
 | Source | Use it for |
 | --- | --- |
-| Gene Wolfe, *The Sorcerer’s House* (Tor Books, 2010 first edition, ISBN 978-0-7653-2458-0), Letters 1–44 (pp. 9–297) | Pure Track B primary-text citations across all four sheets, plate, work record, and reading guide |
-| Gene Wolfe, *The Sorcerer’s House* (Tor Books, 2010), “Compiler’s Note” (pp. 299–300) and “Significant Names” (pp. 301–302) | Omitted dates, logical order, legal death of Bax, vanished George, empty Fox Sword cabinet, and authorial name glosses |
-| `research/manifests/sorcerers-house.json` | 47 canonical beats separating Story Time from Bound Reading Order |
-| `research/chronology/order-late-reports.md` and `.json` | Report-order vs. event-night verification index |
-
-All blog summaries, storefront excerpts, snippet-locked Google Books links, and review URLs are replaced by Track B Tor Books 2010 primary-edition citations.
+| Gene Wolfe, *The Sorcerer’s House* (Tor Books, 2010, ISBN 978-0-7653-2458-0), Letters 1–44, pp. 9–297 | Everything on the five sheets |
+| The same, “Compiler’s Note”, pp. 299–300, and “Significant Names”, pp. 301–302 | The missing dates, the order of the letters, what became of the brothers |
 
 ### Traps
 
-- The house is two storeys, white, in good repair, in an unnamed state (never Michigan or Illinois). Never a dollhouse, never brown, never a mansard, never four storeys. Five rooms downstairs plus bath, four bedrooms upstairs plus bath, with a hidden helical stair behind the pantry (Letter 9).
-- Martha Murrey sells real estate and is CEO of GEAS Inc. She is not an attorney. She shows the deed in Letter 2 (p. 20) and confesses at her own house in Letter 34 (pp. 245–250), never at Alexander Skotos’s funeral.
-- Old Nick is Zwart Black (also Mr. Black and Alexander Skotos), the father, evicted in Letter 17, returning in Letter 18, formally hired in Letter 20, and revealed walking with his **gold-headed crutch** (never a generic “golden staff”) in Letter 41 (pp. 284–286). Nicholas is another man in the 6-door, 3-axle limousine’s rear luggage trunk. Never merge them, and never put Nicholas in the family.
-- Winker Inari is a foxwoman freed from the attic (Letter 5). Emlyn is Ambrosius’s boy apprentice who flees straight out an upstairs window in Letter 2 (p. 15). Never merge them.
-- **Goldwurm** is a separate criminal warlock (Goldwurm’s Spire) who murdered Emlyn’s master Ambrosius (Letters 9, 38). Never collapse Goldwurm into Zwart Black.
-- The Compiler omitted all dates and arranged the letters in “a (not the) logical order” (pp. 299–300). The Lakeshore dinner is told across Letters 23, 25, and 26 after Trelawny’s office (`271 Wilson`); Letter 24 between them is Sheldon Hawes (never “Hawse”) on Iron Mike (pp. 197–198); the Chinese dinner with Jake Jacobs is Letter 28.
-- The cavernous cellar and Quorn banishing happen in **Letter 31** (pp. 226–230); there is no Letter 41 cellar trap. On siege night (Letter 41), Bax fights Lupine and summons Rivermen on the Skotos Strip while Nicholas calls on Doris’s cell phone from inside the locked trunk at Black House; Doris’s Letter 42 starts at her apartment (Ted’s ghost, `TAG` handkerchief) and reports locking the trunk at Black House alongside Zwart/Nick, George, and Orizia.
-- George never answers fourteen letters from Bax; Letter 37 is his only uncontested letter. Letter 44 (“Home!”, pp. 295–297) is signed “George” and addressed to “My Darling Millie:”; the dispute is drawn, never decided.
-- The book has 44 letters, a Compiler’s Note, and Significant Names. Never write “65 letters”, and never number the letters in Roman numerals.
-- Aunt Carla Baxter’s college-trust will funded Bax’s two Ph.D.s and soured the twins’ rift (Letter 23, pp. 177–178); do not claim the text says Bax and George were named for her and uncle George.
-- Millie, Ambrosius, Goldwurm, and Sheldon Hawes never stand on the ground of the house. George, Doris, and Madame Orizia arrive for the siege in Letters 41–42.
-- The ways into Faerie are upstairs: the master-bedroom window (Letter 20) and the bedroom fireplace screen to Manjushri’s shrine (Letter 38), never the cellar.
+- The state is never named. The compiler has left out the dates and calls his order “a (not the) logical order”, so give no date and do not take the order of the letters for the order of the nights.
+- Do not merge Nicholas with Nick, Winker with Emlyn, or Goldwurm with Zwart Black.
+- Never decide who wrote the last letter, and never change its signature.
+- Bax is a convicted swindler, and most of what we know is his word.
+- Where the town’s streets and the Strip lie is a guess, and the map says so.
 
 ### Done when
 
-- The house reads two storeys from the road and more inside, and a finger can walk it: side door, main and hidden helical stairs, master-bedroom window, bedroom fireplace screen, attic cage and painted dormer, 6-door antique limousine and trunk, and cavernous Letter 31 cellar.
-- Green is on the window, the sill, and the stair head, and nowhere else; gold is on the deed and Zwart’s gold-headed crutch, and nowhere else.
-- The radial board carries all 44 letters and the Compiler’s Note (29 out against 14 in, George’s 14 unanswered cords against Letter 37, and Letter 44 outside the rim), while the companion timeline separates story time from bound reading order across 47 beats.
-- The deed trace lights Letters 2 and 34 while Letter 42 stays dim, and Letter 44 toggles cleanly via `bax-wrote-44` without altering the printed signature.
-- The tree separates Old Nick/Zwart/Skotos from Nicholas, separates Goldwurm from Zwart, keeps Winker and Emlyn distinct, shows three pairs of twins plus GEAS Inc., and marks the Letter 44 substitution as disputed.
-- `node tools/cite-check.js --group sorcerers-house` reports no errors, and depth, review, canon lint, all unit tests, and the browser parity check all pass.
+- A passer-by can say in one sentence what each sheet is about, and a reader of the book finds in each something not seen before.
+- Every place, person and event has a note and a chapter, and what the book leaves open looks open.
+- Someone who drew none of the sheets has accepted each one, and `node tools/check-verdicts.js` says so for the group.
+- `node tools/check-sources.js` and `node tools/review.js` report nothing that must be fixed.
 
 ---
 
 <a id="wizard-knight"></a>
 ## The Wizard Knight
 
-**Works** `the-knight`, `the-wizard` · **Sheet** `wizard-knight-worlds` redrawn · **Form** cutaway · **Order** B · **Size** L
+**Works** `the-knight`, `the-wizard` · **Sheet** `wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-timeline`, `wizard-knight-helm`, `wizard-knight-oaths`, `wizard-knight-utgard`, `wizard-knight-genealogy` redrawn · **Form** cutaway · **Order** B · **Size** L
 
 ### The picture
 
-*The Wizard Knight* spans two volumes — *The Knight* (Epigraph, Glossary, 69 chapters) and *The Wizard* (Epigraph, Glossary, 40 chapters) — framed as a retrospective letter written from slow-time Aelfrice by Arthur Ormsby (“Able”) to his older brother Ben. All five sheets are rebuilt ground-up under the 113-unit cold-room protocol (`research/plans/cold-room/books/wizard-knight.md`) directly from the Tor Essentials omnibus edition (2020; orig. 2004, ISBN 978-1-250-23744-6) with pure Track B chapter citations and zero legacy reads.
+Seven sheets, one question each. None repeats what another tells.
+
+| Sheet | Question | What one sees |
+| --- | --- | --- |
+| `wizard-knight-worlds` | How do the seven worlds hang together, and by what ways does anyone get from one to the next? | A well cut open from its bright mouth to a speck of ice. Each world has the one above for its sky. |
+| `wizard-knight-mythgarthr` | By what way does Able go from the island where he wakes to the giants in the ice, and from there to the last river? | One long coast seen from the western sea, north on the left, with one thread from the middle to the ice and from the ice to the fire. |
+| `wizard-knight-timeline` | How much of Sir Able is still the boy who ran into the woods? | A river. On its bank a figure that grows and ages, and in the water under it the same small boy. |
+| `wizard-knight-helm` | What are the people around Able when he looks at them through the old helm? | The inside of an iron helm, and through its one slit shapes that no other book has. |
+| `wizard-knight-oaths` | Who has borne the sword Eterne, and why do the dead come when she is drawn? | Two naked swords crossed over the whole sheet, and a crowd of pale knights rising from the black one. |
+| `wizard-knight-utgard` | Who stabs the king of the giants in the dark, and how do a few small people stay alive in his castle? | A huge blue castle cut open under snow, with tiny warm lamps in it. |
+| `wizard-knight-genealogy` | Whose brother is Able, and who else in the story is a child of two worlds? | Three old trees in one meadow, and on each a branch of another kind that was bound into it. |
+
+**Why these.** Everybody in this book belongs to more than one world or has more than one shape, and the man who tells it is a boy in a man’s body.
 
 ### Composition
 
-Five coordinated cold-room sheets carry all 113 units without duplicating one another:
-
-- **`wizard-knight-worlds` (`cutaway`).** Full-canvas vertical cross-section of all seven stacked realms (`1 · ELYSION` through `7 · NIFLHEIM`) with Mythgarthr’s coastal threshold, Parka’s Cave, Bluestone Ruin, Tower of Glas, Kulili’s Abyss, Thortower Level 12, Round Tower, Mountain of Fire Rim, Sulfurous Crevice, Muspel Fire Floor, and Niflheim Ice Throne, connected by vertical threads (`kind: "thread"`) and stairs (`kind: "stair"`) across 8 routes (`60` visits) and 44 passages without inventing numerical clock multipliers.
-- **`wizard-knight-mythgarthr` (`map`).** Western-facing Mythgarthr mainland (`allEstimated: true`) fixing all four textual bearings: `Irringsmouth` north of `Forcetti` and `Sheerwall`, collocated `Kingsdoom` and `Thortower` (`within: { Thortower: "Kingsdoom" }`), east-to-west `Greenflood`, and `Grotto of the Griffin` north of `Griffinsford`, flanked by `Bluestone Island`, `Isle of Glas`, `Jotunhome (Vollerland)`, and `Osterland & Khazneh` across 10 routes (`99` visits) and 53 passages including the directed `Thortower -> Kingsdoom` Niflheim time-skip break.
-- **`wizard-knight-genealogy` (`family tree`, keeping `wizard-knight-cosmology` retired via alias).** Fifty-six named figures across seven worlds (`100%` epithets, `11` unions, `40` edges, `0` crossings, `0` zoom-1 orphans, `0` hidden edges, `0` prop cards), placing Morcaine, Arnthor, and Setr on one generation under King Uthor and the Muspel dragon mother, separating contested pairs (`old_man_toug`/`toug`, `lost_able`/`able_art`, `bold_berthold`/`ben`, `mag`/`lynnet`, `leifr`/`lis`, `gerda`/`heimir`/`hela`, `ulfa`/`pouk`), and providing 5 live dynamic presets across 6 companion tours (`46` visits).
-- **`wizard-knight-timeline` (`timeline:chronicle`).** Four world-speed tracks (`Skai & Kleos`, `Mythgarthr`, `Aelfrice, Muspel & Niflheim`, `Earth & letter frame`) across 5 piecewise segments with 4 `//` dilation breaks, `61` events covering all `113/113` primary units, `7` spans, `12` links (including Mimir’s self-summoning `retrograde` loop and Greenflood’s `time-loop` back to the opening salutation), immutable `wk-letter`, `15` dynamic actors separating `old-toug` from `toug`, `2` projections (`calendar-worlds`, `reading`), `5` presets, and `10` routes (`148` unique visits, `0` duplicate notes).
-- **`wizard-knight-oaths` (`board`).** Analytical v2 board tracing **Blades, Oaths & Setr’s Helm** across four bands (`102` marks, `77` clickable claims, `68` Track B sources, `4` routes): eight relic custody chains (Eterne, Sixth Fate blade, Sword Breaker, Spiny-Orange Bow, Parka’s Bowstring, Battlemaid, Cloud, Setr’s Old Helm), eight binding oaths beside the four-stage blood chain (`Baki -> Able -> Toug -> Baki -> Svon -> Art -> Disiri`), six Setr’s Old Helm true-sight visions, and four competing readings/seams with 3 live hypotheses (`surface-knight`, `dead-drakoritter`, `changeling-ben`), 4 lenses, and 4 presets.
+One cast of figures in `tools/generators/wizard-knight/cast.js` and one palette in `common.js` hold the seven together. Able alone wears the bright green. Eterne is black and mottled with silver, the other sword narrow and gray. Every world keeps its own light on every sheet. The family trees come last, because their faces are taken from the sheets before them.
 
 ### What must be on it
 
-- Seven stacked realms (`Elysion`, `Kleos`, `Skai`, `Mythgarthr`, `Aelfrice`, `Muspel`, `Niflheim`) with zero invented U.S. state names (`Minnesota`) and zero fixed numerical time-conversion tables.
-- Both brothers (Ben in America and Bold Berthold in Mythgarthr), the changeling knot (Lost Able vs. Art / Able), Mag’s return inside Lady Lynnet, Escan’s Aelfrice double, and Prince Smiler’s Dragon Soldiers alliance.
-- Strict separation of Old Man Toug (`old-toug`, Glennidam) vs. Sir Toug (`toug`, Grotto & Griffin), unified coastal Mountain of Fire, and Thortower Level 12’s Ch. 35 descent through Aelfrice and Muspel to Niflheim’s Most Low God reopening at sacked high-summer Kingsdoom before Burning Mountain.
-- Pure Track B Tor Essentials omnibus (2020; orig. 2004) primary-text citations covering all 113 units across the 5-sheet suite, with zero web URLs, zero pirated PDFs, and zero legacy data reads.
+- The seven worlds in their order: Elysion, Kleos, Skai, Mythgarthr, Aelfrice, Muspel, Niflheim.
+- Both volumes, and the letter to Ben in which Able tells them.
+- Gylf, Disiri, Uri and Baki, Garsecg and Setr, each in every shape that the sheet needs.
+- The old man Toug and his son as two people.
+- What only one person claims, with that person’s name.
 
 ### Words
 
-- `wizard-knight-worlds`: “The Seven Worlds & Vertical Thresholds”, subtitle “The Wizard Knight — Gene Wolfe”, explicit note that time slows going down without a fixed conversion table.
-- `wizard-knight-mythgarthr`: “Mythgarthr”, regional labels `CELIDON`, `JOTUNLAND`, `OSTERLAND`, collocated `Kingsdoom` and `Thortower`, coastal `Mountain of Fire`.
-- `wizard-knight-genealogy`: “Bloodlines, Switches, Forms & Oaths”, keeping Ben’s unconfirmed letter, the changeling knot, and Smiler’s parentage plain.
-- `wizard-knight-timeline`: “Seven-World Time & Able’s Letter”, preserving `wk-letter` and separating `Old Man Toug` from `Sir Toug`.
-- `wizard-knight-oaths`: “Blades, Oaths & Setr’s Helm”, tracing eight relics, eight oaths, four blood covenants, six helm visions, and three competing readings.
+Captions are short and in the present tense. A note about somebody with two shapes does not give away in an early chapter what a later one shows. No sentence turns the slow time of Aelfrice into a number that the book does not give.
 
 ### Sources
 
 | Source | Use it for |
 | --- | --- |
-| Gene Wolfe, *The Knight* (Tor Essentials omnibus, 2020; orig. 2004, ISBN 978-1-250-23744-6), Epigraph, Glossary, Ch. 1–69 | Pure Track B primary-text citations across all 71 Volume 1 units |
-| Gene Wolfe, *The Wizard* (Tor Essentials omnibus, 2020; orig. 2004, ISBN 978-1-250-23744-6), Epigraph, Glossary, Ch. 1–40 | Pure Track B primary-text citations across all 42 Volume 2 units |
-| `research/plans/cold-room/books/wizard-knight.md` | 113-unit cold-room execution plan and verification audit |
+| Gene Wolfe, *The Knight* and *The Wizard* (Tor, 2004; Tor Essentials omnibus, 2020, ISBN 978-1-250-23744-6) | Everything on the seven sheets, by chapter |
 
 ### Traps
 
-- Never invent a U.S. state name (such as Minnesota) for Able’s cabin, numerical time-dilation multipliers, or unattested architecture on the seven-world cutaway.
-- Never collapse Old Man Toug into young Sir Toug, split Mountain of Fire into a separate offshore island from Burning Mountain, or deny the Ch. 35 descent reaches Niflheim.
-- Never confirm delivery of the Letter to Ben, and never ship a tangled genealogy with zoom-1 orphans, hidden edges, or prop cards.
-- Never cite pirated PDFs, personal blog commentaries, storefronts, or bare Google Books catalog URLs.
+- The home of the boy in America is never named. Give no state and no year.
+- No page says that the old helm was Setr’s. Borda gave it to Able.
+- Nobody sees who stabs the king of the giants. The outline behind him looks like no one.
+- Who Able’s mother is, how Ben and Bold Berthold belong together, how the dragon got Eterne and where she is at the end are not told. Draw outlines and ends that run off.
+- Positions on the map are guesses, and the map says so.
+- An older sheet, `wizard-knight-cosmology`, is retired. Its address leads to `wizard-knight-genealogy`.
 
 ### Done when
 
-- All five sheets (`wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-genealogy`, `wizard-knight-timeline`, `wizard-knight-oaths`) regenerate byte-identically from modular `tools/generators/wizard-knight.js` with zero legacy reads and clear `review.js` (`0` MUST FIX, `0` LOOK AT) and `depth.js` (`1.000`, `0` weak).
-- `wizard-knight-cosmology` stays retired via `data/collection.json` alias to `wizard-knight-genealogy`.
-- `node tools/cite-check.js --group wizard-knight`, `node tools/lint-canon.js`, `node tools/depth.js --check`, and `tests/wizard-knight.test.js` all pass with zero errors.
+- A passer-by can say in one sentence what each sheet is about, and a reader of the book finds in each something not seen before.
+- Every place, person and event has a note and a chapter, and what the book leaves open looks open.
+- Someone who drew none of the sheets has accepted each one, and `node tools/check-verdicts.js` says so for the group.
+- `node tools/check-sources.js` and `node tools/review.js` report nothing that must be fixed.
 
 ---
 
 <a id="pirate-freedom"></a>
 ## Pirate Freedom
 
-**Works** `pirate-freedom` · **Sheet** `pirate-freedom` redrawn · **Form** map · **Order** B · **Size** M
+**Works** `pirate-freedom` · **Sheet** `pirate-freedom`, `pirate-freedom-timeline`, `pirate-freedom-genealogy`, `pirate-freedom-castillo-blanco`, `pirate-freedom-board` redrawn · **Form** map · **Order** B · **Size** M
 
 ### The picture
 
-*Pirate Freedom* is Father Christopher’s retrospective confession, written across Saint Teresa’s Youth Center, Fr. Wahl’s rural parish (called Our Lady of Bethlehem in Ch. 20 before Holy Family in Ch. 21–22), and a Miami flight. Built ground-up under the cold-room 36-unit protocol (`research/plans/cold-room/books/pirate-freedom.md`), four coordinated sheets cover all thirty-six units (Preface, Ch. 1–34, Glossary) with zero legacy scaffolding or pre-crawl dossier reuse.
+Five sheets, one question each. None repeats what another tells.
+
+| Sheet | Question | What one sees |
+| --- | --- | --- |
+| `pirate-freedom` | By what way does Chris come from the monastery near Havana to the altar in Veracruz, and where does he cross the road of the gold? | One unbroken red line round a continent, and beside it the road of the gold. |
+| `pirate-freedom-timeline` | Could the brother who weeps at the monastery gate be Chris himself, grown old? | Two ages side by side and one life that passes from one into the other. The way back is dashed and breaks off. |
+| `pirate-freedom-genealogy` | Who sails with Chris from ship to ship, and what becomes of each of them? | A row of ships with the crew as threads through their hulls. Nearly all break off. |
+| `pirate-freedom-castillo-blanco` | What kills on the white ship, and where aboard her can it hide? | A white ship cut open, with lamplit cabins over a black hold. |
+| `pirate-freedom-board` | Which riddles does Father Chris leave open, and in which chapters are their clues? | Ropes along a ship’s rail. The answered ones are made fast, the others end frayed and red. |
+
+**Why these.** The book is a confession by a man who knows more than he says, about a life that may close on itself.
 
 ### Composition
 
-Four coordinated sheets carry the novel cleanly while keeping `pirate-freedom-forks` retired via `data/collection.json` alias:
-
-- **`pirate-freedom` (`map`).** Late-17th-century Caribbean, Spanish Main, and Central America on Natural Earth coastlines with exact projected coordinates for all twenty visited settlements (adding San Domingo, Cow Island, Long Bay, Curaçao, Gibraltar, Santa Maria, Puntarenas, and Managua, and shifting Nicaragua’s eastern Caribbean **Pearl Islands** to exact Pearl Coast coordinates), fifteen estimates (including Our Lady of Bethlehem, Valentin’s Cave, Parlay Clearing, Big Cayemite, Vanderhorst’s Plantation, Pigeon Island Fort, and Northern Approach for NJ & Parishes), twenty-nine unbundled solo and joint routes (231 unique visits, leading with unbroken 44-stop `Chris`, keeping `Brother Ignacio` strictly off Hispaniola, and splitting all diverging companion pairs including Mahu, Big Ned, Bouton, Boucher, Red Jack, Ben Benson, Hal Harker, Gosling, Dobkin, Cox, Don José, Pilar, Estrellita, and Ojeda), an `(ESTIMATED)` scale plaque, open southwest Pacific cartography, and Wolfe’s canonical `Magdelena` spelling.
-- **`pirate-freedom-genealogy` (`family tree`).** Ground-up 46-person human cast across five full-width horizontal bands (`parish`, `rivals`, `spine`, `crew`, `outer`) replacing abstract placeholder cards with named text characters (Fr. Houdek, Fr. Phil, Bishop Scully, Fr. Wahl, Saturday Penitent, Señor, Mahu, Big Ned, Willy, Paul Jarden, Michet, Melind, Yancy, Vanderhorst, Gov. d’Ogeron, Don José, Pilar, Ojeda, Alvarez, Boucher, Bouton, Dobkin, Harker, Gosling, Red Jack, Pat O’Leary, Hoodahs, Pinkie, Cox), all 62 authentic typed edges visible at zoom 1 (`0` hidden, `0` card piercings, `0` crossings, `0` orphans), six solid focal anchors, two engraved masthead vignettes and two open-pocket annotations, two childless household unions (`guzman`, `veracruz`), Father Chris’s four attested identity forms (`Novice Crisóforo`, `Captain Chris`, `Señor de Messina`, `Father Chris`) with Brother Ignacio kept separate, Estrellita/Sabina non-merging `false-belief` correction, and isolated contested-reading hypothesis toggles.
-- **`pirate-freedom-timeline` (`timeline`, `timeline:cycle`).** Three balanced tracks (`modern-frame`, `voyages-fleet`, `households-masks`) with thirty-seven events covering all thirty-six units (adding Preface’s Saturday confession, Saint Teresa’s, Bishop Scully’s study and the parish-name slip, ‘Capt. Cos’ online research, Ch. 1’s recovered-summers correction, and Ch. 21’s return to Valentin’s cave with empty musket), fifteen cross-chapter links, expanded mid-Caribbean segment spacing, an explicitly open top return-loop highway (`closedLoop: false`, `closed: false`), and eight companion routes with `0%` note duplication.
-- **`pirate-freedom-board` (`diagram`, `diagram:board`).** Dedicated open-parchment maritime and confession board (`168` marks, `100` sculpted vessel and time-seam silhouettes, `0` rectangular band boxes) pairing all nine vessel custody and renaming chains (*Santa Charita* → *Weald*, *Duquesa de Corruna* → *New Ark*, *Windward* and the J-I-B sail, *Magdelena* & *Rosa*, *Castillo Blanco*’s fire, *San Vincente* → *Santa Sabina de Roma*, *Nuestra Señora de las Nieves* → *Snow Lady*, the seven Pacific ships off Callao, and *Bretagne*’s four ships plus Chris’s solo sloop) with twelve confession pages and time-seam pills flanking an engraved six-emblem astrolabe spine, interactive lenses, an as-narrated vs. closed-loop hypothesis toggle, and four curated step-through tours (`26` unique visits).
+Chris’s red line holds the five together, and one cast of figures in `tools/generators/pirate-freedom/` does. Every sheet is a painting with one great shape. The guess that Chris and Brother Ignacio are one man is always dashed.
 
 ### What must be on it
 
-- Post-communist 21st-century Cuba (Havana casino, market, Our Lady of Bethlehem monastery), New Jersey, Saint Teresa’s Youth Center, Bishop Scully, Fr. Wahl’s rural parish (recording the Ch. 20 Our Lady of Bethlehem / Ch. 21 Holy Family name slip), and the Miami flight separated cleanly from 17th-century Havana and the Spanish Main, with vanishing wristwatches, Latin Mass, and Ignacio’s Ch. 34 (`p. 310`) admission that he paid for Chris’s stolen Ch. 1 roast chicken framing the undated crossing.
-- Preface’s rectory murder confession linked directly to Ch. 13’s post-battle killing of Michet with Paul Jarden; Chris’s missing Sicilian-American father beside the Abbot’s cobbler father, Fr. Luis (geometry/trig), and Fr. Patrizio (telescope/stars; absence proves no death); and the 20th-century French slang `"rital"` traced accurately to Azuka in Ch. 13 (`p. 130`), picked up from Lesage.
-- **Estrellita** (Coruña maid posing as Señora) and **Novia** (Sabina María de Vega Aranda Guzmán, Jaime Guzmán’s wife) kept as two separate people with a gated `false-belief` edge recording Chris’s mistake until Ch. 18 (`p. 176`) aboard *Castillo Blanco* (captured Ch. 15; Pilar refutes Jaime’s suicide in Ch. 16; burned by hiding Jaime in Ch. 23, pp. 215–222); zero invented second wedding for Ignacio and zero unverified review child attached to the Veracruz union.
-- Wolfe’s canonical **`Magdelena`** spelling, Burt’s *Macérer* → *Weald* capture (Ch. 3, 5), Nicaragua’s eastern Pearl Islands (Glossary p. 318), Dobkin’s Ch. 24 vs. Ch. 27 vote reversal, Mahu’s Ch. 6–34 arc, Willy’s Ch. 26 drowning, Hoodahs’s Ch. 29 `"North, Chris"`, Azuka’s Ch. 11 handwritten French manumission and Ch. 33 Callao death (`San Felipo`, `Socorro`, `Zumaya`), Lesage’s four-ship Río Hato ambush (`Ch. 34, p. 306`), Track B Tor Books 2007 citations (`Preface pp. 13–15`, `Ch. 1–34 pp. 17–312`, `Glossary pp. 313–320`), and isolated secondary hypotheses (`Urth #5248`, `Il Contastorie`, `Martin Crookall`) strictly for contested readings.
+- Both ages: the monastery and the parishes of our own time, and the sea of the pirates.
+- Chris’s ships in their order, and the people who sail with him.
+- Novia under the names by which the book calls her, and Estrellita as somebody else.
+- The places where a clue stands, by chapter.
+- What Chris says that he will not tell.
 
 ### Words
 
-- `pirate-freedom`: “Pirate Freedom”, subtitle “Caribbean & Spanish Main · Gene Wolfe”, open southwest Pacific ocean, scale plaque marked `(ESTIMATED)`.
-- `pirate-freedom-genealogy`: “Cast, Kinship, Masks & Command”, showing all forty-six real characters across five full-width horizontal bands with Father Chris’s four identity forms (`Novice Crisóforo`, `Captain Chris`, `Señor de Messina`, `Father Chris`), Brother Ignacio separate, and Estrellita/Sabina distinct.
-- `pirate-freedom-timeline`: “Two Centuries & an Open Return”, labeling the top return arc as Father Chris’s declared plan on the flight to Miami rather than a completed loop.
-- `pirate-freedom-board`: “Confession, Ships & Clues”, subtitle “Ships, contradictions and time-seam clues”, pairing vessel custody chains with confession checks and time-seam anomalies.
+Captions are short and in the present tense: “Burt leaves him here with a musket and his gold”. The narrator’s own silences are kept: off Callao he names Azuka among the dead and will not list the others, so no note lists them for him.
 
 ### Sources
 
 | Source | Use it for |
 | --- | --- |
-| Gene Wolfe, *Pirate Freedom* (Tor Books, 2007 first edition, ISBN 978-0-7653-1878-7), Preface (pp. 13–15), Ch. 1–34 (pp. 17–312), Glossary (pp. 313–320) | Primary Track B chapter and page citations across all four sheets, plates, and work record |
-| Natural Earth `10m-land` and `10m-populated-places` | Caribbean, Gulf, and Central American coastline and settlement geometry |
-| `Urth #5248`, `Il Contastorie`, `Martin Crookall`, `WolfeWiki.PirateFreedom.GoodbyeOldBuddy` (`secondary`) | Contested critical readings (unseen marksman, paternity, height, reported child, Valentin’s killer, closed-loop hypothesis) |
-| `research/plans/cold-room/books/pirate-freedom.md` | 36-unit cold-room execution plan and cross-chapter verification blueprint |
+| Gene Wolfe, *Pirate Freedom* (Tor Books, 2007, ISBN 978-0-7653-1878-7), Preface, pp. 13–15, Chapters 1–34, pp. 17–312, and Glossary, pp. 313–320 | Everything on the five sheets |
+| Natural Earth `10m-land` and `10m-populated-places` | Coasts and towns |
 
 ### Traps
 
-- Never respell Wolfe’s captured Spanish warship as *Magdalena*; the novel and Glossary spell it `Magdelena` consistently.
-- Never place the Pearl Islands in the Pacific Gulf of Panama; Wolfe’s Glossary (p. 318) and Ch. 24, 31, and 34 place them off Nicaragua’s eastern Caribbean coast, while the Pacific staging islands are the Saddle Islands (Galápagos).
-- Never close the return loop (`closed: true`), place Lesage at Portobello or in Burt’s seven-ship Pacific fleet, attribute `"rital"` to Chris’s father instead of Azuka/Lesage (Ch. 13, p. 130), put Estrellita’s unmasking in Ch. 19 instead of Ch. 18 (`p. 176`), put Valentin’s cave return in Ch. 22 instead of Ch. 21 (`pp. 204–205`), claim Chris’s gifted musket is missing from Valentin’s cave (it lies present and empty), conflate Boucher with Bouton, or place Ignacio at Valentin’s cave on the map.
-- Never cite the empty `WolfeWiki.PirateFreedom` red-link stub, bare Macmillan marketing pages, snippet-locked storefront/Google Books URLs, or `en.wikipedia.org` for primary plot facts.
+- Wolfe spells the ship *Magdelena*. Keep it.
+- His Pearl Islands lie off the Caribbean coast of Nicaragua (Glossary, p. 318), not in the Gulf of Panama.
+- Never close the circle. What Chris plans on the plane is a plan.
+- Do not say who Novia is before the chapter that shows it.
+- Boucher and Bouton are two men, and so are Father Chris and Brother Ignacio until a reader decides otherwise.
+- An older sheet, `pirate-freedom-forks`, is retired. Its address leads to `pirate-freedom-timeline`.
 
 ### Done when
 
-- All four sheets (`pirate-freedom`, `pirate-freedom-genealogy`, `pirate-freedom-timeline`, `pirate-freedom-board`) render cleanly in parchment and ink with zero `review.js` findings, zero card piercings, `0%` duplicate timeline visit notes, and byte-identical generator idempotence.
-- `pirate-freedom-forks` stays retired via `data/collection.json` alias to `pirate-freedom-timeline`.
-- `node tools/cite-check.js --group pirate-freedom`, `node tools/lint-canon.js`, `node tools/depth.js --check`, `tests/briefs.test.js`, and `tests/pirate-freedom.test.js` all pass with zero errors.
+- A passer-by can say in one sentence what each sheet is about, and a reader of the book finds in each something not seen before.
+- Every place, person and event has a note and a chapter, and what the book leaves open looks open.
+- Someone who drew none of the sheets has accepted each one, and `node tools/check-verdicts.js` says so for the group.
+- `node tools/check-sources.js` and `node tools/review.js` report nothing that must be fixed.
 
 ---
 

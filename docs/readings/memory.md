@@ -14,9 +14,11 @@
 <a id="reading-142"></a>
 ### The Knight
 
-[Record](../../data/wizard-knight-timeline/geography.json) · [View](../../data/wizard-knight-timeline/vol-01-the-knight.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
+[Record](../../data/wizard-knight-timeline/geography.json) · [View](../../data/wizard-knight-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#wizard-knight) · [Wave 42](../../research/verification-v7/speculative.md#wizard-knight)
 
 Checks [1 correct · partial](../../research/verification-v7/speculative.md#wizard-knight-1), [2 retain · partial](../../research/verification-v7/speculative.md#wizard-knight-2), [5](../../research/verification-v6/memory.md#wizard-knight-5)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 Toug’s route follows him from the well to the pursuit of Grengarm. Yet the timeline tags Old Man Toug’s offer to guide Able with the younger man’s name and omits Toug from both closing scenes.
 
@@ -33,6 +35,8 @@ Toug’s route follows him from the well to the pursuit of Grengarm. Yet the tim
 
 Checks [3 correct · partial](../../research/verification-v7/speculative.md#wizard-knight-3), [4 retain · partial](../../research/verification-v7/speculative.md#wizard-knight-4)
 
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
+
 Both maps have Able and Escan emerge at Burning Mountain. The timeline preserves the shock of returning to Kingsdoom in chapters 35–36 and finding the war has overtaken them.
 
 **Design** · When the pair descend, break the land route at Thortower. Link both maps to the timeline’s return event and reopen the route at Kingsdoom.
@@ -48,6 +52,8 @@ Both maps have Able and Escan emerge at Burning Mountain. The timeline preserves
 [Record](../../data/sorcerers-house-letters/geography.json) · [View](../../data/sorcerers-house-genealogy/geography.json) · [Wave 41](../../research/verification-v6/memory.md#sorcerers-house) · [Wave 42](../../research/verification-v7/speculative.md#sorcerers-house)
 
 Checks [1 correct · partial](../../research/verification-v7/speculative.md#sorcerers-house-1), [2 correct · partial](../../research/verification-v7/speculative.md#sorcerers-house-2), [3 correct · indirect](../../research/verification-v7/speculative.md#sorcerers-house-3), [4 correct · document](../../research/verification-v7/speculative.md#sorcerers-house-4), [5](../../research/verification-v6/memory.md#sorcerers-house-5)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 **Who could have written the last letter in Bax’s correspondence?**
 
@@ -529,9 +535,11 @@ Alicia falls through the Cemetery roof in 1938. A mapped land passage links her 
 <a id="reading-251"></a>
 ## Pirate Freedom
 
-[Record](../../data/pirate-freedom/pirate-freedom.json#L94) · [View](../../data/pirate-freedom-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#pirate-freedom) · [Wave 42](../../research/verification-v7/speculative.md#pirate-freedom)
+[Record](../../data/pirate-freedom/pirate-freedom.json) · [View](../../data/pirate-freedom-timeline/geography.json) · [Wave 41](../../research/verification-v6/memory.md#pirate-freedom) · [Wave 42](../../research/verification-v7/speculative.md#pirate-freedom)
 
 Checks [1](../../research/verification-v6/memory.md#pirate-freedom-1), [2 correct · partial](../../research/verification-v7/speculative.md#pirate-freedom-2), [3 correct · partial](../../research/verification-v7/speculative.md#pirate-freedom-3), [4 correct · partial](../../research/verification-v7/speculative.md#pirate-freedom-4)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 Brother Ignacio’s route puts Hispaniola between Havana and Veracruz. That stop risks placing him at the scene of Valentin’s death, where the timeline rightly leaves the killer’s identity open.
 

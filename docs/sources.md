@@ -7,7 +7,10 @@ This is stage 3 of [the algorithm](algorithm.md). Eight groups are written this 
 ```sh
 node tools/check-sources.js                  # every group
 node tools/check-sources.js --group dracula  # one group
+node tools/check-sources.js --facts --group dracula --work dracula  # only the facts, and one volume's chapters
 ```
+
+Use `--facts` while a group has no sheets yet, or while they are being drawn.
 
 ## The files
 
@@ -34,15 +37,38 @@ node tools/check-sources.js --group dracula  # one group
 5. **Keep one journey for each volume and traveller.** Its visits count up in `seq`. A sheet picks the journeys, and shows the visits that lie in its theatres.
 6. **Leave a plain way plain.** A connection between two visits needs no note, because the visits prove it. Add a note only for something the visits do not say, and then give `refs` and a `locator`. A break always needs a note.
 7. **Say how sure it is.** `certainty` is `canonical`, `inferred`, `disputed` or `false-belief`. When one person’s word is the only support, add that person as `witness`.
-8. **Say why someone is named at an event.** Leave `role` out for a person who is there. Use `subject` for someone talked about, `teller` for the one who tells it, and `descendant` for a later relative.
-9. **Say when there is no place.** A scene has `place_ids`, or a `no_place` with the reason.
+8. **Say why someone is named at an event.** Leave `role` out for a person who is there. Use `subject` for someone talked about, `teller` for the one who tells it, `descendant` for a later relative, `mentioned` for someone only named, and `voice` for someone who speaks from elsewhere, as by telephone or in a dream. A timeline puts only those who are there on stage. `entity_ids` of the scene holds the same people.
+9. **Give a scene its main place.** A scene has `place_ids`, or a `no_place` with the reason. If it has more than one place, `place_id` is where it mainly happens. Its event takes over both.
 10. **Keep change by volume.** What is true of a person only in one volume goes in `volume_states`, with a citation from that volume.
 11. **Keep research apart.** It goes in `research.json` with its own source. It never replaces what the book says.
 12. **Keep settings in the sheet file.** Short labels, tiers and the wording of a key belong to one sheet, not to the facts. Texts that only one sheet uses are in its `wording`.
 
 A road on a map has a `basis`. `text` means the book uses the name. `real` means the road is real and the book does not name it. `editor` means the label was made for the map.
 
-Nothing here may hold a coordinate, a colour, a path or a size. Real places may have `real_geo`, a latitude and longitude.
+Nothing here may hold a coordinate, a colour, a path or a size, also not in `ext`. Real places may have `real_geo`, a latitude and longitude.
+
+A heading or legend that is printed on a map and is no name of a place stands in `wording.captions` of its sheet, such as `title-far-shore`. `wording.volumes` says which volume first tells each caption, and `wording.tells` which record it speaks of, so that a click opens the stop, the place or the note: `{ "one-night": "wk-k-disiri-manhood" }`.
+
+### Exceptions
+
+Books break rules. A man may be his own ancestor, and an owner may lose a ring that turns up with a stranger. The record then gives the reason in `allow`:
+
+```json
+"allow": { "join": "The book never says how the smith got it back." }
+```
+
+| Key | On | Allows |
+| --- | --- | --- |
+| `era` | an event | a year outside its era |
+| `place` | a visit | a place that its scene does not have |
+| `people` | a visit | a traveller who is not in its scene |
+| `join` | a change of owner | a start that is not where the last step ended |
+| `parents` | a union or tie | a second set of birth parents, or a child who is his own ancestor |
+| `reveal` | most records | a locator that names a later volume than the record is shown from |
+| `order` | an event or a visit | a step back in time: a clock that runs back, or a visit whose scene happens before the last one |
+| `cites` | most records | more than six cited chapters of which the locator names fewer than half |
+
+A reason has at least four words and fits one case. The checker refuses an `allow` that nothing needs, and one reason given to more than three records. The names and figures of the record do not count, so a pasted sentence stays one reason with another name in it. Exceptions are rare: under one rule at most five, or one in ten of the records that could have it. For `join` six in ten may, and for `cites` three in twenty. If you need more, the facts are wrong. The checker prints how many there are.
 
 ## What each record holds
 
@@ -75,11 +101,11 @@ citations.json: version sources
 
 entities.json: version eras? houses entities unions relationships shared_names?
     # shared_names: Names that belong to more than one record. Looking one up by name throws.
-era: id order? label dates note? kind? t0? t1? locator? refs?
-house: id name kind era_id? period? world? note locator refs
+era: id order? label dates note? kind? t0? t1? locator? refs? allow?
+house: id name kind era_id? period? world? note locator refs allow?
 entity: id name aliases? route_names? epithet? kind house_id? world era_id? era_order? era_span?
     generation? period? dates? role_summary physical_and_visual_motifs? fate? major? note? locator
-    refs certainty? witness? forms? volume_states? reveal_work_id?
+    refs certainty? witness? forms? volume_states? reveal_work_id? allow?
     # route_names: Names of routes that follow this person.
     # witness: The person whose word is the only support.
     # forms: Names, masks and shapes the same one takes.
@@ -88,28 +114,28 @@ entity: id name aliases? route_names? epithet? kind house_id? world era_id? era_
 form: name kind context era_id? era_order? period? certainty witness? refs
 state: work_id note epithet? status? refs
 union: id partner_ids child_ids? kind label? dates? note locator refs certainty? witness?
-    reveal_work_id?
+    reveal_work_id? allow?
 relationship: id from_id to_id kind layer? label note locator refs certainty? witness?
-    reveal_work_id?
+    reveal_work_id? allow?
 shared: name ids
 
 geography.json: version theaters places connections regions named_features? named_roads?
     shared_names?
-theater: id name climate scale_clues elevation_layers lighting_and_atmosphere
-    architectural_and_natural_motifs note locator refs
+theater: id name climate? scale_clues? elevation_layers lighting_and_atmosphere?
+    architectural_and_natural_motifs? note locator refs allow?
 layer: id name relative_position description rank? time_rate?
 place: id name aliases? theater_id also_theater_ids? layer_id? within_id? kind estimated
-    visited_in_text major? real_geo? spatial_clues material_and_architectural_description note
-    locator refs certainty? witness? reveal_work_id?
+    visited_in_text major? real_geo? spatial_clues? material_and_architectural_description? note
+    locator refs certainty? witness? reveal_work_id? allow?
     # within_id: The place this one is part of.
     # estimated: True when the text gives no firm position.
 connection: id from_id to_id mode? directed break? duration_or_distance? elevation_transition?
-    traveler_ids? note? locator? refs? certainty? witness?
+    traveler_ids? note? locator? refs? certainty? witness? allow?
     # break: Why the text leaves this leg open.
     # note: Only what the visits do not say. It needs its own refs and locator.
-region: id name theater_id place_ids note locator? refs?
-feature: id name kind theater_id note locator refs
-road: id name kind theater_id basis note locator? refs?
+region: id name theater_id place_ids note locator? refs? allow?
+feature: id name kind theater_id note locator refs allow?
+road: id name kind theater_id basis note locator? refs? allow?
     # basis: text: the book uses the name. real: a real road the book does not name. editor: a label made for the map.
 shared: name ids
 
@@ -118,70 +144,76 @@ itinerary: id work_id traveler_ids lead_id? name aliases? role major? time? note
     # id: The volume, a slash, and a key.
     # lead_id: Whose journey it is when two travel.
 visit: id seq work_id? place_id theater_id? scene_id? label locator note refs links? break?
-    certainty? witness?
+    certainty? witness? allow?
     # work_id: Only where another volume tells this visit.
     # theater_id: Only where a place lies in two theatres.
     # break: True when the way here is not told.
 
 scenes.json: version scenes
-scene: id work_id unit order story_order title place_ids? no_place? other_places? entity_ids?
-    locator refs reveal_work_id?
+scene: id work_id unit order story_order title place_id? place_ids? no_place? other_places?
+    entity_ids? locator refs reveal_work_id? allow?
     # unit: A unit of that volume.
     # order: Place in the telling.
+    # place_id: Where it mainly happens. Needed when place_ids has more than one.
     # no_place: Why the scene has no place on a map.
     # other_places: Places the text names that are not in geography.json.
 
 chronology.json: version calendar_label? calendar_basis uncertainty_note travel_note? refs
     calendar_seams eras tracks spans events frame_interruptions links loops?
-seam: id title description locator refs certainty? witness?
+seam: id title description locator refs certainty? witness? allow?
 era: id label dates kind t0 t1 summary? note? refs?
 track: id label sublabel? kind description?
-span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs
+span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs allow?
 event: id scene_id name reading_order story_order calendar_date t era_id track_id kind work_ids
-    people? major? note locator refs certainty? witness? reveal_work_id?
+    people? major? note locator refs certainty? witness? reveal_work_id? allow?
     # t: Position on the story clock.
 person: entity_id? label? role?
     # label: For someone who has no record.
-    # role: Left out, it means present.
-frame: id work_id unit writing_venue voice? summary interrupts_event_id locator refs
-link: id from_id to_id kind label note work_ids locator refs certainty? witness?
+    # role: present: on stage. subject: what the scene is about, but not there. teller: tells it later. descendant: only a descendant is there. mentioned: only named. voice: speaks from elsewhere, as by telephone. Left out, it means present.
+frame: id work_id unit writing_venue voice? summary interrupts_event_id locator refs allow?
+link: id from_id to_id kind label note work_ids locator refs allow? certainty? witness?
 loops: closed root_event_ids loops
 loop: id label kind closed event_ids link_ids note refs
 
 structures.json: version custody_chains epistemic_threads hypotheses systems_and_motifs lenses?
     items links?
 chain: id item_name category origin_locator final_state refs transitions
-step: from to event scene_id? locator note refs certainty? witness?
+step: from to event scene_id? locator note refs certainty? witness? allow?
 holder: id? place_id? label kind?
 thread: id title kind planted_locator payoff_locator surface_claim textual_evidence refs certainty?
     witness?
-hypothesis: id label group? default locator note refs
-system: id name category textual_mechanics material_and_emblem_description note? hypothesis_ids?
-    lens_ids? work_ids? locator refs
+hypothesis: id label group? default locator note refs allow?
+system: id name category textual_mechanics material_and_emblem_description? note? hypothesis_ids?
+    lens_ids? work_ids? locator refs allow?
 lens: id label note? refs?
 item: id name title? label? text? category scene_id? entity_ids? work_ids? lens_ids? hypothesis_ids?
     only_hypothesis_id? hide_hypothesis_id? highlight_hypothesis_id? custody_chain_ids? thread_ids?
-    note locator refs certainty? witness? reveal_work_id? ext?
+    note locator refs certainty? witness? reveal_work_id? allow? ext?
     # entity_ids: Whose thing it is, or who it is about.
     # ext: The one open object: what only this group needs.
 link: id from_id to_id kind name? label? note? lens_ids? hypothesis_ids? only_hypothesis_id?
-    focus_item_id? work_ids? locator? refs certainty? witness? reveal_work_id?
+    focus_item_id? work_ids? locator? refs certainty? witness? reveal_work_id? allow?
 
 research.json: version layer summary? findings
 finding: id kind title? note real_geo? refs
 
-sheet.json: version sheet_id group title name subtitle? kicker? author category companion? lead?
-    brief reader_question idea? recommended_form note sources scope books? tours? presets? modes?
-    default_mode? actors? groupings? annotations? emblems? edge_lenses? node_kinds? all_estimated?
-    key_labels? key_entries? headings? region_labels? feature_labels? axis_title? axis_marks?
-    time_unit? calendar_title? edition_label? book_order? projections? default_projection?
-    scale_label? scale_units? click_action? wording?
+sheet.json: version sheet_id group title name subtitle? kind? former? kicker? author category
+    companion? lead? brief reader_question idea? recommended_form note sources scope books? tours?
+    presets? modes? default_mode? actors? groupings? annotations? emblems? edge_lenses? node_kinds?
+    all_estimated? key_labels? key_entries? headings? region_labels? feature_labels? axis_title?
+    axis_marks? time_unit? calendar_title? edition_label? book_order? projections?
+    default_projection? scale_label? scale_units? click_action? wording?
+    # kind: One word for the tab, such as Family, where the way it is drawn says another.
+    # former: The volumes before the sheet was drawn again, in their old order. Old shared links count on it.
     # idea: The one thing the sheet should teach, in a sentence.
 scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids?
     epistemic_thread_ids? era_ids? estimate_place_ids? event_ids? event_link_ids?
     frame_interruption_ids? house_ids? hypothesis_ids? item_ids? place_ids? region_ids?
     relationship_ids? road_ids? settlement_place_ids? span_ids? system_ids? theater_ids?
     title_place_ids? track_ids? union_ids?
+wording: volumes? tells?
+    # volumes: By work id, the captions that this volume is the first to tell.
+    # tells: By caption or printed name, the id of the event, stop, place, person or thing that it speaks of.
 book: id? work_id title? unit? series? limits? file? routes?
 route: itinerary_id name? aliases? major? time? note? refs?
 tour: id? work_id? name role? kind? major? time? note refs? stops
@@ -228,9 +260,17 @@ A thing exists for a reader from the first volume that cites it. Its text may us
 - Every locator names chapters and pages the volume has, and shares a chapter with its `refs`.
 - A page needs an edition with printed pages in the manifest. Without them, cite the chapter alone or a paragraph, as in `Ch. 3, ¶37`.
 - Every scene, visit, event and frame cites its own volume. At least 95 in 100 chapters of each volume are cited.
-- Story order and reading order are real orders.
-- Every text a sheet prints stands in the sources, terrain included. So does every name or note typed into a renderer.
-- Running the generator again gives the bytes that are in `data/`.
+- Story order and reading order are real orders. Volumes are read in the order their scenes are told.
+- Time runs one way. On one track, `t` does not go back as the story goes on. The visits of a journey follow the story order of their scenes, and where they have no scenes, mostly the order of their chapters. A journey into the past is one step back and needs one reason.
+- A record that cites more than six chapters names at least half of them in its locator. Whoever cites everything can never cite the wrong chapter.
+- At most three records share a note, a scene title or an event name, also when only a number differs.
+- Nobody is his own ancestor or has two sets of birth parents.
+- An event lies in the years of its era. Its people are those of its scene.
+- A visit is at a place of its scene, or at one inside or around it (`within_id`), and the traveller is in the scene.
+- In a chain of owners, each step starts with whoever the last one ended with.
+- No locator names a volume that comes after the one from which the record is shown.
+- Every text on a sheet stands in the sources, whatever its key. Only keys that no reader sees are left out, and those are listed in the checker. A renderer may not type a name or a note, in any kind of quotes.
+- A generator reads only the sources, never a finished sheet in `data/`. Running it again gives the bytes that are there.
 - No file holds a local path, an ebook file name or a hash.
 
 It warns when an event falls outside the life of someone who is there, since that may be a ghost. It prints how many things it looked at. If it looked at none, it fails.
@@ -246,6 +286,10 @@ Nobody writes these files from memory. The books and everything close to them ar
 3. **These files.** Each record is written fresh, in plain words, with the cited paragraphs open. It keeps the chapter and the page. The paragraph numbers stay behind.
 
 The way back is kept too. `$CORPUS/evidence/<group>.jsonl` gives the paragraphs behind each record, by the path of the record: `chronology/events/pf-abbot-gate`. So an id here should not change without a reason. `python3 $CORPUS/tools/claims.py extract --group <group>` lists every sentence a reader can open beside its paragraphs, for someone else to judge.
+
+No row may get lost between steps 2 and 3. `$CORPUS/crosswalk/<group>.jsonl` says for each row of the registry which record here is its home, or why it has none. `python3 $CORPUS/tools/facts.py check --group <group> --work <volume>` fails while a row waits. The same tool stores new records with their evidence, so that many people can add to one file at once: `facts.py apply`. `$CORPUS/docs/facts-brief.md` explains the work.
+
+The order of the volumes is decided in `$CORPUS/series/<group>.json`. The manifest repeats it, and `facts.py check` compares the two. It compares the chapters with the table of contents of the book too.
 
 Units in the manifest carry the same names as units in `$CORPUS`. That is why the public checker can refuse a chapter that does not exist without seeing the book.
 

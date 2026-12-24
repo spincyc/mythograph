@@ -529,9 +529,11 @@ At Olifant’s first call the Melnibonéan Fleet note names three riders. Expand
 <a id="reading-162"></a>
 ### Nightborn: Coldfire Rising
 
-[Record](../../data/coldfire-timeline/vol-01-nightborn-coldfire-rising.json#L18) · [View](../../data/coldfire-timeline/geography.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
+[Record](../../data/coldfire-timeline/vol-01-nightborn-coldfire-rising.json) · [View](../../data/coldfire-timeline/geography.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
 
 Checks [1](../../research/verification-v6/annals.md#coldfire-1)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 Casca’s First Sacrifice closes Nightborn’s arc, yet its sole reading position is 14, the prologue of When True Night Falls. Filtering Reading Order to Nightborn puts the sacrifice before Lise wakes at 39.
 
@@ -544,9 +546,11 @@ Casca’s First Sacrifice closes Nightborn’s arc, yet its sole reading positio
 <a id="reading-163"></a>
 ### Dominion
 
-[Record](../../data/coldfire-timeline/geography.json#L518) · [View](../../data/coldfire-timeline/vol-02-dominion.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
+[Record](../../data/coldfire-timeline/geography.json) · [View](../../data/coldfire-timeline/vol-02-dominion.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
 
 Checks [2 retain · partial](../../research/verification-v7/kingdoms.md#coldfire-2)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 Faith gets her own route out of Jahanna, yet her escape lists Tarrant as its sole actor. The reading order dates Dominion to 2002 where the route note gives 2012.
 
@@ -559,9 +563,11 @@ Faith gets her own route out of Jahanna, yet her escape lists Tarrant as its sol
 <a id="reading-164"></a>
 ### Black Sun Rising
 
-[Record](../../data/coldfire-timeline/geography.json#L810) · [View](../../data/coldfire/coldfire-01.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
+[Record](../../data/coldfire-timeline/geography.json) · [View](../../data/coldfire/coldfire-01.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
 
 Checks [3 retain · partial](../../research/verification-v7/kingdoms.md#coldfire-3)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 The crossed circle at Calesta’s traps marks a death, yet its only indexed actors are Tarrant and Calesta. Senzei’s route tells us who died following the false Ciani into the snow.
 
@@ -574,9 +580,11 @@ The crossed circle at Calesta’s traps marks a death, yet its only indexed acto
 <a id="reading-165"></a>
 ### When True Night Falls
 
-[Record](../../data/coldfire-timeline/geography.json#L1003) · [View](../../data/coldfire-timeline/vol-04-when-true-night-falls.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
+[Record](../../data/coldfire-timeline/geography.json) · [View](../../data/coldfire-timeline/vol-04-when-true-night-falls.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
 
 Checks [4 qualify · indirect](../../research/verification-v7/kingdoms.md#coldfire-4)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 Damien’s route includes Hesseth’s sacrifice, yet the event lists Tarrant and omits Damien. Folding the reunion into the rescue risks putting Tarrant at the chasm when Hesseth saves Jenseny.
 
@@ -589,9 +597,11 @@ Damien’s route includes Hesseth’s sacrifice, yet the event lists Tarrant and
 <a id="reading-166"></a>
 ### Crown of Shadows
 
-[Record](../../data/coldfire/coldfire-03.json#L202) · [View](../../data/coldfire-timeline/geography.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
+[Record](../../data/coldfire/coldfire-03.json) · [View](../../data/coldfire-timeline/geography.json) · [Wave 41](../../research/verification-v6/annals.md#coldfire) · [Wave 42](../../research/verification-v7/kingdoms.md#coldfire)
 
 Checks [5 qualify · document](../../research/verification-v7/kingdoms.md#coldfire-5)
+
+*This note was written beside an earlier sheet. The sheets of this work have since been drawn again from the text, so some of what it asks for is done.*
 
 The timeline gives Riven a birth at Mount Shaitan but lists only Gerald as an actor. The map’s language of transformation risks making the son another name for his father.
 

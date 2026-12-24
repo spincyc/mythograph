@@ -2,7 +2,7 @@
 
 # The queue
 
-124 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
+123 sheets to draw or finish, for 694 works. Take them from the top. Read [how to draw a work](README.md) and [the forms](forms.md) first.
 
 ## Draw first (96)
 
@@ -105,10 +105,11 @@
 | [Moll Flanders](travel.md#moll-flanders) | Voyages & wagers | `moll-flanders` new | board | L | 1 |
 | [Pedro Páramo](travel.md#pedro-paramo) | Voyages & wagers | `comala` new | cutaway | L | 1 |
 
-## Draw next (27)
+## Draw next (26)
 
 | Work | Shelf | Sheet | Form | Size | Works |
 | --- | --- | --- | --- | --- | ---: |
+| [The Coldfire Trilogy](annals.md#coldfire) | Fantasy chronicles | `coldfire`, `coldfire-bond`, `coldfire-longmonth`, `coldfire-forest`, `coldfire-genealogy`, `coldfire-east`, `coldfire-timeline`, `coldfire-phase`, `coldfire-camp` redrawn | cutaway | L | 5 |
 | [The Tale of Genji](asia.md#genji) | Asian courts & retellings | `genji-genealogy` new | family tree | M | 1 |
 | [Hindoo Tales, or The Adventures of Ten Princes](asia.md#hindoo-tales) | Asian courts & retellings | `ten-princes` new | map | M | 1 |
 | [The Mahābhārata](asia.md#mahabharata) | Asian courts & retellings | `kuru-halls` new | cutaway | L | 1 |
@@ -121,11 +122,9 @@
 | [River of Stars](kay.md#river-of-stars) | Guy Gavriel Kay | `river-of-stars` new | map | M | 1 |
 | [The Last Light of the Sun](kay.md#the-last-light-of-the-sun) | Guy Gavriel Kay | `last-light` new | map | M | 1 |
 | [Poetic Edda and Prose Edda](legends.md#eddas) | Sagas & legends | `eddas-kin` new | family tree | M | 2 |
-| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house` redrawn | cutaway | M | 1 |
-| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-letters` new | board | M | 1 |
-| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house-genealogy` new | family tree | M | 1 |
-| [The Wizard Knight](memory.md#wizard-knight) | Memory & identity | `wizard-knight-worlds` redrawn | cutaway | L | 2 |
-| [Pirate Freedom](memory.md#pirate-freedom) | Memory & identity | `pirate-freedom` redrawn | map | M | 1 |
+| [The Sorcerer’s House](memory.md#sorcerers-house) | Memory & identity | `sorcerers-house`, `sorcerers-house-medicine-man`, `sorcerers-house-genealogy`, `sorcerers-house-timeline`, `sorcerers-house-letters` redrawn | cutaway | M | 1 |
+| [The Wizard Knight](memory.md#wizard-knight) | Memory & identity | `wizard-knight-worlds`, `wizard-knight-mythgarthr`, `wizard-knight-timeline`, `wizard-knight-helm`, `wizard-knight-oaths`, `wizard-knight-utgard`, `wizard-knight-genealogy` redrawn | cutaway | L | 2 |
+| [Pirate Freedom](memory.md#pirate-freedom) | Memory & identity | `pirate-freedom`, `pirate-freedom-timeline`, `pirate-freedom-genealogy`, `pirate-freedom-castillo-blanco`, `pirate-freedom-board` redrawn | map | M | 1 |
 | [The Solar Cycle](memory.md#solar-cycle) | Memory & identity | `solar-whorl` redrawn | cutaway | L | 12 |
 | [The Chronicles of Narnia](pilgrims.md#narnia) | Sprawl, Narnia & pilgrims | `narnia` repair | map | M | 7 |
 | [The Golden Ass](poetry.md#golden-ass) | Poetry & storytelling | `golden-ass` new | board | M | 1 |
@@ -279,11 +278,11 @@
 | The Vanishing Tower | missing |
 | The Bane of the Black Sword | missing |
 | Stormbringer | missing |
-| Nightborn: Coldfire Rising | missing |
-| Dominion | missing |
-| Black Sun Rising | missing |
-| When True Night Falls | missing |
-| Crown of Shadows | missing |
+| Nightborn: Coldfire Rising | [The Coldfire Trilogy](annals.md#coldfire) |
+| Dominion | [The Coldfire Trilogy](annals.md#coldfire) |
+| Black Sun Rising | [The Coldfire Trilogy](annals.md#coldfire) |
+| When True Night Falls | [The Coldfire Trilogy](annals.md#coldfire) |
+| Crown of Shadows | [The Coldfire Trilogy](annals.md#coldfire) |
 | Forge of Darkness | missing |
 | Fall of Light | missing |
 | Dancer's Lament | missing |

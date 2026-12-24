@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,783 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,689 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1677 connections, including 274 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1658 connections, including 264 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -22,7 +22,7 @@ The reader’s **Links** view lets you inspect 1677 connections, including 274 j
 | [The Elric Saga](#elric) | cycle | 6 books | 45 | 8 |
 | [Empire of Salt](#empire-of-salt) | braid | 3 books | 29 | 5 |
 | [The Green Bone Saga](#green-bone) | braid | 3 books | 45 | 8 |
-| [The Wizard Knight](#wizard-knight) | chronicle | 2 books | 61 | 12 |
+| [The Wizard Knight](#wizard-knight) | chronicle | 2 books | 17 | 3 |
 | [Gormenghast](#gormenghast) | chronicle | 3 books | 39 | 8 |
 | [The Books of Babel](#babel) | braid | 4 books | 43 | 8 |
 | [Piranesi](#piranesi) | clock | 1 book | 29 | 5 |
@@ -30,7 +30,7 @@ The reader’s **Links** view lets you inspect 1677 connections, including 274 j
 | [Little, Big](#little-big) | warp · narrative | 6 parts | 41 | 5 |
 | [The Ægypt Cycle](#aegypt) | warp · dilation | 4 books | 43 | 5 |
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
-| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 46 | 10 |
+| [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 11 | 6 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
 | [The Solar Cycle](#solar-cycle) | cycle | 12 books | 58 | 18 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
@@ -56,7 +56,7 @@ The reader’s **Links** view lets you inspect 1677 connections, including 274 j
 | [The Count of Monte Cristo](#monte-cristo) | chronicle | 3 parts | 39 | 8 |
 | [Dracula](#dracula) | braid | 1 book | 38 | 12 |
 | [The Name of the Rose](#name-of-the-rose) | clock | 3 parts | 42 | 12 |
-| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 37 | 15 |
+| [Pirate Freedom](#pirate-freedom) | cycle | 1 book | 39 | 11 |
 | [Blood Meridian](#blood-meridian) | chronicle | 1 book | 38 | 5 |
 | [The Border Trilogy](#border-trilogy) | warp · narrative | 3 books | 48 | 5 |
 | [Suttree](#suttree) | chronicle | 1 book | 38 | 3 |
@@ -144,7 +144,7 @@ The reader’s **Links** view lets you inspect 1677 connections, including 274 j
 | [Shadows of the Apt](#shadows-of-the-apt) | chronicle | 10 books | 76 | 16 |
 | [The Adventurous Simplicissimus](#simplicissimus) | chronicle | 1 book | 84 | 10 |
 | [Snow Crash](#snow-crash) | clock | 1 book | 71 | 6 |
-| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 40 | 15 |
+| [The Sorcerer’s House](#sorcerers-house) | chronicle | 1 book | 23 | 13 |
 | [The Space Trilogy](#space-trilogy) | warp · narrative | 3 books | 24 | 4 |
 | [The Sprawl trilogy](#sprawl) | chronicle | 3 books | 83 | 9 |
 | [Dawnshard](#stormlight-dawnshard) | chronicle | 1 book | 77 | 12 |
@@ -300,11 +300,11 @@ Port Massy and Janloon are separate strands. The family milestones align them wh
 <a id="wizard-knight"></a>
 ## [The Wizard Knight](../data/wizard-knight-timeline/geography.json)
 
-Able recounts the two volumes in a letter to Ben. The rows compare the time he experiences with the time his friends spend waiting. A chapter can return to another strand of the same journey. [1](https://books.google.com/books/about/The_Knight.html?id=6smQ9023eZcC) [2](https://duchyofcumberbatch.wordpress.com/2015/03/14/wk-commentaries-the-wizard-chapters-1-5/) [3](https://books.google.com/books/about/The_Wizard.html?id=eqJNGDbj6fAC) [4](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-35-37/) [5](https://duchyofcumberbatch.wordpress.com/2015/03/25/wk-commentaries-the-wizard-chapters-38-40/)
+Counted in Mythgarthr’s years. The four that Duke Marder names are about three that Able loses in Aelfrice and exactly one in Muspel. Twenty years in Skai take a few days here. Half a day on the way to Niflheim brings high summer.
 
-Follow the exchanges at sea, at the end of The Knight and on Escan’s return. Toug reports Able’s death before the reader learns how much time Able has spent above.
+Able says that no fixed rule governs the time of Aelfrice. When he becomes a knight, Disiri speaks of a year where he counts one day. He writes both lists of names when all is over, and tells what others saw from their reports.
 
-Able reports a gap of three years when he rejoins the ship. Later he experiences about twenty years in Skai while only days pass below. Neither experience supplies a constant rate for all seven realms.
+[Source 25](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Glossary (Significant Names)>) · [Source 26](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 3, “Spiny Orange”>) · [Source 27](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 9, “A Wizard Knight”>) · [Source 28](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 26, “The Second Item, and the Third”>) · [Source 6](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 28, “Three Years”>) · [Source 7](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 31, “Back to Sea”>) · [Source 29](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 34, “Being a Knight”>) · [Source 30](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Glossary (Significant Names)>) · [Source 9](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”>) · [Source 31](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 23, “The Battle of Utgard”>) · [Source 32](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 25, “Lost”>) · [Source 33](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”>) · [Source 34](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 31, “A Snack with Lord Escan”>) · [Source 12](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 35, “Down”>) · [Source 13](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”>) · [Source 14](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”>) · [Source 1](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 1, “Dear Ben”>) · [Source 35](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 21, “Seeing Them”>) · [Source 36](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 30, “The Mountain of Fire”>) · [Source 8](<Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”>) · [Source 18](<Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 18, “Night”>)
 
 <a id="gormenghast"></a>
 ## [Gormenghast](../data/gormenghast-timeline/geography.json)
@@ -370,11 +370,13 @@ The prologue supplies no earthly day for the fallen angels’ decision. Its posi
 <a id="coldfire"></a>
 ## [The Coldfire Trilogy](../data/coldfire-timeline/geography.json)
 
-The colony and the revised Dominion precede the original trilogy in story time. Friedman’s supplementary History of Erna dates the Church to 305 AS and Jahanna to 613 AS. Scenes labelled as background come from those notes. [1](https://fantasyhotlist.blogspot.com/2023/07/new-c-s-friedman-interview.html) [2](https://www.everand.com/book/770624513/Nightborn-Coldfire-Rising) [3](https://www.patreon.com/csfriedman/posts/history-of-erna-175250867) [4](https://www.sffworld.com/2023/07/c-s-friedman-interview-nightborn-coldfire-trilogy/) [5](https://www.sffworld.com/2023/07/a-brief-appreciation-of-the-coldfire-trilogy-by-c-s-friedman/) [6](https://en.wikipedia.org/wiki/Crown_of_Shadows)
+Years are counted after the Sacrifice (A.S.). The books give a few outright: Year One in Nightborn, 613 at the head of Dominion, October 5 of 1246 for the departure from Jaggonath and March 5 of 1247 for Damien’s letter. Crown of Shadows names no year. It opens about two years after that departure, so its scenes are placed near 1248.
 
-The prologue to When True Night Falls revisits the colony’s sacrifice. During the eastern campaign the Prince changes bodies, then the last book separates the mortal Tarrant from the new Iezu.
+The prologue of When True Night Falls goes back to the first weeks after the landing, and tells once more how the ship was burned.
 
-The trilogy opens its first two books with returns to different centuries. The main journeys use relative dates rather than speculative calendar months. The deadline in the last book starts with the bargain in Hell.
+The books do not agree on everything. Nightborn lands fewer than two hundred settlers and a later book more than three thousand, and the distance to Earth is twice as great in one volume as in another. Whether the stranger on the Black Ridge is Tarrant is left to the reader.
+
+[Source 18](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 1>) · [Source 19](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 3>) · [Source 20](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 5>) · [Source 2](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 17>) · [Source 3](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Ch. 22>) · [Source 21](<C. S. Friedman, Nightborn: Coldfire Rising (DAW Books, 2023), Epilogue (Year 2)>) · [Source 6](<C. S. Friedman, Dominion, in Nightborn: Coldfire Rising (DAW Books, 2023), Year 613>) · [Source 4](<C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue>) · [Source 22](<C. S. Friedman, Black Sun Rising (DAW Books, 1991), Ch. 12>) · [Source 1](<C. S. Friedman, When True Night Falls (DAW Books, 1993), Prologue>) · [Source 23](<C. S. Friedman, When True Night Falls (DAW Books, 1993), Ch. 1>) · [Source 24](<C. S. Friedman, Crown of Shadows (DAW Books, 1995), Prologue>) · [Source 25](<C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 1>) · [Source 12](<C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 42>) · [Source 26](<C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 44>) · [Source 13](<C. S. Friedman, Crown of Shadows (DAW Books, 1995), Ch. 45>)
 
 <a id="dying-earth"></a>
 ## [The Dying Earth](../data/dying-earth-timeline/geography.json)
@@ -580,11 +582,13 @@ The seven days follow the offices in [William Weaver’s translation](https://ww
 <a id="pirate-freedom"></a>
 ## [Pirate Freedom](../data/pirate-freedom-timeline/geography.json)
 
-Read in Christopher’s personal order, beginning in the Cuba of his boyhood. The priest writing the confession interrupts this story throughout. Chapter numbers follow the Tor contents. [1](https://en.wikipedia.org/wiki/Pirate_Freedom) [2](https://ilcontastorie.net/2021/02/10/pirate-freedom-un-mix-di-salgari-e-joyce/) [3](https://books.google.com/books?id=ww2f-OkNGdwC) [4](https://urth.darkrealm.vip/thread/urth/5248)
+Events follow the order in which Christopher lives them: his boyhood in our own century, his years among pirates, and his life as a priest afterward. The days on which he writes his account have a track of their own. The clock counts how far the telling has gone, and not days or years. Chapter and page numbers follow Tor Books (2007), pp. 13–320.
 
-The fishermen’s radio marks a return to modern times before the Cuban political change of Chris’s boyhood. Read the links from Miami as his plan to become Ignacio. The account ends before a second voyage can be witnessed.
+Mexican fishermen with a weather radio bring Chris back to modern times. On the plane to Miami he writes down how he means to go back as Brother Ignacio, and the account ends before the plane lands.
 
-References to Panama and Port Royal suggest 1671–1692 for most of the Caribbean action. The changed streets tell Chris he has crossed, but the moment of passage and the identity of Valentin’s killer remain uncertain.
+The book gives the pirate years no date. The people and towns that Chris meets belong to the 1660s to 1690s, and some of its guns and harbors are of later times. How he crosses from one age to the other, and who kills Valentin, stays open.
+
+[Source 21](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Preface>) · [Source 1](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 1, “The Monastery”>) · [Source 11](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 14, “Thousands of Miles”>) · [Source 25](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 19, “Novia, Estrellita, and Some Others”>) · [Source 22](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 21, “Good-bye, Old Buddy”>) · [Source 15](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 26, “Portobello and Santa Maria”>) · [Source 26](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 29, “Hoodahs”>) · [Source 19](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 33, “Gold!”>) · [Source 20](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 34, “Afterward”>) · [Source 27](<Gene Wolfe, Pirate Freedom (Tor Books, 2007), Glossary>)
 
 <a id="blood-meridian"></a>
 ## [Blood Meridian](../data/blood-meridian-timeline/geography.json)
@@ -1502,13 +1506,13 @@ The 277 seconds after the pool include the conversation. Neither the change of h
 <a id="sorcerers-house"></a>
 ## [The Sorcerer’s House](../data/sorcerers-house-timeline/geography.json)
 
-Events follow reconstructed story sequence from the Murray twins’ birth through January’s arrival, forty-four undated letters, and the decade-later Compiler’s Note. Citations follow Tor Books (2010), pp. 9–302.
+The events stand in the order that the letters give, from the birth of the Murray twins to the Compiler’s Note. Where no letter settles it, the place is a judgment. Pages are those of Tor Books (2010), pp. 9–302.
 
-Toggle between Story Time and Compiler’s Reading Order presets to see backstory disclosures jump to their revealing letters and Letter 33 reverse position against Letter 34.
+The order of the story begins long before the first letter. The order of the book begins with Letter 1, and Letter 33 stands there before Letter 34, though it was written later.
 
-The Compiler stripped all dates because over half of Bax’s dates looked wrong, erasing direct proof of faerie dilation. Relative order is pinned by internal cues, leaving Letter 44’s writer disputed.
+Bax seldom dated a letter, and at least half of his dates were wrong. It is disputed who wrote Letter 44.
 
-[Source 10](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”>) · [Source 4](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”>) · [Source 12](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”>) · [Source 26](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”>) · [Source 28](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”>) · [Source 37](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”>) · [Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”>) · [Source 2](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”>) · [Source 42](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”>) · [Source 44](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”>) · [Source 45](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>) · [Source 46](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names>)
+[Source 7](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”>) · [Source 3](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 9, “Sorcery”>) · [Source 12](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”>) · [Source 18](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”>) · [Source 16](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”>) · [Source 19](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”>) · [Source 1](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”>) · [Source 17](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”>) · [Source 20](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”>) · [Source 21](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”>) · [Source 22](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note>) · [Source 23](<Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Significant Names>)
 
 <a id="space-trilogy"></a>
 ## [The Space Trilogy](../data/space-trilogy-timeline/geography.json)
