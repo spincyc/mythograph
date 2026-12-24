@@ -5,29 +5,30 @@
       "id": "scn-pf-nj-cuba",
       "work_id": "pirate-freedom",
       "unit": "ch01",
-      "order": 2,
       "story_order": 1,
-      "title": "Casino move from Jersey",
+      "title": "His father takes him to Cuba and to the monks’ school",
+      "place_id": "our-lady-of-bethlehem",
       "place_ids": [
-        "new-jersey",
-        "havana",
-        "our-lady-of-bethlehem"
+        "our-lady-of-bethlehem",
+        "havana"
       ],
       "entity_ids": [
-        "chris"
+        "chris",
+        "dad",
+        "novice-master",
+        "monks-of-bethlehem"
       ],
-      "locator": "Ch. 1, p. 18",
+      "locator": "Ch. 1, pp. 17–18",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "order": 3
     },
     {
       "id": "scn-pf-summers-recall",
       "work_id": "pirate-freedom",
       "unit": "ch01",
-      "order": 3,
-      "story_order": 2,
-      "title": "The summers never came",
+      "title": "His father never comes for him again",
       "place_ids": [
         "our-lady-of-bethlehem"
       ],
@@ -37,721 +38,5214 @@
       "locator": "Ch. 1, p. 18",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "order": 4,
+      "story_order": 2
     },
     {
       "id": "scn-pf-monastery",
       "work_id": "pirate-freedom",
       "unit": "ch01",
-      "order": 4,
-      "story_order": 3,
-      "title": "Watches and Ignacio",
+      "title": "The wristwatches go, and the monastery grows calmer",
       "place_ids": [
         "our-lady-of-bethlehem"
       ],
       "entity_ids": [
         "chris",
-        "ignacio"
+        "monks-of-bethlehem"
       ],
-      "locator": "Ch. 1, pp. 18–20; Glossary, p. 318",
+      "locator": "Ch. 1, p. 19",
       "refs": [
-        "pf-ch01",
-        "pf-glossary"
-      ]
+        "pf-ch01"
+      ],
+      "order": 6,
+      "story_order": 4
     },
     {
       "id": "scn-pf-abbot-gate",
       "work_id": "pirate-freedom",
       "unit": "ch01",
-      "order": 5,
-      "story_order": 4,
-      "title": "Abbot and the gate",
+      "title": "Chris leaves the monastery, and Brother Ignacio weeps",
       "place_ids": [
         "our-lady-of-bethlehem"
       ],
       "entity_ids": [
         "chris",
+        "novice-master",
+        "abbot",
         "ignacio"
       ],
       "locator": "Ch. 1, pp. 20–21",
       "refs": [
         "pf-ch01"
-      ]
+      ],
+      "order": 7,
+      "story_order": 5
     },
     {
       "id": "scn-pf-gate-slip",
       "work_id": "pirate-freedom",
       "unit": "ch01",
-      "order": 6,
-      "story_order": 5,
-      "title": "Colonial Havana and roast chicken",
+      "title": "The road is dirt, and Havana is a small wooden town",
+      "place_ids": [
+        "havana"
+      ],
+      "entity_ids": [
+        "chris",
+        "wagon-farmer"
+      ],
+      "locator": "Ch. 1, pp. 21–22",
+      "refs": [
+        "pf-ch01"
+      ],
+      "order": 8,
+      "story_order": 6
+    },
+    {
+      "id": "scn-pf-veracruz-burt",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "A lost Englishman asks questions on a dark pier",
+      "place_ids": [
+        "veracruz",
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "crew-of-the-weald"
+      ],
+      "locator": "Ch. 3, pp. 38–40",
+      "refs": [
+        "pf-ch03"
+      ],
+      "place_id": "veracruz",
+      "order": 26,
+      "story_order": 23
+    },
+    {
+      "id": "scn-pf-spain-estrellita",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "A parrot for Señora Sabina, and a wink from her maid",
+      "place_ids": [
+        "bird-shop",
+        "sabinas-house"
+      ],
+      "entity_ids": [
+        "chris",
+        "senor",
+        "bird-seller",
+        "novia",
+        "lady-in-black",
+        "estrellita",
+        "coruna-manservant"
+      ],
+      "locator": "Ch. 4, pp. 44–45",
+      "refs": [
+        "pf-ch04"
+      ],
+      "place_id": "sabinas-house",
+      "order": 29,
+      "story_order": 26
+    },
+    {
+      "id": "scn-pf-burt-captures",
+      "work_id": "pirate-freedom",
+      "unit": "ch05",
+      "title": "Burt’s pirates take the Santa Charita in the night",
+      "place_ids": [
+        "santa-charita",
+        "sea-lanes-capture"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "senor",
+        "crew-of-the-santa-charita",
+        "crew-of-the-weald"
+      ],
+      "locator": "Ch. 5, pp. 52–54",
+      "refs": [
+        "pf-ch05"
+      ],
+      "place_id": "santa-charita",
+      "order": 38,
+      "story_order": 35
+    },
+    {
+      "id": "scn-pf-new-ark",
+      "work_id": "pirate-freedom",
+      "unit": "ch06",
+      "title": "The logbook tells him what century it is",
+      "place_ids": [
+        "new-ark"
+      ],
+      "entity_ids": [
+        "chris",
+        "lesage",
+        "azuka",
+        "crew-of-the-new-ark"
+      ],
+      "locator": "Ch. 6, p. 67",
+      "refs": [
+        "pf-ch06"
+      ],
+      "place_id": "new-ark",
+      "order": 50,
+      "story_order": 47
+    },
+    {
+      "id": "scn-pf-prize",
+      "work_id": "pirate-freedom",
+      "unit": "ch07",
+      "title": "The slaves and their ship are sold at Port Royal",
+      "place_ids": [
+        "port-royal"
+      ],
+      "entity_ids": [
+        "chris",
+        "lesage",
+        "azuka",
+        "crew-of-the-new-ark",
+        "slaves-of-the-new-ark",
+        "new-ark-buyer"
+      ],
+      "locator": "Ch. 7, pp. 72–74",
+      "refs": [
+        "pf-ch07"
+      ],
+      "order": 52,
+      "story_order": 49
+    },
+    {
+      "id": "scn-pf-marooned",
+      "work_id": "pirate-freedom",
+      "unit": "ch07",
+      "title": "Burt leaves Chris on Hispaniola with a musket and his gold",
+      "place_id": "marooning-beach",
+      "place_ids": [
+        "marooning-beach",
+        "hispaniola-buccaneer-coast"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt"
+      ],
+      "locator": "Ch. 7, pp. 78–79",
+      "refs": [
+        "pf-ch07"
+      ],
+      "order": 57,
+      "story_order": 54
+    },
+    {
+      "id": "scn-pf-tortuga-magdelena",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "The buccaneers steal the Magdelena out of San Domingo",
+      "place_id": "san-domingo",
+      "place_ids": [
+        "san-domingo",
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "melind",
+        "melinds-band",
+        "spanish-crew-of-the-magdelena",
+        "rombeau"
+      ],
+      "locator": "Ch. 9, pp. 98–99; Ch. 10, pp. 102–103",
+      "refs": [
+        "pf-ch09",
+        "pf-ch10"
+      ],
+      "order": 72,
+      "story_order": 69
+    },
+    {
+      "id": "scn-pf-novia-disguise",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "The boy in the cabin is a girl from Coruña",
+      "place_ids": [
+        "magdelena-captains-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "melind"
+      ],
+      "locator": "Ch. 10, pp. 101–102",
+      "refs": [
+        "pf-ch10"
+      ],
+      "story_order": 72,
+      "order": 75
+    },
+    {
+      "id": "scn-pf-fat-virgin-azuka",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "One bid for Azuka, and then her freedom",
+      "place_id": "spanish-town-vg",
+      "place_ids": [
+        "spanish-town-vg",
+        "fat-virgin-island"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-magdelena",
+        "virgin-gorda-auctioneer",
+        "vanderhorst",
+        "azuka"
+      ],
+      "locator": "Ch. 11, pp. 116–117",
+      "refs": [
+        "pf-ch11"
+      ],
+      "order": 88,
+      "story_order": 84
+    },
+    {
+      "id": "scn-pf-michet-murder",
+      "work_id": "pirate-freedom",
+      "unit": "ch13",
+      "title": "Chris kills Michet while he shakes his hand",
+      "place_ids": [
+        "rosa",
+        "rosa-capture-grounds"
+      ],
+      "entity_ids": [
+        "chris",
+        "michet",
+        "jarden"
+      ],
+      "locator": "Ch. 13, pp. 132–133",
+      "refs": [
+        "pf-ch13"
+      ],
+      "place_id": "rosa",
+      "order": 99,
+      "story_order": 94
+    },
+    {
+      "id": "scn-pf-burt-cape-horn",
+      "work_id": "pirate-freedom",
+      "unit": "ch14",
+      "title": "Burt spreads out a map of the gold of Peru",
+      "place_ids": [
+        "weald-captains-cabin",
+        "rosa-capture-grounds"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt"
+      ],
+      "locator": "Ch. 14, pp. 135–139",
+      "refs": [
+        "pf-ch14"
+      ],
+      "place_id": "weald-captains-cabin",
+      "order": 101,
+      "story_order": 96
+    },
+    {
+      "id": "scn-pf-pilar-testimony",
+      "work_id": "pirate-freedom",
+      "unit": "ch16",
+      "title": "Pilar tells of rich passengers and of a ghost",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "pilar"
+      ],
+      "locator": "Ch. 16, pp. 159–161",
+      "refs": [
+        "pf-ch16"
+      ],
+      "order": 113,
+      "story_order": 106
+    },
+    {
+      "id": "scn-pf-novia-reveal",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "Gold behind the cabinet, and Novia’s real name",
+      "place_id": "castillo-back-cabin",
+      "place_ids": [
+        "castillo-back-cabin",
+        "castillo-secret-room",
+        "castillo-blanco-grounds"
+      ],
+      "entity_ids": [
+        "chris",
+        "bouton",
+        "novia",
+        "estrellita"
+      ],
+      "locator": "Ch. 18, pp. 173–175",
+      "refs": [
+        "pf-ch18"
+      ],
+      "order": 120,
+      "story_order": 112
+    },
+    {
+      "id": "scn-pf-voice-santa-lucia",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Novia’s gun stops the Santa Lucía",
+      "place_ids": [
+        "big-cayemite",
+        "gulf-of-gonave",
+        "castillo-back-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "crew-of-the-castillo-blanco",
+        "santa-lucia-captain",
+        "novia",
+        "rombeau"
+      ],
+      "locator": "Ch. 20, pp. 195–197",
+      "refs": [
+        "pf-ch20"
+      ],
+      "place_id": "big-cayemite",
+      "order": 140,
+      "story_order": 130
+    },
+    {
+      "id": "scn-pf-tortuga-ogeron",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "The governor of Tortuga plays the fool",
+      "place_ids": [
+        "tortuga"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "ogeron"
+      ],
+      "locator": "Ch. 21, pp. 200–202",
+      "refs": [
+        "pf-ch21"
+      ],
+      "order": 142,
+      "story_order": 132
+    },
+    {
+      "id": "scn-pf-valentin-dead",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "Valentin and Francine lie dead in the cave",
+      "place_ids": [
+        "valentins-cave"
+      ],
+      "entity_ids": [
+        "chris",
+        "jalibert",
+        "oleary",
+        "valentin",
+        "francine"
+      ],
+      "locator": "Ch. 21, p. 204",
+      "refs": [
+        "pf-ch21"
+      ],
+      "order": 145,
+      "story_order": 135
+    },
+    {
+      "id": "scn-pf-cow-island-fire",
+      "work_id": "pirate-freedom",
+      "unit": "ch23",
+      "title": "A man stands still on the burning ship",
+      "place_ids": [
+        "castillo-blanco",
+        "santa-sabina",
+        "calm-off-cow-island"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "jaime"
+      ],
+      "locator": "Ch. 23, pp. 218–219",
+      "refs": [
+        "pf-ch23"
+      ],
+      "place_id": "castillo-blanco",
+      "story_order": 146,
+      "order": 159
+    },
+    {
+      "id": "scn-pf-portobello",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "Three men fall off the wall, and the fort is opened from inside",
+      "place_id": "portobello-fort",
+      "place_ids": [
+        "portobello-fort",
+        "portobelo"
+      ],
+      "entity_ids": [
+        "chris",
+        "portobello-force",
+        "burt",
+        "portobello-comandante",
+        "fort-wall-officer",
+        "spanish-at-portobello"
+      ],
+      "locator": "Ch. 26, pp. 247–249",
+      "refs": [
+        "pf-ch26"
+      ],
+      "order": 183,
+      "story_order": 164
+    },
+    {
+      "id": "scn-pf-novia-council",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
+      "title": "Novia has three objections to Maracaibo",
+      "place_ids": [
+        "weald-captains-cabin",
+        "gulf-of-saint-blaise"
+      ],
+      "entity_ids": [
+        "burt",
+        "harker",
+        "chris",
+        "novia"
+      ],
+      "locator": "Ch. 27, pp. 256–258",
+      "refs": [
+        "pf-ch27"
+      ],
+      "place_id": "weald-captains-cabin",
+      "order": 190,
+      "story_order": 170
+    },
+    {
+      "id": "scn-pf-hoodahs-bluff",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "A hidden trench, and a glass of wine with the colonel",
+      "place_id": "pigeon-island-fort",
+      "place_ids": [
+        "pigeon-island-fort",
+        "pigeon-island-trench"
+      ],
+      "entity_ids": [
+        "chris",
+        "hoodahs",
+        "pigeon-island-colonel"
+      ],
+      "locator": "Ch. 29, pp. 273–275",
+      "refs": [
+        "pf-ch29"
+      ],
+      "order": 204,
+      "story_order": 183
+    },
+    {
+      "id": "scn-pf-maracaibo",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "The sack of Maracaibo",
+      "place_ids": [
+        "maracaibo"
+      ],
+      "entity_ids": [
+        "chris",
+        "buccaneers",
+        "sanchez",
+        "soldiers-of-maracaibo",
+        "people-of-maracaibo"
+      ],
+      "locator": "Ch. 30, pp. 281–282",
+      "refs": [
+        "pf-ch30"
+      ],
+      "order": 208,
+      "story_order": 187
+    },
+    {
+      "id": "scn-pf-callao-fight",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
+      "title": "A long day’s fight with the San Felipo and her consorts",
+      "place_id": "pacific-approach-callao",
+      "place_ids": [
+        "pacific-approach-callao",
+        "santa-sabina"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-sabina",
+        "treasure-ships",
+        "boucher",
+        "zumaya-captain",
+        "bouton",
+        "nazaire",
+        "pacific-flotilla",
+        "san-felipo-captain"
+      ],
+      "locator": "Ch. 32, pp. 294–296",
+      "refs": [
+        "pf-ch32"
+      ],
+      "order": 221,
+      "story_order": 199
+    },
+    {
+      "id": "scn-pf-rio-hato",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "The ambush for the gold, and Lesage comes from the other side",
+      "place_ids": [
+        "ambush-road",
+        "rio-hato"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "mahu",
+        "pirates-at-the-ambush",
+        "second-mule-train",
+        "crew-of-the-bretagne",
+        "lesage"
+      ],
+      "locator": "Ch. 33, pp. 301–302",
+      "refs": [
+        "pf-ch33"
+      ],
+      "place_id": "ambush-road",
+      "order": 227,
+      "story_order": 205
+    },
+    {
+      "id": "scn-pf-veracruz-wedding",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "The priest of Veracruz marries them",
+      "place_id": "veracruz",
+      "place_ids": [
+        "veracruz",
+        "veracruz-church"
+      ],
+      "entity_ids": [
+        "chris",
+        "veracruz-priest",
+        "novia"
+      ],
+      "locator": "Ch. 34, pp. 309–310",
+      "refs": [
+        "pf-ch34"
+      ],
+      "order": 235,
+      "story_order": 212
+    },
+    {
+      "id": "scn-pf-ignacio-guards",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "Brother Ignacio eats chicken, and is hired to guard Novia",
+      "place_ids": [
+        "veracruz"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "ignacio",
+        "mahu"
+      ],
+      "locator": "Ch. 34, pp. 310–311",
+      "refs": [
+        "pf-ch34"
+      ],
+      "order": 236,
+      "story_order": 213
+    },
+    {
+      "id": "scn-pf-gulf-return",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "A sloop, a storm, and a radio",
+      "place_ids": [
+        "veracruz",
+        "chriss-sloop",
+        "bay-of-campeche-wreck",
+        "fishermens-boat"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "ignacio",
+        "mahu",
+        "mexican-fishermen"
+      ],
+      "locator": "Ch. 34, pp. 311–312",
+      "refs": [
+        "pf-ch34"
+      ],
+      "place_id": "veracruz",
+      "order": 237,
+      "story_order": 214
+    },
+    {
+      "id": "scn-pf-seminary",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "How a man without papers became a priest",
+      "place_ids": [
+        "northern-approach-parishes"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "locator": "Ch. 14, p. 139; Ch. 34, p. 312",
+      "refs": [
+        "pf-ch14",
+        "pf-ch34"
+      ],
+      "order": 239,
+      "story_order": 215
+    },
+    {
+      "id": "scn-pf-preface",
+      "work_id": "pirate-freedom",
+      "unit": "preface",
+      "title": "A penitent asks the priest what he did",
+      "place_ids": [
+        "rectory-saint-teresas"
+      ],
+      "entity_ids": [
+        "chris",
+        "penitent"
+      ],
+      "locator": "Preface, pp. 13–15",
+      "refs": [
+        "pf-preface"
+      ],
+      "order": 1,
+      "story_order": 216
+    },
+    {
+      "id": "scn-pf-scully-study",
+      "work_id": "pirate-freedom",
+      "unit": "ch14",
+      "title": "Bishop Scully asks about pride and speaks of a parish",
+      "place_ids": [
+        "bishops-study"
+      ],
+      "entity_ids": [
+        "chris",
+        "scully"
+      ],
+      "locator": "Ch. 14, pp. 139–140",
+      "refs": [
+        "pf-ch14"
+      ],
+      "order": 102,
+      "story_order": 221
+    },
+    {
+      "id": "scn-pf-capt-cos-web",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
+      "title": "On the Internet he comes upon a Capt. Cos",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "locator": "Ch. 27, p. 256",
+      "refs": [
+        "pf-ch27"
+      ],
+      "order": 189,
+      "story_order": 235
+    },
+    {
+      "id": "scn-pf-priest-miami",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "He writes his last pages on the plane to Miami",
+      "place_ids": [
+        "miami-plane",
+        "miami"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "locator": "Ch. 34, p. 312",
+      "refs": [
+        "pf-ch34"
+      ],
+      "place_id": "miami-plane",
+      "order": 238,
+      "story_order": 239
+    },
+    {
+      "id": "scn-pf-ignacio-plan",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "What he means to do when the monastery opens again",
+      "place_id": "miami-plane",
+      "place_ids": [
+        "miami-plane",
+        "miami"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "locator": "Ch. 34, p. 312",
+      "refs": [
+        "pf-ch34"
+      ],
+      "order": 240,
+      "story_order": 240
+    },
+    {
+      "id": "scn-pf-why-he-writes",
+      "work_id": "pirate-freedom",
+      "unit": "ch01",
+      "title": "Evenings after the Youth Center is locked",
+      "place_ids": [
+        "rectory-saint-teresas"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, p. 17",
+      "order": 2,
+      "story_order": 217
+    },
+    {
+      "id": "scn-pf-lessons",
+      "work_id": "pirate-freedom",
+      "unit": "ch01",
+      "title": "Pigs with Brother Ignacio, stars with Father Patrizio",
+      "place_ids": [
+        "our-lady-of-bethlehem"
+      ],
+      "entity_ids": [
+        "chris",
+        "ignacio",
+        "luis",
+        "patrizio"
+      ],
+      "refs": [
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, pp. 18–19",
+      "order": 5,
+      "story_order": 3
+    },
+    {
+      "id": "scn-pf-stolen-chicken",
+      "work_id": "pirate-freedom",
+      "unit": "ch01",
+      "title": "A stolen loaf and a stolen chicken",
+      "place_ids": [
+        "havana"
+      ],
+      "entity_ids": [
+        "chris",
+        "chicken-woman",
+        "ignacio"
+      ],
+      "refs": [
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, pp. 22–23",
+      "order": 9,
+      "story_order": 7
+    },
+    {
+      "id": "scn-pf-first-nights",
+      "work_id": "pirate-freedom",
+      "unit": "ch01",
+      "title": "Awake in hiding, he thinks of the monastery",
       "place_ids": [
         "havana"
       ],
       "entity_ids": [
         "chris"
       ],
-      "locator": "Ch. 1–2 · outside the monastery",
       "refs": [
-        "pf-ch01",
-        "pf-ch02"
-      ]
+        "pf-ch01"
+      ],
+      "locator": "Ch. 1, pp. 24–25",
+      "order": 10,
+      "story_order": 8
     },
     {
-      "id": "scn-pf-veracruz-burt",
+      "id": "scn-pf-senor-hires",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "Nobody knows his father, and Señor hires him",
+      "place_ids": [
+        "havana",
+        "santa-charita"
+      ],
+      "place_id": "havana",
+      "entity_ids": [
+        "chris",
+        "senor",
+        "el-capitan"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, pp. 27–28",
+      "order": 11,
+      "story_order": 9
+    },
+    {
+      "id": "scn-pf-battery-girl",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "The battery girl is thrown over the side",
+      "place_ids": [
+        "santa-charita",
+        "havana"
+      ],
+      "place_id": "santa-charita",
+      "entity_ids": [
+        "chris",
+        "el-capitan",
+        "senor",
+        "battery-girl",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 28",
+      "order": 12,
+      "story_order": 10
+    },
+    {
+      "id": "scn-pf-attacked-below",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "Held down in the dark below deck",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 28",
+      "order": 13,
+      "story_order": 11
+    },
+    {
+      "id": "scn-pf-aloft",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "First time aloft, between sea and sky",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "vasco",
+        "simon",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, pp. 29–30",
+      "order": 14,
+      "story_order": 12
+    },
+    {
+      "id": "scn-pf-second-beating",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "Beaten again, and moved to the larboard watch",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "crew-of-the-santa-charita",
+        "el-capitan"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 30",
+      "order": 15,
+      "story_order": 13
+    },
+    {
+      "id": "scn-pf-youth-center-fight",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "Four boys wait for him outside the Youth Center",
+      "place_ids": [
+        "youth-center"
+      ],
+      "entity_ids": [
+        "chris",
+        "youth-center-boys",
+        "miguel"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 30",
+      "order": 16,
+      "story_order": 218
+    },
+    {
+      "id": "scn-pf-hammock",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "In his hammock he dreams of killing everyone aboard",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 30",
+      "order": 17,
+      "story_order": 14
+    },
+    {
+      "id": "scn-pf-dark-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "From the masthead he sees a ship without lights",
+      "place_ids": [
+        "santa-charita",
+        "dark-ship"
+      ],
+      "place_id": "santa-charita",
+      "entity_ids": [
+        "chris",
+        "senor",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 31",
+      "order": 18,
+      "story_order": 15
+    },
+    {
+      "id": "scn-pf-gun-drill",
+      "work_id": "pirate-freedom",
+      "unit": "ch02",
+      "title": "Gun drill, first by pretence and then at a floating box",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "el-capitan",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch02"
+      ],
+      "locator": "Ch. 2, p. 32",
+      "order": 19,
+      "story_order": 16
+    },
+    {
+      "id": "scn-pf-dead-men",
       "work_id": "pirate-freedom",
       "unit": "ch03",
-      "order": 7,
-      "story_order": 6,
-      "title": "Veracruz pier and Macérer",
+      "title": "The dark ship had only dead men aboard",
+      "place_ids": [
+        "santa-charita",
+        "dark-ship"
+      ],
+      "place_id": "santa-charita",
+      "entity_ids": [
+        "chris",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, p. 33",
+      "order": 20,
+      "story_order": 17
+    },
+    {
+      "id": "scn-pf-veracruz-fort",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "Shore leave in Veracruz, where chained slaves build the fort",
+      "place_ids": [
+        "veracruz",
+        "san-juan-de-ulua",
+        "santa-charita"
+      ],
+      "place_id": "veracruz",
+      "entity_ids": [
+        "chris",
+        "el-capitan",
+        "senor",
+        "crew-of-the-santa-charita",
+        "slaves-at-veracruz"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, pp. 33–34",
+      "order": 21,
+      "story_order": 18
+    },
+    {
+      "id": "scn-pf-water-for-slaves",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "Water for the slaves, and an argument about freedom",
+      "place_ids": [
+        "veracruz-church"
+      ],
+      "entity_ids": [
+        "chris",
+        "veracruz-priest",
+        "slaves-at-veracruz"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, pp. 35–36",
+      "order": 22,
+      "story_order": 19
+    },
+    {
+      "id": "scn-pf-cantina-girls",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "An evening of teasing, on deck and in the cantinas",
+      "place_ids": [
+        "santa-charita",
+        "veracruz"
+      ],
+      "place_id": "santa-charita",
+      "entity_ids": [
+        "chris",
+        "senor",
+        "santa-charita-bosun",
+        "zavala",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, p. 36",
+      "order": 23,
+      "story_order": 20
+    },
+    {
+      "id": "scn-pf-treasure-house",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "A hundred mules bring silver to the treasure house",
+      "place_ids": [
+        "veracruz-treasure-house"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, p. 37",
+      "order": 24,
+      "story_order": 21
+    },
+    {
+      "id": "scn-pf-galleon-makes-port",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "A gilded galleon comes in with trumpets",
       "place_ids": [
         "veracruz"
       ],
       "entity_ids": [
         "chris",
-        "burt"
+        "santa-lucia-captain"
       ],
-      "locator": "Ch. 3, pp. 33–41",
       "refs": [
         "pf-ch03"
-      ]
+      ],
+      "locator": "Ch. 3, p. 38",
+      "order": 25,
+      "story_order": 22
     },
     {
-      "id": "scn-pf-spain-estrellita",
+      "id": "scn-pf-navigation-lessons",
+      "work_id": "pirate-freedom",
+      "unit": "ch03",
+      "title": "Señor’s parrots, and lessons in finding the ship’s place",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "senor",
+        "crew-of-the-santa-charita",
+        "el-capitan"
+      ],
+      "refs": [
+        "pf-ch03"
+      ],
+      "locator": "Ch. 3, pp. 40–41",
+      "order": 27,
+      "story_order": 24
+    },
+    {
+      "id": "scn-pf-galleon-convoy",
       "work_id": "pirate-freedom",
       "unit": "ch04",
-      "order": 8,
-      "story_order": 7,
-      "title": "Parrots and Estrellita in Coruña",
+      "title": "Across the Atlantic beside the Santa Lucía",
       "place_ids": [
-        "atlantic-passage-coruna"
+        "atlantic-ocean"
       ],
       "entity_ids": [
         "chris",
-        "novia"
+        "crew-of-the-santa-charita"
       ],
-      "locator": "Ch. 4, pp. 43–50",
       "refs": [
         "pf-ch04"
-      ]
+      ],
+      "locator": "Ch. 4, p. 43",
+      "order": 28,
+      "story_order": 25
     },
     {
-      "id": "scn-pf-burt-captures",
+      "id": "scn-pf-organ-and-confession",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "He plays the organ for a priest, who will not lend his guitar",
+      "place_ids": [
+        "coruna-church"
+      ],
+      "entity_ids": [
+        "chris",
+        "coruna-padre"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, pp. 46–48",
+      "order": 30,
+      "story_order": 27
+    },
+    {
+      "id": "scn-pf-borrowed-guitar",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "With a borrowed guitar he plays under her window",
+      "place_ids": [
+        "coruna-church",
+        "sabinas-house",
+        "coruna"
+      ],
+      "place_id": "coruna-church",
+      "entity_ids": [
+        "chris",
+        "coruna-padre",
+        "fat-cook",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 48",
+      "order": 31,
+      "story_order": 28
+    },
+    {
+      "id": "scn-pf-guitar-gift",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "The priest gives him the guitar",
+      "place_ids": [
+        "coruna-church"
+      ],
+      "entity_ids": [
+        "chris",
+        "coruna-padre"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, pp. 48–49",
+      "order": 32,
+      "story_order": 29
+    },
+    {
+      "id": "scn-pf-at-the-grille",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "Mornings at the organ, evenings with Estrellita",
+      "place_ids": [
+        "sabinas-house"
+      ],
+      "entity_ids": [
+        "chris",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 49",
+      "order": 33,
+      "story_order": 30
+    },
+    {
+      "id": "scn-pf-estrellita-beaten",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "The cook comes out in the girl’s place",
+      "place_ids": [
+        "sabinas-house"
+      ],
+      "entity_ids": [
+        "chris",
+        "fat-cook"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 49",
+      "order": 34,
+      "story_order": 31
+    },
+    {
+      "id": "scn-pf-back-to-the-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "He returns the guitar and buys a sailor’s knife",
+      "place_ids": [
+        "santa-charita",
+        "coruna"
+      ],
+      "place_id": "coruna",
+      "entity_ids": [
+        "chris",
+        "coruna-padre",
+        "el-capitan"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 49",
+      "order": 35,
+      "story_order": 32
+    },
+    {
+      "id": "scn-pf-forecastle-fight",
+      "work_id": "pirate-freedom",
+      "unit": "ch04",
+      "title": "A heavier man begs for mercy in the forecastle",
+      "place_ids": [
+        "santa-charita"
+      ],
+      "entity_ids": [
+        "chris",
+        "heavier-sailor",
+        "crew-of-the-santa-charita"
+      ],
+      "refs": [
+        "pf-ch04"
+      ],
+      "locator": "Ch. 4, p. 50",
+      "order": 36,
+      "story_order": 33
+    },
+    {
+      "id": "scn-pf-atlantic-storm",
       "work_id": "pirate-freedom",
       "unit": "ch05",
-      "order": 9,
-      "story_order": 8,
-      "title": "Macérer renames Santa Charita",
+      "title": "Three days of storm in mid-Atlantic",
       "place_ids": [
-        "sea-lanes-capture"
+        "santa-charita"
       ],
       "entity_ids": [
         "chris",
-        "burt"
+        "el-capitan",
+        "crew-of-the-santa-charita",
+        "zavala",
+        "santa-charita-cook"
       ],
-      "locator": "Ch. 5, pp. 51–58",
       "refs": [
         "pf-ch05"
-      ]
+      ],
+      "locator": "Ch. 5, pp. 51–52",
+      "order": 37,
+      "story_order": 34
     },
     {
-      "id": "scn-pf-new-ark",
+      "id": "scn-pf-burts-offer",
       "work_id": "pirate-freedom",
-      "unit": "ch06",
-      "order": 10,
-      "story_order": 9,
-      "title": "Logbook date and Mahu freed",
+      "unit": "ch05",
+      "title": "Burt offers him a ship, and he gives his parole",
       "place_ids": [
-        "sea-lanes-capture"
+        "weald-captains-cabin"
       ],
       "entity_ids": [
         "chris",
-        "azuka",
-        "lesage"
-      ],
-      "locator": "Ch. 6, pp. 61–69",
-      "refs": [
-        "pf-ch06"
-      ]
-    },
-    {
-      "id": "scn-pf-prize",
-      "work_id": "pirate-freedom",
-      "unit": "ch07",
-      "order": 11,
-      "story_order": 10,
-      "title": "Port Royal auction and J-I-B sail",
-      "place_ids": [
-        "port-royal"
-      ],
-      "entity_ids": [
-        "chris",
-        "azuka",
-        "lesage",
         "burt"
       ],
-      "locator": "Ch. 7, pp. 71–78",
       "refs": [
-        "pf-ch07"
-      ]
+        "pf-ch05"
+      ],
+      "locator": "Ch. 5, pp. 54–57",
+      "order": 39,
+      "story_order": 36
     },
     {
-      "id": "scn-pf-marooned",
+      "id": "scn-pf-life-on-the-weald",
       "work_id": "pirate-freedom",
-      "unit": "ch07",
-      "order": 12,
-      "story_order": 11,
-      "title": "Valentin and the Gagne duel",
+      "unit": "ch05",
+      "title": "Life in Burt’s cabin and among his crew",
       "place_ids": [
-        "hispaniola-buccaneer-coast",
-        "valentins-cave"
+        "weald-captains-cabin",
+        "santa-charita"
+      ],
+      "place_id": "weald-captains-cabin",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "sam-macneal",
+        "bill-bull",
+        "crew-of-the-weald"
+      ],
+      "refs": [
+        "pf-ch05"
+      ],
+      "locator": "Ch. 5, pp. 57–58",
+      "order": 40,
+      "story_order": 38
+    },
+    {
+      "id": "scn-pf-weald-refit",
+      "work_id": "pirate-freedom",
+      "unit": "ch05",
+      "title": "The brig is sold out, rearmed and renamed at Port Royal",
+      "place_ids": [
+        "port-royal",
+        "santa-charita"
+      ],
+      "place_id": "port-royal",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "crew-of-the-weald"
+      ],
+      "refs": [
+        "pf-ch05"
+      ],
+      "locator": "Ch. 5, pp. 58–59",
+      "order": 41,
+      "story_order": 37
+    },
+    {
+      "id": "scn-pf-macneal-island",
+      "work_id": "pirate-freedom",
+      "unit": "ch05",
+      "title": "Sam MacNeal is put ashore on an empty island",
+      "place_ids": [
+        "macneals-island"
+      ],
+      "entity_ids": [
+        "chris",
+        "sam-macneal",
+        "crew-of-the-weald"
+      ],
+      "refs": [
+        "pf-ch05"
+      ],
+      "locator": "Ch. 5, p. 59",
+      "order": 42,
+      "story_order": 39
+    },
+    {
+      "id": "scn-pf-slaver-taken",
+      "work_id": "pirate-freedom",
+      "unit": "ch06",
+      "title": "A false warning brings a slave ship under Burt’s guns",
+      "place_ids": [
+        "santa-charita",
+        "new-ark"
+      ],
+      "place_id": "new-ark",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "crew-of-the-weald",
+        "duquesa-captain",
+        "crew-of-the-duquesa"
+      ],
+      "refs": [
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, pp. 61–62",
+      "order": 43,
+      "story_order": 40
+    },
+    {
+      "id": "scn-pf-three-throats",
+      "work_id": "pirate-freedom",
+      "unit": "ch06",
+      "title": "The slave hold, and three throats cut",
+      "place_ids": [
+        "new-ark"
       ],
       "entity_ids": [
         "chris",
         "burt",
-        "valentin"
+        "slaves-of-the-new-ark",
+        "crew-of-the-weald",
+        "gromet-and-spaniard",
+        "crew-of-the-duquesa"
       ],
-      "locator": "Ch. 7–8, pp. 78–94",
       "refs": [
-        "pf-ch07",
-        "pf-ch08"
-      ]
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, pp. 62–63",
+      "order": 44,
+      "story_order": 41
     },
     {
-      "id": "scn-pf-tortuga-magdelena",
+      "id": "scn-pf-voted-captain",
       "work_id": "pirate-freedom",
-      "unit": "ch09",
-      "order": 13,
-      "story_order": 12,
-      "title": "San Domingo and Magdelena",
+      "unit": "ch06",
+      "title": "Burt has Chris voted captain of the slave ship",
       "place_ids": [
-        "parlay-clearing",
-        "san-domingo"
+        "new-ark"
       ],
       "entity_ids": [
         "chris",
-        "rombeau"
-      ],
-      "locator": "Ch. 9, pp. 95–100; Glossary, p. 315",
-      "refs": [
-        "pf-ch09",
-        "pf-glossary"
-      ]
-    },
-    {
-      "id": "scn-pf-novia-disguise",
-      "work_id": "pirate-freedom",
-      "unit": "ch10",
-      "order": 14,
-      "story_order": 13,
-      "title": "Novia’s reveal and Yancy duel",
-      "place_ids": [
-        "san-domingo"
-      ],
-      "entity_ids": [
-        "chris",
-        "novia"
-      ],
-      "locator": "Ch. 10, pp. 101–110",
-      "refs": [
-        "pf-ch10"
-      ]
-    },
-    {
-      "id": "scn-pf-fat-virgin-azuka",
-      "work_id": "pirate-freedom",
-      "unit": "ch11",
-      "order": 15,
-      "story_order": 14,
-      "title": "Azuka freed on Fat Virgin",
-      "place_ids": [
-        "fat-virgin-island",
-        "vanderhorsts-plantation"
-      ],
-      "entity_ids": [
-        "chris",
+        "burt",
+        "lesage",
         "azuka",
-        "novia"
+        "gromet-and-spaniard",
+        "slaves-of-the-new-ark",
+        "crew-of-the-new-ark",
+        "crew-of-the-weald"
       ],
-      "locator": "Ch. 11, pp. 111–118",
       "refs": [
-        "pf-ch11"
-      ]
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, p. 63",
+      "order": 45,
+      "story_order": 42
     },
     {
-      "id": "scn-pf-michet-murder",
+      "id": "scn-pf-magnans-nose",
       "work_id": "pirate-freedom",
-      "unit": "ch12",
-      "order": 16,
-      "story_order": 15,
-      "title": "Rosa, ‘rital’ and Michet murdered",
+      "unit": "ch06",
+      "title": "Chris washes out the hold and slits Magnan’s nose",
       "place_ids": [
-        "rosa-capture-grounds"
+        "new-ark"
+      ],
+      "entity_ids": [
+        "chris",
+        "magnan",
+        "lesage",
+        "crew-of-the-new-ark",
+        "slaves-of-the-new-ark"
+      ],
+      "refs": [
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, p. 64",
+      "order": 46,
+      "story_order": 43
+    },
+    {
+      "id": "scn-pf-azuka-and-lesage",
+      "work_id": "pirate-freedom",
+      "unit": "ch06",
+      "title": "Azuka asks for a man, and gets the one at the wheel",
+      "place_ids": [
+        "new-ark-captains-cabin"
       ],
       "entity_ids": [
         "chris",
         "azuka",
         "lesage"
       ],
-      "locator": "Ch. 12–13, pp. 119–134",
       "refs": [
-        "pf-ch12",
-        "pf-ch13"
-      ]
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, pp. 64–65",
+      "order": 47,
+      "story_order": 44
     },
     {
-      "id": "scn-pf-burt-cape-horn",
+      "id": "scn-pf-five-reasons",
       "work_id": "pirate-freedom",
-      "unit": "ch14",
-      "order": 17,
-      "story_order": 16,
-      "title": "Burt’s Cape Horn pact",
+      "unit": "ch06",
+      "title": "Five reasons not to free the slaves",
       "place_ids": [
-        "rosa-capture-grounds"
+        "new-ark-captains-cabin"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, pp. 65–66",
+      "order": 48,
+      "story_order": 45
+    },
+    {
+      "id": "scn-pf-child-overboard",
+      "work_id": "pirate-freedom",
+      "unit": "ch06",
+      "title": "A child is hauled out of the sea and beaten",
+      "place_ids": [
+        "new-ark"
       ],
       "entity_ids": [
         "chris",
-        "burt"
+        "slaves-of-the-new-ark",
+        "azuka",
+        "crew-of-the-new-ark"
       ],
-      "locator": "Ch. 14, pp. 135–143",
       "refs": [
-        "pf-ch14"
-      ]
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, p. 66",
+      "order": 49,
+      "story_order": 46
     },
     {
-      "id": "scn-pf-pilar-testimony",
+      "id": "scn-pf-mahu-and-ned",
       "work_id": "pirate-freedom",
-      "unit": "ch15",
-      "order": 18,
-      "story_order": 17,
-      "title": "Castillo Blanco and Pilar’s account",
+      "unit": "ch06",
+      "title": "Mahu and Big Ned swear loyalty and lose their chains",
       "place_ids": [
-        "castillo-blanco-grounds"
+        "new-ark",
+        "new-ark-captains-cabin"
+      ],
+      "place_id": "new-ark",
+      "entity_ids": [
+        "chris",
+        "redjack",
+        "ben",
+        "magnan",
+        "crew-of-the-new-ark",
+        "mahu",
+        "bigneed",
+        "slaves-of-the-new-ark",
+        "lesage"
+      ],
+      "refs": [
+        "pf-ch06"
+      ],
+      "locator": "Ch. 6, pp. 67–69",
+      "order": 51,
+      "story_order": 48
+    },
+    {
+      "id": "scn-pf-windward-bought",
+      "work_id": "pirate-freedom",
+      "unit": "ch07",
+      "title": "Chris buys the sloop Windward and finds a crew",
+      "place_ids": [
+        "port-royal",
+        "windward"
+      ],
+      "place_id": "port-royal",
+      "entity_ids": [
+        "chris",
+        "lesage",
+        "azuka",
+        "redjack",
+        "ben",
+        "bigneed",
+        "mahu",
+        "crew-of-the-windward"
+      ],
+      "refs": [
+        "pf-ch07"
+      ],
+      "locator": "Ch. 7, pp. 74–75",
+      "order": 53,
+      "story_order": 50
+    },
+    {
+      "id": "scn-pf-alone-at-the-wheel",
+      "work_id": "pirate-freedom",
+      "unit": "ch07",
+      "title": "Alone awake at the wheel of the Windward",
+      "place_ids": [
+        "windward"
       ],
       "entity_ids": [
         "chris",
-        "rombeau",
-        "azuka"
+        "lesage",
+        "ben",
+        "crew-of-the-windward"
       ],
-      "locator": "Ch. 15–16, pp. 145–162",
       "refs": [
-        "pf-ch15",
-        "pf-ch16"
-      ]
+        "pf-ch07"
+      ],
+      "locator": "Ch. 7, p. 75",
+      "order": 54,
+      "story_order": 51
     },
     {
-      "id": "scn-pf-novia-reveal",
+      "id": "scn-pf-jib-sail",
       "work_id": "pirate-freedom",
-      "unit": "ch17",
-      "order": 19,
-      "story_order": 18,
-      "title": "Twin cabinets and soft hands",
+      "unit": "ch07",
+      "title": "Out of a geometry lesson comes a three-cornered sail",
       "place_ids": [
-        "castillo-blanco-grounds",
-        "port-royal"
+        "windward"
       ],
       "entity_ids": [
         "chris",
-        "novia"
+        "crew-of-the-windward",
+        "lesage",
+        "redjack"
       ],
-      "locator": "Ch. 17–19, pp. 163–188",
       "refs": [
-        "pf-ch17",
-        "pf-ch18",
-        "pf-ch19"
-      ]
+        "pf-ch07"
+      ],
+      "locator": "Ch. 7, pp. 76–77",
+      "order": 55,
+      "story_order": 52
     },
     {
-      "id": "scn-pf-voice-santa-lucia",
+      "id": "scn-pf-refuses-burt",
       "work_id": "pirate-freedom",
-      "unit": "ch20",
-      "order": 20,
-      "story_order": 19,
-      "title": "Voice of God and Santa Lucía",
+      "unit": "ch07",
+      "title": "Chris pays Burt his share and refuses to go pirating",
       "place_ids": [
-        "big-cayemite"
+        "santa-charita",
+        "tortuga"
+      ],
+      "place_id": "santa-charita",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "bigneed"
+      ],
+      "refs": [
+        "pf-ch07"
+      ],
+      "locator": "Ch. 7, pp. 77–78",
+      "order": 56,
+      "story_order": 53
+    },
+    {
+      "id": "scn-pf-valentin-met",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "A naked man, his dog and a wild pig",
+      "place_ids": [
+        "marooning-beach",
+        "valentin-forest",
+        "hispaniola"
+      ],
+      "place_id": "marooning-beach",
+      "entity_ids": [
+        "chris",
+        "valentin",
+        "francine"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 81–84",
+      "order": 58,
+      "story_order": 55
+    },
+    {
+      "id": "scn-pf-valentins-tale",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "Valentin tells how he ran away from Lesage",
+      "place_ids": [
+        "valentin-forest"
       ],
       "entity_ids": [
         "chris",
-        "novia"
+        "valentin",
+        "francine"
       ],
-      "locator": "Ch. 20, pp. 189–197",
       "refs": [
-        "pf-ch20"
-      ]
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 84–85",
+      "order": 59,
+      "story_order": 56
     },
     {
-      "id": "scn-pf-tortuga-ogeron",
+      "id": "scn-pf-cave-of-bones",
       "work_id": "pirate-freedom",
-      "unit": "ch21",
-      "order": 21,
-      "story_order": 20,
-      "title": "Gov. d’Ogeron at Tortuga",
+      "unit": "ch08",
+      "title": "They clear a cave of bones and hide their meat in it",
+      "place_ids": [
+        "valentins-cave",
+        "valentin-forest"
+      ],
+      "place_id": "valentins-cave",
+      "entity_ids": [
+        "chris",
+        "valentin",
+        "francine"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 85–87",
+      "order": 60,
+      "story_order": 57
+    },
+    {
+      "id": "scn-pf-plan-for-valentin",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "A new name and a musket for Valentin",
+      "place_ids": [
+        "valentin-forest"
+      ],
+      "entity_ids": [
+        "chris",
+        "valentin"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 87–88",
+      "order": 61,
+      "story_order": 58
+    },
+    {
+      "id": "scn-pf-gagne-duel",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "Gagne keeps the dagger, and Chris must fight him",
+      "place_ids": [
+        "hispaniola-buccaneer-coast"
+      ],
+      "entity_ids": [
+        "chris",
+        "melind",
+        "gagne",
+        "joire",
+        "buccaneers",
+        "harve",
+        "harves-fellow-servant"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 88–90",
+      "order": 62,
+      "story_order": 59
+    },
+    {
+      "id": "scn-pf-musket-from-tortuga",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "Two months of hunting, and a musket bought on Tortuga",
+      "place_ids": [
+        "hispaniola-buccaneer-coast",
+        "tortuga"
+      ],
+      "place_id": "tortuga",
+      "entity_ids": [
+        "chris",
+        "joire",
+        "melind",
+        "buccaneers"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 90–91",
+      "order": 63,
+      "story_order": 60
+    },
+    {
+      "id": "scn-pf-gear-for-valentin",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "Chris leaves a musket in the cave for Valentin",
+      "place_ids": [
+        "valentins-cave"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, p. 91",
+      "order": 64,
+      "story_order": 61
+    },
+    {
+      "id": "scn-pf-spanish-warning",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "A Spanish officer orders the buccaneers off the island",
+      "place_ids": [
+        "hispaniola-buccaneer-coast"
+      ],
+      "entity_ids": [
+        "chris",
+        "melind",
+        "hispaniola-officer",
+        "spanish-on-hispaniola",
+        "joire",
+        "buccaneers",
+        "harve",
+        "harves-fellow-servant"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 92–93",
+      "order": 65,
+      "story_order": 62
+    },
+    {
+      "id": "scn-pf-camp-shelled",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "The galleon fires on the camp",
+      "place_ids": [
+        "hispaniola-buccaneer-coast",
+        "galleon-at-the-buccaneer-camp"
+      ],
+      "place_id": "hispaniola-buccaneer-coast",
+      "entity_ids": [
+        "chris",
+        "melind",
+        "joire",
+        "harves-fellow-servant",
+        "harves-master",
+        "harve",
+        "the-spanish"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, p. 93",
+      "order": 66,
+      "story_order": 63
+    },
+    {
+      "id": "scn-pf-beaten-buccaneers",
+      "work_id": "pirate-freedom",
+      "unit": "ch08",
+      "title": "Beaten buccaneers come down the coast",
+      "place_ids": [
+        "hispaniola-buccaneer-coast"
+      ],
+      "entity_ids": [
+        "chris",
+        "melind",
+        "buccaneers",
+        "harves-fellow-servant",
+        "fourth-buccaneer"
+      ],
+      "refs": [
+        "pf-ch08"
+      ],
+      "locator": "Ch. 8, pp. 93–94",
+      "order": 67,
+      "story_order": 64
+    },
+    {
+      "id": "scn-pf-night-fight",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "A fight in the dark, back to the beach",
+      "place_ids": [
+        "hispaniola-buccaneer-coast",
+        "hispaniola"
+      ],
+      "place_id": "hispaniola-buccaneer-coast",
+      "entity_ids": [
+        "chris",
+        "melind",
+        "melinds-band",
+        "spanish-on-hispaniola"
+      ],
+      "refs": [
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, p. 95",
+      "order": 68,
+      "story_order": 65
+    },
+    {
+      "id": "scn-pf-broken-parley",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "An oath is broken at the parley",
+      "place_ids": [
+        "parlay-clearing",
+        "hispaniola-buccaneer-coast",
+        "valentin-forest"
+      ],
+      "place_id": "parlay-clearing",
+      "entity_ids": [
+        "chris",
+        "melind",
+        "melinds-band",
+        "spanish-on-hispaniola",
+        "hispaniola-officer",
+        "spanish-farmer"
+      ],
+      "refs": [
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, p. 96",
+      "order": 69,
+      "story_order": 66
+    },
+    {
+      "id": "scn-pf-melinds-speech",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "Among burned huts Melind proposes to steal a ship",
       "place_ids": [
         "tortuga"
       ],
       "entity_ids": [
         "chris",
-        "rombeau"
+        "melind",
+        "melinds-band"
       ],
-      "locator": "Ch. 21, pp. 199–203",
       "refs": [
-        "pf-ch21"
-      ]
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, p. 97",
+      "order": 70,
+      "story_order": 67
     },
     {
-      "id": "scn-pf-valentin-dead",
+      "id": "scn-pf-coast-raids",
       "work_id": "pirate-freedom",
-      "unit": "ch21",
-      "order": 22,
-      "story_order": 21,
-      "title": "Valentin and empty musket",
+      "unit": "ch09",
+      "title": "Seven piraguas rob their way along the coast",
       "place_ids": [
-        "valentins-cave"
+        "hispaniola"
       ],
       "entity_ids": [
         "chris",
-        "valentin",
-        "lesage",
-        "ignacio"
+        "melind",
+        "melinds-band"
       ],
-      "locator": "Ch. 21, pp. 204–205",
       "refs": [
-        "pf-ch21"
-      ]
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, pp. 97–98",
+      "order": 71,
+      "story_order": 68
     },
     {
-      "id": "scn-pf-cow-island-fire",
+      "id": "scn-pf-melind-struck",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "Melind lies senseless, and Chris takes command",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "melind",
+        "melinds-band"
+      ],
+      "refs": [
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, p. 99",
+      "order": 73,
+      "story_order": 71
+    },
+    {
+      "id": "scn-pf-five-captives",
+      "work_id": "pirate-freedom",
+      "unit": "ch09",
+      "title": "Five captives: four go off in a boat, and a boy stays",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "spanish-crew-of-the-magdelena",
+        "clement",
+        "melinds-band"
+      ],
+      "refs": [
+        "pf-ch09"
+      ],
+      "locator": "Ch. 9, pp. 99–100",
+      "story_order": 70,
+      "place_id": "magdelena",
+      "order": 74
+    },
+    {
+      "id": "scn-pf-mates-chosen",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "Chris picks his mates and learns that the hull is foul",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "jarden",
+        "magdelena-quartermaster"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 102–103",
+      "order": 76,
+      "story_order": 73
+    },
+    {
+      "id": "scn-pf-first-night",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "First night with Novia, and the man she once loved",
+      "place_ids": [
+        "magdelena-captains-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "melind"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 103–104",
+      "order": 77,
+      "story_order": 74
+    },
+    {
+      "id": "scn-pf-melind-buried",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "Melind is buried at sea, and Yancy wants the vote at once",
+      "place_ids": [
+        "magdelena-captains-cabin",
+        "magdelena"
+      ],
+      "place_id": "magdelena-captains-cabin",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "jarden",
+        "magdelena-quartermaster",
+        "crew-of-the-magdelena",
+        "yancy"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 104–105",
+      "order": 78,
+      "story_order": 75
+    },
+    {
+      "id": "scn-pf-novias-tale",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "Novia tells how she passed for a boy",
+      "place_ids": [
+        "magdelena-captains-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 105–106",
+      "order": 79,
+      "story_order": 76
+    },
+    {
+      "id": "scn-pf-elected-captain",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "Chris is voted captain over Yancy",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "yancy",
+        "crew-of-the-magdelena",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 106–107",
+      "order": 80,
+      "story_order": 77
+    },
+    {
+      "id": "scn-pf-yancy-killed",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "A handful of coins, and Yancy dead on the sand",
+      "place_ids": [
+        "yancy-island"
+      ],
+      "entity_ids": [
+        "chris",
+        "yancy",
+        "magdelena-quartermaster",
+        "crew-of-the-magdelena"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, pp. 107–108",
+      "order": 81,
+      "story_order": 78
+    },
+    {
+      "id": "scn-pf-english-penitent",
+      "work_id": "pirate-freedom",
+      "unit": "ch10",
+      "title": "A British voice in the confessional, and a girl’s laugh",
+      "place_ids": [
+        "saint-teresas-parish"
+      ],
+      "entity_ids": [
+        "chris",
+        "surrey-penitent"
+      ],
+      "refs": [
+        "pf-ch10"
+      ],
+      "locator": "Ch. 10, p. 109",
+      "order": 82,
+      "story_order": 219
+    },
+    {
+      "id": "scn-pf-careening",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "The Magdelena is hauled up and scraped on Fat Virgin Island",
+      "place_ids": [
+        "fat-virgin-island",
+        "magdelena"
+      ],
+      "place_id": "fat-virgin-island",
+      "entity_ids": [
+        "chris",
+        "crew-of-the-magdelena",
+        "rombeau",
+        "dutch-farmers",
+        "jarden"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, pp. 111–112",
+      "order": 83,
+      "story_order": 79
+    },
+    {
+      "id": "scn-pf-spanish-town",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "By longboat to Spanish Town for tar and paper",
+      "place_ids": [
+        "spanish-town-vg",
+        "fat-virgin-island",
+        "magdelena"
+      ],
+      "place_id": "spanish-town-vg",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "jarden",
+        "magdelena-quartermaster",
+        "crew-of-the-magdelena",
+        "englishwoman",
+        "vanderhorst"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, p. 113",
+      "order": 84,
+      "story_order": 80
+    },
+    {
+      "id": "scn-pf-azuka-in-the-kitchen",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "The interpreter in Vanderhorst’s kitchen is Azuka",
+      "place_ids": [
+        "vanderhorsts-plantation",
+        "spanish-town-vg"
+      ],
+      "place_id": "vanderhorsts-plantation",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "vanderhorst",
+        "vanderhorsts-wife",
+        "azuka"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, pp. 114–115",
+      "order": 85,
+      "story_order": 81
+    },
+    {
+      "id": "scn-pf-novia-cuts-him",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "Novia cuts him over Azuka",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, p. 115",
+      "order": 86,
+      "story_order": 82
+    },
+    {
+      "id": "scn-pf-brass-pistols",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "Novia asks for a pair of brass pistols",
+      "place_ids": [
+        "fat-virgin-island"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, pp. 115–116",
+      "order": 87,
+      "story_order": 83
+    },
+    {
+      "id": "scn-pf-head-of-the-family",
+      "work_id": "pirate-freedom",
+      "unit": "ch11",
+      "title": "Azuka joins the crew, and Chris calls himself its capo",
+      "place_ids": [
+        "spanish-town-vg"
+      ],
+      "entity_ids": [
+        "chris",
+        "azuka",
+        "novia",
+        "griz",
+        "simoneau",
+        "crew-of-the-magdelena"
+      ],
+      "refs": [
+        "pf-ch11"
+      ],
+      "locator": "Ch. 11, pp. 117–118",
+      "order": 89,
+      "story_order": 85
+    },
+    {
+      "id": "scn-pf-library-sunday",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "A Sunday in the library among women pirates",
+      "no_place": "A public library near the Youth Center, which no map of the book needs.",
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, p. 119",
+      "order": 90,
+      "story_order": 220
+    },
+    {
+      "id": "scn-pf-azuka-weeps",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "Azuka weeps when he asks about Lesage",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "azuka"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, pp. 119–120",
+      "order": 91,
+      "story_order": 86
+    },
+    {
+      "id": "scn-pf-rosa-taken",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "The Rosa gives up, and a slave shoots his master",
+      "place_ids": [
+        "rosa",
+        "rosa-capture-grounds"
+      ],
+      "place_id": "rosa",
+      "entity_ids": [
+        "chris",
+        "crew-of-the-magdelena",
+        "rosa-captain",
+        "spanish-crew-of-the-rosa",
+        "willy",
+        "jarden"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, pp. 121–122",
+      "order": 92,
+      "story_order": 87
+    },
+    {
+      "id": "scn-pf-azuka-teases",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "Azuka teases, and Novia speaks of knives",
+      "no_place": "The book does not say where this happens.",
+      "entity_ids": [
+        "chris",
+        "azuka",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, p. 122",
+      "order": 93,
+      "story_order": 88
+    },
+    {
+      "id": "scn-pf-rosa-out-of-sight",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "The Rosa is out of sight, and the Magdelena gets a jib",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "dubec",
+        "crew-of-the-magdelena",
+        "jarden"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, pp. 122–123",
+      "order": 94,
+      "story_order": 89
+    },
+    {
+      "id": "scn-pf-antonio",
+      "work_id": "pirate-freedom",
+      "unit": "ch12",
+      "title": "Jarden shows him Antonio, and has killed five others",
+      "place_ids": [
+        "rosa",
+        "rosa-captains-cabin"
+      ],
+      "place_id": "rosa",
+      "entity_ids": [
+        "chris",
+        "azuka",
+        "jarden",
+        "antonio",
+        "crew-of-the-rosa"
+      ],
+      "refs": [
+        "pf-ch12"
+      ],
+      "locator": "Ch. 12, pp. 123–126",
+      "order": 95,
+      "story_order": 90
+    },
+    {
+      "id": "scn-pf-rosa-retaken",
+      "work_id": "pirate-freedom",
+      "unit": "ch13",
+      "title": "A Spanish galleon takes the Rosa back",
+      "place_ids": [
+        "rosa",
+        "rosa-capture-grounds",
+        "galleon-that-retakes-the-rosa"
+      ],
+      "place_id": "rosa",
+      "entity_ids": [
+        "chris",
+        "jarden",
+        "antonio",
+        "azuka",
+        "crew-of-the-rosa",
+        "spanish-prize-crew-of-the-rosa",
+        "rosa-prize-officer"
+      ],
+      "refs": [
+        "pf-ch13"
+      ],
+      "locator": "Ch. 13, pp. 127–128",
+      "order": 96,
+      "story_order": 91
+    },
+    {
+      "id": "scn-pf-in-the-hold",
+      "work_id": "pirate-freedom",
+      "unit": "ch13",
+      "title": "In the dark hold Azuka has his dagger",
+      "place_ids": [
+        "rosa-hold",
+        "rosa",
+        "rosa-capture-grounds"
+      ],
+      "place_id": "rosa-hold",
+      "entity_ids": [
+        "chris",
+        "michet",
+        "azuka",
+        "jarden",
+        "antonio",
+        "willy",
+        "crew-of-the-rosa"
+      ],
+      "refs": [
+        "pf-ch13"
+      ],
+      "locator": "Ch. 13, pp. 128–131",
+      "order": 97,
+      "story_order": 92
+    },
+    {
+      "id": "scn-pf-rosa-won-back",
+      "work_id": "pirate-freedom",
+      "unit": "ch13",
+      "title": "The prisoners creep out and win back the Rosa",
+      "place_ids": [
+        "rosa",
+        "rosa-capture-grounds"
+      ],
+      "place_id": "rosa",
+      "entity_ids": [
+        "chris",
+        "jarden",
+        "michet",
+        "crew-of-the-rosa",
+        "spanish-prize-crew-of-the-rosa",
+        "antonio",
+        "simoneau",
+        "yves",
+        "rosa-prize-officer"
+      ],
+      "refs": [
+        "pf-ch13"
+      ],
+      "locator": "Ch. 13, pp. 131–132",
+      "order": 98,
+      "story_order": 93
+    },
+    {
+      "id": "scn-pf-dark-ship-hailed",
+      "work_id": "pirate-freedom",
+      "unit": "ch13",
+      "title": "A big ship without lights comes closer, and Chris hails her",
+      "place_ids": [
+        "rosa",
+        "rosa-captains-cabin",
+        "rosa-capture-grounds"
+      ],
+      "place_id": "rosa",
+      "entity_ids": [
+        "chris",
+        "jarden",
+        "cicatrice",
+        "crew-of-the-rosa"
+      ],
+      "refs": [
+        "pf-ch13"
+      ],
+      "locator": "Ch. 13, pp. 133–134",
+      "order": 100,
+      "story_order": 95
+    },
+    {
+      "id": "scn-pf-where-is-rombeau",
+      "work_id": "pirate-freedom",
+      "unit": "ch14",
+      "title": "How to find Rombeau, and what to tell the men",
+      "place_ids": [
+        "rosa"
+      ],
+      "entity_ids": [
+        "chris",
+        "oleary",
+        "loaned-sailors",
+        "jarden",
+        "antonio",
+        "azuka"
+      ],
+      "refs": [
+        "pf-ch14"
+      ],
+      "locator": "Ch. 14, pp. 141–143",
+      "order": 103,
+      "story_order": 97
+    },
+    {
+      "id": "scn-pf-homily",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "A homily on repentance that nobody smiles at",
+      "place_ids": [
+        "saint-teresas-parish"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, pp. 145–146",
+      "order": 104,
+      "story_order": 222
+    },
+    {
+      "id": "scn-pf-jury-mast",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "Tacking back without a mainmast",
+      "place_ids": [
+        "rosa"
+      ],
+      "entity_ids": [
+        "chris",
+        "antonio",
+        "jarden",
+        "magdelena-quartermaster",
+        "crew-of-the-rosa"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, p. 146",
+      "order": 105,
+      "story_order": 98
+    },
+    {
+      "id": "scn-pf-stars-on-deck",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "Chris sees Heaven from the quarterdeck",
+      "place_ids": [
+        "rosa"
+      ],
+      "entity_ids": [
+        "chris",
+        "jarden"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, pp. 146–147",
+      "order": 106,
+      "story_order": 99
+    },
+    {
+      "id": "scn-pf-azuka-by-night",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "Azuka comes to him in the night",
+      "place_ids": [
+        "rosa"
+      ],
+      "entity_ids": [
+        "chris",
+        "azuka",
+        "crew-of-the-rosa"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, pp. 147–148",
+      "order": 107,
+      "story_order": 100
+    },
+    {
+      "id": "scn-pf-white-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "The Magdelena comes back with a white galley",
+      "place_ids": [
+        "magdelena",
+        "castillo-blanco",
+        "castillo-blanco-grounds"
+      ],
+      "place_id": "magdelena",
+      "entity_ids": [
+        "chris",
+        "jarden",
+        "azuka",
+        "rombeau",
+        "novia",
+        "dubec",
+        "crew-of-the-magdelena"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, pp. 148–149",
+      "order": 108,
+      "story_order": 101
+    },
+    {
+      "id": "scn-pf-ojeda-questioned",
+      "work_id": "pirate-freedom",
+      "unit": "ch15",
+      "title": "Captain Ojeda is asked who was aboard",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "novia",
+        "ojeda",
+        "menton"
+      ],
+      "refs": [
+        "pf-ch15"
+      ],
+      "locator": "Ch. 15, pp. 149–151",
+      "order": 109,
+      "story_order": 102
+    },
+    {
+      "id": "scn-pf-don-jose-questioned",
+      "work_id": "pirate-freedom",
+      "unit": "ch16",
+      "title": "Don José is asked for his money, and gives a challenge",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "novia",
+        "jose",
+        "chin"
+      ],
+      "refs": [
+        "pf-ch16"
+      ],
+      "locator": "Ch. 16, pp. 153–156",
+      "order": 110,
+      "story_order": 103
+    },
+    {
+      "id": "scn-pf-don-jose-duel",
+      "work_id": "pirate-freedom",
+      "unit": "ch16",
+      "title": "A duel by night with Don José",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "jose",
+        "novia",
+        "rombeau",
+        "dubec",
+        "ojeda",
+        "crew-of-the-magdelena",
+        "menton"
+      ],
+      "refs": [
+        "pf-ch16"
+      ],
+      "locator": "Ch. 16, pp. 156–158",
+      "order": 111,
+      "story_order": 104
+    },
+    {
+      "id": "scn-pf-widow-and-money",
+      "work_id": "pirate-freedom",
+      "unit": "ch16",
+      "title": "Where the money is, there the woman must be",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch16"
+      ],
+      "locator": "Ch. 16, pp. 158–159",
+      "order": 112,
+      "story_order": 105
+    },
+    {
+      "id": "scn-pf-keep-the-white-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch16",
+      "title": "At the rail Novia asks him not to sell the white ship",
+      "place_ids": [
+        "magdelena"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch16"
+      ],
+      "locator": "Ch. 16, pp. 161–162",
+      "order": 114,
+      "story_order": 107
+    },
+    {
+      "id": "scn-pf-gilt-cross",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
+      "title": "A gilt cross reminds him of an old joy",
+      "place_ids": [
+        "saint-teresas-parish",
+        "youth-center"
+      ],
+      "place_id": "saint-teresas-parish",
+      "entity_ids": [
+        "chris",
+        "phil"
+      ],
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 163–164",
+      "order": 115,
+      "story_order": 223
+    },
+    {
+      "id": "scn-pf-black-flag",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
+      "title": "A hard drill, and then the black flag",
+      "place_ids": [
+        "castillo-quarterdeck",
+        "castillo-blanco-grounds"
+      ],
+      "place_id": "castillo-quarterdeck",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "bouton",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 164–166",
+      "order": 116,
+      "story_order": 108
+    },
+    {
+      "id": "scn-pf-cabins-searched",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
+      "title": "Two little cabins are searched, and jewels are missing",
+      "place_ids": [
+        "castillo-sail-locker",
+        "castillo-back-cabin",
+        "guzmans-cabin"
+      ],
+      "place_id": "castillo-sail-locker",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "bouton",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 166–168",
+      "order": 117,
+      "story_order": 109
+    },
+    {
+      "id": "scn-pf-new-captains",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
+      "title": "Rombeau gets the Magdelena, and Chris the white ship",
+      "place_ids": [
+        "magdelena-captains-cabin",
+        "castillo-blanco"
+      ],
+      "place_id": "magdelena-captains-cabin",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "bouton",
+        "boucher"
+      ],
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 168–169",
+      "order": 118,
+      "story_order": 110
+    },
+    {
+      "id": "scn-pf-hidden-woman",
+      "work_id": "pirate-freedom",
+      "unit": "ch17",
+      "title": "The threat of a shot at the wall brings out the hidden woman",
+      "place_ids": [
+        "castillo-back-cabin",
+        "guzmans-cabin"
+      ],
+      "place_id": "castillo-back-cabin",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "bouton",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch17"
+      ],
+      "locator": "Ch. 17, pp. 169–171",
+      "order": 119,
+      "story_order": 111
+    },
+    {
+      "id": "scn-pf-estrellitas-wound",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "Chris binds up Estrellita’s wound",
+      "place_ids": [
+        "guzmans-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch18"
+      ],
+      "locator": "Ch. 18, p. 175",
+      "order": 121,
+      "story_order": 113
+    },
+    {
+      "id": "scn-pf-wife-and-maid",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "How the wife ran away and the maid took her place",
+      "place_ids": [
+        "castillo-back-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "bouton",
+        "novia",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch18"
+      ],
+      "locator": "Ch. 18, pp. 175–177",
+      "order": 122,
+      "story_order": 114
+    },
+    {
+      "id": "scn-pf-how-jaime-died",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "Two ways in which Jaime Guzman may have died",
+      "place_ids": [
+        "castillo-back-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "bouton",
+        "novia",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch18"
+      ],
+      "locator": "Ch. 18, pp. 177–179",
+      "order": 123,
+      "story_order": 115
+    },
+    {
+      "id": "scn-pf-shut-away",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "Each woman is shut away, and Chris drinks alone",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch18"
+      ],
+      "locator": "Ch. 18, p. 179",
+      "order": 124,
+      "story_order": 116
+    },
+    {
+      "id": "scn-pf-stranger-aboard",
+      "work_id": "pirate-freedom",
+      "unit": "ch18",
+      "title": "A sailor sees a man whom nobody knows",
+      "place_ids": [
+        "castillo-quarterdeck"
+      ],
+      "entity_ids": [
+        "chris",
+        "boucher",
+        "bouton"
+      ],
+      "refs": [
+        "pf-ch18"
+      ],
+      "locator": "Ch. 18, pp. 179–180",
+      "order": 125,
+      "story_order": 117
+    },
+    {
+      "id": "scn-pf-port-royal-is-gone",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "A lady from Jamaica says that Port Royal is gone",
+      "no_place": "The page does not say where Father Chris meets the lady from Jamaica.",
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, p. 181",
+      "order": 126,
+      "story_order": 224
+    },
+    {
+      "id": "scn-pf-ransom-letters",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "Some prisoners go free, and Don José writes for ransom",
+      "place_ids": [
+        "port-royal"
+      ],
+      "entity_ids": [
+        "chris",
+        "ojeda",
+        "spanish-crew-of-the-castillo-blanco",
+        "jose"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, p. 182",
+      "order": 127,
+      "story_order": 118
+    },
+    {
+      "id": "scn-pf-novia-leaves",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "Novia asks to load her pistols, and goes",
+      "place_ids": [
+        "castillo-back-cabin",
+        "port-royal"
+      ],
+      "place_id": "castillo-back-cabin",
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, p. 182",
+      "order": 128,
+      "story_order": 119
+    },
+    {
+      "id": "scn-pf-estrellita-sent-home",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "Estrellita is sent home with Captain Ojeda",
+      "place_ids": [
+        "castillo-blanco",
+        "port-royal",
+        "magdelena"
+      ],
+      "place_id": "castillo-blanco",
+      "entity_ids": [
+        "chris",
+        "ojeda",
+        "estrellita"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, pp. 183–184",
+      "order": 129,
+      "story_order": 120
+    },
+    {
+      "id": "scn-pf-ben-and-red-jack",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "Ben Benson and Red Jack leave Lesage and join him",
+      "place_ids": [
+        "castillo-blanco",
+        "port-royal"
+      ],
+      "place_id": "castillo-blanco",
+      "entity_ids": [
+        "chris",
+        "antonio",
+        "ben",
+        "redjack",
+        "bouton"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, pp. 186–187",
+      "order": 130,
+      "story_order": 121
+    },
+    {
+      "id": "scn-pf-novia-returns",
+      "work_id": "pirate-freedom",
+      "unit": "ch19",
+      "title": "Novia is waiting in his bed",
+      "place_ids": [
+        "castillo-back-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch19"
+      ],
+      "locator": "Ch. 19, p. 187",
+      "order": 131,
+      "story_order": 122
+    },
+    {
+      "id": "scn-pf-one-of-the-crew",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Novia puts on a sailor’s clothes and becomes one of the crew",
+      "place_ids": [
+        "castillo-back-cabin",
+        "castillo-blanco"
+      ],
+      "place_id": "castillo-back-cabin",
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, pp. 193–194",
+      "order": 138,
+      "story_order": 123
+    },
+    {
+      "id": "scn-pf-twelve-guns",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Twelve bigger guns for the white ship",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, pp. 189–190",
+      "order": 133,
+      "story_order": 124
+    },
+    {
+      "id": "scn-pf-big-ned-and-mahu",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Big Ned and Mahu turn up, and there is a party",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "redjack",
+        "bigneed",
+        "mahu",
+        "azuka",
+        "willy"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, p. 190",
+      "order": 134,
+      "story_order": 125
+    },
+    {
+      "id": "scn-pf-round-morant-point",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Around Morant Point and to the north",
+      "place_ids": [
+        "morant-point"
+      ],
+      "entity_ids": [
+        "chris",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, p. 189",
+      "order": 132,
+      "story_order": 126
+    },
+    {
+      "id": "scn-pf-next-parish",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "A country parish, and a secret that its priest is not told",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, pp. 191–192",
+      "order": 135,
+      "story_order": 225
+    },
+    {
+      "id": "scn-pf-ben-strangled",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "The bosun is strangled, and nobody knows by whom",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "pete",
+        "redjack",
+        "bigneed",
+        "mahu",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, p. 192",
+      "order": 136,
+      "story_order": 127
+    },
+    {
+      "id": "scn-pf-voice-of-god",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "Chris prays in his cabin, and God answers",
+      "place_ids": [
+        "castillo-back-cabin",
+        "castillo-blanco"
+      ],
+      "place_id": "castillo-back-cabin",
+      "entity_ids": [
+        "chris",
+        "god-voice",
+        "novia",
+        "bouton",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, pp. 192–193",
+      "order": 137,
+      "story_order": 128
+    },
+    {
+      "id": "scn-pf-wrong-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch20",
+      "title": "The galleon chases the wrong ship",
+      "place_ids": [
+        "lady-marie-cape",
+        "canal-du-sud"
+      ],
+      "place_id": "lady-marie-cape",
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "crew-of-the-castillo-blanco",
+        "santa-lucia-captain"
+      ],
+      "refs": [
+        "pf-ch20"
+      ],
+      "locator": "Ch. 20, pp. 194–195",
+      "order": 139,
+      "story_order": 129
+    },
+    {
+      "id": "scn-pf-tortuga-battery",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "To Tortuga under a French flag",
+      "place_ids": [
+        "tortuga",
+        "castillo-blanco"
+      ],
+      "place_id": "tortuga",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "tortuga-battery-officer"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, pp. 199–200",
+      "order": 141,
+      "story_order": 131
+    },
+    {
+      "id": "scn-pf-stores-at-tortuga",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "Threatened merchants are honest merchants",
+      "place_ids": [
+        "tortuga"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, p. 203",
+      "order": 143,
+      "story_order": 133
+    },
+    {
+      "id": "scn-pf-price-on-valentin",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "There is a price on Valentin’s head",
+      "place_ids": [
+        "hispaniola-buccaneer-coast",
+        "hispaniola"
+      ],
+      "place_id": "hispaniola-buccaneer-coast",
+      "entity_ids": [
+        "chris",
+        "buccaneers",
+        "jalibert",
+        "oleary"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, p. 204",
+      "order": 144,
+      "story_order": 134
+    },
+    {
+      "id": "scn-pf-night-with-rum",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "A night alone with a bottle of rum",
+      "place_ids": [
+        "castillo-back-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "bouton",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, p. 205",
+      "order": 147,
+      "story_order": 136
+    },
+    {
+      "id": "scn-pf-night-before-the-move",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "On the night before he moves he can think only of two dead friends",
+      "no_place": "He writes in his room or at the Youth Center; the page does not say which.",
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, pp. 204–205",
+      "order": 146,
+      "story_order": 226
+    },
+    {
+      "id": "scn-pf-plan-ready",
+      "work_id": "pirate-freedom",
+      "unit": "ch21",
+      "title": "His plan is ready, and a government is about to change",
+      "no_place": "He is still at his desk, and the page names no place.",
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch21"
+      ],
+      "locator": "Ch. 21, p. 205",
+      "order": 148,
+      "story_order": 227
+    },
+    {
+      "id": "scn-pf-unlucky-cruise",
       "work_id": "pirate-freedom",
       "unit": "ch22",
-      "order": 23,
-      "story_order": 22,
-      "title": "Vincente seized and Jaime’s fire",
+      "title": "The two ships part, and the cooks serve green turtle",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "mahu",
+        "bigneed",
+        "redjack",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 207–208",
+      "order": 149,
+      "story_order": 137
+    },
+    {
+      "id": "scn-pf-second-body",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "A second man is strangled while the crew is at dinner",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "pete",
+        "bouton",
+        "mahu",
+        "bigneed",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 208–209",
+      "order": 150,
+      "story_order": 138
+    },
+    {
+      "id": "scn-pf-clergy-assembly",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "The bishop speaks of abuse, and Father Chris says that boys should hit back",
+      "place_ids": [
+        "clergy-meeting-town"
+      ],
+      "entity_ids": [
+        "chris",
+        "wahl",
+        "scully",
+        "diocesan-clergy"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 209–210",
+      "order": 151,
+      "story_order": 228
+    },
+    {
+      "id": "scn-pf-timid-ship",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "The white ship plays timid before a bigger one",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "crew-of-the-castillo-blanco",
+        "people-of-the-vincente",
+        "novia",
+        "bouton",
+        "redjack",
+        "boucher"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 211–212",
+      "order": 152,
+      "story_order": 139
+    },
+    {
+      "id": "scn-pf-vincente-taken",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "Novia is the first over the rail of the Vincente",
+      "place_ids": [
+        "santa-sabina"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "redjack",
+        "bouton",
+        "vincente-captain",
+        "manservant-with-double-gun",
+        "crew-of-the-castillo-blanco",
+        "people-of-the-vincente"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 212–213",
+      "order": 153,
+      "story_order": 140
+    },
+    {
+      "id": "scn-pf-craftsmen-kept",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "Three craftsmen are kept, and the rest get a boat",
+      "place_ids": [
+        "santa-sabina"
+      ],
+      "entity_ids": [
+        "chris",
+        "vincente-doctor",
+        "vincente-carpenter",
+        "vincente-sailmaker",
+        "people-of-the-vincente",
+        "novia",
+        "wounded-sentries"
+      ],
+      "refs": [
+        "pf-ch22"
+      ],
+      "locator": "Ch. 22, pp. 213–214",
+      "order": 154,
+      "story_order": 141
+    },
+    {
+      "id": "scn-pf-wounded-guards",
+      "work_id": "pirate-freedom",
+      "unit": "ch22",
+      "title": "Wounded men guard the food, and one of them dies",
+      "place_ids": [
+        "castillo-blanco"
+      ],
+      "entity_ids": [
+        "chris",
+        "wounded-sentries"
+      ],
+      "refs": [
+        "pf-ch22",
+        "pf-ch23"
+      ],
+      "locator": "Ch. 22, p. 214; Ch. 23, p. 215",
+      "order": 155,
+      "story_order": 142
+    },
+    {
+      "id": "scn-pf-don-jose-strangled",
+      "work_id": "pirate-freedom",
+      "unit": "ch23",
+      "title": "Don José is left bound overnight, and is dead by morning",
+      "place_ids": [
+        "castillo-blanco",
+        "cow-island"
+      ],
+      "place_id": "castillo-blanco",
+      "entity_ids": [
+        "chris",
+        "jose"
+      ],
+      "refs": [
+        "pf-ch23"
+      ],
+      "locator": "Ch. 23, pp. 215–216",
+      "order": 156,
+      "story_order": 143
+    },
+    {
+      "id": "scn-pf-three-hulls",
+      "work_id": "pirate-freedom",
+      "unit": "ch23",
+      "title": "Three ships are careened on Cow Island",
       "place_ids": [
         "cow-island"
       ],
       "entity_ids": [
         "chris",
-        "novia",
-        "rombeau"
+        "rombeau",
+        "azuka",
+        "willy",
+        "vincente-doctor",
+        "vincente-carpenter",
+        "vincente-sailmaker",
+        "crew-of-the-magdelena"
       ],
-      "locator": "Ch. 22–23, pp. 207–222",
       "refs": [
-        "pf-ch22",
         "pf-ch23"
-      ]
+      ],
+      "locator": "Ch. 23, p. 216",
+      "order": 157,
+      "story_order": 144
     },
     {
-      "id": "scn-pf-portobello",
+      "id": "scn-pf-crew-wants-off",
       "work_id": "pirate-freedom",
-      "unit": "ch24",
-      "order": 24,
-      "story_order": 23,
-      "title": "Pearls, Portobello and Santa Maria",
+      "unit": "ch23",
+      "title": "Pete is strangled, and the crew will not stay aboard",
       "place_ids": [
-        "pearl-islands",
-        "portobelo",
-        "santa-maria"
+        "castillo-blanco",
+        "santa-sabina"
+      ],
+      "place_id": "castillo-blanco",
+      "entity_ids": [
+        "chris",
+        "pete",
+        "novia",
+        "bouton",
+        "redjack",
+        "crew-of-the-castillo-blanco"
+      ],
+      "refs": [
+        "pf-ch23"
+      ],
+      "locator": "Ch. 23, pp. 217–218",
+      "order": 158,
+      "story_order": 145
+    },
+    {
+      "id": "scn-pf-jaime-explained",
+      "work_id": "pirate-freedom",
+      "unit": "ch23",
+      "title": "Chris works out for Bouton where the stowaway lived",
+      "place_ids": [
+        "santa-sabina"
       ],
       "entity_ids": [
         "chris",
-        "burt",
-        "rombeau"
+        "bouton",
+        "novia"
       ],
-      "locator": "Ch. 24–26, pp. 223–254",
       "refs": [
-        "pf-ch24",
-        "pf-ch25",
-        "pf-ch26"
-      ]
+        "pf-ch23"
+      ],
+      "locator": "Ch. 23, pp. 219–222",
+      "order": 160,
+      "story_order": 147
     },
     {
-      "id": "scn-pf-novia-council",
+      "id": "scn-pf-news-from-cuba",
       "work_id": "pirate-freedom",
-      "unit": "ch27",
-      "order": 25,
-      "story_order": 24,
-      "title": "Novia’s three points and Dobkin slip",
+      "unit": "ch24",
+      "title": "News from Cuba sets a priest humming old songs",
       "place_ids": [
-        "long-bay"
+        "holy-family-parish"
       ],
+      "entity_ids": [
+        "chris",
+        "holy-family-people"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 223–224",
+      "order": 161,
+      "story_order": 229
+    },
+    {
+      "id": "scn-pf-santa-sabina-named",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "The captured ship is painted, gilded and named after Novia",
+      "place_ids": [
+        "santa-sabina",
+        "port-royal"
+      ],
+      "place_id": "santa-sabina",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "vincente-carpenter",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, p. 224",
+      "order": 162,
+      "story_order": 148
+    },
+    {
+      "id": "scn-pf-ransom-shared",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "In Port Royal everything has its price, and so has Pilar",
+      "place_ids": [
+        "port-royal"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "bowen"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 224–225",
+      "order": 163,
+      "story_order": 149
+    },
+    {
+      "id": "scn-pf-no-trip-to-new-jersey",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "Confessions on Saturday keep him away from his father",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris",
+        "mrs-taylor"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 225–226",
+      "order": 164,
+      "story_order": 230
+    },
+    {
+      "id": "scn-pf-harkers-letter",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "Captain Harker brings a letter: Portobello, not Maracaibo",
+      "place_ids": [
+        "long-bay",
+        "santa-sabina"
+      ],
+      "place_id": "long-bay",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rombeau",
+        "harker"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 226–228",
+      "order": 165,
+      "story_order": 150
+    },
+    {
+      "id": "scn-pf-wait-for-planes",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "He will wait until planes fly to Cuba again",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 228–229",
+      "order": 166,
+      "story_order": 231
+    },
+    {
+      "id": "scn-pf-novia-fights-azuka",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "On the way to the Pearls Novia and Azuka try to kill each other",
+      "place_ids": [
+        "santa-sabina",
+        "pearl-islands"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "azuka",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, p. 229",
+      "story_order": 151,
+      "place_id": "santa-sabina",
+      "order": 167
+    },
+    {
+      "id": "scn-pf-burt-tests-novia",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "Burt tests Novia, and they count everybody who knew",
+      "place_ids": [
+        "weald-captains-cabin",
+        "pearl-islands"
+      ],
+      "place_id": "weald-captains-cabin",
       "entity_ids": [
         "chris",
         "novia",
         "burt"
       ],
-      "locator": "Ch. 27, pp. 255–261",
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, pp. 229–232",
+      "order": 168,
+      "story_order": 152
+    },
+    {
+      "id": "scn-pf-one-name-kept-back",
+      "work_id": "pirate-freedom",
+      "unit": "ch24",
+      "title": "In bed Novia names the one whom she kept from Burt",
+      "place_ids": [
+        "santa-sabina"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch24"
+      ],
+      "locator": "Ch. 24, p. 232",
+      "order": 169,
+      "story_order": 153
+    },
+    {
+      "id": "scn-pf-kuna-gifts",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "Steel axes for the Kuna, and a feast in return",
+      "place_ids": [
+        "gulf-of-saint-blaise",
+        "kuna-village"
+      ],
+      "place_id": "gulf-of-saint-blaise",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "isham",
+        "portobello-force",
+        "cox",
+        "kuna-king",
+        "kuna"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 233–234",
+      "order": 170,
+      "story_order": 154
+    },
+    {
+      "id": "scn-pf-novia-chained",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "Novia will not stay behind, and Chris chains her up",
+      "place_ids": [
+        "kuna-village",
+        "santa-sabina"
+      ],
+      "place_id": "kuna-village",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "kuna-king"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 234–235",
+      "order": 171,
+      "story_order": 155
+    },
+    {
+      "id": "scn-pf-soldiers-dream",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "He dreams of the jungle again, and finds his dream in Shakespeare",
+      "no_place": "He writes and reads at his desk; the page names no place.",
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 235–236",
+      "order": 172,
+      "story_order": 232
+    },
+    {
+      "id": "scn-pf-march-begins",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "Black flags, ribbons and three old drummers",
+      "place_ids": [
+        "kuna-village",
+        "sabina-captains-cabin"
+      ],
+      "place_id": "kuna-village",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "burt",
+        "cox",
+        "dobkin",
+        "rombeau",
+        "kuna-kings-son",
+        "kuna",
+        "portobello-force"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 236–237",
+      "order": 173,
+      "story_order": 156
+    },
+    {
+      "id": "scn-pf-darien-march",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "Through Darien, and a dead man’s cross for a brave girl",
+      "place_ids": [
+        "darien"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "cox",
+        "rombeau",
+        "kuna",
+        "crew-of-the-sabina",
+        "crew-of-the-magdelena",
+        "portobello-force",
+        "pinkie"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 237–238",
+      "order": 174,
+      "story_order": 157
+    },
+    {
+      "id": "scn-pf-runaway-moskito",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "A runaway slave tells them of the stockade",
+      "place_ids": [
+        "darien"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "cox",
+        "kuna-kings-son",
+        "portobello-moskito",
+        "burts-surgeon",
+        "burts-captains"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 238–239",
+      "order": 175,
+      "story_order": 158
+    },
+    {
+      "id": "scn-pf-round-the-stockade",
+      "work_id": "pirate-freedom",
+      "unit": "ch25",
+      "title": "By night Chris and a Kuna girl creep around the stockade",
+      "place_ids": [
+        "darien",
+        "spanish-road",
+        "portobello-stockade"
+      ],
+      "place_id": "darien",
+      "entity_ids": [
+        "chris",
+        "boucher",
+        "kuna-kings-son",
+        "kuna",
+        "pinkie"
+      ],
+      "refs": [
+        "pf-ch25"
+      ],
+      "locator": "Ch. 25, pp. 239–240",
+      "order": 176,
+      "story_order": 159
+    },
+    {
+      "id": "scn-pf-what-makes-a-saint",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "The children argue about what makes a saint",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris",
+        "pupils",
+        "holy-family-people"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 241–242",
+      "order": 177,
+      "story_order": 233
+    },
+    {
+      "id": "scn-pf-stockade-taken",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "A shot fired too soon, and then the stockade is stormed",
+      "place_ids": [
+        "spanish-road",
+        "portobello-stockade"
+      ],
+      "place_id": "spanish-road",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "officer-on-portobello-road",
+        "portobello-force",
+        "kuna",
+        "spanish-at-portobello",
+        "stockade-officer"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 242–243",
+      "order": 178,
+      "story_order": 160
+    },
+    {
+      "id": "scn-pf-eight-slaves-saved",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "Chris saves eight slaves from the killing",
+      "place_ids": [
+        "portobello-stockade"
+      ],
+      "entity_ids": [
+        "chris",
+        "bigneed",
+        "slaves-at-portobello",
+        "portobello-force"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 243–244",
+      "order": 179,
+      "story_order": 161
+    },
+    {
+      "id": "scn-pf-adoration-on-tuesdays",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "The parish gets Adoration on Tuesdays, and Fr. Wahl gives a warning",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris",
+        "wahl",
+        "holy-family-people"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 244–245",
+      "order": 180,
+      "story_order": 234
+    },
+    {
+      "id": "scn-pf-novia-forces-harbor",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "Novia sails the Sabina under the guns of the fort",
+      "place_ids": [
+        "portobelo",
+        "santa-sabina"
+      ],
+      "place_id": "portobelo",
+      "entity_ids": [
+        "novia",
+        "jackson",
+        "portobello-force",
+        "spanish-at-portobello"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 245–246",
+      "order": 181,
+      "story_order": 162
+    },
+    {
+      "id": "scn-pf-town-looted",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "In the looted town Chris and Novia look for each other",
+      "place_ids": [
+        "portobelo",
+        "santa-sabina"
+      ],
+      "place_id": "portobelo",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "portobello-innkeeper",
+        "portobello-force",
+        "people-of-portobello"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 246–247",
+      "order": 182,
+      "story_order": 163
+    },
+    {
+      "id": "scn-pf-chase-the-gold",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "The crews vote to chase the gold, and Novia is gone",
+      "place_ids": [
+        "portobelo"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt",
+        "portobello-force",
+        "kuna"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 249–250",
+      "order": 184,
+      "story_order": 165
+    },
+    {
+      "id": "scn-pf-march-to-santa-maria",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "Two women turn up on the worst of all marches",
+      "place_ids": [
+        "darien"
+      ],
+      "entity_ids": [
+        "chris",
+        "kuna",
+        "novia",
+        "pinkie",
+        "azuka",
+        "santa-maria-force"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 250–252",
+      "order": 185,
+      "story_order": 166
+    },
+    {
+      "id": "scn-pf-santa-maria",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "The gold has gone on, and Burt turns back",
+      "place_ids": [
+        "santa-maria"
+      ],
+      "entity_ids": [
+        "chris",
+        "santa-maria-force",
+        "kuna",
+        "settlers-of-santa-maria",
+        "novia",
+        "burt",
+        "rombeau",
+        "gosling",
+        "dobkin",
+        "cox",
+        "isham",
+        "ogg"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 252–253",
+      "story_order": 167,
+      "order": 186
+    },
+    {
+      "id": "scn-pf-kuna-kill-the-spared",
+      "work_id": "pirate-freedom",
+      "unit": "ch26",
+      "title": "Screams follow Burt’s party out of the town",
+      "place_ids": [
+        "santa-maria"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "burt",
+        "azuka",
+        "antonio",
+        "mahu",
+        "burts-party",
+        "kuna",
+        "settlers-of-santa-maria"
+      ],
+      "refs": [
+        "pf-ch26"
+      ],
+      "locator": "Ch. 26, pp. 253–254",
+      "order": 187,
+      "story_order": 168
+    },
+    {
+      "id": "scn-pf-back-at-portobello",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
+      "title": "A Spanish ship is sighted, and they flee from Portobello",
+      "place_ids": [
+        "portobelo",
+        "santa-sabina"
+      ],
+      "place_id": "portobelo",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "burt",
+        "portobello-force",
+        "boucher",
+        "harker"
+      ],
       "refs": [
         "pf-ch27"
-      ]
+      ],
+      "locator": "Ch. 27, p. 255",
+      "order": 188,
+      "story_order": 169
     },
     {
-      "id": "scn-pf-hoodahs-bluff",
+      "id": "scn-pf-harker-was-the-pinnace",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
+      "title": "Burt knows what ship frightened them, and bets on Dobkin’s life",
+      "place_ids": [
+        "weald-captains-cabin",
+        "gulf-of-saint-blaise"
+      ],
+      "place_id": "weald-captains-cabin",
+      "entity_ids": [
+        "burt",
+        "harker",
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch27"
+      ],
+      "locator": "Ch. 27, pp. 258–259",
+      "order": 191,
+      "story_order": 171
+    },
+    {
+      "id": "scn-pf-whom-burt-trusts",
+      "work_id": "pirate-freedom",
+      "unit": "ch27",
+      "title": "Where is Lesage, and whom can Burt trust?",
+      "place_ids": [
+        "weald-captains-cabin",
+        "gulf-of-saint-blaise"
+      ],
+      "place_id": "weald-captains-cabin",
+      "entity_ids": [
+        "burt",
+        "harker",
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch27"
+      ],
+      "locator": "Ch. 27, pp. 259–261",
+      "order": 192,
+      "story_order": 172
+    },
+    {
+      "id": "scn-pf-island-kuna",
       "work_id": "pirate-freedom",
       "unit": "ch28",
-      "order": 26,
-      "story_order": 25,
-      "title": "Curaçao, Hoodahs and fort bluff",
+      "title": "Chris teaches Novia to swim among friendly islands",
       "place_ids": [
-        "curacao",
-        "pigeon-island-fort"
+        "saint-blaise-islands"
       ],
       "entity_ids": [
         "chris",
-        "hoodahs"
+        "novia",
+        "kuna"
       ],
-      "locator": "Ch. 28–29, pp. 263–275",
       "refs": [
-        "pf-ch28",
-        "pf-ch29"
-      ]
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, pp. 263–264",
+      "order": 193,
+      "story_order": 173
     },
     {
-      "id": "scn-pf-maracaibo",
+      "id": "scn-pf-mass-alone",
       "work_id": "pirate-freedom",
-      "unit": "ch30",
-      "order": 27,
-      "story_order": 26,
-      "title": "Sack of Maracaibo",
+      "unit": "ch28",
+      "title": "Mass alone in an icy church",
       "place_ids": [
-        "maracaibo",
-        "gibraltar"
+        "holy-family-parish"
       ],
       "entity_ids": [
-        "chris",
-        "burt",
-        "hoodahs"
+        "chris"
       ],
-      "locator": "Ch. 30, pp. 277–285",
       "refs": [
-        "pf-ch30"
-      ]
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, p. 264",
+      "order": 194,
+      "story_order": 236
     },
     {
-      "id": "scn-pf-callao-fight",
+      "id": "scn-pf-logwood-and-cimaroons",
       "work_id": "pirate-freedom",
-      "unit": "ch31",
-      "order": 28,
-      "story_order": 27,
-      "title": "Callao fight and Azuka’s death",
+      "unit": "ch28",
+      "title": "Dyewood cutters in the swamp, and the toughest men he has ever seen",
       "place_ids": [
-        "pearl-islands",
-        "south-atlantic-magellan",
-        "pacific-approach-callao"
+        "gulf-of-campeche",
+        "honduras-coast"
       ],
+      "place_id": "gulf-of-campeche",
       "entity_ids": [
         "chris",
-        "burt",
+        "logwood-cutters",
+        "cimaroons"
+      ],
+      "refs": [
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, pp. 264–265",
+      "order": 195,
+      "story_order": 174
+    },
+    {
+      "id": "scn-pf-cimaroons-by-night",
+      "work_id": "pirate-freedom",
+      "unit": "ch28",
+      "title": "The Cimaroons attack by night, and ask to join in the morning",
+      "place_ids": [
+        "santa-sabina",
+        "honduras-coast"
+      ],
+      "place_id": "santa-sabina",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "boucher",
+        "crew-of-the-sabina",
+        "cimaroons",
+        "redjack",
+        "bouton",
+        "oleary",
+        "corson",
+        "dell",
+        "hansen",
+        "maas",
+        "mahu",
+        "bigneed",
         "azuka"
       ],
-      "locator": "Ch. 31–33, pp. 287–299",
       "refs": [
-        "pf-ch31",
-        "pf-ch32",
-        "pf-ch33",
-        "pf-glossary"
-      ]
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, pp. 265–266",
+      "order": 196,
+      "story_order": 175
     },
     {
-      "id": "scn-pf-rio-hato",
+      "id": "scn-pf-cacao-ship",
       "work_id": "pirate-freedom",
-      "unit": "ch33",
-      "order": 29,
-      "story_order": 28,
-      "title": "Río Hato massacre and Burt’s maps",
+      "unit": "ch28",
+      "title": "They choose Maracaibo, and take a ship full of cacao",
+      "no_place": "Somewhere at sea on the way to Curaçao; the page names no place.",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "burt",
+        "harker",
+        "gosling"
+      ],
+      "refs": [
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, p. 266",
+      "order": 197,
+      "story_order": 176
+    },
+    {
+      "id": "scn-pf-ashore-by-night",
+      "work_id": "pirate-freedom",
+      "unit": "ch28",
+      "title": "Chris is put ashore by night with a forged letter",
       "place_ids": [
-        "rio-hato"
+        "gulf-of-venezuela"
+      ],
+      "entity_ids": [
+        "chris",
+        "harker"
+      ],
+      "refs": [
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, pp. 266–267",
+      "order": 198,
+      "story_order": 178
+    },
+    {
+      "id": "scn-pf-whispered-name",
+      "work_id": "pirate-freedom",
+      "unit": "ch28",
+      "title": "A beaten slave whispers a name in English",
+      "place_ids": [
+        "maracaibo",
+        "maracaibo-inn"
+      ],
+      "place_id": "maracaibo",
+      "entity_ids": [
+        "chris",
+        "maracaibo-innkeeper",
+        "hoodahs",
+        "innkeepers-sons"
+      ],
+      "refs": [
+        "pf-ch28"
+      ],
+      "locator": "Ch. 28, p. 267",
+      "order": 199,
+      "story_order": 179
+    },
+    {
+      "id": "scn-pf-eighteen-reales",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "A cripple for eighteen reales, and then his chain comes off",
+      "place_ids": [
+        "maracaibo-inn",
+        "maracaibo"
+      ],
+      "place_id": "maracaibo-inn",
+      "entity_ids": [
+        "chris",
+        "maracaibo-innkeeper",
+        "hoodahs",
+        "maracaibo-blacksmith"
+      ],
+      "refs": [
+        "pf-ch29"
+      ],
+      "locator": "Ch. 29, pp. 269–271",
+      "order": 200,
+      "story_order": 180
+    },
+    {
+      "id": "scn-pf-english-on-the-gulf",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "Out on the Gulf Chris dares to speak English",
+      "place_ids": [
+        "maracaibo",
+        "gulf-of-venezuela"
+      ],
+      "place_id": "maracaibo",
+      "entity_ids": [
+        "chris",
+        "hoodahs"
+      ],
+      "refs": [
+        "pf-ch29"
+      ],
+      "locator": "Ch. 29, pp. 271–272",
+      "order": 201,
+      "story_order": 181
+    },
+    {
+      "id": "scn-pf-hoodahss-islands",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "Hoodahs was left behind on an island, and found a friend on the next",
+      "place_ids": [
+        "hoodahss-islands"
+      ],
+      "entity_ids": [
+        "hoodahs",
+        "hoodahs-master"
+      ],
+      "refs": [
+        "pf-ch29"
+      ],
+      "locator": "Ch. 29, p. 272",
+      "order": 202,
+      "story_order": 177
+    },
+    {
+      "id": "scn-pf-fishing-on-the-lake",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "Hoodahs keeps silent, and will not run away",
+      "place_ids": [
+        "lake-maracaibo",
+        "gulf-of-venezuela",
+        "gibraltar"
+      ],
+      "place_id": "lake-maracaibo",
+      "entity_ids": [
+        "chris",
+        "hoodahs",
+        "gibraltar-food-seller"
+      ],
+      "refs": [
+        "pf-ch29"
+      ],
+      "locator": "Ch. 29, p. 273",
+      "order": 203,
+      "story_order": 182
+    },
+    {
+      "id": "scn-pf-fortnight-over",
+      "work_id": "pirate-freedom",
+      "unit": "ch29",
+      "title": "Harker’s sloop fetches them after a fortnight",
+      "place_ids": [
+        "princess",
+        "gulf-of-venezuela"
+      ],
+      "place_id": "princess",
+      "entity_ids": [
+        "chris",
+        "hoodahs",
+        "harker"
+      ],
+      "refs": [
+        "pf-ch29"
+      ],
+      "locator": "Ch. 29, p. 275",
+      "order": 205,
+      "story_order": 184
+    },
+    {
+      "id": "scn-pf-two-plans",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "Guns, tower and strait: Burt weighs two plans",
+      "place_ids": [
+        "weald-captains-cabin"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt"
+      ],
+      "refs": [
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, pp. 277–280",
+      "order": 206,
+      "story_order": 185
+    },
+    {
+      "id": "scn-pf-fort-from-behind",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "In broad daylight under black flags, and the fort falls from behind",
+      "place_ids": [
+        "gulf-of-venezuela",
+        "santa-sabina",
+        "pigeon-island-fort",
+        "pigeon-island-trench"
+      ],
+      "place_id": "gulf-of-venezuela",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "buccaneers",
+        "soldiers-of-maracaibo"
+      ],
+      "refs": [
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, pp. 280–281",
+      "order": 207,
+      "story_order": 186
+    },
+    {
+      "id": "scn-pf-two-bodies",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "Two dead men at the inn, and no Hoodahs",
+      "place_ids": [
+        "maracaibo-inn"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, p. 282",
+      "order": 209,
+      "story_order": 188
+    },
+    {
+      "id": "scn-pf-loaded-for-jamaica",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "The ships leave with more gold than anybody had expected",
+      "place_ids": [
+        "maracaibo"
       ],
       "entity_ids": [
         "chris",
         "burt",
-        "lesage"
+        "buccaneers"
       ],
-      "locator": "Ch. 33–34, pp. 300–306",
       "refs": [
-        "pf-ch33",
-        "pf-ch34"
-      ]
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, p. 283",
+      "order": 210,
+      "story_order": 189
     },
     {
-      "id": "scn-pf-veracruz-wedding",
+      "id": "scn-pf-christmas-homily",
+      "work_id": "pirate-freedom",
+      "unit": "ch30",
+      "title": "A Christmas homily by a man who might have been a pirate",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris",
+        "holy-family-people"
+      ],
+      "refs": [
+        "pf-ch30"
+      ],
+      "locator": "Ch. 30, pp. 284–285",
+      "order": 211,
+      "story_order": 237
+    },
+    {
+      "id": "scn-pf-refit-at-port-royal",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "At Port Royal they turn men away, and Burt sails first",
+      "place_ids": [
+        "port-royal"
+      ],
+      "entity_ids": [
+        "chris",
+        "redjack",
+        "redknife",
+        "hoodahs",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, p. 287",
+      "order": 212,
+      "story_order": 190
+    },
+    {
+      "id": "scn-pf-pearl-muster",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "The people of the Pearls hide, and the ships go south as merchants",
+      "place_ids": [
+        "pearl-islands"
+      ],
+      "entity_ids": [
+        "chris",
+        "pacific-flotilla",
+        "people-of-the-pearls"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, p. 288",
+      "order": 213,
+      "story_order": 191
+    },
+    {
+      "id": "scn-pf-strait-of-magellan",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "Four times into the Strait, and three times blown out",
+      "place_ids": [
+        "strait-of-magellan",
+        "south-atlantic-magellan",
+        "santa-sabina"
+      ],
+      "place_id": "strait-of-magellan",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, pp. 288–289",
+      "order": 214,
+      "story_order": 192
+    },
+    {
+      "id": "scn-pf-dance-on-the-pacific",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "Novia hands him his guitar, and the whole ship dances",
+      "place_ids": [
+        "santa-sabina"
+      ],
+      "entity_ids": [
+        "chris",
+        "novia",
+        "oleary",
+        "redknife",
+        "hoodahs",
+        "bigneed",
+        "azuka",
+        "jake",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, p. 289",
+      "order": 215,
+      "story_order": 193
+    },
+    {
+      "id": "scn-pf-saddle-islands",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "Turtles, greens and drill at the Saddle Islands",
+      "place_ids": [
+        "saddle-islands"
+      ],
+      "entity_ids": [
+        "chris",
+        "pacific-flotilla",
+        "novia",
+        "hoodahs"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, pp. 289–290",
+      "order": 216,
+      "story_order": 194
+    },
+    {
+      "id": "scn-pf-tempted-ashore",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "Under a full moon Chris thinks of walking away",
+      "place_ids": [
+        "saddle-islands",
+        "santa-sabina"
+      ],
+      "place_id": "saddle-islands",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "boucher",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, p. 291",
+      "order": 217,
+      "story_order": 195
+    },
+    {
+      "id": "scn-pf-off-callao",
+      "work_id": "pirate-freedom",
+      "unit": "ch31",
+      "title": "With live turtles aboard, seven ships lie in wait off Callao",
+      "place_ids": [
+        "saddle-islands",
+        "callao",
+        "pacific-approach-callao"
+      ],
+      "place_id": "saddle-islands",
+      "entity_ids": [
+        "chris",
+        "pacific-flotilla"
+      ],
+      "refs": [
+        "pf-ch31"
+      ],
+      "locator": "Ch. 31, pp. 291–292",
+      "order": 218,
+      "story_order": 196
+    },
+    {
+      "id": "scn-pf-ten-days",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
+      "title": "Ten days of drifting, and talk of what the gold will buy",
+      "place_ids": [
+        "pacific-approach-callao",
+        "santa-sabina",
+        "callao"
+      ],
+      "place_id": "pacific-approach-callao",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-sabina"
+      ],
+      "refs": [
+        "pf-ch32"
+      ],
+      "locator": "Ch. 32, pp. 293–294",
+      "order": 219,
+      "story_order": 197
+    },
+    {
+      "id": "scn-pf-treasure-ships-sighted",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
+      "title": "Three treasure ships, and Burt will not attack in the dark",
+      "place_ids": [
+        "pacific-approach-callao",
+        "santa-sabina"
+      ],
+      "place_id": "pacific-approach-callao",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-sabina",
+        "pacific-flotilla",
+        "treasure-ships",
+        "burt"
+      ],
+      "refs": [
+        "pf-ch32"
+      ],
+      "locator": "Ch. 32, p. 294",
+      "order": 220,
+      "story_order": 198
+    },
+    {
+      "id": "scn-pf-strike-three",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
+      "title": "The Spanish slip away by night, and Chris thinks like their captain",
+      "place_ids": [
+        "pacific-approach-callao",
+        "santa-sabina"
+      ],
+      "place_id": "pacific-approach-callao",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "rombeau",
+        "harker",
+        "crew-of-the-sabina",
+        "pacific-flotilla"
+      ],
+      "refs": [
+        "pf-ch32"
+      ],
+      "locator": "Ch. 32, pp. 296–297",
+      "order": 222,
+      "story_order": 200
+    },
+    {
+      "id": "scn-pf-line-of-three",
+      "work_id": "pirate-freedom",
+      "unit": "ch32",
+      "title": "The Spanish break through between two pirate ships",
+      "place_ids": [
+        "pacific-approach-callao",
+        "santa-sabina",
+        "magdelena"
+      ],
+      "place_id": "pacific-approach-callao",
+      "entity_ids": [
+        "chris",
+        "rombeau",
+        "harker",
+        "crew-of-the-sabina",
+        "treasure-ships",
+        "novia",
+        "san-felipo-captain",
+        "zumaya-captain"
+      ],
+      "refs": [
+        "pf-ch32"
+      ],
+      "locator": "Ch. 32, p. 297",
+      "order": 223,
+      "story_order": 201
+    },
+    {
+      "id": "scn-pf-sabina-lost",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "Azuka is dead, and the Sabina is left to sink",
+      "place_ids": [
+        "santa-sabina",
+        "magdelena-captains-cabin",
+        "pacific-approach-callao"
+      ],
+      "place_id": "santa-sabina",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "crew-of-the-sabina",
+        "rombeau",
+        "azuka"
+      ],
+      "refs": [
+        "pf-ch33"
+      ],
+      "locator": "Ch. 33, pp. 299–300",
+      "order": 224,
+      "story_order": 202
+    },
+    {
+      "id": "scn-pf-no-ship-no-vote",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "Without a ship Chris has no vote on the last raid",
+      "no_place": "At sea off Panama; the page does not say in whose cabin the captains meet.",
+      "entity_ids": [
+        "chris",
+        "burt",
+        "burts-captains"
+      ],
+      "refs": [
+        "pf-ch33"
+      ],
+      "locator": "Ch. 33, p. 300",
+      "order": 225,
+      "story_order": 203
+    },
+    {
+      "id": "scn-pf-novias-oath",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "Novia swears to stay aboard, and tells him why",
+      "place_ids": [
+        "magdelena",
+        "rio-hato"
+      ],
+      "place_id": "magdelena",
+      "entity_ids": [
+        "chris",
+        "novia"
+      ],
+      "refs": [
+        "pf-ch33"
+      ],
+      "locator": "Ch. 33, pp. 300–301",
+      "order": 226,
+      "story_order": 204
+    },
+    {
+      "id": "scn-pf-night-attack",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "In the night somebody starts to kill the sleepers",
+      "place_ids": [
+        "ambush-road"
+      ],
+      "entity_ids": [
+        "chris",
+        "pirates-at-the-ambush",
+        "big-attacker",
+        "crew-of-the-bretagne"
+      ],
+      "refs": [
+        "pf-ch33"
+      ],
+      "locator": "Ch. 33, pp. 302–303",
+      "order": 228,
+      "story_order": 207
+    },
+    {
+      "id": "scn-pf-burt-dies",
+      "work_id": "pirate-freedom",
+      "unit": "ch33",
+      "title": "Burt gives him the maps, and dies smiling",
+      "place_ids": [
+        "ambush-road"
+      ],
+      "entity_ids": [
+        "chris",
+        "burt"
+      ],
+      "refs": [
+        "pf-ch33"
+      ],
+      "locator": "Ch. 33, pp. 303–304",
+      "order": 229,
+      "story_order": 208
+    },
+    {
+      "id": "scn-pf-last-night",
       "work_id": "pirate-freedom",
       "unit": "ch34",
-      "order": 30,
-      "story_order": 29,
-      "title": "Puntarenas, Managua and wedding",
+      "title": "He means to finish tonight and catch a plane in the morning",
+      "place_ids": [
+        "holy-family-parish"
+      ],
+      "entity_ids": [
+        "chris"
+      ],
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, p. 305",
+      "order": 230,
+      "story_order": 238
+    },
+    {
+      "id": "scn-pf-lady-at-the-inn",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "The ships are gone, and a lady is hiding at the inn",
+      "place_ids": [
+        "rio-hato",
+        "rio-hato-inn"
+      ],
+      "place_id": "rio-hato",
+      "entity_ids": [
+        "chris",
+        "rio-hato-innkeeper",
+        "novia",
+        "rio-hato-innkeepers-wife"
+      ],
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, pp. 305–306",
+      "order": 231,
+      "story_order": 209
+    },
+    {
+      "id": "scn-pf-novia-overboard",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "Lesage lends his men, and Novia goes over the side",
+      "place_ids": [
+        "magdelena",
+        "rio-hato",
+        "rio-hato-inn"
+      ],
+      "place_id": "magdelena",
+      "entity_ids": [
+        "novia",
+        "lesage",
+        "crew-of-the-bretagne",
+        "rio-hato-innkeeper",
+        "rio-hato-innkeepers-wife"
+      ],
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, pp. 306–307",
+      "order": 232,
+      "story_order": 206
+    },
+    {
+      "id": "scn-pf-maps-or-child",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "Burt’s maps, or a safe place for the child",
+      "place_ids": [
+        "rio-hato",
+        "rio-hato-inn"
+      ],
+      "place_id": "rio-hato",
+      "entity_ids": [
+        "chris",
+        "novia",
+        "rio-hato-innkeeper",
+        "rio-hato-innkeepers-wife"
+      ],
+      "refs": [
+        "pf-ch34"
+      ],
+      "locator": "Ch. 34, pp. 307–308",
+      "order": 233,
+      "story_order": 210
+    },
+    {
+      "id": "scn-pf-don-crisoforo",
+      "work_id": "pirate-freedom",
+      "unit": "ch34",
+      "title": "Don Crisóforo rides north with his wife and a talkative servant",
       "place_ids": [
         "puntarenas",
         "managua",
-        "veracruz"
+        "mexico-city"
       ],
+      "place_id": "puntarenas",
       "entity_ids": [
         "chris",
-        "novia"
+        "novia",
+        "mahu"
       ],
-      "locator": "Ch. 34, pp. 307–310",
       "refs": [
         "pf-ch34"
-      ]
-    },
-    {
-      "id": "scn-pf-ignacio-guards",
-      "work_id": "pirate-freedom",
-      "unit": "ch34",
-      "order": 31,
-      "story_order": 30,
-      "title": "Ignacio’s chicken and likeness",
-      "place_ids": [
-        "veracruz"
       ],
-      "entity_ids": [
-        "chris",
-        "ignacio",
-        "novia"
-      ],
-      "locator": "Ch. 34, pp. 309–311",
-      "refs": [
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "scn-pf-gulf-return",
-      "work_id": "pirate-freedom",
-      "unit": "ch34",
-      "order": 32,
-      "story_order": 31,
-      "title": "Hurricane wreck and weather radio",
-      "place_ids": [
-        "bay-of-campeche-wreck"
-      ],
-      "entity_ids": [
-        "chris"
-      ],
-      "locator": "Ch. 34, pp. 311–312",
-      "refs": [
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "scn-pf-seminary",
-      "work_id": "pirate-freedom",
-      "unit": "ch10",
-      "order": 33,
-      "story_order": 32,
-      "title": "Seminary and Saint Teresa’s",
-      "place_ids": [
-        "northern-approach-parishes"
-      ],
-      "entity_ids": [
-        "chris"
-      ],
-      "locator": "Ch. 10, p. 108; Ch. 14, p. 139; Ch. 34, p. 312",
-      "refs": [
-        "pf-ch10",
-        "pf-ch14",
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "scn-pf-preface",
-      "work_id": "pirate-freedom",
-      "unit": "preface",
-      "order": 1,
-      "story_order": 33,
-      "title": "Preface: Saturday penitent",
-      "place_ids": [
-        "northern-approach-parishes"
-      ],
-      "entity_ids": [
-        "chris"
-      ],
-      "locator": "Preface, pp. 13–15; Ch. 2, p. 29",
-      "refs": [
-        "pf-preface",
-        "pf-ch02"
-      ]
-    },
-    {
-      "id": "scn-pf-scully-study",
-      "work_id": "pirate-freedom",
-      "unit": "ch14",
-      "order": 34,
-      "story_order": 34,
-      "title": "Scully’s study and parish slip",
-      "place_ids": [
-        "northern-approach-parishes"
-      ],
-      "entity_ids": [
-        "chris"
-      ],
-      "locator": "Ch. 14, p. 139; Ch. 20, p. 191; Ch. 21, p. 205; Ch. 22, p. 209",
-      "refs": [
-        "pf-ch14",
-        "pf-ch15",
-        "pf-ch20",
-        "pf-ch21",
-        "pf-ch22"
-      ]
-    },
-    {
-      "id": "scn-pf-capt-cos-web",
-      "work_id": "pirate-freedom",
-      "unit": "ch24",
-      "order": 35,
-      "story_order": 35,
-      "title": "‘Capt. Cos’ online and Wahl’s Scotch",
-      "place_ids": [
-        "northern-approach-parishes"
-      ],
-      "entity_ids": [
-        "chris"
-      ],
-      "locator": "Ch. 24, p. 225; Ch. 30, p. 285; Ch. 32, p. 298",
-      "refs": [
-        "pf-ch24",
-        "pf-ch30",
-        "pf-ch32"
-      ]
-    },
-    {
-      "id": "scn-pf-priest-miami",
-      "work_id": "pirate-freedom",
-      "unit": "ch34",
-      "order": 36,
-      "story_order": 36,
-      "title": "Finished aboard the Miami flight",
-      "place_ids": [
-        "miami"
-      ],
-      "entity_ids": [
-        "chris",
-        "ignacio"
-      ],
-      "locator": "Ch. 34, p. 312",
-      "refs": [
-        "pf-ch34"
-      ]
-    },
-    {
-      "id": "scn-pf-ignacio-plan",
-      "work_id": "pirate-freedom",
-      "unit": "ch34",
-      "order": 37,
-      "story_order": 37,
-      "title": "Vow casuistry and open return",
-      "place_ids": [
-        "miami",
-        "our-lady-of-bethlehem"
-      ],
-      "entity_ids": [
-        "chris",
-        "ignacio",
-        "novia"
-      ],
-      "locator": "Ch. 34, p. 312",
-      "refs": [
-        "pf-ch34"
-      ]
+      "locator": "Ch. 34, pp. 308–309",
+      "order": 234,
+      "story_order": 211
     }
   ]
 }

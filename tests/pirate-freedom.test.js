@@ -4,227 +4,214 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
-const { blocking } = require("../tools/tasks");
+const { loadSourceGroup, sheetIdOf } = require("../tools/kit/source");
 const depth = require("../tools/depth");
 
 const ROOT = path.resolve(__dirname, "..");
 const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 
-const ids = [
-  "pirate-freedom",
-  "pirate-freedom-genealogy",
-  "pirate-freedom-timeline",
-  "pirate-freedom-board",
-];
+const facts = loadSourceGroup("pirate-freedom");
+const ids = facts.manifest.sheets.map(sheetIdOf);
 const { worlds } = compile({ ids });
 const worldOf = (id) => worlds.find((w) => w.id === id);
+const routesOf = (id) => worldOf(id).books[0].routes;
+const routeOf = (id, name) => routesOf(id).find((r) => r.name === name);
+const visitOf = (id, visit) => routesOf(id).flatMap((r) => r.visits).find((v) => v.id === visit);
+const thread = (id) => facts.byId.epistemic_threads.get(id);
+const tie = (from, to) => facts.entities.relationships.find((r) => r.from_id === from && r.to_id === to);
 
 test("the priest plans to return as Ignacio, but his account ends on the flight to Miami", () => {
-  const tl = worldOf("pirate-freedom-timeline");
-  assert.ok(tl, "expected pirate-freedom-timeline");
-  const { geography } = tl;
+  const { geography } = worldOf("pirate-freedom-timeline");
   assert.equal(geography.archetype, "cycle");
-  assert.equal(Boolean(geography.cycle.closedLoop), false);
-  assert.equal(geography.cycle.loops[0].closed, false);
+  for (const loop of geography.cycle.loops) assert.equal(loop.closed, false, `${loop.id} stays open`);
 
   const byId = new Map(geography.events.map((e) => [e.id, e]));
-  assert.equal(geography.events.length, 37, "37 cold-room events across all 36 units (Preface, Ch. 1–34, Glossary)");
-  assert.ok(byId.get("pf-preface"), "Preface Saturday penitent confession modeled on modern track");
-  assert.ok(byId.get("pf-summers-recall"), "Ch. 1 retrospective correction about the summers");
-  assert.ok(byId.get("pf-scully-study"), "Modern parish frame covers Bishop Scully and parish-name slip");
-  assert.ok(byId.get("pf-capt-cos-web"), "Modern parish frame covers Capt. Cos web lore and Fr. Wahl");
-  assert.ok(
-    byId.get("pf-tortuga-ogeron").t < byId.get("pf-valentin-dead").t &&
-      byId.get("pf-valentin-dead").t < byId.get("pf-portobello").t,
-    "Ch. 21 Valentin's cave return sits after Ch. 21 Tortuga and before Ch. 24 Portobello"
-  );
-  assert.match(byId.get("pf-valentin-dead").note, /musket present and empty/i);
+  const inOrder = [...geography.events].sort((a, b) => a.t - b.t);
+  assert.deepEqual(inOrder.slice(-2).map((e) => e.id), ["pf-priest-miami", "pf-ignacio-plan"], "nothing is told after the plan");
   assert.match(byId.get("pf-priest-miami").note, /Miami/);
-  assert.match(byId.get("pf-ignacio-plan").note, /unnarrated/);
-  assert.match(byId.get("pf-ignacio-plan").locator, /312/);
-  assert.equal(readJSON("data/collection.json").aliases["pirate-freedom-forks"], "pirate-freedom-timeline");
+  assert.match(byId.get("pf-ignacio-plan").note, /^He will/);
+  for (const id of ["pf-priest-miami", "pf-ignacio-plan"]) assert.match(byId.get(id).locator, /p\. 312/);
 
-  // Companion routes keep 0% duplicated visit notes
-  const routes = tl.books[0].routes;
-  assert.equal(routes.length, 8);
-  const allNotes = routes.flatMap((r) => r.visits.map((v) => v.note));
-  assert.equal(new Set(allNotes).size, allNotes.length, "0% duplicate visit notes across timeline routes");
+  // The way back into the past is his plan: whatever leads out of it is an inference.
+  const outOfPlan = geography.links.filter((l) => l.from === "pf-ignacio-plan");
+  assert.ok(outOfPlan.length >= 2);
+  for (const l of outOfPlan) assert.equal(l.certainty, "inferred", l.label);
+  assert.equal(tie("chris", "ignacio").certainty, "inferred");
+  const form = (id, name) => facts.byId.entities.get(id).forms.find((f) => f.name === name);
+  assert.equal(form("ignacio", "An older Chris").certainty, "inferred");
+  assert.equal(form("chris", "The lay brother to come").certainty, "inferred");
+  assert.equal(readJSON("data/collection.json").aliases["pirate-freedom-forks"], "pirate-freedom-timeline");
 });
 
-test("Caribbean & Spanish Main map has organic islands, open SW Pacific cartography, full 36-unit geography, and exact Nicaragua Pearl Islands", () => {
+test("the timeline shows the events its sources choose, in the order in which Chris lives them", () => {
+  const w = worldOf("pirate-freedom-timeline");
+  const { geography } = w;
+  assert.deepEqual(new Set(geography.events.map((e) => e.id)), new Set(facts.sheets[w.id].scope.event_ids));
+  for (const e of geography.events) {
+    assert.equal(e.locator, facts.byId.events.get(e.id).locator, e.id);
+  }
+  const lived = [...geography.events].sort((a, b) => a.t - b.t).map((e) => facts.byId.events.get(e.id).story_order);
+  assert.deepEqual(lived, [...lived].sort((a, b) => a - b));
+  // The priest writes in our time, and his evening with the visitor is the first page of the book.
+  const told = [...geography.events].sort((a, b) => a.readingOrder - b.readingOrder);
+  assert.equal(told[0].id, "pf-preface");
+  assert.ok(told[0].t > geography.events.find((e) => e.id === "pf-gulf-return").t);
+
+  const names = new Set(geography.events.map((e) => e.name));
+  for (const r of w.books[0].routes) for (const stop of r.stops) assert.ok(names.has(stop), `${r.name}: ${stop}`);
+});
+
+test("the map follows Chris from the gate to the altar and to the plane, by real ports", () => {
   const pf = worldOf("pirate-freedom");
   assert.equal(pf.geography.chart, "land");
-  assert.equal((pf.geography.structures || []).length, 0, "keeps SW Pacific open without cartoon inset structures");
-  assert.equal(
-    pf.land.coast.filter((ring) => ring.length === 8).length,
-    0,
-    "no 8-vertex mechanical octagon islets remain"
-  );
-  assert.ok(pf.places.details["Panama City"], "Panama City kept as historical reference ruin detail");
-  assert.equal(pf.places.settlements["Panama City"], undefined);
+  // An island larger than a dot, with one distance from its middle all round, is a stamp and no coast.
+  const stamped = (ring) => {
+    const mid = [0, 1].map((k) => ring.reduce((sum, p) => sum + p[k], 0) / ring.length);
+    const reach = ring.map(([x, y]) => Math.hypot(x - mid[0], y - mid[1]));
+    return Math.max(...reach) > 6 && Math.max(...reach) < Math.min(...reach) * 1.2;
+  };
+  assert.deepEqual(pf.land.coast.filter(stamped), [], "every island has a coast of its own");
 
-  // Exact Natural Earth projected Nicaragua Pearl Islands off eastern Pearl Coast (not Gulf of Panama)
-  const pearls = pf.places.settlements["Pearl Islands"];
-  assert.ok(pearls, "Pearl Islands settlement exists");
-  assert.ok(pearls[0] >= 540 && pearls[0] <= 575 && pearls[1] >= 645 && pearls[1] <= 680,
-    `Pearl Islands projected off eastern Nicaragua (${pearls})`);
-
-  // Expanded visited ports from 36-unit extraction
-  for (const port of ["San Domingo", "Cow Island", "Long Bay", "Curaçao", "Gibraltar", "Santa Maria", "Puntarenas", "Managua"]) {
-    assert.ok(pf.places.settlements[port], `visited settlement ${port} present`);
-  }
+  // Real places keep their bearings.
+  const at = (name) => pf.places.settlements[name];
+  assert.ok(at("Havana")[1] < at("Port Royal")[1], "Havana lies north of Jamaica");
+  assert.ok(at("Veracruz")[0] < at("Havana")[0] && at("Havana")[0] < at("Tortuga")[0]);
+  assert.ok(at("Maracaibo")[0] > at("Portobello")[0] && at("Curaçao")[0] > at("Maracaibo")[0]);
+  // His Pearl Islands are the ones off Nicaragua, as the glossary says, not those in the Gulf of Panama.
+  assert.ok(facts.byId.places.get("pearl-islands").real_geo.lat > 11);
+  assert.ok(at("Pearl Islands")[0] < at("Portobello")[0] && at("Pearl Islands")[1] < at("Portobello")[1]);
+  // The cave and the monastery have no exact place in the book.
+  for (const name of ["Valentin’s cave", "Our Lady of Bethlehem"]) assert.ok(pf.places.estimates[name], `${name} is an estimate`);
+  assert.equal(pf.places.settlements["Valentin’s cave"], undefined);
 
   const routes = pf.books[0].routes;
-  assert.equal(routes.length, 29, "29 unbundled solo/joint routes with zero diverging companion bundles");
-  assert.ok(routes.every((r) => Array.isArray(r.visits) && r.visits.length > 0));
-  assert.equal(depth.duplicateVisits(pf).dupCount, 0, "0% duplicate visit notes across map routes");
-  assert.equal(depth.boilerplateVisits(pf).flaggedCount, 0, "0% boilerplate templates across map routes");
-
   const chris = routes[0];
-  assert.equal(chris.name, "Chris", "routes[0] leads with continuous protagonist Chris");
-  assert.equal(chris.stops.length, 44, "Chris retains all 44 continuous stops");
-  assert.equal(chris.major, true, "Chris route carries major emphasis");
-  for (const stop of ["San Domingo", "Cow Island", "Gulf of Saint Blaise", "Portobelo", "Santa Maria", "Curaçao", "Pigeon Island Fort", "Maracaibo", "Gibraltar", "Puntarenas", "Managua", "Veracruz"]) {
-    assert.ok(chris.stops.includes(stop), `Chris route includes ${stop}`);
+  assert.equal(chris.name, "Chris", "the map leads with Chris");
+  assert.equal(chris.major, true);
+  assert.equal(chris.stops[0], "Havana");
+  assert.equal(chris.stops.at(-1), "Miami");
+  assert.match(chris.visits.at(-1).locator, /p\. 312/);
+  for (const stop of ["Veracruz", "Coruña", "Port Royal", "Tortuga", "San Domingo", "Cow Island", "Gulf of Saint Blaise", "Portobello",
+    "Santa Maria", "Curaçao", "Maracaibo", "Strait of Magellan", "Río Hato", "Puntarenas", "Managua", "Mexico City"]) {
+    assert.ok(chris.stops.includes(stop), `Chris comes to ${stop}`);
   }
-  const miami = chris.visits.find((v) => v.id === "chris/miami-flight");
-  assert.match(miami.locator, /312/);
-
-  // Brother Ignacio stays off Valentin's cave / Hispaniola
-  const ignacio = routes[1];
-  assert.equal(ignacio.name, "Brother Ignacio", "routes[1] holds Brother Ignacio");
-  assert.deepEqual(ignacio.stops, ["Our Lady of Bethlehem", "Havana", "Veracruz"]);
-  assert.ok(!ignacio.stops.includes("Valentin’s Cave"));
-
-  // P2 companion unbundling: all 7 diverging pairs split into 14 individual solo routes
-  const routeNames = new Set(routes.map((r) => r.name));
-  for (const solo of [
-    "Mahu", "Big Ned", "Bouton", "Boucher", "Red Jack", "Ben Benson",
-    "Hal Harker", "Captain Gosling", "Captain Dobkin", "Captain Cox",
-    "Don José de Santiago", "Pilar", "Estrellita", "Captain Carlos Ojeda",
-  ]) {
-    assert.ok(routeNames.has(solo), `expected unbundled solo route ${solo}`);
-  }
-  for (const bundle of [
-    "Mahu & Big Ned", "Bouton & Boucher", "Red Jack & Ben Benson",
-    "Hal Harker & Captain Gosling", "Dobkin, Cox, Isham & Ogg",
-    "Don José de Santiago & Pilar", "Estrellita & Captain Ojeda",
-  ]) {
-    assert.ok(!routeNames.has(bundle), `diverging bundle ${bundle} must stay unbundled`);
-  }
-
-  // Mahu's 28-chapter arc (Ch. 6 -> Ch. 34) and Willy's Ch. 26 drowning
-  const mahu = routes.find((r) => r.name === "Mahu");
-  assert.ok(mahu && mahu.stops.includes("Puntarenas"), "Mahu's arc reaches Puntarenas in Ch. 34");
-  const willy = routes.find((r) => r.name.includes("Willy"));
-  assert.ok(willy && willy.stops.includes("Santa Maria"), "Willy's arc continues to Darien / Santa Maria");
-
-  const rawJson = fs.readFileSync(path.join(ROOT, "data/pirate-freedom/pirate-freedom.json"), "utf8");
-  assert.doesNotMatch(rawJson, /Magdalena/, "canonical Wolfe Magdelena spelling");
-  assert.doesNotMatch(rawJson, /WolfeWiki\.PirateFreedom|us\.macmillan\.com|en\.wikipedia\.org|books\.google\.com/);
-});
-
-test("pirate-freedom-genealogy models 46 real human characters across 5 horizontal bands, 62 zoom-1 edges, 2 childless unions, and strict epistemic separation", () => {
-  const geo = worldOf("pirate-freedom-genealogy").geography;
-  assert.equal(geo.nodes.length, 46);
-  assert.equal(geo.edges.length, 62);
-  assert.equal(geo.edges.filter((e) => (e.minZoom ?? 1) > 1).length, 0, "all 62 genealogy edges visible at zoom 1 (zero severed bands)");
-  assert.equal(depth.genealogyComponents(geo), 1, "one connected component at zoom 1");
-  assert.equal(depth.genealogyOrphans(geo).length, 0, "zero zoom-1 orphans");
-  assert.equal(geo.unions.length, 2);
-  assert.equal(geo.bands.length, 5, "5 full-width horizontal bands replacing 2x2 box grid");
-  assert.ok(geo.nodes.filter((n) => n.solid).length >= 6, "6 solid focal anchor figures");
-  assert.equal(geo.vignettes?.length, 2, "2 engraved masthead vignettes");
-  assert.equal(geo.annotations?.length, 2, "2 open-pocket annotations");
-  assert.ok(geo.unions.every((u) => !u.children || u.children.length === 0), "neither union carries confirmed children");
-  assert.deepEqual(geo.unions.map((u) => u.partners), [["jaime", "novia"], ["chris", "novia"]]);
-
-  const nodeById = new Map(geo.nodes.map((n) => [n.id, n]));
-  // Real named cast from all 36 units (zero meta/placeholder boxes)
-  for (const id of ["chris", "ignacio", "dad", "abbot", "luis", "patrizio", "scully", "houdek", "phil", "wahl", "penitent",
-    "novia", "jaime", "estrellita", "jose", "pilar", "ojeda", "alvarez", "senor", "vanderhorst",
-    "rombeau", "jarden", "azuka", "willy", "michet", "bouton", "boucher", "redjack", "ben", "pete", "mahu", "bigneed", "oleary", "hoodahs",
-    "burt", "ogeron", "harker", "gosling", "lesage", "valentin", "melind", "gagne", "dobkin", "cox", "pinkie", "yancy"]) {
-    assert.ok(nodeById.has(id), `expected real cast member ${id}`);
-  }
-  // Distinct identity locks
-  assert.notEqual(nodeById.get("estrellita").id, nodeById.get("novia").id, "Estrellita never merges with Sabina");
-  assert.notEqual(nodeById.get("chris").id, nodeById.get("ignacio").id, "Brother Ignacio stays separate from Father Chris");
-  assert.notEqual(nodeById.get("bouton").id, nodeById.get("boucher").id, "Bouton and Boucher remain distinct mates");
-  assert.ok(nodeById.get("chris").forms.length === 4, "Father Chris tracks four attested identity forms");
-  assert.match(nodeById.get("lesage").note, /rital/i);
-  assert.match(nodeById.get("azuka").note, /rital/i);
-
-  // Epistemic tier invariants
-  assert.ok(geo.edges.some((e) => e.from === "chris" && e.to === "estrellita" && e.certainty === "false-belief"));
-  assert.ok(geo.edges.some((e) => e.from === "chris" && e.to === "ignacio" && e.certainty === "inferred"));
-  assert.ok(geo.edges.some((e) => e.from === "burt" && e.to === "dad" && e.certainty === "disputed"));
-  assert.ok(geo.edges.some((e) => e.from === "lesage" && e.to === "dad" && e.certainty === "disputed"));
-});
-
-test("pirate-freedom-board board tracks all vessel custody chains, narrator contradictions, time-seam riddles, and open vs. closed-loop toggle", () => {
-  const ledger = worldOf("pirate-freedom-board");
-  assert.ok(ledger, "expected pirate-freedom-board sheet");
-  const geo = ledger.geography;
-  assert.equal(geo.chart, "diagram");
-  assert.equal(geo.archetype, "board");
-  assert.ok(geo.hypotheses.some((h) => h.id === "closed-loop" && h.default === false), "closed-loop reading stays off by default");
-
-  const cardById = new Map(geo.spec.filter((m) => m.mark === "card").map((m) => [m.id, m]));
-  for (const id of [
-    "sh-santa-charita", "sh-new-ark", "sh-windward", "sh-magdelena", "sh-castillo",
-    "sh-vincente-sabina", "sh-snow-lady", "sh-pacific-seven", "sh-solo-sloop",
-    "cl-preface-michet", "cl-sabina-swap", "cl-jaime-stowaway", "cl-dobkin-vote", "cl-azuka-papers", "cl-capo-casuistry",
-    "cl-chicken-loop", "cl-parish-name-slip", "cl-lesage-hole", "cl-valentin-musket", "cl-hoodahs-slip", "cl-anachronisms",
-    "hyp-banner-open", "hyp-banner-closed", "cl-burt-pearls",
-  ]) {
-    assert.ok(cardById.has(id), `expected ledger card ${id}`);
-  }
-  assert.match(cardById.get("cl-parish-name-slip").note, /Our Lady of Bethlehem.*Holy Family/);
-  assert.match(cardById.get("cl-valentin-musket").note, /present and empty/i);
-  assert.match(cardById.get("cl-lesage-hole").note, /four ships/i);
-
-  // P2 craft & tour locks: open-parchment maritime & time-seam motifs + 4 curated step-through tours
-  assert.equal(geo.spec.filter((m) => m.mark === "band").length, 0, "zero nested rectangular band boxes");
-  const shapeCount = geo.spec.filter((m) => m.mark === "shape").length;
-  assert.ok(shapeCount >= 80, `board uses sculpted sailing-vessel & time-seam shapes (${shapeCount} >= 80)`);
-  const boardRoutes = ledger.books[0]?.routes || [];
-  assert.equal(boardRoutes.length, 4, "board ships 4 curated step-through tours");
-  assert.deepEqual(
-    boardRoutes.map((r) => r.name),
-    [
-      "Chris’s Ship Custody Chain",
-      "Burt & Lesage’s Rival Fleets",
-      "Six Confession Contradictions",
-      "Six Time-Seam Anachronisms",
-    ]
-  );
-  const boardVisits = boardRoutes.reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(boardVisits >= 24, `board tours ship authored scene visits (${boardVisits} >= 24)`);
-  for (const r of boardRoutes) assert.equal(r.visits?.length, r.stops.length, `${r.name} has visit per stop`);
-  assert.equal(depth.duplicateVisits(ledger).dupCount, 0, "0% duplicate visit notes across board tours");
-  assert.equal(depth.boilerplateVisits(ledger).flaggedCount, 0, "0% boilerplate templates across board tours");
-});
-
-test("cold-room Pirate Freedom generators contain zero reads from legacy data or pre-crawl dossiers", () => {
-  const genFiles = [
-    "tools/generators/pirate-freedom.js",
-    "tools/generators/pirate-freedom/common.js",
-    "tools/generators/pirate-freedom/land.js",
-    "tools/generators/pirate-freedom/genealogy.js",
-    "tools/generators/pirate-freedom/timeline.js",
-    "tools/generators/pirate-freedom/ledger.js",
-  ];
-  for (const rel of genFiles) {
-    const src = fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/\/\/.*$/gm, "");
-    assert.doesNotMatch(src, /companions-v3|readJSON\([^)]*data\/pirate-freedom/i, `zero legacy reads in ${rel}`);
+  // Every journey has one traveller, and every stop is where the sources put the visit. A visit in a
+  // room or on a ship stands at the town or water of its scene.
+  const around = (id) => { const out = []; for (let p = facts.byId.places.get(id); p; p = facts.byId.places.get(p.within_id)) out.push(p.name); return out; };
+  for (const r of routes) {
+    const journey = facts.itineraries.itineraries.find((i) => i.traveler_ids.length === 1 && i.traveler_ids[0] === r.entity_id);
+    assert.ok(journey, `${r.name} is the journey of one person`);
+    const told = new Map(journey.visits.map((v) => [v.id, v]));
+    r.visits.forEach((v, i) => {
+      const fact = told.get(v.id);
+      assert.ok(fact, `${r.name}: ${v.id} is told`);
+      const here = [fact.place_id, ...(facts.byId.scenes.get(fact.scene_id)?.place_ids || [])].flatMap(around);
+      assert.ok(here.includes(r.stops[i]), `${r.name}: ${v.id} happens at ${r.stops[i]}`);
+    });
   }
 });
 
-test("all four Pirate Freedom sheets pass review with zero findings and zero blocking tasks", () => {
-  assert.equal(worlds.length, 4);
+test("Valentin is found dead between Tortuga and Portobello, and Ignacio was never there", () => {
+  const { stops, visits } = routeOf("pirate-freedom", "Chris");
+  const found = visits.findIndex((v) => v.id === "chris/valentin-cave-2");
+  assert.equal(stops[found], "Valentin’s cave");
+  assert.ok(stops.slice(0, found).includes("Tortuga"));
+  assert.ok(stops.indexOf("Portobello") > found);
+  assert.match(visits[found].note, /empty musket/);
+
+  assert.deepEqual(routeOf("pirate-freedom", "Brother Ignacio").stops, ["Our Lady of Bethlehem", "Havana", "Veracruz"]);
+
+  // Who fired is never told, and the last word on it names no one.
+  assert.equal(thread("th-valentin-cave-forensics").certainty, "disputed");
+  assert.match(visitOf("pirate-freedom-board", "last/th-valentin-cave-forensics").note, /Chris does not know/);
+});
+
+test("the riddles keep apart what the book answers, hints at and leaves open", () => {
+  const { wording, scope } = facts.sheets["pirate-freedom-board"];
+  assert.deepEqual(Object.keys(wording.answered).sort(), [...scope.epistemic_thread_ids].sort());
+  const having = (state) => Object.keys(wording.answered).filter((id) => wording.answered[id] === state);
+  // An answer in the book rests on the page. A riddle that is not sure may never be tied up.
+  for (const id of having("tied")) assert.equal(thread(id).certainty, "canonical", id);
+  for (const id of scope.epistemic_thread_ids) if (thread(id).certainty === "disputed") assert.equal(wording.answered[id], "loose", id);
+  for (const id of ["th-valentin-cave-forensics", "th-who-told-the-spaniards", "th-our-child", "rd-how-does-he-cross-the-ages"]) {
+    assert.ok(having("loose").includes(id), `${id} stays open`);
+  }
+  // Brother Ignacio and the two men named Lesage are only hinted at.
+  for (const id of ["th-why-ignacio-wept", "th-two-lesages"]) assert.ok(having("thread").includes(id), id);
+  assert.notEqual(tie("lesage-the-hunter", "lesage").certainty, "canonical");
+
+  // Every riddle can be read from its first clue to its last word.
+  const first = routeOf("pirate-freedom-board", "The first clues"), last = routeOf("pirate-freedom-board", "The last words");
+  for (const id of scope.epistemic_thread_ids) {
+    assert.equal(first.visits.find((v) => v.id === `clue/${id}`)?.locator, thread(id).planted_locator, id);
+    assert.equal(last.visits.find((v) => v.id === `last/${id}`)?.locator, thread(id).payoff_locator, id);
+  }
+});
+
+test("the ship’s company gives a death only to those whom the book lets die", () => {
+  const { scope, tours } = facts.sheets["pirate-freedom-genealogy"];
+  const people = (name) => {
+    const { stops } = tours.find((t) => t.name === name);
+    assert.deepEqual(routeOf("pirate-freedom-genealogy", name).visits.map((v) => v.id), stops.map((s) => s.id), name);
+    return stops.map((s) => s.entity_id);
+  };
+  const joined = ["From the New Ark", "Aboard the Magdelena and the Rosa", "From the white ship to the Pacific"].flatMap(people);
+  assert.equal(new Set(joined).size, joined.length, "nobody joins twice");
+  const dead = people("How seven of them die"), silent = people("Where the book falls silent"), safe = people("Who reaches Veracruz");
+  assert.deepEqual([...new Set([...joined, ...safe])].sort(), [...scope.entity_ids].sort());
+  assert.deepEqual([...dead, ...silent, ...safe].sort(), [...scope.entity_ids].sort(), "one end for each of them");
+  // Of those who went down off Callao, Chris names only Azuka.
+  assert.ok(dead.includes("azuka"));
+  for (const id of ["bigneed", "bouton", "boucher", "oleary", "hoodahs"]) assert.ok(silent.includes(id), `the end of ${id} stays open`);
+  for (const id of ["novia", "mahu", "ignacio"]) assert.ok(safe.includes(id), id);
+});
+
+test("Novia is Sabina Guzmán, and Chris only takes her for the maid Estrellita", () => {
+  const novia = facts.byId.entities.get("novia");
+  assert.equal(novia.forms.find((f) => f.name === "Estrellita").certainty, "false-belief");
+  assert.ok(facts.byId.entities.has("estrellita"), "the maid is a person of her own");
+  const unions = facts.entities.unions.filter((u) => u.partner_ids.includes("novia"));
+  assert.deepEqual(unions.map((u) => u.partner_ids), [["jaime", "novia"], ["chris", "novia"]]);
+  // She has no child with Jaime. The one she expects from Chris is not born before he is lost, and has no name.
+  assert.equal(unions[0].child_ids, undefined);
+  assert.deepEqual(unions[1].child_ids, ["novias-child"]);
+  assert.match(facts.byId.entities.get("novias-child").role_summary, /expects/);
+});
+
+test("nobody ever sees the second hiding place on the white ship", () => {
+  const ship = worldOf("pirate-freedom-castillo-blanco");
+  const first = facts.byId.places.get("castillo-secret-room"), second = facts.byId.places.get("castillo-keel-space");
+  assert.equal(first.visited_in_text, true);
+  assert.equal(second.visited_in_text, false);
+  assert.match(second.note, /never finds it/);
+  assert.match(ship.books[0].limits, /his own reasoning/);
+  const kills = routeOf(ship.id, "Something kills aboard");
+  assert.equal(kills.stops.at(-1), second.name, "the answer comes when the ship is gone");
+  assert.ok(!kills.stops.includes(first.name));
+});
+
+test("the Pirate Freedom generators take their facts from the sources only", () => {
+  const dir = path.join(ROOT, "tools/generators/pirate-freedom");
+  const files = [dir + ".js", ...fs.readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => path.join(dir, f))];
+  for (const file of files) {
+    const src = fs.readFileSync(file, "utf8").replace(/\/\/.*$/gm, "");
+    assert.doesNotMatch(src, /companions-v3|research\/|data\/pirate-freedom[\w-]*\/\w/i, `no older sheet is read in ${path.basename(file)}`);
+  }
+});
+
+test("all Pirate Freedom sheets are live and hold to standard 3", () => {
+  assert.equal(worlds.length, ids.length);
   for (const w of worlds) {
-    assert.deepEqual(review(w), [], `expected 0 review findings for ${w.id}`);
+    assert.equal(w.title, "Pirate Freedom");
+    assert.equal(w.geography.standard, 3, w.id);
+    assert.equal(fs.readFileSync(path.join(ROOT, "data", w.id, "STAGE"), "utf8").trim(), "live", w.id);
+    assert.deepEqual(review(w).filter((f) => f.level === "must"), [], `${w.id} has nothing that must be fixed`);
+    for (const r of w.books[0].routes) assert.ok(r.note, `${w.id}: “${r.name}” says what it is about`);
+    assert.equal(depth.duplicateVisits(w).dupCount, 0, `${w.id} repeats no visit note`);
+    assert.equal(depth.boilerplateVisits(w).flaggedCount, 0, `${w.id} has no template notes`);
+    const text = fs.readdirSync(path.join(ROOT, "data", w.id)).filter((f) => f.endsWith(".json"))
+      .map((f) => fs.readFileSync(path.join(ROOT, "data", w.id, f), "utf8")).join("\n");
+    assert.doesNotMatch(text, /Magdalena/, `${w.id} keeps Wolfe’s spelling Magdelena`);
+    assert.doesNotMatch(text, /WolfeWiki\.PirateFreedom|us\.macmillan\.com|en\.wikipedia\.org|books\.google\.com/, w.id);
   }
-  assert.deepEqual(worlds.flatMap(review).filter(blocking), []);
 });

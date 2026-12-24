@@ -1,0 +1,208 @@
+{
+  "version": 2,
+  "sheet_id": "pirate-freedom-castillo-blanco",
+  "group": "pirate-freedom",
+  "title": "Pirate Freedom",
+  "kind": "Ship",
+  "name": "The White Ship",
+  "subtitle": "The Castillo Blanco cut open, from the wheel to the keel",
+  "kicker": "Gene Wolfe",
+  "author": "Gene Wolfe",
+  "category": "Literary & historical",
+  "brief": "docs/briefs/memory.md#pirate-freedom",
+  "reader_question": "What kills on the white ship, and where aboard her can it hide?",
+  "recommended_form": "elevation",
+  "idea": "The Castillo Blanco lies cut open from her toy of a quarterdeck down to the keel. Lamplit cabins with Novia, Estrellita and the Guzmans’ gold stand over a black hold where Don José sits tied to a timber, and deep below him, in broken lines, is the space where Chris thinks that Jaime lay.",
+  "note": "Men are strangled on the most beautiful ship that Chris has ever seen, and every search finds nothing. She has one hiding place behind a wall between the cabins. He works out that there must be a second, and never finds it.",
+  "sources": [
+    "pf-ch15",
+    "pf-ch16",
+    "pf-ch17",
+    "pf-ch18",
+    "pf-ch19",
+    "pf-ch20",
+    "pf-ch22",
+    "pf-ch23"
+  ],
+  "scope": {
+    "theater_ids": [
+      "caribbean-main"
+    ],
+    "place_ids": [
+      "castillo-quarterdeck",
+      "castillo-back-cabin",
+      "castillo-secret-room",
+      "guzmans-cabin",
+      "castillo-sail-locker",
+      "castillo-hold",
+      "castillo-guarded-door",
+      "castillo-galley",
+      "castillo-forecastle",
+      "castillo-keel-space",
+      "castillo-blanco"
+    ],
+    "entity_ids": [
+      "chris",
+      "novia",
+      "estrellita",
+      "jaime",
+      "jose",
+      "pilar",
+      "ojeda",
+      "bouton",
+      "boucher",
+      "redjack",
+      "ben",
+      "pete",
+      "mahu",
+      "bigneed",
+      "second-victim",
+      "strangled-sentry",
+      "strange-man-aboard"
+    ],
+    "relationship_ids": [
+      "rel-jaime-jose",
+      "rel-jaime-ben",
+      "rel-jaime-pete",
+      "rel-jaime-estrellita",
+      "rel-jose-estrellita",
+      "rel-strange-man-jaime"
+    ],
+    "event_ids": [
+      "pf-white-ship",
+      "pf-pilar-testimony",
+      "pf-black-flag",
+      "pf-hidden-woman",
+      "pf-novia-reveal",
+      "pf-wife-and-maid",
+      "pf-how-jaime-died",
+      "pf-stranger-aboard",
+      "pf-ben-strangled",
+      "pf-voice-of-god",
+      "pf-second-body",
+      "pf-don-jose-strangled",
+      "pf-crew-wants-off",
+      "pf-cow-island-fire",
+      "pf-jaime-explained"
+    ],
+    "item_ids": [
+      "guzmans-gold",
+      "senora-guzmans-jewelry",
+      "round-robin",
+      "cl-jaime-stowaway"
+    ],
+    "custody_chain_ids": [
+      "cust-castillo-blanco"
+    ],
+    "epistemic_thread_ids": [
+      "th-jaime-stowaway-fire",
+      "th-the-missing-jewels",
+      "th-two-ideas-about-jaime",
+      "th-alone-on-a-ship",
+      "rd-who-set-the-white-ship-on-fire"
+    ]
+  },
+  "books": [
+    {
+      "work_id": "pirate-freedom",
+      "limits": "The cabins stand here as they were before the carpenters in Port Royal took out the wall, and the dead of the later voyage lie below them. The cabins, the false wall and the quarterdeck follow what Chris says of them. He says little of the hold, the galley and the sail locker. The second hiding place is his own reasoning, and nobody ever sees it."
+    }
+  ],
+  "tours": [
+    {
+      "id": "pf-ws-deaths",
+      "work_id": "pirate-freedom",
+      "name": "Something kills aboard",
+      "major": true,
+      "note": "Pilar calls it a ghost and the crew call it a curse. One dead man follows another, until everybody leaves the ship and somebody is still on her.",
+      "stops": [
+        {
+          "id": "jaime/pilar",
+          "event_id": "pf-pilar-testimony",
+          "note": "On the Magdelena Pilar tells of something that kills on the white ship. Señor Guzman, who had this cabin, was the first to go, and many sailors followed. He was not ruined, as Don José says. He brought very much gold."
+        },
+        {
+          "id": "jaime/stranger",
+          "event_id": "pf-stranger-aboard"
+        },
+        {
+          "id": "jaime/ben",
+          "event_id": "pf-ben-strangled"
+        },
+        {
+          "id": "jaime/second",
+          "event_id": "pf-second-body"
+        },
+        {
+          "id": "jaime/jose",
+          "event_id": "pf-don-jose-strangled"
+        },
+        {
+          "id": "jaime/pete",
+          "event_id": "pf-crew-wants-off"
+        },
+        {
+          "id": "jaime/fire",
+          "event_id": "pf-cow-island-fire"
+        },
+        {
+          "id": "jaime/answer",
+          "event_id": "pf-jaime-explained",
+          "note": "The white ship is gone, and on the Vincente Chris tells Bouton what he thinks. Near her keel was a second secret place, for smuggled gold. Jaime had lost his wife and then her maid, and hid there half mad. He strangled Don José too."
+        }
+      ]
+    },
+    {
+      "id": "pf-ws-wall",
+      "work_id": "pirate-freedom",
+      "name": "The wall between the cabins",
+      "note": "Jewelry vanishes from a locked cabin, so somebody must be close by. Behind a cabinet are a woman and two bags of gold, and with them comes out the true name of the girl he sails with.",
+      "stops": [
+        {
+          "id": "wall/ship",
+          "event_id": "pf-white-ship"
+        },
+        {
+          "id": "wall/woman",
+          "event_id": "pf-hidden-woman"
+        },
+        {
+          "id": "wall/gold",
+          "item_id": "guzmans-gold",
+          "label": "The Guzmans’ gold, behind the cabinet"
+        },
+        {
+          "id": "wall/name",
+          "event_id": "pf-novia-reveal"
+        },
+        {
+          "id": "wall/maid",
+          "event_id": "pf-wife-and-maid",
+          "note": "Chris lays it out before both women in the back cabin. Jaime Guzman beat his wife, for drawing Chris’s picture as she says, and she fled dressed as a sailor. He took her maid instead, and here, next door, Estrellita passed for Señora Guzman."
+        },
+        {
+          "id": "wall/jaime",
+          "event_id": "pf-how-jaime-died",
+          "note": "Here Estrellita used to meet Don José. In the back cabin she owns to it, and says that he tricked and forced her. Chris sees two answers. Jaime threw himself overboard, or Don José killed him to have both the money and the girl."
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "before": "The cabins as they were before Port Royal",
+      "wheel": "The deck where the last man stands",
+      "cabinet": "Estrellita and the gold, behind the cabinet",
+      "back-cabin": "Here Novia has to say who she is",
+      "locker": "Ben Benson lies strangled at the sail locker",
+      "galley": "A second man dies",
+      "door": "Pete dies on guard",
+      "fire": "The same deck, the evening she burns",
+      "hold": "Don José, tied to a timber and dead by morning",
+      "keel": "Never found: a place about as large as a coffin"
+    },
+    "tells": {
+      "Estrellita and the gold, behind the cabinet": "pf-novia-reveal"
+    }
+  }
+}

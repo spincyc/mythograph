@@ -1,1105 +1,215 @@
-// Sheet 4: pirate-freedom-board (Confession, Ships & Clues — diagram:board v3) — Pure Visual Renderer.
-// Loads all 24 clickable cards, 16 board links, hypotheses, modes, lenses, presets, headings/captions,
-// key entries, 4 curated step-through tours, limits, and Track B citations strictly from
-// sources/pirate-freedom/ via tools/kit/source.js. Holds only SVG silhouettes, emblems, layout boxes,
-// palettes, and visual link bends.
+// Loose Ends: the riddles of Pirate Freedom, as one painted sheet.
+//
+// The rail of a ship, with a belaying pin for the preface and for every chapter. From the pin
+// of its first clue each riddle runs as a rope to the pin where the book speaks of it for the
+// last time. An answer is made fast below the rail, a hint holds by one yarn above the sea,
+// and what stays open blows away into the sky.
+//
+// Every word comes from sources/pirate-freedom through tools/kit/source.js, and so do both
+// ends of a rope and how it ends. This file holds the courses that the ropes take between.
 "use strict";
 
 const path = require("path");
-const { weigh } = require("../../kit/write");
-const {
-  DATA,
-  loadPirateFreedomSheet,
-  scopeFilter,
-  writeJSON,
-  writeStage,
-  resolveSheetDir,
-  sheetTours,
-} = require("./common");
-const { tagSheet } = require("../../kit/source");
+const K = require("../../kit/shapes");
+const P = require("../../kit/paths");
+const { tidy, weigh } = require("../../kit/write");
+const { tagSheet, sheetWords } = require("../../kit/source");
+const letters = require("../../../atlas/render/labels");
+const { GROUP, loadSourceGroup, loadPirateFreedomSheet, buildSourceIndex, sheetTours, resolveSheetDir, writeJSON, writeStage } = require("./common");
+const R = require("./ledger-ropes");
+const D = require("./ledger-deck");
 
-const r1 = (n) => Math.round(n * 10) / 10;
+const SHEET = "pirate-freedom-board", LAST = 34;
+const { group, smooth, times, dist, round } = K;
 
-// =============================================================================
-// GEOMETRIC HELPERS (pure uppercase M, L, H, V, Q, C, Z paths for board shapes)
-// =============================================================================
+// ── The course of each rope between its two pins ──
+// via: points between the pins. end: how high a loose end blows. sag: how deep a rope hangs,
+// and full: how flat it hangs at the bottom. worn: how far from its last pin a rope is worn through.
+// word: near which point of the rope its name stands, on which side, and how much farther off;
+// free: a place of its own.
+const COURSES = {
+  "rd-who-is-the-visitor": { via: [[50, 480], [36, 300], [52, 130], [130, 58], [330, 40], [560, 56], [800, 70], [1040, 40], [1210, 34]], end: 52, word: [800, 70, -1] },
+  "rd-how-does-he-cross-the-ages": { via: [[106, 480], [90, 370], [122, 268], [230, 226], [400, 236], [570, 222], [730, 150], [900, 106], [1060, 110], [1200, 122]], end: 108, word: [930, 106, -1] },
+  "th-valentin-cave-forensics": { via: [[362, 500], [374, 410], [450, 340], [570, 318], [680, 288], [760, 230]], end: 232, word: [552, 322, -1] },
+  "rd-who-is-the-english-penitent": { via: [[438, 490], [472, 406], [570, 360], [700, 326], [840, 264], [970, 190], [1110, 160]], end: 174, word: [1124, 160, -1] },
+  "rd-does-he-lie-to-his-reader": { via: [[118, 478], [130, 448], [168, 432], [270, 427], [400, 431], [500, 423], [610, 393], [740, 358], [850, 308], [930, 282]], end: 276, word: [691, 376, -1, 1.5] },
+  "rd-what-did-the-crew-hear": { via: [[812, 530], [786, 478]], end: 418, free: [778, 395.5], from: -1, wrap: 16 },
+  "rd-who-set-the-white-ship-on-fire": { via: [[922, 520], [898, 462]], end: 394, free: [917, 338], from: -1, wrap: 12 },
+  "th-who-told-the-spaniards": { via: [[953, 520], [951, 440], [955, 392], [978, 365], [1012, 359]], end: 342, free: [1068, 394] },
+  "th-dobkin-vote-contradiction": { via: [[966, 524], [976, 474], [998, 438], [1026, 431]], end: 438, lean: 2, free: [1042, 417] },
+  "th-lesage-anachronism-hole": { via: [[936, 500], [928, 400], [940, 300], [1010, 226], [1100, 208], [1210, 214]], end: 226, word: [1130, 209, -1] },
+  "rd-why-did-burt-die-smiling": { via: [[1283, 520], [1280, 462], [1250, 430], [1210, 422], [1189, 414], [1181, 402], [1190, 391], [1212, 387]], end: 390, lean: -20, free: [1210, 371] },
+  "th-our-child": { via: [[1304, 516], [1338, 452], [1318, 400]], end: 368, lean: 6, free: [1206, 314] },
+  "th-why-ignacio-wept": { via: [[113, 502], [136, 469], [172, 453], [260, 448], [480, 456], [760, 470], [1000, 455], [1150, 455], [1236, 482], [1296, 542]], worn: 168, word: [640, 464, -1] },
+  "th-two-lesages": { via: [[396, 536], [520, 510], [800, 520], [940, 532], [1040, 552], [1140, 556], [1220, 570]], worn: 82, word: [639, 512, -1, 0.5] },
+  "th-the-man-he-must-forgive": { via: [[985, 556], [1024, 524], [1090, 511], [1170, 512], [1244, 534], [1298, 570]], worn: 158, free: [1102, 495] },
+  "rd-what-is-his-father": { via: [[121, 531], [158, 510], [230, 502], [302, 511], [333, 535]], worn: 38, word: [232, 502, -1] },
+  "rd-why-the-father-never-came": { via: [[120, 567], [160, 563]], worn: 30, free: [224, 548] },
+  "th-long-voyage-back": { sag: 180, full: 10, stop: 170, word: [912, 830, -1] },
+  "th-sabina-estrellita-swap": { sag: 124, full: 2.2, word: [585, 770, -1, 2] },
+  "th-jaime-stowaway-fire": { sag: 92, full: 2.2, word: [784, 746, 1] },
+  "th-ignacio-chicken-loop": { sag: 256, full: 12, word: [640, 908, -1] },
+  "th-preface-michet": { sag: 108, full: 2.6, word: [290, 756, -1] },
+  "th-hoodahs-crusoe-slip": { sag: 30, full: 2, free: [1152, 693], wrap: 14 },
+  "rd-who-is-captain-cos": { sag: 99, full: 2.6, word: [1170, 751, 1] },
+};
+// The colours in which the reader follows the tours. Red is kept for what is loose.
+const TRAIL = { "pf-rd-ignacio": "#7a2f7f", "pf-rd-lesage": "#26315f", "pf-rd-names": "#1f6654", "pf-rd-silence": "#8a4b12", "pf-rd-clues": "#3b4a58", "pf-rd-last-words": "#5a3a6e" };
+const THICK = 15, THIN = 6.6, GREAT = 19, SMALL = 17;
 
-function circlePath(cx, cy, r) {
-  const k = r * 0.55228475;
-  return [
-    `M${r1(cx)} ${r1(cy - r)}`,
-    `C${r1(cx + k)} ${r1(cy - r)} ${r1(cx + r)} ${r1(cy - k)} ${r1(cx + r)} ${r1(cy)}`,
-    `C${r1(cx + r)} ${r1(cy + k)} ${r1(cx + k)} ${r1(cy + r)} ${r1(cx)} ${r1(cy + r)}`,
-    `C${r1(cx - k)} ${r1(cy + r)} ${r1(cx - r)} ${r1(cy + k)} ${r1(cx - r)} ${r1(cy)}`,
-    `C${r1(cx - r)} ${r1(cy - k)} ${r1(cx - k)} ${r1(cy - r)} ${r1(cx)} ${r1(cy - r)}Z`,
-  ].join("");
-}
+// The chapters that a locator names, the preface as 0.
+const chapters = (locator) => locator.split(";").map((part) => (/^\s*Preface/.test(part) ? 0 : Number(/^\s*Ch\. (\d+)/.exec(part)[1])));
 
-function polar(cx, cy, r, deg) {
-  const rad = (deg * Math.PI) / 180;
-  return [r1(cx + Math.cos(rad) * r), r1(cy + Math.sin(rad) * r)];
-}
-
-function arcPoly(cx, cy, r, deg0, deg1, steps = 28) {
-  const pts = [];
-  for (let i = 0; i <= steps; i++) {
-    const a = deg0 + ((deg1 - deg0) * i) / steps;
-    pts.push(polar(cx, cy, r, a));
+// Every rope with its two pins and the height at which it is made fast to them.
+function lay(threads, sheet) {
+  const ropes = sheet.scope.epistemic_thread_ids.map((id) => {
+    const thread = threads.get(id), clues = chapters(thread.planted_locator), words = chapters(thread.payoff_locator), question = sheet.wording.questions[id];
+    const ends = sheet.wording.answered[id], way = COURSES[id];
+    if (!way || !ends) throw new Error(`${SHEET}: ${id} has no course or no state`);
+    return { id, way, ends, clues, words, name: question || thread.title, great: Boolean(question), w: question ? THICK : THIN, from: Math.min(...clues), to: Math.max(...clues, ...words) };
+  });
+  // Ropes that share a pin lie on it one above the other, the lowest course first.
+  const load = new Map(), take = (n, low, w) => { const key = `${n}${low}`, used = load.get(key) || 0; load.set(key, used + w * 0.94); return D.CAP + D.sheer(D.pinX(n)) + (low ? D.FACE + 5 + used + w / 2 : -8 - used - w / 2); };
+  const rank = { tied: 0, thread: 1, loose: 2 };
+  for (const r of [...ropes].sort((a, b) => rank[a.ends] - rank[b.ends] || b.w - a.w || a.to - a.from - (b.to - b.from))) {
+    const low = r.ends === "tied", { way } = r;
+    r.a = [D.pinX(r.from), take(r.from, low, r.w)];
+    r.b = [D.pinX(r.to) + (way.lean || 0), r.ends === "loose" ? way.end : take(r.to, low, low ? r.w : 3)];
+    const { a, b } = r;
+    r.line = smooth(low ? times(33, (i) => { const t = (1 - Math.cos((Math.PI * i) / 32)) / 2; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + way.sag * (1 - Math.abs(2 * t - 1) ** way.full)]; }) : [a, ...way.via, b], 6);
   }
-  return pts;
+  return ropes;
 }
 
-function annularBandPath(cx, cy, rIn, rOut, deg0, deg1, steps = 36) {
-  const outer = arcPoly(cx, cy, rOut, deg0, deg1, steps);
-  const inner = arcPoly(cx, cy, rIn, deg1, deg0, steps);
-  const parts = [`M${outer[0][0]} ${outer[0][1]}`];
-  for (let i = 1; i < outer.length; i++) parts.push(`L${outer[i][0]} ${outer[i][1]}`);
-  for (let i = 0; i < inner.length; i++) parts.push(`L${inner[i][0]} ${inner[i][1]}`);
-  parts.push("Z");
-  return parts.join(" ");
-}
-
-function openArcStrokePath(cx, cy, r, deg0, deg1, steps = 20) {
-  const pts = arcPoly(cx, cy, r, deg0, deg1, steps);
-  return `M${pts[0][0]} ${pts[0][1]} ` + pts.slice(1).map((p) => `L${p[0]} ${p[1]}`).join(" ");
-}
-
-function waveHorizonPath(x0, x1, y, step = 28, amp = 2.1) {
-  const segs = [`M${r1(x0)} ${r1(y)}`];
-  let x = x0;
-  let dir = -1;
-  while (x < x1 - 4) {
-    const nx = Math.min(x1, x + step);
-    const mx = (x + nx) / 2;
-    segs.push(`Q${r1(mx)} ${r1(y + dir * amp)} ${r1(nx)} ${r1(y)}`);
-    x = nx;
-    dir *= -1;
-  }
-  return segs.join(" ");
-}
-
-// =============================================================================
-// SECTION I — SCULPTED MARITIME VESSEL SILHOUETTES (9 unique copperplate ships)
-// =============================================================================
-
-function brigSantaCharitaShapes(cx, wy) {
-  const hull = [
-    `M${r1(cx - 34)} ${r1(wy - 11)}`,
-    `L${r1(cx - 17)} ${r1(wy - 9.5)}`,
-    `L${r1(cx - 12)} ${r1(wy - 6.5)}`,
-    `L${r1(cx + 22)} ${r1(wy - 7.5)}`,
-    `L${r1(cx + 34)} ${r1(wy - 11.5)}`,
-    `Q${r1(cx + 30)} ${r1(wy - 4)} ${r1(cx + 26)} ${r1(wy)}`,
-    `L${r1(cx - 29)} ${r1(wy)}`,
-    "Z",
-  ].join(" ");
-  const sails = [
-    `M${r1(cx - 20)} ${r1(wy - 12)} Q${r1(cx - 10)} ${r1(wy - 19)} ${r1(cx - 18)} ${r1(wy - 27)} L${r1(cx - 1)} ${r1(wy - 26)} Q${r1(cx + 6)} ${r1(wy - 19)} ${r1(cx - 3)} ${r1(wy - 12)} Z`,
-    `M${r1(cx - 17)} ${r1(wy - 29)} Q${r1(cx - 11)} ${r1(wy - 33)} ${r1(cx - 15)} ${r1(wy - 38)} L${r1(cx - 4)} ${r1(wy - 37)} Q${r1(cx + 1)} ${r1(wy - 33)} ${r1(cx - 4)} ${r1(wy - 29)} Z`,
-    `M${r1(cx + 5)} ${r1(wy - 11)} Q${r1(cx + 14)} ${r1(wy - 17)} ${r1(cx + 7)} ${r1(wy - 25)} L${r1(cx + 21)} ${r1(wy - 24)} Q${r1(cx + 27)} ${r1(wy - 17)} ${r1(cx + 19)} ${r1(wy - 11)} Z`,
-    `M${r1(cx + 24)} ${r1(wy - 11)} L${r1(cx + 16)} ${r1(wy - 31)} L${r1(cx + 40)} ${r1(wy - 14)} Z`,
-  ].join(" ");
-  const rig = [
-    `M${r1(cx - 10)} ${r1(wy - 8)} V${r1(wy - 41)}`,
-    `M${r1(cx + 14)} ${r1(wy - 8)} V${r1(wy - 36)}`,
-    `M${r1(cx + 27)} ${r1(wy - 9)} L${r1(cx + 44)} ${r1(wy - 16)}`,
-    `M${r1(cx - 10)} ${r1(wy - 41)} L${r1(cx + 14)} ${r1(wy - 36)} L${r1(cx + 44)} ${r1(wy - 16)}`,
-    `M${r1(cx - 32)} ${r1(wy - 12)} H${r1(cx - 22)} M${r1(cx - 30)} ${r1(wy - 14)} H${r1(cx - 24)}`,
-    `M${r1(cx - 27)} ${r1(wy - 4.2)} H${r1(cx + 24)}`,
-  ].join(" ");
-  const pennant = `M${r1(cx - 10)} ${r1(wy - 41)} L${r1(cx - 26)} ${r1(wy - 39)} L${r1(cx - 10)} ${r1(wy - 36)} Z`;
-  return [
-    { mark: "shape", path: sails, fill: "paper", tint: "blue", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-    { mark: "shape", path: hull, fill: "blue", tint: "blue", line: "solid", weight: 1.35, lens: ["all", "ships"] },
-    { mark: "shape", path: rig, tint: "blue", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: pennant, fill: "red", tint: "red", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-  ];
-}
-
-function merchantNewArkShapes(cx, wy) {
-  const scx = cx - 14;
-  const hull = [
-    `M${r1(scx - 31)} ${r1(wy - 11)}`,
-    `L${r1(scx - 16)} ${r1(wy - 9.5)}`,
-    `L${r1(scx + 24)} ${r1(wy - 9)}`,
-    `L${r1(scx + 32)} ${r1(wy - 12)}`,
-    `L${r1(scx + 25)} ${r1(wy)}`,
-    `L${r1(scx - 27)} ${r1(wy)}`,
-    "Z",
-  ].join(" ");
-  const sails = [
-    `M${r1(scx - 20)} ${r1(wy - 12)} Q${r1(scx - 11)} ${r1(wy - 19)} ${r1(scx - 17)} ${r1(wy - 27)} L${r1(scx + 1)} ${r1(wy - 26)} Q${r1(scx + 8)} ${r1(wy - 19)} ${r1(scx - 1)} ${r1(wy - 12)} Z`,
-    `M${r1(scx - 16)} ${r1(wy - 29)} Q${r1(scx - 10)} ${r1(wy - 33)} ${r1(scx - 14)} ${r1(wy - 38)} L${r1(scx - 3)} ${r1(wy - 37)} Q${r1(scx + 2)} ${r1(wy - 33)} ${r1(scx - 3)} ${r1(wy - 29)} Z`,
-    `M${r1(scx + 6)} ${r1(wy - 11)} Q${r1(scx + 15)} ${r1(wy - 18)} ${r1(scx + 9)} ${r1(wy - 26)} L${r1(scx + 23)} ${r1(wy - 25)} Q${r1(scx + 29)} ${r1(wy - 18)} ${r1(scx + 21)} ${r1(wy - 11)} Z`,
-    `M${r1(scx + 10)} ${r1(wy - 28)} L${r1(scx + 12)} ${r1(wy - 34)} L${r1(scx + 20)} ${r1(wy - 33)} L${r1(scx + 19)} ${r1(wy - 28)} Z`,
-  ].join(" ");
-  const rig = [
-    `M${r1(scx - 9)} ${r1(wy - 9)} V${r1(wy - 41)}`,
-    `M${r1(scx + 15)} ${r1(wy - 9)} V${r1(wy - 37)}`,
-    `M${r1(scx + 27)} ${r1(wy - 10)} L${r1(scx + 40)} ${r1(wy - 16)}`,
-    `M${r1(scx - 9)} ${r1(wy - 41)} L${r1(scx + 15)} ${r1(wy - 37)} L${r1(scx + 40)} ${r1(wy - 16)}`,
-    `M${r1(scx - 24)} ${r1(wy - 4.2)} H${r1(scx + 23)}`,
-  ].join(" ");
-  const bx = cx + 45;
-  const by = wy - 13;
-  const bookCover = `M${r1(bx - 14)} ${r1(by - 9)} L${r1(bx)} ${r1(by - 6)} L${r1(bx + 14)} ${r1(by - 9)} V${r1(by + 8)} L${r1(bx)} ${r1(by + 11)} L${r1(bx - 14)} ${r1(by + 8)} Z`;
-  const bookLines = [
-    `M${r1(bx)} ${r1(by - 6)} V${r1(by + 11)}`,
-    `M${r1(bx - 11)} ${r1(by - 3)} L${r1(bx - 3)} ${r1(by - 1.5)}`,
-    `M${r1(bx - 11)} ${r1(by + 1)} L${r1(bx - 3)} ${r1(by + 2.5)}`,
-    `M${r1(bx - 11)} ${r1(by + 5)} L${r1(bx - 3)} ${r1(by + 6.5)}`,
-    `M${r1(bx + 3)} ${r1(by - 1.5)} L${r1(bx + 11)} ${r1(by - 3)}`,
-    `M${r1(bx + 3)} ${r1(by + 2.5)} L${r1(bx + 11)} ${r1(by + 1)}`,
-    `M${r1(bx + 3)} ${r1(by + 6.5)} L${r1(bx + 11)} ${r1(by + 5)}`,
-  ].join(" ");
-  const ribbon = `M${r1(bx - 1)} ${r1(by + 10)} L${r1(bx - 2.5)} ${r1(by + 15)} L${r1(bx)} ${r1(by + 13.5)} L${r1(bx + 2.5)} ${r1(by + 15)} L${r1(bx + 1)} ${r1(by + 10)}`;
-  return [
-    { mark: "shape", path: sails, fill: "paper", tint: "blue", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-    { mark: "shape", path: hull, fill: "blue", tint: "blue", line: "solid", weight: 1.3, lens: ["all", "ships"] },
-    { mark: "shape", path: rig, tint: "blue", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: bookCover, fill: "paper", tint: "gold", line: "solid", weight: 1.15, lens: ["all", "ships"] },
-    { mark: "shape", path: bookLines, tint: "gold", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-    { mark: "shape", path: ribbon, tint: "red", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-  ];
-}
-
-function cutterWindwardJibShapes(cx, wy) {
-  const hull = [
-    `M${r1(cx - 42)} ${r1(wy - 9)}`,
-    `L${r1(cx + 26)} ${r1(wy - 8)}`,
-    `L${r1(cx + 38)} ${r1(wy - 11.5)}`,
-    `L${r1(cx + 29)} ${r1(wy)}`,
-    `L${r1(cx - 36)} ${r1(wy)}`,
-    "Z",
-  ].join(" ");
-  const mainSail = `M${r1(cx - 34)} ${r1(wy - 11)} L${r1(cx - 28)} ${r1(wy - 33)} L${r1(cx - 3)} ${r1(wy - 39)} L${r1(cx - 3)} ${r1(wy - 11)} Z`;
-  const J = [cx + 1, wy - 41];
-  const I = [cx + 2, wy - 11];
-  const B = [cx + 55, wy - 14];
-  const jibSail = `M${r1(J[0])} ${r1(J[1])} L${r1(B[0])} ${r1(B[1])} L${r1(I[0])} ${r1(I[1])} Z`;
-  const jibGeom = [
-    `M${r1(I[0])} ${r1(I[1] - 6)} H${r1(I[0] + 6)} V${r1(I[1])}`,
-    `M${r1(I[0])} ${r1(I[1])} L${r1((J[0] + B[0]) / 2)} ${r1((J[1] + B[1]) / 2)}`,
-    `M${r1(J[0])} ${r1(J[1])} L${r1((I[0] + B[0]) / 2)} ${r1((I[1] + B[1]) / 2)}`,
-  ].join(" ");
-  const jibLetters = [
-    `M${r1(J[0] + 5)} ${r1(J[1] - 5)} H${r1(J[0] + 11)} M${r1(J[0] + 9)} ${r1(J[1] - 5)} V${r1(J[1] + 1)} C${r1(J[0] + 9)} ${r1(J[1] + 3)} ${r1(J[0] + 5.5)} ${r1(J[1] + 3)} ${r1(J[0] + 5)} ${r1(J[1] + 1)}`,
-    `M${r1(I[0] + 10)} ${r1(I[1] - 9)} H${r1(I[0] + 14.5)} M${r1(I[0] + 12.25)} ${r1(I[1] - 9)} V${r1(I[1] - 2)} M${r1(I[0] + 10)} ${r1(I[1] - 2)} H${r1(I[0] + 14.5)}`,
-    `M${r1(B[0] + 4)} ${r1(B[1] - 5)} V${r1(B[1] + 2.5)} M${r1(B[0] + 4)} ${r1(B[1] - 5)} H${r1(B[0] + 7.5)} C${r1(B[0] + 9.8)} ${r1(B[1] - 5)} ${r1(B[0] + 9.8)} ${r1(B[1] - 1.3)} ${r1(B[0] + 7.2)} ${r1(B[1] - 1.3)} H${r1(B[0] + 4)} M${r1(B[0] + 7.2)} ${r1(B[1] - 1.3)} C${r1(B[0] + 10.2)} ${r1(B[1] - 1.3)} ${r1(B[0] + 10.2)} ${r1(B[1] + 2.5)} ${r1(B[0] + 7.5)} ${r1(B[1] + 2.5)} H${r1(B[0] + 4)}`,
-  ].join(" ");
-  const rig = [
-    `M${r1(cx - 1)} ${r1(wy - 9)} V${r1(wy - 42)}`,
-    `M${r1(cx + 30)} ${r1(wy - 9)} L${r1(cx + 56)} ${r1(wy - 14)}`,
-    `M${r1(cx - 35)} ${r1(wy - 4)} H${r1(cx + 28)}`,
-  ].join(" ");
-  const dots = [
-    circlePath(J[0], J[1], 2.2),
-    circlePath(I[0], I[1], 2.2),
-    circlePath(B[0], B[1], 2.2),
-  ].join(" ");
-  return [
-    { mark: "shape", path: mainSail, fill: "teal", tint: "teal", line: "solid", weight: 1.0, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: jibSail, fill: "paper", tint: "teal", line: "solid", weight: 1.4, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: jibGeom, tint: "gold", line: "dotted", weight: 0.9, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: jibLetters, tint: "teal", line: "solid", weight: 1.05, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: hull, fill: "teal", tint: "teal", line: "solid", weight: 1.3, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: rig, tint: "teal", line: "solid", weight: 0.95, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: dots, fill: "gold", tint: "teal", line: "solid", weight: 0.85, lens: ["all", "ships", "clues"] },
-  ];
-}
-
-function frigateMagdelenaShapes(cx, wy) {
-  const fcx = cx - 15;
-  const hull = [
-    `M${r1(fcx - 36)} ${r1(wy - 12.5)}`,
-    `L${r1(fcx - 20)} ${r1(wy - 10)}`,
-    `L${r1(fcx + 26)} ${r1(wy - 9.5)}`,
-    `L${r1(fcx + 37)} ${r1(wy - 12.5)}`,
-    `L${r1(fcx + 29)} ${r1(wy)}`,
-    `L${r1(fcx - 31)} ${r1(wy)}`,
-    "Z",
-  ].join(" ");
-  const gunports = [-20, -10, 0, 10, 20]
-    .map((dx) => `M${r1(fcx + dx - 2.1)} ${r1(wy - 6.8)} H${r1(fcx + dx + 2.1)} V${r1(wy - 3.6)} H${r1(fcx + dx - 2.1)} Z`)
-    .join(" ");
-  const sails = [
-    `M${r1(fcx - 22)} ${r1(wy - 13)} Q${r1(fcx - 13)} ${r1(wy - 20)} ${r1(fcx - 19)} ${r1(wy - 28)} L${r1(fcx - 3)} ${r1(wy - 27)} Q${r1(fcx + 4)} ${r1(wy - 20)} ${r1(fcx - 4)} ${r1(wy - 13)} Z`,
-    `M${r1(fcx - 18)} ${r1(wy - 30)} Q${r1(fcx - 12)} ${r1(wy - 34)} ${r1(fcx - 16)} ${r1(wy - 39)} L${r1(fcx - 6)} ${r1(wy - 38)} Q${r1(fcx - 1)} ${r1(wy - 34)} ${r1(fcx - 6)} ${r1(wy - 30)} Z`,
-    `M${r1(fcx + 4)} ${r1(wy - 12)} Q${r1(fcx + 13)} ${r1(wy - 19)} ${r1(fcx + 7)} ${r1(wy - 27)} L${r1(fcx + 22)} ${r1(wy - 26)} Q${r1(fcx + 28)} ${r1(wy - 19)} ${r1(fcx + 20)} ${r1(wy - 12)} Z`,
-    `M${r1(fcx + 8)} ${r1(wy - 29)} L${r1(fcx + 10)} ${r1(wy - 36)} L${r1(fcx + 19)} ${r1(wy - 35)} L${r1(fcx + 18)} ${r1(wy - 29)} Z`,
-  ].join(" ");
-  const rig = [
-    `M${r1(fcx - 11)} ${r1(wy - 10)} V${r1(wy - 42)}`,
-    `M${r1(fcx + 14)} ${r1(wy - 9)} V${r1(wy - 39)}`,
-    `M${r1(fcx + 28)} ${r1(wy - 10)} L${r1(fcx + 44)} ${r1(wy - 16)}`,
-    `M${r1(fcx - 11)} ${r1(wy - 42)} L${r1(fcx + 14)} ${r1(wy - 39)} L${r1(fcx + 44)} ${r1(wy - 16)}`,
-  ].join(" ");
-  const pirateFlag = `M${r1(fcx - 11)} ${r1(wy - 42)} L${r1(fcx - 27)} ${r1(wy - 40)} L${r1(fcx - 23)} ${r1(wy - 38)} L${r1(fcx - 27)} ${r1(wy - 36)} L${r1(fcx - 11)} ${r1(wy - 37.5)} Z`;
-  const rx = cx + 44;
-  const rosaHull = `M${r1(rx - 14)} ${r1(wy - 6)} L${r1(rx + 15)} ${r1(wy - 7)} L${r1(rx + 11)} ${r1(wy)} L${r1(rx - 12)} ${r1(wy)} Z`;
-  const rosaSail = `M${r1(rx - 9)} ${r1(wy - 8)} Q${r1(rx - 2)} ${r1(wy - 17)} ${r1(rx + 1)} ${r1(wy - 25)} Q${r1(rx + 9)} ${r1(wy - 17)} ${r1(rx + 12)} ${r1(wy - 8)} Z`;
-  const towLine = `M${r1(fcx + 34)} ${r1(wy - 6)} Q${r1(cx + 26)} ${r1(wy - 2)} ${r1(rx - 14)} ${r1(wy - 5)}`;
-  return [
-    { mark: "shape", path: sails, fill: "paper", tint: "blue", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-    { mark: "shape", path: hull, fill: "blue", tint: "blue", line: "solid", weight: 1.3, lens: ["all", "ships"] },
-    { mark: "shape", path: gunports, fill: "paper", tint: "blue", line: "solid", weight: 0.7, lens: ["all", "ships"] },
-    { mark: "shape", path: rig, tint: "blue", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: pirateFlag, fill: "red", tint: "red", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-    { mark: "shape", path: towLine, tint: "teal", line: "dotted", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: rosaSail, fill: "paper", tint: "teal", line: "solid", weight: 0.95, lens: ["all", "ships"] },
-    { mark: "shape", path: rosaHull, fill: "teal", tint: "teal", line: "solid", weight: 1.1, lens: ["all", "ships"] },
-  ];
-}
-
-function burningGalleyCastilloShapes(cx, wy) {
-  const hull = [
-    `M${r1(cx - 44)} ${r1(wy - 15)}`,
-    `L${r1(cx - 26)} ${r1(wy - 13)}`,
-    `L${r1(cx - 18)} ${r1(wy - 8)}`,
-    `L${r1(cx + 28)} ${r1(wy - 8)}`,
-    `L${r1(cx + 46)} ${r1(wy - 12)}`,
-    `L${r1(cx + 35)} ${r1(wy - 1)}`,
-    `L${r1(cx - 39)} ${r1(wy - 1)}`,
-    "Z",
-  ].join(" ");
-  const outerFlame = [
-    `M${r1(cx - 24)} ${r1(wy - 9)}`,
-    `Q${r1(cx - 33)} ${r1(wy - 24)} ${r1(cx - 19)} ${r1(wy - 33)}`,
-    `Q${r1(cx - 19)} ${r1(wy - 23)} ${r1(cx - 10)} ${r1(wy - 27)}`,
-    `Q${r1(cx - 12)} ${r1(wy - 38)} ${r1(cx + 1)} ${r1(wy - 43)}`,
-    `Q${r1(cx + 7)} ${r1(wy - 31)} ${r1(cx + 15)} ${r1(wy - 37)}`,
-    `Q${r1(cx + 18)} ${r1(wy - 26)} ${r1(cx + 26)} ${r1(wy - 31)}`,
-    `Q${r1(cx + 33)} ${r1(wy - 21)} ${r1(cx + 24)} ${r1(wy - 9)}`,
-    "Z",
-  ].join(" ");
-  const innerFlame = [
-    `M${r1(cx - 15)} ${r1(wy - 9)}`,
-    `Q${r1(cx - 18)} ${r1(wy - 20)} ${r1(cx - 7)} ${r1(wy - 25)}`,
-    `Q${r1(cx - 2)} ${r1(wy - 33)} ${r1(cx + 4)} ${r1(wy - 35)}`,
-    `Q${r1(cx + 10)} ${r1(wy - 24)} ${r1(cx + 17)} ${r1(wy - 25)}`,
-    `Q${r1(cx + 20)} ${r1(wy - 17)} ${r1(cx + 14)} ${r1(wy - 9)}`,
-    "Z",
-  ].join(" ");
-  const details = [
-    `M${r1(cx - 16)} ${r1(wy - 5)} L${r1(cx - 21)} ${r1(wy + 1)}`,
-    `M${r1(cx - 6)} ${r1(wy - 5)} L${r1(cx - 11)} ${r1(wy + 1)}`,
-    `M${r1(cx + 4)} ${r1(wy - 5)} L${r1(cx - 1)} ${r1(wy + 1)}`,
-    `M${r1(cx + 14)} ${r1(wy - 5)} L${r1(cx + 9)} ${r1(wy + 1)}`,
-    `M${r1(cx + 24)} ${r1(wy - 5)} L${r1(cx + 19)} ${r1(wy + 1)}`,
-    `M${r1(cx + 2)} ${r1(wy - 9)} L${r1(cx - 15)} ${r1(wy - 38)}`,
-    `M${r1(cx - 38)} ${r1(wy - 11)} H${r1(cx - 26)}`,
-    `M${r1(cx - 28)} ${r1(wy - 33)} Q${r1(cx - 36)} ${r1(wy - 39)} ${r1(cx - 26)} ${r1(wy - 43)}`,
-    `M${r1(cx + 18)} ${r1(wy - 37)} Q${r1(cx + 27)} ${r1(wy - 42)} ${r1(cx + 36)} ${r1(wy - 40)}`,
-  ].join(" ");
-  return [
-    { mark: "shape", path: outerFlame, fill: "red", tint: "red", line: "solid", weight: 1.2, lens: ["all", "ships", "confession"] },
-    { mark: "shape", path: innerFlame, fill: "orange", tint: "orange", line: "solid", weight: 0.95, lens: ["all", "ships", "confession"] },
-    { mark: "shape", path: hull, fill: "red", tint: "red", line: "solid", weight: 1.3, lens: ["all", "ships", "confession"] },
-    { mark: "shape", path: details, tint: "red", line: "solid", weight: 0.9, lens: ["all", "ships", "confession"] },
-  ];
-}
-
-function flagshipSabinaShapes(cx, wy) {
-  const hull = [
-    `M${r1(cx - 49)} ${r1(wy - 16.5)}`,
-    `L${r1(cx - 26)} ${r1(wy - 13)}`,
-    `L${r1(cx - 18)} ${r1(wy - 9.5)}`,
-    `L${r1(cx + 28)} ${r1(wy - 9.5)}`,
-    `L${r1(cx + 43)} ${r1(wy - 13.5)}`,
-    `L${r1(cx + 34)} ${r1(wy)}`,
-    `L${r1(cx - 43)} ${r1(wy)}`,
-    "Z",
-  ].join(" ");
-  const gunports = [-24, -10, 4, 18]
-    .map((dx) => `M${r1(cx + dx - 2.2)} ${r1(wy - 6.8)} H${r1(cx + dx + 2.2)} V${r1(wy - 3.6)} H${r1(cx + dx - 2.2)} Z`)
-    .join(" ");
-  const sails = [
-    `M${r1(cx - 40)} ${r1(wy - 17)} L${r1(cx - 24)} ${r1(wy - 33)} L${r1(cx - 18)} ${r1(wy - 15)} Z`,
-    `M${r1(cx - 14)} ${r1(wy - 12)} Q${r1(cx - 4)} ${r1(wy - 20)} ${r1(cx - 11)} ${r1(wy - 28)} L${r1(cx + 8)} ${r1(wy - 27)} Q${r1(cx + 15)} ${r1(wy - 20)} ${r1(cx + 6)} ${r1(wy - 12)} Z`,
-    `M${r1(cx - 10)} ${r1(wy - 30)} Q${r1(cx - 3)} ${r1(wy - 35)} ${r1(cx - 8)} ${r1(wy - 40)} L${r1(cx + 5)} ${r1(wy - 39)} Q${r1(cx + 10)} ${r1(wy - 35)} ${r1(cx + 4)} ${r1(wy - 30)} Z`,
-    `M${r1(cx + 13)} ${r1(wy - 12)} Q${r1(cx + 21)} ${r1(wy - 19)} ${r1(cx + 15)} ${r1(wy - 26)} L${r1(cx + 31)} ${r1(wy - 25)} Q${r1(cx + 37)} ${r1(wy - 19)} ${r1(cx + 29)} ${r1(wy - 12)} Z`,
-    `M${r1(cx + 16)} ${r1(wy - 28)} L${r1(cx + 18)} ${r1(wy - 36)} L${r1(cx + 28)} ${r1(wy - 35)} L${r1(cx + 27)} ${r1(wy - 28)} Z`,
-    `M${r1(cx + 38)} ${r1(wy - 12)} L${r1(cx + 48)} ${r1(wy - 19)} L${r1(cx + 52)} ${r1(wy - 11)} Z`,
-  ].join(" ");
-  const rig = [
-    `M${r1(cx - 28)} ${r1(wy - 13)} V${r1(wy - 35)}`,
-    `M${r1(cx - 2)} ${r1(wy - 9)} V${r1(wy - 43)}`,
-    `M${r1(cx + 23)} ${r1(wy - 9)} V${r1(wy - 39)}`,
-    `M${r1(cx + 35)} ${r1(wy - 11)} L${r1(cx + 55)} ${r1(wy - 19)}`,
-    `M${r1(cx - 28)} ${r1(wy - 35)} L${r1(cx - 2)} ${r1(wy - 43)} L${r1(cx + 23)} ${r1(wy - 39)} L${r1(cx + 55)} ${r1(wy - 19)}`,
-    `M${r1(cx - 47)} ${r1(wy - 16)} V${r1(wy - 23)} M${r1(cx - 49.5)} ${r1(wy - 23)} H${r1(cx - 44.5)}`,
-  ].join(" ");
-  const flag = `M${r1(cx - 2)} ${r1(wy - 43)} L${r1(cx - 20)} ${r1(wy - 41)} L${r1(cx - 15)} ${r1(wy - 39)} L${r1(cx - 20)} ${r1(wy - 37)} L${r1(cx - 2)} ${r1(wy - 38)} Z`;
-  return [
-    { mark: "shape", path: sails, fill: "paper", tint: "green", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-    { mark: "shape", path: hull, fill: "green", tint: "green", line: "solid", weight: 1.35, lens: ["all", "ships"] },
-    { mark: "shape", path: gunports, fill: "paper", tint: "gold", line: "solid", weight: 0.75, lens: ["all", "ships"] },
-    { mark: "shape", path: rig, tint: "green", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: flag, fill: "gold", tint: "gold", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-  ];
-}
-
-function squadronSnowLadyShapes(cx, wy) {
-  const r1x = cx - 64;
-  const rescueHull = `M${r1(r1x - 13)} ${r1(wy - 8)} L${r1(r1x + 15)} ${r1(wy - 9)} L${r1(r1x + 11)} ${r1(wy - 3)} L${r1(r1x - 10)} ${r1(wy - 3)} Z`;
-  const rescueSail = `M${r1(r1x - 9)} ${r1(wy - 10)} L${r1(r1x - 1)} ${r1(wy - 26)} L${r1(r1x + 12)} ${r1(wy - 10)} Z`;
-  const p2x = cx - 22;
-  const prinHull = `M${r1(p2x - 18)} ${r1(wy - 7)} L${r1(p2x + 19)} ${r1(wy - 8)} L${r1(p2x + 14)} ${r1(wy)} L${r1(p2x - 15)} ${r1(wy)} Z`;
-  const prinSail = [
-    `M${r1(p2x - 12)} ${r1(wy - 9)} Q${r1(p2x - 5)} ${r1(wy - 17)} ${r1(p2x - 9)} ${r1(wy - 25)} L${r1(p2x + 2)} ${r1(wy - 24)} Q${r1(p2x + 7)} ${r1(wy - 17)} ${r1(p2x + 1)} ${r1(wy - 9)} Z`,
-    `M${r1(p2x + 6)} ${r1(wy - 9)} L${r1(p2x + 10)} ${r1(wy - 22)} L${r1(p2x + 20)} ${r1(wy - 9)} Z`,
-  ].join(" ");
-  const s3x = cx + 26;
-  const snowHull = `M${r1(s3x - 23)} ${r1(wy - 9)} L${r1(s3x + 23)} ${r1(wy - 10)} L${r1(s3x + 18)} ${r1(wy)} L${r1(s3x - 19)} ${r1(wy)} Z`;
-  const snowSail = [
-    `M${r1(s3x - 15)} ${r1(wy - 11)} Q${r1(s3x - 7)} ${r1(wy - 19)} ${r1(s3x - 12)} ${r1(wy - 26)} L${r1(s3x + 1)} ${r1(wy - 25)} Q${r1(s3x + 7)} ${r1(wy - 19)} ${r1(s3x)} ${r1(wy - 11)} Z`,
-    `M${r1(s3x - 11)} ${r1(wy - 28)} L${r1(s3x - 9)} ${r1(wy - 36)} L${r1(s3x)} ${r1(wy - 35)} L${r1(s3x - 1)} ${r1(wy - 28)} Z`,
-    `M${r1(s3x + 6)} ${r1(wy - 11)} Q${r1(s3x + 14)} ${r1(wy - 18)} ${r1(s3x + 9)} ${r1(wy - 26)} L${r1(s3x + 21)} ${r1(wy - 25)} Q${r1(s3x + 25)} ${r1(wy - 18)} ${r1(s3x + 19)} ${r1(wy - 11)} Z`,
-  ].join(" ");
-  const f4x = cx + 74;
-  const fancyHull = `M${r1(f4x - 14)} ${r1(wy - 8)} L${r1(f4x + 15)} ${r1(wy - 9)} L${r1(f4x + 11)} ${r1(wy - 2)} L${r1(f4x - 11)} ${r1(wy - 2)} Z`;
-  const fancySail = [
-    `M${r1(f4x - 10)} ${r1(wy - 10)} L${r1(f4x - 6)} ${r1(wy - 22)} L${r1(f4x - 1)} ${r1(wy - 10)} Z`,
-    `M${r1(f4x + 2)} ${r1(wy - 10)} L${r1(f4x + 4)} ${r1(wy - 28)} L${r1(f4x + 15)} ${r1(wy - 10)} Z`,
-  ].join(" ");
-  const masts = [
-    `M${r1(r1x)} ${r1(wy - 8)} V${r1(wy - 28)}`,
-    `M${r1(p2x - 4)} ${r1(wy - 7)} V${r1(wy - 28)} M${r1(p2x + 10)} ${r1(wy - 7)} V${r1(wy - 24)}`,
-    `M${r1(s3x - 6)} ${r1(wy - 9)} V${r1(wy - 39)} M${r1(s3x + 13)} ${r1(wy - 9)} V${r1(wy - 31)}`,
-    `M${r1(f4x - 6)} ${r1(wy - 8)} V${r1(wy - 24)} M${r1(f4x + 4)} ${r1(wy - 8)} V${r1(wy - 30)}`,
-  ].join(" ");
-  return [
-    { mark: "shape", path: `${rescueSail} ${fancySail}`, fill: "paper", tint: "teal", line: "solid", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: `${rescueHull} ${fancyHull}`, fill: "teal", tint: "teal", line: "solid", weight: 1.05, lens: ["all", "ships"] },
-    { mark: "shape", path: `${prinSail} ${snowSail}`, fill: "paper", tint: "blue", line: "solid", weight: 1.0, lens: ["all", "ships"] },
-    { mark: "shape", path: `${prinHull} ${snowHull}`, fill: "blue", tint: "blue", line: "solid", weight: 1.2, lens: ["all", "ships"] },
-    { mark: "shape", path: masts, tint: "blue", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-  ];
-}
-
-function callaoBattleShapes(cx, wy) {
-  const pirateCoords = [
-    [cx - 92, wy - 14, 0.54],
-    [cx - 73, wy - 10, 0.58],
-    [cx - 54, wy - 14, 0.55],
-    [cx - 35, wy - 10, 0.60],
-    [cx - 78, wy, 0.64],
-    [cx - 53, wy, 0.68],
-    [cx - 28, wy, 0.72],
-  ];
-  const pHulls = [];
-  const pSails = [];
-  for (const [x, y, s] of pirateCoords) {
-    pHulls.push(`M${r1(x - 10 * s)} ${r1(y - 4.5 * s)} H${r1(x + 11 * s)} L${r1(x + 8 * s)} ${r1(y)} H${r1(x - 8 * s)} Z`);
-    pSails.push(`M${r1(x - 6 * s)} ${r1(y - 5.5 * s)} Q${r1(x + 2 * s)} ${r1(y - 12 * s)} ${r1(x - 1 * s)} ${r1(y - 19 * s)} Q${r1(x + 7 * s)} ${r1(y - 13 * s)} ${r1(x + 8 * s)} ${r1(y - 5.5 * s)} Z`);
-  }
-  const fx = cx + 2;
-  const smokeCloud = [
-    `M${r1(fx - 11)} ${r1(wy - 21)} Q${r1(fx - 15)} ${r1(wy - 27)} ${r1(fx - 8)} ${r1(wy - 30)} Q${r1(fx - 5)} ${r1(wy - 36)} ${r1(fx + 2)} ${r1(wy - 33)} Q${r1(fx + 10)} ${r1(wy - 35)} ${r1(fx + 11)} ${r1(wy - 27)} Q${r1(fx + 15)} ${r1(wy - 22)} ${r1(fx + 7)} ${r1(wy - 20)} Q${r1(fx - 2)} ${r1(wy - 18)} ${r1(fx - 11)} ${r1(wy - 21)} Z`,
-  ].join(" ");
-  const volleyTrails = [
-    `M${r1(cx - 17)} ${r1(wy - 8)} Q${r1(cx + 2)} ${r1(wy - 12)} ${r1(cx + 21)} ${r1(wy - 9)}`,
-    `M${r1(cx - 15)} ${r1(wy - 14)} Q${r1(cx + 3)} ${r1(wy - 19)} ${r1(cx + 20)} ${r1(wy - 15)}`,
-    `M${r1(cx - 13)} ${r1(wy - 5)} L${r1(cx - 4)} ${r1(wy - 6)} M${r1(cx + 8)} ${r1(wy - 12)} L${r1(cx + 18)} ${r1(wy - 12)}`,
-  ].join(" ");
-  const cannonBalls = [
-    circlePath(cx - 1, wy - 10.5, 1.5),
-    circlePath(cx + 5, wy - 16.5, 1.5),
-  ].join(" ");
-  const galleonCoords = [
-    [cx + 36, wy, 0.90],
-    [cx + 64, wy - 5, 0.84],
-    [cx + 90, wy, 0.94],
-  ];
-  const gHulls = [];
-  const gSails = [];
-  const gMasts = [];
-  for (const [x, y, s] of galleonCoords) {
-    gHulls.push(`M${r1(x - 14 * s)} ${r1(y - 7.5 * s)} L${r1(x + 4 * s)} ${r1(y - 8 * s)} L${r1(x + 14 * s)} ${r1(y - 12 * s)} L${r1(x + 11 * s)} ${r1(y)} L${r1(x - 11 * s)} ${r1(y)} Z`);
-    gSails.push(
-      `M${r1(x - 9 * s)} ${r1(y - 10 * s)} Q${r1(x - 12 * s)} ${r1(y - 17 * s)} ${r1(x - 7 * s)} ${r1(y - 25 * s)} L${r1(x + 6 * s)} ${r1(y - 24 * s)} Q${r1(x + 2 * s)} ${r1(y - 17 * s)} ${r1(x + 5 * s)} ${r1(y - 10 * s)} Z`,
-      `M${r1(x - 6 * s)} ${r1(y - 27 * s)} Q${r1(x - 8 * s)} ${r1(y - 31 * s)} ${r1(x - 5 * s)} ${r1(y - 36 * s)} L${r1(x + 5 * s)} ${r1(y - 35 * s)} Q${r1(x + 2 * s)} ${r1(y - 31 * s)} ${r1(x + 4 * s)} ${r1(y - 27 * s)} Z`,
-    );
-    gMasts.push(`M${r1(x - 1 * s)} ${r1(y - 8 * s)} V${r1(y - 39 * s)} M${r1(x - 12 * s)} ${r1(y - 8 * s)} L${r1(x - 19 * s)} ${r1(y - 13 * s)}`);
-  }
-  return [
-    { mark: "shape", path: pSails.join(" "), fill: "paper", tint: "gold", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-    { mark: "shape", path: pHulls.join(" "), fill: "gold", tint: "orange", line: "solid", weight: 0.95, lens: ["all", "ships"] },
-    { mark: "shape", path: smokeCloud, fill: "paper", tint: "orange", line: "solid", weight: 0.85, lens: ["all", "ships"] },
-    { mark: "shape", path: volleyTrails, tint: "red", line: "dotted", weight: 1.05, lens: ["all", "ships"] },
-    { mark: "shape", path: cannonBalls, fill: "red", tint: "red", line: "solid", weight: 0.8, lens: ["all", "ships"] },
-    { mark: "shape", path: gSails.join(" "), fill: "paper", tint: "orange", line: "solid", weight: 0.95, lens: ["all", "ships"] },
-    { mark: "shape", path: gHulls.join(" "), fill: "orange", tint: "red", line: "solid", weight: 1.15, lens: ["all", "ships"] },
-    { mark: "shape", path: gMasts.join(" "), tint: "red", line: "solid", weight: 0.8, lens: ["all", "ships"] },
-  ];
-}
-
-function bretagneAndWreckShapes(cx, wy) {
-  const bx = cx - 22;
-  const bretHull = `M${r1(bx - 18)} ${r1(wy - 9)} L${r1(bx + 18)} ${r1(wy - 10)} L${r1(bx + 14)} ${r1(wy)} L${r1(bx - 15)} ${r1(wy)} Z`;
-  const bretSails = [
-    `M${r1(bx - 12)} ${r1(wy - 11)} Q${r1(bx - 5)} ${r1(wy - 19)} ${r1(bx - 10)} ${r1(wy - 28)} L${r1(bx + 1)} ${r1(wy - 27)} Q${r1(bx + 6)} ${r1(wy - 19)} ${r1(bx)} ${r1(wy - 11)} Z`,
-    `M${r1(bx + 5)} ${r1(wy - 11)} Q${r1(bx + 11)} ${r1(wy - 18)} ${r1(bx + 7)} ${r1(wy - 25)} L${r1(bx + 16)} ${r1(wy - 24)} Q${r1(bx + 20)} ${r1(wy - 18)} ${r1(bx + 15)} ${r1(wy - 11)} Z`,
-    `M${r1(bx - 9)} ${r1(wy - 30)} L${r1(bx - 7)} ${r1(wy - 36)} L${r1(bx + 1)} ${r1(wy - 35)} L${r1(bx)} ${r1(wy - 30)} Z`,
-  ].join(" ");
-  const consorts = [
-    [cx - 94, wy - 8, 0.72],
-    [cx - 72, wy - 1, 0.80],
-    [cx - 50, wy - 7, 0.74],
-  ];
-  const fHulls = [bretHull];
-  const fSails = [bretSails];
-  const fMasts = [`M${r1(bx - 5)} ${r1(wy - 9)} V${r1(wy - 39)} M${r1(bx + 10)} ${r1(wy - 9)} V${r1(wy - 29)}`];
-  for (const [x, y, s] of consorts) {
-    fHulls.push(`M${r1(x - 12 * s)} ${r1(y - 6 * s)} L${r1(x + 13 * s)} ${r1(y - 8 * s)} L${r1(x + 10 * s)} ${r1(y)} L${r1(x - 10 * s)} ${r1(y)} Z`);
-    fSails.push(`M${r1(x - 7 * s)} ${r1(y - 8 * s)} Q${r1(x - 1 * s)} ${r1(y - 16 * s)} ${r1(x - 5 * s)} ${r1(y - 24 * s)} L${r1(x + 5 * s)} ${r1(y - 23 * s)} Q${r1(x + 10 * s)} ${r1(y - 16 * s)} ${r1(x + 4 * s)} ${r1(y - 8 * s)} Z`);
-    fMasts.push(`M${r1(x - 1 * s)} ${r1(y - 7 * s)} V${r1(y - 27 * s)}`);
-  }
-  const squall = [
-    `M${r1(cx + 12)} ${r1(wy - 36)} L${r1(cx + 2)} ${r1(wy - 6)}`,
-    `M${r1(cx + 21)} ${r1(wy - 38)} L${r1(cx + 11)} ${r1(wy - 8)}`,
-    `M${r1(cx + 29)} ${r1(wy - 35)} L${r1(cx + 22)} ${r1(wy - 14)}`,
-  ].join(" ");
-  const sx = cx + 60;
-  const wreckHull = `M${r1(sx - 24)} ${r1(wy - 14)} L${r1(sx + 20)} ${r1(wy - 2)} L${r1(sx + 13)} ${r1(wy + 3)} L${r1(sx - 22)} ${r1(wy - 5)} Z`;
-  const tornSail = `M${r1(sx - 4)} ${r1(wy - 18)} L${r1(sx + 18)} ${r1(wy - 28)} L${r1(sx + 25)} ${r1(wy - 12)} L${r1(sx + 15)} ${r1(wy - 14)} L${r1(sx + 11)} ${r1(wy - 7)} Z`;
-  const snappedMast = [
-    `M${r1(sx - 3)} ${r1(wy - 8)} L${r1(sx - 11)} ${r1(wy - 29)}`,
-    `M${r1(sx - 11)} ${r1(wy - 29)} L${r1(sx + 20)} ${r1(wy - 28)}`,
-    `M${r1(sx - 32)} ${r1(wy)} Q${r1(sx - 18)} ${r1(wy - 12)} ${r1(sx - 8)} ${r1(wy - 2)} Q${r1(sx + 6)} ${r1(wy - 13)} ${r1(sx + 22)} ${r1(wy - 2)} Q${r1(sx + 32)} ${r1(wy - 10)} ${r1(sx + 36)} ${r1(wy + 1)}`,
-  ].join(" ");
-  return [
-    { mark: "shape", path: fSails.join(" "), fill: "paper", tint: "rose", line: "solid", weight: 0.95, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: fHulls.join(" "), fill: "rose", tint: "rose", line: "solid", weight: 1.15, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: fMasts.join(" "), tint: "rose", line: "solid", weight: 0.85, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: squall, tint: "red", line: "dashed", weight: 1.1, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: tornSail, fill: "paper", tint: "red", line: "solid", weight: 1.0, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: wreckHull, fill: "red", tint: "red", line: "solid", weight: 1.25, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: snappedMast, tint: "red", line: "solid", weight: 1.15, lens: ["all", "ships", "clues"] },
-  ];
-}
-
-// =============================================================================
-// SECTION II — ENGRAVED ASTROLABE TIME-SEAM SPINE & 6 ICONIC EMBLEMS (cx=700)
-// =============================================================================
-
-function astrolabeSpineBrackets(cx, rowCenters) {
-  const segs = [];
-  const xL = cx - 42;
-  const xR = cx + 42;
-  segs.push(
-    `M${xL} 468 V459 H${r1(xL + 8)}`,
-    `M${xR} 468 V459 H${r1(xR - 8)}`,
-    `M${xL} 826 V835 H${r1(xL + 8)}`,
-    `M${xR} 826 V835 H${r1(xR - 8)}`,
+// followed: the tours that touch a rope, by its id. The rope lights up when one of them is chosen.
+// Two tours touch every rope. They light only the pins where the riddles begin, or only the ends.
+function scene(ropes, followed, { begins, ends }, open) {
+  const own = (r, parts, ...more) => { const names = [...(followed.get(r.id) || []), ...more]; return names.length ? K.belongs(names.length > 1 ? names : names[0], parts) : parts; };
+  const first = [...new Set(ropes.map((r) => r.from))], pins = D.pins(LAST + 1, first), of = (state) => ropes.filter((r) => r.ends === state);
+  const begun = (part) => K.belongs(begins, part), start = (r) => own(r, R.turn(r.a, r.w), begins), marks = (r) => [...new Set([...r.clues, ...r.words])].filter((n) => n > r.from && n < r.to).map((n) => R.twine(r.line, D.pinX(n), D.pinX(n) > held(r) ? 3 : r.w));
+  // Where a worn rope ends and its one yarn begins.
+  const held = (r) => { const run = R.measure(r.line); return r.ends === "thread" ? R.stretch(r.line, run, 0, run.at(-1) - r.way.worn).at(-1)[0] + 6 : Infinity; };
+  const deep = of("tied").sort((a, b) => b.to - b.from - (a.to - a.from));
+  return group(
+    D.weather(open), D.horizon(), key(), D.bulwark(open), deep.map((r) => R.shadeOf(r.line, r.w * 1.1, [9, 13])), pins.shafts, begun(pins.firstShafts), deep.map((r) => [own(r, [R.laid(r.line, r.w), marks(r)]), start(r), own(r, R.turn(r.b, r.w), ends)]),
+    pins.handles, begun(pins.firstHandles), of("thread").map((r, i) => { const { fray, yarn, rope } = R.chafed(r.line, r.w, { seed: 31 + i, gap: r.way.worn }); return [own(r, [fray, yarn], ends), own(r, [rope, marks(r)]), start(r), own(r, R.turn(r.b, 2.6, 7), ends)]; }),
+    of("loose").map((r, i) => { const { fray, rope, open } = R.loose(r.line, r.w, { red: r.great ? 200 : 165, seed: 11 + i }); return [own(r, fray, ends), own(r, rope), own(r, open, ends), own(r, marks(r)), start(r)]; }), D.cap(), D.company(),
   );
-  for (let i = 0; i < rowCenters.length - 1; i++) {
-    const ym = (rowCenters[i] + rowCenters[i + 1]) / 2;
-    segs.push(
-      `M${xL} ${r1(ym - 14)} V${r1(ym + 14)} M${xL} ${r1(ym)} H${r1(xL + 6)}`,
-      `M${xR} ${r1(ym - 14)} V${r1(ym + 14)} M${xR} ${r1(ym)} H${r1(xR - 6)}`,
-    );
-  }
-  return [
-    { mark: "shape", path: segs.join(" "), tint: "gold", line: "solid", weight: 0.9 },
-  ];
 }
 
-function wristwatchEmblem(cx, cy) {
-  const straps = [
-    `M${r1(cx - 10)} ${r1(cy - 27)} H${r1(cx + 10)} L${r1(cx + 7.5)} ${r1(cy - 18)} H${r1(cx - 7.5)} Z`,
-    `M${r1(cx - 7.5)} ${r1(cy + 18)} H${r1(cx + 7.5)} L${r1(cx + 10)} ${r1(cy + 27)} H${r1(cx - 10)} Z`,
-    `M${r1(cx + 20.5)} ${r1(cy - 3.2)} H${r1(cx + 25)} V${r1(cy + 3.2)} H${r1(cx + 20.5)} Z`,
-  ].join(" ");
-  const ticks = [];
-  for (let i = 0; i < 12; i++) {
-    const a = i * 30 - 90;
-    const r0 = i % 3 === 0 ? 13.0 : 15.0;
-    const p0 = polar(cx, cy, r0, a);
-    const p1 = polar(cx, cy, 17.8, a);
-    ticks.push(`M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]}`);
-  }
-  const phantomHands = `M${r1(cx - 8)} ${r1(cy - 6.5)} L${r1(cx)} ${r1(cy)} L${r1(cx + 9.5)} ${r1(cy - 5.5)}`;
-  const glassCrack = `M${r1(cx - 12)} ${r1(cy + 12)} L${r1(cx - 3)} ${r1(cy + 3)} L${r1(cx + 2.5)} ${r1(cy - 1)} L${r1(cx + 11)} ${r1(cy - 12)}`;
-  return [
-    { mark: "shape", path: straps, fill: "gold", tint: "gold", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 21.5), fill: "paper", tint: "violet", line: "solid", weight: 1.55, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 18.2), tint: "violet", line: "solid", weight: 0.75, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: ticks.join(" "), tint: "violet", line: "solid", weight: 0.95, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: phantomHands, tint: "violet", line: "dashed", weight: 1.2, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: glassCrack, tint: "rose", line: "solid", weight: 1.15, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 2.6), fill: "paper", tint: "rose", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-  ];
+// ── Words ──
+// A name on its rope, turned as the rope runs there: clear above it (-1) or below it (1).
+function onRope(r, [x, y, side, more = 0], size) {
+  const run = R.measure(r.line), i = r.line.reduce((best, p, k) => (dist(p, [x, y]) < dist(r.line[best], [x, y]) ? k : best), 0), half = letters.typeWidth(r.name, size, true, size * 0.04) / 2 + 3;
+  const bit = R.stretch(r.line, run, run[i] - half, run[i] + half), [a, b] = [bit[0], bit.at(-1)], long = dist(a, b), u = [(b[0] - a[0]) / long, (b[1] - a[1]) / long];
+  // How far the rope strays from the straight line between the two ends of the word.
+  const stray = bit.map((p) => (p[1] - a[1]) * u[0] - (p[0] - a[0]) * u[1]), off = side < 0 ? Math.min(...stray) - r.w / 2 - 8 - more : Math.max(...stray) + r.w / 2 + size * 0.7 + 4 + more, mid = P.lerp(a, b, 0.5);
+  return { at: [mid[0] - u[1] * off, mid[1] + u[0] * off].map(round), angle: round((Math.atan2(u[1], u[0]) * 180) / Math.PI), size, kind: "warning" };
+}
+// Words beside a mark, in lines that all end or begin on the side of the mark.
+function lines(titles, text, [x, y], size, { wrap = 99, kind = "warning", from = 0 } = {}) {
+  letters.wrapped(text, wrap).forEach((line, i) => {
+    if (titles[line]) throw new Error(`${SHEET}: two lines read "${line}"`);
+    titles[line] = { at: [round(x + (from * letters.typeWidth(line, size * 0.94, true, size * 0.04)) / 2), round(y + i * size * 1.12)], size, kind };
+  });
 }
 
-function twinCabinetsEmblem(cx, cy) {
-  const outer = `M${r1(cx - 27)} ${r1(cy - 22)} H${r1(cx + 27)} V${r1(cy + 22)} H${r1(cx - 27)} Z`;
-  const leftDoor = `M${r1(cx - 25)} ${r1(cy - 20)} H${r1(cx - 1.5)} V${r1(cy + 20)} H${r1(cx - 25)} Z`;
-  const rightDoor = `M${r1(cx + 1.5)} ${r1(cy - 20)} H${r1(cx + 25)} V${r1(cy + 20)} H${r1(cx + 1.5)} Z`;
-  const detail = [
-    `M${r1(cx - 30)} ${r1(cy - 22)} H${r1(cx + 30)} M${r1(cx - 30)} ${r1(cy + 22)} H${r1(cx + 30)}`,
-    `M${r1(cx)} ${r1(cy - 22)} V${r1(cy + 22)}`,
-    `M${r1(cx - 21)} ${r1(cy + 14)} V${r1(cy - 6)} Q${r1(cx - 13)} ${r1(cy - 17)} ${r1(cx - 5)} ${r1(cy - 6)} V${r1(cy + 14)} Z`,
-    `M${r1(cx + 5)} ${r1(cy + 14)} V${r1(cy - 6)} Q${r1(cx + 13)} ${r1(cy - 17)} ${r1(cx + 21)} ${r1(cy - 6)} V${r1(cy + 14)} Z`,
-    circlePath(cx - 13, cy + 1, 2.4),
-    `M${r1(cx - 13)} ${r1(cy + 3.4)} L${r1(cx - 14.8)} ${r1(cy + 9)} H${r1(cx - 11.2)} Z`,
-    circlePath(cx + 13, cy + 1, 2.4),
-    `M${r1(cx + 13)} ${r1(cy + 3.4)} L${r1(cx + 11.2)} ${r1(cy + 9)} H${r1(cx + 14.8)} Z`,
-  ].join(" ");
-  return [
-    { mark: "shape", path: outer, fill: "paper", tint: "green", line: "solid", weight: 1.45, lens: ["all", "confession", "clues"] },
-    { mark: "shape", path: leftDoor, fill: "green", tint: "green", line: "solid", weight: 0.9, lens: ["all", "confession", "clues"] },
-    { mark: "shape", path: rightDoor, fill: "violet", tint: "violet", line: "solid", weight: 0.9, lens: ["all", "confession", "clues"] },
-    { mark: "shape", path: detail, tint: "green", line: "solid", weight: 0.95, lens: ["all", "confession", "clues"] },
-  ];
+// The room that each name takes, with its slant.
+function rooms(titles) {
+  return Object.entries(titles).map(([text, { at, size, angle = 0, kind }]) => ({ text, at, turn: (angle * Math.PI) / 180, half: letters.typeWidth(kind === "polity" ? text.toUpperCase() : text, size * 0.94, kind !== "polity", size * (kind === "polity" ? 0.12 : 0.04)) / 2, high: size * 0.62, low: size * 0.16 }));
+}
+// Whether a point lies on the words or nearer to them than the gap.
+function on(b, [x, y], gap) {
+  const [dx, dy] = [x - b.at[0], y - b.at[1]], c = Math.cos(b.turn), s = Math.sin(b.turn), [u, v] = [dx * c + dy * s, dy * c - dx * s];
+  return Math.abs(u) < b.half + gap && v > -b.high - gap && v < b.low + gap;
+}
+// No rope may run through words, and no name may lie on another.
+function clear(boxes, ropes) {
+  const faults = boxes.flatMap((b) => [
+    ...ropes.filter((r) => r.line.some((p) => on(b, p, r.w / 2 + 0.5))).map((r) => `the rope "${r.name}" runs through "${b.text}"`),
+    ...boxes.filter((o) => o !== b && times(27, (i) => { const d = ((i % 9) / 4 - 1) * o.half, rise = (o.high * Math.floor(i / 9)) / 2; return [o.at[0] + Math.cos(o.turn) * d, o.at[1] + Math.sin(o.turn) * d - rise]; }).some((p) => on(b, p, 2))).map((o) => `"${o.text}" lies on "${b.text}"`),
+  ]);
+  if (faults.length) throw new Error(`${SHEET}: ${faults.join("; ")}`);
 }
 
-function compassRoseEmblem(cx, cy) {
-  const ordDark = [];
-  const ordLight = [];
-  for (const ang of [-45, 45, 135, 225]) {
-    const tip = polar(cx, cy, 21.0, ang);
-    const l = polar(cx, cy, 5.6, ang - 45);
-    const r = polar(cx, cy, 5.6, ang + 45);
-    ordDark.push(`M${cx} ${cy} L${tip[0]} ${tip[1]} L${r[0]} ${r[1]} Z`);
-    ordLight.push(`M${cx} ${cy} L${tip[0]} ${tip[1]} L${l[0]} ${l[1]} Z`);
-  }
-  const cardDark = [];
-  const cardLight = [];
-  for (const ang of [-90, 0, 90, 180]) {
-    const tip = polar(cx, cy, 28.5, ang);
-    const l = polar(cx, cy, 6.8, ang - 45);
-    const r = polar(cx, cy, 6.8, ang + 45);
-    cardDark.push(`M${cx} ${cy} L${tip[0]} ${tip[1]} L${r[0]} ${r[1]} Z`);
-    cardLight.push(`M${cx} ${cy} L${tip[0]} ${tip[1]} L${l[0]} ${l[1]} Z`);
-  }
-  return [
-    { mark: "shape", path: circlePath(cx, cy, 29), fill: "paper", tint: "gold", line: "solid", weight: 1.45, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 24), tint: "gold", line: "dotted", weight: 0.95, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: ordLight.join(" "), fill: "paper", tint: "blue", line: "solid", weight: 0.8, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: ordDark.join(" "), fill: "blue", tint: "blue", line: "solid", weight: 0.9, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: cardLight.join(" "), fill: "paper", tint: "gold", line: "solid", weight: 0.95, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: cardDark.join(" "), fill: "gold", tint: "gold", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 3.8), fill: "paper", tint: "red", line: "solid", weight: 1.2, lens: ["all", "clues", "confession"] },
-  ];
+// ── The way from one riddle to the next ──
+// A tour runs back along its rope to a pin, along the rail, and out along the next rope.
+const lineLength = (line) => R.measure(line).at(-1);
+// The two ways from the stop on a rope to its pins, or the only one.
+const alongRope = (r) => { const run = R.measure(r.line), total = run.at(-1), out = [{ n: r.from, line: R.stretch(r.line, run, 0, Math.max(1, r.stop)).reverse() }]; return r.ends === "loose" ? out : [...out, { n: r.to, line: R.stretch(r.line, run, Math.min(total - 1, r.stop), total) }]; };
+function wayBetween(from, to) {
+  const all = from.flatMap((p) => to.map((q) => { const back = [...q.line].reverse(), rail = times(Math.abs(q.n - p.n) + 1, (i) => { const x = D.pinX(p.n + Math.sign(q.n - p.n) * i); return [x, D.CAP + D.sheer(x) - 4]; }); return { long: lineLength(p.line) + lineLength(back) + dist(rail[0], rail.at(-1)), via: [...R.thin(p.line, 60), ...rail.filter((_, i) => i % 3 === 0 || i === rail.length - 1), ...R.thin(back, 60)] }; }));
+  return all.sort((p, q) => p.long - q.long)[0].via.slice(1, -1).map((p) => p.map(Math.round)).filter((p, i, list) => !i || dist(p, list[i - 1]) > 5);
 }
 
-function caveMusketEmblem(cx, cy) {
-  const caveOuter = [
-    `M${r1(cx - 29)} ${r1(cy + 20)}`,
-    `L${r1(cx - 27)} ${r1(cy - 3)}`,
-    `Q${r1(cx - 24)} ${r1(cy - 24)} ${r1(cx)} ${r1(cy - 25)}`,
-    `Q${r1(cx + 24)} ${r1(cy - 24)} ${r1(cx + 27)} ${r1(cy - 3)}`,
-    `L${r1(cx + 29)} ${r1(cy + 20)}`,
-    "Z",
-  ].join(" ");
-  const caveRim = [
-    `M${r1(cx - 24)} ${r1(cy + 19)} L${r1(cx - 22)} ${r1(cy - 2)} Q${r1(cx - 19)} ${r1(cy - 18)} ${r1(cx)} ${r1(cy - 19)} Q${r1(cx + 19)} ${r1(cy - 18)} ${r1(cx + 22)} ${r1(cy - 2)} L${r1(cx + 24)} ${r1(cy + 19)}`,
-    `M${r1(cx - 15)} ${r1(cy - 14)} L${r1(cx - 5)} ${r1(cy - 12)} M${r1(cx + 4)} ${r1(cy - 14)} L${r1(cx + 14)} ${r1(cy - 12)}`,
-    `M${r1(cx - 29)} ${r1(cy + 20)} H${r1(cx + 29)}`,
-  ].join(" ");
-  const stock = [
-    `M${r1(cx - 22)} ${r1(cy + 14)}`,
-    `L${r1(cx - 20)} ${r1(cy + 4.5)}`,
-    `L${r1(cx - 8)} ${r1(cy + 2)}`,
-    `L${r1(cx + 4)} ${r1(cy - 3)}`,
-    `L${r1(cx + 5.5)} ${r1(cy + 1)}`,
-    `L${r1(cx - 7)} ${r1(cy + 6.5)}`,
-    `L${r1(cx - 15.5)} ${r1(cy + 15)}`,
-    "Z",
-  ].join(" ");
-  const barrel = [
-    `M${r1(cx - 6)} ${r1(cy + 1.5)} L${r1(cx + 22)} ${r1(cy - 10.5)}`,
-    `M${r1(cx - 5)} ${r1(cy + 3.8)} L${r1(cx + 23)} ${r1(cy - 8.2)}`,
-    `M${r1(cx - 5)} ${r1(cy + 1)} L${r1(cx - 7.5)} ${r1(cy - 4.5)} L${r1(cx - 3)} ${r1(cy - 5.5)}`,
-    `M${r1(cx - 7)} ${r1(cy + 6.5)} Q${r1(cx - 4)} ${r1(cy + 10.5)} ${r1(cx - 0.5)} ${r1(cy + 4.5)}`,
-  ].join(" ");
-  const emptyPan = circlePath(cx + 23, cy - 9.4, 2.6);
+// ── The signs, each beside its words ──
+const KEY = { x: 146, y: 268, step: 26, long: 48 };
+function key() {
+  const { x, y, step, long } = KEY, at = (i) => y + i * step, bow = (v, d) => smooth([[x, v], [x + long * 0.5, v + d], [x + long, v]], 6);
   return [
-    { mark: "shape", path: caveOuter, fill: "paper", tint: "gold", line: "solid", weight: 1.45, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: caveRim, tint: "gold", line: "solid", weight: 0.85, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: stock, fill: "orange", tint: "orange", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: barrel, tint: "gold", line: "solid", weight: 1.3, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: emptyPan, fill: "paper", tint: "red", line: "solid", weight: 1.1, lens: ["all", "clues", "confession"] },
+    Object.values(R.loose(smooth([[x, at(0) + 5], [x + 14, at(0) - 1], [x + long - 20, at(0) - 2]], 6), THIN + 1, { red: 18, seed: 5 })), Object.values(R.chafed(bow(at(1) + 4, -7), THIN + 1, { seed: 9, gap: 17 })),
+    R.laid(bow(at(2) - 4, 8), THIN + 1), R.turn([x + 1, at(2) - 4], THIN + 1, 6), R.turn([x + long - 1, at(2) - 4], THIN + 1, 6),
+    R.laid([[x, at(3)], [x + long * 0.5, at(3)], [x + long, at(3)]], THIN + 1), R.twine([[x, at(3)], [x + long, at(3)]], x + long / 2, THIN + 1),
   ];
 }
-
-function bearingNorthEmblem(cx, cy) {
-  const octPts = Array.from({ length: 8 }, (_, i) => polar(cx, cy, 23, i * 45 + 22.5));
-  const oct = `M${octPts[0][0]} ${octPts[0][1]} ` + octPts.slice(1).map((p) => `L${p[0]} ${p[1]}`).join(" ") + " Z";
-  const northSpear = `M${cx} ${r1(cy - 18)} L${r1(cx + 6)} ${cy} L${cx} ${r1(cy - 3.2)} L${r1(cx - 6)} ${cy} Z`;
-  const southTail = `M${cx} ${r1(cy + 18)} L${r1(cx + 5.2)} ${cy} L${cx} ${r1(cy + 3.2)} L${r1(cx - 5.2)} ${cy} Z`;
-  const cross = [
-    `M${r1(cx - 18)} ${cy} H${r1(cx - 7.5)} M${r1(cx + 7.5)} ${cy} H${r1(cx + 18)}`,
-    `M${r1(cx + 7.5)} ${r1(cy - 8.5)} V${r1(cy - 14.5)} L${r1(cx + 12)} ${r1(cy - 8.5)} V${r1(cy - 14.5)}`,
-  ].join(" ");
-  return [
-    { mark: "shape", path: oct, fill: "paper", tint: "teal", line: "solid", weight: 1.5, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 18), tint: "teal", line: "dotted", weight: 0.85, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: southTail, fill: "paper", tint: "teal", line: "solid", weight: 1.0, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: northSpear, fill: "teal", tint: "teal", line: "solid", weight: 1.1, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: cross, tint: "teal", line: "solid", weight: 0.95, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: circlePath(cx, cy, 2.5), fill: "gold", tint: "teal", line: "solid", weight: 0.9, lens: ["all", "clues", "confession"] },
-  ];
-}
-
-function openLoopEmblem(cx, cy) {
-  const openBand = annularBandPath(cx, cy, 14.5, 22.5, 24, 304, 36);
-  const tip = polar(cx, cy, 18.5, 318);
-  const b1 = polar(cx, cy, 25.0, 302);
-  const b2 = polar(cx, cy, 12.0, 302);
-  const arrowHead = `M${tip[0]} ${tip[1]} L${b1[0]} ${b1[1]} L${b2[0]} ${b2[1]} Z`;
-  const gapTicks = [
-    `M${polar(cx, cy, 12.5, 24).join(" ")} L${polar(cx, cy, 24.5, 24).join(" ")}`,
-    `M${cx} ${r1(cy - 6.5)} L${r1(cx + 6.5)} ${cy} L${cx} ${r1(cy + 6.5)} L${r1(cx - 6.5)} ${cy} Z`,
-  ].join(" ");
-  const closedBridge = openArcStrokePath(cx, cy, 18.5, -40, 22, 16);
-  return [
-    { mark: "shape", path: circlePath(cx, cy, 22.8), fill: "paper", tint: "violet", line: "none", lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: openBand, fill: "violet", tint: "violet", line: "solid", weight: 1.25, lens: ["all", "clues", "confession"], when: { hypothesis: "closed-loop", tint: "rose", weight: 1.55 } },
-    { mark: "shape", path: arrowHead, fill: "rose", tint: "rose", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: gapTicks, tint: "rose", line: "solid", weight: 1.05, lens: ["all", "clues", "confession"] },
-    { mark: "shape", path: closedBridge, tint: "red", line: "dashed", weight: 2.1, lens: ["all", "clues"], when: { hypothesis: "closed-loop", show: "only" } },
-  ];
-}
-
-// =============================================================================
-// SECTION III — FOOTER MOTIFS (Open Flight Crest & Pearl Islands Scallop)
-// =============================================================================
-
-function openReturnCrestShapes(cx, cy) {
-  const openRing = openArcStrokePath(cx, cy, 21, 35, 325, 28);
-  const closedArc = openArcStrokePath(cx, cy, 21, -32, 32, 12);
-  const plane = [
-    `M${r1(cx - 13)} ${r1(cy + 4)}`,
-    `L${r1(cx + 14)} ${r1(cy - 6)}`,
-    `L${r1(cx + 3)} ${r1(cy + 2)}`,
-    `L${r1(cx + 8)} ${r1(cy + 11)}`,
-    `L${r1(cx - 2)} ${r1(cy + 4)}`,
-    `L${r1(cx - 9)} ${r1(cy + 9)}`,
-    "Z",
-  ].join(" ");
-  const horizon = `M${r1(cx - 18)} ${r1(cy + 13)} Q${r1(cx)} ${r1(cy + 9)} ${r1(cx + 18)} ${r1(cy + 13)}`;
-  return [
-    { mark: "shape", path: circlePath(cx, cy, 22), fill: "paper", tint: "gold", line: "none" },
-    { mark: "shape", path: openRing, tint: "gold", line: "solid", weight: 1.5, when: { hypothesis: "closed-loop", tint: "rose" } },
-    { mark: "shape", path: closedArc, tint: "red", line: "dashed", weight: 1.8, when: { hypothesis: "closed-loop", show: "only" } },
-    { mark: "shape", path: plane, fill: "rose", tint: "rose", line: "solid", weight: 1.05 },
-    { mark: "shape", path: horizon, tint: "blue", line: "dotted", weight: 1.0 },
-  ];
-}
-
-function pearlIslandsShellShapes(cx, cy) {
-  const shell = [
-    `M${r1(cx - 8)} ${r1(cy + 16)}`,
-    `L${r1(cx - 25)} ${r1(cy - 2)}`,
-    `Q${r1(cx - 23)} ${r1(cy - 17)} ${r1(cx - 11)} ${r1(cy - 19)}`,
-    `Q${r1(cx)} ${r1(cy - 24)} ${r1(cx + 11)} ${r1(cy - 19)}`,
-    `Q${r1(cx + 23)} ${r1(cy - 17)} ${r1(cx + 25)} ${r1(cy - 2)}`,
-    `L${r1(cx + 8)} ${r1(cy + 16)}`,
-    "Z",
-  ].join(" ");
-  const ribs = [
-    `M${r1(cx)} ${r1(cy + 14)} L${r1(cx - 19)} ${r1(cy - 6)}`,
-    `M${r1(cx)} ${r1(cy + 14)} L${r1(cx - 10)} ${r1(cy - 15)}`,
-    `M${r1(cx)} ${r1(cy + 14)} V${r1(cy - 18)}`,
-    `M${r1(cx)} ${r1(cy + 14)} L${r1(cx + 10)} ${r1(cy - 15)}`,
-    `M${r1(cx)} ${r1(cy + 14)} L${r1(cx + 19)} ${r1(cy - 6)}`,
-    `M${r1(cx)} ${r1(cy - 15)} V${r1(cy - 9)} M${r1(cx - 3)} ${r1(cy - 12)} H${r1(cx + 3)}`,
-  ].join(" ");
-  const pearls = [
-    circlePath(cx - 9, cy + 1, 3.8),
-    circlePath(cx, cy - 3, 4.4),
-    circlePath(cx + 9, cy + 1, 3.8),
-  ].join(" ");
-  const waves = `M${r1(cx - 26)} ${r1(cy + 19)} Q${r1(cx - 13)} ${r1(cy + 15)} ${r1(cx)} ${r1(cy + 19)} Q${r1(cx + 13)} ${r1(cy + 23)} ${r1(cx + 26)} ${r1(cy + 19)}`;
-  return [
-    { mark: "shape", path: shell, fill: "gold", tint: "gold", line: "solid", weight: 1.3, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: ribs, tint: "gold", line: "solid", weight: 0.85, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: pearls, fill: "paper", tint: "gold", line: "solid", weight: 1.15, lens: ["all", "ships", "clues"] },
-    { mark: "shape", path: waves, tint: "teal", line: "solid", weight: 1.05, lens: ["all", "ships", "clues"] },
-  ];
-}
-
-// =============================================================================
-// PURE VISUAL LAYOUT MAPS (positions, boxes, shapes, tints, weights, routes)
-// =============================================================================
-
-const POSTURE_BADGE_LAYOUT = {
-  all: {
-    box: [924, 64, 213, 58],
-    shape: "box",
-    tint: "gold",
-    weight: 1.75,
-    size: 12.5,
-    when: { hypothesis: "closed-loop", weight: 1.0, alpha: 0.45 },
-  },
-  "closed-loop": {
-    box: [1153, 64, 213, 58],
-    shape: "box",
-    tint: "rose",
-    line: "dashed",
-    weight: 1.35,
-    size: 12.5,
-    when: { hypothesis: "closed-loop", tint: "red", line: "solid", weight: 2.2 },
-  },
-};
-
-const CARD_LAYOUT = {
-  // Stream 1
-  "sh-santa-charita": { box: [36, 234, 236, 46], shape: "round", tint: "blue", size: 11.5 },
-  "sh-new-ark": { box: [309, 234, 236, 46], shape: "box", tint: "blue", size: 11.5 },
-  "sh-windward": { box: [582, 234, 236, 46], shape: "round", tint: "teal", weight: 1.4, size: 11.5 },
-  "sh-magdelena": { box: [855, 234, 236, 46], shape: "box", tint: "blue", size: 11.5 },
-  "sh-castillo": { box: [1128, 234, 236, 46], shape: "box", line: "dashed", tint: "red", size: 11.5 },
-  // Stream 2
-  "sh-vincente-sabina": { box: [36, 360, 302, 48], shape: "round", tint: "green", weight: 1.45, size: 11.5 },
-  "sh-snow-lady": { box: [378, 360, 302, 48], shape: "box", tint: "blue", size: 11.5 },
-  "sh-pacific-seven": { box: [720, 360, 302, 48], shape: "round", tint: "orange", size: 11.5 },
-  "sh-solo-sloop": { box: [1062, 360, 302, 48], shape: "box", line: "dashed", tint: "red", size: 11.5 },
-  // Confession Left Column
-  "cl-preface-michet": { box: [34, 458, 546, 54], shape: "page", align: "left", tint: "red", size: 11.5 },
-  "cl-sabina-swap": { box: [34, 523, 546, 54], shape: "page", align: "left", tint: "green", size: 11.5 },
-  "cl-jaime-stowaway": { box: [34, 588, 546, 54], shape: "page", align: "left", tint: "orange", size: 11.5 },
-  "cl-dobkin-vote": { box: [34, 653, 546, 54], shape: "page", align: "left", tint: "gold", size: 11.5 },
-  "cl-azuka-papers": { box: [34, 718, 546, 54], shape: "page", align: "left", tint: "teal", size: 11.5 },
-  "cl-capo-casuistry": { box: [34, 783, 546, 54], shape: "page", align: "left", tint: "red", size: 11.5 },
-  // Time-Seam Right Column
-  "cl-chicken-loop": { box: [820, 458, 546, 54], shape: "round", align: "left", tint: "violet", size: 11.5, when: { hypothesis: "closed-loop", tint: "rose", weight: 2.3 } },
-  "cl-parish-name-slip": { box: [820, 523, 546, 54], shape: "round", align: "left", tint: "violet", size: 11.5 },
-  "cl-lesage-hole": { box: [820, 588, 546, 54], shape: "round", align: "left", tint: "rose", size: 11.5, when: { hypothesis: "closed-loop", tint: "red", weight: 2.3 } },
-  "cl-valentin-musket": { box: [820, 653, 546, 54], shape: "round", align: "left", tint: "gold", size: 11.5, when: { hypothesis: "closed-loop", tint: "rose", weight: 2.3 } },
-  "cl-hoodahs-slip": { box: [820, 718, 546, 54], shape: "round", align: "left", tint: "teal", size: 11.5 },
-  "cl-anachronisms": { box: [820, 783, 546, 54], shape: "round", align: "left", tint: "violet", size: 11.5 },
-  // Footer
-  "hyp-banner-open": { box: [110, 870, 566, 56], shape: "box", align: "left", tint: "gold", weight: 1.35, size: 11.5, when: { hypothesis: "closed-loop", show: "hide" } },
-  "hyp-banner-closed": { box: [110, 870, 566, 56], shape: "box", align: "left", tint: "rose", line: "dashed", weight: 1.6, size: 11.5, when: { hypothesis: "closed-loop", show: "only" } },
-  "cl-burt-pearls": { box: [792, 870, 574, 56], shape: "round", align: "left", tint: "gold", weight: 1.35, size: 11.5 },
-};
-
-const LINK_LAYOUT = {
-  "blnk-01-sh-santa-charita-to-sh-new-ark": { bend: "straight", arrow: "end", tint: "blue", weight: 1.35 },
-  "blnk-02-sh-new-ark-to-sh-windward": { bend: "straight", arrow: "end", tint: "teal", weight: 1.35 },
-  "blnk-03-sh-windward-to-sh-magdelena": { bend: "straight", arrow: "end", tint: "blue", weight: 1.35 },
-  "blnk-04-sh-magdelena-to-sh-castillo": { bend: "straight", arrow: "end", tint: "red", weight: 1.35 },
-  "blnk-05-sh-vincente-sabina-to-sh-snow-lady": { bend: "straight", arrow: "end", tint: "blue", weight: 1.35 },
-  "blnk-06-sh-snow-lady-to-sh-pacific-seven": { bend: "straight", arrow: "end", tint: "orange", weight: 1.35 },
-  "blnk-07-sh-pacific-seven-to-sh-solo-sloop": { bend: "straight", arrow: "end", tint: "red", weight: 1.35 },
-  "blnk-08-cl-preface-michet-to-cl-chicken-loop": { bend: "straight", arrow: "both", tint: "red", line: "dotted", weight: 1.25 },
-  "blnk-09-cl-sabina-swap-to-cl-parish-name-slip": { bend: "straight", arrow: "both", tint: "green", line: "dotted", weight: 1.25 },
-  "blnk-10-cl-jaime-stowaway-to-cl-lesage-hole": { bend: "straight", arrow: "both", tint: "rose", line: "dotted", weight: 1.25 },
-  "blnk-11-cl-dobkin-vote-to-cl-valentin-musket": { bend: "straight", arrow: "both", tint: "gold", line: "dotted", weight: 1.25 },
-  "blnk-12-cl-azuka-papers-to-cl-hoodahs-slip": { bend: "straight", arrow: "both", tint: "teal", line: "dotted", weight: 1.25 },
-  "blnk-13-cl-capo-casuistry-to-cl-anachronisms": { bend: "straight", arrow: "both", tint: "violet", line: "dotted", weight: 1.25 },
-  "blnk-14-sh-santa-charita-to-cl-burt-pearls": { via: [[26, 257], [26, 933], [1079, 933]], bend: "elbow", arrow: "end", tint: "gold", line: "dashed", weight: 1.4 },
-  "blnk-15-sh-castillo-to-cl-jaime-stowaway": { via: [[1375, 257], [1375, 417], [30, 417], [30, 615]], bend: "elbow", arrow: "end", tint: "orange", line: "dashed", weight: 1.4 },
-  "blnk-16-sh-solo-sloop-to-cl-lesage-hole": { via: [[1370, 384], [1370, 615]], bend: "elbow", arrow: "end", tint: "rose", line: "dashed", weight: 1.4 },
-};
-
-const HEADING_LAYOUT = {
-  "hd-key": { at: [470, 42], style: "heading", anchor: "start", size: 11.5 },
-  "hd-readings": { at: [924, 42], style: "heading", anchor: "start", tint: "rose", size: 11.5 },
-  "cap-readings": { at: [1145, 142], style: "caption", anchor: "middle", tint: "rose", size: 11.5 },
-  "hd-sec1": { at: [700, 176], style: "heading", anchor: "middle", tint: "blue", size: 12 },
-  "cap-sec1": { at: [700, 299], style: "caption", anchor: "middle", tint: "blue", size: 11 },
-  "hd-sec2": { at: [700, 430], style: "heading", anchor: "middle", tint: "red", size: 12 },
-  "cap-sec2-left": { at: [307, 447], style: "caption", anchor: "middle", tint: "red", size: 11 },
-  "cap-sec2-mid": { at: [700, 447], style: "caption", anchor: "middle", tint: "gold", size: 11 },
-  "cap-sec2-right": { at: [1093, 447], style: "caption", anchor: "middle", tint: "violet", size: 11 },
-  "hd-sec3": { at: [700, 857], style: "heading", anchor: "middle", tint: "gold", size: 12 },
-};
-
-const KEY_ITEM_STYLE = {
-  "key-1": { tint: "blue" },
-  "key-2": { tint: "orange" },
-  "key-3": { tint: "green" },
-  "key-4": { tint: "red" },
-  "key-5": { tint: "gold" },
-  "key-6": { tint: "violet" },
-  "key-7": { line: "solid", arrow: true, tint: "blue" },
-  "key-8": { line: "dashed", arrow: true, tint: "rose" },
-};
-
-const REGION_BOX = {
-  "bd-reg-ships": [34, 166, 1332, 246],
-  "bd-reg-confession": [34, 424, 1332, 416],
-  "bd-reg-footer": [34, 850, 1332, 80],
-};
-
-const TOUR_TINT = ["#235480", "#874009", "#9a2d22", "#623878"];
-
-// =============================================================================
-// MAIN BUILDER
-// =============================================================================
 
 function buildLedgerBoard(outBase) {
-  const dir = resolveSheetDir("pirate-freedom-board", outBase);
-  const { group, sheet, buildSourceIndex } = loadPirateFreedomSheet("pirate-freedom-board");
-  const st = group.structures;
-  const src = buildSourceIndex(sheet.sources);
-
-  const scopedItems = scopeFilter(st.items, sheet.scope.item_ids);
-  const itemCardMark = (item) => {
-    const lay = CARD_LAYOUT[item.id];
-    if (!lay) throw new Error(`Missing CARD_LAYOUT for ${item.id}`);
-    const { box, when, ...style } = lay;
-    return {
-      mark: "card",
-      id: item.id,
-      name: item.name,
-      box,
-      title: item.title,
-      text: item.text,
-      ...style,
-      locator: item.locator,
-      note: item.note,
-      refs: src.refs(item.refs),
-      ...(item.lens_ids ? { lens: item.lens_ids } : {}),
-      ...(when ? { when } : {}),
-    };
-  };
-
-  const linkMark = (lk) => {
-    const lay = LINK_LAYOUT[lk.id];
-    if (!lay) throw new Error(`Missing LINK_LAYOUT for ${lk.id}`);
-    return {
-      mark: "link",
-      from: lk.from_id,
-      to: lk.to_id,
-      ...(lay.via ? { via: lay.via } : {}),
-      bend: lay.bend,
-      arrow: lay.arrow,
-      tint: lay.tint,
-      ...(lay.line ? { line: lay.line } : {}),
-      weight: lay.weight,
-      ...(lk.lens_ids ? { lens: lk.lens_ids } : {}),
-      ...(lk.focus_item_id ? { onFocus: lk.focus_item_id } : {}),
-    };
-  };
-
-  const spec = [];
-
-  // LAYER 1: OPEN-PARCHMENT RULES & SCULPTED MARITIME / TIME-SEAM MOTIFS
-  spec.push(
-    { mark: "rule", points: [[470, 52], [902, 52]], tint: "gold", line: "dotted", weight: 1.1 },
-    { mark: "rule", points: [[924, 52], [1366, 52]], tint: "rose", line: "solid", weight: 1.1 },
-    { mark: "rule", points: [[34, 172], [500, 172]], tint: "blue", line: "solid", weight: 1.05, lens: ["all", "ships"] },
-    { mark: "rule", points: [[900, 172], [1366, 172]], tint: "orange", line: "solid", weight: 1.05, lens: ["all", "ships"] },
-    { mark: "rule", points: [[36, 296], [516, 296]], tint: "blue", line: "dotted", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "rule", points: [[884, 296], [1364, 296]], tint: "orange", line: "dotted", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: waveHorizonPath(38, 1362, 228.5, 28, 2.0), tint: "blue", line: "dotted", weight: 0.9, lens: ["all", "ships"] },
-    { mark: "shape", path: waveHorizonPath(38, 1362, 354.5, 28, 2.0), tint: "teal", line: "dotted", weight: 0.9, lens: ["all", "ships"] },
-    ...brigSantaCharitaShapes(154, 228),
-    ...merchantNewArkShapes(427, 228),
-    ...cutterWindwardJibShapes(700, 228),
-    ...frigateMagdelenaShapes(973, 228),
-    ...burningGalleyCastilloShapes(1246, 228),
-    ...flagshipSabinaShapes(187, 354),
-    ...squadronSnowLadyShapes(529, 354),
-    ...callaoBattleShapes(871, 354),
-    ...bretagneAndWreckShapes(1213, 354),
-    { mark: "rule", points: [[34, 426], [462, 426]], tint: "red", line: "solid", weight: 1.05, lens: ["all", "confession"] },
-    { mark: "rule", points: [[938, 426], [1366, 426]], tint: "violet", line: "solid", weight: 1.05, lens: ["all", "clues"] },
-    ...astrolabeSpineBrackets(700, [485, 550, 615, 680, 745, 810]),
-    { mark: "rule", points: [[700, 514], [700, 526]], tint: "gold", line: "dotted", weight: 1.2 },
-    { mark: "rule", points: [[700, 574], [700, 584]], tint: "gold", line: "dotted", weight: 1.2 },
-    { mark: "rule", points: [[700, 646], [700, 653]], tint: "gold", line: "dotted", weight: 1.2 },
-    { mark: "rule", points: [[700, 706], [700, 720]], tint: "gold", line: "dotted", weight: 1.2 },
-    { mark: "rule", points: [[700, 770], [700, 785]], tint: "gold", line: "dotted", weight: 1.2 },
-    ...wristwatchEmblem(700, 485),
-    ...twinCabinetsEmblem(700, 550),
-    ...compassRoseEmblem(700, 615),
-    ...caveMusketEmblem(700, 680),
-    ...bearingNorthEmblem(700, 745),
-    ...openLoopEmblem(700, 810),
-    { mark: "rule", points: [[34, 853], [516, 853]], tint: "rose", line: "solid", weight: 1.05 },
-    { mark: "rule", points: [[884, 853], [1366, 853]], tint: "gold", line: "solid", weight: 1.05 },
-    ...openReturnCrestShapes(74, 898),
-    ...pearlIslandsShellShapes(748, 898),
-  );
-
-  // LAYER 2: MASTHEAD READING POSTURE SUMMARY BADGES
-  for (const m of sheet.modes) {
-    const lay = POSTURE_BADGE_LAYOUT[m.id];
-    spec.push({
-      mark: "card",
-      box: lay.box,
-      title: m.summary_title,
-      text: m.summary_text,
-      shape: lay.shape,
-      tint: lay.tint,
-      ...(lay.line ? { line: lay.line } : {}),
-      weight: lay.weight,
-      size: lay.size,
-      when: lay.when,
-    });
+  const dir = resolveSheetDir(SHEET, outBase), source = loadSourceGroup(GROUP), { sheet } = loadPirateFreedomSheet(SHEET);
+  const threads = new Map(source.structures.epistemic_threads.map((t) => [t.id, t])), { say } = sheetWords(source, SHEET);
+  const ropes = lay(threads, sheet), byId = new Map(ropes.map((r) => [r.id, r])), titles = {}, settlements = {}, passages = new Map();
+  const chapter = (n) => (n ? `${say("chapter")} ${n}` : say("preface")), pinned = (n, name) => `${n ? `${chapter(n)}:` : say("preface-stop")} ${name}`;
+  for (const r of ropes) {
+    const { word, free, stop } = r.way, size = r.great ? GREAT : SMALL, run = R.measure(r.line), back = { tied: stop ?? 0.5 * run.at(-1), thread: r.way.worn, loose: 0 }[r.ends];
+    r.stop = run.at(-1) - back;
+    settlements[r.name] = { at: R.stretch(r.line, run, 0, Math.max(1, r.stop)).at(-1).map(round), minZoom: 16, kind: "illustrated" };
+    // The tours of first clues and last words stop where a rope is made fast to its pin.
+    r.places = { clue: pinned(r.from, r.name), last: r.ends === "tied" ? pinned(r.to, r.name) : r.name };
+    settlements[r.places.clue] = { at: r.a.map(round), minZoom: 16, kind: "illustrated" };
+    if (r.ends === "tied") settlements[r.places.last] = { at: r.b.map(round), minZoom: 16, kind: "illustrated" };
+    if (free) lines(titles, r.name, free, size, { wrap: r.way.wrap, from: r.way.from }); else titles[r.name] = onRope(r, word, size);
   }
+  // Every tenth number says what it counts, and so do the first and the last.
+  for (let n = 0; n <= LAST; n++) titles[n % 10 && n > 1 && n < LAST ? String(n) : chapter(n)] = { at: [D.pinX(n), round(D.CAP + D.sheer(D.pinX(n)) + 20)], size: n ? 13.4 : 12.2, kind: "plain" };
+  ["key-loose", "key-thread", "key-tied", "key-clue"].forEach((id, i) => lines(titles, say(id), [KEY.x + KEY.long + 24, KEY.y + i * KEY.step + 5], 15, { kind: "plain", from: 1 }));
+  lines(titles, say("ends"), [1180, 252], 15, { kind: "plain", wrap: 29 });
+  Object.assign(titles, { [sheet.name]: { at: [300, 128], size: 52, kind: "polity" }, [sheet.title]: { at: [300, 166], size: 22, kind: "plain" }, [sheet.author]: { at: [300, 190], size: 15.5, kind: "plain" } });
 
-  // LAYER 3: SECTION I — VESSEL CARDS & CUSTODY LINKS
-  const stream1Items = scopedItems.filter((it) => it.ext?.stream === "command-line");
-  const stream2Items = scopedItems.filter((it) => it.ext?.stream === "fleet-line");
-  const custodyLinks = st.links.filter((lk) => lk.kind === "vessel_custody");
-  spec.push(
-    ...stream1Items.map(itemCardMark),
-    ...custodyLinks.slice(0, 4).map(linkMark),
-    ...stream2Items.map(itemCardMark),
-    ...custodyLinks.slice(4).map(linkMark),
-  );
+  const boxes = rooms(titles), open = (line) => !boxes.some((b) => times(9, (i) => P.lerp(line[0], line.at(-1), i / 8)).some((p) => on(b, p, 3)));
+  clear(boxes, ropes);
 
-  // LAYER 4: SECTION II — CONFESSION PAGES, TIME-SEAM PILLS & HORIZONTAL RAYS
-  const leftItems = scopedItems.filter((it) => it.ext?.stream === "confession-left");
-  const rightItems = scopedItems.filter((it) => it.ext?.stream === "clues-right");
-  const pairedLinks = st.links.filter((lk) => lk.kind === "confession_clue_pair");
-  spec.push(
-    ...leftItems.map(itemCardMark),
-    ...rightItems.map(itemCardMark),
-    ...pairedLinks.map(linkMark),
-  );
-
-  // LAYER 5: SECTION III — FOOTER CARDS & FOCUS TRACE LINKS
-  const footerItems = scopedItems.filter((it) => it.ext?.stream === "footer-left" || it.ext?.stream === "footer-right");
-  const focusLinks = st.links.filter((lk) => lk.kind === "cross_section_trace");
-  spec.push(
-    ...footerItems.map(itemCardMark),
-    ...focusLinks.map(linkMark),
-  );
-
-  // LAYER 6: MASTHEAD KEY, ROMAN-NUMERAL SECTION HEADINGS & STREAM CAPTIONS
-  const headingById = new Map(sheet.headings.map((h) => [h.id, h]));
-  const textMark = (id) => {
-    const h = headingById.get(id);
-    const lay = HEADING_LAYOUT[id];
-    return {
-      mark: "text",
-      at: lay.at,
-      text: h.text,
-      style: lay.style,
-      anchor: lay.anchor,
-      ...(lay.tint ? { tint: lay.tint } : {}),
-      size: lay.size,
-      ...(h.lens_ids ? { lens: h.lens_ids } : {}),
-    };
-  };
-
-  spec.push(
-    textMark("hd-key"),
-    {
-      mark: "key",
-      at: [470, 62],
-      columns: 2,
-      width: 216,
-      size: 11.5,
-      items: sheet.key_entries.map((entry) => ({
-        text: entry.text,
-        ...KEY_ITEM_STYLE[entry.id],
-      })),
-    },
-    textMark("hd-readings"),
-    textMark("cap-readings"),
-    textMark("hd-sec1"),
-    textMark("cap-sec1"),
-    textMark("hd-sec2"),
-    textMark("cap-sec2-left"),
-    textMark("cap-sec2-mid"),
-    textMark("cap-sec2-right"),
-    textMark("hd-sec3"),
-  );
-
-  const scopedHypotheses = scopeFilter(st.hypotheses, sheet.scope.hypothesis_ids);
-
-  const geography = {
-    chart: "diagram",
-    archetype: "board",
-    brief: sheet.brief,
-    cartouche: [242, 92],
-    subtitle: sheet.subtitle,
-    note: sheet.note,
-    sources: src.list,
-    hypotheses: scopedHypotheses.map((h) => ({
-      id: h.id,
-      label: h.label,
-      default: h.default,
-      note: h.note,
-    })),
-    spec,
-    dynamic: {
-      defaultMode: sheet.default_mode,
-      modes: sheet.modes.map((m) => ({ id: m.id, label: m.label, note: m.note })),
-      lenses: st.lenses.map((l) => ({
-        id: l.id,
-        label: l.label,
-        ...(l.note ? { note: l.note } : {}),
-      })),
-      presets: sheet.presets.map((p) => ({
-        id: p.id,
-        label: p.label,
-        ...(p.lens_id ? { lens: p.lens_id } : {}),
-        ...(p.mode ? { mode: p.mode } : {}),
-        ...(p.hypothesis_id ? { hypothesis: p.hypothesis_id } : {}),
-        ...(p.focus_id ? { focusId: p.focus_id } : {}),
-        note: p.note,
-      })),
-      clickAction: sheet.click_action,
-    },
-  };
-
-  const places = {
-    settlements: {},
-    titles: {},
-    regions: Object.fromEntries(sheet.region_labels.map((r) => [r.label, REGION_BOX[r.id]])),
-  };
-
-  const bookSrc = buildSourceIndex([], { autoAdd: true });
-  const routes = sheetTours(group, "pirate-freedom-board").map((tour, idx) => {
-    const visits = tour.stops.map((v) => ({
-      id: v.id,
-      place: v.place,
-      label: v.label,
-      locator: v.locator,
-      note: v.note,
-      refs: bookSrc.refs(v.refs),
-    }));
-    return {
-      name: tour.name,
-      ...(tour.major ? { major: true } : {}),
-      tint: TOUR_TINT[idx],
-      time: tour.time,
-      note: tour.note,
-      refs: bookSrc.refs(tour.refs),
-      stops: visits.map((v) => v.place),
-      visits,
-    };
+  const src = buildSourceIndex(source), about = buildSourceIndex(source, sheet.sources);
+  const ropeOf = (stop) => byId.get(stop.id.split("/")[1]), placeOf = (stop) => ropeOf(stop).places[stop.id.split("/")[0]] || ropeOf(stop).name;
+  const exits = (stop) => { const r = ropeOf(stop), place = placeOf(stop); return place === r.name ? alongRope(r) : [place === r.places.clue ? { n: r.from, line: [r.a, r.a] } : { n: r.to, line: [r.b, r.b] }]; };
+  const routes = sheetTours(source, SHEET).map((tour) => {
+    const visits = tour.stops.map((stop) => {
+      const [way, id] = stop.id.split("/"), t = threads.get(id), first = way === "clue";
+      return { id: stop.id, place: placeOf(stop), label: way === "clue" || way === "last" ? `${say(way)} ${t.title}` : t.title, locator: first ? t.planted_locator : t.payoff_locator, note: stop.note || (first ? t.surface_claim : t.textual_evidence), refs: src.refs(t.refs) };
+    });
+    tour.stops.slice(1).forEach((stop, i) => {
+      const [from, to] = [tour.stops[i], stop].map(placeOf);
+      if (!passages.has(`${to}>${from}`)) passages.set(`${from}>${to}`, { from, to, via: wayBetween(exits(tour.stops[i]), exits(stop)), mode: "sea" });
+    });
+    return { name: tour.name, tint: TRAIL[tour.id], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
   });
 
-  const book = {
-    title: sheet.title,
-    series: sheet.title,
-    limits: sheet.books[0].limits,
-    sources: bookSrc.list,
-    routes,
-  };
-
+  const followed = new Map();
+  const all = sheetTours(source, SHEET), short = all.filter((t) => t.stops.length < ropes.length), name = (way) => all.find((t) => t.stops[0].id.startsWith(`${way}/`)).name;
+  for (const tour of short) for (const id of new Set(tour.stops.map((s) => s.id.split("/")[1]))) followed.set(id, [...(followed.get(id) || []), tour.name]);
+  const art = tidy(scene(ropes, followed, { begins: name("clue"), ends: name("last") }, open));
+  const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
+  const places = { settlements, titles };
+  const book = { title: sheet.title, series: sheet.title, limits: sheet.books[0].limits, sources: src.list, routes };
   const map = {
-    version: 1,
-    id: sheet.sheet_id,
-    name: sheet.name,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    layout: "dense",
-    preview: [22, 22, 1356, 916],
-    geography: "geography.json",
-    places: "places.json",
-    books: ["book-01.json"],
+    version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
+    companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: ["book-01.json"],
   };
-
-  tagSheet(group, "pirate-freedom-board", { geography, places });
+  tagSheet(source, SHEET, { geography, places, books: [book] });
   writeJSON(path.join(dir, "map.json"), map);
   writeJSON(path.join(dir, "geography.json"), geography);
   writeJSON(path.join(dir, "places.json"), places);
+  writeJSON(path.join(dir, "passages.json"), [...passages.values()]);
   writeJSON(path.join(dir, "book-01.json"), book);
   writeStage(dir, "live");
-
   return weigh(path.join(dir, "map.json"));
 }
 
