@@ -1,0 +1,116 @@
+{
+  "title": "The Wizard",
+  "unit": "book",
+  "series": "The Wizard Knight",
+  "limits": "Twenty years is his own count, and his friends on earth count days. Some say that he died with the dragon. He signs the letter Arthur Ormsby and says that he is not Able; the Valfather says that he is.",
+  "sources": [
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 34, “My New Sword”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 35, “Down”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 5, “Confidences”"
+  ],
+  "routes": [
+    {
+      "name": "From a hero of Skai to a child",
+      "major": true,
+      "tint": "#2c688a",
+      "note": "He comes back in green and gold, and his friends count days where he counts twenty years. Disiri sees that his hair is thinning. What he gets at last is a wood in which the two of them can be children.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": [
+        "A knight in green and gold",
+        "Able remembers playing with Disiri",
+        "Able drives the Earl Marshal to the dungeon",
+        "Half a day below, and the city has fallen",
+        "Disiri drinks and becomes a woman",
+        "Able throws the helm into the river",
+        "Able says goodbye to Ben"
+      ],
+      "visits": [
+        {
+          "id": "wizard/back",
+          "place": "A knight in green and gold",
+          "label": "later in the same fight",
+          "locator": "The Wizard, Ch. 3, pp. 457–459",
+          "refs": [0]
+        },
+        {
+          "id": "wizard/child",
+          "place": "Able remembers playing with Disiri",
+          "label": "The morning after he writes on the royal mirror",
+          "locator": "The Wizard, Ch. 34, pp. 834–835",
+          "refs": [1]
+        },
+        {
+          "id": "wizard/stairs",
+          "place": "Able drives the Earl Marshal to the dungeon",
+          "label": "days after the king frees Able",
+          "locator": "The Wizard, Ch. 35, pp. 849–850",
+          "refs": [2]
+        },
+        {
+          "id": "wizard/summer",
+          "place": "Half a day below, and the city has fallen",
+          "label": "high summer",
+          "locator": "The Wizard, Ch. 36, pp. 856–857",
+          "refs": [3]
+        },
+        {
+          "id": "wizard/drinks",
+          "place": "Disiri drinks and becomes a woman",
+          "label": "The night after the last battle",
+          "locator": "The Wizard, Ch. 40, p. 908",
+          "refs": [4]
+        },
+        {
+          "id": "wizard/river",
+          "place": "Able throws the helm into the river",
+          "label": "dawn after the River Battle",
+          "locator": "The Wizard, Ch. 40, p. 909",
+          "refs": [4]
+        },
+        {
+          "id": "wizard/letter",
+          "place": "Able says goodbye to Ben",
+          "label": "After the River Battle, while Able lives in Aelfrice",
+          "locator": "The Wizard, Ch. 40, p. 909",
+          "refs": [4]
+        }
+      ]
+    },
+    {
+      "name": "The oath to the Valfather",
+      "tint": "#9c6a22",
+      "note": "He may go home if he uses nothing of what Skai has given him. He breaks his word by a trifle at Redhall, and then in front of everybody, to heal his friends.",
+      "refs": [5, 3, 4],
+      "stops": [
+        "The Valfather lets Able go back on one condition", "Able calls up clouds and cold",
+        "Able breaks his oath before them all"
+      ],
+      "visits": [
+        {
+          "id": "oath/sworn",
+          "place": "The Valfather lets Able go back on one condition",
+          "label": "at the end of the years in Skai",
+          "locator": "The Wizard, Ch. 5, pp. 482–483",
+          "refs": [5]
+        },
+        {
+          "id": "oath/trifle",
+          "place": "Able calls up clouds and cold",
+          "label": "summer, before Redhall",
+          "locator": "The Wizard, Ch. 36, p. 863",
+          "refs": [3]
+        },
+        {
+          "id": "oath/open",
+          "place": "Able breaks his oath before them all",
+          "label": "The night after the last battle",
+          "locator": "The Wizard, Ch. 40, pp. 905–907",
+          "refs": [4]
+        }
+      ]
+    }
+  ]
+}

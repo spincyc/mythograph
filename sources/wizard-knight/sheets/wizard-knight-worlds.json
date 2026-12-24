@@ -3,391 +3,458 @@
   "sheet_id": "wizard-knight-worlds",
   "group": "wizard-knight",
   "title": "The Wizard Knight",
-  "name": "The Seven Worlds & Vertical Thresholds",
+  "kind": "Worlds",
+  "name": "One World Is Another’s Sky",
+  "subtitle": "The seven worlds, and every way between them",
+  "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Fantasy",
-  "companion": "wizard-knight",
-  "brief": "wizard-knight",
-  "reader_question": "Which worlds lie above Mythgarthr and which lie beneath it, and what physical thresholds join the seven-world stack?",
+  "lead": true,
+  "brief": "docs/briefs/memory.md#wizard-knight",
+  "reader_question": "How do the seven worlds hang together, and by what ways does anyone get from one to the next?",
   "recommended_form": "elevation",
-  "note": "An illuminated vertical cutaway of Gene Wolfe’s seven worlds, drawn from Able’s letter and glossaries. Elysion stands unreachable at the zenith above Kleos (one hundredth its infinite measure) and Skai (one ten-thousandth), while outer Old Night borders Skai’s cold flank and America and fourth-level Dream touch Mythgarthr. Time runs faster above and slower below: twenty Skai years equal under two Mythgarthr months, whereas Aelfrice, Muspel, and Niflheim swallow seasons or years. Physical portals—Parka’s Cave, the Tower and Isle of Glas, the Griffin’s well, Michael’s Pool, Thortower’s buried stairs, and the Mountain of Fire crater—join the stack directly; distances and horizontal spacing are schematic.",
+  "idea": "The worlds hang one inside another like a great well that is cut open from its mouth to its bottom. Light without end fills the mouth. Each world below is a smaller ring of land and sky and has the world above for its heaven, down to one cold speck where the most low god waits. A few ways go through: the Tower of Glas, whose foot stands in the sea of Aelfrice and whose top is an island in Mythgarthr, the Mountain of Fire, the stairs under Thortower, and the flight up to Skai.",
+  "note": "People in Aelfrice look up and see Mythgarthr where we see stars. Whoever lives in one world owes worship to the world above it. Up is hard and down is easy, says the cat Mani, and Able goes both ways.",
   "sources": [
     "wk-k-gloss",
     "wk-k01",
     "wk-k02",
+    "wk-k03",
     "wk-k09",
     "wk-k21",
     "wk-k22",
     "wk-k23",
     "wk-k24",
+    "wk-k25",
+    "wk-k26",
     "wk-k27",
     "wk-k28",
+    "wk-k29",
     "wk-k30",
     "wk-k31",
+    "wk-k33",
+    "wk-k39",
     "wk-k44",
-    "wk-k67",
-    "wk-k68",
+    "wk-k45",
+    "wk-k51",
+    "wk-k62",
+    "wk-k64",
+    "wk-k66",
     "wk-k69",
     "wk-w-gloss",
     "wk-w03",
+    "wk-w04",
     "wk-w05",
+    "wk-w10",
+    "wk-w13",
     "wk-w22",
-    "wk-w24",
     "wk-w26",
+    "wk-w27",
+    "wk-w31",
     "wk-w33",
-    "wk-w34",
     "wk-w35",
-    "wk-w36",
-    "wk-w40"
+    "wk-w36"
   ],
   "scope": {
     "theater_ids": [
       "seven-worlds"
     ],
     "place_ids": [
+      "elysion-zenith",
       "kleos-threshold",
-      "folkvangr",
+      "old-night-void",
+      "skai",
       "valfathers-castle",
-      "bridge-of-swords",
-      "spring-mimir",
+      "dream-meadow",
+      "america-cabin",
+      "bluestone-island",
       "parkas-cave",
-      "bluestone-ruin",
+      "isle-of-glas",
       "isle-of-glas-roof",
-      "grotto-of-the-griffin",
-      "michaels-pool",
-      "greenflood-fords",
-      "thortower-upper-hall",
-      "thortower-level-12",
-      "round-tower",
-      "mountain-of-fire-rim",
-      "aelfrice-forest",
       "tower-of-glas",
+      "aelfrice",
+      "aelfrice-forest",
       "aelfrice-sea",
-      "kulilis-abyss",
       "aelfrice-shore",
+      "kulilis-abyss",
       "sulfurous-crevice",
       "muspel-fire-floor",
       "niflheim-ice-throne",
-      "elysion-zenith",
-      "old-night-void",
-      "america-cabin",
-      "dream-meadow",
-      "detail-cabin-spiny-orange",
-      "detail-winter-giants-glove",
-      "detail-sunlit-dream-hills",
-      "detail-parkas-loom",
-      "detail-setrs-armory",
-      "detail-escans-seated-double",
-      "detail-western-trader",
-      "detail-grengarm-duel",
-      "detail-fire-opal-stair",
-      "detail-valley-water-gate"
-    ],
-    "settlement_place_ids": [
-      "kleos-threshold",
-      "folkvangr",
-      "valfathers-castle",
-      "bridge-of-swords",
-      "spring-mimir",
-      "parkas-cave",
-      "bluestone-ruin",
-      "isle-of-glas-roof",
-      "grotto-of-the-griffin",
       "michaels-pool",
-      "greenflood-fords",
-      "thortower-upper-hall",
-      "thortower-level-12",
-      "round-tower",
+      "mountain-of-fire",
       "mountain-of-fire-rim",
-      "aelfrice-forest",
-      "tower-of-glas",
-      "aelfrice-sea",
-      "kulilis-abyss",
-      "aelfrice-shore",
-      "sulfurous-crevice",
-      "muspel-fire-floor",
-      "niflheim-ice-throne"
-    ],
-    "estimate_place_ids": [
-      "elysion-zenith",
-      "old-night-void",
-      "america-cabin",
-      "dream-meadow"
+      "thortower",
+      "thortower-level-12",
+      "grotto-of-the-griffin",
+      "well-of-the-grotto",
+      "bold-bertholds-hut",
+      "garvaons-pavilion",
+      "spring-mimir",
+      "detail-fire-opal-stair",
+      "glas-inside-stairs",
+      "detail-valley-water-gate",
+      "garsecgs-cave",
+      "disiris-garden"
     ],
     "detail_place_ids": [
-      "detail-cabin-spiny-orange",
-      "detail-winter-giants-glove",
-      "detail-sunlit-dream-hills",
-      "detail-parkas-loom",
-      "detail-setrs-armory",
-      "detail-escans-seated-double",
-      "detail-western-trader",
-      "detail-grengarm-duel",
+      "spring-mimir",
       "detail-fire-opal-stair",
-      "detail-valley-water-gate"
+      "glas-inside-stairs",
+      "detail-valley-water-gate",
+      "garsecgs-cave",
+      "disiris-garden"
     ],
     "connection_ids": [
-      "worlds-conn-01",
-      "worlds-conn-02",
       "worlds-conn-03",
-      "worlds-conn-04",
-      "worlds-conn-05",
-      "worlds-conn-06",
-      "worlds-conn-07",
-      "worlds-conn-08",
-      "worlds-conn-09",
-      "worlds-conn-10",
-      "worlds-conn-11",
-      "worlds-conn-12",
-      "worlds-conn-13",
-      "worlds-conn-14",
-      "worlds-conn-15",
       "worlds-conn-16",
       "worlds-conn-17",
-      "worlds-conn-18",
-      "worlds-conn-19",
-      "worlds-conn-20",
-      "worlds-conn-21",
-      "worlds-conn-22",
-      "worlds-conn-23",
-      "worlds-conn-24",
-      "worlds-conn-25",
-      "worlds-conn-26",
-      "worlds-conn-27",
-      "worlds-conn-28",
-      "worlds-conn-29",
-      "worlds-conn-30",
-      "worlds-conn-31",
-      "worlds-conn-32",
-      "worlds-conn-33",
-      "worlds-conn-34",
-      "worlds-conn-35",
-      "worlds-conn-36",
-      "worlds-conn-37",
-      "worlds-conn-38",
-      "worlds-conn-39",
-      "worlds-conn-40",
-      "worlds-conn-41",
-      "worlds-conn-42",
-      "worlds-conn-43",
-      "worlds-conn-44",
-      "worlds-conn-45",
       "worlds-conn-46",
-      "worlds-conn-47",
       "worlds-conn-48",
-      "worlds-conn-49",
       "worlds-conn-50",
-      "worlds-conn-51",
-      "worlds-conn-52",
-      "worlds-conn-53",
-      "worlds-conn-54",
-      "worlds-conn-55",
-      "worlds-conn-56"
+      "way-america-aelfrice",
+      "way-sea-aelfrice",
+      "way-tower-stair",
+      "way-pool-abyss",
+      "way-abyss-sea",
+      "way-grotto-skai",
+      "way-wood-shore"
     ],
     "region_ids": [
       "reg-worlds-upper",
       "reg-worlds-glas",
-      "reg-worlds-grotto-pool",
       "reg-worlds-fire-muspel",
-      "reg-worlds-thortower-niflheim",
-      "reg-worlds-full-stack"
+      "reg-worlds-thortower-niflheim"
+    ],
+    "entity_ids": [
+      "able_art",
+      "valfather",
+      "lothur",
+      "alvit",
+      "michael",
+      "most_high_god",
+      "most_low_god",
+      "parka",
+      "disiri",
+      "kulili",
+      "setr_garsecg",
+      "uri",
+      "baki",
+      "grengarm",
+      "white_griffin",
+      "escan",
+      "thunrolf",
+      "pouk",
+      "toug",
+      "cloud",
+      "gylf",
+      "mani",
+      "bold_berthold"
+    ],
+    "system_ids": [
+      "seven-worlds",
+      "worship-between-the-worlds",
+      "time-between-the-worlds",
+      "gates-between-the-worlds",
+      "sight-between-the-worlds",
+      "making-of-the-aelf",
+      "dragons-of-muspel"
+    ],
+    "epistemic_thread_ids": [
+      "th-seven-worlds",
+      "ep-04-garsecg-setr",
+      "ep-13-escan-aelfrice-double",
+      "ep-14-kulili-human-gods",
+      "rd-is-the-most-low-god-the",
+      "rd-is-kulili-a-monster",
+      "rd-who-is-parka"
+    ],
+    "event_ids": [
+      "wk-k-crossing",
+      "wk-k-seven-worlds",
+      "wk-k-kneels",
+      "wk-k-leap-aelfrice",
+      "wk-k-glas-stair",
+      "wk-k-garden-on-glas",
+      "wk-k-gods-of-aelf",
+      "wk-k-pool-gate",
+      "wk-k-kulili-voice",
+      "wk-k-kulili-abyss",
+      "wk-k-muspel",
+      "wk-k-michael-pool",
+      "wk-k-kleos-altar",
+      "wk-k-mani-worlds",
+      "wk-k-battle-of-the-grotto",
+      "wk-k-alvit-catches",
+      "w-baki-tells-of-setr",
+      "w-fear-on-the-cliff",
+      "w-ships-of-the-dead-knights",
+      "wk-w-sea-dragons",
+      "w-vil-breaks-setrs-neck",
+      "w-alvit-takes-garvaon",
+      "w-stairs-down-to-aelfrice",
+      "w-dragon-in-the-crevice",
+      "wk-w-down-niflheim",
+      "w-escan-left-by-the-sea",
+      "w-kingsdoom-has-fallen"
     ]
   },
   "books": [
     {
-      "id": "wk-worlds-vol1",
       "work_id": "the-knight",
       "title": "The Knight",
       "unit": "book",
       "series": "The Wizard Knight",
-      "limits": "Leads with Sir Able of the High Heart’s complete unbroken Volume 1 vertical odyssey from America to Skai, paired with solo companion arcs for Disiri, Toug, Pouk, Setr/Garsecg, Gylf, Parka, and Baki & Uri.",
+      "limits": "No page measures a world or a way. Only the second volume tells that each lower world is smaller. Time runs faster above and slower below, and no rule for it holds.",
       "routes": [
         {
           "itinerary_id": "the-knight/able_art",
-          "major": true,
-          "time": "Ch. 1–69 · Complete vertical odyssey across The Knight",
-          "note": "Follows Able unbroken from his brother’s cabin in America through Aelfrice, Parka’s Cave, Bluestone, the fire-opal Tower of Glas, Kulili’s Abyss, Muspel’s fire floor, Michael’s Pool, and the Grotto well up to Valfather’s sky-castle.",
-          "refs": [
-            "wk-k01",
-            "wk-k02",
-            "wk-k07",
-            "wk-k09",
-            "wk-k10",
-            "wk-k16",
-            "wk-k20",
-            "wk-k21",
-            "wk-k22",
-            "wk-k23",
-            "wk-k24",
-            "wk-k26",
-            "wk-k27",
-            "wk-k28",
-            "wk-k29",
-            "wk-k30",
-            "wk-k31",
-            "wk-k34",
-            "wk-k44",
-            "wk-k67",
-            "wk-k68",
-            "wk-k69"
-          ]
+          "name": "Sir Able of the High Heart",
+          "major": true
         },
         {
-          "itinerary_id": "the-knight/disiri"
+          "itinerary_id": "the-knight/disiri",
+          "name": "Queen Disiri"
         },
         {
-          "itinerary_id": "the-knight/toug",
-          "major": false,
-          "time": "Ch. 8–9, 67–69 · Boy kept unaged in Aelfrice",
-          "note": "Led into Aelfrice as Ulfa’s young son, Toug stays unaged and mute across years of Mythgarthr war until Able recovers him, wins Eterne, and yields Sword Breaker beside the Griffin.",
-          "refs": [
-            "wk-k08",
-            "wk-k09",
-            "wk-k67",
-            "wk-k68",
-            "wk-k69"
-          ]
+          "itinerary_id": "the-knight/setr_garsecg",
+          "name": "Setr, who calls himself Garsecg"
         },
         {
-          "itinerary_id": "the-knight/pouk",
-          "major": false,
-          "time": "Ch. 15–31 · Western Trader to Muspel’s fire floor",
-          "note": "Sailing south with Able from northern Celidon, Pouk is hurled boulder-chained into the Mountain of Fire by Lord Thunrolf and hauled broken-legged out of Muspel one Mythgarthr year later.",
-          "refs": [
-            "wk-k15",
-            "wk-k16",
-            "wk-k28",
-            "wk-k29",
-            "wk-k30",
-            "wk-k31"
-          ]
-        },
-        {
-          "itinerary_id": "the-knight/setr_garsecg"
-        },
-        {
-          "itinerary_id": "the-knight/gylf",
-          "major": false,
-          "time": "Ch. 11, 44, 67 · Wild Hunt hound across the threshold",
-          "note": "Traded to Able by the Bodachan near the Griffin watershed, Gylf tracks across Mythgarthr, guides Able to Sir Michael’s sunlit pool, and steps unafraid beneath Aelfrice’s giant trees.",
-          "refs": [
-            "wk-k11",
-            "wk-k44",
-            "wk-k67"
-          ]
-        },
-        {
-          "itinerary_id": "the-knight/parka"
-        },
-        {
-          "itinerary_id": "the-knight/baki"
+          "itinerary_id": "the-knight/michael",
+          "name": "Michael"
         }
       ]
     },
     {
-      "id": "wk-worlds-vol2",
       "work_id": "the-wizard",
       "title": "The Wizard",
       "unit": "book",
       "series": "The Wizard Knight",
-      "limits": "Leads with Sir Able of the High Heart’s complete unbroken Volume 2 vertical odyssey from Skai down to Niflheim and into Aelfrice, paired with solo arcs for Lord Escan, Queen Disiri, Sir Toug, Setr/Garsecg, King Arnthor, Sir Michael, and Uri & Baki.",
+      "limits": "Kleos and Elysion are only spoken of. Michael and Parka come from Kleos, and nobody in the story is seen to go there. How the crevice in Muspel joins the seventh world is not described.",
       "routes": [
         {
           "itinerary_id": "the-wizard/able_art",
-          "major": true,
-          "time": "Ch. 1–40 · Complete vertical odyssey across The Wizard",
-          "note": "Follows Able unbroken through twenty years in Skai, his return to Mythgarthr, Dream Meadow, Mag’s beach, the Aelfrice sea rescue, Thortower’s buried stairs down to Niflheim’s Ice Throne, high-summer Greenflood, and Art’s slow-time epilogue awaiting Kleos.",
-          "refs": [
-            "wk-w03",
-            "wk-w05",
-            "wk-w21",
-            "wk-w22",
-            "wk-w24",
-            "wk-w26",
-            "wk-w27",
-            "wk-w32",
-            "wk-w33",
-            "wk-w34",
-            "wk-w35",
-            "wk-w36",
-            "wk-w37",
-            "wk-w38",
-            "wk-w39",
-            "wk-w40"
-          ]
+          "name": "Sir Able of the High Heart",
+          "major": true
         },
         {
           "itinerary_id": "the-wizard/escan",
-          "major": true,
-          "time": "Ch. 35–36 · Earl Marshal’s descent to Niflheim & summer return",
-          "note": "Driven at swordpoint down Thortower’s railingless stairs by freed Able, Earl Marshal Escan kneels before Niflheim’s Most Low God, leaves a rapturous double seated on Aelfrice’s shore, and re-emerges into high-summer Kingsdoom.",
-          "refs": [
-            "wk-w32",
-            "wk-w35",
-            "wk-w36"
-          ]
+          "name": "Lord Escan"
         },
         {
-          "itinerary_id": "the-wizard/disiri"
+          "itinerary_id": "the-wizard/setr_garsecg",
+          "name": "Setr, who calls himself Garsecg"
         },
         {
-          "itinerary_id": "the-wizard/toug",
-          "major": false,
-          "time": "Ch. 5, 26, 40 · Dream Meadow, Glas evacuation & Greenflood",
-          "note": "Armed with the white-griffin shield in sunlit Dream Meadow, Sir Toug is later stranded atop Glas beneath seven dragons until Able evacuates him ashore to fight through to Greenflood.",
-          "refs": [
-            "wk-w05",
-            "wk-w26",
-            "wk-w40"
-          ]
+          "itinerary_id": "the-wizard/kulili",
+          "name": "Kulili"
         },
         {
-          "itinerary_id": "the-wizard/setr_garsecg"
+          "itinerary_id": "the-wizard/disiri",
+          "name": "Queen Disiri"
         },
         {
-          "itinerary_id": "the-wizard/arnthor",
-          "major": false,
-          "time": "Ch. 35–40 · Sorcery beneath Thortower to death at Greenflood",
-          "note": "Shattering Able’s welded dungeon irons beneath Thortower by sorcery, King Arnthor marches to Burning Mountain, trades Eterne for the thirsting Sixth Fate blade, and dies victorious slaying Black Caan.",
-          "refs": [
-            "wk-w35",
-            "wk-w37",
-            "wk-w38",
-            "wk-w39",
-            "wk-w40"
-          ]
-        },
-        {
-          "itinerary_id": "the-wizard/michael"
-        },
-        {
-          "itinerary_id": "the-wizard/uri"
+          "itinerary_id": "the-wizard/valfather",
+          "name": "The Valfather"
         }
       ]
     }
   ],
-  "feature_labels": [
-    "Elysion",
-    "Kleos",
-    "Skai",
-    "Western Sea",
-    "Mythgarthr",
-    "Aelfrice",
-    "Sapphire Sea",
-    "Muspel · Circle of Fire",
-    "Niflheim"
+  "tours": [
+    {
+      "id": "wk-worlds-down-and-up",
+      "work_id": "the-knight",
+      "name": "Down to the fire and up to Skai",
+      "major": true,
+      "note": "Able walks out of an autumn wood in America into Aelfrice. Later the sea takes him down there again, and the Mountain of Fire to Muspel. In the end a rider of Skai catches him as he falls.",
+      "stops": [
+        {
+          "id": "down-and-up/crossing",
+          "event_id": "wk-k-crossing"
+        },
+        {
+          "id": "down-and-up/kneels",
+          "event_id": "wk-k-kneels"
+        },
+        {
+          "id": "down-and-up/sea",
+          "event_id": "wk-k-leap-aelfrice",
+          "note": "Unarmed, Able goes overboard with three Kelpies. They sink through crystal waves, past the last moonlight, among fish with glowing sides. The three laugh that he will not drown while they are with him, and that they will leave him."
+        },
+        {
+          "id": "down-and-up/stair",
+          "event_id": "wk-k-glas-stair"
+        },
+        {
+          "id": "down-and-up/garden",
+          "event_id": "wk-k-garden-on-glas"
+        },
+        {
+          "id": "down-and-up/pool",
+          "event_id": "wk-k-pool-gate"
+        },
+        {
+          "id": "down-and-up/kulili",
+          "event_id": "wk-k-kulili-abyss"
+        },
+        {
+          "id": "down-and-up/fire",
+          "event_id": "wk-k-muspel"
+        },
+        {
+          "id": "down-and-up/michael",
+          "event_id": "wk-k-michael-pool"
+        },
+        {
+          "id": "down-and-up/grotto",
+          "event_id": "wk-k-battle-of-the-grotto"
+        },
+        {
+          "id": "down-and-up/skai",
+          "event_id": "wk-k-alvit-catches"
+        }
+      ]
+    },
+    {
+      "id": "wk-worlds-most-low",
+      "work_id": "the-wizard",
+      "name": "To the most low god and back",
+      "major": true,
+      "note": "With a sword at his back the Earl Marshal goes down a stair that has no railing. They come to Aelfrice, which he has dreamed of all his life, and then to Muspel, and at the bottom they meet a god whom Able will not kneel to.",
+      "stops": [
+        {
+          "id": "most-low/stairs",
+          "event_id": "w-stairs-down-to-aelfrice"
+        },
+        {
+          "id": "most-low/crevice",
+          "event_id": "w-dragon-in-the-crevice"
+        },
+        {
+          "id": "most-low/god",
+          "event_id": "wk-w-down-niflheim"
+        },
+        {
+          "id": "most-low/shore",
+          "event_id": "w-escan-left-by-the-sea"
+        },
+        {
+          "id": "most-low/home",
+          "event_id": "w-kingsdoom-has-fallen"
+        }
+      ]
+    },
+    {
+      "id": "wk-worlds-gods",
+      "work_id": "the-knight",
+      "name": "Gods to those below",
+      "note": "Bold Berthold counts the worlds, and Garsecg tells who prays to whom. Then the greatest king whom Able knows of kneels beside a pool.",
+      "stops": [
+        {
+          "id": "gods/berthold",
+          "event_id": "wk-k-seven-worlds"
+        },
+        {
+          "id": "gods/garsecg",
+          "event_id": "wk-k-gods-of-aelf"
+        },
+        {
+          "id": "gods/made",
+          "event_id": "wk-k-kulili-voice"
+        },
+        {
+          "id": "gods/kneels",
+          "event_id": "wk-k-michael-pool"
+        },
+        {
+          "id": "gods/elk",
+          "event_id": "wk-k-kleos-altar"
+        },
+        {
+          "id": "gods/mani",
+          "event_id": "wk-k-mani-worlds"
+        }
+      ]
+    },
+    {
+      "id": "wk-worlds-setr",
+      "work_id": "the-wizard",
+      "name": "The dragon who made himself a god",
+      "note": "Setr came up out of Muspel, raised the Tower of Glas and took the Fire Aelf from the gods they had. In the sea below his tower Able yields to Kulili, and on the shore a blind man ends the dragon.",
+      "stops": [
+        {
+          "id": "setr/baki",
+          "event_id": "w-baki-tells-of-setr",
+          "note": "Far away in Utgard, in the room of Toug’s sister, Baki tells it. The Aelf drove their maker Kulili into the sea and were beaten there, and their king called in dragons to help. Setr made himself master and had this tower built."
+        },
+        {
+          "id": "setr/cliff",
+          "event_id": "w-fear-on-the-cliff"
+        },
+        {
+          "id": "setr/ships",
+          "event_id": "w-ships-of-the-dead-knights"
+        },
+        {
+          "id": "setr/kulili",
+          "event_id": "wk-w-sea-dragons"
+        },
+        {
+          "id": "setr/neck",
+          "event_id": "w-vil-breaks-setrs-neck"
+        },
+        {
+          "id": "setr/alvit",
+          "event_id": "w-alvit-takes-garvaon",
+          "note": "On the beach in Aelfrice Garvaon smiles and rises out of his body. Alvit mounts behind him on a white stallion, and they are gone into the mist that is Mythgarthr. She brings heroes to the Valfather, whose castle this is.",
+          "refs": [
+            "wk-w26",
+            "wk-w03"
+          ],
+          "locator": "The Wizard, Ch. 26, p. 755; Ch. 3, p. 464"
+        }
+      ]
+    }
   ],
-  "axis_title": "WORLDS",
-  "scale_label": "SEVEN STACKED WORLDS · NOT TO SCALE",
   "wording": {
-    "layer_labels": {
-      "world-1-elysion": "1 · ELYSION",
-      "world-2-kleos": "2 · KLEOS",
-      "world-3-skai": "3 · SKAI",
-      "world-4-mythgarthr": "4 · MYTHGARTHR",
-      "world-5-aelfrice": "5 · AELFRICE",
-      "world-6-muspel": "6 · MUSPEL",
-      "world-7-niflheim": "7 · NIFLHEIM"
+    "captions": {
+      "glas-top": "The tower’s top is an island for sailors",
+      "glas-foot": "Its foot stands in the sea below",
+      "kulili": "Kulili made the Aelf",
+      "sky": "Mythgarthr is the sky of Aelfrice",
+      "fire": "Pouk is thrown in here",
+      "alvit": "Alvit catches Able as he falls",
+      "michael": "Michael",
+      "escan": "Escan could stay here forever",
+      "setr": "Sunlight shows who Garsecg is",
+      "grengarm": "Grengarm",
+      "stairs": "The stairs that the guards never finish",
+      "niflheim": "The most low god",
+      "kleos": "Michael and Parka come from Kleos",
+      "time": "The deeper the world, the slower the time"
+    },
+    "volumes": {
+      "the-knight": [
+        "glas-top",
+        "glas-foot",
+        "kulili",
+        "sky",
+        "fire",
+        "alvit",
+        "michael",
+        "grengarm",
+        "kleos",
+        "time"
+      ],
+      "the-wizard": [
+        "escan",
+        "setr",
+        "stairs",
+        "niflheim"
+      ]
+    },
+    "tells": {
+      "Mythgarthr": "mythgarthr"
     }
   }
 }

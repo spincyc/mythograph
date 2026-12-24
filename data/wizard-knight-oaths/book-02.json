@@ -1,190 +1,184 @@
 {
   "title": "The Wizard",
-  "unit": "book",
+  "series": "The Wizard Knight",
+  "limits": "That the stolen sword belonged to the father of the Caans is a guess that the book invites and does not confirm. Whether Eterne goes with Able to Aelfrice is not told.",
   "sources": [
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 4, “Toug’s Miracle”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 34, “My New Sword”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 5, “Confidences”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 9, “The First Knight”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 26, “Sea Dragons”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 32, “Trial by Arms”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 33, “Under Thortower”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 39, “It Thirsts”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 28, “Morcaine and More Magic”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 30, “Morcaine’s Summons”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 31, “A Snack with Lord Escan”"
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 34, “My New Sword”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 35, “Down”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 36, “The Fight Before the Gate”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 37, “Five Fates and Three Wishes”"
   ],
   "routes": [
     {
-      "name": "Blood chain and Greenflood swap",
+      "name": "Given up and given back",
+      "tint": "#e2b13a",
       "major": true,
-      "tint": "#9c3543",
-      "time": "The Wizard · Ch. 3–40",
-      "note": "Follows Cloud’s sky gift, the three Volume 2 blood covenants, Uri’s stolen Sixth Fate blade, and King Arnthor’s fatal swap at Greenflood.",
-      "refs": [
-        0,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "note": "Able makes a knight with her, and lets himself be beaten with her at his side. The king takes her at his own table and can never draw her. On the day of the River Battle he returns her, and her dead kneel to him.",
+      "refs": [0, 1, 2, 3, 4, 5, 6],
       "stops": [
-        "Valfather’s Compact",
-        "2 · Toug → Baki",
-        "3 · Baki → Svon",
-        "Sixth Fate blade",
-        "4 · Art → Disiri"
+        "Able knights Svon with Eterne",
+        "Able is unhorsed in the pass",
+        "Leort draws a sword that is not his",
+        "Eterne calls up the ships",
+        "Able fights the dead Sir Loth",
+        "Able speaks Disiri’s message",
+        "Arnthor fears that no Valkyrie will come",
+        "The king and Able exchange swords",
+        "Able wades the east ford"
       ],
       "visits": [
         {
-          "id": "ob2-bld/valfather",
-          "place": "Valfather’s Compact",
-          "label": "Restraint compact from Skai",
-          "locator": "The Wizard · Ch. 3, 36",
-          "note": "Valfather lends winged Cloud on condition Able restrain his Skai powers, a promise Able breaks to raise snow at Redhall’s besieged gate.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "given/svon",
+          "place": "Able knights Svon with Eterne",
+          "label": "Able knights Svon with Eterne",
+          "locator": "The Wizard, Ch. 5, pp. 484–485",
+          "note": "Before Beel’s people Able claims the right to make knights, and nobody disputes it. He tells of carpet knights and of those who earn the name among enemies. Then he touches Svon’s shoulders with Eterne while a score of dead knights stand around him.",
+          "refs": [0]
         },
         {
-          "id": "ob2-bld/toug-baki",
-          "place": "2 · Toug → Baki",
-          "label": "Toug revives wounded Baki",
-          "locator": "The Wizard · Ch. 4",
-          "note": "In Bymir’s dark barn, Toug cups his own human blood for dying Baki, reversing Sheerwall’s debt and binding her oath to him.",
-          "refs": [
-            2
-          ]
+          "id": "given/thrown",
+          "place": "Able is unhorsed in the pass",
+          "label": "Able is unhorsed in the pass",
+          "locator": "The Wizard, Ch. 9, pp. 522–525",
+          "note": "Able holds the pass against Sir Leort, the Knight of the Leopards, who lends him a lance and throws him. Leort claims his horse and his arms. Able warns him that he can keep neither Cloud nor Eterne, tells him a tale of a knight who struck off his head, and gives up sword and mail.",
+          "refs": [1]
         },
         {
-          "id": "ob2-bld/baki-svon",
-          "place": "3 · Baki → Svon",
-          "label": "Blood slipped into Svon’s cup",
-          "locator": "The Wizard · Ch. 12",
-          "note": "During Utgard’s winter siege, Baki drops Fire Aelf blood into Sir Svon’s wine to mend him before the dark hall melee.",
-          "refs": [
-            3
-          ]
+          "id": "given/leort",
+          "place": "Leort draws a sword that is not his",
+          "label": "Leort draws a sword that is not his",
+          "locator": "The Wizard, Ch. 9, pp. 525–527",
+          "note": "Leort says that Gerda is not fit to be his mother’s kitchen maid, and Heimir smashes his sword with a club. He draws Eterne, and dead knights close round him with their blades. He gives her back on his knees, asks for his life, and offers Gerda and Berthold a home at Sandhill.",
+          "refs": [1]
         },
         {
-          "id": "ob2-bld/sixth-fate",
-          "place": "Sixth Fate blade",
-          "label": "Ice-Aelf sword traded for Eterne",
-          "locator": "The Wizard · Ch. 34, 39–40",
-          "note": "Uri steals the thirsting blade from seven chains; Arnthor trades Eterne back for it at Greenflood and dies slaying the Black Caan.",
-          "refs": [
-            4,
-            5,
-            6
-          ]
+          "id": "given/ships",
+          "place": "Eterne calls up the ships",
+          "label": "Eterne calls up the ships",
+          "locator": "The Wizard, Ch. 26, pp. 746–749",
+          "note": "Setr says that he came from Muspel to save Aelfrice from other dragons, and denies that he wants Able to fight. Able has sworn to meet Kulili and lays off his mail. When he draws Eterne, wind sweeps the fog away, and old ships with dead knights at stern and prow come flying over the sea. He dives in.",
+          "refs": [2]
         },
         {
-          "id": "ob2-bld/art-disiri",
-          "place": "4 · Art → Disiri",
-          "label": "Art feeds Disiri lasting flesh",
-          "locator": "The Wizard · Ch. 40",
-          "note": "After Greenflood’s victory, Art feeds Disiri his own blood until Setr’s helm reflects a living woman beside the stream.",
-          "refs": [
-            6
-          ]
+          "id": "given/loth",
+          "place": "Able fights the dead Sir Loth",
+          "label": "Able fights the dead Sir Loth",
+          "locator": "The Wizard, Ch. 32, pp. 818–821",
+          "note": "Able stands for the queen’s innocence against Morcaine’s champion, Loth of Narrowhouse, a dead man under his helm. The lance goes through him and he rises. Able gives him gentle right, and Wistan gets Loth’s sword for his own. Loth calls up other dead. Able draws Eterne, and riders gallop down out of the snowy sky.",
+          "refs": [3]
+        },
+        {
+          "id": "given/taken",
+          "place": "Able speaks Disiri’s message",
+          "label": "Able speaks Disiri’s message",
+          "locator": "The Wizard, Ch. 33, pp. 827–829",
+          "note": "Morcaine’s face turns into her brother’s, and the message comes. Able speaks for Queen Disiri, King Ycer and King Brunman: Aelfrice looks up to men as models, and the king might make his people strong, merciful and just. He adds a plea of his own for the northern villages. Arnthor calls it sedition, takes his sword belt from him and sends him to the dungeon.",
+          "refs": [4]
+        },
+        {
+          "id": "given/bridge",
+          "place": "Arnthor fears that no Valkyrie will come",
+          "label": "Arnthor fears that no Valkyrie will come",
+          "locator": "The Wizard, Ch. 39, pp. 898–899",
+          "note": "Alone with Able, the king says that he does not fear death. He fears that not one of the Valfather’s maidens will stoop for him, and that he will be driven over the Bridge of Swords. His honor has a stain. When Able speaks of a gift he takes it for the gift of death and opens his arms to the blow. Able will not strike.",
+          "refs": [5]
+        },
+        {
+          "id": "given/tent",
+          "place": "The king and Able exchange swords",
+          "label": "The king and Able exchange swords",
+          "locator": "The Wizard, Ch. 39, pp. 899–900",
+          "note": "Arnthor gives Eterne back. She was lost with the baggage and won again in the Forest Fight, and he could never draw her. Able draws her, and dead knights fill the tent and kneel to the king; he may perhaps join them, they say. Then he asks for the sword that Able wears, the very gift Able meant to make. In his hand it lights the tent with gray and thirsts.",
+          "refs": [5]
+        },
+        {
+          "id": "given/ford",
+          "place": "Able wades the east ford",
+          "label": "Able wades the east ford",
+          "locator": "The Wizard, Ch. 40, pp. 902–903",
+          "note": "Able wades out alone under the arrows and draws Eterne, and her knights come, faint in the sunlight. Toug and Rober ride past with wounded men-at-arms, and the farmers and outlaws follow on foot. On the far bank Able stops them before they become a mob: shields in front, pikes behind, bows on the flank. Women sing and clap for want of drums.",
+          "refs": [6]
         }
       ]
     },
     {
-      "name": "Setr’s Old Helm visions",
-      "tint": "#3e5c8a",
-      "time": "The Wizard · Ch. 27–40",
-      "note": "Steps through every glamour stripped away by Setr’s iron helm across Redhall, Kingsdoom’s lists, and the Greenflood ford.",
-      "refs": [
-        7,
-        9,
-        10,
-        6
-      ],
+      "name": "The sword that thirsts",
+      "tint": "#8fb6de",
+      "major": false,
+      "note": "Uri steals it out of a chest that was locked seven times and will not say whose it is. It pulls Able forward in every fight and is never content, until it is in the king’s hand and meets the last Caan.",
+      "refs": [7, 8, 9, 10, 5, 6],
       "stops": [
-        "Setr’s Old Helm",
-        "Uri & Baki · coals and flame",
-        "Org · swarming cellar vermin",
-        "Gylf · golden Skai hound",
-        "Valfather · bright shadow",
-        "Disiri · mud → living bride",
-        "Berthold → Ben & Gerda"
+        "Uri brings a stolen sword",
+        "Able drives the Earl Marshal to the dungeon",
+        "The sally from Redhall",
+        "Marder tells of six fates",
+        "Able cannot keep up with his sword",
+        "The king and Able exchange swords",
+        "Arnthor and the Black Caan kill each other"
       ],
       "visits": [
         {
-          "id": "ob2-hlm/helm",
-          "place": "Setr’s Old Helm",
-          "label": "Borda brings Setr’s iron helm",
-          "locator": "The Wizard · Ch. 27, 40",
-          "note": "Received at Redhall and finally sunk into dawn-lit Greenflood, the battered iron helm strips illusions from spirits, beasts, and gods.",
-          "refs": [
-            7,
-            6
-          ]
+          "id": "stolen/uri",
+          "place": "Uri brings a stolen sword",
+          "label": "Uri brings a stolen sword",
+          "locator": "The Wizard, Ch. 34, pp. 838–841",
+          "note": "Uri gives Able a slender old sword, perhaps the work of the Ice Aelf. She stole it, she says, from a chest with seven chains whose owner will never miss it. Able hides it under his straw. She corrects what he knows of the dragon’s three children: Setr was the eldest, Arnthor is the youngest, and he must be a sorcerer if Morcaine fears him. Able tells her that she lied about Eterne: she found it and dared not take it.",
+          "refs": [7]
         },
         {
-          "id": "ob2-hlm/uri-baki",
-          "place": "Uri & Baki · coals and flame",
-          "label": "Fire Aelf exposed as coal",
-          "locator": "The Wizard · Ch. 28, 30",
-          "note": "Looking through the visor exposes glowing Uri and Baki as dark coals and offal shaped by Kulili’s craft.",
-          "refs": [
-            8,
-            9
-          ]
+          "id": "stolen/escan",
+          "place": "Able drives the Earl Marshal to the dungeon",
+          "label": "Able drives the Earl Marshal to the dungeon",
+          "locator": "The Wizard, Ch. 35, pp. 849–850",
+          "note": "Able lies too weak to stand and frightens the boys who wait on him. The army has lost the passes, and the king lost Eterne there. The Earl Marshal brings him a sword, found for him by Baki, as Able now writes. He belts it on and says that they are going to Aelfrice as he promised. He drives him through the empty castle at its point, more afraid of the dungeon himself.",
+          "refs": [8]
         },
         {
-          "id": "ob2-hlm/org",
-          "place": "Org · swarming cellar vermin",
-          "label": "Cellar ogre seen as vermin",
-          "locator": "The Wizard · Ch. 30–31",
-          "note": "Beneath the helm’s gaze, unseen cellar servant Org shifts into a swarming predator that sends King Arnthor fleeing upstairs.",
-          "refs": [
-            9,
-            10
-          ]
+          "id": "stolen/redhall",
+          "place": "The sally from Redhall",
+          "label": "The sally from Redhall",
+          "locator": "The Wizard, Ch. 36, pp. 863–864",
+          "note": "The gate opens before they can steal a ladder, and the defenders fall on the besiegers. Giant women throw down the siege tower. Able fights beside a great golden knight, and the stolen sword pulls him forward, thirsty and never content. Gylf comes. A chieftain with a mace of three stars knocks Able flat; the sea rises in him, and he kills the man. It is Celidon’s first victory in this war.",
+          "refs": [9]
         },
         {
-          "id": "ob2-hlm/gylf",
-          "place": "Gylf · golden Skai hound",
-          "label": "Shaggy dog revealed in gold",
-          "locator": "The Wizard · Ch. 31",
-          "note": "Where mortals see a gaunt black hound, the iron helm shows Skai’s golden hunter walking at Able’s heel.",
-          "refs": [
-            10
-          ]
+          "id": "stolen/fates",
+          "place": "Marder tells of six fates",
+          "label": "Marder tells of six fates",
+          "locator": "The Wizard, Ch. 37, pp. 872–874",
+          "note": "The army starves and is beaten. The old Caan had six sons at one birth, and a seer said how each would die. Five have died just so, in one battle, which is why it is called Five Fates. The sixth, the Black Caan, is to die by the sword his father wore that day, and it lies locked in a vault. Able has thoughts of his own about that, and keeps them.",
+          "refs": [10]
         },
         {
-          "id": "ob2-hlm/valfather",
-          "place": "Valfather · bright shadow",
-          "label": "Valfather’s bright shadow",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Above Greenflood’s battlefield, the helm reduces even Skai’s high sovereign to a bright shadow cast down from higher realms.",
-          "refs": [
-            6
-          ]
+          "id": "stolen/wall",
+          "place": "Able cannot keep up with his sword",
+          "label": "Able cannot keep up with his sword",
+          "locator": "The Wizard, Ch. 39, pp. 893–894",
+          "note": "Horsemen come round the flank and nearly break the shield-wall. Able and the Knight of the Leopards fight on foot before it, and the sword that Baki found, as Able now says again, pulls him step by step in search of one life. Gylf is badly wounded. Anybody can be hurt, Leort warns him. Able has learned that he can be killed.",
+          "refs": [5]
         },
         {
-          "id": "ob2-hlm/disiri",
-          "place": "Disiri · mud → living bride",
-          "label": "Mud spirit turned living bride",
-          "locator": "The Wizard · Ch. 40",
-          "note": "First revealed as mossy river clay, Disiri stands reflected as a true mortal bride once she drinks Art’s blood.",
-          "refs": [
-            6
-          ]
+          "id": "stolen/tent",
+          "place": "The king and Able exchange swords",
+          "label": "The king and Able exchange swords",
+          "locator": "The Wizard, Ch. 39, pp. 899–900",
+          "note": "Arnthor gives Eterne back. She was lost with the baggage and won again in the Forest Fight, and he could never draw her. Able draws her, and dead knights fill the tent and kneel to the king; he may perhaps join them, they say. Then he asks for the sword that Able wears, the very gift Able meant to make. In his hand it lights the tent with gray and thirsts.",
+          "refs": [5]
         },
         {
-          "id": "ob2-hlm/ben",
-          "place": "Berthold → Ben & Gerda",
-          "label": "Berthold glimpsed as Ben",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Seeing rejuvenated Bold Berthold beside young Gerda as Ben by a campfire triggers the opening sentence of Volume 1.",
-          "refs": [
-            6
-          ]
+          "id": "stolen/caan",
+          "place": "Arnthor and the Black Caan kill each other",
+          "label": "Arnthor and the Black Caan kill each other",
+          "locator": "The Wizard, Ch. 40, p. 905",
+          "note": "The king meets the Black Caan at the water’s edge. The Caan falls, and the river takes his body, which is never found. Arnthor lives long enough to hear that they have won. Marder and Bahart cover him and let nobody see him, and he is burned that night on broken lances. Able did not see the body. He thinks that it might have told him why Gaynor refused the king.",
+          "refs": [6]
         }
       ]
     }

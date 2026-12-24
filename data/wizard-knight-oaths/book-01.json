@@ -1,188 +1,106 @@
 {
   "title": "The Knight",
-  "unit": "book",
+  "series": "The Wizard Knight",
+  "limits": "The tales of the forging come from Disiri and from an armorer, and they do not agree about the smith. It does not say how the dragon came by the sword; the glossary of The Wizard does. The dead who come when she is drawn give no names.",
   "sources": [
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 1, “Dear Ben”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 2, “The Ruined Town”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 51, “Archery”",
     "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 4, “Sir Ravd”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 14, “The Broken Sword”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 16, “The Western Trader”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 20, “Sword Breaker”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 68, “In the Grotto of the Griffin”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 7, “Disiri”",
     "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 9, “A Wizard Knight”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 27, “Kulili”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 33, “Drink Drink”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 34, “Being a Knight”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 43, “The War Way”",
-    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 57, “Garvaon’s Boon”"
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 14, “The Broken Sword”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 15, “Pouk”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 37, “A Green Knight”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 68, “In the Grotto of the Griffin”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”"
   ],
   "routes": [
     {
-      "name": "Weapons and relics of The Knight",
+      "name": "Promised and won",
+      "tint": "#1f7a3a",
       "major": true,
-      "tint": "#9e7226",
-      "time": "The Knight · Ch. 1–69",
-      "note": "Follows Able’s cut bow, Parka’s fate-thread bowstring, Ravd’s broken sword, Mori’s steel mace, and the drawing of Eterne from the Griffin’s well.",
-      "refs": [
-        0,
-        3,
-        5,
-        2,
-        8,
-        7
-      ],
+      "note": "A knight lets a boy hold his sword for a moment by the fire. After that the boy wants no other than the one Disiri tells him of, though he meets good ones, and carries a mace instead.",
+      "refs": [0, 1, 2, 3, 4, 5, 6],
       "stops": [
-        "Spiny-Orange Bow",
-        "Parka’s Bowstring",
-        "Battlemaid",
-        "Sword Breaker",
-        "Eterne"
+        "Ravd says what makes a knight",
+        "Able vows to win the sword Eterne",
+        "A broken sword lies in the outlaws’ cave",
+        "Mori sells Able a mace that looks like a sword",
+        "An armorer tells of Eterne and King Weland",
+        "Toug’s voice depends on the sword",
+        "Able brings up a black sword from the well",
+        "Able and the phantom knights beat Grengarm",
+        "The phantoms bore Eterne unworthily"
       ],
       "visits": [
         {
-          "id": "ob1-rel/bow",
-          "place": "Spiny-Orange Bow",
-          "label": "Spiny-orange bow and three seeds",
-          "locator": "The Knight · Ch. 1–2",
-          "note": "Parka turns the boy’s cut stave into an unstrung bow and hands him three seeds that carry his fate across Mythgarthr.",
-          "refs": [
-            0,
-            1
-          ]
+          "id": "promised/ravd",
+          "place": "Ravd says what makes a knight",
+          "label": "Ravd says what makes a knight",
+          "locator": "The Knight, Ch. 4, pp. 47–49",
+          "note": "Able asks whether he could become a knight. It is neither mail nor horse nor money that makes one, Ravd says, but honor, and a knight’s word is good to whomever he gives it. Then he lets the boy hold his sword Battlemaid.",
+          "refs": [0]
         },
         {
-          "id": "ob1-rel/bowstring",
-          "place": "Parka’s Bowstring",
-          "label": "Parka’s whispering cord",
-          "locator": "The Knight · Ch. 1, 51",
-          "note": "Wound from Parka’s loom in Aelfrice, the cord splits a target boulder and brings down a mountain cliff before Beel’s embassy.",
-          "refs": [
-            0,
-            2
-          ]
+          "id": "promised/vow",
+          "place": "Able vows to win the sword Eterne",
+          "label": "Able vows to win the sword Eterne",
+          "locator": "The Knight, Ch. 9, pp. 75–76",
+          "note": "A knight fit for a queen needs a sword of legend, says Disiri: Eterne, the seventh blade that Weland forged, which Grengarm holds and which commands the ghosts of its bearers. Able vows to get it or die trying. She asks him never to forget her wholly.",
+          "refs": [1]
         },
         {
-          "id": "ob1-rel/battlemaid",
-          "place": "Battlemaid",
-          "label": "Ravd’s stamped blade",
-          "locator": "The Knight · Ch. 4, 14",
-          "note": "Sir Ravd’s sword breaks in the outlaw raid; Able recovers the hilt from Jer’s cave before turning south toward the sea.",
-          "refs": [
-            3,
-            4
-          ]
+          "id": "promised/broken",
+          "place": "A broken sword lies in the outlaws’ cave",
+          "label": "A broken sword lies in the outlaws’ cave",
+          "locator": "The Knight, Ch. 4, p. 48; The Knight, Ch. 14, p. 106",
+          "note": "Ulfa takes the money of the dead, and they find the outlaws’ plunder in the cave. At the very back she picks up a broken sword with a gold lion’s head, stamped with the name of Lut. It is like the one Ravd let him hold, and Able weeps.",
+          "refs": [0, 2]
         },
         {
-          "id": "ob1-rel/swordbreaker",
-          "place": "Sword Breaker",
-          "label": "Mori’s steel mace",
-          "locator": "The Knight · Ch. 16, 20, 69",
-          "note": "Bought in Irringsmouth and kept oiled in cedar aboard Western Trader, the mace shatters a mutinous captain’s blade and passes to Toug.",
-          "refs": [
-            5,
-            6,
-            7
-          ]
+          "id": "promised/mace",
+          "place": "Mori sells Able a mace that looks like a sword",
+          "label": "Mori sells Able a mace that looks like a sword",
+          "locator": "The Knight, Ch. 15, pp. 109–112",
+          "note": "Able wants no sword, because he fears that he would then never get the one he hopes for. He first says that he has sworn it, and then admits that this is a lie. Mori shows him a mace of the Lothurings, sheathed like a sword, for a sword only needs to be seen. Pouk takes the lower price.",
+          "refs": [3]
         },
         {
-          "id": "ob1-rel/eterne",
-          "place": "Eterne",
-          "label": "Eterne drawn from cold water",
-          "locator": "The Knight · Ch. 68–69",
-          "note": "Diving beneath the Grotto of the Griffin yields golden armor and the mother of swords just before Grengarm strikes aloft.",
-          "refs": [
-            8,
-            7
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Oaths and first blood of The Knight",
-      "tint": "#2e6b6b",
-      "time": "The Knight · Ch. 7–69",
-      "note": "Traces the sworn promises binding Able to Disiri, Kulili, Fire Aelf Baki, Duke Marder, Sir Garvaon, and Valkyrie Alvit.",
-      "refs": [
-        10,
-        11,
-        12,
-        13,
-        15,
-        7
-      ],
-      "stops": [
-        "Disiri’s Accolade",
-        "Sea Aelf Vow",
-        "1 · Baki → Able",
-        "Marder’s pass oath",
-        "Garvaon’s Boon",
-        "Alvit’s battle oath"
-      ],
-      "visits": [
-        {
-          "id": "ob1-oath/disiri",
-          "place": "Disiri’s Accolade",
-          "label": "Moss-Aelf accolade",
-          "locator": "The Knight · Ch. 7–9",
-          "note": "Moss-Aelf Queen Disiri restores Able’s held-back years, dubs him knight in Aelfrice, and claims young Toug out of mortal seasons.",
-          "refs": [
-            9,
-            10
-          ]
+          "id": "promised/tale",
+          "place": "An armorer tells of Eterne and King Weland",
+          "label": "An armorer tells of Eterne and King Weland",
+          "locator": "The Knight, Ch. 37, pp. 234–236",
+          "note": "The armorer will widen Nytir’s mail and paint the ram on his shield over. He shows Able a black knife made by the Aelf, and Able asks about Eterne. King Weland of the Fire Aelf made it, he says; it cannot break, and its dead owners come when it is drawn. A dragon got Weland. We still mourn him, whispers a soft voice.",
+          "refs": [4]
         },
         {
-          "id": "ob1-oath/kulili",
-          "place": "Sea Aelf Vow",
-          "label": "Root truce in the abyss",
-          "locator": "The Knight · Ch. 27",
-          "note": "Floating under Glas’s freezing pool, Able bargains with coiled Kulili and learns how the Aelf were shaped after humans above.",
-          "refs": [
-            11
-          ]
+          "id": "promised/voice",
+          "place": "Toug’s voice depends on the sword",
+          "label": "Toug’s voice depends on the sword",
+          "locator": "The Knight, Ch. 68, p. 417",
+          "note": "Able dreams that he is some other boy, who chokes on a rabbit and dies in the fire. He wakes, and Toug is weeping. By signs and a drawing in charcoal Toug makes him understand: Disiri took his voice, and he will have it back when Able has Eterne. Able leaves him the horse and the blankets and goes.",
+          "refs": [5]
         },
         {
-          "id": "ob1-oath/baki-blood",
-          "place": "1 · Baki → Able",
-          "label": "Midnight blood at Sheerwall",
-          "locator": "The Knight · Ch. 33",
-          "note": "Broken in Sheerwall’s Marshal’s Tower, Able drinks Fire Aelf Baki’s burning blood and heals overnight, opening the four-part blood chain.",
-          "refs": [
-            12
-          ]
+          "id": "promised/well",
+          "place": "Able brings up a black sword from the well",
+          "label": "Able brings up a black sword from the well",
+          "locator": "The Knight, Ch. 68, pp. 419–422",
+          "note": "Able dives again and again for his boots and his mail. With stones in his hands he sinks into water that no longer tries to drown him, and he takes it for Aelfrice. He drags up a heavy mass. Linked to the mail in it is a jeweled scabbard with a black sword, mottled with silver. Music rises from the passage.",
+          "refs": [5]
         },
         {
-          "id": "ob1-oath/marder",
-          "place": "Marder’s pass oath",
-          "label": "Holding the pass until ice",
-          "locator": "The Knight · Ch. 34, 43",
-          "note": "Swearing fealty to Duke Marder commits the green knight to guard Celidon’s northern mountain pass until harbor ice forms.",
-          "refs": [
-            13,
-            14
-          ]
+          "id": "promised/dead",
+          "place": "Able and the phantom knights beat Grengarm",
+          "label": "Able and the phantom knights beat Grengarm",
+          "locator": "The Knight, Ch. 69, pp. 424–425",
+          "note": "Grengarm strikes with fire, and Able cuts into his jaws with Eterne. Phantom knights fight at his side against the Aelf. Barred from the well, the dragon vanishes, and a bleeding dwarf throws himself into the river and is gone. Able fights on until the last Aelf still living flees down the passage.",
+          "refs": [6]
         },
         {
-          "id": "ob1-oath/garvaon",
-          "place": "Garvaon’s Boon",
-          "label": "Boon barring courtship",
-          "locator": "The Knight · Ch. 57",
-          "note": "Spending an owed boon beside Pouk’s pass ashes, widower Garvaon forbids Able from courting bride-tribute Lady Idnn.",
-          "refs": [
-            15
-          ]
-        },
-        {
-          "id": "ob1-oath/alvit",
-          "place": "Alvit’s battle oath",
-          "label": "Alvit catches falling Able",
-          "locator": "The Knight · Ch. 69",
-          "note": "Tumbling inverted from dying Grengarm’s back, Able falls straight into Valkyrie Alvit’s saddle and rides upward into Skai.",
-          "refs": [
-            7
-          ]
+          "id": "promised/unworthy",
+          "place": "The phantoms bore Eterne unworthily",
+          "label": "The phantoms bore Eterne unworthily",
+          "locator": "The Knight, Ch. 69, p. 425",
+          "note": "A dead gray Aelf saws at the woman’s cords with a broken sword. Able asks the phantoms who they are. They are knights who carried Eterne and were not worthy of her. One tells him to do as the woman asks, but not to trust her. What else was said between them, the writer will not tell now.",
+          "refs": [6]
         }
       ]
     }

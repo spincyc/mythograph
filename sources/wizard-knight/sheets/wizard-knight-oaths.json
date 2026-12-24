@@ -3,688 +3,341 @@
   "sheet_id": "wizard-knight-oaths",
   "group": "wizard-knight",
   "title": "The Wizard Knight",
-  "name": "Blades, Oaths & Setr’s Helm",
-  "subtitle": "Relic custody, covenants & true-sight",
+  "kind": "Swords",
+  "name": "The Black Sword and the Gray",
+  "subtitle": "Eterne and her dead, and the sword that was stolen",
+  "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Fantasy",
-  "companion": "wizard-knight",
-  "brief": "wizard-knight",
-  "reader_question": "How do the eight blades and relics change hands, how do the eight oaths and four blood covenants bind the cast, and what does Setr’s Old Helm reveal?",
-  "recommended_form": "diagram:board",
-  "note": "An illustrated armorial guide to the relics, vows, and visions of Gene Wolfe’s The Wizard Knight. Above, Eterne and the Sixth Fate blade converge upon the Greenflood swap flanked by six relic medallions. Mid-left pairs eight oaths across Aelfrice, Skai, Celidon, and Utgard beside a circular crimson ring tracing the four-stage blood inversion from Baki and Able to Art and Disiri. Below left, Setr’s winged great-helm visor divides outward glamour from true-sight across six witnesses. Below right, eight folded folios pair Art’s textual seams with open mysteries; switch readings in View to trace hidden threads.",
+  "brief": "docs/briefs/memory.md#wizard-knight",
+  "reader_question": "Who has borne the sword Eterne, and why do the dead come when she is drawn?",
+  "recommended_form": "elevation",
+  "idea": "Two naked swords lie crossed over the whole sheet. The broad black one is Eterne, and out of her edge rise the dead knights who once bore her, faint at the back and nearly solid in front. The narrow one shines gray and is covered with small letters. Along each blade stand those who carry it, from the smith with the white-hot steel and from the chest with seven chains, until the two cross in the king’s tent and Able and Arnthor give each other what they have.",
+  "note": "Able will carry no sword until he has the one that Disiri promises him. He wins her from a dragon, loses her on purpose, gives her up to a king who cannot draw her, and gets her back for a stolen blade that is always thirsty.",
   "sources": [
-    "wk-w39",
-    "wk-w40",
-    "wk-k33",
-    "wk-w04",
-    "wk-w12",
-    "wk-w27",
-    "wk-w30",
-    "wk-w36",
-    "wk-w37",
-    "wk-k01",
-    "wk-k34",
-    "wk-k69",
-    "wk-w03",
-    "wk-w20",
-    "wk-w22",
-    "wk-k03",
-    "wk-w-gloss",
-    "wk-w38",
     "wk-k-gloss",
-    "wk-k68",
-    "wk-w26",
-    "wk-w33",
-    "wk-w34",
-    "wk-w35",
-    "wk-k02",
-    "wk-k31",
-    "wk-k51",
+    "wk-k04",
+    "wk-k06",
+    "wk-k08",
+    "wk-k09",
+    "wk-k14",
     "wk-k15",
     "wk-k18",
     "wk-k20",
-    "wk-k28",
-    "wk-w15",
-    "wk-k52",
-    "wk-w19",
-    "wk-k04",
-    "wk-k06",
-    "wk-k14",
-    "wk-w05",
-    "wk-w28",
-    "wk-k07",
-    "wk-k08",
-    "wk-k09",
     "wk-k21",
-    "wk-k22",
-    "wk-k27",
+    "wk-k23",
+    "wk-k28",
+    "wk-k29",
     "wk-k30",
-    "wk-w24",
-    "wk-k48",
-    "wk-w13",
-    "wk-w14",
-    "wk-k53",
-    "wk-k57",
-    "wk-k58",
-    "wk-w10",
-    "wk-w21",
-    "wk-k44",
-    "wk-k11",
-    "wk-k41",
-    "wk-k40",
-    "wk-w08",
-    "wk-w01",
-    "wk-w02",
-    "wk-w16",
-    "wk-w25",
-    "wk-k26",
-    "wk-k66",
+    "wk-k31",
+    "wk-k33",
+    "wk-k34",
+    "wk-k37",
+    "wk-k42",
+    "wk-k50",
+    "wk-k63",
+    "wk-k68",
+    "wk-k69",
+    "wk-w-gloss",
+    "wk-w05",
+    "wk-w09",
     "wk-w11",
-    "wk-w29"
+    "wk-w15",
+    "wk-w19",
+    "wk-w20",
+    "wk-w23",
+    "wk-w24",
+    "wk-w26",
+    "wk-w32",
+    "wk-w33",
+    "wk-w34",
+    "wk-w35",
+    "wk-w36",
+    "wk-w37",
+    "wk-w38",
+    "wk-w39",
+    "wk-w40"
   ],
   "scope": {
+    "custody_chain_ids": [
+      "cust-eterne",
+      "cust-sixth-fate",
+      "cust-battlemaid",
+      "cust-swordbreaker"
+    ],
     "item_ids": [
-      "lens-surface-knight",
-      "lens-dead-drakoritter",
-      "lens-changeling-ben",
       "relic-eterne",
       "custody-eterne",
       "relic-sixth-fate",
       "custody-sixth-fate",
-      "relic-bow",
-      "custody-bow",
-      "relic-swordbreaker",
-      "custody-swordbreaker",
-      "relic-bowstring",
-      "custody-bowstring",
       "relic-battlemaid",
       "custody-battlemaid",
-      "relic-cloud",
-      "custody-cloud",
-      "relic-helm",
-      "custody-helm",
-      "oath-disiri",
-      "oath-kulili",
-      "oath-alvit",
-      "oath-valfather",
-      "oath-marder",
-      "oath-garvaon",
-      "oath-baki-skai",
-      "oath-thiazi",
-      "blood-baki-able",
-      "blood-toug-baki",
-      "blood-baki-svon",
-      "blood-art-disiri",
-      "sight-valfather",
-      "helm-valfather",
-      "sight-gylf",
-      "helm-gylf",
-      "sight-uri-baki",
-      "helm-uri-baki",
-      "sight-org",
-      "helm-org",
-      "sight-disiri",
-      "helm-disiri",
-      "sight-berthold-ben",
-      "helm-berthold-ben",
-      "hyp-dead-drakoritter",
-      "claim-pov-slips",
-      "hyp-gilling-murder",
-      "claim-open-endings",
-      "hyp-garsecg-setr",
-      "claim-escan-double",
-      "hyp-changeling",
-      "claim-glossaries"
+      "relic-swordbreaker"
     ],
-    "hypothesis_ids": [
-      "surface-knight",
-      "dead-drakoritter",
-      "changeling-ben"
-    ],
-    "custody_chain_ids": [
-      "cust-eterne",
-      "cust-sixth-fate",
-      "cust-swordbreaker",
-      "cust-bowstring",
-      "cust-helm",
-      "cust-battlemaid",
-      "cust-bow-seeds",
-      "cust-cloud",
-      "cust-western-trader",
-      "cust-letter-to-ben"
-    ],
-    "epistemic_thread_ids": [
-      "ep-01-changeling-ben",
-      "ep-02-dead-drakoritter",
-      "ep-03-disiri-embodiment",
-      "ep-04-garsecg-setr",
-      "ep-05-royal-dragon-blood",
-      "ep-06-gilling-murder",
-      "ep-07-sixth-fate-chain",
-      "ep-08-mimir-self-summoning",
-      "ep-09-mag-scroll-lynnet",
-      "ep-10-multiworld-clock-engine",
-      "ep-11-composite-pov-slips",
-      "ep-12-valfather-bright-shadow",
-      "ep-13-escan-aelfrice-double",
-      "ep-14-kulili-human-gods",
-      "ep-15-toug-able-blood-mirror",
-      "ep-16-unresolved-endings"
+    "entity_ids": [
+      "weland",
+      "knights_who_held_eterne",
+      "grengarm",
+      "able_art",
+      "disiri",
+      "ravd",
+      "toug",
+      "svon",
+      "leort",
+      "arnthor",
+      "caans_army",
+      "black_caan",
+      "uri",
+      "baki",
+      "escan",
+      "marder"
     ],
     "system_ids": [
-      "emblem-greenflood-swap",
-      "emblem-blood-inversion",
-      "emblem-setr-visor",
-      "motif-chivalric-oath-pillars",
-      "motif-epistolary-folios"
+      "eternes-ghosts",
+      "no-sword-before-eterne",
+      "six-fates",
+      "emblem-greenflood-swap"
+    ],
+    "epistemic_thread_ids": [
+      "th-eterne",
+      "th-no-sword",
+      "th-dead-knights",
+      "ep-07-sixth-fate-chain",
+      "rd-are-the-knights-of-eterne-real",
+      "rd-was-weland-a-man-or-an",
+      "rd-why-will-able-carry-no-sword",
+      "rd-what-does-arnthor-hide-about-eterne",
+      "rd-why-is-it-called-the-bridge"
+    ],
+    "event_ids": [
+      "wk-k-honor",
+      "wk-k-eterne-quest",
+      "wk-k-broken-sword",
+      "wk-k-sword-breaker",
+      "wk-k-weland-tale",
+      "wk-k-tougs-voice",
+      "wk-k-eterne-grotto",
+      "wk-k-battle-of-the-grotto",
+      "wk-k-unworthy-bearers",
+      "w-svon-is-knighted",
+      "wk-w-leort-woddet",
+      "w-leort-draws-eterne",
+      "w-ships-of-the-dead-knights",
+      "wk-w-trial-arms",
+      "w-message-is-delivered",
+      "wk-w-dungeon-sword",
+      "w-escan-at-swords-point",
+      "wk-w-redhall-gate",
+      "wk-w-five-fates",
+      "w-fight-before-the-shield-wall",
+      "w-bridge-of-swords",
+      "wk-w-sword-swap",
+      "w-east-ford",
+      "w-death-of-arnthor"
     ]
   },
+  "books": [
+    {
+      "work_id": "the-knight",
+      "title": "The Knight",
+      "unit": "book",
+      "series": "The Wizard Knight",
+      "limits": "The tales of the forging come from Disiri and from an armorer, and they do not agree about the smith. It does not say how the dragon came by the sword; the glossary of The Wizard does. The dead who come when she is drawn give no names."
+    },
+    {
+      "work_id": "the-wizard",
+      "title": "The Wizard",
+      "unit": "book",
+      "series": "The Wizard Knight",
+      "limits": "That the stolen sword belonged to the father of the Caans is a guess that the book invites and does not confirm. Whether Eterne goes with Able to Aelfrice is not told."
+    }
+  ],
   "tours": [
     {
-      "id": "oaths-tour-the-knight-weapons-and-relics-of-the-knight",
+      "id": "wk-swords-promised",
       "work_id": "the-knight",
-      "name": "Weapons and relics of The Knight",
+      "name": "Promised and won",
       "major": true,
-      "time": "The Knight · Ch. 1–69",
-      "note": "Follows Able’s cut bow, Parka’s fate-thread bowstring, Ravd’s broken sword, Mori’s steel mace, and the drawing of Eterne from the Griffin’s well.",
-      "refs": [
-        "wk-k01",
-        "wk-k04",
-        "wk-k16",
-        "wk-k51",
-        "wk-k68",
-        "wk-k69"
-      ],
+      "note": "A knight lets a boy hold his sword for a moment by the fire. After that the boy wants no other than the one Disiri tells him of, though he meets good ones, and carries a mace instead.",
       "stops": [
         {
-          "id": "ob1-rel/bow",
-          "item_id": "relic-bow",
-          "label": "Spiny-orange bow and three seeds",
-          "locator": "The Knight · Ch. 1–2",
-          "note": "Parka turns the boy’s cut stave into an unstrung bow and hands him three seeds that carry his fate across Mythgarthr.",
-          "refs": [
-            "wk-k01",
-            "wk-k02"
-          ]
+          "id": "promised/ravd",
+          "event_id": "wk-k-honor"
         },
         {
-          "id": "ob1-rel/bowstring",
-          "item_id": "relic-bowstring",
-          "label": "Parka’s whispering cord",
-          "locator": "The Knight · Ch. 1, 51",
-          "note": "Wound from Parka’s loom in Aelfrice, the cord splits a target boulder and brings down a mountain cliff before Beel’s embassy.",
-          "refs": [
-            "wk-k01",
-            "wk-k51"
-          ]
+          "id": "promised/vow",
+          "event_id": "wk-k-eterne-quest"
         },
         {
-          "id": "ob1-rel/battlemaid",
-          "item_id": "relic-battlemaid",
-          "label": "Ravd’s stamped blade",
-          "locator": "The Knight · Ch. 4, 14",
-          "note": "Sir Ravd’s sword breaks in the outlaw raid; Able recovers the hilt from Jer’s cave before turning south toward the sea.",
-          "refs": [
-            "wk-k04",
-            "wk-k14"
-          ]
+          "id": "promised/broken",
+          "event_id": "wk-k-broken-sword"
         },
         {
-          "id": "ob1-rel/swordbreaker",
-          "item_id": "relic-swordbreaker",
-          "label": "Mori’s steel mace",
-          "locator": "The Knight · Ch. 16, 20, 69",
-          "note": "Bought in Irringsmouth and kept oiled in cedar aboard Western Trader, the mace shatters a mutinous captain’s blade and passes to Toug.",
-          "refs": [
-            "wk-k16",
-            "wk-k20",
-            "wk-k69"
-          ]
+          "id": "promised/mace",
+          "event_id": "wk-k-sword-breaker"
         },
         {
-          "id": "ob1-rel/eterne",
-          "item_id": "relic-eterne",
-          "label": "Eterne drawn from cold water",
-          "locator": "The Knight · Ch. 68–69",
-          "note": "Diving beneath the Grotto of the Griffin yields golden armor and the mother of swords just before Grengarm strikes aloft.",
-          "refs": [
-            "wk-k68",
-            "wk-k69"
-          ]
+          "id": "promised/tale",
+          "event_id": "wk-k-weland-tale"
+        },
+        {
+          "id": "promised/voice",
+          "event_id": "wk-k-tougs-voice"
+        },
+        {
+          "id": "promised/well",
+          "event_id": "wk-k-eterne-grotto"
+        },
+        {
+          "id": "promised/dead",
+          "event_id": "wk-k-battle-of-the-grotto"
+        },
+        {
+          "id": "promised/unworthy",
+          "event_id": "wk-k-unworthy-bearers"
         }
       ]
     },
     {
-      "id": "oaths-tour-the-knight-oaths-and-first-blood-of-the-knight",
-      "work_id": "the-knight",
-      "name": "Oaths and first blood of The Knight",
-      "major": false,
-      "time": "The Knight · Ch. 7–69",
-      "note": "Traces the sworn promises binding Able to Disiri, Kulili, Fire Aelf Baki, Duke Marder, Sir Garvaon, and Valkyrie Alvit.",
-      "refs": [
-        "wk-k09",
-        "wk-k27",
-        "wk-k33",
-        "wk-k34",
-        "wk-k57",
-        "wk-k69"
-      ],
-      "stops": [
-        {
-          "id": "ob1-oath/disiri",
-          "item_id": "oath-disiri",
-          "label": "Moss-Aelf accolade",
-          "locator": "The Knight · Ch. 7–9",
-          "note": "Moss-Aelf Queen Disiri restores Able’s held-back years, dubs him knight in Aelfrice, and claims young Toug out of mortal seasons.",
-          "refs": [
-            "wk-k07",
-            "wk-k09"
-          ]
-        },
-        {
-          "id": "ob1-oath/kulili",
-          "item_id": "oath-kulili",
-          "label": "Root truce in the abyss",
-          "locator": "The Knight · Ch. 27",
-          "note": "Floating under Glas’s freezing pool, Able bargains with coiled Kulili and learns how the Aelf were shaped after humans above.",
-          "refs": [
-            "wk-k27"
-          ]
-        },
-        {
-          "id": "ob1-oath/baki-blood",
-          "item_id": "blood-baki-able",
-          "label": "Midnight blood at Sheerwall",
-          "locator": "The Knight · Ch. 33",
-          "note": "Broken in Sheerwall’s Marshal’s Tower, Able drinks Fire Aelf Baki’s burning blood and heals overnight, opening the four-part blood chain.",
-          "refs": [
-            "wk-k33"
-          ]
-        },
-        {
-          "id": "ob1-oath/marder",
-          "item_id": "oath-marder",
-          "label": "Holding the pass until ice",
-          "locator": "The Knight · Ch. 34, 43",
-          "note": "Swearing fealty to Duke Marder commits the green knight to guard Celidon’s northern mountain pass until harbor ice forms.",
-          "refs": [
-            "wk-k34",
-            "wk-k43"
-          ]
-        },
-        {
-          "id": "ob1-oath/garvaon",
-          "item_id": "oath-garvaon",
-          "label": "Boon barring courtship",
-          "locator": "The Knight · Ch. 57",
-          "note": "Spending an owed boon beside Pouk’s pass ashes, widower Garvaon forbids Able from courting bride-tribute Lady Idnn.",
-          "refs": [
-            "wk-k57"
-          ]
-        },
-        {
-          "id": "ob1-oath/alvit",
-          "item_id": "oath-alvit",
-          "label": "Alvit catches falling Able",
-          "locator": "The Knight · Ch. 69",
-          "note": "Tumbling inverted from dying Grengarm’s back, Able falls straight into Valkyrie Alvit’s saddle and rides upward into Skai.",
-          "refs": [
-            "wk-k69"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "oaths-tour-the-wizard-blood-chain-and-greenflood-swap",
+      "id": "wk-swords-given",
       "work_id": "the-wizard",
-      "name": "Blood chain and Greenflood swap",
+      "name": "Given up and given back",
       "major": true,
-      "time": "The Wizard · Ch. 3–40",
-      "note": "Follows Cloud’s sky gift, the three Volume 2 blood covenants, Uri’s stolen Sixth Fate blade, and King Arnthor’s fatal swap at Greenflood.",
-      "refs": [
-        "wk-w03",
-        "wk-w04",
-        "wk-w12",
-        "wk-w34",
-        "wk-w39",
-        "wk-w40"
-      ],
+      "note": "Able makes a knight with her, and lets himself be beaten with her at his side. The king takes her at his own table and can never draw her. On the day of the River Battle he returns her, and her dead kneel to him.",
       "stops": [
         {
-          "id": "ob2-bld/valfather",
-          "item_id": "oath-valfather",
-          "label": "Restraint compact from Skai",
-          "locator": "The Wizard · Ch. 3, 36",
-          "note": "Valfather lends winged Cloud on condition Able restrain his Skai powers, a promise Able breaks to raise snow at Redhall’s besieged gate.",
-          "refs": [
-            "wk-w03",
-            "wk-w36"
-          ]
+          "id": "given/svon",
+          "event_id": "w-svon-is-knighted"
         },
         {
-          "id": "ob2-bld/toug-baki",
-          "item_id": "blood-toug-baki",
-          "label": "Toug revives wounded Baki",
-          "locator": "The Wizard · Ch. 4",
-          "note": "In Bymir’s dark barn, Toug cups his own human blood for dying Baki, reversing Sheerwall’s debt and binding her oath to him.",
-          "refs": [
-            "wk-w04"
-          ]
+          "id": "given/thrown",
+          "event_id": "wk-w-leort-woddet"
         },
         {
-          "id": "ob2-bld/baki-svon",
-          "item_id": "blood-baki-svon",
-          "label": "Blood slipped into Svon’s cup",
-          "locator": "The Wizard · Ch. 12",
-          "note": "During Utgard’s winter siege, Baki drops Fire Aelf blood into Sir Svon’s wine to mend him before the dark hall melee.",
-          "refs": [
-            "wk-w12"
-          ]
+          "id": "given/leort",
+          "event_id": "w-leort-draws-eterne"
         },
         {
-          "id": "ob2-bld/sixth-fate",
-          "item_id": "relic-sixth-fate",
-          "label": "Ice-Aelf sword traded for Eterne",
-          "locator": "The Wizard · Ch. 34, 39–40",
-          "note": "Uri steals the thirsting blade from seven chains; Arnthor trades Eterne back for it at Greenflood and dies slaying the Black Caan.",
-          "refs": [
-            "wk-w34",
-            "wk-w39",
-            "wk-w40"
-          ]
+          "id": "given/ships",
+          "event_id": "w-ships-of-the-dead-knights"
         },
         {
-          "id": "ob2-bld/art-disiri",
-          "item_id": "blood-art-disiri",
-          "label": "Art feeds Disiri lasting flesh",
-          "locator": "The Wizard · Ch. 40",
-          "note": "After Greenflood’s victory, Art feeds Disiri his own blood until Setr’s helm reflects a living woman beside the stream.",
-          "refs": [
-            "wk-w40"
-          ]
+          "id": "given/loth",
+          "event_id": "wk-w-trial-arms"
+        },
+        {
+          "id": "given/taken",
+          "event_id": "w-message-is-delivered"
+        },
+        {
+          "id": "given/bridge",
+          "event_id": "w-bridge-of-swords"
+        },
+        {
+          "id": "given/tent",
+          "event_id": "wk-w-sword-swap"
+        },
+        {
+          "id": "given/ford",
+          "event_id": "w-east-ford"
         }
       ]
     },
     {
-      "id": "oaths-tour-the-wizard-setrs-old-helm-visions",
+      "id": "wk-swords-stolen",
       "work_id": "the-wizard",
-      "name": "Setr’s Old Helm visions",
-      "major": false,
-      "time": "The Wizard · Ch. 27–40",
-      "note": "Steps through every glamour stripped away by Setr’s iron helm across Redhall, Kingsdoom’s lists, and the Greenflood ford.",
-      "refs": [
-        "wk-w27",
-        "wk-w30",
-        "wk-w31",
-        "wk-w40"
-      ],
+      "name": "The sword that thirsts",
+      "note": "Uri steals it out of a chest that was locked seven times and will not say whose it is. It pulls Able forward in every fight and is never content, until it is in the king’s hand and meets the last Caan.",
       "stops": [
         {
-          "id": "ob2-hlm/helm",
-          "item_id": "relic-helm",
-          "label": "Borda brings Setr’s iron helm",
-          "locator": "The Wizard · Ch. 27, 40",
-          "note": "Received at Redhall and finally sunk into dawn-lit Greenflood, the battered iron helm strips illusions from spirits, beasts, and gods.",
-          "refs": [
-            "wk-w27",
-            "wk-w40"
-          ]
+          "id": "stolen/uri",
+          "event_id": "wk-w-dungeon-sword"
         },
         {
-          "id": "ob2-hlm/uri-baki",
-          "item_id": "helm-uri-baki",
-          "label": "Fire Aelf exposed as coal",
-          "locator": "The Wizard · Ch. 28, 30",
-          "note": "Looking through the visor exposes glowing Uri and Baki as dark coals and offal shaped by Kulili’s craft.",
-          "refs": [
-            "wk-w28",
-            "wk-w30"
-          ]
+          "id": "stolen/escan",
+          "event_id": "w-escan-at-swords-point"
         },
         {
-          "id": "ob2-hlm/org",
-          "item_id": "helm-org",
-          "label": "Cellar ogre seen as vermin",
-          "locator": "The Wizard · Ch. 30–31",
-          "note": "Beneath the helm’s gaze, unseen cellar servant Org shifts into a swarming predator that sends King Arnthor fleeing upstairs.",
-          "refs": [
-            "wk-w30",
-            "wk-w31"
-          ]
+          "id": "stolen/redhall",
+          "event_id": "wk-w-redhall-gate"
         },
         {
-          "id": "ob2-hlm/gylf",
-          "item_id": "helm-gylf",
-          "label": "Shaggy dog revealed in gold",
-          "locator": "The Wizard · Ch. 31",
-          "note": "Where mortals see a gaunt black hound, the iron helm shows Skai’s golden hunter walking at Able’s heel.",
-          "refs": [
-            "wk-w31"
-          ]
+          "id": "stolen/fates",
+          "event_id": "wk-w-five-fates"
         },
         {
-          "id": "ob2-hlm/valfather",
-          "item_id": "helm-valfather",
-          "label": "Valfather’s bright shadow",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Above Greenflood’s battlefield, the helm reduces even Skai’s high sovereign to a bright shadow cast down from higher realms.",
-          "refs": [
-            "wk-w40"
-          ]
+          "id": "stolen/wall",
+          "event_id": "w-fight-before-the-shield-wall"
         },
         {
-          "id": "ob2-hlm/disiri",
-          "item_id": "helm-disiri",
-          "label": "Mud spirit turned living bride",
-          "locator": "The Wizard · Ch. 40",
-          "note": "First revealed as mossy river clay, Disiri stands reflected as a true mortal bride once she drinks Art’s blood.",
-          "refs": [
-            "wk-w40"
-          ]
+          "id": "stolen/tent",
+          "event_id": "wk-w-sword-swap"
         },
         {
-          "id": "ob2-hlm/ben",
-          "item_id": "helm-berthold-ben",
-          "label": "Berthold glimpsed as Ben",
-          "locator": "The Wizard · Ch. 40",
-          "note": "Seeing rejuvenated Bold Berthold beside young Gerda as Ben by a campfire triggers the opening sentence of Volume 1.",
-          "refs": [
-            "wk-w40"
-          ]
+          "id": "stolen/caan",
+          "event_id": "w-death-of-arnthor"
         }
       ]
     }
   ],
-  "presets": [
-    {
-      "id": "all-ledger",
-      "label": "Full board",
-      "lens_id": "all",
-      "hypothesis_id": "surface-knight",
-      "note": "Board preset highlighting Full board under the surface-knight reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
+  "wording": {
+    "captions": {
+      "eterne": "Eterne",
+      "stolen": "The stolen sword",
+      "owner": "Uri will not say whose it was",
+      "chest": "Seven chains, seven locks",
+      "uri": "Uri",
+      "escan": "The Earl Marshal",
+      "redhall": "Redhall",
+      "helms": "Five brothers",
+      "caan": "The Black Caan",
+      "tent": "Able and Arnthor change swords",
+      "maidens": "Arnthor fears that no Valkyrie will come",
+      "dead": "The dead who bore her unworthily",
+      "weland": "Weland",
+      "skoll": "Sir Skoll",
+      "grengarm": "Grengarm",
+      "able": "Able",
+      "svon": "Svon",
+      "leort": "Leort",
+      "arnthor": "King Arnthor",
+      "end": "Where Eterne is now, nobody says",
+      "ravd": "Ravd lets a boy hold his sword",
+      "vow": "Disiri tells him of Eterne",
+      "toug": "Toug draws what he cannot say",
+      "broken": "Ravd’s sword, broken",
+      "mace": "The mace he carries instead"
     },
-    {
-      "id": "blood-and-blades",
-      "label": "Blood and blades",
-      "lens_id": "blood-blades",
-      "hypothesis_id": "surface-knight",
-      "note": "Board preset highlighting Blood and blades under the surface-knight reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "true-sight-helm",
-      "label": "True-sight helm",
-      "lens_id": "true-sight",
-      "hypothesis_id": "changeling-ben",
-      "note": "Board preset highlighting True-sight helm under the changeling-ben reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
-      ]
-    },
-    {
-      "id": "open-mysteries",
-      "label": "Open mysteries",
-      "lens_id": "open-mysteries",
-      "hypothesis_id": "dead-drakoritter",
-      "note": "Board preset highlighting Open mysteries under the dead-drakoritter reading.",
-      "locator": "The Knight & The Wizard",
-      "refs": [
-        "wk-k01",
-        "wk-w40"
+    "volumes": {
+      "the-knight": [
+        "eterne",
+        "dead",
+        "weland",
+        "grengarm",
+        "able",
+        "svon",
+        "arnthor",
+        "ravd",
+        "vow",
+        "broken",
+        "mace",
+        "uri"
+      ],
+      "the-wizard": [
+        "stolen",
+        "owner",
+        "chest",
+        "escan",
+        "redhall",
+        "helms",
+        "caan",
+        "tent",
+        "maidens",
+        "skoll",
+        "leort",
+        "end",
+        "toug"
       ]
     }
-  ],
-  "key_entries": [
-    {
-      "id": "key-1",
-      "text": "Blades and relics"
-    },
-    {
-      "id": "key-2",
-      "text": "Handoff or swap"
-    },
-    {
-      "id": "key-3",
-      "text": "Binding oaths"
-    },
-    {
-      "id": "key-4",
-      "text": "Blood covenant"
-    },
-    {
-      "id": "key-5",
-      "text": "Helm true-sight"
-    },
-    {
-      "id": "key-6",
-      "text": "Hidden echo"
-    },
-    {
-      "id": "key-7",
-      "text": "Final custody"
-    },
-    {
-      "id": "key-8",
-      "text": "Lost or discarded"
-    }
-  ],
-  "headings": [
-    {
-      "id": "heading-1",
-      "text": "Board key · tints and link signals"
-    },
-    {
-      "id": "heading-2",
-      "text": "Three competing readings"
-    },
-    {
-      "id": "heading-3",
-      "text": "Switch readings in View to trace hidden threads"
-    },
-    {
-      "id": "heading-4",
-      "text": "I · Blades and relics of custody"
-    },
-    {
-      "id": "heading-5",
-      "text": "Greenflood swap"
-    },
-    {
-      "id": "heading-6",
-      "text": "II · Eight binding oaths and boons"
-    },
-    {
-      "id": "heading-7",
-      "text": "Aelfrice & Skai · otherworld vows"
-    },
-    {
-      "id": "heading-8",
-      "text": "Celidon & Utgard · mortal compacts"
-    },
-    {
-      "id": "heading-9",
-      "text": "Aelfrice"
-    },
-    {
-      "id": "heading-10",
-      "text": "Skai"
-    },
-    {
-      "id": "heading-11",
-      "text": "Celidon"
-    },
-    {
-      "id": "heading-12",
-      "text": "Utgard"
-    },
-    {
-      "id": "heading-13",
-      "text": "III · Circular blood covenant loop"
-    },
-    {
-      "id": "heading-14",
-      "text": "Aelf ↔ human"
-    },
-    {
-      "id": "heading-15",
-      "text": "blood inverted"
-    },
-    {
-      "id": "heading-16",
-      "text": "IV · Setr’s old helm · visor split"
-    },
-    {
-      "id": "heading-17",
-      "text": "Surface glamour"
-    },
-    {
-      "id": "heading-18",
-      "text": "True-sight through iron visor"
-    },
-    {
-      "id": "heading-19",
-      "text": "V · Art’s letter · readings and seams"
-    },
-    {
-      "id": "heading-20",
-      "text": "Open mysteries"
-    },
-    {
-      "id": "heading-21",
-      "text": "Seams in Art’s letter"
-    }
-  ],
-  "region_labels": [
-    {
-      "id": "region-1",
-      "label": "Blades & Relics of Custody"
-    },
-    {
-      "id": "region-2",
-      "label": "Binding Oaths & Boons"
-    },
-    {
-      "id": "region-3",
-      "label": "Circular Blood Covenant"
-    },
-    {
-      "id": "region-4",
-      "label": "Setr’s Old Helm Visor"
-    },
-    {
-      "id": "region-5",
-      "label": "Art’s Letter & Seams"
-    }
-  ]
+  }
 }

@@ -1,0 +1,90 @@
+{
+  "title": "The Knight",
+  "unit": "book",
+  "series": "The Wizard Knight",
+  "limits": "The book gives no dates. The years come from what people on the ship and on the mountain tell Able. What stands in the water is what he says of himself. After the night in the cave he does see a grown man in the water, and he goes on calling himself a boy.",
+  "sources": [
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 1, “Dear Ben”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 7, “Disiri”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 8, “Ulfa and Toug”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 6, “Seeing Something”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 28, “Three Years”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 31, “Back to Sea”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 69, “Grengarm”",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 2, “The Ruined Town”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 5, “Confidences”"
+  ],
+  "routes": [
+    {
+      "name": "From a boy to a knight",
+      "major": true,
+      "tint": "#8c3b2e",
+      "note": "He goes for a hike from the cabin instead of fishing. Disiri keeps him in her cave, and in the morning he has the size of a man. The years that go by without him make him older on paper only.",
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "stops": [
+        "Able cuts a branch", "Disiri keeps Able in her cave", "Three years have passed", "A year has passed",
+        "Able kills Grengarm and falls"
+      ],
+      "visits": [
+        {
+          "id": "knight/cabin",
+          "place": "Able cuts a branch",
+          "label": "A day when the leaves were turning",
+          "locator": "The Knight, Ch. 1, pp. 25–26",
+          "refs": [0]
+        },
+        {
+          "id": "knight/night",
+          "place": "Disiri keeps Able in her cave",
+          "label": "The afternoon after Glennidam has sworn fealty, before the rain",
+          "locator": "The Knight, Ch. 7, pp. 62–63; The Knight, Ch. 8, p. 68; The Knight, Ch. 6, p. 57",
+          "refs": [1, 2, 3]
+        },
+        {
+          "id": "knight/three",
+          "place": "Three years have passed",
+          "label": "After three years in Mythgarthr",
+          "locator": "The Knight, Ch. 28, pp. 179–181",
+          "refs": [4]
+        },
+        {
+          "id": "knight/one",
+          "place": "A year has passed",
+          "label": "A year to the day after they went in",
+          "locator": "The Knight, Ch. 31, pp. 197–198",
+          "refs": [5]
+        },
+        {
+          "id": "knight/dragon",
+          "place": "Able kills Grengarm and falls",
+          "label": "Night, between the moon and the castle",
+          "locator": "The Knight, Ch. 69, p. 429",
+          "refs": [6]
+        }
+      ]
+    },
+    {
+      "name": "The knight who watches him drink",
+      "tint": "#2c688a",
+      "note": "On his first morning a tall knight with black dragons on his arms watches the boy drink, and is gone. More than twenty years later, in Skai, Able finds out who it was.",
+      "refs": [7, 0, 8],
+      "stops": ["A knight watches Able drink and fades", "The Valfather lets Able go back on one condition"],
+      "visits": [
+        {
+          "id": "bluestone/drinks",
+          "place": "A knight watches Able drink and fades",
+          "label": "The morning after a night among blue stones",
+          "locator": "The Knight, Ch. 2, p. 30; The Knight, Ch. 1, p. 29",
+          "refs": [7, 0]
+        },
+        {
+          "id": "bluestone/mimir",
+          "place": "The Valfather lets Able go back on one condition",
+          "label": "at the end of the years in Skai",
+          "locator": "The Wizard, Ch. 5, pp. 482–483",
+          "refs": [8]
+        }
+      ]
+    }
+  ]
+}

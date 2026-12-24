@@ -1,138 +1,768 @@
 [
-  { "from": "Bluestone Island", "to": "Irringsmouth", "mode": "sea", "via": [[486,298]] },
-  { "from": "Irringsmouth", "to": "Bold Berthold’s Hut", "mode": "land", "via": [[574,282]] },
-  { "from": "Bold Berthold’s Hut", "to": "Glennidam", "mode": "land", "via": [[684,274]] },
-  { "from": "Glennidam", "to": "Outlaws’ Cave", "mode": "land", "via": [[846,274]] },
-  { "from": "Outlaws’ Cave", "to": "Irringsmouth", "mode": "land", "via": [[824,302], [656,304], [574,298]] },
-  { "from": "Irringsmouth", "to": "Western Sea Battle", "mode": "sea", "via": [[454,328]] },
   {
-    "from": "Western Sea Battle",
-    "to": "Isle of Glas",
+    "from": "Bluestone Island",
+    "to": "Irringsmouth",
     "directed": true,
-    "break": "Able leaps overboard with three Kelpies into Aelfrice, swimming with Garsecg to the fire-opal stair of Setr’s Tower of Glas."
+    "via": [[620,744], [642,724], [648.8,711.4], [654.4,689.3], [655,648]],
+    "mode": "sea"
   },
   {
-    "from": "Isle of Glas",
-    "to": "Open Sea Return",
+    "from": "Irringsmouth",
+    "to": "Bold Berthold’s Hut",
     "directed": true,
-    "break": "Diving Glas’s hidden valley pool into Kulili’s abyss, Able resurfaces in Mythgarthr’s sea three years later beside weathered Western Trader."
-  },
-  {
-    "from": "Western Sea Battle",
-    "to": "Open Sea Return",
-    "directed": true,
-    "break": "Three years elapse aboard Western Trader off Needam while Able lingers in Aelfrice and Pouk sails as topman under Captain Kerl."
-  },
-  {
-    "from": "Western Sea Battle",
-    "to": "Nukara’s Farm",
-    "directed": true,
-    "break": "Leaping overboard into Aelfrice, Gylf endures Garsecg’s iron tether across four Mythgarthr years before snapping the chain and bursting out near Nukara’s Farm."
+    "via": [[655,648], [667.6,587.3]],
+    "mode": "land"
   },
   {
     "from": "Bold Berthold’s Hut",
-    "to": "Grotto of the Griffin",
+    "to": "the Griffin",
     "directed": true,
-    "break": "Kept unaged and mute inside Aelfrice by Queen Disiri across four Mythgarthr years, young Toug rides double with Able through mountain gorges to the Griffin’s headwaters."
+    "via": [[641.9,560.3], [627,561.1], [608,552], [592,538]],
+    "mode": "land"
+  },
+  { "from": "the Griffin", "to": "Griffinsford", "directed": true, "via": [[576,530]], "mode": "land" },
+  {
+    "from": "Griffinsford",
+    "to": "Glennidam",
+    "directed": true,
+    "via": [[608,552], [627,561.1], [641.9,560.3], [664,550], [657.4,519.6], [649.1,497.3], [638,476]],
+    "mode": "land"
+  },
+  {
+    "from": "Glennidam",
+    "to": "Disiri’s Cave",
+    "directed": true,
+    "via": [[638,435.5], [654.4,435], [668,442]],
+    "mode": "land"
+  },
+  {
+    "from": "Disiri’s Cave",
+    "to": "the Griffin",
+    "directed": true,
+    "via": [
+      [668,442], [654.4,435], [638,435.5], [614,444], [638,476], [649.1,497.3], [657.4,519.6], [664,550],
+      [641.9,560.3], [627,561.1], [608,552], [592,538]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the Griffin",
+    "to": "Glennidam",
+    "directed": true,
+    "via": [[592,538], [608,552], [627,561.1], [641.9,560.3], [664,550], [657.4,519.6], [649.1,497.3], [638,476]],
+    "mode": "land"
+  },
+  {
+    "from": "Glennidam",
+    "to": "Bold Berthold’s Hut",
+    "directed": true,
+    "via": [[638,476], [649.1,497.3], [657.4,519.6]],
+    "mode": "land"
   },
   {
     "from": "Bold Berthold’s Hut",
-    "to": "Plain of Jotunland",
+    "to": "Glennidam",
     "directed": true,
-    "break": "Vanishing when frost giant Bymir enters Celidon’s autumn woods, Bold Berthold is carried north into Jotunland slavery and blinded across four offstage years."
+    "via": [[657.4,519.6], [649.1,497.3], [638,476]],
+    "mode": "land"
   },
-  { "from": "Open Sea Return", "to": "Mountain of Fire", "mode": "sea", "via": [[466,824], [534,838]] },
+  { "from": "Glennidam", "to": "the outlaws’ cave", "directed": true, "via": [[604,426]], "mode": "land" },
   {
-    "from": "Mountain of Fire",
-    "to": "Forcetti",
-    "mode": "sea",
-    "via": [[494,782], [486,662], [496,542], [478,444]]
-  },
-  { "from": "Forcetti", "to": "Sheerwall", "mode": "land", "via": [[618,404]] },
-  { "from": "Sheerwall", "to": "Nukara’s Farm", "mode": "land", "via": [[652,438]] },
-  { "from": "Nukara’s Farm", "to": "Forcetti", "mode": "land", "via": [[586,434]] },
-  { "from": "Sheerwall", "to": "Michael’s Pool", "mode": "land", "via": [[706,396]] },
-  { "from": "Michael’s Pool", "to": "Huld’s Cottage", "mode": "land", "via": [[774,352]] },
-  { "from": "Huld’s Cottage", "to": "High Pass", "mode": "land", "via": [[830,268]] },
-  { "from": "High Pass", "to": "Plain of Jotunland", "mode": "land", "via": [[778,166]] },
-  { "from": "Plain of Jotunland", "to": "Bymir’s Farm", "mode": "land", "via": [[786,128]] },
-  {
-    "from": "Bymir’s Farm",
-    "to": "Grotto of the Griffin",
+    "from": "the outlaws’ cave",
+    "to": "Irringsmouth",
     "directed": true,
-    "break": "Able slips from Bymir’s woods into Aelfrice, finds unaged mute Toug, and rides double through mountain gorges to the Griffin’s headwaters."
+    "via": [[604,426], [614,444], [638,476], [649.1,497.3], [657.4,519.6], [667.7,572.8], [667.6,587.3], [655,648]],
+    "mode": "land"
   },
   {
-    "from": "Grotto of the Griffin",
-    "to": "Bymir’s Farm",
+    "from": "Irringsmouth",
+    "to": "the sea three days out of Irringsmouth",
     "directed": true,
-    "break": "Alvit lifts Able from dying Grengarm to Skai, where twenty years pass in under two Mythgarthr months before he drops back at Bymir’s Farm."
+    "via": [
+      [655,648], [652,672], [647.6,679.5], [634.4,684.7], [612,684], [581.2,687], [567.2,694.4], [554.5,706.4],
+      [541.1,728.5], [528.5,784.8], [522,836]
+    ],
+    "mode": "sea"
   },
-  { "from": "Kingsdoom", "to": "Redhall", "mode": "land", "via": [[718,534], [806,514]] },
-  { "from": "Redhall", "to": "Goldenlawn", "mode": "land", "via": [[874,464]] },
-  { "from": "Goldenlawn", "to": "Huld’s Cottage", "mode": "land", "via": [[842,376]] },
-  { "from": "Sheerwall", "to": "High Pass", "mode": "land", "via": [[748,352], [818,286]] },
-  { "from": "High Pass", "to": "Utgard", "mode": "land", "via": [[868,146], [858,104]] },
-  { "from": "Utgard", "to": "Bymir’s Farm", "mode": "land", "via": [[850,106]] },
-  { "from": "Bymir’s Farm", "to": "High Pass", "mode": "land", "via": [[848,174]] },
-  { "from": "Plain of Jotunland", "to": "Utgard", "mode": "land", "via": [[772,92]] },
-  { "from": "Utgard", "to": "Glennidam", "mode": "air", "via": [[756,152], [744,212]] },
-  { "from": "Glennidam", "to": "Plain of Jotunland", "mode": "air", "via": [[726,202]] },
   {
-    "from": "Plain of Jotunland",
+    "from": "the sea three days out of Irringsmouth",
     "to": "Isle of Glas",
     "directed": true,
-    "break": "Freezing fog splits the retreating column; Toug’s party is carried to Aelfrice’s shore while Able follows Gylf’s baying down wooded cliffs facing the Tower of Glas."
+    "mode": "portal",
+    "via": [[560,914], [660,920], [780,908]]
   },
   {
     "from": "Isle of Glas",
-    "to": "High Pass",
+    "to": "the open sea",
     "directed": true,
-    "break": "After Setr falls on Aelfrice’s shingle beach, Uri guides Able, Svon, Toug, Etela, Lynnet, and Vil back onto Mythgarthr’s War Way."
-  },
-  { "from": "High Pass", "to": "Goldenlawn", "mode": "air", "via": [[876,304], [880,368]] },
-  { "from": "Kingsdoom", "to": "Thortower", "directed": true, "mode": "land", "via": [[597,555]] },
-  {
-    "from": "Thortower",
-    "to": "Kingsdoom",
-    "directed": true,
-    "break": "Driving Escan down Thortower’s twelfth dungeon floor through lower worlds (Aelfrice, Muspel, and Niflheim) vaults half a day from spring shoots into high-summer sacked Kingsdoom."
-  },
-  { "from": "Redhall", "to": "Irringsmouth", "mode": "land", "via": [[818,416], [744,342], [612,306]] },
-  { "from": "Irringsmouth", "to": "Forcetti", "mode": "land", "via": [[528,350]] },
-  { "from": "Forcetti", "to": "Thortower", "mode": "land", "via": [[568,476], [608,536]] },
-  { "from": "Thortower", "to": "Mountain of Fire", "mode": "land", "via": [[606,654], [602,738]] },
-  { "from": "Mountain of Fire", "to": "Burning Mountain Camp", "mode": "land", "via": [[656,804]] },
-  { "from": "Burning Mountain Camp", "to": "Coastal Cliff Road", "mode": "land", "via": [[718,844]] },
-  { "from": "Coastal Cliff Road", "to": "Greenflood", "mode": "land", "via": [[816,876], [898,834], [924,782]] },
-  {
-    "from": "Grotto of the Griffin",
-    "to": "Plain of Jotunland",
-    "mode": "land",
-    "via": [[738,224], [822,204], [768,162]]
-  },
-  { "from": "Redhall", "to": "Greenflood", "mode": "land", "via": [[812,542], [732,604], [784,682], [862,716]] },
-  {
-    "from": "Plain of Jotunland",
-    "to": "Jotunhome (Vollerland)",
-    "directed": true,
-    "break": "Daughters of Angr rally out of hidden Jotunhome to Queen Idnn’s standard; Able never sets foot inside Vollerland itself."
+    "mode": "portal",
+    "via": [[950,886], [1016,862]]
   },
   {
-    "from": "Jotunhome (Vollerland)",
-    "to": "Utgard",
-    "directed": true,
-    "break": "Queen Idnn’s Daughters of Angr rally across the frozen northern marches to converge with her assault on Utgard’s Great Gate."
-  },
-  { "from": "High Pass", "to": "Redhall", "mode": "land", "via": [[860,344], [892,432]] },
-  {
-    "from": "Redhall",
+    "from": "the open sea",
     "to": "Mountain of Fire",
     "directed": true,
-    "break": "After marching south from Jotunland, Duke Marder fights beside King Arnthor through the eastern disaster before storming Burning Mountain."
+    "via": [
+      [1055.6,812.9], [1065.4,782.4], [1066,730], [1052,672], [1054.7,655.6], [1080,590], [1082.1,565.4],
+      [1079.8,498.9], [1081.5,473.3], [1092.8,404.1]
+    ],
+    "mode": "sea"
   },
-  { "from": "Mountain of Fire", "to": "Greenflood", "mode": "land", "via": [[732,766], [834,750]] },
-  { "from": "Thortower", "to": "Osterland & Khazneh", "mode": "land", "via": [[846,568], [1054,526], [1166,488]] },
-  { "from": "Coastal Cliff Road", "to": "Sandhill", "mode": "land", "via": [[834,882]] },
-  { "from": "Sandhill", "to": "Greenflood", "mode": "land", "via": [[936,788]] }
+  {
+    "from": "Mountain of Fire",
+    "to": "Round Tower",
+    "directed": true,
+    "via": [[1092.8,404.1], [1081.5,473.3], [1079.8,498.9], [1081.9,558.7], [1076.8,562.3]],
+    "mode": "land"
+  },
+  {
+    "from": "Round Tower",
+    "to": "Mountain of Fire",
+    "directed": true,
+    "via": [[1076.8,562.3], [1081.9,558.7], [1079.8,498.9], [1081.5,473.3], [1092.8,404.1]],
+    "mode": "land"
+  },
+  {
+    "from": "Mountain of Fire",
+    "to": "Sheerwall",
+    "directed": true,
+    "mode": "sea",
+    "via": [
+      [1092.8,404.1], [1081.5,473.3], [1079.8,498.9], [1082.1,565.4], [1080,590], [1054.7,655.6], [1044,700.3],
+      [1036,716], [1020,733], [999.5,748], [970.2,760.9], [946.1,766.7], [921.9,767.7], [905,765.7], [888.2,761.6],
+      [866,752], [852.5,741.3], [841.2,728], [828,706], [820.1,682.2], [798.7,579.5], [798.2,564.3], [802,542]
+    ]
+  },
+  { "from": "Sheerwall", "to": "Nukara’s Farm", "directed": true, "via": [[812,514], [802,542]], "mode": "land" },
+  {
+    "from": "Nukara’s Farm",
+    "to": "Forcetti",
+    "directed": true,
+    "via": [[802,542], [798.2,564.3], [798.7,579.5], [804,604], [829.7,605.4]],
+    "mode": "land"
+  },
+  {
+    "from": "Forcetti",
+    "to": "Nukara’s Farm",
+    "directed": true,
+    "via": [[829.7,605.4], [804,604], [798.7,579.5], [798.2,564.3], [802,542]],
+    "mode": "land"
+  },
+  { "from": "Nukara’s Farm", "to": "Sheerwall", "directed": true, "via": [[802,542], [812,514]], "mode": "land" },
+  {
+    "from": "Sheerwall",
+    "to": "the winged man’s pool",
+    "directed": true,
+    "via": [[812,514], [812.1,478.7], [806.1,441.9], [800,428], [788.4,415.9], [766,404]],
+    "mode": "land"
+  },
+  {
+    "from": "the winged man’s pool",
+    "to": "the ruined cottage",
+    "directed": true,
+    "via": [[686,404]],
+    "mode": "land"
+  },
+  {
+    "from": "the ruined cottage",
+    "to": "Lord Beel’s camp by the War Way",
+    "directed": true,
+    "via": [[623.6,357.6]],
+    "mode": "land"
+  },
+  {
+    "from": "Lord Beel’s camp by the War Way",
+    "to": "the gorge where the Mice attack",
+    "directed": true,
+    "via": [[572,326], [539.6,317.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the gorge where the Mice attack",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [[478.7,310.5], [433.1,308.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "the hill where Gerda meets Bold Berthold",
+    "directed": true,
+    "via": [[395.5,315.5], [388,326], [384,366], [376.3,408], [368.6,431.3], [362.1,445.6], [348.1,464.5], [334.3,475.7]],
+    "mode": "land"
+  },
+  {
+    "from": "the hill where Gerda meets Bold Berthold",
+    "to": "Bymir’s farm",
+    "directed": true,
+    "via": [[268.6,464.9]],
+    "mode": "land"
+  },
+  {
+    "from": "Bymir’s farm",
+    "to": "Grotto of the Griffin",
+    "directed": true,
+    "mode": "portal",
+    "via": [
+      [253.8,479.1], [252,500], [259.1,523.7], [273.5,549.1], [285.8,560.8], [307.4,574.1], [332.6,584], [350,588],
+      [375.1,590.6], [402,589.7], [436,580], [463.1,558.1]
+    ]
+  },
+  {
+    "from": "the sea three days out of Irringsmouth",
+    "to": "the open sea",
+    "directed": true,
+    "mode": "portal",
+    "via": [
+      [540.1,904.7], [566.2,915.4], [623,920.2], [702.7,917.1], [790.1,906.7], [868,894], [934.7,888.5],
+      [959.3,883.8], [986.4,875.4], [1016,862], [1030.3,851]
+    ]
+  },
+  {
+    "from": "Sheerwall",
+    "to": "Forcetti",
+    "directed": true,
+    "via": [[812,514], [802,542], [798.2,564.3], [798.7,579.5], [804,604], [829.7,605.4]],
+    "mode": "land"
+  },
+  {
+    "from": "Nukara’s Farm",
+    "to": "the winged man’s pool",
+    "directed": true,
+    "via": [[802,542], [812,514], [812.1,478.7], [806.1,441.9], [800,428], [788.4,415.9], [766,404]],
+    "mode": "land"
+  },
+  {
+    "from": "the winged man’s pool",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [
+      [686,404], [662.8,399.5], [650,390.7], [623.6,357.6], [611,346], [572,326], [539.6,317.6], [478.7,310.5],
+      [433.1,308.6]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "the plain of Jotunland",
+    "directed": true,
+    "via": [[370,312], [340,334], [306,352]],
+    "mode": "land"
+  },
+  {
+    "from": "the plain of Jotunland",
+    "to": "Utgard",
+    "directed": true,
+    "via": [
+      [301,348.5], [299.4,354.1], [260,366.5], [219.3,371.6], [203.4,371.1], [187.7,367.8], [164.6,357], [152,348],
+      [145.8,341.7]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Griffinsford",
+    "to": "Bold Berthold’s Hut",
+    "directed": true,
+    "via": [[608,552], [627,561.1], [641.9,560.3]],
+    "mode": "land"
+  },
+  {
+    "from": "Bold Berthold’s Hut",
+    "to": "the hill where Gerda meets Bold Berthold",
+    "directed": true,
+    "via": [
+      [667.6,587.3], [655,648], [684,642], [704,606], [718.9,558.2], [735.9,517.3], [744.8,501.5], [760.7,481.6],
+      [806.1,441.9], [800,428], [788.4,415.9], [766,404], [749.6,400.6], [724,400], [686,404], [662.8,399.5],
+      [650,390.7], [623.6,357.6], [611,346], [572,326], [539.6,317.6], [478.7,310.5], [433.1,308.6], [410,310],
+      [395.5,315.5], [388,326], [384,366], [376.3,408], [362.1,445.6], [348.1,464.5], [334.3,475.7]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Glennidam",
+    "to": "Grotto of the Griffin",
+    "directed": true,
+    "mode": "portal",
+    "via": [[590,474], [548,488]]
+  },
+  {
+    "from": "Bold Berthold’s Hut",
+    "to": "the sea three days out of Irringsmouth",
+    "directed": true,
+    "via": [
+      [667.6,587.3], [652,672], [647.6,679.5], [634.4,684.7], [612,684], [581.2,687], [567.2,694.4], [554.5,706.4],
+      [541.1,728.5], [528.5,784.8], [522,836]
+    ],
+    "mode": "sea"
+  },
+  {
+    "from": "the sea three days out of Irringsmouth",
+    "to": "Mountain of Fire",
+    "directed": true,
+    "mode": "sea",
+    "via": [
+      [540.1,904.7], [566.2,915.4], [623,920.2], [668,919.7], [790.1,906.7], [868,894], [934.7,888.5],
+      [986.4,875.4], [1016,862], [1030.3,851], [1055.6,812.9], [1065.4,782.4], [1066,730], [1052,672],
+      [1054.7,655.6], [1080,590], [1082.1,565.4], [1079.8,498.9], [1081.5,473.3], [1092.8,404.1]
+    ]
+  },
+  {
+    "from": "Sheerwall",
+    "to": "the ruined cottage",
+    "directed": true,
+    "via": [
+      [812,514], [812.1,478.7], [806.1,441.9], [800,428], [788.4,415.9], [766,404], [749.6,400.6], [724,400],
+      [686,404]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the ruined cottage",
+    "to": "the gorge where the Mice attack",
+    "directed": true,
+    "via": [[623.6,357.6], [611,346], [596.7,337.2], [572,326], [539.6,317.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "Bymir’s farm",
+    "directed": true,
+    "via": [
+      [395.5,315.5], [388,326], [384,366], [376.3,408], [362.1,445.6], [348.1,464.5], [334.3,475.7], [320,482],
+      [311.3,481.8], [268.6,464.9]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Bymir’s farm",
+    "to": "the plain of Jotunland",
+    "directed": true,
+    "via": [
+      [268.6,464.9], [302.4,478.9], [320,482], [334.3,475.7], [348.1,464.5], [362.1,445.6], [376.3,408], [384,366],
+      [388,326], [395.5,315.5], [390,311], [370,312], [340,334], [306,352]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the plain of Jotunland",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [[306,352], [340,334], [370,312]],
+    "mode": "land"
+  },
+  {
+    "from": "Utgard",
+    "to": "Glennidam",
+    "directed": true,
+    "mode": "air",
+    "via": [[150,230], [240,130], [400,96], [520,180], [600,330]]
+  },
+  {
+    "from": "Glennidam",
+    "to": "Utgard",
+    "directed": true,
+    "mode": "air",
+    "via": [[600,330], [520,180], [400,96], [240,130], [150,230]]
+  },
+  {
+    "from": "Utgard",
+    "to": "Isle of Glas",
+    "directed": true,
+    "mode": "portal",
+    "via": [[110,420], [180,700], [420,830], [680,890]]
+  },
+  {
+    "from": "Isle of Glas",
+    "to": "Utgard",
+    "directed": true,
+    "mode": "portal",
+    "via": [[680,890], [420,830], [180,700], [110,420]]
+  },
+  {
+    "from": "Utgard",
+    "to": "the low defile",
+    "directed": true,
+    "via": [[145.8,341.7], [164.6,357], [187.7,367.8], [203.4,371.1]],
+    "mode": "land"
+  },
+  {
+    "from": "the low defile",
+    "to": "Utgard",
+    "directed": true,
+    "via": [[203.4,371.1], [187.7,367.8], [164.6,357], [145.8,341.7]],
+    "mode": "land"
+  },
+  {
+    "from": "Utgard",
+    "to": "Garvaon’s cairn",
+    "directed": true,
+    "via": [
+      [145.8,341.7], [152,348], [164.6,357], [187.7,367.8], [203.4,371.1], [219.3,371.6], [260,366.5], [306,352],
+      [340,334], [370,312], [433.1,308.6]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Garvaon’s cairn",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [[433.1,308.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "Goldenlawn",
+    "directed": true,
+    "mode": "air",
+    "via": [
+      [351.3,232.1], [350,216], [357.7,182.4], [368,168], [379.3,159.5], [410.1,146.7], [459.3,137.8],
+      [530.4,134.1], [628.4,135.5], [689.6,141.4], [752.1,154.6], [798.7,172.1], [829.1,191], [858,218],
+      [876,247.5], [887.8,286.6]
+    ]
+  },
+  {
+    "from": "Goldenlawn",
+    "to": "Redhall",
+    "directed": true,
+    "via": [[890,336], [893.6,353.3], [900,366], [926,388]],
+    "mode": "land"
+  },
+  {
+    "from": "Redhall",
+    "to": "Kingsdoom",
+    "directed": true,
+    "via": [[926,388], [947.8,406.8], [954.3,420.4], [972,530], [1002,614], [952,631]],
+    "mode": "land"
+  },
+  {
+    "from": "Kingsdoom",
+    "to": "Redhall",
+    "directed": true,
+    "via": [[952,631], [1002,614], [972,530], [954.3,420.4], [947.8,406.8], [926,388]],
+    "mode": "land"
+  },
+  {
+    "from": "Redhall",
+    "to": "Irringsmouth",
+    "directed": true,
+    "via": [
+      [926,388], [900,390], [882.1,398.9], [807.2,442.9], [779.6,464.1], [760.7,481.6], [744.8,501.5],
+      [735.9,517.3], [718.9,558.2], [704,606], [684,642]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Irringsmouth",
+    "to": "Forcetti",
+    "directed": true,
+    "via": [
+      [678.2,643.2], [683.9,646.3], [686.7,657.3], [692,662], [705.8,665.8], [722,664], [739,651.1], [776,612],
+      [789.3,606.7], [812,604], [829.7,605.4]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Forcetti",
+    "to": "Kingsdoom",
+    "directed": true,
+    "via": [[829.7,605.4], [879,614.1], [914,627], [935.5,631.2], [952,631]],
+    "mode": "land"
+  },
+  { "from": "Kingsdoom", "to": "the desert", "directed": true, "via": [[952,631]], "mode": "land" },
+  {
+    "from": "the desert",
+    "to": "the king’s camp by the Mountain of Fire",
+    "directed": true,
+    "via": [[1030.3,602.3]],
+    "mode": "land"
+  },
+  {
+    "from": "the king’s camp by the Mountain of Fire",
+    "to": "the cliff road",
+    "directed": true,
+    "via": [
+      [1030.3,602.3], [1038,606], [1054,640], [1080.7,669.1], [1107.5,688.1], [1140.1,699.5], [1163.7,698.4],
+      [1186.6,686.9], [1212.6,665], [1232,636], [1255.9,623.2], [1264,622], [1280.9,625.3], [1296,634]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the cliff road",
+    "to": "the country inland of the coast road",
+    "directed": true,
+    "via": [[1314,664], [1364,660], [1371.9,557.1]],
+    "mode": "land"
+  },
+  {
+    "from": "the country inland of the coast road",
+    "to": "the desert",
+    "directed": true,
+    "via": [
+      [1371.9,557.1], [1364,660], [1314,664], [1309.3,652.8], [1296,634], [1272.3,622.8], [1255.9,623.2],
+      [1232,636], [1212.6,665], [1186.6,686.9], [1163.7,698.4], [1140.1,699.5], [1107.5,688.1], [1080.7,669.1],
+      [1054,640], [1038,606], [1030.3,602.3]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the desert",
+    "to": "the camp behind the river",
+    "directed": true,
+    "via": [
+      [1030.3,602.3], [1038,606], [1054,640], [1080.7,669.1], [1107.5,688.1], [1140.1,699.5], [1163.7,698.4],
+      [1186.6,686.9], [1212.6,665], [1232,636], [1255.9,623.2], [1272.3,622.8], [1296,634], [1303.3,642.8],
+      [1314,664], [1364,660], [1372,540], [1350,420], [1354,350]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the camp behind the river",
+    "to": "the east crossing",
+    "directed": true,
+    "via": [[1348.3,296.7], [1341.7,282.1], [1330.3,270.5]],
+    "mode": "land"
+  },
+  {
+    "from": "the east crossing",
+    "to": "the west crossing",
+    "directed": true,
+    "via": [[1302.5,263.3], [1294.8,265.8], [1283.1,274.9], [1268,304], [1263.5,328.6], [1266.6,352.5], [1278,372]],
+    "mode": "land"
+  },
+  {
+    "from": "the west crossing",
+    "to": "the camp behind the river",
+    "directed": true,
+    "via": [
+      [1278,372], [1264,344], [1263.5,328.6], [1268,304], [1283.1,274.9], [1294.8,265.8], [1302.5,263.3],
+      [1318,264], [1330.3,270.5], [1341.7,282.1], [1348.3,296.7]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the camp behind the river",
+    "to": "the Greenflood",
+    "directed": true,
+    "via": [
+      [1354,350], [1350,420], [1372,540], [1364,660], [1314,664], [1309.3,652.8], [1296,634], [1280.9,625.3],
+      [1264,622]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the plain of Jotunland",
+    "to": "Bymir’s farm",
+    "directed": true,
+    "via": [
+      [306,352], [340,334], [370,312], [390,311], [395.5,315.5], [388,326], [384,366], [376.3,408], [362.1,445.6],
+      [348.1,464.5], [334.3,475.7], [320,482], [302.4,478.9], [268.6,464.9]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Utgard",
+    "to": "the plain of Jotunland",
+    "directed": true,
+    "via": [
+      [145.8,341.7], [152,348], [164.6,357], [187.7,367.8], [203.4,371.1], [219.3,371.6], [260,366.5],
+      [299.4,354.1], [301,348.5]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the low defile",
+    "to": "Redhall",
+    "directed": true,
+    "via": [
+      [208.7,371.2], [260,366.5], [321.2,345.1], [370,312], [433.1,308.6], [478.7,310.5], [539.6,317.6], [572,326],
+      [611,346], [623.6,357.6], [650,390.7], [662.8,399.5], [686,404], [724,400], [749.6,400.6], [766,404],
+      [788.4,415.9], [800,428], [804,437.3], [808.4,435.6], [812.9,439.5], [900,390], [926,388]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Irringsmouth",
+    "to": "the country inland of the coast road",
+    "directed": true,
+    "via": [
+      [678.2,643.2], [683.9,646.3], [686.7,657.3], [692,662], [705.8,665.8], [722,664], [739,651.1], [770.2,616.4],
+      [789.3,606.7], [812,604], [829.7,605.4], [879,614.1], [914,627], [935.5,631.2], [952,631], [1030.3,602.3],
+      [1038,606], [1054,640], [1080.7,669.1], [1093.6,679.8], [1123.6,695.1], [1140.1,699.5], [1156,700],
+      [1186.6,686.9], [1206,672], [1232,636], [1255.9,623.2], [1272.3,622.8], [1296,634], [1303.3,642.8],
+      [1314,664], [1364,660], [1371.9,557.1]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the country inland of the coast road",
+    "to": "the east crossing",
+    "directed": true,
+    "via": [[1350,420], [1354,350], [1348.3,296.7], [1336.3,275.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the low defile",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [[208.7,371.2], [260,366.5], [321.2,345.1], [370,312]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "Redhall",
+    "directed": true,
+    "via": [
+      [433.1,308.6], [478.7,310.5], [539.6,317.6], [572,326], [611,346], [623.6,357.6], [650,390.7], [662.8,399.5],
+      [686,404], [724,400], [749.6,400.6], [766,404], [788.4,415.9], [800,428], [804,437.3], [808.4,435.6],
+      [812.9,439.5], [900,390], [926,388]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Utgard",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [[145.8,341.7], [164.6,357], [187.7,367.8], [219.3,371.6], [260,366.5], [306,352], [340,334], [370,312]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "Kingsdoom",
+    "directed": true,
+    "via": [
+      [433.1,308.6], [478.7,310.5], [539.6,317.6], [572,326], [611,346], [623.6,357.6], [650,390.7], [662.8,399.5],
+      [686,404], [724,400], [749.6,400.6], [766,404], [788.4,415.9], [800,428], [806.1,441.9], [812.1,478.7],
+      [812,514], [802,542], [798.2,564.3], [798.7,579.5], [804,604], [829.7,605.4], [879,614.1], [914,627],
+      [935.5,631.2], [952,631]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Kingsdoom",
+    "to": "the king’s camp by the Mountain of Fire",
+    "directed": true,
+    "via": [[952,631], [960,629.3], [1030.3,602.3]],
+    "mode": "land"
+  },
+  {
+    "from": "the king’s camp by the Mountain of Fire",
+    "to": "the country inland of the coast road",
+    "directed": true,
+    "via": [
+      [1030.3,602.3], [1038,606], [1054,640], [1080.7,669.1], [1107.5,688.1], [1140.1,699.5], [1163.7,698.4],
+      [1186.6,686.9], [1212.6,665], [1232,636], [1255.9,623.2], [1272.3,622.8], [1296,634], [1303.3,642.8],
+      [1314,664], [1364,660], [1371.9,557.1]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the country inland of the coast road",
+    "to": "the camp behind the river",
+    "directed": true,
+    "via": [[1350,420], [1354,350]],
+    "mode": "land"
+  },
+  {
+    "from": "the camp behind the river",
+    "to": "the west crossing",
+    "directed": true,
+    "via": [
+      [1348.3,296.7], [1341.7,282.1], [1330.3,270.5], [1318,264], [1302.5,263.3], [1294.8,265.8], [1283.1,274.9],
+      [1268,304], [1263.5,328.6], [1264,344], [1278,372]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "the low defile",
+    "directed": true,
+    "via": [[370,312], [321.2,345.1], [260,366.5], [208.7,371.2]],
+    "mode": "land"
+  },
+  {
+    "from": "the low defile",
+    "to": "Garvaon’s cairn",
+    "directed": true,
+    "via": [[208.7,371.2], [260,366.5], [321.2,345.1], [370,312], [433.1,308.6]],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "the king’s camp by the Mountain of Fire",
+    "directed": true,
+    "via": [
+      [433.1,308.6], [478.7,310.5], [539.6,317.6], [572,326], [611,346], [623.6,357.6], [650,390.7], [662.8,399.5],
+      [686,404], [724,400], [749.6,400.6], [766,404], [788.4,415.9], [800,428], [806.1,441.9], [812.1,478.7],
+      [812,514], [802,542], [798.2,564.3], [798.7,579.5], [804,604], [829.7,605.4], [879,614.1], [914,627],
+      [935.5,631.2], [952,631], [1030.3,602.3]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Bymir’s farm",
+    "to": "the pass of the War Way",
+    "directed": true,
+    "via": [
+      [268.6,464.9], [311.3,481.8], [320,482], [334.3,475.7], [348.1,464.5], [362.1,445.6], [376.3,408], [384,366],
+      [388,326], [395.5,315.5]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the pass of the War Way",
+    "to": "Utgard",
+    "directed": true,
+    "via": [[370,312], [340,334], [306,352], [260,366.5], [219.3,371.6], [187.7,367.8], [164.6,357], [145.8,341.7]],
+    "mode": "land"
+  },
+  {
+    "from": "Garvaon’s cairn",
+    "to": "Redhall",
+    "directed": true,
+    "via": [
+      [433.1,308.6], [478.7,310.5], [539.6,317.6], [572,326], [611,346], [623.6,357.6], [650,390.7], [662.8,399.5],
+      [686,404], [724,400], [749.6,400.6], [766,404], [788.4,415.9], [800,428], [804,437.3], [808.4,435.6],
+      [812.9,439.5], [900,390], [926,388]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Redhall",
+    "to": "Forcetti",
+    "directed": true,
+    "via": [
+      [926,388], [900,390], [809,442], [812,474], [812,514], [802,542], [798.2,564.3], [798.7,579.5], [804,604],
+      [806.3,604.7], [829.7,605.4]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Forcetti",
+    "to": "the king’s camp by the Mountain of Fire",
+    "directed": true,
+    "via": [[829.7,605.4], [879,614.1], [914,627], [935.5,631.2], [952,631], [1030.3,602.3]],
+    "mode": "land"
+  },
+  {
+    "from": "the cliff road",
+    "to": "the west crossing",
+    "directed": true,
+    "via": [
+      [1314,664], [1364,660], [1372,540], [1350,420], [1354,350], [1352.5,321.8], [1348.3,296.7], [1341.7,282.1],
+      [1330.3,270.5], [1318,264], [1302.5,263.3], [1294.8,265.8], [1283.1,274.9], [1274.4,288.6], [1268,304],
+      [1263.5,328.6], [1264,344], [1278,372]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Redhall",
+    "to": "the cliff road",
+    "directed": true,
+    "via": [
+      [926,388], [947.8,406.8], [954.3,420.4], [972,530], [1002,614], [1022,604], [1030.3,602.3], [1038,606],
+      [1054,640], [1080.7,669.1], [1107.5,688.1], [1140.1,699.5], [1163.7,698.4], [1186.6,686.9], [1212.6,665],
+      [1232,636], [1255.9,623.2], [1264,622], [1280.9,625.3], [1296,634]
+    ],
+    "mode": "land"
+  }
 ]

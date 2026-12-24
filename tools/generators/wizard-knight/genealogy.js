@@ -1,442 +1,109 @@
-// Pure visual renderer for Sheet 3: wizard-knight-genealogy (genealogy chart).
-// Loads all houses, entities, forms, unions, relationships, eras, presets,
-// annotations, vignette notes, lineage tours, and Track B citations strictly
-// from sources/wizard-knight/.
-// Holds ONLY row/band coordinates, palettes, node widths/anchors, edge routing
-// overrides, vignette SVG engraving paths, and region camera boxes.
+// "Children of Two Worlds": three old trees in one meadow, and on each of them one limb of another
+// kind, bound on with cord. An oak in autumn is Griffinsford, and its strange limb is Able; the
+// bough that was cut out for him grows on the little tree of his family, in a square of mown grass
+// from America. The giants are a tree of ice that is rooted in Ymir, and a young oak is bound to it.
+// The kings of Celidon are a copper beech with a limb that burns. Names, notes, tours and citations
+// come from sources/wizard-knight. How wood, leaves, ice and fire are drawn is in genealogy-trees.js,
+// the trees are in genealogy-limbs.js, the faces in genealogy-faces.js, and Ymir and the lawn in
+// genealogy-meadow.js.
 "use strict";
 
-const path = require("path");
-const { tree, regions } = require("../../kit/tree");
-const {
-  loadWKSheet,
-  briefPath,
-  writeCompactJSON,
-  writeStage,
-  resolveSheetDir,
-  sheetBooks,
-  sheetTours,
-} = require("./common");
-const { tagSheet } = require("../../kit/source");
+const path = require("node:path");
+const K = require("../../kit/shapes");
+const { tidy, weigh } = require("../../kit/write");
+const { tagSheet, sheetWords } = require("../../kit/source");
+const { loadWKGroup, loadWKSheet, buildSourceIndex, sheetTours, resolveSheetDir, writeCompactJSON, writeStage } = require("./common");
+const C = require("./cast");
+const L = require("./genealogy-limbs");
+const M = require("./genealogy-meadow");
+const N = require("./genealogy-faces");
+const { lean } = require("./timeline-river");
+const { group, belongs } = K;
 
-const SHEET_ID = "wizard-knight-genealogy";
+const SHEET = "wizard-knight-genealogy";
+const TINT = ["#23a455", "#e2b13a", "#ee7a2c", "#b3cd76"];
 
-// Six horizontal realm & generation bands inside y = 66..900
-const ROWS = [128, 264, 402, 542, 682, 824];
-const BUS_Y = [174, 310, 448, 590, 728];
-
-const HOUSE_COLOR = {
-  upper: "#8b6d29",
-  giants: "#4a6a7d",
-  celidon: "#8e3535",
-  griffinsford: "#2f6b47",
-  aelfrice: "#74457c",
-  companions: "#7b5836",
+// Where a visit goes: beside the face or on the limb that it is about.
+const STOPS = {
+  "two-boys/cabin": [164, 862], "two-boys/name": [150, 490], "two-boys/hut": [368, 470], "two-boys/taken": [338, 784], "two-boys/again": [440, 612],
+  "mothers/beach": [236, 610], "mothers/scroll": [150, 640], "mothers/speaks": [268, 716], "mothers/dream": [113, 786], "mothers/fire": [256, 540], "mothers/signed": [196, 822],
+  "dragon/born": [1254, 512], "dragon/brother": [1240, 446], "dragon/sun": [1262, 398], "dragon/sister": [1262, 300], "dragon/dies": [1322, 502], "dragon/pleads": [1226, 226], "dragon/learns": [1110, 398], "dragon/ends": [1172, 414],
+  "gerda/mice": [566, 350], "gerda/tale": [562, 408], "gerda/hela": [512, 352], "gerda/heimir": [656, 312], "gerda/young": [470, 650],
 };
 
-const BAND_BOX = {
-  "band-upper": { left: 20, right: 1380, top: 66, bottom: 196 },
-  "band-elders": { left: 20, right: 1380, top: 202, bottom: 334 },
-  "band-courts": { left: 20, right: 1380, top: 340, bottom: 472 },
-  "band-heirs": { left: 20, right: 1380, top: 478, bottom: 614 },
-  "band-principal": { left: 20, right: 1380, top: 620, bottom: 752 },
-  "band-below": { left: 20, right: 1380, top: 758, bottom: 900 },
-};
-
-const NODE_LAYOUT = {
-  // Row 0
-  pholsung: { row: 0, w: 108 },
-  ymir: { row: 0, w: 112 },
-  parka: { row: 0, w: 104 },
-  most_high_god: { row: 0, w: 112 },
-  michael: { row: 0, w: 108 },
-  // Row 1
-  garvaon: { row: 1, w: 96 },
-  lord_beel: { row: 1, w: 108 },
-  bergelmir: { row: 1, w: 98 },
-  angr: { row: 1, w: 102 },
-  alvit: { row: 1, w: 98 },
-  valfather: { row: 1, solid: true, size: 14, w: 104 },
-  frigg: { row: 1, w: 92 },
-  // Row 2
-  uthor: { row: 2 },
-  muspel_dragon: { row: 2 },
-  svon: { row: 2 },
-  idnn: { row: 2 },
-  king_gilling: { row: 2 },
-  angrboda: { row: 2 },
-  lothur: { row: 2 },
-  thunor: { row: 2 },
-  the_lady: { row: 2 },
-  berthold_black: { row: 2 },
-  mag: { row: 2 },
-  // Row 3
-  gaynor: { row: 3 },
-  arnthor: { row: 3, solid: true, size: 14, w: 106 },
-  morcaine: { row: 3 },
-  setr_garsecg: { row: 3, solid: true, size: 13, w: 118 },
-  lord_thiazi: { row: 3 },
-  hymir: { row: 3 },
-  gerda: { row: 3 },
-  bold_berthold: { row: 3 },
-  lost_able: { row: 3, w: 94 },
-  lynnet: { row: 3 },
-  vil: { row: 3 },
-  old_man_toug: { row: 3 },
-  // Row 4
-  escan: { row: 4 },
-  marder: { row: 4 },
-  woddet: { row: 4 },
-  hela: { row: 4 },
-  heimir: { row: 4 },
-  ben: { row: 4 },
-  able_art: { row: 4, solid: true, size: 15, w: 122 },
-  etela: { row: 4 },
-  toug: { row: 4 },
-  ulfa: { row: 4 },
-  pouk: { row: 4 },
-  // Row 5
-  most_low_god: { row: 5 },
-  payn: { row: 5 },
-  grengarm: { row: 5 },
-  smiler: { row: 5 },
-  gylf: { row: 5 },
-  cloud: { row: 5 },
-  disiri: { row: 5, solid: true, size: 14, w: 108 },
-  kulili: { row: 5, solid: true, size: 13, w: 94 },
-  baki: { row: 5 },
-  uri: { row: 5 },
-};
-
-const UNION_BUS_Y = {
-  "union-uthor-muspel": BUS_Y[2],
-  "union-valfather-frigg": BUS_Y[1],
-  "union-berthold-mag": BUS_Y[2],
-  "union-hymir-gerda": BUS_Y[3],
-};
-
-const EDGE_STYLE = {
-  "rel-pholsung-uthor": { via: [[216, 174], [109, 174]] },
-  "rel-escan-payn": { curve: -12 },
-  "rel-lynnet-etela": { curve: 14 },
-  "rel-vil-etela": { curve: -14 },
-  "rel-old_man_toug-toug": { curve: 14 },
-  "rel-old_man_toug-ulfa": { curve: -14 },
-  "rel-able_art-smiler": { curve: 14 },
-};
-
-const SHIFT_X = {
-  parka: -76,
-  most_high_god: -52,
-  michael: -28,
-  garvaon: -34,
-  bergelmir: -20,
-  angr: -20,
-  alvit: -10,
-  valfather: 10,
-  frigg: 10,
-  lord_thiazi: -14,
-  hela: -14,
-  heimir: -14,
-  ben: -16,
-  most_low_god: -34,
-  payn: -34,
-  grengarm: -4,
-  smiler: 4,
-  gylf: 2,
-  cloud: 0,
-  disiri: -2,
-  kulili: 16,
-  baki: 28,
-  uri: 36,
-};
-
-const ANNO_LAYOUT = {
-  "ann-authority": { at: [1124, 92], width: 244 },
-  "ann-changeling": { at: [1046, 224], width: 322 },
-  "ann-dragon": { at: [268, 780], width: 244 },
-};
-
-const EXTRA_REGION_BOX = [
-  [740, 340, 560, 420],
-  [20, 66, 520, 830],
-  [420, 66, 620, 540],
-  [720, 610, 640, 290],
-];
-
-const TOUR_TINT = {
-  "gen-tour-the-knight-ables-seven-world-ascent": "#2f6b47",
-  "gen-tour-the-knight-blood-steel-sworn-circles": "#7b5836",
-  "gen-tour-the-knight-northern-embassy-giant-captives": "#8e3535",
-  "gen-tour-the-wizard-the-changeling-helm-mirror": "#2f6b47",
-  "gen-tour-the-wizard-utgards-crown-blood-covenants": "#4a6a7d",
-  "gen-tour-the-wizard-dragon-blood-niflheim-greenflood": "#8e3535",
-};
-
-function buildVignetteMarks(vigMeta) {
-  if (vigMeta.id === "vig-seven-world-stack") {
-    return [
-      { path: "M560 19 L560 57", stroke: "trim", weight: 0.9 },
-      { path: "M536 20 L530 24 L530 52 L536 56", stroke: "trim", weight: 0.85 },
-      { path: "M584 20 L590 24 L590 52 L584 56", stroke: "trim", weight: 0.85 },
-      { path: "M560 14.4 L561.1 16.5 L563.3 17 L561.1 17.5 L560 19.6 L558.9 17.5 L556.7 17 L558.9 16.5 Z", fill: "#8b6d29", stroke: "pen", weight: 0.4 },
-      { path: "M548 20.5 L572 20.5 L572 23.1 L548 23.1 Z", fill: "#8b6d29", stroke: "pen", weight: 0.5 },
-      { path: "M544 26 L576 26 L576 28.6 L544 28.6 Z", fill: "#b28d3b", stroke: "pen", weight: 0.5 },
-      { path: "M540 31.5 L580 31.5 L580 34.1 L540 34.1 Z", fill: "#4a6a7d", stroke: "pen", weight: 0.5 },
-      { path: "M536 37 L584 37 L584 40.4 L536 40.4 Z", fill: "#2f6b47", stroke: "pen", weight: 0.7 },
-      { path: "M540 43.3 L580 43.3 L580 45.9 L540 45.9 Z", fill: "#74457c", stroke: "pen", weight: 0.5 },
-      { path: "M544 48.8 L576 48.8 L576 51.4 L544 51.4 Z", fill: "#8e3535", stroke: "pen", weight: 0.5 },
-      { path: "M548 54.3 L572 54.3 L572 56.9 L548 56.9 Z", fill: "#3a4f5e", stroke: "pen", weight: 0.5 },
-      { text: vigMeta.name, at: [716, 33], size: 13, fill: "pen", spacing: 0.5 },
-      { text: vigMeta.subheading, at: [716, 50], size: 11, italic: true, fill: "trim" },
-    ];
-  }
-  return [
-    { path: "M1071 30 C1060 26 1054 20 1058 16 C1062 19 1068 22 1075 25 Z", fill: "#d9c9a6", stroke: "pen", weight: 0.85 },
-    { path: "M1097 30 C1108 26 1114 20 1110 16 C1106 19 1100 22 1093 25 Z", fill: "#d9c9a6", stroke: "pen", weight: 0.85 },
-    { path: "M1069 39 L1070 29 C1071 21 1077 18 1084 18 C1091 18 1097 21 1098 29 L1099 39 L1093 44 L1090 37 L1078 37 L1075 44 Z", fill: "#4a6a7d", stroke: "pen", weight: 0.9 },
-    { path: "M1070 31 L1098 31", stroke: "paper", weight: 0.95 },
-    { path: "M1084 18 L1084 41", stroke: "paper", weight: 0.95 },
-    { path: "M1074 33.5 L1081 33.5", stroke: "pen", weight: 1.3 },
-    { path: "M1087 33.5 L1094 33.5", stroke: "pen", weight: 1.3 },
-    { path: "M1084 51 C1078 44.5 1063 45.5 1063 51.5 C1063 57.5 1078 58.5 1084 51 Z", stroke: "#2f6b47", weight: 1.65 },
-    { path: "M1084 51 C1090 44.5 1105 45.5 1105 51.5 C1105 57.5 1090 58.5 1084 51 Z", stroke: "#8e3535", weight: 1.65 },
-    { path: "M1084 48.2 L1086.8 51 L1084 53.8 L1081.2 51 Z", fill: "#8b6d29", stroke: "pen", weight: 0.5 },
-    { text: vigMeta.name, at: [1242, 33], size: 13, fill: "pen", spacing: 0.5 },
-    { text: vigMeta.subheading, at: [1242, 50], size: 11, italic: true, fill: "trim" },
-  ];
+// ---- the picture ----
+const DISIRI = { x: 224, y: 556, scale: 0.8, flip: true, to: [207, 510], hold: null }, MOTHER = [234, 868, 24], BEN_ONCE = [458, 384, 28], LOTHUR = [524, 700, 29];
+const disiri = () => lean(C.person("disiri", DISIRI), { crisp: 60, reach: 0.4, tiny: 1.6 });
+// Everybody's name hangs under his face.
+const PLACE = { ...Object.fromEntries(Object.entries(N.FACES).map(([id, [x, y, r]]) => [id, [x, y + r + 9]])), mother: [MOTHER[0], MOTHER[1] + MOTHER[2] + 9], lothur: [LOTHUR[0], LOTHUR[1] + LOTHUR[2] + 13], ymir: [710, 934] };
+const LATER = "The Wizard"; // whom only the second volume tells of
+function scene([boys, mothers, dragon, gerda], name) {
+  const of = belongs, both = [boys, mothers], faces = (...ids) => ids.map(N.face), named = (...ids) => ids.map((id) => N.scroll(name[id], ...PLACE[id]));
+  const clear = Object.values(TREES).map(([x, y]) => [x, y, 118]);
+  return group(M.sky([[36, 22, 392, 200], [446, 104, 660, 152]]), M.far(), M.meadow(clear), M.fallen("oak", [326, 560, 812, 940], 40, { clear }), M.fallen("beech", [980, 1236, 806, 940], 38, { seed: 9, clear }),
+    L.oak.back(), of(gerda, L.young.back()), L.ice.back(), L.beech.back(), L.beech.wood(), L.ice.wood(), L.oak.wood(), of([boys, gerda], L.young.wood()), M.feet(), L.oak.front(), L.beech.front(),
+    of(gerda, L.young.cord()), of(dragon, L.serpent(), L.fire(), L.fireCord()), of(both, L.orange(), disiri(), L.orangeCord(C.spots("disiri", DISIRI).hand), L.exchange([[58, 486], [55, 462], [59, 438]], [[60, 556], [60, 590], [69, 622]])),
+    M.ymir(), M.overgrown(), of(LATER, named("ymir")), of(both, M.lawn(), M.small(), M.cutting(), M.smallCord()),
+    of(mothers, N.maybe([[250, 694], [286, 736], [300, 792], [284, 836], [262, 856]]), N.glimpse("ben", ...BEN_ONCE, { flip: true })),
+    of(both, faces("mag", "berthold-black")), of(boys, faces("bold-berthold")), of(both, faces("able", "lost-able", "ben", "father"), N.nobody(...MOTHER)),
+    N.maybe([[554, 676], [582, 650]], { gap: 10 }), of(LATER, N.hearsay("lothur", ...LOTHUR, { ground: "#6d2233" })), faces("angr"), of(gerda, faces("hymir")), of([boys, gerda], faces("gerda")), of(gerda, faces("hela", "heimir")),
+    faces("angrborn"), of(LATER, faces("bergelmir")), faces("gilling"), of(LATER, faces("idnn")), faces("beel", "beels-father", "pholsung"), of(dragon, faces("uthor", "dragon", "arnthor", "setr", "morcaine")),
+    of(both, named("mag", "berthold-black", "able", "lost-able", "ben", "father", "mother")), of(boys, named("bold-berthold")), of([boys, gerda], named("gerda")), of(gerda, named("hymir", "hela", "heimir")),
+    of(LATER, named("lothur")), named("angr", "angrborn"), of(LATER, named("bergelmir")), named("gilling"), of(LATER, named("idnn")), named("beel", "beels-father", "pholsung"), of(dragon, named("uthor", "arnthor", "setr", "morcaine")));
 }
 
-function buildGenealogy(outBase) {
-  const { group, sheet, buildSourceIndex } = loadWKSheet(SHEET_ID);
-  const geoSrc = buildSourceIndex(sheet.sources);
+// ---- the words ----
+// Whose name stands under whom. What is not a name in the sources is a caption of the sheet.
+const WHO = {
+  able: "able_art:Able", "bold-berthold": "bold_berthold", mag: "mag", "berthold-black": "berthold_black", ben: "ben", father: "ables_father", mother: "ables_mother", gerda: "gerda", hymir: "hymir", hela: "hela", heimir: "heimir",
+  lothur: "lothur", angr: "angr", angrborn: "angrborn", bergelmir: "bergelmir", gilling: "king_gilling", beel: "lord_beel", pholsung: "pholsung", uthor: "uthor", arnthor: "arnthor", morcaine: "morcaine", ymir: "ymir",
+};
+const SAID = { "lost-able": "the_other_able", setr: "setr", idnn: "idnn", "beels-father": "beels_father" };
+function namesOf(byId, say) {
+  const of = (ref) => { const [id, alias] = ref.split(":"), who = byId.entities.get(id); if (alias && !who.aliases.includes(alias)) throw Error(`${SHEET}: ${id} is not called ${alias}`); return alias || who.name; };
+  return Object.fromEntries([...Object.entries(WHO).map(([id, ref]) => [id, of(ref)]), ...Object.entries(SAID).map(([id, key]) => [id, say(key)])]);
+}
+// x, y and where a line breaks.
+const CAPTIONS = { changed: [60, 521, 11], betrothed: [408, 550, 13], ben: [470, 444, 21], mother: [236, 922], green: [556, 134], lothur: [524, 772], dragon: [1284, 752, 14] };
+const TREES = { griffinsford: [400, 866], giants: [836, 748], kings: [1118, 866] };
+function words(sheet, name, say) {
+  const out = {}, put = (text, at, size, kind = "plain", more = {}) => { if (out[text]) throw Error(`${SHEET}: "${text}" stands on the sheet twice`); out[text] = { at: at.map(K.round), size, kind, ...more }; };
+  put(sheet.name, [212, 88], 44, "polity", { wrap: 11 });
+  put(sheet.subtitle, [212, 149], 17, "plain", { wrap: 36 });
+  put(`${sheet.title} · ${sheet.author}`, [212, 186], 16);
+  for (const [id, text] of Object.entries(name)) put(text, [PLACE[id][0], PLACE[id][1] + 3], N.NAME);
+  for (const [key, [x, y, wrap]] of Object.entries(CAPTIONS)) put(say(key), [x, y], 16.2, "warning", wrap ? { wrap } : {});
+  for (const [key, at] of Object.entries(TREES)) put(say(key), at, 17.6, "polity");
+  put(say("america"), [84, 926], 16, "polity");
+  return out;
+}
 
-  const t = tree({ rows: ROWS, left: 28, right: 1372, gap: 15, couple: 34 });
-
-  // Add all 56 scoped entities in canonical layout order
-  for (const eid of sheet.scope.entity_ids) {
-    const ent = group.byId.entities.get(eid);
-    const lay = NODE_LAYOUT[eid];
-    const more = {
-      house: ent.house_id,
-      ...(sheet.node_kinds[eid] ? { kind: sheet.node_kinds[eid] } : {}),
-      ...(ent.major ? { major: true } : {}),
-      ...(lay.solid ? { solid: true } : {}),
-      ...(lay.size ? { size: lay.size } : {}),
-      ...(ent.certainty !== "canonical" ? { status: ent.certainty } : {}),
-      ...(lay.w ? { w: lay.w } : {}),
-      eraSpan: ent.era_span,
-      ...(ent.forms && ent.forms.length
-        ? {
-            forms: ent.forms.map((f) => ({
-              name: f.name,
-              kind: f.kind,
-              context: f.context,
-              ...(f.certainty && f.certainty !== "canonical" ? { certainty: f.certainty } : {}),
-              eraOrder: f.era_order,
-            })),
-          }
-        : {}),
-      note: ent.note,
-      locator: ent.locator,
-      refs: geoSrc.refs(ent.refs),
-    };
-    t.person(eid, lay.row, ent.name, ent.epithet, more);
-  }
-
-  // Add all 11 scoped unions
-  for (const uid of sheet.scope.union_ids) {
-    const u = group.byId.unions.get(uid);
-    t.marry(u.partner_ids[0], u.partner_ids[1], u.child_ids || [], {
-      kind: u.kind,
-      ...(UNION_BUS_Y[uid] !== undefined ? { busY: UNION_BUS_Y[uid] } : {}),
-      certainty: u.certainty,
-      ...(u.label ? { label: u.label } : {}),
-      note: u.note,
+const between = ([a, b], [c, d]) => [K.round((a + c) / 2), K.round((b + d) / 2 + 6)];
+function buildGenealogy(out) {
+  const dir = resolveSheetDir(SHEET, out), source = loadWKGroup(), { sheet } = loadWKSheet(SHEET), { say } = sheetWords(source, SHEET), { byId } = source;
+  const about = buildSourceIndex(source, sheet.sources), settlements = {}, passages = new Map(), tours = sheetTours(source, SHEET), src = sheet.books.map(() => buildSourceIndex(source));
+  const routes = tours.map((tour, i) => {
+    const list = src[sheet.books.findIndex((b) => b.work_id === sheet.tours[i].work_id)];
+    const visits = tour.stops.map((stop) => {
+      const it = stop.item_id ? byId.items.get(stop.item_id) : byId.events.get(stop.event_id);
+      if (!STOPS[stop.id]) throw Error(`${SHEET}: ${stop.id} has no place on the sheet`);
+      settlements[stop.place] = { at: STOPS[stop.id], minZoom: 16, kind: "illustrated" };
+      return { id: stop.id, place: stop.place, label: stop.heading || it.title || it.name, locator: it.locator, note: stop.note || it.note, refs: list.refs(it.refs) };
     });
-  }
-
-  // Add all 40 scoped edges
-  for (const rid of sheet.scope.relationship_ids) {
-    const rel = group.byId.relationships.get(rid);
-    const st = EDGE_STYLE[rid] || {};
-    t.link(rel.from_id, rel.to_id, rel.kind, {
-      certainty: rel.certainty,
-      ...(st.via ? { via: st.via } : {}),
-      ...(st.curve !== undefined ? { curve: st.curve } : {}),
-      ...(rel.label ? { label: rel.label } : {}),
-      note: rel.note,
-    });
-  }
-
-  const laid = t.layout({ rounds: 120 });
-  if (laid.crossings.length) {
-    throw new Error(`Genealogy layout still has crossings:\n  ${laid.crossings.join("\n  ")}`);
-  }
-
-  const nodeMap = new Map(laid.nodes.map((n) => [n.id, n]));
-  for (const [id, dx] of Object.entries(SHIFT_X)) {
-    const n = nodeMap.get(id);
-    if (n) n.at[0] = Math.round((n.at[0] + dx) * 10) / 10;
-  }
-  const valUnion = laid.unions.find((u) => u.partners.includes("valfather"));
-  if (valUnion) valUnion.at[0] = Math.round((valUnion.at[0] + 10) * 10) / 10;
-  const pholUthor = laid.edges.find((e) => e.from === "pholsung" && e.to === "uthor");
-  if (pholUthor) {
-    pholUthor.via = [
-      [nodeMap.get("pholsung").at[0], BUS_Y[0]],
-      [nodeMap.get("uthor").at[0], BUS_Y[0]],
-    ];
-  }
-
-  const houses = sheet.scope.house_ids.map((hid) => {
-    const h = group.byId.houses.get(hid);
-    return { id: h.id, name: h.name, color: HOUSE_COLOR[hid], note: h.note };
+    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; if (!passages.has(`${to}>${from}`)) passages.set(`${from}>${to}`, { from, to, via: [between(settlements[from].at, settlements[to].at)], mode: "sea" }); });
+    return { name: tour.name, tint: TINT[i], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
   });
-
-  const bands = sheet.groupings.map((b) => ({
-    id: b.id,
-    label: b.label,
-    ...BAND_BOX[b.id],
-    kind: b.kind,
-  }));
-
-  const eras = group.entities.eras.map((er) => ({
-    id: er.id,
-    label: er.label,
-    shortLabel: sheet.wording.era_labels[er.id],
-    order: er.order,
-    dates: er.dates,
-    note: er.note,
-  }));
-
-  const presets = sheet.presets.map((pr) => ({
-    id: pr.id,
-    label: pr.label,
-    note: pr.note,
-    mode: pr.mode,
-    ...(pr.era ? { era: pr.era } : {}),
-    ...(pr.era_mode ? { eraMode: pr.era_mode } : {}),
-    ...(pr.focus_id ? { focusId: pr.focus_id } : {}),
-    ...(pr.direction ? { direction: pr.direction } : {}),
-    ...(pr.depth !== undefined ? { depth: pr.depth } : {}),
-    edgeLens: pr.edge_lens,
-    showForms: pr.show_forms,
-  }));
-
-  const annotations = sheet.annotations.map((ann) => ({
-    ...ANNO_LAYOUT[ann.id],
-    kind: ann.kind,
-    title: ann.title,
-    text: ann.text,
-  }));
-
-  const vignettes = sheet.emblems.map((v) => ({
-    name: v.name,
-    locator: v.locator,
-    refs: geoSrc.refs(v.refs),
-    note: v.note,
-    marks: buildVignetteMarks(v),
-  }));
-
-  const geography = {
-    chart: "genealogy",
-    brief: briefPath(group.manifest, sheet),
-    subtitle: sheet.subtitle,
-    cartouche: [164, 36],
-    vignettes,
-    houses,
-    bands,
-    nodes: laid.nodes,
-    unions: laid.unions,
-    edges: laid.edges,
-    keyLabels: sheet.key_labels,
-    dynamic: { eras, presets },
-    annotations,
-    note: sheet.note,
-    sources: geoSrc.list,
-  };
-
-  const extraRegions = {};
-  sheet.region_labels.forEach(({ label }, idx) => {
-    extraRegions[label] = EXTRA_REGION_BOX[idx];
-  });
-  const places = { regions: { ...regions(bands), ...extraRegions } };
-
-  const renderTourBook = (volume) => {
-    const bSrc = buildSourceIndex();
-    const volTours = sheetTours(group, SHEET_ID, volume.work_id);
-    const routes = volTours.map((tr) => {
-      const visits = tr.stops.map((v) => ({
-        id: v.id,
-        place: v.place,
-        label: v.label,
-        locator: v.locator,
-        note: v.note,
-        refs: bSrc.refs(v.refs),
-        ...(v.links ? { links: v.links } : {}),
-      }));
-      return {
-        name: tr.name,
-        time: tr.time,
-        major: Boolean(tr.major),
-        tint: TOUR_TINT[tr.id],
-        note: tr.note,
-        refs: bSrc.refs(tr.refs),
-        stops: visits.map((v) => v.place),
-        visits,
-      };
-    });
-    return {
-      title: volume.title,
-      unit: "book",
-      limits: volume.limits,
-      routes,
-      sources: bSrc.list,
-    };
-  };
-
-  const [book01, book02] = sheetBooks(group, SHEET_ID).map(renderTourBook);
-
-  const mapDoc = {
-    version: 1,
-    id: SHEET_ID,
-    name: sheet.name,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    layout: "dense",
-    preview: [14, 14, 1372, 932],
-    geography: "geography.json",
-    places: "places.json",
-    books: ["book-01.json", "book-02.json"],
-  };
-
-  const dir = resolveSheetDir(SHEET_ID, outBase);
-  tagSheet(group, SHEET_ID, { geography, places });
-  writeCompactJSON(path.join(dir, "map.json"), mapDoc);
-  writeCompactJSON(path.join(dir, "geography.json"), geography);
-  writeCompactJSON(path.join(dir, "places.json"), places);
-  writeCompactJSON(path.join(dir, "book-01.json"), book01);
-  writeCompactJSON(path.join(dir, "book-02.json"), book02);
+  const name = namesOf(byId, say), titles = words(sheet, name, say);
+  const art = tidy(lean(scene(tours.map((t) => t.name), name), { crisp: 20, reach: 0.3 }));
+  const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
+  const books = sheet.books.map((v, b) => ({ title: v.title, series: v.series, limits: v.limits, sources: src[b].list, routes: routes.filter((_, i) => sheet.tours[i].work_id === v.work_id) }));
+  const places = { settlements, titles }, files = books.map((_, i) => `book-0${i + 1}.json`);
+  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: files };
+  tagSheet(source, SHEET, { geography, places, books });
+  for (const [file, data] of [["map.json", map], ["geography.json", geography], ["places.json", places], ["passages.json", [...passages.values()]], ...files.map((f, i) => [f, books[i]])]) writeCompactJSON(path.join(dir, file), data);
   writeStage(dir, "live");
-
-  return {
-    dir,
-    spec: path.join(dir, "map.json"),
-    nodes: laid.nodes.length,
-    unions: laid.unions.length,
-    edges: laid.edges.length,
-    crossings: laid.crossings.length,
-  };
-}
-
-if (require.main === module) {
-  const outBase = process.argv[2] || undefined;
-  const info = buildGenealogy(outBase);
-  console.log(
-    `Built ${SHEET_ID} -> ${info.dir} (${info.nodes} nodes, ${info.unions} unions, ${info.edges} edges, ${info.crossings} crossings)`,
-  );
+  return weigh(path.join(dir, "map.json"));
 }
 
 module.exports = { buildGenealogy };
+if (require.main === module) { const { bytes, limit } = buildGenealogy(process.argv[2]); console.log(`${(bytes / 1024).toFixed(1)} KiB of ${(limit / 1024).toFixed(0)}`); }

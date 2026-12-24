@@ -1,14 +1,236 @@
 {
-  "regions": {
-    "Worlds 1–2 · Elysion, Kleos & First Progenitors": [20, 66, 1360, 130],
-    "Skai hall, giant roots and royal kin": [20, 202, 1360, 132],
-    "Skai Kin, Utgard, Jotunhome & Griffinsford Parents": [20, 340, 1360, 132],
-    "Dragon heirs, captors and changeling kin": [20, 478, 1360, 136],
-    "Principal generation · Sir Able and companions": [20, 620, 1360, 132],
-    "Worlds 5–7 · Aelfrice, Muspel and Niflheim": [20, 758, 1360, 142],
-    "The Changeling Knot": [740, 340, 560, 420],
-    "Royal House of Celidon": [20, 66, 520, 830],
-    "Skai & Jotunland": [420, 66, 620, 540],
-    "Aelfrice & Blood Covenants": [720, 610, 640, 290]
+  "settlements": {
+    "Able stays at the cabin and cuts a branch": { "at": [164, 862], "minZoom": 16, "kind": "illustrated" },
+    "Parka names Able and gives him a bowstring": { "at": [150, 490], "minZoom": 16, "kind": "illustrated" },
+    "Bold Berthold takes Able for his brother": { "at": [368, 470], "minZoom": 16, "kind": "illustrated" },
+    "Able plants a seed at Griffinsford": { "at": [338, 784], "minZoom": 16, "kind": "illustrated" },
+    "The blind man under the tree is Bold Berthold": { "at": [440, 612], "minZoom": 16, "kind": "illustrated" },
+    "Able finds the mother he forgot": { "at": [236, 610], "minZoom": 16, "kind": "illustrated" },
+    "Mag writes how she was carried off": { "at": [150, 640], "minZoom": 16, "kind": "illustrated" },
+    "Lynnet says that her name is Mag": { "at": [268, 716], "minZoom": 16, "kind": "illustrated" },
+    "Able dreams of the real Able": { "at": [113, 786], "minZoom": 16, "kind": "illustrated" },
+    "Disiri drinks and becomes a woman": { "at": [256, 540], "minZoom": 16, "kind": "illustrated" },
+    "Able says goodbye to Ben": { "at": [196, 822], "minZoom": 16, "kind": "illustrated" },
+    "Ravd says the king was born in Aelfrice": { "at": [1254, 512], "minZoom": 16, "kind": "illustrated" },
+    "Garsecg says that the king is his brother": { "at": [1240, 446], "minZoom": 16, "kind": "illustrated" },
+    "Sunlight shows Able that Garsecg is Setr": { "at": [1262, 398], "minZoom": 16, "kind": "illustrated" },
+    "Able frees the woman on the altar": { "at": [1262, 300], "minZoom": 16, "kind": "illustrated" },
+    "Vil breaks the dragon’s neck": { "at": [1322, 502], "minZoom": 16, "kind": "illustrated" },
+    "Morcaine pleads for her brother": { "at": [1226, 226], "minZoom": 16, "kind": "illustrated" },
+    "Arnthor forgoes revenge for his brother": { "at": [1110, 398], "minZoom": 16, "kind": "illustrated" },
+    "Arnthor and the Black Caan kill each other": { "at": [1172, 414], "minZoom": 16, "kind": "illustrated" },
+    "Beel tells Able who the Mountain Men are": { "at": [566, 350], "minZoom": 16, "kind": "illustrated" },
+    "Gerda tells how a giant took her from her betrothed": { "at": [562, 408], "minZoom": 16, "kind": "illustrated" },
+    "Hela rises beside the fire": { "at": [512, 352], "minZoom": 16, "kind": "illustrated" },
+    "Somebody stands behind Able with a rope": { "at": [656, 312], "minZoom": 16, "kind": "illustrated" },
+    "Able breaks his oath before them all": { "at": [470, 650], "minZoom": 16, "kind": "illustrated" }
+  },
+  "titles": {
+    "Children of Two Worlds": { "at": [212, 88], "size": 44, "kind": "polity", "wrap": 11 },
+    "Families of The Wizard Knight, each with a branch from elsewhere": { "at": [212, 149], "size": 17, "kind": "plain", "wrap": 36 },
+    "The Wizard Knight · Gene Wolfe": { "at": [212, 186], "size": 16, "kind": "plain" },
+    "Able": { "at": [118, 395], "size": 16.2, "kind": "plain" },
+    "Bold Berthold": { "at": [380, 398], "size": 16.2, "kind": "plain" },
+    "Mag": { "at": [204, 718], "size": 16.2, "kind": "plain" },
+    "Berthold the Black": { "at": [352, 736], "size": 16.2, "kind": "plain" },
+    "Ben": { "at": [240, 829], "size": 16.2, "kind": "plain" },
+    "Able’s father": { "at": [102, 900], "size": 16.2, "kind": "plain" },
+    "Able’s mother": { "at": [234, 904], "size": 16.2, "kind": "plain" },
+    "Gerda": { "at": [520, 592], "size": 16.2, "kind": "plain" },
+    "Hymir": { "at": [634, 544], "size": 16.2, "kind": "plain" },
+    "Hela": { "at": [508, 330], "size": 16.2, "kind": "plain" },
+    "Heimir": { "at": [628, 289], "size": 16.2, "kind": "plain" },
+    "Lothur": { "at": [524, 745], "size": 16.2, "kind": "plain" },
+    "Angr": { "at": [616, 659], "size": 16.2, "kind": "plain" },
+    "The Angrborn": { "at": [718, 419], "size": 16.2, "kind": "plain" },
+    "Bergelmir": { "at": [834, 659], "size": 16.2, "kind": "plain" },
+    "King Gilling": { "at": [836, 444], "size": 16.2, "kind": "plain" },
+    "Lord Beel": { "at": [982, 554], "size": 16.2, "kind": "plain" },
+    "King Pholsung": { "at": [1122, 773], "size": 16.2, "kind": "plain" },
+    "King Uthor": { "at": [1204, 672], "size": 16.2, "kind": "plain" },
+    "King Arnthor": { "at": [1172, 389], "size": 16.2, "kind": "plain" },
+    "Princess Morcaine": { "at": [1296, 267], "size": 16.2, "kind": "plain" },
+    "Ymir": { "at": [710, 937], "size": 16.2, "kind": "plain" },
+    "The other Able": { "at": [80, 763], "size": 16.2, "kind": "plain" },
+    "Setr as Garsecg": { "at": [1314, 483], "size": 16.2, "kind": "plain" },
+    "Queen Idnn": { "at": [942, 439], "size": 16.2, "kind": "plain" },
+    "Beel’s father": { "at": [1028, 655], "size": 16.2, "kind": "plain" },
+    "Changed for each other by Disiri": { "at": [60, 521], "size": 16.2, "kind": "warning", "wrap": 11 },
+    "Betrothed to Bold Berthold": { "at": [408, 550], "size": 16.2, "kind": "warning", "wrap": 13 },
+    "Ben, seen once in Bold Berthold’s place": { "at": [470, 444], "size": 16.2, "kind": "warning", "wrap": 21 },
+    "Was it Mag?": { "at": [236, 922], "size": 16.2, "kind": "warning" },
+    "The giants call them Mice": { "at": [556, 134], "size": 16.2, "kind": "warning" },
+    "Only in Able’s tale": { "at": [524, 772], "size": 16.2, "kind": "warning" },
+    "A dragon of Muspel, as a woman": { "at": [1284, 752], "size": 16.2, "kind": "warning", "wrap": 14 },
+    "Griffinsford": { "at": [400, 866], "size": 17.6, "kind": "polity" },
+    "The giants": { "at": [836, 748], "size": 17.6, "kind": "polity" },
+    "The kings of Celidon": { "at": [1118, 866], "size": 17.6, "kind": "polity" },
+    "America": { "at": [84, 926], "size": 16, "kind": "polity" }
+  },
+  "reveal": {
+    "Able": "The Knight",
+    "Bold Berthold": "The Knight",
+    "Mag": "The Knight",
+    "Berthold the Black": "The Knight",
+    "Ben": "The Knight",
+    "Able’s father": "The Knight",
+    "Able’s mother": "The Knight",
+    "Gerda": "The Knight",
+    "Hymir": "The Knight",
+    "Hela": "The Knight",
+    "Heimir": "The Knight",
+    "Lothur": "The Wizard",
+    "Angr": "The Knight",
+    "The Angrborn": "The Knight",
+    "Bergelmir": "The Wizard",
+    "King Gilling": "The Knight",
+    "Lord Beel": "The Knight",
+    "King Pholsung": "The Knight",
+    "King Uthor": "The Knight",
+    "King Arnthor": "The Knight",
+    "Princess Morcaine": "The Knight",
+    "Ymir": "The Wizard",
+    "The other Able": "The Knight",
+    "Setr as Garsecg": "The Wizard",
+    "Queen Idnn": "The Wizard",
+    "Beel’s father": "The Knight",
+    "Changed for each other by Disiri": "The Wizard",
+    "Betrothed to Bold Berthold": "The Knight",
+    "Ben, seen once in Bold Berthold’s place": "The Knight",
+    "Was it Mag?": "The Wizard",
+    "The giants call them Mice": "The Knight",
+    "Only in Able’s tale": "The Wizard",
+    "A dragon of Muspel, as a woman": "The Wizard",
+    "Griffinsford": "The Knight",
+    "The giants": "The Knight",
+    "The kings of Celidon": "The Wizard",
+    "America": "The Knight"
+  },
+  "about": {
+    "Griffinsford": {
+      "note": "Bold Berthold’s village, wiped out by the Angrborn under Schildstarr. Nothing is left but hearths among saplings. Able plants a seed of spiny orange where an older tree was cut.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 3, pp. 38–42; The Wizard, Ch. 22, p. 693",
+      "reveal": "The Wizard"
+    },
+    "Able": {
+      "note": "Parka gives him the name Able in place of his own, and he lives in the hut of Bold Berthold, who takes him for a lost brother. Disiri knights him. He says all along that he is still a boy inside. He heals in the sea with Garsecg, serves Duke Marder and goes north with Lord Beel. He takes the sword Eterne from the dragon Grengarm and kills him, and a shield-maiden carries him off to Skai.",
+      "locator": "The Knight, Glossary, p. 19; The Knight, Ch. 1, pp. 25–29; The Knight, Ch. 2, pp. 33–35; The Knight, Ch. 7, pp. 63–64; The Knight, Ch. 8, p. 67; The Knight, Ch. 9, p. 75; The Knight, Ch. 10, pp. 80–82; The Knight, Ch. 22, pp. 143–144; The Knight, Ch. 40, p. 253; The Knight, Ch. 48, p. 305; The Knight, Ch. 69, pp. 428–430; The Wizard, Glossary, p. 437; The Wizard, Ch. 3, pp. 463–464; The Wizard, Ch. 20, p. 664; The Wizard, Ch. 22, p. 692; The Wizard, Ch. 33, pp. 827–829; The Wizard, Ch. 35, p. 848; The Wizard, Ch. 40, pp. 905–909; The Wizard, Ch. 27, pp. 766–767",
+      "reveal": "The Wizard"
+    },
+    "Bold Berthold": {
+      "note": "Berthold stood against the giants when they came to Griffinsford and killed three of them. They burned and drowned the men in a pond, and he lived by breathing in a water rat’s hole. He teaches Able to hunt and tells him of the worlds. When the hut is burned he is gone. Able finds him again in Jotunland as an old slave of the giant Bymir, blinded, and reunited with Gerda, whom he once meant to marry.",
+      "locator": "The Knight, Glossary, p. 20; The Knight, Ch. 2, pp. 33–35; The Knight, Ch. 3, pp. 37–42; The Knight, Ch. 10, p. 82; The Knight, Ch. 65, p. 402; The Knight, Ch. 66, pp. 403–404; The Wizard, Ch. 7, pp. 506–507; The Wizard, Ch. 16, p. 609; The Wizard, Ch. 40, pp. 905–909",
+      "reveal": "The Wizard"
+    },
+    "Mag": {
+      "note": "Able finds bones and a scroll in a green glass tube under a lime tree on the Isle of Glas. In the second volume he learns whose they are. A kind old man came to Griffinsford and carried her off in the shape of a flying lizard. On Glas she had to lure seamen for Setr. She wrote the scroll with poison and meant to drink it.",
+      "locator": "The Knight, Glossary, p. 22; The Knight, Ch. 3, p. 40; The Knight, Ch. 24, p. 162; The Knight, Ch. 25, p. 165; The Wizard, Ch. 22, pp. 692–694; The Wizard, Ch. 35, p. 846; The Wizard, Ch. 38, pp. 889–890; The Wizard, Ch. 40, p. 907",
+      "reveal": "The Wizard"
+    },
+    "Berthold the Black": {
+      "note": "He had a tall house with a great stone fireplace and raised his son alone after his wife was taken. Mag’s scroll tells that he would not offer wives to the gods of the Aelf and built an altar to the Overcyns instead. Through Lynnet she remembers that he wrestled a bull, and that he was no taller than others though he seemed so.",
+      "locator": "The Knight, Ch. 2, p. 34; The Knight, Ch. 3, pp. 40–41; The Wizard, Ch. 22, p. 693; The Wizard, Ch. 38, p. 889",
+      "reveal": "The Wizard"
+    },
+    "Ben": {
+      "note": "Ben drove out to the cabin with him and had to go home because a girl named Geri telephoned. Able expected him to marry and thought that he would then be in the way. He thinks he may be writing because he saw his own brother sitting by the fire on the battlefield.",
+      "locator": "The Knight, Glossary, pp. 20–21; The Knight, Ch. 1, p. 25; The Knight, Ch. 3, p. 39; The Wizard, Ch. 40, p. 908",
+      "reveal": "The Wizard"
+    },
+    "Able’s father": {
+      "note": "Able tells Ravd that he died years ago, which is true in both worlds. He tells Beel and Idnn of the store that his father kept. Idnn is the great-granddaughter of a king, and he the grandson of a farmer.",
+      "locator": "The Knight, Ch. 4, p. 45; The Knight, Ch. 47, p. 297; The Knight, Ch. 48, p. 304; The Knight, Ch. 54, p. 337",
+      "reveal": "The Knight"
+    },
+    "Able’s mother": {
+      "note": "Michael says that she never knew her son. In the second volume a woman sits at Able’s fire who looks like Lynnet at first and has another voice. She takes his head in her lap and tells him of her girlhood in America and her marriage.",
+      "locator": "The Knight, Ch. 4, p. 45; The Knight, Ch. 44, p. 279; The Knight, Ch. 51, p. 322; The Wizard, Ch. 27, p. 764",
+      "reveal": "The Wizard"
+    },
+    "Gerda": {
+      "note": "Berthold remembers her as the prettiest girl he ever saw. Able finds her at night in a hedge in Jotunland, a slave of Hymir’s son Hyndle, on her way to meet a blind old man. She has told Berthold that she is old now.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 3, pp. 37–41; The Knight, Ch. 64, pp. 396–400; The Knight, Ch. 65, p. 402; The Wizard, Ch. 7, p. 498; The Wizard, Ch. 16, p. 609; The Wizard, Ch. 40, pp. 905–906",
+      "reveal": "The Wizard"
+    },
+    "Hymir": {
+      "note": "Gerda remembers that he was kinder than his son. Hela is proud of his race and Able calls him no human. He was dead when Able met Gerda.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 64, pp. 397–399; The Wizard, Ch. 13, p. 576; The Wizard, Ch. 23, p. 710",
+      "reveal": "The Wizard"
+    },
+    "Hela": {
+      "note": "She has run away from the farm of her half-brother Hyndle and joins Able’s fire in the hills and offers him her work. She speaks in old-fashioned words and asks sharper questions than the knights. She hands Woddet his lance at the pass and guards him when he falls. She fetches the Daughters of Angr for Queen Idnn and asks to have her brother with her as her reward. In the south she carries Woddet from the field.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 64, p. 399; The Wizard, Ch. 7, pp. 506–508; The Wizard, Ch. 11, p. 548; The Wizard, Ch. 13, pp. 575–576; The Wizard, Ch. 27, pp. 759–760; The Wizard, Ch. 38, p. 886",
+      "reveal": "The Wizard"
+    },
+    "Heimir": {
+      "note": "Hyndle drove him from home, and he begged and stole on the War Way with Hela. He creeps up on Able with a rope and is given food. He says little and that slowly. He goes with Hela to serve Sir Woddet and brains two men for him in the Forest Fight.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 64, pp. 398–399; The Wizard, Ch. 7, pp. 508–509; The Wizard, Ch. 13, p. 576; The Wizard, Ch. 27, p. 759; The Wizard, Ch. 38, p. 889",
+      "reveal": "The Wizard"
+    },
+    "Lothur": {
+      "note": "Able tells Toug that Lothur fathered the Angrborn on a giantess, and that some doubt he is the Valfather’s son. Able asks him for food, for men and for Cloud. Lothur gives him five hundred men instead of ten thousand and keeps his word on all three. The Valfather says afterward that this kindness was meant only to lead to a betrayal.",
+      "locator": "The Wizard, Glossary, p. 439; The Wizard, Ch. 4, p. 475; The Wizard, Ch. 24, p. 723; The Wizard, Ch. 37, pp. 877–880; The Wizard, Ch. 38, p. 888; The Wizard, Ch. 40, p. 908",
+      "reveal": "The Wizard"
+    },
+    "Angr": {
+      "note": "Able tells Toug that Lothur coupled with her long after the death of Ymir. The Overcyns did not want to kill her children, who were their kin, and sent them down to Mythgarthr. Her daughter Angrboda was allowed to stay in Skai.",
+      "locator": "The Knight, Glossary, p. 19; The Wizard, Ch. 4, p. 475; The Wizard, Ch. 24, p. 723",
+      "reveal": "The Wizard"
+    },
+    "The Angrborn": {
+      "note": "They were forced out of Skai. They destroyed Griffinsford and Goldenlawn. Most men whom they take are blinded. Able thinks that nobody can love them and that they know it.",
+      "locator": "The Knight, Glossary, pp. 19–21; The Knight, Ch. 2, pp. 34–35; The Knight, Ch. 3, p. 37; The Knight, Ch. 10, pp. 81–82; The Knight, Ch. 48, p. 301; The Knight, Ch. 50, p. 314; The Knight, Ch. 64, p. 397; The Knight, Ch. 65, p. 402; The Wizard, Ch. 4, p. 475; The Wizard, Ch. 16, p. 610; The Wizard, Ch. 23, p. 708; The Wizard, Ch. 24, p. 719; The Wizard, Ch. 28, p. 773",
+      "reveal": "The Wizard"
+    },
+    "Bergelmir": {
+      "note": "When Svon asks one of the Angrborn who his king is, he names Gilling, of the right line of Bergelmir. Able thinks of the name again when he sees how big Utgard is.",
+      "locator": "The Wizard, Glossary, p. 437; The Wizard, Ch. 14, p. 584; The Wizard, Ch. 17, p. 617",
+      "reveal": "The Wizard"
+    },
+    "King Gilling": {
+      "note": "In the first volume he is only spoken of. Idnn has once sat on his shoulder, Able writes, as if on a bench.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 10, p. 81; The Knight, Ch. 48, p. 301; The Knight, Ch. 54, p. 339; The Knight, Ch. 61, p. 374; The Wizard, Ch. 6, p. 495; The Wizard, Ch. 12, pp. 562–567; The Wizard, Ch. 13, p. 575; The Wizard, Ch. 14, pp. 588–589; The Wizard, Ch. 17, p. 626; The Wizard, Ch. 20, p. 674; The Wizard, Ch. 21, pp. 678–679; The Wizard, Ch. 25, p. 737; The Wizard, Ch. 26, pp. 752–753; The Wizard, Ch. 27, p. 761",
+      "reveal": "The Wizard"
+    },
+    "Lord Beel": {
+      "note": "He questions Able and would rather have him along than not. He knows some magic and looks for Pouk in a silver bowl by moonlight. Giants raid his camp and take the gifts. Then he says that his embassy has failed.",
+      "locator": "The Knight, Glossary, p. 20; The Knight, Ch. 48, pp. 299–301; The Knight, Ch. 50, pp. 314–316; The Knight, Ch. 58, pp. 361–362; The Knight, Ch. 59, pp. 364–366; The Knight, Ch. 60, pp. 371–373; The Knight, Ch. 61, pp. 374–375; The Wizard, Ch. 6, p. 491; The Wizard, Ch. 12, p. 556; The Wizard, Ch. 14, p. 586; The Wizard, Ch. 16, p. 608; The Wizard, Ch. 23, p. 712; The Wizard, Ch. 31, p. 807; The Wizard, Ch. 37, p. 870; The Wizard, Ch. 39, p. 895",
+      "reveal": "The Wizard"
+    },
+    "King Pholsung": {
+      "note": "Beel tells Able that his grandfather was the king’s grandfather too. He calls Idnn the great-granddaughter of King Pholsung when he wants to believe that a peasant lad could not attract her.",
+      "locator": "The Knight, Glossary, p. 23; The Knight, Ch. 48, pp. 301–305",
+      "reveal": "The Knight"
+    },
+    "King Uthor": {
+      "note": "Uthor was the elder brother of Lord Beel’s father. Garsecg says that a king had three children with a woman of his race, one of her kind and two of them human. The name Uthor is heard only once, when Princess Morcaine is announced at the king’s supper.",
+      "locator": "The Knight, Ch. 22, p. 146; The Knight, Ch. 48, p. 301; The Wizard, Ch. 28, p. 773; The Wizard, Ch. 33, p. 826",
+      "reveal": "The Wizard"
+    },
+    "King Arnthor": {
+      "note": "Able knows him at first only from the head on the money, with a nykr on his shield. He sends his cousin Lord Beel to the giants with gifts to win peace. Garsecg says that he is his brother.",
+      "locator": "The Knight, Glossary, p. 19; The Knight, Ch. 4, p. 44; The Knight, Ch. 5, p. 55; The Knight, Ch. 22, pp. 145–146; The Knight, Ch. 48, p. 301; The Wizard, Ch. 32, p. 822; The Wizard, Ch. 33, pp. 825–829; The Wizard, Ch. 35, pp. 848–849; The Wizard, Ch. 39, pp. 899–900; The Wizard, Ch. 40, p. 905",
+      "reveal": "The Wizard"
+    },
+    "Princess Morcaine": {
+      "note": "The Aelf bring her bound to be sacrificed. Able cuts her free, and she drinks, tells him a secret and vanishes. The phantom knights advise him to do as she wishes and not to trust her.",
+      "locator": "The Knight, Glossary, p. 22; The Knight, Ch. 22, p. 146; The Knight, Ch. 68, p. 422; The Knight, Ch. 69, pp. 425–426; The Wizard, Ch. 28, pp. 771–774; The Wizard, Ch. 31, p. 803; The Wizard, Ch. 32, pp. 817–821; The Wizard, Ch. 34, pp. 835–841; The Wizard, Ch. 37, pp. 876–877",
+      "reveal": "The Wizard"
+    },
+    "Ymir": {
+      "note": "Ymir was alone, violent and miserable. Servants of the Most High God came down from Kleos to kill him and could never go back. Able tells Toug that his bones are rock, his flesh is earth and his blood is the sea. Pieces of him went on living, and from them came the giants.",
+      "locator": "The Wizard, Glossary, p. 441; The Wizard, Ch. 4, pp. 473–474",
+      "reveal": "The Wizard"
+    },
+    "The other Able": {
+      "note": "Berthold raised him and lost him in the days when he was courting Gerda. He had planted a spiny orange. Berthold tells that he was carried off to Aelfrice, came back no older, spoke finely and had forgotten everything. The glossary of the second volume says that Disiri put the teller of the story in his place. Mag says through Lynnet that this son came to her on the Isle of Glas.",
+      "locator": "The Knight, Glossary, p. 19; The Knight, Ch. 2, p. 34; The Knight, Ch. 3, pp. 40–42; The Knight, Ch. 66, pp. 403–404; The Wizard, Glossary, p. 437; The Wizard, Ch. 7, p. 500; The Wizard, Ch. 38, pp. 889–890",
+      "reveal": "The Wizard"
+    },
+    "Queen Idnn": {
+      "note": "She has the talking cat Mani in her lap and gives Able her green scarf as a favor. She rides away from the column to meet him alone and tells him that she is being given to King Gilling. She shoots a bow and hunts deer. Her great-grandfather was a king.",
+      "locator": "The Knight, Glossary, p. 21; The Knight, Ch. 48, p. 299; The Knight, Ch. 51, pp. 323–324; The Knight, Ch. 54, pp. 337–340; The Knight, Ch. 58, p. 361; The Knight, Ch. 61, p. 375; The Wizard, Ch. 3, p. 459; The Wizard, Ch. 5, pp. 479–484; The Wizard, Ch. 12, p. 556; The Wizard, Ch. 14, pp. 588–589; The Wizard, Ch. 20, p. 661; The Wizard, Ch. 23, pp. 708–712; The Wizard, Ch. 27, pp. 759–760; The Wizard, Ch. 36, p. 865",
+      "reveal": "The Wizard"
+    }
   }
 }

@@ -1,98 +1,164 @@
 [
-  { "from": "America (Cabin)", "to": "Aelfrice Forest", "via": [[148,412], [164,498], [182,548]], "mode": "portal" },
-  { "from": "Aelfrice Forest", "to": "Parka’s Cave", "via": [[214,516], [214,484]], "mode": "portal" },
-  { "from": "Parka’s Cave", "to": "Bluestone Ruin", "via": [[182,444], [188,418]], "mode": "land" },
-  { "from": "Bluestone Ruin", "to": "Aelfrice Forest", "via": [[228,442], [234,518]], "mode": "portal" },
   {
-    "from": "Aelfrice Forest",
+    "from": "the cabin in America",
+    "to": "the forest of Aelfrice",
+    "via": [
+      [134,688], [160,672], [196,640], [232,606], [262,582], [278,554], [272,526], [254,506], [232,499], [206,505],
+      [160,510], [120,508], [88,486], [76,448], [82,412], [104,384], [146,370], [186,366], [226,356], [268,349],
+      [314.6,332.1], [361.2,321.2], [407.8,313.2], [454.5,307], [501.1,302.2], [547.7,298.6], [594.3,296.1],
+      [640.9,294.5], [687.5,293.8], [734.2,301.9], [780.8,303.1], [827.4,305.2], [874,308.5], [890,346], [904,400],
+      [914,460], [918,510], [922,532]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the forest of Aelfrice",
+    "to": "the sea of Aelfrice",
+    "via": [
+      [938,531], [936,500], [928,440], [916,380], [904,336], [892,301.6], [892,301.6], [844.2,306.3], [796.4,303.7],
+      [748.5,302.1], [700.7,301.6], [652.9,294.2], [605.1,295.6], [557.3,298], [509.5,301.5], [461.6,306.2],
+      [413.8,312.3], [366,320.3], [350,356], [340,420], [336,500], [338,560]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the sea of Aelfrice",
+    "to": "the stair of the Tower of Glas",
+    "via": [[368,606], [408,606], [448,594], [478,578]],
+    "mode": "land"
+  },
+  {
+    "from": "the stair of the Tower of Glas",
+    "to": "the garden on the Isle of Glas",
+    "via": [
+      [514,552], [526,536], [537.1,522], [573.8,505.4], [564.7,496.4], [541.5,477.9], [577.8,463.6], [555.8,453.6],
+      [548.6,434], [577.6,422.1], [549.4,410.2], [556.4,390.6], [574.1,380.6], [546.4,366.3], [563.2,347.8],
+      [568.8,338.8], [546.3,322.2], [548,312]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the garden on the Isle of Glas",
+    "to": "the pool on the Isle of Glas",
+    "via": [[556,296]],
+    "mode": "land"
+  },
+  {
+    "from": "the pool on the Isle of Glas",
+    "to": "Kulili’s deep",
+    "via": [[546,316], [528,334], [500,388], [482,440], [470,500], [456,552], [438,602], [414,646], [392,684], [372,712]],
+    "mode": "land"
+  },
+  {
+    "from": "Kulili’s deep",
+    "to": "Muspel",
+    "via": [
+      [272,752], [240,738], [222,710], [220,682], [234,656], [262,632], [290,598], [300,540], [300,460], [296,400],
+      [292,339.1], [338.5,326.1], [385.1,316.8], [431.6,309.8], [478.1,304.4], [524.6,300.2], [571.2,297.2],
+      [617.7,295.1], [664.2,294], [710.7,301.7], [757.3,302.3], [803.8,304], [850.3,306.7], [896.8,302],
+      [943.4,306.7], [989.9,312.8], [1036.4,320.8], [1082.9,331.4], [1129.5,347.8], [1176,370.5], [1222,350],
+      [1242,322], [1258,288], [1270,262], [1279,262], [1280,330], [1281,410], [1277,500], [1267,560], [1247,620],
+      [1186,700], [1104,760], [1006,794], [960,792], [926,786], [906,794], [918,806]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Muspel",
+    "to": "the winged man’s pool",
+    "via": [
+      [1006,806], [1110,772], [1196,710], [1257,626], [1277,560], [1286,500], [1290,410], [1289,330], [1288,262],
+      [1270,262], [1258,288], [1242,322], [1222,350], [1176,370.5], [1132.6,349.3], [1089.1,333.2], [1045.7,322.6],
+      [1002.3,314.7], [958.9,308.6], [915.4,303.7], [872,308.3]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the winged man’s pool",
     "to": "Grotto of the Griffin",
-    "via": [[274,526], [568,514], [596,462]],
-    "mode": "portal"
-  },
-  { "from": "Grotto of the Griffin", "to": "Bluestone Ruin", "via": [[488,434], [322,424]], "mode": "land" },
-  {
-    "from": "Bluestone Ruin",
-    "to": "Aelfrice Sea",
-    "via": [[284,448], [322,488], [332,566], [442,594]],
-    "mode": "sea"
-  },
-  {
-    "from": "Bluestone Ruin",
-    "to": "Round Tower",
-    "via": [[284,456], [524,464], [912,456], [1086,444]],
-    "mode": "sea"
-  },
-  { "from": "Aelfrice Sea", "to": "Tower of Glas", "via": [[442,594], [412,578]], "mode": "sea" },
-  { "from": "Tower of Glas", "to": "Isle of Glas Roof", "via": [[364,524], [404,492], [382,456]], "mode": "land" },
-  { "from": "Isle of Glas Roof", "to": "Kulili’s Abyss", "via": [[422,454], [438,548], [462,628]], "mode": "portal" },
-  { "from": "Isle of Glas Roof", "to": "Round Tower", "via": [[478,442], [860,442], [1086,436]], "mode": "sea" },
-  { "from": "Kulili’s Abyss", "to": "Aelfrice Sea", "via": [[508,624]], "mode": "sea" },
-  { "from": "Kulili’s Abyss", "to": "Muspel Fire Floor", "via": [[762,688], [1038,738]], "mode": "portal" },
-  {
-    "from": "Aelfrice Sea",
-    "to": "Round Tower",
-    "via": [[462,526], [546,456], [892,452], [1082,446]],
-    "mode": "sea"
-  },
-  { "from": "Round Tower", "to": "Mountain of Fire Rim", "via": [[1184,388], [1222,356]], "mode": "land" },
-  { "from": "Mountain of Fire Rim", "to": "Muspel Fire Floor", "via": [[1246,448], [1246,616]], "mode": "portal" },
-  { "from": "Muspel Fire Floor", "to": "Sulfurous Crevice", "via": [[1158,742], [1102,720]], "mode": "land" },
-  {
-    "from": "Sulfurous Crevice",
-    "to": "Mountain of Fire Rim",
-    "via": [[1142,636], [1206,498], [1234,388]],
-    "mode": "portal"
-  },
-  { "from": "Round Tower", "to": "Michael’s Pool", "via": [[1040,438], [892,438]], "mode": "land" },
-  { "from": "Grotto of the Griffin", "to": "Michael’s Pool", "via": [[686,436]], "mode": "land" },
-  { "from": "Michael’s Pool", "to": "Aelfrice Forest", "via": [[750,504], [460,524], [266,560]], "mode": "portal" },
-  {
-    "from": "Grotto of the Griffin",
-    "to": "Aelfrice Sea",
-    "via": [[618,498], [618,594], [552,594]],
-    "mode": "portal"
+    "via": [[924.7,304.7], [977.3,311]],
+    "mode": "land"
   },
   {
     "from": "Grotto of the Griffin",
     "to": "Valfather’s Castle",
-    "via": [[624,344], [678,304], [648,276]],
-    "mode": "air"
+    "via": [
+      [1030,290], [1034,258], [1048,224], [1040,194], [1006,180], [968,182], [942,168], [930,142], [916,116],
+      [880,104], [820,106], [740,106], [660,107], [600,104], [540,98], [490,94]
+    ],
+    "mode": "land"
   },
-  { "from": "Kleos Threshold", "to": "Parka’s Cave", "via": [[496,152], [338,168], [264,308]], "mode": "portal" },
-  { "from": "Kleos Threshold", "to": "Aelfrice Forest", "via": [[528,166], [308,326], [234,494]], "mode": "portal" },
-  { "from": "Valfather’s Castle", "to": "Old Night Void", "via": [[488,214], [320,212]], "mode": "air" },
-  { "from": "Old Night Void", "to": "Folkvangr", "via": [[274,256]], "mode": "air" },
-  { "from": "Folkvangr", "to": "Bridge of Swords", "via": [[528,292], [734,286]], "mode": "air" },
-  { "from": "Bridge of Swords", "to": "Spring Mimir", "via": [[956,264]], "mode": "land" },
-  { "from": "Spring Mimir", "to": "Bluestone Ruin", "via": [[846,308], [462,326], [264,366]], "mode": "portal" },
-  { "from": "Bluestone Ruin", "to": "Valfather’s Castle", "via": [[322,328], [488,286]], "mode": "portal" },
-  { "from": "Grotto of the Griffin", "to": "Dream Meadow", "via": [[558,396]], "mode": "portal" },
-  { "from": "Dream Meadow", "to": "Parka’s Cave", "via": [[342,388], [248,434]], "mode": "portal" },
-  { "from": "Dream Meadow", "to": "Tower of Glas", "via": [[462,438], [412,512]], "mode": "portal" },
-  { "from": "Parka’s Cave", "to": "Isle of Glas Roof", "via": [[284,444], [344,436]], "mode": "sea" },
-  { "from": "Isle of Glas Roof", "to": "Aelfrice Forest", "via": [[316,488], [254,540]], "mode": "portal" },
-  { "from": "Aelfrice Forest", "to": "Aelfrice Shore", "via": [[462,572], [738,578]], "mode": "land" },
-  { "from": "Aelfrice Forest", "to": "Thortower Level 12", "via": [[528,526], [834,512]], "mode": "portal" },
-  { "from": "Aelfrice Shore", "to": "Aelfrice Sea", "via": [[732,608], [574,602]], "mode": "sea" },
-  { "from": "Kulili’s Abyss", "to": "Tower of Glas", "via": [[462,622], [416,594]], "mode": "sea" },
-  { "from": "Tower of Glas", "to": "Aelfrice Shore", "via": [[644,588], [848,596]], "mode": "sea" },
-  { "from": "Aelfrice Shore", "to": "Thortower Upper Hall", "via": [[912,516], [928,432]], "mode": "portal" },
-  { "from": "Aelfrice Shore", "to": "Greenflood Fords", "via": [[904,524], [876,476]], "mode": "portal" },
-  { "from": "Thortower Upper Hall", "to": "Thortower Level 12", "via": [[968,440]], "mode": "land" },
-  { "from": "Thortower Level 12", "to": "Aelfrice Shore", "via": [[968,514], [968,558]], "mode": "portal" },
-  { "from": "Thortower Level 12", "to": "Round Tower", "via": [[1056,468]], "mode": "land" },
-  { "from": "Aelfrice Shore", "to": "Sulfurous Crevice", "via": [[1022,620], [1066,654]], "mode": "portal" },
   {
-    "from": "Sulfurous Crevice",
-    "to": "Niflheim Ice Throne",
-    "via": [[1066,756], [1062,816], [1032,888]],
-    "mode": "portal"
+    "from": "the twelfth level",
+    "to": "the crevice",
+    "via": [[1200,512], [1222,533], [1198,558], [1172,583], [1200,612], [1220,634], [1206,646], [1140,645], [1090,645]],
+    "mode": "land"
   },
-  { "from": "Niflheim Ice Throne", "to": "Muspel Fire Floor", "via": [[1094,848], [1188,784]], "mode": "portal" },
-  { "from": "Muspel Fire Floor", "to": "Aelfrice Shore", "via": [[1132,704], [1048,636]], "mode": "portal" },
-  { "from": "Thortower Upper Hall", "to": "Round Tower", "via": [[1056,408]], "mode": "land" },
-  { "from": "Round Tower", "to": "Greenflood Fords", "via": [[1046,434], [918,442]], "mode": "land" },
-  { "from": "Greenflood Fords", "to": "Aelfrice Forest", "via": [[818,492], [546,536], [272,566]], "mode": "portal" },
-  { "from": "Aelfrice Shore", "to": "Michael’s Pool", "via": [[886,540], [750,524], [750,468]], "mode": "portal" },
-  { "from": "Michael’s Pool", "to": "Kleos Threshold", "via": [[746,360], [734,232]], "mode": "portal" }
+  {
+    "from": "the crevice",
+    "to": "Niflheim",
+    "via": [
+      [1052,648], [1052,668], [1056,684], [1042,704], [1044,722], [1022,740], [996,754], [952,768], [900,776],
+      [862,784], [840,796], [831,826], [831,870], [830,904]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Niflheim",
+    "to": "the shore of Aelfrice",
+    "via": [
+      [830,904], [831,870], [831,826], [840,796], [862,784], [900,776], [952,768], [996,754], [1022,740],
+      [1044,722], [1042,704], [1056,684], [1052,668], [1052,648], [1030,646], [990,618.2], [950,603.1], [910,593.3]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "the shore of Aelfrice",
+    "to": "Thortower",
+    "via": [
+      [910,593.3], [950,603.1], [990,618.2], [1030,646], [1050,650], [1066,646], [1090,645], [1140,645], [1206,646],
+      [1220,634], [1200,612], [1172,583], [1198,558], [1222,533], [1200,512], [1172,484], [1202,462], [1222,440],
+      [1198,419], [1189,402], [1191,389]
+    ],
+    "mode": "land"
+  },
+  {
+    "from": "Bold Berthold’s Hut",
+    "to": "the garden on the Isle of Glas",
+    "via": [[690,284], [640,280], [590,288]],
+    "mode": "land"
+  },
+  {
+    "from": "the garden on the Isle of Glas",
+    "to": "Kulili’s deep",
+    "via": [[546,316], [528,334], [500,388], [482,440], [470,500], [456,552], [438,602], [414,646], [392,684], [372,712]],
+    "mode": "land"
+  },
+  {
+    "from": "Kulili’s deep",
+    "to": "the winged man’s pool",
+    "via": [[420,640], [560,540], [740,420], [840,340]],
+    "mode": "land"
+  },
+  { "from": "the winged man’s pool", "to": "Kleos", "via": [[884,220], [820,130], [700,72]], "mode": "land" },
+  { "from": "Kleos", "to": "Garvaon’s pavilion", "via": [[720,110], [880,170]], "mode": "land" },
+  { "from": "Tower of Glas", "to": "the shore of Aelfrice", "via": [[700,500], [820,570]], "mode": "land" },
+  {
+    "from": "the shore of Aelfrice",
+    "to": "the sea of Aelfrice",
+    "via": [[780,584], [600,610], [440,606]],
+    "mode": "land"
+  },
+  { "from": "the sea of Aelfrice", "to": "Kulili’s deep", "via": [[352,660]], "mode": "land" },
+  {
+    "from": "Kulili’s deep",
+    "to": "the shore of Aelfrice",
+    "via": [[420,650], [560,604], [740,580]],
+    "mode": "land"
+  },
+  {
+    "from": "the shore of Aelfrice",
+    "to": "Valfather’s Castle",
+    "via": [[840,440], [700,300], [560,180]],
+    "mode": "land"
+  }
 ]

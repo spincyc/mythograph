@@ -1,117 +1,484 @@
 {
   "settlements": {
-    "Bluestone Island": { "at": [448, 294], "offset": [-10, 4], "kind": "ruin" },
-    "Irringsmouth": { "at": [526, 294], "offset": [10, 12], "major": true, "kind": "port" },
-    "Bold Berthold’s Hut": { "at": [620, 260], "offset": [-8, -10], "kind": "camp" },
-    "Glennidam": { "at": [748, 268], "offset": [10, 4], "kind": "city" },
-    "Outlaws’ Cave": { "at": [948, 276], "offset": [10, 4], "kind": "landmark" },
-    "Forcetti": { "at": [562, 404], "offset": [10, 4], "kind": "port" },
-    "Sheerwall": { "at": [684, 424], "offset": [10, 6], "major": true, "kind": "fortress" },
-    "Nukara’s Farm": { "at": [614, 456], "offset": [-10, 8], "kind": "landmark" },
-    "Michael’s Pool": { "at": [736, 376], "offset": [10, 4], "kind": "landmark" },
-    "Huld’s Cottage": { "at": [808, 328], "offset": [10, 4], "kind": "ruin" },
-    "High Pass": { "at": [836, 204], "offset": [10, 4], "kind": "pass" },
-    "Plain of Jotunland": { "at": [712, 134], "offset": [-10, 4], "kind": "landmark" },
-    "Bymir’s Farm": { "at": [856, 144], "offset": [10, 4], "kind": "camp" },
-    "Grotto of the Griffin": { "at": [652, 212], "offset": [-10, -8], "kind": "landmark" },
-    "Utgard": { "at": [836, 66], "offset": [10, 4], "major": true, "kind": "fortress" },
-    "Goldenlawn": { "at": [868, 438], "offset": [10, 4], "kind": "fortress" },
-    "Redhall": { "at": [872, 498], "offset": [-10, 4], "major": true, "kind": "fortress" },
-    "Kingsdoom": { "at": [588, 548], "offset": [-10, -4], "kind": "capital" },
-    "Thortower": { "at": [606, 562], "offset": [10, 10], "major": true, "kind": "fortress" },
-    "Mountain of Fire": { "at": [592, 822], "offset": [-10, 4], "major": true, "kind": "fortress" },
-    "Burning Mountain Camp": { "at": [728, 788], "offset": [10, 4], "kind": "camp" },
-    "Coastal Cliff Road": { "at": [702, 892], "offset": [10, 4], "kind": "pass" },
-    "Sandhill": { "at": [956, 846], "offset": [10, 4], "kind": "fortress" },
-    "Greenflood": { "at": [914, 728], "offset": [-10, -10], "major": true, "kind": "battlefield" }
+    "Griffinsford": { "at": [592, 538], "offset": [0, 18], "kind": "illustrated", "minZoom": 1.7 },
+    "the Griffin": { "at": [560, 522], "offset": [0, 0], "kind": "illustrated", "minZoom": 3.2 },
+    "Disiri’s Cave": { "at": [682, 462], "offset": [0, 16], "kind": "illustrated", "minZoom": 1.7 },
+    "the outlaws’ cave": { "at": [597, 398], "offset": [0, 16], "kind": "illustrated", "minZoom": 5 },
+    "the sea three days out of Irringsmouth": { "at": [522, 868], "offset": [0, 0], "kind": "illustrated", "minZoom": 3.2 },
+    "the open sea": { "at": [1044, 832], "offset": [14, 8], "kind": "illustrated", "minZoom": 3.2 },
+    "Nukara’s Farm": { "at": [778, 540], "offset": [-14, 4], "kind": "illustrated", "minZoom": 3.2 },
+    "the winged man’s pool": { "at": [724, 399], "offset": [0, 16], "kind": "illustrated", "minZoom": 3.2 },
+    "the ruined cottage": { "at": [656, 398], "offset": [0, 14], "kind": "illustrated", "minZoom": 3.2 },
+    "Lord Beel’s camp by the War Way": { "at": [610, 342], "offset": [0, 14], "kind": "illustrated", "minZoom": 3.2 },
+    "the gorge where the Mice attack": { "at": [500, 314], "offset": [0, 14], "kind": "illustrated", "minZoom": 5 },
+    "the hill where Gerda meets Bold Berthold": { "at": [314, 482], "offset": [12, 6], "kind": "illustrated", "minZoom": 5 },
+    "the plain of Jotunland": { "at": [286, 338], "offset": [0, -12], "kind": "illustrated", "minZoom": 5 },
+    "the low defile": { "at": [208, 362], "offset": [0, 18], "kind": "illustrated", "minZoom": 5 },
+    "Garvaon’s cairn": { "at": [432, 336], "offset": [0, 14], "kind": "illustrated", "minZoom": 5 },
+    "Round Tower": { "at": [1066, 556], "offset": [16, 0], "kind": "illustrated", "minZoom": 3.2 },
+    "the king’s camp by the Mountain of Fire": { "at": [1034, 586], "offset": [0, 14], "kind": "illustrated", "minZoom": 5 },
+    "the cliff road": { "at": [1306, 648], "offset": [0, -14], "kind": "illustrated", "minZoom": 1.7 },
+    "the west crossing": { "at": [1296, 374], "offset": [12, 20], "kind": "illustrated", "minZoom": 3.2 },
+    "the east crossing": { "at": [1318, 264], "offset": [12, 20], "kind": "illustrated", "minZoom": 3.2 },
+    "the camp behind the river": { "at": [1356, 318], "offset": [0, 14], "kind": "illustrated", "minZoom": 3.2 },
+    "the country inland of the coast road": { "at": [1370, 520], "offset": [0, 14], "kind": "illustrated", "minZoom": 3.2 }
   },
-  "within": { "Thortower": "Kingsdoom" },
   "estimates": {
-    "Isle of Glas": [242, 474],
-    "Western Sea Battle": [374, 356],
-    "Open Sea Return": [364, 774],
-    "Jotunhome (Vollerland)": [1066, 92],
-    "Osterland & Khazneh": [1254, 464]
+    "Bluestone Island": [606, 742],
+    "Irringsmouth": [624, 654],
+    "Bold Berthold’s Hut": [664, 550],
+    "Glennidam": [614, 444],
+    "Isle of Glas": [868, 880],
+    "Forcetti": [836, 590],
+    "Sheerwall": [852, 514],
+    "the pass of the War Way": [390, 311],
+    "Grotto of the Griffin": [512, 496],
+    "Bymir’s farm": [262, 442],
+    "Utgard": [126, 306],
+    "Goldenlawn": [838, 330],
+    "Redhall": [936, 368],
+    "Kingsdoom": [946, 612],
+    "the desert": [1014, 608],
+    "Mountain of Fire": [1112, 330],
+    "the Greenflood": [1268, 588],
+    "the Forest Fight": [1052, 232]
   },
-  "details": {
-    "Parka’s Cave": [434, 314, 1.9, "landmark"],
-    "Griffinsford": [658, 288, 1.8, "ruin"],
-    "Wulfkil": [702, 282, 2, "landmark"],
-    "Disiri’s Cave": [686, 236, 2.1, "landmark"],
-    "The Dollop and Scallop": [578, 384, 2.2, "town"],
-    "Yens": [556, 488, 1.8, "port"],
-    "Seagirt": [554, 620, 1.8, "fort"],
-    "Needam": [562, 680, 1.8, "port"],
-    "Finefield": [762, 488, 2, "town"],
-    "Round Tower": [642, 800, 2.1, "fort"],
-    "Secret Cliff Tunnel": [702, 558, 2.2, "pass"],
-    "Forest Fight": [1138, 514, 1.9, "battlefield"],
-    "West Ford": [854, 738, 2, "bridge"],
-    "East Ford": [986, 718, 2, "bridge"]
-  },
+  "details": { "Sevengates": { "at": [990, 420], "minZoom": 1.7, "kind": "landmark", "offset": [0, 14] } },
   "titles": {
-    "THE WESTERN SEA": [186, 336, -6, 22, "sea"],
-    "Bay of Forcetti": [454, 410, -14, 13, "sea"],
-    "CELIDON": [1040, 404, 0, 27, "polity"],
-    "JOTUNLAND": [638, 66, 0, 23, "polity"],
-    "OSTERLAND": [1292, 588, 0, 22, "polity"],
-    "Mountains of the Mice": [1048, 178, -3, 14, "range"],
-    "Mountains of the Sun": [1154, 368, 82, 14, "range"],
-    "The Irring": [1054, 326, -6, 13, "river"],
-    "The Greenflood": [718, 738, -2, 13, "river"],
-    "The Downs": [556, 234, -4, 11, "plain"]
+    "Bluestone Island": { "at": [704, 750], "size": 15, "kind": "chamber" },
+    "Irringsmouth": { "at": [540, 652], "size": 17, "kind": "chamber" },
+    "Bold Berthold’s Hut": { "at": [598, 590], "size": 15, "kind": "chamber" },
+    "Glennidam": { "at": [676, 426], "size": 15, "kind": "chamber" },
+    "Isle of Glas": { "at": [868, 916], "size": 15, "kind": "chamber" },
+    "Forcetti": { "at": [852, 634], "size": 15, "kind": "chamber" },
+    "Sheerwall": { "at": [852, 535], "size": 15, "kind": "chamber" },
+    "the pass of the War Way": { "at": [486, 294], "size": 15, "kind": "chamber" },
+    "Grotto of the Griffin": { "at": [582, 503], "size": 15, "kind": "chamber", "wrap": 12 },
+    "Bymir’s farm": { "at": [184, 448], "size": 15, "kind": "chamber" },
+    "Utgard": { "at": [80, 340], "size": 17, "kind": "chamber" },
+    "Goldenlawn": { "at": [834, 355], "size": 15, "kind": "chamber" },
+    "Redhall": { "at": [1002, 366], "size": 15, "kind": "chamber" },
+    "Kingsdoom": { "at": [950, 664], "size": 17, "kind": "chamber" },
+    "the desert": { "at": [1018, 500], "size": 15, "kind": "chamber" },
+    "Mountain of Fire": { "at": [1132, 574], "size": 17, "kind": "chamber", "wrap": 9 },
+    "the Greenflood": { "at": [1268, 580], "size": 15, "kind": "chamber" },
+    "the Forest Fight": { "at": [1052, 259], "size": 15, "kind": "chamber" },
+    "From the Ice to the Fire": { "at": [182, 56], "size": 30, "kind": "polity", "wrap": 13 },
+    "The Wizard Knight, by Gene Wolfe": { "at": [182, 101], "size": 16, "kind": "plain" },
+    "The coast of Mythgarthr, seen from the western sea": { "at": [182, 122], "size": 15, "kind": "plain" },
+    "Able in The Knight": { "at": [158, 816], "size": 15, "kind": "plain" },
+    "Able in The Wizard": { "at": [159, 846], "size": 15, "kind": "plain" },
+    "Cloud carries him": { "at": [153.3, 876], "size": 15, "kind": "plain" },
+    "Through Aelfrice": { "at": [152, 906], "size": 15, "kind": "plain" },
+    "Mountains of the Sun": { "kind": "polity", "at": [950, 178], "size": 15 },
+    "Osterland": { "kind": "polity", "at": [1010, 104], "size": 15 },
+    "the Mountains of the Mice": { "kind": "polity", "at": [414, 640], "size": 15, "wrap": 14 },
+    "Jotunland": { "kind": "polity", "at": [104, 492], "size": 20 },
+    "Celidon": { "kind": "polity", "at": [938, 236], "size": 20 },
+    "Here he wakes, a boy": { "size": 15, "kind": "warning", "at": [606, 778] },
+    "A man in one night": { "size": 15, "kind": "warning", "at": [713, 484], "wrap": 9 },
+    "Osterlings board the ship": { "size": 15, "kind": "warning", "at": [448, 914] },
+    "Pouk is thrown into the mountain": { "size": 15, "kind": "warning", "at": [1032, 298], "wrap": 17 },
+    "Three knights, one after another": { "size": 15, "kind": "warning", "at": [672, 293] },
+    "The dragon’s cave behind a stone griffin": { "size": 15, "kind": "warning", "at": [426, 530], "wrap": 16 },
+    "Giants lie in wait here": { "size": 15, "kind": "warning", "at": [196, 400], "wrap": 15 },
+    "His own manor": { "size": 15, "kind": "warning", "at": [1012, 384] },
+    "The city falls while he is below": { "size": 15, "kind": "warning", "at": [950, 693], "wrap": 17 },
+    "He falls, and Cloud catches him": { "size": 15, "kind": "warning", "at": [1225, 722], "wrap": 11 },
+    "Two fords, one battle": { "size": 15, "kind": "warning", "at": [1212, 330], "wrap": 11 },
+    "Seen once, near sunset": { "size": 15, "kind": "warning", "at": [868, 934] },
+    "Jotunhome, whose place nobody tells": { "size": 15, "kind": "warning", "at": [104, 580], "wrap": 16 },
+    "Sir Able": { "at": [452, 190], "size": 15, "kind": "chamber" },
+    "Sir Leort": { "at": [542, 192], "size": 15, "kind": "chamber" },
+    "Sir Woddet": { "at": [638, 192], "size": 15, "kind": "chamber" },
+    "Duke Marder": { "at": [728, 194], "size": 15, "kind": "chamber" },
+    "North": { "at": [294, 857], "size": 15, "kind": "plain" }
   },
   "regions": {
-    "Northern Celidon & Irring": [412, 192, 590, 178],
-    "Forcetti, Sheerwall & War Way": [456, 308, 412, 212],
-    "Mountains of the Mice & Pass": [596, 128, 498, 176],
-    "Jotunland & Utgard": [556, 18, 608, 222],
-    "Kingsdoom, Redhall & Thortower": [528, 404, 448, 240],
-    "Mountain of Fire & Greenflood": [512, 648, 566, 298]
+    "The forest and the Irring": [490, 318, 262, 464],
+    "Marder’s country": [708, 434, 214, 196],
+    "The War Way to the pass": [320, 231, 474, 208],
+    "The Mountains of the Mice": [320, 231, 262, 305],
+    "Jotunland and Utgard": [56, 226, 328, 296],
+    "Redhall to Kingsdoom": [768, 250, 292, 402],
+    "The south": [944, 250, 440, 438]
   },
   "ids": {
+    "Griffinsford": "griffinsford",
+    "the Griffin": "griffin-river",
+    "Disiri’s Cave": "disiris-cave",
+    "the outlaws’ cave": "outlaws-cave",
+    "the sea three days out of Irringsmouth": "western-sea-battle",
+    "the open sea": "open-sea-return",
+    "Nukara’s Farm": "nukaras-farm",
+    "the winged man’s pool": "michaels-pool",
+    "the ruined cottage": "hulds-cottage",
+    "Lord Beel’s camp by the War Way": "lord-beels-camp",
+    "the gorge where the Mice attack": "defile-of-the-mice",
+    "the hill where Gerda meets Bold Berthold": "meeting-hill",
+    "the plain of Jotunland": "plain-of-jotunland",
+    "the low defile": "low-defile",
+    "Garvaon’s cairn": "garvaons-cairn",
+    "Round Tower": "round-tower",
+    "the king’s camp by the Mountain of Fire": "burning-mountain-camp",
+    "the cliff road": "coastal-cliff-road",
+    "the west crossing": "west-ford",
+    "the east crossing": "east-ford",
+    "the camp behind the river": "camp-at-the-greenflood",
+    "the country inland of the coast road": "inland-of-the-greenflood",
     "Bluestone Island": "bluestone-island",
     "Irringsmouth": "irringsmouth",
     "Bold Berthold’s Hut": "bold-bertholds-hut",
     "Glennidam": "glennidam",
-    "Outlaws’ Cave": "outlaws-cave",
+    "Isle of Glas": "isle-of-glas",
     "Forcetti": "forcetti",
     "Sheerwall": "sheerwall",
-    "Nukara’s Farm": "nukaras-farm",
-    "Michael’s Pool": "michaels-pool",
-    "Huld’s Cottage": "hulds-cottage",
-    "High Pass": "high-pass",
-    "Plain of Jotunland": "plain-of-jotunland",
-    "Bymir’s Farm": "bymirs-farm",
+    "the pass of the War Way": "high-pass",
     "Grotto of the Griffin": "grotto-of-the-griffin",
+    "Bymir’s farm": "bymirs-farm",
     "Utgard": "utgard",
     "Goldenlawn": "goldenlawn",
     "Redhall": "redhall",
     "Kingsdoom": "kingsdoom",
-    "Thortower": "thortower",
+    "the desert": "desert-south-of-thortower",
     "Mountain of Fire": "mountain-of-fire",
-    "Burning Mountain Camp": "burning-mountain-camp",
-    "Coastal Cliff Road": "coastal-cliff-road",
-    "Sandhill": "sandhill",
-    "Greenflood": "greenflood",
-    "Isle of Glas": "isle-of-glas",
-    "Western Sea Battle": "western-sea-battle",
-    "Open Sea Return": "open-sea-return",
-    "Jotunhome (Vollerland)": "jotunhome-vollerland",
-    "Osterland & Khazneh": "osterland-khazneh",
-    "Parka’s Cave": "parkas-cave",
-    "Griffinsford": "griffinsford",
-    "Wulfkil": "wulfkil",
-    "Disiri’s Cave": "disiris-cave",
-    "The Dollop and Scallop": "dollop-and-scallop",
-    "Yens": "yens",
-    "Seagirt": "seagirt",
-    "Needam": "needam",
-    "Finefield": "finefield",
-    "Round Tower": "round-tower",
-    "Secret Cliff Tunnel": "secret-cliff-tunnel",
-    "Forest Fight": "forest-fight",
-    "West Ford": "west-ford",
-    "East Ford": "east-ford"
+    "the Greenflood": "greenflood",
+    "the Forest Fight": "forest-fight",
+    "Sevengates": "sevengates"
+  },
+  "reveal": {
+    "Bluestone Island": "The Knight",
+    "Irringsmouth": "The Knight",
+    "Bold Berthold’s Hut": "The Knight",
+    "Glennidam": "The Knight",
+    "Isle of Glas": "The Knight",
+    "Forcetti": "The Knight",
+    "Sheerwall": "The Knight",
+    "the pass of the War Way": "The Knight",
+    "Grotto of the Griffin": "The Knight",
+    "Bymir’s farm": "The Knight",
+    "Utgard": "The Knight",
+    "Goldenlawn": "The Wizard",
+    "Redhall": "The Knight",
+    "Kingsdoom": "The Knight",
+    "the desert": "The Wizard",
+    "Mountain of Fire": "The Knight",
+    "the Greenflood": "The Wizard",
+    "the Forest Fight": "The Wizard",
+    "Able in The Knight": "The Knight",
+    "Able in The Wizard": "The Wizard",
+    "Cloud carries him": "The Wizard",
+    "Through Aelfrice": "The Knight",
+    "Mountains of the Sun": "The Knight",
+    "Osterland": "The Knight",
+    "the Mountains of the Mice": "The Knight",
+    "Jotunland": "The Knight",
+    "Celidon": "The Knight",
+    "Here he wakes, a boy": "The Knight",
+    "A man in one night": "The Knight",
+    "Osterlings board the ship": "The Knight",
+    "Pouk is thrown into the mountain": "The Knight",
+    "Three knights, one after another": "The Wizard",
+    "The dragon’s cave behind a stone griffin": "The Knight",
+    "Giants lie in wait here": "The Wizard",
+    "His own manor": "The Wizard",
+    "The city falls while he is below": "The Wizard",
+    "He falls, and Cloud catches him": "The Wizard",
+    "Two fords, one battle": "The Wizard",
+    "Seen once, near sunset": "The Knight",
+    "Jotunhome, whose place nobody tells": "The Knight",
+    "Sir Able": "The Wizard",
+    "Sir Leort": "The Wizard",
+    "Sir Woddet": "The Wizard",
+    "Duke Marder": "The Wizard",
+    "North": "The Knight"
+  },
+  "about": {
+    "Griffinsford": {
+      "note": "Bold Berthold’s village, wiped out by the Angrborn under Schildstarr. Nothing is left but hearths among saplings. Able plants a seed of spiny orange where an older tree was cut.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 3, pp. 38–42; The Wizard, Ch. 22, p. 693",
+      "reveal": "The Wizard"
+    },
+    "the Griffin": {
+      "note": "The little river that Bold Berthold loves. It runs past Griffinsford, and Disira is buried beside it. Its spring lies in a grotto in the mountains and comes out of the mouth of a griffin carved in the cliff.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 3, p. 39; Ch. 7, p. 61; Ch. 10, p. 82; Ch. 49, p. 307; Ch. 68, p. 418",
+      "reveal": "The Knight"
+    },
+    "Disiri’s Cave": {
+      "note": "Disiri leads Able on by calling, and he carries her into this cave. He goes in a boy and comes out with a man’s body. Afterward the cave cannot be found.",
+      "locator": "The Knight, Ch. 7, pp. 61–62; Ch. 8, p. 65; Ch. 41, p. 261",
+      "reveal": "The Knight"
+    },
+    "the outlaws’ cave": {
+      "note": "The hiding place of a Free Company of outlaws. Able, Gylf and old man Toug fight them near it, and Ulfa finds Ravd’s broken sword among the loot.",
+      "locator": "The Knight, Ch. 12, p. 92; Ch. 13, pp. 95–96; Ch. 14, pp. 101–106; Ch. 15, p. 108",
+      "reveal": "The Knight"
+    },
+    "the sea three days out of Irringsmouth": {
+      "note": "Here the Osterling raiders catch the Western Trader, and Able is wounded beating them off. Some nights later he leaps overboard with the Kelpies to be healed in Aelfrice.",
+      "locator": "The Knight, Ch. 18, p. 127; Ch. 19, p. 128; Ch. 21, pp. 140–141",
+      "reveal": "The Knight"
+    },
+    "the open sea": {
+      "note": "Able comes up here from his talk with Kulili, sees no land at all, and swims to a ship a mile off. She is the Western Trader, and three years have gone by.",
+      "locator": "The Knight, Ch. 28, pp. 179–183",
+      "reveal": "The Knight"
+    },
+    "Nukara’s Farm": {
+      "note": "Nukara takes Able and Pouk in twice on the road. Uns, her son with the crippled back, keeps the ogre Org in a storeroom she has forgotten. Able fights Org in the barley and makes him his servant.",
+      "locator": "The Knight, Ch. 34, p. 222; Ch. 35, p. 226; Ch. 38, p. 240; Ch. 40, p. 252; Ch. 41, p. 255",
+      "reveal": "The Knight"
+    },
+    "the winged man’s pool": {
+      "note": "Far down in it Able sees a room full of weapons. Then Michael sits beside it, makes the Valfather kneel, and sinks through it on his way to Aelfrice. Able builds an altar on its bank.",
+      "locator": "The Knight, Ch. 44, pp. 278–280; Ch. 45, p. 282; Ch. 66, p. 407",
+      "reveal": "The Knight"
+    },
+    "the ruined cottage": {
+      "note": "Able shelters here in the rain with Gylf. The cat Mani lives in it, and attaches himself to Able after its old owner, long dead, has spoken to him through the sound of the rain.",
+      "locator": "The Knight, Ch. 45, p. 286; Ch. 46, pp. 287–292; The Wizard, Glossary, p. 440",
+      "reveal": "The Wizard"
+    },
+    "Lord Beel’s camp by the War Way": {
+      "note": "Able and Mani come on Beel’s embassy here, and Able agrees to ride with it. The king has sent Beel to make peace with Gilling.",
+      "locator": "The Knight, Ch. 47, pp. 295–297; Ch. 48, p. 305",
+      "reveal": "The Knight"
+    },
+    "the gorge where the Mice attack": {
+      "note": "By night the Mice roll stones down on Beel’s mules from the cliffs. Able climbs up in the dark and fights them on the top.",
+      "locator": "The Knight, Ch. 49, p. 309; Ch. 50, pp. 318–319; The Wizard, Ch. 11, p. 546",
+      "reveal": "The Wizard"
+    },
+    "the hill where Gerda meets Bold Berthold": {
+      "note": "The two slaves meet here at night. Able finds his old friend again, blinded and not sure of him.",
+      "locator": "The Knight, Ch. 64, p. 400; Ch. 65, p. 402; Ch. 66, pp. 406–407",
+      "reveal": "The Knight"
+    },
+    "the plain of Jotunland": {
+      "note": "Beel’s party crosses it after the raid, most of the men riding, and hears sounds nobody can explain. Idnn meets Toug on it by night.",
+      "locator": "The Knight, Ch. 59, p. 365; The Wizard, Ch. 1, p. 447; Ch. 2, p. 451; Ch. 5, p. 485; Ch. 6, p. 489",
+      "reveal": "The Wizard",
+      "holds": ["the low defile", "Utgard"]
+    },
+    "the low defile": {
+      "note": "What looks like broken stones is Schildstarr’s Angrborn, crouching to hide. Marder’s party sees them just in time and the fight begins.",
+      "locator": "The Wizard, Ch. 23, pp. 710–712",
+      "reveal": "The Wizard"
+    },
+    "Garvaon’s cairn": {
+      "note": "Beel’s and Marder’s people bury Garvaon here before they fight the Host of Jotunland for the pass. The enemy sends to ask why they are singing.",
+      "locator": "The Wizard, Ch. 27, p. 757",
+      "reveal": "The Wizard"
+    },
+    "Round Tower": {
+      "note": "Lord Thunrolf rules the garrison from here. He asks Able for loyalty, gets honesty, and has him and Pouk taken up to the crater.",
+      "locator": "The Knight, Glossary, p. 23; Ch. 29, pp. 185–188; Ch. 30, p. 190",
+      "reveal": "The Knight"
+    },
+    "the king’s camp by the Mountain of Fire": {
+      "note": "Able joins the king here and urges him to give up the Mountain and go north for men and food.",
+      "locator": "The Wizard, Ch. 37, pp. 870–872",
+      "reveal": "The Wizard"
+    },
+    "the cliff road": {
+      "note": "Able and the army meet the Dragon Soldiers on it. A champion of theirs duels here with Able, Woddet and Kei in turn, and in the end their prince marches with Arnthor.",
+      "locator": "The Wizard, Ch. 38, pp. 883–886",
+      "reveal": "The Wizard"
+    },
+    "the west crossing": {
+      "note": "The better ford. Able leaves it to Arnthor and most of the knights.",
+      "locator": "The Wizard, Ch. 40, pp. 901–902",
+      "reveal": "The Wizard"
+    },
+    "the east crossing": {
+      "note": "The worse ford. Able takes it on foot with the peasants, to come along the bank and strike the Osterlings from the side.",
+      "locator": "The Wizard, Ch. 40, pp. 901–903",
+      "reveal": "The Wizard"
+    },
+    "the camp behind the river": {
+      "note": "The king holds his last council here. After the battle Able breaks his oath at the fire and heals his friends one by one. The Valfather comes for him, but he gives Disiri his blood to drink and goes with her.",
+      "locator": "The Wizard, Ch. 39, p. 895; Ch. 40, pp. 905–909",
+      "reveal": "The Wizard"
+    },
+    "the country inland of the coast road": {
+      "note": "The army turns east here to find food and a narrower crossing. Able meets herdsmen whose cattle the Osterlings have stolen.",
+      "locator": "The Wizard, Ch. 38, pp. 886–888; Ch. 39, pp. 892–893",
+      "reveal": "The Wizard"
+    },
+    "Bluestone Island": {
+      "note": "A high, rocky island off the mainland. Able comes out of the cave below it, wakes in the ruins on top, and is taken off by two fishermen.",
+      "locator": "The Knight, Glossary, p. 20; Ch. 1, p. 29; Ch. 2, pp. 30–31",
+      "reveal": "The Knight"
+    },
+    "Irringsmouth": {
+      "note": "The first town Able comes to, brought by fishermen. Osterlings have looted and burned most of it. Later he buys Sword Breaker here and sails on the Western Trader; in the war he finds it more ruinous still, and no ship to be had.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 2, p. 32; Ch. 16, p. 117; The Wizard, Ch. 27, p. 764; Ch. 37, p. 868",
+      "reveal": "The Wizard"
+    },
+    "Bold Berthold’s Hut": {
+      "note": "Bold Berthold takes Able for his lost brother and shares his hut with him. Able comes back with Disira’s baby to find a ring of smoking ash.",
+      "locator": "The Knight, Ch. 2, p. 33; Ch. 4, p. 46; Ch. 9, p. 78; Ch. 10, pp. 82–83",
+      "reveal": "The Knight"
+    },
+    "Glennidam": {
+      "note": "The village of Toug and Ulfa. Ravd calls its people together and asks for their oath to Marder; by night they try to trap Able. In the second volume Able brings Ulfa home to it through the air on Cloud.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 6, pp. 57–60; Ch. 10, p. 83; The Wizard, Ch. 18, p. 638; Ch. 27, p. 764",
+      "reveal": "The Wizard"
+    },
+    "Isle of Glas": {
+      "note": "An island sailors tell of and few believe in. It is really the top of the tower that Setr built in Aelfrice. Able reaches it by the stairs inside, sees it once from Kerl’s ship, and swims to it from Parka’s shore in the Room of Lost Loves.",
+      "locator": "The Knight, Ch. 24, pp. 157–158; Ch. 25, pp. 163–164; Ch. 31, p. 202; The Wizard, Glossary, p. 439; Ch. 22, p. 692",
+      "reveal": "The Wizard"
+    },
+    "Forcetti": {
+      "note": "Marder’s town. Able first sails for it from Irringsmouth, but only arrives about four years later from the Mountain of Fire. He fights Sir Nytir over an unpaid bill at an inn here.",
+      "locator": "The Knight, Glossary, p. 20; Ch. 16, p. 113; Ch. 31, p. 200; Ch. 37, pp. 234–237; The Wizard, Ch. 28, p. 778",
+      "reveal": "The Wizard"
+    },
+    "Sheerwall": {
+      "note": "Duke Marder’s castle. Here Able is beaten in the lists, half killed in a fight and then taken into the duke’s service. He brings Org into the dungeon by night, and has to leave because the ogre kills Hob.",
+      "locator": "The Knight, Glossary, p. 23; Ch. 33, p. 209; Ch. 34, p. 220; Ch. 41, pp. 259–260; Ch. 43, p. 271; The Wizard, Ch. 28, p. 778",
+      "reveal": "The Wizard"
+    },
+    "the pass of the War Way": {
+      "note": "Pouk waits for Able here with two fires, and leaves the cold ashes. In the second volume Able holds it against all comers, fights Leort and Woddet, and Marder frees him from his oath.",
+      "locator": "The Knight, Ch. 56, pp. 348–351; Ch. 59, p. 364; Ch. 60, pp. 370–371; The Wizard, Ch. 11, p. 546; Ch. 13, p. 581",
+      "reveal": "The Wizard",
+      "holds": ["Garvaon’s cairn"]
+    },
+    "Grotto of the Griffin": {
+      "note": "Aelf bring Morcaine here to be given to the dragon Grengarm. Able finds Eterne in the well, and with it drives off the dragon and the Aelf who brought the offering.",
+      "locator": "The Knight, Ch. 68, pp. 418–422; Ch. 69, p. 425; The Wizard, Ch. 7, p. 503",
+      "reveal": "The Wizard"
+    },
+    "Bymir’s farm": {
+      "note": "The Angrborn who holds Bold Berthold lives here. Able kills him by night. In the second volume the raiders stop here, and Beel’s men attack them when they have left it.",
+      "locator": "The Knight, Ch. 66, p. 406; Ch. 67, pp. 410–412; The Wizard, Ch. 3, pp. 456–457",
+      "reveal": "The Wizard"
+    },
+    "Utgard": {
+      "note": "King Gilling’s castle. Beel comes here to make peace and marries Idnn to the king. After Gilling is struck down in the dark, Able, Toug and the rest hold the keep for him until he dies, and Schildstarr takes the throne.",
+      "locator": "The Knight, Glossary, p. 24; Ch. 61, p. 374; The Wizard, Ch. 6, pp. 489–495; Ch. 16, p. 613; Ch. 23, p. 708; Ch. 28, p. 778",
+      "reveal": "The Wizard"
+    },
+    "Goldenlawn": {
+      "note": "Lynnet’s home, stormed by the Angrborn. In the Room of Lost Loves it stands whole again with her dead family in it. Able finds the real one in ruins, with one old woman in it.",
+      "locator": "The Wizard, Ch. 17, p. 625; Ch. 22, pp. 688–689; Ch. 27, p. 765",
+      "reveal": "The Wizard"
+    },
+    "Redhall": {
+      "note": "Ravd’s manor. Marder gives it to Able, who drills its men through the winter. In the war the Osterlings besiege it, and Idnn’s women, Gylf and Able break the siege.",
+      "locator": "The Knight, Glossary, p. 23; Ch. 6, p. 58; The Wizard, Glossary, p. 440; Ch. 27, pp. 765–767; Ch. 36, pp. 863–864",
+      "reveal": "The Wizard"
+    },
+    "Kingsdoom": {
+      "note": "The capital of Celidon. Able comes here to deliver Disiri’s message to Arnthor. While he is in Niflheim the Osterlings sack it, and he comes back to burned streets and gnawed bones.",
+      "locator": "The Knight, Glossary, p. 21; The Wizard, Ch. 28, p. 778; Ch. 35, p. 846; Ch. 36, p. 856; Ch. 37, p. 870",
+      "reveal": "The Wizard"
+    },
+    "the desert": {
+      "note": "Able marches through it with his small force to join the king. They are beaten once by day, and win by night.",
+      "locator": "The Wizard, Ch. 37, p. 870; Ch. 39, p. 893",
+      "reveal": "The Wizard",
+      "holds": ["the king’s camp by the Mountain of Fire"]
+    },
+    "Mountain of Fire": {
+      "note": "A gate to Muspel. The Osterlings threw people into it, and Arnthor took it from them and left a garrison. Able climbs down inside it after Pouk. In the last war Arnthor holds it a while, then gives it up.",
+      "locator": "The Knight, Glossary, p. 22; Ch. 28, p. 183; Ch. 29, pp. 184–186; The Wizard, Ch. 37, pp. 869–870",
+      "reveal": "The Wizard",
+      "holds": ["Round Tower"]
+    },
+    "the Greenflood": {
+      "note": "Arnthor’s army bridges it on the way south and burns the bridge. On the way back north it has to fight for the fords, and the war ends here.",
+      "locator": "The Wizard, Ch. 37, p. 875; Ch. 38, pp. 886–887; Ch. 39, p. 895",
+      "reveal": "The Wizard",
+      "holds": ["the west crossing", "the east crossing"]
+    },
+    "the Forest Fight": {
+      "note": "While Able is in Niflheim, Arnthor’s army runs into a thick wood and fights the Osterlings among the trees. It has to retreat, but burns the enemy camp.",
+      "locator": "The Wizard, Ch. 38, pp. 888–889; Ch. 39, p. 894",
+      "reveal": "The Wizard"
+    },
+    "Sevengates": {
+      "note": "Escan’s own castle. He and Able set out for it after the sack, by a roundabout way through the north, and come to Redhall.",
+      "locator": "The Wizard, Ch. 31, p. 809; Ch. 36, pp. 856–859",
+      "reveal": "The Wizard"
+    },
+    "Here he wakes, a boy": { "stop": "able-art/parka" },
+    "A man in one night": { "stop": "able-art/disiri-manhood" },
+    "Osterlings board the ship": { "stop": "ice/sea" },
+    "Pouk is thrown into the mountain": { "stop": "ice/fire" },
+    "Three knights, one after another": { "stop": "fire/pass" },
+    "The dragon’s cave behind a stone griffin": { "stop": "ice/grotto" },
+    "Giants lie in wait here": { "stop": "fire/ambush" },
+    "His own manor": { "stop": "fire/redhall" },
+    "The city falls while he is below": { "stop": "war/fallen" },
+    "He falls, and Cloud catches him": { "stop": "fire/cliff" },
+    "Two fords, one battle": { "stop": "war/fords" },
+    "Seen once, near sunset": {
+      "note": "Able counts about three years for his time with Garsecg and one year for Muspel. Time is slower in the lower worlds, and nobody can say by how much. One evening he sees the Isle of Glas through Kerl’s telescope and weeps. When he looks again it is gone. Uri and Baki have long been searching for him.",
+      "locator": "The Knight, Ch. 31, pp. 201–202",
+      "reveal": "The Knight"
+    },
+    "Jotunhome, whose place nobody tells": {
+      "note": "The country of the Angrborn women. The daughters of Angr who live there obey Idnn as their queen, and come when she calls. Able has never seen it.",
+      "locator": "The Wizard, Glossary, p. 439; Ch. 7, p. 507; Ch. 24, pp. 723–724",
+      "reveal": "The Wizard"
+    },
+    "Mountains of the Sun": {
+      "note": "The range between Celidon and Osterland. Arnthor loses the passes here to the Caan in the last war.",
+      "locator": "The Knight, Glossary, p. 22; Ch. 13, p. 95; Ch. 40, p. 251; The Wizard, Ch. 35, p. 845; Ch. 38, p. 888",
+      "reveal": "The Wizard",
+      "holds": ["the Forest Fight"]
+    },
+    "Osterland": {
+      "note": "The country of the Osterlings, who eat their captives and serve a Caan. They burn Irringsmouth before the story begins, and overrun Celidon in the last war.",
+      "locator": "The Knight, Glossary, p. 22; Ch. 5, p. 55; Ch. 16, p. 117; The Wizard, Ch. 39, p. 894",
+      "reveal": "The Wizard"
+    },
+    "the Mountains of the Mice": {
+      "note": "The mountains between Celidon and Jotunland. The half-giant Mice, driven out by the Angrborn, live in their caves and attack Beel’s party by night.",
+      "locator": "The Knight, Glossary, p. 22; Ch. 49, pp. 307–313; Ch. 50, p. 315; The Wizard, Ch. 2, p. 452",
+      "reveal": "The Wizard",
+      "holds": ["the gorge where the Mice attack", "Garvaon’s cairn", "the pass of the War Way"]
+    },
+    "Jotunland": {
+      "note": "The country of the Angrborn, ruled by Gilling from Utgard. Its farms are worked by slaves carried off from Celidon. Beel’s embassy, Able’s friends and the queen’s host all cross it.",
+      "locator": "The Knight, Glossary, p. 21; Ch. 48, p. 300; Ch. 56, p. 349; The Wizard, Ch. 6, p. 489; Ch. 24, pp. 719–724",
+      "reveal": "The Wizard",
+      "holds": [
+        "the hill where Gerda meets Bold Berthold", "the plain of Jotunland", "the low defile", "Bymir’s farm",
+        "Utgard"
+      ]
+    },
+    "Celidon": {
+      "note": "The kingdom where most of the story happens. Arnthor rules it from Kingsdoom. The Angrborn raid it from the north, and the Osterlings overrun much of it while Able is away in the lower worlds.",
+      "locator": "The Knight, Glossary, p. 20; Ch. 13, p. 95; Ch. 16, p. 117; The Wizard, Ch. 36, p. 856; Ch. 38, p. 884",
+      "reveal": "The Wizard",
+      "holds": [
+        "Disiri’s Cave", "the outlaws’ cave", "Nukara’s Farm", "Irringsmouth", "Bold Berthold’s Hut", "Glennidam",
+        "Forcetti", "Sheerwall", "Goldenlawn", "Redhall", "Kingsdoom", "Sevengates"
+      ]
+    },
+    "Sir Able": {
+      "note": "Parka gives him the name Able in place of his own, and he lives in the hut of Bold Berthold, who takes him for a lost brother. Disiri knights him. He says all along that he is still a boy inside. He heals in the sea with Garsecg, serves Duke Marder and goes north with Lord Beel. He takes the sword Eterne from the dragon Grengarm and kills him, and a shield-maiden carries him off to Skai.",
+      "locator": "The Knight, Glossary, p. 19; The Knight, Ch. 1, pp. 25–29; The Knight, Ch. 2, pp. 33–35; The Knight, Ch. 7, pp. 63–64; The Knight, Ch. 8, p. 67; The Knight, Ch. 9, p. 75; The Knight, Ch. 10, pp. 80–82; The Knight, Ch. 22, pp. 143–144; The Knight, Ch. 40, p. 253; The Knight, Ch. 48, p. 305; The Knight, Ch. 69, pp. 428–430; The Wizard, Glossary, p. 437; The Wizard, Ch. 3, pp. 463–464; The Wizard, Ch. 20, p. 664; The Wizard, Ch. 22, p. 692; The Wizard, Ch. 33, pp. 827–829; The Wizard, Ch. 35, p. 848; The Wizard, Ch. 40, pp. 905–909; The Wizard, Ch. 27, pp. 766–767",
+      "reveal": "The Wizard"
+    },
+    "Sir Leort": {
+      "note": "He unhorses Able, insults Gerda and has to yield on foot. By the fire he tells his story. He is a distant kinsman of Lord Beel.",
+      "locator": "The Wizard, Glossary, p. 439; The Wizard, Ch. 9, pp. 522–528; The Wizard, Ch. 11, p. 545; The Wizard, Ch. 13, p. 575; The Wizard, Ch. 14, p. 588; The Wizard, Ch. 23, p. 712; The Wizard, Ch. 38, p. 887; The Wizard, Ch. 39, p. 893",
+      "reveal": "The Wizard"
+    },
+    "Sir Woddet": {
+      "note": "He shouts for the others to stop when they beat Able, and Able learns from jousting with him. Later he was sick for a long time after killing many Osterlings.",
+      "locator": "The Knight, Glossary, p. 24; The Knight, Ch. 14, p. 102; The Knight, Ch. 33, p. 210; The Knight, Ch. 34, pp. 214–216; The Knight, Ch. 42, p. 266; The Wizard, Ch. 11, pp. 545–551; The Wizard, Ch. 13, p. 575; The Wizard, Ch. 23, p. 712; The Wizard, Ch. 27, p. 760; The Wizard, Ch. 37, p. 874; The Wizard, Ch. 38, pp. 885–886",
+      "reveal": "The Wizard"
+    },
+    "Duke Marder": {
+      "note": "He takes Able on trial at Sheerwall. After the trouble with the ogre he hears the case and lets him go to hold a mountain pass against all comers until winter.",
+      "locator": "The Knight, Glossary, p. 22; The Knight, Ch. 4, p. 48; The Knight, Ch. 28, p. 181; The Knight, Ch. 34, pp. 216–217; The Knight, Ch. 43, pp. 271–273; The Wizard, Ch. 13, pp. 579–583; The Wizard, Ch. 14, p. 589; The Wizard, Ch. 23, pp. 710–711; The Wizard, Ch. 29, p. 783; The Wizard, Ch. 37, p. 872; The Wizard, Ch. 40, pp. 905–909",
+      "reveal": "The Wizard"
+    }
   }
 }
