@@ -277,8 +277,9 @@ def check(browser, source, width):
         expect(notice).to_contain_text("names no work in the library")
         for old in ("#works?subject=stage&form=stage&page=2", "#atlases", "#works"):
             visit(old)
+            # The cards stand in the page before its script clears the address.
+            expect(page, old).to_have_url(re.compile(r"^[^#]*$"))
             expect(entries).to_have_count(48)
-            assert fragment() == "", old
         page.evaluate("location.hash = '#work/kay-editorial-radio-and-screen-credits'")
         expect(notice).to_contain_text("Guy Gavriel Kay’s editorial, radio and screen credits")
         page.evaluate("location.hash = '#work/the-moonstone'")
