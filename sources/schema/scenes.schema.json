@@ -56,6 +56,10 @@
         "title": {
           "$ref": "common.schema.json#/$defs/text"
         },
+        "place_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Where it mainly happens. Needed when place_ids has more than one."
+        },
         "place_ids": {
           "$ref": "common.schema.json#/$defs/ids"
         },
@@ -84,6 +88,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false

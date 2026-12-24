@@ -53,11 +53,11 @@ function unique(values, at) {
 // labels, including equivalent spellings written with Unicode escapes.
 function checkKeys(source) {
   const stack = [];
-  for (const [token] of source.matchAll(/[{}]|"(?:[^"\\]|\\.)*"\s*:?/gu)) {
+  for (const [token, key] of source.matchAll(/[{}]|("(?:[^"\\]|\\.)*")\s*:|"(?:[^"\\]|\\.)*"/gu)) {
     if (token === "{") stack.push(new Set());
     else if (token === "}") stack.pop();
-    else if (token.endsWith(":")) {
-      const name = JSON.parse(token.slice(0, -1));
+    else if (key) {
+      const name = key.includes("\\") ? JSON.parse(key) : key.slice(1, -1);
       const keys = stack.at(-1);
       if (keys.has(name)) throw Error("duplicate property " + name);
       keys.add(name);
@@ -66,10 +66,13 @@ function checkKeys(source) {
 }
 
 const badText = (s) => !s.isWellFormed() || /[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/u.test(s);
+// JSON itself refuses raw control characters, so forbidden text, null and __proto__ can only come
+// from what this pattern finds. Without it, there is no value to look at one by one.
+const doubtful = /\\[ubf]|[\ufffe\uffff\ufffd]|__proto__|(?:^|[\s:,[])null/;
 function readJSON(file) {
   try {
     const text = fs.readFileSync(file, "utf8");
-    const data = JSON.parse(text, (key, value) => {
+    const data = !doubtful.test(text) ? JSON.parse(text) : JSON.parse(text, (key, value) => {
       if (key === "__proto__") throw Error("invalid property " + key);
       if (badText(key) || (typeof value === "string" && badText(value)))
         throw Error("invalid XML text at " + key);

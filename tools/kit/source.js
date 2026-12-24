@@ -71,6 +71,16 @@ const SVG_TAG_RE = /<(?:svg|path|polygon|polyline|circle|rect|ellipse|g)\b/i;
 const HEX_COLOR_RE = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 const CSS_FUNC_COLOR_RE = /^(?:rgba?|hsla?)\(\s*\d/i;
 
+// ext is the one open object, so its values are read more closely than those of named fields:
+// a position, a list of points, or a colour by name or function is drawing, not fact.
+const POSITION_RE = /^\s*[[(]?\s*-?\d+(?:\.\d+)?(?:px|%)?(?:\s*[,;\s]\s*-?\d+(?:\.\d+)?(?:px|%)?)+\s*[\])]?\s*$/;
+const CSS_COLOR_RE = /^(?:(?:rgb|hsl)a?|hwb|lab|lch|oklab|oklch|color|color-mix|var|url)\(/i;
+const CSS_COLOR_NAMES = new Set(("aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan "
+  + "darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue "
+  + "firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen "
+  + "magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid "
+  + "palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen currentcolor transparent").split(" "));
+
 function readJSON(file) {
   let raw;
   try {
@@ -112,9 +122,13 @@ function validateRealGeo(value, loc, fileLabel, out) {
  */
 function findVisualViolations(value, fileLabel = "<source>") {
   const out = [];
-  const visit = (node, loc, parentKey) => {
+  const visit = (node, loc, parentKey, open) => {
     if (node === null || node === undefined) return;
     if (typeof node === "string") {
+      if (open && POSITION_RE.test(node)) out.push(`${fileLabel}: ${loc} contains a position (${JSON.stringify(node.slice(0, 48))})`);
+      if (open && (CSS_COLOR_RE.test(node.trim()) || CSS_COLOR_NAMES.has(node.trim().toLowerCase()))) {
+        out.push(`${fileLabel}: ${loc} contains a colour (${JSON.stringify(node.slice(0, 48))})`);
+      }
       if (SVG_PATH_STRING_RE.test(node)) {
         out.push(`${fileLabel}: ${loc} contains an inline SVG path string (${JSON.stringify(node.slice(0, 48))})`);
       }
@@ -130,15 +144,17 @@ function findVisualViolations(value, fileLabel = "<source>") {
       return;
     }
     if (Array.isArray(node)) {
+      if (open && node.length > 1 && node.every((n) => typeof n === "number")) out.push(`${fileLabel}: ${loc} contains a list of numbers, which reads as a position`);
       for (let i = 0; i < node.length; i++) {
-        visit(node[i], `${loc}[${i}]`, parentKey);
+        visit(node[i], `${loc}[${i}]`, parentKey, open);
       }
       return;
     }
     if (typeof node === "object") {
+      const words = /^\$\.wording\.\w+$/.test(loc); // here a key only names a text, so it may be called "night"
       for (const [key, val] of Object.entries(node)) {
         const nextLoc = loc ? `${loc}.${key}` : key;
-        if (FORBIDDEN_VISUAL_KEYS.has(key)) {
+        if (FORBIDDEN_VISUAL_KEYS.has(key) && !(words && typeof val === "string")) {
           out.push(`${fileLabel}: ${nextLoc} uses forbidden visual key "${key}"`);
         }
         if (key === "real_geo") {
@@ -151,11 +167,11 @@ function findVisualViolations(value, fileLabel = "<source>") {
           }
           continue;
         }
-        visit(val, nextLoc, key);
+        visit(val, nextLoc, key, open || key === "ext");
       }
     }
   };
-  visit(value, "$", null);
+  visit(value, "$", null, false);
   return out;
 }
 
@@ -256,10 +272,16 @@ function resolveNames(g) {
     need("volumes", it.work_id, it.id);
     for (const v of it.visits) v.place = need("places", v.place_id, v.id).name;
   }
+  // The place where a scene mainly happens comes first, so whoever takes one place takes that one.
+  for (const s of g.scenes.scenes || []) {
+    if (!s.place_ids?.length) continue;
+    if (!s.place_id) s.place_id = s.place_ids[0];
+    s.place_ids = [s.place_id, ...s.place_ids.filter((id) => id !== s.place_id)];
+  }
   for (const e of g.chronology.events || []) {
     // What a scene already says is not said again in its event.
     const scene = e.scene_id && need("scenes", e.scene_id, e.id);
-    if (scene) for (const key of ["place_ids", "no_place"]) if (!(key in e) && key in scene) e[key] = scene[key];
+    if (scene) for (const key of ["place_id", "place_ids", "no_place"]) if (!(key in e) && key in scene) e[key] = scene[key];
   }
   const works = (record) => { if (record.work_ids) record.books = record.work_ids.map((id) => need("volumes", id, record.id).title); };
   [g.chronology.events, g.chronology.spans, g.chronology.links, g.structures.items, g.structures.links, g.structures.systems_and_motifs]
@@ -371,10 +393,13 @@ function sheetTours(g, sheetId, workId) {
     .map((tour) => ({ ...tour, stops: tour.stops.map((stop) => ({ ...stop, place: name(stop) })) }));
 }
 
-/** Who a timeline names at an event or span, by the keys its actor list uses in addresses. */
+/** On stage, and not only told about. */
+const isPresent = (person) => (person.role || "present") === "present";
+
+/** Who a timeline shows at an event or span, by the keys its actor list uses in addresses. */
 function eventActors(g, sheetId, event) {
   const keys = new Map((g.sheets[sheetId].actors || []).map((a) => [a.entity_id, a.id]));
-  const ids = event.entity_ids || (event.people || []).map((p) => p.entity_id);
+  const ids = event.entity_ids || (event.people || []).filter(isPresent).map((p) => p.entity_id);
   return ids.map((id) => keys.get(id)).filter(Boolean);
 }
 
@@ -435,7 +460,7 @@ function revealOf(g, record) {
 const plainText = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 
 /**
- * Copy the source keys onto a finished sheet, by id: entity_id, place_ids, refs, locator,
+ * Copy the source keys onto a finished sheet, by id: entity_id, place_ids, roles, refs, locator,
  * reveal and places.ids. It runs last, so citations that already have a number keep it.
  * docs is what a generator is about to write: { geography, places?, books? }.
  */
@@ -473,7 +498,11 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
   }
   for (const event of geography.events || []) {
     const e = g.byId.events.get(event.id);
-    if (e) Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, reveal(e));
+    if (!e) continue;
+    // actors holds who is there. The others keep their role, so no reader takes a teller for a witness.
+    const roles = (e.people || []).filter((p) => p.entity_id && !isPresent(p)).map((p) => [p.entity_id, p.role]);
+    if (event.actors && !event.actors.length) delete event.actors;
+    Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, roles.length ? { roles: Object.fromEntries(roles) } : {}, reveal(e));
   }
   for (const mark of geography.chart === "diagram" ? geography.spec : []) {
     const item = mark.id && ["items", "item_links", "systems_and_motifs", "hypotheses"].map((kind) => g.byId[kind].get(mark.id)).find(Boolean);
@@ -484,8 +513,11 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
 
   const journeys = sheetBooks(g, sheetId);
   if (journeys.some((book) => book.routes.length)) {
+    // A reading tour of the sheet follows records and no traveller, so no itinerary stands behind it.
+    const tours = new Set(sheetTours(g, sheetId).map((t) => plainText(t.name)));
     books.forEach((book, i) => book.routes.forEach((route) => {
       const own = journeys[i].routes.find((r) => plainText(r.name) === plainText(route.name));
+      if (!own && tours.has(plainText(route.name))) return;
       if (!own) throw new Error(`${sheetId}: no itinerary in sources stands behind the route ${route.name}`);
       route.entity_id = own.entity_id;
     }));
@@ -500,6 +532,88 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
     const drawn = ["settlements", "estimates", "details", "titles"].flatMap((kind) => Object.keys(places[kind] || {}));
     places.ids = Object.fromEntries(drawn.filter((name) => byName.has(plainText(name))).map((name) => [name, byName.get(plainText(name))]));
   }
+  if (geography.structures && places.titles && g.manifest.volumes.length > 1) places.reveal = captionVolumes(g, sheet, Object.keys(places.titles));
+  if (!geography.nodes && !geography.events && geography.chart !== "diagram") tellNames(g, sheetId, places, books); // those have cards of their own
+}
+
+/**
+ * What a click on a printed name opens, as places.about: the stop of a tour that shows the scene
+ * { stop }, the place under the name that has its mark { place }, or what the sources say of it
+ * { note, locator, reveal, holds }. holds names the drawn places inside it. The record comes from
+ * places.ids, from wording.tells { caption key: record id }, or from the name itself. Whoever adds
+ * to places.ids calls it again.
+ */
+function tellNames(g, sheetId, places, books = []) {
+  const visits = new Set(books.flatMap((b) => b.routes.flatMap((r) => (r.visits || []).map((v) => v.id)))), stops = new Map(), { events, places: spots } = g.byId;
+  const sheet = g.sheets[sheetId], titles = Object.keys(places.titles || {});
+  for (const tour of g.sheets[sheetId].tours || []) for (const stop of tour.stops) {
+    const scene = events.get(stop.event_id)?.scene_id;
+    if (visits.has(stop.id)) for (const id of [stop.event_id, scene]) if (id && !stops.has(id)) stops.set(id, stop.id);
+  }
+  // On a map the stop may belong to a journey and not to a tour.
+  for (const way of g.byId.itineraries?.values() || []) for (const v of way.visits || []) {
+    const id = v.id.replaceAll("_", "-");
+    if (visits.has(id) && v.scene_id && !stops.has(v.scene_id)) stops.set(v.scene_id, id);
+  }
+  // A caption says in wording.tells which record it speaks of. A name that a record bears needs no word.
+  const known = { ...places.ids }, said = Object.entries(sheet.wording?.tells || {}), credits = [sheet.name, sheet.title, sheet.author].filter(Boolean).map(plainText);
+  for (const [key, id] of said) {
+    const text = plainText(sheet.wording.captions?.[key] || key), title = titles.find((t) => plainText(t) === text);
+    if (!title) throw new Error(`${sheetId}: wording.tells names the caption ${key}, which does not stand on the sheet`);
+    if (!Object.values(g.byId).some((kind) => kind.has?.(id))) throw new Error(`${sheetId}: wording.tells.${key} names ${id}, which no record bears`);
+    known[title] = id;
+  }
+  for (const kind of ["places", "entities"]) for (const t of titles) {
+    const plain = plainText(t), found = known[t] || credits.includes(plain) ? [] : [...g.byId[kind].values()].filter((r) => plainText(r.name) === plain || kind === "entities" && r.aliases?.some((a) => plainText(a) === plain));
+    if (found.length === 1) known[t] = found[0].id;
+  }
+  const ids = Object.entries(known), marked = (name) => ["settlements", "estimates", "details"].some((kind) => places[kind]?.[name]);
+  const inside = (id, whole) => { for (let p = spots.get(id), n = 0; p?.within_id && n < 12; p = spots.get(p.within_id), n++) if (p.within_id === whole) return true; return false; };
+  const about = {};
+  for (const [name, id] of ids) {
+    const drawn = marked(name), scene = events.get(id), stop = !drawn && (visits.has(id) ? id : stops.get(id) || stops.get(scene?.scene_id));
+    if (stop) { about[name] = { stop }; continue; }
+    const place = spots.get(id), other = !drawn && place && ids.find(([n, i]) => i === id && marked(n))?.[0];
+    if (other) { about[name] = { place: other }; continue; }
+    const record = (drawn && place) || scene || place || Object.values(g.byId).map((kind) => kind.get?.(id)).find((r) => r?.note || r?.description), note = record?.note || record?.description;
+    const holds = place ? ids.filter(([n, i]) => i !== id && marked(n) && inside(i, id)).map(([n]) => n) : [];
+    if (note || holds.length) about[name] = { ...(note ? { note, ...(record.locator ? { locator: record.locator } : {}), ...(revealOf(g, record) ? { reveal: revealOf(g, record).text } : {}) } : {}), ...(holds.length ? { holds } : {}) };
+  }
+  if (Object.keys(about).length) places.about = about; else delete places.about;
+}
+
+/**
+ * The volume in which each caption of a painted sheet is first told, so that somebody who is still
+ * reading sees no later one. A name follows its record. The other captions follow wording.volumes,
+ * { volume id: [caption keys, or names as they stand on the sheet] }. Whatever has neither is named at the end of the build.
+ */
+function captionVolumes(g, sheet, texts) {
+  const out = {}, captions = sheet.wording?.captions || {}, own = new Map();
+  for (const [work, keys] of Object.entries(sheet.wording?.volumes || {})) {
+    const volume = g.byId.volumes.get(work);
+    if (!volume) throw new Error(`${sheet.sheet_id}: wording.volumes names ${work}, which is no volume`);
+    for (const key of keys) {
+      const text = captions[key] || texts.find((t) => t === key); // a key, or a name as it stands on the sheet
+      if (!text) throw new Error(`${sheet.sheet_id}: wording.volumes names the caption ${key}, which does not exist`);
+      own.set(plainText(text), volume.title);
+    }
+  }
+  const named = new Map();
+  for (const kind of ["places", "entities", "events", "regions"]) for (const record of g.byId[kind]?.values() || []) {
+    const name = plainText(record.name), at = revealOf(g, record)?.exists;
+    if (at && !named.has(name)) named.set(name, at);
+  }
+  // A caption may be one line of a longer one, and a tree calls people by their first names.
+  const part = (plain) => [...own].find(([caption]) => plain.length > 3 && caption.includes(plain))?.[1];
+  const first = (plain) => { const found = [...g.byId.entities.values()].filter((e) => plainText(e.name).startsWith(plain + " ")); return found.length === 1 ? revealOf(g, found[0])?.exists : undefined; };
+  const credits = [sheet.name, sheet.title, sheet.author, sheet.subtitle].filter(Boolean).map(plainText), open = [];
+  for (const text of texts) {
+    const plain = plainText(text), at = own.get(plain) || named.get(plain) || part(plain) || first(plain);
+    if (at) out[text] = at;
+    else if (!credits.some((c) => plain.includes(c) || c.includes(plain))) open.push(text);
+  }
+  if (open.length) console.log(`LOOK  ${sheet.sheet_id}: no volume is known for ${open.length} captions, so somebody who is still reading sees them only once their words are met. Name it in wording.volumes: ${open.join(" | ")}`);
+  return out;
 }
 
 function getCitationMap(groupData) {
@@ -653,10 +767,12 @@ module.exports = {
   sheetTours,
   sheetWords,
   legNames,
+  isPresent,
   eventActors,
   unitCoverage,
   sliceSource,
   revealOf,
   plainText,
   tagSheet,
+  tellNames,
 };

@@ -88,6 +88,45 @@
         }
       },
       "additionalProperties": false
+    },
+    "allow": {
+      "description": "Rules this record breaks on purpose, each with its reason. The checker fails when a reason is not needed.",
+      "type": "object",
+      "properties": {
+        "era": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the event lies outside the years of its era."
+        },
+        "place": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the scene does not have the place of this visit."
+        },
+        "people": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the scene does not have this traveller."
+        },
+        "join": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why this step does not start with the holder the last step ended with."
+        },
+        "parents": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why a child has a second set of birth parents, or is an ancestor of a parent."
+        },
+        "reveal": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why the wording is safe before a volume its locator names."
+        },
+        "order": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why this stands out of its place in time."
+        },
+        "cites": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Why most of the many units cited are not in the locator."
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

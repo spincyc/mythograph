@@ -39,6 +39,9 @@ const group = (...parts) => {
   const all = parts.flat(Infinity).filter(Boolean);
   return { structures: all.flatMap((p) => p.structures), lines: all.flatMap((p) => p.lines) };
 };
+// Whose a part is: the name of one journey, or a list of names. When a reader chooses that
+// journey the plate steps back, and these marks keep their full colour.
+const belongs = (of, ...parts) => { const all = group(...parts); const own = (s) => ({ ...s, of }); return { structures: all.structures.map(own), lines: all.lines.map(own) }; };
 // A line in the structure layer, so that later shapes can cover it.
 const stroke = (points, kind = "scaffold", tint) => {
   const back = points.slice(0, -1).reverse();
@@ -250,7 +253,7 @@ const column = (x, y, w, h, tint = "#efe6cd") => shape([[x - w * 0.8, y], [x + w
 const ladder = (from, to) => line([from, to], 0.9, "shaft");
 
 module.exports = {
-  INK, round, rad, times, dist, dice, shade, shape, line, group, stroke, place,
+  INK, round, rad, times, dist, dice, shade, shape, line, group, belongs, stroke, place,
   box, ring, arc, turned, smooth, rough, offset, ribbon, arrow, spiral, serpent, comb, heightAt,
   ground, strata, hachures, water, cloud, sun, moon, skyline,
   wall, battlement, opening, arch, arcade, window, door, stairs, roof, column, ladder,

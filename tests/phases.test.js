@@ -136,4 +136,9 @@ test("events that nobody cites, that have no date or that stand in two states ar
   refuse((d) => { d["sheets/siege.json"].presets[2].event_ids.push("e1"); }, /e1 is in two states/);
   refuse((d) => { d["sheets/siege.json"].presets.pop(); }, /3 to 6 states, not 2/);
   refuse((d) => { d["chronology.json"].events[0].place_ids = ["keep", "nowhere"]; }, /no place on the plan for nowhere/);
+  // A name given in the layout may shorten the event and add nothing to it.
+  const named = (name) => phasesSheet(group(t).source, "holt-siege", { ...layout, marks: { e3: { name } } });
+  assert.ok(named("Gate stormed").places.settlements["Gate stormed"]);
+  assert.throws(() => named("9,000 storm the gate"), /the number 9,000, which e3 does not/);
+  assert.throws(() => named("Dragons arrive"), /words of which none is in it/);
 });

@@ -46,11 +46,12 @@
       ctx.save();
       ctx.lineWidth = 6;
       for (const h of journeyLayout.highlights) {
-        if (h.minZoom > (opts.zoomRatio ?? 1) || (h.overlay && disp?.genealogyOverlays === false)) continue;
+        if (opts.painted?.has(h.name) || h.minZoom > (opts.zoomRatio ?? 1) || (h.overlay && disp?.genealogyOverlays === false)) continue;
         const p = getPath2D(h.d);
         if (!p) continue;
         ctx.strokeStyle = h.stroke;
-        ctx.globalAlpha = hoveredRoute >= 0 && hoveredRoute !== h.routeIdx ? 0.08 : 0.28;
+        ctx.lineWidth = h.width || 6;
+        ctx.globalAlpha = hoveredRoute >= 0 && hoveredRoute !== h.routeIdx ? 0.08 : h.alpha || 0.28;
         ctx.stroke(p);
       }
       ctx.restore();
@@ -83,11 +84,13 @@
       }
     }
 
-    // 1. Route curves & directional chevrons
+    // 1. Route curves & directional chevrons. Where the painting itself shows a journey, its own
+    // parts light up, and a second line over them would only cross the faces.
     for (const leg of journeyLayout.legs) {
+      if (opts.painted?.has(leg.route?.name)) continue;
       const legRouteIdx = leg.route?._origIdx ?? leg.routeIdx;
       const dimmed = hoveredRoute >= 0 && legRouteIdx !== hoveredRoute;
-      const alpha = dimmed ? 0.22 : 1;
+      const alpha = (dimmed ? 0.22 : 1) * (opts.ahead ? 0.5 : 1);
       const haloW = leg.width + (leg.isTrunk ? 3.2 : 2.2) * unit;
 
       ctx.save();
@@ -125,8 +128,10 @@
       ctx.restore();
     }
 
+    // The way that is still to come is a faint road without numbers.
+    if (opts.ahead) return void ctx.restore();
+
     // 2. Leaders, origin/destination stop pins & conflict-free badges
-    const textDark = c.dark ? "#091725" : "#ffffff";
     const strokeEdge = c.dark ? "#eef4fa" : "#18201e";
 
     for (const b of journeyLayout.badges) {
@@ -227,7 +232,6 @@
 
       const bgFill = b.approx ? haloColor : b.fill;
       const borderColor = isHover ? "#e09c2b" : b.approx ? b.fill : c.dark ? "#eef4fa" : b.fill;
-      const txtFill = b.approx ? (c.dark ? "#f6e8c8" : b.fill) : c.dark && b.chosen ? "#091725" : textDark;
       const fontSize = (b.label.length > 2 ? 7.6 : b.label.length === 2 ? 8.6 : 10.6) * unit;
 
       // Halo + capsule
@@ -272,7 +276,7 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-      ctx.fillStyle = txtFill;
+      ctx.fillStyle = b.number;
       ctx.fillText(b.label, b.u, b.v + 0.4 * unit);
 
       if (b.routeColors.length > 1) {

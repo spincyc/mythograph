@@ -1,4 +1,4 @@
-const AtlasTimeline = ((base, layout) => {
+const AtlasTimeline = ((base, layout, elevation, labels) => {
   const { circle, esc, group, path, rect, round, text, world } = base;
 
   const LINK_META = {
@@ -69,8 +69,18 @@ const AtlasTimeline = ((base, layout) => {
     return bookDimmed(item, activeBooks);
   }
 
+  // A painted timeline carries a scene, prepared and drawn as a cutaway prepares and draws it.
+  const PAINTED = ["structures", "lines", "clouds", "vessels", "objects"], scenes = new WeakMap();
+  function sceneOf(geo) {
+    if (geo.standard !== 3 || !PAINTED.some((key) => geo[key]?.length)) return null;
+    // The axis of a timeline is not the ruler of a cutaway.
+    if (!scenes.has(geo)) scenes.set(geo, elevation.prepare({ ...geo, axis: null }));
+    return scenes.get(geo);
+  }
   function prepare(geo, dynamicView = null, context = null) {
-    return layout.prepare(geo, dynamicView, context);
+    const geom = layout.prepare(geo, dynamicView, context), scene = geo ? sceneOf(geo) : null;
+    if (scene) Object.assign(geom, { scene, lineGeoms: scene.lineGeoms });
+    return geom;
   }
 
   // Static SVG Playhead renderer (100% export parity with Canvas2D drawTimelinePlayhead!)
@@ -91,6 +101,14 @@ const AtlasTimeline = ((base, layout) => {
         text(lbl, round(px + w / 2), round(py + 3), 8.2, `fill="${c.pen}" font-weight="700"`)
       );
     };
+
+    if (sample.kind === "path") {
+      const trail = geom.course.piece(0, sample.way);
+      svg += path(trail, `fill="none" stroke="${c.paper}" stroke-width="5" opacity=".9"`) + path(trail, `fill="none" stroke="${hlCol}" stroke-width="3"`);
+      for (const ev of sample.activeEvents) svg += circle(ev.at[0], ev.at[1], ev._r + 5, `fill="none" stroke="${hlCol}" stroke-width="2"`);
+      svg += circle(sample.x, sample.y, 7.5, `fill="${c.paper}" stroke="${hlCol}" stroke-width="2.5"`) + circle(sample.x, sample.y, 3.4, `fill="${hlCol}"`);
+      return group('class="tl-playhead"', svg + pillSVG(sample.primaryLabel, sample.x, sample.y - 26, hlCol));
+    }
 
     if (sample.kind === "clock-dial" && geom.dialMeta) {
       const dm = geom.dialMeta;
@@ -349,16 +367,34 @@ const AtlasTimeline = ((base, layout) => {
     });
     return shown.map((it) => ({
       ...it,
+      ...(geom.scene && it.text !== undefined ? onScene(c, geom.scene, it) : null),
       fill: it.text !== undefined ? tone(c, it.ink || "pen") : tone(c, it.fill),
       stroke: tone(c, it.stroke),
       dash: (c.ink && it.inkDash) || it.dash,
       opacity: round((it.op ?? 1) * (it.layer === "tracks" && it.fill && c.dark ? 1.6 : 1) * (faint(it.of) ? 0.22 : 1) * 100) / 100,
       weight: it.italic ? 600 : 700,
-    }));
+    })).map((it) => (it.tone ? { ...it, fill: it.tone.fill } : it));
+  }
+
+  // Words on a painting are set as a cutaway sets them: in the type of its titles, and dark or
+  // pale by the ground under them.
+  // The ground does not move, so each is looked at once for each style.
+  const TONED = new WeakMap();
+  function onScene(c, scene, it) {
+    if (!TONED.has(c)) TONED.set(c, new WeakMap());
+    const seen = TONED.get(c);
+    if (!seen.has(it)) seen.set(it, toned(c, scene, it));
+    return seen.get(it);
+  }
+  function toned(c, scene, it) {
+    const st = it.kind ? labels.titleStyle(c, it.kind, it.size, 1) : { fontSize: it.size, tracking: it.tracking, isItalic: it.italic };
+    const words = st.upper ? it.text.toUpperCase() : it.text, anchor = it.anchor || "middle";
+    return { text: words, size: st.fontSize, italic: st.isItalic, tracking: st.tracking, tone: labels.toneUnder(c, scene.lineGeoms._letter, it.x, it.y, words, st.fontSize * 1.3, 1, anchor, labels.typeWidth(words, st.fontSize, st.isItalic, st.tracking), it.angle) };
   }
 
   function titleItems(data, geom) {
-    if (!data?.name) return [];
+    // On a painted course the author sets the title too.
+    if (!data?.name || geom.course) return [];
     const name = data.name, note = geom.calendar || data.title || "";
     let size = FONT_SCALE_TITLE;
     while (size > 15 && layout.measureText(name, size, { bold: true, tracking: 0.6 }) > 1060) size -= 0.5;
@@ -376,15 +412,15 @@ const AtlasTimeline = ((base, layout) => {
   }
 
   function renderEngraved(c, geom, data, opts) {
-    let out = rect(0, 0, world[2], world[3], `fill="${c.paper}"`), layer = null, run = "";
+    let out = geom.scene ? elevation(c, data.geography, geom.scene, data, opts) : rect(0, 0, world[2], world[3], `fill="${c.paper}"`), layer = null, run = "";
     const flush = () => { if (run) out += group(`data-layer="${layer}"`, run); run = ""; };
     for (const it of engravedItems(c, geom, data, opts)) {
       if (it.layer !== layer) { flush(); layer = it.layer; }
       const op = it.opacity < 1 ? ` opacity="${it.opacity}"` : "";
       if (it.text !== undefined) {
         run += text(it.text, it.x, it.y, it.size,
-          `${it.anchor ? `text-anchor="${it.anchor}" ` : ""}fill="${it.fill}"${it.italic ? ' font-style="italic"' : ""}${it.tracking ? ` letter-spacing="${it.tracking}"` : ""}` +
-          (it.halo ? ` paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" stroke-opacity=".8"` : "") + op);
+          `${it.anchor ? `text-anchor="${it.anchor}" ` : ""}${it.angle ? `transform="rotate(${it.angle} ${it.x} ${it.y})" ` : ""}fill="${it.fill}"${it.italic ? ' font-style="italic"' : ""}${it.tracking ? ` letter-spacing="${round(it.tracking)}"` : ""}` +
+          (it.tone ? ` paint-order="stroke" stroke="${it.tone.halo}" stroke-width="${it.tone.haloWidth}" stroke-opacity="${it.tone.haloOpacity}"` : it.halo ? ` paint-order="stroke" stroke="${c.paper}" stroke-width="2.6" stroke-opacity=".8"` : "") + op);
       } else {
         const line = it.stroke === "none" ? "" : ` stroke="${it.stroke}" stroke-width="${round(it.width)}"${it.dash ? ` stroke-dasharray="${it.dash.join(" ")}"` : ""}`;
         run += path(it.d, `fill="${it.fill}"${line}${op}`);
@@ -398,9 +434,13 @@ const AtlasTimeline = ((base, layout) => {
   // The same list on a canvas. path2D lets the caller keep its own cache.
   function paintEngraved(ctx, c, geom, data, opts = {}, path2D = (d) => new Path2D(d)) {
     ctx.save();
-    ctx.fillStyle = c.paper;
-    ctx.fillRect(0, 0, world[2], world[3]);
+    if (!geom.scene) {
+      ctx.fillStyle = c.paper;
+      ctx.fillRect(0, 0, world[2], world[3]);
+    }
     ctx.lineJoin = "round";
+    // Round ends would close the gaps of a dashed line.
+    ctx.lineCap = "butt";
     ctx.textBaseline = "alphabetic";
     const spaced = "letterSpacing" in ctx;
     for (const it of engravedItems(c, geom, data, opts)) {
@@ -409,14 +449,24 @@ const AtlasTimeline = ((base, layout) => {
         ctx.font = `${it.italic ? "italic " : ""}${c.font.weight} ${it.size}px ${c.font.face}`;
         ctx.textAlign = it.anchor === "start" ? "left" : it.anchor === "end" ? "right" : "center";
         if (spaced) ctx.letterSpacing = `${it.tracking || 0}px`;
-        if (it.halo) {
-          ctx.strokeStyle = c.paper;
-          ctx.lineWidth = 2.6;
+        let { x, y } = it;
+        if (it.angle) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate((it.angle * Math.PI) / 180);
+          x = y = 0;
+        }
+        if (it.halo || it.tone) {
+          ctx.strokeStyle = it.tone?.halo || c.paper;
+          ctx.lineWidth = it.tone?.haloWidth || 2.6;
+          if (it.tone) ctx.globalAlpha = it.opacity * it.tone.haloOpacity;
           ctx.setLineDash([]);
-          ctx.strokeText(it.text, it.x, it.y);
+          ctx.strokeText(it.text, x, y);
+          ctx.globalAlpha = it.opacity;
         }
         ctx.fillStyle = it.fill;
-        ctx.fillText(it.text, it.x, it.y);
+        ctx.fillText(it.text, x, y);
+        if (it.angle) ctx.restore();
         continue;
       }
       const shape = path2D(it.d);
@@ -428,7 +478,7 @@ const AtlasTimeline = ((base, layout) => {
         ctx.stroke(shape);
       }
     }
-    if (!opts.skipOrnaments && c.layers.frame && opts.displayOpts?.ornament !== false && opts.displayOpts?.ornaments !== false) {
+    if (!geom.scene && !opts.skipOrnaments && c.layers.frame && opts.displayOpts?.ornament !== false && opts.displayOpts?.ornaments !== false) {
       ctx.setLineDash([]);
       for (const [at, stroke, width, alpha] of [[7, c.pen, c.modern ? 1.3 : 1.8, 1], [12, c.trim, 0.7, 0.75]]) {
         ctx.globalAlpha = alpha;
@@ -448,7 +498,7 @@ const AtlasTimeline = ((base, layout) => {
   }
 
   function render(c, geo, geom, data, opts = {}) {
-    if (geom.engraving) return renderEngraved(c, geom, data, opts) + grain(c, data, opts);
+    if (geom.engraving) return renderEngraved(c, geom, data, opts) + (geom.scene ? "" : grain(c, data, opts));
     const disp = opts.displayOpts || null;
     const crop = opts.timelineSlice?.plot;
     const region = opts.timelineSlice?.region;
@@ -1235,6 +1285,7 @@ const AtlasTimeline = ((base, layout) => {
   function ornament(c, data, opts = {}) {
     const disp = opts.displayOpts || null;
     if (disp && (disp.ornament === false || disp.ornaments === false)) return "";
+    if (c.elevation) return elevation.ornament(c, data, opts);
     const engraved = data.geography?.standard === 3 && (!opts.geom || opts.geom.engraving);
     let out = "";
     if (c.layers.frame) {
@@ -1346,5 +1397,7 @@ const AtlasTimeline = ((base, layout) => {
 })(
   typeof module !== "undefined" ? require("./base") : AtlasBase,
   typeof module !== "undefined" ? require("./timeline-layout") : AtlasTimelineLayout,
+  typeof module !== "undefined" ? require("./elevation") : AtlasElevation,
+  typeof module !== "undefined" ? require("./labels") : AtlasLabels,
 );
 if (typeof module !== "undefined") module.exports = AtlasTimeline;

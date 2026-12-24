@@ -127,33 +127,61 @@ function routeGutter(nets) {
   return { lanes: found.count, crossings, clashes: found.clashes };
 }
 
+const flat = (s) => Math.abs(s.a[1] - s.b[1]) < 0.5, upright = (s) => Math.abs(s.a[0] - s.b[0]) < 0.5;
+const range = (s, k) => [Math.min(s.a[k], s.b[k]), Math.max(s.a[k], s.b[k])];
+const gapTo = ([x, y], { a, b }) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+};
+// Where two pieces of line cut each other away from their ends, or null.
+function meet(s, t) {
+  const [dx, dy] = [s.b[0] - s.a[0], s.b[1] - s.a[1]], [ex, ey] = [t.b[0] - t.a[0], t.b[1] - t.a[1]], d = dx * ey - dy * ex;
+  if (Math.abs(d) < 1e-6) return null;
+  const u = ((t.a[0] - s.a[0]) * ey - (t.a[1] - s.a[1]) * ex) / d, v = ((t.a[0] - s.a[0]) * dy - (t.a[1] - s.a[1]) * dx) / d;
+  const mu = 0.5 / Math.hypot(dx, dy), mv = 0.5 / Math.hypot(ex, ey);
+  return u > mu && u < 1 - mu && v > mv && v < 1 - mv ? [s.a[0] + u * dx, s.a[1] + u * dy] : null;
+}
+// How far a slanting line keeps so close to another that the two read as one.
+function together(s, t) {
+  const long = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]), n = Math.ceil(long / 3);
+  let on = 0;
+  for (let i = 0; i <= n; i++) if (gapTo([s.a[0] + ((s.b[0] - s.a[0]) * i) / n, s.a[1] + ((s.b[1] - s.a[1]) * i) / n], t) < 2.5) on++;
+  return (on * long) / (n + 1);
+}
+// Whether a piece of line comes into a box, or within `m` of it.
+function enters({ a, b }, box, m = 2) {
+  let s = 0, e = 1;
+  const d = [b[0] - a[0], b[1] - a[1]];
+  for (const [p, q] of [[-d[0], a[0] - box.x + m], [d[0], box.x + box.w + m - a[0]], [-d[1], a[1] - box.y + m], [d[1], box.y + box.h + m - a[1]]]) {
+    if (Math.abs(p) < 1e-9) { if (q <= 0) return false; } else if (p < 0) s = Math.max(s, q / p); else e = Math.min(e, q / p);
+  }
+  return s < e;
+}
+
 // What is wrong with a finished set of lines. lines: [{ key, name, own: [ids],
 // pts }], boxes: [{ id, name, x, y, w, h }]. Lines with one key are one figure,
-// such as a couple and their children, and may share a stem.
-function auditLinks(lines, boxes = []) {
+// such as a couple and their children, and may share a stem. `same` may say so of
+// two lines with different keys. Lines may run at any angle.
+function auditLinks(lines, boxes = [], same = () => false) {
   const out = { crossings: [], overlaps: [], pierced: [] };
-  const segs = lines.flatMap((l) => l.pts.slice(1).map((p, i) => ({ l, a: l.pts[i], b: p })));
-  const flat = (s) => Math.abs(s.a[1] - s.b[1]) < 0.5;
-  const range = (s, k) => [Math.min(s.a[k], s.b[k]), Math.max(s.a[k], s.b[k])];
+  const segs = lines.flatMap((l) => l.pts.slice(1).map((p, i) => ({ l, a: l.pts[i], b: p }))).filter((s) => s.a[0] !== s.b[0] || s.a[1] !== s.b[1]);
   segs.forEach((s, i) => {
     for (const t of segs.slice(i + 1)) {
-      if (s.l.key === t.l.key) continue;
-      const says = `${s.l.name} and ${t.l.name}`;
-      if (flat(s) === flat(t)) {
-        const k = flat(s) ? 0 : 1, [a0, a1] = range(s, k), [b0, b1] = range(t, k);
+      if (s.l.key === t.l.key || same(s.l, t.l)) continue;
+      const says = `${s.l.name} and ${t.l.name}`, level = flat(s) && flat(t);
+      if (level || (upright(s) && upright(t))) {
+        const k = level ? 0 : 1, [a0, a1] = range(s, k), [b0, b1] = range(t, k);
         if (Math.abs(s.a[1 - k] - t.a[1 - k]) < 2.5 && Math.min(a1, b1) - Math.max(a0, b0) > 12) out.overlaps.push(`${says} run together near ${s.a.map(Math.round)}`);
-      } else {
-        const [h, v] = flat(s) ? [s, t] : [t, s], [x0, x1] = range(h, 0), [y0, y1] = range(v, 1);
-        if (v.a[0] > x0 + 0.5 && v.a[0] < x1 - 0.5 && h.a[1] > y0 + 0.5 && h.a[1] < y1 - 0.5) out.crossings.push(`${says} at ${Math.round(v.a[0])},${Math.round(h.a[1])}`);
+        continue;
       }
+      const at = meet(s, t);
+      if (at) out.crossings.push(`${says} at ${at.map(Math.round)}`);
+      if (!(flat(s) || upright(s)) && together(s, t) > 24) out.overlaps.push(`${says} run together near ${s.a.map(Math.round)}`);
     }
-    const [x0, x1] = range(s, 0), [y0, y1] = range(s, 1);
-    for (const b of boxes) {
-      if (!s.l.own.includes(b.id) && x1 > b.x - 2 && x0 < b.x + b.w + 2 && y1 > b.y - 2 && y0 < b.y + b.h + 2) out.pierced.push(`${s.l.name} runs through ${b.name}`);
-    }
+    for (const b of boxes) if (!s.l.own.includes(b.id) && enters(s, b)) out.pierced.push(`${s.l.name} runs through ${b.name}`);
   });
   for (const k of Object.keys(out)) out[k] = [...new Set(out[k])];
   return out;
 }
 
-module.exports = { routeGutter, orderLanes, auditLinks, PORT, LANE };
+module.exports = { routeGutter, orderLanes, auditLinks, meet, enters, together, PORT, LANE };

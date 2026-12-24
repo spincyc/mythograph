@@ -64,11 +64,7 @@
       "required": [
         "id",
         "name",
-        "climate",
-        "scale_clues",
         "elevation_layers",
-        "lighting_and_atmosphere",
-        "architectural_and_natural_motifs",
         "note",
         "locator",
         "refs"
@@ -106,6 +102,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -149,8 +148,6 @@
         "kind",
         "estimated",
         "visited_in_text",
-        "spatial_clues",
-        "material_and_architectural_description",
         "note",
         "locator",
         "refs"
@@ -224,6 +221,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -281,6 +281,9 @@
         "witness": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "The person whose word is the only support."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -315,6 +318,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -351,6 +357,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -394,6 +403,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false

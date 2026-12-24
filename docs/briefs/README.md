@@ -21,7 +21,7 @@ Open these model sheets before you start. They set the level. `python tools/prev
 | `outer-dark` | Two roads in page order, because the book’s country cannot be placed. A strip for each traveller, and one clearing where both end. | 32 of 79 lines are under 11. Two names stand over 90 units from their marks. |
 | `treasure-island` | Nine miles by five, because the book says so. | The scale note and three names are under 11. |
 
-`review.js <id> --strict` lists the known faults of an older sheet. They were drawn before `"standard": 3`, so a new sheet that is only as good as its model does not pass.
+`review.js <id>` says how many known faults an older sheet has, and `--strict --all` lists them. They were drawn before `"standard": 3`, so a new sheet that is only as good as its model does not pass.
 
 Two old plates in the public domain set the level where no sheet here does yet. Charles Joseph Minard’s map of the march on Moscow (1869) carries six kinds of fact and can be read at once. Joseph Priestley’s *Chart of Biography* (1765) shows 2,000 lives as plain lines on one scale of years. Find them in a library’s open collection and look at them beside your own.
 
@@ -125,7 +125,7 @@ Open the picture at full size. Then look at each quarter enlarged, with `--crop 
 8. Does the silhouette match the parent map and canonical cartography? Compare any regional sheet side by side against its collection’s world map, and inspect zoomed `--crop` renders of major `places.regions` boxes.
 9. Put the rendered PNG side by side with the strongest model sheet of the same form (`beowulf` / `yggdrasil` / `xibalba` for cutaways, `treasure-island` / `tain` for maps, `dune-genealogy` for trees, `examples/board/` for boards). Does the craft hold up at arm’s length, or does it read like flat clipart, a repeated slide of boxes and arrows, a severed zoom-1 tree grid, or a protagonist’s path shattered into sub-routes?
 
-`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. At `"standard": 3` the list is much longer: see [what it checks](../maps.md#the-full-review-at-standard-3). It cannot tell you whether the picture is good. The nine questions can — never let clean `review.js` or `depth.js` output rubber-stamp flat clipart artwork or broken route UX.
+`review.js` finds collisions, empty areas, blob coastlines, rectangular biomes, templated visits and bad wording. Clear everything under MUST FIX. A new sheet says `"standard": 3` in its `map.json` and is held to a much longer list, whether it says so or not: see [what it checks](../maps.md#the-full-review-at-standard-3). It cannot tell you whether the picture is good. The nine questions can — never let clean `review.js` or `depth.js` output rubber-stamp flat clipart artwork or broken route UX.
 
 ### 7. Redraw
 
@@ -207,6 +207,7 @@ All of these are true, and you have checked each one yourself:
 - [ ] You compared the rendered PNG side by side with the strongest model sheet of its form (no flat clipart elevations, repeated box-slide boards, or severed zoom-1 trees).
 - [ ] Every volume on a map or cutaway leads with one continuous protagonist route plus solo routes for major companions (no chapter-chunk sub-routes or grab-bag bundles).
 - [ ] `review.js` reports nothing under MUST FIX.
+- [ ] Someone who did not draw the sheet has accepted it, and `node tools/check-verdicts.js <id>` says so ([how](../../verdicts/README.md)). You give your name as the `maker`. You do not write the verdict. If you change a note later, someone reads the new words in a short round.
 - [ ] Every place, person, event and journey has a note and a source.
 - [ ] All tests pass.
 - [ ] Desktop, phone and one other style look right.

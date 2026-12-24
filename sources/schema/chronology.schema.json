@@ -114,6 +114,9 @@
         "witness": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "The person whose word is the only support."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -235,6 +238,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -322,6 +328,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -342,9 +351,11 @@
             "present",
             "subject",
             "teller",
-            "descendant"
+            "descendant",
+            "mentioned",
+            "voice"
           ],
-          "description": "Left out, it means present."
+          "description": "present: on stage. subject: what the scene is about, but not there. teller: tells it later. descendant: only a descendant is there. mentioned: only named. voice: speaks from elsewhere, as by telephone. Left out, it means present."
         }
       },
       "additionalProperties": false,
@@ -400,6 +411,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -444,6 +458,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         },
         "certainty": {
           "$ref": "common.schema.json#/$defs/certainty"

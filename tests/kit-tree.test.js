@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { arrange, findRoom } = require("../tools/kit/tree");
+const { arrange, fan, findRoom } = require("../tools/kit/tree");
 const { auditLinks, routeGutter } = require("../tools/kit/route-links");
 const { prepare, plateKind } = require("../atlas/render/genealogy");
 
@@ -120,4 +120,42 @@ test("a note finds the emptiest place, or none", () => {
   const spot = findRoom(100, 60, [{ x: 0, y: 0, w: 200, h: 200 }], [], area);
   assert.ok(spot.x >= 212);
   assert.equal(findRoom(100, 60, [{ x: 0, y: 0, w: 400, h: 200 }], [], area), null);
+});
+
+test("the audit reads slanting lines as well as square ones", () => {
+  const line = (key, pts, own = []) => ({ key, name: key, own, pts });
+  const box = [{ id: "z", name: "Zed", x: 90, y: 90, w: 20, h: 20 }];
+  const cross = auditLinks([line("a", [[0, 0], [200, 100]]), line("b", [[0, 100], [200, 0]])]);
+  assert.deepEqual(cross.crossings, ["a and b at 100,50"]);
+  assert.equal(auditLinks([line("a", [[0, 0], [200, 100]]), line("b", [[0, 20], [200, 120]])]).overlaps.length, 0);
+  assert.equal(auditLinks([line("a", [[0, 0], [200, 100]]), line("b", [[20, 11], [180, 91]])]).overlaps.length, 1, "one slanting line laid on another");
+  assert.equal(auditLinks([line("a", [[0, 0], [200, 200]])], box).pierced.length, 1);
+  assert.equal(auditLinks([line("a", [[0, 0], [200, 200]], ["z"])], box).pierced.length, 0);
+  assert.equal(auditLinks([line("a", [[0, 0], [60, 200]])], box).pierced.length, 0, "a box beside the line is not hit");
+  // Two links with different keys may still be one figure, if the caller says so.
+  assert.equal(auditLinks([line("a", [[0, 0], [100, 0]]), line("b", [[0, 0], [100, 0]])], [], () => true).overlaps.length, 0);
+});
+
+test("two houses that face each other keep their sides, and their generations stand in columns", () => {
+  const sides = [{ id: "a", side: "left", label: "House A", houses: ["a"] }, { id: "b", side: "right", label: "House B", houses: ["b"] }];
+  const laid = lay({ form: "facing", bands: sides }), got = audit(laid), at = new Map(laid.nodes.map((n) => [n.id, n.at]));
+  assert.deepEqual([got.overlaps, got.pierced], [[], []]);
+  assert.deepEqual(laid.form, { kind: "facing" });
+  for (const p of people) assert.equal(at.get(p.id)[0] < laid.bands[0].right, p.house === "a", p.name);
+  assert.ok(at.get("odo")[0] < at.get("bela")[0] && at.get("ingrid")[0] > at.get("edda")[0], "both run inward");
+  assert.equal(at.get("odo")[0], at.get("ada")[0], "a couple stands in one column");
+  assert.throws(() => lay({ form: "facing" }), /side "left"/);
+  assert.deepEqual(lay({ form: "facing", bands: sides }), laid);
+});
+
+test("a fan sets one person in the middle and joins the rest with straight lines", () => {
+  const turn = (extra) => fan({ people, unions, links, hub: "carl", effort: 0.4, runs: 2, ...extra }), laid = turn(), got = audit(laid);
+  assert.deepEqual([got.overlaps, got.pierced], [[], []]);
+  assert.ok(got.crossings.length <= 1, got.crossings.join("\n"));
+  assert.deepEqual(laid.nodes.find((n) => n.id === "carl").at, [700, 465]);
+  for (const e of got.geom.edges) assert.equal(e.pts.length, 2, `${e.id} is one straight line`);
+  const title = { x: 40, y: 40, w: 420, h: 60 };
+  for (const n of turn({ taken: [title] }).nodes) assert.ok(n.at[0] - n.w / 2 > title.x + title.w || n.at[1] - n.h / 2 > title.y + title.h, `${n.name} stands on the title`);
+  assert.throws(() => turn({ hub: "nobody" }), /nobody is not on the sheet/);
+  assert.deepEqual(turn(), laid);
 });

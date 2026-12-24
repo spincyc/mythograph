@@ -83,6 +83,42 @@ function cavern(roof, floor, { tint = "#4a4038", back = mix(tint, "#d9b98a", 0.2
     shadow([...f, ...[...f].reverse().map(([x, y]) => [x, y - Math.min(16, (y - at(r, x)) * 0.14)])], false));
 }
 
+/**
+ * Ice that hangs from a roof. It grows where the roof drips, so it comes in clusters: one long
+ * icicle with shorter ones about it, each broad at the root and drawn out to a bent point. Some
+ * meet the ice that has grown under them and make a pillar.
+ *   roof, floor   left to right. A roof that cavern() has broken is broken(roof, { rough, seed }) with its numbers
+ *   n             how many clusters. long [least, most] of the longest in each
+ *   keep          [[x0, x1]], stretches to leave free, over a person or a throne
+ */
+function icicles(roof, { floor, n = 12, long = [22, 60], tint = "#9cc3dc", seed = 5, keep = [] } = {}) {
+  const rnd = dice(seed), [x0, x1] = [roof[0][0], roof.at(-1)[0]], tones = [0.08, 0.26, 0.44].map((k) => mix(tint, "#4d7ea3", k)), ice = tones.map(() => []), light = [], dark = [];
+  const free = (x) => x > x0 + 8 && x < x1 - 8 && !keep.some(([a, b]) => x > a && x < b);
+  // One icicle: half widths down its length, swelling where water has run round it.
+  const hang = (x, l, w) => {
+    const lean = rnd(-0.06, 0.06) * l, swell = rnd(0.35, 0.6), side = (s) => times(4, (i) => { const t = (i + 1) / 5, y = at(roof, x) + l * t; return [x + lean * t * t + s * (w * (1 - t) ** rnd(0.85, 1.15) + (Math.abs(t - swell) < 0.12 ? w * 0.18 : 0)), y]; });
+    const root = times(4, (i) => { const u = x - w * 1.7 + (w * 3.4 * i) / 3; return [u, at(roof, Math.max(x0, Math.min(x1, u))) - 2]; }), left = side(-1), right = side(1), tip = [x + lean, at(roof, x) + l];
+    ice[Math.floor(rnd(0, 2.99))].push([...root, ...right, tip, ...[...left].reverse()]);
+    light.push([root[1], ...left.map(([a, b]) => [a + w * 0.12, b]), tip, ...[...left].reverse().map(([a, b], i) => [a + w * (0.24 + 0.14 * i), b])]);
+    if (l > 16) dark.push([root[2], ...right, tip, ...[...right].reverse().map(([a, b], i) => [a - w * (0.14 + 0.12 * i), b])]);
+  };
+  const step = (x1 - x0) / n;
+  for (let k = 0; k < n; k++) {
+    const x = x0 + step * (k + rnd(0.12, 0.88)), main = rnd(0, 1) ** 1.6 * (long[1] - long[0]) + long[0], w = 2.4 + main * 0.075;
+    if (!free(x)) continue;
+    const all = [[x, main, w]];
+    for (const s of [-1, 1]) { let u = x, l = main; for (let j = Math.floor(rnd(0, 3.6)); j > 0; j--) { u += s * w * rnd(1.5, 3.1); l *= rnd(0.4, 0.78); if (l > 5 && free(u)) all.push([u, l, 1.5 + l * 0.08]); } }
+    for (const [u, l, v] of all.sort((a, b) => a[1] - b[1])) hang(u, l, v);
+    if (!floor || rnd(0, 1) > 0.45 || main < long[1] * 0.5) continue;
+    // What drips from it has frozen again on the ground.
+    const y = at(floor, x), h = main * rnd(0.3, 0.6), base = w * rnd(1.9, 2.6);
+    ice[1].push([[x - base, y + 2], [x - base * 0.55, y - h * 0.4], [x - base * 0.16, y - h * 0.85], [x + 1, y - h], [x + base * 0.3, y - h * 0.7], [x + base * 0.6, y - h * 0.32], [x + base * 1.1, y + 2]]);
+    dark.push([[x + base * 0.1, y + 2], [x + 1, y - h], [x + base * 0.3, y - h * 0.7], [x + base * 0.6, y - h * 0.32], [x + base * 1.1, y + 2]]);
+  }
+  // All of one tone are one shape, so that a whole roof weighs little.
+  return group(ice.map((all, i) => all.length && facet(P.joined(all), tones[i], false)), dark.length && shadow(P.joined(dark), false), light.length && facet(P.joined(light), mix(tint, "#f4fbfd", 0.55), false));
+}
+
 // ---- water ----
 // Broken strokes that lie level on a stretch of water and thin out with depth.
 const ripples = (inside, [x0, x1], level, deep, tint, rnd) => strokes(times(Math.round(((x1 - x0) * Math.min(1, deep / 60)) / 11), () => { const t = rnd(0, 1) ** 1.8, y = level + 4 + t * deep * 0.8, x = rnd(x0, x1), l = (10 + rnd(0, 34)) * (1 - t * 0.6); return [[x, y], [x + l, y + rnd(-0.6, 0.6)]]; }).filter(([a, b]) => inside(a) && inside(b)), 1.15, tint);
@@ -128,4 +164,16 @@ function shoreline(from, to, { level = from[1] + 10, depth = 90, sand = "#cdb07a
 // middle. Gives entries for places.titles.
 const steps = (names, { x = 92, size = 14 } = {}) => Object.fromEntries(Object.entries(names).map(([name, y]) => [name, [x, Math.round(y), 0, size, "tier"]]));
 
-module.exports = { atmosphere, mist, pool, shaft, rays, broken, terrain, sward, cavern, pondOn, stream, spray, shoreline, steps };
+// ── A life as one line, for a painted timeline ──
+// The line with its pale edge, and a round mark at each event, larger for a major one. line is
+// smooth, and marks are what timelineSheet() hands to picture.scene.
+function lifeline(line, marks = [], { tint = "#cf4a2c", edge = "#f6e6c2", ink = "#2b1d16", width = 8.4 } = {}) {
+  const run = line.filter((_, i) => i % 6 === 0 || i === line.length - 1);
+  const discs = (list, r, colour) => (list.length ? facet(P.joined(list.map((m) => P.circle(...m.at, r(m), 16))), colour, false) : null);
+  return group(
+    facet(K.ribbon(run, width + 4), edge), facet(K.ribbon(run, width), tint),
+    discs(marks, (m) => (m.major ? 11 : 7.4), ink), discs(marks, (m) => (m.major ? 9 : 5.6), edge), discs(marks.filter((m) => m.major), () => 5, tint),
+  );
+}
+
+module.exports = { lifeline, atmosphere, mist, pool, shaft, rays, broken, terrain, sward, cavern, icicles, pondOn, stream, spray, shoreline, steps };

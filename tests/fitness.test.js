@@ -5,10 +5,13 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { check, draft } = require("../tools/check-fitness");
+const { check, draft, evidence } = require("../tools/check-fitness");
+const { loadSourceGroup } = require("../tools/kit/source");
 
 const root = path.resolve(__dirname, "..");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
+
+const ERA = { "nightborn-coldfire-rising": "era-landing", "black-sun-rising": "era-bsr", "when-true-night-falls": "era-wtnf", "crown-of-shadows": "era-cos" };
 
 // The group as a careful author would leave it: every blank of the draft filled, a view
 // with an idea for each sheet, and a tree that keeps to its families.
@@ -23,17 +26,21 @@ function group(t) {
   for (const file of fs.readdirSync(path.join(dir, "sheets"))) {
     const at = path.join(dir, "sheets", file), view = read(at);
     if (!view.sheet_id) continue;
-    view.idea ||= "One picture that no other sheet has.";
-    if (at === tree) view.scope.relationship_ids = view.scope.relationship_ids.filter(id => kept.has(kind.get(id)));
+    view.idea ||= `The world of ${view.name} seen in one picture that no other sheet has.`;
+    // The published tree is a painting. Here it is drawn as cards and lines, and so has to be a tree.
+    if (at === tree) { view.recommended_form = "genealogy"; view.scope.relationship_ids = facts.relationships.map(r => r.id).filter(id => kept.has(kind.get(id))); }
     fs.writeFileSync(at, JSON.stringify(view));
   }
-  const fitness = draft("coldfire", { sourcesDir });
+  const fitness = draft("coldfire", { sourcesDir }), source = loadSourceGroup("coldfire", { sourcesDir });
+  Object.assign(fitness, { ranked_by: "Hand One", agreed_by: "Eye One" });
   for (const c of fitness.candidates) {
-    Object.assign(c, { reason: "It shows what the text cannot.", idea: "One picture that no other sheet has." });
-    for (const p of c.parts || []) p.part = "its own quarter of the sheet";
+    const shown = [...evidence(source, source.sheets[c.id].scope, () => {}).values()], two = rows => rows.map(r => r.record.name || r.record.label || r.record.title).filter(Boolean).slice(0, 2).join(" and ");
+    Object.assign(c, { reason: `It shows at one glance what the pages of ${c.id} tell slowly.`, idea: `${two(shown)} stand at the two ends of one wide picture.` });
+    // The timeline has an era for each volume but one, and the others say it by volume.
+    for (const p of c.parts || []) Object.assign(p, ERA[p.work_id] && c.id === "coldfire-timeline" ? { kind: "era", id: ERA[p.work_id] } : { kind: "book", id: p.work_id, part: two(shown.filter(r => r.volumes.has(p.work_id))) });
   }
-  fitness.ranking.forEach(p => { p.reason = "The first is the picture a reader would hang."; });
-  fitness.candidates.push({ id: "coldfire-swords", level: "volume", work_ids: ["black-sun-rising"], question: "Which blades does Tarrant carry?", form: "diagram:board", idea: "Three swords side by side.",
+  fitness.ranking.forEach(p => { p.reason = `A reader would hang ${p.better} on the wall and only look up ${p.worse}.`; });
+  fitness.candidates.push({ id: "coldfire-swords", level: "volume", work_ids: ["black-sun-rising"], question: "Which blades does Tarrant carry?", form: "diagram:board", idea: "Three swords of Gerald Tarrant side by side, each at its true length.",
     shows: { entity_ids: ["gerald-tarrant"] }, decision: "rejected", reason: "One blade matters, and the tree has it." });
   fitness.ranking.push({ better: fitness.candidates[0].id, worse: "coldfire-swords", reason: "A map of Erna is worth more than a rack of swords." });
   return {
@@ -50,7 +57,7 @@ const says = (report, pattern) => assert.ok(report.errors.some(e => pattern.test
 
 test("a full record passes, and its counts come from the sources", t => {
   const { run } = group(t), report = run();
-  assert.deepEqual(report.errors, []);
+  assert.deepEqual([report.errors, report.notes], [[], []]);
   const tree = report.candidates.find(c => c.id === "coldfire-genealogy");
   assert.ok(tree.records > 40 && tree.lineage >= 0.6);
   assert.equal(report.volumes.length, 5);
@@ -58,11 +65,10 @@ test("a full record passes, and its counts come from the sources", t => {
 });
 
 test("a company of friends is not admitted as a family tree", t => {
-  // The published tree: 64 ties, most of them oaths, bonds and patronage.
+  // Every tie of the books, most of them oaths, bonds and patronage.
   const { run, dir } = group(t), file = path.join(dir, "sheets", "coldfire-genealogy.json"), view = read(file);
-  view.scope.relationship_ids = read(path.join(root, "sources", "coldfire", "sheets", "coldfire-genealogy.json")).scope.relationship_ids;
   fs.writeFileSync(file, JSON.stringify({ ...view, scope: { ...view.scope, relationship_ids: read(path.join(dir, "entities.json")).relationships.map(r => r.id) } }));
-  says(run(), /coldfire-genealogy is no family tree: \d\d% of \d+ links.*oath/);
+  says(run(), /coldfire-genealogy is no family tree: \d\d% of \d+ links pass on life.*The rest are \d+ /);
 });
 
 test("two admitted sheets may not ask one question", t => {
@@ -74,7 +80,50 @@ test("two admitted sheets may not ask one question", t => {
 test("every volume is answered by a sheet of its own or a named part of a shared one", t => {
   const { run } = group(t);
   says(run(f => { for (const c of f.candidates) c.parts = c.parts?.filter(p => p.work_id !== "dominion"); }), /no admitted sheet answers Dominion/);
-  says(run(f => { f.candidates[0].parts[0].part = ""; }), /part is empty/);
+  says(run(f => { f.candidates[0].parts[0] = { work_id: f.candidates[0].parts[0].work_id, part: "the north-east" }; }), /lacks kind/);
+});
+
+test("a part is a real part of the view, and tells of its volume", t => {
+  const { run } = group(t), line = f => f.candidates.find(c => c.id === "coldfire-timeline"), part = (f, work, to) => Object.assign(line(f).parts.find(p => p.work_id === work), to);
+  // The words of the skeptic: a place that no view has.
+  says(run(f => part(f, "crown-of-shadows", { kind: "region", id: "the-top-left-corner" })), /with the region “the-top-left-corner”, which its view does not have/);
+  says(run(f => part(f, "crown-of-shadows", { kind: "era", id: "era-of-nothing" })), /It has era-landing, era-centuries/);
+  says(run(f => part(f, "crown-of-shadows", { kind: "era", id: "era-landing" })), /answers crown-of-shadows with the era “era-landing”, where nothing is cited from that volume/);
+  says(run(f => part(f, "crown-of-shadows", { kind: "book", id: "dominion" })), /nothing is cited from that volume/);
+  const twice = run(f => { for (const p of f.candidates[0].parts) if (p.work_id !== "dominion") Object.assign(p, { kind: "theater", id: "western-continent" }); });
+  says(twice, /A volume needs a part of its own/);
+});
+
+test("ideas and reasons say something, each its own", t => {
+  const { run } = group(t);
+  says(run(f => { f.candidates[0].idea = "A map."; }), /an idea of 2 words: “A map\.”/);
+  // Eight words of nonsense once passed for every sheet of a group.
+  const lorem = run(f => f.candidates.forEach((c, i) => { c.idea = `Lorem ipsum dolor sit amet consectetur adipiscing elit ${i}`; }));
+  assert.equal(lorem.errors.filter(e => /would fit any sheet/.test(e)).length, lorem.candidates.length);
+  says(run(f => { f.candidates[0].idea = "The matter of this sheet laid out in one picture for all readers."; }), /Name in it at least two things that the picture shows, such as/);
+  says(run(f => { f.candidates[0].reason = "It is good."; }), /a reason of 3 words/);
+  says(run(f => { f.ranking[0].reason = "Better."; }), /the ranking of .* gives a reason of 1 word:/);
+  says(run(f => { f.candidates[1].idea = f.candidates[0].idea; }), /have the same idea/);
+  says(run(f => { for (const p of f.ranking) p.reason = "The first is the picture a reader would hang."; }), /have the same reason/);
+});
+
+test("a book answers for a volume only by what is shown of it", t => {
+  const { run } = group(t), book = f => f.candidates.flatMap(c => c.parts || []).find(p => p.kind === "book");
+  says(run(f => { delete book(f).part; }), /with the book itself\. Say in part what the sheet shows of that volume/);
+  says(run(f => { book(f).part = "everything in this book"; }), /with the book itself/);
+});
+
+test("a second reader agrees to the ranking", t => {
+  const { run } = group(t);
+  assert.match(run(f => { delete f.agreed_by; }).notes[0], /nobody has agreed to the ranking/);
+  says(run(f => { f.agreed_by = "hand one 2"; }), /agreed to a ranking of their own/);
+  says(run(f => { f.agreed_by = "the second reviewer"; }), /a part in the work and no name/);
+});
+
+test("something was weighed and something was turned down", t => {
+  const { run } = group(t);
+  says(run(f => { f.candidates.pop(); f.ranking.pop(); }), /nothing was rejected/);
+  says(run(f => { f.ranking = []; }), /nothing is ranked/);
 });
 
 test("the ranking decides, without rings or gaps", t => {

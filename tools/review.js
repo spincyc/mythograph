@@ -6,8 +6,9 @@
 //   node tools/review.js --strict dune-genealogy     hold an old sheet to standard 3
 //   node tools/review.js --library                   every sheet, and how often each fault occurs
 //
-// A sheet at standard 3 must pass the whole list, review/strict.js included. An older
-// sheet is compared with review/baseline.json and may only get better.
+// Every sheet must pass the whole list, review/strict.js included, whether or not its
+// map.json says "standard": 3. The one exception is a sheet that is named in
+// review/baseline.json: it was drawn before the list existed and may only get better.
 //
 // tools/preview.py shows the picture. Look at it first: this list cannot say
 // whether a sheet is true to its book or good to look at.
@@ -26,7 +27,7 @@ const {
   rectangularBiomeStats,
 } = require("./depth");
 const { typeWidth } = require("./type");
-const { marks, strokes, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared } = require("./review/geometry");
+const { marks, strokes, bite, bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared } = require("./review/geometry");
 const { strict } = require("./review/strict");
 const baseline = require("./review/baseline");
 const { frame, frames, sameMould } = require("./review/alike");
@@ -71,12 +72,26 @@ function cardsOf(world, plate, drawn) {
   return cards;
 }
 
+// Which place or title each line of type on a map belongs to. A wrapped title is several
+// lines and a curved one is set letter by letter, so the words alone do not say.
+function nameOwners(world, plate, drawn) {
+  if (!MAPS.has(world.geography.chart)) return;
+  const laid = plate.labelsLayout(map.world, 1), free = drawn.filter(t => t.kind === "text");
+  const claim = (kind, name, says, near) => {
+    const hit = free.findIndex(t => t.text === says && near(t));
+    if (hit >= 0) free.splice(hit, 1)[0].of = { kind, name };
+  };
+  for (const t of laid.titles) if (!t.letter && t.kind !== "leader")
+    claim("title", t.name, t.set ? t.set.display : t.display, d => d.quads || Math.hypot(mid(d.box)[0] - t.x, mid(d.box)[1] - t.y) < 2 * d.size);
+  for (const s of laid.settlements) if (s.label) claim("place", s.name, s.name, d => Math.hypot(mid(d.box)[0] - s.x, mid(d.box)[1] - s.y) < 400);
+}
+
 const called = card => card.name + (card.id ? ` (${card.id})` : "");
 
 function reviewType(world, plate, drawn, cards, add) {
   const { geography: g, places } = world, isMap = MAPS.has(g.chart);
   const texts = drawn.filter(t => t.kind === "text" && t.opacity >= 0.35);
-  const kindOf = t => isMap && Object.keys(places.settlements).includes(t.text) ? "place"
+  const kindOf = t => t.of ? t.of.kind : isMap && Object.keys(places.settlements).includes(t.text) ? "place"
     : isMap && Object.keys(places.titles).some(n => n.toUpperCase() === t.text.toUpperCase()) ? "title" : "";
   const word = t => ({ place: "the name ", title: "the title " })[kindOf(t)] || "";
   const holder = t => cards.find(c => inside(t.box, c.box, 6));
@@ -108,7 +123,7 @@ function reviewType(world, plate, drawn, cards, add) {
     for (const b of drawn) {
       if (b.at <= t.at || (b.kind !== "box" && b.kind !== "disc") || b.solid < 0.75) continue;
       const [w, h] = shared(t.box, b.box);
-      if (w < 5 || h < 0.45 * (t.box[3] - t.box[1]) || b.box[2] - b.box[0] < 9 || depth(t.quad, corners(b.box)) < 2) continue;
+      if (w < 5 || h < 0.45 * (t.box[3] - t.box[1]) || b.box[2] - b.box[0] < 9 || bite(t, corners(b.box)) < 2) continue;
       const over = texts.filter(o => o.at > b.at && o.at < b.at + 12 && inside(o.box, b.box, 4)).sort((p, q) => q.text.length - p.text.length)[0];
       if (over?.text === t.text) continue;
       covered.add(t);
@@ -121,7 +136,7 @@ function reviewType(world, plate, drawn, cards, add) {
     for (const b of texts.slice(i + 1)) {
       if ((glyph(a) && glyph(b)) || a.text === b.text && Math.hypot(a.box[0] - b.box[0], a.box[1] - b.box[1]) < 3) continue;
       if (shared(a.box, b.box).some(n => n <= 0) || covered.has(a) || covered.has(b)) continue;
-      const by = depth(a.quad, b.quad);
+      const by = bite(a, b);
       if (by < 2.2) continue;
       const free = [b, a].filter(t => kindOf(t) === "place").map(t => [t, freeOffset(world, texts, plate, t)]).find(([, o]) => o);
       add("must", "Type over type", `${naming(a)} at ${where(a.box)} and ${naming(b)} at ${where(b.box)} run into each other`,
@@ -148,6 +163,10 @@ function reviewType(world, plate, drawn, cards, add) {
   const small = texts.filter(t => !glyph(t) && t.size < 6.8);
   if (small.length) add("look", "Small type", `${count(small.length, "line")} under 6.8 units: ${list(small.map(t => `${quote(t.text)} at ${where(t.box)} (${t.size.toFixed(1)})`), 4)}`,
     "Say less, and set it larger. Nothing under 7 units can be read on a laptop.");
+  // A window of 1360 by 900 with its side panel open shows a unit as 0.69 px.
+  const faint = g.standard === 3 ? texts.filter(t => !glyph(t) && t.size >= 6.8 && t.size < 14.5) : [];
+  if (faint.length) add("look", "Type under 10 px on a laptop", `${count(faint.length, "line")} of ${texts.filter(t => !glyph(t)).length} under 14.5 units: ${list(faint.sort((a, b) => a.size - b.size).map(t => `${quote(t.text)} at ${where(t.box)} (${t.size.toFixed(1)})`), 4)}`,
+    "Set what carries the picture at 15 units or more, and let the rest appear closer in.");
 
   // Diagrams cut a caption that will not fit.
   if (g.chart === "diagram") {
@@ -166,7 +185,7 @@ function freeOffset(world, texts, plate, label) {
   const own = settlements.find(s => s.name === label.text);
   if (!own?.label) return null;
   const { fontSize } = own.label, w = typeWidth(own.name, fontSize);
-  const others = texts.filter(t => t !== label).map(t => t.quad);
+  const others = texts.filter(t => t !== label).flatMap(bodies);
   const marksAt = settlements.filter(s => s !== own).map(s => corners([s.x - 7, s.y - 7, s.x + 7, s.y + 7]));
   const clear = [];
   for (let dy = -34; dy <= 40; dy += 2) {
@@ -210,8 +229,8 @@ function reviewPlaces(world, plate, drawn, add) {
     const r = s.suppressMarker ? s.bodyR * 0.7 : s.fort || s.kind === "capital" ? 5.5 : 3.6;
     const mark = corners([s.x - r, s.y - r, s.x + r, s.y + r]);
     for (const t of texts) {
-      if (t.text === s.name || depth(t.quad, mark) < 2.5) continue;
-      const other = shown.has(t.text) ? "the name " : titles.has(t.text) ? "the title " : "";
+      if ((t.of?.name ?? t.text) === s.name || bite(t, mark) < 2.5) continue;
+      const other = shown.has(t.text) ? "the name " : titles.has(t.of?.name ?? t.text) ? "the title " : "";
       add("must", "Name over another place’s mark", `${other}${quote(t.text)} at ${where(t.box)} covers the mark of ${quote(s.name)} at ${spot(s.x, s.y)}`,
         "Change the offset of the name, or move one of the places.");
     }
@@ -529,9 +548,12 @@ function reviewSpace(world, drawn, add) {
       "Enlarge what matters, or spread the sheet into the room. Never fill it with decoration.");
   }
   const busy = names.filter(Boolean).sort((a, b) => a - b), usual = busy[busy.length >> 1] || 0;
+  // At standard 3 every name is measured against its neighbors, and somebody has to accept the picture. A row of
+  // portraits with their names is no fault there, so it is said and does not stop the sheet.
+  const crowd = world.geography.standard === 3 ? "Many names together" : "Crowded corner";
   names.forEach((n, i) => {
     if (MAPS.has(chart) && n >= 10 && n > usual * 3)
-      add("look", "Crowded corner", `${n} names share the cell at ${spot(((i % COLS) + 0.5) * W / COLS, (Math.floor(i / COLS) + 0.5) * H / ROWS)}, where ${usual} is usual`,
+      add("look", crowd, `${n} names share the cell at ${spot(((i % COLS) + 0.5) * W / COLS, (Math.floor(i / COLS) + 0.5) * H / ROWS)}, where ${usual} is usual`,
         "Draw that part larger, in a panel of its own, or give the lesser places a minZoom.");
   });
 }
@@ -734,8 +756,10 @@ function reviewTimeline(world, plate, add, tag = "") {
     for (let j = i + 1; j < events.length; j++) {
       const b = events[j];
       if (!b._labelBox) continue;
-      const ov = shared(a._labelBox, b._labelBox);
-      if (Math.min(ov[0], ov[1]) >= 2) {
+      // Names on a painting are set line by line, and a short line may stand beside a long one.
+      const over = (a._lineBoxes || [a._labelBox]).flatMap(p => (b._lineBoxes || [b._labelBox]).map(q => shared(p, q)));
+      const ov = over.find(o => Math.min(o[0], o[1]) >= 2);
+      if (ov) {
         overlaps.push(`${quote(a.name)} and ${quote(b.name)} (${ov.map(Math.round).join("×")})`);
       }
     }
@@ -932,7 +956,9 @@ function reviewDynamicAndInk(world, add) {
 const REPLACED = new Set(["Small type", "Crossing link-slices"]);
 const known = baseline.read();
 
-function review(source, { full = source.geography.standard === 3 } = {}) {
+// Everything the review has to say of one sheet. findings is what must be fixed or looked
+// at now. known counts the faults that an older sheet is allowed to keep.
+function inspect(source, { full = source.geography.standard === 3 || !Object.hasOwn(known, source.id) } = {}) {
   const world = { ...source, assets: { grain: "", font: "" } };
   const findings = [], id = world.id;
   const into = to => (level, kind, what, fix, n) => to.push({ sheet: id, level, kind, what, fix, ...(n > 1 ? { n } : {}) });
@@ -940,6 +966,7 @@ function review(source, { full = source.geography.standard === 3 } = {}) {
   const plate = map.plate(world, plateStyle(world));
   const drawn = marks(plate.ground + plate.labels);
   const cards = cardsOf(world, plate, drawn);
+  nameOwners(world, plate, drawn);
   reviewPlaces(world, plate, drawn, add);
   reviewType(world, plate, drawn, cards, add);
   reviewCards(cards, add);
@@ -954,22 +981,33 @@ function review(source, { full = source.geography.standard === 3 } = {}) {
     "Use fewer objects and simpler outlines.");
   reviewContent(world, plate, add);
   reviewWords(world, add);
-  const before = known[id];
-  if (!full && !before) return findings;
-  const extra = [];
+  if (!full && !Object.hasOwn(known, id)) return { findings, known: {} };
+  const before = known[id] || {}, extra = [];
   strict({ world, plate, drawn, cards, lines, said: wording(world), add: into(extra), quote, spot, where, list });
-  if (full) return findings.filter(f => !REPLACED.has(f.kind)).concat(extra);
-  for (const { kind, n, before: had } of baseline.worse(baseline.tally(extra), before)) {
+  if (full) {
+    // The painters draw a sheet in the older way unless it says that it is new.
+    if (world.geography.standard !== 3 && !Object.hasOwn(known, id)) into(extra)("must", "Standard not stated", "the sheet is new and its map.json does not say \"standard\": 3",
+      "Write \"standard\": 3 in map.json and look at the sheet again: it is then drawn by the new rules.");
+    return { findings: findings.filter(f => !REPLACED.has(f.kind)).concat(extra), known: {} };
+  }
+  const now = baseline.tally(extra);
+  for (const { kind, n, before: had } of baseline.worse(now, before)) {
     const rows = extra.filter(f => f.level === "must" && f.kind === kind);
     add("must", "Worse than before", `${kind}: ${n} now, ${had} when the sheet was last measured: ${rows.slice(0, 3).map(f => f.what).join("; ")}`,
       "An old sheet may keep its faults but not gain any. Undo the change that added this one.");
   }
-  return findings;
+  return { findings, known: now };
 }
+// tasks.js maps over sheets with this, so it takes options only when they are an object.
+const review = (source, options) => inspect(source, typeof options === "object" ? options : {}).findings;
 
-function print(world, findings, all) {
+const sum = kinds => Object.values(kinds).reduce((a, b) => a + b, 0);
+const byNumber = kinds => Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([kind, n]) => `${kind} ${n}`);
+
+function print(world, { findings, known }, all) {
   const total = level => findings.filter(f => f.level === level).length;
   console.log(`\n${world.id} · ${world.name} · ${count(total("must"), "thing")} to fix, ${total("look")} to look at`);
+  if (sum(known)) console.log(`${count(sum(known), "known fault")} that newer sheets may not have: ${list(byNumber(known), 5)}.\nTo list them: node tools/review.js ${world.id} --strict --all`);
   for (const [level, heading] of [["must", "MUST FIX"], ["look", "LOOK AT"]]) {
     const kinds = Map.groupBy(findings.filter(f => f.level === level), f => f.kind);
     if (kinds.size) console.log("\n" + heading);
@@ -1001,11 +1039,21 @@ async function overview({ lower, json }) {
     console.log(`\n${level === "must" ? "MUST FIX" : "LOOK AT"} at standard 3${" ".repeat(9)}sheets  faults`);
     for (const [kind, ns] of [...kinds].sort((a, b) => b[1].length - a[1].length)) console.log("  " + kind.padEnd(30) + String(ns.length).padStart(5) + String(ns.reduce((a, b) => a + b)).padStart(8));
   }
-  console.log(`\n${count(rows.length, "sheet")}, ${rows.filter(r => !Object.keys(r.must).length).length} with nothing that must be fixed.`);
-  const old = rows.filter(r => r.standard !== 3), before = baseline.read(), rose = old.filter(r => before[r.id] && baseline.worse(r.must, before[r.id]).length);
+  const before = baseline.read(), old = rows.filter(r => r.standard !== 3 && before[r.id]), rose = old.filter(r => baseline.worse(r.must, before[r.id]).length);
+  console.log(`\nFaults of each of the ${old.length} older sheets, the worst first`);
+  for (const r of old.filter(r => sum(r.must)).sort((a, b) => sum(b.must) - sum(a.must))) console.log(`  ${r.id.padEnd(40)}${String(sum(r.must)).padStart(5)}  ${byNumber(r.must).join(", ")}`);
+  console.log(`\n${count(rows.length, "sheet")}, ${rows.filter(r => !sum(r.must)).length} with nothing that must be fixed.`);
   for (const r of rose) console.log(`  ${r.id} is worse: ${baseline.worse(r.must, before[r.id]).map(w => `${w.kind} ${w.before} to ${w.n}`).join(", ")}`);
+  const fresh = rows.filter(r => !before[r.id] && r.standard !== 3);
+  for (const r of fresh) console.log(`  ${r.id} is new and does not say "standard": 3`);
   if (lower) baseline.write(baseline.settle(before, Object.fromEntries(old.map(r => [r.id, r.must]))));
-  if (rose.length) process.exitCode = 1;
+  if (rose.length || fresh.length) process.exitCode = 1;
+}
+
+// A sheet held to the rules it has to keep: all of them, or for an older one its own counts.
+function held(world, strict = false) {
+  const full = strict || world.geography.standard === 3 || !Object.hasOwn(known, world.id), seen = inspect(world, { full });
+  return { ...seen, findings: seen.findings.concat(full ? mould(world) : []) };
 }
 
 async function main() {
@@ -1015,22 +1063,20 @@ async function main() {
   if (values.library) return overview(values);
   if (values.help || !ids.length && !values.spec)
     return console.log("node tools/review.js SHEET... [--spec FILE] [--strict] [--json] [--all] [--quiet]\nnode tools/review.js --library [--lower]\n\n" +
-      "Lists what is wrong with a sheet. Exits with 1 when something must be fixed.\n--strict holds an older sheet to standard 3. --library counts each fault over every sheet,\nand --lower then writes the smaller counts to tools/review/baseline.json.");
+      "Lists what is wrong with a sheet. Exits with 1 when something must be fixed.\n--strict holds an older sheet to standard 3. --library counts each fault over every sheet,\nand --lower then writes the smaller counts to tools/review/baseline.json. No count is ever raised.");
   const { worlds } = compile({ ids, spec: values.spec, ...(values.tally ? { reliefTier: "none" } : {}) });
   if (!worlds.length) throw new Error("There is no sheet to review.");
   if (values.tally) return console.log(JSON.stringify(worlds.map(w => {
     const rows = [...review(w, { full: true }), ...mould(w)], of = level => baseline.tally(rows, level);
     return { id: w.id, standard: w.geography.standard, form: w.geography.archetype || w.geography.chart || "land", must: of("must"), look: of("look") };
   })));
-  const results = worlds.map(world => {
-    const full = values.strict || world.geography.standard === 3;
-    return [world, review(world, { full }).concat(full ? mould(world) : [])];
-  });
-  if (values.json) console.log(JSON.stringify(results.flatMap(([, f]) => f), null, 2));
-  else for (const [world, findings] of results) {
-    if (!values.quiet || findings.some(f => f.level === "must")) print(world, findings, values.all);
+  const results = worlds.map(world => [world, held(world, values.strict)]);
+  if (values.json) console.log(JSON.stringify(results.flatMap(([w, r]) => r.findings.concat(sum(r.known) ? { sheet: w.id, level: "known", kind: "Known faults", n: sum(r.known), kinds: r.known,
+    what: `${count(sum(r.known), "fault")} that newer sheets may not have`, fix: `node tools/review.js ${w.id} --strict --all lists them` } : [])), null, 2));
+  else for (const [world, seen] of results) {
+    if (!values.quiet || seen.findings.some(f => f.level === "must")) print(world, seen, values.all);
   }
-  if (results.some(([, f]) => f.some(x => x.level === "must"))) process.exitCode = 1;
+  if (results.some(([, r]) => r.findings.some(x => x.level === "must"))) process.exitCode = 1;
 }
 
 if (require.main === module) {
@@ -1039,4 +1085,4 @@ if (require.main === module) {
     process.exitCode = 1;
   });
 }
-module.exports = { review, marks, strokes };
+module.exports = { held, inspect, review, marks, strokes };

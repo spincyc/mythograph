@@ -233,29 +233,50 @@ function ground({ coast = [], lakes = [], ridges = [], hills = [] }) {
 
 // ---- high ground ----
 /**
- * A range along its own line. The crest wanders, spurs run down from it on both
- * sides, and its ends sink into hills.
+ * A range along its own line: not one wall but a file of massifs with saddles between them.
+ * Each massif stands a little across the line, so that where the range runs up the page the
+ * next one steps out beside it and does not stand on its head. The larger ones have a second
+ * crest behind the first. Spurs run down on both sides, and the ends sink into hills.
  *   passes   [[x, y, r]] leaves the crest open round a pass, for a road or a river
  *   spurs    0 for a bare wall
+ *   breadth  how far the massifs step aside and how wide the range is, 1 as usual
  * Returns { ridges, hills } to add to the land.
  */
-function range(points, { seed = 3, passes = [], spurs = 1, wander = 1 } = {}) {
-  const rnd = dice(seed), { move } = bend(seed, [[6 * wander, 52, 0], [2.6 * wander, 17, 0]]);
-  const crest = smooth(points, 9).map((p) => move(p)), out = { ridges: [], hills: [] };
-  let run = [], since = 14, hand = rnd() < 0.5 ? 1 : -1;
-  const close = () => { if (run.length > 1) out.ridges.push(thin(run, 0.8, false)); run = []; };
-  crest.forEach((p, i) => {
-    if (passes.some(([x, y, r = 14]) => dist(p, [x, y]) < r)) return close();
-    if (i) since += dist(p, crest[i - 1]);
-    run.push(p);
-    if (!spurs || i < 2 || i > crest.length - 3 || since < 27 / spurs + rnd(0, 9)) return;
-    const a = crest[i - 1], b = crest[i + 1], l = dist(a, b) || 1, lean = rnd(-0.45, 0.45), long = rnd(17, 34);
-    const n = [(-(b[1] - a[1]) / l) * hand, ((b[0] - a[0]) / l) * hand], v = [n[0] + ((b[0] - a[0]) / l) * lean, n[1] + ((b[1] - a[1]) / l) * lean];
-    out.hills.push(two([[p[0] + v[0] * 15, p[1] + v[1] * 15], [p[0] + v[0] * long, p[1] + v[1] * long]]));
-    since = 0;
-    hand = -hand;
-  });
-  close();
+function range(points, { seed = 3, passes = [], spurs = 1, wander = 1, breadth = 1 } = {}) {
+  const rnd = dice(seed), { move } = bend(seed, [[6 * wander, 52, 0], [2.6 * wander, 17, 0]]), out = { ridges: [], hills: [] };
+  const crest = smooth(points, 6).map((p) => move(p)), run = [0];
+  crest.slice(1).forEach((p, i) => run.push(run[i] + dist(crest[i], p)));
+  const total = run.at(-1), open = (p) => !passes.some(([x, y, r = 14]) => dist(p, [x, y]) < r);
+  // A point of the crest s along it and off to its side, with the way the range runs there.
+  const at = (s, off = 0) => {
+    const i = Math.max(1, run.findIndex((r) => r >= Math.min(s, total) - 1e-6)), a = crest[i - 1], b = crest[i], l = dist(a, b) || 1, t = (s - run[i - 1]) / (run[i] - run[i - 1] || 1), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+    return { p: [a[0] + (b[0] - a[0]) * t - u[1] * off, a[1] + (b[1] - a[1]) * t + u[0] * off], u, steep: Math.abs(u[1]) };
+  };
+  // Lays a crest, and leaves it open at the passes.
+  const lay = (line, into = out.ridges) => { let part = []; const close = () => { if (part.length > 1) into.push(two(thin(part, 0.8, false))); part = []; }; for (const p of line) if (open(p)) part.push(p); else close(); close(); };
+  const spur = (s, off, hand, long) => {
+    const { p, u } = at(s, off), lean = rnd(-0.5, 0.5), v = [-u[1] * hand + u[0] * lean, u[0] * hand + u[1] * lean], down = (d) => [p[0] + v[0] * d, p[1] + v[1] * d];
+    if (long > 22 && rnd() < 0.6) lay([down(1), down(long * 0.4 + rnd(-1, 2)), down(long * 0.62)]);
+    lay([down(long * 0.66), down(long * 1.15)], out.hills);
+  };
+  let hand = rnd() < 0.5 ? 1 : -1;
+  for (let from = 0; from < total - 4;) {
+    let to = from + rnd(46, 84);
+    if (total - to < 34) to = total;
+    const { steep } = at((from + to) / 2), long = to - from, step = (3 + 10 * steep) * breadth, side = hand, n = Math.max(3, Math.round(long / 7));
+    // It starts on one side of the line and ends on the other, a little past where the next begins.
+    const off = (s) => side * step * (1 - (2 * (s - from)) / long), start = Math.max(0, from - 5 * steep), end = Math.min(total, to - 7 + 9 * steep);
+    lay(times(n + 1, (i) => { const s = start + ((end - start) * i) / n; return at(s, off(s) + rnd(-1.4, 1.4)).p; }));
+    if (long > 54 && rnd() < 0.8) {
+      const a = from + long * rnd(0.12, 0.3), z = a + long * rnd(0.34, 0.5), back = (rnd() < 0.5 ? 1 : -1) * rnd(17, 24) * breadth, m = Math.max(2, Math.round((z - a) / 7));
+      lay(times(m + 1, (i) => { const s = a + ((z - a) * i) / m; return at(s, off(s) + back + rnd(-2, 2)).p; }));
+    }
+    if (spurs) for (let s = from + rnd(6, 14); s < to - 5; s += rnd(15, 27) / spurs) { spur(s, off(s), hand, rnd(18, 36) * breadth); hand = -hand; }
+    if (to < total) lay([at(to - 6, off(to - 6)).p, at(Math.min(total, to + 6), side * step).p], out.hills);
+    // Mostly the next steps out the same way, as ranges do. Now and then it steps back.
+    hand = rnd() < 0.72 ? side : -side;
+    from = to;
+  }
   const [a, b, y, z] = [crest[0], crest[1], crest.at(-2), crest.at(-1)], past = (p, q, k) => { const l = dist(p, q) || 1; return [q[0] + ((q[0] - p[0]) / l) * k, q[1] + ((q[1] - p[1]) / l) * k]; };
   out.hills.push(two([past(b, a, 7), past(b, a, 21)]), two([past(y, z, 7), past(y, z, 21)]));
   return out;

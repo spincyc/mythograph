@@ -30,6 +30,7 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `shape(points, kind, tint, hatch)` | One filled outline. Kinds: `masonry`, `cutaway`, `interior`, `roof`, `foundation`, `water`, `glass`, `metal`, `scaffold`. Hatches: `brick`, `diagonal`, `cross`, `horizontal`, `wave`. |
 | `line(points, weight, kind, minZoom)` | A stroke over everything. Kinds: `wall`, `shaft`, `deck`, `cable`, `rail`, `canal`, `guide`. |
 | `stroke(points, kind, tint)` | A line drawn as a thin shape, so later shapes cover it |
+| `belongs(journey, ...parts)` | Parts that light up when a reader chooses this journey, or one of a list, on a sheet with standard 3. With the title of a volume, parts that wait until the reader has come so far |
 | `group(...parts)`, `place(part, x, y, { scale, flip, turn })` | Join parts; move one drawn about its own origin |
 | `box`, `ring`, `arc`, `turned`, `offset` | Point lists: a rectangle, an ellipse, part of one, a turned list, a parallel line |
 | `smooth(points, step, closed)`, `rough(points, { amp, seed })` | A curve through points; an outline made ragged |
@@ -83,7 +84,7 @@ Give a named person one sign that the book gives them, at 24 units or more. A cr
 
 | Call | Gives |
 | --- | --- |
-| `flat(box, bounds)`, `conic(box, bounds)`, `polar([x, y], r, { edge, up })` | A projection fitted to a box: plain degrees for a strip of the world, Lambert's cone for a country, a view down on a pole. `p.at(lon, lat)` is a point on the sheet. |
+| `flat(box, bounds)`, `conic(box, bounds)`, `polar([x, y], r, { edge, up })`, `globe([x, y], r, { lon, lat })` | A projection fitted to a box: plain degrees for a strip of the world, Lambert's cone for a country, a view down on a pole, the world as a ball with one place in the middle. `p.at(lon, lat)` is a point on the sheet. On a globe `p.seen(lon, lat)` says whether the place is on the near side, and `shores()` and `streams()` leave out the far side. |
 | `scale(p, distance)` | `geography.scale` for that projection, with a true width |
 | `trace(file, bounds, { reach, islands, names })` | Coasts and rivers from a Natural Earth GeoJSON file, cut to the bounds and simplified, in degrees |
 | `shores(p, outlines, { box })`, `streams(p, lines, { box })` | Those outlines and rivers put on the sheet and cut to a box, for `land.coast` and `land.rivers` |
@@ -91,7 +92,7 @@ Give a named person one sign that the book gives them, at 24 units or more. A cr
 | `panel(x0, y0, x1, y1)` | The box of one panel of a sheet split by `geography.panels` |
 | `range(points, { rows })`, `wood(outline, clearings)`, `town(at, { cols, rows, skip, civic })` | Short ridges along a line, a forest with clearings, a town of street blocks for `land.blocks` |
 | `pins(p, places, { nudge, most })` | `at`, the point of every place with `real_geo`, and `moved`, a list of those you nudged and by how far. A nudge over 14 units is refused |
-| `contradictions(relations, at)` | What the drawing gets wrong. A relation is `{ from_id, to_id, bearing, distance, unit }`. A bearing may be 60 degrees out. Distances in one unit are compared with each other |
+| `contradictions(relations, at, { names, notes })` | What the drawing gets wrong. A relation is `{ from_id, to_id, bearing, distance, unit }`. A bearing is `NE` or `north-east`, in any letter case, and may be 60 degrees out. Distances in one unit are compared with each other. An id that is neither in `at` nor in `names` is a fault. `notes` collects what could not be tested |
 | `rose(x, y, r, { kind })`, `bar(x, y, width)`, `plaque(x, y, w, h, { kind })` | A compass (`star`, `wind`, `needle`), a scale bar, and a title piece (`plate`, `scroll`, `stone`) |
 | `seaMark(kind, x, y, { scale, flip })` | One of `serpent`, `whale`, `galleon`, `longship`, `dhow`, `kraken`, `gulls`, `whirl`. Two are plenty for a sheet, and sibling maps should not share them |
 | `swords(x, y, r)`, `flag(x, y)`, `volcano(x, y)` | Marks for a battle, a camp and a burning mountain |
@@ -107,7 +108,7 @@ Invented ground with the character of a surveyed coast. Give a few points and a 
 | `ground(land)` | What the other calls ask about the land: `dry`, `inland`, `high`, `shore`, `bank` |
 | `river(points, { on, into, swing })` | A river that wanders more as it nears the sea and ends on the shore, or in the river `into` |
 | `delta(mouth, toward, { size, arms })` | `limb` for the coast, `arms` for the rivers, `flats` for the marsh |
-| `range(points, { passes, spurs })` | `ridges` and `hills` for one range. A pass is `[x, y, width]` |
+| `range(points, { passes, spurs, breadth })` | `ridges` and `hills` for one range: a file of massifs, each a step aside of the last. A pass is `[x, y, radius]`. Set its title 30 to 40 units off the line |
 | `lake`, `cover(points, { patches })`, `ice` | A lake; a wood, marsh or desert with an uneven edge; pack ice |
 | `beside(line, { off, from, to })` | A soft line beside a coast, range or river, for a title to follow |
 | `harbour(on, [x, y])` | The nearest point of the shore, for a port |
@@ -148,19 +149,33 @@ console.log(built.report);
 | `families` | The order of the houses from left to right, as a wish |
 | `pins` | `{ id: { x, row } }`. `x` runs from 0 to 1 across the sheet, and `row` counts down inside the band. Two to four are plenty |
 | `heroes`, `colors`, `houseNames` | The solid cards, the colour of each house, a shorter name for the key |
-| `scope` | `{ houses, people, volumes, without }` cuts one lineage or some volumes out of a large cast. Give the sheet its own `id` and `name` |
+| `composition` | `"bands"`, the default, stacks ages or worlds down the sheet. `"facing"` sets two houses against each other, with `side: "left"`, `"middle"` or `"right"` on each band. `"fan"` puts one person in the middle of all the others |
+| `hub` | For a fan: the person in the middle. Everyone needs a path of ties to them. A fan needs no bands |
+| `join` | `{ "made by": ["creation", "eugenics"] }` gives several kinds of tie one sign and one line in the key. Only kinds that mean nearly the same may share a word: `ALIKE` in `tools/review/joins.js` lists them |
+| `omit` | `{ id: "why this person is not on the sheet" }`, at least three words each. “Not needed here” is no reason |
+| `scope` | `{ houses, people, volumes, why }` cuts one lineage out of a large cast. `why` says which one, and where the others are |
+| `scope` | `{ houses, people, volumes }` cuts one lineage or some volumes out of a large cast. Give the sheet its own `id` and `name` |
 | `rest`, `focus` | Kinds or link ids to draw at rest, or to keep for focus |
-| `keep` | People to show although no tie of descent, marriage or succession holds them |
+| `keep` | People to show although no tie at rest holds them |
 | `emblems` | `[{ id, marks }]`, with the id of an emblem in the sources |
 | `lens` | `"volumes"` or `"eras"`. A group of several volumes gets a volume lens |
 | `via` | `{ linkId: points }`, your own bends for one link |
 | `seed`, `runs`, `effort` | Another seed gives another arrangement. The same input always gives the same sheet |
 
-Bonds, oaths, patronage, vows, possession and counterparts are company, not descent. They wait until the reader chooses a person, and then appear as light arcs with their words. Someone tied to the tree only by company is left off. `report` lists who was left off and why, the crossings, the size of each unconnected family (`islands`) and any note that found no room.
+Bonds, oaths, patronage, vows, possession and counterparts are company, not descent. They wait until the reader chooses a person, and then appear as light arcs with their words. Nobody is left off in silence. For someone tied to the tree only by company, name the tie in `rest`, put the person in `keep`, or give the reason in `omit`. `report` lists who was left off and why, the kinds in the key and those that wait for focus (`onFocus`), the crossings, the size of each unconnected family (`islands`) and any note that found no room.
 
-The builder refuses a sheet on which one line lies on another, or runs through a card, a band title or a sign. It also refuses a tree that is too tall or too wide. Split such a tree by lineage with `scope`.
+The builder refuses a sheet on which one line lies on another, or runs through a card, a band title or a sign. It also refuses a tree that is too tall or too wide. Split such a tree by lineage with `scope`. It stops as well at these:
 
-`arrange` in `tree.js` is the layout alone, and `auditLinks` in `route-links.js` checks any set of lines.
+- A name in the layout that the sources do not hold.
+- Someone who is their own child or forebear, is born to two couples or has three parents by birth. A second story about a birth is fine when it is marked `disputed`, `inferred` or `false-belief`.
+- More than seven kinds of tie in the key. The rarest kinds wait for focus by themselves when that leaves nobody without a tie. Otherwise use `join` or `focus`.
+- A plate with fewer than half of its ties at rest.
+
+Choose the composition for the work. A dynasty over many ages wants bands, a feud or a marriage of two worlds wants houses that face each other, and a book about one person wants a fan. Do not give every work the same one.
+
+The sign of a tie stands once on the line its arms share, or once on every arm. `figureOf`, `oneFigure`, `kindsOf` and `unsigned` in `atlas/render/genealogy.js` say which links are drawn as one line, which kinds share a sign and which arms have none. Any check of a tree should ask them.
+
+`arrange` and `fan` in `tree.js` are the layouts alone, and `auditLinks` in `route-links.js` checks any set of lines, at any angle.
 
 ### sheets/timeline.js
 
@@ -180,20 +195,57 @@ console.log(built.report);
 | Option | What it does |
 | --- | --- |
 | `form` | `"chronicle"`, `"cycle"` or `"braid"`. By default what the sheet recommends |
-| `tints` | A colour for each track, region or actor |
+| `tints` | A colour for each track, region, actor or tour |
+| `picture` | A painting in place of the bands and the ruler. See [below](#a-timeline-as-a-painting) |
 | `lead` | The few links that carry the argument, drawn heavy |
 | `major` | The few events to set large. By default what the sources call major |
 | `breaks` | Eras after which years are passed over |
-| `omit`, `names` | Ids to leave out, and shorter names by id |
+| `omit` | `{ id: "why it is not on the plate" }` for an event, span, link, track or era. An era takes its events with it |
+| `names` | `{ id: "shorter name" }`. It is the name in the sources with words left out, in the same order |
 | `threads` | For a braid: `[{ id, label, entities, region, weight, color, ends }]`. A thread follows the entity it is named after, or the ones in `entities`. `ends`, such as `"death"`, cuts it at its last event |
 | `regions` | For a braid: `[{ id, label, tint }]`, the sides the threads belong to |
 | `knots`, `lasts` | For a braid: which events are knots, and `{ eventId: [t0, t1] }` for those that last |
 
-A person counts at an event only when the sources say they were there. Someone with the role `subject`, `teller` or `descendant` gets no lifeline through it.
+A person counts at an event only when the sources say they were there. Someone with the role `subject`, `teller`, `mentioned` or `descendant` gets no lifeline through it, even when `entity_ids` names them too.
 
-When an era holds too much, its lesser dates wait for a closer view first. Then runs of small events are gathered under one numbered mark, and a line at the foot names each of them. If that is still too much, the builder refuses the sheet and says which era is too full. It also refuses an event dated outside its era, and a thread tied into a knot after its end.
+When an era holds too much, its lesser dates wait for a closer view first. Then runs of small events are gathered under one numbered mark, and a line at the foot names each of them. If that is still too much, the builder refuses the sheet and says which era is too full. It also refuses an event dated outside its era, anything drawn outside the era it belongs to, a thread tied into a knot after its end, and a name in the layout that the sources do not hold.
 
 `report` lists the numbered marks, any link without its words and, for a braid, how often threads cross.
+
+#### A timeline as a painting
+
+A chronicle or a cycle can be one painted picture with a line that runs through it. You draw the scene, as for a cutaway, and lay the line. You also say where each event stands on it. The words, the links and the tours still come from the sources. The model is [`tools/generators/pirate-freedom/timeline.js`](../tools/generators/pirate-freedom/timeline.js).
+
+```js
+const PATH = [[694, 328], [360, 325], [152, 336], [124, 424], [270, 508], [660, 501]]; // from the first event to the last
+const built = timelineSheet("pirate-freedom", "pirate-freedom-timeline", {
+  lead: ["tl-lnk-11"], major: ["pf-abbot-gate"], tints: { "pf-life": "#26315f" },
+  picture: {
+    path: PATH,
+    scene: (marks, line) => group(sky(), garden(), sea(), lifeline(line, marks)),
+    events: {
+      "pf-nj-cuba": { on: [656, 326], wrap: 20 },
+      "pf-abbot-gate": { on: [216, 324], x: 263, wrap: 22 },
+      "pf-stolen-chicken": { on: [308, 505], wrap: 17 },
+    },
+    eras: { "boyhood-cuba": { at: [168, 74] } },
+    links: { "tl-lnk-11": { via: [[640, 411], [1172, 520]], painted: true, at: [1068, 757] } },
+    titles: { "The Brother": { at: [700, 106], size: 36, kind: "polity" } },
+  },
+});
+```
+
+| In `picture` | What it is |
+| --- | --- |
+| `path` | The corners of the line, from the first event to the last. The kit rounds them |
+| `scene` | `(marks, line) => part`. It paints everything that is not a word. `lifeline(line, marks)` from `scene.js` paints the line and a round mark for each event |
+| `events` | One entry for every event. `on` is a point near the line, and the mark goes to the nearest point of the line. The name hangs under the mark, `wrap` letters to a line. `x` moves its middle, `y` its upper edge, and `up: true` sets it above |
+| `eras` | Where the name of an era stands: `{ at, size, angle }` |
+| `links` | `via` leads a link through points of your own. Without it the link bows round the names. For a lead, `at` and `angle` set its words, and `painted: true` says that the scene already holds the line |
+| `titles` | The title and every other word, as in `places.titles` |
+| `horizon` | As in a cutaway |
+
+Every link that is not a lead stays off the plate until someone chooses one of its events. A tour colours the line from stop to stop. Give the tours their colours in `tints`. The builder refuses an event without a place, a mark far from the line, a name that runs into the frame and two names set over each other. A painting has no bands, so `spans` and `axis_marks` are not drawn, and `report.unpainted` lists the spans. The plate may weigh as much as a cutaway.
 
 ### sheets/land.js
 
@@ -215,16 +267,27 @@ console.log(built.report);
 
 | Option | What it does |
 | --- | --- |
-| `ground` | The land. It may also hold `gorges` for `groundFaults` |
+| `ground` | The land. It may also hold `gorges` for `groundFaults`, and `theaters`, the ids of those that it shows. A place of any other theater, or of a kind such as `orbit` or `dream`, needs an inset |
 | `at`, or `project` and `nudge` | Where places stand: points, or a projection that places all with `real_geo` |
 | `roads` | `{ id or name, kind, through }`. `through` mixes place ids and points |
 | `features` | A title for each named feature: `at`, or `along` a line, with `size` and `wrap`. `false` leaves it out |
 | `legs` | `{ connection_id: { via, mode, off } }`, for the few legs that need it |
 | `story` | One stretch of one journey, drawn on the plate, with 4 to 7 captions at its turning points |
-| `march` | `{ unit, widest, columns: [{ from, to, tint }] }`. Each visit gives `count: { value, said }`. All columns share one scale. The band is solid where the text gives a number and hatched between. It needs 5 counts |
-| `battles`, `arrows` | A mark with a date, and a sweep with words |
+| `march` | `{ unit, widest, columns: [{ from, to, tint, name }], counts: { visit_id: { value, said, why, source } } }`. All columns share one scale. The band is solid where the text gives a number and hatched between. Each column needs 5 counts. Columns of two colours need a `name` for the key |
+| `battles`, `arrows` | A mark with a date, and a sweep with words. Both need `source` |
 | `insets` | `{ title, box, ground, at }`: framed ground of its own for another scale or another world. `ground` is land, `"void"` or `"dream"`. A leg between it and the map becomes a break |
 | `block`, `scale`, `compass`, `marks`, `scene` | The title piece, the scale or a sentence about it, a compass, sea marks, and parts of your own |
+
+**Everything the plate says is held against the sources.**
+
+- `source` is the id of an event, scene or visit. The text may give no number and no name that this record does not have, and must share a word with it. Without `source`, give `locator` and `refs`, and leave numbers out.
+- A count must stand in the note of its visit, or of the record in `source`, in figures or in words. There it is judged against the book.
+- A host that grows needs `why`, in the words of the note, such as `"with the corps of the north"`. The caption prints it.
+- A caption may use its own words, but no number or name that the note does not give.
+- An id that the sources do not have is a fault wherever the layout names one.
+- `report.proofs` lists each text with its source. `report.notes` lists what a person should check.
+
+`writeLand` runs `tools/review.js` on the finished sheet and writes nothing if it finds a fault that must be fixed. So do `writeCity`, `writePhases`, `writeBoard`, `writeCutaway`, `writeGenealogy` and `writeTimeline`. Pass `{ draft: true }` to look at a sheet while you draw it. A draft cannot go into `data/`.
 
 Names keep off coasts, rivers, roads and each other. The choice is made once, here, and saved as each place's `offset`. `report.faults` should be empty before the sheet is published. `report.numbers` gives the wrong legs, the names still on a shore and the usual bend of the rivers.
 
@@ -252,6 +315,8 @@ const { titles, missing } = plan.titles();
 - Landmarks are `church`, `temple`, `palace`, `keep`, `tower`, `hall`, `theatre`, `arena`, `barracks`, `mound`, `steps`, `house` or `monument`.
 - `terraces`, `piers`, `grid`, `fields`, `suburb` and `land` are in the comment at the head of the function.
 - A bridge appears wherever a street crosses water.
+- With `land`, a canal or a wet ditch opens into the sea along the shore, between two short arms of stone.
+- By night, light lies on the streets and on the house fronts beside them. `lamps` is its colour.
 - `plan.walk(a, b)` finds a way through the streets, gates and bridges, or gives `null`. `plan.along(a, b)` gives the wall between two points.
 - `plan.faults` names what contradicts itself, such as a street that goes through the wall with no gate. It should be empty.
 - `draw({ plain: true, loss: ["old"] })` gives a small plan with a burnt quarter. House walls that do not fit the `budget` wait for a closer view.
@@ -310,7 +375,19 @@ Each is a picture that carries a claim. An entry may carry `id`, `name`, `note`,
 | `tornTrunk({ at, height, halves })` | One stock torn in two, with the boughs of each half. A bough can be `withered`. |
 | `roster({ box, volumes, members })` | A company that shrinks. It counts who is left in each volume. |
 
-`meaning(marks)` lets a mark say what it means and not which colour it has. Give a key item `means` and a `tint`, and give the marks the same `means`. A card without `means` keeps the colour of the paper. It throws when a colour says something else than the key. `misprints(marks, { title })` returns `faults` (a heading that counts wrong, an arrow that says nothing, words about the screen, a title box on the frame, a card over a sign) and `looks` (more than eight boxes of one size).
+`meaning(marks)` lets a mark say what it means and not which colour it has.
+
+- Give a key item `means` and a `tint`, and give the marks the same `means`. It throws when they disagree.
+- Every mark in a colour needs `means`: a card, dot, link, word, drawn shape or emblem. `ink` is the neutral tint.
+- `meant(marks, "oath")` gives `means` to all the coloured marks of a drawn part. `meant(marks, { blue: "alive", red: "dead" })` does it for each colour.
+- A word printed in the colour can stand in for a key item: `{ mark: "text", text: "Eterne", tint: "gold", explains: "eterne" }`.
+- One colour may mean two things only if their marks differ in shape or line.
+
+`misprints(marks, { title, cycles })` returns `faults` and `looks`.
+
+- A heading with a number lists what it counts, by id or by the words printed: `counts: ["relic-bow", "relic-cloud"]`. A heading with two numbers takes two lists. A bare number is refused.
+- Arrows that close a ring say that the last thing leads back to the first. `cycles: { mark_id: source_id }` names the source that says so. Otherwise leave the last arrow out.
+- It also finds an arrow that says nothing, words about the screen, a title box on the frame, and a card over a sign. More than eight boxes of one size are worth a look.
 
 ### sheets/board.js
 
@@ -322,7 +399,8 @@ const built = boardSheet("wizard-knight", "wizard-knight-oaths", {
   cartouche: [218, 116],
   omit: { "lens-surface-knight": "a way of reading, not a thing" },
   marks: ({ item, chain }) => [
-    ...custodyRibbon({ ...chain("cust-eterne", spots), tint: "gold" }),
+    ...meant(custodyRibbon({ ...chain("cust-eterne", spots), tint: "gold" }), "eterne"),
+    { mark: "text", at: [444, 184], text: "Eterne", tint: "gold", explains: "eterne" },
     { mark: "dot", at: [148, 404], r: 5, means: "oath", ...item("oath-disiri") },
   ],
 });
@@ -330,6 +408,7 @@ const built = boardSheet("wizard-knight", "wizard-knight-oaths", {
 
 - `item(id)` gives the name, note, locator and refs. `chain(id, spots)` gives the stops of a custody ribbon, one spot for each hand.
 - Every item, motif and chain in the scope is drawn, or has its reason in `omit`.
+- Words keep to the sources. A mark with the id of an item says what the item says. Any other text that names somebody or gives a number needs `source`, the id of a record that says so. `report.told` sets such words beside their record, and `report.ownWords` lists the words that rest on none.
 - `report` lists the looks, the links that are not drawn and the tour stops that lost their mark.
 
 ### sheets/cutaway.js
@@ -338,16 +417,23 @@ const built = boardSheet("wizard-knight", "wizard-knight-oaths", {
 
 ```js
 const built = cutawaySheet("wizard-knight", "wizard-knight-worlds", {
-  scene, cartouche: [1236, 86],
+  scene, cartouche: [1216, 108], // the middle of the title piece
   worlds: { "1 · Elysion": 52, "2 · Kleos": 134 },
   places: { "round-tower": { thing: [1150, 328, 20, 48], side: "left" } },
-  figures: [{ entity: "valfather", look: ["horned helm"], height: 58 }],
+  figures: [{ entity: "valfather", look: ["horned helm"], at: [612, 304], height: 58 }],
+  captions: [{ text: "Escan kneels and Able stands", source: "w2-escan/niflheim", at: [556, 913] }],
 });
 ```
 
 - `thing` is the box of what the place names. The marker stands beside it, with a short tick. Use `at` for a stretch of ground.
-- `figures` lists who is drawn and the words of the sources that say how they look. `report.figures` gives the locator.
-- It refuses rectangles of water or ground, a marker on its thing, a title box on the frame, a scale bar on a sheet that is not to scale, a named figure under 24 units, and one creature drawn twice in one pose. List a building in `buildings` when its cellar floor is a rectangle.
+- `figures` lists who is drawn, the ground under their feet, and the words of the sources that say how they look. `report.figures` gives the locator. The builder finds every engraved figure in the scene by itself. It refuses a marker on one, and a height that is not the height drawn.
+- `titles` are names of places in the sources. What somebody does is a caption with its `source`, and stands within 220 units of the place where it happens.
+- `name` in a place is a shorter form of its name, for a sheet of one building: `Sail locker` for “Sail locker of the Castillo Blanco”.
+- `tours: { "wall/gold": "guzmans-cabin" }` makes a journey of each reading tour in the view. Each stop stands at the place where it happens. `ways: [[from, to, [[x, y]]]]` gives the bends between those places. `report.unwalked` lists the stops that have no place. `report.elsewhere`, printed as LOOK when the sheet is written, lists the stops that stand somewhere other than their scene. A stop may stand where its scene is remembered or told of, if its words say so.
+- `omit` gives a reason for each place: `{ id: "why it is not drawn" }`.
+- `captions` say what happens where. They are held against their `source`, as on a map. Three to seven are enough.
+- The title piece is part of the drawing and is set in type of 11 or more. `block: { kind: "open" }` leaves its plaque away and sets the words on a quiet sky.
+- It refuses rectangles of water or ground, a marker on its thing, a title box on the frame, a scale bar on a sheet that is not to scale, a named figure under 24 units, and one creature drawn twice in one pose. It also refuses a marker on a figure, ground that ends in an upright cut, a bare slab, and icicles that are all one drawing. List a building in `buildings` when its cellar floor is a rectangle.
 
 ### paths.js, emblems.js, scene.js and palette.js
 
@@ -361,7 +447,7 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 
 #### scene.js
 
-`atmosphere`, `mist`, `pool`, `shaft` and `rays` are air and light. `terrain`, `sward` and `cavern` are ground with lit and shaded slopes. `pondOn` lays water in a hollow, `stream` runs it along rock, and `shoreline` lets land go under it. `steps` names a stack of worlds.
+`atmosphere`, `mist`, `pool`, `shaft` and `rays` are air and light. `terrain`, `sward` and `cavern` are ground with lit and shaded slopes. `pondOn` lays water in a hollow, `stream` runs it along rock, and `shoreline` lets land go under it. `icicles` hangs ice from a roof in clusters, each piece different. `steps` names a stack of worlds. `lifeline(line, marks, { tint, edge, ink, width })` is the line of a [painted timeline](#a-timeline-as-a-painting), with its marks.
 
 #### palette.js
 
@@ -386,6 +472,8 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 | --- | --- |
 | `finish(sheet)` | The last line of a generator: writes the folder and `picture.svg`, and prints the plate's weight against its limit |
 | `writeSheet(dir, sheet)` | Tidies the scene, checks the sheet and writes it. It refuses, and writes nothing, if an id, name, note or source (HTTP/HTTPS URL or printed citation) is missing, a place is off the sheet or on top of another, a route names an unknown stop, or an elevation leg has no passage. |
+| `merge(part, { crisp, tiny, reach })` | Strokes of one color joined into one path where nothing lies between them, and straight steps for what is too small to show a curve. For a picture of many small people |
+| `lean(part, { off, under })` | The same shapes with fewer points, before `tidy()`: a sheet full of figures loses a fifth of its weight |
 | `faults(sheet)`, `tidy(part)`, `weigh(spec)`, `picture(spec)`, `LIMIT` | The checks alone; rounding and joining strokes; the plate's bytes; the picture; base limits in KiB (`LIMIT.land` is 48 KiB; `tools/build.js:plateLimit()` and `tools/review.js` raise land maps with `geography.structures` or `geography.lines` to 128 KiB) |
 | `node tools/kit/sheet.js [out.jpg]` | The contact sheet |
 

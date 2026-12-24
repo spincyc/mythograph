@@ -583,6 +583,8 @@ function migrate(v1, unitTable) {
     e.scene_id = `scn-${e.id}`;
     const scene = clean({
       id: e.scene_id, ...first, order: e.reading_order, story_order: e.story_order, title: e.name,
+      // Version 1 named the main place first.
+      place_id: e.place_ids?.length > 1 ? e.place_ids[0] : undefined,
       place_ids: e.place_ids, no_place: e.no_place, other_places: e.other_places,
       entity_ids: [...new Set(list(e.people).map((p) => p.entity_id).filter(Boolean))],
       locator: e.locator, refs: e.refs.filter((ref) => unitAt.has(ref)),

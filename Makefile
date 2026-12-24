@@ -2,7 +2,8 @@ SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
 .DEFAULT_GOAL := site
 .DELETE_ON_ERROR:
-NODE ?= node
+# Low priority, so that a full run leaves the machine usable.
+NODE ?= nice -n 10 node
 PYTHON ?= python3
 # Several suites each load the entire corpus or start Chromium. Keep their
 # subprocesses bounded while Make also runs the independent sheet jobs.
@@ -60,7 +61,7 @@ $(FONT_FILES) &: $(FONTS) engine/assets.js $(BUILDER)
 	@$(EMIT) fonts $(SITE)
 $(BUILD)/worlds/%.json: $(COMPILER) tools/emit.js
 	@$(EMIT) world $@ $*
-$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js $(wildcard tools/review/*) tools/tasks.js tools/type.js
+$(BUILD)/checks/%.ok: $(BUILD)/worlds/%.json $(RENDER) $(COMPILER) $(BUILDER) $(FONTS) tools/check.js tools/export.js tools/review.js $(wildcard tools/review/*) $(wildcard tools/kit/*.js tools/kit/sheets/*.js) tools/tasks.js tools/type.js
 	@$(EMIT) check $@ $* $^ >/dev/null
 $(SITE)/thumbs/%.svg.json: $(BUILD)/worlds/%.json $(RENDER) $(BUILDER)
 	@$(EMIT) thumb $@ $*
@@ -91,6 +92,17 @@ dist/plates-%.tar.zst: $(BUILD)/worlds/%.json $(RASTER) $(RENDER) tools/package.
 	tar --format=gnu --sort=name --mtime=@0 --mode=u=rwX,go=rX --owner=0 --group=0 --numeric-owner \
 	  -I "zstd -10 -T1 -q" -cf $@ -C .scratch/plates -- $*
 	zstd -tq $@
+
+# These load the whole library or start browsers. One runs at a time, at low priority, and
+# none starts while agents are reading, judging or drawing, unless FORCE=1.
+HEAVY := check check-sheets check-register review-library test browser-checks verify depth-audit merge-patches site budgets release-bundles plate-packs
+ifneq ($(filter $(HEAVY),$(or $(MAKECMDGOALS),site)),)
+ifeq ($(MAKELEVEL)$(FORCE),0)
+ifeq ($(shell [ -f .build/research-until ] && [ "$$(cat .build/research-until)" -gt "$$(date +%s)" ] && echo yes),yes)
+$(error Research is going on until $(shell date -d @$$(cat .build/research-until) +%H:%M) at the latest. Check only your own sheets now: node tools/check.js --id ID. FORCE=1 runs $(MAKECMDGOALS) anyway)
+endif
+endif
+endif
 
 .PHONY: status check check-sheets check-register check-sources check-fitness check-verdicts check-citations review-library test browser-checks verify tasks depth-audit merge-patches site budgets release-bundles plate-packs clean
 status:

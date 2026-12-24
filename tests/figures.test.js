@@ -133,10 +133,10 @@ test("a cutaway with the faults of the review is refused", () => {
   const wrong = misdrawn({
     data,
     geography: { structures: [{ kind: "water", points: rect(100, 500, 400, 80) }, { kind: "foundation", points: rect(600, 600, 500, 60) }], cartouche: [60, 60], axis: {}, scale: { label: "Not to scale" } },
-    places: { settlements: { "The Gate": { at: [310, 310] } } }, things: [{ name: "The Gate", box: [300, 300, 40, 60] }],
-    figures: [{ name: "Tiny", look: ["a long sword"], height: 12 }, { name: "Setr", look: ["blue"], height: 60, beast: "dragon", pose: "soar" }, { name: "Grengarm", look: ["black"], height: 60, beast: "dragon", pose: "soar" }],
+    places: { settlements: { "The Gate": { at: [310, 310] }, "The Hall": { at: [702, 270] } } }, things: [{ name: "The Gate", box: [300, 300, 40, 60] }],
+    figures: [{ name: "Valfather", look: ["horned helm"], at: [700, 304], height: 58 }, { name: "Tiny", look: ["a long sword"], height: 12 }, { name: "Setr", look: ["blue"], height: 60, beast: "dragon", pose: "soar" }, { name: "Grengarm", look: ["black"], height: 60, beast: "dragon", pose: "soar" }],
   }).join("\n");
-  for (const fault of [/the water at .* plain rectangle/, /the ground at .* plain rectangle/, /marker of The Gate stands on the thing/, /not to scale and carries a scale bar/, /title box runs through the frame/, /Tiny is 12 units high/, /Grengarm and Setr are the same drawing/]) assert.match(wrong, fault);
+  for (const fault of [/the water at .* plain rectangle/, /the ground at .* plain rectangle/, /marker of The Gate stands on the thing/, /not to scale and carries a scale bar/, /title box runs through the frame/, /marker of The Hall stands on Valfather/, /Tiny is 12 units high/, /Grengarm and Setr are the same drawing/]) assert.match(wrong, fault);
   // A cellar floor inside a listed building may be a rectangle.
   assert.deepEqual(misdrawn({ geography: { structures: [{ kind: "foundation", points: rect(600, 600, 500, 60) }] }, buildings: [[590, 400, 520, 270]] }), []);
   const { at } = beside([300, 300, 40, 60], "right");
@@ -145,14 +145,84 @@ test("a cutaway with the faults of the review is refused", () => {
   assert.ok(x >= 34 && y >= 34);
 });
 
+test("ground that is cut off, bare slabs, stamped icicles and small type are refused", () => {
+  const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], of = (structures, more) => misdrawn({ geography: { structures }, ...more }).join("\n");
+  const drawn = (...parts) => K.group(...parts).structures;
+  // The shore of the review stopped at x 930 as if cut with a knife.
+  const cut = S.terrain([[930, 660], [980, 648], [1034, 636], [1112, 590], [1196, 592]], { foot: [[930, 700], [1090, 694], [1196, 612]] });
+  assert.match(of(drawn(cut)), /upright cut \d+ high at 930/);
+  // The same shore, running out to a thin edge, or carried on by the next slope, is right.
+  assert.equal(of(drawn(S.terrain([[846, 711], [930, 676], [1034, 636], [1112, 590], [1196, 592]], { foot: [[846, 713], [1090, 696], [1196, 604]] }))), "");
+  assert.equal(of(drawn(cut, S.terrain([[840, 640], [900, 650], [990, 655]], { foot: [[840, 720], [990, 712]] }))).includes("at 930"), false);
+  assert.equal(of(drawn(S.terrain([[14, 600], [700, 560], [1386, 610]], { foot: 940 }))), "", "the edge of the plate may be upright");
+  // A great wall is upright too, and stands in buildings.
+  assert.match(of([{ kind: "facet", tint: "#8a7a52", points: rect(300, 500, 420, 90) }]), /bare rectangle/);
+  assert.equal(of([{ kind: "facet", tint: "#8a7a52", points: rect(300, 500, 420, 90) }], { buildings: [[300, 480, 420, 120]] }), "");
+  const stamped = K.times(9, (i) => ({ kind: "facet", tint: "#a9cbe0", points: [[200 + i * 90, 850], [203 + i * 90, 870 + (i % 4) * 5], [206 + i * 90, 850]] }));
+  assert.match(of(stamped), /9 spikes hang in a row at 850/);
+  const roof = S.broken([[10, 868], [640, 844], [1390, 854]], { rough: 9, seed: 31 }), ice = drawn(S.icicles(roof, { floor: [[10, 930], [1390, 932]], n: 14, keep: [[500, 770]] }));
+  assert.ok(ice.length && ice.every((s) => s.points.flat().every(Number.isFinite)));
+  assert.ok(ice.flatMap((s) => s.points).every(([x]) => x < 512 || x > 758), "it keeps off the throne");
+  assert.equal(of(ice), "");
+  assert.match(misdrawn({ geography: { structures: [] }, places: { titles: { "Positions estimated": [1200, 160, 0, 7.9, "plain"] } } }).join(), /set at 7.9; nothing on a plate is smaller than 11/);
+});
+
+// The view of a real sheet, for a throwaway one. The captions of the real sheet do not stand on it, so neither does what they tell.
+function worldsView() {
+  const group = loadSourceGroup("wizard-knight"), view = group.sheets["wizard-knight-worlds"], { tells: _, ...wording } = view.wording;
+  return { ...group, sheets: { ...group.sheets, "wizard-knight-worlds": { ...view, wording } } };
+}
+
 test("a cutaway takes its names from the sources, and a look that they do not give is refused", () => {
-  const group = loadSourceGroup("wizard-knight"), places = Object.fromEntries(group.sheets["wizard-knight-worlds"].scope.place_ids.map((id, i) => [id, { at: [80 + (i % 9) * 130, 240 + Math.floor(i / 9) * 130] }]));
-  const layout = { scene: S.terrain([[14, 600], [700, 560], [1386, 610]], { foot: 940 }), cartouche: [1200, 100], places };
-  const built = cutawaySheet(group, "wizard-knight-worlds", { ...layout, figures: [{ entity: "valfather", look: ["horned helm"], height: 50 }] });
+  const group = worldsView(), places = Object.fromEntries(group.sheets["wizard-knight-worlds"].scope.place_ids.map((id, i) => [id, { at: [80 + (i % 9) * 130, 240 + Math.floor(i / 9) * 130] }]));
+  const layout = { scene: S.terrain([[14, 600], [700, 560], [1386, 610]], { foot: 940 }), cartouche: [1200, 100], places, scale: "Not to scale" };
+  const built = cutawaySheet(group, "wizard-knight-worlds", { ...layout, figures: [{ entity: "valfather", look: ["horned helm"], at: [700, 560], height: 50 }] });
   assert.equal(built.map.standard, 3);
+  // The title piece is drawn, in type that can be read on paper.
+  assert.equal(built.geography.cartouche, undefined);
+  const said = Object.entries(built.places.titles);
+  assert.ok(said.some(([t]) => /estimated/i.test(t)) && said.some(([t]) => /not to/i.test(t)));
+  for (const [t, { size = 13 }] of said) assert.ok(size >= 11, `${t} is set at ${size}`);
   assert.equal(built.report.places, Object.keys(places).length);
   assert.ok(built.report.figures[0].locator, "the look carries its place in the book");
-  assert.throws(() => cutawaySheet(group, "wizard-knight-worlds", { ...layout, figures: [{ entity: "valfather", look: ["purple moustache"], height: 50 }] }), /purple moustache/);
+  assert.throws(() => cutawaySheet(group, "wizard-knight-worlds", { ...layout, figures: [{ entity: "valfather", look: ["purple moustache"], at: [700, 560], height: 50 }] }), /purple moustache/);
+  assert.throws(() => cutawaySheet(group, "wizard-knight-worlds", { ...layout, figures: [{ entity: "valfather", look: ["horned helm"] }] }), /needs at, the ground under its feet/);
+  const caption = (c) => cutawaySheet(group, "wizard-knight-worlds", { ...layout, captions: [{ at: places["niflheim-ice-throne"].at, ...c }] });
+  assert.equal(caption({ text: "Escan kneels and Able stands", source: "wk-w-down-niflheim" }).report.proofs[0].source, "wk-w-down-niflheim");
+  assert.throws(() => caption({ text: "Escan kneels" }), /does not say where it comes from/);
+  assert.throws(() => caption({ text: "Ninety giants kneel", source: "wk-w-down-niflheim" }), /the number 90/);
   const { [Object.keys(places)[0]]: _, ...fewer } = places;
   assert.throws(() => cutawaySheet(group, "wizard-knight-worlds", { ...layout, places: fewer }), new RegExp(Object.keys(places)[0]));
+});
+
+test("a cutaway knows its figures by the drawing, and not by what the layout says of them", () => {
+  const { drawnIn, engraved: F } = require("../tools/kit/figures"), K = require("../tools/kit/shapes");
+  // Moved and turned round again after it was drawn, as in every real scene.
+  const man = K.place(F.cast(0, 0, { scale: 3 }), 700, 500, { flip: true }), [d] = drawnIn(K.group(man)), [x, y, w, h] = d.box, chest = [Math.round(x + w / 2), Math.round(y + h * 0.4)];
+  assert.ok(d.what === "person" && h > 20 && !JSON.stringify(man).includes("person"), "nothing of it goes to the file");
+  const of = (more) => misdrawn({ geography: { structures: [] }, drawn: [d], ...more }).join("\n"), who = { name: "Sir Michael", look: ["bright armor"], at: [700, 500] };
+  // A marker stood on a face, and nothing was said because the figure was not declared.
+  assert.match(of({ places: { settlements: { Kleos: { at: chest } } } }), /the marker of Kleos stands on the person drawn at/);
+  assert.equal(of({ places: { settlements: { Kleos: { at: [x + w + 20, chest[1]] } } } }), "");
+  assert.equal(of({ figures: [{ ...who, height: Math.round(h) }] }), "");
+  assert.match(of({ figures: [{ ...who, height: Math.round(h * 0.45) }] }), /Sir Michael is given as \d+ units high, and the person drawn there is/);
+  assert.match(of({ figures: [{ ...who, at: [200, 200], height: Math.round(h) }] }), /no figure is drawn there/);
+  const spots = { settlements: { "Niflheim Ice Throne": { at: [600, 890] }, "Elysion Zenith": { at: [700, 40] } } };
+  assert.equal(of({ places: spots, worlds: { "1 · Elysion": 52, "7 · Niflheim": 900 } }), "");
+  assert.match(of({ places: spots, worlds: { "1 · Niflheim": 52, "7 · Elysion": 900 } }), /"1 · Niflheim" stands at 52, and another world is nearer to Niflheim Ice Throne/);
+});
+
+test("the words on a cutaway are names of places, or captions beside their own", () => {
+  const group = worldsView(), ids = group.sheets["wizard-knight-worlds"].scope.place_ids, places = Object.fromEntries(ids.map((id, i) => [id, { at: [80 + (i % 9) * 130, 240 + Math.floor(i / 9) * 130] }]));
+  const build = (more) => cutawaySheet(group, "wizard-knight-worlds", { scene: S.terrain([[14, 600], [700, 560], [1386, 610]], { foot: 940 }), cartouche: [1200, 100], places, ...more });
+  assert.throws(() => build({ titles: { "Here Able kills Kulili": [640, 730, 0, 12, "plain"] } }), /no place of the sources is called "Here Able kills Kulili"/);
+  assert.ok(build({ titles: { "Aelfrice Sea": [640, 730, 0, 12, "sea"] } }).places.titles["Aelfrice Sea"]);
+  const said = { text: "Escan kneels and Able stands", source: "wk-w-down-niflheim" }, [x, y] = places["niflheim-ice-throne"].at;
+  assert.throws(() => build({ captions: [{ ...said, at: [x > 700 ? 60 : 1340, y] }] }), /units from Niflheim, where wk-w-down-niflheim happens/);
+  const built = build({ captions: [{ ...said, at: [x, y] }] });
+  assert.equal(built.places.ids[said.text], said.source, "the judge is asked about it");
+  const { [ids[0]]: _, ...fewer } = places;
+  assert.throws(() => build({ places: fewer, omit: [ids[0]] }), /layout.omit needs a reason/);
+  assert.throws(() => build({ places: fewer, omit: { [ids[0]]: "not needed" } }), /layout.omit needs a reason/);
+  assert.ok(build({ places: fewer, omit: { [ids[0]]: "The gate stands on the sheet of the voyage" } }));
 });

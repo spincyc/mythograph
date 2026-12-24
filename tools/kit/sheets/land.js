@@ -16,11 +16,12 @@
 "use strict";
 
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const base = require("../../../atlas/render/base");
 const labels = require("../../../atlas/render/labels");
 const terrain = require("../../../atlas/render/terrain");
-const { buildSourceIndex, legNames, loadSourceGroup, loadSheetSource, placeTier, sheetBooks, tagSheet } = require("../source");
+const { buildSourceIndex, legNames, loadSourceGroup, loadSheetSource, placeTier, sheetBooks, tagSheet, tellNames } = require("../source");
 const { writeJSON } = require("../write");
 const K = require("../shapes");
 const P = require("../paths");
@@ -30,6 +31,9 @@ const { network, road, drawn } = require("../route");
 
 const { round, dist, times, group, offset, smooth } = K;
 const PAPER = "#fbf2da", TINTS = ["#93302b", "#285884", "#2e6f54", "#a4601f", "#6f4a80", "#4d6470", "#8a7420", "#7c3f5a"];
+// By night a journey is a light line on a dark bed, or the lamps would drown it.
+const NIGHT = { trail: "#ff9f8c", ground: "#0b1730" };
+const DATA = path.join(__dirname, "../../../data");
 const list = (v) => v || [], two = (points) => points.map((p) => p.map(round));
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length)));
 const figures = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
@@ -43,16 +47,135 @@ function stretch(line, from, to, run = runOf(line)) {
 
 const pale = (tint, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(tint.slice(i, i + 2), 16) * (1 - t) + parseInt(PAPER.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 
+// ---- what the plate says, against the sources ----
+const WORTH = new Map(["zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ").map((w, i) => [w, i]), "twenty thirty forty fifty sixty seventy eighty ninety".split(" ").map((w, i) => [w, 20 + i * 10])].flat());
+const POWER = new Map([["dozen", 12], ["score", 20], ["hundred", 100], ["thousand", 1000], ["million", 1e6]]);
+/** The numbers a text gives, in figures or in words: "7 million", "120,000", "a hundred and twenty thousand". */
+function numbersIn(text) {
+  const words = String(text ?? "").toLowerCase().replace(/(\d),(?=\d{3})/g, "$1").match(/\d+(?:\.\d+)?|\p{L}+/gu) || [], out = new Set();
+  const value = (w) => (/^\d/.test(w) ? Number(w) : WORTH.get(w)), some = (w) => w !== undefined && (value(w) !== undefined || POWER.has(w));
+  for (let i = 0; i < words.length; i++) {
+    if (!some(words[i])) continue;
+    let whole = 0, part = 0; // the thousands so far, and what stands below them
+    for (let first = i; i < words.length; i++) {
+      const w = words[i], v = value(w), last = words[i - 1];
+      if (POWER.has(w)) { const n = (part || 1) * POWER.get(w); if (POWER.get(w) < 1000) part = n; else { whole += n; part = 0; } }
+      else if (w === "and") { if (!POWER.has(last) || !some(words[i + 1])) break; }
+      // "forty two" is one number, "two three" and "3 1812" are two.
+      else if (v === undefined || (i > first && !(POWER.has(last) || last === "and" || (WORTH.get(last) >= 20 && v < 10)))) break;
+      else part += v;
+    }
+    out.add(whole + part);
+    i--;
+  }
+  out.delete(1); // "the one who", "one night"
+  return out;
+}
+// Any record of a group by its id, a visit included.
+function recordOf(group, id) {
+  for (const index of Object.values(group.byId)) if (index.get(id)) return index.get(id);
+  return list(group.itineraries.itineraries).flatMap((it) => it.visits).find((v) => v.id === id);
+}
+const NOTHING = "words of which none is in it";
+const NAME = /(?<![\p{L}’'-])\p{Lu}[\p{L}’'-]+/gu, stem = (w) => w.toLowerCase().replace(/[’']s?$/, "").replace(/(ing|ed|es|s)$/, "");
+/**
+ * What a few words on the plate say that their record does not: a number, a name, or
+ * nothing in common with it at all. The record's own note has been judged against the
+ * book, so words that keep to it can be trusted, and words that do not cannot.
+ */
+function untold(text, record, group) {
+  const near = [...list(record.place_ids), ...list(record.entity_ids), ...list(record.people).map((p) => p.entity_id), record.place_id, record.theater_id].filter(Boolean).map((k) => recordOf(group, k)).filter(Boolean);
+  const own = [record.name, record.title, record.label, record.note, record.calendar_date, ...list(record.aliases)].filter(Boolean).join(" . "), all = [own, ...near.flatMap((r) => [r.name, ...list(r.aliases)])].join(" . ");
+  const known = numbersIn(all), stems = new Set((all.match(/\p{L}[\p{L}’'-]*/gu) || []).map(stem)), out = [];
+  for (const n of numbersIn(text)) if (!known.has(n)) out.push(`the number ${figures(n)}`);
+  // The first word has its capital from the sentence.
+  for (const m of text.matchAll(NAME)) if (m.index > 0 && !stems.has(stem(m[0]))) out.push(`the name ${m[0]}`);
+  if (!out.length && !(text.match(/\p{L}{4,}/gu) || []).some((w) => stems.has(stem(w)))) out.push(NOTHING);
+  return out;
+}
+/**
+ * The proof behind a text that the layout puts on the plate: { source: a record's id },
+ * or { locator, refs } for a passage that no record holds. loose is for a caption, which may
+ * use words that its note does not. Returns { fault } or { text, source, locator, refs, note }.
+ */
+function evidence(what, { text, source, locator, refs }, group, { place, loose = false } = {}) {
+  if (source) {
+    const r = recordOf(group, source);
+    if (!r) return { fault: `${what} rests on "${source}", which the sources do not have.` };
+    if (!r.locator || !list(r.refs).length) return { fault: `${what} rests on ${source}, which cites nothing.` };
+    const at = [...list(r.place_ids), ...(r.place_id ? [r.place_id] : [])], says = text || r.name || r.label || r.title, found = untold(says, r, group), wrong = loose ? found.filter((w) => w !== NOTHING) : found;
+    if (place && at.length && !at.includes(place)) return { fault: `${what} is drawn at ${recordOf(group, place)?.name || place}, but ${source} happens at ${at.map((p) => recordOf(group, p)?.name || p).join(" and ")}.` };
+    if (wrong.length) return { fault: `${what} gives ${wrong.join(" and ")}, which ${source} does not.` };
+    // A caption says in its own words what a note tells at length, so it need share none with it.
+    return { text: says, source, locator: r.locator, refs: r.refs, ...(found.length && { note: `${what} shares no word with the note of ${source}. Check that the note says it.` }) };
+  }
+  if (!locator || !list(refs).length) return { fault: `${what} does not say where it comes from. Give it source, the id of an event, scene or visit, or a locator with refs.` };
+  const lost = refs.filter((r) => !group.citations.sources[r]);
+  if (lost.length) return { fault: `${what} cites ${lost.join(" and ")}, which the sources do not have.` };
+  const bare = [...numbersIn(text)];
+  if (bare.length) return { fault: `${what} gives the number ${figures(bare[0])} with a locator alone. Write the number into a record of the sources, and name that record as source.` };
+  // A locator points at a page and says nothing. Some record of that passage has to tell of the same thing.
+  const near = everyRecord(group).filter((r) => list(r.refs).some((k) => refs.includes(k))), told = near.find((r) => !untold(text, r, group).length);
+  if (!told) return { fault: `${what} names a passage where the sources record nothing like it. Give it source, the id of the record that says so.` };
+  return { text, source: told.id, locator, refs };
+}
+const everyRecord = (group) => [...Object.values(group.byId).flatMap((index) => [...index.values()]), ...list(group.itineraries.itineraries).flatMap((it) => it.visits)].filter((r) => r?.id);
+
+// ---- the other words on the plate ----
+const wordsIn = (text) => (text.match(/\p{L}[\p{L}’'-]*/gu) || []), plainStem = (w) => stem(w.replace(/^(?:l’|d’)/i, ""));
+const LITTLE = new Set("the and for from with into onto over under upon near this that these those his her their its who whom whose day days way road here there above below beyond within".split(" "));
+/**
+ * The words of a title that the given records do not hold. A title names what a record
+ * names, so every weighty word of it has to stand in one of them.
+ */
+function unnamed(title, records) {
+  const held = new Set(records.flatMap((r) => wordsIn([r.name, r.title, r.label, r.kind, r.note, ...list(r.aliases)].filter(Boolean).join(" "))).map(plainStem));
+  return wordsIn(title).filter((w) => w.length > 3 && !LITTLE.has(w.toLowerCase()) && !held.has(plainStem(w)));
+}
+/** A sentence about the scale. What it gives in numbers and names has to come from a record. */
+function scaleFault(scale, group) {
+  const text = typeof scale === "string" ? scale : scale?.label;
+  if (!text) return null;
+  if (scale.source) {
+    const r = recordOf(group, scale.source);
+    return r ? evidence(`The scale "${text}"`, { text, source: scale.source }, group, { loose: true }).fault || null : `The scale "${text}" rests on "${scale.source}", which the sources do not have.`;
+  }
+  const said = [...[...numbersIn(text)].map((n) => `the number ${figures(n)}`), ...[...text.matchAll(NAME)].filter((m) => m.index > 0).map((m) => `the name ${m[0]}`)];
+  return said.length ? `The scale "${text}" gives ${said.join(" and ")} and no source. Write scale: { label, source }, with the id of the record that gives the measure, or say only how the distances were judged.` : null;
+}
+/** The key of the drawn journey names who walks it and in which book, and nobody else. */
+function storyKeyFault(key, route, book, group) {
+  if (!key) return null;
+  const E = [...group.byId.entities.values()], walkers = new Set([route.entity_id, ...list(route.traveler_ids), ...list(route.visits).flatMap((v) => list(v.traveler_ids))].flat()), own = E.filter((e) => walkers.has(e.id));
+  const held = new Set(wordsIn([route.name, route.note, book.title, ...own.flatMap((e) => [e.name, ...list(e.aliases)])].filter(Boolean).join(" ")).map(plainStem));
+  const others = new Set(E.filter((e) => !walkers.has(e.id)).flatMap((e) => wordsIn(e.name)).filter((w) => /^\p{Lu}/u.test(w)).map(plainStem));
+  // The first word has its capital from the sentence, unless it is somebody's name.
+  const strange = [...key.matchAll(NAME)].filter((m) => !held.has(plainStem(m[0])) && (m.index > 0 || others.has(plainStem(m[0])))).map((m) => m[0]);
+  return strange.length ? `The key "${key}" names ${strange.join(" and ")}, and the drawn journey is "${route.name}" in ${book.title}.` : null;
+}
+/** What a march counts, and what its columns are called, against the notes of the counts. */
+function marchFaults(march, columns) {
+  const out = [], said = (c) => c.visits.flatMap((v) => [v.label, v.note, v.count?.said, v.count?.why]).filter(Boolean).join(" . "), all = columns.map(said), stems = (t) => new Set(wordsIn(t).map(plainStem));
+  if (march.unit && !wordsIn(march.unit).every((w) => stems(all.join(" . ")).has(plainStem(w)))) out.push(`The march counts "${march.unit}", and no note of a count speaks of them.`);
+  // A name that fits another column better than its own has been given to the wrong one.
+  columns.forEach((c, i) => {
+    if (!c.name) return;
+    const own = wordsIn(c.name).filter((w) => w.length > 2 && !LITTLE.has(w.toLowerCase())).map(plainStem), hits = all.map((t) => own.filter((w) => stems(t).has(w)).length), best = Math.max(...hits);
+    if (best > hits[i]) out.push(`The column from ${c.visits[0].place} is called "${c.name}", which is what the notes say of the column from ${columns[hits.indexOf(best)].visits[0].place}.`);
+  });
+  return out;
+}
+
 // ---- the story on the plate ----
 // One stretch of a journey: long dashes on land, short ones at sea, dots in the air, and
 // a chevron now and then to say which way.
 const DASH = { land: [9, 4.4, 3], sea: [4.6, 4.6, 2.8], river: [4.6, 4.6, 2.8], air: [2, 5.6, 2.4] };
-function trail(legs, tint) {
+function trail(legs, tint, ground = PAPER) {
   const under = [], dashes = [], heads = [];
   let since = 60;
   for (const { line, mode } of legs) {
     const [on, off, wide] = DASH[mode] || DASH.air, run = runOf(line), total = run.at(-1), n = Math.max(1, Math.round((total + off) / (on + off))), step = (total + off) / n;
-    under.push(P.facet(K.ribbon(M.simplify(line, 0.5), wide + 2.6), PAPER, false));
+    under.push(P.facet(K.ribbon(M.simplify(line, 0.5), wide + 2.6), ground, false));
     for (let i = 0; i < n; i++) {
       const piece = stretch(line, i * step, i * step + step - off, run);
       if (piece.length > 1) dashes.push(K.ribbon(M.simplify(piece, 0.35), wide));
@@ -66,6 +189,28 @@ function trail(legs, tint) {
   }
   const lots = times(Math.ceil(dashes.length / 24), (i) => P.facet(P.joined(dashes.slice(i * 24, i * 24 + 24)), tint, false));
   return group(under, lots, heads);
+}
+
+// The counts of one column against the sources: each a number that a cited note gives, and
+// none larger than the one before it unless its why says who joined.
+function tally({ visits }, group, id, faults) {
+  const out = [];
+  let last;
+  for (const v of visits) {
+    if (v.count === undefined) continue;
+    const { value, said, why, source } = v.count, r = source ? recordOf(group, source) : recordOf(group, v.id) || v, at = `The count at ${v.place}`;
+    if (typeof value !== "number" || !(value > 0)) throw Error(`${id}: ${at.toLowerCase()} (${v.id}) is ${JSON.stringify(value)}. It must be a number above 0, such as 104000.`);
+    if (!r) faults.push(`${at} rests on "${source}", which the sources do not have.`);
+    else if (!r.locator || !list(r.refs).length) faults.push(`${at} rests on ${source || v.id}, which cites nothing.`);
+    else {
+      if (!numbersIn([r.name, r.title, r.label, r.note].filter(Boolean).join(" . ")).has(value)) faults.push(`${at} is ${figures(value)}, and the note of ${source || v.id} does not give that number. Write it into the note, where it is judged against the book, or leave the count out.`);
+      for (const text of [said, why].filter(Boolean)) { const wrong = untold(text, r, group).filter((w) => w !== NOTHING); if (wrong.length) faults.push(`${at} says "${text}", with ${wrong.join(" and ")} that ${source || v.id} does not give.`); }
+      out.push({ text: `${figures(value)} at ${v.place}`, source: source || v.id, locator: r.locator, refs: r.refs });
+    }
+    if (last && value > last.value && !why) faults.push(`The host grows from ${figures(last.value)} at ${last.place} to ${figures(value)} at ${v.place}. If the text says who joined it, give the count a why. If not, one of the two is wrong.`);
+    last = { value, place: v.place };
+  }
+  return out;
 }
 
 /**
@@ -174,7 +319,8 @@ const about = (t, reach = 26) => [t, ...[0.34, 0.67, 1].flatMap((k) => times(12,
 
 /**
  * layout:
- *   ground     the land, from kit/terrain.js. It may also hold gorges for groundFaults()
+ *   ground     the land, from kit/terrain.js. It may also hold gorges for groundFaults(), and
+ *              theaters, the ids of those it shows. A place of any other needs an inset
  *   at         { place_id: [x, y] or { at, kind, minZoom, size } }, or project: a projection
  *              of kit/map.js that places everything with real_geo, with nudge for the exceptions
  *   roads      [{ id or name, kind, through: [place ids and points], points, minZoom }]
@@ -182,8 +328,11 @@ const about = (t, reach = 26) => [t, ...[0.34, 0.67, 1].flatMap((k) => times(12,
  *   regions    { region_id: [left, top, width, height] }; left out, they fit their places
  *   legs       { connection_id: { via, mode, off: [names of roads it does not take] } }, sparingly
  *   story      { from, to: visit ids, tint, captions: { visit_id: text or { text, at, wrap } } }
- *   march      { columns: [{ from, to: visit ids, tint, side }], unit, widest } for visits with a count
- *   battles    [{ place or at, text }], arrows  [{ points, tint, text, at }]
+ *   march      { columns: [{ from, to: visit ids, name, tint, side }], counts, unit, widest }. counts is
+ *              { visit id: { value, said, source, why } }. The note of the visit, or of the record in
+ *              source, must give the number. why is the reason a host grows, such as a corps that joins it
+ *   battles    [{ place or at, text, source }], arrows  [{ points, tint, text, source, at }]
+ *              source is the id of an event, scene or visit. Without one, give locator and refs
  *   insets     [{ title, box, ground, parts, at: { place_id: [x, y] } }]
  *   block      { at, width, kind, name } the title piece; scale { width, label } or a sentence
  *   compass    { at, r, kind }, marks [{ kind, at, scale, flip }], scene [parts]
@@ -194,9 +343,17 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   const sheet = typeof sheetOrId === "string" ? loadSheetSource(group_, sheetOrId).sheet : sheetOrId;
   const id = layout.id || sheet.sheet_id, geo = group_.geography, faults = [], notes = [], src = buildSourceIndex(group_, sheet.sources || []);
   if (!layout.ground) throw Error(`${id}: the layout needs ground, the land from kit/terrain.js`);
-  const { gorges, ...solid } = layout.ground, land = { coast: [], lakes: [], rivers: [], ridges: [], hills: [], forests: [], deserts: [], marshes: [], ...solid };
+  const { gorges, theaters, ...solid } = layout.ground, land = { coast: [], lakes: [], rivers: [], ridges: [], hills: [], forests: [], deserts: [], marshes: [], ...solid };
   faults.push(...T.groundFaults(land, { gorges }));
   const on = T.ground(land);
+  // An id that the sources do not have would drop out of the drawing without a word.
+  const ids = (what, keys, has) => { for (const k of keys) if (!has(k)) faults.push(`layout.${what} names "${k}", which the sources do not have.`); };
+  for (const what of ["at", "nudge"]) ids(what, Object.keys(layout[what] || {}), (k) => group_.byId.places.get(k));
+  for (const i of list(layout.insets)) ids(`insets, "${i.title}"`, Object.keys(i.at || {}), (k) => group_.byId.places.get(k));
+  ids("features", Object.keys(layout.features || {}), (k) => group_.byId.named_features.get(k));
+  ids("regions", Object.keys(layout.regions || {}), (k) => group_.byId.regions.get(k));
+  ids("legs", Object.keys(layout.legs || {}), (k) => group_.byId.connections.get(k));
+  ids("ground.theaters", list(theaters), (k) => group_.byId.theaters.get(k));
 
   // Places.
   const scoped = geo.places.filter((p) => !sheet.scope?.place_ids || sheet.scope.place_ids.includes(p.id)), byId = new Map(scoped.map((p) => [p.id, p]));
@@ -210,9 +367,13 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
     const box = insets.find((i) => inBox(spot[p.id], i.box, 4));
     if (box && away.get(p.id) !== box) faults.push(`${p.name} stands inside the inset "${box.title}" but belongs to the map.`);
     if (away.has(p.id) && !box) faults.push(`${p.name} belongs to the inset "${away.get(p.id).title}" but stands outside it.`);
+    // An orbit, a hell or a dream is nowhere on this ground, and a town of another world is not either.
+    if (!away.has(p.id) && placeTier(sheet, p.id) !== "title" && (ELSEWHERE.has(p.kind) || (theaters && !theaters.includes(p.theater_id)))) faults.push(`${p.name} is ${ELSEWHERE.has(p.kind) ? `a place of the kind "${p.kind}"` : `in ${group_.byId.theaters.get(p.theater_id)?.name || p.theater_id}`} and stands on the ground of this map. Give it an inset with ground of its own.`);
   }
+  const realms = new Set(scoped.map((p) => p.theater_id));
+  if (!theaters && realms.size > 1) faults.push(`The sheet holds places of ${realms.size} theaters: ${[...realms].join(", ")}. Say in ground.theaters which of them this ground shows. The others need insets.`);
   if (pinned.moved.length) notes.push(...pinned.moved.map((m) => `${m.name} is moved ${m.by} ${m.units} from its true place.`));
-  if (layout.relations !== false) faults.push(...M.contradictions(list(layout.relations || geo.relations), spot, { names: Object.fromEntries(scoped.map((p) => [p.id, p.name])) }));
+  if (layout.relations !== false) faults.push(...M.contradictions(list(layout.relations || geo.relations), spot, { notes, names: Object.fromEntries(geo.places.map((p) => [p.id, p.name])) }));
 
   // Roads, then the journeys that use them.
   const point = (v) => { if (Array.isArray(v)) return v; if (!spot[v]) throw Error(`${id}: a road goes through ${v}, which is not on the sheet`); return spot[v]; };
@@ -244,8 +405,8 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   let hue = 0;
   reads.forEach((bk, n) => {
     const own = buildSourceIndex(group_), routes = bk.routes.map((r) => {
-      const visits = r.visits.map((v) => clean({ id: v.id, place: v.place, label: v.label, locator: v.locator, note: v.note, refs: own.refs(v.refs), links: v.links }));
-      return clean({ name: r.name, major: r.major || undefined, tint: layout.tints?.[r.itinerary_id] || layout.tints?.[r.key] || TINTS[hue++ % TINTS.length], time: r.time, note: r.note, refs: own.refs(r.refs), stops: visits.map((v) => v.place), visits });
+      const visits = r.visits.map((v) => clean({ id: v.id, place: v.place, label: v.label, locator: v.locator, note: v.note, refs: own.refs(list(v.refs)), links: v.links }));
+      return clean({ name: r.name, major: r.major || undefined, tint: layout.tints?.[r.itinerary_id] || layout.tints?.[r.key] || TINTS[hue++ % TINTS.length], time: r.time, note: r.note, refs: own.refs(list(r.refs)), stops: visits.map((v) => v.place), visits });
     }).filter((r) => list(r.stops).length > 1);
     if (routes.length) books[bk.file || `book-${String(n + 1).padStart(2, "0")}.json`] = clean({ title: bk.title, unit: bk.unit || "book", series: bk.series, limits: bk.limits, sources: own.list, routes });
     routes.forEach((r) => r.stops.forEach((s) => used.add(s)));
@@ -257,22 +418,44 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   // What is drawn on the ground, from the bottom up.
   const scene = [...list(layout.scene)], titles = {}, marks = [], solidBoxes = [], tell = (name, t) => { if (titles[name]) throw Error(`${id}: two titles read "${name}"`); titles[name] = t; };
   const story = layout.story || {}, march = layout.march;
-  const arrows = list(layout.arrows).map((a) => { const shape = K.arrow(a.points, { tail: 4, neck: 8, head: 19, length: 20, ...a.size }), part = group(P.facet(shape, a.tint || TINTS[1], false), P.pen([...shape, shape[0]], 0.9, { press: [1, 1], curved: false })); marks.push(smooth(a.points, 8)); return part; });
+  // Every word on the plate that the sheet's own records do not carry has to say where it comes from.
+  const proofs = [], behind = {}, prove = (what, a, place, loose) => {
+    const { fault, note, ...proof } = evidence(what, a, group_, { place, loose });
+    if (fault) faults.push(fault); else proofs.push(proof);
+    if (note) notes.push(note);
+    if (!fault && proof.source) behind[proof.text] = proof.source;
+    return clean({ ...a, text: proof.text || a.text });
+  };
+  const scaled = scaleFault(layout.scale, group_);
+  if (scaled) faults.push(scaled);
+  for (const i of insets) {
+    // An inset may be named for what happens at its places, or for the region they lie in.
+    const about = (k) => { const p = byId.get(k), t = group_.byId.theaters.get(p?.theater_id) || {}; return [p, { name: t.name, note: [t.note, t.scale_clues, t.lighting_and_atmosphere].filter(Boolean).join(" ") }, ...everyRecord(group_).filter((r) => r.place_id === k || list(r.place_ids).includes(k))]; };
+    const own = i.source ? [recordOf(group_, i.source)].filter(Boolean) : Object.keys(i.at || {}).flatMap(about).filter(Boolean), held = own.length ? own : [...scoped, ...list(geo.named_features), ...list(geo.named_roads)].map((r) => ({ name: r.name, aliases: r.aliases })), lost = unnamed(i.title, held);
+    if (lost.length) faults.push(`The inset "${i.title}" speaks of ${lost.join(" and ")}, which ${own.length ? "the sources do not tell of its places" : "no name on the sheet holds"}. Name what the inset shows, or give it source, the id of the record that says so.`);
+  }
+  const battles = list(layout.battles).map((b) => { if (b.place && !spot[b.place]) throw Error(`${id}: a battle is set at ${b.place}, which is not on the sheet`); return prove(`The battle ${b.text ? `"${b.text}"` : `at ${b.place || b.at}`}`, b, b.place); });
+  const sweeps = list(layout.arrows).map((a) => prove(`The arrow ${a.text ? `"${a.text}"` : `from ${a.points[0]}`}`, a));
+  const arrows = sweeps.map((a) => { const shape = K.arrow(a.points, { tail: 4, neck: 8, head: 19, length: 20, ...a.size }), part = group(P.facet(shape, a.tint || TINTS[1], false), P.pen([...shape, shape[0]], 0.9, { press: [1, 1], curved: false })); marks.push(smooth(a.points, 8)); return part; });
   let widest = 0, perMan = 0;
   const counts = [];
   if (march) {
     if (!layout.scale) faults.push("The march does not say how its stages are spaced. Give a scale, or a sentence that says they are not to scale.");
-    const columns = march.columns.map((c) => ({ ...c, visits: between(c.from, c.to) }));
+    const columns = march.columns.map((c, n) => ({ ...c, tint: c.tint || TINTS[n], visits: between(c.from, c.to).map((v) => clean({ ...v, count: march.counts?.[v.id] ?? v.count })) }));
+    for (const k of Object.keys(march.counts || {})) if (!columns.some((c) => c.visits.some((v) => v.id === k))) faults.push(`march.counts names "${k}", which is no visit of the columns.`);
+    if (new Set(columns.map((c) => c.tint)).size > 1) for (const c of columns) if (!c.name) faults.push(`The column from ${c.from} has a colour of its own and no name for the key.`);
+    for (const c of columns) { const told = tally(c, group_, id, faults); proofs.push(...told); }
+    faults.push(...marchFaults(march, columns));
     widest = Math.max(...columns.flatMap((c) => c.visits.map((v) => v.count?.value || 0)));
     // One scale for every column on the sheet.
     perMan = (march.widest || 44) / widest;
-    columns.forEach((c, n) => {
+    columns.forEach((c) => {
       const parts = wayOf(c.visits), whole = parts.flatMap((l, i) => (i ? l.line.slice(1) : l.line)), soft = offset(eased(whole, widest * perMan * 0.5), c.side || 0), run = runOf(soft).at(-1);
       let last = 0;
       const stops = c.visits.filter((v) => v.count).map((v) => { const p = spot[byName(v.place)], s = v === c.visits[0] ? 0 : v === c.visits.at(-1) ? run : Math.max(last, along(soft, p)); last = s; return { s, value: v.count.value, v }; });
       if (stops.length < 5) faults.push(`The column from ${c.visits[0].place} has ${stops.length} counts from the text. A march needs at least 5; draw it as a journey.`);
       if (stops.length > 1) {
-        scene.push(column(soft, stops, perMan, c.tint || TINTS[n]));
+        scene.push(column(soft, stops, perMan, c.tint));
         stops.forEach((q) => { const p = stretch(soft, 0, Math.max(0.3, q.s)).at(-1) || soft[0]; counts.push({ ...q, p, wide: q.value * perMan }); });
         for (const sign of [-1, 0, 1]) marks.push(offset(soft, (sign * widest * perMan) / 4));
       }
@@ -280,14 +463,15 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   }
   scene.push(...arrows);
   const stretchOf = story.from ? between(story.from, story.to) : [];
-  if (stretchOf.length) { const parts = wayOf(stretchOf); scene.push(trail(parts, story.tint || TINTS[0])); parts.forEach((l) => marks.push(l.line)); }
+  if (stretchOf.length) { const { r } = walkOf(story.from), wrong = storyKeyFault(story.key, r, reads.find((b) => b.routes.includes(r)), group_); if (wrong) faults.push(wrong); }
+  if (stretchOf.length) { const parts = wayOf(stretchOf); scene.push(trail(parts, story.tint || (layout.night ? NIGHT.trail : TINTS[0]), layout.night ? NIGHT.ground : PAPER)); parts.forEach((l) => marks.push(l.line)); }
   for (const i of insets) { scene.push(inset(i)); solidBoxes.push(i.box); }
-  for (const b of list(layout.battles)) scene.push(M.swords(...(b.at || spot[b.place]), b.size || 8, b.tint));
+  for (const b of battles) scene.push(M.swords(...(b.at || spot[b.place]), b.size || 8, b.tint));
   for (const m of list(layout.marks)) { scene.push(M.seaMark(m.kind, ...m.at, m)); const k = m.scale || 1; solidBoxes.push([m.at[0] - 38 * k, m.at[1] - 40 * k, 80 * k, 48 * k]); }
   function byName(name) { return scoped.find((p) => p.name === name).id; }
 
   // The title piece, with the scale and the keys that the plate needs.
-  const piece = titleBlock(layout, sheet, { story: stretchOf.length ? story : null, march: march && { ...march, perMan, widest } });
+  const piece = titleBlock(layout, sheet, { story: stretchOf.length ? story : null, march: march && { ...march, columns: march.columns.map((c, n) => ({ ...c, tint: c.tint || TINTS[n] })), perMan, widest } });
   if (piece) { scene.push(piece.part); solidBoxes.push(piece.box); for (const [k, t] of piece.titles) tell(k, t); }
   for (const [x, y, w, h] of [...insets.map((i) => i.box), ...(piece ? [piece.box] : [])]) if (marks.some((l) => l.some((p) => p[0] > x && p[0] < x + w && p[1] > y && p[1] < y + h))) faults.push(`The panel at ${round(x)}, ${round(y)} covers part of the story. Move it to empty ground.`);
   if (layout.compass) { const { at, r = 34, ...how } = layout.compass; scene.push(M.rose(...at, r, how)); tell("N", { at: M.north(...at, r), size: 13, kind: "polity" }); solidBoxes.push([at[0] - r, at[1] - r - 16, 2 * r, 2 * r + 16]); }
@@ -299,7 +483,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
     // A place in an inset is named there, whatever its tier on the map.
     if (tier === "estimate" && away.has(p.id)) settlements[p.name] = { at: spot[p.id], offset: [9, 4], kind: "landmark" };
     else if (tier === "detail") details[p.name] = [...spot[p.id], o.minZoom ?? 1.8, o.kind || (["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station", "battlefield"].includes(p.kind) ? p.kind : "landmark")];
-    else if (tier === "estimate") estimates[p.name] = spot[p.id];
+    else if (tier === "estimate") estimates[p.name] = o.minZoom ? { at: spot[p.id], minZoom: o.minZoom } : spot[p.id];
     else if (tier === "settlement") settlements[p.name] = clean({ at: spot[p.id], offset: [o.kind === "illustrated" ? 28 : 9, 4], major: p.major || undefined, minZoom: o.minZoom, kind: o.kind || (SETTLEMENT.has(p.kind) ? p.kind : "landmark") });
   }
   const { geometry } = require("../../../engine/geography"), style = require("../../../engine/styles").loadStyles().land.parchment;
@@ -319,12 +503,17 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
     const { room: tight, boxes, cost, ...won } = room.best(f.name, set.fixed ? [set] : set.along ? [0, -6, 6, -12, 12, -18, 18].map((d) => ({ ...set, along: two(offset(set.along, d)), cost: Math.abs(d) })) : about(set));
     delete won.fixed;
     if (tight > 150 && !set.along) faults.push(`${f.name} has no clear room at ${set.at}.`);
+    const [fx, fy] = won.at || set.at, wet = !on.dry(fx, fy), near = scoped.filter((p) => !away.has(p.id)).map((p) => ({ p, d: dist(spot[p.id], [fx, fy]) })).sort((a, b) => a.d - b.d), mine = near.find((n) => n.p.theater_id === f.theater_id);
+    if (WATERS.has(f.kind) && (land.coast.length || land.lakes.length) && !wet) faults.push(`${f.name} is a ${f.kind}, and its title stands on land at ${round(fx)}, ${round(fy)}.`);
+    // Two seas may change places without either running aground. The places of its own region say where it lies.
+    else if (mine && near[0].p.theater_id !== f.theater_id && mine.d > 90 && mine.d > 2 * near[0].d) faults.push(`${f.name} belongs to ${group_.byId.theaters.get(f.theater_id)?.name || f.theater_id}, and its title stands beside ${near[0].p.name}, ${Math.round(mine.d)} units from the nearest place of its own.`);
     tell(f.name, won);
   }
   for (const c of counts) {
-    const text = `${figures(c.value)} ${c.v.count.said || "at " + c.v.place}`, r = c.wide / 2 + 14;
+    const text = `${figures(c.value)} ${c.v.count.said || "at " + c.v.place}${c.v.count.why ? `, ${c.v.count.why}` : ""}`, r = c.wide / 2 + 14;
     // One column may begin with the count that ended the last.
     if (titles[text]) continue;
+    behind[text] = c.v.count.source || c.v.id;
     const { room: tight, boxes, cost, ...won } = room.best(text, [15, 22].flatMap((wrap) => [r, r + 16, r + 34].flatMap((far) => times(12, (i) => { const a = (i * Math.PI) / 6; return { at: [round(c.p[0] + (far + 26 * Math.abs(Math.cos(a))) * Math.cos(a)), round(c.p[1] + far * Math.sin(a))], size: 13.5, kind: "plain", wrap, cost: (far - r) * 1.2 }; }))));
     tell(text, won);
   }
@@ -333,16 +522,17 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   captions.forEach(([visit, said]) => {
     const c = typeof said === "string" ? { text: said } : said, { v } = walkOf(visit), stop = spot[byName(v.place)], text = c.text || v.label, sizes = { size: c.size || 13, kind: "warning" };
     if (!stretchOf.includes(v)) faults.push(`The caption "${text}" is not on the stretch that is drawn.`);
+    prove(`The caption "${text}"`, { text, source: c.source || visit }, undefined, true);
     const tries = c.at ? about({ ...sizes, at: c.at, wrap: c.wrap || 20 }, 12) : (c.wrap ? [c.wrap] : [17, 23]).flatMap((wrap) => [40, 58, 80, 106].flatMap((far) => times(16, (i) => { const a = (i * Math.PI) / 8; return { ...sizes, wrap, at: [round(stop[0] + (far + 22 * Math.abs(Math.cos(a))) * Math.cos(a)), round(stop[1] + far * Math.sin(a))], cost: far * 0.75 }; })));
     const { room: tight, boxes, cost, ...won } = room.best(text, tries, { spare, stop });
     if (tight > 190) faults.push(`The caption "${text}" has no clear room.`);
     tell(text, won);
     // A thin line ties it to the place.
     const to = nearest(stop, boxes), l = dist(stop, to);
-    if (l > 16) { const a = P.lerp(stop, to, 7 / l), z = P.lerp(stop, to, 1 - 2 / l); scene.push(P.pen([a, z], 1.1, { tint: story.tint || TINTS[0], press: [1, 0.7], curved: false })); marks.push([a, P.lerp(a, z, 0.5), z]); }
+    if (l > 16) { const a = P.lerp(stop, to, 7 / l), z = P.lerp(stop, to, 1 - 2 / l); scene.push(P.pen([a, z], 1.1, { tint: story.tint || (layout.night ? NIGHT.trail : TINTS[0]), press: [1, 0.7], curved: false })); marks.push([a, P.lerp(a, z, 0.5), z]); }
   });
-  for (const b of list(layout.battles)) if (b.text) { const p = b.at || spot[b.place], { room: tight, boxes, cost, ...won } = room.best(b.text, [14, 22].flatMap((wrap) => [22, 34, 50].flatMap((far) => times(12, (i) => { const a = (i * Math.PI) / 6; return { at: [round(p[0] + (far + 28 * Math.abs(Math.cos(a))) * Math.cos(a)), round(p[1] + far * Math.sin(a))], size: 12.5, kind: "warning", wrap, cost: far }; })))); tell(b.text, won); }
-  for (const a of list(layout.arrows)) if (a.text) { const { room: tight, boxes, cost, ...won } = room.best(a.text, about({ at: a.at || a.points[Math.floor(a.points.length / 2)], size: 12.5, kind: "range", wrap: a.wrap || 18 }, 30)); tell(a.text, won); }
+  for (const b of battles) if (b.text) { const p = b.at || spot[b.place], { room: tight, boxes, cost, ...won } = room.best(b.text, [14, 22].flatMap((wrap) => [22, 34, 50].flatMap((far) => times(12, (i) => { const a = (i * Math.PI) / 6; return { at: [round(p[0] + (far + 28 * Math.abs(Math.cos(a))) * Math.cos(a)), round(p[1] + far * Math.sin(a))], size: 12.5, kind: "warning", wrap, cost: far }; })))); tell(b.text, won); }
+  for (const a of sweeps) if (a.text) { const { room: tight, boxes, cost, ...won } = room.best(a.text, about({ at: a.at || a.points[Math.floor(a.points.length / 2)], size: 12.5, kind: "range", wrap: a.wrap || 18 }, 30)); tell(a.text, won); }
   for (const i of insets) tell(i.title, { at: [round(i.box[0] + i.box[2] / 2), round(i.box[1] + 16.5)], size: i.size || 13, kind: "polity" });
 
   // The towns take what is left. The solver runs once here, with all it needs to avoid, and its choice is kept.
@@ -362,11 +552,23 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   const shore = laid.settlements.filter((s) => s.label && labels.inkUnder({ shore: ink.shore }, s.label.lb) > 20).map((s) => s.name);
   const bends = land.rivers.map((r) => { const flat = dist(r[0], r.at(-1)); return flat > 60 ? r.slice(1).reduce((s, p, i) => s + dist(r[i], p), 0) / flat : 0; }).filter(Boolean).sort((a, b) => a - b);
 
-  const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, lead: sheet.lead || undefined, layout: "dense", preview: layout.preview, geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
+  const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, lead: sheet.lead || undefined, layout: "dense", preview: layout.preview, geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
   const built = { map, geography, land: Object.fromEntries(Object.entries(spec.land).filter(([, v]) => v.length)), places: Object.fromEntries(Object.entries(spec.places).filter(([, v]) => v && Object.keys(v).length)), passages, books };
   tagSheet(group_, sheet.sheet_id, { geography, places: built.places, books: Object.values(books) });
-  return { ...built, report: { faults, notes, moved: pinned.moved, numbers: { captions: captions.length, legs: legs.length, wrongLegs: wrongLegs.length, names: laid.settlements.length, onShore: shore, riverBend: bends.length ? +bends[Math.floor(bends.length / 2)].toFixed(2) : null } } };
+  vouch(built.places, behind);
+  if (group_.sheets[sheet.sheet_id]) tellNames(group_, sheet.sheet_id, built.places, Object.values(books));
+  return { ...built, report: { faults, notes, proofs, told: toldBeside(proofs, group_), moved: pinned.moved, numbers: { captions: captions.length, legs: legs.length, wrongLegs: wrongLegs.length, names: laid.settlements.length, onShore: shore, riverBend: bends.length ? +bends[Math.floor(bends.length / 2)].toFixed(2) : null } } };
 }
+// The record behind each printed text goes with the sheet, so that the review can ask it
+// again and the judge can read what it says.
+function vouch(places, behind) {
+  const own = Object.entries(behind).filter(([text]) => places.titles?.[text]);
+  if (own.length) places.ids = { ...places.ids, ...Object.fromEntries(own) };
+}
+// Each printed text beside the words of its source, for whoever has to say whether they agree.
+const toldBeside = (proofs, group) => proofs.map(({ text, source, locator }) => { const r = source && recordOf(group, source); return clean({ text, says: r?.note || r?.name || r?.title, source, locator }); });
+const WATERS = new Set(["sea", "ocean", "strait", "bay", "gulf", "lake"]);
+const ELSEWHERE = new Set(["orbit", "orbital", "planet", "world", "metaphysical", "dream", "afterlife", "portal-realm", "astral-road", "void"]);
 const SETTLEMENT = new Set(["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross", "illustrated"]);
 
 function regionBoxes(geo, layout, byId, spot, away) {
@@ -384,12 +586,14 @@ function regionBoxes(geo, layout, byId, spot, away) {
 function titleBlock(layout, sheet, { story, march }) {
   const b = layout.block;
   if (!b) return null;
-  const { at: [x, y], width: w = 250, kind = "plate" } = b, parts = [], titles = [], mid = x + w / 2, put = (text, dy, size, type) => titles.push([text, { at: [round(mid), round(dy)], size, kind: type }]);
+  const { at: [x, y], width: w = 250, kind = "plate", small = 11.5 } = b, parts = [], titles = [], mid = x + w / 2, put = (text, dy, size, type) => titles.push([text, { at: [round(mid), round(dy)], size, kind: type }]);
   // Titles are set about their middle; a key reads better from its left edge.
   const beside = (left, text, size) => round(left + labels.typeWidth(text, size) / 2);
   let h = 14;
-  const big = b.size || Math.min(34, (w - 40) / (sheet.name.length * 0.8));
-  h += big * 0.92; put(sheet.name, y + h - big * 0.12, big, "polity");
+  // A long name is set in two lines and not in small type.
+  const whole = (w - 40) / (sheet.name.length * 0.8), lines = b.size || whole >= 15 ? [sheet.name] : labels.wrapped(sheet.name, Math.ceil(sheet.name.length * 0.56));
+  const big = b.size || Math.min(34, (w - 40) / (Math.max(...lines.map((t) => t.length)) * 0.8));
+  for (const t of lines) { h += big * (t === lines[0] ? 0.92 : 1.12); put(t, y + h - big * 0.12, big, "polity"); }
   if (sheet.title && sheet.title !== sheet.name) { h += 19; put(sheet.title, y + h, 14, "plain"); }
   if (sheet.author) { h += 17; put(sheet.author, y + h, 12, "plain"); }
   h += 9;
@@ -397,11 +601,13 @@ function titleBlock(layout, sheet, { story, march }) {
     const { width: s, label } = layout.scale, x0 = mid - s / 2;
     h += 9; parts.push(M.bar(x0, y + h, s)); h += 5 + 14;
     put(label, y + h, 11.5, "plain"); h += 6;
-  } else if (typeof layout.scale === "string") for (const t of labels.wrapped(layout.scale, Math.floor((w - 24) / 5.4))) { h += 14; put(t, y + h, 11.5, "plain"); }
+  } else if (typeof layout.scale === "string") for (const t of labels.wrapped(layout.scale, Math.floor(((w - 24) / 5.4) * (11.5 / small)))) { h += small + 2.5; put(t, y + h, small, "plain"); }
   if (march) {
     // The samples are drawn at the same scale as the band.
     const steps = [march.widest, march.widest / 4].map((n) => { const p = 10 ** Math.floor(Math.log10(n)); return Math.floor(n / p) * p; });
-    for (const n of steps) { const t = n * march.perMan; h += Math.max(16, t + 5); parts.push(P.facet(K.box(x + 20, y + h - t, 40, t), march.columns[0].tint || TINTS[0], false)); titles.push([`${figures(n)} ${march.unit || "men"}`, { at: [beside(x + 70, `${figures(n)} ${march.unit || "men"}`, 12), round(y + h - t / 2 + 4)], size: 12, kind: "plain" }]); }
+    const tints = march.columns.filter((c, i, all) => all.findIndex((o) => o.tint === c.tint) === i);
+    if (tints.length > 1) for (const c of tints.filter((k) => k.name)) { h += 17; parts.push(P.facet(K.box(x + 20, y + h - 9, 40, 9), pale(c.tint, 0.5), false), P.strokes(times(7, (i) => [[x + 21 + i * 5.6, y + h], [x + 26 + i * 5.6, y + h - 9]]), 0.8, K.shade(c.tint, 0.8)), P.facet(K.box(x + 20, y + h - 9, 10, 9), c.tint, false)); titles.push([c.name, { at: [beside(x + 70, c.name, 12), round(y + h)], size: 12, kind: "plain" }]); }
+    for (const n of steps) { const t = n * march.perMan; h += Math.max(16, t + 5); parts.push(P.facet(K.box(x + 20, y + h - t, 40, t), march.columns[0].tint, false)); titles.push([`${figures(n)} ${march.unit || "men"}`, { at: [beside(x + 70, `${figures(n)} ${march.unit || "men"}`, 12), round(y + h - t / 2 + 4)], size: 12, kind: "plain" }]); }
     for (const t of labels.wrapped("Solid where the text gives a number, hatched between", Math.floor((w - 24) / 5.4))) { h += 15; put(t, y + h, 11.5, "plain"); }
   }
   if (story?.key) {
@@ -410,15 +616,40 @@ function titleBlock(layout, sheet, { story, march }) {
     for (const t of words) { h += 14; titles.push([t, { at: [beside(x + 58, t, 11.5), round(y + h)], size: 11.5, kind: "warning" }]); }
   }
   h += 13;
-  return { part: group(M.plaque(x, y, w, h, { kind }), parts), titles, box: [x, y, w, h] };
+  if (y + h > 952) throw Error(`the title piece "${sheet.name}" is ${Math.round(h)} high and runs off the sheet; move block.at up by ${Math.ceil(y + h - 948)}`);
+  return { part: group(kind === "open" ? [] : M.plaque(x, y, w, h, { kind }), parts), titles, box: [x, y, w, h] };
 }
 
-function writeLand(dir, built) {
-  fs.mkdirSync(dir, { recursive: true });
-  const put = (file, doc) => writeJSON(path.join(dir, file), doc);
-  for (const file of ["map", "geography", "land", "places", "passages"]) put(file + ".json", built[file]);
-  for (const [file, doc] of Object.entries(built.books)) put(file, doc);
-  return path.join(dir, "map.json");
+/**
+ * Writes a sheet only when nothing on it must be fixed: neither what the builder found
+ * nor what tools/review.js finds on the finished plate. put(dir) writes the files. The
+ * review reads them from a folder of their own, so a sheet that fails leaves no trace.
+ * draft writes it all the same, to be looked at while it is being drawn, but never in data/.
+ */
+function proved(dir, { id, faults = [] }, put, { draft = false } = {}) {
+  const { compile } = require("../../data"), { review } = require("../../review"), room = fs.mkdtempSync(path.join(os.tmpdir(), "sheet-"));
+  let wrong = [...faults];
+  try {
+    const spec = put(room), [world] = compile({ ids: [], spec, reliefTier: "none" }).worlds;
+    wrong.push(...review(world, { full: true }).filter((f) => f.level === "must").map((f) => `${f.kind}: ${f.what}. ${f.fix}`));
+  } catch (e) {
+    if (!wrong.length) throw e;
+    wrong.push(e.message); // a sheet with faults may be too broken to draw
+  } finally { fs.rmSync(room, { recursive: true, force: true }); }
+  if (wrong.length && draft && path.resolve(dir).startsWith(DATA + path.sep)) throw Error(`${id}: a draft does not go into data/`);
+  if (wrong.length && !draft) throw Error(`${id} was not written:\n  - ${wrong.join("\n  - ")}`);
+  if (wrong.length) console.error(`${id} is a draft. To fix:\n  - ${wrong.join("\n  - ")}`);
+  return put(dir);
 }
 
-module.exports = { landSheet, writeLand, trail, column, inset };
+function writeLand(dir, built, options) {
+  return proved(dir, { id: built.map.id, faults: built.report.faults }, (to) => {
+    fs.mkdirSync(to, { recursive: true });
+    const put = (file, doc) => writeJSON(path.join(to, file), doc);
+    for (const file of ["map", "geography", "land", "places", "passages"]) put(file + ".json", built[file]);
+    for (const [file, doc] of Object.entries(built.books)) put(file, doc);
+    return path.join(to, "map.json");
+  }, options);
+}
+
+module.exports = { landSheet, writeLand, trail, NIGHT, recordOf, unnamed, scaleFault, storyKeyFault, vouch, toldBeside, column, inset, titleBlock, proved, evidence, untold, numbersIn };

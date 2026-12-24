@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { expect, record, list, string, boolean, unique, readJSON, document } = require("./validation");
-const { nightStyles } = require("./styles");
+const { nightStyles, paintedStyles, isPainted } = require("./styles");
 const { geometry, box, sources, color } = require("./geography");
 const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
@@ -135,10 +135,14 @@ function book(source, at, title, places, chart, companion) {
       entry.visits = list(route.visits, loc + ".visits", stops.length, stops.length).map((visit, j) => {
         const field = loc + ".visits[" + j + "]";
         record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links"]);
-        const { id, place, label, locator, note } = visit;
+        const { id, place, label, locator } = visit;
+        // On a timeline a stop is an event, and the event tells what happened. The stop needs a
+        // note only when the tour adds something to that.
+        const note = chart === "timeline" ? visit.note ?? "" : visit.note;
         expect(/^[a-z][a-z0-9-]*\/[a-z][a-z0-9-]*$/.test(string(id, field + ".id")), field, "expected route/visit");
         expect(place === stops[j], field + ".place", "visit must match its stop");
-        for (const key of ["label", "locator", "note"]) string(visit[key], field + "." + key);
+        for (const key of ["label", "locator"]) string(visit[key], field + "." + key);
+        if (note !== "" || visit.note === "") string(note, field + ".note");
         const refs = unique(list(visit.refs, field + ".refs", 1), field + ".refs");
         for (const index of refs) expect(Number.isInteger(index) && index >= 0 && index < b.sources.length,
           field + ".refs", "bad visit source index " + index);
@@ -201,6 +205,8 @@ function compileMap(input, at, owner, engine, options = {}) {
     "layout",
     "lead",
     "companion",
+    "kind",
+    "former",
     "standard",
     "geography",
     "anchors",
@@ -225,6 +231,11 @@ function compileMap(input, at, owner, engine, options = {}) {
   // of the reviewed collections.
   const companion = input.companion === undefined ? undefined : string(input.companion, at + ".companion");
   expect(companion === undefined || idPattern.test(companion), at + ".companion", "invalid research group");
+  // One word for the tab and the library card, where the way it is drawn says another.
+  const kind = input.kind === undefined ? undefined : string(input.kind, at + ".kind");
+  expect(kind === undefined || /^[A-Z][a-z]{2,11}$/.test(kind), at + ".kind", "give one short word with a capital");
+  // The volumes of the sheet before it was drawn again. Old shared links count positions in this list.
+  const former = input.former === undefined ? undefined : list(input.former, at + ".former").map((title, i) => string(title, at + ".former[" + i + "]"));
   // A sheet drawn to a numbered standard opts in to stricter drawing and review.
   // Renderers read it as geography.standard.
   expect(input.standard === undefined || input.standard === 3, at + ".standard", "the only numbered standard is 3");
@@ -250,11 +261,14 @@ function compileMap(input, at, owner, engine, options = {}) {
         expect(titles.has(title), at + ".geography.spec[" + i + "].books", "unknown volume " + title);
   }
   const travelers = new Set(books.flatMap((b) => b.routes.map((r) => r.name)));
+  // A mark belongs to a journey, or to the volume that first tells of it.
+  const volumes = new Set(books.map((b) => b.title));
+  for (const n of shape.geography.owners || []) expect(travelers.has(n) || volumes.has(n), at + ".geography.structures", "a mark belongs to " + n + ", which is no journey and no volume of this sheet");
   for (const [i, p] of shape.passages.entries())
     for (const n of p.names || []) {
       expect(travelers.has(n), at + ".passages[" + i + "].names", "unknown traveler " + n);
     }
-  const styles = engine.styles[shape.geography.chart];
+  const styles = isPainted(shape.geography) ? paintedStyles(engine.styles) : engine.styles[shape.geography.chart];
   expect(Object.keys(styles).length, at, "no styles for " + shape.geography.chart);
   return {
     id,
@@ -263,6 +277,8 @@ function compileMap(input, at, owner, engine, options = {}) {
     author,
     category,
     ...(companion ? { companion } : {}),
+    ...(kind ? { kind } : {}),
+    ...(former ? { former } : {}),
     preview,
     ...shape,
     books,
@@ -328,8 +344,9 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], stage, allLe
     );
   const selected = ids.length ? ids.map((id) => maps.find((m) => m.source.id === id)) : maps;
   const worlds = selected.map(m => {
-    if (!readWorld) return compileMap(m.source, m.at, m.owner, engine, { allLevels });
-    const world = readWorld(m.source.id);
+    const make = () => compileMap(m.source, m.at, m.owner, engine, { allLevels });
+    if (!readWorld) return make();
+    const world = readWorld(m.source.id, make);
     expect(world.id === m.source.id, m.at, "wrong cached sheet");
     return world;
   });

@@ -90,12 +90,17 @@ test("a crowded run becomes a numbered mark whose line names every event", () =>
 });
 
 test("the key lists what is drawn and nothing else", () => {
-  for (const geo of [solar, coldfire]) {
+  const { dir, group } = sources(), tale = timelineSheet(group, "tale-timeline").geography;
+  for (const geo of [solar, tale]) {
     const geom = lay(geo), said = geom.key.flatMap((k) => k.kinds);
     const drawn = new Set([...geom.events.filter((e) => e._clusterNo === undefined).map((e) => "event:" + e.kind), ...geom.links.filter((l) => l.d).map((l) => "link:" + l.kind), "span", ...(geom.clusters.length ? ["cluster"] : [])]);
     assert.deepEqual([...said].sort(), [...drawn].sort());
     assert.equal(new Set(geom.key.map((k) => k.label)).size, geom.key.length, "no two entries say the same");
   }
+  // A painted timeline has no bands and no signs, and so nothing to explain.
+  assert.ok(coldfire.path);
+  assert.deepEqual(lay(coldfire).key, []);
+  fs.rmSync(dir, { recursive: true });
 });
 
 test("bands are uneven, exist only where something happens, and links leave by the empty side", () => {
@@ -178,6 +183,7 @@ test("a sheet without the standard is drawn as before", () => {
 });
 
 // ── From the sources ──
+const draft = (dir, built) => { const say = console.error; console.error = () => {}; try { return writeTimeline(dir, built, { draft: true }); } finally { console.error = say; } };
 function sources(change = () => {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "timeline-std3-")), at = path.join(dir, "tale");
   const refs = ["a-1"], base = { locator: "Ch. 1", refs, certainty: "canonical" };
@@ -214,7 +220,10 @@ test("a lifeline runs only through the moments a person was present", () => {
 test("timelineSheet writes a sheet the compiler takes and the plate budget allows", () => {
   const { dir, group } = sources();
   const built = timelineSheet(group, "tale-timeline", { lead: ["l1"], breaks: ["early"] });
-  const spec = writeTimeline(path.join(dir, "out"), built), { worlds } = compile({ spec });
+  // The writer once let through what the review sends back.
+  assert.throws(() => writeTimeline(path.join(dir, "refused"), { ...built, geography: { ...built.geography, keyLabels: { causal: "Murdered by" } } }), /tale-timeline was not written:[\s\S]*Key in words of its own/);
+  assert.ok(!fs.existsSync(path.join(dir, "refused")));
+  const spec = draft(path.join(dir, "out"), built), { worlds } = compile({ spec });
   assert.equal(worlds[0].geography.standard, 3);
   assert.equal(worlds[0].geography.links[0].major, true);
   const svg = renderThumbSVG(worlds[0]);
@@ -230,8 +239,187 @@ test("the braid form follows the threads it is given and numbers the volumes by 
   assert.deepEqual(built.geography.sessions.map((s) => s.members), [["ann", "bea"], ["bea", "cy"]]);
   assert.deepEqual(built.geography.eras.map((e) => e.shortLabel), ["II", "I"]);
   assert.deepEqual([built.geography.sessions[0].t0, built.geography.sessions[0].t1], [2, 5]);
-  const { worlds } = compile({ spec: writeTimeline(path.join(dir, "out"), built) });
+  const { worlds } = compile({ spec: draft(path.join(dir, "out"), built) });
   assert.equal(misplaced(layout.prepare(worlds[0].geography)).length, 0);
   assert.throws(() => timelineSheet(group, "tale-timeline", { form: "braid", threads: [{ id: "zed", region: "folk" }] }), /there is no entity "zed"/);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a role at an event decides who was there, whatever a bare list of ids says", () => {
+  // A man who tells of a battle fifty years on was once drawn in it.
+  const people = [{ entity_id: "hero" }, { entity_id: "bard", role: "teller" }, { entity_id: "heir", role: "descendant" }, { entity_id: "king", role: "subject" }, { entity_id: "squire", role: "present" }];
+  assert.deepEqual(presentAt({ people }), ["hero", "squire"]);
+  assert.deepEqual(presentAt({ entity_ids: ["bard", "hero", "witness"], people }), ["hero", "witness", "squire"]);
+  assert.deepEqual(presentAt({ people: [{ entity_id: "bard", role: "teller" }, { entity_id: "bard", role: "present" }] }), ["bard"], "someone may tell a tale and be in it");
+  // On a built sheet no lifeline and no list of actors holds a teller or a subject.
+  const group = loadSourceGroup("pirate-freedom"), built = timelineSheet(group, "pirate-freedom-timeline"), who = new Map(group.sheets["pirate-freedom-timeline"].actors.map((a) => [a.entity_id, a.id]));
+  let away = 0;
+  for (const { id, name, actors = [] } of built.geography.events) for (const p of group.byId.events.get(id).people || []) if (p.role && p.role !== "present" && who.has(p.entity_id)) {
+    away++;
+    assert.ok(!actors.includes(who.get(p.entity_id)), `${p.entity_id} is a ${p.role} at ${name}`);
+  }
+  assert.ok(away > 0, "the sources give roles");
+});
+
+test("spans, rings and marks on the ruler keep to their eras too", () => {
+  const fresh = () => lay(solar), era = fresh().eras;
+  assert.deepEqual(misplaced(fresh()), []);
+  const words = fresh(), s = words.spans.find((x) => x.segment);
+  s._labelBox = [era.at(-1).xLeft + 4, 300, era.at(-1).xLeft + 80, 312];
+  assert.match(misplaced(words).join(), new RegExp(`the words "${s.label}" stand outside every era`));
+  const start = fresh();
+  start.spans[0].x0 = era.at(-1).xLeft + 5;
+  assert.match(misplaced(start).join(), /begins outside its era/);
+  const ends = fresh();
+  ends.spans[0].x1 = era.at(-1).xLeft + 5;
+  assert.match(misplaced(ends).join(), /ends outside its era/);
+  const gone = fresh();
+  gone.spans[0].x0 = undefined;
+  assert.match(misplaced(gone).join(), /is not drawn/);
+  const ring = lay(solar), c = ring.clusters[0];
+  if (c) { c.at = [1330, 600]; assert.match(misplaced(ring).join(), /the ring for \d+ events stands outside their era/); }
+});
+
+test("a timeline layout that names something unknown is refused", () => {
+  for (const slip of [{ omit: { "no-such-event": "told on another sheet" } }, { names: { "no-such-event": "X" } }, { tints: { "no-such-track": "#112233" } }, { breaks: ["no-such-era"] }, { lead: ["no-such-link"] }, { major: ["no-such-event"] }])
+    assert.throws(() => timelineSheet("coldfire", "coldfire-timeline", slip), /do(es)? not hold|not on (the|this) sheet|unknown|no such/i, JSON.stringify(slip));
+});
+
+test("a name may be shorter than in the sources, and may not be another", () => {
+  const group = loadSourceGroup("coldfire"), { links, spans, tracks, events } = group.chronology, build = (names) => timelineSheet(group, "coldfire-timeline", { names });
+  // All three were printed: a murder that never was, a queen and an empire of our own world.
+  for (const [r, lie] of [[links[0], "Damien kills Tarrant"], [spans[0], "The reign of Queen Anne"], [tracks[0], "The Roman Empire"], [events[0], "Somebody else"]]) assert.throws(() => build({ [r.id]: lie }), /may only leave words out of the name in the sources/, lie);
+  const shown = new Set(group.sheets["coldfire-timeline"].scope.event_ids), long = events.find((e) => shown.has(e.id) && e.name.split(" ").length > 3), short = long.name.split(" ").slice(0, 3).join(" ");
+  assert.equal(build({ [long.id]: short }).geography.events.find((e) => e.id === long.id).name, short);
+});
+
+test("shorter names keep the order of the words, and their not", () => {
+  const { shortened } = require("../tools/review/joins");
+  for (const [short, full] of [["Fae named", "The fae is named by Case"], ["Severian’s exile", "Severian’s Exile and Return"], ["The Flood", "Bringing of New Sun and Flood"]]) assert.ok(shortened(short, full), short);
+  for (const [short, full] of [["Damien kills Tarrant", "Tarrant kills Damien"], ["Ben’s letter to Art", "Art’s letter to Ben"], ["He returns", "He does not return"], ["", "A name"], ["The", "The end"]]) assert.ok(!shortened(short, full), short);
+});
+
+test("what is left out of a timeline has a reason, and the report says how much is shown", () => {
+  const group = loadSourceGroup("coldfire"), { scope } = group.sheets["coldfire-timeline"], events = scope.event_ids.map((id) => group.byId.events.get(id)), eras = scope.era_ids.map((id) => group.byId.eras.get(id));
+  const build = (omit) => timelineSheet(group, "coldfire-timeline", { omit }), one = events.find((e) => events.filter((o) => o.era_id === e.era_id).length > 1);
+  // 30 of 46 events once went without a word.
+  assert.throws(() => build([one.id]), /layout.omit gives no reasons/);
+  assert.throws(() => build({ [one.id]: "not needed here" }), /needs a reason for each/);
+  const built = build({ [one.id]: "Told on the map of the journey" });
+  assert.match(built.report.shown, new RegExp(`^${events.length - 1} of ${events.length} events`));
+  assert.deepEqual(built.report.leftOut, [{ why: "Told on the map of the journey", n: 1, of: [one.name] }]);
+  // An era without its events once ended in a bare TypeError.
+  const first = eras[0], own = events.filter((e) => e.era_id === first.id);
+  assert.throws(() => build(Object.fromEntries(own.map((e) => [e.id, "Told on the map of the journey"]))), new RegExp(`these eras hold no event any more[\\s\\S]*${first.id}`));
+  assert.ok(!build({ [first.id]: "The landing has a sheet of its own" }).geography.eras.some((e) => e.id === first.id));
+});
+
+// ── A timeline as a painting ──
+const { box, group: parts, shape } = require("../tools/kit/shapes"), { lifeline } = require("../tools/kit/scene");
+const PATH = [[200, 700], [700, 640], [1200, 700], [1240, 400], [1200, 240], [700, 260], [260, 240]];
+const LAND = [shape(box(0, 0, 1400, 480), "masonry", "#efdcb0"), shape(box(0, 480, 1400, 480), "water", "#123646")];
+// The fixture with a third event and a second link, set along a line that turns back. Its two
+// plain grounds are too bare for the review, so it is written as a draft.
+function walk(change = {}, tale = () => {}) {
+  const { dir, group } = sources((docs, sheet) => {
+    const { events, links } = docs.chronology, last = structuredClone(events[1]);
+    events.push(Object.assign(last, { id: "rest", name: "The long rest of all three", t: 18, note: "They sleep." }));
+    links.push({ ...links[0], id: "l2", to_id: "rest", label: "Promised" });
+    sheet.scope.event_ids.push("rest");
+    tale(docs, sheet);
+  });
+  const picture = {
+    path: PATH, scene: (marks, line) => parts(LAND, lifeline(line, marks)), titles: { "The Walk": { at: [700, 90], size: 30, kind: "polity" } },
+    events: { meet: { on: [700, 640] }, tale: { on: [1240, 400], x: 1172, y: 380 }, rest: { on: [420, 250], wrap: 14, up: true } },
+    eras: { early: { at: [300, 560] }, late: { at: [900, 160] } }, links: { l1: { at: [960, 540] } }, ...change,
+  };
+  return { dir, build: () => timelineSheet(group, "tale-timeline", { lead: ["l1"], major: ["meet"], picture }) };
+}
+
+test("a painted timeline lays its events along a line of its own", () => {
+  const { dir, build } = walk(), built = build(), { geography } = built;
+  assert.deepEqual(geography.events.map((e) => e.label.lines), [["They meet"], ["Bea tells of it"], ["The long rest", "of all three"]]);
+  assert.ok(!geography.spans && !geography.axis && !geography.scale, "no bands and no ruler");
+  assert.deepEqual(built.report.unpainted, ["The long walk"]);
+  const spec = draft(path.join(dir, "out"), built), [world] = compile({ spec }).worlds, geom = timeline.prepare(world.geography);
+  // Later is further along the line, though it lies to the left.
+  assert.deepEqual(geom.playheadStops.map((s) => s.id), ["meet", "tale", "rest"]);
+  assert.ok(geom.eventById.get("rest").at[0] < geom.eventById.get("meet").at[0]);
+  const at = layout.samplePlayhead(geom, { eventId: "tale" });
+  assert.equal(at.activeEvents[0].id, "tale");
+  assert.ok(Math.hypot(at.x - 1240, at.y - 400) < 6);
+  // The lead rests on the plate with its words. The other link has a way of its own and waits for a click.
+  const [lead, other] = geom.links;
+  assert.ok(!lead._hidden && lead._labelBox && other._hidden && other.d.length > 20);
+  assert.deepEqual(other.pts.filter(([x, y]) => geom.events.some(({ _labelBox: b }) => x > b[0] && x < b[2] && y > b[1] && y < b[3])), [], "it goes round the names");
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("the scene of a painted timeline is drawn by the painter of the cutaway, in every style", () => {
+  const { dir, build } = walk(), spec = draft(path.join(dir, "out"), build()), { worlds: [world], shared } = require("../tools/data").library({ spec, vectorOnly: true });
+  const map = require("../atlas/cartography"), elevation = require("../atlas/render/elevation");
+  const { structures, lines, horizon } = world.geography, alone = elevation.prepare({ chart: "elevation", standard: 3, structures, lines, horizon });
+  assert.deepEqual(Object.keys(world.styles), ["parchment", "relief", "ink"]);
+  for (const style of Object.keys(world.styles)) {
+    const { ground } = map.plate({ ...world, assets: shared }, style), scene = elevation(world.styles[style], { chart: "elevation", standard: 3, structures, lines, horizon }, alone, { ...world, assets: shared }, {});
+    assert.ok(scene.length > 500 && ground.replace(/^<g [^>]*>/, "").startsWith(scene), style);
+    for (const text of ["They meet", "of all three", "Remembered", "EARLY DAYS"]) assert.ok(ground.includes(text), `${style}: ${text}`);
+    assert.ok(!ground.includes("Promised"), `${style}: a link that is no lead stays off the plate`);
+  }
+  assert.ok(renderThumbSVG(world).includes("They meet"));
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a tour on a painted line colours the line between its stops and leaves the marks open", () => {
+  const { dir, build } = walk(), spec = draft(path.join(dir, "out"), build()), [world] = compile({ spec }).worlds;
+  const trips = require("../atlas/journeys"), c = Object.values(world.styles)[0], laid = trips.compute(world, world.books[0].routes, c, 1, {});
+  assert.deepEqual(laid.legs, []);
+  assert.equal(laid.badges.length, 2);
+  assert.equal(laid.highlights.length, 1);
+  const [x, y] = laid.highlights[0].d.match(/-?[\d.]+/g).map(Number), { at, _r } = timeline.prepare(world.geography).eventById.get("meet");
+  assert.ok(Math.hypot(x - at[0], y - at[1]) >= _r, "it starts at the rim of the first mark");
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a tour stop with nothing to add leaves the telling to its event", () => {
+  const { dir, build } = walk({}, (docs, sheet) => { sheet.tours[0].stops = ["meet", "rest"].map((id) => ({ id: "s/" + id, event_id: id })); });
+  const [visit] = compile({ spec: draft(path.join(dir, "out"), build()) }).worlds[0].books[0].routes[0].visits;
+  assert.deepEqual([visit.label, visit.locator, visit.note], ["They meet", "Ch. 1", ""]);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a picture that would mislead is refused", () => {
+  const places = { meet: { on: [700, 640] }, tale: { on: [1240, 400], x: 1172, y: 380 }, rest: { on: [420, 250], up: true } };
+  for (const [change, why] of [
+    [{ events: { ...places, rest: undefined } }, /no place for rest/],
+    [{ events: { ...places, tale: { on: [700, 420] } } }, /should stand on the line/],
+    [{ events: { ...places, tale: { on: [700, 640] } } }, /are set over each other/],
+    [{ events: { ...places, meet: { on: [700, 640], x: 30 } } }, /runs into the frame/],
+    [{ links: { l2: { at: [500, 500] } } }, /not a lead/],
+    [{ events: { ...places, nobody: { on: [700, 640] } } }, /do(es)? not hold/],
+  ]) { const { dir, build } = walk(change); assert.throws(build, why); fs.rmSync(dir, { recursive: true }); }
+  // The compiler holds a sheet written by hand to the same rules.
+  const { dir, build } = walk(), built = build(), broken = (edit) => { const copy = structuredClone(built); edit(copy.geography, copy); return () => compile({ spec: draft(fs.mkdtempSync(path.join(dir, "x-")), copy) }); };
+  assert.throws(broken((g) => { delete g.events[0].label; }), /has no label/);
+  assert.throws(broken((g) => { g.events[0].label.lines = ["They part"]; }), /label/);
+  assert.throws(broken((g) => { g.spans = [{ label: "The long walk", track: "road", t0: 2, t1: 9 }]; }), /have no spans/);
+  assert.throws(broken((g) => { delete g.structures; }), /stand on a painting/);
+  assert.throws(broken((_, sheet) => { delete sheet.map.standard; }), /needs "standard": 3/);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a timeline with bands may have a painting under them", () => {
+  const { dir, group } = sources(), built = timelineSheet(group, "tale-timeline", { lead: ["l1"] }), marks = (g) => timeline.prepare({ ...g, standard: 3 }).events.map((e) => [e.at, e._labelBox]);
+  const painted = { ...built, geography: { ...built.geography, structures: parts(LAND).structures } }, [world] = compile({ spec: draft(path.join(dir, "out"), painted) }).worlds;
+  assert.deepEqual(marks(world.geography), marks(built.geography));
+  assert.ok(timeline.prepare(world.geography).scene.structures.length === 2 && renderThumbSVG(world).includes("The long walk"));
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("a link that answers an earlier scene is read as one that looks back to it", () => {
+  const { dir, group } = sources();
+  for (const l of group.chronology.links) l.kind = "reveal";
+  const [world] = compile({ spec: draft(path.join(dir, "out"), timelineSheet(group, "tale-timeline", { lead: ["l1"] })) }).worlds;
+  assert.ok(world.geography.links.length && world.geography.links.every((l) => l.kind === "foreshadow"));
   fs.rmSync(dir, { recursive: true });
 });

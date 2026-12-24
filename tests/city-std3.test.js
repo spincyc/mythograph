@@ -98,8 +98,29 @@ test("by night the lamps are lit points on the streets", () => {
   const plan = city(spec()), { structures } = plan.draw({ night: true }), lamps = structures.find((s) => s.tint === "#fff3cf");
   assert.ok(lamps, "lamps are drawn");
   for (const p of lamps.points) assert.ok(Math.min(...plan.streets.map((s) => toLine(p, s.line).d), ...plan.gates.map((g) => Math.hypot(g.at[0] - p[0], g.at[1] - p[1])), toLine(p, plan.squares[0].outline, true).d) < 8, `a lamp stands in a house at ${p}`);
-  // A library plate has no see-through paint, so the light has to be plain colour.
-  assert.ok(structures.every((s) => !["glow", "shade"].includes(s.kind)));
+  // The review said that the streets barely glow. Light now lies over the blocks beside them,
+  // the house fronts catch it, and it stays near the streets.
+  const mist = structures.filter((s) => s.kind === "glow"), reach = (s) => Math.max(...s.points.map((p) => Math.min(...plan.streets.map((k) => toLine(p, k.line).d), toLine(p, plan.squares[0].outline, true).d, ...plan.gates.map((g) => Math.hypot(g.at[0] - p[0], g.at[1] - p[1])))));
+  assert.equal(mist.length, 2, "two veils of light");
+  for (const veil of mist) assert.ok(reach(veil) > 10 && reach(veil) < 40, `the light reaches ${reach(veil)} from a street`);
+  const last = structures.findLastIndex((s) => s.tint === "#0f2240");
+  assert.ok(structures.indexOf(mist[0]) > last, "it lies over the houses and not under them");
+  assert.ok(plan.draw().structures.every((s) => s.kind !== "glow"), "by day nothing glows");
+});
+
+test("a canal opens into the sea along the shore, and leaves no stub on the beach", () => {
+  // The review saw every canal end in a square block of water over sand and sea. One comes at a slant.
+  const shore = [[-20, 210], [400, 190], [760, 214], [1420, 200]], land = [[...shore, [1420, 980], [-20, 980]]];
+  const plan = city({ ...spec(), land, gates: spec().gates.filter((g) => g.id !== "north"), streets: [], water: [{ id: "straight", line: [[620, 100], [620, 400], [640, 700]], width: 16 }, { id: "slant", line: [[300, 120], [480, 330], [520, 600]], width: 20 }] });
+  const { structures } = plan.draw(), water = structures.filter((s) => s.tint === "#a9c6c4").flatMap((s) => s.points), level = (x) => { const i = Math.max(1, shore.findIndex((p) => p[0] >= x)), [a, b] = [shore[i - 1], shore[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); };
+  assert.ok(water.length > 20);
+  const out = Math.max(...water.map(([x, y]) => level(x) - y));
+  assert.ok(out > 0 && out < 4, `the water runs ${out} past the shore`);
+  // Each mouth is wider than its canal, and has a stone arm on both sides.
+  const wide = (x0, x1) => { const near = water.filter(([x, y]) => x > x0 && x < x1 && y < level(x) + 1).map((p) => p[0]); return Math.max(...near) - Math.min(...near); };
+  assert.ok(wide(580, 660) > 19, `the straight mouth is ${wide(580, 660)} wide`);
+  assert.ok(wide(320, 440) > 23, `the slanting mouth is ${wide(320, 440)} wide`);
+  assert.equal(structures.filter((s) => s.kind === "masonry" && s.points.length === 7 && s.points.some(([x, y]) => (x < 440 || Math.abs(x - 620) < 40) && y < level(x) - 8)).length, 4, "four arms of stone");
 });
 
 // ---- from sources ----
@@ -113,14 +134,15 @@ function group(t) {
   put("citations.json", { version: 2, sources: { c1: "A. Surveyor, The Vale (invented, 2026), Ch. 1" } });
   put("entities.json", { version: 2, houses: [], entities: [{ id: "ada", name: "Ada" }], unions: [], relationships: [] });
   put("geography.json", { version: 2, theaters: [], regions: [{ id: "old", name: "Old Ward", theater_id: "t", place_ids: [] }], places: Object.entries(names).map(([id, name]) => ({ id, name, theater_id: "t", kind: "landmark", ...ref })), named_features: [{ id: "river", name: "River Vale", kind: "river", theater_id: "t" }], named_roads: [{ id: "high", name: "High Street", kind: "road", theater_id: "t" }], connections: stops.slice(1).map((to, i) => ({ id: "leg-" + i, from_id: stops[i], to_id: to, directed: false, mode: "land" })) });
-  put("itineraries.json", { version: 2, itineraries: [{ id: "w1/ada", work_id: "w1", traveler_ids: ["ada"], name: "Ada", refs: ["c1"], visits: stops.map((id, i) => ({ id: "ada/v" + i, place_id: id, label: names[id], ...ref })) }] });
+  put("itineraries.json", { version: 2, itineraries: [{ id: "w1/ada", work_id: "w1", traveler_ids: ["ada"], name: "Ada", refs: ["c1"], visits: stops.map((id, i) => ({ id: "ada/v" + i, place_id: id, label: names[id], ...ref, note: "Ada comes to " + names[id] + " on foot." })) }] });
   put("scenes.json", { version: 2, scenes: [] });
   put("chronology.json", { version: 2, events: [] });
   put("structures.json", { version: 2 });
   put("sheets/city.json", { version: 2, sheet_id: "vale-city", group: "vale", title: "The Vale", name: "Valeford", author: "A. Surveyor", category: "Specimen", note: "An invented town.", sources: ["c1"], scope: { theater_ids: ["t"], place_ids: Object.keys(names), settlement_place_ids: Object.keys(names) }, books: [{ work_id: "w1", routes: [{ itinerary_id: "w1/ada" }] }] });
   return { root, source: loadSourceGroup("vale", { sourcesDir: root }) };
 }
-const layout = (more) => ({ city: spec(), block: { at: [40, 60], width: 230 }, compass: { at: [1300, 120] }, ...more });
+const story = { from: "ada/v0", to: "ada/v4", key: "Ada walks", captions: { "ada/v0": "Ada comes in", "ada/v1": "She buys corn", "ada/v2": "The keep is shut", "ada/v4": "She leaves on foot" } };
+const layout = (more) => ({ city: spec(), block: { at: [40, 60], width: 230 }, compass: { at: [1300, 120] }, story, ...more });
 
 test("citySheet builds a sheet that compiles, within the weight of a plate, by day and by night", (t) => {
   const { root, source } = group(t);
@@ -137,6 +159,19 @@ test("citySheet builds a sheet that compiles, within the weight of a plate, by d
     // Each leg bends with the streets.
     assert.ok(built.passages.every((p) => p.via?.length), "a leg runs straight through the houses");
   }
+});
+
+test("a city shows its journey at rest, for its streets are not one", (t) => {
+  // The skeptic wrote a city with no story, because a street lay under every step of it.
+  const { root, source } = group(t);
+  assert.throws(() => writeCity(path.join(root, "mute"), citySheet(source, "vale-city", layout({ story: undefined }))), /Nothing happens on the plate/);
+});
+
+test("a landmark stands on dry ground and a pier at the bank", (t) => {
+  const { source } = group(t), faults = (more, change) => { const own = spec(); change?.(own); return citySheet(source, "vale-city", layout({ city: own, ...more })).report.faults.join(" | "); };
+  assert.equal(faults(), "");
+  assert.match(faults({ at: { minster: [430, 480] } }), /The Minster is drawn at .* and layout.at sets its name at 430, 480/);
+  assert.match(faults({}, (own) => { own.piers = [{ at: [700, 420], to: [700, 440] }]; }), /never reaches the water|begins inland/);
 });
 
 test("the layout may not name what no source knows", (t) => {

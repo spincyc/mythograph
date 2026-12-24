@@ -139,7 +139,7 @@ const QUARTERS = {
 };
 // Tints of the plate. Night keeps the light for the lamps.
 const DAY = { ground: "#f3e6c8", block: "#d9b596", blocks: ["#dfc0a2", "#d8b595", "#e6ccb0"], court: "#efdfbf", civic: "#7c5547", green: "#bcc496", tree: "#7c8d5b", water: "#a9c6c4", wall: "#cdbb9b", char: "#94816f", ink: "#3a2a1e", yard: "#ead9b6", road: "#f8eed6" };
-const NIGHT = { ground: "#1d3a5c", block: "#0f2240", blocks: ["#0f2240", "#12284a", "#0c1c38"], court: "#1a3353", civic: "#2f4a70", green: "#173f4c", tree: "#0f2f3c", water: "#0b2338", wall: "#5d7ba0", char: "#17171f", ink: "#040a16", yard: "#234468", road: "#2f5580", field: "#14294a" };
+const NIGHT = { ground: "#1d3a5c", block: "#0f2240", blocks: ["#0f2240", "#12284a", "#0c1c38"], court: "#1a3353", civic: "#2f4a70", green: "#173f4c", tree: "#0f2f3c", water: "#0b2338", wall: "#5d7ba0", char: "#17171f", ink: "#040a16", yard: "#234468", road: "#25456c", field: "#122541" };
 
 
 // ---- growing the plan ----
@@ -281,8 +281,17 @@ function city(spec) {
   })));
   const plan = { spec, style, rim, wall, water, gates, streets, squares, landmarks, quarters, terraces, yards, blocks, bridges, heart, spot, wet, density, quarterAt };
   // What the author has to put right: the drawing would contradict itself.
+  const polarOf = ([x, y], r, a) => [x + r * Math.cos(rad(a)), y + r * Math.sin(rad(a))];
+  // A canal may pass between the corners of a large building, so the heart of it is walked too.
+  // Its edge is let off, since a warehouse may stand with its foot in the canal.
+  const walked = (l) => { const box = turnedBox(l.at, l.size.map((v) => v * 0.4), l.turn); return [l.at, ...box.flatMap((p, i) => times(6, (k) => lerp(p, box[(i + 1) % 4], k / 6)))]; };
+  // The water begins within so many units of a point.
+  plan.byWater = (p, most = 14) => wet(p) || times(24, (i) => polarOf(p, most, i * 15)).some(wet) || times(12, (i) => polarOf(p, most / 2, i * 30)).some(wet);
   plan.faults = [
-    ...landmarks.filter((l) => turnedBox(l.at, l.size, l.turn).some(wet) || wet(l.at)).map((l) => `${l.name || l.id} stands in the water.`),
+    ...landmarks.filter((l) => turnedBox(l.at, l.size, l.turn).some(wet) || walked(l).some(wet)).map((l) => `${l.name || l.id} stands in the water.`),
+    ...(spec.piers || []).filter((p) => !wet(p.to) && !wet(p.at)).map((p) => `The pier from ${p.at.map(Math.round)} to ${p.to.map(Math.round)} never reaches the water.`),
+    ...(spec.piers || []).filter((p) => (wet(p.to) || wet(p.at)) && !plan.byWater(wet(p.to) ? p.at : p.to)).map((p) => `The pier from ${p.at.map(Math.round)} begins inland. Start it at the bank.`),
+    ...(spec.piers || []).filter((p) => wet(p.at) && wet(p.to) && times(24, (i) => polarOf(p.at, 14, i * 15)).every(wet) && times(24, (i) => polarOf(p.to, 14, i * 15)).every(wet)).map((p) => `The pier from ${p.at.map(Math.round)} stands off the bank, in open water.`),
     ...landmarks.flatMap((l, i) => landmarks.slice(i + 1).filter((m) => dist(l.at, m.at) < (Math.min(...l.size) + Math.min(...m.size)) / 2).map((m) => `${l.name || l.id} stands on ${m.name || m.id}.`)),
     ...(wall ? streets.flatMap((s) => crossings(s.line, closed(rim)).filter((c) => !gates.some((g) => dist(g.at, c.at) < 12)).map((c) => `${s.name || s.id} goes through the wall at ${c.at.map(Math.round)}, where there is no gate.`)) : []),
   ];
@@ -444,11 +453,11 @@ const alongOf = (p, path) => { const e = toLine(p, path), s = lengthOf(path.slic
 
 // night: the town by lamplight. plain: blocks, water and wall only, for a small plan. light: fewer strokes.
 // budget: KiB on the plate. loss: quarters shown burnt.
-function draw(plan, { night = false, plain = false, light = plain, loss = [], ground = true, budget = plan.spec.budget ?? 180 } = {}) {
+function draw(plan, { night = false, plain = false, light = plain, loss = [], ground = true, budget = plan.spec.budget ?? (night ? 172 : 180) } = {}) {
   const { spec, wall, rim, style } = plan, T = { ...(night ? NIGHT : DAY), ...spec.tints }, rnd = dice((spec.seed ?? 7) + 11), P = [], over = [];
   const add = (...parts) => P.push(...parts.flat().filter(Boolean));
-  // A river ends where the sea begins.
-  const W = plan.water.filter((w) => w.line).flatMap((w) => (spec.land ? spec.land.flatMap((l) => runs(reachOut(w.line), l)).map((path) => ({ line: reachOut(path, 1.8), width: w.width })) : [w]));
+  // A river ends where the sea begins, and opens towards it.
+  const W = plan.water.filter((w) => w.line).flatMap((w) => (spec.land ? spec.land.flatMap((l) => runs(reachOut(w.line), l).map((path) => seaward({ line: path, width: w.width }, l))) : [w]));
   // Relief and Ink have no night of their own, so the plan lays one: over the land, or in place of it.
   if (night && ground) add(spec.land ? times(3, () => shape(box(-10, -10, 1420, 980), "glow", "#081a33")) : shape(box(-10, -10, 1420, 980), "facet", T.field));
 
@@ -464,7 +473,7 @@ function draw(plan, { night = false, plain = false, light = plain, loss = [], gr
     for (const r of roads) suburb(plan, r, rnd, outside);
   }
   add(facet(outside.green, T.green));
-  const { ditch, moats } = plan;
+  const { ditch } = plan, moats = Object.assign(plan.moats.map((m) => (spec.land || []).reduce((w, l) => (w.mouths ? w : seaward(w, l)), m)), { reach: plan.moats.reach });
   add(streams([...W, ...(ditch?.water ? moats : [])], T, plain));
   add(penned(roads, 4.4, T.ink), penned(roads, 3.1, T.road));
 
@@ -506,8 +515,15 @@ function draw(plan, { night = false, plain = false, light = plain, loss = [], gr
   add(facet(rest.trees.filter((_, i, a) => a.length < most || (i * most) % a.length < most).map((p) => leafy(p, rnd(1.7, 2.6), rnd(0, 6))), T.tree));
 
   // The river again, over the town and between its quays, so that no house stands in it.
-  const within = W.flatMap((w) => runs(reachOut(w.line), rim).map((r) => ({ line: r, width: w.width })));
-  add(facet(within.map((w) => ribbon(w.line, w.width + 4.4)), T.yard), streams(within.map((w) => ({ ...w, line: reachOut(w.line, 7) })), T, plain));
+  const within = W.flatMap((w) => runs(reachOut(w.line), rim).map((r) => ({ line: r, width: w.width, of: w })));
+  // Where the sea is close to the wall the water runs on to its mouth, and not a fixed step past the wall.
+  const onward = ({ line, width, of }) => {
+    const long = reachOut(line, 7), ends = [0, 1].map((e) => of.mouths?.[e] && dist(of.line.at(-e), line.at(-e)) < 24);
+    return { width, line: [ends[0] ? of.line[0] : long[0], ...line.slice(1, -1), ends[1] ? of.line.at(-1) : long.at(-1)], ...(ends.some(Boolean) && { mouths: ends.map((on, e) => (on ? of.mouths[e] : null)) }) };
+  };
+  add(facet(within.map((w) => ribbon(w.line, w.width + 4.4)), T.yard), streams(within.map(onward), T, plain));
+  // Two short arms of stone keep the sand out of a canal.
+  if (!plain) for (const arm of [...W, ...(ditch?.water ? moats : [])].flatMap(arms)) add(shape(arm, "masonry", T.wall));
   for (const w of plan.water) if (w.outline) {
     const at = (k) => [inset(w.outline, k)].filter(Boolean), soft = mix(T.water, T.ink, 0.42);
     add(facet(at(-1), T.ink), facet(at(0), T.water), ...(plain ? [] : [1.8, 5, 9.5].flatMap((k, i) => [facet(at(k), mix(T.water, soft, 1 - i * 0.3)), facet(at(k + 0.45), T.water)])));
@@ -515,6 +531,7 @@ function draw(plan, { night = false, plain = false, light = plain, loss = [], gr
   for (const b of plan.bridges) { const n = [-b.dir[1], b.dir[0]], on = (s, t) => [b.at[0] + b.dir[0] * s + n[0] * t, b.at[1] + b.dir[1] * s + n[1] * t], L = b.length / 2, w = b.width / 2; add(shape([on(-L, -w), on(L, -w), on(L, w), on(-L, w)], "masonry", night ? mix(T.road, spec.lamps || LAMP, 0.62) : T.road)); if (!plain && b.length > 22) over.push(line([on(-L, -w + 1.1), on(L, -w + 1.1)], 0.3), line([on(-L, w - 1.1), on(L, w - 1.1)], 0.3)); }
   for (const p of spec.piers || []) add(p.ships !== false && !plain && moored(p, T, rnd, over), shape(ribbon([p.at, p.to], p.width || 6), "masonry", T.wall));
   if (wall) add(ramparts(plan, T, plain, over));
+  if (night) add(shine(plan, T, spec.lamps));
   for (const l of plan.landmarks) { const made = monument(l, T, plain); add(made.parts); over.push(...made.over); }
   if (night) add(lamps(plan, T, spec.lamps, rnd));
   const plate = group(P, over);
@@ -566,10 +583,66 @@ function runs(path, outline) {
 }
 const beside = (path, d) => ribbon(path, 2 * Math.abs(d)).slice(...(d < 0 ? [0, path.length] : [path.length])); // one side of a ribbon
 const reachOut = (path, by = 0.2) => { const on = (a, b) => lerp(a, b, 1 + by / (dist(a, b) || 1)); return [on(path[1], path[0]), ...path.slice(1, -1), on(path.at(-2), path.at(-1))]; };
+// Marks which ends of a water lie on a shore. A mouth is { land, wide }: how far each bank draws back.
+function seaward(w, land) {
+  const ends = [w.line[0], w.line.at(-1)].map((p) => (toLine(p, land, true).d < 1.5 ? { land, wide: Math.min(5, w.width * 0.2) } : null));
+  return ends.some(Boolean) ? { ...w, mouths: ends } : w;
+}
+// Where a bank runs out into the sea: the first crossing of the shore, or its own end if it misses.
+const landfall = (land, a, b) => meets(land, [a, b])[0]?.at;
+// A water with k taken off its width. At a mouth both banks bend away and stop at the shore, each
+// where it meets it, and between them the water ends along the shore itself. So it opens into the sea
+// and leaves no stub, however slantwise it comes.
+function course(w, k) {
+  const h = (w.width - k) / 2, path = w.line, l = lengthOf(path), from = Math.min(l * 0.45, 16 + w.width);
+  const across = (s, r) => { const { at, dir } = pointAt(path, s); return [-1, 1].map((m) => [at[0] - dir[1] * m * r, at[1] + dir[0] * m * r]); };
+  // The end e as two banks, each from inland out to the shore, and the shore between them.
+  const mouth = (e) => {
+    if (!w.mouths[e]) return { banks: across(e ? l : 0, h).map((p) => [p]), between: [] };
+    const { land, wide } = w.mouths[e], end = pointAt(path, e ? l : 0), out = e ? end.dir : end.dir.map((v) => -v), sea = ([x, y]) => [x + out[0] * 1.8, y + out[1] * 1.8];
+    const pairs = [from, ...[16, 11, 7, 3.5].filter((d) => d < from)].map((d) => across(e ? l - d : d, h + wide * (1 - Math.min(d, 16) / 16) ** 2)), hits = [];
+    const banks = [0, 1].map((i) => {
+      const own = pairs.map((p) => p[i]), last = own.at(-1), far = [...own, [last[0] + out[0] * (2 * w.width + 16), last[1] + out[1] * (2 * w.width + 16)]], hit = meets(land, far)[0];
+      let s = 0;
+      if (!hit) return own;
+      hits.push(hit);
+      return [...far.filter((p, j) => { if (j) s += dist(far[j - 1], p); return s < hit.s - 0.5; }), sea(hit.at)];
+    });
+    const [a, b] = hits, n = land.length;
+    if (!b || a.i === b.i) return { banks, between: [] };
+    const up = times((b.i - a.i + n) % n, (j) => land[(a.i + 1 + j) % n]), down = times((a.i - b.i + n) % n, (j) => land[(a.i - j + n) % n]);
+    // A little way out, so that the line of the shore does not bar the mouth.
+    return { banks, between: (up.length <= down.length ? up : down).map(sea) };
+  };
+  const [start, stop] = [mouth(0), mouth(1)], along = [[], []];
+  let s = 0;
+  for (let i = 1; i < path.length - 1; i++) {
+    s += dist(path[i - 1], path[i]);
+    if (s <= (w.mouths[0] ? from : 0) + 1 || s >= l - (w.mouths[1] ? from : 0) - 1) continue;
+    const [a, b] = [path[i - 1], path[i + 1]], d = dist(a, b) || 1;
+    [-1, 1].forEach((m, j) => along[j].push([path[i][0] - ((b[1] - a[1]) / d) * m * h, path[i][1] + ((b[0] - a[0]) / d) * m * h]));
+  }
+  const side = (j) => [...[...start.banks[j]].reverse(), ...along[j], ...stop.banks[j]];
+  return [...side(0), ...stop.between, ...side(1).reverse(), ...[...start.between].reverse()];
+}
+// The arms of a mouth. A broad river has none.
+function arms(w) {
+  if (!w.mouths || w.width > 30) return [];
+  return w.mouths.flatMap((m, e) => {
+    if (!m) return [];
+    const l = lengthOf(w.line), end = pointAt(w.line, e ? l : 0), out = e ? end.dir : end.dir.map((v) => -v), n = [-out[1], out[0]];
+    return [-1, 1].map((hand) => {
+      const r = w.width / 2 + m.wide + 1.6, p = [end.at[0] + n[0] * hand * r, end.at[1] + n[1] * hand * r], on = landfall(m.land, [p[0] - out[0] * 24, p[1] - out[1] * 24], [p[0] + out[0] * 30, p[1] + out[1] * 30]);
+      if (!on) return null;
+      const at = (s, t) => half([[on[0] + out[0] * s + n[0] * hand * t, on[1] + out[1] * s + n[1] * hand * t]])[0];
+      return facing([at(-6, -1.5), at(6, -1.5), at(9.5, -2.4), at(12, 0), at(9.5, 2.4), at(6, 1.5), at(-6, 1.5)]);
+    }).filter(Boolean);
+  });
+}
 // All the waters of a town as one, so that a canal opens into a river. Inside the bank
 // run finer lines, each a narrower stretch of water laid over the last.
 function streams(list, T, plain) {
-  const at = (k) => list.filter((w) => w.width > k + 1).map((w) => half(ribbon(w.line, w.width - k))), soft = mix(T.water, T.ink, 0.42);
+  const at = (k) => list.filter((w) => w.width > k + 1).map((w) => half(w.mouths ? course(w, k) : ribbon(w.line, w.width - k))), soft = mix(T.water, T.ink, 0.42);
   return [facet(at(-1.9), T.ink), facet(at(0), T.water), ...(plain ? [] : [2.8, 7.6].flatMap((k, i) => [facet(at(k), mix(T.water, soft, 1 - i * 0.3)), facet(at(k + 0.85), T.water)]))];
 }
 const mix = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
@@ -657,20 +730,42 @@ function monument(l, T, plain) {
 
 // ---- night ----
 const LAMP = "#ffd58a";
-// The light lies on the streets, strongest in the middle, and the blocks stand dark against it.
+// The light lies on the streets, strongest in the middle.
 function lamplight(plan, T, tint = LAMP) {
-  return [[17, 0.16], [11, 0.34], [5.5, 0.62]].map(([w, k]) => facet(plan.streets.map((s) => half(ribbon(s.line, w))), mix(T.road, tint, k)));
+  return [[13, 0.3], [8.5, 0.55], [5, 0.85]].map(([w, k]) => facet(plan.streets.map((s) => half(ribbon(s.line, w))), mix(T.road, tint, k)));
 }
-function lamps(plan, T, tint = LAMP, rnd) {
+// It also falls on the house fronts along the street, and hangs round each lamp in the mist.
+function shine(plan, T, tint = LAMP) {
+  const fronts = plan.blocks.filter((b) => b.d > 0.1 && !["burnt", "ruin", "garden"].includes(b.build)).flatMap((b) => {
+    const pts = facing(b.pts);
+    return pts.flatMap((p, i) => {
+      const q = pts[(i + 1) % pts.length], l = dist(p, q), n = [-(q[1] - p[1]) / (l || 1), (q[0] - p[0]) / (l || 1)];
+      if (l < 6 || ![0.15, 0.5, 0.85].every((t) => plan.streets.some((s) => toLine(lerp(p, q, t), s.line).d < (s.width || plan.style.street) / 2 + 5))) return [];
+      const deep = (t, k) => { const [x, y] = lerp(p, q, t); return [x + n[0] * k, y + n[1] * k]; };
+      return [half([deep(1 / l, 0.7), deep(1 - 1 / l, 0.7), deep(1 - 3 / l, 3.6), deep(3 / l, 3.6)])];
+    });
+  });
+  const at = lampposts(plan), mist = (r, w, n) => shape(half(seam([...plan.streets.map((s) => facing(ribbon(s.line, w))), ...at.map(([x, y], i) => facing(ring(x, y, r + (i % 3), r + (i % 3), n)))])), "glow", tint);
+  return [facet(fronts, mix(T.block, tint, 0.5)), mist(20, 24, 12), mist(12, 15, 10)];
+}
+function lampposts(plan) {
   const at = [];
   for (const s of plan.streets) { let k = 1; for (let a = 8, l = lengthOf(s.line); a < l; a += 24) { const p = pointAt(s.line, a), o = ((s.width || plan.style.street) / 2 - 0.4) * (k = -k); at.push([p.at[0] - p.dir[1] * o, p.at[1] + p.dir[0] * o]); } }
   for (const s of plan.squares) { const e = closed(inset(s.outline, 4) || s.outline), l = lengthOf(e), n = Math.max(4, Math.round(l / 24)); at.push(...times(n, (i) => pointAt(e, (i * l) / n).at)); }
   for (const g of plan.gates) at.push(g.at);
-  const dry = at.filter((p) => inside(plan.rim, p) || toLine(p, plan.rim, true).d < 4);
-  // Here and there a window is still lit.
-  const panes = plan.blocks.filter((b) => b.d > 0.5 && !["burnt", "ruin", "garden"].includes(b.build)).flatMap((b) => times(3, () => { const p = lerp(b.c, b.pts[Math.floor(rnd(0, b.pts.length)) % b.pts.length], rnd(0.4, 0.85)); return rnd() < 0.3 ? [[p[0] - 0.8, p[1] - 0.8], [p[0] + 0.9, p[1] - 0.6], [p[0] + 0.1, p[1] + 1]] : null; })).filter(Boolean);
-  const pool = (r, k, n) => facet(dry.map(([x, y]) => ring(x, y, r, r, n)), mix(T.road, tint, k));
-  return [pool(4.2, 0.4, 6), facet(dry.map(([x, y]) => [[x, y - 1.6], [x + 1.6, y], [x, y + 1.6], [x - 1.6, y]]), "#fff3cf"), facet(panes, mix(T.road, tint, 0.85))];
+  return at.filter((p) => inside(plan.rim, p) || toLine(p, plan.rim, true).d < 4);
+}
+function lamps(plan, T, tint = LAMP, rnd) {
+  const dry = lampposts(plan), lens = (x, y, long, wide, [u, v]) => [[x - u * long, y - v * long], [x - v * wide, y + u * wide], [x + u * long, y + v * long], [x + v * wide, y - u * wide]];
+  // Windows are lit where people are about: many along the lamplit streets, few in the lanes behind.
+  const panes = plan.blocks.filter((b) => b.d > 0.2 && !["burnt", "ruin", "garden"].includes(b.build)).flatMap((b) => times(7, () => {
+    const p = lerp(b.c, b.pts[Math.floor(rnd(0, b.pts.length)) % b.pts.length], rnd(0.35, 0.86)), far = Math.min(...plan.streets.map((s) => toLine(p, s.line).d));
+    return rnd() < 0.62 * Math.exp(-far / 34) + 0.05 && far > 6 ? [[p[0] - 1, p[1] - 0.8], [p[0] + 1, p[1] - 0.8], [p[0] + 1, p[1] + 1], [p[0] - 1, p[1] + 1]] : null;
+  })).filter(Boolean);
+  // A lit bridge stands on its own light in the water, broken up by the ripples.
+  const gleams = plan.bridges.flatMap((b) => { const n = [-b.dir[1], b.dir[0]]; return times(Math.max(2, Math.round(b.length / 9)), (i) => (i + 0.5) / Math.max(2, Math.round(b.length / 9)) - 0.5).flatMap((t) => [-1, 1].flatMap((hand) => times(3, (k) => { const off = hand * (b.width / 2 + 4 + k * 5.5 + rnd(0, 2)), x = b.at[0] + b.dir[0] * t * b.length * 0.8 + n[0] * off, y = b.at[1] + b.dir[1] * t * b.length * 0.8 + n[1] * off; return lens(x, y, 3 - k * 0.6, 0.9 - k * 0.2, b.dir); }))); });
+  const pool = (r, k, n) => facet(dry.map(([x, y]) => half(ring(x, y, r, r, n))), mix(T.road, tint, k));
+  return [facet(gleams, mix(T.water, tint, 0.72)), facet(panes.map(half), mix(T.road, tint, 0.92)), pool(3.6, 0.8, 6), facet(dry.map(([x, y]) => [[x, y - 1.6], [x + 1.6, y], [x, y + 1.6], [x - 1.6, y]]), "#fff3cf")];
 }
 
 // ---- names ----
@@ -714,7 +809,7 @@ function titles(plan, { size = 11.5, avoid = [], shy = [], only } = {}) {
     const own = plan.blocks.filter((b) => b.q === q), s = q.size || size + 3.5, wide = labels.typeWidth(q.name.toUpperCase(), s, false, s * 0.115) / 2;
     if (!own.length) { missing.push(q.name); continue; }
     const c = [0, 1].map((i) => own.reduce((t, b) => t + b.c[i], 0) / own.length), f = frame(own.flatMap((b) => b.pts)), lie = q.angle ?? [f.u, f.v].map((u) => { let a = (Math.atan2(u[1], u[0]) * 180) / Math.PI; if (a > 90) a -= 180; if (a <= -90) a += 180; return a; }).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-    const a = rad(lie), tries = times(41, (i) => (q.label ? q.label : i ? [c[0] + 9 * Math.sqrt(i) * Math.cos(i * 2.4), c[1] + 9 * Math.sqrt(i) * Math.sin(i * 2.4)] : c)).map(([x, y], i) => { const path = [[x - Math.cos(a) * wide, y - Math.sin(a) * wide], [x + Math.cos(a) * wide, y + Math.sin(a) * wide]]; return { x, y, boxes: letters(path, s), cost: hit(letters(path, s)) + wetted(letters(path, s)) * 40 + (timid(letters(path, s)) + astride(letters(path, s))) * 14 + i * 4 }; }).sort((m, n) => m.cost - n.cost)[0];
+    const a = rad(lie), tries = times(41, (i) => (q.label ? q.label : i ? [c[0] + 9 * Math.sqrt(i) * Math.cos(i * 2.4), c[1] + 9 * Math.sqrt(i) * Math.sin(i * 2.4)] : c)).map(([x, y], i) => { const path = [[x - Math.cos(a) * wide, y - Math.sin(a) * wide], [x + Math.cos(a) * wide, y + Math.sin(a) * wide]]; return { x, y, boxes: letters(path, s), cost: hit(letters(path, s)) * 3 + wetted(letters(path, s)) * 40 + (timid(letters(path, s)) + astride(letters(path, s))) * 14 + i * 4 }; }).sort((m, n) => m.cost - n.cost)[0];
     taken.push(...tries.boxes);
     out[q.name] = { at: [round(tries.x - Math.sin(a) * s * 0.34), round(tries.y + Math.cos(a) * s * 0.34)], angle: round(lie), size: s, kind: "polity" };
   }

@@ -475,7 +475,7 @@ function roster({ box = [80, 150, 1240, 560], volumes = [], members = [], tint =
   const left = x + names, col = (w - names) / volumes.length, out = [], over = [];
   volumes.forEach((v, i) => {
     const cx = left + col * i, stay = rows.filter((r) => r.goes > i).length, head = rows.filter((r) => r.goes >= i).length;
-    out.push({ mark: "band", box: [r1(cx + 3), r1(y), r1(col - 6), r1(h)], tint: i % 2 ? "ink" : "gold", line: "solid", weight: 0.5 });
+    out.push({ mark: "band", box: [r1(cx + 3), r1(y), r1(col - 6), r1(h)], tint: "ink", line: "solid", weight: i % 2 ? 0.5 : 0.4 });
     over.push(words([cx + col / 2, y + 26], v.title, { size: type + 1.5, style: "heading" }), words([cx + col / 2, y + h - 14], stay === head ? `${stay} go on` : `${head} set out, ${stay} go on`, { size: 12, style: "caption" }));
   });
   rows.forEach(({ m, goes }, r) => {
@@ -500,22 +500,32 @@ function roster({ box = [80, 150, 1240, 560], volumes = [], members = [], tint =
 
 // ---- what the colours say ----
 
-// A mark says what it means, and the key says which colour that is. A key item takes an
-// id in "means"; a card, dot, link or shape names it. A card without a meaning is left
-// in the colour of the paper, because a colour that says nothing would be read as saying
-// what the key says. Returns the marks as the board reads them.
+// Gives every coloured mark of a drawn part its meaning: one id for all of it, or one for
+// each tint, as in meant(roster(…), { blue: "alive", red: "dead" }). Ink stays ink.
+const meant = (marks, means) => marks.map((m) => {
+  const id = m.tint && m.tint !== "ink" && !m.means && (typeof means === "string" ? means : means[m.tint]);
+  return id ? { ...m, means: id } : m;
+});
+
+// A mark says what it means, and the key says which colour that is. A key item takes an id in
+// "means", and so can a word on the board that is printed in the colour itself: { mark: "text",
+// text: "Eterne", tint: "gold", explains: "eterne" }. Any mark may name it. A mark with a colour
+// and no meaning is refused, a card, dot, link, drawn sign or word alike, because a reader looks
+// for a colour in the key. Ink is the neutral colour. Returns the marks as the board reads them.
 function meaning(spec) {
-  const items = spec.filter((m) => m.mark === "key").flatMap((m) => m.items), key = new Map(items.filter((it) => it.means).map((it) => [it.means, it])), used = new Set(), wrong = [];
-  const said = new Map(items.filter((it) => it.tint && !it.line).map((it) => [it.tint, it.text]));
-  const strip = ({ means: _, ...rest }) => rest;
+  const items = spec.flatMap((m) => (m.mark === "key" ? m.items : m.explains ? [{ text: m.text, means: m.explains, tint: m.tint }] : []));
+  const key = new Map(items.filter((it) => it.means).map((it) => [it.means, it])), used = new Set(), wrong = [], bare = new Map();
+  const said = new Map(items.filter((it) => it.tint && it.tint !== "ink" && !it.line).map((it) => [it.tint, it.text])), strip = ({ means: _, explains: __, ...rest }) => rest;
+  // Two things in one colour can only be told apart by the shape or the line of their marks.
+  const looks = new Map();
+  for (const it of items) if (it.tint && it.tint !== "ink") { const k = `${it.tint} ${it.shape || ""} ${it.line || ""}`; if (looks.has(k) && looks.get(k) !== it.text) wrong.push(`the key gives ${it.tint} to both "${looks.get(k)}" and "${it.text}"; use two colours, or two shapes`); looks.set(k, it.text); }
   const out = spec.map((m) => {
-    if (m.mark === "key") return { ...m, items: m.items.map(strip) };
-    const who = m.name || m.title || m.label || m.id || m.mark;
+    if (m.mark === "key") return { ...m, items: m.items.map(({ means: _, ...rest }) => rest) };
+    if (m.explains) return strip(m);
+    const who = m.name || m.title || m.label || m.text || m.id || m.mark, tint = [m.tint, m.fill].find((t) => t && t !== "ink");
     if (!m.means) {
-      if (m.mark !== "card" || !m.tint || m.tint === "ink") return m;
-      if (said.has(m.tint)) { wrong.push(`${who} is ${m.tint}, which the key reads as "${said.get(m.tint)}"; give it means, or leave the tint out`); return m; }
-      const { tint: _, ...plain } = m;
-      return plain;
+      if (tint) { const k = `${tint} ${m.mark}`; bare.set(k, [...(bare.get(k) || []), who]); }
+      return m;
     }
     const it = key.get(m.means);
     if (!it) { wrong.push(`${who} means "${m.means}", which the key does not have: ${[...key.keys()].join(", ") || "no item has means"}`); return m; }
@@ -523,28 +533,57 @@ function meaning(spec) {
     if (m.tint && it.tint && m.tint !== it.tint) wrong.push(`${who} is ${m.tint} and means "${it.text}", which is ${it.tint} in the key`);
     return { ...strip(m), ...(it.tint ? { tint: it.tint, ...(m.mark === "shape" && m.fill ? { fill: it.tint } : {}) } : {}), ...(it.line && m.mark !== "shape" ? { line: it.line } : {}) };
   });
+  // One line for each colour and kind of mark, since a drawn sign has many parts.
+  for (const [k, all] of bare) {
+    const [tint, mark] = k.split(" "), named = [...new Set(all)].filter((w) => w !== mark), who = (named.length ? named : [`a ${mark}`]).slice(0, 3).join(", ");
+    wrong.push(said.has(tint) ? `${who} is ${tint}, which the key reads as "${said.get(tint)}"; give it means, or draw it in ink` : `${who} is a ${mark} in ${tint}, and nothing says what ${tint} means; give it means and the key an item, or draw it in ink`);
+  }
   for (const [id, it] of key) if (!used.has(id)) wrong.push(`the key explains "${it.text}" and nothing on the board means it`);
   if (wrong.length) throw Error(`the colours disagree with the key\n  ${wrong.join("\n  ")}`);
   return out;
 }
 
 const NUMBERS = [["one", "two", "three", "four", "five", "six", "seven", "eight"], ["nine", "ten", "eleven", "twelve"], ["thir", "four", "fif", "six"].map((stem) => `${stem}teen`)].flat();
+// "Pick a lens above" speaks of a button. "The moon above the tower" does not.
+const PANEL = /\b(pick|choose|select|press|tap|open|use|change|compare)\b[^.]*\b(above|below|lens|lenses|view|panel|menu|button|slider|tab|preset)\b/i;
 const INTERFACE = /\b(click|tap here|hover|toggle|scroll|zoom)\b|\bswitch (readings?|views?|lens(es)?|to)\b|\b(in|from|under|use) (the )?View\b/;
+const kindOf = (id) => id.match(/^([a-z]{3,})-[a-z]/)?.[1];
 const FRAME = 12, FILIGREE = 58; // the neat line, and how far the corner ornaments reach along it
 
 // What a reader would find wrong with the words and the order of a board, apart from
-// the overlaps that the engine finds. A heading that counts things names them in
-// "counts": a number, or the list of their ids. Returns { faults, looks }.
-function misprints(spec, { title, sequences = [] } = {}) {
-  const faults = [], looks = [], key = spec.filter((m) => m.mark === "key").flatMap((m) => m.items).filter((it) => it.line), ids = new Set(spec.map((m) => m.id).filter(Boolean));
-  for (const m of spec) for (const text of [m.title, m.text, m.label, ...(m.items || []).map((it) => it.text)].filter(Boolean)) if (INTERFACE.test(text)) faults.push(`"${text}" speaks of the reader's screen; a plate is also printed`);
+// the overlaps that the engine finds. A heading that counts things names them in "counts": the
+// list of their ids, or of the words they are printed under. A heading with two numbers takes two
+// lists. A closed ring of arrows says that the last thing leads back to the first, so the layout
+// gives the sources for it in cycles: { "id of a mark in the ring": "source id" }.
+// Returns { faults, looks }.
+function misprints(spec, { title, sequences = [], cycles = {} } = {}) {
+  const faults = [], looks = [], key = spec.filter((m) => m.mark === "key").flatMap((m) => m.items).filter((it) => it.line), ids = new Set(spec.flatMap((m) => [m.id, ...(m.mark === "text" && m.style !== "heading" ? [m.text] : []), m.title, m.label]).filter(Boolean));
+  for (const m of spec) for (const text of [m.title, m.text, m.label, ...(m.items || []).map((it) => it.text)].filter(Boolean)) if (INTERFACE.test(text) || PANEL.test(text)) faults.push(`"${text}" speaks of the reader's screen; a plate is also printed`);
   for (const m of spec.filter((k) => k.mark === "text" && (k.style === "heading" || k.counts !== undefined))) {
-    const said = m.text.toLowerCase().match(new RegExp(`\\b(${NUMBERS.join("|")}|\\d{1,2})\\b`))?.[0];
-    if (!said) continue;
-    const n = NUMBERS.indexOf(said) + 1 || Number(said), there = Array.isArray(m.counts) ? m.counts.length : m.counts;
-    if (there === undefined) faults.push(`"${m.text}" gives a number; say what it counts in "counts"`);
-    else if (there !== n) faults.push(`"${m.text}" counts ${n} and the board has ${there}`);
-    if (Array.isArray(m.counts)) for (const id of m.counts) if (!ids.has(id)) faults.push(`"${m.text}" counts ${id}, which is not on the board`);
+    const said = [...m.text.toLowerCase().matchAll(new RegExp(`(?<![\\w.])(${NUMBERS.join("|")}|\\d{1,3})(?![\\w.])`, "g"))].map(([w]) => [w, NUMBERS.indexOf(w) + 1 || Number(w)]);
+    if (!said.length) { if (m.counts !== undefined) faults.push(`"${m.text}" gives no number and has counts`); continue; }
+    if (m.counts === undefined) { faults.push(`"${m.text}" gives a number; say what it counts in "counts"`); continue; }
+    if (!Array.isArray(m.counts)) { faults.push(`"${m.text}" has the bare number ${m.counts} in counts; say what it counts, as a list of ids`); continue; }
+    const lists = Array.isArray(m.counts[0]) ? m.counts : [m.counts];
+    if (lists.length !== said.length) { faults.push(`"${m.text}" gives ${said.length} numbers, and counts lists ${lists.length === 1 ? "one of them" : lists.length}; say what it counts for each`); continue; }
+    said.forEach(([word, n], i) => {
+      const own = new Set(lists[i]);
+      if (own.size !== lists[i].length) faults.push(`"${m.text}" counts ${lists[i].find((id, j) => lists[i].indexOf(id) !== j)} twice`);
+      else if (own.size !== n) faults.push(`"${m.text}" counts ${n} and the board has ${own.size}${said.length > 1 ? ` for "${word}"` : ""}`);
+      for (const id of own) if (!ids.has(id)) faults.push(`"${m.text}" counts ${id}, which is not on the board`);
+      // "Eight oaths" over a board that draws eleven. The ids say what a thing is: oath-alvit.
+      const after = m.text.toLowerCase().split(new RegExp(`(?<![\\w.])${word}(?![\\w.])`))[1] || "", noun = after.match(/\p{L}{3,}/gu)?.find((w) => [...ids].some((id) => kindOf(id) === w.replace(/s$/, "")))?.replace(/s$/, "");
+      const missed = noun && !/\b(more|other|others|lesser|of|these)\b/.test(after) ? [...ids].filter((id) => kindOf(id) === noun && !own.has(id)) : [];
+      if (missed.length && [...own].some((id) => kindOf(id) === noun)) faults.push(`"${m.text}" leaves ${missed.join(", ")} uncounted, which the board draws too; count them, or say in the heading which ${noun}s it means`);
+    });
+  }
+  const next = new Map();
+  for (const l of spec) if (l.mark === "link" && (l.arrow || "end") !== "none") for (const [a, b] of l.arrow === "both" ? [] : l.arrow === "start" ? [[l.to, l.from]] : [[l.from, l.to]]) next.set(a, [...(next.get(a) || []), b]);
+  const ring = (at, path = []) => (path.includes(at) ? path.slice(path.indexOf(at)) : (next.get(at) || []).reduce((found, b) => found || ring(b, [...path, at]), null));
+  for (const start of next.keys()) {
+    const found = ring(start);
+    if (!found || found[0] !== start || found.some((k) => cycles[k]) || found.some((k) => [...next.keys()].indexOf(k) < [...next.keys()].indexOf(start))) continue;
+    faults.push(`the arrows ${[...found, found[0]].join(" to ")} close a ring, which says that the last leads back to the first; leave the last one out, or name the source that says so in cycles`);
   }
   for (const l of spec.filter((m) => m.mark === "link" && (m.arrow || "end") !== "none")) if (!l.label && !l.note && !key.some((it) => (it.line || "solid") === (l.line || "solid") && (it.tint || "ink") === (l.tint || "ink"))) faults.push(`the arrow from ${l.from} to ${l.to} does not say what it is; give it a label, or a line that is in the key`);
   if (title) {
@@ -567,5 +606,5 @@ function misprints(spec, { title, sequences = [] } = {}) {
 
 module.exports = {
   correspondenceComb, nestedFrames, foldingInset, chordWheel,
-  cardSpread, archway, gateRing, custodyRibbon, tornTrunk, roster, meaning, misprints,
+  cardSpread, archway, gateRing, custodyRibbon, tornTrunk, roster, meant, meaning, misprints,
 };

@@ -105,10 +105,11 @@
       ctx.strokeStyle = st.haloColor;
       ctx.lineWidth = st.haloWidth;
       ctx.globalAlpha = st.haloOpacity;
-      ctx.strokeText(t.display, 0, 0);
+      // A title on a curve comes twice, its halos and then its letters. Each is laid once.
+      if (st.haloOpacity) ctx.strokeText(t.display, 0, 0);
       ctx.globalAlpha = 1;
       ctx.fillStyle = st.fill;
-      ctx.fillText(t.display, 0, 0);
+      if (!st.haloOnly) ctx.fillText(t.display, 0, 0);
       ctx.restore();
     }
 
@@ -167,12 +168,12 @@
         ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;
         ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = c.paper;
-        ctx.lineWidth = haloLW;
-        ctx.globalAlpha = haloOp;
+        ctx.strokeStyle = s.tone?.halo || c.paper;
+        ctx.lineWidth = s.tone?.haloWidth || haloLW;
+        ctx.globalAlpha = s.tone?.haloOpacity || haloOp;
         ctx.strokeText(s.name, s.label.ox, s.label.oy);
         ctx.globalAlpha = 1;
-        ctx.fillStyle = isHover ? c.trim : c.pen;
+        ctx.fillStyle = isHover ? c.trim : s.tone?.fill || c.pen;
         ctx.fillText(s.name, s.label.ox, s.label.oy);
       }
       ctx.restore();

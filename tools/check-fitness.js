@@ -13,8 +13,12 @@ const { parseArgs } = require("node:util");
 const { SOURCES_DIR, loadRegistry, loadSourceGroup } = require("./kit/source");
 const { loadSchemas } = require("./kit/schema");
 const { FLOOR, lineage } = require("./review/lineage");
+const { stems } = require("./review/joins");
+const { isName, plainName } = require("./review/names");
 
 const SAME_QUESTION = 0.7, SAME_IDS = 0.8;
+// The fewest words that can say what a picture looks like, and why it was chosen.
+const LEAST_IDEA = 8, LEAST_REASON = 6;
 // A field of ids, and the list of records it points into.
 const POINTS_TO = {
   entity_ids: "entities", house_ids: "houses", union_ids: "unions", relationship_ids: "relationships", era_ids: "eras reading_eras",
@@ -23,9 +27,15 @@ const POINTS_TO = {
   event_ids: "events", event_link_ids: "event_links", span_ids: "spans", track_ids: "tracks", calendar_seam_ids: "calendar_seams", frame_interruption_ids: "frame_interruptions",
   item_ids: "items", link_ids: "item_links", custody_chain_ids: "custody_chains", epistemic_thread_ids: "epistemic_threads", hypothesis_ids: "hypotheses", system_ids: "systems_and_motifs",
 };
+// The parts of a view that can answer one volume, and where the view lists them.
+const PARTS = {
+  region: v => v.scope?.region_ids, theater: v => v.scope?.theater_ids, era: v => v.scope?.era_ids, phase: v => v.scope?.era_ids, house: v => v.scope?.house_ids, track: v => v.scope?.track_ids,
+  preset: v => v.presets?.map(p => p.id), lens: v => v.presets?.map(p => p.lens_id).filter(Boolean), book: v => v.books?.map(b => b.work_id),
+};
+const RECORDS = { region: ["regions", "named_features"], theater: ["theaters"], era: ["eras", "reading_eras"], phase: ["eras", "reading_eras"], house: ["houses"], track: ["tracks"], lens: ["lenses"] };
 // Kinds that only a source uses, beside those a tree can draw.
 const ALSO_LINEAGE = { adoption: "adoptive", betrothal: "marriage", planned: "marriage", "foster-sibling": "foster" };
-const STOP = new Set("the a an and or of to in on at by for from with as is are was were do does did how what which who whom whose when where why that this it its their his her each every across between into".split(" "));
+const STOP = new Set("the a an all any one two and or of to in on at by for from with as is are was were do does did how what which who whom whose when where why that this it its their his her each every across between into".split(" "));
 
 const percent = n => Math.round(n * 100) + "%";
 const words = s => new Set(s.toLowerCase().match(/[\p{L}\d]+/gu)?.filter(w => !STOP.has(w)) || []);
@@ -46,6 +56,32 @@ function evidence(source, shows, complain) {
   }
   return found;
 }
+
+// The volumes that a part of a view tells of: those its own record is cited from, and
+// those of every shown record that belongs to it.
+function volumesOf(source, view, shown, { kind, id, work_id }) {
+  const volumeOf = refs => refs.map(r => source.unitOf.get(r)?.work_id).filter(Boolean);
+  if (kind === "book") return new Set([...shown.values()].flatMap(r => [...r.volumes]).filter(w => w === id && w === work_id));
+  const own = (RECORDS[kind] || []).map(k => source.byId[k]?.get(id)).filter(Boolean), presets = (view.presets || []).filter(p => (kind === "preset" ? p.id === id : kind === "lens" && p.lens_id === id));
+  const belongs = record => Object.values(record).some(v => v === id || Array.isArray(v) && v.includes(id));
+  return new Set([...volumeOf(refsIn([...own, ...presets])), ...presets.flatMap(p => [...evidence(source, p, () => {}).values()].flatMap(r => [...r.volumes])),
+    // focus_id and its like name one record.
+    ...[...shown.values()].filter(r => presets.some(p => Object.values(p).includes(r.record.id))).flatMap(r => [...r.volumes]),
+    ...(kind === "preset" ? [] : [...shown.values()].filter(r => belongs(r.record)).flatMap(r => [...r.volumes]))]);
+}
+
+// The shown records that a text speaks of, by a word of their names. A sentence that names
+// none of them fits any sheet of any book.
+const namesOf = r => [r.name, r.label, r.title, r.item_name, ...(r.aliases || [])].filter(Boolean).join(" ");
+function told(text, shown) {
+  const own = stems([...words(text)].join(" ")), hit = new Set();
+  for (const r of shown) for (const w of stems(namesOf(r.record))) if (own.has(w)) hit.add(w);
+  return hit;
+}
+const someNames = shown => [...shown].map(r => r.record.name || r.record.label || r.record.title || r.record.item_name).filter(Boolean).slice(0, 4).join(", ");
+
+const said = s => (s.match(/[\p{L}\d][\p{L}\d’'-]*/gu) || []).length;
+const wordCount = n => `${n} word${n === 1 ? "" : "s"}`;
 
 // Who beats whom, followed through. Returns a ring of candidates, or null.
 function ring(pairs) {
@@ -96,13 +132,31 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
         if (view.recommended_form !== c.form) wrong(`is ${c.form} here and ${view.recommended_form} in its view`);
         if (view.reader_question.trim() !== c.question.trim()) wrong("asks a different question in its view");
         if (!view.idea) wrong("has no idea written in its view");
+        else if (said(view.idea) < LEAST_IDEA) wrong(`has an idea of ${wordCount(said(view.idea))} in its view: “${view.idea}”. Say what the picture looks like, in ${LEAST_IDEA} words or more`);
       }
     } else if (view) wrong("is rejected but the group still has a view of it");
 
+    if (said(c.idea) < LEAST_IDEA) wrong(`has an idea of ${wordCount(said(c.idea))}: “${c.idea}”. Say what the picture looks like, in ${LEAST_IDEA} words or more`);
+    if (said(c.reason) < LEAST_REASON) wrong(`gives a reason of ${wordCount(said(c.reason))}: “${c.reason}”. Say why it was ${c.decision}, in ${LEAST_REASON} words or more`);
+
     const shown = evidence(source, c.shows || view?.scope, wrong), cited = new Set([...shown.values()].flatMap(r => [...r.volumes]));
     if (!shown.size) wrong("names no ids that answer its question");
+    const least = Math.min(2, shown.size);
+    if (shown.size && said(c.idea) >= LEAST_IDEA && told(c.idea, shown.values()).size < least) wrong(`has an idea that would fit any sheet: “${c.idea}”. Name in it at least ${least === 1 ? "one thing" : "two things"} that the picture shows, such as ${someNames(shown.values())}`);
     if (c.decision === "admitted") for (const w of c.work_ids) if (shown.size && !cited.has(w)) wrong(`says it covers “${w}” but shows nothing cited from it`);
-    for (const p of c.parts || []) if (!c.work_ids.includes(p.work_id)) wrong(`has a part for “${p.work_id}”, which it does not cover`);
+    const taken = new Map();
+    c._parts = new Set();
+    for (const p of c.parts || []) {
+      if (!c.work_ids.includes(p.work_id)) { wrong(`has a part for “${p.work_id}”, which it does not cover`); continue; }
+      if (c.decision !== "admitted" || !view) continue;
+      const has = [...new Set(PARTS[p.kind](view) || [])], what = `the ${p.kind} “${p.id}”`;
+      if (!has.includes(p.id)) wrong(`answers ${p.work_id} with ${what}, which its view does not have. ${has.length ? `It has ${has.slice(0, 8).join(", ")}` : `It has no ${p.kind} at all`}`);
+      else if (!volumesOf(source, view, shown, p).has(p.work_id)) wrong(`answers ${p.work_id} with ${what}, where nothing is cited from that volume`);
+      // Every sheet cites every book it draws on. Only what it shows of the book answers it.
+      else if (p.kind === "book" && told(p.part || "", [...shown.values()].filter(r => r.volumes.has(p.work_id))).size < 2) wrong(`answers ${p.work_id} with the book itself. Say in part what the sheet shows of that volume, and name two things, such as ${someNames([...shown.values()].filter(r => r.volumes.has(p.work_id)))}`);
+      else if (taken.has(p.kind + " " + p.id)) wrong(`answers ${p.work_id} and ${taken.get(p.kind + " " + p.id)} with ${what}. A volume needs a part of its own`);
+      else { taken.set(p.kind + " " + p.id, p.work_id); c._parts.add(p.work_id); }
+    }
 
     const row = { id: c.id, decision: c.decision, form: c.form, level: c.level, volumes: c.work_ids.length, records: shown.size, better: 0, worse: 0 };
     if (c.form.split(":")[0] === "genealogy") {
@@ -122,10 +176,15 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     else if (a.form === b.form && a._ids.size && overlap(a._ids, b._ids) >= SAME_IDS) say(`${a.id} and ${b.id} are both ${a.form} and share ${percent(overlap(a._ids, b._ids))} of their ids`);
   }));
 
+  // One sentence for all of them was written without looking at any.
+  for (const [field, all] of [["idea", fitness.candidates.map(c => [c.idea, c.id])], ["reason", [...fitness.candidates.map(c => [c.reason, c.id]), ...fitness.ranking.map(p => [p.reason, `${p.better} over ${p.worse}`])]]])
+    for (const [, same] of Map.groupBy(all, ([t]) => [...words(t)].join(" "))) if (same.length > 1) say(`${same.map(([, id]) => id).slice(0, 4).join(", ")} have the same ${field}: “${same[0][0]}”`);
+
   const rows = new Map(report.candidates.map(r => [r.id, r])), decided = new Set();
-  for (const { better, worse } of fitness.ranking) {
+  for (const { better, worse, reason } of fitness.ranking) {
     for (const id of [better, worse]) if (!byId.has(id)) say(`the ranking names “${id}”, which is no candidate`);
     if (!byId.has(better) || !byId.has(worse)) continue;
+    if (said(reason) < LEAST_REASON) say(`the ranking of ${better} over ${worse} gives a reason of ${wordCount(said(reason))}: “${reason}”. Say what a reader would miss, in ${LEAST_REASON} words or more`);
     if (better === worse) say(`${better} is ranked against itself`);
     const key = [better, worse].sort().join(" ");
     if (decided.has(key)) say(`${better} and ${worse} are ranked twice`);
@@ -134,21 +193,28 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     rows.get(worse).worse++;
     if (byId.get(better).decision === "rejected" && byId.get(worse).decision === "admitted") say(`${better} was preferred to ${worse}, yet ${worse} is admitted and ${better} is not`);
   }
+  // One hand can fill in any file. Whether the choice is a good one is for a second reader.
+  const { ranked_by: first, agreed_by: second } = fitness;
+  for (const [field, who] of [["ranked_by", first], ["agreed_by", second]]) if (who && !isName(who)) say(`${field} is “${who}”, which is a part in the work and no name`);
+  if (first && second && plainName(first) === plainName(second)) say(`${second} agreed to a ranking of their own. A second reader of the books has to`);
+  if (!first || !second) notes.push(`${first ? "nobody has agreed to the ranking" : "nobody has put a name to the ranking"}. Write ranked_by, and let another reader of the books check the pairs and write agreed_by`);
   const circle = ring(fitness.ranking.filter(p => p.better !== p.worse));
   if (circle) say(`the ranking runs in a ring: ${circle.join(" over ")}`);
   if (fitness.candidates.length > 1) for (const c of fitness.candidates) if (!c.same_as && !rows.get(c.id).better && !rows.get(c.id).worse) say(`${c.id} is in no pair of the ranking`);
-  if (!fitness.candidates.some(c => c.decision === "rejected")) notes.push("nothing was rejected. A choice between one thing is no choice");
+  if (!fitness.ranking.length) say("nothing is ranked. Say in pairs which picture a lover of the book would rather have");
+  if (!fitness.candidates.some(c => c.decision === "rejected")) say("nothing was rejected. A choice between one thing is no choice: write down the pictures that were thought of and not taken");
+  for (const c of fitness.candidates) if (c.decision === "rejected" && !c.same_as && byId.size > 1 && !fitness.ranking.some(p => p.worse === c.id && byId.get(p.better)?.decision === "admitted")) say(`${c.id} is rejected, and no admitted sheet was preferred to it`);
 
   for (const id of Object.keys(source.sheets)) if (!byId.has(id)) say(`${id} has a view but is no candidate`);
 
   for (const v of source.manifest.volumes) {
     const by = admitted.filter(c => c.work_ids.includes(v.work_id)).flatMap(c => {
       if (c.work_ids.length === 1) return [{ sheet: c.id }];
-      const part = c.parts?.find(p => p.work_id === v.work_id);
-      return part ? [{ sheet: c.id, part: part.part }] : [];
+      const part = c._parts.has(v.work_id) && c.parts.find(p => p.work_id === v.work_id);
+      return part ? [{ sheet: c.id, part: `${part.kind} ${part.id}` }] : [];
     });
     report.volumes.push({ work_id: v.work_id, answered_by: by });
-    if (!by.length) say(`no admitted sheet answers ${v.title} (${v.work_id}). Give it a sheet, or name in parts the region, phase or layer that is its own on a shared one`);
+    if (!by.length) say(`no admitted sheet answers ${v.title} (${v.work_id}). Give it a sheet, or name in parts the region, era, preset, lens or book that is its own on a shared one`);
   }
   return report;
 }
@@ -157,8 +223,8 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
 function draft(group, options) {
   const source = loadSourceGroup(group, options), all = source.manifest.volumes.map(v => v.work_id);
   const candidates = Object.entries(source.sheets).map(([id, view]) => {
-    const cited = new Set([...evidence(source, view.scope, () => {}).values()].flatMap(r => [...r.volumes])), work_ids = all.filter(w => cited.has(w));
-    return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, part: "" })) } : {}), decision: "admitted", reason: "" };
+    const cited = new Set([...evidence(source, view.scope, () => {}).values()].flatMap(r => [...r.volumes])), own = PARTS.book(view), work_ids = all.filter(w => cited.has(w) && (!own?.length || own.includes(w)));
+    return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, kind: "", id: "" })) } : {}), decision: "admitted", reason: "" };
   });
   return { version: 2, group, candidates, ranking: candidates.slice(1).map((c, i) => ({ better: candidates[i].id, worse: c.id, reason: "" })) };
 }
@@ -189,4 +255,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
-module.exports = { check, draft };
+module.exports = { check, draft, evidence };

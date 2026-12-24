@@ -64,7 +64,8 @@ python3 tools/shots.py <id> --reader                       # needs only Chromium
 python3 tools/shots.py <id> --only plate --crop 0,0,700,480
 python3 tools/preview.py <id> --reader --select journey=<name> --check-back   # needs Playwright
 
-# Corpus-wide editorial, guide, depth, and test gates
+# Corpus-wide gates. Run them once, before publishing, and never while agents read, judge or draw:
+# the heavy ones refuse to start while a lease is out (FORCE=1 overrides). During the work, check only your own sheet.
 make status
 node tools/check.js
 node tools/check-sources.js

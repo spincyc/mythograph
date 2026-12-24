@@ -167,7 +167,9 @@ Places, regions and journeys follow the same [single-character continuous route 
 | Second line of a card (`epithet`) | two to four words that say who this is: “Leto’s father” |
 | Colours | 4 to 8 houses |
 
-For a new tree start with [`genealogySheet`](../kit.md#sheetsgenealogyjs). It lays out the rows and routes the lines, and you choose the bands, the main people and a few pins. Keep company, such as oaths and bonds, for focus.
+For a new tree start with [`genealogySheet`](../kit.md#sheetsgenealogyjs). It lays out the cards and routes the lines, and you choose the composition, the main people and a few pins. Keep company, such as oaths and bonds, for focus.
+
+There are three compositions. **Bands** suit a dynasty over many ages. **Facing** houses suit a feud, or two worlds joined by one marriage. A **fan** suits a book in which everyone matters for what they are to one person. Pick the one that says what the book says, and look at the other trees of the series first, so that yours is not the same again. Show at most seven kinds of tie. Give a reason for everyone you leave out.
 
 Use `unions` for every couple with children, so that the children hang from one line. Use single `edges` for everything else, and lay rows out with `tree.js` in [the kit](../kit.md#treejs). Work out on paper which couple links which families before you place a card. Most crossings are decided there. Count them with `review.js`. Below one for every ten people is good.
 
@@ -248,6 +250,8 @@ Choose the kind by the shape of time in the book:
 
 For a new timeline start with [`timelineSheet`](../kit.md#sheetstimelinejs). It takes the facts from the sources and works out every position. Name one to three `lead` links, the ones the sheet is about, and it draws them heavy.
 
+**A life that can be painted** does not need bands and a ruler. Draw the places of the book as one picture, as for a cutaway, and lay one line through them from the first event to the last. The line may turn and come back, and each event is a mark on it with its name beside it. Two ages can lie one above the other, or a journey home can climb out of a storm. Choose this when one person or one thing carries the story, and when you can draw the places it passes. Let two or three links rest on the picture. The others open on a click, tours run along the line, and addresses with `?event=` work as on every timeline. The kit takes the picture, the line and the place of each event: see [A timeline as a painting](../kit.md#a-timeline-as-a-painting). The model is `pirate-freedom-timeline`, a cycle.
+
 **A series of many volumes** wants the convergence form: `braid` at standard 3. Take 12 to 16 threads, each a person or an army, and one knot for the climax of each volume. The threads run, meet, and part again round the name of the event. Set the volumes in the order of the story and give each its number in the order of reading. Put smaller events on their own thread as numbered marks. Leave out threads that meet nobody.
 
 Every event auto-registers as a routable stop for `books[].routes` lifelines. See [Coordinates and geography](../maps.md#coordinates-and-geography) for `clock`, `warp`, `cycle`, `braid`, `spans`, and `synchronies`.
@@ -282,7 +286,7 @@ The program gives you plain marks (bands, cards, dots, links, rules, text, shape
 
 **Write it.** A board is one `geography.json` with `"chart": "diagram"`, `"archetype": "board"`, a `subtitle`, `cartouche` (the centre of the title box), `sources` and a `spec`: a list of marks drawn in order. The marks are `grid`, `band`, `rule`, `axis`, `card`, `dot`, `link`, `text`, `shape` and `key`, with optional `lens`, `hypothesis` and `when` fields paired with top-level `geography.hypotheses` and `geography.dynamic` for interactive layers. Their fields and a small complete example are in the [boards section of the map format](../maps.md#boards), and reusable mark generators (`correspondenceComb`, `nestedFrames`, `foldingInset`, and `chordWheel` — reserve `chordWheel` strictly for genuinely cyclic or interlaced structures, never a decorative wheel) live in [tools/kit/board.js](../kit.md#boardjs). Start from `examples/board/decameron.json` (a pattern) or `examples/board/frankenstein.json` (voices inside voices), and draw one with `python3 tools/preview.py --spec <file>`.
 
-**At standard 3,** start with [`boardSheet`](../kit.md#sheetsboardjs) and name the one picture that carries the claim. Give marks `means` and let the key choose the colour. A heading that counts says what it counts. A label never speaks of the reader’s buttons. More than eight boxes of one size are a table, unless they are truly a sequence.
+**At standard 3,** start with [`boardSheet`](../kit.md#sheetsboardjs) and name the one picture that carries the claim. Give marks `means` and let the key choose the colour. Any mark in a colour needs `means`; `ink` is the neutral tint. A heading that counts lists the ids of what it counts. Close a ring of arrows only where a source says that the last leads back to the first. A label never speaks of the reader’s buttons. More than eight boxes of one size are a table, unless they are truly a sequence.
 
 - **Order.** Bands first, then rules, then cards and dots, then links, then text. Whatever comes later is drawn on top.
 - **Grids.** For anything in rows and columns, declare a `grid` and place marks by `cell`. Never work out boxes by hand.

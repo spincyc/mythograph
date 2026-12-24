@@ -164,9 +164,29 @@ function strokes(d) {
   return out;
 }
 
+// The letters of a line of type that is set along a curve, each in a box of its own.
+function setAlong(text, line, size, italic, tracking, start, anchor) {
+  const run = [0];
+  for (let i = 1; i < line.length; i++) run.push(run[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const w = typeWidth(text, size, italic, tracking), out = [];
+  let s = (start.endsWith("%") ? parseFloat(start) / 100 * run.at(-1) : parseFloat(start)) - (anchor === "end" ? w : anchor === "start" ? 0 : w / 2), i = 1;
+  for (const ch of text) {
+    const wide = typeWidth(ch, size, italic), at = s + wide / 2;
+    while (i < line.length - 1 && run[i] < at) i++;
+    const [a, b] = [line[i - 1], line[i]], l = run[i] - run[i - 1] || 1, ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, t = at - run[i - 1];
+    const spot = (along, up) => [a[0] + ux * (t + along) + uy * up, a[1] + uy * (t + along) - ux * up];
+    // A space and the gaps between the letters belong to the name, as they do on a straight line.
+    const half = (wide + tracking) / 2;
+    out.push([spot(-half, 0.64 * size), spot(half, 0.64 * size), spot(half, -0.02 * size), spot(-half, -0.02 * size)]);
+    s += wide + tracking;
+  }
+  return out;
+}
+
 // Every mark on the sheet in the order it was painted, in grid units.
 function marks(svg) {
-  const out = [];
+  const out = [], paths = new Map();
+  let holder = null;
   const stack = [{ m: [1, 0, 0, 1, 0, 0], opacity: 1, style: {} }];
   let skip = 0;
   for (const [, close, name, body, self, content] of svg.matchAll(/<(\/?)([\w:]+)((?:\s[^<>]*?)?)(\/?)>([^<]*)/g)) {
@@ -190,6 +210,17 @@ function marks(svg) {
       continue;
     }
     const num = k => Number(a[k] ?? 0), at = out.length;
+    if (name === "path" && a.id) paths.set(a.id, a.d || "");
+    if (name === "text") holder = style;
+    if (name === "textPath" && content.trim() && holder) {
+      const line = strokes(paths.get((a.href || "").slice(1)) || "")[0], size = Number(holder["font-size"]);
+      const text = decode(content).trim();
+      const quads = line?.length > 1 ? setAlong(text, line, size, holder["font-style"] === "italic", Number(holder["letter-spacing"] || 0),
+        a.startOffset || "0", holder["text-anchor"] || "start").map(q => q.map(([x, y]) => put(m, x, y))) : [];
+      if (quads.length) out.push({ kind: "text", at, text, size: size * Math.hypot(m[0], m[1]), quads, quad: corners(extent(quads.flat())), box: extent(quads.flat()), opacity,
+        upright: false, halo: holder["paint-order"] === "stroke" });
+      continue;
+    }
     const solid = style.fill && style.fill !== "none" && !style.fill.startsWith("url(") ? opacity * (style["fill-opacity"] ?? 1) : 0;
     const line = style.stroke && style.stroke !== "none" ? Number(style["stroke-width"] ?? 1) : 0;
     if (name === "text" && content.trim()) {
@@ -246,6 +277,11 @@ function depth(a, b) {
   return least;
 }
 
+// The boxes that hold the letters of a line of type: one, or one a letter on a curve.
+const bodies = t => t.quads || [t.quad];
+// How far a line of type runs into another line or a shape.
+const bite = (t, other) => Math.max(...bodies(t).flatMap(a => (Array.isArray(other) ? [other] : bodies(other)).map(b => depth(a, b))));
+
 // How much of a line lies inside a box, and the middle of that part.
 function passage(pts, [x0, y0, x1, y1]) {
   let total = 0, at = null;
@@ -276,4 +312,4 @@ function crossing([a, b], [c, d]) {
   return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null;
 }
 
-module.exports = { marks, strokes, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared };
+module.exports = { marks, strokes, bite, bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared };

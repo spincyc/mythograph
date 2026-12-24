@@ -2210,6 +2210,8 @@ const AtlasTimelineLayout = ((base) => {
 
   function allowedProjectionsFor(geo) {
     const ak = archetypeKey(geo);
+    // A painted course has one order only.
+    if (isPlaced(geo)) return [canonicalDefaultProjection(geo)];
     if (ak === "warp:narrative") return ["curve-2d", "story", "reading"];
     if (ak === "warp:dilation") return ["dual", "clock-a", "clock-b", "reading"];
     if (ak === "clock") return ["clock-strip", "clock-dial", "unrolled", "reading"];
@@ -2552,6 +2554,8 @@ const AtlasTimelineLayout = ((base) => {
       if (validIds.length < 2 && !entry.allowSelf) return;
       const sig = sigOf(validIds);
       if (seenSignatures.has(sig) && !entry.curated) return;
+      // On a painted line the author names the loops, and part of one is not another.
+      if (!entry.curated && isPlaced(geo) && (geo.cycle?.loops || []).some((l) => validIds.every((id) => l.eventIds?.includes(id)))) return;
       seenSignatures.add(sig);
       const item = {
         id: entry.id,
@@ -2716,7 +2720,7 @@ const AtlasTimelineLayout = ((base) => {
       projections.push(desc);
     }
     if (!seenP.has(defaultProjection)) projections.unshift(projectionDescriptor(geo, defaultProjection));
-    if (!seenP.has("reading")) projections.push(projectionDescriptor(geo, "reading"));
+    if (!seenP.has("reading") && !isPlaced(geo)) projections.push(projectionDescriptor(geo, "reading"));
 
     // Actors (from geo.dynamic.actors + braid ribbons + event/span actors[])
     const actorMap = new Map();
@@ -4332,7 +4336,9 @@ const AtlasTimelineLayout = ((base) => {
     // Build archetype/projection projectors for O(N) 60fps samplePlayhead
     const projectors = { archetype: ak, projection: proj, scale: geom.scale };
 
-    if (geom.dialMeta) {
+    if (geom.course) {
+      projectors.kind = "path";
+    } else if (geom.dialMeta) {
       projectors.kind = "clock-dial";
       projectors.dialMeta = geom.dialMeta;
     } else if (geom.warpMeta?.mode === "narrative" && proj === "curve-2d") {
@@ -4366,7 +4372,9 @@ const AtlasTimelineLayout = ((base) => {
 
     // Ordered playheadStops matching active projection axis
     let stopEvs = [...events];
-    if (proj === "curve-2d" || (ak === "warp:narrative" && proj === "reading")) {
+    if (geom.course) {
+      stopEvs.sort((a, b) => a._way - b._way);
+    } else if (proj === "curve-2d" || (ak === "warp:narrative" && proj === "reading")) {
       stopEvs.sort((a, b) => (a.order ?? a.at[0]) - (b.order ?? b.at[0]));
     } else if (proj === "clock-dial" && geom.dialMeta) {
       stopEvs.sort((a, b) => (a._dialAngle ?? -99) - (b._dialAngle ?? -99));
@@ -4379,6 +4387,8 @@ const AtlasTimelineLayout = ((base) => {
     const xSpan = Math.max(1, xR - xL);
     geom.playheadStops = stopEvs.map((ev, i) => {
       let sNorm;
+      // A long line has more than ten places to stop at, so its measure is not rounded.
+      if (geom.course) return { norm: ev._way / geom.course.long, id: ev.id, label: ev.name, sub: conciseDate(ev), t: ev.t, x: ev.at[0], y: ev.at[1] };
       if (proj === "curve-2d") sNorm = nS > 1 ? i / (nS - 1) : 0;
       else if (geom.dialMeta && ev._dialAngle !== undefined) {
         sNorm = clamp((ev._dialAngle - geom.dialMeta.startRad) / Math.max(1e-6, geom.dialMeta.sweepRad), 0, 1);
@@ -4444,6 +4454,9 @@ const AtlasTimelineLayout = ((base) => {
         norm = clamp((ev.at[0] - xL) / xSpan, 0, 1);
       }
     }
+    if (norm === null && geom.course && Number.isFinite(ph.t)) {
+      norm = [...(geom.playheadStops || [])].sort((a, b) => Math.abs((a.t ?? Infinity) - ph.t) - Math.abs((b.t ?? Infinity) - ph.t))[0]?.norm ?? null;
+    }
     if (norm === null && Number.isFinite(ph.x)) {
       norm = clamp((ph.x - xL) / xSpan, 0, 1);
     }
@@ -4462,6 +4475,18 @@ const AtlasTimelineLayout = ((base) => {
       }
     }
     if (norm === null || !Number.isFinite(norm)) norm = 0;
+
+    // 0. A painted line: a bead that runs along it, from event to event.
+    if (proj.kind === "path") {
+      const way = norm * geom.course.long, [x, y] = geom.course.at(way), byWay = [...events].sort((a, b) => Math.abs(a._way - way) - Math.abs(b._way - way));
+      const nearest = byWay[0] || null, activeEvents = byWay.filter((e) => Math.abs(e._way - way) <= 14), activeLinks = links.filter((l) => activeEvents.includes(l.fromEv) || activeEvents.includes(l.toEv));
+      const era = eras.find((e) => e.id === nearest?.era) || null, primaryLabel = conciseDate(nearest) || era?.shortLabel || era?.label || "", secondaryLabel = nearest?.name || "";
+      return {
+        kind: "path", norm, x, y, xA: null, xB: null, angle: null, way, t: nearest?.t ?? null, primaryLabel, secondaryLabel, deltaLabel: "",
+        readout: [primaryLabel, secondaryLabel].filter(Boolean).join(" · "), era, activeEvents, activeSpans: [], activeLinks, crossingLinks: activeLinks,
+        activeTracks: activeEvents[0]?._trackObj ? [activeEvents[0]._trackObj] : [], activeRibbons: [], status: "ok",
+      };
+    }
 
     // 1. CLOCK DIAL (Polar Rotating Hand)
     if (proj.kind === "clock-dial" && proj.dialMeta) {
@@ -8148,11 +8173,11 @@ const AtlasTimelineLayout = ((base) => {
       if (l.to !== l.from) adjById.get(l.to).links.push(l);
       adjById.get(l.to).in.push(l);
     }
-    const eras = p.columns.map((c) => ({ ...c.era, _idx: c.i, xLeft: c.x0, xRight: c.x1, yTop: head0(c), yBottom: p.plotBottom, _hdr: { lines: c.head || [], fontSize: c.headSize || MAJOR_TYPE, tracking: c.headTracking || 0 } }));
+    const eras = p.eras || p.columns.map((c) => ({ ...c.era, _idx: c.i, xLeft: c.x0, xRight: c.x1, yTop: head0(c), yBottom: p.plotBottom, _hdr: { lines: c.head || [], fontSize: c.headSize || MAJOR_TYPE, tracking: c.headTracking || 0 } }));
     function head0(c) { return c.headBox?.[1] ?? PAGE.rule; }
-    const scale = createScale({ unit: geo.scale?.unit, xLeft: p.columns[0].x0, xRight: p.columns.at(-1).x1, breakGap: 1,
+    const scale = p.course ? null : createScale({ unit: geo.scale?.unit, xLeft: p.columns[0].x0, xRight: p.columns.at(-1).x1, breakGap: 1,
       segments: p.columns.map((c) => ({ id: c.id, t0: c.t0, t1: c.t1, weight: c.x1 - c.x0, mode: c.mode, logKnee: c.logKnee })) });
-    p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
+    if (scale) p.columns.forEach((c, i) => Object.assign(scale.segments[i], { p0: c.x0 + 8, p1: c.x1 - 8 }));
     const trackById = new Map(p.tracks.map((t) => [t.id, t]));
     for (const e of p.events) if (e._trackObj) e._trackObj = trackById.get(e._trackObj.id) || e._trackObj;
     const geom = {
@@ -8163,7 +8188,102 @@ const AtlasTimelineLayout = ((base) => {
       roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
       clusters: p.clusters, crossings: p.crossings, key: p.key, engraving: p.ink.items, scale, trackBreaks: [],
     };
+    // On a painted course nothing is measured from left to right, and no rail stands at the side.
+    if (p.course) Object.assign(geom, { course: p.course, isV2: false, railLeft: 0, railRight: 0, plotLeft: 0, plotRight: 1400 });
     return attachProjectorsAndStops(geom, geo, view?.norm || null, { scale, isDynamic: Boolean(view), dynKey: view?.dynKey || "", isRefitted: Boolean(view?.refit), actorLabels: view?.filter?.actorLabels });
+  }
+
+  // ── A painted course: the author sets every mark, every name and the way between them ──
+  // The painting holds the line and the marks. Here are its words, its links and the order
+  // in which the events lie along the line.
+  const isPlaced = (geo) => (geo?.events || []).some((e) => e.label);
+  // Names are set in the slanted face, a little smaller than their nominal size, as on a cutaway.
+  const nameType = (size) => ({ size: size * 0.94, italic: true, tracking: size * 0.94 * 0.04 });
+  const NAME = { small: 13.5, large: 16.4, lead: 1.12 };
+
+  function courseOf(pts) {
+    const run = [0];
+    for (let i = 1; i < pts.length; i++) run.push(run[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const long = run.at(-1) || 1, at = (s) => interpPolyline(pts, run, s / long);
+    // The piece of the line between two ways, as a path.
+    return { pts, run, long, at, piece: (s0, s1) => polyPath([at(s0), ...pts.filter((_, i) => run[i] > s0 && run[i] < s1), at(s1)], false) };
+  }
+  // How far along the course the nearest point to p lies.
+  function alongCourse({ pts, run }, p) {
+    let best = { d: Infinity, s: 0 };
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]], dx = b[0] - a[0], dy = b[1] - a[1], u = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+      const d = Math.hypot(p[0] - a[0] - dx * u, p[1] - a[1] - dy * u);
+      if (d < best.d) best = { d, s: run[i - 1] + (run[i] - run[i - 1]) * u };
+    }
+    return best.s;
+  }
+
+  // The way of a link: through the points its author gives, or a bow that keeps inside the frame
+  // and goes round the names as well as it can.
+  function wayOfLink(link, names) {
+    const a = link.fromEv.at, b = link.toEv.at;
+    let way;
+    if (link.via) {
+      const p = [a, ...link.via, b], near = (i) => p[clamp(i, 0, p.length - 1)];
+      way = p.slice(1).flatMap((q, i) => sampleCubic(p[i], [p[i][0] + (q[0] - near(i - 1)[0]) / 6, p[i][1] + (q[1] - near(i - 1)[1]) / 6], [q[0] - (near(i + 2)[0] - p[i][0]) / 6, q[1] - (near(i + 2)[1] - p[i][1]) / 6], q, 8).slice(i ? 1 : 0));
+    } else {
+      // It bows upwards, or, when it runs up and down, towards the middle of the plate.
+      const dx = b[0] - a[0], dy = b[1] - a[1], long = Math.hypot(dx, dy) || 1, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const side = Math.abs(dx) > Math.abs(dy) ? -Math.sign(dx) : Math.sign((mid[0] - 700) * dy) || 1, lie = clamp(long * 0.4, 36, 220);
+      const bowed = (bow) => sampleQuad(a, [clamp(mid[0] - (dy / long) * bow, 24, 1376), clamp(mid[1] + (dx / long) * bow, 24, 936)], b, 40);
+      const struck = (pts) => pts.filter(([x, y]) => names.some((n) => x > n[0] - 3 && x < n[2] + 3 && y > n[1] - 3 && y < n[3] + 3)).length;
+      way = link.curve !== undefined ? bowed(link.curve)
+        : [1, 0.6, 1.5, 0.25, -0.25, -0.6, -1, 2, -1.5, -2].map((k) => bowed(side * lie * k)).map((pts) => ({ pts, n: struck(pts) })).reduce((best, w) => (w.n < best.n ? w : best)).pts;
+    }
+    // It starts and ends at the rims of the two marks.
+    const { run, long } = courseOf(way), rim = Math.min(12, long / 4), at = (s) => interpPolyline(way, run, s / long);
+    const pts = [at(rim), ...way.filter((_, i) => run[i] > rim + 1 && run[i] < long - rim - 1), at(long - rim)], tip = pts.at(-1), from = pts.at(-2);
+    return { d: polyPath(pts, false), pts, end: tip, angle: Math.atan2(tip[1] - from[1], tip[0] - from[0]), mid: at(long / 2), _tip: 0 };
+  }
+
+  function preparePlaced(geo, view) {
+    const ink = engraver(), columns = engravedColumns(geo);
+    const events = (geo.events || []).map((e, i) => ({ ...e, _origIdx: e._origIdx ?? i })), eventById = new Map(events.map((e) => [e.id, e]));
+    const course = courseOf(geo.path || [...events].sort((a, b) => (a.t ?? 0) - (b.t ?? 0)).map((e) => e.at));
+    const tracks = (geo.tracks || []).map((t, i) => ({ ...t, _idx: i, _cells: [] })), trackById = new Map(tracks.map((t) => [t.id, t]));
+    for (const ev of events) {
+      if (ev.t !== undefined) ev._col = columnOf(columns, ev);
+      const { at: [x, y], lines } = ev.label, size = ev.label.size ?? (ev.major ? NAME.large : NAME.small), type = nameType(size), lead = size * NAME.lead;
+      lines.forEach((line, i) => ink.text("events", line, x, y + i * lead, size, { kind: "plain", of: ["event", ev] }));
+      const w = widest(lines, type.size, type);
+      ev._lineBoxes = lines.map((line, i) => { const wide = typeW(line, type.size, type); return wordsBox(x - wide / 2, y + i * lead - type.size * 0.76, wide, type.size); });
+      Object.assign(ev, { _lines: lines, _lx: x, _ly: y, _align: "center", _fontSize: type.size, _lineH: lead, _dateSize: REST_TYPE, _stem: null, _effMinZoom: 1, _r: ev.major ? 9 : 6, _way: alongCourse(course, ev.at),
+        _trackObj: trackById.get(ev.track), _labelBox: wordsBox(x - w / 2, y - type.size * 0.76, w, (lines.length - 1) * lead + type.size) });
+    }
+    const eras = columns.map((c) => {
+      const { era } = c, own = events.filter((e) => e._col === c), boxes = own.flatMap((e) => [e._labelBox, [...e.at, ...e.at]]);
+      if (era.at) ink.text("eras", era.label, ...era.at, era.size ?? NAME.small, { kind: "tier", angle: era.angle, of: ["era", era] });
+      const [xLeft, yTop, xRight, yBottom] = boxes.length ? [0, 1, 2, 3].map((k) => Math[k < 2 ? "min" : "max"](...boxes.map((b) => b[k]))) : [0, 0, 0, 0];
+      return { ...era, _idx: c.i, xLeft, xRight, yTop, yBottom };
+    });
+    const links = (geo.links || []).map((l, i) => ({ ...l, _idx: l._idx ?? i, fromEv: eventById.get(l.from), toEv: eventById.get(l.to) })).filter((l) => l.fromEv && l.toEv && l.from !== l.to);
+    for (const l of links) {
+      const look = LINK_LOOK[l.kind] || LINK_LOOK.causal, of = ["link", l], { angle = 0 } = l;
+      Object.assign(l, wayOfLink(l, events.flatMap((e) => e._lineBoxes)), { _width: look.width * 1.9 });
+      if (!l.major) { l._hidden = true; continue; }
+      if (!l.painted) {
+        ink.line("links", l.d, "paper", l._width + 2.2, { op: 0.7, of });
+        ink.line("links", l.d, look.ink, l._width, { dash: look.dash, of });
+        ink.fill("links", arrowHead(l.end, l.angle, 8), look.ink, { of });
+      }
+      const words = l.shortLabel || l.label;
+      if (!words) continue;
+      const size = l.size ?? 13, type = nameType(size), at = l.at || [l.mid[0], l.mid[1] - 5], turn = (Math.abs(angle) * Math.PI) / 180;
+      const w = typeW(words, type.size, type), wide = w * Math.cos(turn) + type.size * Math.sin(turn), high = w * Math.sin(turn) + type.size * Math.cos(turn);
+      ink.text("links", words, ...at, size, { kind: "plain", angle, of });
+      l.mid = at.map(round);
+      l._labelBox = wordsBox(at[0] - wide / 2, at[1] - high / 2 - type.size * 0.26, wide, high);
+    }
+    return engravedGeom(geo, view, {
+      ink, columns, eras, course, tracks, spans: [], events, eventById, links, clusters: [], key: [], breaks: [], crossings: 0,
+      axis: { y: 948, xLeft: 0, xRight: 1400, label: "", ticks: [] }, plotTop: 0, plotBottom: 960,
+    });
   }
 
   // ── Convergence: many threads that meet, volume after volume ──
@@ -8727,7 +8847,7 @@ const AtlasTimelineLayout = ((base) => {
   // A view that lays the plate out by reading order uses the older layouts.
   function prepareEngraved(geo, dynamicView, context) {
     const form = geo.archetype || "chronicle";
-    const lay = form === "braid" ? prepareConvergence : form === "chronicle" || form === "cycle" ? prepareEngravedBands : null;
+    const placed = isPlaced(geo), lay = placed ? preparePlaced : form === "braid" ? prepareConvergence : form === "chronicle" || form === "cycle" ? prepareEngravedBands : null;
     const dynKey = dynamicView ? dynamicViewKey(geo, dynamicView) : "";
     if (dynKey === "") {
       if (!lay) throw Error(`timeline: the ${form} form is not drawn to standard 3; use chronicle, cycle or braid`);
@@ -8737,7 +8857,9 @@ const AtlasTimelineLayout = ((base) => {
     if (!lay || norm.projection !== norm.defaultProjection) return null;
     const raw = (geo.events || []).map((ev, i) => (norm.variantDate && ev.tAlt !== undefined ? { ...ev, _origIdx: i, t: ev.tAlt, tAlt: ev.t, segment: undefined, era: undefined, _variantActive: true } : { ...ev, _origIdx: i }));
     const filter = computeMatchedEvents(geo, raw, norm, context);
-    if (!filter.matched.length) return null;
+    if (!filter.matched.length && !placed) return null;
+    // A painting is not laid out again for a few of its events: the others grow faint.
+    if (placed) norm.fitAxes = false;
     const keep = norm.fitAxes && form !== "braid" ? filter.matchedIds : null;
     const books = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
     const kept = {

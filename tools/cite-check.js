@@ -407,6 +407,7 @@ function main() {
     console.log(JSON.stringify(res, null, 2));
   } else {
     console.log(`Checked ${res.checkedSheets} sheet${res.checkedSheets === 1 ? "" : "s"}, ${res.withUnits} of them against the chapters and pages of their volumes: ${res.errors} error${res.errors === 1 ? "" : "s"}, ${res.warnings} warning${res.warnings === 1 ? "" : "s"}`);
+    if (targeted && res.withUnits < res.checkedSheets) console.log(`  NOT RUN for ${res.checkedSheets - res.withUnits}: ${values.group || "their group"} has no volumes and units in sources/, so nobody has looked whether the chapters and pages they name exist`);
     for (const f of res.findings.slice(0, targeted ? 100 : 25)) {
       console.log(`  [${f.level.toUpperCase()}] ${f.rule} (${f.sheet || f.group}): ${f.what}`);
     }
@@ -414,7 +415,8 @@ function main() {
       console.log(`  ... and ${res.findings.length - 25} more (pass --group ID or --json for full list)`);
     }
   }
-  if ((targeted || values.strict) && res.errors > 0) process.exitCode = 1;
+  // A group that was asked for and could not be compared has not passed.
+  if ((targeted || values.strict) && res.errors > 0 || values.group && !res.withUnits) process.exitCode = 1;
 }
 
 module.exports = {

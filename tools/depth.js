@@ -410,7 +410,8 @@ function visitNoteSkeleton(note) {
 }
 
 function boilerplateVisits(w) {
-  const visits = (w.books || []).flatMap(b => (b.routes || []).flatMap(r => r.visits || []));
+  // On a timeline a stop may leave the telling to its event. Then there is no note to compare.
+  const visits = (w.books || []).flatMap(b => (b.routes || []).flatMap(r => r.visits || [])).filter(v => v.note !== "");
   if (visits.length < 10) {
     return { total: visits.length, flaggedCount: 0, share: 0, flagged: new Set(), topSkeleton: null, topCount: 0 };
   }

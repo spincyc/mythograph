@@ -1,11 +1,17 @@
 // Public Node entry points. compile() only reads JSON. library() also prepares
 // the reusable assets needed for the browser and print renderers.
 const path = require("node:path");
-const { compile, defaultSpec } = require("../engine/spec");
+const spec = require("../engine/spec");
+const { defaultSpec } = spec;
+const { kept } = require("./compiled");
 const { sharedAssets, attachRelief } = require("../engine/assets");
 const { assignment } = require("./inventory");
 const { curate, destination } = require("./library");
 const { slug } = require("../engine/styles");
+
+// The catalogue as it stands is compiled once and kept; anything else is compiled as asked.
+const compile = (options = {}) => spec.compile(!options.readWorld && !options.engine && options.allLevels === undefined &&
+  (!options.spec || path.resolve(options.spec) === defaultSpec) ? { ...options, readWorld: kept } : options);
 
 function filterCollection(worlds, collection) {
   if (collection === undefined || collection === null || collection === "") return worlds;

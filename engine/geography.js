@@ -5,6 +5,7 @@ const { WORLD_W: WIDTH, WORLD_H: HEIGHT } = require("./config");
 const timelineLayout = require("../atlas/render/timeline-layout");
 const { board } = require("./board");
 const { outline } = require("../atlas/render/diagram-15-board");
+const { PAINTED } = require("./styles");
 const objectKindPattern = /^[a-z0-9_-]+$/i;
 function point(v, at, bleed = false) {
   list(v, at, 2, 2);
@@ -69,6 +70,41 @@ function color(v, at) {
   expect(typeof v === "string" && colorPattern.test(v), at, "expected a hex color");
   return v;
 }
+
+// ── A painted timeline ──
+// It takes the shapes of a cutaway and may set each event where its author wants it.
+// Where words stand: the middle of a line of type, its slant and its size.
+function wordPlace(item, loc) {
+  return {
+    ...(item.at !== undefined ? { at: point(item.at, loc + ".at") } : {}),
+    ...(item.angle !== undefined ? { angle: number(item.angle, loc + ".angle", -90, 90) } : {}),
+    ...(item.size !== undefined ? { size: number(item.size, loc + ".size", 11, 48) } : {}),
+  };
+}
+// The name of an event beside its own mark: the middle of its first line, and the lines.
+function namePlace(item, loc) {
+  const at = loc + ".label";
+  record(item.label, at, ["at", "lines", "size"]);
+  expect(item.at !== undefined && item.label.at !== undefined, at, "a name with a place needs events[].at for its mark and label.at for its first line");
+  const lines = list(item.label.lines ?? [item.name], at + ".lines", 1).map((l, i) => string(l, at + ".lines[" + i + "]"));
+  expect(lines.join(" ") === item.name, at + ".lines", `the lines must read as the name does, "${item.name}"`);
+  return { ...wordPlace(item.label, at), lines };
+}
+function paintedTimeline(geography, g, at, standard) {
+  const painted = PAINTED.filter((key) => Object.hasOwn(g, key)), placed = geography.events.filter((e) => e.label);
+  const words = [...(geography.eras || []), ...(geography.links || [])].some((r) => r.at || r.painted);
+  if (!painted.length && !placed.length && !geography.path && !words) return expect(!Object.hasOwn(g, "horizon"), at + ".horizon", "a horizon belongs to a painted timeline");
+  expect(standard === 3, at, 'a painted timeline needs "standard": 3 in its map');
+  expect(["chronicle", "cycle", "braid"].includes(geography.archetype ?? "chronicle"), at + ".archetype", "a painting goes with the chronicle, the cycle and the braid");
+  expect(!painted.length || !g.cartouche, at + ".cartouche", "a painted timeline sets its title in places.titles");
+  expect(!placed.length || painted.length, at, "events with places of their own stand on a painting; give it structures");
+  expect(placed.length || !geography.path && !words, at, "path, and places for eras and links, go with events that have places of their own (events[].label)");
+  if (!placed.length) return;
+  const bare = geography.events.find((e) => !e.label);
+  expect(!bare, at + ".events", `either every event has a place of its own or none has; "${bare?.name}" has no label`);
+  expect(["chronicle", "cycle"].includes(geography.archetype ?? "chronicle"), at + ".archetype", "events with places of their own go with the chronicle and the cycle");
+  for (const key of ["spans", "axis", "scale"]) expect(!Object.hasOwn(g, key), at + "." + key, "events with places of their own have no " + key + "; paint it, or leave the places to the engine");
+}
 function geometry(spec, file, origin = file, options = {}) {
   const anchors = record(spec.anchors ?? {}, origin + ".anchors");
   for (const [k, v] of Object.entries(anchors)) point(v, origin + ".anchors." + k, true);
@@ -114,7 +150,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "allLevels",
         ]
       : genealogy
-        ? ["cartouche", "subtitle", "vignettes", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
+        ? ["cartouche", "subtitle", "form", "vignettes", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
         : timeline
           ? [
               "cartouche",
@@ -140,6 +176,9 @@ function geometry(spec, file, origin = file, options = {}) {
               "keyLabels",
               "annotations",
               "dynamic",
+              "path",
+              ...PAINTED,
+              "horizon",
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
@@ -334,6 +373,16 @@ function geometry(spec, file, origin = file, options = {}) {
   }
   if (genealogy) {
     if (Object.hasOwn(g, "subtitle")) geography.subtitle = string(g.subtitle, at + ".subtitle");
+    // How the whole tree is composed. The rings of a fan are [x, y, across, down] about its middle.
+    if (Object.hasOwn(g, "form")) {
+      const loc = at + ".form", c = record(g.form, loc, ["kind", "rings"]);
+      expect(["bands", "facing", "fan"].includes(c.kind), loc + ".kind", "expected bands, facing or fan");
+      geography.form = { kind: c.kind, ...(c.rings && { rings: list(c.rings, loc + ".rings").map((r, i) => {
+        const here = loc + ".rings[" + i + "]";
+        list(r, here, 4, 4);
+        return [...vertex(r.slice(0, 2), here), number(r[2], here + "[2]", 20, WIDTH), number(r[3], here + "[3]", 20, WIDTH)];
+      }) }) };
+    }
     if (Object.hasOwn(g, "vignettes")) {
       geography.vignettes = list(g.vignettes, at + ".vignettes").map((v, i) => {
         const loc = at + ".vignettes[" + i + "]";
@@ -1285,7 +1334,7 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "eras")) {
       geography.eras = list(g.eras, at + ".eras").map((item, i) => {
         const loc = at + ".eras[" + i + "]";
-        record(item, loc, ["id", "label", "shortLabel", "dates", "xLeft", "xRight", "t0", "t1", "segment", "yTop", "yBottom", "tint", "kind"]);
+        record(item, loc, ["id", "label", "shortLabel", "dates", "xLeft", "xRight", "t0", "t1", "segment", "yTop", "yBottom", "tint", "kind", "at", "angle", "size"]);
         const hasT = item.t0 !== undefined && item.t1 !== undefined;
         const xLeft = item.xLeft !== undefined ? number(item.xLeft, loc + ".xLeft", 0, WIDTH - 1) : undefined;
         const xRight = item.xRight !== undefined ? number(item.xRight, loc + ".xRight", (xLeft ?? 0) + 1, WIDTH) : undefined;
@@ -1309,6 +1358,7 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(yBottom !== undefined ? { yBottom } : {}),
           kind,
           ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
+          ...wordPlace(item, loc),
         };
       });
     }
@@ -1485,6 +1535,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "name",
         "shortName",
         "at",
+        "label",
         "t",
         "tRange",
         "tAlt",
@@ -1523,6 +1574,7 @@ function geometry(spec, file, origin = file, options = {}) {
         "loopGroups",
         "room",
         "place_ids",
+        "roles",
         ...TAGS,
       ]);
       const id = string(item.id, loc + ".id");
@@ -1578,6 +1630,7 @@ function geometry(spec, file, origin = file, options = {}) {
         name: string(item.name, loc + ".name"),
         ...(item.shortName !== undefined ? { shortName: string(item.shortName, loc + ".shortName") } : {}),
         ...(pt ? { at: pt } : {}),
+        ...(item.label !== undefined ? { label: namePlace(item, loc) } : {}),
         ...(item.t !== undefined ? { t: number(item.t, loc + ".t", -1e12, 1e12) } : {}),
         ...(item.tRange !== undefined ? { tRange: [number(list(item.tRange, loc + ".tRange", 2, 2)[0], loc + ".tRange[0]", -1e12, 1e12), number(item.tRange[1], loc + ".tRange[1]", -1e12, 1e12)] } : {}),
         ...(item.tAlt !== undefined ? { tAlt: number(item.tAlt, loc + ".tAlt", -1e12, 1e12) } : {}),
@@ -1616,6 +1669,8 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(loopGroups ? { loopGroups } : {}),
         ...(item.room !== undefined ? { room: string(item.room, loc + ".room") } : {}),
         ...(item.place_ids !== undefined ? { place_ids: unique(list(item.place_ids, loc + ".place_ids", 1).map((v, j) => string(v, loc + ".place_ids[" + j + "]")), loc + ".place_ids") } : {}),
+        // Who is told about here without being there: entity id to role. actors holds those on stage.
+        ...(item.roles !== undefined ? { roles: Object.fromEntries(Object.entries(item.roles).map(([who, role]) => [who, string(role, loc + ".roles." + who)])) } : {}),
         ...recordTags(item, loc),
       };
     });
@@ -1643,7 +1698,7 @@ function geometry(spec, file, origin = file, options = {}) {
     if (Object.hasOwn(g, "links")) {
       geography.links = list(g.links, at + ".links").map((item, i) => {
         const loc = at + ".links[" + i + "]";
-        record(item, loc, ["from", "to", "kind", "label", "shortLabel", "major", "channel", "method", "via", "curve", "certainty", "books", "minZoom", "note", "locator", "refs"]);
+        record(item, loc, ["from", "to", "kind", "label", "shortLabel", "major", "channel", "method", "via", "curve", "certainty", "books", "minZoom", "note", "locator", "refs", "at", "angle", "size", "painted"]);
         const refs = referenceIndices(item, loc, geography.sources);
         const from = string(item.from, loc + ".from");
         const to = string(item.to, loc + ".to");
@@ -1670,6 +1725,8 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(item.method !== undefined ? { method: string(item.method, loc + ".method") } : {}),
           ...(item.via !== undefined ? { via: line(item.via, loc + ".via", 1, false) } : {}),
           ...(item.curve !== undefined ? { curve: number(item.curve, loc + ".curve", -400, 400) } : {}),
+          ...wordPlace(item, loc),
+          ...(item.painted ? { painted: boolean(item.painted, loc + ".painted") } : {}),
           ...(item.books !== undefined ? { books: parseBooks(item.books, loc + ".books") } : {}),
           ...(minZoom !== 1 ? { minZoom } : {}),
           ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
@@ -1850,6 +1907,8 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(presets ? { presets } : {}),
       };
     }
+    if (Object.hasOwn(g, "path")) geography.path = line(g.path, at + ".path");
+    paintedTimeline(geography, g, at, spec.standard);
     if (geography.scale || geography.clock || geography.warp || geography.archetype || geography.events.some((e) => !e.at)) {
       const laid = timelineLayout.prepare(spec.standard ? { ...geography, standard: spec.standard } : geography);
       for (let i = 0; i < geography.events.length; i++) {
@@ -2236,12 +2295,20 @@ function geometry(spec, file, origin = file, options = {}) {
       ...(item.label !== undefined ? { label: string(item.label, loc + ".label") } : {}),
     };
   }
+  // A mark may say whose it is. The names stand once, in the order in which they are met,
+  // and each mark keeps their numbers.
+  const owners = [];
+  const ownersOf = (item, loc) => {
+    if (item.of === undefined) return {};
+    const names = (Array.isArray(item.of) ? list(item.of, loc + ".of", 1) : [item.of]).map((n) => string(n, loc + ".of"));
+    return { of: names.map((n) => (owners.includes(n) ? owners.indexOf(n) : owners.push(n) - 1)) };
+  };
   if (Object.hasOwn(g, "structures")) {
     const structKinds = ["masonry", "cutaway", "interior", "roof", "foundation", "water", "glass", "metal", "scaffold", "facet", "shade", "glow", "pen"];
     const hatchKinds = ["none", "horizontal", "diagonal", "cross", "brick", "wave"];
     geography.structures = list(g.structures, at + ".structures").map((item, i) => {
       const loc = at + ".structures[" + i + "]";
-      record(item, loc, ["points", "kind", "hatch", "tint", "curve", "soft"]);
+      record(item, loc, ["points", "kind", "hatch", "tint", "curve", "soft", "of"]);
       const kind = item.kind === undefined ? "masonry" : string(item.kind, loc + ".kind");
       expect(structKinds.includes(kind), loc + ".kind", "invalid structure kind " + kind);
       const hatch = item.hatch === undefined ? "none" : string(item.hatch, loc + ".hatch");
@@ -2254,6 +2321,7 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
         ...(curve !== undefined && curve !== 0 ? { curve } : {}),
         ...(item.soft !== undefined && boolean(item.soft, loc + ".soft") ? { soft: true } : {}),
+        ...ownersOf(item, loc),
       };
     });
   }
@@ -2262,7 +2330,7 @@ function geometry(spec, file, origin = file, options = {}) {
     geography.lines = list(g.lines, at + ".lines").map((item, i) => {
       const loc = at + ".lines[" + i + "]";
       if (Array.isArray(item)) return { points: line(item, loc, 2, true), kind: "wall" };
-      record(item, loc, ["points", "kind", "weight", "minZoom", "name"]);
+      record(item, loc, ["points", "kind", "weight", "minZoom", "name", "of"]);
       const kind = item.kind === undefined ? "wall" : string(item.kind, loc + ".kind");
       expect(lineKinds.includes(kind), loc + ".kind", "invalid line kind " + kind);
       const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
@@ -2272,9 +2340,11 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(minZoom !== 1 ? { minZoom } : {}),
         ...(item.weight !== undefined ? { weight: number(item.weight, loc + ".weight", 0.2, 12) } : {}),
         ...(item.name !== undefined ? { name: string(item.name, loc + ".name") } : {}),
+        ...ownersOf(item, loc),
       };
     });
   }
+  if (owners.length) geography.owners = owners;
   if (Object.hasOwn(g, "clouds")) {
     geography.clouds = list(g.clouds, at + ".clouds").map((v, i) => {
       const loc = at + ".clouds[" + i + "]";
@@ -2510,11 +2580,11 @@ function geometry(spec, file, origin = file, options = {}) {
   });
   const places = { settlements: {}, estimates: {}, regions: {}, titles: {}, details: {}, within: {} };
   const detailKinds = ["town", "village", "fort", "ruin", "port", "bridge", "pass", "landmark", "station", "battlefield"];
-  const settlementKinds = ["capital", "city", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross", "illustrated"];
+  const settlementKinds = ["capital", "city", "town", "village", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross", "illustrated"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   const curves = new Map();
-  parts("places", [...Object.keys(places), "ids"], (key, items, label) => {
-    if (key === "ids") places.ids ||= {};
+  parts("places", [...Object.keys(places), "ids", "reveal", "about"], (key, items, label) => {
+    if (["ids", "reveal", "about"].includes(key)) places[key] ||= {};
     for (const [name, input] of Object.entries(record(items, label))) {
       const loc = label + "." + name;
       expect(!Object.hasOwn(places[key], name), loc, "duplicate place");
@@ -2522,9 +2592,16 @@ function geometry(spec, file, origin = file, options = {}) {
       if (key === "regions") v = box(v, loc);
       else if (key === "estimates") {
         expect(!hasStop(name), loc, "ambiguous stop");
-        v = vertex(v, loc);
-      } else if (key === "within" || key === "ids") {
+        if (v && typeof v === "object" && !Array.isArray(v)) {
+          record(v, loc, ["at", "minZoom"]);
+          v = [...vertex(v.at, loc + ".at"), ...(v.minZoom === undefined ? [] : [number(v.minZoom, loc + ".minZoom", 1, 16)])];
+        } else v = vertex(v, loc);
+      } else if (key === "within" || key === "ids" || key === "reveal") {
         v = string(v, loc);
+      } else if (key === "about") {
+        record(v, loc, ["stop", "place", "note", "locator", "reveal", "holds"]);
+        for (const field of ["stop", "place", "note", "locator", "reveal"]) if (v[field] !== undefined) string(v[field], loc + "." + field);
+        if (v.holds !== undefined) list(v.holds, loc + ".holds", 1, 200).forEach((n, i) => string(n, `${loc}.holds[${i}]`));
       } else if (key === "details") {
         if (Array.isArray(v)) {
           list(v, loc, 2, 4);
@@ -2630,6 +2707,13 @@ function geometry(spec, file, origin = file, options = {}) {
   }
   for (const name of Object.keys(places.ids || {}))
     expect(hasStop(name) || Object.hasOwn(places.details, name) || Object.hasOwn(places.titles, name), origin + ".places.ids." + name, "unknown place " + name);
+  for (const name of Object.keys(places.reveal || {})) expect(Object.hasOwn(places.titles, name), origin + ".places.reveal." + name, "no caption reads " + name);
+  for (const [name, to] of Object.entries(places.about || {})) {
+    const at = origin + ".places.about." + name;
+    expect(hasStop(name) || Object.hasOwn(places.details, name) || Object.hasOwn(places.titles, name), at, "nothing on the sheet reads " + name);
+    expect(to && ["stop", "place", "note", "holds"].some((key) => to[key]?.length), at, "tells nothing");
+    for (const other of [to.place, ...(to.holds || [])].filter(Boolean)) expect(hasStop(other) || Object.hasOwn(places.details, other), at, "unknown place " + other);
+  }
   const withinState = new Map();
   for (const start of Object.keys(places.within)) {
     if (withinState.get(start) === 2) continue;

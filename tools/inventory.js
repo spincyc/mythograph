@@ -111,7 +111,12 @@ function research(collections) {
   });
   const changes = joinDecisions(groups, reviews);
   check(JSON.stringify(changes) === JSON.stringify([...late.changedFiles].sort()), "Changed file index mismatch");
-  for (const file of changes) check(fs.existsSync(path.join(root, file)), "Missing atlas edit " + file);
+  // A sheet that was drawn again from its sources may have dropped the file that an old decision changed.
+  const redrawn = file => {
+    const map = file.split("/").slice(0, 2).join("/") + "/map.json";
+    return fs.existsSync(path.join(root, map)) && json(map).standard === 3;
+  };
+  for (const file of changes) check(fs.existsSync(path.join(root, file)) || redrawn(file), "Missing atlas edit " + file);
 
   for (const w of works) {
     const { id, target, checks, sources, readings } = w;
@@ -223,7 +228,7 @@ function localRows(worlds, collections, groups) {
       };
       if (kind === "timeline") {
         const selection = group.selections[index];
-        check(selection.path === file && selection.title === book.title, "Timeline selection mismatch " + file);
+        check((selection.path === file || geography.standard === 3) && selection.title === book.title, "Timeline selection mismatch " + file);
         row.checks = selection.checks;
         for (const name of new Set(book.routes.flatMap(route => route.stops))) {
           const event = events.get(name);

@@ -6,7 +6,8 @@ const { OBJECT_KINDS } = require("../atlas/render/elevation-objects");
 
 const SHEET = [22, 22, 1356, 916], LEAST = 11, SLACK = 2;
 const dyn = ["lens", "hypothesis", "when"];
-const claim = ["id", "name", "note", "locator", "refs", "books", ...dyn];
+// A mark that says what it means takes the colour that the key gives to that meaning.
+const claim = ["id", "means", "name", "note", "locator", "refs", "books", ...dyn];
 const fields = {
   grid: ["box", "columns", "rows", "gap"],
   band: ["box", "cell", "label", "side", "anchor", "tint", "line", "weight", "size", ...claim],
@@ -54,7 +55,7 @@ function read(spec, at, sourceCount) {
     const pick = (value, key, options) => no(options.includes(value), key, JSON.stringify(value) + " is not one of " + options.join(", "));
     const m = { mark: kind };
 
-    for (const key of ["id", "name", "title", "label", "text", "note", "locator"]) if (has(key)) {
+    for (const key of ["id", "means", "name", "title", "label", "text", "note", "locator"]) if (has(key)) {
       m[key] = string(raw[key], loc + "." + key);
       const odd = key !== "id" && key !== "note" && key !== "locator" && [...m[key]].find(ch => !measurable(ch));
       no(!odd, key, "the atlas typeface has no " + JSON.stringify(odd || "") + "; write it in words");
@@ -132,8 +133,9 @@ function read(spec, at, sourceCount) {
     }
     if (kind === "key") m.items = list(raw.items, loc + ".items", 1).map((it, k) => {
       const spot = loc + ".items[" + k + "]";
-      record(it, spot, ["text", "tint", "shape", "line", "arrow"]);
+      record(it, spot, ["text", "means", "tint", "shape", "line", "arrow"]);
       string(it.text, spot + ".text");
+      if (it.means !== undefined) string(it.means, spot + ".means");
       if (it.tint !== undefined) pick(it.tint, "items[" + k + "].tint", words.tint);
       if (it.shape !== undefined) pick(it.shape, "items[" + k + "].shape", words.shape.dot);
       if (it.line !== undefined) pick(it.line, "items[" + k + "].line", words.line);
@@ -195,6 +197,7 @@ function read(spec, at, sourceCount) {
     places.push(i);
   });
 
+  colour(marks, places, at);
   const ids = new Map();
   marks.forEach((m, k) => {
     if (!m.id) return;
@@ -218,17 +221,86 @@ function read(spec, at, sourceCount) {
   return { marks, places };
 }
 
+// Give each mark that says what it means the colour of that meaning in the key. The meaning
+// itself is then dropped: the marks that are drawn carry colours only.
+function colour(marks, places, at) {
+  const key = new Map(), used = new Set();
+  marks.forEach((m, k) => m.mark === "key" && m.items.forEach((it, j) => {
+    if (!it.means) return;
+    const loc = at + "[" + places[k] + "].items[" + j + "].means";
+    expect(!key.has(it.means), loc, "the key explains " + JSON.stringify(it.means) + " twice");
+    expect(it.tint || it.line || it.shape, loc, "a meaning needs a tint, a line or a shape to be known by");
+    key.set(it.means, { it, loc });
+  }));
+  const byTint = new Map([...key.values()].filter(({ it }) => it.tint && !it.line).map(({ it }) => [it.tint, it.text]));
+  marks.forEach((m, k) => {
+    if (m.mark === "key") return;
+    const loc = at + "[" + places[k] + "]", who = say(m, places[k]);
+    if (!m.means) {
+      expect(!["card", "dot"].includes(m.mark) || !byTint.has(m.tint), loc + ".tint", who + ": is " + m.tint + ", which the key reads as " + JSON.stringify(byTint.get(m.tint)) + "; give it means, or another tint");
+      return;
+    }
+    const found = key.get(m.means);
+    expect(found, loc + ".means", who + ": means " + JSON.stringify(m.means) + ", which no key item explains; the key has " + ([...key.keys()].join(", ") || "no meanings"));
+    const { it } = found;
+    for (const f of ["tint", ...(m.mark === "shape" ? [] : ["line"])]) if (it[f]) {
+      expect(!m[f] || m[f] === it[f], loc + "." + f, who + ": is " + m[f] + " and means " + JSON.stringify(it.text) + ", which is " + it[f] + " in the key");
+      m[f] = it[f];
+    }
+    if (m.mark === "shape" && m.fill && it.tint) m.fill = it.tint;
+    used.add(m.means);
+    delete m.means;
+  });
+  for (const [id, { it, loc }] of key) {
+    expect(used.has(id), loc, "the key explains " + JSON.stringify(it.text) + " and nothing on the board means it");
+    delete it.means;
+  }
+}
+
 // How far two convex outlines reach into each other. Zero or less means that they are apart.
 function depth(a, b) {
+  const gap = clear(a, b);
+  if (gap > 0) return -gap; // most pairs on a board are far apart, and their boxes show it
   let least = Infinity;
   for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
     const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length], n = Math.hypot(x1 - x0, y1 - y0);
     if (!n) continue;
-    const spread = pts => pts.map(([x, y]) => (x * (y1 - y0) - y * (x1 - x0)) / n);
-    const [p, q] = [spread(a), spread(b)];
-    least = Math.min(least, Math.min(Math.max(...p), Math.max(...q)) - Math.max(Math.min(...p), Math.min(...q)));
+    let top = Infinity, low = -Infinity;
+    for (const pts of [a, b]) {
+      let max = -Infinity, min = Infinity;
+      for (const p of pts) {
+        const v = (p[0] * (y1 - y0) - p[1] * (x1 - x0)) / n;
+        if (v > max) max = v;
+        if (v < min) min = v;
+      }
+      if (max < top) top = max;
+      if (min > low) low = min;
+    }
+    if (top - low < least) least = top - low;
+    if (least <= 0) return least;
   }
   return least;
+}
+// The upright box round some points: left, top, right, bottom. Kept, because every pair asks for it again.
+const edges = new WeakMap();
+function edge(pts) {
+  let e = edges.get(pts);
+  if (!e) {
+    e = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of pts) {
+      if (x < e[0]) e[0] = x;
+      if (y < e[1]) e[1] = y;
+      if (x > e[2]) e[2] = x;
+      if (y > e[3]) e[3] = y;
+    }
+    edges.set(pts, e);
+  }
+  return e;
+}
+// How far apart the boxes round two sets of points are, or zero when they meet.
+function clear(a, b) {
+  const p = edge(a), q = edge(b);
+  return Math.max(0, p[0] - q[2], q[0] - p[2], p[1] - q[3], q[1] - p[3]);
 }
 const grow = ([x, y, w, h], n) => [x - n, y - n, w + 2 * n, h + 2 * n];
 const inside = (pts, box) => pts.every(p => within(p, box, 0.5));
@@ -344,13 +416,14 @@ function faults(marks, about = {}, places = marks.map((_, i) => i)) {
     for (const k of links.slice(links.indexOf(l) + 1)) {
       const shared = l.ends.filter(e => e && k.ends.includes(e)).length;
       if (shared === 1) continue;
+      if (clear(path, k.pts) > 2.5) continue;
       const near = path.filter(p => k.pts.some((b, i) => i && apart(p, k.pts[i - 1], b) < 2.5)).length * 3;
       if (near > 30) add(k, `lies on top of ${name(l)}; give one of them a via point or bend "arc"`);
     }
   }
   const strokes = all.flatMap(m => (m.kind === "band" && m.line ? [[...corners(m.box), m.box.slice(0, 2)]] : m.strokes || []).map(s => ({ m, run: walk(s) })));
   for (const { m, run } of strokes) for (const t of texts) {
-    if (t.m === m && (m.kind !== "link" || (m.side || "on") === "on")) continue;
+    if (clear(run, t.quad) > 0 || (t.m === m && (m.kind !== "link" || (m.side || "on") === "on"))) continue;
     if (crossed.has(m.i + " " + t.m.i)) continue;
     if (cards.some(c => solid(c) && c.i > m.i && inside(t.quad, c.box))) continue;
     if (run.some(p => under(p, t.quad, 1))) add(m, t.m === m ? `runs through its own label ${quote(t)}; choose another side or labelAt` : `runs through ${of(t)}; move one of them`);

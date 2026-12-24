@@ -9,7 +9,7 @@ const B = require("../tools/kit/buildings");
 const M = require("../tools/kit/map");
 const { tree, bands } = require("../tools/kit/tree");
 const { PLATES } = require("../tools/kit/sheet");
-const { LIMIT, faults, writeSheet, tidy } = require("../tools/kit/write");
+const { LIMIT, faults, writeSheet, tidy, lean } = require("../tools/kit/write");
 const { cardRect } = require("../atlas/render/genealogy");
 
 const KINDS = ["masonry", "cutaway", "interior", "roof", "foundation", "water", "glass", "metal", "scaffold"];
@@ -18,6 +18,17 @@ const HATCHES = ["horizontal", "diagonal", "cross", "brick", "wave"];
 const finite = (points, least) => points.length >= least && points.every((p) => p.length === 2 && p.every(Number.isFinite));
 const made = [];
 const scratch = () => made[made.push(fs.mkdtempSync(path.join(os.tmpdir(), "kit-"))) - 1];
+test("a part can belong to journeys, and the compiler numbers them", () => {
+  const part = K.group(K.belongs("Ada", K.shape([[0, 0], [9, 0], [9, 9]], "pen")), K.belongs(["Ada", "Ben"], K.shape([[0, 0], [9, 0], [9, 9]], "pen")), K.shape([[0, 0], [9, 0], [9, 9]], "pen"));
+  assert.deepEqual(part.structures.map((s) => s.of), ["Ada", ["Ada", "Ben"], undefined]);
+  const lines = tidy(K.group(K.belongs("Ada", K.line([[0, 0], [50, 0]])), K.belongs("Ben", K.line([[50, 0], [99, 0]])))).lines;
+  assert.deepEqual(lines.map((l) => l.of), ["Ada", "Ben"], "strokes of two people are not run together");
+  assert.deepEqual(K.place(part, 5, 5).structures.map((s) => s.of), ["Ada", ["Ada", "Ben"], undefined]);
+  const ropes = require("../engine/spec").compile({ ids: ["pirate-freedom-board"] }).worlds[0];
+  const { owners, structures } = ropes.geography, travellers = ropes.books.flatMap((b) => b.routes.map((r) => r.name));
+  assert.ok(owners.length > 1 && owners.every((n) => travellers.includes(n)));
+  assert.ok(structures.some((s) => s.of?.length > 1) && structures.every((s) => !s.of || s.of.every((n) => owners[n])));
+});
 test.after(() => made.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
 
 function elevation(part, what) {
@@ -38,7 +49,7 @@ function elevation(part, what) {
 test("every part on the contact sheet draws valid elevation data, and every part is on it", () => {
   const source = fs.readFileSync(require.resolve("../tools/kit/sheet.js"), "utf8");
   for (const [name, mod] of [["F", F], ["B", B]]) {
-    for (const key of Object.keys(mod).filter((k) => typeof mod[k] === "function" && k !== "shade")) {
+    for (const key of Object.keys(mod).filter((k) => typeof mod[k] === "function" && !["shade", "drawnIn"].includes(k))) {
       assert.match(source, new RegExp(`${name}\\.${key}\\(`), `${name}.${key} is missing from the contact sheet`);
     }
   }
@@ -190,6 +201,17 @@ test("the writer refuses obvious mistakes before anything reaches the disk", () 
   const tidied = tidy(K.group(K.line([[0, 0], [10, 0]], 0.8), K.line([[10, 0], [20, 0]], 0.8), K.line([[0, 0], [1, 1]], 0.3)));
   assert.equal(tidied.lines.length, 2, "touching strokes are run together");
   assert.equal(tidied.lines[1].minZoom, 1.5, "a speck waits for the close view");
+});
+
+test("lean keeps the shapes and spends fewer points on them", () => {
+  const { structurePath } = require("../atlas/render/elevation"), P = require("../tools/kit/paths");
+  const disc = P.soft(P.circle(100, 100, 5, 12), "#aa3322"), big = P.soft(P.circle(100, 100, 80, 12), "#aa3322"), stroke = P.pen([[0, 0], [30, 8], [60, 0]], 3, { tint: "#221a1c" }), rings = P.strokes([[[0, 0], [9, 0]], [[0, 5], [9, 5]]], 1);
+  const long = (part) => part.structures.reduce((n, s) => n + structurePath(s).length, 0), thin = lean(K.group(disc, stroke));
+  assert.ok(long(thin) < 0.8 * long(K.group(disc, stroke)));
+  for (const [x, y] of thin.structures[0].points) assert.ok(Math.abs(Math.hypot(x - 100, y - 100) - 5) < 0.4, "every point stays on the outline");
+  assert.deepEqual(lean(big), big, "a large curve stays a curve");
+  assert.deepEqual(lean(rings), rings, "rings joined into one shape stay as they are");
+  assert.equal(thin.structures[0].tint, "#aa3322");
 });
 
 for (const name of ["red-death", "eighty-days", "middlemarch"]) {

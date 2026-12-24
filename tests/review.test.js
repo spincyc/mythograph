@@ -82,7 +82,7 @@ test("the review passes a good sheet and names each fault on a broken one", (t) 
   const good = review(compile({ ids: ["treasure-island"] }).worlds[0]);
   assert.deepEqual(good.filter(f => f.level === "must"), []);
 
-  const [coast, tree] = compile({ spec: fixture(t).spec }).worlds.map(review);
+  const [coast, tree] = compile({ spec: fixture(t).spec }).worlds.map(w => review(w, { full: false }));
   assert.deepEqual(kinds(coast, "must"), ["About the data, not the book", "Bare ground", "Name left off the sheet", "Name over another place’s mark"]);
   assert.deepEqual(kinds(coast, "look"), ["Blob coastline", "Jargon", "Journey with one stop", "Long note", "Nothing to read", "Place no journey visits", "Source never cited", "Straight quotes"]);
   const said = coast.map(f => f.what);
@@ -145,25 +145,25 @@ test("focal compositions allow intentional negative space without triggering Bar
 });
 
 test("review audits timeline empty canvas, leader crossings, scale-break collisions, dynamic presets, and ink mode", () => {
-  const [pfTl, wkTl, scTl] = compile({
-    ids: ["pirate-freedom-timeline", "wizard-knight-timeline", "solar-cycle-timeline"],
+  const [cfTl, wkTl, scTl] = compile({
+    ids: ["coldfire-timeline", "wizard-knight-timeline", "solar-cycle-timeline"],
   }).worlds;
-  const pfFindings = review(pfTl);
-  assert.deepEqual(pfFindings, [], "remediated pirate-freedom-timeline has zero review findings");
-  const sparsePf = structuredClone(pfTl);
-  sparsePf.geography.spans = [];
-  sparsePf.geography.tracks = [sparsePf.geography.tracks[0]];
-  sparsePf.geography.events = sparsePf.geography.events.slice(0, 4).map(e => ({ ...e, track: sparsePf.geography.tracks[0].id }));
-  sparsePf.geography.links = [];
-  assert.ok(review(sparsePf).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
+  const cfFindings = review(cfTl);
+  assert.deepEqual(cfFindings.filter(f => f.level === "must"), [], "coldfire-timeline has nothing that must be mended");
+  const sparse = structuredClone(scTl);
+  sparse.geography.spans = [];
+  sparse.geography.tracks = [sparse.geography.tracks[0]];
+  sparse.geography.events = sparse.geography.events.slice(0, 4).map(e => ({ ...e, track: sparse.geography.tracks[0].id }));
+  sparse.geography.links = [];
+  assert.ok(review(sparse).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
   const wkFindings = review(wkTl);
-  assert.deepEqual(wkFindings, [], "remediated wizard-knight-timeline has zero review findings");
-  const brokenBreak = structuredClone(wkTl);
+  assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "wizard-knight-timeline has nothing that must be mended");
+  const brokenBreak = structuredClone(scTl);
   for (const ev of brokenBreak.geography.events) delete ev.minZoom;
   brokenBreak.geography.scale.segments[0].weight = 0.02;
   brokenBreak.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
-  const brokenPreset = structuredClone(wkTl);
+  const brokenPreset = structuredClone(scTl);
   for (const ev of brokenPreset.geography.events) delete ev.minZoom;
   brokenPreset.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");

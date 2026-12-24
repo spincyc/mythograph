@@ -217,7 +217,7 @@ const AtlasLabels = ((base) => {
       s += w + st.tracking;
     }
     const plain = { ...st, haloOpacity: 0, haloWidth: 0.1 };
-    const out = [...letters, ...letters.map((l) => ({ ...l, st: plain }))];
+    const out = [...letters.map((l) => ({ ...l, st: { ...st, haloOnly: true } })), ...letters.map((l) => ({ ...l, st: plain }))];
     out[0] = { ...out[0], letter: false, set: { display, d: base.smoothPolyPath(pts, false), long: total } };
     return out;
   }
@@ -344,11 +344,12 @@ const AtlasLabels = ((base) => {
     const labelGrid = createBoxGrid();
 
     if (c.layers.titles && showTitles) {
+      const opens = (name) => (places.about?.[name] ? { opens: true } : {});
       for (const [name, [x, y, angle, size, kind]] of Object.entries(places.titles || {})) {
-        if (ground) {
+        if (ground || places.titles[name].length > 5) { // a map, or any title that is wrapped or follows a line
           const entries = setTitle(c, name, places.titles[name], scale);
           if (entries.some(({ aabb: b }) => b[0] < left || b[2] > right || b[1] < top || b[3] > bottom)) continue;
-          placedTitles.push(...entries);
+          placedTitles.push(...entries.map((t) => ({ ...t, ...opens(name) })));
           for (const b of bodyOf(entries)) titleGrid.add(b);
           continue;
         }
@@ -362,7 +363,7 @@ const AtlasLabels = ((base) => {
         const ry = sin * halfW + cos * halfH;
         const aabb = [x - rx, y - ry, x + rx, y + ry];
         if (aabb[0] < left || aabb[2] > right || aabb[1] < top || aabb[3] > bottom) continue;
-        placedTitles.push({ name, display, x, y, angle, kind, st, aabb });
+        placedTitles.push({ name, display, x, y, angle, kind, st, aabb, ...opens(name) });
         // Store tighter core box along the rotated title for collision checks (avoids rejecting neighbors near diagonal corners).
         const samples = Math.max(1, Math.min(5, Math.ceil((halfW * 2) / Math.max(14, st.fontSize * 2.2))));
         for (let k = 0; k < samples; k++) {
@@ -625,20 +626,21 @@ const AtlasLabels = ((base) => {
         });
       }
 
-      // At deeper regional zoom (>= 2.15x), also surface non-regional estimate landmarks cleanly.
-      if (zoomRatio >= 2.15 && places.estimates) {
+      // At deeper regional zoom (>= 2.15x, or an estimate's own minZoom), also surface non-regional estimate landmarks cleanly.
+      if (places.estimates) {
         const parentAreas = new Set(Object.values(places.within || {}));
         const regionNames = new Set(Object.keys(places.regions || {}));
         const titleNames = new Set(Object.keys(places.titles || {}));
         for (const [name, coords] of Object.entries(places.estimates)) {
           if (seenDetail.has(name) || parentAreas.has(name) || regionNames.has(name) || titleNames.has(name)) continue;
-          const [ex, ey] = coords;
+          const [ex, ey, minZoom = 2.15] = coords;
+          if (zoomRatio < minZoom) continue;
           if (ex < left + pad || ex > right - pad || ey < top + pad || ey > bottom - pad) continue;
           detailCandidates.push({
             name,
             x: ex,
             y: ey,
-            minZoom: 2.15,
+            minZoom,
             kind: "estimate",
             // An active stop draws a larger ring around the estimate.
             offset: [16, 3],
@@ -746,6 +748,22 @@ const AtlasLabels = ((base) => {
       }
     }
 
+    // On a standard 3 cutaway each word takes its tone from the ground under it.
+    const toneOf = opts.lines?._letter;
+    if (toneOf) {
+      let line = null; // the tone of a title along a curve, which all its letters share
+      placedTitles.forEach((t, i) => {
+        if (t.set) {
+          let end = i + 1;
+          while (placedTitles[end]?.letter) end++;
+          line = toneOf(c, placedTitles.slice(i, end).map((l) => [l.x, l.y - t.st.fontSize * 0.3]));
+        }
+        const { fill, halo, haloWidth, haloOpacity } = t.set || t.letter ? line
+          : toneUnder(c, toneOf, t.x, t.y, t.display, (t.st.fontSize * 1.3) / scale, scale, "middle", typeWidth(t.display, t.st.fontSize, t.st.isItalic, t.st.tracking), t.angle);
+        t.st = { ...t.st, fill, haloColor: halo, ...(t.st.haloOpacity ? { haloWidth: haloWidth * scale, haloOpacity } : {}) };
+      });
+      for (const s of placedSettlements) if (s.label) s.tone = toneUnder(c, toneOf, s.x + s.label.ox * scale, s.y + s.label.oy * scale, s.name, s.label.fontSize, scale, s.label.anchor);
+    }
     return {
       titles: placedTitles,
       settlements: placedSettlements,
@@ -757,6 +775,17 @@ const AtlasLabels = ((base) => {
         markers: markerGrid.boxes,
       },
     };
+  }
+
+  // Words that slant are measured on their slant.
+  function toneUnder(c, toneOf, x, y, words, size, scale, anchor, wide, angle = 0) {
+    const w = wide ?? words.length * size * 0.5 * scale, x0 = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x;
+    const box = [x0, y - size * 0.8 * scale, x0 + w, y + size * 0.2 * scale], rad = (angle * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+    if (!angle) return toneOf(c, box);
+    return toneOf(c, Array.from({ length: 21 }, (_, n) => {
+      const dx = x0 + (w * (Math.floor(n / 3) + 0.5)) / 7 - x, dy = ((n % 3) - 1.9) * 0.33 * size * scale;
+      return [x + cos * dx - sin * dy, y + sin * dx + cos * dy];
+    }));
   }
 
   function lettering(c, places, box = world, scale = 1, opts = {}) {
@@ -840,7 +869,7 @@ const AtlasLabels = ((base) => {
           s.x + s.label.ox,
           s.y + s.label.oy,
           s.label.fontSize,
-          `text-anchor="${s.label.anchor}" ${halo}`,
+          `text-anchor="${s.label.anchor}" ${s.tone ? `fill="${s.tone.fill}" paint-order="stroke" stroke="${s.tone.halo}" stroke-width="${s.tone.haloWidth}" stroke-opacity="${s.tone.haloOpacity}"` : halo}`,
         );
       }
       if (mark) {
@@ -854,9 +883,12 @@ const AtlasLabels = ((base) => {
   lettering.marker = marker;
   lettering.detailMarker = detailMarker;
   lettering.estimateTextWidth = estimateTextWidth;
-  lettering.typeWidth = typeWidth;
   // For the kit, which finds room for titles and captions while it builds a sheet.
   lettering.setTitle = setTitle;
+  // For the timeline, whose words on a painting are set as these titles are.
+  lettering.titleStyle = titleStyle;
+  lettering.toneUnder = toneUnder;
+  lettering.typeWidth = typeWidth;
   lettering.bodyOf = bodyOf;
   lettering.wrapped = wrapped;
   lettering.inkUnder = inkUnder;

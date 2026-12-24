@@ -108,6 +108,7 @@ var _AtlasCanvasInternals = (() => {
   if (map && typeof map.setGeomEvictHook === "function") {
     map.setGeomEvictHook((geom) => {
       if (geom) geom._p2d = null;
+      if (geom?.scene) geom.scene._p2d = null;
     });
   }
 
@@ -210,6 +211,44 @@ var _AtlasCanvasInternals = (() => {
     ctx.globalAlpha = fadeAlpha;
     ctx.fillStyle = fg;
     ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    ctx.restore();
+  }
+
+  // A wash as the printed plate lays it: an oval that fits the sheet, where the older
+  // sheets of the reader have a circle. cx, cy and r are parts of the sheet's sides.
+  function blitPlateWash(ctx, cx, cy, r, stops) {
+    ctx.save();
+    ctx.scale(world[2], world[3]);
+    const oval = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    for (const [at, color] of stops) oval.addColorStop(at, color);
+    ctx.fillStyle = oval;
+    ctx.fillRect(0, 0, 1, 1);
+    ctx.restore();
+  }
+
+  // The same grain and vignette as the printed plate: an oval that fits the sheet, clear
+  // as far as `from` and `fadeAlpha` strong at its rim. Standard 3 sheets use it, so that
+  // the page in the reader is as light as the page that was judged.
+  function blitPlateTexture(ctx, view, fadeColor, grainAlpha, from, fadeAlpha) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(view[0], view[1], view[2] - view[0], view[3] - view[1]);
+    ctx.clip();
+    ctx.globalAlpha = grainAlpha;
+    const pat = getGrainPattern(ctx);
+    if (pat) {
+      ctx.fillStyle = pat;
+      ctx.fillRect(0, 0, world[2], world[3]);
+    }
+    ctx.translate(world[2] / 2, world[3] / 2);
+    ctx.scale(world[2] / 2, world[3] / 2);
+    const oval = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    const n = parseInt(fadeColor.slice(1), 16);
+    oval.addColorStop(from, `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},0)`);
+    oval.addColorStop(1, fadeColor);
+    ctx.globalAlpha = fadeAlpha;
+    ctx.fillStyle = oval;
+    ctx.fillRect(-1, -1, 2, 2);
     ctx.restore();
   }
 
@@ -814,6 +853,8 @@ var _AtlasCanvasInternals = (() => {
     getGrainCanvas,
     getGrainDataURL,
     blitTextureLayer,
+    blitPlateTexture,
+    blitPlateWash,
     getPath2D,
     execCommands,
     tracePoly,
@@ -835,6 +876,7 @@ var _AtlasCanvasInternals = (() => {
         renderThumbnail: AC.renderThumbnail,
         drawLabelsLayer: AC.drawLabelsLayer,
         drawJourneysLayer: AC.drawJourneysLayer,
+        drawChosenLayer: AC.drawChosenLayer,
         renderHoverLayer: AC.renderHoverLayer,
         drawHoverLayer: AC.drawHoverLayer,
         hitTest: AC.hitTest,

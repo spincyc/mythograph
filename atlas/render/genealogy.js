@@ -4346,8 +4346,22 @@ const AtlasGenealogy = ((base, scene) => {
     incest: { glyph: "×", label: "married within the blood", s: "M-3.6-3.6L3.6 3.6M3.6-3.6L-3.6 3.6" },
     "false-belief": { glyph: "≠", label: "believed, but false", s: "M-4.6-1.9H4.6M-4.6 1.9H4.6M2.6-5L-2.6 5" },
   };
+  // Descent and marriage are told by the line alone.
+  const bare = (kind) => !(PLATE_SIGN[kind]?.s || PLATE_SIGN[kind]?.f || PLATE_SIGN[kind]?.t);
   // Marks a card can carry in its corner, and the sign each one borrows.
   const PLATE_MARK = { composite: "composite", clone: "clone", paradox: "time-loop" };
+  // Two kinds that the sheet calls by one word are one kind to a reader, so they share
+  // one sign and one entry in the key. The kind whose own word it is lends the sign.
+  function kindsOf(labels) {
+    const said = Object.entries(labels || {}).map(([raw, word]) => [plateKind(raw), word.trim().toLowerCase()]), named = new Set(said.map(([k]) => k));
+    const owner = new Map(Object.entries(PLATE_SIGN).filter(([k]) => !named.has(k)).map(([k, s]) => [s.label, k])), to = {};
+    for (const [kind, word] of said) {
+      if (to[kind]) continue;
+      if (!owner.has(word)) owner.set(word, kind);
+      to[kind] = owner.get(word);
+    }
+    return (raw) => to[plateKind(raw)] || plateKind(raw);
+  }
   const PLATE_DASH = { inferred: [6, 3.2], disputed: [1.4, 3.2], "false-belief": [6, 3.2] };
   const restsOnPlate = (e) => (e.minZoom ?? 1) <= 1 && !e._hidden;
 
@@ -4390,16 +4404,17 @@ const AtlasGenealogy = ((base, scene) => {
 
   const plateMark = (n) => PLATE_MARK[n.kind] || null;
   // The card of one person: as wide and as tall as its words, never a type size
-  // below the floor. A long epithet takes a second line before the card grows.
+  // below the floor. A long epithet takes a second line before the card grows, and a
+  // narrow card, which stands in a column, takes a third.
   function plateCard(n) {
     const nameSize = Math.max(PLATE.name, n.size || (n.major ? PLATE.major : PLATE.name));
     const subSize = round(Math.min(13, Math.max(PLATE.floor, nameSize * 0.82)));
     const sub = [n.dates, n.epithet].filter(Boolean).join(" · ");
     const side = (n.house ? 16 : 0), mark = plateMark(n) ? 15 : 0;
     const pad = 20 + side + mark;
-    const nameW = Math.min(plateWidth(n.name, nameSize), Math.max(150, plateMeasure(n.name, 2, nameSize)));
+    const nameW = Math.min(plateWidth(n.name, nameSize), Math.max(n.narrow ? 0 : 150, plateMeasure(n.name, 2, nameSize)));
     const oneLine = plateWidth(sub, subSize, { italic: true });
-    const subW = !sub ? 0 : n.broad || oneLine <= Math.max(nameW * 1.12, 92) ? oneLine : Math.max(plateMeasure(sub, 2, subSize, { italic: true }), Math.min(nameW, oneLine));
+    const subW = !sub ? 0 : n.narrow ? plateMeasure(sub, 3, subSize, { italic: true }) : n.broad || oneLine <= Math.max(nameW * 1.12, 92) ? oneLine : Math.max(plateMeasure(sub, 2, subSize, { italic: true }), Math.min(nameW, oneLine));
     const w = n.w ?? Math.max(66, Math.ceil(Math.max(nameW, subW) + pad));
     const names = plateWrap(n.name, w - pad + 1.5, nameSize), subs = plateWrap(sub, w - pad + 1.5, subSize, { italic: true });
     const h = n.h ?? Math.ceil(11 + names.length * nameSize * 0.98 + subs.length * subSize * 1.06);
@@ -4463,9 +4478,21 @@ const AtlasGenealogy = ((base, scene) => {
 
   const boxGap = ([x, y], r) => Math.hypot(Math.max(r.x - x, 0, x - r.x - r.w), Math.max(r.y - y, 0, y - r.y - r.h));
   // Links of one kind from one person share a trunk, as the children of a couple do.
-  const trunkOf = (e) => [e.from, plateKind(e.kind), e.certainty || "canonical"].join("|");
+  // What makes one figure is said here once, for the painter, the builder and the review:
+  // links that leave one person, or reach one person, as the same kind of tie.
+  const figureOf = (e) => {
+    const sort = [e._kind || plateKind(e.kind), e.certainty || "canonical"].join("|");
+    return { trunk: e.from + "|" + sort, to: sort + "|" + e.to };
+  };
+  const oneFigure = (a, b) => { const p = figureOf(a), q = figureOf(b); return p.trunk === q.trunk || p.to === q.to; };
+  const trunkOf = (e) => figureOf(e).trunk;
+  const runsOf = (pts) => pts.slice(1).map((p, i) => [pts[i], p]);
+  const onLine = ([x, y], pts, d = 0.7) => runsOf(pts).some(([[ax, ay], [bx, by]]) => distPtToSeg(x, y, ax, ay, bx, by) < d);
 
   // Slide each sign along its own line to the place farthest from everything else.
+  // Links that share a trunk take one sign where all of them still run together. When
+  // that stretch is too short, each arm takes its own after it has left the others, for
+  // an arm without a sign would read as plain descent.
   function placeSigns(geom, lines) {
     const taken = geom.unions.filter((u) => u._sign).map((u) => u.at);
     // A link straight across to a neighbour leaves by the side, not by the trunk.
@@ -4475,27 +4502,53 @@ const AtlasGenealogy = ((base, scene) => {
       const key = trunkOf(group[0]);
       if (!group[0]._sign) continue;
       const others = lines.filter((l) => l.key !== key);
-      // Where several links share a trunk, one sign on the trunk speaks for all.
-      const runs = (e) => e.pts.slice(1).map((p, i) => [e.pts[i], p]);
-      const on = ([x, y], [[ax, ay], [bx, by]]) => distPtToSeg(x, y, ax, ay, bx, by) < 0.7;
-      let best = null;
-      for (const own of runs(group[0]).concat(group.length > 1 ? group.slice(1).flatMap(runs) : [])) {
-        const long = Math.hypot(own[1][0] - own[0][0], own[1][1] - own[0][1]);
-        for (let s = 4; s <= long - 4; s += 4) {
-          const p = [own[0][0] + ((own[1][0] - own[0][0]) * s) / long, own[0][1] + ((own[1][1] - own[0][1]) * s) / long];
-          let clear = 16;
-          for (const n of geom.nodes) clear = Math.min(clear, boxGap(p, n._rect) + 1);
-          for (const l of others) if (clear > 0) clear = Math.min(clear, distPtToSeg(p[0], p[1], ...l.seg[0], ...l.seg[1]));
-          for (const t of taken) clear = Math.min(clear, Math.hypot(t[0] - p[0], t[1] - p[1]) - 6);
-          const shared = group.filter((e) => runs(e).some((r) => on(p, r))).length;
-          const score = Math.min(clear, 13) * 10 + shared * 14 - Math.abs(s - long / 2) / 12 - Math.max(0, 14 - Math.min(s, long - s)) * 3;
-          if (!best || score > best.score) best = { p, score, clear };
+      const spot = (pts, fits) => {
+        let best = null;
+        for (const own of runsOf(pts)) {
+          const long = Math.hypot(own[1][0] - own[0][0], own[1][1] - own[0][1]);
+          for (let s = 3; s <= long - 3; s += 3) {
+            const p = [own[0][0] + ((own[1][0] - own[0][0]) * s) / long, own[0][1] + ((own[1][1] - own[0][1]) * s) / long];
+            if (!fits(p)) continue;
+            let clear = 16;
+            for (const n of geom.nodes) clear = Math.min(clear, boxGap(p, n._rect) + 1);
+            for (const l of others) if (clear > 0) clear = Math.min(clear, distPtToSeg(p[0], p[1], ...l.seg[0], ...l.seg[1]));
+            for (const t of taken) clear = Math.min(clear, Math.hypot(t[0] - p[0], t[1] - p[1]) - 6);
+            const score = Math.min(clear, 13) * 10 - Math.abs(s - long / 2) / 12 - Math.max(0, 14 - Math.min(s, long - s)) * 3;
+            if (!best || score > best.score) best = { p, score, clear };
+          }
         }
+        return best;
+      };
+      const set = (e, best) => {
+        e.mid = best ? [round(best.p[0]), round(best.p[1])] : e.pts[e.pts.length >> 1];
+        e._clear = best?.clear ?? 0;
+        taken.push(e.mid);
+      };
+      const trunk = spot(group[0].pts, (p) => group.every((e) => onLine(p, e.pts)));
+      if (group.length === 1 || trunk?.clear >= 9) {
+        set(group[0], trunk);
+        for (const e of group) { e.mid = group[0].mid; e._clear = group[0]._clear; }
+        continue;
       }
-      const at = best ? [round(best.p[0]), round(best.p[1])] : group[0].pts[0];
-      taken.push(at);
-      for (const e of group) { e.mid = at; e._clear = best?.clear ?? 0; }
+      for (const e of group) {
+        const rest = group.filter((o) => o !== e);
+        set(e, spot(e.pts, (p) => !rest.some((o) => onLine(p, o.pts, 11))) || spot(e.pts, (p) => !rest.some((o) => onLine(p, o.pts))));
+      }
+      // One sign in a narrow place is still better than arms that have none.
+      const least = Math.min(...group.map((e) => e._clear));
+      if (trunk && trunk.clear > least) {
+        taken.splice(-group.length);
+        set(group[0], trunk);
+        for (const e of group) { e.mid = group[0].mid; e._clear = group[0]._clear; }
+      }
     }
+  }
+
+  // Ties at rest that no sign tells from descent, or whose sign has no clear place:
+  // the sign must stand on the line itself. The builder refuses them.
+  function unsigned(geom) {
+    const rest = geom.edges.filter((e) => restsOnPlate(e) && e._sign);
+    return rest.filter((e) => e._clear < 6 || !rest.some((o) => trunkOf(o) === trunkOf(e) && onLine(o.mid, e.pts, 1.2)));
   }
 
   // Set each band's title on its rule in the first stretch no line comes through.
@@ -4517,6 +4570,7 @@ const AtlasGenealogy = ((base, scene) => {
   }
 
   function preparePlate(geo) {
+    const kindOf = kindsOf(geo.keyLabels);
     const houses = (geo.houses || []).map((h, i) => ({ ...h, _device: i }));
     const houseById = new Map(houses.map((h) => [h.id, h]));
     const nodes = (geo.nodes || []).map((n) => ({ ...n, _rect: plateCard(n), _houseObj: n.house ? houseById.get(n.house) : null }));
@@ -4539,14 +4593,14 @@ const AtlasGenealogy = ((base, scene) => {
       const busY = u.busY ?? round(uy + (Math.min(...childNodes.map((n) => n._rect.y)) - uy) * 0.6);
       const childSegs = childNodes.map((cn, i) => {
         const r = cn._rect, drop = u.drops?.[i] || [[ux, busY], [r.cx, busY]];
-        const pts = tidyLine([[ux, uy], ...drop, platePort(r, drop.at(-1))]), end = pts.at(-1);
+        const pts = tidyLine([[ux, uy], ...drop, platePort(r, drop.at(-1))]), end = pts.at(-1), last = pts.at(-2) || pts[0];
         trace(key, pts);
-        return { node: cn, pts, end, down: end[1] <= r.cy };
+        return { node: cn, pts, end, down: end[1] <= r.cy && near(end[0], last[0]), angle: Math.atan2(end[1] - last[1], end[0] - last[0]) };
       });
-      const kind = plateKind(u.kind);
+      const kind = kindOf(u.kind || "marriage");
       return {
-        ...u, _idx: idx, _key: key, partnerNodes, childNodes, partnerSegs, childSegs, childDropD: childSegs.map((s) => lineD(s.pts)).join(""),
-        _sign: u.certainty === "false-belief" ? "false-belief" : kind === "marriage" ? null : kind,
+        ...u, _idx: idx, _key: key, _kind: kind, partnerNodes, childNodes, partnerSegs, childSegs, childDropD: childSegs.map((s) => lineD(s.pts)).join(""),
+        _sign: u.certainty === "false-belief" ? "false-belief" : bare(kind) ? null : kind,
       };
     });
 
@@ -4558,12 +4612,12 @@ const AtlasGenealogy = ((base, scene) => {
     const edges = (geo.edges || []).map((e, idx) => {
       const fromNode = nodeById.get(e.from), toNode = nodeById.get(e.to);
       if (!fromNode || !toNode) return null;
-      const kind = plateKind(e.kind);
+      const kind = kindOf(e.kind);
       const pts = fromNode === toNode ? computeEdgePath(fromNode, toNode, e).pts : !e.via && (e.minZoom ?? 1) > 1 ? clearArc(fromNode, toNode) : plateEdge(fromNode._rect, toNode._rect, e.via);
       const end = pts.at(-1), last = pts.at(-2) || pts[0];
       const edge = {
-        ...e, _idx: idx, _overlay: isOverlayEdge(e), fromNode, toNode, pts, end, d: roundedD(pts, 4), mid: pts[pts.length >> 1],
-        angle: Math.atan2(end[1] - last[1], end[0] - last[0]), _sign: e.certainty === "false-belief" ? "false-belief" : kind === "parent" ? null : kind,
+        ...e, _idx: idx, _kind: kind, _overlay: isOverlayEdge(e), fromNode, toNode, pts, end, d: roundedD(pts, 4), mid: pts[pts.length >> 1],
+        angle: Math.atan2(end[1] - last[1], end[0] - last[0]), _sign: e.certainty === "false-belief" ? "false-belief" : bare(kind) ? null : kind,
       };
       if (restsOnPlate(edge)) trace(trunkOf(edge), pts);
       return edge;
@@ -4571,7 +4625,7 @@ const AtlasGenealogy = ((base, scene) => {
 
     const capsules = buildCapsules(nodes);
     const geom = {
-      standard: 3, cartouche: geo.cartouche || null, houses, houseById, bands: (geo.bands || []).map((b) => ({ ...b })), capsules, nodes, nodeById, unions, edges,
+      standard: 3, keyLabels: geo.keyLabels, form: geo.form, cartouche: geo.cartouche || null, houses, houseById, bands: (geo.bands || []).map((b) => ({ ...b })), capsules, nodes, nodeById, unions, edges,
       hasOverlays: edges.some((e) => e._overlay) || capsules.length > 0, diagramStops: new Set(nodes.map((n) => n.name)),
       adjById: rebuildAdjacency(nodes, unions, edges, capsules),
       annotations: (geo.annotations || []).map((a) => ({ ...a, ...plateNote(a) })),
@@ -4673,7 +4727,7 @@ const AtlasGenealogy = ((base, scene) => {
     return edgeColor(c, kind);
   };
   function drawUnionLines(art, c, u, boost = 0) {
-    const kind = plateKind(u.kind), col = u.color && !c.ink ? u.color : plateInk(c, kind), dash = PLATE_DASH[u.certainty];
+    const kind = u._kind, col = u.color && !c.ink ? u.color : plateInk(c, kind), dash = PLATE_DASH[u.certainty];
     const halo = (d) => art.path(d, { stroke: c.paper, sw: 5.4 + boost, join: "round" });
     u.partnerSegs.forEach((s) => halo(s.d));
     u.childSegs.forEach((s) => halo(lineD(s.pts)));
@@ -4685,10 +4739,10 @@ const AtlasGenealogy = ((base, scene) => {
     }
     const blood = c.ink ? c.pen : c.blood;
     if (u.childDropD) art.path(u.childDropD, { stroke: blood, sw: 1.25 + boost, dash, join: "miter" });
-    for (const s of u.childSegs) if (!s.down) art.arrow(...s.end, -Math.PI / 2, { len: 7, halfW: 2.8, fill: blood });
+    for (const s of u.childSegs) if (!s.down) art.arrow(...s.end, s.angle, { len: 7, halfW: 2.8, fill: blood });
   }
   function drawUnionSign(art, c, u) {
-    const kind = plateKind(u.kind), col = u.color && !c.ink ? u.color : plateInk(c, kind);
+    const col = u.color && !c.ink ? u.color : plateInk(c, u._kind);
     if (u._sign) {
       art.circle(...u.at, PLATE.signR, { fill: c.paper });
       drawSign(art, u._sign, u.at, u._sign === "false-belief" ? plateInk(c, "false-belief") : col);
@@ -4697,7 +4751,7 @@ const AtlasGenealogy = ((base, scene) => {
   function drawEdgeLines(art, c, group, boost = 0) {
     for (const e of group) art.path(e.d, { stroke: c.paper, sw: 5 + boost, join: "round" });
     for (const e of group) {
-      const kind = plateKind(e.kind), col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), dash = PLATE_DASH[e.certainty];
+      const kind = e._kind, col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), dash = PLATE_DASH[e.certainty];
       if (kind === "marriage" || kind === "identity") {
         art.path(e.d, { stroke: col, sw: 3 + boost, dash });
         art.path(e.d, { stroke: c.paper, sw: 1.3 });
@@ -4768,6 +4822,12 @@ const AtlasGenealogy = ((base, scene) => {
       if (b.tint && !c.ink) art.rect(b.left, b._title.y, round(b.right - b.left), round(b.bottom - b.top - 9), { fill: b.tint, opacity: 0.055 });
       drawBandRule(art, c, b);
     }
+    // The circles of a fan: how far each person stands from the one in the middle.
+    if (layer("bands", "boundaries")) for (const [x, y, rx, ry] of geom.form?.rings || []) {
+      if (!c.ink) art.ellipse(x, y, rx, ry, { fill: c.trim, opacity: 0.04 });
+      art.ellipse(x, y, rx, ry, { fill: "none", stroke: c.trim, sw: 0.8, opacity: 0.5 });
+      art.ellipse(x, y, rx - 4, ry - 4, { fill: "none", stroke: c.trim, sw: 0.4, opacity: 0.4 });
+    }
     const notes = layer("annotations", "titles");
     if (notes) {
       const emblems = vignettes(c, geo, geom);
@@ -4782,11 +4842,11 @@ const AtlasGenealogy = ((base, scene) => {
     const caption = (text, [x, y], col) => art.text(text, x, y - 11, { size: PLATE.floor, italic: true, fill: col, halo: c.paper, haloW: 3.2, layer: "hud" });
     for (const g of groups) art.withAlpha(Math.max(...g.map((e) => e._opacity ?? 1)), () => {
       for (const e of new Map(g.map((e) => [String(e.mid), e])).values()) drawEdgeSign(art, c, e);
-      for (const e of g) if (e.label && (showLabels || e.pinLabel)) caption(e.label, e.mid, plateInk(c, plateKind(e.kind)));
+      for (const e of g) if (e.label && (showLabels || e.pinLabel)) caption(e.label, e.mid, plateInk(c, e._kind));
     });
     for (const u of unions) art.withAlpha(u._opacity ?? 1, () => {
       drawUnionSign(art, c, u);
-      if (u.label && (showLabels || u.pinLabel)) caption(u.label, u.at, plateInk(c, plateKind(u.kind)));
+      if (u.label && (showLabels || u.pinLabel)) caption(u.label, u.at, plateInk(c, u._kind));
     });
     if (layer("nodes", "settlements")) for (const n of geom.nodes) {
       if (!n._hidden && (n.minZoom ?? 1) <= zoom) art.withAlpha(n._opacity ?? 1, () => drawPlateCard(art, c, n));
@@ -4799,12 +4859,12 @@ const AtlasGenealogy = ((base, scene) => {
   // Everything that rests on the sheet and nothing else: one entry for each kind
   // of tie, for each sort of card, and for a line that is not certain.
   function plateLegend(c, geo, opts = {}) {
-    const disp = opts.displayOpts || null, kl = geo.keyLabels || {};
+    const disp = opts.displayOpts || null, kl = geo.keyLabels || {}, kindOf = kindsOf(kl);
     const overlays = geo._dynamic?.edgeLens === "ontological" || !disp || disp.genealogyOverlays !== false;
     const edges = (geo.edges || []).filter((e) => restsOnPlate(e) && (overlays || !isOverlayEdge(e)));
     const unions = (geo.unions || []).filter((u) => !u._hidden), nodes = (geo.nodes || []).filter((n) => !n._hidden && (n.minZoom ?? 1) <= 1);
     const words = new Map();
-    const saw = (raw, kind = plateKind(raw)) => words.set(kind, words.get(kind) || kl[kind] || kl[raw]);
+    const saw = (raw, kind = kindOf(raw)) => words.set(kind, words.get(kind) || kl[kind] || kl[raw]);
     for (const u of unions) {
       if (u.certainty !== "false-belief") saw(u.kind);
       if (u.children?.length) saw("parent");
@@ -4952,8 +5012,9 @@ const AtlasGenealogy = ((base, scene) => {
         return;
       }
     };
-    for (const u of unions) if (u.label) say(u.label, u.at, plateInk(c, plateKind(u.kind)));
-    for (const e of edges) say([e.label || PLATE_SIGN[plateKind(e.kind)].label, e.certainty !== "canonical" && e.certainty].filter(Boolean).join(" · "), e.mid, plateInk(c, plateKind(e.kind)));
+    const word = (e) => geom.keyLabels?.[e.kind] || geom.keyLabels?.[e._kind] || PLATE_SIGN[e._kind].label;
+    for (const u of unions) if (u.label) say(u.label, u.at, plateInk(c, u._kind));
+    for (const e of edges) say([e.label || word(e), e.certainty && e.certainty !== "canonical" && e.certainty].filter(Boolean).join(" · "), e.mid, plateInk(c, e._kind));
     return art;
   }
 
@@ -5693,6 +5754,13 @@ const AtlasGenealogy = ((base, scene) => {
     plateNote,
     plateKey,
     plateKind,
+    kindsOf,
+    figureOf,
+    oneFigure,
+    unsigned,
+    plateMark,
+    plateArc,
+    platePort,
     buildPlate,
     buildPlateFocus,
     drawPlateFrame,

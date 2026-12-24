@@ -41,6 +41,15 @@ function polar([cx, cy], r, { edge = 50, up = 0, south = false } = {}) {
   return { kind: "polar", box: [cx - r, cy - r, 2 * r, 2 * r], bounds: south ? [-180, -90, 180, edge] : [-180, edge, 180, 90], unit: (name = "mi") => k / (EARTH[name] * rad(1)),
     at: (lon, lat) => { const a = rad((up - lon) * s), q = (90 - s * lat) * k; return [round(cx + q * Math.sin(a)), round(cy - q * Math.cos(a))]; } };
 }
+// The world as a ball of radius r about [cx, cy], seen from far above lon, lat. A point
+// on the far side is moved to the rim, and seen(lon, lat) is false there. Its scale is
+// true only in the middle, so it takes no scale bar.
+function globe([cx, cy], r, { lon: lon0 = 0, lat: lat0 = 0 } = {}) {
+  const s0 = Math.sin(rad(lat0)), c0 = Math.cos(rad(lat0));
+  const turn = (lon, lat) => { const a = rad(lon - lon0), s = Math.sin(rad(lat)), c = Math.cos(rad(lat)); return [c * Math.sin(a), c0 * s - s0 * c * Math.cos(a), s0 * s + c0 * c * Math.cos(a)]; };
+  return { kind: "globe", box: [cx - r, cy - r, 2 * r, 2 * r], bounds: [-180, -90, 180, 90], seen: (lon, lat) => turn(lon, lat)[2] > 0, unit: (name = "mi") => r / EARTH[name],
+    at: (lon, lat) => { const [x, y, z] = turn(lon, lat), k = z > 0 ? r : r / (Math.hypot(x, y) || 1); return [round(cx + k * x), round(cy - k * y)]; } };
+}
 // For geography.scale, or for bar(). Pick a round distance near a quarter of the box.
 const scale = (p, distance, units = "mi") => ({ label: distance + " " + { mi: "miles", km: "km", nmi: "nautical miles" }[units], units, width: round(distance * p.unit(units)) });
 
@@ -146,6 +155,7 @@ const shores = (p, outlines, { smallest = 6, box = p.box, minVertices = 5 } = {}
   const cBox = corners(box);
   return turns(p).flatMap((turn) =>
     outlines
+      .filter((o) => !p.seen || o.some(([lon, lat]) => p.seen(lon, lat)))
       .map((o) => o.map(([lon, lat]) => p.at(lon + turn, lat)))
       .filter((proj) => inBounds(proj, cBox, true))
       .map((proj) => clip(proj, cBox).map((q) => q.map(round)))
@@ -153,10 +163,13 @@ const shores = (p, outlines, { smallest = 6, box = p.box, minVertices = 5 } = {}
       .map((o) => (minVertices > 3 ? ensureMinVertices(o, minVertices, 1) : o)),
   );
 };
+// The pieces of a line that lie on the near side of a globe.
+const near = (p, line) => line.reduce((runs, q) => { if (p.seen(...q)) runs.at(-1).push(q); else if (runs.at(-1).length) runs.push([]); return runs; }, [[]]).filter((run) => run.length > 1);
 const streams = (p, lines, { box = p.box } = {}) => {
   const cBox = corners(box);
   return turns(p).flatMap((turn) =>
     lines
+      .flatMap((l) => (p.seen ? near(p, l) : [l]))
       .map((l) => l.map(([lon, lat]) => p.at(lon + turn, lat)))
       .filter((proj) => inBounds(proj, cBox, true))
       .flatMap((proj) => cut(proj, cBox).map((q) => q.map((v) => v.map(round)))),
@@ -225,7 +238,8 @@ function rose(x, y, r = 34, { kind = "star", tint = CRIMSON, turn = 0 } = {}) {
     quarter(-45, r * (kind === "wind" ? 0.72 : 0.62), r * 0.17, SLATE), quarter(-90, r, r * 0.2, "#4d3b2a"),
   ), x, y, { turn });
 }
-const north = (x, y, r) => [round(x), round(y - r - 6)];
+// Where the N of a rose stands. turn is the rose's own: -90 puts north at the left.
+const north = (x, y, r, turn = 0) => { const [px, py] = P().polar(x, y, r + 6, turn - 90); return [round(px), round(py)]; };
 
 // A scale bar in n black and white lengths. w is its whole width; its figures are titles.
 const bar = (x, y, w, n = 4) => { const { facet, pen } = P(); return group(times(n, (i) => facet(box(x + (i * w) / n, y, w / n, 5), i % 2 ? PAPER : "#33271c", false)), pen([[x, y], [x + w, y], [x + w, y + 5], [x, y + 5], [x, y]], 0.8, { press: [1, 1], curved: false })); };
@@ -314,32 +328,50 @@ function pins(p, places, { nudge = {}, units = "mi", most = 14 } = {}) {
 
 /**
  * Where the drawing contradicts what the text says. relations: [{ from_id, to_id, bearing,
- * distance, unit }], with bearing one of N, NE, E ... and distance in miles, days or any one
- * unit. A bearing may be 60 degrees out. Distances of one unit are compared with each other:
- * a leg drawn at more than twice, or less than half, of the usual length for its number is wrong.
+ * distance, unit }], with bearing one of N, NE, E ... or "north-east", and distance in miles,
+ * days or any one unit. A bearing may be 60 degrees out. Distances of one unit are compared
+ * with each other: a leg drawn at more than twice, or less than half, of the usual length for
+ * its number is wrong. An id that names holds and at does not is a place that this sheet leaves
+ * out, and is passed over. Any other unknown id is a fault. notes collects what could not be tested.
+ * turn is that of the compass rose: -90 when north is at the left of the map.
  */
 const COMPASS = { N: -90, NNE: -67.5, NE: -45, ENE: -22.5, E: 0, ESE: 22.5, SE: 45, SSE: 67.5, S: 90, SSW: 112.5, SW: 135, WSW: 157.5, W: 180, WNW: -157.5, NW: -135, NNW: -112.5 };
-function contradictions(relations, at, { slack = 60, names = {} } = {}) {
+const bearingOf = (said) => String(said).toUpperCase().replace(/NORTH/g, "N").replace(/SOUTH/g, "S").replace(/EAST/g, "E").replace(/WEST/g, "W").replace(/[^A-Z]/g, "");
+function contradictions(relations, at, { slack = 60, names = {}, notes = [], turn = 0 } = {}) {
   const out = [], say = (id) => names[id] || id, by = {};
   for (const r of relations) {
+    const lost = [r.from_id, r.to_id].filter((id) => !at[id] && !(id in names));
+    if (lost.length) { out.push(`A relation speaks of ${lost.map((id) => JSON.stringify(id)).join(" and ")}, and there is no such place.`); continue; }
     const a = at[r.from_id], b = at[r.to_id];
     if (!a || !b) continue;
+    if (!r.bearing && r.distance === undefined) out.push(`The relation of ${say(r.from_id)} and ${say(r.to_id)} gives neither a bearing nor a distance.`);
     if (r.bearing) {
-      if (!(r.bearing in COMPASS)) throw Error(`No bearing called ${r.bearing}`);
-      const drawn = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, off = Math.abs(((drawn - COMPASS[r.bearing] + 540) % 360) - 180);
+      const way = COMPASS[bearingOf(r.bearing)];
+      if (way === undefined) { out.push(`${say(r.to_id)} is said to lie "${r.bearing}" of ${say(r.from_id)}, which is no bearing. Use N, NNE, NE and so on.`); continue; }
+      const drawn = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI, off = Math.abs(((((drawn - way - turn) % 360) + 540) % 360) - 180);
       if (off > slack) out.push(`${say(r.to_id)} should lie ${r.bearing} of ${say(r.from_id)}. It is drawn ${Math.round(off)} degrees away from that.`);
     }
-    if (r.distance) (by[r.unit || "mile"] ||= []).push({ r, k: dist(a, b) / r.distance });
+    if (r.distance !== undefined) {
+      if (!(typeof r.distance === "number" && r.distance > 0)) { out.push(`The distance from ${say(r.from_id)} to ${say(r.to_id)} is ${JSON.stringify(r.distance)}, which is no number above 0.`); continue; }
+      (by[(r.unit || "mile").toLowerCase().replace(/s$/, "")] ||= []).push({ r, k: dist(a, b) / r.distance });
+    }
   }
   for (const [unit, list] of Object.entries(by)) {
-    if (list.length < 3) continue;
+    const leg = ({ r }) => `${say(r.from_id)} to ${say(r.to_id)}`;
+    if (list.length === 1) notes.push(`${leg(list[0])} is the only distance in ${unit}s, so nothing tests it.`);
+    if (list.length < 3) {
+      // Two cannot say which of them is wrong, only that they disagree.
+      const [a, b] = [...list].sort((p, q) => q.k - p.k);
+      if (b && a.k > b.k * 3) out.push(`${leg(a)} is ${a.r.distance} ${unit}s and ${leg(b)} is ${b.r.distance}, but for its number the first is drawn ${(a.k / b.k).toFixed(1)} times as long.`);
+      continue;
+    }
     const usual = list.map((l) => l.k).sort((a, b) => a - b)[Math.floor(list.length / 2)];
     for (const { r, k } of list) if (k > usual * 2 || k < usual / 2) out.push(`${say(r.from_id)} to ${say(r.to_id)} is ${r.distance} ${unit}s in the text, but is drawn ${(k / usual).toFixed(1)} times as long as the other distances in ${unit}s.`);
   }
   return out;
 }
 
-module.exports = { volcano, rose, north, bar, plaque, seaMark, SEA_MARKS: Object.keys(SEA), swords, flag, pins, contradictions, flat, conic, polar, scale, clip, cut, simplify, ensureMinVertices, inBounds, trace, shores, streams, path, panel, range, wood, town };
+module.exports = { volcano, rose, north, bar, plaque, seaMark, SEA_MARKS: Object.keys(SEA), swords, flag, pins, contradictions, flat, conic, polar, globe, scale, clip, cut, simplify, ensureMinVertices, inBounds, trace, shores, streams, path, panel, range, wood, town };
 
 // node tools/kit/map.js FILE.geojson W,S,E,N REACH prints a traced piece of the world.
 if (require.main === module) {

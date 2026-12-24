@@ -22,6 +22,7 @@ const map = require("../atlas/cartography");
 const elevation = require("../atlas/render/elevation");
 const { otherNames } = require("../atlas/render/genealogy");
 const { getReliefAsset } = require("../engine/relief");
+const { isPainted, styleKey: styleKeyOf } = require("../engine/styles");
 const { fontFiles, fontsCSS } = require("../engine/assets");
 
 const root = path.join(__dirname, "../atlas");
@@ -681,6 +682,7 @@ const plateBudget = { land: 48, genealogy: 96, timeline: 96, diagram: 224, stars
 function plateLimit(world) {
   const { chart = "land", structures, lines, standard, survey } = world.geography || {};
   const illustrated = chart === "land" && (structures?.length || lines?.length);
+  if (isPainted(world.geography)) return plateBudget.elevation * 1024;
   // An engraved city plan draws every block, about twice the outlines of a map.
   if (illustrated && standard === 3 && survey) return plateBudget.diagram * 1024;
   return (illustrated ? 128 : plateBudget[chart]) * 1024;
@@ -1163,7 +1165,7 @@ function deduplicateModel(data, comparisons) {
 
   const worlds = data.worlds.map((w) => {
     const chart = w.geography?.chart || "land";
-    const styleKey = w.geography?.night ? "night" : chart;
+    const styleKey = styleKeyOf(w.geography);
     if (!styles[styleKey]) styles[styleKey] = w.styles;
     const { styles: _s, layout: wLayout, journeys: wJourneys, ...rest } = w;
     if (styleKey !== chart) rest._styleKey = styleKey;
@@ -1710,7 +1712,7 @@ function writeIndexes(data, dir, options = {}) {
 
   for (const w of data.worlds) {
     const chart = w.geography?.chart || "land";
-    const styleKey = w.geography?.night ? "night" : chart;
+    const styleKey = styleKeyOf(w.geography);
     if (!styles[styleKey]) styles[styleKey] = w.styles;
     const { _reliefUrl: reliefUrl, _reliefHdUrl: reliefHdUrl } = options.prepared
       ? JSON.parse(fs.readFileSync(path.join(dir, "data", w.id + ".json"), "utf8"))
@@ -1724,6 +1726,7 @@ function writeIndexes(data, dir, options = {}) {
       title: w.title,
       author: w.author,
       category: w.category,
+      ...(w.kind ? { kind: w.kind } : {}),
       chart,
       ...(w.geography?.archetype ? { archetype: w.geography.archetype } : {}),
       ...(styleKey !== chart ? { _styleKey: styleKey } : {}),

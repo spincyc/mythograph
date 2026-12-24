@@ -21,15 +21,18 @@ const AtlasElevation = ((base, elevObjs) => {
   // Many rings may share one list of points, each closed on its own first point and then
   // walked back. The way back encloses nothing, so only the rings are drawn.
   function ringPath(pts) {
-    const keys = pts.map((p) => round(p[0]) + "," + round(p[1])), rings = [], starts = new Set();
+    const keys = pts.map((p) => round(p[0]) + "," + round(p[1])), rings = [], starts = new Set(), passed = new Set();
     // A ring too small to print closes nowhere but on the way back, around all the others.
     const holdsRings = (i, j) => { const seen = new Map(); for (let k = i + 1; k < j; k++) { if (k - seen.get(keys[k]) > 2) return true; if (!seen.has(keys[k])) seen.set(keys[k], k); } return false; };
     let lost = false;
     for (let i = 0; i < pts.length; i++) {
       const j = keys.indexOf(keys[i], i + 1);
-      // The way back runs through the starts again, and two of them may be one point.
-      if (j - i > 2 && !starts.has(keys[i]) && !holdsRings(i, j)) { starts.add(keys[i]); rings.push(pts.slice(i, j)); i = j; }
-      else if (j > 0) lost = true;
+      // The way back runs through the starts again, and two of them may be one point. Rings
+      // may share a start too, as the legs of a spider do, but each has points of its own.
+      const own = () => { for (let k = i + 1; k < j; k++) if (!passed.has(keys[k])) return true; return false; };
+      if (j - i > 2 && (!starts.has(keys[i]) || own()) && !holdsRings(i, j)) { starts.add(keys[i]); rings.push(pts.slice(i, j)); for (let k = i; k < j; k++) passed.add(keys[k]); i = j; continue; }
+      passed.add(keys[i]);
+      if (j > 0) lost = true;
       else if (!rings.length && !lost) return trace(pts);
     }
     return rings.length ? rings.map(trace).join("") : trace(pts);
@@ -114,6 +117,7 @@ const AtlasElevation = ((base, elevObjs) => {
         kind: l.kind || "wall",
         weight: l.weight,
         minZoom: l.minZoom ?? 1,
+        ...(l.of ? { of: l.of } : {}),
         points: pts,
         d,
         midPt,
@@ -128,8 +132,9 @@ const AtlasElevation = ((base, elevObjs) => {
     }));
     // Attach objects non-enumerably onto lineGeoms so AtlasLabels.layout() avoids stamping room labels over engravings.
     Object.defineProperty(lineGeoms, "_objects", { value: objects });
-    // The label layout asks here for the colour of its words on a standard 3 plate.
-    if (plate) Object.defineProperty(lineGeoms, "_letter", { value: (c, box) => letterTone(c, { structures, horizon: geo.horizon ?? 860 }, box) });
+    // The label layout asks here for the colour of its words on a standard 3 cutaway or a painted
+    // timeline. A city plan has structures too, but its words stand on land, in the map's own ink.
+    if (plate && (geo.chart === "elevation" || geo.chart === "timeline")) Object.defineProperty(lineGeoms, "_letter", { value: (c, box) => letterTone(c, { structures, horizon: geo.horizon ?? 860 }, box) });
     return {
       horizon: geo.horizon ?? 860,
       cartouche: geo.cartouche || null,
@@ -380,14 +385,16 @@ const AtlasElevation = ((base, elevObjs) => {
   // Surfaces without an outline: a plane of light or shade, a pool of lamplight, a
   // shadow, and a stroke of the pen that swells and tapers.
   const ENGRAVED = new Set(["facet", "glow", "shade", "pen"]);
-  // Ink prints a tint as a grey and the blueprint as a blue, equally light or dark.
+  // Ink prints a tint as a grey and the blueprint as a blue, equally light or dark. The blueprint
+  // keeps a strong colour, since a red road or a gold thread is there to be followed.
   const tones = new Map();
+  const strength = (tint) => { const v = [1, 3, 5].map((i) => parseInt(tint.slice(i, i + 2), 16)); return (Math.max(...v) - Math.min(...v)) / 255; };
   function toned(c, tint) {
     if (!c.ink && !c.dark) return tint;
     const key = (c.ink ? "i" : c.stone + c.cutaway) + tint;
     if (!tones.has(key)) {
       const l = luma(tint);
-      tones.set(key, c.ink ? hex([0, 0, 0].map(() => 92 + 163 * Math.min(1, l * 1.12))) : mix(l < 0.5 ? mix(c.fade, c.stone, l * 2) : mix(c.stone, c.cloud, (l - 0.5) * 1.15), tint, 0.2));
+      tones.set(key, c.ink ? hex([0, 0, 0].map(() => 92 + 163 * Math.min(1, l * 1.12))) : mix(l < 0.5 ? mix(c.fade, c.stone, l * 2) : mix(c.stone, c.cloud, (l - 0.5) * 1.7), tint, 0.16 + 0.8 * strength(tint) ** 1.6));
     }
     return tones.get(key);
   }
@@ -403,11 +410,11 @@ const AtlasElevation = ((base, elevObjs) => {
     return { fill, stroke, width: Math.min(1.1, st.width), fillOp: base === "glass" ? 0.8 : base === "scaffold" ? 0 : 1 };
   }
 
-  // What lies under a box: how light it is on the average, and how uneven.
-  function groundUnder(c, geom, [x0, y0, x1, y1]) {
+  // What lies under a box or some points: how light it is on the average, and how uneven.
+  const spread = ([x0, y0, x1, y1]) => Array.from({ length: 21 }, (_, n) => [x0 + ((x1 - x0) * (Math.floor(n / 3) + 0.5)) / 7, y0 + ((y1 - y0) * ((n % 3) + 0.5)) / 3]);
+  function groundUnder(c, geom, area) {
     const seen = [];
-    for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) {
-      const x = x0 + ((x1 - x0) * (i + 0.5)) / 7, y = y0 + ((y1 - y0) * (j + 0.5)) / 3;
+    for (const [x, y] of Array.isArray(area[0]) ? area : spread(area)) {
       let fill = c.layers.sky ? (y < geom.horizon ? mix(c.skyTop, c.skyBottom, y / geom.horizon) : c.ground) : c.paper;
       for (const s of geom.structures) {
         if (x < s.box[0] || x > s.box[2] || y < s.box[1] || y > s.box[3]) continue;
@@ -423,9 +430,9 @@ const AtlasElevation = ((base, elevObjs) => {
   // Dark words on light ground and light words on dark, with an edge just thick
   // enough to part them from the drawing and never so thick that it reads as a label.
   function letterTone(c, geom, box) {
-    const g = groundUnder(c, geom, box), dark = g.light < 0.5;
+    const g = groundUnder(c, geom, box), dark = g.light < 0.46; // where dark and light words stand out alike
     const pale = c.ink ? "#ffffff" : c.dark ? c.pen : "#fbf0d6", deep = c.ink ? c.pen : c.dark ? c.fade : "#24170f";
-    return { fill: dark ? pale : deep, halo: dark ? deep : pale, haloWidth: g.uneven > 0.09 ? 1.9 : 1.1, haloOpacity: g.uneven > 0.09 ? 0.85 : 0.5, dark, ...g };
+    return { fill: dark ? pale : deep, halo: dark ? deep : pale, haloWidth: g.uneven > 0.09 ? 1.9 : 1.1, haloOpacity: g.uneven > 0.09 ? 0.85 : g.uneven > 0.03 ? 0.5 : 0.25, dark, ...g };
   }
 
   function structureStyle(c, kind, tint) {
@@ -659,15 +666,20 @@ const AtlasElevation = ((base, elevObjs) => {
     // 5. Crisp architectural structures & cross-section hatching
     let structLayer = "";
     if (layers.structures && geom.structures.length) {
-      // Unlined planes that follow one another in one colour share a path.
-      let run = "", paint = "";
-      const flush = () => { if (run) structLayer += path(run, paint); run = ""; };
+      // Unlined planes that follow one another in one colour share a path. Two that overlap and
+      // run round in opposite directions would cut a hole into each other, so they do not.
+      let run = "", paint = "", laid = [];
+      const flush = () => { if (run) structLayer += path(run, paint); run = ""; laid = []; };
+      const turnOf = (pts) => Math.sign(pts.reduce((sum, [x, y], i) => { const [X, Y] = pts[(i + 1) % pts.length]; return sum + x * Y - X * y; }, 0));
+      const cuts = (box, turn) => laid.some(([b, t]) => t !== turn && b[0] < box[2] && box[0] < b[2] && b[1] < box[3] && box[1] < b[3]);
       geom.structures.forEach((s, idx) => {
         const st = structureStyle(c, s.kind, s.tint);
         if (ENGRAVED.has(s.kind) && !hatchPatternId(s.hatch)) {
           const next = `fill="${st.fill}"` + (st.fillOp < 1 ? ` fill-opacity="${st.fillOp}"` : "");
-          if (next !== paint || st.fillOp < 1) { flush(); paint = next; }
+          const turn = turnOf(s.points);
+          if (next !== paint || st.fillOp < 1 || cuts(s.box, turn)) { flush(); paint = next; }
           run += s.d;
+          laid.push([s.box, turn]);
           return;
         }
         flush();

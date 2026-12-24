@@ -16,8 +16,13 @@ const fs = require("node:fs");
 const path = require("node:path");
 const timeline = require("../../../atlas/render/timeline-layout");
 const { buildSourceIndex, loadSourceGroup, loadSheetSource, scopeFilter, sheetTours, tagSheet } = require("../source");
-const { writeJSON } = require("../write");
-const { PALETTE, TRACK_KIND, SPAN_KIND, CERTAINTY, presentAt, readingNumbers, convergence, list, clean } = require("../timeline");
+const { writeJSON, tidy } = require("../write");
+const { smooth, dist, round } = require("../shapes");
+const { simplify } = require("../map");
+const { wrapped } = require("../../../atlas/render/labels");
+const { byReason, emptyReason, shortened } = require("../../review/joins");
+const { proved } = require("./land");
+const { PALETTE, TRACK_KIND, SPAN_KIND, LINK_KIND, EVENT_SIGN, CERTAINTY, presentAt, readingNumbers, convergence, list, clean } = require("../timeline");
 
 /**
  * layout, every field optional:
@@ -26,10 +31,13 @@ const { PALETTE, TRACK_KIND, SPAN_KIND, CERTAINTY, presentAt, readingNumbers, co
  *   lead      ids of the few links that carry the argument, drawn heavy
  *   major     ids of the few events to set large; by default what the sources call major
  *   breaks    ids of eras after which years are passed over; two strokes on the ruler say so
- *   omit      ids of events, spans and links to leave out of this plate
- *   names     { id: shorter name } for an event, span, link, track or era
+ *   omit      { id: why } for an event, span, link, track or era left out of this plate. An
+ *             era takes its events with it
+ *   names     { id: shorter name } for an event, span, link, track or era: the name in the
+ *             sources with words left out
  *   threads, regions, knots, lasts    the braid form: see convergence() in ../timeline
  *   numerals  false to leave out the reading numbers of a braid
+ *   picture   a painting in place of bands and a ruler: see painted() below
  */
 function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   const group = typeof groupOrId === "string" ? loadSourceGroup(groupOrId) : groupOrId;
@@ -37,13 +45,33 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   const id = layout.id || sheet.sheet_id, ch = group.chronology, src = buildSourceIndex(group), scope = sheet.scope || {};
   const form = layout.form || String(sheet.recommended_form || "").split(":")[1] || "chronicle";
   if (!["chronicle", "cycle", "braid"].includes(form)) throw new Error(`${id}: the ${form} form has no builder; use chronicle, cycle or braid`);
-  const large = layout.major && new Set(layout.major), omit = new Set(layout.omit), names = layout.names || {};
+  if (Array.isArray(layout.omit) && layout.omit.length) throw new Error(`${id}: layout.omit gives no reasons. Write { "${layout.omit[0]}": "why it is not on the plate" }`);
+  const large = layout.major && new Set(layout.major), reasons = Array.isArray(layout.omit) ? {} : layout.omit || {}, omit = new Set(Object.keys(reasons)), names = layout.names || {};
   const pick = (all, ids) => (ids ? scopeFilter(all, ids) : list(all)).filter((r) => !omit.has(r.id));
   const named = (r, own) => names[r.id] || own;
+
+  // A slip of the pen in the layout would change nothing, and nobody would see it.
+  const known = new Map(["eras", "events", "spans", "links", "tracks"].map((k) => [k, new Set(list(ch[k]).map((r) => r.id))])), any = new Set([...known.values()].flatMap((s) => [...s]));
+  const own = new Set([...list(layout.regions), ...list(layout.threads), ...list(sheet.actors)].map((r) => r.id)), strange = [];
+  const look = (where, ids, ...sets) => { for (const k of ids || []) if (!sets.some((s) => s.has(k))) strange.push(`${where}: ${k}`); };
+  look("omit", omit, any);
+  look("names", Object.keys(names), any, own);
+  look("tints", Object.keys(layout.tints || {}), known.get("tracks"), own, new Set(list(sheet.tours).map((t) => t.id)));
+  for (const [part, k] of [["events", "events"], ["eras", "eras"], ["links", "links"]]) look(`picture.${part}`, Object.keys(layout.picture?.[part] || {}), known.get(k));
+  look("breaks", layout.breaks, known.get("eras"));
+  look("knots", layout.knots, known.get("events"));
+  look("lasts", Object.keys(layout.lasts || {}), known.get("events"));
+  if (strange.length) throw new Error(`${id}: the layout names what the sources do not hold\n  ${strange.join("\n  ")}`);
+
+  const refuse = (what, wrong) => { if (wrong.length) throw new Error(`${id}: ${what}\n  ${wrong.join("\n  ")}`); };
+  refuse("layout.omit needs a reason for each, in a few words that say something of it", Object.entries(reasons).filter(([, why]) => emptyReason(why)).map(([k, why]) => `${k}: ${JSON.stringify(why)}`));
+  const records = new Map(["eras", "events", "spans", "links", "tracks"].flatMap((k) => list(ch[k])).map((r) => [r.id, r])), called = (r) => r.name || r.label;
+  refuse("layout.names may only leave words out of the name in the sources", Object.entries(names).filter(([k, name]) => records.has(k) && !shortened(name, called(records.get(k)))).map(([k, name]) => `${k}: "${name}", which the sources call "${called(records.get(k))}"`));
 
   const eras = pick(ch.eras, scope.era_ids), eraIds = new Set(eras.map((e) => e.id));
   const events = pick(ch.events, scope.event_ids).filter((e) => eraIds.has(e.era_id));
   if (!events.length) throw new Error(`${id}: no events are left on the sheet`);
+  refuse("these eras hold no event any more. Leave them out in layout.omit too, or keep one of their events", eras.filter((e) => !events.some((v) => v.era_id === e.id)).filter((e) => list(ch.events).some((v) => v.era_id === e.id && omit.has(v.id))).map((e) => `${e.id}: ${e.label}`));
   const shown = new Set(events.map((e) => e.id));
   const links = pick(ch.links, scope.event_link_ids).filter((l) => shown.has(l.from_id) && shown.has(l.to_id));
   const lead = new Set(layout.lead);
@@ -51,7 +79,10 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   for (const m of large || []) if (!shown.has(m)) throw new Error(`${id}: the major event "${m}" is not on the sheet`);
   const braid = form === "braid" ? convergence(group, eras, events, { ...layout, threads: list(layout.threads) }) : null;
   if (braid && braid.ribbons.length < 2) throw new Error(`${id}: the braid form needs layout.threads, the people and armies to follow`);
-  const spans = braid ? [] : pick(ch.spans, scope.span_ids);
+  if (layout.picture && braid) throw new Error(`${id}: a picture goes with the chronicle and the cycle, not with the braid`);
+  const art = layout.picture && painted(id, layout.picture, events.map((e) => ({ id: e.id, name: named(e, e.name), major: Boolean(large ? large.has(e.id) : e.major) })), lead);
+  // A span of years that are not on the plate has nowhere to stand, and a painting has no bands for one.
+  const spans = braid || art ? [] : pick(ch.spans, scope.span_ids).filter((s) => eras.some((e) => e.t0 <= s.t1 && e.t1 >= s.t0));
   const tracks = braid ? list(layout.regions) : pick(ch.tracks, scope.track_ids);
 
   const actors = list(sheet.actors), keyOf = new Map(actors.map((a) => [a.entity_id, a.id]));
@@ -63,26 +94,32 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
 
   const geography = clean({
     chart: "timeline", archetype: form, calendar: sheet.calendar_title || ch.calendar_label || sheet.subtitle, note: sheet.note, keyLabels: sheet.key_labels,
-    eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind })),
-    scale: list(layout.breaks).length ? { segments: eras.map((e) => clean({ id: e.id, t0: e.t0, t1: e.t1, breakAfter: layout.breaks.includes(e.id) || undefined })) } : undefined,
-    axis: list(sheet.axis_marks).length && !braid ? { label: sheet.axis_title, ticks: sheet.axis_marks.filter((m) => eraIds.has(m.era_id)).map((m) => clean({ t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined })) } : undefined,
+    eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind, ...art?.eras[e.id] })),
+    scale: list(layout.breaks).length && !art ? { segments: eras.map((e) => clean({ id: e.id, t0: e.t0, t1: e.t1, breakAfter: layout.breaks.includes(e.id) || undefined })) } : undefined,
+    axis: list(sheet.axis_marks).length && !braid && !art ? { label: sheet.axis_title, ticks: sheet.axis_marks.filter((m) => eraIds.has(m.era_id)).map((m) => clean({ t: m.t, segment: m.era_id, label: m.label, major: m.major || undefined })) } : undefined,
     [braid ? "regions" : "tracks"]: tracks.map((t, i) => clean({ id: t.id, label: named(t, t.label), sublabel: t.sublabel, kind: TRACK_KIND[t.kind] || t.kind || (braid ? "faction" : undefined), tint: layout.tints?.[t.id] || t.tint || PALETTE[i % PALETTE.length] })),
     ribbons: braid?.ribbons, sessions: braid?.sessions,
     spans: spans.map((s) => clean({ id: s.id, label: named(s, s.label), track: s.track_id, t0: s.t0, t1: s.t1, kind: SPAN_KIND[s.kind] || s.kind, certainty: CERTAINTY[s.certainty], books: s.books, actors: here(s), note: s.note })),
+    cycle: form === "cycle" && ch.loops ? clean({
+      closedLoop: ch.loops.closed || undefined, causalRoots: list(ch.loops.root_event_ids).filter((e) => shown.has(e)),
+      loops: list(ch.loops.loops).map((l) => clean({ id: l.id, label: l.label, kind: l.kind, closed: l.closed, eventIds: l.event_ids.filter((e) => shown.has(e)), note: l.note })).filter((l) => list(l.eventIds).length > 1),
+    }) : undefined,
     events: events.map((e) => clean({
-      id: e.id, name: named(e, e.name), t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
+      id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
       books: e.books, actors: here(e), readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
       locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
     })),
-    links: links.map((l) => clean({ from: l.from_id, to: l.to_id, kind: l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, certainty: CERTAINTY[l.certainty], books: l.books, locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) })),
+    links: links.map((l) => clean({ from: l.from_id, to: l.to_id, kind: LINK_KIND[l.kind] || l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, ...layout.picture?.links?.[l.id], certainty: CERTAINTY[l.certainty], books: l.books, locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) })),
     chronology: ch.calendar_basis && clean({ basis: ch.calendar_basis, uncertainty: ch.uncertainty_note, travel: ch.travel_note, refs: src.refs([...new Set(cited)]) }),
     dynamic: clean({
-      defaultProjection: sheet.default_projection || "calendar-worlds", projections: braid ? undefined : sheet.projections || ["calendar-worlds", "reading"], timeUnit: sheet.time_unit,
+      defaultProjection: sheet.default_projection || "calendar-worlds", projections: braid || art ? undefined : sheet.projections || ["calendar-worlds", "reading"], timeUnit: sheet.time_unit,
       bookOrder: list(sheet.book_order).map((w) => group.byId.volumes.get(w).title),
       actors: braid ? undefined : actors.map((a, i) => clean({ id: a.id, label: a.label, color: layout.tints?.[a.id] || PALETTE[i % PALETTE.length], kind: a.kind, trackId: a.track_id })),
-      presets: braid ? undefined : list(sheet.presets).map((p) => clean({ id: p.id, label: p.label, note: p.note, projection: p.projection, trackIds: p.track_ids, domain: p.domain, fitAxes: p.fit_axes })),
+      presets: braid ? undefined : list(sheet.presets).map((p) => clean({ id: p.id, label: p.label, note: p.note, projection: art ? undefined : p.projection, trackIds: p.track_ids, domain: p.domain, loopId: p.loop_id, fitAxes: art ? undefined : p.fit_axes })),
     }),
   });
+
+  Object.assign(geography, art?.drawing);
 
   // Read the plate back as it will be drawn.
   const geom = timeline.prepare({ ...geography, standard: 3 });
@@ -97,19 +134,70 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   return {
     id,
     map: clean({
-      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
+      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
       companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books),
     }),
-    geography, places: { regions }, books,
+    geography, places: clean({ regions, titles: art?.titles }), books,
     report: {
-      form, events: events.length, eras: eras.length, tracks: tracks.length, spans: spans.length, links: links.length, threads: braid?.ribbons.length, knots: braid?.sessions.length, crossings: geom.crossings,
+      form: art ? `${form}, painted` : form, shown: `${events.length} of ${share(ch.events, scope.event_ids)} events, ${links.length} of ${share(ch.links, scope.event_link_ids)} links`,
+      leftOut: byReason(Object.entries(reasons).map(([k, why]) => ({ why, name: called(records.get(k)) }))),
+      events: events.length, eras: eras.length, tracks: tracks.length, spans: spans.length, links: links.length, threads: braid?.ribbons.length, knots: braid?.sessions.length, crossings: geom.crossings,
       indexed: geom.clusters.map((c) => ({ n: c.n, events: c.eventIds })), unlabelled: geom.links.filter((l) => l._unlabelled).map((l) => l.label), unlinked: geom.links.filter((l) => l._hidden).map((l) => l.label || `${l.from} to ${l.to}`),
+      unpainted: art && pick(ch.spans, scope.span_ids).map((s) => s.label),
     },
   };
 }
 
-// Every name that stands outside its own era or its own band.
+// ── A timeline as a painting ──
+// picture:
+//   scene    (marks, line) => a part of the kit, as in a cutaway. It paints everything: the land,
+//            the line and the marks on it (lifeline() in ../scene paints those two). marks are the
+//            events in their order along the line, { id, name, major, at }; line is the smooth line
+//   path     the corners of that line, from the first event to the last
+//   events   { id: { on, x, y, wrap, up, size } }, one for every event. on is a point near the line
+//            where its mark goes; the rest is for its name. x is the middle of the name, by default
+//            that of the mark; y its upper edge, or with up: true the foot of its last line; wrap
+//            the most letters to a line
+//   eras     { id: { at, size, angle } }, where the name of an era stands
+//   links    { id: { via, at, angle, size, painted } }. via is the points a link runs through; without
+//            it the line bows round the names. The rest is for a lead: where its words stand, and
+//            painted: true when the scene already holds the line
+//   titles   the title and every other word, as places.titles takes them
+//   horizon  as in a cutaway; by default the scene covers the whole plate
+const NAME = { small: 13.5, large: 16.4, lead: 1.12 };
+function painted(id, picture, events, lead) {
+  const line = smooth(picture.path, 6), run = line.reduce((all, p, i) => [...all, i ? all[i - 1] + dist(line[i - 1], p) : 0], []);
+  const spots = picture.events || {}, missing = events.filter((e) => !spots[e.id]);
+  if (missing.length) throw new Error(`${id}: picture.events has no place for ${missing.map((e) => `${e.id}, "${e.name}"`).join("; ")}`);
+  for (const [l, look] of Object.entries(picture.links || {})) if (!lead.has(l) && (look.at || look.painted)) throw new Error(`${id}: picture.links sets the words of "${l}", which is not a lead. The other links open on a click`);
+  const marks = events.map((e) => {
+    const near = line.reduce((best, p, i) => { const d = dist(p, spots[e.id].on); return d < best.d ? { d, i } : best; }, { d: Infinity });
+    if (near.d > 40) throw new Error(`${id}: "${e.name}" should stand on the line, and picture.events puts it ${Math.round(near.d)} units away`);
+    return { ...e, at: line[near.i].map(round), way: run[near.i] };
+  }).sort((a, b) => a.way - b.way);
+  const names = marks.map(({ id: key, name, major, at }) => {
+    const s = spots[key], size = s.size ?? (major ? NAME.large : NAME.small), lines = wrapped(name, s.wrap ?? 20), y = s.y ?? at[1] + (s.up ? -15 : 14);
+    return [key, { at, label: { at: [s.x ?? at[0], s.up ? y - (lines.length - 1) * size * NAME.lead : y + size * 0.72].map(round), lines, ...(s.size ? { size } : {}) } }];
+  });
+  const { structures, lines } = tidy(picture.scene(marks, line));
+  return {
+    events: Object.fromEntries(names), eras: picture.eras || {}, titles: picture.titles,
+    drawing: clean({ path: simplify(line, 0.3).map((p) => p.map(round)), horizon: picture.horizon ?? 958, structures, lines: lines.length ? lines : undefined }),
+  };
+}
+
+const share = (all, ids) => (ids ? scopeFilter(all, ids) : list(all)).length;
+
+// Every name, span, ring and mark on the ruler that stands outside its own era, and every
+// name outside its own band.
 function misplaced(geom) {
+  // On a painting nothing is measured from left to right. A name has to be on the plate and clear
+  // of the names beside it.
+  if (geom.course) return geom.events.flatMap((ev, i) => {
+    const [x0, y0, x1, y1] = ev._labelBox, meet = (a, b) => Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 2 && Math.min(a[3], b[3]) - Math.max(a[1], b[1]) > 2;
+    const over = geom.events.slice(i + 1).find((o) => ev._lineBoxes.some((a) => o._lineBoxes.some((b) => meet(a, b))));
+    return [...(x0 < 16 || x1 > 1384 || y0 < 16 || y1 > 944 ? [`"${ev.name}" runs into the frame`] : []), ...(over ? [`"${ev.name}" and "${over.name}" are set over each other`] : [])];
+  });
   const out = [], eras = new Map(geom.eras.flatMap((e) => [[e.id, e], [e.segment || e.id, e]]));
   for (const ev of geom.events) {
     const name = ev.segment || ev.era, era = (name && eras.get(name)) || geom.eras.find((e) => ev.t >= e.t0 && ev.t <= e.t1), box = ev._labelBox || (ev._clusterNo && [...ev.at, ...ev.at]);
@@ -117,6 +205,25 @@ function misplaced(geom) {
     if (box[0] < era.xLeft - 1 || box[2] > era.xRight + 1 || ev.at[0] < era.xLeft - 1 || ev.at[0] > era.xRight + 1) out.push(`"${ev.name}" stands outside its era, "${era.label}"`);
     const cells = ev._trackObj?._cells;
     if (cells?.length && !cells.some((c) => c.era === era._idx && box[1] >= c.box[1] - 1 && box[3] <= c.box[3] + 1)) out.push(`"${ev.name}" stands outside its band, "${ev._trackObj.label}"`);
+  }
+  const within = (x0, x1, e) => x0 >= e.xLeft - 1 && x1 <= e.xRight + 1, holds = (t) => geom.eras.filter((e) => t >= e.t0 && t <= e.t1);
+  for (const s of geom.spans || []) {
+    if (s._hidden) continue;
+    if (s.x0 === undefined) { out.push(`"${s.label}" is not drawn`); continue; }
+    // A span may run through several eras. Its ends stand where it begins and ends, and
+    // its words in one of the eras it runs through.
+    const first = holds(s.t0), last = holds(s.t1), through = geom.eras.filter((e) => e.t0 <= s.t1 && e.t1 >= s.t0);
+    if (!first.some((e) => within(s.x0, s.x0, e))) out.push(`"${s.label}" begins outside its era${first[0] ? `, "${first[0].label}"` : ""}`);
+    if (!last.some((e) => within(s.x1, s.x1, e))) out.push(`"${s.label}" ends outside its era${last[0] ? `, "${last[0].label}"` : ""}`);
+    if (s._labelBox && !through.some((e) => within(s._labelBox[0], s._labelBox[2], e))) out.push(`the words "${s.label}" stand outside every era it runs through`);
+  }
+  for (const c of geom.clusters || []) {
+    const of = geom.eventById.get(c.eventIds[0]), era = eras.get(of?.segment || of?.era) || holds(of?.t)[0];
+    if (era && c.at && !(within(c.at[0], c.at[0], era) && (!c.labelBox || within(c.labelBox[0], c.labelBox[2], era)))) out.push(`the ring for ${c.eventIds.length} events stands outside their era, "${era.label}"`);
+  }
+  for (const t of geom.axis?.ticks || []) {
+    const era = eras.get(t.segment);
+    if (era && (t.t < era.t0 || t.t > era.t1)) out.push(`the mark "${t.label}" is dated ${t.t}, outside its era, "${era.label}"`);
   }
   return out;
 }
@@ -130,22 +237,30 @@ function shelves(group, sheet, geography, layout) {
     const work = group.byId.volumes.get(b.work_id), src = buildSourceIndex(group);
     const routes = tours.filter((t) => t.work_id === b.work_id).map((t, k) => {
       const stops = t.stops.filter((s) => byId.has(s.event_id));
-      const visits = stops.map((s) => clean({ id: s.id, place: byId.get(s.event_id).name, label: s.label, locator: s.locator, note: s.note, refs: src.refs(list(s.refs)), links: s.links }));
-      return clean({ name: t.name, major: t.major || undefined, tint: PALETTE[(i + k) % PALETTE.length], time: t.time, note: t.note, refs: src.refs([...new Set([...list(t.refs), ...stops.flatMap((s) => list(s.refs))])]), stops: visits.map((v) => v.place), visits });
-    }).filter((r) => r.stops.length > 1);
+      // A stop without words of its own is known by its event, which tells the rest.
+      const refsOf = (s) => list(s.refs || group.byId.events.get(s.event_id).refs);
+      const visits = stops.map((s) => {
+        const { name, date, locator } = byId.get(s.event_id);
+        return clean({ id: s.id, place: name, label: s.label || date || name, locator: s.locator || locator, note: s.note, refs: src.refs(refsOf(s)), links: s.links });
+      });
+      return clean({ name: t.name, major: t.major || undefined, tint: layout.tints?.[t.id] || PALETTE[(i + k) % PALETTE.length], time: t.time, note: t.note, refs: src.refs([...new Set([...list(t.refs), ...stops.flatMap(refsOf)])]), stops: visits.map((v) => v.place), visits });
+    }).filter((r) => list(r.stops).length > 1);
     if (routes.length) out[b.file || `book-${String(i + 1).padStart(2, "0")}.json`] = clean({ title: work.title, unit: "book", series: b.series || sheet.title, limits: b.limits || layout.limits || sheet.note, sources: src.list, routes });
   });
   return out;
 }
 
-function writeTimeline(dir, built) {
-  fs.mkdirSync(dir, { recursive: true });
-  const put = (file, doc) => writeJSON(path.join(dir, file), doc);
-  put("map.json", built.map);
-  put("geography.json", built.geography);
-  put("places.json", built.places);
-  for (const [file, doc] of Object.entries(built.books)) put(file, doc);
-  return path.join(dir, "map.json");
+// Writes the folder once the review finds nothing that must be fixed.
+function writeTimeline(dir, built, options) {
+  return proved(dir, { id: built.id }, (to) => {
+    fs.mkdirSync(to, { recursive: true });
+    const put = (file, doc) => writeJSON(path.join(to, file), doc);
+    put("map.json", built.map);
+    put("geography.json", built.geography);
+    put("places.json", built.places);
+    for (const [file, doc] of Object.entries(built.books)) put(file, doc);
+    return path.join(to, "map.json");
+  }, options);
 }
 
 module.exports = { timelineSheet, writeTimeline, misplaced };

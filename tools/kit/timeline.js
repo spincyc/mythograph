@@ -10,14 +10,22 @@ const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !=
 // fewer kinds, so each word is read as the nearest of those.
 const TRACK_KIND = { cosmic: "realm", planet: "world", people: "faction", person: "personal" };
 const SPAN_KIND = { apprenticeship: "lifespan", "writing-frame": "era", settlement: "location", journey: "voyage", siege: "war" };
+// The sources also tell of echoes, callbacks, promises and scenes that answer an earlier one. A
+// chart has one sign for them all.
+const LINK_KIND = Object.fromEntries(["echo", "callback", "reveal", "payoff", "promise", "prophecy"].map((kind) => [kind, "foreshadow"]));
+// What an event may be is a list of its own, with the sign that a chart draws for each.
+const EVENT_SIGN = Object.fromEntries(Object.entries(require("./event-kinds.json").kinds).flatMap(([kind, { sign, also }]) => [kind, ...also].map((word) => [word, sign])));
 const CERTAINTY = { relative: "inferred", inferred: "inferred", disputed: "disputed" };
 
 // A lifeline runs through the moments a person lived. To be talked about, or to
-// tell the story later, is not to be there. No role means the person is there.
+// tell the story later, is not to be there. No role means the person is there, and a
+// role that says otherwise counts for more than a bare list of ids.
 const HERE = new Set(["present"]);
 function presentAt(record) {
   const people = list(record.people).map((p) => (typeof p === "string" ? { entity_id: p } : p));
-  return [...new Set([...list(record.entity_ids), ...people.filter((p) => !p.role || HERE.has(p.role)).map((p) => p.entity_id ?? p.id)].filter(Boolean))];
+  const of = (p) => p.entity_id ?? p.id, there = (p) => !p.role || HERE.has(p.role), away = new Set(people.filter((p) => !there(p)).map(of));
+  for (const p of people) if (there(p)) away.delete(of(p));
+  return [...new Set([...list(record.entity_ids).filter((id) => !away.has(id)), ...people.filter(there).map(of)].filter(Boolean))];
 }
 
 const roman = (n) => [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]].reduce(([s, left], [v, c]) => [s + c.repeat(Math.floor(left / v)), left % v], ["", n])[0];
@@ -72,4 +80,4 @@ function convergence(group, eras, events, layout) {
   return { ribbons, sessions, threads };
 }
 
-module.exports = { PALETTE, TRACK_KIND, SPAN_KIND, CERTAINTY, presentAt, readingNumbers, convergence, roman, list, clean };
+module.exports = { PALETTE, TRACK_KIND, SPAN_KIND, LINK_KIND, EVENT_SIGN, CERTAINTY, presentAt, readingNumbers, convergence, roman, list, clean };

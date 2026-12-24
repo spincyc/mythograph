@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { compile } = require("../tools/data");
-const { review } = require("../tools/review");
+const { inspect, review } = require("../tools/review");
 const map = require("../atlas/cartography");
 const { plateStyle } = require("../tools/build");
 const { strict, strikes, sharedRun } = require("../tools/review/strict");
@@ -146,19 +146,164 @@ test("a board is held to its sizes, its key and its words", () => {
   assert.ok(!full(drawn(reasoned)[0]).some(f => f.kind === "Boxes all of one size"));
 });
 
-test("a sheet at standard 3 gets the strict list without being asked, and an older one does not", () => {
-  const [old] = drawn(board);
-  assert.ok(!review(old).some(f => f.kind === "Not in the key"));
+test("every sheet but the older ones gets the strict list, whether or not it says standard 3", () => {
+  const [quiet] = drawn(board), found = review(quiet);
+  has(found, "Standard not stated", /does not say "standard": 3/);
+  has(found, "Not in the key", /red solid/);
+  assert.ok(!review(quiet, { full: false }).some(f => f.kind === "Not in the key"), "this is how an older sheet is read");
   const [now] = drawn({ ...board, standard: 3 });
   assert.equal(now.geography.standard, 3);
   has(review(now), "Not in the key", /red solid/);
+  assert.ok(!review(now).some(f => f.kind === "Standard not stated"));
+  assert.deepEqual([quiet].map(review), [found], "the place in a list is no option");
+});
+
+test("the review says how many faults an older sheet is allowed to keep, and how to list them", () => {
+  const run = (...args) => spawnSync(process.execPath, ["tools/review.js", ...args], { cwd: root, encoding: "utf8" });
+  const said = run("malazan-genealogy");
+  assert.equal(said.status, 0);
+  assert.match(said.stdout, /\d+ known faults that newer sheets may not have: Type under 11 \d+/);
+  assert.match(said.stdout, /node tools\/review\.js malazan-genealogy --strict --all/);
+  const row = JSON.parse(run("malazan-genealogy", "--json").stdout).find(r => r.level === "known");
+  assert.equal(row.n, Object.values(row.kinds).reduce((a, b) => a + b, 0));
+  const [world] = compile({ ids: ["malazan-genealogy"], reliefTier: "none" }).worlds;
+  assert.ok(!review(world).some(f => f.level === "known"), "they are no findings");
+  assert.equal(inspect(world).known["Type under 11"], row.kinds["Type under 11"]);
 });
 
 test("an old sheet may keep its faults and lose them, but not gain any", () => {
   const rows = [{ level: "must", kind: "Type under 11", n: 4 }, { level: "must", kind: "Line on a line" }, { level: "look", kind: "Long key" }];
   assert.deepEqual(tally(rows), { "Type under 11": 4, "Line on a line": 1 });
   assert.deepEqual(worse(tally(rows), { "Type under 11": 4 }), [{ kind: "Line on a line", n: 1, before: 0 }]);
-  assert.deepEqual(settle({ a: { x: 3, y: 1 }, gone: { x: 9 } }, { a: { x: 5, y: 0, z: 2 }, b: { x: 7 } }), { a: { x: 3 }, b: { x: 7 } });
+  assert.deepEqual(worse({ "Date against the axis": 3 }, {}), [], "nobody counted this when the counts were taken");
+  // A new sheet never gets a count of its own, for that would let all its faults stand.
+  assert.deepEqual(settle({ a: { x: 3, y: 1 }, gone: { x: 9 } }, { a: { x: 5, y: 0, z: 2 }, b: { x: 7 } }), { a: { x: 3 } });
+});
+
+// ── What the skeptics got past the list ────────────────────────────────────
+
+const none = (findings, kind) => assert.deepEqual(findings.filter(f => f.kind === kind).map(f => f.what), [], kind);
+const changed = (sheet, change) => { const s = structuredClone(sheet); change(s); return drawn(s)[0]; };
+
+test("a title on a curve or in several lines is read like any other", () => {
+  const along = ys => w => { w.standard = 3; w.places.titles = { "THE GREY SOUND": { at: [330, 330], size: 20, kind: "sea", along: [[180, ys[0]], [330, ys[1]], [480, ys[2]]] } }; w.places.settlements.Kiln = [330, 330]; };
+  const over = full(changed(coast, along([370, 330, 370]))), clear = full(changed(coast, along([500, 480, 500])));
+  has(over, "Name over another place’s mark", /THE GREY SOUND.*“Kiln”/);
+  none(clear, "Name over another place’s mark");
+  const marks = require("../tools/review").marks, plate = map.plate({ ...changed(coast, along([370, 330, 370])), assets: { grain: "", font: "" } }, "parchment"), curved = marks(plate.labels).find(m => m.quads);
+  assert.equal(curved.text, "THE GREY SOUND");
+  assert.ok(curved.box[2] - curved.box[0] > 150 && curved.box[3] - curved.box[1] > 20, String(curved.box));
+  const wrapped = full(changed(coast, w => { w.standard = 3; w.places.titles = { "THE LONG GREY SOUND": { at: [330, 330], size: 20, kind: "sea", wrap: 8 } }; w.places.settlements.Kiln = [330, 330]; }));
+  has(wrapped, "Name over another place’s mark", /“Kiln”/);
+  has(full(changed(coast, w => { along([400, 380, 400])(w); w.land.roads.push({ kind: "highway", minZoom: 1, points: [[330, 300], [330, 460]] }); })), "Name across a road", /THE GREY SOUND/);
+});
+
+test("a tree must show its lines and hold together", () => {
+  const far = full(changed(tree, w => { for (const e of w.geography.edges) e.minZoom = 2; }));
+  has(far, "Links hidden at rest", /5 of 5 ties/);
+  none(full(changed(tree, w => { w.geography.edges[0].minZoom = 2; })), "Links hidden at rest");
+  const level = w => full(w).find(f => f.kind === "Tree in pieces")?.level;
+  assert.equal(level(changed(tree, w => { w.geography.edges.pop(); w.geography.edges.pop(); })), "must");
+  assert.equal(level(changed(tree, () => {})), "look");
+});
+
+test("a caption stands beside what it tells of", () => {
+  const told = at => w => { w.places.titles = { "1 · Ada leaves the Mill": { at, size: 13, kind: "warning" } }; };
+  has(full(changed(coast, told([1000, 560]))), "Caption far from its stop", /tells of “Mill”, which is \d+ units away/);
+  none(full(changed(coast, told([230, 260]))), "Caption far from its stop");
+  none(full(changed(coast, w => { told([500, 280])(w); w.geography.lines = [{ kind: "thread", points: [[430, 280], [160, 298]] }]; })), "Caption far from its stop");
+  // The label of a stop is as good as its name.
+  const label = at => w => { w.places.titles = { "The bridge burns down": { at, size: 13, kind: "warning" } }; w.books[0].routes[0] = { name: "Ada", refs: [0], stops: ["Mill", "Ford", "Over"], visits: ["Mill", "Ford", "Over"].map((place, i) => ({ id: "ada/v" + i, place, label: ["Ada sets out", "Bridge burns", "Ada rests"][i], locator: "Ch. " + (i + 1), note: "A visit.", refs: [0] })) }; };
+  has(full(changed(coast, label([1000, 560]))), "Caption far from its stop", /“Ford”/);
+  none(full(changed(coast, label([440, 500]))), "Caption far from its stop");
+  // A list of what happened is tied to the map by its numbers, and a date tells of no place.
+  const listed = w => { told([1000, 560])(w); w.places.titles["9 May 1431"] = { at: [1000, 300], size: 13, kind: "warning" }; };
+  has(full(changed(coast, listed)), "Caption far from its stop", /Ada leaves the Mill/);
+  none(full(changed(coast, w => { listed(w); w.places.titles["1"] = { at: [160, 285], size: 13, kind: "warning" }; })), "Caption far from its stop");
+  // Words that tell of no stop cannot be in the wrong place.
+  none(full(changed(coast, w => { w.places.titles = { "Nobody saw the sun": { at: [1000, 560], size: 13, kind: "warning" } }; })), "Caption far from its stop");
+});
+
+test("a place stands on its own ground", () => {
+  has(full(changed(coast, w => { w.places.settlements.Drowned = { at: [700, 420], kind: "city" }; })), "Place in the sea", /“Drowned” at 700,420 is a city/);
+  none(full(changed(coast, w => { w.places.settlements.Quay = { at: [566, 420], kind: "port" }; w.places.settlements["Gull Anchorage"] = { at: [700, 420], kind: "port" }; })), "Place in the sea");
+  // Only the sources say what a place is.
+  const [world] = drawn(coast), as = id => ({ ...world, companion: "coldfire", places: { ...world.places, ids: { Mill: id } } });
+  has(full(as("earth")), "Place of another world", /“Mill”.* is a world and stands on the land/);
+  none(full(as("jaggonath")), "Place of another world");
+});
+
+test("a cutaway of a journey says what happens in it", () => {
+  const box = (kind, x, y, w, h) => ({ kind, points: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] });
+  const scene = { version: 1, id: "loose-scene", name: "Loose Scene", standard: 3, geography: { chart: "elevation", cartouche: [1200, 90], structures: [box("masonry", 300, 300, 700, 500), box("cutaway", 320, 320, 660, 220), box("cutaway", 320, 560, 660, 220)] },
+    places: { settlements: { Loft: [400, 500], Hall: [800, 500], Cellar: [600, 740] }, titles: { "1 · Upper floor": { at: [650, 340], size: 13, kind: "tier" }, "2 · Lower floor": { at: [650, 580], size: 13, kind: "tier" }, "3 · Roof": { at: [650, 280], size: 13, kind: "tier" } } },
+    books: [{ title: "The House", sources: SOURCE, routes: [{ name: "Ada", stops: ["Loft", "Hall", "Cellar"], refs: [0] }] }] };
+  has(full(drawn(scene)[0]), "Nothing happens in the scene", /1 journey can be opened, and no captions/);
+  const captions = { "Ada hides the letter": [440, 440], "The door is broken": [820, 440], "Ben finds the well": [620, 690] };
+  none(full(changed(scene, w => { for (const [k, at] of Object.entries(captions)) w.places.titles[k] = { at, size: 13, kind: "warning" }; })), "Nothing happens in the scene");
+  has(full(changed(scene, w => { w.geography.structures.push(box("water", 40, 820, 220, 60)); })), "Ground drawn as a box", /the water at 40, 820, 220, 60 is a plain rectangle/);
+});
+
+test("dates follow the axis", () => {
+  const row = (id, t, year) => ({ id, name: "Event " + id, t, segment: "s", track: t % 20 ? "x" : "y", kind: "battle", major: true, date: year });
+  const years = ["Year 11", "Year 25", "Year 40", "Year 62", "Year 75", "Year 88"], ts = [11, 20, 40, 60, 75, 88];
+  const line = dates => changed(time, w => { w.geography.events = ts.map((t, i) => row("e" + i, t, dates[i])); w.geography.links = []; });
+  none(full(line(years)), "Date against the axis");
+  const turned = full(line([...years.slice(3), ...years.slice(0, 3)]));
+  has(turned, "Date against the axis", /3 of 6 dates run against the order/);
+  assert.equal(turned.find(f => f.kind === "Date against the axis").level, "must");
+  // One odd date is a question. Pages, chapters and spans of years are no dates.
+  assert.equal(full(line(years.with(1, "Year 70"))).find(f => f.kind === "Date against the axis").level, "look");
+  none(full(line(["pp. 900–901", "Ch. 3 · p. 2", "PT800", "130 years", "p. 7", "Ch. 1"])), "Date against the axis");
+  // Years before our era run down, and two calendars are not compared.
+  none(full(line(["480 B.C.", "431 B.C.", "404 B.C.", "44 B.C.", "A.D. 14", "A.D. 69"])), "Date against the axis");
+  none(full(line(["900 A.S.", "T.A. 12", "950 A.S.", "T.A. 14", "990 A.S.", "T.A. 19"])), "Date against the axis");
+});
+
+test("a tree gives nobody a parent that the sources do not", () => {
+  const { entities, unions, relationships } = require("../sources/coldfire/entities.json"), u = unions.find(k => k.partner_ids.length === 2 && k.child_ids?.length), tie = relationships.find(r => r.kind === "oath"), named = new Map(entities.map(e => [e.id, e.name]));
+  const stranger = entities.find(e => !u.child_ids.includes(e.id) && !u.partner_ids.includes(e.id) && e.id !== tie.from_id && e.id !== tie.to_id).id, ids = [...new Set([...u.partner_ids, u.child_ids[0], tie.from_id, tie.to_id, stranger])];
+  const [world] = drawn(tree), as = ({ children = [u.child_ids[0]], partners = u.partner_ids, kind = tie.kind, name = named.get(stranger) } = {}) => ({ ...world, companion: "coldfire", geography: { ...world.geography, standard: 3,
+    nodes: ids.map((id, i) => ({ ...world.geography.nodes[i], id, name: id === stranger ? name : named.get(id) })), unions: [{ partners, children, at: [400, 320], kind: "marriage" }], edges: [{ from: tie.from_id, to: tie.to_id, kind }] } });
+  none(full(as()), "Not as in the sources");
+  has(full(as({ children: [stranger] })), "Not as in the sources", /is a child of .* here, and not in the sources/);
+  has(full(as({ partners: [u.partner_ids[0], stranger] })), "Not as in the sources", /are a couple here, and not in the sources/);
+  has(full(as({ kind: "parent" })), "Not as in the sources", /the tie “parent” from .* is not in the sources/);
+  has(full(as({ name: "Queen Anne" })), "Not as in the sources", /has the name “Queen Anne”/);
+});
+
+test("a second plate from one sheet of the sources is held to the same facts", () => {
+  const { factsOf } = require("../tools/review/facts");
+  assert.equal(factsOf({ id: "coldfire-timeline-after-the-gate" }).group, "coldfire");
+  assert.equal(factsOf({ id: "nowhere-at-all" }), null);
+});
+
+test("a mark says what its source says", () => {
+  const facts = require("../sources/coldfire/chronology.json").events[0], [world] = drawn(time), as = (name, date) => ({ ...world, companion: "coldfire", geography: { ...world.geography, links: [], events: world.geography.events.map((e, i) => (i ? e : { ...e, id: facts.id, name, date })) } });
+  has(full(as("Somebody else", facts.calendar_date)), "Not as in the sources", /has the name “Somebody else”, and its source/);
+  none(full(as(facts.name, facts.calendar_date)), "Not as in the sources");
+  none(full(world), "Not as in the sources");
+});
+
+test("each thing has a note of its own", () => {
+  const noted = notes => changed(tree, w => { w.geography.nodes.forEach((n, i) => { if (notes[i]) n.note = notes[i]; }); });
+  const same = full(noted(Array(8).fill("He is a man of the north.")));
+  has(same, "One note for several things", /8 cards say “He is a man of the north\.”/);
+  assert.equal(same.find(f => f.kind === "One note for several things").level, "must");
+  assert.equal(full(noted(["Twins, born at the mill.", "Twins, born at the mill."])).find(f => f.kind === "One note for several things").level, "look");
+  none(full(noted(["Born at the mill.", "Dies at the ford."])), "One note for several things");
+});
+
+test("the key keeps the words of its table", () => {
+  const called = labels => full(changed(tree, w => { w.standard = 3; w.geography.keyLabels = labels; }));
+  has(called({ oath: "Murdered by" }), "Key in words of its own", /“oath” is called “Murdered by”/);
+  has(called({ oath: "Bond", bond: "Oath" }), "Key in words of its own", /“oath” is called “Bond”.*“bond” is called “Oath”/);
+  none(called({ oath: "oath of the hearth" }), "Key in words of its own");
+});
+
+test("a board is asked again what its builder refuses, and speaks to no screen", () => {
+  has(full(changed(board, w => { w.geography.spec.push({ mark: "text", at: [90, 880], text: "Pick a lens above to compare", size: 12 }); })), "Words of the workshop", /Pick a lens/);
+  has(full(drawn(board)[0]), "Board misprint", /./);
 });
 
 test("every older sheet of the library has its count, and no sheet at standard 3 has one", () => {
@@ -168,7 +313,7 @@ test("every older sheet of the library has its count, and no sheet at standard 3
     if (!three && !counts[id]) missing.push(id);
     if (three && counts[id]) extra.push(id);
   }
-  assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, "run node tools/review.js --library --lower");
+  assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, "a new sheet says \"standard\": 3 in its map.json. No sheet is added to the counts");
 });
 
 test("letters are struck only when a line runs through them", () => {

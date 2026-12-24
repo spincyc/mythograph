@@ -10,7 +10,7 @@
 // that list is empty or as short as the book allows.
 const { cardRect } = require("../../atlas/render/genealogy");
 const { round } = require("./shapes");
-const { routeGutter, LANE } = require("./route-links");
+const { routeGutter, meet, enters, together, LANE } = require("./route-links");
 
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
@@ -264,10 +264,17 @@ function tree({ rows, left = 36, right = 1364, gap = 18, couple = 40 } = {}) {
 // couples together, finds the order of each row that crosses least, sizes every
 // card to its words and draws every line square through the gutters. The same
 // input always gives the same sheet.
+//
+// form "bands" stacks the generations down the sheet. form "facing" sets two houses
+// against each other: give one band side "left" and another side "right", and if you
+// like a third side "middle" for those whom both have made. The generations then stand
+// in columns that run inward from both edges. fan() below draws a third composition.
 
 // Ties whose first end belongs above its second.
 const DOWN = new Set(["parent", "biological", "ancestor", "adoptive", "foster", "secret-parent", "divine", "creation", "eugenics", "clone", "reclone", "memory-transfer", "blood-imprint", "composite", "reincarnation", "substitution", "time-loop", "bootstrap", "possession"]);
-const GAP = { card: 22, tied: 46, couple: 42, pass: 13, side: 14 };
+const ACROSS = { card: 22, tied: 46, couple: 42, pass: 13, side: 14 };
+// When the generations stand in columns, cards follow one another down the page.
+const DOWNWARD = { card: 15, tied: 32, couple: 30, pass: 13, side: 12 };
 const PASS = 6;
 
 function chance(seed) {
@@ -282,7 +289,8 @@ function chance(seed) {
 
 // Which row each person stands in: below their parents, level with their partner,
 // inside their band. Returns a list of rows, each { band, ids }.
-function generations(people, unions, links, bands, bandOf, rowPins, wide) {
+// loose leaves ties that are not of blood or fosterage out of it, which takes fewer rows.
+function generations(people, unions, links, bands, bandOf, rowPins, wide, loose) {
   const group = new Map(people.map((p) => [p.id, p.id]));
   const root = (id) => (group.get(id) === id ? id : root(group.get(id)));
   const falls = [];
@@ -294,7 +302,7 @@ function generations(people, unions, links, bands, bandOf, rowPins, wide) {
   const fall = (a, b) => { if (root(a) !== root(b) && !below(b).has(root(a))) falls.push([a, b]); };
   for (const u of unions) for (const c of u.children) for (const p of u.partners) fall(p, c);
   const firm = (l) => (["parent", "biological", "ancestor", "secret-parent", "adoptive", "foster"].includes(l.kind) ? 0 : 1);
-  for (const l of [...links].sort((a, b) => firm(a) - firm(b))) if (DOWN.has(l.kind)) fall(l.from, l.to);
+  for (const l of [...links].sort((a, b) => firm(a) - firm(b))) if (DOWN.has(l.kind) && !(loose && firm(l))) fall(l.from, l.to);
   for (const u of unions) {
     const [a, b] = u.partners;
     if (bandOf.get(a) === bandOf.get(b) && root(a) !== root(b) && !below(a).has(root(b)) && !below(b).has(root(a))) group.set(root(b), root(a));
@@ -330,15 +338,28 @@ function generations(people, unions, links, bands, bandOf, rowPins, wide) {
   return { rows, falls };
 }
 
-function arrange({ people, unions = [], links = [], bands, families = [], pins = {}, notes = [], left = 40, right = 1360, top = 78, bottom = 890, seed = 7, effort = 1, runs = 5, scales }) {
+function arrange({ form = "bands", keyLabels, people, unions = [], links = [], bands, families = [], pins = {}, notes = [], left = 40, right = 1360, top = 78, bottom = 890, seed = 7, effort = 1, runs = 5, scales }) {
   if (!people?.length) throw Error("arrange({ people }): there is no one to place");
-  const { plateCard, plateKind, plateWidth } = require("../../atlas/render/genealogy");
+  const { plateCard, kindsOf, figureOf, plateWidth } = require("../../atlas/render/genealogy");
+  // Two houses that face each other are worked out lying on their side: a "row" is a
+  // column of the page, and every point is turned back at the end.
+  const facing = form === "facing", GAP = facing ? DOWNWARD : ACROSS, page = { left, right, top, bottom };
+  const turn = facing ? ([x, y]) => [y, x] : (p) => p;
+  if (facing) {
+    const at = bands.map((b) => b.side);
+    if (at[0] !== "left" || at.at(-1) !== "right" || at.slice(1, -1).some((s) => s !== "middle") || at.length > 3) throw Error('Two houses facing: give the bands in order, side "left", then if you like "middle", then "right"');
+    [left, right, top, bottom] = [top + 34, bottom, left, right];
+  }
+  const kindOf = kindsOf(keyLabels), trunk = (l) => figureOf({ ...l, _kind: kindOf(l.kind) }).trunk, signed = (l) => !["parent", "marriage"].includes(kindOf(l.kind)) || l.certainty === "false-belief";
   const byId = new Map(people.map((p) => [p.id, p]));
   for (const u of unions) for (const id of [...u.partners, ...(u.children || [])]) if (!byId.has(id)) throw Error(`A union names ${id}, who is not on the sheet`);
   for (const l of links) for (const id of [l.from, l.to]) if (!byId.has(id)) throw Error(`A link names ${id}, who is not on the sheet`);
   unions = unions.map((u, i) => ({ ...u, children: u.children || [], _key: "u" + i }));
 
-  const cardAt = (p, scale, broad) => plateCard({ ...p, at: [0, 0], broad, size: Math.min(18, (p.size || (p.major ? 14 : 12.5)) * scale) });
+  const cardAt = (p, scale, broad) => {
+    const c = plateCard({ ...p, at: [0, 0], broad, narrow: facing, size: Math.min(18, (p.size || (p.major ? 14 : 12.5)) * scale) });
+    return facing ? { w: c.h, h: c.w, nameSize: c.nameSize } : c;
+  };
   let card = new Map(people.map((p) => [p.id, cardAt(p, 1)]));
   const W = right - left;
   const wide = (ids) => (ids.reduce((s, id) => s + card.get(id).w + GAP.card, -GAP.card) / W) * 1.06;
@@ -352,7 +373,9 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
     return [p.id, at];
   }));
   const rowPins = Object.fromEntries(Object.entries(pins).filter(([, p]) => p.row !== undefined).map(([id, p]) => [id, p.row]));
-  const made = generations(people, unions, links, named ? bands : [bands[0]], bandOf, rowPins, wide);
+  const made = generations(people, unions, links, named ? bands : [bands[0]], bandOf, rowPins, wide, facing);
+  // The generations of the house on the right run the other way, towards the middle.
+  if (facing) made.rows = bands.flatMap((b, i) => { const own = made.rows.filter((r) => r.band === i); return b.side === "right" ? own.reverse() : own; });
   let rowBand = made.rows.map((r) => r.band);
   if (!named) {
     // Bands that name no one share out the generations between them, top down.
@@ -386,7 +409,7 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
   // one kind, which leave by one stem.
   const figures = [
     ...unions.map((u) => ({ key: u._key, union: u })),
-    ...[...Map.groupBy(links, (l) => [l.from, plateKind(l.kind), l.certainty || "canonical"].join("|"))].map(([key, list]) => ({ key, links: list })),
+    ...[...Map.groupBy(links, trunk)].map(([key, list]) => ({ key, links: list })),
   ];
 
   // Give every unit and every passing line an x, and list the pins of each gutter.
@@ -567,8 +590,9 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
   }
   // The rule under which a band starts needs one stretch with no line through it,
   // wide enough for the band's title.
-  const titleRoom = bands.map((b) => plateWidth(String(b.label || "").toUpperCase(), 11.5, { ls: 1.2 }) + 84);
+  const titleRoom = facing ? [] : bands.map((b) => plateWidth(String(b.label || "").toUpperCase(), 11.5, { ls: 1.2 }) + 84);
   function untitled(at) {
+    if (facing) return 0;
     let n = 0;
     for (let g = 1; g < R; g++) if (rowBand[g] !== rowBand[g - 1]) {
       const xs = [left - 12, ...at.nets[g].flatMap((net) => net.pins.filter((p) => p.side === "head").map((p) => p.x)).sort((a, b) => a - b), right + 12];
@@ -604,7 +628,7 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
   // Shuffle units along their rows, and between the rows of one band where descent
   // allows, keeping what crosses less and forgetting what does not help.
   const rand = chance(seed), pick = (n) => Math.floor(rand() * n);
-  const lawful = (state) => { const row = new Map(state.flatMap((units, r) => units.flat().map((id) => [id, r]))); return made.falls.every(([a, b]) => row.get(a) < row.get(b) || bandOf.get(a) > bandOf.get(b) || rowPins[a] !== undefined || rowPins[b] !== undefined); };
+  const lawful = (state) => { const row = new Map(state.flatMap((units, r) => units.flat().map((id) => [id, r]))); return made.falls.every(([a, b]) => (facing ? bandOf.get(a) !== bandOf.get(b) || (bands[bandOf.get(a)].side === "right" ? row.get(a) > row.get(b) : row.get(a) < row.get(b)) : row.get(a) < row.get(b) || bandOf.get(a) > bandOf.get(b)) || rowPins[a] !== undefined || rowPins[b] !== undefined); };
   function search(state) {
     let now = score(state), best = { state, cost: now };
     const steps = Math.round(2600 * effort);
@@ -660,17 +684,18 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
       // A row with room to spare sets each epithet on one line, so the row is lower.
       card = new Map(state.flatMap((units) => {
         const ids = units.flat(), set = (broad) => ids.map((id) => [id, cardAt(byId.get(id), scale, broad)]), wideSet = set(true);
-        return wideSet.reduce((sum, [, c]) => sum + c.w + GAP.couple, 0) < W * 0.8 ? wideSet : set(false);
+        return !facing && wideSet.reduce((sum, [, c]) => sum + c.w + GAP.couple, 0) < W * 0.8 ? wideSet : set(false);
       }));
       const at = place(state, 70);
       if (at.over > 0) { failed = `a row is ${Math.round(at.over)} units too wide`; continue; }
-      const out = finish(at, scale);
+      // On the fullest sheet the signs stand a little closer.
+      const out = finish(at, scale) || (scale === 1 && finish(at, scale, 4));
       if (out) return { ...out, untitled: untitled(at) };
     }
     return null;
   }
 
-  function finish(at, scale) {
+  function finish(at, scale, room = 14) {
     // A gap that a union drops through is a fixed pin; a card lets its pins slide.
     for (const g of at.nets) for (const net of g) for (const p of net.pins) if (p.id) p.card = { id: p.id, x: at.xOf(p.id), w: card.get(p.id).w };
     let gutters = at.nets.map((nets) => routeGutter(nets));
@@ -688,12 +713,14 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
       gutters = at.nets.map((nets) => routeGutter(nets));
     }
     const rowH = state.map((units) => Math.max(...units.flat().map((id) => card.get(id).h)));
-    const STRIP = 27, starts = (g) => g < R && (g === 0 || rowBand[g] !== rowBand[g - 1]);
-    const least = gutters.map(({ lanes }, g) => (g === R ? (lanes ? 12 + lanes * LANE : 0) : (g === 0 ? (lanes ? lanes * LANE + 12 : 0) : lanes ? 13 + (lanes - 1) * LANE + 14 : starts(g) ? 10 : 18)) + (starts(g) ? STRIP : 0));
+    const STRIP = facing ? 0 : 27, starts = (g) => g < R && (g === 0 || rowBand[g] !== rowBand[g - 1]);
+    // Where ties of one kind part, each arm or their stem must be long enough for a sign.
+    const sign = at.nets.map((nets) => (nets.some((n) => n.pins.length > 2 && n.job.f.links?.some(signed)) ? room : 0));
+    const least = gutters.map(({ lanes }, g) => (g && g < R ? sign[g] : 0) + (g === R ? (lanes ? 12 + lanes * LANE : 0) : (g === 0 ? (lanes ? lanes * LANE + 12 : 0) : lanes ? 13 + (lanes - 1) * LANE + 14 : starts(g) ? 10 : 18)) + (starts(g) ? STRIP : 0));
     const spare = bottom - top - rowH.reduce((a, b) => a + b, 0) - least.reduce((a, b) => a + b, 0);
     if (spare < 0) { failed = `it is ${Math.round(-spare)} units too tall`; return null; }
     // Share the spare height between the gutters that carry lines.
-    const open = least.map((_, g) => (g === 0 || g === R ? 0 : 1)), share = Math.min(46, spare / Math.max(1, open.reduce((a, b) => a + b, 0)));
+    const open = least.map((_, g) => (g === 0 || g === R ? 0 : 1)), share = Math.min(facing ? 90 : 46, spare / Math.max(1, open.reduce((a, b) => a + b, 0)));
     const height = least.map((h, g) => h + open[g] * share);
     let y = top + Math.max(0, (bottom - top - rowH.reduce((a, b) => a + b, 0) - height.reduce((a, b) => a + b, 0)) / 2);
     const rowY = [], strip = [], laneY = [];
@@ -728,8 +755,9 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
       return pts.map(([x, yy]) => [round(x), round(yy)]);
     };
     const jobOf = new Map(at.jobs.map((j) => [j.f.key, j]));
-    const nodes = people.map((p) => ({ ...p, at: [round(at.xOf(p.id)), rowY[at.row.get(p.id)]], w: card.get(p.id).w, h: card.get(p.id).h, size: round(card.get(p.id).nameSize), generation: at.row.get(p.id) }));
+    const nodes = people.map((p) => ({ ...p, at: turn([round(at.xOf(p.id)), rowY[at.row.get(p.id)]]), w: card.get(p.id)[facing ? "h" : "w"], h: card.get(p.id)[facing ? "w" : "h"], size: round(card.get(p.id).nameSize), generation: at.row.get(p.id) }));
     const inner = (pts) => (pts.length > 2 ? pts.slice(1, -1) : [[pts[0][0], round((pts[0][1] + pts.at(-1)[1]) / 2)]]);
+    const turned = (u) => ({ ...u, at: turn(u.at), ...(u.legs && { legs: u.legs.map((l) => l.map(turn)) }), ...(u.drops && { drops: u.drops.map((l) => l.map(turn)) }) });
     const outUnions = unions.map(({ _key, children, ...u }) => {
       const job = jobOf.get(_key), kids = children.length ? { children } : {};
       if (!job?.bridge) {
@@ -743,25 +771,186 @@ function arrange({ people, unions = [], links = [], bands, families = [], pins =
       const knot = [round(leaves !== undefined ? Math.min(x1, Math.max(x0, leaves)) : (x0 + x1) / 2), level];
       const legs = u.partners.map((id) => (id === lower ? [leg.at(-2)] : leg.slice(1, -2).length ? leg.slice(1, -2) : [leg[1]]));
       return { ...u, at: knot, bridge: true, legs, ...kids, ...(children.length && { drops: children.map((id) => { const w = way(job, id), i = w.findIndex((p) => p[1] === level); return w.slice(i + 1, -1).length ? w.slice(i + 1, -1) : [[w.at(-1)[0], level]]; }) }) };
-    });
+    }).map(turned);
     const beside = new Set(at.sides);
     const outLinks = links.map((l) => {
       if (beside.has(l)) return l;
-      const job = jobOf.get([l.from, plateKind(l.kind), l.certainty || "canonical"].join("|"));
-      return { ...l, via: inner(way(job, l.to)) };
+      return { ...l, via: inner(way(jobOf.get(trunk(l)), l.to)).map(turn) };
     });
     const outBands = bands.map((b, i) => {
       const g = rowBand.indexOf(i);
       if (g < 0) return null;
       let end = g;
       while (rowBand[end] === i) end++;
+      if (facing) {
+        const middle = (q) => (q <= 0 ? 28 : q >= R ? 1372 : Math.round((rowY[q - 1] + rowH[q - 1] / 2 + rowY[q] - rowH[q] / 2) / 2));
+        return b.label ? { id: b.id, label: b.label, kind: b.kind || "house", left: middle(g) + (g ? 5 : 0), right: middle(end) - (end < R ? 5 : 0), top: page.top, bottom: page.bottom, ...(b.tint && { tint: b.tint }) } : null;
+      }
       return { id: b.id, label: b.label, kind: b.kind || "generation", left: 28, right: 1372, top: strip[g], bottom: end < R ? strip[end] - 1 : Math.round(Math.max(foot, bottom)), ...(b.tint && { tint: b.tint }) };
     }).filter(Boolean);
     return {
-      nodes, unions: outUnions, edges: outLinks, bands: outBands, notes, scale, rows: R, foot,
+      nodes, unions: outUnions, edges: outLinks, bands: outBands, notes, scale, rows: R, foot: facing ? page.bottom : foot, form: { kind: form },
       crossings: gutters.reduce((s, g) => s + g.crossings, 0), clashes: gutters.reduce((s, g) => s + g.clashes, 0),
     };
   }
+}
+
+// ── fan: one person in the middle of the sheet ───────────────────────────────
+//
+// For a tree whose ties nearly all meet in one person. Everyone else stands round
+// `hub`, on the inner circle if tied to the hub and on the outer if not, those who made the hub
+// above and those the hub has made below. Every tie is one straight line. taken lists
+// boxes that must stay free, such as the title: [{ x, y, w, h }].
+function fan({ people, unions = [], links = [], hub, keyLabels, pins = {}, taken = [], left = 40, right = 1360, top = 40, bottom = 890, seed = 7, effort = 1, runs = 4, scales = [1.3, 1.2, 1.12, 1.06, 1] }) {
+  const { plateCard, kindsOf, figureOf, oneFigure } = require("../../atlas/render/genealogy");
+  const kindOf = kindsOf(keyLabels), index = new Map(people.map((p, i) => [p.id, i])), H = index.get(hub);
+  // A pin in a fan is a place on the sheet, { x, y } from 0 to 1. It has no rows.
+  const fixed = new Map(Object.entries(pins).filter(([id, p]) => id !== hub && (p.x !== undefined || p.y !== undefined)));
+  if (H === undefined) throw Error(`fan({ hub }): ${hub} is not on the sheet`);
+  for (const id of [...unions.flatMap((u) => [...u.partners, ...(u.children || [])]), ...links.flatMap((l) => [l.from, l.to])]) if (!index.has(id)) throw Error(`A tie names ${id}, who is not on the sheet`);
+  unions = unions.map((u) => ({ ...u, children: u.children || [] }));
+  const n = people.length, cx = (left + right) / 2, cy = (top + bottom) / 2;
+
+  // How many ties lie between each person and the one in the middle.
+  const near = people.map(() => new Set()), pair = (a, b) => { near[index.get(a)].add(index.get(b)); near[index.get(b)].add(index.get(a)); };
+  for (const u of unions) for (const a of u.partners) for (const b of [...u.partners, ...u.children]) if (a !== b) pair(a, b);
+  for (const l of links) pair(l.from, l.to);
+  const far = people.map(() => Infinity);
+  far[H] = 0;
+  for (let ring = [H]; ring.length; ) { const next = []; for (const i of ring) for (const j of near[i]) if (far[j] === Infinity) { far[j] = far[i] + 1; next.push(j); } ring = next; }
+  const apart = far.filter((d) => d === Infinity).length, out = Math.min(2, Math.max(1, ...far.filter(Number.isFinite)));
+  const level = far.map((d) => Math.min(out, d));
+  // Those made by the middle, or by someone it has made, belong below.
+  const side = people.map(() => 0);
+  for (const l of links) if (DOWN.has(l.kind)) { if (index.get(l.from) === H) side[index.get(l.to)] = 1; else if (index.get(l.to) === H) side[index.get(l.from)] = -1; }
+  for (const u of unions) if (u.partners.includes(hub)) for (const c of u.children) side[index.get(c)] = 1; else if (u.children.includes(hub)) for (const p of u.partners) side[index.get(p)] = -1;
+
+  // The lines, with their two ends as people or as the knot of a union.
+  const lines = [], knots = unions.map((u) => u.partners.map((id) => index.get(id)));
+  unions.forEach((u, k) => {
+    lines.push({ u: k, a: knots[k][0], b: knots[k][1], couple: true, key: "u" + k });
+    u.children.forEach((c) => lines.push({ u: k, knot: k, b: index.get(c), key: "u" + k }));
+  });
+  for (const [, same] of Map.groupBy(links, (l) => [l.from, l.to].sort().join("|"))) {
+    const [a, b] = [same[0].from, same[0].to].map((id) => index.get(id)), wed = lines.filter((l) => l.couple && (l.a === a && l.b === b || l.a === b && l.b === a)).length, all = same.length + wed;
+    // Two ties between the same two people run side by side.
+    same.forEach((l, i) => lines.push({ link: l, a: index.get(l.from), b: index.get(l.to), shift: (i + wed - (all - 1) / 2) * 20 * (l.from < l.to ? 1 : -1), key: figureOf({ ...l, _kind: kindOf(l.kind) }).trunk, signed: kindOf(l.kind) !== "parent" }));
+    if (wed) for (const l of lines) if (l.couple && (l.a === a && l.b === b || l.a === b && l.b === a)) l.shift = -((all - 1) / 2) * 20 * (people[l.a].id < people[l.b].id ? 1 : -1);
+  }
+  const one = lines.map((a) => lines.map((b) => a.key === b.key || !!(a.link && b.link && oneFigure({ ...a.link, _kind: kindOf(a.link.kind) }, { ...b.link, _kind: kindOf(b.link.kind) }))));
+
+  let card, seat;
+  // Where the straight way from one card to a point leaves the card.
+  const leave = (i, x, y, tx, ty) => {
+    const c = card[i], dx = tx - x, dy = ty - y, [px, py] = seat[i];
+    const sx = dx > 0 ? (px + c.w / 2 - x) / dx : dx < 0 ? (px - c.w / 2 - x) / dx : Infinity, sy = dy > 0 ? (py + c.h / 2 - y) / dy : dy < 0 ? (py - c.h / 2 - y) / dy : Infinity, t = Math.max(0, Math.min(sx, sy));
+    return [x + dx * t, y + dy * t];
+  };
+  const knotAt = (k) => {
+    const [a, b] = knots[k], l = lines.find((o) => o.u === k && o.couple), [p, q] = way(l);
+    return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  };
+  function way(l) {
+    let [x0, y0] = l.knot !== undefined ? knotAt(l.knot) : seat[l.a], [x1, y1] = seat[l.b];
+    if (l.shift) { const d = Math.hypot(x1 - x0, y1 - y0) || 1, ox = (-(y1 - y0) / d) * l.shift, oy = ((x1 - x0) / d) * l.shift; x0 += ox; x1 += ox; y0 += oy; y1 += oy; }
+    return [l.knot !== undefined ? [x0, y0] : leave(l.a, x0, y0, x1, y1), leave(l.b, x1, y1, x0, y0)];
+  }
+  const RX = [0, 0.54, 0.87].slice(0, out + 1), RY = [0, 0.54, 0.86].slice(0, out + 1);
+  if (out === 1) RX[1] = RY[1] = 0.8;
+  const wideR = (right - left) / 2, highR = (bottom - top) / 2;
+  const put = (i, t, r) => {
+    const c = card[i], k = level[i];
+    const x = cx + Math.cos(t) * wideR * RX[k] * r, y = cy + Math.sin(t) * highR * RY[k] * r;
+    return [Math.max(left + c.w / 2, Math.min(right - c.w / 2, x)), Math.max(top + c.h / 2, Math.min(bottom - c.h / 2, y))];
+  };
+
+  function cost(final) {
+    const seg = lines.map(way);
+    let sum = 0, crossed = 0, bad = 0;
+    for (let i = 0; i < n; i++) {
+      const a = card[i], [x, y] = seat[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = card[j], dx = Math.abs(x - seat[j][0]) - (a.w + b.w) / 2, dy = Math.abs(y - seat[j][1]) - (a.h + b.h) / 2;
+        if (dx < 18 && dy < 12) { sum += 6 + (18 - dx) * (12 - dy) / 200; if (dx < 10 && dy < 8) bad++; }
+      }
+      for (const t of taken) if (x + a.w / 2 > t.x - 8 && x - a.w / 2 < t.x + t.w + 8 && y + a.h / 2 > t.y - 8 && y - a.h / 2 < t.y + t.h + 8) { sum += 14; bad++; }
+      if (side[i]) sum += Math.max(0, 0.6 - (side[i] * (y - cy)) / highR) * 1.6;
+    }
+    for (let i = 0; i < seg.length; i++) {
+      const [p, q] = seg[i], l = lines[i], long = Math.hypot(q[0] - p[0], q[1] - p[1]), need = l.couple ? 34 : 44;
+      sum += long / 420 + (long < need ? (need - long) / 6 + 2 : 0) + (l.couple && !(l.a === H || l.b === H) ? long / 40 : 0);
+      if (long < need * 0.75) bad++;
+      const x0 = Math.min(p[0], q[0]), x1 = Math.max(p[0], q[0]), y0 = Math.min(p[1], q[1]), y1 = Math.max(p[1], q[1]), s = { a: p, b: q };
+      for (let j = 0; j < n; j++) {
+        if (j === l.a || j === l.b) continue;
+        const c = card[j], bx = seat[j][0] - c.w / 2, by = seat[j][1] - c.h / 2;
+        if (x1 < bx - 9 || x0 > bx + c.w + 9 || y1 < by - 9 || y0 > by + c.h + 9) continue;
+        // The children of a couple hang from between the two, not from behind one of them.
+        const kin = l.u !== undefined && knots[l.u].includes(j);
+        if (enters(s, { x: bx, y: by, w: c.w, h: c.h }, kin ? 1 : 9)) { sum += 7; if (enters(s, { x: bx, y: by, w: c.w, h: c.h }, kin ? 0 : 3)) bad++; }
+      }
+      for (const t of taken) if (enters(s, t, 4)) { sum += 10; bad++; }
+      for (let j = i + 1; j < seg.length; j++) {
+        if (one[i][j]) continue;
+        const [r, t] = seg[j];
+        if (Math.max(r[0], t[0]) < x0 - 12 || Math.min(r[0], t[0]) > x1 + 12 || Math.max(r[1], t[1]) < y0 - 12 || Math.min(r[1], t[1]) > y1 + 12) continue;
+        if (meet(s, { a: r, b: t })) { sum += 4; crossed++; }
+        // A sign stands about the middle of its line, clear of the next.
+        const mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], other = [(r[0] + t[0]) / 2, (r[1] + t[1]) / 2], gap = Math.min(l.signed ? off(mid, r, t) : 99, lines[j].signed ? off(other, p, q) : 99);
+        if (gap < 14) sum += (14 - gap) / 4;
+        if (final && together({ a: p, b: q }, { a: r, b: t }) > 20) bad++;
+      }
+    }
+    return { sum: sum + (final ? bad * 20 : 0), crossed, bad };
+  }
+  const off = ([x, y], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - t * dx, y - ay - t * dy); };
+
+  let kept = null;
+  for (const scale of scales) {
+    card = people.map((p) => plateCard({ ...p, at: [0, 0], size: Math.min(18, (p.size || (p.major ? 14 : 12.5)) * scale) }));
+    for (let run = 0; run < runs; run++) {
+      const rand = chance(seed * 31 + run), turnOf = people.map(() => 0), reach = people.map(() => 1), free = people.map((_, i) => i).filter((i) => i !== H && !fixed.has(people[i].id));
+      seat = people.map(() => [cx, cy]);
+      const place = (i) => { seat[i] = put(i, turnOf[i], reach[i]); };
+      people.forEach((p, i) => {
+        const pin = fixed.get(p.id);
+        if (i === H) return;
+        turnOf[i] = side[i] ? side[i] * Math.PI * (0.1 + 0.8 * rand()) : rand() * Math.PI * 2;
+        if (pin) seat[i] = [left + (pin.x ?? 0.5) * (right - left), top + (pin.y ?? 0.5) * (bottom - top)]; else place(i);
+      });
+      let now = cost().sum, best = { sum: now, seat: seat.map((s) => [...s]) };
+      const steps = Math.round(9000 * effort);
+      for (let k = 0; k < steps && free.length; k++) {
+        const heat = 3.2 * (1 - k / steps) ** 2 + 0.01, i = free[Math.floor(rand() * free.length)], roll = rand(), j = free[Math.floor(rand() * free.length)];
+        const was = [i, j].map((q) => [q, turnOf[q], reach[q], seat[q]]);
+        if (roll < 0.2 && level[i] === level[j]) { [turnOf[i], turnOf[j]] = [turnOf[j], turnOf[i]]; place(j); }
+        else if (roll < 0.35) turnOf[i] = rand() * Math.PI * 2;
+        else { turnOf[i] += (rand() - 0.5) * (1.2 * (1 - k / steps) + 0.08); reach[i] = Math.max(0.78, Math.min(level[i] === out ? 1.1 : 1.22, reach[i] + (rand() - 0.5) * 0.12)); }
+        place(i);
+        const next = cost().sum;
+        if (next <= now || rand() < Math.exp((now - next) / heat)) { now = next; if (now < best.sum) best = { sum: now, seat: seat.map((s) => [...s]) }; }
+        else for (const [q, t, r, s] of was) { turnOf[q] = t; reach[q] = r; seat[q] = s; }
+      }
+      seat = best.seat.map(([x, y]) => [round(x), round(y)]);
+      const end = cost(true);
+      if (!kept || end.bad * 100 + end.sum - scale * 6 < kept.worth) kept = { worth: end.bad * 100 + end.sum - scale * 6, seat, card, scale, ...end };
+    }
+    if (kept && !kept.bad) break;
+  }
+  if (kept.bad) throw Error(`This tree is too dense for a fan: ${kept.bad} cards or lines still stand in each other’s way. Leave out some who are far from ${people[H].name}, try another seed, or stack it in bands`);
+  ({ seat, card } = kept);
+  const pt = ([x, y]) => [round(x), round(y)];
+  const nodes = people.map((p, i) => ({ ...p, at: pt(seat[i]), w: card[i].w, h: card[i].h, size: round(card[i].nameSize), generation: level[i] }));
+  return {
+    nodes, bands: [], notes: [], scale: kept.scale, rows: out, foot: bottom, crossings: kept.crossed, clashes: kept.bad, apart,
+    // No circles are drawn for the distances from the middle: a reader looks for what they mean.
+    form: { kind: "fan" },
+    unions: unions.map(({ children, ...u }, k) => {
+      const [p, q] = way(lines.find((l) => l.u === k && l.couple));
+      return { ...u, at: pt(knotAt(k)), legs: [[pt(p)], [pt(q)]], bridge: true, ...(children.length && { children, drops: children.map((c) => [pt(way(lines.find((l) => l.knot === k && l.b === index.get(c)))[1])]) }) };
+    }),
+    edges: links.map((l) => ({ ...l, via: way(lines.find((o) => o.link === l)).map(pt) })),
+  };
 }
 
 // The emptiest place on the sheet for a box of w by h, clear of every card, line
@@ -787,4 +976,4 @@ const bands = (rows, labels, { left = 24, right = 1376, half = 60, tint } = {}) 
 // The same strips as places.regions, so the reader can frame each of them.
 const regions = (list) => Object.fromEntries(list.map((b) => [b.label, [b.left, b.top, b.right - b.left, b.bottom - b.top]]));
 
-module.exports = { DOWN, tree, arrange, findRoom, bands, regions, isotonic, crosses, pierces };
+module.exports = { DOWN, tree, arrange, fan, findRoom, bands, regions, isotonic, crosses, pierces };

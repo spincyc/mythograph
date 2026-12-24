@@ -19,6 +19,7 @@ const linkFields = {
   timeline: ["preset", "proj", "event"],
   genealogy: ["preset", "mode", "focus", "depth", "lens", "node"],
   diagram: ["preset", "mode", "focus", "lens", "step", "item"],
+  elevation: ["visit"],
 };
 
 function parameterError(chart, key, value, controls, spec) {
@@ -223,6 +224,7 @@ function checkLink(entry, at, worlds, chapters, errors) {
     if (Object.hasOwn(choices, key) && !choices[key]?.some(item => item.id === value)) fail("unknown " + key + " " + value);
     if (!value || params.getAll(key).length !== 1) fail("empty or repeated " + key);
     if (key === "event" && (chart !== "timeline" || !g.events?.some(e => e.id === value))) fail("unknown event " + value);
+    if (key === "visit" && !world.books.some(b => b.routes.some(r => r.visits?.some(v => v.id === value)))) fail("unknown visit " + value);
     if (key === "node" && (chart !== "genealogy" || !g.nodes?.some(n => n.id === value))) fail("unknown node " + value);
     if (key === "preset" && !preset) fail("unknown preset " + value);
     if (key === "item") {

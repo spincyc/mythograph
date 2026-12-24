@@ -194,4 +194,16 @@ function nightStyles(styles) {
     layers: { ...parchment.layers, rays: false, grass: false },
   } };
 }
-module.exports = { loadStyles, slug, nightStyles };
+
+// A timeline may be painted with the shapes of a cutaway. Such a sheet takes the colours
+// and the type of the cutaway, and keeps from the timeline the colours of its links.
+const PAINTED = ["structures", "lines", "clouds", "vessels", "objects"];
+const isPainted = (geography) => geography?.chart === "timeline" && PAINTED.some((key) => geography[key]?.length);
+function paintedStyles({ timeline, elevation }) {
+  return Object.fromEntries(Object.entries(timeline).filter(([id]) => elevation[id]).map(([id, own]) => [id, {
+    ...own, ...elevation[id], label: own.label, layers: { ...own.layers, ...elevation[id].layers }, timeline: true,
+  }]));
+}
+// The styles of a sheet, and the name under which a build keeps them once for all sheets like it.
+const styleKey = (geography) => (geography?.night ? "night" : isPainted(geography) ? "painted" : geography?.chart || "land");
+module.exports = { loadStyles, slug, nightStyles, paintedStyles, isPainted, styleKey, PAINTED };

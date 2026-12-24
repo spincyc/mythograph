@@ -749,8 +749,20 @@ const raven = part(({ pose = "perch", tint = "#2e2b33", scale = 1, fine = scale 
   return place(group(RAVENS[pose](tint, shade(tint, 0.35), fine)), 0, 0, { scale: 0.42 });
 });
 
+// Each drawn person or creature leaves its mark on its parts, so that a sheet can find where it
+// really stands however often it was moved and scaled since. A symbol is not written to a file.
+const DRAWN = Symbol("drawn");
+const known = (what, draw) => (...args) => { const made = draw(...args), who = { what }; return { ...made, structures: made.structures.map((s) => ({ ...s, [DRAWN]: s[DRAWN] || who })) }; };
+/** Every figure of the kit in a drawing: { what, box, shapes }. */
+const drawnIn = (part) => [...Map.groupBy(part.structures.filter((s) => s?.[DRAWN]), (s) => s[DRAWN])].map(([{ what }, all]) => {
+  const pts = all.flatMap((s) => s.points), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), [x, y] = [Math.min(...xs), Math.min(...ys)];
+  return { what, box: [x, y, Math.max(...xs) - x, Math.max(...ys) - y], shapes: all.map((s) => s.points) };
+});
+
 module.exports = {
-  engraved: { STANCES, BUILDS, HEADS, BEARDS, ARMS, DRAGONS, SERPENTS, SAURIANS, STEEDS, HOUNDS, RAVENS, cast, throng, dragon, serpent: wyrm, saurian, steed, horseman, hound, raven },
+  drawnIn,
+  engraved: { STANCES, BUILDS, HEADS, BEARDS, ARMS, DRAGONS, SERPENTS, SAURIANS, STEEDS, HOUNDS, RAVENS, throng,
+    cast: known("person", cast), dragon: known("dragon", dragon), serpent: known("serpent", wyrm), saurian: known("beast", saurian), steed: known("horse", steed), horseman: known("rider", horseman), hound: known("hound", hound), raven: known("raven", raven) },
   POSES, HATS, HELD, shade, person, crowd,
   horse, rider, ox, dog, bird, flock, fish,
   wheel, carriage, cart, boat, ship, steamer, train, balloon,

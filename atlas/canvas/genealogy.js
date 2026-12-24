@@ -1,6 +1,6 @@
 // Canvas2D renderer for Genealogy v2 charts (100% parity with atlas/render/genealogy.js across atlas, panel, cone & era modes + 18%-dimming subgraph spotlight).
 ((AC) => {
-  const { genealogyMod, world, blitTextureLayer, getPath2D, drawPanelSeparators } = AC;
+  const { genealogyMod, world, blitTextureLayer, blitPlateTexture, getPath2D, drawPanelSeparators } = AC;
 
   function roundRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -783,6 +783,14 @@
   function drawGenealogyBase(ctx, c, data, geom, view, opts = {}) {
     if (!genealogyMod || !geom) return;
     const disp = opts.displayOpts || null;
+    // A standard 3 plate is one display list, so the reader paints the list the page prints.
+    if (geom.standard === 3) {
+      AC.drawDiagramScene(ctx, c, genealogyMod.buildPlate(c, data.geography, geom, opts), disp);
+      if (c.layers.texture && (!disp || disp.terrain !== false)) blitPlateTexture(ctx, view || [0, 0, world[2], world[3]], c.fade, 0.32, 0.72, 0.16);
+      const frame = opts.skipOrnaments ? null : genealogyMod.drawPlateFrame(c, data, { ...opts, geom });
+      if (frame) AC.drawDiagramScene(ctx, c, frame, disp);
+      return;
+    }
     const zoomRatio = opts.zoomRatio ?? 1;
     const skipOrnaments = !!opts.skipOrnaments;
     const showBands = c.layers.bands && (!disp || disp.boundaries !== false);
@@ -1116,6 +1124,10 @@
     const geom = hit?.geom;
     if (!geom) return;
     const disp = opts.displayOpts || null;
+    if (geom.standard === 3 && hit.kind !== "gerastop" && hit.kind !== "gportal") {
+      AC.drawDiagramScene(ctx, c, genealogyMod.buildPlateFocus(c, hit, unit, opts), disp);
+      return;
+    }
     const forceOnto = geom._dynamic?.edgeLens === "ontological";
     const showOverlays = forceOnto || !disp || disp.genealogyOverlays !== false;
     const hasLS = "letterSpacing" in ctx;

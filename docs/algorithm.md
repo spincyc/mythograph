@@ -43,6 +43,8 @@ make finish ME=<name> JOB=<job>               # check it, record it, give the le
 
 Work is remembered by content, so nothing is done twice. A chapter whose text did not change is not read again after a new extraction. When a checker changes, the work is checked again and not done again. A verdict on a note stands until the note changes. Agents share the graph through leases, so work may stop and resume at any point, with any number of hands.
 
+**Research comes first, gates come last.** Reading, resolving, judging and drawing are the work. While they go on, each agent runs only the check of its own job, which takes about a second. The test suites, the site build and the scans of everything run once, when a batch is ready to publish; they refuse to start while anybody holds a lease, unless `FORCE=1`. A changed checker does not hold up reading either: a job may build on work that passed and has not changed since.
+
 A single novel and a thirty-volume series use the same stages. `$CORPUS/series/<group>.json` lists the volumes with their reading order, story order, arc and author. A one-volume group has one entry. Stages 0 and 1 run volume by volume, stage 2 joins volumes, and from stage 3 on a group is one body of facts that can be sliced to any volume or arc.
 
 ### 0 · Ingest
@@ -72,6 +74,8 @@ Decide who is who, and join chapter to chapter and volume to volume.
 - `resolve.py candidates` gathers every name with its evidence. A person, place, group or thing gets a stable id such as `char:harllo-guard`. A name belongs to an id only within a stated scope of volumes or units, so two Harllos stay two people.
 - A name that spans volumes is never merged by spelling alone. Someone must decide same or distinct, and the decision is kept with its reason. Disguises, possessions, split souls and rebirths are separate ids joined by a typed link.
 - `link.py` then builds the joins: each callback and foreshadowing to the scene at its other end, each person’s moves into a chain, each object’s hands into a chain, each death against later appearances, in story order. A gap, a contradiction or an unmatched hook is listed in `anomalies.json` and must be explained: a vision, a prequel, an author’s slip, a mistake in stage 1. A mistake in stage 1 is corrected there.
+- `riddles.py` gathers what the readers doubted. Each of them saw one chapter; somebody now sees all their doubts together, makes of them the questions the book leaves with its reader, and writes how far it answers each: stated, hinted, disputed, open, or said and shown to be false. Both sides are given with their paragraphs. A theory that no paragraph carries is not in the book.
+- Names are decided volume by volume and then across volumes, one kind at a time, so many judges can work at once and none decides a question twice.
 - Every row of stage 1 ends in the registry as kept, merged or set aside with a reason. `check_registry.py` counts them.
 - `xref.py` answers questions: where a person appears, who was at a scene, what a hook pays off, how two people are tied, what one volume adds.
 
@@ -80,8 +84,9 @@ Decide who is who, and join chapter to chapter and volume to volume.
 Write the public facts, in plain original prose, with no trace of how anything is drawn. [The source layer](sources.md) gives the format.
 
 - A scene, person, place or object is one record. Journeys, events, custody and boards point to it by id. State that changes by volume is kept by volume, so that one volume or arc can be cut out whole, and a reader can be shown only what they have read.
+- `facts.py` hands each row of the registry to the sources: it has a home there, or it is set aside with a reason. The people and places that carry the volume are written first, by hand. Scenes, journeys, owners, ties and riddles are drafted from the rows and corrected against the page. Someone else then samples what was set aside.
 - Write each note with the cited paragraphs open. Every actor, act, object and place in one clause must come from the same scene. Two scenes make two clauses.
-- `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
+- `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs, a chapter at a time, to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
 - Outside research (real coordinates, period maps, scholarship, other editions) is welcome and is marked as research with its own source. It never replaces what the book says. If they differ, say so in the note.
 - Never write twelve or more words in a row from a book in copyright.
 
@@ -90,7 +95,7 @@ Write the public facts, in plain original prose, with no trace of how anything i
 Decide which pictures the work deserves. [The forms](briefs/forms.md) gives what each form is for.
 
 - List the candidates for each volume, each arc and the whole. For each, write the question it answers and the ids that answer it. Drop any whose question another sheet already answers, and write down why.
-- Rank what is left by asking of each pair which one a lover of the book would rather have. Admit from the top until a new sheet adds little.
+- Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks, a second does it again without seeing the first, and `fitness.json` names both. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
 - A family tree needs at least 60 in 100 of its links to be descent, marriage, adoption, succession or another passing on of life or self. A list of comrades is not a family.
 - A sheet about an event or a journey must show that event or journey at rest, before anyone clicks.
@@ -103,6 +108,7 @@ Write the drawing code. It reads the sources, holds only shapes and positions, a
 - Start from the shared builders in [the drawing kit](kit.md). Hand placement is for composition, not for repairing what the kit should do. If the kit cannot do it, improve the kit.
 - Work from large to small. Before any detail, the one idea must be visible in blocks.
 - A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, and journeys follow the roads that are drawn.
+- `compass.py` holds a map against every “north of”, “next to” and “inside” that the readers noted, and lists the places the story visits and no map shows. A map that contradicts the book is moved, or its note says why it stands.
 - `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them.
 
 ### 6 · Judge
@@ -112,7 +118,7 @@ Someone who did not draw the sheet looks at the pictures beside the model sheets
 - The judge sees the pictures, the sheet’s question and one or two model sheets. Not the code, not the author’s reasons, not earlier verdicts.
 - They answer the nine questions in [the craft guide](briefs/README.md#6-look-and-write-down-what-is-wrong) and score composition, craft, legibility and insight out of 10. The bar is a plate that a publisher would print and a reader would frame.
 - **Accept** needs every score at 7 or more, an average of 7.5, and no fault that misleads. Otherwise the verdict names the stage to return to: draw, choose, source or read.
-- The verdict is stored with a hash of the sheet’s data, so it lapses when the sheet changes. Each round has a new judge.
+- The verdict is stored with a hash of the sheet’s data, so it lapses when the sheet changes. If only words changed, only the words are read again. Each round has a new judge.
 
 ### 7 · Publish
 

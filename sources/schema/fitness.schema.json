@@ -29,6 +29,14 @@
         "$ref": "#/$defs/pair"
       },
       "description": "Pairs, each decided by which picture a lover of the book would rather have."
+    },
+    "ranked_by": {
+      "$ref": "common.schema.json#/$defs/text",
+      "description": "Who ranked them. A name, not a part in the work."
+    },
+    "agreed_by": {
+      "$ref": "common.schema.json#/$defs/text",
+      "description": "Another reader of the books, who read the ideas and the pairs and agrees."
     }
   },
   "additionalProperties": false,
@@ -85,7 +93,7 @@
           "items": {
             "$ref": "#/$defs/part"
           },
-          "description": "On a sheet for several volumes: the region, phase or layer that answers each one."
+          "description": "On a sheet for several volumes: the part of the view that answers each one."
         },
         "decision": {
           "enum": [
@@ -107,14 +115,34 @@
       "type": "object",
       "required": [
         "work_id",
-        "part"
+        "kind",
+        "id"
       ],
       "properties": {
         "work_id": {
           "$ref": "common.schema.json#/$defs/id"
         },
+        "kind": {
+          "enum": [
+            "region",
+            "theater",
+            "era",
+            "phase",
+            "house",
+            "track",
+            "lens",
+            "preset",
+            "book"
+          ],
+          "description": "Where the view lists it. A phase is an era."
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "The id that the view uses. For a book it is the volume’s work_id."
+        },
         "part": {
-          "$ref": "common.schema.json#/$defs/text"
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "The same in words, for people. For a book it is needed, and names two things that the sheet shows of that volume."
         }
       },
       "additionalProperties": false

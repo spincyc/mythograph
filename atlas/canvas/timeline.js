@@ -1,6 +1,6 @@
 // Canvas2D renderer for Timeline v2 charts (100% parity across all 5 archetypes + 60fps hover scrim & causal-chain illumination).
 ((AC) => {
-  const { timelineMod, world, blitTextureLayer, getPath2D, drawPanelSeparators } = AC;
+  const { timelineMod, world, blitTextureLayer, blitPlateTexture, getPath2D, drawPanelSeparators } = AC;
 
   function roundRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
@@ -461,6 +461,15 @@
       if (hasLS) ctx.letterSpacing = "0px";
       ctx.fillText(msg, cx, cy + 12);
       ctx.restore();
+      ctx.restore();
+      return;
+    }
+
+    // A standard 3 chart is one list of lines and words, drawn as the plate draws it.
+    if (geom.engraving) {
+      if (geom.scene) AC.drawElevationBase(ctx, c, data, geom.scene, view || [0, 0, world[2], world[3]], opts);
+      timelineMod.paintEngraved(ctx, c, geom, data, opts, getPath2D);
+      if (!geom.scene && c.layers.texture && (!disp || disp.terrain !== false)) blitPlateTexture(ctx, view || [0, 0, world[2], world[3]], c.fade, 0.32, 0.72, 0.1);
       ctx.restore();
       return;
     }
@@ -1904,14 +1913,14 @@
     ctx.restore();
   }
 
-  function drawHoverPill(ctx, c, label, ax, ay, col, hasLS, placedBoxes) {
+  function drawHoverPill(ctx, c, label, ax, ay, col, hasLS, placedBoxes, size = 8.1) {
     if (!label) return;
     ctx.save();
-    ctx.font = `italic 600 8.1px ${c.font.face}`;
+    ctx.font = `italic 600 ${size}px ${c.font.face}`;
     if (hasLS) ctx.letterSpacing = "0px";
     const tw = ctx.measureText(label).width;
     const pw = Math.ceil(tw + 14);
-    const ph = 16;
+    const ph = size + 7.9;
     let px = Math.max(18, Math.min(1382 - pw, ax - pw / 2));
     let py = Math.max(18, Math.min(930 - ph, ay - ph - 8));
     const overlaps = (x0, y0, x1, y1) => {
@@ -1940,7 +1949,7 @@
     ctx.fillStyle = c.pen;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(label, px + pw / 2, py + 11.2);
+    ctx.fillText(label, px + pw / 2, py + size + 3.1);
     ctx.restore();
   }
 
@@ -2008,11 +2017,14 @@
     ctx.lineCap = "round";
     ctx.textBaseline = "alphabetic";
 
-    // 1. Translucent paper veil dims unrelated clutter in <0.2ms
-    ctx.fillStyle = c.veil || c.paper;
-    ctx.globalAlpha = c.dark ? 0.66 : 0.62;
-    ctx.fillRect(12, 12, 1376, 936);
-    ctx.globalAlpha = 1;
+    // 1. Translucent paper veil dims unrelated clutter in <0.2ms. A painting keeps its light:
+    // its words are pale or dark by the ground under them, and a veil would drown half of them.
+    if (!geom.scene) {
+      ctx.fillStyle = c.veil || c.paper;
+      ctx.globalAlpha = c.dark ? 0.66 : 0.62;
+      ctx.fillRect(12, 12, 1376, 936);
+      ctx.globalAlpha = 1;
+    }
 
     // 2. Highlighted ribbon (if braid)
     if (focusRibbon) {
@@ -2049,8 +2061,9 @@
       drawSpanFull(ctx, c, s, hasLS, 1);
     }
 
-    // 4. Illuminated causal/temporal links at 1.0 opacity with halo
-    for (const l of focusLinks) {
+    // 4. Illuminated causal/temporal links at 1.0 opacity with halo. On a stop of a tour
+    // that the painting itself lights up, the painted threads are enough.
+    for (const l of hit.lit ? [] : focusLinks) {
       const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
       const col = timelineMod.linkColor(c, l.kind);
       const p2 = getPath2D(l.d);
@@ -2067,7 +2080,7 @@
       if (meta.dash) ctx.setLineDash(meta.dash);
       ctx.stroke(p2);
       ctx.setLineDash([]);
-      if (meta.arrow) drawArrow(ctx, l.end, l.angle, col, 5.8, l._highway ? 2.5 : 7.5);
+      if (meta.arrow) drawArrow(ctx, l.end, l.angle, col, geom.scene ? 9 : 5.8, l._tip ?? (l._highway ? 2.5 : 7.5));
       if (meta.glyph) {
         ctx.beginPath();
         ctx.arc(l.mid[0], l.mid[1], 6.4, 0, Math.PI * 2);
@@ -2087,12 +2100,19 @@
 
     // 5. Illuminated events at 1.0 opacity + focus rings
     const placedBoxes = [];
-    for (const ev of focusEvents) {
-      drawEventFull(ctx, c, ev, hasLS, 1);
-      if (ev._labelBox) placedBoxes.push(ev._labelBox);
+    // On an engraved chart nothing the reader asks for is set smaller than the plate itself.
+    const pillSize = geom.engraving ? 11 : undefined;
+    for (const ev of hit.lit ? [primaryEv] : focusEvents) {
+      if (geom.engraving && ev._clusterNo) {
+        drawEventMarker(ctx, c, ev);
+        drawHoverPill(ctx, c, [ev.name, ev.date].filter(Boolean).join(" · "), ev.at[0], ev.at[1], hlCol, hasLS, placedBoxes, pillSize);
+      } else {
+        if (!geom.scene) drawEventFull(ctx, c, ev, hasLS, 1);
+        if (ev._labelBox) placedBoxes.push(ev._labelBox);
+      }
       if (ev === primaryEv) {
         ctx.beginPath();
-        ctx.arc(ev.at[0], ev.at[1], 10.5 * unit, 0, Math.PI * 2);
+        ctx.arc(ev.at[0], ev.at[1], geom.course ? ev._r + 5 : 10.5 * unit, 0, Math.PI * 2);
         ctx.strokeStyle = c.dark ? c.paper : "#ffffff";
         ctx.lineWidth = 3.8 * unit;
         ctx.globalAlpha = 0.88;
@@ -2103,7 +2123,7 @@
         ctx.stroke();
       } else {
         ctx.beginPath();
-        ctx.arc(ev.at[0], ev.at[1], 8 * unit, 0, Math.PI * 2);
+        ctx.arc(ev.at[0], ev.at[1], geom.course ? ev._r + 4 : 8 * unit, 0, Math.PI * 2);
         ctx.strokeStyle = hlCol;
         ctx.lineWidth = 1.6 * unit;
         ctx.globalAlpha = 0.85;
@@ -2116,14 +2136,15 @@
     for (const l of focusLinks) {
       const meta = timelineMod.LINK_META[l.kind] || timelineMod.LINK_META.causal;
       const lbl = [l.label || meta.label, l.method].filter(Boolean).join(" · ");
-      if (lbl) drawHoverPill(ctx, c, lbl, l.mid[0], l.mid[1], timelineMod.linkColor(c, l.kind), hasLS, placedBoxes);
+      if (geom.course && l._labelBox) continue; // its words stand on the plate
+      if (lbl) drawHoverPill(ctx, c, lbl, l.mid[0], l.mid[1], timelineMod.linkColor(c, l.kind), hasLS, placedBoxes, pillSize);
     }
 
     ctx.restore();
   }
 
   // ── 60fps Live Tier-2 Playhead Overlay (`drawTimelinePlayhead`) — Zero Base-Plate Re-Renders! ──
-  function drawTimelinePlayhead(ctx, c, geom, playhead, unit = 1) {
+  function drawTimelinePlayhead(ctx, c, geom, playhead, unit = 1, opts = {}) {
     if (!ctx || !c || !geom || !playhead) return;
     const layout = timelineMod?.layout;
     if (!layout?.samplePlayhead) return;
@@ -2137,11 +2158,12 @@
     const drawReadoutChip = (label, cx, cy, col = hlCol, floating = false) => {
       if (!label) return;
       ctx.save();
-      ctx.font = `700 8.2px ${c.font.face}`;
+      const size = geom.engraving ? 11 : 8.2;
+      ctx.font = `700 ${size}px ${c.font.face}`;
       if (hasLS) ctx.letterSpacing = "0px";
       const tw = ctx.measureText(label).width;
       const pw = Math.ceil(tw + 16);
-      const ph = 18;
+      const ph = size + 9.8;
       const left = x => Math.max(18, Math.min(1382 - pw, x - pw / 2));
       const top = y => Math.max(18, Math.min(930 - ph, y - ph / 2));
       let px = left(cx), py = top(cy);
@@ -2173,7 +2195,7 @@
       ctx.fillStyle = c.pen;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText(label, px + pw / 2, py + 12.2);
+      ctx.fillText(label, px + pw / 2, py + size + 4);
       ctx.restore();
     };
 
@@ -2181,6 +2203,29 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     ctx.textBaseline = "alphabetic";
+
+    // 0. A painted line — the way run so far, and a bead on it
+    if (sample.kind === "path") {
+      const trail = getPath2D(geom.course.piece(0, sample.way));
+      const ring = (x, y, r, width, fill) => {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (width) { ctx.strokeStyle = hlCol; ctx.lineWidth = width; ctx.stroke(); }
+      };
+      if (trail) for (const [col, width] of [[haloCol, 5], [hlCol, 3]]) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = width;
+        ctx.stroke(trail);
+      }
+      for (const ev of sample.activeEvents) ring(...ev.at, ev._r + 5, 2);
+      ring(sample.x, sample.y, 7.5, 2.5, c.paper);
+      ring(sample.x, sample.y, 3.4, 0, hlCol);
+      // The card of a chosen event tells its date, and its links would run over the chip.
+      if (opts.hoveredHit?.kind !== "tevent") drawReadoutChip(sample.primaryLabel, sample.x, sample.y - 26, hlCol, true);
+      ctx.restore();
+      return;
+    }
 
     // 1. CLOCK DIAL — Rotating Brass/Gold Hand + Radial Simultaneity Wedge
     if (sample.kind === "clock-dial" && geom.dialMeta) {

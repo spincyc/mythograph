@@ -4,6 +4,7 @@
     elevationMod,
     elevObjsMod,
     blitTextureLayer,
+    blitPlateTexture,
     getPath2D,
     tracePoly,
     boxIntersectsView,
@@ -445,7 +446,8 @@
 
     // 9. Paper grain texture (Folio)
     if (layers.texture && showTerrain) {
-      blitTextureLayer(ctx, activeView, c.fade || "#6b4a29", 0.68, 0.22);
+      if (geo.standard === 3) blitPlateTexture(ctx, activeView, c.fade, 0.68, 0.7, 0.22);
+      else blitTextureLayer(ctx, activeView, c.fade || "#6b4a29", 0.68, 0.22);
     }
 
     if (geo.panels) drawPanelSeparators(ctx, c, geo.panels, showOrnaments);
@@ -800,6 +802,21 @@
     }
   }
 
+  // The marks that belong to a chosen journey, in full colour over a plate that has stepped back.
+  // A mark says in `of` whose it is, by number in owners: the thread of a life, a rope of clues, a road.
+  function drawChosenLayer(ctx, c, geom, owners, names, view, opts) {
+    const scene = geom?.scene || geom;
+    if (!scene?.structures?.length || !owners?.length) return;
+    const key = names.join("|");
+    if (scene._chosen?.key !== key) {
+      const own = (list) => (list || []).filter((s) => s.of?.some((n) => names.includes(owners[n])));
+      Object.defineProperty(scene, "_chosen", { value: { key, structures: own(scene.structures), lineGeoms: own(scene.lineGeoms), clouds: [] }, configurable: true });
+    }
+    const plain = c.elevation || c.timeline || !AC.elevationMod?.landPalette;
+    drawScene(ctx, plain ? c : AC.elevationMod.landPalette(c), scene._chosen, view, { showTerrain: true, showNetworks: true, showHatch: false, ...opts });
+  }
+
+  AC.drawChosenLayer = drawChosenLayer;
   AC.drawElevationScene = drawScene;
   AC.drawElevationBase = drawElevationBase;
 })(_AtlasCanvasInternals);

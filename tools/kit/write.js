@@ -5,8 +5,8 @@ const path = require("node:path");
 const { round, dist } = require("./shapes");
 const { sources: validateSources } = require("../../engine/geography");
 
-// The largest plate the library takes for each kind of chart, in KB of SVG.
-// Illustrated land sheets (with structures or lines) receive 128 KB, synced with tools/build.js plateLimit().
+// The largest plate the library takes for each kind of chart, in KB of SVG, for reading.
+// The limit that a sheet is held to comes from plateLimit() in tools/build.js.
 const LIMIT = { land: 48, landIllustrated: 128, genealogy: 96, timeline: 96, diagram: 224, stars: 224, elevation: 320 };
 
 // JSON that a person can read: points and short records stay on one line.
@@ -61,11 +61,68 @@ function tidy(part) {
     if (p.length < 2) p.push([round(p[0][0] + 0.1), p[0][1]]);
     const size = span(p), small = size < 40 && weight <= 0.4 || size < 9 && weight <= 0.6 || size < 5.5 && weight <= 0.8 || size < 4 && weight < 1;
     const next = { ...l, points: p, weight, ...(!l.minZoom && small && { minZoom: 1.5 }) };
-    const mate = lines.slice(-6).find((k) => k.kind === next.kind && k.minZoom === next.minZoom && Math.abs(k.weight - weight) < 0.1 && k.points.length + p.length < 90 && join(k.points, p));
+    const mate = lines.slice(-6).find((k) => k.kind === next.kind && k.minZoom === next.minZoom && String(k.of) === String(next.of) && Math.abs(k.weight - weight) < 0.1 && k.points.length + p.length < 90 && join(k.points, p));
     if (mate) mate.points = join(mate.points, p);
     else lines.push(next);
   }
   return { structures: part.structures.map((s) => ({ ...s, points: points(s.points, true) })).filter((s) => s.points.length > 2 && span(s.points) > 0.4), lines };
+}
+
+// What a picture of many small people can do without: curves on what is too small to show them, and a
+// path of its own for every stroke. A stroke joins the last one of its colour if nothing has been
+// painted over that place since, so nothing looks different.
+function merge(part, { crisp = 14, tiny = 1, reach = 0.25, back = 260 } = {}) {
+  const out = [], edge = (pts) => [Math.min(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[1]))];
+  const over = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  for (const s of part.structures) {
+    const box = edge(s.points), wide = Math.max(box[2] - box[0], box[3] - box[1]);
+    if (wide < tiny) continue;
+    const { soft, ...rest } = s, look = [rest.kind, rest.tint, rest.of].join();
+    // Several outlines in one shape already: a point left out would tie them together with a line.
+    if (!soft && new Set(rest.points.map(String)).size < rest.points.length - 1) { out.push({ s: rest, rings: [rest.points], boxes: [box] }); continue; }
+    if (rest.points.length > 8) rest.points = require("./map").simplify([...rest.points, rest.points[0]], Math.min(s.kind === "pen" ? reach * 0.45 : reach, wide * 0.035)).slice(0, -1);
+    if (rest.points.length < 3) continue;
+    if (soft && wide >= crisp) { out.push({ s: { ...rest, soft }, rings: [rest.points], boxes: [box] }); continue; }
+    if (["pen", "facet"].includes(rest.kind)) {
+      let mate;
+      for (let i = out.length - 1; i >= Math.max(0, out.length - back); i--) { if (out[i].look === look) { mate = out[i]; break; } if (out[i].boxes.some((b) => over(b, box))) break; }
+      if (mate) { mate.rings.push(rest.points); mate.boxes.push(box); continue; }
+    }
+    out.push({ s: rest, look, rings: [rest.points], boxes: [box] });
+  }
+  return { lines: part.lines, structures: out.map(({ s, rings }) => ({ ...s, points: rings.length > 1 ? require("./paths").joined(rings) : rings[0] })) };
+}
+
+// The same shapes with fewer points, for a sheet with many figures. An outline loses the points
+// that lie within `off` units of it. A soft one smaller than `under` is traced once and then kept
+// as straight steps, wherever that is the shorter path. Do this before tidy().
+function lean(part, { off = 0.18, under = 48 } = {}) {
+  const { structurePath } = require("../../atlas/render/elevation");
+  const thin = (p) => {
+    if (p.length < 3) return p;
+    const [a, b] = [p[0], p.at(-1)], l = dist(a, b);
+    let far = 0, k = 0;
+    for (let i = 1; i < p.length - 1; i++) { const d = l ? Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / l : dist(a, p[i]); if (d > far) [far, k] = [d, i]; }
+    return far <= off ? [a, b] : [...thin(p.slice(0, k + 1)).slice(0, -1), ...thin(p.slice(k))];
+  };
+  const around = (p) => thin([...p, p[0]]).slice(0, -1);
+  const traced = (d) => {
+    const out = [];
+    for (const [, c, rest] of d.matchAll(/([Mlc])([^MlcZ]*)/g)) {
+      const n = rest.match(/-?\d*\.?\d+/g).map(Number), [x, y] = out.at(-1) || [0, 0];
+      if (c !== "c") { out.push([x + n[0], y + n[1]]); continue; }
+      for (let i = 1; i <= 6; i++) { const t = i / 6, u = 1 - t, on = (j) => 3 * u * u * t * n[j] + 3 * u * t * t * n[j + 2] + t ** 3 * n[j + 4]; out.push([x + on(0), y + on(1)]); }
+    }
+    return out;
+  };
+  return { lines: part.lines, structures: part.structures.map((s) => {
+    const p = points(s.points, true);
+    if (p.length < 4) return s;
+    if (!s.soft) { if (new Set(p.map(String)).size < p.length) return s; const q = around(p); return q.length > 2 ? { ...s, points: q } : s; } // rings joined into one keep every point
+    if (span(p) >= under) return s;
+    const { soft, ...rest } = s, d = structurePath({ ...s, points: p }), q = around(traced(d));
+    return q.length > 2 && structurePath({ points: q }).length < d.length ? { ...rest, points: q } : s;
+  }) };
 }
 
 // ---- the sheet ----
@@ -134,7 +191,7 @@ function faults({ id, name, note, sources = [], anchors = {}, geography = {}, pl
   return out;
 }
 
-// sheet: id, name, title, author, category, preview, layout, anchors, lead, levels, allLevels, preferDark, note, sources, geography,
+// sheet: id, name, title, author, category, standard (3 for a sheet drawn to it), preview, layout, anchors, lead, levels, allLevels, preferDark, note, sources, geography,
 // scene (a part, for an elevation sheet), land, places, passages, books.
 // Returns { dir, spec, bytes, limit }.
 function writeSheet(dir, sheet) {
@@ -155,17 +212,11 @@ function writeSheet(dir, sheet) {
   if (wrong.length) throw Error("The sheet was not written.\n  " + wrong.join("\n  "));
   const files = { "geography.json": geography, ...(land && { "land.json": land }), "places.json": places, ...(passages.length && { "passages.json": passages }) };
   books.forEach((b, i) => { files[`book-${String(i + 1).padStart(2, "0")}.json`] = b; });
-  const keep = ["title", "author", "category", "companion", "preview", "layout", "anchors", "lead", "levels", "allLevels"].filter((k) => sheet[k] !== undefined);
+  const keep = ["title", "author", "category", "kind", "companion", "preview", "layout", "anchors", "lead", "levels", "allLevels", "standard"].filter((k) => sheet[k] !== undefined);
   const map = { version: 1, id: sheet.id, name: sheet.name, ...Object.fromEntries(keep.map((k) => [k, sheet[k]])), ...Object.fromEntries(Object.keys(files).filter((f) => !f.startsWith("book")).map((f) => [f.slice(0, -5), f])), books: Object.keys(files).filter((f) => f.startsWith("book")) };
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (/^book-\d\d\.json$/.test(f) && !files[f]) fs.rmSync(path.join(dir, f));
   for (const [name, value] of Object.entries({ "map.json": map, ...files })) writeJSON(path.join(dir, name), value);
   return { dir, spec: path.join(dir, "map.json"), ...weigh(path.join(dir, "map.json")) };
-}
-function sheetLimit(world) {
-  const geo = world.geography || {};
-  const chart = geo.chart || "land";
-  if (chart === "land" && (geo.structures?.length || geo.lines?.length)) return LIMIT.landIllustrated * 1024;
-  return LIMIT[chart] * 1024;
 }
 function defaultStyle(world) {
   if (world.geography?.preferDark) {
@@ -177,9 +228,8 @@ function defaultStyle(world) {
 }
 // Compiles the sheet and weighs the plate the library would show.
 function weigh(spec) {
-  const { worlds } = require("../data").compile({ spec });
-  const bytes = Buffer.byteLength(require("../build").renderThumbSVG(worlds[0]));
-  return { bytes, limit: sheetLimit(worlds[0]) };
+  const { worlds } = require("../data").compile({ spec }), build = require("../build");
+  return { bytes: Buffer.byteLength(build.renderThumbSVG(worlds[0])), limit: build.plateLimit(worlds[0]) };
 }
 // The whole sheet as the reader first draws it, with its words, as one SVG to look at.
 // more is SVG to lay over it.
@@ -197,4 +247,4 @@ function finish(sheet) {
   console.log(`${spec}\nThe plate takes ${Math.round(bytes / 1024)} KB of ${limit / 1024}.${bytes > limit ? " That is too much: use fewer dressed figures, or minZoom on small lines." : ""}`);
 }
 
-module.exports = { LIMIT, text, writeJSON, tidy, faults, writeSheet, weigh, picture, finish };
+module.exports = { LIMIT, text, writeJSON, tidy, lean, merge, faults, writeSheet, weigh, picture, finish };

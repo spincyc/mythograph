@@ -34,20 +34,54 @@ test("a colour that contradicts the key is refused", () => {
   assert.throws(() => B.meaning([fire, { ...ship, tint: "blue" }]), /is blue and means "Fire or wreck", which is red/);
   assert.throws(() => B.meaning([fire, ship, { mark: "card", box: [1, 1, 9, 9], title: "The fever", means: "sickness" }]), /"sickness", which the key does not have/);
   assert.throws(() => B.meaning([fire]), /nothing on the board means it/);
-  // A colour that the key does not explain is taken off a card, and left on a drawing.
-  const [, , plain, drawn] = B.meaning([fire, ship, { mark: "card", box: [1, 1, 9, 9], title: "A letter", tint: "teal" }, { mark: "shape", path: "M0 0L1 1Z", fill: "teal", tint: "teal" }]);
-  assert.equal(plain.tint, undefined);
-  assert.equal(drawn.tint, "teal");
+});
+
+test("every coloured mark has a meaning, whatever kind of mark it is", () => {
+  const fire = key({ text: "Fire or wreck", means: "fire", tint: "red" }), ship = { mark: "dot", at: [1, 1], means: "fire" };
+  // The review coloured a drawing, a dot, a link and a sign, and all four passed.
+  const stray = { shape: { mark: "shape", path: "M0 0L1 1Z", fill: "teal", tint: "teal", line: "none" }, dot: { mark: "dot", at: [9, 9], tint: "teal" }, link: { mark: "link", from: "a", to: "b", tint: "teal", label: "gave" }, text: { mark: "text", at: [9, 9], text: "The swap", tint: "teal" }, card: { mark: "card", box: [1, 1, 9, 9], title: "A letter", tint: "teal" } };
+  for (const [name, m] of Object.entries(stray)) assert.throws(() => B.meaning([fire, ship, m]), /nothing says what teal means/, name);
+  assert.throws(() => B.meaning([fire, ship, ...emblemMarks("sword", { at: [200, 200], size: 60, tint: "gold" })]), /nothing says what gold means/);
+  // The oath dots stood in the colour of what was lost.
+  assert.throws(() => B.meaning([fire, ship, { mark: "dot", at: [9, 9], tint: "red", name: "Alvit’s oath" }]), /Alvit’s oath is red, which the key reads as "Fire or wreck"/);
+  assert.throws(() => B.meaning([key({ text: "Lost", means: "a", tint: "red" }, { text: "Blood", means: "b", tint: "red" }), { ...ship, means: "a" }, { ...ship, means: "b" }]), /gives red to both "Lost" and "Blood"/);
+  // Ink is neutral, and a drawn part takes one meaning, or one for each of its colours.
+  B.meaning([fire, ship, ...Object.values(stray).map((m) => ({ ...m, tint: "ink", ...(m.fill && { fill: "ink" }) }))]);
+  const sword = B.meaning([fire, ship, key({ text: "Eterne", means: "eterne", tint: "gold" }), ...B.meant(emblemMarks("sword", { at: [200, 200], size: 60, tint: "gold" }), "eterne")]);
+  assert.ok(sword.some((m) => m.tint === "gold") && sword.every((m) => !("means" in m)));
+  B.meaning([key({ text: "Alive", means: "alive", tint: "blue" }, { text: "Dead", means: "dead", tint: "red" }), ...B.meant(B.roster({ volumes: [{ id: "one", title: "First" }], members: [{ title: "Aramis" }, { title: "Milady", leaves: "one", text: "at the block" }] }), { blue: "alive", red: "dead" })]);
+  // A name printed in the colour explains it as well as a key does.
+  const [name] = B.meaning([{ mark: "text", at: [9, 9], text: "Eterne", tint: "gold", explains: "eterne" }, { mark: "dot", at: [1, 1], means: "eterne" }]);
+  assert.deepEqual(name, { mark: "text", at: [9, 9], text: "Eterne", tint: "gold" });
+});
+
+test("arrows that close a ring need a source that says it is one", () => {
+  const cup = (from, to) => ({ mark: "link", from, to, label: "then" }), faults = (marks, more) => B.misprints(marks, more).faults.join("\n");
+  const arc = [cup("able", "baki"), cup("baki", "svon"), cup("svon", "disiri")], closed = [...arc, cup("disiri", "able")];
+  assert.equal(faults(arc), "");
+  assert.match(faults(closed), /able to baki to svon to disiri to able close a ring/);
+  assert.equal(faults(closed).split("\n").length, 1);
+  assert.equal(faults(closed, { cycles: { able: "motif-round" } }), "");
+  assert.equal(faults([{ ...cup("a", "b"), arrow: "both" }]), "");
 });
 
 test("headings count right, and the plate never speaks of the screen", () => {
   const faults = (...marks) => B.misprints(marks).faults.join("\n");
   assert.match(faults(heading("Eight oaths")), /gives a number/);
-  assert.match(faults(heading("Eight oaths", { counts: 7 })), /counts 8 and the board has 7/);
+  // A bare number was only ever compared with the words beside it.
+  assert.match(faults(heading("Eight oaths", { counts: 8 })), /bare number 8 in counts/);
+  const dots = (...ids) => ids.map((id, i) => ({ mark: "dot", id, at: [i, 1] })), five = ["a", "b", "c", "d", "e"], gates = ["Skai", "Kleos"].map((text) => ({ mark: "text", at: [1, 1], text }));
+  assert.match(faults(heading("Six relics", { counts: five }), ...dots(...five)), /counts 6 and the board has 5/);
+  assert.match(faults(heading("Five relics", { counts: ["a", "a", "b", "c", "d"] }), ...dots(...five)), /counts a twice/);
+  assert.equal(faults(heading("Five relics", { counts: five }), ...dots(...five)), "");
+  // Both numbers of a heading are counted. The review printed eleven oaths at six gates.
+  assert.match(faults(heading("Five oaths at six gates", { counts: five }), ...dots(...five), ...gates), /gives 2 numbers, and counts lists one of them/);
+  assert.match(faults(heading("Five oaths at six gates", { counts: [five, ["Skai", "Kleos"]] }), ...dots(...five), ...gates), /counts 6 and the board has 2 for "six"/);
+  assert.equal(faults(heading("Five oaths at two gates", { counts: [five, ["Skai", "Kleos"]] }), ...dots(...five), ...gates), "");
   assert.match(faults(heading("Two swords", { counts: ["eterne", "sixth"] }), { mark: "dot", id: "eterne", at: [1, 1] }), /counts sixth, which is not on the board/);
-  assert.equal(faults(heading("Eight oaths", { counts: 8 })), "");
   assert.match(faults(heading("Switch readings in View to trace hidden threads")), /reader's screen/);
-  assert.equal(faults(heading("A view of the harbour")), "");
+  assert.match(faults(heading("Pick a lens above to compare")), /reader's screen/);
+  for (const plain of ["A view of the harbour", "The moon above the tower", "He grinds a lens"]) assert.equal(faults(heading(plain)), "", plain);
   assert.match(faults({ mark: "link", from: "a", to: "b" }), /does not say what it is/);
   assert.equal(faults(key({ text: "Handed on", line: "solid", tint: "gold", arrow: true }), { mark: "link", from: "a", to: "b", tint: "gold" }), "");
 });
@@ -105,14 +139,17 @@ test("a filled shape has three values in every style, and ink prints as ink", ()
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
+const group = loadSourceGroup("wizard-knight"), full = group.sheets["wizard-knight-oaths"];
+// The ribbon has a spot for each hand that the sources name, however many they come to be.
+const hands = group.byId.custody_chains.get("cust-eterne").transitions.length + 1;
+const spots = Array.from({ length: hands }, (_, i) => ({ at: [520 + (i * 720) / (hands - 1), i % 2 ? 150 : 170], text: "" }));
 const LAYOUT = {
   structure: "one sword passes along a ribbon", cartouche: [230, 130],
   marks: ({ item, chain }) => [
-    ...B.custodyRibbon({ ...chain("cust-eterne", [[520, 160], [700, 150], [880, 170], [1060, 150], [1240, 170]].map((at) => ({ at, text: "" }))), tint: "gold" }),
-    key({ text: "Oath", means: "oath", tint: "teal", shape: "circle" }), { mark: "dot", at: [200, 500], r: 6, means: "oath", label: "Alvit", ...item("oath-alvit") },
+    ...B.custodyRibbon({ ...chain("cust-eterne", spots), tint: "gold" }).map((m) => (m.tint === "gold" ? { ...m, means: "eterne" } : m)),
+    { mark: "text", at: [440, 190], text: "Eterne", tint: "gold", explains: "eterne" }, key({ text: "Oath", means: "oath", tint: "teal", shape: "circle" }), { mark: "dot", at: [200, 500], r: 6, means: "oath", label: "Alvit", ...item("oath-alvit") },
   ].map((m) => (m.mark === "key" ? { ...m, at: [80, 300] } : m)),
 };
-const group = loadSourceGroup("wizard-knight"), full = group.sheets["wizard-knight-oaths"];
 const sheet = { ...full, tours: [], scope: { ...full.scope, item_ids: ["oath-alvit"], custody_chain_ids: ["cust-eterne"], system_ids: [] } };
 
 test("a board is built from its sources, cited and opened", () => {
@@ -120,8 +157,17 @@ test("a board is built from its sources, cited and opened", () => {
   try {
     assert.equal(built.map.standard, 3);
     const oath = built.geography.spec.find((m) => m.id === "oath-alvit");
-    assert.ok(oath.note && oath.locator && oath.refs.length && oath.tint === "teal" && !("means" in oath));
-    const world = compile({ spec: writeBoard(dir, built) }).worlds[0];
+    assert.ok(oath.note && oath.locator && oath.refs.length && oath.tint === "teal");
+    // The meaning stays in the file, so a colour changed there by hand no longer compiles.
+    assert.equal(oath.means, "oath");
+    const recoloured = structuredClone(built.geography.spec).map(({ entity_id: _, reveal: __, ...m }) => m); recoloured.find((m) => m.id === "oath-alvit").tint = "red";
+    assert.throws(() => engine.read(recoloured, "board", built.geography.sources.length), /is red and means "Oath", which is teal in the key/);
+    // One ribbon and one dot leave most of the plate bare, and the review will not have that.
+    assert.throws(() => writeBoard(path.join(dir, "refused"), built), /was not written:[\s\S]*Bare ground/);
+    assert.ok(!fs.existsSync(path.join(dir, "refused")));
+    const say = console.error; let file; console.error = () => {};
+    try { file = writeBoard(dir, built, { draft: true }); } finally { console.error = say; }
+    const world = compile({ spec: file }).worlds[0];
     assert.ok(Buffer.byteLength(renderThumbSVG(world)) < 224 * 1024);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -131,5 +177,34 @@ test("a board that leaves a source out has to say why", () => {
   assert.throws(() => boardSheet(group, more, LAYOUT), /relic-eterne: Eterne/);
   assert.equal(boardSheet(group, more, { ...LAYOUT, omit: { "relic-eterne": "told by the ribbon" } }).report.omitted["relic-eterne"], "told by the ribbon");
   assert.throws(() => boardSheet(group, sheet, { ...LAYOUT, structure: undefined }), /which one picture/);
-  assert.throws(() => boardSheet(group, sheet, { ...LAYOUT, marks: ({ chain }) => B.custodyRibbon(chain("cust-eterne", [[1, 1]])) }), /5 hands and the layout has 1 spots/);
+  assert.throws(() => boardSheet(group, sheet, { ...LAYOUT, marks: ({ chain }) => B.custodyRibbon(chain("cust-eterne", [[1, 1]])) }), new RegExp(`${hands} hands and the layout has 1 spots`));
+});
+
+test("a board says only what its sources say", () => {
+  const said = (text, more = {}) => ({ ...LAYOUT, marks: (makers) => [...LAYOUT.marks(makers), { mark: "text", at: [700, 600], text, style: "caption", ...more }] }), build = (l) => boardSheet(group, sheet, l);
+  // Each of these was printed.
+  assert.throws(() => build(said("Able murders Disiri at the well")), /speaks of Disiri and has no source/);
+  assert.throws(() => build(said("Able murders Disiri at the well", { source: "oath-alvit" })), /gives .*, which oath-alvit does not/);
+  assert.throws(() => build(said("Alvit swears", { source: "oath-nobody" })), /which the sources do not have/);
+  const changed = (change) => ({ ...LAYOUT, marks: ({ item, chain }) => LAYOUT.marks({ item, chain: (k, s) => chain(k, s.map((spot, i) => ({ ...spot, ...change[i] }))) }) });
+  assert.throws(() => build(changed({ 2: { text: "murders his brother" } })), /stop 3 says "murders his brother", with words of which none is in it/);
+  assert.throws(() => build(changed({ 2: { title: "Queen Disiri" } })), /stop 3 is called "Queen Disiri", and the sources call it/);
+  // Plain words of the board's own pass, and the judge gets the list.
+  const built = build(said("sworn and kept"));
+  assert.ok(built.report.ownWords.includes("sworn and kept"));
+  assert.ok(built.report.means.some((m) => m.means === "Oath" && m.source));
+  assert.ok(build(said(group.byId.entities.values().next().value.name)));
+});
+
+test("a reason for leaving a thing out says something of it", () => {
+  const more = { ...sheet, scope: { ...sheet.scope, item_ids: ["oath-alvit", "relic-eterne"] } };
+  for (const why of ["x", "not needed here", "a minor item"]) assert.throws(() => boardSheet(group, more, { ...LAYOUT, omit: { "relic-eterne": why } }), /layout.omit needs a reason for each/, why);
+  assert.deepEqual(boardSheet(group, more, { ...LAYOUT, omit: { "relic-eterne": "told by the ribbon" } }).report.leftOut, [{ why: "told by the ribbon", n: 1, of: ["Eterne"] }]);
+});
+
+test("a heading counts all of the kind that it names", () => {
+  const ids = ["oath-alvit", "oath-able", "oath-idnn"], dots = ids.map((id, i) => ({ mark: "dot", id, at: [i, 1] })), faults = (text, counts) => B.misprints([heading(text, { counts }), ...dots]).faults.join("\n");
+  assert.match(faults("Two oaths", ids.slice(0, 2)), /leaves oath-idnn uncounted/);
+  assert.equal(faults("Three oaths", ids), "");
+  assert.equal(faults("Two oaths of blood", ids.slice(0, 2)), "");
 });

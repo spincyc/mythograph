@@ -57,6 +57,32 @@ print(json.dumps([shots.judge(s, rest, out) for s in [
   assert.match(said[7], /did not open the sheet/);
 });
 
+test("a selection names one stop of a tour, or a run of them", needsPillow, t => {
+  assert.deepEqual(beside('print(json.dumps([shots.stops(p) for p in ["journey=Chris#3-5", "journey=Chris#3", "journey=Chris", "place=A#1-2", "journey=Chris#1,5-6"]]))', scratch(t)),
+    [["journey=Chris#3", "journey=Chris#4", "journey=Chris#5"], ["journey=Chris#3"], ["journey=Chris"], ["place=A#1-2"], ["journey=Chris#1", "journey=Chris#5", "journey=Chris#6"]]);
+});
+
+test("the stops of one tour share a page", needsPillow, t => {
+  assert.deepEqual(beside('print(json.dumps(shots.pages(["journey=A#1", "journey=A#2", "journey=B", "visit=x", "visit=y"])))', scratch(t)),
+    [["journey=A#1", "journey=A#2"], ["journey=B"], ["visit=x"], ["visit=y"]]);
+});
+
+test("a pack waits until one of the others is done", needsPillow, t => {
+  const waited = beside(`
+import threading, time
+shots.gettempdir = lambda: str(out)
+def hold(seconds):
+    with shots.turn(2): time.sleep(seconds)
+others = [threading.Thread(target=hold, args=(s,)) for s in (0.6, 5)]
+for o in others: o.start()
+time.sleep(0.2)
+with shots.turn(2) as waited: pass
+with shots.turn(3) as free: pass
+print(json.dumps([waited, free])); sys.stdout.flush(); shots.os._exit(0)`, scratch(t));
+  assert.ok(waited[0] >= 0.2 && waited[0] < 4, String(waited));
+  assert.ok(waited[1] < 0.2, String(waited));
+});
+
 test("a browser that has died is not waited for", needsPillow, t => {
   const said = beside(`
 import os
@@ -89,6 +115,6 @@ test("the pack follows a journey, and fails on one the sheet does not have", nee
   assert.ok(fs.existsSync(path.join(dir, "contact.png")));
   const bad = shoot("journey=Capitan Burt", "nothing=here");
   assert.equal(bad.status, 1);
-  assert.match(bad.stderr, /has no journey=Capitan Burt\. Near: journey=Captain Abraham Burt/);
+  assert.match(bad.stderr, /has no journey=Capitan Burt\. Near: journey=Capt\. Burt/);
   assert.match(bad.stderr, /nothing=here changed nothing/);
 });

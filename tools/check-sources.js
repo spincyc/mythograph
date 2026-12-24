@@ -6,6 +6,7 @@
 //   node tools/check-sources.js --group <id>       # one group
 //   node tools/check-sources.js --strict           # warnings count as errors
 //   node tools/check-sources.js --no-generate      # skip running the generators
+//   node tools/check-sources.js --facts [--work <id>]  # the facts alone, before any sheet exists
 //   node tools/check-sources.js --json             # the whole report
 //   node tools/check-sources.js --write-docs       # refresh the record list in docs/sources.md
 const fs = require("node:fs");
@@ -15,9 +16,10 @@ const { execFileSync } = require("node:child_process");
 const { parseArgs } = require("node:util");
 const {
   SOURCES_DIR, DOMAIN_FILES, RECORDS,
-  findVisualViolations, loadRegistry, loadSourceGroup, sheetIdOf, unitCoverage,
+  findVisualViolations, isPresent, loadRegistry, loadSourceGroup, revealOf, sheetIdOf, unitCoverage,
 } = require("./kit/source");
 const { loadSchemas, outline } = require("./kit/schema");
+const { EVENT_SIGN } = require("./kit/timeline");
 const { sources: validateSources } = require("../engine/geography");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -29,6 +31,64 @@ const LEAKS = [
   [/^(?!.*https?:\/\/).*\b[\w.-]+\.pdf\b/i, "a local PDF name"],
   [/\b[0-9a-f]{64}\b/i, "a hash of private text"],
 ];
+
+// ---- exceptions ----------------------------------------------------------------
+
+const REASON_WORDS = 4;
+const REASON_USES = 3;
+// An exception is rare: at most this many under one rule, or this share of the records it could stand on.
+// A book often leaves out how a thing changed hands, and people who are everywhere cite much.
+const FEW_EXCEPTIONS = 5;
+const EXCEPTION_SHARE = { join: 0.6, cites: 0.15 };
+
+/**
+ * Some rules have honest exceptions: a man who is his own ancestor, a chain that follows
+ * two rings. The record then says why, in allow.<rule>. Whatever nobody needs, says next
+ * to nothing, or is pasted onto many records is refused, so a reason cannot become a switch.
+ */
+function makeExceptions(report) {
+  const needed = new Map();
+  /** A reason without the names and figures of its own record, so that a pasted sentence is seen for what it is. */
+  const bare = (reason, node) => {
+    const own = new Set([node.name, node.title, node.label, node.item_name, node.id, node.scene_id, ...(node.names || [])].flatMap((text) => String(text || "").toLowerCase().match(/[\p{L}\d]{4,}/gu) || []));
+    const [first = "", ...rest] = String(reason).split(/\s+/);
+    return [first, ...rest.filter((w) => !/^\p{Lu}/u.test(w))].flatMap((w) => flat(w).match(/[\p{L}\d]+/gu) || []).filter((w) => !/\d/.test(w) && !own.has(w)).join(" ");
+  };
+  return {
+    /** Fail, unless the record gives a reason under this rule. */
+    fail(record, rule, problem) {
+      needed.set(record, (needed.get(record) || new Set()).add(rule));
+      if (!record.allow?.[rule]) report.fail(`${problem}; mend it, or say why in allow.${rule}`);
+    },
+    close(g) {
+      const uses = new Map(), rules = new Map(), sizes = new Map();
+      const visit = (node, label, kind, names) => {
+        if (Array.isArray(node)) {
+          sizes.set(kind, (sizes.get(kind) || 0) + node.length);
+          return node.forEach((one) => visit(one, one?.id ? `${label.split(" ")[0]} ${one.id}` : label, kind, names));
+        }
+        if (!node || typeof node !== "object") return;
+        // A step of a chain is told apart by the thing that is handed on, a visit by its journey.
+        const own = [...names, node.name, node.item_name].filter(Boolean);
+        for (const [rule, reason] of Object.entries(node.allow || {})) {
+          if (!needed.get(node)?.has(rule)) report.fail(`${label}: allow.${rule} excuses nothing; take it out`);
+          if (wordsIn(reason) < REASON_WORDS) report.fail(`${label}: allow.${rule} ${JSON.stringify(reason)} is no reason`);
+          for (const said of new Set([flat(reason), bare(reason, { ...node, names: own })])) uses.set(said, [...(uses.get(said) || []), label]);
+          rules.set(`${rule} ${kind}`, (rules.get(`${rule} ${kind}`) || 0) + 1);
+        }
+        for (const [key, value] of Object.entries(node)) if (key !== "allow" && key !== "ext") visit(value, label, Array.isArray(value) ? key : kind, own);
+      };
+      for (const file of Object.keys(RECORDS)) for (const kind of RECORDS[file]) visit(g[file][kind], file, kind, []);
+      for (const [reason, labels] of uses) if (labels.length > REASON_USES) report.fail(`${labels.length} records give the one reason ${JSON.stringify(reason.slice(0, 80))} (${labels.slice(0, 3).join(", ")}, …); each needs its own`);
+      for (const [key, n] of rules) {
+        const [rule, kind] = key.split(" "), room = Math.max(FEW_EXCEPTIONS, Math.floor(sizes.get(kind) * (EXCEPTION_SHARE[rule] || 0.1)));
+        if (n > room) report.fail(`${n} of ${sizes.get(kind)} ${kind} break the rule ${rule} with a reason, and ${room} may; mend the facts`);
+      }
+      const n = [...rules.values()].reduce((a, b) => a + b, 0);
+      if (n) report.note(`exceptions with a reason: ${n}`);
+    },
+  };
+}
 
 // ---- references ----------------------------------------------------------------
 
@@ -83,8 +143,8 @@ function checkReferences(g, docs, report) {
     if (Array.isArray(node)) return node.forEach((one, i) => visit(one, at, file, one?.id || one?.work_id ? `${label.split(" ")[0]} ${one.id || one.work_id}` : `${label}[${i}]`));
     if (!node || typeof node !== "object") return;
     for (const [key, value] of Object.entries(node)) {
-      // ext belongs to its group, and wording is checked below.
-      if (key === "ext" || key === "wording") continue;
+      // ext belongs to its group, allow holds reasons by rule, and wording is checked below.
+      if (key === "ext" || key === "allow" || key === "wording") continue;
       const here = `${at}.${key}`;
       const rule = here in POINTS_TO ? POINTS_TO[here] : POINTS_TO[key];
       if (rule === undefined && /_ids?$/.test(key)) throw new Error(`check-sources: nothing says what ${here} points to`);
@@ -105,8 +165,9 @@ function checkReferences(g, docs, report) {
   for (const sheet of Object.values(g.sheets)) {
     for (const id of Object.keys(sheet.node_kinds || {})) if (!g.byId.entities.has(id)) report.fail(`sheets/${sheet.sheet_id}: node_kinds names ${id}, which is no entity`);
     for (const [table, texts] of Object.entries(sheet.wording || {})) {
-      if (table === "captions") continue;
-      for (const id of Object.keys(texts)) if (!known.has(id)) report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
+      // The keys of these are captions. The builders refuse one that does not stand on the sheet.
+      if (table === "captions" || table === "volumes") continue;
+      for (const id of table === "tells" ? Object.values(texts) : Object.keys(texts)) if (!known.has(id)) report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
     }
   }
 }
@@ -138,6 +199,95 @@ function checkIdentity(g, report) {
       if (seen.has(p.id)) { report.fail(`geography ${start.id}: within_id leads back to ${p.id}`); break; }
       seen.add(p.id);
     }
+  }
+}
+
+// ---- people, places and things ---------------------------------------------------
+
+const BIRTH = new Set(["biological", "parent", "secret-parent"]);
+
+/** Nobody has two sets of birth parents, or is an ancestor of his own parent. */
+function checkFamily(g, except) {
+  const ties = [];
+  for (const u of g.entities.unions) for (const child of u.child_ids || []) for (const parent of u.partner_ids) ties.push({ parent, child, record: u, label: `entities ${u.id}`, birth: true });
+  for (const r of g.entities.relationships) if (BIRTH.has(r.kind) || r.kind === "ancestor") ties.push({ parent: r.from_id, child: r.to_id, record: r, label: `entities ${r.id}`, birth: BIRTH.has(r.kind) });
+
+  const born = new Map();
+  for (const t of ties) {
+    if (!t.birth) continue;
+    const own = born.get(t.child) || born.set(t.child, { parents: new Set(), unions: new Set() }).get(t.child);
+    if (t.record.partner_ids && ![...own.unions].every((id) => id === t.record.id)) except.fail(t.record, "parents", `${t.label}: ${t.child} is already the child of ${[...own.unions].join(" and ")}`);
+    else if (own.parents.size > 1 && !own.parents.has(t.parent)) except.fail(t.record, "parents", `${t.label}: ${t.child} already has the birth parents ${[...own.parents].join(" and ")}`);
+    if (t.record.partner_ids) own.unions.add(t.record.id);
+    own.parents.add(t.parent);
+  }
+
+  const below = new Map();
+  for (const t of ties) below.set(t.parent, [...(below.get(t.parent) || []), t.child]);
+  for (const t of ties) {
+    const seen = new Set(), next = [t.child];
+    while (next.length && !seen.has(t.parent)) for (const id of below.get(next.pop()) || []) if (!seen.has(id)) { seen.add(id); next.push(id); }
+    if (t.parent === t.child || seen.has(t.parent)) except.fail(t.record, "parents", `${t.label}: ${t.parent} is both ancestor and descendant of ${t.child}`);
+  }
+}
+
+/** Events, scenes and visits tell one story: the same time, place and people. */
+function checkStage(g, docs, report, except) {
+  for (const e of g.chronology.events) {
+    const era = g.byId.eras.get(e.era_id);
+    if (e.t < era.t0 || e.t > era.t1) except.fail(e, "era", `chronology ${e.id}: happens at ${e.t}, outside its era ${era.id} (${era.t0} to ${era.t1})`);
+    const s = g.byId.scenes.get(e.scene_id);
+    const people = (e.people || []).filter((p) => p.entity_id);
+    const twice = people.find((p, i) => people.findIndex((one) => one.entity_id === p.entity_id) !== i);
+    if (twice) report.fail(`chronology ${e.id}: names ${twice.entity_id} twice`);
+    if (e.kind && !EVENT_SIGN[e.kind]) report.fail(`chronology ${e.id}: an event cannot be "${e.kind}"; the words for it are in tools/kit/event-kinds.json`);
+    for (const p of s.entity_ids || people.length ? people : []) {
+      const there = (s.entity_ids || []).includes(p.entity_id);
+      if (isPresent(p) && !there) report.fail(`chronology ${e.id}: ${p.entity_id} is present, but not in the scene ${s.id}`);
+      if (!isPresent(p) && there) report.fail(`chronology ${e.id}: ${p.entity_id} is only ${p.role}, but the scene ${s.id} has them there`);
+    }
+    for (const id of s.entity_ids || []) if (!people.some((p) => p.entity_id === id)) report.fail(`chronology ${e.id}: leaves out ${id} of the scene ${s.id}`);
+  }
+
+  // The loader fills in the main place, so the file is read here as it was written.
+  for (const s of docs.find(([name]) => name === "scenes")[1].scenes) {
+    if (s.place_id && !s.place_ids?.includes(s.place_id)) report.fail(`scenes ${s.id}: its main place ${s.place_id} is not in place_ids`);
+    if (!s.place_id && s.place_ids?.length > 1) report.fail(`scenes ${s.id}: has ${s.place_ids.length} places and does not say which is the main one (place_id)`);
+  }
+
+  // A room and its house agree, whichever of the two a record names.
+  const inside = (id, outer) => { for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) if (p.id === outer) return true; return false; };
+  for (const it of g.itineraries.itineraries) {
+    for (const v of it.visits) {
+      const s = g.byId.scenes.get(v.scene_id);
+      if (!s) continue;
+      const label = `itineraries ${it.id}: visit ${v.id}`;
+      if (!v.refs.some((id) => s.refs.includes(id))) report.fail(`${label} cites no unit of its scene ${s.id}`);
+      if (!(s.place_ids || []).some((id) => inside(id, v.place_id) || inside(v.place_id, id))) except.fail(v, "place", `${label} is at ${v.place_id}, but the scene ${s.id} is at ${(s.place_ids || ["no place"]).join(", ")}`);
+      // Two who share a journey may be one person in two shapes, so one of them is enough.
+      if (!it.traveler_ids.some((id) => (s.entity_ids || []).includes(id))) except.fail(v, "people", `${label}: ${it.traveler_ids.join(" and ")} is not in the scene ${s.id}`);
+    }
+  }
+}
+
+// Titles and small words join nobody to anybody.
+const SMALL = new Set("the and of at to from in on by with via then his her their its one two first last old young new captain capt lord lady king queen sir master mister miss mrs doctor dr professor brother sister father mother patera maytera count prince princess duke general crew ship spanish group lost".split(" "));
+
+/** A thing passes from hand to hand, so each step starts where the last one ended. */
+function checkCustody(g, except) {
+  const words = (h) => new Set([h.label, g.byId.entities.get(h.id)?.name, ...(g.byId.entities.get(h.id)?.aliases || []), g.byId.places.get(h.place_id)?.name]
+    .flatMap((text) => flat(text || "").normalize("NFD").replace(/\p{M}/gu, "").replace(/'s\b/g, "").match(/[\p{L}\d]{3,}/gu) || []).filter((w) => !SMALL.has(w)));
+  const joins = (a, b) => {
+    if (a.id && b.id) return a.id === b.id;
+    if (a.place_id && b.place_id) return a.place_id === b.place_id;
+    const own = words(a);
+    return [...words(b)].some((w) => own.has(w));
+  };
+  for (const c of g.structures.custody_chains) {
+    c.transitions.slice(1).forEach((step, i) => {
+      const last = c.transitions[i].to;
+      if (!joins(last, step.from)) except.fail(step, "join", `structures ${c.id}: step ${i + 2} starts with ${JSON.stringify(step.from.label)}, but step ${i + 1} ended with ${JSON.stringify(last.label)}`);
+    });
   }
 }
 
@@ -215,9 +365,12 @@ function makeLocatorReader(g) {
   };
 }
 
-function checkLocators(g, report) {
+const MANY_UNITS = 6;
+
+function checkLocators(g, report, except) {
   const read = makeLocatorReader(g);
-  let loose = 0;
+  const volumeOf = (id) => g.byId.volumes.get(g.unitOf.get(id).work_id);
+  let loose = 0, many = 0;
   const visit = (r, label) => {
     if (Array.isArray(r)) return r.forEach((one) => visit(one, one?.id ? `${label.split(" ")[0]} ${one.id}` : label));
     if (!r || typeof r !== "object") return;
@@ -229,13 +382,77 @@ function checkLocators(g, report) {
       const { units, volume, problems } = read(value, works);
       for (const problem of problems) report.fail(`${label}: ${key} ${JSON.stringify(value)}: ${problem}`);
       if (problems.length || key !== "locator" || !cited.length) continue;
+      // The volume a record waits for comes from its refs, so a volume only its locator names would be given away.
+      const safe = !label.startsWith("sheets") && revealOf(g, r);
+      const last = safe && g.manifest.volumes.find((v) => v.title === safe.text).order;
+      const late = safe ? [...new Set([...units].map(volumeOf).filter((v) => v.order > last).map((v) => v.title))] : [];
+      if (late.length) except.fail(r, "reveal", `${label}: locator ${JSON.stringify(value)} names ${late.join(" and ")}, but the record shows from ${safe.text} on`);
       if (!units.size && !volume && cited.length === r.refs.length) report.fail(`${label}: locator ${JSON.stringify(value)} names no unit`);
       else if (units.size && !cited.some((id) => units.has(id))) report.fail(`${label}: locator ${JSON.stringify(value)} and refs ${cited.join(", ")} name different units`);
-      else if (units.size && cited.some((id) => !units.has(id))) loose++;
+      else if (units.size) {
+        const unnamed = cited.filter((id) => !units.has(id));
+        if (unnamed.length) loose++;
+        // Whoever cites everything can never cite the wrong chapter.
+        if (cited.length > MANY_UNITS && unnamed.length * 2 > cited.length) except.fail(r, "cites", `${label}: cites ${cited.length} units, and its locator ${JSON.stringify(value)} names ${cited.length - unnamed.length} of them`);
+        else if (cited.length > MANY_UNITS) many++;
+      }
     }
   };
   for (const file of [...Object.keys(RECORDS), "sheets"]) visit(g[file], file);
   if (loose) report.note(`${loose} records cite a unit their locator does not name`);
+  if (many) report.note(`${many} records cite more than ${MANY_UNITS} units`);
+}
+
+/**
+ * Time runs one way. On one track the clock does not go back as the story goes on, and a journey
+ * follows the story. Without this, a journey told from its end would pass as well as the true one.
+ */
+function checkTime(g, except) {
+  for (const track of g.chronology.tracks) {
+    let last = null;
+    for (const e of g.chronology.events.filter((one) => one.track_id === track.id).sort((a, b) => a.story_order - b.story_order)) {
+      if (last && e.t < last.t) except.fail(e, "order", `chronology ${e.id}: happens at ${e.t}, but the story has it after ${last.id} at ${last.t}`);
+      last = e;
+    }
+  }
+  const told = new Map(g.manifest.volumes.flatMap((v) => v.units).map((u, i) => [u.cite_id, i]));
+  for (const it of g.itineraries.itineraries) {
+    const first = (v) => Math.min(...v.refs.filter((id) => told.has(id)).map((id) => told.get(id)));
+    let last = null, on = 0;
+    const back = [];
+    it.visits.forEach((v, i) => {
+      const s = g.byId.scenes.get(v.scene_id);
+      // Only the step back is asked about. What follows it goes on from there.
+      if (s && last && s.story_order < last.s.story_order) except.fail(v, "order", `itineraries ${it.id}: visit ${v.id} is after ${last.v.id}, but its scene ${s.id} happens before ${last.s.id}`);
+      if (s) last = { v, s };
+      if (i && first(v) < first(it.visits[i - 1])) back.push(v); else if (i && first(v) > first(it.visits[i - 1])) on++;
+    });
+    // A visit without a scene has only its chapter. One step back is a memory; more back than on is the wrong way round.
+    if (back.length > 1 && back.length > on) for (const v of back) except.fail(v, "order", `itineraries ${it.id}: visit ${v.id} cites an earlier unit than the visit before it, as most of this journey does`);
+  }
+}
+
+/** One sentence for many notes, or a counter for a title, says nothing of any. */
+function checkWords(g, report) {
+  const said = new Map();
+  const add = (file, r, key) => {
+    if (typeof r[key] !== "string") return;
+    const at = `${file} ${key} ${flat(r[key]).replace(/[\d.,:]+|\b[ivxl]+\b/g, "#")}`;
+    said.set(at, [...(said.get(at) || []), r]);
+  };
+  const visit = (node, file) => {
+    if (Array.isArray(node)) return node.forEach((one) => visit(one, file));
+    if (!node || typeof node !== "object") return;
+    add(file, node, "note");
+    for (const [key, value] of Object.entries(node)) if (key !== "allow" && key !== "ext") visit(value, file);
+  };
+  for (const file of Object.keys(RECORDS)) for (const kind of RECORDS[file]) visit(g[file][kind], file);
+  for (const s of g.scenes.scenes) add("scenes", s, "title");
+  for (const e of g.chronology.events) add("chronology", e, "name");
+  for (const [at, records] of said) {
+    const [file, key] = at.split(" ");
+    if (records.length > REASON_USES) report.fail(`${file}: ${records.length} records share the ${key} ${JSON.stringify(records[0][key].slice(0, 80))} (${records.slice(0, 3).map((r) => r.id || r.label).join(", ")}, …); say what each one is`);
+  }
 }
 
 function checkOrder(g, report) {
@@ -249,6 +466,12 @@ function checkOrder(g, report) {
       return u.pages ? u.pages[1] : last;
     }, 0);
   }
+  // Scenes count through the telling, so the volumes must follow in the order their scenes do.
+  const middle = (v) => { const own = g.scenes.scenes.filter((s) => s.work_id === v.work_id).map((s) => s.order).sort((a, b) => a - b); return own[own.length >> 1]; };
+  [...volumes].sort((a, b) => a.order - b.order).filter((v) => middle(v)).reduce((last, v) => {
+    if (last && middle(v) < middle(last)) report.fail(`manifest: ${last.work_id} is read before ${v.work_id}, but its scenes are told after`);
+    return v;
+  }, null);
   for (const key of ["order", "story_order"]) {
     const at = new Map();
     for (const s of g.scenes.scenes) at.set(s[key], [...(at.get(s[key]) || []), s.id]);
@@ -264,7 +487,7 @@ function checkOrder(g, report) {
 }
 
 /** Records rest on the volume they belong to, and every unit rests under some record. */
-function checkEvidence(g, report) {
+function checkEvidence(g, opts, report) {
   const cites = (r, workId, unit) => (r.refs || []).some((id) => {
     const u = g.unitOf.get(id);
     return u?.work_id === workId && (!unit || u.unit === unit);
@@ -285,20 +508,40 @@ function checkEvidence(g, report) {
       if (v.seq !== i + 1) report.fail(`itineraries ${it.id}: visit ${v.id} has seq ${v.seq} at place ${i + 1}`);
     });
   }
-  // A leg is walked when two visits follow each other on one sheet.
+  // A leg is walked when two visits follow each other on one sheet. Before there is a sheet, on one journey.
+  // A night in a ship's cabin does not break it: a stop is the place where a way ends, the one around it, or where its scene lies.
+  // A sheet that draws only some of the ways has only their ends.
+  const endsOf = (ids) => new Set(g.geography.connections.filter((c) => !ids || ids.includes(c.id)).flatMap((c) => [c.from_id, c.to_id]));
+  const stop = (v, ends) => {
+    const scene = g.byId.scenes.get(v.scene_id);
+    for (const id of [v.place_id, scene?.place_id, ...(scene?.place_ids || [])]) for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) if (ends.has(p.id)) return p.id;
+    return null;
+  };
+  const walk = (visits, ends, who) => {
+    let from = null, refs = [];
+    for (const v of visits) {
+      const at = stop(v, ends);
+      refs.push(...v.refs); // the chapters of the nights between two stops tell of the way too
+      if (!at) continue;
+      if (from) legs.set(leg(from, at), [...(legs.get(leg(from, at)) || []), { who, refs }]);
+      from = at;
+      refs = [...v.refs];
+    }
+  };
   const { sheetBooks } = require("./kit/source");
   for (const id of Object.keys(g.sheets)) {
     if (!g.sheets[id].scope.theater_ids) continue;
-    for (const route of sheetBooks(g, id).flatMap((book) => book.routes)) {
-      route.visits.slice(1).forEach((v, i) => {
-        const key = leg(route.visits[i].place_id, v.place_id);
-        legs.set(key, [...(legs.get(key) || []), ...route.visits[i].refs, ...v.refs]);
-      });
-    }
+    for (const route of sheetBooks(g, id).flatMap((book) => book.routes)) walk(route.visits, endsOf(g.sheets[id].scope.connection_ids), route.traveler_ids);
   }
+  // A way that no sheet draws needs only somebody who takes it.
+  const shown = new Set(Object.values(g.sheets).filter((s) => s.scope.theater_ids && (s.recommended_form || "land") === "land").flatMap((s) => s.scope.connection_ids || g.geography.connections.map((c) => c.id)));
+  const onSheets = new Map(legs);
+  for (const it of g.itineraries.itineraries) walk(it.visits, endsOf(), it.traveler_ids);
   const templates = new Map();
   for (const c of g.geography.connections) {
-    const walked = legs.get(leg(c.from_id, c.to_id));
+    // Where a way belongs to some people only, the others say nothing of it.
+    const walks = ((opts.facts || !shown.has(c.id) ? legs : onSheets).get(leg(c.from_id, c.to_id)) || []).filter(({ who }) => !c.traveler_ids || !who || who.some((id) => c.traveler_ids.includes(id)));
+    const walked = walks.length ? walks.flatMap((w) => w.refs) : null;
     if (!c.note) {
       if (!walked) report.fail(`geography ${c.id}: no journey takes this way, so it needs a note, a locator and refs`);
       continue;
@@ -314,6 +557,7 @@ function checkEvidence(g, report) {
   for (const [pattern, ids] of templates) if (ids.length > 2) report.fail(`geography: ${ids.length} connections say only ${JSON.stringify(pattern)} (${ids[0]}, …); leave the note out`);
 
   for (const v of unitCoverage(g)) {
+    if (opts.work && !namesVolume(opts.work, v.work_id)) continue;
     const kinds = new Map(g.byId.volumes.get(v.work_id).units.map((u) => [u.unit, u.kind]));
     const story = v.units.filter((u) => kinds.get(u.unit) !== "paratext");
     const open = story.filter((u) => !u.cited_in.length);
@@ -325,6 +569,9 @@ function checkEvidence(g, report) {
   }
 }
 
+// A volume may be filed elsewhere with the article of its title.
+const namesVolume = (name, id) => name === id || name === `the-${id}`;
+
 /** Years an event gives and years its people lived. A clash may be a ghost or a memory, so it only warns. */
 function checkLives(g, report) {
   const years = (text) => [...String(text || "").matchAll(/(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)/g)].map((m) => Number(m[1]));
@@ -332,7 +579,7 @@ function checkLives(g, report) {
     const at = years(e.calendar_date);
     if (at.length !== 1) continue;
     for (const p of e.people || []) {
-      if (!p.entity_id || (p.role || "present") !== "present") continue;
+      if (!p.entity_id || !isPresent(p)) continue;
       const who = g.byId.entities.get(p.entity_id);
       const life = /^\s*(?:c\.\s*)?(?:[A-Z][a-z]+\.?\s+)?\d{4}\s*[-–]/.test(who?.dates || "") ? years(who.dates) : [];
       if (life.length === 2 && (at[0] < life[0] || at[0] > life[1])) report.warn(`chronology ${e.id} (${at[0]}): ${who.name} lived ${who.dates}; is the role right?`);
@@ -342,10 +589,22 @@ function checkLives(g, report) {
 
 // ---- the sheets ------------------------------------------------------------------
 
+// A sheet is read whole. These keys hold what the reader never sees: ids, addresses, files and
+// drawing. A key that is not here counts as read, so a new field cannot carry a new fact unseen.
+const UNSEEN = new Set((
+  "id ids kind entity_id place_ids roles actor actors event eventId eventIds era eras focusId loopId loopGroups panelId trackId trackIds track lens lenses edgeLens lens_ids hypothesis hypotheses house houses world region region_id members partners children from to parent within causalRoots "
+  + "hash geography land passages places file brief companion collection group "
+  + "align anchor arrow bend channel color dash direction fill font form hatch layer layout line mark motif onFocus orient path rule shape show side stroke style symbol texture tint weight composition "
+  + "stop holds "
+  + "archetype certainty chart class clickAction climate defaultMode defaultProjection eraMode mode projection projections segment orderSegment readingSegment status narrativeRole axisId room"
+).split(" "));
+// Values may be drawing while the keys are names, or the other way round.
+const NAMED = new Set(["ids", "settlements", "estimates", "details", "titles"]);
+// What a renderer types under these keys is a fact, however short.
 const PRINTED = new Set([
-  "name", "title", "label", "note", "locator", "text", "epithet", "context", "dates", "date", "sublabel", "shortLabel", "axisLabel",
+  "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel",
   "place", "limits", "time", "series", "description", "summary", "subtitle", "basis", "uncertainty", "travel", "calendar", "detail",
-  "kicker", "caption", "heading", "break",
+  "kicker", "caption", "heading", "break", "aliases", "author",
 ]);
 const flat = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[‐-―−]/g, "-").replace(/\s+/g, " ").trim().toLowerCase();
 
@@ -362,9 +621,12 @@ function makeTextFinder(g, docs) {
   for (const [, doc] of docs) add(doc);
   for (const v of g.manifest.volumes) for (const u of v.units) for (const unit of [u.label, u.title, u.title.split(":")[0]]) texts.add(flat(`${v.title}, ${unit}`));
   const all = [...texts].join("\n");
+  // A room may go by some of the words of its name, in their order: "the trail of the army".
+  const names = g.geography.places.map((p) => flat(p.name).split(" "));
+  const shortened = (said) => said.length > 1 && names.some((name) => { let i = 0; for (const word of name) if (word === said[i]) i++; return i === said.length; });
   return (text) => {
     const wanted = flat(text);
-    if (!/\p{L}/u.test(wanted) || texts.has(wanted) || all.includes(wanted)) return true;
+    if (!/\p{L}/u.test(wanted) || texts.has(wanted) || all.includes(wanted) || shortened(wanted.split(" "))) return true;
     const parts = flat(text.replace(/\n/g, "; ")).split(/; | · |(?<=[.!?:]) /).filter(Boolean);
     return parts.length > 1 && parts.every((part) => all.includes(part));
   };
@@ -382,24 +644,35 @@ function checkSheets(g, stands, opts, report) {
     const map = JSON.parse(fs.readFileSync(path.join(dir, "map.json"), "utf8"));
     if (map.id !== id) report.fail(`data/${id}/map.json: calls itself ${map.id}`);
     report.counts.sheets++;
-    const things = new Set([...placeNames, ...Object.values(g.sheets[id].wording?.captions || {}).map(flat)]);
+    const captions = Object.values(g.sheets[id].wording?.captions || {}).map(flat);
+    const things = new Set([...placeNames, ...captions]);
+    // What stands on a map of a country is a place. A ship cut open, a board or a chart also prints short names, questions and its own title.
+    const drawsLand = (g.sheets[id].recommended_form || "land") === "land";
+    // A key may count what it names: "Bax, 29" beside the twenty-nine letters that he wrote.
+    const said = (name) => KIT_SAYS.test(name) || (!drawsLand && (stands(name) || stands(name.replace(/, \d{1,3}$/, ""))));
+    // Its title box is no place, and a painted figure may have its name beside it.
+    const own = g.sheets[id], printed = [own.name, own.subtitle, `${own.title}, by ${own.author}`, ...Object.values(own.wording?.volumes || {}).flat().filter(stands)].filter(Boolean).map(flat);
+    const areas = new Set([...things, ...printed, ...["regions", "theaters", "named_features", "named_roads"].flatMap((kind) => (g.geography[kind] || []).map((r) => flat(r.name)))]);
     for (const file of jsonFiles(dir)) {
       const label = `data/${id}/${path.relative(dir, file)}`;
       const visit = (v, key, at) => {
         if (typeof v === "string") {
-          if (!PRINTED.has(key)) return;
+          // The books list of map.json holds file names.
+          if (UNSEEN.has(key) || (key === "books" && /^[\w./-]+\.json$/.test(v))) return;
           report.counts.texts++;
-          if (!stands(v)) report.fail(`${label}: ${at} prints ${JSON.stringify(v.slice(0, 90))}, which is not in sources`);
+          if (!stands(v)) report.fail(`${label}: ${at} prints ${JSON.stringify(v.slice(0, 90))}, which is not in sources${PRINTED.has(key) ? "" : ` (if no reader sees ${key}, name it in UNSEEN)`}`);
         } else if (Array.isArray(v)) v.forEach((one, i) => visit(one, key, `${at}[${i}]`));
         else if (v && typeof v === "object") {
           for (const [k, one] of Object.entries(v)) {
             // The length of the scale bar comes from the projection.
-            if (k !== "scale") visit(one, k, `${at}.${k}`);
-            // A detail may be a thing rather than a place, if the sheet words it.
-            const allowed = { settlements: placeNames, estimates: placeNames, details: things }[k];
+            if (k === "scale") continue;
+            // A detail may be a thing rather than a place, and a title a stretch of country, if sources name it.
+            const allowed = { settlements: placeNames, estimates: placeNames, details: things, titles: areas }[k];
             if (allowed) {
-              for (const name of Object.keys(one)) if (!allowed.has(flat(name))) report.fail(`${label}: draws ${JSON.stringify(name)}, which is no place in sources`);
+              for (const name of Object.keys(one)) if (!allowed.has(flat(name)) && !said(name)) report.fail(`${label}: draws ${JSON.stringify(name)}, which is no ${k === "titles" ? "place or region" : "place"} in sources`);
             }
+            // Below a name stands how it is drawn.
+            if (NAMED.has(k)) { for (const spec of Object.values(one)) if (spec && typeof spec === "object" && !Array.isArray(spec)) visit(spec, k, `${at}.${k}`); } else visit(one, k, `${at}.${k}`);
           }
         }
       };
@@ -429,42 +702,129 @@ function checkLinks(g, docs, opts, report) {
   for (const [name, doc] of docs) visit(doc, name);
 }
 
-const withoutComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\"'`])\/\/.*$/gm, "$1");
+/**
+ * The strings of a program: "…", '…' and `…`, each with the property key before it and the
+ * calls around it. A template is cut at its ${…}, and what stands inside those is read as code.
+ */
+function literals(code) {
+  const out = [], calls = [], inside = [];
+  let plain = "";
+  const quoted = (i, quote) => {
+    let text = "", j = i + 1, cut = false;
+    const key = /\b(\w+)\s*:\s*$/.exec(plain.slice(-90))?.[1], call = [...calls], within = [...inside];
+    const add = () => { out.push({ text, key, calls: call, cut, within }); text = ""; };
+    for (; j < code.length && code[j] !== quote; j++) {
+      if (code[j] === "\\") {
+        const [whole, hex] = /^\\(?:u\{?((?<=\{)[\da-fA-F]{1,6}|[\da-fA-F]{4})\}?|x[\da-fA-F]{2}|[\s\S])/.exec(code.slice(j, j + 12));
+        text += hex ? String.fromCodePoint(parseInt(hex, 16)) : whole[1] === "n" ? "\n" : whole.slice(1);
+        j += whole.length - 1;
+      } else if (quote === "`" && code.startsWith("${", j)) {
+        cut = true;
+        add();
+        j = scan(j + 2, "}");
+      } else text += code[j];
+    }
+    add();
+    plain += '""';
+    return j;
+  };
+  // Reads code up to an end bracket and returns its place.
+  const scan = (i, end) => {
+    for (let depth = 0; i < code.length; i++) {
+      const c = code[i];
+      if (c === end && !depth) return i;
+      if (code.startsWith("//", i)) { while (i + 1 < code.length && code[i + 1] !== "\n") i++; }
+      else if (code.startsWith("/*", i)) i = Math.max(i, code.indexOf("*/", i + 2) + 1);
+      else if (c === '"' || c === "'" || c === "`") i = quoted(i, c);
+      // A slash after an operator opens a pattern, which may hold quotes.
+      else if (c === "/" && /(?:^|[(,=:[!&|?{};\n+]|=>|\breturn)\s*$/.test(plain.slice(-12))) {
+        for (let set = false, j = i + 1; j < code.length && code[j] !== "\n"; j++) {
+          if (code[j] === "\\") j++;
+          else if (code[j] === "[") set = true;
+          else if (code[j] === "]") set = false;
+          else if (code[j] === "/" && !set) { i = j; break; }
+        }
+        plain += "/ /";
+      } else {
+        if (c === "{") inside.push(/(\w+)\s*:\s*$/.exec(plain.slice(-60))?.[1]);
+        if (c === "}") inside.pop();
+        if (end && c === "{") depth++;
+        if (end && c === "}") depth--;
+        if (c === "(") calls.push(/[\w$.]*$/.exec(plain.slice(-60))[0]);
+        if (c === ")") calls.pop();
+        plain += c;
+      }
+    }
+    return i;
+  };
+  scan(0, "");
+  return out;
+}
+
+// What a renderer says to its author when a drawing goes wrong.
+const COMPLAINT = /(^|\.)(fail|expect|warn)$|Error$|^(must|assert|console\.)|(issues|problems|errors|faults)\.push$/i;
+const wordsIn = (text) => (text.match(/\p{L}{2,}/gu) || []).length;
+
+// The scale bar, and the line that the kit prints under a plan nobody could measure.
+const KIT_SAYS = /^(\d[\d,]* (nautical miles|miles|leagues|kilometers|km|feet|paces)|Positions are estimated)$/;
 
 /** Renderers place and draw. Names and notes typed into one have no source. */
 function checkRenderers(g, stands, opts, report) {
   const dir = path.join(opts.generatorsDir, g.group);
   const files = [path.join(opts.generatorsDir, `${g.group}.js`), ...(fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => path.join(dir, f)) : [])].filter((f) => fs.existsSync(f));
   if (!files.length) return report.fail(`generators/${g.group}: there is no generator`);
-  const code = new Map(files.map((file) => [file, withoutComments(fs.readFileSync(file, "utf8"))]));
+  const code = new Map(files.map((file) => [file, literals(fs.readFileSync(file, "utf8"))]));
+  const loads = (file) => code.get(file).filter((one) => one.calls.at(-1) === "require").map((one) => one.text);
+  const near = (file) => loads(file).filter((to) => to.startsWith(".")).flatMap((to) => [to, `${to}.js`].map((name) => path.resolve(path.dirname(file), name))).filter((one) => code.has(one));
   const reaches = (file, seen = new Set()) => {
-    if (seen.has(file) || !code.has(file)) return false;
+    if (seen.has(file)) return false;
     seen.add(file);
-    return [...code.get(file).matchAll(/require\(\s*["']([^"']+)["']\s*\)/g)].some(([, to]) =>
-      /(^|\/)kit\/source(\.js)?$/.test(to) || (to.startsWith(".") && [to, `${to}.js`].some((name) => reaches(path.resolve(path.dirname(file), name), seen))));
+    return loads(file).some((to) => /(^|\/)kit\/source(\.js)?$/.test(to)) || near(file).some((one) => reaches(one, seen));
   };
-  for (const [file, text] of code) {
+  // A file that only draws shapes gets its facts from the renderer that loads it.
+  const drawn = (file, seen = new Set()) => !seen.has(file) && Boolean(seen.add(file)) && [...code.keys()].some((by) => near(by).includes(file) && (reaches(by) || drawn(by, seen)));
+  for (const [file, strings] of code) {
     const label = `generators/${path.relative(opts.generatorsDir, file)}`;
     report.counts.renderers++;
-    if (!reaches(file)) report.fail(`${label}: never loads sources`);
-    const typed = (raw) => { try { return JSON.parse(`"${raw}"`); } catch { return ""; } };
+    if (!reaches(file) && !drawn(file)) report.fail(`${label}: never loads sources`);
+    for (const to of loads(file)) if (/(^|\/)data\//.test(to)) report.fail(`${label}: reads ${to}, a finished sheet; facts come from sources`);
     const missing = new Set();
-    for (const [, key, raw] of text.matchAll(/\b(\w+)\s*:\s*"((?:[^"\\\n]|\\.)*)"/g)) if (PRINTED.has(key) && key !== "context" && !stands(typed(raw))) missing.add(typed(raw));
-    for (const m of text.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)) {
+    for (const { text, key, calls, cut, within } of strings) {
+      // Why a place is left out is a note between makers. No reader sees it.
+      if (within.includes("omit")) continue;
+      if (calls.some((name) => COMPLAINT.test(name))) continue;
+      // Part of a template under a printed key counts from two words on; one word may be an address.
+      if (PRINTED.has(key) && (!cut || wordsIn(text) > 1) && !stands(text)) missing.add(text);
       // Pairs such as "Saltus -> House Absolute" are keys of layout tables.
-      const said = typed(m[1]);
-      if ((said.match(/\p{L}{2,}/gu) || []).length < 5 || !/ /.test(said) || /Error\($|must\w*\(|assert\w*\(|console\.\w+\($/.test(text.slice(Math.max(0, m.index - 90), m.index))) continue;
-      if (!said.split(/\|\|?| -> /).every(stands)) missing.add(said);
+      if (wordsIn(text) >= 5 && / /.test(text.trim()) && !text.split(/\|\|?| -> /).every(stands)) missing.add(text);
     }
     for (const said of missing) report.fail(`${label}: types ${JSON.stringify(said.slice(0, 90))}, which is not in sources`);
   }
+}
+
+/**
+ * A module that closes the finished sheets of this group to the generator. One that copies
+ * from its own last output would always seem right, and would keep a fact sources have lost.
+ */
+function withoutData(g, opts) {
+  const closed = [opts.dataDir, path.join(REPO_ROOT, "data")].flatMap((dir) => Object.keys(g.sheets).map((id) => path.join(dir, id) + path.sep));
+  const trap = `
+    import fs from "node:fs"; import path from "node:path"; import Module from "node:module";
+    const closed = ${JSON.stringify(closed)};
+    const guard = (file) => { if (typeof file === "string" && closed.some((dir) => path.resolve(file).startsWith(dir))) throw new Error("Error: the generator reads " + path.relative(${JSON.stringify(REPO_ROOT)}, path.resolve(file)) + ", a finished sheet; facts come from sources"); };
+    const wrap = (owner, name, reads = () => true) => { const real = owner[name]; owner[name] = function (file, ...rest) { if (reads(...rest)) guard(file); return real.call(this, file, ...rest); }; };
+    for (const name of ["readFileSync", "readFile", "createReadStream", "copyFileSync", "copyFile", "cpSync"]) wrap(fs, name);
+    for (const name of ["openSync", "open"]) wrap(fs, name, (flags) => !flags || typeof flags === "function" || String(flags).startsWith("r"));
+    wrap(fs.promises, "readFile"); wrap(fs.promises, "copyFile");
+    const find = Module._resolveFilename; Module._resolveFilename = function (...args) { const file = find.apply(this, args); guard(file); return file; };`;
+  return `data:text/javascript,${encodeURIComponent(trap)}`;
 }
 
 /** Run the generator again: data/ must be exactly what sources and renderers make today. */
 function checkGenerated(g, opts, report) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "sources-"));
   try {
-    execFileSync(process.execPath, [path.join(opts.generatorsDir, `${g.group}.js`), "--out", out], { env: { ...process.env, MYTHOGRAPH_SOURCES: opts.sourcesDir }, stdio: ["ignore", "ignore", "pipe"] });
+    execFileSync(process.execPath, ["--import", withoutData(g, opts), path.join(opts.generatorsDir, `${g.group}.js`), "--out", out], { env: { ...process.env, MYTHOGRAPH_SOURCES: opts.sourcesDir }, stdio: ["ignore", "ignore", "pipe"] });
     for (const id of Object.keys(g.sheets)) {
       const list = (dir) => jsonFiles(dir).map((file) => path.relative(dir, file));
       const made = path.join(out, id), kept = path.join(opts.dataDir, id);
@@ -477,7 +837,7 @@ function checkGenerated(g, opts, report) {
       }
     }
   } catch (err) {
-    report.fail(`generators/${g.group}: ${String(err.stderr || err.message).split("\n").find((line) => /Error|error/.test(line)) || err.message}`);
+    report.fail(`generators/${g.group}: ${["^\\w*Error\\b", "[Ee]rror"].map((what) => String(err.stderr || err.message).split("\n").find((line) => new RegExp(what).test(line))).find(Boolean) || err.message}`);
   } finally {
     fs.rmSync(out, { recursive: true, force: true });
   }
@@ -545,21 +905,37 @@ function validateSeparatedGroup(group, entry, opts) {
   for (const name of kept) if (!listed.includes(name.slice(7))) report.fail(`${name}.json: the manifest does not list it`);
   for (const [id, text] of Object.entries(g.citations.sources)) if (!isValidCitation(text)) report.fail(`citations: ${id} is not a full citation`);
 
+  if (opts.work && !g.manifest.volumes.some((v) => namesVolume(opts.work, v.work_id))) report.fail(`manifest: has no volume ${opts.work}`);
+  const except = makeExceptions(report);
   checkReferences(g, docs, report);
   checkIdentity(g, report);
-  checkLocators(g, report);
+  // These follow ids from record to record, so every id must lead somewhere.
+  const sound = !errors.length;
+  if (sound) {
+    checkFamily(g, except);
+    checkStage(g, docs, report, except);
+    checkCustody(g, except);
+    checkTime(g, except);
+    checkWords(g, report);
+  }
+  checkLocators(g, report, except);
+  if (!sound) return result; // the rest follows ids too, and would stop at the first that leads nowhere
+  except.close(g);
   checkOrder(g, report);
-  checkEvidence(g, report);
+  checkEvidence(g, opts, report);
   checkLives(g, report);
-  checkLinks(g, docs, opts, report);
-  const stands = makeTextFinder(g, docs);
-  checkSheets(g, stands, opts, report);
-  checkRenderers(g, stands, opts, report);
-  if (opts.generate) checkGenerated(g, opts, report);
+  if (!opts.facts) {
+    checkLinks(g, docs, opts, report);
+    const stands = makeTextFinder(g, docs);
+    checkSheets(g, stands, opts, report);
+    checkRenderers(g, stands, opts, report);
+    if (opts.generate) checkGenerated(g, opts, report);
+  }
 
   // A check that looked at nothing has not passed.
+  const later = new Set(["links", ...(opts.facts ? ["sheets", "texts", "renderers"] : []), ...(opts.facts || !opts.generate ? ["files_regenerated"] : [])]);
   for (const [what, n] of Object.entries(counts)) {
-    if (!n && what !== "links" && (what !== "files_regenerated" || opts.generate)) report.fail(`nothing was checked: ${what.replace(/_/g, " ")} is 0`);
+    if (!n && !later.has(what)) report.fail(`nothing was checked: ${what.replace(/_/g, " ")} is 0`);
   }
   return result;
 }
@@ -571,6 +947,8 @@ function checkSources(options = {}) {
     generatorsDir: path.resolve(options.generatorsDir || path.join(REPO_ROOT, "tools/generators")),
     schemaDir: path.resolve(options.schemaDir || path.join(SOURCES_DIR, "schema")),
     generate: options.generate !== false,
+    facts: Boolean(options.facts),
+    work: options.work,
   };
   const registry = loadRegistry(opts);
   const errors = [], results = [];
@@ -607,6 +985,8 @@ function main() {
       "data-dir": { type: "string" },
       "generators-dir": { type: "string" },
       generate: { type: "boolean", default: true },
+      facts: { type: "boolean", default: false },
+      work: { type: "string" },
       strict: { type: "boolean", default: false },
       json: { type: "boolean", default: false },
       "write-docs": { type: "boolean", default: false },
@@ -623,6 +1003,8 @@ function main() {
     dataDir: values["data-dir"],
     generatorsDir: values["generators-dir"],
     generate: values.generate,
+    facts: values.facts,
+    work: values.work,
     strict: values.strict,
   });
   if (values.json) console.log(JSON.stringify(report, null, 2));
@@ -641,4 +1023,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = { checkSources, validateSeparatedGroup, isValidCitation, makeLocatorReader, documentRecords };
+module.exports = { checkSources, validateSeparatedGroup, isValidCitation, literals, makeLocatorReader, documentRecords };

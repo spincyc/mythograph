@@ -15,13 +15,17 @@
 
 const { city } = require("../city");
 const { plaque } = require("../map");
+const { group } = require("../shapes");
 const { tidy } = require("../write");
 const { loadSourceGroup, loadSheetSource } = require("../source");
-const { landSheet, writeLand } = require("./land");
+const { landSheet, writeLand, trail, NIGHT } = require("./land");
 const labels = require("../../../atlas/render/labels");
 const { loadStyles } = require("../../../engine/styles");
 
 const list = (v) => v || [], WET = new Set(["river", "sea", "water"]);
+// What stands at the water by its nature. Bridge Street and Quay Gate do not.
+const WHARF = /\b(?:pier|quay|wharf|dock|docks|jetty|ferry|bridge|harbou?r|landing)\b(?! (?:street|gate|road|row|lane|house|inn|square))/i;
+const AFLOAT = new Set(["vessel", "ship", "sea", "strait", "river", "canal", "water", "bay", "lake", "island"]);
 
 /**
  * layout:
@@ -52,8 +56,19 @@ function citySheet(groupOrId, sheetOrId, layout = {}) {
     const own = layout.at?.[p.id], mine = drawn.has(p.id) ? { at: plan.spot(p.id).map(Math.round), kind: "illustrated" } : null;
     if (own || mine) at[p.id] = { ...mine, ...(Array.isArray(own) ? { at: own } : own) };
   }
-  // A walk through the streets for each leg, or a row along the water.
   const faults = [...plan.faults], legs = { ...layout.legs };
+  // A place stands where the plan draws it, on dry ground, and what belongs to the water stands at the bank.
+  for (const p of scoped) {
+    const spot = at[p.id]?.at, box = drawn.has(p.id) && plan.spot(p.id), size = plan.landmarks.find((l) => l.id === p.id)?.size || [24, 24];
+    if (!spot) continue;
+    const wharf = WHARF.test(p.name) || WHARF.test(p.kind || ""), piers = /\b(?:pier|jetty)\b/i.test(p.name + " " + (p.kind || "")) ? list(spec.piers) : [];
+    if (box && Math.hypot(spot[0] - box[0], spot[1] - box[1]) > Math.max(...size) / 2 + 12) faults.push(`${p.name} is drawn at ${box.map(Math.round).join(", ")} and layout.at sets its name at ${spot.map(Math.round).join(", ")}. Move the drawing, or leave it out of layout.at.`);
+    // In a town of canals everything is near some water, so a pier is held to a pier that is drawn.
+    else if (piers.length && !piers.some((q) => Math.min(Math.hypot(q.at[0] - spot[0], q.at[1] - spot[1]), Math.hypot(q.to[0] - spot[0], q.to[1] - spot[1])) < 40)) faults.push(`${p.name} stands at ${spot.map(Math.round).join(", ")}, where no pier is drawn. The piers begin at ${piers.map((q) => q.at.join(", ")).join("; ")}.`);
+    else if (wharf && !plan.byWater(spot, 22)) faults.push(`${p.name} stands inland at ${spot.map(Math.round).join(", ")}, away from any water. Set it at the bank.`);
+    else if (!wharf && !box && !AFLOAT.has(p.kind) && plan.wet(spot)) faults.push(`${p.name} stands in the water at ${spot.map(Math.round).join(", ")}. Move it ashore.`);
+  }
+  // A walk through the streets for each leg, or a row along the water.
   for (const c of geo.connections) {
     const a = at[c.from_id]?.at, b = at[c.to_id]?.at;
     if (!a || !b || c.break || legs[c.id]) continue;
@@ -64,7 +79,7 @@ function citySheet(groupOrId, sheetOrId, layout = {}) {
   // What the plan itself titles is not titled again.
   const own = new Set([...plan.streets, ...plan.water, ...plan.quarters].map((r) => r.id)), features = Object.fromEntries(list(geo.named_features).filter((f) => own.has(f.id)).map((f) => [f.id, false]));
   // By night the title stands on a dark plate, where its pale letters can be read.
-  const dark = layout.night && layout.block ? nightPlate(layout.block, sheet) : null;
+  const dark = layout.night && layout.block ? nightPlate(layout.block, sheet, layout.story) : null;
   const built = landSheet(group, sheet, {
     relations: false, ...layout, ...(dark && { block: undefined }), at: { ...layout.at, ...at }, legs, features: { ...features, ...layout.features },
     ground: { ...(spec.land && { coast: spec.land }), ...layout.ground }, scene: [tidy(plan.draw({ night: Boolean(layout.night), budget: spec.budget ?? 180 })), ...list(layout.scene), ...(dark ? [dark.part] : [])],
@@ -83,7 +98,7 @@ function citySheet(groupOrId, sheetOrId, layout = {}) {
   // A name across the dashes of the journey hides both.
   const shy = [];
   if (layout.story) for (const { from, to, via } of built.passages) if (via) [at[idOf(from)]?.at, ...via, at[idOf(to)]?.at].filter(Boolean).forEach(([x, y]) => shy.push([x - 9, y - 9, x + 9, y + 9]));
-  const { titles, missing } = plan.titles({ avoid: boxes, shy });
+  const { titles, missing } = plan.titles({ avoid: boxes.map(([a, b, c, d]) => [a - 5, b - 4, c + 5, d + 4]), shy });
   for (const name of missing) faults.push(`${name} finds no room for its name.`);
   built.places.titles ||= {};
   for (const [name, t] of Object.entries(titles)) if (!built.places.titles[name]) built.places.titles[name] = t;
@@ -96,11 +111,16 @@ function citySheet(groupOrId, sheetOrId, layout = {}) {
   return { ...built, plan };
 }
 
-function nightPlate({ at: [x, y], width: w = 250 }, sheet) {
+function nightPlate({ at: [x, y], width: w = 250 }, sheet, story) {
   const titles = {}, mid = Math.round(x + w / 2), size = Math.min(34, (w - 40) / (sheet.name.length * 0.8)); let h = 14 + size * 0.92;
   titles[sheet.name] = { at: [mid, Math.round(y + h - size * 0.12)], size, kind: "polity" };
   for (const [text, step, big] of [[sheet.title !== sheet.name && sheet.title, 19, 14], [sheet.author, 17, 12]]) if (text) { h += step; titles[text] = { at: [mid, Math.round(y + h)], size: big, kind: "plain" }; }
-  return { titles, part: plaque(x, y, w, h + 15, { tint: "#12284a" }) };
+  if (!story?.key) return { titles, part: plaque(x, y, w, h + 15, { tint: "#12284a" }) };
+  // The journey is named here, beside a piece of its line.
+  h += 21;
+  const long = labels.typeWidth(story.key, 12.5, true), left = mid - (long + 46) / 2;
+  titles[story.key] = { at: [Math.round(left + 46 + long / 2), Math.round(y + h)], size: 12.5, kind: "warning" };
+  return { titles, part: group(plaque(x, y, w, h + 15, { tint: "#12284a" }), trail([{ line: [[left, y + h - 4], [left + 38, y + h - 4]], mode: "land" }], story.tint || NIGHT.trail, NIGHT.ground)) };
 }
 
 module.exports = { citySheet, writeCity: writeLand };

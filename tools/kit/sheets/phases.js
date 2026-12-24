@@ -11,7 +11,8 @@
 //
 // The states are the sheet's presets, in order, and each names its events. An event
 // gives the date, the places and the evidence, its kind says what is drawn, and its
-// people say for which side. An event without a date, a locator or a place is refused.
+// people say for which side. An event without a date, a locator or a place is refused,
+// and so is a sheet that the review would send back.
 "use strict";
 
 const fs = require("node:fs");
@@ -20,6 +21,7 @@ const { city } = require("../city");
 const { phases, MARKS } = require("../phases");
 const { loadSourceGroup, loadSheetSource, buildSourceIndex, sheetTours, tagSheet } = require("../source");
 const { tidy, writeJSON } = require("../write");
+const { evidence, proved } = require("./land");
 
 const TOURS = ["#24507c", "#a3352c", "#5b7a3a", "#8a6420"];
 const list = (v) => v || [], clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length)));
@@ -65,6 +67,9 @@ function phasesSheet(groupOrId, sheetOrId, layout = {}) {
       seen.set(e.id, state.id);
       if (!list(e.refs).length || !e.locator) fail(`${e.id} cites nothing. A state shows only what the sources give.`);
       if (!e.calendar_date) fail(`${e.id} has no date`);
+      // A shorter name may leave things out, but it may not add any.
+      const { fault } = own.name ? evidence(`The name "${own.name}"`, { text: own.name, source: e.id }, group) : {};
+      if (fault) fail(fault);
       const side = own.side || list(e.people).map((p) => group.byId.entities.get(p.entity_id)?.house_id).find((h) => sides[h]);
       let points = own.points || list(e.place_ids).map(where);
       if (!points.length) fail(`${e.id} happens nowhere on the plan`);
@@ -105,16 +110,18 @@ function phasesSheet(groupOrId, sheetOrId, layout = {}) {
   for (const m of all) src.refs(m.event.refs);
   const part = tidy(drawn.part), geography = { chart: "land", survey: true, note: sheet.note, sources: src.list, structures: part.structures, ...(part.lines.length && { lines: part.lines }) };
   const places = { settlements, titles: drawn.titles, regions: Object.fromEntries(drawn.frames.map((f) => [f.title, f.box])) };
-  const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, lead: sheet.lead || undefined, layout: "urban", geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
+  const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, lead: sheet.lead || undefined, layout: "urban", geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
   if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places, books: Object.values(books) });
   return { map, geography, land: {}, places, passages: [...passages.values()], books, plan, report: { faults: [...list(plan.faults), ...drawn.faults], states: told.length, events: all.length, marks: Object.fromEntries(Object.keys(MARKS).map((k) => [k, all.filter((m) => m.kind === k).length]).filter(([, n]) => n)), scale: drawn.frames.map((f) => Math.round(f.scale * 100) / 100), numbersOnly: all.filter((m) => m.kind === "note").map((m) => m.id) } };
 }
 
-function writePhases(dir, built) {
-  fs.mkdirSync(dir, { recursive: true });
-  for (const file of ["map", "geography", "land", "places", "passages"]) writeJSON(path.join(dir, file + ".json"), built[file]);
-  for (const [file, doc] of Object.entries(built.books)) writeJSON(path.join(dir, file), doc);
-  return path.join(dir, "map.json");
+function writePhases(dir, built, options) {
+  return proved(dir, { id: built.map.id, faults: built.report.faults }, (to) => {
+    fs.mkdirSync(to, { recursive: true });
+    for (const file of ["map", "geography", "land", "places", "passages"]) writeJSON(path.join(to, file + ".json"), built[file]);
+    for (const [file, doc] of Object.entries(built.books)) writeJSON(path.join(to, file), doc);
+    return path.join(to, "map.json");
+  }, options);
 }
 
 module.exports = { phasesSheet, writePhases, ALSO };

@@ -13,9 +13,16 @@ picture that shows the whole pack. A pack.json beside the pictures lists every
 file with its size, and every problem.
 
 A selection is node=ID, event=ID, item=ID, visit=ID, place=NAME, journey=NAME
-or another key of the reader's address. The tool fails when the reader does not
+or another key of the reader's address. A tour opens at its first stop, journey=NAME#4
+at its fourth, and journey=NAME#4-9 makes six pictures. The tool fails when the reader does not
 open it, when the traveller is not on the road, or when nothing on the page
 changes. It then prints the selections that come nearest.
+
+Two packs are made at a time on one machine, at low priority, and the others wait
+for their turn: ten browsers at once are slower than ten in a row. MYTHOGRAPH_BROWSERS
+sets another number. A small pack, of eight pictures at most, has a turn kept for it.
+
+--read "The Coldfire Trilogy=Black Sun Rising" shows what somebody sees who has read so far.
 
 tools/preview.py does more and needs Playwright. This tool speaks to Chromium
 directly, so it runs wherever tools/world.py does.
@@ -23,11 +30,15 @@ directly, so it runs wherever tools/world.py does.
 
 import argparse
 import base64
+import contextlib
 import difflib
+import fcntl
 import functools
 import http.server
+import itertools
 import json
 import os
+import re
 import select
 import subprocess
 import sys
@@ -35,7 +46,7 @@ import threading
 import time
 from collections import deque
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -114,10 +125,11 @@ PICKS = """(() => {
 # A journey has no address of its own, so it is started as the reader's own list starts it.
 SELECT = """(async pick => {
   if (!pick.startsWith('journey=')) return { opened: await _MR.openReading('#' + _MR.data.id + '?' + pick) === true };
-  const name = pick.slice(8);
+  const [, name, stop = 1] = pick.match(/^journey=(.*?)(?:#(\\d+))?$/);
   for (const book of _MR.data.books) for (const route of book.routes) {
     if (route.name !== name) continue;
-    _MR.selectVisit({ book, route, index: 0 });
+    if (stop > route.stops.length) return { opened: false, last: route.stops.length };
+    _MR.selectVisit({ book, route, index: stop - 1 });
     const on = _MR.routes[_MR.activeRoute], mark = _MR.selectedDiagHit;
     return { opened: true, traveller: on && _MR.current >= 0 ? on.name : mark ? name : null };
   }
@@ -128,6 +140,33 @@ SELECT = """(async pick => {
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+@contextlib.contextmanager
+def turn(most=None, say=5, small=False):
+    """Wait until fewer than `most` packs are being made on this machine. A turn ends with its process, even a killed one.
+
+    One turn more is kept for small packs, so that a maker who wants one plate does not wait for a judge who wants eighty pictures.
+    """
+    most = max(1, most or int(os.environ.get("MYTHOGRAPH_BROWSERS") or 2)) + bool(small)
+    began, told = time.time(), False
+    slots = [open(Path(gettempdir()) / f"mythograph-shots-{os.getuid()}-{i}.lock", "w") for i in range(most)]
+    try:
+        while True:
+            for slot in slots:
+                try:
+                    fcntl.flock(slot, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                yield round(time.time() - began, 1)
+                return
+            if not told and time.time() - began > say:
+                told = True
+                print("waiting for a turn: other packs are being made", file=sys.stderr, flush=True)
+            time.sleep(0.2)
+    finally:
+        for slot in slots:
+            slot.close()
 
 
 def node(script, options):
@@ -153,6 +192,8 @@ class Browser(ChromiumCDP):
 class Camera:
     """One tab. Each step is a generator of protocol calls, so that several tabs can take turns."""
 
+    first = ""  # what a page runs before anything else
+
     def __init__(self, cdp):
         self.cdp = cdp
         self.target = cdp.call("Target.createTarget", {"url": "about:blank", "newWindow": True})["targetId"]
@@ -164,7 +205,7 @@ class Camera:
         cdp.call("Emulation.setFocusEmulationEnabled", {"enabled": True}, self.sid)
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source":
             "window.__errors=[];addEventListener('error',e=>__errors.push(e.message));"
-            "addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));"}, self.sid)
+            "addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));" + Camera.first}, self.sid)
 
     def sizing(self, view):
         yield "Emulation.setDeviceMetricsOverride", view
@@ -338,12 +379,26 @@ def judge(shot, rest, out):
     if not pick:
         return None
     if not shot["opened"]:
-        return f"the sheet has no {pick}"
+        return f"{pick}: the tour ends with stop {shot['last']}" if shot.get("last") else f"the sheet has no {pick}"
     if pick.startswith("journey=") and not shot["traveller"]:
         return f"{pick} opened, and no traveller is on the road"
     if alike(out / shot["file"], out / rest["file"]):
         return f"{pick} changed nothing on the page"
     return None
+
+
+def stops(pick):
+    """journey=NAME#1,4-6 is four selections, one for each stop."""
+    some = re.fullmatch(r"(journey=.*#)([\d,-]+)", pick)
+    runs = [run.partition("-") for run in some[2].split(",") if run] if some else []
+    if not all(a.isdigit() and (b.isdigit() or not dash) for a, dash, b in runs):
+        return [pick]
+    return [f"{some[1]}{n}" for a, _, b in runs for n in range(int(a), int(b or a) + 1)] or [pick]
+
+
+def pages(picks):
+    """The selections by page: the stops of one tour together, and everything else alone."""
+    return [list(run) for _, run in itertools.groupby(picks, lambda p: p.partition("#")[0] if p.startswith("journey=") else p)]
 
 
 def build_site(site, sheets):
@@ -358,30 +413,37 @@ def reader(cameras, args, out, site):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_address[1]}/index.html"
 
-    def shoot(sheet, view, pick):
-        tail = "" if pick is None else "-" + "".join(c if c.isalnum() else "-" for c in pick)[:60]
-        wait = READY.replace("WAIT", str(args.wait))
+    wait = READY.replace("WAIT", str(args.wait))
+
+    def shoot(sheet, view, picks):
+        """The pictures of one page. The stops of a tour share it, as they do for a reader who goes on to the next."""
+        def named(pick):
+            name, _, stop = (pick or "").partition("#")
+            tail = "" if pick is None else "-" + "-".join(filter(None, ["".join(c if c.isalnum() else "-" for c in name)[:60], stop]))
+            return f"{sheet}-reader-{view}{tail}.png"
 
         def steps(camera):
             yield from camera.sizing(VIEWS[view])
             # The same address with another hash would not load the page again.
             yield from camera.visiting("about:blank")
             yield from camera.visiting(f"{base}#{sheet}")
-            state = yield from camera.evaluating(wait)
-            shot = {"file": f"{sheet}-reader-{view}{tail}.png", "kind": "reader", "view": view, "sheet": sheet, **state}
-            if state["ok"] and pick is not None:
-                shot["select"] = pick
-                shot.update((yield from camera.evaluating(SELECT.replace("PICK", json.dumps(pick)))))
-                shot.update((yield from camera.evaluating(wait)))
-                if not shot["opened"]:
-                    shot["near"] = near(pick, (yield from camera.evaluating(PICKS)))
-            yield from camera.shooting(out / shot["file"])
-            return shot
+            state, shots = (yield from camera.evaluating(wait)), []
+            for pick in picks:
+                shot = {"file": named(pick), "kind": "reader", "view": view, "sheet": sheet, **state}
+                if state["ok"] and pick is not None:
+                    shot["select"] = pick
+                    shot.update((yield from camera.evaluating(SELECT.replace("PICK", json.dumps(pick)))))
+                    shot.update((yield from camera.evaluating(wait)))
+                    if not shot["opened"]:
+                        shot["near"] = near(pick, (yield from camera.evaluating(PICKS)))
+                yield from camera.shooting(out / shot["file"])
+                shots.append(shot)
+            return shots
         return steps
 
     try:
-        shots = together(cameras, [shoot(sheet, view, pick) for sheet in args.sheets for view in VIEWS
-                                   for pick in [None, *args.select]])
+        shots = [shot for page in together(cameras, [shoot(sheet, view, picks) for sheet in args.sheets for view in VIEWS
+                                                     for picks in [[None], *pages(args.select)]]) for shot in page]
     finally:
         server.shutdown()
         server.server_close()
@@ -419,7 +481,8 @@ def main():
     ap.add_argument("--styles", default="", help="comma-separated: parchment, relief, ink (default all)")
     ap.add_argument("--only", choices=("plate", "reader"), help="capture one half of the pack")
     ap.add_argument("--reader", action="store_true", help="also open each sheet in the live reader")
-    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID or journey=NAME (repeat)")
+    ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID, journey=NAME or journey=NAME#4-9 (repeat)")
+    ap.add_argument("--read", metavar="SERIES=VOLUME", help="open the reader as somebody who has read up to that volume")
     ap.add_argument("--crop", action="append", default=[], type=box, metavar="X,Y,W,H", help="extra enlargement (repeat)")
     ap.add_argument("--no-quarters", action="store_true", help="skip the four enlarged quarters")
     ap.add_argument("--contact", action="store_true", help="also put the whole pack on one picture, contact.png")
@@ -436,14 +499,22 @@ def main():
     live = args.reader or args.only == "reader"
     if args.select and not live:
         ap.error("--select is for the reader: add --reader")
+    args.select = [one for pick in args.select for one in stops(pick)]
     if any("=" not in pick for pick in args.select):
         ap.error("write a selection as KEY=VALUE")
     name = args.sheets[0] if args.sheets else Path(args.spec).resolve().parent.name
     out = Path(args.out) if args.out else root / ".scratch" / "shots" / name
     out.mkdir(parents=True, exist_ok=True)
 
-    pack, started = [], time.time()
-    with TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:
+    os.nice(10)
+    pack = []
+    many = len(args.sheets or [1]) * ((args.only != "reader") * ((len(args.styles) or 3) + (0 if args.no_quarters else 4) + 3 * len(args.crop)) + live * 2 * (1 + len(args.select)))
+    small = many <= 8
+    if args.read:
+        series, _, volume = args.read.partition("=")
+        Camera.first = f"localStorage.setItem('mythograph.read.1',{json.dumps(json.dumps({series: volume}))});"
+    with turn(small=small), TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:
+        started = time.time()
         building = build_site(site, args.sheets) if live else None
         cameras = [Camera(cdp) for _ in range(max(1, args.tabs))]
         try:

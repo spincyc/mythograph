@@ -141,6 +141,9 @@
         "witness": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "The person whose word is the only support."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false

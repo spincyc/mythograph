@@ -262,6 +262,7 @@
         (ovData && map ? map.prepareWorld(ovData, undefined, ovDynView ? { maxLod: 0, dynamicView: ovDynView } : { maxLod: 0 }) : null);
       if (ovGeom && ovDynView) {
         drawDynamicOverlay(ctx, ovData, c, ovDynView, unit, {
+          hoveredHit: hit,
           ...opts,
           geom: ovGeom,
           scene: opts.scene || dynOv?.scene || null,
@@ -419,8 +420,8 @@
         ctx.font = `${c.font.weight} ${s.label.fontSize}px ${c.font.face}`;
         ctx.textAlign = s.label.anchor === "end" ? "right" : s.label.anchor === "start" ? "left" : "center";
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-        ctx.strokeStyle = c.paper;
-        ctx.lineWidth = c.elevation ? 3.6 : 3.0;
+        ctx.strokeStyle = s.tone?.halo || c.paper;
+        ctx.lineWidth = s.tone?.haloWidth || (c.elevation ? 3.6 : 3.0);
         ctx.globalAlpha = 0.96;
         ctx.strokeText(s.name, s.label.ox, s.label.oy);
         ctx.globalAlpha = 1;
@@ -842,6 +843,14 @@
             if (wx >= lb[0] && wx <= lb[2] && wy >= lb[1] && wy <= lb[3]) return { kind: "detail", detail: d };
           }
         }
+      }
+      // 4. Painted names and captions that have something to tell
+      const tPad = Math.max(3 / scale, 2);
+      for (const t of labelLayout.titles || []) {
+        const b = t.aabb;
+        if (!t.opens || wx < b[0] - tPad || wx > b[2] + tPad || wy < b[1] - tPad || wy > b[3] + tPad) continue;
+        const rad = ((t.angle || 0) * Math.PI) / 180;
+        if (Math.abs(rad) < 0.14 || Math.abs((wx - t.x) * Math.sin(rad) - (wy - t.y) * Math.cos(rad)) < t.st.fontSize * 0.9) return { kind: "title", title: t };
       }
     }
     return null;

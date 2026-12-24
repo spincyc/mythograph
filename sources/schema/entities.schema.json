@@ -91,6 +91,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -132,6 +135,9 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -251,6 +257,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -369,6 +378,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -429,6 +441,9 @@
         "reveal_work_id": {
           "$ref": "common.schema.json#/$defs/id",
           "description": "Overrides the volume after which the wording is safe to show."
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
