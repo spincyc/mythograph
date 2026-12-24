@@ -1,363 +1,116 @@
-// Sheet 4: sorcerers-house-timeline (Pure Visual Chronicle Timeline Renderer)
-// Loads all 40 events, 4 tracks, 4 eras, 6 spans, 15 links, 13 actors, 4 presets,
-// 11 chronology tours, calendar basis, and citations strictly from sources/sorcerers-house/
-// via tools/kit/source.js. Holds ONLY projection scale segments, colors, offsets, and link channels.
+// The Past Comes Last: the timeline of The Sorcerer's House, as one painted sheet.
+//
+// Along the top runs what happened before the first letter, and along the foot run the letters.
+// A string is stretched from every old event to the letter by which Bax hears of it. The oldest is
+// told almost last, so the strings cross in the empty night between the two. From the door of faerie
+// a loose one runs beside the cords and leaves them for the last letter, where Bax sees who went
+// through that door with his mother.
+//
+// Every word comes from sources/sorcerers-house through tools/kit/source.js, and the people come
+// from folk.js. This file holds shapes and positions only. timeline-past.js paints the old events,
+// timeline-letters.js the letters and timeline-strings.js the strings.
 "use strict";
 
-const path = require("node:path");
+const K = require("../../kit/shapes");
+const S = require("../../kit/scene");
 const { weigh } = require("../../kit/write");
-const { loadSheetSource, buildSourceIndex, scopeFilter, sheetTours, eventActors, tagSheet } = require("../../kit/source");
-const { GROUP_ID, writeJSON, writeStage, resolveSheetDir } = require("./common");
+const { timelineSheet, writeTimeline } = require("../../kit/sheets/timeline");
+const letters = require("../../../atlas/render/labels");
+const { getSourceGroup, getSheetSource, resolveSheetDir, writeStage, NIGHT, mix } = require("./common");
+const { strung, hung, cord, single, broken } = require("./timeline-strings");
+const past = require("./timeline-past");
+const told = require("./timeline-letters");
 
-const SHEET_ID = "sorcerers-house-timeline";
+const SHEET = "sorcerers-house-timeline";
+const { group, belongs, round } = K;
 
-const TRACK_TINT = {
-  "bax-house":       "#9c3543",
-  "letters-archive": "#286d8a",
-  "town-mystery":    "#2b7a57",
-  "faerie-portals":  "#7c4d6b",
+// ── Where things are ──
+const TOP = past.GROUND, FOOT = told.GROUND;
+const STRINGS = [ // from left to right along the top: the old event, the link and the letter
+  ["murray-photograph", "twins", "naber-twins", { twins: true, sure: true }],
+  ["martha-elopes", "elopement", "tells-faerie", { twins: true, sure: true }],
+  ["orphanage-twins", "orphanage", "geas-motherhood", { twins: true, sure: true }],
+  ["ambrosius-murder", "ambrosius", "attic-spire", {}],
+  ["nicholas-house-vacated", "butler", "halloween-tale", {}],
+  ["skotos-strip-assembled", "strip", "hardaway-tells", { sure: true }],
+  ["cellmates", "prison", "riverman-arrival", { sure: true }],
+  ["skotos-funeral", "funeral", "third-mourner", { sure: true }],
+  ["iron-mike-greek", "greek", "l24-writes", {}],
+  ["martha-elopes", "bridegroom", "zwart-unmasked", { sure: true, start: past.DOOR, by: [[430, 334], [545, 400], [650, 448], [740, 484], [800, 507], [1100, 617]] }],
+].map(([old, link, letter, look]) => {
+  const a = look.start || [past.AT[old], TOP], b = told.HOLD[letter], l = K.dist(a, b), t = (look.start ? 0 : look.twins ? 15 : 11) / l;
+  return { id: letter, old, link: `lnk-told-${link}`, letter, from: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], to: b, ...look };
+});
+// The line runs along the top and along the foot. Between the two it goes round by the edge of the
+// sheet, so that it crosses no string and no picture when somebody plays the years.
+// It has a point under every mark, so that a mark stands just where it is painted.
+const level = ([a, b], y, at) => { const xs = [a, ...Object.values(at), b]; return [...xs.slice(1).flatMap((x, i) => K.times(4, (n) => [xs[i] + ((x - xs[i]) * n) / 4, y])), [b, y]]; };
+const EDGE = { left: 19, right: 1381, foot: 949 };
+const straight = (a, b, n) => K.times(n, (i) => [a[0] + ((b[0] - a[0]) * (i + 0.5)) / n, a[1] + ((b[1] - a[1]) * (i + 0.5)) / n]);
+const COURSE = [...level(past.LINE, TOP, past.AT), ...straight([EDGE.right, TOP + 10], [EDGE.right, EDGE.foot - 8], 40), ...straight([EDGE.right - 8, EDGE.foot], [EDGE.left + 8, EDGE.foot], 80), ...straight([EDGE.left, EDGE.foot - 8], [EDGE.left, FOOT + 10], 8), ...level(told.LINE, FOOT, told.AT)];
+const GREAT = ["murray-photograph", "martha-elopes", "orphanage-twins", "naber-twins", "tells-faerie", "geas-motherhood", "zwart-unmasked"].map((e) => `sh-${e}`);
+// All the names can be read when the whole sheet is on a desk.
+const sized = (e) => ({ size: GREAT.includes(`sh-${e}`) ? 18.2 : 16.1 });
+// Doris knows that nobody lives there. Why the butler was dismissed Bax hears much later.
+const NAMES = { "sh-nicholas-house-vacated": "The house stands empty" };
+const EVENTS = {
+  ...Object.fromEntries(Object.entries(past.AT).map(([e, x]) => [`sh-${e}`, { on: [x, TOP], y: past.NAMES, up: true, wrap: 19, ...sized(e), ...past.WORDS[e] }])),
+  ...Object.fromEntries(Object.entries(told.AT).map(([e, x]) => [`sh-${e}`, { on: [x, FOOT], y: told.NAMES, wrap: 15, ...sized(e), ...told.WORDS[e] }])),
 };
+const ERAS = { "era-backstory": { at: [700, 33], size: 17.6 }, "era-early": { at: [267, 938], size: 17.6 }, "era-climax": { at: [943, 938], size: 17.6 } };
+// A string that somebody asks for runs where it is painted, and then down to its mark.
+const LINKS = Object.fromEntries(STRINGS.map(({ link, from, to, by }) => [link, by ? { via: hung({ from, by, to }).map((p) => p.map(round)) } : { via: [0.01, 0.06, 0.2, 0.4, 0.6, 0.8, 0.94, 0.99].map((t) => [round(from[0] + (to[0] - from[0]) * t), round(from[1] + (to[1] - from[1]) * t)]) }]));
 
-const SCALE = {
-  unit: "era",
-  xLeft: 174,
-  xRight: 1368,
-  breakGap: 18,
-  segments: [
-    { id: "backstory",         t0: 0,   t1: 100, weight: 2.15, mode: "linear", breakAfter: true },
-    { id: "early-letters",     t0: 100, t1: 200, weight: 2.95, mode: "linear" },
-    { id: "climax-letters",    t0: 200, t1: 300, weight: 3.30, mode: "linear", breakAfter: true },
-    { id: "aftermath-archive", t0: 300, t1: 400, weight: 1.60, mode: "linear" },
-  ],
-};
-
-const AXIS_SEGMENT = {
-  "ax-1": "backstory",
-  "ax-2": "backstory",
-  "ax-3": "early-letters",
-  "ax-4": "early-letters",
-  "ax-5": "climax-letters",
-  "ax-6": "climax-letters",
-  "ax-7": "aftermath-archive",
-};
-
-const ERA_SEGMENT = {
-  "era-backstory": "backstory",
-  "era-early":     "early-letters",
-  "era-climax":    "climax-letters",
-  "era-aftermath": "aftermath-archive",
-};
-
-const EVENT_OFFSET = {
-  "sh-murray-twins":           [14, -24],
-  "sh-martha-elopes":          [16, 24],
-  "sh-orphanage-twins":        [0, 22],
-  "sh-ambrosius-murder":       [0, -24],
-  "sh-nicholas-house-vacated": [0, -24],
-  "sh-skotos-strip-assembled": [0, -24],
-  "sh-skotos-funeral":         [-8, 22],
-  "sh-bax-prison":             [-14, 24],
-  "sh-iron-mike-greek":        [-26, -24],
-  "sh-riverman-arrival":       [10, 22],
-  "sh-squat-deed":             [8, -24],
-  "sh-triannulus-fish":        [0, 22],
-  "sh-lakeshore-winkle":       [-10, 22],
-  "sh-shell-sept":             [0, -24],
-  "sh-ieuan-beating":          [0, -24],
-  "sh-emlyn-parley":           [0, -24],
-  "sh-helical-coins":          [0, 24],
-  "sh-star-paxton":            [0, -24],
-  "sh-cathy-hardaway":         [6, 22],
-  "sh-garage-limousine":       [8, 24],
-  "sh-millie-tapes":           [0, 22],
-  "sh-evict-nick":             [-6, -24],
-  "sh-strip-lupine":           [-10, -24],
-  "sh-forest-portal":          [6, 24],
-  "sh-will-arrest":            [-8, -24],
-  "sh-warped-lakeshore":       [8, -24],
-  "sh-return-splits":          [0, -24],
-  "sh-garden-zwart":           [6, -24],
-  "sh-cellar-nicholas":        [0, -24],
-  "sh-geas-motherhood":        [6, 24],
-  "sh-millie-photo":           [-14, -24],
-  "sh-duel-prep":              [0, 22],
-  "sh-george-challenge":       [0, 22],
-  "sh-manjushri-spire":        [-14, -24],
-  "sh-riverman-battle":        [-14, 24],
-  "sh-nicholas-capture":       [-4, -24],
-  "sh-letter44-home":          [14, -24],
-  "sh-bax-dead":               [4, -24],
-  "sh-george-vanished":        [-10, -24],
-  "sh-compiler-note":          [-22, -24],
-};
-
-const LINK_LAYOUT = {
-  "lnk-murray-geas":         { channel: "bottom", curve: -28 },
-  "lnk-martha-rivermen":     { channel: "bottom" },
-  "lnk-ambrosius-opal":      { channel: "bottom" },
-  "lnk-nicholas-trunk":      { channel: "top" },
-  "lnk-funeral-iron-mike":   { channel: "inline" },
-  "lnk-ted-ring-beating":    { channel: "inline" },
-  "lnk-winkle-midnight":     { channel: "top" },
-  "lnk-spire-corroborated":  { channel: "bottom" },
-  "lnk-strip-july-drift":    { channel: "bottom" },
-  "lnk-lakeshore-splits":    { channel: "inline" },
-  "lnk-fox-sword-manjushri": { channel: "top", curve: -52 },
-  "lnk-l33-l34-retrograde":  { channel: "inline" },
-  "lnk-nick-unmasked":       { channel: "top" },
-  "lnk-l41-l42-simultaneous": { channel: "inline" },
-  "lnk-l44-empty-locker":    { channel: "bottom" },
-};
-
-const ACTOR_COLOR = {
-  bax:      "#9c3543",
-  zwart:    "#7c4d6b",
-  martha:   "#2b7a57",
-  thelma:   "#5c7a64",
-  george:   "#4e6d8a",
-  millie:   "#286d8a",
-  winkle:   "#b57d18",
-  doris:    "#875a2b",
-  shell:    "#5c6b57",
-  orizia:   "#7a4f66",
-  lupine:   "#6b4b3e",
-  nicholas: "#5b5368",
-  compiler: "#646464",
-};
-
-const PRESET_FIT = {
-  "sh-reading-order":  false,
-  "sh-house-portals":  true,
-  "sh-counter-voices": true,
-  "sh-climax-window":  true,
-};
-
-const TOUR_TINT = {
-  "tl-tour-01": "#7d3832",
-  "tl-tour-02": "#9c3543",
-  "tl-tour-03": "#7c4d6b",
-  "tl-tour-04": "#2b7a57",
-  "tl-tour-05": "#4e6d8a",
-  "tl-tour-06": "#2e7e8f",
-  "tl-tour-07": "#b57d18",
-  "tl-tour-08": "#6b4b3e",
-  "tl-tour-09": "#875a2b",
-  "tl-tour-10": "#7a4f66",
-  "tl-tour-11": "#286d8a",
-};
-
-const REGION_BOX = {
-  "tl-reg-1": [150, 72, 270, 828],
-  "tl-reg-2": [420, 72, 360, 828],
-  "tl-reg-3": [780, 72, 390, 828],
-  "tl-reg-4": [1170, 72, 210, 828],
-};
-
-function buildTimeline(outBase) {
-  const { group, sheet } = loadSheetSource(GROUP_ID, SHEET_ID);
-  const chron = group.chronology;
-  const dir = resolveSheetDir(SHEET_ID, outBase);
-  const st = buildSourceIndex(group, sheet.sources);
-
-  const tracks = scopeFilter(chron.tracks, sheet.scope.track_ids).map((tr) => ({
-    id: tr.id,
-    label: tr.label,
-    sublabel: tr.sublabel,
-    kind: tr.kind,
-    tint: TRACK_TINT[tr.id],
-  }));
-
-  const axis = {
-    ticks: sheet.axis_marks.map((ax) => ({
-      t: ax.t,
-      segment: AXIS_SEGMENT[ax.id],
-      label: ax.label,
-      major: Boolean(ax.major),
-    })),
-  };
-
-  const eras = scopeFilter(chron.eras, sheet.scope.era_ids).map((e) => ({
-    id: e.id,
-    label: e.label,
-    shortLabel: sheet.wording.era_labels[e.id],
-    dates: e.dates,
-    t0: e.t0,
-    t1: e.t1,
-    segment: ERA_SEGMENT[e.id],
-    kind: e.kind,
-  }));
-
-  const events = scopeFilter(chron.events, sheet.scope.event_ids).map((e) => ({
-    id: e.id,
-    name: e.name,
-    track: e.track_id,
-    t: e.t,
-    ...(EVENT_OFFSET[e.id] ? { offset: EVENT_OFFSET[e.id] } : {}),
-    readingOrder: e.reading_order,
-    date: e.calendar_date,
-    axisLabel: sheet.wording.event_axis_labels[e.id],
-    ...(e.major ? { major: true } : {}),
-    kind: e.kind,
-    ...(e.certainty !== "canonical" ? { certainty: e.certainty } : {}),
-    books: e.books,
-    actors: eventActors(group, SHEET_ID, e),
-    locator: e.locator,
-    refs: st.refs(e.refs),
-    note: e.note,
-  }));
-
-  const spans = scopeFilter(chron.spans, sheet.scope.span_ids).map((sp) => ({
-    id: sp.id,
-    label: sp.label,
-    track: sp.track_id,
-    t0: sp.t0,
-    t1: sp.t1,
-    kind: sp.kind,
-    books: sp.books,
-    actors: eventActors(group, SHEET_ID, sp),
-    note: sp.note,
-  }));
-
-  const links = chron.links.map((lk) => {
-    const lay = LINK_LAYOUT[lk.id] || { channel: "inline" };
-    return {
-      from: lk.from_id,
-      to: lk.to_id,
-      kind: lk.kind,
-      channel: lay.channel,
-      ...(lay.curve !== undefined ? { curve: lay.curve } : {}),
-      label: lk.label,
-      certainty: lk.certainty,
-      books: lk.books,
-      locator: lk.locator,
-      refs: st.refs(lk.refs),
-      note: lk.note,
-    };
-  });
-
-  const geography = {
-    chart: "timeline",
-    archetype: "chronicle",
-    brief: sheet.brief,
-    cartouche: [700, 36],
-    calendar: chron.calendar_label,
-    note: sheet.note,
-    sources: st.list,
-    scale: SCALE,
-    axis,
-    eras,
-    tracks,
-    spans,
-    events,
-    links,
-    chronology: {
-      basis: chron.calendar_basis,
-      uncertainty: chron.uncertainty_note,
-      travel: chron.travel_note,
-      refs: st.refs(chron.refs),
-    },
-    dynamic: {
-      defaultProjection: sheet.default_projection,
-      projections: sheet.projections,
-      timeUnit: sheet.time_unit,
-      actors: sheet.actors.map((a) => ({
-        id: a.id,
-        label: a.label,
-        color: ACTOR_COLOR[a.id],
-        kind: a.kind,
-      })),
-      presets: sheet.presets.map((p) => ({
-        id: p.id,
-        label: p.label,
-        note: p.note,
-        ...(p.projection ? { projection: p.projection } : {}),
-        ...(p.track_ids ? { trackIds: p.track_ids } : {}),
-        ...(p.domain ? { domain: p.domain } : {}),
-        fitAxes: Boolean(PRESET_FIT[p.id]),
-      })),
-    },
-  };
-
-  const evById = new Map(events.map((e) => [e.id, e]));
-  const letterItemSet = new Set(group.structures.items.map((i) => i.id));
-  const bookSt = buildSourceIndex(group);
-
-  const routes = sheetTours(group, SHEET_ID).map((tour) => {
-    const visits = tour.stops.map((v) => {
-      const ev = evById.get(v.event_id);
-      if (!ev) throw new Error(`Unknown timeline event id: ${v.event_id}`);
-      for (const lk of v.links || []) {
-        const m = String(lk.hash || "").match(/^#sorcerers-house-letters\?item=(.+)$/);
-        if (!m || !letterItemSet.has(m[1])) {
-          throw new Error(`Invalid cross-sheet link in timeline route: ${lk.hash}`);
-        }
-      }
-      return {
-        id: v.id,
-        place: ev.name,
-        label: v.label,
-        locator: v.locator,
-        note: v.note,
-        refs: bookSt.refs(v.refs),
-        ...(v.links && v.links.length ? { links: v.links } : {}),
-      };
-    });
-    return {
-      name: tour.name,
-      ...(tour.major ? { major: true } : {}),
-      ...(TOUR_TINT[tour.id] ? { tint: TOUR_TINT[tour.id] } : {}),
-      time: tour.time,
-      note: tour.note,
-      stops: visits.map((v) => v.place),
-      refs: [...new Set(visits.flatMap((v) => v.refs))],
-      visits,
-    };
-  });
-
-  const book = {
-    title: sheet.title,
-    series: sheet.title,
-    limits: sheet.books[0].limits,
-    sources: bookSt.list,
-    routes,
-  };
-
-  const places = {
-    settlements: {},
-    titles: {},
-    regions: Object.fromEntries(sheet.region_labels.map((reg) => [reg.label, REGION_BOX[reg.id]])),
-  };
-
-  const map = {
-    version: 1,
-    id: SHEET_ID,
-    name: sheet.name,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    companion: sheet.companion,
-    layout: "dense",
-    preview: [14, 14, 1372, 932],
-    geography: "geography.json",
-    places: "places.json",
-    books: ["book-01.json"],
-  };
-
-  tagSheet(group, SHEET_ID, { geography, places });
-  writeJSON(path.join(dir, "map.json"), map);
-  writeJSON(path.join(dir, "geography.json"), geography);
-  writeJSON(path.join(dir, "places.json"), places);
-  writeJSON(path.join(dir, "book-01.json"), book);
-  writeStage(dir, "live");
-
-  return weigh(path.join(dir, "map.json"));
+// From letter to letter one looks over the heads of the people between: up at x0, and down at x1.
+const over = (x0, x1) => ({ via: [[x0, 790], [x0 + 2, 728], [x0 + 20, 698], [(x0 + x1) / 2, 694], [x1 - 20, 698], [x1 - 2, 728], [x1, 790]] });
+Object.assign(LINKS, { "lnk-who-is-black": over(208, 885), "lnk-why-the-strip": over(411, 1272), "lnk-coffee-with-zwart": over(1240, 1312) });
+const SKY = [NIGHT.sky[0], mix(NIGHT.sky[0], NIGHT.sky[1], 0.6), NIGHT.sky[1], mix(NIGHT.sky[1], NIGHT.sky[2], 0.6), NIGHT.sky[2]];
+const TITLE = { x: 196, y: 436 }, KEY = { x: 62, y: 560, step: 25, wide: 38 };
+function key(others) {
+  const at = (i) => [KEY.x, KEY.y + i * KEY.step], on = (i) => [at(i), [at(i)[0] + KEY.wide, at(i)[1]]];
+  return group(cord(...on(0)), single(...on(1)), broken([[0, KEY.wide]], on(2), { on: 8, off: 5 }), others(...at(3)));
 }
 
-if (require.main === module) {
-  const result = buildTimeline(process.argv[2]);
-  if (result && typeof result === "object") {
-    console.log(JSON.stringify(result));
-  }
+function scene(tours) {
+  // A tour lights whatever it stops at. A string is lit from either end.
+  const called = (events) => tours.filter((t) => t.stops.some((s) => events.some((e) => s.event_id === `sh-${e}`))).map((t) => t.name);
+  const show = (event, ...parts) => { const names = called([event].flat()); return names.length ? belongs(names, ...parts) : group(...parts); };
+  return () => {
+    const strings = strung(STRINGS), order = [...STRINGS].sort((a, b) => Boolean(b.by) - Boolean(a.by)), lit = (s, part) => show([s.old, s.letter], strings[s.id][part]);
+    return group(S.atmosphere(SKY, { seed: 8, drift: 20 }), past.scenes(show), told.scenes(show), order.map((s) => lit(s, "whole")), order.map((s) => [strings[s.id].gap, lit(s, "over")]), past.lives(), key(past.other));
+  };
+}
+
+// A scene may be prepared in one letter and told in the next. The leaf bears the letter in which the
+// string ends, and where there is none, the first that the source names.
+const links = new Map(getSourceGroup().chronology.links.map((l) => [l.id, l])), named = (text) => text.match(/Letter \d+/g);
+function letterOf(event, events) {
+  const string = STRINGS.find((s) => s.letter === event), all = named(events.get(`sh-${event}`).locator);
+  return string ? all.find((l) => named(links.get(string.link).locator).includes(l)) : all[0];
+}
+
+function titles(sheet, group) {
+  const say = sheet.wording.captions, size = 16.1, line = (text, i) => ({ [text]: { at: [round(KEY.x + KEY.wide + 11 + letters.typeWidth(text, size, true) / 2), round(KEY.y + i * KEY.step + 5)], size, kind: "plain" } });
+  const called = (id) => group.byId.entities.get(id).name;
+  return {
+    ...Object.fromEntries(letters.wrapped(sheet.name, 10).map((text, i) => [text, { at: [TITLE.x, round(TITLE.y + i * 37)], size: 35, kind: "polity" }])),
+    [sheet.title]: { at: [TITLE.x, TITLE.y + 65], size: 20.5, kind: "plain" }, [sheet.author]: { at: [TITLE.x, TITLE.y + 88], size: 16.4, kind: "plain" },
+    ...line(say.twins, 0), ...line(say.known, 1), ...line(say.unsure, 2), ...line(say.beyond, 3),
+    ...past.words({ caption: letters.wrapped(say.elopes, 22), bride: say.stays, agent: say.agent, widow: say.widow, martha: called("martha_murrey"), thelma: called("thelma_naber") }),
+    ...told.leaves((event) => letterOf(event, group.byId.events)),
+  };
+}
+
+function buildTimeline(outBase, options) {
+  const dir = resolveSheetDir(SHEET, outBase), source = getSourceGroup(), { sheet } = getSheetSource(SHEET);
+  const built = timelineSheet(source, sheet, {
+    companion: sheet.companion, major: GREAT, names: NAMES, form: "chronicle",
+    picture: { scene: scene(sheet.tours), path: COURSE, events: EVENTS, eras: ERAS, links: LINKS, titles: titles(sheet, source) },
+  });
+  const spec = writeTimeline(dir, built, options);
+  if (!options?.draft) writeStage(dir, "live");
+  return weigh(spec);
 }
 
 module.exports = { buildTimeline };
+if (require.main === module) console.log(JSON.stringify(buildTimeline(process.argv[2], { draft: Boolean(process.argv[2]) })));

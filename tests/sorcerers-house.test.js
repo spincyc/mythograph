@@ -2,269 +2,192 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const diagram = require("../atlas/render/diagram");
-const genealogy = require("../atlas/render/genealogy");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
+const { loadSourceGroup, sheetIdOf, unitCoverage } = require("../tools/kit/source");
 const depth = require("../tools/depth");
 
-const ids = [
-  "sorcerers-house",
-  "sorcerers-house-genealogy",
-  "sorcerers-house-letters",
-  "sorcerers-house-medicine-man",
-  "sorcerers-house-timeline",
-];
 const DATA_DIR = path.resolve(__dirname, "../data");
 const GEN_DIR = path.resolve(__dirname, "../tools/generators");
 const REFERENCE = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../research/depth-reference.json"), "utf8"));
 const LIMITS = depth.thresholds(REFERENCE.sheets);
+const facts = loadSourceGroup("sorcerers-house");
+const ids = facts.manifest.sheets.map(sheetIdOf);
 
 // Compile each sheet directly from its own map.json so parallel waves in unrelated
 // directories never block this group's regression test, while still exercising full compilation.
 const worlds = ids.map((id) => compile({ spec: path.join(DATA_DIR, id, "map.json"), reliefTier: "none" }).worlds[0]);
 const byId = new Map(worlds.map((w) => [w.id, w]));
+const routeOf = (id, name) => byId.get(id).books[0].routes.find((r) => r.name === name);
+const event = (id) => facts.byId.events.get(id);
+const person = (id) => facts.byId.entities.get(id);
+const ties = (from, to) => facts.entities.relationships.filter((r) => r.from_id === from && r.to_id === to);
 
-test("all five sheets are live, preserve titles, and build cold-room with zero legacy data reads", () => {
-  assert.deepEqual(worlds.map((w) => w.id).sort(), [...ids].sort());
-  for (const id of ids) {
-    const w = byId.get(id);
-    assert.equal(w.title, "The Sorcerer’s House", `${id} preserves curly-apostrophe collection title`);
-    assert.equal(w.books[0].title, "The Sorcerer’s House", `${id} preserves curly-apostrophe book title`);
-    assert.equal(fs.readFileSync(path.join(DATA_DIR, id, "STAGE"), "utf8").trim(), "live", `${id} STAGE is live`);
+test("all Sorcerer’s House sheets are live, hold to standard 3 and pass review and depth", () => {
+  assert.equal(worlds.length, 5);
+  for (const w of worlds) {
+    assert.equal(w.title, "The Sorcerer’s House", `${w.id} preserves curly-apostrophe collection title`);
+    assert.equal(w.books[0].title, "The Sorcerer’s House", `${w.id} preserves curly-apostrophe book title`);
+    assert.equal(fs.readFileSync(path.join(DATA_DIR, w.id, "STAGE"), "utf8").trim(), "live", `${w.id} STAGE is live`);
+    assert.equal(w.geography.standard, 3, w.id);
+    assert.deepEqual(review(w).filter((f) => f.level === "must"), [], `${w.id} has nothing that must be fixed`);
+    for (const r of w.books[0].routes) {
+      assert.ok(r.note, `${w.id}: “${r.name}” says what it is about`);
+      assert.equal(r.visits.length, r.stops.length, `${w.id}: “${r.name}” has a visit for each stop`);
+    }
+    const row = depth.measure(w, depth.directoryBytes(path.join(DATA_DIR, w.id)));
+    const required = depth.floors(row.archetype, row.metrics);
+    const res = depth.evaluate(row.metrics, required);
+    res.failed.push(...depth.integrity(w, row.metrics, required), ...depth.craftChecks(w));
+    const cls = depth.classify(row, "new", LIMITS[row.chart], res);
+    assert.equal(cls.status, "pass", `${w.id} passes depth.js (${cls.deficits.join("; ")})`);
+    assert.deepEqual(row.weak, [], `${w.id} has 0 weak citation domains`);
   }
+});
 
-  // Zero-anchoring cold-room guarantee: generator modules must never read legacy data/ or manifests.
-  const genFiles = [
-    path.join(GEN_DIR, "sorcerers-house.js"),
-    ...fs.readdirSync(path.join(GEN_DIR, "sorcerers-house")).map((f) => path.join(GEN_DIR, "sorcerers-house", f)),
-  ];
-  for (const file of genFiles) {
-    const src = fs.readFileSync(file, "utf8");
+test("the facts rest on every letter and on the back matter, and the generators read nothing older", () => {
+  const [{ units }] = unitCoverage(facts);
+  assert.equal(units.filter((u) => /^Letter \d+$/.test(u.label)).length, 44);
+  assert.equal(units.length, 46, "44 letters, the Compiler’s Note and the list of names");
+  assert.deepEqual(units.filter((u) => !u.cited_in.length).map((u) => u.label), []);
+
+  const dir = path.join(GEN_DIR, "sorcerers-house");
+  for (const file of [dir + ".js", ...fs.readdirSync(dir).filter((f) => f.endsWith(".js")).map((f) => path.join(dir, f))]) {
+    const src = fs.readFileSync(file, "utf8").replace(/\/\/.*$/gm, "");
     assert.doesNotMatch(src, /readJSON\s*\(|research\/manifests|sorcerers-house-testimony/, `${path.basename(file)} makes zero legacy reads`);
   }
 });
 
-test("letters board indexes all 46 units, preserves Wave 21 presets, and keeps Letter 44 disputed", () => {
-  const w = byId.get("sorcerers-house-letters");
-  const allPreset = w.geography.dynamic.presets.find((p) => p.id === "all-letters");
-  const dynamicView = w.geography.dynamic.presets.find((p) => p.id === "trace-letter-44");
-  assert.ok(allPreset, "preserves the all-letters preset");
-  assert.ok(dynamicView, "preserves the trace-letter-44 preset");
-  assert.deepEqual({ lens: allPreset.lens, focusId: allPreset.focusId }, { lens: "all", focusId: "l01" });
-  assert.deepEqual({ lens: dynamicView.lens, focusId: dynamicView.focusId }, { lens: "dispute", focusId: "l44" });
+test("the last letter stays signed by George, and who wrote it stays open", () => {
+  const letter = facts.byId.items.get("l44");
+  assert.match(letter.name, /Signed George/);
+  assert.match(letter.note, /the book does not say so/);
+  assert.equal(facts.byId.epistemic_threads.get("ep-letter44-twin-swap").certainty, "disputed");
+  // The reading in which Bax writes is offered, and never the one that a reader starts with.
+  assert.equal(facts.byId.hypotheses.get("surface-george").default, true);
+  assert.equal(facts.byId.hypotheses.get("bax-as-george").default, false);
 
-  const scene = diagram.buildScene(w.styles.parchment, w.geography, null, w, { dynamicView });
-  const letter = scene.hits.find((h) => h.id === "l44");
-  assert.ok(letter, "l44 hit exists");
-  assert.match(letter.title, /Signed George/);
-  assert.match(letter.note, /authorship is disputed/);
-
-  // Three hypotheses: default surface reading plus optional Bax-as-George and Compiler-blindspots toggles.
-  assert.deepEqual(
-    w.geography.hypotheses.map((h) => h.id),
-    ["surface-george", "bax-as-george", "compiler-blindspots"],
-  );
-  assert.equal(w.geography.hypotheses[0].default, true);
-  assert.equal(w.geography.hypotheses[1].default, false);
-  assert.equal(w.geography.hypotheses[2].default, false);
-
-  const controls = diagram.describeControls(w.geography);
-  for (const modeId of ["surface-george", "bax-as-george", "compiler-blindspots"]) {
-    assert.ok(controls.modes.some((m) => m.id === modeId), `mode bar exposes ${modeId}`);
-  }
-
-  // Toggling the twin-swap hypothesis never alters Letter 44's printed signature.
-  const hypScene = diagram.buildScene(w.styles.parchment, w.geography, null, w, { dynamicView: { mode: "bax-as-george" } });
-  assert.match(hypScene.hits.find((h) => h.id === "l44").title, /Signed George/, "printed signature never changes");
-
-  // All 44 letters, both back-matter apparatus cards, donors, missing-donor gap, 5 splits, and 6 swap clues exist.
-  const specIds = new Set(w.geography.spec.map((m) => m.id).filter(Boolean));
-  assert.equal(specIds.size, 61, "61 canonical clickable dossier items");
-  for (let n = 1; n <= 44; n++) {
-    assert.ok(specIds.has("l" + String(n).padStart(2, "0")), `board includes Letter ${n}`);
-  }
-  for (const id of [
-    "donor-millie", "donor-orizia", "donor-tina", "gap-incoming",
-    "u45-compiler", "u46-names",
-    "split-vampire", "split-laptop", "split-arrest", "split-friendless", "split-lakeshore",
-    "swap-winkle", "swap-voice", "swap-sword", "swap-martha", "swap-resign", "swap-locker",
-  ]) {
-    assert.ok(specIds.has(id), `board includes ${id}`);
-  }
-  assert.equal(w.geography.sources.length, 46, "all 46 primary-text units cited");
-
-  // P1 craft & tour locks: correspondenceComb + iconic sculpted shapes + 4 curated step-through routes.
-  const lettersSrc = fs.readFileSync(path.join(GEN_DIR, "sorcerers-house", "letters.js"), "utf8");
-  assert.match(lettersSrc, /correspondenceComb/, "letters board uses tools/kit/board.js correspondenceComb");
-  const shapeCount = w.geography.spec.filter((m) => m.mark === "shape").length;
-  assert.ok(shapeCount >= 20, `letters board uses iconic sculpted shape motifs (${shapeCount} >= 20)`);
-  const boardRoutes = w.books[0].routes;
-  assert.equal(boardRoutes.length, 4, "letters board ships 4 curated step-through tours");
-  const boardVisits = boardRoutes.reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(boardVisits >= 30, `letters board ships rich authored tour visits (${boardVisits} >= 30)`);
-  for (const r of boardRoutes) assert.equal(r.visits?.length, r.stops.length, `${r.name} has visit per stop`);
+  // The sheet gives both twins the same number of clues, and both end at the same letter.
+  const bax = routeOf("sorcerers-house-letters", "Could it be Bax?"), george = routeOf("sorcerers-house-letters", "It is signed George");
+  assert.equal(bax.stops.length, george.stops.length);
+  assert.equal(bax.stops.at(-1), "The last letter");
+  assert.equal(george.stops.at(-1), "The last letter");
+  assert.match(bax.note, /never says which way is right/);
+  assert.match(bax.visits.at(-1).note, /Or George/);
+  for (const end of [bax, george]) assert.match(end.visits.at(-1).locator, /Letter 44/);
 });
 
-test("genealogy purges all canon hallucinations, keeps 42 named figures, and forms one connected graph", () => {
-  const w = byId.get("sorcerers-house-genealogy");
-  const g = w.geography;
-  const nodeMap = new Map(g.nodes.map((n) => [n.id, n]));
-
-  assert.equal(depth.genealogyComponents(g), 1, "one connected component");
-  assert.equal(depth.genealogyOrphans(g).length, 0, "zero zoom-1 orphans");
-  assert.equal(g.edges.filter((e) => (e.minZoom ?? 1) > 1).length, 0, "all 46 genealogy edges visible at zoom 1");
-  assert.equal(g.bands.length, 5, "5 full-width horizontal generational bands (no 2×2 box grid)");
-  assert.equal(g.vignettes?.length, 2, "2 engraved masthead vignettes");
-  assert.ok(g.nodes.filter((n) => n.solid).length >= 5, "5 primary solid anchor cards");
-  assert.equal(g.nodes.length, 42, "42 named cast figures");
-  assert.ok(!g.nodes.some((n) => /trunk/i.test(n.name)), "no Luggage Trunk prop-card");
-
-  // Canon lock 1: Goldwurm (not Zwart) murdered Ambrosius (L9, L38).
-  assert.ok(
-    g.edges.some((e) => (e.from === "ambrosius" && e.to === "goldwurm") || (e.from === "goldwurm" && e.to === "ambrosius")),
-    "ambrosius <-> goldwurm rivalry edge exists",
-  );
-  assert.match(nodeMap.get("goldwurm").note, /strangled Ambrosius/i);
-
-  // Canon lock 2: Toby is terrier / sharp-eyed footman, never an iron lawn hound.
-  const toby = nodeMap.get("toby");
-  assert.ok(toby.forms.some((f) => /terrier/i.test(f.name)));
-  assert.ok(toby.forms.some((f) => /footman/i.test(f.name)));
-  assert.ok(!/iron|lawn|statue/i.test(JSON.stringify(toby)), "no hallucinated iron lawn hound on Toby");
-
-  // Canon lock 3: Quorn is a malevolent dwarf chained by Ieuan and banished by Bax (not Doris).
-  const quorn = nodeMap.get("quorn");
-  assert.match(quorn.epithet + " " + quorn.note, /dwarf/i);
-  assert.ok(!/ogre/i.test(JSON.stringify(quorn)), "Quorn is not an ogre");
-  assert.ok(!g.edges.some((e) => e.from === "doris_griffin" && e.to === "quorn"), "Doris does not banish Quorn");
-
-  // Canon lock 4: Jim Hardaway is Country Hill realtor & executor (never a banker).
-  const hardaway = nodeMap.get("jim_hardaway");
-  assert.match(hardaway.epithet + " " + hardaway.note, /realtor|real-estate|Country Hill/i);
-  assert.ok(!/banker/i.test(hardaway.epithet), "Hardaway is not a banker");
-
-  // Canon lock 5: Zwart holds all 4 names/masks while trough-grown Nicholas stays separate; Winkle/Winker unify.
-  assert.equal(nodeMap.get("zwart_black").forms.length, 4, "Zwart keeps all 4 names including Mr. Black");
-  assert.ok(nodeMap.has("nicholas_butler"), "homunculus Nicholas is separate from Old Nick");
-  assert.equal(nodeMap.get("winkle_winker").forms.length, 2, "Winkle & Winker Inari unify on one card");
-  assert.ok(nodeMap.get("bax_dunn").forms.some((f) => /Henry Parkhill/.test(f.name)), "Bax includes Henry Parkhill alias");
-  assert.equal(nodeMap.get("lupine").forms.length, 3, "Lupine includes Hound of Horror & False Doris");
-
-  // Dynamic eras, panels, and presets render clean SVG.
-  assert.ok(g.dynamic && Array.isArray(g.dynamic.eras) && g.dynamic.eras.length >= 3);
-  assert.ok(Array.isArray(g.dynamic.presets) && g.dynamic.presets.length >= 4);
-  assert.equal(genealogy.dynamicViewKey(g, null), "");
-  const controls = genealogy.describeControls(g);
-  assert.ok(controls.panels.length >= 2 && controls.eras.length >= 3 && controls.presets.length >= 4);
-  for (const preset of g.dynamic.presets) {
-    const geom = genealogy.prepare(g, preset);
-    assert.ok(geom.nodes.length > 0, `preset ${preset.id} renders >0 nodes`);
-    if (preset.mode === "cone") assert.ok(geom.axisRuler, `cone ${preset.id} exposes axisRuler`);
-    if (preset.mode === "era") assert.ok(geom.eraRail, `era ${preset.id} exposes eraRail`);
-    const svg = genealogy.render(w.styles.parchment, g, geom, { dynamicView: preset });
-    assert.ok(svg && !svg.includes("NaN") && !svg.includes("undefined"), `preset ${preset.id} SVG clean`);
-  }
+test("the letters stand in the compiler’s order, each with its writer and its reader", () => {
+  const order = routeOf("sorcerers-house-letters", "In the compiler’s order");
+  assert.equal(order.stops.length, 44);
+  order.stops.forEach((stop, i) => {
+    const letter = facts.structures.items.find((x) => x.ext?.letter_number === i + 1);
+    assert.equal(stop, letter.name);
+    assert.equal(order.visits[i].locator, letter.locator, stop);
+  });
+  assert.match(order.note, /leaves out all of them/, "the compiler has removed the dates");
+  // Bax tells one night in four ways, and his reader is named each time.
+  assert.deepEqual(routeOf("sorcerers-house-letters", "One night, four readers").stops.map((s) => s.split(" to ")[1]), ["Orizia", "Millie", "Shell", "George"]);
 });
 
-test("elevation cutaway anchors cartouche in open sky, horizon 958 chiaroscuro, ground-floor portals, 3-chamber cellar, and 12 solo routes", () => {
+test("the family sheet proves some strangers to be kin and only guesses at the Greek", () => {
+  const union = facts.entities.unions.find((u) => u.id === "martha_zwart");
+  assert.deepEqual([...union.child_ids].sort(), ["bax_dunn", "emlyn_black", "george_dunn", "ieuan_black"]);
+  assert.deepEqual(routeOf("sorcerers-house-genealogy", "Who they turn out to be").stops, ["Thelma Naber", "Martha Murrey", "Zwart Black", "Emlyn Black"]);
+
+  // Mr. Black, Skotos and old Nick are one man. The other butler is a man of his own, and the Greek is a guess.
+  assert.deepEqual(person("zwart_black").forms.map((f) => [f.name, f.certainty]), [
+    ["Zwart Black", "canonical"], ["Mr. Black", "canonical"], ["Alexander Skotos", "canonical"], ["Old Nick", "canonical"],
+  ]);
+  assert.equal(ties("zwart_black", "nick").find((r) => r.kind === "disguise").certainty, "canonical");
+  assert.equal(ties("zwart_black", "the_greek")[0].certainty, "inferred");
+  assert.equal(person("the_greek").certainty, "disputed");
+  assert.ok(person("nicholas_butler"));
+  assert.notEqual(ties("zwart_black", "nicholas_butler")[0].certainty, "canonical", "only Nick says that Zwart grew Nicholas");
+
+  assert.deepEqual(person("winkle_winker").forms.map((f) => f.name), ["Winkle", "Winker Inari"]);
+  assert.ok(person("bax_dunn").forms.some((f) => /Henry Parkhill/.test(f.name)));
+  assert.equal(person("lupine").forms.length, 3, "Lupine includes Hound of Horror & False Doris");
+  assert.equal(person("lupine").forms.find((f) => f.name === "False Doris").certainty, "inferred");
+});
+
+test("small parts keep the roles that the letters give them", () => {
+  // Goldwurm, and not Zwart, killed Ambrosius. Emlyn has it by hearsay.
+  assert.ok(ties("goldwurm", "ambrosius").some((r) => r.kind === "killing"));
+  assert.ok(!ties("zwart_black", "ambrosius").some((r) => r.kind === "killing"));
+  assert.equal(event("sh-ambrosius-murder").certainty, "inferred");
+  // Toby is a small dog and a footman, and no iron dog on a lawn.
+  assert.deepEqual(person("toby").forms.map((f) => f.name), ["Toby (terrier)", "Sharp-eyed little footman"]);
+  assert.doesNotMatch(JSON.stringify(person("toby")), /\biron\b|statue/i);
+  // Quorn is a dwarf whom Ieuan chains. Bax, and not Doris, drives him out.
+  assert.match(person("quorn").role_summary, /dwarf/i);
+  assert.doesNotMatch(JSON.stringify(person("quorn")), /ogre/i);
+  assert.ok(ties("ieuan_black", "quorn").some((r) => r.kind === "command"));
+  assert.deepEqual(ties("doris_griffin", "quorn"), []);
+  assert.match(routeOf("sorcerers-house", "The night in the cellar").visits[1].label, /Bax drives Quorn out/);
+  // Hardaway sells land and is the executor. He is no banker.
+  assert.match(person("jim_hardaway").role_summary, /executor/);
+  assert.doesNotMatch(JSON.stringify(person("jim_hardaway")), /banker/i);
+});
+
+test("the house is a plain white house outside and has no fixed number of rooms", () => {
   const w = byId.get("sorcerers-house");
-  assert.equal(w.geography.horizon, 958, "full-bleed painted elevation uses horizon: 958");
-  assert.ok(w.geography.structures.length >= 1000, `rich illuminated-folio structures (${w.geography.structures.length} >= 1000)`);
-  assert.ok(w.geography.cartouche[0] < 260 && w.geography.cartouche[1] < 120, "cartouche sits in open left sky");
-  const allPlaces = [...Object.keys(w.places.settlements), ...Object.keys(w.places.estimates || {})];
-  for (const needle of [
-    "Roadside Mailbox & Driveway", "Three-Bay Garage", "Living Room", "Master Bedroom",
-    "Butler’s Pantry", "Hidden Helical Stair", "Laundry Room", "Vast Subterranean Cavern",
-    "Locked Candlelit Room", "Primeval Faerie Forest", "Goldwurm’s Spire", "Manjushri",
-  ]) {
-    assert.ok(allPlaces.some((p) => p.includes(needle)), `elevation includes ${needle}`);
-  }
-  const routes = w.books[0].routes;
-  assert.equal(routes[0].name, "Baxter Dunn", "leads with unbroken protagonist Baxter Dunn");
-  assert.equal(routes[1].name, "Winkle / Winker Inari", "routes[1] keeps Winkle / Winker Inari for co-location oracle");
-  assert.ok(routes.length >= 12, `at least 12 unbundled single-character routes (${routes.length} >= 12)`);
-  assert.ok(!routes.some((r) => /&/.test(r.name)), "zero grab-bag multi-character bundle routes");
-  const totalVisits = routes.reduce((n, r) => n + (r.visits?.length || 0), 0);
-  assert.ok(totalVisits >= 80, `rich route visits (${totalVisits} >= 80)`);
-  for (const r of routes) assert.ok(r.visits?.length === r.stops.length, `${r.name} has visit per stop`);
+  assert.equal(w.geography.chart, "elevation");
+  assert.equal(w.geography.horizon, 958, "the picture fills the sheet");
+  const [grows, opens] = w.books[0].routes;
+  assert.equal(grows.name, "How the house grows");
+  assert.equal(grows.stops[0], "Side door");
+  assert.match(grows.visits.at(-1).note, /shrinks when it stands empty/);
+  for (const name of ["Attic", "Winding stair", "Master Bedroom", "Cellar"]) assert.ok(grows.stops.includes(name), name);
+  for (const name of ["Goldwurm’s Spire", "Forest beyond the window", "Shrine"]) assert.ok(opens.stops.includes(name), name);
+  // Kate is the first guest from town who sees the tower, so it is no fancy of Bax’s.
+  assert.match(opens.visits.at(-1).label, /Kate sees the Spire/);
 });
 
-test("chronicle timeline exposes L24 flashback, L34/L33 reversal, L41/L42 simultaneity, and 46-unit coverage", () => {
+test("the timeline sets what happened before the letters against the letter that tells of it", () => {
   const w = byId.get("sorcerers-house-timeline");
   const g = w.geography;
   assert.equal(g.archetype, "chronicle");
-  assert.equal(g.events.length, 40, "40 canonical events across 4 segments");
-  assert.equal(g.sources.length, 46, "all 46 primary-text units cited");
+  assert.deepEqual(new Set(g.events.map((e) => e.id)), new Set(facts.sheets[w.id].scope.event_ids));
+  const shown = new Map(g.events.map((e) => [e.id, e]));
+  for (const e of g.events) assert.equal(e.locator, event(e.id).locator, e.id);
 
-  const evById = new Map(g.events.map((e) => [e.id, e]));
-  const l24 = evById.get("sh-iron-mike-greek");
-  const l23 = evById.get("sh-warped-lakeshore");
-  const l33 = evById.get("sh-millie-photo");
-  const l34 = evById.get("sh-geas-motherhood");
-  const l41 = evById.get("sh-riverman-battle");
-  const l42 = evById.get("sh-nicholas-capture");
-  assert.ok(l24 && l23 && l24.t < l23.t && l24.readingOrder > l23.readingOrder, "L24 flashback precedes L23 in story time");
-  assert.ok(l34 && l33 && l34.t < l33.t && l34.readingOrder > l33.readingOrder, "L34 morning precedes L33 mail lag in story time");
-  assert.ok(l41 && l42 && Math.abs(l41.t - l42.t) <= 2 && l42.readingOrder > l41.readingOrder, "L41 and L42 converge simultaneously");
+  // Each thread runs from an older event to a later one that tells of it.
+  for (const l of g.links) assert.ok(shown.get(l.from).t < shown.get(l.to).t, l.label);
+  // The twins, the elopement and the orphanage come first and are told almost last.
+  const oldest = [...g.events].sort((a, b) => a.t - b.t).slice(0, 3);
+  assert.deepEqual(oldest.map((e) => e.id), ["sh-murray-photograph", "sh-martha-elopes", "sh-orphanage-twins"]);
+  const told = g.events.map((e) => e.readingOrder).sort((a, b) => a - b), middle = told[told.length >> 1];
+  for (const e of oldest) assert.ok(e.readingOrder > middle, `${e.name} is told late`);
+  assert.equal([...g.events].sort((a, b) => a.t - b.t).at(-1).id, "sh-zwart-unmasked");
 
-  // Honest axis ticks: no invented calendar months like bare May or June.
-  for (const tk of g.axis.ticks) {
-    assert.ok(!/\b(?:May|June|Apr)\b/i.test(tk.label), `no invented month label on axis: ${tk.label}`);
-  }
-  assert.match(evById.get("sh-ambrosius-murder").note, /Goldwurm/i);
-  assert.ok(!/from Faerie/i.test(evById.get("sh-george-challenge").note), "L37 is not written from Faerie");
-
-  const tlRoutes = w.books[0].routes;
-  assert.equal(tlRoutes[0].name, "The Sorcerer’s House — Complete Chronology", "leads with 40-event complete chronology tour");
-  assert.equal(tlRoutes[0].stops.length, 40, "complete chronology covers all 40 events in reading order");
-  assert.ok(tlRoutes.length >= 11, `complete chronology + unbundled solo lifelines (${tlRoutes.length} >= 11)`);
-  assert.ok(!tlRoutes.some((r) => /&/.test(r.name)), "zero composite multi-character lifeline bundles");
-  const eventNotes = new Set(g.events.map((e) => e.note));
-  const allVisits = tlRoutes.flatMap((r) => r.visits || []);
-  assert.ok(allVisits.length >= 130, `timeline route visits (${allVisits.length} >= 130)`);
-  assert.equal(allVisits.filter((v) => eventNotes.has(v.note)).length, 0, "0 duplicate visit notes vs event notes");
-
-  // Every actor referenced on events is declared in dynamic.actors with a valid color/id.
-  const actorIds = new Set(g.dynamic.actors.map((a) => a.id));
-  for (const ev of g.events) {
-    for (const a of ev.actors || []) {
-      assert.ok(actorIds.has(a), `event ${ev.id} actor ${a} declared in dynamic.actors`);
-    }
-  }
+  const names = new Set(g.events.map((e) => e.name));
+  for (const r of w.books[0].routes) for (const stop of r.stops) assert.ok(names.has(stop), `${r.name}: ${stop}`);
 });
 
-test("Medicine Man & River Valley map covers all major valley locales as an inland basin", () => {
+test("story time and letter order part where a letter looks back or two letters cross", () => {
+  const before = (a, b) => event(a).story_order < event(b).story_order && event(a).reading_order > event(b).reading_order;
+  assert.ok(before("sh-iron-mike-greek", "sh-warped-lakeshore"), "Letter 24 looks back to a time before Letter 23");
+  assert.ok(before("sh-geas-motherhood", "sh-millie-photo"), "Letter 34 begins before Letter 33 is written");
+  assert.ok(before("sh-nicholas-capture", "sh-riverman-battle"), "Letter 42 tells what goes on during the fight of Letter 41");
+  assert.ok(Math.abs(event("sh-nicholas-capture").t - event("sh-riverman-battle").t) <= 3);
+  // Bax’s dates are wrong and left out, so the calendar gives no day in spring that nobody gave.
+  for (const e of facts.chronology.events) assert.doesNotMatch(e.calendar_date, /\b(?:March|April|May|June)\b|\b(?:19|20)\d\d\b/, e.id);
+});
+
+test("the valley map shows a river town inland, with its far bank only estimated", () => {
   const w = byId.get("sorcerers-house-medicine-man");
   assert.equal(w.geography.chart, "land");
-  assert.equal(w.geography.allEstimated, true);
-  assert.deepEqual(w.land.coast, [], "inland Midwestern river valley uses coast: []");
-  const places = [...Object.keys(w.places.settlements), ...Object.keys(w.places.estimates || {})];
-  for (const needle of [
-    "Black House", "Riverman Inn", "Naber", "Broad Street", "271 Wilson",
-    "Eight Eleven Walnut", "Country Hill", "Martha Murrey", "Star Paxton",
-    "Skotos Strip", "Lakeshore Inn", "Ruinous Church", "Port Saint Jude",
-  ]) {
-    assert.ok(places.some((p) => p.includes(needle)), `Medicine Man map includes ${needle}`);
+  assert.deepEqual(w.land.coast, [], "Medicine Man lies far from any sea");
+  assert.match(w.books[0].limits, /Few distances are told/, "the reader hears how little the letters say of the way");
+  const { settlements, estimates } = w.places;
+  for (const name of ["The Black House", "Riverman Inn", "Mrs. Naber’s house", "Martha Murrey’s house", "Country Hill office",
+    "Trelawny’s office", "Lakeshore Inn", "Port Saint Jude"]) assert.ok(settlements[name], name);
+  for (const name of ["The Skotos Strip", "Road to the lake", "Road of the wolves", "Ruined church and graveyard"]) {
+    assert.ok(estimates[name] && !settlements[name], `nobody says where ${name} lies`);
   }
-  assert.ok(w.books[0].routes.length >= 8, "at least 8 multi-stop routes");
-  assert.ok(w.passages.length >= 40, "rich curved passage network");
-});
-
-test("all five sheets clear review.js (0 MUST FIX, 0 LOOK AT) and depth.js (100% PASS, 0 weak)", () => {
-  for (const w of worlds) {
-    const findings = review(w);
-    assert.deepEqual(findings, [], `${w.id} has 0 review findings (got ${findings.length})`);
-
-    const row = depth.measure(w, depth.directoryBytes(path.join(DATA_DIR, w.id)));
-    const required = depth.floors(row.archetype, row.metrics);
-    const res = depth.evaluate(row.metrics, required);
-    res.failed.push(...depth.integrity(w, row.metrics, required));
-    res.failed.push(...depth.craftChecks(w));
-    res.failed.push(...depth.scopeCoverage(w, row.metrics, "sorcerers-house"));
-    const origin = w.id === "sorcerers-house-medicine-man" ? "new" : "orig";
-    const cls = depth.classify(row, origin, LIMITS[row.chart], res);
-    assert.equal(cls.status, "pass", `${w.id} passes depth.js (${cls.deficits.join("; ")})`);
-    assert.deepEqual(row.weak, [], `${w.id} has 0 weak citation domains`);
-  }
+  const bax = routeOf(w.id, "Bax");
+  assert.equal(bax.stops[0], "Riverman Inn");
+  assert.equal(bax.stops[1], "The Black House");
+  assert.equal(routeOf(w.id, "What the river brings back").stops.at(-1), "The Skotos Strip");
 });

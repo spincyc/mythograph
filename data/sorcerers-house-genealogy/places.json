@@ -1,36 +1,760 @@
 {
-  "settlements": {},
-  "titles": {},
-  "regions": {
-    "Elder roots and rival sorcerers": [
-      20,
-      66,
-      1360,
-      130
-    ],
-    "Sorcerer marriage and Skotos estate": [
-      20,
-      202,
-      1360,
-      132
-    ],
-    "Black and Dunn twins · lovers and law": [
-      20,
-      340,
-      1360,
-      198
-    ],
-    "Faerie powers, donors and circle": [
-      20,
-      544,
-      1360,
-      174
-    ],
-    "Shrine, night road, press and trades": [
-      20,
-      724,
-      1360,
-      176
-    ]
+  "settlements": {
+    "The neighbor with the lawn mower": {
+      "at": [
+        322,
+        262
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The boy with the candle": {
+      "at": [
+        995,
+        814
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The agent with the deed": {
+      "at": [
+        822,
+        111
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The boy who beats him": {
+      "at": [
+        845,
+        814
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The dead man who leaves him land": {
+      "at": [
+        968,
+        111
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The tramp upstairs": {
+      "at": [
+        1122,
+        111
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Thelma Naber": {
+      "at": [
+        485,
+        267
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Martha Murrey": {
+      "at": [
+        603,
+        267
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Zwart Black": {
+      "at": [
+        728,
+        267
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Emlyn Black": {
+      "at": [
+        957,
+        579
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Nick": {
+      "at": [
+        1122,
+        111
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "The Greek": {
+      "at": [
+        1294,
+        111
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Nicholas the Butler": {
+      "at": [
+        1046,
+        328
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Sgt. Ray Finn": {
+      "at": [
+        54,
+        855.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Biddy Finn": {
+      "at": [
+        142,
+        829.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Officer Kate Finn": {
+      "at": [
+        254,
+        829.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Doris Rose Griffin": {
+      "at": [
+        424,
+        829.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Ted Griffin": {
+      "at": [
+        512,
+        855.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Vicki": {
+      "at": [
+        610,
+        829.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    },
+    "Sheldon Hawes": {
+      "at": [
+        698,
+        829.3
+      ],
+      "minZoom": 16,
+      "kind": "illustrated"
+    }
+  },
+  "titles": {
+    "Strangers and Kin": {
+      "at": [
+        560,
+        70
+      ],
+      "size": 31,
+      "kind": "polity"
+    },
+    "The Sorcerer’s House": {
+      "at": [
+        560,
+        99
+      ],
+      "size": 20,
+      "kind": "plain"
+    },
+    "Gene Wolfe": {
+      "at": [
+        560,
+        122
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Thelma": {
+      "at": [
+        483.5,
+        400
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "Bax’s aunt": {
+      "at": [
+        483.5,
+        418
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Martha": {
+      "at": [
+        604,
+        400
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "his mother": {
+      "at": [
+        604,
+        418
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Zwart": {
+      "at": [
+        755,
+        400
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "his father, Mr. Black": {
+      "at": [
+        755,
+        418
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Nicholas": {
+      "at": [
+        1046,
+        428
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "the first butler": {
+      "at": [
+        1046,
+        446
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Mama": {
+      "at": [
+        154,
+        565
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "adopts them both": {
+      "at": [
+        154,
+        583
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Winkle": {
+      "at": [
+        268.5,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "a fox and a woman": {
+      "at": [
+        268.5,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Bax": {
+      "at": [
+        428,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "writes the letters": {
+      "at": [
+        428,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "George": {
+      "at": [
+        548,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "tears them up": {
+      "at": [
+        548,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Millie": {
+      "at": [
+        676,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "saves the pieces": {
+      "at": [
+        676,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Ieuan": {
+      "at": [
+        843.5,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "his younger": {
+      "at": [
+        843.5,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Emlyn": {
+      "at": [
+        960.5,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "brothers": {
+      "at": [
+        960.5,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Lupine": {
+      "at": [
+        1195,
+        694
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "a werewolf": {
+      "at": [
+        1195,
+        712
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "The Murrays": {
+      "at": [
+        284,
+        160
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "Mr. Black’s agent": {
+      "at": [
+        822,
+        34
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 2, at eight": {
+      "at": [
+        822,
+        52
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Skotos and his stick": {
+      "at": [
+        968,
+        34
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 28": {
+      "at": [
+        968,
+        52
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Nick, tramp and butler": {
+      "at": [
+        1122,
+        34
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 17": {
+      "at": [
+        1122,
+        52
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "The Greek asks questions": {
+      "at": [
+        1294,
+        34
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 24": {
+      "at": [
+        1294,
+        52
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "A neighbor with a mower": {
+      "at": [
+        322,
+        337
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 2": {
+      "at": [
+        322,
+        355
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "A thing in the trunk": {
+      "at": [
+        1300,
+        432
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 31": {
+      "at": [
+        1300,
+        450
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "A boy who beats him": {
+      "at": [
+        845,
+        889
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 7": {
+      "at": [
+        845,
+        907
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "A boy with a candle": {
+      "at": [
+        995,
+        889
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 2, before dawn": {
+      "at": [
+        995,
+        907
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Twins of two ages": {
+      "at": [
+        326,
+        388
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Nobody grows old in faerie": {
+      "at": [
+        326,
+        406
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "left at an orphanage": {
+      "at": [
+        566.5,
+        458
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Skotos, Bax thinks": {
+      "at": [
+        896,
+        270
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "His silent companion": {
+      "at": [
+        1290,
+        254
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "may be Nicholas": {
+      "at": [
+        1290,
+        272.1
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "The tramp says": {
+      "at": [
+        896,
+        384
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Zwart grew him": {
+      "at": [
+        896,
+        402.1
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Letter 36": {
+      "at": [
+        896,
+        420
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "None of these": {
+      "at": [
+        92,
+        704
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "is kin to Bax": {
+      "at": [
+        92,
+        722.1
+      ],
+      "size": 16.8,
+      "kind": "warning"
+    },
+    "Biddy": {
+      "at": [
+        142,
+        906
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "Ray’s widow": {
+      "at": [
+        142,
+        924
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Kate": {
+      "at": [
+        254,
+        906
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "a policewoman": {
+      "at": [
+        254,
+        924
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Doris": {
+      "at": [
+        424,
+        906
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "Ted’s widow": {
+      "at": [
+        424,
+        924
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Vicki": {
+      "at": [
+        605,
+        906
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "Shell’s wife": {
+      "at": [
+        605,
+        924
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "Shell": {
+      "at": [
+        712.5,
+        906
+      ],
+      "size": 20.6,
+      "kind": "tier"
+    },
+    "an old cellmate": {
+      "at": [
+        712.5,
+        924
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "parent and child": {
+      "at": [
+        131.3,
+        55
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "proves to be": {
+      "at": [
+        116.5,
+        82
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "perhaps": {
+      "at": [
+        102.7,
+        109
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    },
+    "not of this world": {
+      "at": [
+        131.9,
+        136
+      ],
+      "size": 16.8,
+      "kind": "plain"
+    }
+  },
+  "about": {
+    "Nicholas": {
+      "note": "In the story he steals clotheslines and carries a head on a tray. Two families down the river say that a man in black sucks their children’s blood. Nick says that Zwart grew Nicholas first and dismissed him. He gives himself up in exchange for a telephone and calls Bax in the middle of the fight. He names Zwart, George and two ladies as his captors, and Doris tells the same; Madame Orizia claims the capture for herself.",
+      "locator": "Letter 14, pp. 106–107; Letter 28, p. 216; Letter 31, pp. 232–233; Letter 36, pp. 258–259; Letter 38, pp. 268–269; Letter 41, pp. 276–283; Letter 42, pp. 290–291; Letter 43, p. 293"
+    },
+    "Mama": {
+      "note": "She taught Bax good manners and owned a pretty white cat called Winkle. Bax says that without the allowance she left him he would have starved after his release; her attorneys send it. In Letter 14 he tells the lawyer that his parents are dead. Of an adoptive father he says no more than that word.",
+      "locator": "Letter 5, p. 41; Letter 7, p. 48; Letter 14, pp. 102–103; Letter 34, p. 243; Letter 41, p. 275"
+    },
+    "Winkle": {
+      "note": "Emlyn explains that a facefox is a fox who puts on a human face, and says that Ieuan caged one. As a fox she lisps. She calls herself Bax’s familiar. In the forest she bows as Winker Inari, and Madame Orizia tells Bax that she is a fox. Letter 44 says that the pet fox has attached herself to its writer. The compiler’s list of names has Winker and Winkle as two entries.",
+      "locator": "Letter 5, pp. 41–42; Letter 7, pp. 45–47; Letter 8, p. 56; Letter 9, pp. 68–72; Letter 11, pp. 86–88; Letter 20, pp. 140–147; Letter 28, p. 219; Letter 31, p. 230; Letter 36, p. 260; Letter 38, pp. 263–266; Letter 41, pp. 279–284; Letter 44, p. 297; Significant Names, p. 302"
+    },
+    "Bax": {
+      "note": "Bax holds two doctorates and writes with either hand. He tells each reader of his letters something different, so his word needs a second witness. Zwart greets him as a brother sorcerer after the fight at the river. Letter 44 says that he has gone into faerie for good. The compiler calls him a most imaginative liar, and he is legally dead.",
+      "locator": "Letter 1, pp. 9–10; Letter 2, pp. 15–16; Letter 14, pp. 102–103; Letter 20, p. 145; Letter 21, pp. 155–157; Letter 22, pp. 165–168; Letter 23, pp. 177–179; Letter 26, p. 208; Letter 28, p. 217; Letter 31, pp. 228–230; Letter 34, pp. 248–250; Letter 41, pp. 275–285; Letter 44, pp. 295–296; Compiler’s Note, pp. 299–300; Significant Names, p. 301"
+    },
+    "George": {
+      "note": "George tears up Bax’s letters. At the lawyer’s office he strikes a policewoman and is arrested. Out on bail, he opens the trunk of the limousine, chases Nicholas into the house and is lost there for days. He writes of a girl who showed him a land of gold, and demands the house. Later he helps to trap Nicholas. Letter 44, signed with his name, speaks far more gently of Bax and to Millie than George ever did before. The compiler says that George has vanished.",
+      "locator": "Letter 1, p. 9; Letter 16, pp. 113–114; Letter 22, pp. 168–171; Letter 30, p. 223; Letter 31, pp. 231–233; Letter 37, pp. 261–262; Letter 38, pp. 267–270; Letter 41, pp. 282–283; Letter 42, pp. 290–291; Letter 44, pp. 295–297; Compiler’s Note, p. 299; Significant Names, p. 301"
+    },
+    "Millie": {
+      "note": "Millie went to Mount Holyoke, where the other girls made jokes about blondes. She married George on her father’s advice, and says that she took the wrong brother. She trusts her psychic, Madame Orizia, and is lonely in a big house with a maid and a cat. The compiler calls her letters naive and tender.",
+      "locator": "Letter 16, pp. 113–114; Letter 30, pp. 223–224; Letter 33, pp. 237–239; Letter 44, pp. 295–297; Compiler’s Note, pp. 299–300; Significant Names, p. 301"
+    },
+    "Lupine": {
+      "note": "Lupine tells Bax that a leg out of the river was a gift for the boy who calls her. Zwart says that she pledged her soul for the skin. Toby and Winker tear it from her and it is burned. Bax helps her to sit up afterward, her nose bleeding and one arm broken, and Emlyn hopes to win her soul back.",
+      "locator": "Letter 14, pp. 105–106; Letter 18, pp. 129–133; Letter 22, pp. 162–163; Letter 26, p. 202; Letter 41, pp. 276–286; Significant Names, p. 302"
+    },
+    "Doris": {
+      "note": "Doris gives Bax her dead husband’s ring to wear. Bax finds her shrewd rather than clever, and she admits that she wanted the money too. In Letter 40 she calls him and his house crazy and means to move to her brother. Then she finds Ted sitting on her bed in tears, writes that she loves Bax, and helps to hunt Nicholas back into the trunk.",
+      "locator": "Letter 2, p. 14; Letter 5, pp. 32–40; Letter 12, pp. 95–98; Letter 14, pp. 105–108; Letter 15, p. 112; Letter 18, pp. 124–134; Letter 21, p. 156; Letter 28, pp. 213–214; Letter 31, pp. 227–231; Letter 40, pp. 273–274; Letter 42, pp. 289–291; Significant Names, p. 302"
+    },
+    "Vicki": {
+      "note": "Shell gives Vicki Bax’s address and tells her to ask him if she needs some.",
+      "locator": "Letter 6, p. 43; Letter 10, p. 79; Letter 27, p. 210; Letter 32, p. 235"
+    },
+    "Shell": {
+      "note": "Shell calls Bax Prof. He tells him alone of the night he spent in the woods as a boy at summer camp, the greatest of his life. He hopes for another hearing in September. He writes that Bax should cheat in a duel, and thinks that it will never come to one. His nickname “Shotgun” stands in the compiler’s note.",
+      "locator": "Letter 1, pp. 9–10; Letter 6, pp. 43–44; Letter 13, p. 99; Letter 15, p. 112; Letter 24, pp. 197–198; Letter 32, p. 235; Letter 35, p. 253; Letter 39, pp. 271–272; Compiler’s Note, p. 299; Significant Names, p. 302"
+    }
   }
 }

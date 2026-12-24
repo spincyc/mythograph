@@ -3,16 +3,21 @@
   "sheet_id": "sorcerers-house",
   "group": "sorcerers-house",
   "title": "The Sorcerer’s House",
+  "kind": "House",
   "name": "The Black House",
+  "subtitle": "Nine rooms on the first day, forty before long",
+  "kicker": "Gene Wolfe",
   "author": "Gene Wolfe",
   "category": "Fantasy",
   "companion": "sorcerers-house",
-  "lead": true,
   "brief": "docs/briefs/memory.md#sorcerers-house",
-  "reader_question": "What lies inside 1300 Riverpath Road, how do its four vertical strata and three lateral portal realms connect, and who crosses each threshold?",
+  "lead": true,
+  "reader_question": "How does a plain white house of nine rooms come to hold forty, and what do its windows and doors open on?",
   "recommended_form": "elevation",
-  "note": "Cutaway elevation of 1300 Riverpath Road (the Black House), whose interior swells from five bare rooms to forty or more chambers when inhabited. Ground-floor room order, the butler’s pantry helical shaft, the cellar cavern loop, the three-bay garage with six-wheeled limousine AQ1313, and the three eastern portal thresholds follow the letters closely; exact room proportions and exterior grounds are drawn schematically to show vertical alignments.",
+  "idea": "A small white house of nine rooms stands in the middle. The attic, the winding stair, the master bedroom and the cellar that Bax finds later swell out round it until they no longer fit under its roof. Where lawn ought to be, the openings give straight on a forest, on Goldwurm’s Spire and on the ridge where Musashi waits.",
+  "note": "Bax moves into an old white house with nine rooms. Whenever he looks round there are more, and after a while he counts at least forty. One window shows a forest and another a tower that does not stand in Medicine Man.",
   "sources": [
+    "sh-l01",
     "sh-l02",
     "sh-l03",
     "sh-l04",
@@ -20,44 +25,52 @@
     "sh-l07",
     "sh-l08",
     "sh-l09",
+    "sh-l10",
     "sh-l11",
     "sh-l12",
     "sh-l14",
+    "sh-l15",
+    "sh-l16",
     "sh-l17",
     "sh-l18",
+    "sh-l19",
     "sh-l20",
+    "sh-l21",
     "sh-l22",
     "sh-l23",
+    "sh-l25",
     "sh-l26",
     "sh-l28",
+    "sh-l29",
+    "sh-l30",
     "sh-l31",
-    "sh-l35",
+    "sh-l33",
+    "sh-l34",
     "sh-l36",
     "sh-l37",
     "sh-l38",
+    "sh-l40",
     "sh-l41",
     "sh-l42",
     "sh-l43",
     "sh-l44",
-    "sh-compiler"
+    "sh-compiler",
+    "sh-names"
   ],
   "scope": {
     "theater_ids": [
       "black-house"
     ],
     "place_ids": [
-      "bh-mailbox-driveway",
-      "bh-fairy-ring",
-      "bh-garage",
-      "bh-edison-box",
-      "bh-wooded-slope",
-      "bh-river",
+      "mm-black-house",
       "bh-attic",
+      "bh-second-floor",
       "bh-closed-window-room",
       "bh-side-door-stairs",
       "bh-nicks-room",
       "bh-helical-stair",
       "bh-ieuans-bedroom",
+      "bh-ground-floor",
       "bh-front-porch",
       "bh-living-room",
       "bh-dining-room",
@@ -65,133 +78,132 @@
       "bh-kitchen",
       "bh-master-bedroom",
       "bh-laundry-room",
-      "bh-candlelit-room",
       "bh-subterranean-cavern",
+      "bh-candlelit-room",
+      "bh-garage",
+      "bh-limousine",
+      "bh-mailbox-driveway",
+      "bh-fairy-ring",
+      "bh-back-lawn",
+      "bh-wooded-slope",
+      "bh-river",
       "bh-goldwurms-spire",
       "bh-primeval-forest",
       "bh-manjushri-shrine",
-      "bh-det-triannulus",
-      "bh-det-catfish-ring",
-      "bh-det-forged-instructions",
-      "bh-det-fox-sword-pillow",
-      "bh-det-locked-trunk",
-      "bh-det-dragon-screen",
-      "bh-det-needle-spire",
-      "bh-det-attic-coins",
-      "bh-det-wire-cage",
-      "bh-det-dwarf-staple",
       "bh-det-front-stairs",
+      "bh-det-wire-cage",
+      "bh-det-attic-coins",
+      "bh-det-triannulus",
+      "bh-det-dwarf-staple",
+      "bh-det-dragon-screen",
+      "bh-det-locked-trunk",
+      "bh-det-fox-sword-pillow",
+      "bh-det-impossible-lab",
       "bh-det-musashi-ridge",
-      "bh-det-crimson-sunrise",
-      "bh-det-impossible-lab"
-    ],
-    "settlement_place_ids": [
-      "bh-mailbox-driveway",
-      "bh-fairy-ring",
-      "bh-garage",
-      "bh-edison-box",
-      "bh-wooded-slope",
-      "bh-river",
-      "bh-attic",
-      "bh-closed-window-room",
-      "bh-side-door-stairs",
-      "bh-nicks-room",
-      "bh-helical-stair",
-      "bh-ieuans-bedroom",
-      "bh-front-porch",
-      "bh-living-room",
-      "bh-dining-room",
-      "bh-butlers-pantry",
-      "bh-kitchen",
-      "bh-master-bedroom",
-      "bh-laundry-room",
-      "bh-candlelit-room"
-    ],
-    "estimate_place_ids": [
-      "bh-subterranean-cavern",
-      "bh-goldwurms-spire",
-      "bh-primeval-forest",
-      "bh-manjushri-shrine"
+      "bh-det-crimson-sunrise"
     ],
     "detail_place_ids": [
-      "bh-det-triannulus",
-      "bh-det-catfish-ring",
-      "bh-det-forged-instructions",
-      "bh-det-fox-sword-pillow",
-      "bh-det-locked-trunk",
-      "bh-det-dragon-screen",
-      "bh-det-needle-spire",
-      "bh-det-attic-coins",
-      "bh-det-wire-cage",
-      "bh-det-dwarf-staple",
       "bh-det-front-stairs",
+      "bh-det-wire-cage",
+      "bh-det-attic-coins",
+      "bh-det-triannulus",
+      "bh-det-dwarf-staple",
+      "bh-det-dragon-screen",
+      "bh-det-locked-trunk",
+      "bh-det-fox-sword-pillow",
+      "bh-det-impossible-lab",
       "bh-det-musashi-ridge",
-      "bh-det-crimson-sunrise",
-      "bh-det-impossible-lab"
+      "bh-det-crimson-sunrise"
     ],
     "connection_ids": [
       "conn-bh-01",
       "conn-bh-02",
       "conn-bh-03",
-      "conn-bh-04",
       "conn-bh-05",
       "conn-bh-06",
       "conn-bh-07",
-      "conn-bh-08",
       "conn-bh-09",
       "conn-bh-10",
       "conn-bh-11",
       "conn-bh-12",
       "conn-bh-13",
       "conn-bh-14",
-      "conn-bh-15",
       "conn-bh-16",
-      "conn-bh-17",
-      "conn-bh-18",
-      "conn-bh-19",
-      "conn-bh-20",
       "conn-bh-21",
       "conn-bh-22",
       "conn-bh-23",
-      "conn-bh-24",
       "conn-bh-25",
       "conn-bh-26",
       "conn-bh-27",
-      "conn-bh-28",
-      "conn-bh-29",
       "conn-bh-30",
-      "conn-bh-31",
       "conn-bh-32",
-      "conn-bh-33",
-      "conn-bh-34",
-      "conn-bh-35",
-      "conn-bh-36",
-      "conn-bh-37",
       "conn-bh-38",
-      "conn-bh-39",
-      "conn-bh-40",
-      "conn-bh-41",
-      "conn-bh-42",
       "conn-bh-43",
       "conn-bh-44",
-      "conn-bh-45",
       "conn-bh-46",
       "conn-bh-47",
       "conn-bh-48",
-      "conn-bh-49",
       "conn-bh-50",
       "conn-bh-51",
-      "conn-bh-52",
-      "conn-bh-53",
-      "conn-bh-54",
-      "conn-bh-55",
-      "conn-bh-56"
+      "conn-bh-52"
     ],
     "region_ids": [
       "reg-bh-attic-spire",
       "reg-bh-second-floor",
       "reg-bh-ground-portals",
       "reg-bh-cellar-garage"
+    ],
+    "entity_ids": [
+      "bax_dunn",
+      "winkle_winker",
+      "emlyn_black",
+      "ieuan_black",
+      "nick",
+      "toby",
+      "quorn",
+      "nicholas_butler",
+      "doris_griffin",
+      "cathy_ruth",
+      "orizia_pogach",
+      "george_dunn",
+      "kate_finn",
+      "martha_murrey",
+      "musashi"
+    ],
+    "event_ids": [
+      "sh-enters-house",
+      "sh-attic-treetops",
+      "sh-winding-stair",
+      "sh-furnished-rooms",
+      "sh-cellar-search",
+      "sh-spire-kate",
+      "sh-sentinel-stories",
+      "sh-attic-spire",
+      "sh-forest-portal",
+      "sh-orizia-forest",
+      "sh-winker-name",
+      "sh-dragon-screen",
+      "sh-musashi",
+      "sh-manjushri-spire",
+      "sh-candle-boy",
+      "sh-attic-fox",
+      "sh-night-visitor",
+      "sh-garage-limousine",
+      "sh-chained-dwarf",
+      "sh-evict-nick",
+      "sh-cellar-nicholas",
+      "sh-quorn-out",
+      "sh-fox-sword"
+    ],
+    "epistemic_thread_ids": [
+      "rd-how-many-rooms-has-the-black",
+      "rd-why-does-ieuan-break-the-windows",
+      "rd-was-the-forest-a-dream",
+      "rd-who-walked-upstairs-on-the-first",
+      "ep-old-nick-vs-nicholas"
+    ],
+    "system_ids": [
+      "sys-changing-house"
     ]
   },
   "books": [
@@ -201,161 +213,204 @@
       "title": "The Sorcerer’s House",
       "unit": "book",
       "series": "The Sorcerer’s House",
-      "limits": "Covers every indoor, yard, garage, cellar, and portal episode at 1300 Riverpath Road across Letters 2 through 44 and the decade-later Compiler’s Note. External Medicine Man valley journeys appear on the regional sheet.",
+      "limits": "The letters seldom say on which side of the house a room lies, and the rooms do not stay where they were. The arrangement here is a guess, except where one room is said to open into another. How large the house is in the end nobody says.",
       "routes": [
         {
           "itinerary_id": "sorcerers-house/bax_dunn",
-          "major": true,
-          "time": "Letters 2 to 41 · Squatting to sorcerous mastery",
-          "note": "From squatting in five bare rooms to commanding an expanding house of forty chambers, Bax charts every stairwell, hidden shaft, cellar cavern, and outer threshold.",
-          "refs": [
-            "sh-l02",
-            "sh-l04",
-            "sh-l05",
-            "sh-l07",
-            "sh-l09",
-            "sh-l11",
-            "sh-l14",
-            "sh-l18",
-            "sh-l20",
-            "sh-l31",
-            "sh-l35",
-            "sh-l36",
-            "sh-l38",
-            "sh-l41"
-          ]
+          "name": "Bax",
+          "major": true
         },
         {
-          "itinerary_id": "sorcerers-house/winkle_winker"
+          "itinerary_id": "sorcerers-house/winkle_winker",
+          "name": "Winkle and Winker",
+          "major": true
         },
         {
-          "itinerary_id": "sorcerers-house/zwart_black",
-          "major": true,
-          "time": "Letters 17 to 42 · Master sorcerer in disguise",
-          "note": "Disguised as a limping tramp on a forked crutch-staff, the house’s true builder quietly reclaims his rooms, installs appliances, swaps windows, and traps Nicholas.",
-          "refs": [
-            "sh-l17",
-            "sh-l18",
-            "sh-l20",
-            "sh-l36",
-            "sh-l41",
-            "sh-l42"
-          ]
+          "itinerary_id": "sorcerers-house/emlyn_black",
+          "name": "Emlyn"
         },
         {
-          "itinerary_id": "sorcerers-house/george_dunn",
-          "major": false,
-          "time": "Letters 31 to 44 & Compiler’s Note · Confrontation and aftermath",
-          "note": "Arriving skeptical after bail, George unstraps Nicholas’s trunk, inspects the flintlock pistol case, issues a woods duel, and leaves a contested legacy.",
-          "refs": [
-            "sh-l31",
-            "sh-l36",
-            "sh-l37",
-            "sh-l41",
-            "sh-l42",
-            "sh-l44",
-            "sh-compiler"
-          ]
+          "itinerary_id": "sorcerers-house/ieuan_black",
+          "name": "Ieuan"
         },
         {
-          "itinerary_id": "sorcerers-house/emlyn_black"
-        },
-        {
-          "itinerary_id": "sorcerers-house/ieuan_black"
-        },
-        {
-          "itinerary_id": "sorcerers-house/quorn"
-        },
-        {
-          "itinerary_id": "sorcerers-house/nicholas_butler",
-          "major": false,
-          "time": "Letters 14 to 42 · Trough-grown vampire butler",
-          "note": "Kept separate from Zwart Black, the skeletal homunculus sealed inside AQ1313’s rear trunk breaks loose on George’s arrival before being cornered and locked back inside.",
-          "refs": [
-            "sh-l14",
-            "sh-l28",
-            "sh-l31",
-            "sh-l36",
-            "sh-l41",
-            "sh-l42"
-          ]
+          "itinerary_id": "sorcerers-house/nick",
+          "name": "Nick"
         },
         {
           "itinerary_id": "sorcerers-house/doris_griffin",
-          "major": false,
-          "time": "Letters 5 to 42 · Country Hill realtor and ally",
-          "note": "Shrewd tattooed realtor Doris picks Bax up along the driveway, braves spiders and a giant rat in the cellar abyss, and returns armed to help lock Nicholas’s trunk.",
-          "refs": [
-            "sh-l05",
-            "sh-l12",
-            "sh-l31",
-            "sh-l41",
-            "sh-l42"
-          ]
+          "name": "Doris"
         },
         {
           "itinerary_id": "sorcerers-house/orizia_pogach",
-          "major": false,
-          "time": "Letters 20 to 43 · Astral psychic and claimant",
-          "note": "Combining genuine astral sight with shameless invoicing, Madame Orizia crosses the bedroom portal in trance, survives Quorn’s cellar, and joins the trunk capture before billing solo credit.",
-          "refs": [
-            "sh-l20",
-            "sh-l31",
-            "sh-l41",
-            "sh-l42",
-            "sh-l43"
-          ]
+          "name": "Madame Orizia"
         },
         {
-          "itinerary_id": "sorcerers-house/cathy_ruth",
-          "major": false,
-          "time": "Letters 12 to 31 · Sentinel reporter",
-          "note": "Medicine Man Sentinel reporter Cathy Ruth fences with Bax in the parlor, rashly returns for a solo tour, endures Quorn’s cellar captivity, and escapes to emergency care.",
-          "refs": [
-            "sh-l12",
-            "sh-l26",
-            "sh-l31"
-          ]
+          "itinerary_id": "sorcerers-house/quorn",
+          "name": "Quorn"
+        },
+        {
+          "itinerary_id": "sorcerers-house/george_dunn",
+          "name": "George"
         },
         {
           "itinerary_id": "sorcerers-house/kate_finn",
-          "major": false,
-          "time": "Letters 11 & 38 · Patrol officer and ally",
-          "note": "Driving Bax home on Star Paxton’s murder night, young Officer Kate Finn returns off-duty per Manjushri’s oracle to inspect the expanding house and Goldwurm’s Spire.",
-          "refs": [
-            "sh-l11",
-            "sh-l38"
-          ]
+          "name": "Kate Finn"
         }
       ]
     }
   ],
-  "headings": [
+  "tours": [
     {
-      "id": "bh-title-1",
-      "text": "1300 RIVERPATH ROAD",
-      "kind": "chamber"
+      "id": "house-grows",
+      "work_id": "sorcerers-house",
+      "name": "How the house grows",
+      "major": true,
+      "note": "Bax counts nine rooms when he moves in. The attic is too large for the roof, a stair turns up behind the pantry, and a longer hall leads to a bedroom that he has hardly looked at. At last Martha tells him why.",
+      "stops": [
+        {
+          "id": "grows/enters-house",
+          "event_id": "sh-enters-house"
+        },
+        {
+          "id": "grows/attic-treetops",
+          "event_id": "sh-attic-treetops"
+        },
+        {
+          "id": "grows/winding-stair",
+          "event_id": "sh-winding-stair"
+        },
+        {
+          "id": "grows/furnished-rooms",
+          "event_id": "sh-furnished-rooms"
+        },
+        {
+          "id": "grows/cellar-search",
+          "event_id": "sh-cellar-search"
+        },
+        {
+          "id": "grows/spire-kate",
+          "event_id": "sh-spire-kate"
+        },
+        {
+          "id": "grows/sentinel-stories",
+          "event_id": "sh-sentinel-stories"
+        }
+      ]
     },
     {
-      "id": "bh-title-2",
-      "text": "VAST SUBTERRANEAN CAVERN",
-      "kind": "chamber"
+      "id": "house-openings",
+      "work_id": "sorcerers-house",
+      "name": "What the windows and doors open on",
+      "major": true,
+      "note": "Treetops, a tower, a forest of huge old trees, and by night a road between flooded fields. Kate Finn is the first guest from town who sees the tower too.",
+      "stops": [
+        {
+          "id": "opens/attic-treetops",
+          "event_id": "sh-attic-treetops"
+        },
+        {
+          "id": "opens/attic-spire",
+          "event_id": "sh-attic-spire"
+        },
+        {
+          "id": "opens/forest-portal",
+          "event_id": "sh-forest-portal"
+        },
+        {
+          "id": "opens/winker-name",
+          "event_id": "sh-winker-name",
+          "locator": "Letter 20, pp. 145–147",
+          "note": "Madame Orizia comes groping in a trance and cannot see Bax until he takes her arm. A fox barks, and the girl comes with powdered face and high shoes. She is Winker Inari. Madame Orizia calls her his pet, and a fox."
+        },
+        {
+          "id": "opens/dragon-screen",
+          "event_id": "sh-dragon-screen"
+        },
+        {
+          "id": "opens/musashi",
+          "event_id": "sh-musashi"
+        },
+        {
+          "id": "opens/manjushri-spire",
+          "event_id": "sh-manjushri-spire"
+        },
+        {
+          "id": "opens/spire-kate",
+          "event_id": "sh-spire-kate"
+        }
+      ]
     },
     {
-      "id": "bh-title-3",
-      "text": "ENDLESS TREETOPS & GOLDWURM’S SPIRE",
-      "kind": "region"
+      "id": "house-tenants",
+      "work_id": "sorcerers-house",
+      "name": "The empty house is full",
+      "note": "Bax believes that he lives alone. Then he meets a boy, a caged fox, a girl by the fire, a chained dwarf and an old man with a dog. The last one lies in the trunk of the car.",
+      "stops": [
+        {
+          "id": "tenants/candle-boy",
+          "event_id": "sh-candle-boy"
+        },
+        {
+          "id": "tenants/attic-fox",
+          "event_id": "sh-attic-fox"
+        },
+        {
+          "id": "tenants/night-visitor",
+          "event_id": "sh-night-visitor"
+        },
+        {
+          "id": "tenants/garage-limousine",
+          "event_id": "sh-garage-limousine"
+        },
+        {
+          "id": "tenants/chained-dwarf",
+          "event_id": "sh-chained-dwarf"
+        },
+        {
+          "id": "tenants/evict-nick",
+          "event_id": "sh-evict-nick"
+        },
+        {
+          "id": "tenants/cellar-nicholas",
+          "event_id": "sh-cellar-nicholas"
+        }
+      ]
     },
     {
-      "id": "bh-title-4",
-      "text": "PRIMEVAL FAERIE FOREST",
-      "kind": "forest"
-    },
-    {
-      "id": "bh-title-5",
-      "text": "MOONLESS JAPAN & CRIMSON SEA",
-      "kind": "region"
+      "id": "house-cellar",
+      "work_id": "sorcerers-house",
+      "name": "The night in the cellar",
+      "note": "Bax and Doris go down to look for Cathy Ruth and cannot find the way back. They come out by another stair, into a room where the dwarf is waiting.",
+      "stops": [
+        {
+          "id": "cellar/cellar-search",
+          "event_id": "sh-cellar-search"
+        },
+        {
+          "id": "cellar/quorn-out",
+          "event_id": "sh-quorn-out"
+        },
+        {
+          "id": "cellar/fox-sword",
+          "event_id": "sh-fox-sword"
+        },
+        {
+          "id": "cellar/cellar-nicholas",
+          "event_id": "sh-cellar-nicholas"
+        }
+      ]
     }
   ],
-  "scale_label": "1300 Riverpath · 4 strata & 3 portals"
+  "wording": {
+    "captions": {
+      "nine-rooms": "Nine rooms on the first day",
+      "attic": "The attic is larger than the house",
+      "spire": "Kate Finn sees the tower too",
+      "screen": "Behind the screen, a road at night",
+      "cellar": "They cannot find the stair again",
+      "trunk": "Something scratches inside the trunk",
+      "forty": "Then at least forty"
+    }
+  }
 }

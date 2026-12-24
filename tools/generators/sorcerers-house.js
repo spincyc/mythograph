@@ -5,7 +5,7 @@
 //   1. sorcerers-house              (elevation cutaway + 3 eastern portal realms)
 //   2. sorcerers-house-medicine-man (inland Midwestern river valley land map)
 //   3. sorcerers-house-genealogy    (42-person bloodlines, masks, homunculi & mortal circle)
-//   4. sorcerers-house-timeline     (triple chronology: reading order, story time & faerie dilation)
+//   4. sorcerers-house-timeline     (what happened before the letters, and the letter that tells of it)
 //   5. sorcerers-house-letters      (44-letter provenance, split-testimony & Letter 44 tribunal board)
 "use strict";
 
