@@ -38,7 +38,10 @@
           "refs": [
             "dr-ch07",
             "dr-ch08"
-          ]
+          ],
+          "allow": {
+            "join": "Only invoices tell how the boxes came from the castle to Varna."
+          }
         },
         {
           "from": {
@@ -56,7 +59,10 @@
             "dr-ch08",
             "dr-ch19",
             "dr-ch20"
-          ]
+          ],
+          "allow": {
+            "join": "The railway carried the boxes from Whitby to London, where the carter took them."
+          }
         },
         {
           "from": {
@@ -73,7 +79,10 @@
           "refs": [
             "dr-ch22",
             "dr-ch23"
-          ]
+          ],
+          "allow": {
+            "join": "Dracula had spread boxes from Carfax to three more houses in between."
+          }
         },
         {
           "from": {
@@ -91,7 +100,10 @@
             "dr-ch24",
             "dr-ch26",
             "dr-ch27"
-          ]
+          ],
+          "allow": {
+            "join": "The last box got away from the hunters, who never held it."
+          }
         }
       ],
       "final_state": "49 sterilized in London; box #50 opened below Castle Dracula at sunset",
@@ -138,7 +150,10 @@
           "note": "Dracula torches originals while escaping.",
           "refs": [
             "dr-ch21"
-          ]
+          ],
+          "allow": {
+            "join": "The originals lay in Seward’s study while Mina’s copies were in use."
+          }
         },
         {
           "from": {
@@ -146,8 +161,8 @@
             "kind": "group"
           },
           "to": {
-            "label": "Jonathan Harker (+7 yrs)",
-            "kind": "group"
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker (+7 yrs)"
           },
           "event": "sole safe duplicate endures",
           "locator": "Ch. 22, Closing Note",
@@ -155,7 +170,10 @@
           "refs": [
             "dr-ch22",
             "dr-note"
-          ]
+          ],
+          "allow": {
+            "join": "This step follows the copy in the safe, not the burned papers."
+          }
         }
       ],
       "final_state": "Preserved as copies inside the Harkers' safe",
@@ -177,8 +195,8 @@
             "label": "Jonathan Harker"
           },
           "to": {
-            "label": "Mina Harker (Buda-Pesth)",
-            "kind": "group"
+            "id": "mina-harker",
+            "label": "Mina Harker (Buda-Pesth)"
           },
           "event": "sealed with blue ribbon and ring",
           "locator": "Ch. 9",
@@ -189,8 +207,8 @@
         },
         {
           "from": {
-            "label": "Mina Harker (Exeter)",
-            "kind": "group"
+            "id": "mina-harker",
+            "label": "Mina Harker (Exeter)"
           },
           "to": {
             "id": "van-helsing",

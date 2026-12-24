@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
+const map = require("../atlas/cartography");
 const { review, strokes } = require("../tools/review");
 const { measure, evaluate, floors, integrity, genealogyComponents, trackBSources, unionLinkCount } = require("../tools/depth");
 const { weakDomain, weakLinks } = require("../tools/citation-domains");
@@ -54,7 +55,7 @@ test("review.js strokes() samples SVG arc (A/a) and smooth Bezier (S/s, T/t) cur
   assert.ok(smoothQ.some(([, y]) => y < -20), "reflected T segment must curve into negative y");
 });
 
-test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catches vertical link risers slicing labels", () => {
+test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catches vertical link risers slicing labels", (t) => {
   const [scTl] = compile({ ids: ["solar-cycle-timeline"] }).worlds;
   const scFindings = review(scTl);
   assert.deepEqual(scFindings.filter(f => f.level === "must"), [], "solar-cycle-timeline has zero MUST FIX findings");
@@ -79,87 +80,91 @@ test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catche
   assert.ok(linkHits.length > 0, "reviewTimeline must detect vertical link risers slicing event _labelBox");
   assert.ok(linkHits.every(f => f.level === "look"), "timeline link-slice check emits as look");
 
-  // Two events at the same timestamp/track do NOT false-collide at zoom 1 when one is gated to minZoom > 1.
-  const [pfTl] = compile({ ids: ["pirate-freedom-timeline"] }).worlds;
-  const withZoomed = structuredClone(pfTl);
-  const baseEv = withZoomed.geography.events.find(e => (e.minZoom ?? 1) <= 1);
-  withZoomed.geography.events.push({
-    ...structuredClone(baseEv),
-    id: "wave0-zoom-only-detail",
-    name: "Zoom-Only Detail Event",
-    minZoom: 2.2,
-  });
-  const zFindings = review(withZoomed);
-  assert.ok(
-    !zFindings.some(f => f.kind === "Timeline label overlap" && f.what.includes("Zoom-Only Detail Event")),
-    "minZoom > 1 event must not trigger zoom-1 Timeline label overlap",
-  );
+  // Two names in one spot are an overlap, unless one of them is shown only from a closer zoom.
+  const crowded = minZoom => {
+    const copy = structuredClone(scTl);
+    const base = copy.geography.events.find(e => (e.minZoom ?? 1) <= 1);
+    copy.geography.events.push({ ...structuredClone(base), id: "wave0-zoom-only-detail", name: "Zoom-Only Detail Event", minZoom });
+    // The layout would move the two apart, so the test puts the second name back on the first.
+    const plateOf = map.plate;
+    const lay = t.mock.method(map, "plate", (...args) => {
+      const plate = plateOf(...args);
+      const events = plate.geom.events, detail = events.find(e => e.id === "wave0-zoom-only-detail");
+      const { _labelBox, _lineBoxes, _hidden } = events.find(e => e.id === base.id);
+      Object.assign(detail, { _labelBox, _lineBoxes, _hidden });
+      return plate;
+    });
+    const hits = review(copy).filter(f => f.kind === "Timeline label overlap" && f.what.includes("Zoom-Only Detail Event"));
+    lay.mock.restore();
+    return hits;
+  };
+  assert.ok(crowded(1).length > 0, "two names in one spot must be reported when both show at zoom 1");
+  assert.deepEqual(crowded(2.2), [], "minZoom > 1 event must not trigger zoom-1 Timeline label overlap");
 });
 
 test("review.js detects zoom-1 orphans, exterior perimeter detours, cartouche-on-roof collisions, and board link/card issues", () => {
   const { worlds } = compile({
     ids: [
-      "wizard-knight-genealogy",
-      "sorcerers-house-genealogy",
+      "black-company-genealogy",
       "solar-cycle-genealogy",
-      "sorcerers-house",
+      "gormenghast",
       "iran-turan",
     ],
   });
   const byId = new Map(worlds.map(w => [w.id, w]));
 
-  // 1. Remediated wizard-knight-genealogy clears zoom-1 orphans and hidden edges; mutating edges to minZoom > 1 triggers both gates.
-  const wkGen = byId.get("wizard-knight-genealogy");
-  const wkFindings = review(wkGen);
-  assert.deepEqual(wkFindings.filter(f => f.level === "must"), []);
-  assert.ok(!wkFindings.some(f => f.kind === "Zoom-1 orphan nodes"), "remediated wizard-knight-genealogy has zero zoom-1 orphans");
-  assert.ok(!wkFindings.some(f => f.kind === "Hidden genealogy edges"), "remediated wizard-knight-genealogy has zero hidden-edge warnings");
+  // 1. solar-cycle-genealogy has no orphans at zoom 1 and no hidden edges; mutating edges to minZoom > 1 triggers both gates.
+  const scGen = byId.get("solar-cycle-genealogy");
+  const scGenFindings = review(scGen);
+  assert.deepEqual(scGenFindings.filter(f => f.level === "must"), []);
+  assert.ok(!scGenFindings.some(f => f.kind === "Zoom-1 orphan nodes"), "solar-cycle-genealogy has zero zoom-1 orphans");
+  assert.ok(!scGenFindings.some(f => f.kind === "Hidden genealogy edges"), "solar-cycle-genealogy has zero hidden-edge warnings");
 
-  const brokenWk = structuredClone(wkGen);
-  for (const e of brokenWk.geography.edges) e.minZoom = 2.0;
-  const brokenWkFindings = review(brokenWk);
-  const orphanHit = brokenWkFindings.find(f => f.kind === "Zoom-1 orphan nodes");
-  const hiddenHit = brokenWkFindings.find(f => f.kind === "Hidden genealogy edges");
+  const brokenScg = structuredClone(scGen);
+  for (const e of brokenScg.geography.edges) e.minZoom = 2.0;
+  const brokenScgFindings = review(brokenScg);
+  const orphanHit = brokenScgFindings.find(f => f.kind === "Zoom-1 orphan nodes");
+  const hiddenHit = brokenScgFindings.find(f => f.kind === "Hidden genealogy edges");
   assert.ok(orphanHit && orphanHit.level === "look", "detects zoom-1 orphans when edges are hidden behind minZoom > 1");
   assert.ok(hiddenHit && hiddenHit.level === "look", "detects >40% hidden minZoom > 1 edges on mutated genealogy");
 
-  // 2. Remediated sorcerers-house-genealogy clears perimeter wire detours (and solar-cycle-genealogy stays clean);
-  // routing an edge outside the card frame triggers Perimeter wire detour as look.
-  const shGen = byId.get("sorcerers-house-genealogy");
-  const shgFindings = review(shGen);
-  assert.deepEqual(shgFindings.filter(f => f.level === "must"), []);
-  assert.ok(!shgFindings.some(f => f.kind === "Perimeter wire detour"), "remediated sorcerers-house-genealogy has zero perimeter detours");
-  const scgFindings = review(byId.get("solar-cycle-genealogy"));
-  assert.ok(!scgFindings.some(f => f.kind === "Perimeter wire detour"), "does not false-flag normal curves on solar-cycle-genealogy");
+  // 2. Normal curves are no perimeter detours; routing an edge outside the card frame triggers Perimeter wire detour as look.
+  const bcGen = byId.get("black-company-genealogy");
+  const bcgFindings = review(bcGen);
+  assert.deepEqual(bcgFindings.filter(f => f.level === "must"), []);
+  assert.ok(!bcgFindings.some(f => f.kind === "Perimeter wire detour"), "black-company-genealogy has zero perimeter detours");
+  assert.ok(!scGenFindings.some(f => f.kind === "Perimeter wire detour"), "does not false-flag normal curves on solar-cycle-genealogy");
 
-  const brokenShg = structuredClone(shGen);
-  const maxY = Math.max(...brokenShg.geography.nodes.map(n => n.at[1]));
-  const bottomNodes = brokenShg.geography.nodes
+  const brokenBcg = structuredClone(bcGen);
+  const maxY = Math.max(...brokenBcg.geography.nodes.map(n => n.at[1]));
+  const bottomNodes = brokenBcg.geography.nodes
     .filter(n => Math.abs(n.at[1] - maxY) < 20)
     .sort((a, b) => a.at[0] - b.at[0]);
   const firstBottom = bottomNodes[0], lastBottom = bottomNodes.at(-1);
   const detourY = maxY + 100;
-  brokenShg.geography.edges.push({
+  brokenBcg.geography.edges.push({
     from: firstBottom.id,
     to: lastBottom.id,
     kind: "kin",
     via: [[firstBottom.at[0], detourY], [lastBottom.at[0], detourY]],
-    locator: "Letter 1",
+    locator: "Synthetic test",
     refs: [0],
   });
-  const detourHit = review(brokenShg).find(f => f.kind === "Perimeter wire detour");
+  const detourHit = review(brokenBcg).find(f => f.kind === "Perimeter wire detour");
   assert.ok(detourHit && detourHit.level === "look", "detects exterior perimeter wire detours on mutated genealogy");
   assert.match(detourHit.what, /outside the card frame/);
 
-  // 3. Remediated sorcerers-house clears cartouche-over-structure; moving the cartouche onto the roof triggers it as look.
-  const sh = byId.get("sorcerers-house");
-  const shFindings = review(sh);
-  assert.deepEqual(shFindings.filter(f => f.level === "must"), []);
-  assert.ok(!shFindings.some(f => f.kind === "Cartouche over structure"), "remediated sorcerers-house clears cartouche over structure");
+  // 3. gormenghast keeps its cartouche off the walls; moving the cartouche onto its highest roof triggers the check as look.
+  const castle = byId.get("gormenghast");
+  const castleFindings = review(castle);
+  assert.deepEqual(castleFindings.filter(f => f.level === "must"), []);
+  assert.ok(!castleFindings.some(f => f.kind === "Cartouche over structure"), "gormenghast has no cartouche over a structure");
 
-  const brokenSh = structuredClone(sh);
-  brokenSh.geography.cartouche = [666, 249];
-  const cartHit = review(brokenSh).find(f => f.kind === "Cartouche over structure");
+  const brokenCastle = structuredClone(castle);
+  const span = (s, i) => [Math.min(...s.points.map(q => q[i])), Math.max(...s.points.map(q => q[i]))];
+  const roof = castle.geography.structures.filter(s => s.kind === "roof").sort((a, b) => span(a, 1)[0] - span(b, 1)[0])[0];
+  brokenCastle.geography.cartouche = [0, 1].map(i => Math.round((span(roof, i)[0] + span(roof, i)[1]) / 2));
+  const cartHit = review(brokenCastle).find(f => f.kind === "Cartouche over structure");
   assert.ok(cartHit && cartHit.level === "look", "detects cartouche-on-roof collision on mutated elevation");
   assert.match(cartHit.what, /roof/);
 

@@ -122,6 +122,10 @@ test("the fourth Zafón arc includes Alicia’s investigation and the epilogue",
 
 test("Chris’s reconstructed chronology leaves the year of departure open", () => {
   const { geo, books } = sheet("pirate-freedom-timeline");
-  assert.match(books[0].limits, /1671.*1692/);
+  // He plans to go back, and he names no year for it. Neither does the sheet.
+  const plan = geo.events.find((e) => e.id === "pf-ignacio-plan");
+  assert.match(plan.name, /means to do/);
+  assert.doesNotMatch(plan.date, /\d{4}/);
+  assert.match(books[0].limits, /names no year/);
   assert.doesNotMatch(JSON.stringify([geo, books]), /1679/);
 });

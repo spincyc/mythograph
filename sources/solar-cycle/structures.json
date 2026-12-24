@@ -30,8 +30,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Tall Pelerine Mother -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Tall Pelerine Mother -> Severian"
           },
           "event": "recovered",
           "locator": "NS1 Ch. 18, pp. 138–139",
@@ -47,8 +47,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Mirror-armored praetorians -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Mirror-armored praetorians -> Severian"
           },
           "event": "confiscated_and_recovered",
           "locator": "NS2 Ch. 14, p. 358; Ch. 20, p. 406",
@@ -65,8 +65,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Hetman -> Lake islanders -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Hetman -> Lake islanders -> Severian"
           },
           "event": "seized_and_restored",
           "locator": "NS3 Ch. 29–31, pp. 188–202",
@@ -122,8 +122,8 @@
             "kind": "place"
           },
           "to": {
-            "label": "Severian’s sabretache",
-            "kind": "group"
+            "id": "severian",
+            "label": "Severian’s sabretache"
           },
           "event": "vanished_and_planted",
           "locator": "NS1 Ch. 18, p. 140; Ch. 31, p. 228",
@@ -139,8 +139,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Baldanders -> Lake Diuturna rocks -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Baldanders -> Lake Diuturna rocks -> Severian"
           },
           "event": "cast_and_shattered",
           "locator": "NS3 Ch. 35, p. 225; Ch. 38, p. 239",
@@ -157,8 +157,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Pelerine lazaret -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Pelerine lazaret -> Severian"
           },
           "event": "surrendered_and_returned",
           "locator": "NS4 Ch. 8, pp. 288–291",
@@ -173,8 +173,8 @@
             "kind": "group"
           },
           "to": {
-            "label": "Dorcas’s leather pouch -> Severian",
-            "kind": "group"
+            "id": "severian",
+            "label": "Dorcas’s leather pouch -> Severian"
           },
           "event": "replaced_with_rose_thorn",
           "locator": "NS4 Ch. 31, p. 441; NS5 Ch. 6, Ch. 20",
@@ -183,7 +183,10 @@
             "ns4-ch31",
             "ns5-ch06",
             "ns5-ch20"
-          ]
+          ],
+          "allow": {
+            "join": "A thorn from the dune takes the place of the first Claw here."
+          }
         },
         {
           "from": {
@@ -263,8 +266,8 @@
             "label": "Severian"
           },
           "to": {
-            "label": "Severian (roadside readings & lazaret draft)",
-            "kind": "group"
+            "id": "severian",
+            "label": "Severian (roadside readings & lazaret draft)"
           },
           "event": "carried_and_annotated",
           "locator": "NS2 Ch. 16, p. 375; NS3 Ch. 6, p. 41; NS4 Ch. 18, p. 352",
@@ -346,7 +349,10 @@
           "note": "Recopied from memory in Severian’s starship cabin, locked in lead, and fused seamless with a dialed-down pistol.",
           "refs": [
             "ns5-ch01"
-          ]
+          ],
+          "allow": {
+            "join": "Severian writes a second copy from memory while the first stays with Ultan."
+          }
         },
         {
           "from": {
@@ -363,7 +369,10 @@
           "refs": [
             "ns5-ch02"
           ],
-          "scene_id": "scn-sc-tzadkiel-ship"
+          "scene_id": "scn-sc-tzadkiel-ship",
+          "allow": {
+            "join": "Severian had sealed the coffer himself and still held it."
+          }
         },
         {
           "from": {
@@ -432,7 +441,10 @@
           "refs": [
             "ns3-ch16",
             "ns3-ch17"
-          ]
+          ],
+          "allow": {
+            "join": "This step follows a living beast, not the drug taken from one."
+          }
         },
         {
           "from": {
@@ -451,7 +463,10 @@
             "ns4-ch29",
             "ns4-ch31",
             "ns4-ch34"
-          ]
+          ],
+          "allow": {
+            "join": "The Autarch’s phial is a supply of its own, not the banquet’s."
+          }
         }
       ],
       "final_state": "Empty succession phial hung on Severian’s neck while Thecla and past Autarchs persist inside his mind.",
@@ -506,7 +521,10 @@
             "ns4-ch04",
             "ns4-ch30",
             "ns4-ch35"
-          ]
+          ],
+          "allow": {
+            "join": "Hethor’s mirrors are others of the same kind, not Father Inire’s."
+          }
         },
         {
           "from": {
@@ -524,7 +542,10 @@
             "ns4-appendix",
             "ns5-ch01",
             "ns5-ch04"
-          ]
+          ],
+          "allow": {
+            "join": "The ship’s sails are a third set of mirrors with other makers."
+          }
         }
       ],
       "final_state": "Mirror-sail physics powers Tzadkiel’s starship across Briah while earthly mirrors anchor imperial statecraft.",
@@ -548,12 +569,12 @@
       "transitions": [
         {
           "from": {
-            "label": "Villa guest -> Hyacinth",
-            "kind": "group"
+            "id": "hyacinth",
+            "label": "Villa guest -> Hyacinth"
           },
           "to": {
-            "label": "Doctor Crane -> Patera Silk",
-            "kind": "group"
+            "id": "patera-silk",
+            "label": "Doctor Crane -> Patera Silk"
           },
           "event": "smuggled",
           "locator": "LS1 Ch. 6–8, Ch. 11",
@@ -571,8 +592,8 @@
             "label": "Patera Silk"
           },
           "to": {
-            "label": "Maytera Mint -> SilkHorn",
-            "kind": "group"
+            "id": "silkhorn",
+            "label": "Maytera Mint -> SilkHorn"
           },
           "event": "tossed_in_uprising_and_returned",
           "locator": "LS3 Ch. 3–4; SS3 Ch. 16–17, Ch. 20",
@@ -604,7 +625,10 @@
             "ls1-ch09",
             "ls4-ch06",
             "ls4-ch14"
-          ]
+          ],
+          "allow": {
+            "join": "This step follows the voided cross, the second thing in the chain."
+          }
         }
       ],
       "final_state": "Azoth defends New Viron across three worlds; voided cross stands exposed as a founding-era electrical tool.",
@@ -663,7 +687,10 @@
             "ls3-ch01",
             "ls3-ch02",
             "ls3-ch04"
-          ]
+          ],
+          "allow": {
+            "join": "The window and glass here are not the ones at Orchid’s house."
+          }
         },
         {
           "from": {
@@ -683,7 +710,10 @@
             "ls4-ch09",
             "ls4-ch10",
             "ls4-ch15"
-          ]
+          ],
+          "allow": {
+            "join": "This step follows the gods in Mainframe, whom every window can show."
+          }
         },
         {
           "from": {
@@ -700,7 +730,10 @@
           "refs": [
             "ss3-ch16",
             "ss3-ch20"
-          ]
+          ],
+          "allow": {
+            "join": "New Viron builds a window of its own after the links are cut."
+          }
         }
       ],
       "final_state": "Mainframe departs aboard the repaired Whorl while New Viron’s unfinished Window stays dark on Blue.",
@@ -732,8 +765,8 @@
             "label": "General Saba"
           },
           "to": {
-            "label": "Vironese mutineers -> General Saba",
-            "kind": "group"
+            "id": "general-saba",
+            "label": "Vironese mutineers -> General Saba"
           },
           "event": "sabotaged_and_flown_to_mainframe",
           "locator": "LS4 Ch. 14–16",
@@ -761,7 +794,10 @@
             "ls2-ch10",
             "ls4-ch16",
             "ls4-my-defense"
-          ]
+          ],
+          "allow": {
+            "join": "The landers are other craft than General Saba’s airship."
+          }
         },
         {
           "from": {
@@ -782,7 +818,10 @@
             "ss3-ch16",
             "ss3-ch18",
             "ss3-afterword"
-          ]
+          ],
+          "allow": {
+            "join": "These are later landers, found at Pajarocu and Gaon long after the exodus."
+          }
         }
       ],
       "final_state": "Most Blue landers gutted for scrap; voyagers sail for Pajarocu’s last craft as the Whorl dims into space.",
@@ -832,8 +871,8 @@
             "kind": "group"
           },
           "to": {
-            "label": "SilkHorn (Gaon, Blanko & Dorp)",
-            "kind": "group"
+            "id": "silkhorn",
+            "label": "SilkHorn (Gaon, Blanko & Dorp)"
           },
           "event": "drafted_in_three_volumes",
           "locator": "SS1 Ch. 1, Ch. 8, Ch. 15–16; SS2 Ch. 22, Ch. 25; SS3 Ch. 1, Ch. 11–12",
@@ -897,8 +936,8 @@
             "kind": "group"
           },
           "to": {
-            "label": "Patera Silk -> Auk & Chenille -> SilkHorn",
-            "kind": "group"
+            "id": "silkhorn",
+            "label": "Patera Silk -> Auk & Chenille -> SilkHorn"
           },
           "event": "spared_and_reunited",
           "locator": "LS1 Ch. 2, Ch. 8–9; LS3 Ch. 4; SS1 Ch. 14–15",
@@ -928,7 +967,10 @@
             "ls3-ch02",
             "ss3-ch16",
             "ss3-ch20"
-          ]
+          ],
+          "allow": {
+            "join": "This step follows the book, the second thing in the chain."
+          }
         },
         {
           "from": {
@@ -947,7 +989,10 @@
             "ss3-ch17",
             "ss3-ch19",
             "ss3-afterword"
-          ]
+          ],
+          "allow": {
+            "join": "The chain turns back to Oreb, who was with SilkHorn in New Viron."
+          }
         }
       ],
       "final_state": "Oreb sails out aboard the Seanettle with Silk; the scorched Sun Street scripture stays in New Viron.",
@@ -974,8 +1019,8 @@
             "label": "Maytera Rose"
           },
           "to": {
-            "label": "Chem Maytera Marble",
-            "kind": "group"
+            "id": "maytera-marble",
+            "label": "Chem Maytera Marble"
           },
           "event": "salvaged_and_merged",
           "locator": "LS2 Ch. 11; LS3 Ch. 4, Ch. 10; LS4 Ch. 11",
@@ -1005,16 +1050,19 @@
             "ls4-ch16",
             "ss1-ch03",
             "ss1-ch04"
-          ]
+          ],
+          "allow": {
+            "join": "Marble wore Rose’s hand to Blood’s villa, where this step begins."
+          }
         },
         {
           "from": {
-            "label": "Chem Olivine",
-            "kind": "group"
+            "id": "olivine",
+            "label": "Chem Olivine"
           },
           "to": {
-            "label": "SilkHorn -> Maytera Marble",
-            "kind": "group"
+            "id": "maytera-marble",
+            "label": "SilkHorn -> Maytera Marble"
           },
           "event": "eye_restored",
           "locator": "SS3 Ch. 10, Ch. 15, Afterword",
@@ -1023,7 +1071,10 @@
             "ss3-ch10",
             "ss3-ch15",
             "ss3-afterword"
-          ]
+          ],
+          "allow": {
+            "join": "The eye comes from Olivine, not from Rose’s parts."
+          }
         }
       ],
       "final_state": "Sight restored via Olivine’s eye; an iron-faced old sibyl sails with Silk toward Pajarocu and Viron.",

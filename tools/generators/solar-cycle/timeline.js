@@ -20,6 +20,7 @@ const {
   eventActors,
 } = require("./common");
 const { tagSheet } = require("../../kit/source");
+const { EVENT_SIGN } = require("../../kit/timeline");
 
 const SHEET_ID = "solar-cycle-timeline";
 
@@ -372,7 +373,7 @@ function generate(outBase) {
       segment: ev.era_id,
       track: ev.track_id,
       date: ev.calendar_date,
-      kind: ev.kind,
+      kind: EVENT_SIGN[ev.kind],
       books: ev.books,
       ...(evActors.length ? { actors: evActors } : {}),
       ...(ev.major ? { major: true } : {}),
