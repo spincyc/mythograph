@@ -25,7 +25,12 @@ function checkRoute(reader, world, hash, target) {
   assert.equal(worldId, world.id, hash);
   assert.equal(reader.formatHashRoute(worldId, params), hash);
   reader.data = world;
-  if (!reader.isDynamicChart()) return assert.equal(hasParams, false, hash);
+  if (!reader.isDynamicChart()) {
+    // A picture has no view to set. A link to it may name one stop.
+    if (!hasParams) return;
+    assert.deepEqual(Object.keys(params).filter(k => params[k] !== undefined && k !== "worldId"), ["visit"], hash);
+    return assert.ok(world.books.some(b => b.routes.some(r => r.visits?.some(v => v.id === params.visit))), hash);
+  }
   if (target !== undefined) assert.equal(params.event ?? params.node ?? params.item ?? params.preset, target, hash);
   const g = world.geography;
   reader.dynamicView = null;

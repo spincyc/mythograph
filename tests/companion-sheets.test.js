@@ -226,7 +226,7 @@ test("the cab’s full route on a phone fits below the Explorer button and above
     dynamicBar: { hidden: true }, dock: { offsetHeight: 88 }, drawerToggle: { offsetTop: 8, offsetHeight: 34 },
   };
   const mr = {
-    viewW: 390, viewH: 765, world: [0, 0, 1400, 960], $: id => dom[id] || {},
+    viewW: 390, viewH: 765, world: [0, 0, 1400, 960], $: id => dom[id] || {}, clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
     dom: { drawer: { classList: { contains: () => true } }, main: {} },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/reader/compositor"), "utf8"),

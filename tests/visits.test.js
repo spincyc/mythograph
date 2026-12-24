@@ -48,7 +48,7 @@ test("dynamic callouts distinguish repeat visits and use each tour’s own book 
   const visit = (id, place) => ({ id, label: id, place, locator: "I", note: "A & B", refs: [0], links: [] });
   const book = (source, visits) => ({ sources: [source], routes: [{ name: "Reading", visits }] });
   const mr = {
-    esc: map.esc, link: source => map.esc(source), formatHashRoute: (id, { visit }) => "#" + id + "?visit=" + visit,
+    esc: map.esc, capital: (s) => s, link: source => map.esc(source), formatHashRoute: (id, { visit }) => "#" + id + "?visit=" + visit,
     data: { id: "book", books: [
       book("First edition", [visit("a", "Home"), visit("b", "Sea"), visit("c", "Home")]),
       book("Second edition", [visit("d", "Home")]),
@@ -56,15 +56,16 @@ test("dynamic callouts distinguish repeat visits and use each tour’s own book 
   };
   vm.runInNewContext(fs.readFileSync(require.resolve("../atlas/reader/visits"), "utf8"), { _MR: mr });
   const person = { name: "Home" };
-  const html = mr.tourReadings({ node: person, visitId: "c" });
-  assert.match(html, /^<details class="tour-reading" open>[\s\S]*?3 of 3<\/summary>/);
-  assert.match(html, /<strong>c<\/strong>[\s\S]*?A &amp; B[\s\S]*?First edition/);
-  assert.match(html, /href="#book\?visit=b">Previous · Sea/);
-  assert.match(html, /<strong>d<\/strong>[\s\S]*?Second edition/);
-  assert.doesNotMatch(html, /<strong>b<\/strong>/);
-  assert.equal(html.match(/ open>/g).length, 1);
-  assert.doesNotMatch(mr.tourReadings({ event: person }), / open>/);
-  assert.equal(mr.tourReadings({ event: { name: "Mountain" } }), "");
+  const { top, foot, rest, told } = mr.tourReadings({ node: person, visitId: "c" });
+  assert.match(top, /3 of 3<\/span>[\s\S]*?<strong>c<\/strong>[\s\S]*?A &amp; B/, "the way on and the story come first");
+  assert.match(top, /rel="prev" href="#book\?visit=b" title="Previous · Sea"/);
+  assert.doesNotMatch(top, /rel="next"|First edition/);
+  assert.match(foot, /First edition/);
+  assert.equal(told, true);
+  assert.match(rest, /<strong>a<\/strong>[\s\S]*?<strong>d<\/strong>[\s\S]*?Second edition/);
+  assert.doesNotMatch(top + rest, /<strong>b<\/strong>/);
+  assert.equal(mr.tourReadings({ event: person }).top, "");
+  assert.equal(Object.values(mr.tourReadings({ event: { name: "Mountain" } })).join(""), "false");
 });
 
 test("the return can be printed and cited independently of the departure", () => {

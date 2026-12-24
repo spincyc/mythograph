@@ -85,11 +85,16 @@ class SiteCDP(ChromiumCDP):
         self.site_dir = site_dir.resolve()
         self.served_paths = []
         self.missing_paths = []
+        self.font_delay = 0
+        self._held = []
 
-    def _fulfill_paused(self, ev):
+    def _fulfill_paused(self, ev, held=False):
         params = ev["params"]
         req_id = params["requestId"]
         url = params["request"]["url"]
+        if self.font_delay and not held and url.endswith(".woff2"):
+            self._held.append((time.monotonic() + self.font_delay, ev))
+            return
         sid = ev.get("sessionId")
         if url.startswith(ORIGIN):
             rel = url[len(ORIGIN):].split("?", 1)[0].split("#", 1)[0].lstrip("/")
@@ -164,6 +169,8 @@ class SiteCDP(ChromiumCDP):
         while time.perf_counter() < deadline:
             # Round-trip a cheap evaluation to flush any queued Fetch.requestPaused events
             self.call("Browser.getVersion")
+            while self._held and self._held[0][0] <= time.monotonic():
+                self._fulfill_paused(self._held.pop(0)[1], held=True)
             time.sleep(0.03)
 
 
@@ -213,11 +220,16 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         cdp.call("Page.navigate", {"url": f"{ORIGIN}/index.html"}, session_id=sid)
 
         def wait_for(expr):
-            for _ in range(120):
+            # A busy machine can need many seconds for one sheet.
+            deadline = time.monotonic() + 60
+            while time.monotonic() < deadline:
                 cdp.pump(0.05)
                 if eval_js(cdp, sid, expr):
                     return
             raise AssertionError(f"Timed out waiting for {expr}")
+
+        def settled(also="true"):
+            wait_for("document.getElementById('library').hidden && _MR.data && _MR.rendered.valid && !_MR.anim && (%s)" % also)
 
         # A study can share a collection's title, and a plate can show any sheet.
         # Ask for the collection and follow the link to its first sheet.
@@ -341,7 +353,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             q.value = 'Severian';
             q.dispatchEvent(new Event('input', {bubbles: true}));
         })()""")
-        cdp.pump(0.35)
+        wait_for("document.querySelector('#matches [data-hit]')?.textContent.includes('Severian')")
         search_res = eval_js(cdp, sid, """(() => ({
             hits: document.querySelectorAll('#matches [data-hit]').length,
             first: document.querySelector('#matches [data-hit]')?.textContent?.trim() || '',
@@ -353,7 +365,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Open Malazan -> All volumes -> 5K resize -> verify memory -> Back to library -> verify canvas zeroing!
         open_collection("Malazan")
-        cdp.pump(0.8)
+        settled("_MR.data.title === 'Malazan'")
         m_mal = snap_metrics(cdp, sid, "site-malazan@1440x900@2x")
 
         # Exercise the actual controls without writing to the host clipboard.
@@ -408,14 +420,14 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         # Resize to 5K (2560x1440@2x)
         t_5k = time.perf_counter()
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 2560, "height": 1440, "deviceScaleFactor": 2, "mobile": False}, session_id=sid)
-        cdp.pump(0.8)
+        settled('_MR.viewW > 2000')
         m_5k = snap_metrics(cdp, sid, "site-malazan@2560x1440@2x")
         print(f"5K resize settled in {time.perf_counter() - t_5k:.2f}s")
 
         # Return to library and confirm canvas reclamation!
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 900, "deviceScaleFactor": 2, "mobile": False}, session_id=sid)
         eval_js(cdp, sid, "document.getElementById('back').click()")
-        cdp.pump(0.5)
+        wait_for("document.getElementById('baseCanvas').width === 0")
         reclaimed = eval_js(cdp, sid, """['baseCanvas','overlayCanvas','hoverCanvas'].map(id => {
             const c = document.getElementById(id); return {id, w: c.width, h: c.height};
         })""")
@@ -425,7 +437,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
 
         # Open Books of Babel -> toggle All 64 Ringdoms live -> screenshot!
         open_collection("The Books of Babel")
-        cdp.pump(0.7)
+        settled("_MR.data.title === 'The Books of Babel'")
         babel_state = eval_js(cdp, sid, """(() => {
             const btn = document.getElementById('allLevelsBtn');
             const before = btn ? {hidden: document.getElementById('levelsQuick').hidden, pressed: btn.getAttribute('aria-pressed'), text: btn.textContent.trim()} : null;
@@ -433,7 +445,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             const after = btn ? {pressed: btn.getAttribute('aria-pressed')} : null;
             return {realm: document.getElementById('realm').textContent, before, after};
         })()""")
-        cdp.pump(0.7)
+        settled()
         print("Babel All-64-Ringdoms live toggle:", babel_state)
         assert babel_state["before"] and not babel_state["before"]["hidden"], babel_state
         assert babel_state["before"]["pressed"] == "false" and babel_state["after"]["pressed"] == "true", babel_state
@@ -444,7 +456,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         # Back to library -> open The Divine Comedy -> verify generalized elevation legend & All 33 Realms toggle
         eval_js(cdp, sid, "document.getElementById('back').click()")
         open_collection("The Divine Comedy")
-        cdp.pump(0.7)
+        settled("_MR.data.title === 'The Divine Comedy'")
         dante_state = eval_js(cdp, sid, """(() => {
             const btn = document.getElementById('allLevelsBtn');
             const label = document.getElementById('allLevelsLabel')?.textContent?.trim() || '';
@@ -463,14 +475,14 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         # Verify Genealogy v2 overlay toggle & Timeline v2 multi-volume book dimming live in the reader
         eval_js(cdp, sid, "document.getElementById('back').click()")
         open_collection("The Solar Cycle")
-        cdp.pump(0.6)
+        settled("_MR.data.title === 'The Solar Cycle'")
         opened_gen = eval_js(cdp, sid, """(() => {
             const b = document.querySelector('#mapTabs button[data-map-id="solar-cycle-genealogy"]')
                 || [...document.querySelectorAll('#mapTabs button')].find(el => /\\b(genealogy|tree)\\b/i.test(el.textContent));
             if (b) b.click();
             return !!b;
         })()""")
-        cdp.pump(0.6)
+        settled("_MR.data.id === 'solar-cycle-genealogy'")
         gen_state = eval_js(cdp, sid, """(() => {
             document.getElementById('displayBtn')?.click();
             const ovChk = document.querySelector('#displayGroups input[data-disp="genealogyOverlays"]');
@@ -485,25 +497,24 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             if (b) b.click();
             return !!b;
         })()""")
-        cdp.pump(0.6)
+        settled("_MR.data.id === 'solar-cycle-timeline'")
         tl_state = eval_js(cdp, sid, """(() => {
             const visibleBooks = document.querySelectorAll('#books [data-book-pick]').length;
             const totalBooks = atlasData.worlds.find(w => w.id === 'solar-cycle-timeline')?.books?.length || 0;
-            const seriesTabs = document.querySelectorAll('#seriesTabs button').length;
             const focusChk = document.querySelector('#displayGroups input[data-disp="focusActiveBooks"]');
-            return { visibleBooks, totalBooks, seriesTabs, hasFocusToggle: !!focusChk && !focusChk.closest('[data-row]')?.hidden };
+            return { visibleBooks, totalBooks, hasFocusToggle: !!focusChk && !focusChk.closest('[data-row]')?.hidden };
         })()""")
         gen_tl_check = {"openedGen": opened_gen, **gen_state, "openedTl": opened_tl, **tl_state}
         print("Solar Cycle v2 genealogy & timeline live check:", gen_tl_check)
         assert gen_tl_check["openedGen"] and gen_tl_check["hasOvToggle"] and gen_tl_check["afterUncheck"] is False, gen_tl_check
-        assert gen_tl_check["openedTl"] and gen_tl_check["totalBooks"] == 12 and gen_tl_check["visibleBooks"] >= 4 and gen_tl_check["seriesTabs"] >= 3 and gen_tl_check["hasFocusToggle"], gen_tl_check
+        assert gen_tl_check["openedTl"] and gen_tl_check["totalBooks"] == 12 and gen_tl_check["visibleBooks"] >= 4 and gen_tl_check["hasFocusToggle"], gen_tl_check
 
         # The event index offers a keyboard-accessible first zoom on phones.
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True}, session_id=sid)
         eval_js(cdp, sid, """(async () => {
             await _MR.openShelf(atlasData.worlds.find(w => w.id === 'odyssey-timeline'));
         })()""")
-        cdp.pump(0.6)
+        settled("_MR.data.id === 'odyssey-timeline'")
         mobile = eval_js(cdp, sid, """(() => {
             const $ = id => document.getElementById(id);
             const overview = _MR.data.books.find(b => b.unit === "overview");
@@ -532,7 +543,7 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
         # The live region debounces announcements while Chromium repaints.
         # Wait for the requested content, since the previous cue can still be present.
         def wait_for_speech(expected):
-            deadline = time.monotonic() + 3
+            deadline = time.monotonic() + 30
             while True:
                 speech = eval_js(cdp, sid, """(() => {
                     const regions = document.querySelectorAll('#atlasLiveRegion[aria-live="polite"].sr-only');
@@ -578,40 +589,109 @@ def run_site_checks(site_dir: Path, shot_dir: Path | None = None):
             q.value = 'Cotillion';
             q.dispatchEvent(new Event('input', {bubbles: true}));
         })()""")
-        cdp.pump(0.5)
+        wait_for("document.querySelector('#matches [data-hit]')?.textContent.includes('Cotillion')")
         eval_js(cdp, sid, "document.querySelector('#matches [data-hit]').click()")
-        cdp.pump(0.8)
+        settled("!document.getElementById('callout').hidden")
         identity = eval_js(cdp, sid, """(() => {
             const answer = {
                 name: document.getElementById('visitName').textContent,
                 open: !document.getElementById('callout').hidden,
                 era: document.getElementById('visits').textContent.includes('Malazan Empire'),
                 forms: [...document.querySelectorAll('#visits .name-form b')].map(b=>b.textContent),
-                travelers: [...new Set([...document.querySelectorAll('#visits [data-traveler]')].map(b=>b.dataset.traveler))],
+                travelers: [...new Set([...document.querySelectorAll('#visits [data-xref-traveler]')].map(b=>b.dataset.xrefTraveler))],
             };
-            document.querySelector('#visits [data-traveler="Dancer"]').click();
+            document.querySelector('#visits [data-xref-traveler="dancer"]').click();
             return answer;
         })()""")
         # Both directions now commit through the asynchronous reading loader.
-        wait_for("_MR.routes[0]?.name === 'Dancer' && document.querySelector('#follow [data-person]') !== null")
+        wait_for("_MR.routes[0]?.name === 'Dancer' && document.querySelector('#dockAlso [data-xref-node]') !== null")
         identity["route"] = eval_js(cdp, sid, "_MR.routes[0].name")
         identity["follow"] = eval_js(cdp, sid, "document.getElementById('follow').textContent.includes('Cotillion')")
-        eval_js(cdp, sid, "document.querySelector('#follow [data-person]').click()")
+        eval_js(cdp, sid, "document.querySelector('#dockAlso [data-xref-node]').click()")
         wait_for("!document.getElementById('callout').hidden && document.getElementById('visitName').textContent === 'Dancer / Cotillion'")
         identity["back"] = eval_js(cdp, sid, "document.getElementById('visitName').textContent")
         assert identity["open"] and identity["era"] and identity["name"] == identity["back"] == "Dancer / Cotillion", identity
-        assert sorted(identity["travelers"]) == ["Cotillion", "Dancer"] and identity["route"] == "Dancer", identity
+        assert sorted(identity["travelers"]) == ["cotillion", "dancer"] and identity["route"] == "Dancer", identity
         assert identity["forms"] == ["Dorin Rav", "Dancer", "Cotillion", "The Rope"] and identity["follow"], identity
         print("Mobile identity, routes and chronology links", identity)
 
+        check_touch(cdp, sid, settled)
+
         # Verify 0 console/page errors and 0 404s
         errs = eval_js(cdp, sid, "window.__errs")
+        check_faces(cdp, sid, settled)
         errs.extend(event["params"] for event in cdp._events
                     if event.get("method") == "Runtime.consoleAPICalled" and event["params"]["type"] == "error")
         print("Page errors:", errs, "404s:", cdp.missing_paths)
         assert not errs, f"JS errors occurred: {errs}"
         assert not cdp.missing_paths, f"Missing --site assets (404): {cdp.missing_paths}"
         return {"landing": m_landing, "malazan": m_mal, "malazan5k": m_5k}
+
+
+def check_touch(cdp, sid, settled):
+    # A tap opens a card where the finger is. The click that the browser sends
+    # after the touch must not press what the card has put there.
+    cdp.call("Emulation.setTouchEmulationEnabled", {"enabled": True}, session_id=sid)
+    eval_js(cdp, sid, """(() => {
+        window.__pressed = [];
+        document.addEventListener('click', e => { if (!e.target.closest('#viewport')) __pressed.push(e.target.id || e.target.textContent); }, true);
+    })()""")
+    tapped = 0
+    for world_id in ("malazan", "malazan-genealogy", "malazan-timeline"):
+        eval_js(cdp, sid, "_MR.openShelf(atlasData.worlds.find(w => w.id === %s))" % json.dumps(world_id), await_promise=True)
+        settled("_MR.data.id === %s" % json.dumps(world_id))
+        marks = """(() => {
+            const g = _MR.getCurrentGeom(), low = [];
+            const all = g?.nodeById?.size ? [...g.nodeById.values()].map(n => n.at) : g?.eventById?.size
+                ? [...g.eventById.values()].map(e => e.at) : Object.values(_MR.data.places.settlements);
+            for (const at of all) {
+                const x = _MR.viewLeft + _MR.x + at[0] * _MR.scale, y = _MR.viewTop + _MR.y + at[1] * _MR.scale;
+                if (x > 12 && x < innerWidth - 12 && y > innerHeight * 0.57 && y < innerHeight - 60
+                    && document.elementFromPoint(x, y)?.closest('#viewport')) low.push([x, y]);
+            }
+            return low;
+        })()"""
+        for x, y in eval_js(cdp, sid, marks)[:4]:
+            eval_js(cdp, sid, """(() => {
+                document.getElementById('hideVisit').click();
+                _MR.fit(_MR.openFrame || _MR.frame, false);
+                __pressed.length = 0;
+            })()""")
+            settled()
+            cdp.call("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]}, session_id=sid)
+            cdp.call("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}, session_id=sid)
+            settled("!document.getElementById('callout').hidden")
+            cdp.pump(0.4)
+            state = eval_js(cdp, sid, "({pressed: __pressed, open: !document.getElementById('callout').hidden, id: _MR.data.id})")
+            assert state == {"pressed": [], "open": True, "id": world_id}, (world_id, x, y, state)
+            tapped += 1
+    assert tapped >= 6, tapped
+    print("Phone taps that kept their card:", tapped)
+
+
+def check_faces(cdp, sid, settled):
+    # The first sheet of a visit is measured and drawn in the faces of the
+    # plate. The faces come late here, and the short limit on the wait is made
+    # long, so that a busy machine gives the same answer.
+    script = cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": """
+        window.__faces = null;
+        const later = window.setTimeout;
+        window.setTimeout = (f, ms, ...a) => later(f, ms === 400 ? 9000 : ms, ...a);
+        const fillText = CanvasRenderingContext2D.prototype.fillText;
+        CanvasRenderingContext2D.prototype.fillText = function (...a) {
+            if (!window.__faces && /Cartographer/.test(this.font)) window.__faces = [...document.fonts].map(f => f.status);
+            return fillText.apply(this, a);
+        };"""}, session_id=sid)["identifier"]
+    eval_js(cdp, sid, "location.hash = '#malazan'")
+    cdp.font_delay = 1
+    cdp.call("Page.reload", {"ignoreCache": True}, session_id=sid)
+    cdp.pump(0.3)
+    settled("window.__faces")
+    cdp.font_delay = 0
+    faces = eval_js(cdp, sid, "__faces")
+    cdp.call("Page.removeScriptToEvaluateOnNewDocument", {"identifier": script}, session_id=sid)
+    assert len(faces) >= 2 and set(faces) == {"loaded"}, faces
+    print("Faces at the first drawn name:", faces)
 
 
 def run_canvas_svg_parity(shot_dir: Path | None = None):

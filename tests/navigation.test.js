@@ -67,7 +67,7 @@ function reader() {
   }
   Object.assign(mr, {
     style: "ink", selectMap, selectCompanion: selectMap, displayShelf: selectMap,
-    drawerInsetLeft: () => 0, clampBoxToWorldAndPanel: b => b, crossSheetActionsForCallout: () => [],
+    drawerInsetLeft: () => 0, clampBoxToWorldAndPanel: b => b, roomyBox: b => b, crossSheetActionsForCallout: () => [],
     a11y: { hit: hit => announcements.push((hit.event || hit.node).name) },
     getCurrentGeom() {
       const index = list => new Map((list || []).map(m => [m.id, m]));

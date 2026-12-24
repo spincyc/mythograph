@@ -102,7 +102,7 @@
   function sheetKindTag(w) {
     const ck = MR.chartKeyFor(w);
     const orbital = Boolean(w.geography?.orbits?.length || w.orbital);
-    return (
+    return w.kind || (
       {
         survey: "City",
         stars: orbital ? "Orbits" : "Stars",
@@ -302,6 +302,12 @@
       if (rosterLabel) rosterLabel.textContent = "Threads";
       if (rosterFilter) rosterFilter.placeholder = "Filter threads…";
       rosterEl?.setAttribute("aria-label", "Threads");
+    } else if (ch === "elevation" && MR.data?.geography?.standard === 3) {
+      if (warning) warning.textContent = "Choose a tour, and the picture shows what belongs to it.";
+      if (activeHeading) activeHeading.textContent = "Chosen";
+      if (rosterLabel) rosterLabel.textContent = "Tours";
+      if (rosterFilter) rosterFilter.placeholder = "Filter tours…";
+      rosterEl?.setAttribute("aria-label", "Tours");
     } else {
       if (warning) warning.textContent = "Select a title to follow a route or compare up to eight at once.";
       if (activeHeading) activeHeading.textContent = "Active routes";
@@ -383,6 +389,7 @@
     MR.renderPlaces?.();
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
+    $("stage").classList.toggle("painted", MR.data.geography.standard === 3);
     $("stage").classList.toggle("elevation", MR.data.geography.chart === "elevation");
     $("stage").classList.toggle("genealogy", MR.data.geography.chart === "genealogy");
     $("stage").classList.toggle("timeline", MR.data.geography.chart === "timeline");
@@ -428,7 +435,7 @@
 
     // Choose the most helpful default Inspector tab for this artifact.
     const defaultTab =
-      MR.isDynamicChart() && (window.innerWidth > 720 || MR.hasBoardBooks())
+      MR.isDynamicChart() && !MR.hasPaintedLine() && (window.innerWidth > 720 || MR.hasBoardBooks())
         ? "view"
         : "explore";
     setInspectorTab(defaultTab);
@@ -525,9 +532,9 @@
   // One list holds every volume of the sheet, so any run can be chosen even
   // when it crosses from one part of a series into the next.
   function listVolumes() {
-    const order = MR.volumeOrder === "story" ? [] : MR.readingOrder();
-    const at = (b) => (b.unit === "overview" ? -1 : order.indexOf(b.title) < 0 ? order.length : order.indexOf(b.title));
-    return [...MR.data.books].sort((a, b) => at(a) - at(b));
+    const place = (b) => MR.volumeOrder === "story" ? -1 : MR.volumeAt(b.title);
+    const at = (b) => (b.unit === "overview" ? -1 : place(b) < 0 ? Infinity : place(b));
+    return [...MR.data.books].sort((a, b) => at(a) - at(b) || 0);
   }
 
   // The published list is in story order. The switch is there only when the
@@ -602,7 +609,7 @@
       return match || target.books.find(b => b.title === book.title);
     }).filter(Boolean);
     return MR.commitReading(() => {
-      if (window.innerWidth <= 720) MR.setDrawerCollapsed(true);
+      MR.settlePanel(target);
       selectMap(target, books[0]?.series || MR.activeSeries, books.map(b => b.title));
       if (!MR.routes.length) MR.openOnPhone?.();
     });
@@ -614,10 +621,11 @@
     const box = $("readThrough");
     const order = MR.readingOrder();
     box.hidden = order.length < 2;
+    $("spoilerPill").hidden = box.hidden || Boolean(MR.readThrough());
     if (box.hidden) return;
     const read = MR.readThrough();
     const everything = `Everything (all ${order.length} volumes)`;
-    $("readVolume").textContent = read ? `${read.index + 1} · ${read.volume}` : everything;
+    $("readVolume").textContent = !read ? everything : read.unknown ? "Choose a volume" : `${read.index + 1} · ${read.volume}`;
     // Keep the list in place while the arrow keys move through it.
     const key = order.join("\n");
     const list = $("readChoices");
@@ -628,8 +636,9 @@
     }
     for (const input of list.querySelectorAll("input")) input.checked = input.value === (read?.volume || "");
     box.classList.toggle("is-on", Boolean(read));
-    $("readNote").textContent = read
-      ? `Later volumes are hidden on every sheet and in search.`
+    $("readNote").textContent = read?.unknown
+      ? `“${read.volume}” is no longer in this list.`
+      : read ? `Later volumes are hidden on every sheet and in search.`
       : "Choose a volume to hide everything after it.";
     $("readAll").hidden = !read;
     MR.syncReadPill?.(read);
@@ -637,8 +646,12 @@
     closed.hidden = !MR.data._closed;
     if (MR.data._closed) {
       const chart = MR.data.geography.chart;
-      $("closedNote").textContent = `You have read as far as ${read.volume}. ` +
-        (MR.data.books.length || ["timeline", "genealogy"].includes(chart)
+      $("closedChoose").hidden = !read.unknown;
+      $("closedTitle").textContent = read.unknown ? "How far have you read?" : "This sheet can wait";
+      $("closedNote").textContent = read.unknown
+        ? `You had read as far as “${read.volume}”, and that name is no longer in this series. Choose again, so that nothing is given away.`
+        : `You have read as far as ${read.volume}. ` + (MR.data._opensWith ? `This sheet is about ${MR.data._opensWith}, and it opens once you have read that far.`
+          : MR.data.books.length || ["timeline", "genealogy"].includes(chart)
           ? "Too little of this sheet is safe to show yet."
           : "This sheet looks back over later volumes, so it stays closed for now.");
     }
@@ -651,6 +664,10 @@
     const before = MR.readThrough(title)?.volume || "";
     if ((volume || "") === before) return;
     MR.saveReadThrough(title, volume);
+    redrawForReader();
+  }
+
+  function redrawForReader() {
     const kept = MR.selectedBooks.map((b) => b.title);
     const sheet = MR.worldsById.get(MR.data.id);
     const camera = MR.getCameraView?.();
@@ -671,7 +688,15 @@
       setInspectorTab(tab);
       if (camera) MR.applyCameraView?.(camera);
     });
-    MR.a11y?.announce?.(MR.readThrough() ? `Showing the series up to ${volume}` : "Showing every volume");
+    MR.a11y?.announce?.(MR.readThrough() ? `Showing the series up to ${MR.readThrough().volume}` : "Showing every volume");
+  }
+
+  // A limit set in one tab holds in every other tab that is open.
+  function followOtherTabs(e) {
+    if (e.key !== null && e.key !== MythographSeries.KEY) return;
+    MR.forgetReads();
+    // A sheet that is closed takes the new limit when it opens.
+    if (MR.data && !MR.dom.main.hidden && MR.shown(MR.data) !== MR.data) redrawForReader();
   }
 
   async function openShelf(target, series = null, opts = {}) {
@@ -733,7 +758,7 @@
         mapTabs.append(btn);
       }
     }
-    if (window.innerWidth <= 720) MR.setDrawerCollapsed(true);
+    MR.settlePanel(target);
     selectMap(target, series);
     MR.openOnPhone?.();
     return true;
@@ -1273,12 +1298,18 @@
     }
 
     wireTablistKeyboard($("mapTabs"));
+    window.addEventListener("storage", followOtherTabs);
     $("readChoices").onchange = (e) => readUpTo(e.target.value);
     // A pointer has made its choice. The arrow keys may still be on their way.
     $("readChoices").onclick = (e) => {
       if (e.target.name !== "readUpTo" || !e.detail) return;
       $("readMenu").open = false;
       $("readVolume").focus({ preventScroll: true });
+    };
+    $("closedChoose").onclick = () => {
+      if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
+      $("readMenu").open = true;
+      $("readChoices").querySelector("input[value]:not([value=''])")?.focus();
     };
     $("readAll").onclick = $("closedAll").onclick = () => {
       readUpTo("");
@@ -1301,6 +1332,7 @@
   MR.setVolumeOrder = setVolumeOrder;
   MR.twoOrders = twoOrders;
   MR.readUpTo = readUpTo;
+  MR.followOtherTabs = followOtherTabs;
   MR.selectMap = selectMap;
   MR.openShelf = openShelf;
   MR.selectCompanion = selectCompanion;

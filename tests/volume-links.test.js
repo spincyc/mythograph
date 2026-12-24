@@ -25,21 +25,25 @@ const titles = books => Array.from(books, b => b.title);
 // grow at its end. Any other change sends old links to other volumes.
 test("the order that older volume links count on has not moved", () => {
   const starts = {
-    coldfire: ["Nightborn: Coldfire Rising", "Dominion", "Black Sun Rising", "When True Night Falls", "Crown of Shadows"],
     "wizard-knight-mythgarthr": ["The Knight", "The Wizard"],
     urth: ["The Shadow of the Torturer", "The Claw of the Conciliator", "The Sword of the Lictor", "The Citadel of the Autarch", "The Urth of the New Sun"],
   };
   for (const [id, list] of Object.entries(starts)) assert.deepEqual(titles(world(id).books).slice(0, list.length), list, id);
+  // A sheet that was drawn again with other volumes keeps its old list for the old links.
+  assert.deepEqual(Array.from(world("coldfire").former), ["Nightborn: Coldfire Rising", "Dominion", "Black Sun Rising", "When True Night Falls", "Crown of Shadows"]);
 });
 
 test("b2,3 opens the volumes it always did, also when later volumes are hidden", () => {
   const MR = reader(), w = world("coldfire");
   const { params } = MR.parseHashRoute("#coldfire/b2,3");
-  assert.deepEqual(titles(MR.volumesFrom(w, params)), ["Black Sun Rising", "When True Night Falls"]);
-  const order = ["Black Sun Rising", "When True Night Falls", "Crown of Shadows", "Dominion", "Nightborn: Coldfire Rising"];
+  const unknown = [];
+  assert.deepEqual(titles(MR.volumesFrom(w, params, unknown)), ["Black Sun Rising"]);
+  assert.deepEqual(unknown, ["When True Night Falls"], "a volume that has moved to another sheet is named");
+  const order = ["Black Sun Rising", "Crown of Shadows", "Dominion"];
   const partial = series.maskWorld(w, order, 0);
   assert.deepEqual(titles(partial.books), ["Black Sun Rising"]);
-  assert.deepEqual(titles(MR.volumesFrom(partial, params)), ["Black Sun Rising", "When True Night Falls"]);
+  assert.deepEqual(titles(MR.volumesFrom(partial, params)), ["Black Sun Rising"]);
+  assert.deepEqual(titles(MR.volumesFrom(partial, MR.parseHashRoute("#coldfire/b1,2,4").params)), ["Dominion", "Black Sun Rising", "Crown of Shadows"]);
 });
 
 test("a volume link names its volumes and survives the round trip", () => {

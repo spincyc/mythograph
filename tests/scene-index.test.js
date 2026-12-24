@@ -86,9 +86,9 @@ test("selected cards stay in frame and link only the sources for the displayed p
       $, viewW, viewH, world: [0, 0, 1400, 960], dom: { drawer: { classList: { toggle() {} } } },
       style: "parchment", esc: String, clamp: Math.max, x: 0, y: 0, scale: 1,
       link: src => `<a href="${src}">Source</a>`, drawerInsetLeft: () => 0,
-      clampBoxToWorldAndPanel: b => b, fit(box) { this.focused = box; },
+      clampBoxToWorldAndPanel: b => b, roomyBox: b => b, fit(box) { this.focused = box; },
     };
-    vm.runInNewContext(reader, { _MR: mr, window: { innerWidth: viewW } });
+    vm.runInNewContext(reader, { _MR: mr, document: {}, window: { innerWidth: viewW } });
     const events = { "pir-part4-fragments": 5, "pir-part5-truth": 6, "pir-battersea-trap": 6 };
     for (const [id, lens, refs] of [["piranesi", null, events], ["suttree", "river", { "u-opening": 1 }],
       ["suttree", "death", {}], ["suttree", null, {}]]) {

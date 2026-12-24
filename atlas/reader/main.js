@@ -210,8 +210,10 @@
     });
 
     // A canvas does not ask for the faces it draws with, so ready can settle
-    // before the italic is even requested. Ask for both. The first paint never
-    // waits. A text width measured with a stand-in face is measured again.
+    // before the italic is even requested. Ask for both. The first sheet waits
+    // for them a moment, so that its names do not change shape while they are
+    // read. On a slow line it does not wait longer: a text width measured with
+    // a stand-in face is measured again.
     const fonts = document.fonts;
     if (fonts?.load) {
       const repaint = () => {
@@ -224,7 +226,8 @@
         MR.rendered.valid = false;
         if (!MR.dom.main.hidden && MR.data) MR.schedule(true);
       };
-      Promise.all(['italic 600 12px Cartographer', '700 12px Cartographer'].map(face => fonts.load(face))).then(repaint, () => {});
+      const faces = Promise.all(['italic 600 12px Cartographer', '700 12px Cartographer'].map(face => fonts.load(face))).then(repaint, () => {});
+      MR.facesIn = Promise.race([faces, new Promise(done => setTimeout(done, 400))]);
       fonts.addEventListener?.("loadingdone", repaint);
     }
   }
@@ -376,13 +379,41 @@
   }
   MR.diagramHits = diagramHits;
 
+  // What an address asked for and did not get. The sheet opens all the same,
+  // so that one name that has changed does not cost the reader the page.
+  function missing(full, params, strange = []) {
+    const unknown = [];
+    const books = MR.volumesFrom(full, params, unknown);
+    const gone = unknown.map(name => `the volume “${name}”`);
+    const hides = MR.data._from && books.some(b => !MR.data.books.some(x => (x._from || x) === b));
+    const told = full.books.flatMap(b => b.routes);
+    const shown = MR.mergedCatalog?.routes || MR.data.books.flatMap(b => b.routes);
+    let ahead = false;
+    const wanted = String(params.journey || "").split(",").filter(Boolean);
+    for (const slug of wanted.filter(slug => !MR.routeFor(shown, slug))) {
+      if (MR.data._from && MR.routeFor(told, slug)) ahead = true;
+      else gone.push(`the journey “${slug}”`);
+    }
+    if (params.at && wanted.length && !MR.isDynamicChart() && MR.current < 0 && MR.routeFor(shown, wanted[0])) {
+      const [slug, nth] = params.at.split("~");
+      if (MR.data._from && told.some(r => MR.routeFor([r], wanted[0]) && r.stops.some(s => MR.slug(s) === slug))) ahead = true;
+      else gone.push(`the stop “${slug}”${nth ? ", visit " + nth : ""}`);
+    }
+    if (params.region && !Object.hasOwn(MR.data.places?.regions || {}, params.region)) {
+      if (Object.hasOwn(full.places?.regions || {}, params.region)) ahead = true;
+      else gone.push(`the region “${params.region}”`);
+    }
+    return [strange.length && `This address holds a part that means nothing here: “${strange.join("/")}”.`, gone.length && `This sheet does not have ${gone.join(" or ")}.`,
+      (ahead || hides) && "Later volumes are hidden. Showing what you have read."].filter(Boolean).join(" ");
+  }
+
   // Hash navigation, comparisons and tours share the same commit point.
   // Do not suppress unrelated URL writes during the asynchronous prepare step.
   async function openReading(hash, {
     fromHash = false, replace = false, beforeCommit, stillWanted, preserveReturnStack = true, configure, returnTo,
   } = {}) {
     const token = ++MR.navToken;
-    let { worldId, params, cam, hasParams, fromQuery } = MR.parseHashRoute(hash);
+    let { worldId, params, cam, hasParams, fromQuery, strange } = MR.parseHashRoute(hash);
     const current = () => token === MR.navToken && (!stillWanted || stillWanted());
     let target = MR.worldsById.get(worldId);
     let aliasedHash = null;
@@ -414,6 +445,12 @@
     if (!current()) return false;
     const full = target;
     target = MR.shown(full);
+    // Until the reader says again how far they are, only the bare sheet opens,
+    // and it asks them.
+    if (MR.readThrough(full.title)?.unknown) {
+      params = {};
+      hasParams = false;
+    }
     // Say why a saved link opens nothing. Do not say what it would show.
     const ahead = () => {
       const all = full.geography;
@@ -499,6 +536,8 @@
       }
       return true;
     }, { fromHash, replace, params, beforeCommit, returnTo });
+    const note = opened && !restore && !target._closed && missing(full, params, strange);
+    if (note) MR.showToast?.(note, 6000);
     // The source modal made the destination inert until it closed.
     if (opened && beforeCommit && selectors.length) {
       $(visit && !MR.isDynamicChart() ? "step" : "hideVisit").focus({ preventScroll: true });
@@ -604,6 +643,7 @@
     window.addEventListener("hashchange", hashchange);
     window.addEventListener("popstate", popstate);
     if (MR.parseHashRoute().worldId) {
+      await MR.facesIn;
       await syncFromHash();
     } else if (history.state?.compareReturn) MR.restoreBibleReturn?.();
     else if (history.state?.taxonomyReturn) MR.restoreTaxonomy?.();

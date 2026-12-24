@@ -73,7 +73,7 @@ test("scene descriptions include the annotation when no counts are available", (
 
 // Select real hits from the compiled scenes. The Aeneid now uses ordinal
 // steps, the Dracula journal's current claim says only "shorthand", and
-// coldfire-phase upgraded from phase-space to board (so firefall-phase covers phase-space).
+// firefall-phase covers phase-space, since the street of Coldfire is a painting now.
 const examples = {
   matrix: ["cell_phase_crv01", /TIME & CUE\. Column First June Morning\. June 1 AM/],
   flow: ["stage_train-halt", /Train Halt.*Day 1 · 0h\. Together\. Local calendar/],
@@ -81,7 +81,7 @@ const examples = {
   epistemic: ["ent-mother", /Mother\. Gives “Duny”.*pp\. 7–8.*stated/],
   "faction-board": ["joffrey", /King Joffrey.*Lord Tywin Lannister.*reported.*invoked by Cersei/],
   "phase-space": ["daniel-bruks", /Daniel Brüks\. Horizontal band Baseline human\. Vertical band Full Baseline\. HOST\./],
-  board: ["fae-solar", /Solar fae\. Daylight & Church Fire; burns dark fae.*Black Sun Rising Ch\. 21–22, 35, 45/],
+  board: ["motif-lead-coffer", /Welded Lead Coffer of the New Sun\. .*fused airtight in lead.*NS4 Ch\. 38; NS5 Ch\. 1–2/],
   mandala: ["bridge_br-loophole", /Adam’s World.*to Eva’s World.*both directions.*Jun 27, 2020/],
   "cast-hierarchy": ["brenin", /Rank 1\. KING BRENIN.*Murdered King.*p\. ix/],
   itinerary: ["s1-troy", /Aeneas.*Troy & Antandros\. departure\. Aeneas’s Tale.*step 0\. Evidence primary\. Books II–III/],
@@ -106,7 +106,7 @@ test("all live sheet and diagram descriptions are deterministic plain text", () 
       assert.equal(text, hitSummary(g, { item }));
       assert.doesNotMatch(text, /\[object Object\]|\b(?:undefined|null|NaN)\b|<\/?\w+[^>]*>/, item.id);
     }
-    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase" || w.id === "name-of-the-rose-testimony") {
+    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase" || w.id === "solar-cycle-epistemic" || w.id === "name-of-the-rose-testimony") {
       const [id, expected] = examples[g.archetype];
       const item = geom.hitById.get(id);
       assert.ok(item, id);
@@ -118,7 +118,6 @@ test("all live sheet and diagram descriptions are deterministic plain text", () 
       checked.add(g.archetype);
     }
   }
-  assert.equal(checked.size, 15);
   assert.deepEqual(checked, new Set(Object.keys(examples)));
 });
 

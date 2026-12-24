@@ -282,8 +282,8 @@
     if (type === "Map" || type === "Collection") return hit;
     if (type === "Region") return Object.hasOwn(regions, label) ? hit : null;
     if (type === "Person") {
-      const node = nodes.find(n => n.name === label);
-      return node ? { ...hit, aliases: AtlasGenealogy.otherNames(node), aliasTerms: null } : null;
+      const node = nodes.find(n => (n._name || n.name) === label);
+      return node ? { ...hit, label: node.name, term: fold(node.name), aliases: AtlasGenealogy.otherNames(node), aliasTerms: null } : null;
     }
     if (type === "Event") return events.some(e => e.name === label) ? hit : null;
     if (type === "Entry") {
@@ -295,9 +295,12 @@
     const book = view.books.find(b => b.title === title);
     if (!book) return null;
     const name = hit.r?.name || hit.routeName;
-    const route = name && book.routes.find(r => r.name === name);
+    const route = name && book.routes.find(r => (r._name || r.name) === name);
     if (!name) return hit;
-    return route && (!hit.stop || route.stops.includes(hit.stop)) ? { ...hit, b: book, r: route } : null;
+    if (!route) return null;
+    // The index knows every name. The reader gets those the sheet now shows.
+    if (!hit.stop) return { ...hit, b: book, r: route, label: route.name, term: fold(route.name), aliases: route.aliases, aliasTerms: null };
+    return route.stops.includes(hit.stop) ? { ...hit, b: book, r: route } : null;
   }
 
   let pendingSearch;
@@ -569,6 +572,7 @@
   function scopeNote() {
     const title = MR.searchFilterTitle;
     const read = title && MR.readThrough?.(title);
+    if (read?.unknown) return `${title} · Say first how far you have read, on any of its sheets.`;
     if (read) return `${title} · Later volumes than ${read.volume} are left out.`;
     return (title || "All worlds") + " · Results may contain spoilers.";
   }

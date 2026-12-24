@@ -90,7 +90,7 @@
   const kindOf = (sheet) => CHART_KIND[chartKeyFor(sheet)] || "map";
   function sheetLabel(sheet) {
     const orbital = sheet.geography?.orbits?.length || sheet.orbital;
-    return (
+    return sheet.kind || (
       {
         survey: "City map",
         stars: orbital ? "Orbits" : "Star chart",
@@ -180,8 +180,9 @@
       const used = {};
       for (const sheet of e.sheets) {
         const type = kindOf(sheet);
-        const name = { map: "Map", tree: "Kin", timeline: "Timeline", diagram: "Diagram" }[type];
-        const ordinal = (used[type] = (used[type] || 0) + 1);
+        // A sheet with a word of its own needs no number.
+        const name = sheet.kind || { map: "Map", tree: "Kin", timeline: "Timeline", diagram: "Diagram" }[type];
+        const ordinal = (used[name] = (used[name] || 0) + 1);
         parts.push(["#" + sheet.id, name + (ordinal > 1 ? " " + ordinal : ""), MR.shortMapLabel(sheet)]);
       }
     } else {

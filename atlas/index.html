@@ -372,6 +372,11 @@
       <svg aria-hidden="true"><use href="#panel"/></svg><span>Contents</span><span id="readPill" class="read-pill" hidden></span>
     </button>
 
+    <div id="startRow">
+      <a id="startPill" class="float-btn scene-link" hidden></a>
+      <button id="spoilerPill" class="float-btn" type="button" hidden title="Choose how far you have read">Still reading? Hide later volumes</button>
+    </div>
+
     <button id="navBackPill" class="nav-back-pill" type="button" hidden title="Return to previous sheet (Alt+Left)" aria-label="Return to previous sheet">
       <span class="nav-back-arrow" aria-hidden="true">←</span>
       <span id="navBackLabel"></span>
@@ -387,8 +392,9 @@
 
     <div id="closedSheet" role="note" hidden>
       <div>
-        <h2>This sheet can wait</h2>
+        <h2 id="closedTitle">This sheet can wait</h2>
         <p id="closedNote"></p>
+        <button id="closedChoose" class="quiet-btn" type="button" hidden>Choose a volume</button>
         <button id="closedAll" class="quiet-btn" type="button">Show everything</button>
       </div>
     </div>

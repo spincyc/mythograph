@@ -358,14 +358,22 @@ var _MR = (() => {
     return Boolean(w?.companion && w.geography?.chart === "genealogy" && w.books?.some(b => b.routes.length));
   };
 
+  // A timeline that is one painted line shows a tour on that line.
+  MR.hasPaintedLine = function hasPaintedLine(w = MR.data) {
+    return Boolean(w?.geography?.chart === "timeline" && w.geography.events?.some(e => e.label) && w.books?.some(b => b.routes.length));
+  };
+
   MR.hasBoardBooks = function hasBoardBooks(w = MR.data) {
     const geo = w?.geography;
     return geo?.archetype === "board" && geo.spec.some(mark => mark.books);
   };
 
+  // "later in the same fight" at the head of a card.
+  MR.capital = (t) => (t ? String(t).replace(/^\p{Ll}/u, (c) => c.toUpperCase()) : "");
+
   MR.usesJourneyOverlay = function usesJourneyOverlay(w = MR.data) {
     // Tour badges belong to the full tree. A panel or cone moves the cards.
-    return !MR.isDynamicChart(w) || (MR.hasFamilyTours(w) && !MR.dynamicViewKey(MR.dynamicView, w));
+    return !MR.isDynamicChart(w) || ((MR.hasFamilyTours(w) || MR.hasPaintedLine(w)) && !MR.dynamicViewKey(MR.dynamicView, w));
   };
 
   MR.dynamicViewKey = function dynamicViewKey(dv = MR.dynamicView, w = MR.data) {
@@ -672,6 +680,8 @@ var _MR = (() => {
     }
 
     const params = {};
+    // Parts of the path that mean nothing here. The reader is told of them.
+    const strange = [];
     let worldId = safeDecode(pathPart);
 
     // Compact sheet path modifiers: #<sheet-id>/b0/s:relief/r:North/i:foo
@@ -698,7 +708,8 @@ var _MR = (() => {
           const val = safeDecode(seg.slice(colon + 1));
           const fullKey = SHORT_PARAM_TO_KEY[shortKey];
           if (fullKey && val !== "") params[fullKey] = val;
-        }
+          else if (!fullKey) strange.push(safeDecode(seg));
+        } else strange.push(safeDecode(seg));
       }
     }
 
@@ -726,7 +737,7 @@ var _MR = (() => {
       cam = parseCamToken(params.cam);
     }
 
-    return { worldId, params, cam, hasParams: Object.keys(params).length > 0 || Boolean(cam) };
+    return { worldId, params, cam, hasParams: Object.keys(params).length > 0 || Boolean(cam), ...(strange.length ? { strange } : {}) };
   };
 
   MR.parseHashWorldId = function parseHashWorldId(hashStr) {
@@ -824,13 +835,13 @@ var _MR = (() => {
 
   MR.slug = (text) => fold(text).normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
 
-  // The sheet as it was published. A view for one reader can hold fewer volumes.
+  // The sheet, or volume, as it was published. A view for one reader can hold less.
   const published = (w) => w?._from || w;
 
   // Neighbours in the published list are written as "first..last".
   MR.formatVolumes = function formatVolumes(w, books) {
     const all = published(w).books || [];
-    const at = [...new Set(books.map((b) => all.indexOf(b)).filter((i) => i >= 0))].sort((a, b) => a - b);
+    const at = [...new Set(books.map((b) => all.indexOf(published(b))).filter((i) => i >= 0))].sort((a, b) => a - b);
     const runs = [];
     for (const i of at) {
       const run = runs.at(-1);
@@ -842,17 +853,24 @@ var _MR = (() => {
   };
 
   // Volumes named by an address. Positions from older links count the
-  // published list, which only ever grows at its end.
-  MR.volumesFrom = function volumesFrom(w, { volumes, booksIdx } = {}) {
+  // published list, which grows at its end only, or the former list of a
+  // sheet that was drawn again with other volumes. unknown collects the names
+  // that this sheet does not have.
+  MR.volumesFrom = function volumesFrom(w, { volumes, booksIdx } = {}, unknown = []) {
     const all = published(w)?.books || [];
     if (volumes) {
       const at = (name) => all.findIndex((b) => MR.slug(b.title) === MR.slug(name));
       return [...new Set(String(volumes).split(",").flatMap((part) => {
-        const [a, b = a] = part.split("..").map(at);
+        const names = part.split("..");
+        unknown.push(...names.filter((name) => at(name) < 0));
+        const [a, b = a] = names.map(at);
         return a < 0 || b < 0 ? [] : all.slice(Math.min(a, b), Math.max(a, b) + 1);
       }))];
     }
-    return [...new Set(String(booksIdx || "").split(",").filter(Boolean).map((i) => all[Number(i)]).filter(Boolean))];
+    const picks = String(booksIdx || "").split(",").filter(Boolean), former = published(w)?.former;
+    const counted = (i) => (former ? all.find((b) => b.title === former[i]) : all[i]);
+    unknown.push(...picks.filter((i) => !counted(Number(i))).map((i) => former?.[Number(i)] || "number " + (Number(i) + 1)));
+    return [...new Set(picks.map((i) => counted(Number(i))).filter(Boolean))];
   };
 
   // The journeys on show and the current stop. A stop is named by its place,
@@ -866,6 +884,14 @@ var _MR = (() => {
     if (!stop) return { journey: names };
     const nth = route.stops.slice(0, MR.current + 1).filter((s) => s === stop).length;
     return { journey: names, at: MR.slug(stop) + (nth > 1 ? "~" + nth : "") };
+  };
+
+  // The journey an address means. A name that is cut to what the reader has
+  // met still answers to the whole name, and the whole name to its beginning.
+  MR.routeFor = function routeFor(routes, slug) {
+    const first = (name) => String(name || "").split(/\s+(?:\/|→)\s+|\s\(/)[0];
+    return routes.find((r) => MR.slug(r.name) === slug) || routes.find((r) => (r._names || r.aliases || []).some((n) => MR.slug(n) === slug)) ||
+      routes.find((r) => MR.slug(r._name) === slug || MR.slug(first(r.name)) === slug);
   };
 
   MR.stopFrom = function stopFrom(route, at) {
@@ -902,13 +928,22 @@ var _MR = (() => {
     return orders.get(title).list;
   };
 
-  // null means that everything is on show.
+  // The position of a volume in that order, or -1.
+  MR.volumeAt = function volumeAt(volume, title = MR.data?.title) {
+    return lib() ? lib().place(MR.readingOrder(title), volume) : -1;
+  };
+
+  // null means that everything is on show. A volume that the series no longer
+  // has under that name cannot say how far the reader has come. It shows
+  // nothing until the reader chooses again, never everything.
   MR.readThrough = function readThrough(title = MR.data?.title) {
     const volume = storedRead(title);
     if (!volume) return null;
     const order = MR.readingOrder(title);
-    const index = order.indexOf(volume);
-    return index < 0 || index >= order.length - 1 ? null : { volume, index, order };
+    const index = MR.volumeAt(volume, title);
+    // With one volume there is no list to choose from, and no way back.
+    if (order.length < 2 || index === order.length - 1) return null;
+    return { volume: order[index] || volume, index, order, unknown: index < 0 };
   };
 
   // The sheet as this reader may see it. Every form, list, search and link
@@ -918,7 +953,7 @@ var _MR = (() => {
     if (!full?.books || !full.places) return full;
     const read = MR.readThrough(full.title);
     if (!read) return full;
-    const key = read.volume + "|" + read.order.length;
+    const key = read.volume + "|" + read.index + "|" + read.order.length;
     if (views.get(full)?.key !== key) {
       views.set(full, { key, view: lib().maskWorld(full, read.order, read.index) });
     }
@@ -935,6 +970,11 @@ var _MR = (() => {
     try {
       if (lib() && typeof localStorage !== "undefined") (reads ??= lib().store(localStorage)).set(title, volume || null);
     } catch {} // The choice still holds for this visit.
+  };
+
+  // Another tab, or this browser's settings, changed what is stored.
+  MR.forgetReads = function forgetReads() {
+    session.clear();
   };
 
   MR.replaceHashRaw = function replaceHashRaw(nextHash) {

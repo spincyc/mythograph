@@ -286,7 +286,9 @@ const Journeys = ((map, labelsMod) => {
     const local = data.layout.local;
     const framing = local && Math.max(w, h) < local.below ? local : data.layout;
     const pad = Math.max(framing.padding, Math.max(w, h) * 0.095);
-    const width = Math.min(world[2], Math.max(framing.minWidth, w + pad * 2, (h + pad * 2) * 1.1));
+    // On a painted sheet a tour may stay in one place. The scene is there, and not the dot alone.
+    const least = data.geography.standard === 3 ? 560 : 0;
+    const width = Math.min(world[2], Math.max(framing.minWidth, least, w + pad * 2, (h + pad * 2) * 1.1));
     const height = Math.min(world[3], Math.max(framing.minHeight, h + pad * 2, width * 0.58));
     return [
       Math.min(world[2] - width, Math.max(0, left + (w - width) / 2)),
@@ -563,6 +565,7 @@ const Journeys = ((map, labelsMod) => {
             overlay: !!branch._overlay,
             minZoom: branch.minZoom ?? 1,
             routeIdx: route._origIdx ?? index,
+            name: route.name,
           });
         }
       });
@@ -574,6 +577,19 @@ const Journeys = ((map, labelsMod) => {
       }
       for (const span of geom.spans) if (span._box) boxes.push(span._box);
       if (geom.isV2) boxes.push([0, 0, geom.plotLeft, world[3]]);
+      // On a painted line a tour runs along the line itself. Where it goes over a piece
+      // twice, the piece is drawn once.
+      if (geom.course) routes.forEach((route, index) => {
+        const ways = route.stops.map((name) => geom.eventByName.get(name)?._way).filter(Number.isFinite);
+        const pieces = ways.slice(1).map((w, i) => [Math.min(ways[i], w), Math.max(ways[i], w)]).sort((a, b) => a[0] - b[0]);
+        // The marks stay open, so the line stops at the rim of each.
+        const open = ([from, to]) => geom.events.map((e) => [e._way - e._r - 2, e._way + e._r + 2]).sort((a, b) => a[0] - b[0])
+          .reduce((out, [lo, hi]) => { const last = out.pop(); return hi <= last[0] || lo >= last[1] ? [...out, last] : [...out, [last[0], lo], [hi, last[1]]]; }, [[from, to]]);
+        const joined = pieces.reduce((out, p) => { const last = out.at(-1); if (last && p[0] <= last[1]) last[1] = Math.max(last[1], p[1]); else out.push(p); return out; }, []);
+        for (const [from, to] of joined.flatMap(open)) if (to > from) highlights.push({
+          d: geom.course.piece(from, to), stroke: route.color || color(index, c, route), minZoom: 1, width: 4.8, alpha: 0.95, routeIdx: route._origIdx ?? index, name: route.name,
+        });
+      });
     } else if (c.diagram) {
       for (const st of data.geography.stops || []) {
         const [x, y] = st.at;
@@ -1082,6 +1098,7 @@ const Journeys = ((map, labelsMod) => {
         approx: s.approx,
         chosen,
         fill,
+        number: s.approx ? (c.dark ? "#f6e8c8" : deepened(fill)) : c.dark ? "#091725" : onDisc(fill),
         activeColor,
         routeColors,
         isOrigin: s.isOrigin,
@@ -1112,7 +1129,7 @@ const Journeys = ((map, labelsMod) => {
     if (displayOpts?.networks !== false) {
       for (const h of layout.highlights || []) {
         if (h.minZoom > zoomRatio || (h.overlay && displayOpts?.genealogyOverlays === false)) continue;
-        linework += path(h.d, `fill="none" stroke="${h.stroke}" stroke-width="6" stroke-linejoin="round" opacity=".28"`);
+        linework += path(h.d, `fill="none" stroke="${h.stroke}" stroke-width="${h.width || 6}" stroke-linejoin="round" opacity="${h.alpha || ".28"}"`);
       }
     }
 
@@ -1150,7 +1167,6 @@ const Journeys = ((map, labelsMod) => {
     }
 
     let leaders = "", pins = "", badges = "";
-    const textDark = c.dark ? "#091725" : "#ffffff";
 
     for (const b of layout.badges) {
       const lx = b.anchorX ?? b.x, ly = b.anchorY ?? b.y;
@@ -1204,7 +1220,6 @@ const Journeys = ((map, labelsMod) => {
       const bgFill = b.approx ? haloColor : b.fill;
       const borderColor = b.approx ? b.fill : c.dark ? "#eef4fa" : b.fill;
       const dashAttr = b.approx ? `stroke-dasharray="${round(2.8 * unit)} ${round(1.8 * unit)}"` : "";
-      const txtFill = b.approx ? (c.dark ? "#f6e8c8" : b.fill) : c.dark && b.chosen ? "#091725" : textDark;
       const fontSize = (b.label.length > 2 ? 7.6 : b.label.length === 2 ? 8.6 : 10.6) * unit;
 
       if (b.pillWidth > b.r * 2.05) {
@@ -1217,7 +1232,7 @@ const Journeys = ((map, labelsMod) => {
           circle(b.u, b.v, b.r + 1.5 * unit, `fill="${haloColor}"`) +
           circle(b.u, b.v, b.r, `fill="${bgFill}" stroke="${borderColor}" stroke-width="${round(1.6 * unit)}" ${dashAttr}`);
       }
-      badges += text(b.label, b.u, b.v + fontSize * 0.35, fontSize, `fill="${txtFill}"`);
+      badges += text(b.label, b.u, b.v + fontSize * 0.35, fontSize, `fill="${b.number}"`);
 
       if (b.routeColors.length > 1) {
         const pipR = 2.1 * unit;
@@ -1331,7 +1346,7 @@ const Journeys = ((map, labelsMod) => {
       if (hasApprox) notes.push("* Approximate location.");
       if (hasMultiStop) {
         if (c.genealogy) notes.push("The list gives tour order. Lines show the relationships recorded in the family tree.");
-        else if (c.timeline) notes.push("The list gives tour order. The axes show how the events fit the timeline.");
+        else if (c.timeline) notes.push("The list gives tour order. " + (data.geography.events?.some((e) => e.label) ? "The colour runs along the painted line from stop to stop." : "The axes show how the events fit the timeline."));
         else if (c.diagram) notes.push("The list gives tour order across the diagram.");
         else if (interrupted) notes.push("Arrows follow the sequence of stops between breaks.");
         else notes.push("Arrows follow the sequence of stops in each route.");
@@ -1463,7 +1478,26 @@ const Journeys = ((map, labelsMod) => {
     return map.svg(body, print, p.font, size, title + (activeRoutes.length ? " · " + activeRoutes.map((r) => r.name).join(", ") : ""));
   }
 
+  // A tour may be pale, for a dark picture. Its numbers must be read all the same.
+  const light = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const isHex = (x) => /^#[0-9a-f]{6}$/i.test(x || "");
+  const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  // The tour's own colour, darkened as far as its number on a pale ground needs it.
+  function deepened(color, ground = "#ffffff") {
+    if (!isHex(color) || !isHex(ground)) return color;
+    let out = color.toLowerCase();
+    for (let k = 1; k <= 20 && contrast(out, ground) < 4.5; k++) out = "#" + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * (1 - k / 20)).toString(16).padStart(2, "0")).join("");
+    return out;
+  }
+  // The number on a disc of the tour's colour: as given, or dark where the disc is pale.
+  const onDisc = (color, given = "#ffffff") => (isHex(color) && isHex(given) && contrast(color, given) < 2.6 ? "#1c1712" : given);
+
   return {
+    deepened,
+    onDisc,
     estimated,
     isContainedIn,
     sheet,

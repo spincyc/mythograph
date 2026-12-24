@@ -248,37 +248,141 @@
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   // "The" and its kind say nothing about what has happened yet.
   const SMALL = new Set("the and for from with into its his her their first second third part after before".split(" "));
-  // A title shared with the whole collection names no single volume.
-  const isVolume = (book, world) => book.unit !== "overview" && book.title !== world.title;
+
+  // What some sheets leave unsaid. A `bookOrder` on a sheet outranks `order`.
+  // Malazan's sheets list its volumes as the story runs, and nobody begins
+  // there. `chapters` gives the first chapter of each part, `parts` says that
+  // a leading Roman numeral in a locator is the part. `same` gives the volume
+  // that tells that somebody already met is a person of another name.
+  const STATED = {
+    Malazan: { order: ["Gardens of the Moon", "Deadhouse Gates", "Memories of Ice", "Blood Follows", "House of Chains", "Midnight Tides",
+      "The Healthy Dead", "Night of Knives", "The Bonehunters", "Reaper’s Gale", "The Lees of Laughter’s End", "Return of the Crimson Guard",
+      "Toll the Hounds", "Dust of Dreams", "Crack’d Pot Trail", "Stonewielder", "The Crippled God", "Orb Sceptre Throne", "The Wurms of Blearmouth",
+      "Forge of Darkness", "Blood and Bone", "Assail", "Fall of Light", "Dancer’s Lament", "The Fiends of Nightmaria", "Deadhouse Landing",
+      "Kellanved’s Reach", "The God Is Not Willing", "Upon a Dark of Evil Overlords", "Forge of the High Mage", "No Life Forsaken", "Legacies of Betrayal"] },
+    // The two prequels came last, and they tell who the Hunter is.
+    "The Coldfire Trilogy": { order: ["Black Sun Rising", "When True Night Falls", "Crown of Shadows", "Nightborn: Coldfire Rising", "Dominion"] },
+    "Hyperion Cantos": { same: { Moneta: "The Fall of Hyperion" } },
+    "The Count of Monte Cristo": { word: "chapter", chapters: [1, 25, 39] },
+    Ulysses: { word: "episode", chapters: [1, 4, 10, 11, 16] },
+    "Les Misérables": { parts: true },
+    "A Tale of Two Cities": { parts: true },
+  };
+
+  // The volumes each sheet lists. An overview is the whole work. A tree files
+  // its tours under headings such as "Lineages", so a title that only trees
+  // use is no volume. Nor is a lone entry with the name of the collection.
+  function volumeLists(worlds) {
+    const own = w => (w.books || []).filter(b => b.unit !== "overview").map(b => b.title);
+    const others = worlds.filter(w => w.geography?.chart !== "genealogy").flatMap(own);
+    const known = new Set(others.length ? others : worlds.flatMap(own));
+    const whole = worlds.map(w => own(w).length === 1 && own(w)[0] === w.title);
+    const lists = worlds.map((w, i) => whole[i] ? [] : own(w).filter(t => known.has(t)));
+    return lists.some(l => l.length) || others.length ? lists : worlds.map(own);
+  }
+
+  // Two sheets can word one part differently: "Days 4–5 · Cipher" and
+  // "Days 4–5 · Severinus". What stands before the dot names it.
+  const heading = title => title.includes(" · ") ? plainText(title.split(" · ")[0]) : "";
+
+  // "Dune (1965)" is "Dune".
+  const undated = title => plainText(String(title ?? "").replace(/\s*\(\d{4}\)\s*$/, ""));
+
+  // Position of a volume in the reading order, or -1.
+  function place(order, title) {
+    const at = order.indexOf(title);
+    if (at >= 0 || !title) return at;
+    const head = heading(String(title));
+    return head ? order.findIndex(t => heading(t) === head) : order.findIndex(t => undated(t) === undated(title));
+  }
 
   // Reading order. A timeline states it when it differs from story order.
   // Otherwise the longest list of volumes gives it and the rest follow.
   function readingOrder(worlds) {
-    const lists = worlds.map(w => (w.books || []).filter(b => isVolume(b, w)).map(b => b.title));
+    const lists = volumeLists(worlds);
     const known = new Set(lists.flat());
-    const stated = worlds.map(w => (w.geography?.dynamic?.bookOrder || []).filter(t => known.has(t)));
+    const own = worlds.map(w => w.geography?.dynamic?.bookOrder).filter(Boolean);
+    const stated = (own.length ? own : [STATED[worlds[0]?.title]?.order || []]).map(list => list.filter(t => known.has(t)));
     const order = new Set([...stated, ...lists].sort((a, b) => b.length - a.length)[0] || []);
     const best = stated.sort((a, b) => b.length - a.length)[0] || [];
     const base = best.length > 1 && best.length >= order.size ? best : [...order];
-    return [...new Set([...base, ...lists.flat()])];
+    const two = t => lists.some(l => l.includes(t) && l.some(o => o !== t && heading(o) === heading(t)));
+    return [...new Set([...base, ...lists.flat().filter(t => place(base, t) < 0 || two(t))])];
   }
 
-  // The volume of each cited source, by the longest title its citation holds.
-  function sourceVolumes(sources, order) {
-    const titles = order.map((t, i) => [` ${plainText(t)} `, i]).sort((a, b) => b[0].length - a[0].length);
-    return (sources || []).map(source => {
-      const text = ` ${plainText(typeof source === "string" ? source : JSON.stringify(source))} `;
-      return titles.find(([title]) => text.includes(title))?.[1] ?? Infinity;
-    });
+  // Reads which volumes a line names. The longest title counts where one holds
+  // another, as "Children of Dune" holds "Dune". A web address that holds the
+  // name of the series says nothing about the volume of that name.
+  function volumesIn(order, series = "") {
+    const titles = new Map(order.map((t, i) => [plainText(t), i]));
+    const whole = plainText(series);
+    if (!titles.has(whole)) titles.set(whole, -1);
+    const names = [...titles.keys()].filter(Boolean).sort((a, b) => b.length - a.length);
+    const any = new RegExp(`(?<= )(?:${names.join("|")})(?= )`, "gu");
+    return line => {
+      let text = typeof line === "string" ? line : JSON.stringify(line ?? "");
+      let web = /^https?:/i.test(text);
+      if (web) {
+        text = text.replace(/^https?:\/\/[^/]*/i, "");
+        try { text = decodeURIComponent(text); } catch {}
+        web = !/\((novel|book)\)/i.test(text);
+      }
+      return [...` ${plainText(text)} `.matchAll(any)]
+        .filter(m => !web || m[0] !== whole)
+        .map(m => titles.get(m[0])).filter(i => i >= 0);
+    };
+  }
+
+  // Reads which volumes a locator means when it counts parts or chapters:
+  // "Ch. 44, 67" where the parts state their chapters, "S2E4" where the
+  // volumes are seasons, "II.XLIV" where they are the parts of one novel.
+  const COUNTED = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  const DIGITS = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+  const amount = s => /^\d+$/.test(s) ? Number(s) : s === "Epilogue" ? Infinity : COUNTED.includes(s.toLowerCase()) ? COUNTED.indexOf(s.toLowerCase())
+    : [...s].reduce((sum, c, i) => sum + (DIGITS[c] < (DIGITS[s[i + 1]] || 0) ? -1 : 1) * DIGITS[c], 0);
+  const NUMBER = `(?:\\d+|[IVXLC]+|Epilogue|${COUNTED.map(w => w[0].toUpperCase() + w.slice(1)).join("|")})(?![\\p{L}\\d])`;
+  const UNIT = "\\b(Chapter|Chap\\.|Ch\\.|Book|Day|Episode|Season|Part|Act)s?\\s*";
+  const unitName = s => /^ch/i.test(s) ? "chapter" : s.toLowerCase();
+
+  function numbersIn(order, series = "") {
+    const stated = STATED[series] || {};
+    const spans = order.flatMap((title, i) => [...String(title).matchAll(new RegExp(`${UNIT}(${NUMBER})(?:[–-](${NUMBER}))?`, "gu"))]
+      .map(m => ({ i, unit: unitName(m[1]), from: amount(m[2]), to: amount(m[3] || m[2]) })));
+    if (stated.chapters?.length === order.length) stated.chapters.forEach((from, i) =>
+      spans.push({ i, unit: stated.word, from, to: (stated.chapters[i + 1] || Infinity) - 1 }));
+    if (stated.parts) order.forEach((_, i) => spans.push({ i, unit: "part", from: i + 1, to: i + 1 }));
+    const units = new Set(spans.map(s => s.unit).filter(u => new Set(spans.filter(s => s.unit === u).map(s => s.i)).size > 1));
+    if (!units.size) return () => [];
+    // Where two volumes share a number, the first of them is certain.
+    const holds = (unit, n) => units.has(unit) ? spans.filter(s => s.unit === unit && n >= s.from && n <= s.to).slice(0, 1).map(s => s.i) : [];
+    const item = `${NUMBER}(?:\\.\\d[\\d.]*(?:[–-][\\d.]+)?)?`;
+    const list = new RegExp(`${UNIT}(${item}(?:(?:[–-]|,\\s*|\\s*&\\s*|\\s+and\\s+)${item})*)`, "gu");
+    const single = unit => units.has(unit) && spans.every(s => s.unit !== unit || s.from === s.to);
+    return text => {
+      const line = String(text ?? "");
+      const found = [...line.matchAll(list)].flatMap(m => m[2].replace(/\.\d[\d.]*(?:[–-][\d.]+)?/g, "").match(new RegExp(NUMBER, "gu")).flatMap(n => holds(unitName(m[1]), amount(n))));
+      if (units.has("season")) found.push(...[...line.matchAll(/\bS(\d+)E\d/g)].flatMap(m => holds("season", Number(m[1]))));
+      if (units.has("act")) found.push(...[...line.matchAll(/(?<![\d.])(\d)\.\d+(?:\.\d|\b)/g)].flatMap(m => holds("act", Number(m[1]))));
+      if (single("part")) found.push(...[...line.matchAll(/(?:^|[·;]\s*|\band\s+)([IVXLC]+)(?=[.,]|\s*·|\s*$)/g)].flatMap(m => holds("part", amount(m[1]))));
+      return found;
+    };
+  }
+
+  // The latest volume that each source names. Unknown gives Infinity.
+  function sourceVolumes(sources, order, series) {
+    const named = volumesIn(order, series);
+    return (sources || []).map(source => { const found = named(source); return found.length ? Math.max(...found) : Infinity; });
   }
 
   // [the volume that first mentions a thing, the volume that makes all of its
   // text safe], as positions in the reading order. Nothing known gives null.
-  function threshold(item, order, volumes = []) {
-    const at = title => order.indexOf(title) < 0 ? Infinity : order.indexOf(title);
+  // A stated volume is an editor's word. Otherwise the volumes that hold the
+  // thing count, or those it cites, and any that its locator names.
+  function threshold(item, order, volumes = [], named = () => []) {
+    const at = title => place(order, title) < 0 ? Infinity : place(order, title);
     if (item.reveal !== undefined) return [at(item.reveal_from ?? item.reveal), at(item.reveal)];
     const cited = item.books?.length ? item.books.map(at) : (item.refs || []).map(i => volumes[i] ?? Infinity);
-    return cited.length ? [Math.min(...cited), Math.max(...cited)] : null;
+    return cited.length ? [Math.min(...cited), Math.max(...cited, ...named(item.locator || ""))] : null;
   }
 
   const PROSE = new Set(["note", "description", "basis", "uncertainty", "travel", "text", "epithet", "context",
@@ -287,6 +391,41 @@
     "innerLabel", "secondaryCalendarLabel", "storyLabel", "faction", "world"]);
   // Scales, calendars and keys describe the drawing, not the story.
   const DRAWING = new Set(["scale", "calendar", "keyLabels", "axis", "styles"]);
+
+  // "Kellanved / Shadowthrone" and "Rachel Weintraub (Moneta)" join what a
+  // reader learns at different times. Only the parts already met are shown.
+  // A list such as "Bayta & Arkady Darell" is cut only when it is `several`.
+  // The first part leads as soon as one word of it is met. With nothing met, a
+  // name still needs its first part.
+  const JOINED = /\s+(?:\/|→)\s+|\s\([^)]*\)/;
+  function knownName(name, met, { several = false, first = true, some = met } = {}) {
+    const open = String(name).replace(/\s*\(([^)]*)\)/g, (all, inner) => met(inner) ? all : "").trim();
+    const faces = open.split(/\s+(?:\/|→)\s+/);
+    const people = several && faces.length === 1 ? open.split(/,\s*|\s+(?:&|and)\s+/) : [];
+    if (people.length > 1) {
+      const known = people.filter(met);
+      if (known.length === people.length) return open;
+      return known.length > 1 ? known.slice(0, -1).join(", ") + " & " + known.at(-1) : known[0] || (first || some(people[0]) ? people[0] : "");
+    }
+    const known = faces.filter((face, i) => met(face) || !i && some(face));
+    if (known.length) return known.length === faces.length ? open : known.join(" / ");
+    return first ? faces[0] : "";
+  }
+
+  // The eras of a tree by position, id and order. An early form of a name is
+  // filed under any of the three, and positions move once an era is hidden.
+  const inOrder = eras => [...eras].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  function formsByEra(node, forms, eras, whole) {
+    const kept = {};
+    eras.forEach((era, i) => {
+      const key = [era.id, String(era.order ?? i), String(i)].find(k => Object.hasOwn(node.activeForms, k));
+      if (key === undefined) return;
+      const value = node.activeForms[key];
+      const name = typeof value === "number" ? node.forms?.[value]?.name : value;
+      if (name && (whole || forms.some(f => f.name === name))) kept[era.id] = name;
+    });
+    return Object.keys(kept).length ? kept : undefined;
+  }
 
   // Roughly where a mark is drawn on a board.
   function centre(m) {
@@ -302,34 +441,129 @@
   function maskWorld(world, order, through) {
     const g = world.geography || {};
     const chart = g.chart || "land";
-    const volumes = sourceVolumes(g.sources, order);
-    const range = item => threshold(item, order, volumes);
+    const volumes = sourceVolumes(g.sources, order, world.title);
+    const named = volumesIn(order, world.title);
+    const counted = numbersIn(order, world.title);
+    const cites = text => [...named(text), ...counted(text)];
+    const range = item => threshold(item, order, volumes, cites);
     const met = item => { const r = range(item); return !!r && r[0] <= through; };
     const told = item => { const r = range(item); return !!r && r[1] <= through; };
-    const books = (world.books || []).filter(b => isVolume(b, world) && order.indexOf(b.title) >= 0 && order.indexOf(b.title) <= through);
-    const copy = { ...world, books, _from: world, _through: through };
+    const copy = { ...world, _from: world, _through: through };
 
-    const nodes = (g.nodes || []).filter(met).map(n => told(n) ? n : {
-      ...n, note: "", epithet: "", era: "", dates: "", locator: "", aliases: [], forms: (n.forms || []).filter(told),
-      refs: (n.refs || []).filter(i => volumes[i] <= through), _later: order[range(n)[1]] || "a later volume",
+    // What a person is, and whether they were ever born, can be the secret.
+    const PLAIN = new Set(["lineage", "animal", "artifact"]);
+    const eras = inOrder(g.dynamic?.eras || []);
+    let nodes = (g.nodes || []).filter(met).map(n => {
+      const whole = told(n);
+      const forms = whole ? n.forms : (n.forms || []).filter(told);
+      const own = whole ? n : {
+        ...n, note: "", epithet: "", era: "", dates: "", locator: "", aliases: [], forms,
+        routeNames: undefined, faction: undefined, capsule: undefined, status: "canonical", kind: PLAIN.has(n.kind) ? n.kind : "person",
+        refs: (n.refs || []).filter(i => volumes[i] <= through), _later: order[range(n)[1]] || "a later volume",
+      };
+      return n.activeForms ? { ...own, activeForms: formsByEra(n, forms || [], eras, whole) } : own;
     });
-    const events = (g.events || []).filter(told);
+    let events = (g.events || []).filter(told);
     const marks = Array.isArray(g.spec) ? g.spec : [];
     const cards = marks.filter(m => range(m) && told(m));
 
-    // Whatever the reader has met by name, in one searchable string.
-    const read = plainText([
-      ...order.slice(0, through + 1), world.name,
-      ...books.flatMap(b => b.routes.flatMap(r => [r.name, r.note, r.time, ...(r.stops || []), ...(r.aliases || []), ...(r.members || []),
-        ...(r.visits || []).flatMap(v => [v.place, v.label, v.note])])),
-      ...nodes.flatMap(n => [n.name, n.epithet, n.note]), ...events.flatMap(e => [e.name, e.note, e.date]),
-      ...cards.flatMap(m => [m.name, m.title, m.text, m.note]),
-    ].flat().filter(Boolean).join(" "));
-    const words = new Set(read.split(" "));
-    const phrase = name => !!plainText(name) && ` ${read} `.includes(` ${plainText(name)} `);
-    const later = order.slice(through + 1).map(plainText);
-    const label = text => !later.some(t => ` ${plainText(text)} `.includes(` ${t} `)) && (String(text).match(/\p{Lu}[\p{L}\p{M}’'-]*/gu) || []).flatMap(w => plainText(w).split(" "))
+    // A journey is filed under one volume, yet it can stop at an event of a
+    // later one, or tell a stop with later knowledge. Such a stop goes, or
+    // loses its wording. What sums up the whole journey then goes as well.
+    const later = v => v.length > 0 && Math.max(...v) > through;
+    // In a sentence, "Ruin" or "Assail" is a word or a place before it is a book.
+    const same = place(order, world.title);
+    const unread = text => named(text).some(i => i > through && i !== same && plainText(order[i]).includes(" "));
+    // A journey told in the same words in every volume sums up all of them.
+    const summed = new Map();
+    for (const b of world.books || []) for (const r of b.routes) if (r.note)
+      summed.set(r.name + "\n" + r.note, Math.max(summed.get(r.name + "\n" + r.note) ?? -1, b.unit === "overview" ? -1 : place(order, b.title)));
+    const gaps = [];
+    const title = m => m.name || m.title;
+    const without = (books, shown) => {
+      const names = new Set(shown.map(title));
+      const gone = new Set([...(g.nodes || []), ...(g.events || []), ...marks].map(title).filter(n => n && !names.has(n)));
+      return books.map(book => {
+        const cited = sourceVolumes(book.sources, order, world.title);
+        const known = refs => (refs || []).map(i => cited[i]).filter(Number.isFinite);
+        const safe = refs => (refs || []).filter(i => !(Number.isFinite(cited[i]) && cited[i] > through));
+        const routes = book.routes.flatMap(route => {
+          let cut = false, skipped = false;
+          const stops = [], visits = [];
+          route.stops.forEach((stop, i) => {
+            const visit = route.visits?.[i];
+            const told = visit ? [...known(visit.refs), ...cites(visit.locator || "")] : [];
+            if (gone.has(stop) || told.length && Math.min(...told) > through) { cut = skipped = true; return; }
+            // The road between what is left was not travelled in one go.
+            if (skipped && stops.length) gaps.push({ from: stops.at(-1), to: stop, names: [route.name], break: "A stop told in a later volume is left out." });
+            skipped = false;
+            stops.push(stop);
+            if (!visit) return;
+            if (!later(told) && !unread(visit.note) && !unread(visit.label)) { visits.push(visit); return; }
+            cut = true;
+            visits.push({ ...visit, label: "", note: "", refs: safe(visit.refs), _later: order[Math.max(through + 1, ...told)],
+              locator: String(visit.locator || "").split(/\s*;\s*/).filter(p => cites(p).length && !later(cites(p))).join("; ") });
+          });
+          if (!stops.length) return [];
+          if (!cut && !(summed.get(route.name + "\n" + route.note) > through) && !later(known(route.refs)) && !unread(route.note || "") && !unread(route.time || "") && !later(counted(route.time))) return [route];
+          const { time, ...rest } = route;
+          return [{ ...rest, stops, note: "", refs: safe(route.refs), ...(route.visits ? { visits } : {}) }];
+        });
+        const limits = unread(book.limits || "") ? "" : book.limits;
+        if (limits === book.limits && routes.length === book.routes.length && routes.every((r, i) => r === book.routes[i])) return book;
+        const here = new Set(routes.map(r => r.name));
+        return { ...book, _from: book._from || book, limits,
+          routes: routes.map(r => r.members ? { ...r, members: r.members.filter(m => here.has(m)) } : r) };
+      });
+    };
+    const read = (world.books || []).filter(b => { const at = b.unit === "overview" ? -1 : place(order, b.title); return at >= 0 && at <= through; });
+    let books = without(read, [...nodes, ...events, ...marks.filter(m => !range(m) || told(m))]);
+
+    // Whatever the reader has met by name, in one searchable string. A name
+    // in two parts proves nothing about its second part. Nor does an alias.
+    const half = new Set(nodes.filter(n => n._later && JOINED.test(n.name)).map(n => n.name));
+    const plain = names => names.filter(n => !half.has(n));
+    let seen, words;
+    const meet = extra => {
+      seen = plainText([
+        ...order.slice(0, through + 1), world.name, ...extra,
+        ...books.flatMap(b => b.routes.flatMap(r => [r.note, r.time, ...plain(r.stops || []), ...[r.name, ...(r.members || [])].filter(n => !JOINED.test(n)),
+          ...(r.visits || []).flatMap(v => [...plain([v.place]), v.label, v.note])])),
+        ...nodes.flatMap(n => [...plain([n.name]), n.epithet, n.note]), ...events.flatMap(e => [e.name, e.note, e.date]),
+        ...cards.flatMap(m => [m.name, m.title, m.text, m.note]),
+      ].flat().filter(Boolean).join(" "));
+      words = new Set(seen.split(" "));
+    };
+    meet([]);
+    const phrase = name => !!plainText(name) && ` ${seen} `.includes(` ${plainText(name)} `);
+    // A name may hold the name of the series, whatever volume shares it.
+    const label = text => !named(text).some(i => i > through && i !== same) && (String(text).match(/\p{Lu}[\p{L}\p{M}’'-]*/gu) || []).flatMap(w => plainText(w).split(" "))
       .every(w => w.length < 3 || SMALL.has(w) || words.has(w));
+    const some = text => plainText(text).split(" ").some(w => w.length > 2 && !SMALL.has(w) && words.has(w));
+
+    // Now the people and journeys can be called what the reader calls them.
+    const twins = Object.entries(STATED[world.title]?.same || {}).filter(([, volume]) => place(order, volume) > through).map(([name]) => name);
+    const face = text => label(text) && !twins.includes(text);
+    const called = new Map([...half].map(n => [n, knownName(n, face, { some })]));
+    const call = n => called.get(n) ?? n;
+    nodes = nodes.map(n => !n._later ? n : { ...n, world: n.world && label(n.world) ? n.world : undefined,
+      ...(call(n.name) === n.name ? {} : { name: call(n.name), _name: n.name }) });
+    const walked = new Map(books.flatMap(b => b.routes).filter(r => JOINED.test(r.name)).map(r => [r.name, knownName(r.name, face, { some })]));
+    // Two journeys never come to share a name. The second keeps its own.
+    const taken = new Set(books.flatMap(b => b.routes).map(r => r.name).filter(n => !walked.has(n)));
+    for (const [full, short] of walked) { if (taken.has(short) && short !== full) walked.set(full, full); taken.add(walked.get(full)); }
+    const walk = n => walked.get(n) ?? n;
+    const retell = book => {
+      const routes = book.routes.map(r => {
+        const name = walk(r.name), aliases = r.aliases?.filter(a => label(a) && a !== name);
+        const stops = r.stops.map(call), members = r.members?.map(walk);
+        const same = name === r.name && aliases?.length === r.aliases?.length && stops.every((s, i) => s === r.stops[i]) && !members?.some((m, i) => m !== r.members[i]);
+        return same ? r : { ...r, name, stops, ...(name === r.name ? {} : { _name: r.name }), aliases: aliases?.length ? aliases : undefined,
+          ...(members ? { members } : {}), ...(r.visits ? { visits: r.visits.map(v => call(v.place) === v.place ? v : { ...v, place: call(v.place) }) } : {}) };
+      });
+      return routes.every((r, i) => r === book.routes[i]) ? book : { ...book, _from: book._from || book, routes };
+    };
+    meet([...called.values(), ...walked.values()]);
     const region = name => String(name).split(/[,·&()/]|\band\b/).map(s => s.trim()).filter(s => plainText(s).length > 2).every(phrase);
 
     // Text that carries no date of its own shows only names already met.
@@ -360,7 +594,14 @@
     }
     if (g.events) {
       const here = new Set(events.map(e => e.id));
-      geography.events = events;
+      // A loop is known when all of it is told. The page would otherwise name
+      // it after its id, so no event may keep the tag of a hidden one.
+      if (g.cycle?.loops) {
+        const loops = g.cycle.loops.filter(l => l.eventIds?.length && l.eventIds.every(id => here.has(id)) && label(l.label || ""));
+        geography.cycle = { ...geography.cycle, loops: loops.map(l => ({ ...l, note: "" })) };
+      }
+      const looped = new Set((geography.cycle?.loops || []).map(l => l.id));
+      events = events.map(e => e.loopGroups?.some(l => !looped.has(l)) ? { ...e, loopGroups: e.loopGroups.filter(l => looped.has(l)) } : e);
       geography.links = (g.links || []).filter(l => told(l) && here.has(l.from) && here.has(l.to));
       geography.spans = (g.spans || []).filter(told);
       geography.ribbons = (g.ribbons || []).filter(told);
@@ -394,34 +635,115 @@
         return range(m) || !besideHidden(m) && [m.text, m.title, m.label].every(t => !t || label(t));
       });
     }
+    if (marks.length) books = without(books, geography.spec);
     for (const key of ["annotations", "vignettes"]) if (g[key]) geography[key] = g[key].filter(told);
-    if (g.dynamic) {
+    if (g.dynamic) geography.dynamic = { ...geography.dynamic, presets: [] };
+    if (g.events) {
       const acting = new Set([...events, ...(geography.spans || [])].flatMap(e => e.actors || []));
-      geography.dynamic = { ...geography.dynamic, presets: [],
-        ...(g.dynamic.actors ? { actors: g.dynamic.actors.filter(a => acting.has(a.id) || acting.has(a.label)) } : {}) };
+      const actors = (g.dynamic?.actors || []).filter(a => acting.has(a.id) || acting.has(a.label))
+        .map(a => ({ ...a, label: knownName(a.label || "", face, { several: true, first: false, some }) })).filter(a => a.label);
+      if (g.dynamic?.actors) geography.dynamic.actors = actors;
+      geography.ribbons = geography.ribbons.map(r => r.label ? { ...r, label: knownName(r.label, face, { several: true, some }) } : r);
+      // An actor without a button is named after the bare id in an event.
+      const listed = new Set([...(g.dynamic?.actors || []), ...(g.ribbons || [])].flatMap(a => [a.id, a.label]));
+      const free = new Set([...actors, ...geography.ribbons].flatMap(a => [a.id, a.label]));
+      const cast = x => x.actors?.some(a => listed.has(a) ? !free.has(a) : !label(a)) ? { ...x, actors: x.actors.filter(a => listed.has(a) ? free.has(a) : label(a)) } : x;
+      geography.events = events = events.map(cast);
+      geography.spans = geography.spans.map(cast);
     }
 
     // A group keeps its colour. Its name waits until it is known.
     if (g.houses) geography.houses = geography.houses.filter(h => h.name || h.label || nodes.some(n => n.house === h.id))
       .map(h => h.name || h.label ? h : { ...h, name: "Others" });
-    if (geography.dynamic?.eras) geography.dynamic = { ...geography.dynamic, eras: geography.dynamic.eras.filter(e => e.label || e.name) };
+    // An era opens with the first person known to live in it.
+    if (geography.dynamic?.eras) {
+      const lives = (n, era, i) => {
+        const at = era.order ?? i, to = n._later ? 0 : 1;
+        if (era.nodeIds) return era.nodeIds.includes(n.id);
+        if (n.eraOrders?.length) return to ? n.eraOrders.includes(at) : at === Math.min(...n.eraOrders);
+        if (n.eraSpan?.length === 2) return at >= n.eraSpan[0] && at <= n.eraSpan[to];
+        return n.eraOrder === at || !!n.era && [era.id, era.label].includes(n.era);
+      };
+      const dated = n => n.eraOrders || n.eraSpan || n.eraOrder !== undefined || n.era;
+      const open = new Set(eras.filter((era, i) => (era.nodeIds || g.nodes?.some(dated) ? nodes.some(n => lives(n, era, i)) : true) &&
+        !(Math.min(...cites(era.dates)) > through && cites(era.dates).length)).map(e => e.id));
+      geography.dynamic = { ...geography.dynamic, eras: geography.dynamic.eras.filter(e => (e.label || e.name) && open.has(e.id))
+        .map(e => later(cites(e.dates)) ? { ...e, dates: "" } : e) };
+    }
+
+    // A painting fills as its reader goes on. A part that belongs to a later volume, or only to tours
+    // of later volumes, is left out, and so is a small drawing whose nearest event is not yet told.
+    const begun = new Map();
+    for (const b of world.books || []) for (const r of b.routes) {
+      const at = b.unit === "overview" ? Infinity : place(order, b.title), was = begun.get(r.name);
+      begun.set(r.name, { at: Math.min(at < 0 ? Infinity : at, was?.at ?? Infinity), tour: !r.members && ![r.entity_id || []].flat().length });
+    }
+    const theirs = s => {
+      const owners = (s.of || []).map(i => g.owners[i]), volume = owners.find(n => order.includes(n) && !begun.has(n));
+      if (volume) return place(order, volume) <= through;
+      const names = owners.filter(n => begun.has(n)), tours = names.filter(n => begun.get(n).tour);
+      return !names.length || (tours.length ? tours : names).some(n => begun.get(n).at <= through);
+    };
+    const shown = new Set([...nodes, ...events].map(x => x.id)), charted = [...(g.nodes || []), ...(g.events || [])].filter(x => x.at);
+    const reach = g.events ? 130 : 70;
+    const beside = s => {
+      if (!charted.length || charted.length === shown.size || !s.points?.length) return true;
+      const xs = s.points.map(q => q[0]), ys = s.points.map(q => q[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      if (Math.max(x1 - x0, y1 - y0) > reach * 1.4) return true;
+      const far = m => Math.hypot(m.at[0] - (x0 + x1) / 2, m.at[1] - (y0 + y1) / 2), near = charted.reduce((a, b) => far(b) < far(a) ? b : a);
+      return far(near) > reach || shown.has(near.id);
+    };
+    // A name goes with its face: with the small parts round it that stand nearest to it.
+    const credit = name => !!world.author && name.includes(world.author) || name === world.title || String(world.name).includes(name);
+    const lone = new Set();
+    if (g.standard === 3) {
+      const titles = chart === "elevation" ? Object.entries(world.places?.titles || {}).filter(([name, t]) => t[4] === "plain" && !credit(name)) : [], parts = new Map(titles.map(([name]) => [name, [0, 0]]));
+      for (const key of ["structures", "lines"]) if (g[key]) geography[key] = g[key].filter(s => {
+        const kept = theirs(s) && beside(s), box = s.points?.length && [0, 1].map(i => { const v = s.points.map(q => q[i]); return [Math.min(...v), Math.max(...v)]; });
+        if (!box || box.some(([a, b]) => b - a > 90)) return kept;
+        const [x, y] = box.map(([a, b]) => (a + b) / 2), far = t => Math.hypot(t[0] - x, t[1] - y);
+        let near = null;
+        for (const [name, t] of titles) if (far(t) < 64 && (!near || far(t) < near[1])) near = [name, far(t)];
+        if (near) { const n = parts.get(near[0]); n[0]++; n[1] += kept; }
+        return kept;
+      });
+      for (const [name, [all, kept]] of parts) if (all > 3 && kept < all * 0.4) lone.add(name);
+    }
 
     const p = world.places || {};
-    const drawn = new Set([...nodes, ...events, ...cards].flatMap(x => [x.name, x.title]));
+    const drawn = new Set([...nodes, ...events, ...cards].flatMap(x => [x._name || x.name, x.title]));
     const stands = g.nodes || g.events || chart === "diagram" ? name => drawn.has(name) : phrase;
-    const pick = (group, keep) => Object.fromEntries(Object.entries(group || {}).filter(([name]) => keep(name)));
+    const pick = (group, keep) => Object.fromEntries(Object.entries(group || {}).filter(([name]) => keep(name)).map(([name, v]) => [call(name), v]));
     const settlements = pick(p.settlements, stands);
     const estimates = pick(p.estimates, stands);
     const details = pick(p.details, stands);
-    const place = name => Object.hasOwn(settlements, name) || Object.hasOwn(estimates, name) || Object.hasOwn(details, name);
-    copy.places = { ...p, settlements, estimates, details, regions: pick(p.regions, region), titles: pick(p.titles, phrase),
-      within: Object.fromEntries(Object.entries(p.within || {}).filter(([a, b]) => place(a) && place(b))),
-      ...(p.ids ? { ids: pick(p.ids, place) } : {}) };
+    // Who wrote the book is no secret. A caption waits for its volume, or for its words to be met.
+    const caption = name => Object.hasOwn(p.reveal || {}, name) ? place(order, p.reveal[name]) <= through : credit(name) || phrase(name);
+    const at = name => Object.hasOwn(settlements, name) || Object.hasOwn(estimates, name) || Object.hasOwn(details, name);
+    copy.places = { ...p, settlements, estimates, details, regions: pick(p.regions, region), titles: pick(p.titles, name => caption(name) && !lone.has(name)),
+      within: Object.fromEntries(Object.entries(p.within || {}).map(([a, b]) => [call(a), call(b)]).filter(([a, b]) => at(a) && at(b))),
+      ...(p.ids ? { ids: pick(p.ids, name => at(call(name)) || caption(name) && Object.hasOwn(p.titles || {}, name)) } : {}) };
+    // What a name tells waits for the last volume that it draws on, and its source line keeps to the
+    // volumes that are read. A bare chapter belongs to the volume named before it.
+    const readable = text => { let told = true; return text?.split(/\s*;\s*/).filter(part => { const c = cites(part); if (c.length) told = !later(c); return told; }).join("; "); };
+    if (p.about) copy.places.about = Object.fromEntries(Object.entries(pick(p.about, name => at(call(name)) || Object.hasOwn(copy.places.titles, call(name)))).flatMap(([name, a]) => {
+      const ripe = !a.note || !a.reveal || place(order, a.reveal) <= through, holds = (a.holds || []).map(call).filter(at);
+      if (a.place) return at(call(a.place)) ? [[name, { place: call(a.place) }]] : [];
+      if (a.stop) return books.some(b => b.routes.some(r => r.visits?.some(v => v.id === a.stop))) ? [[name, a]] : [];
+      return ripe && a.note || holds.length ? [[name, { ...(ripe && a.note ? { note: a.note, locator: readable(a.locator), reveal: a.reveal } : {}), ...(holds.length ? { holds } : {}) }]] : [];
+    }));
     if (world.land?.roads) copy.land = { ...world.land, roads: world.land.roads.map(r => r.name && !phrase(r.name) ? { ...r, name: undefined } : r) };
-    if (world.passages) copy.passages = world.passages.filter(x => place(x.from) && place(x.to));
+    // A note on a gap has no date, so it may name only what is known.
+    const gap = x => !x.break || label(x.break) && !later(cites(x.break)) && !unread(x.break) ? x : { ...x, break: "The way between is not told here." };
+    if (world.passages) copy.passages = [...world.passages, ...gaps].map(x => ({ ...gap(x), from: call(x.from), to: call(x.to), ...(x.names ? { names: x.names.map(walk) } : {}) }))
+      .filter(x => at(x.from) && at(x.to));
+    copy.books = books.map(retell);
     copy.geography = geography;
     // A sheet with almost nothing to show yet stays closed. An empty frame
     // would look like a fault.
+    // A sheet of one later volume can say which one opens it.
+    const ahead = (world.books || []).map(b => place(order, b.title));
+    if (ahead.length && Math.min(...ahead) > through) copy._opensWith = order[Math.min(...ahead)];
     copy._closed = chart === "diagram" ? cards.length * 5 < marks.filter(m => m.mark === "card").length || !cards.length : g.nodes ? !nodes.length : g.events ? !events.length
       : !books.length;
     return copy;
@@ -444,7 +766,7 @@
     };
   }
 
-  const series = { KEY, isVolume, readingOrder, threshold, sourceVolumes, maskWorld, store };
+  const series = { KEY, place, readingOrder, threshold, volumesIn, numbersIn, sourceVolumes, maskWorld, store };
   if (typeof module !== "undefined" && module.exports) module.exports.series = series;
   else globalThis.MythographSeries = series;
 })();

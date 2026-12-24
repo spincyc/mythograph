@@ -791,8 +791,11 @@
         buildSvgPaths: false,
       });
       MR.lastJourneyKey = jKey;
+      // On a painted map the plate steps back, so whoever follows a journey sees faintly where it still goes.
+      const on = shown[activeVisIdx], cut = MR.data.geography?.standard === 3 && on && on.stops.length < on.fullStops.length;
+      MR.aheadLayout = cut ? trips.compute(MR.data, [{ ...on, stops: on.fullStops }], c, factor, { allNames: trips.keys(MR.routes), box: world, labelScale, buildSvgPaths: false }) : null;
     } else if (!shown.length) {
-      MR.lastJourneyLayout = null;
+      MR.lastJourneyLayout = MR.aheadLayout = null;
       MR.lastJourneyKey = "";
     }
 
@@ -813,10 +816,20 @@
       clamp((MR.viewH + MR.overMargin - MR.y) / MR.scale, 0, world[3]),
     ];
 
+    // On a painted plate a chosen journey stands out, because everything else steps back.
+    const chosen = MR.data.geography?.standard === 3 ? shown.map((r) => r.name) : [];
+    baseCanvas.classList.toggle("stands-back", chosen.length > 0);
+    if (chosen.length) {
+      renderer.drawChosenLayer(octx, c, getCurrentGeom(), MR.data.geography.owners, chosen, viewBox, { zoomRatio, strokeScale: 1 / Math.pow(Math.max(1, zoomRatio), 0.56), pxPerWorld: MR.scale });
+    }
+
     if (MR.lastLabelLayout) {
       renderer.drawLabelsLayer(octx, c, MR.lastLabelLayout, viewBox, labelScale, null, null, !!MR.data.geography?.survey);
     }
     if (MR.displayOpts.routes && MR.usesJourneyOverlay() && MR.lastJourneyLayout) {
+      // On a map only the little pictures light up. The road itself is still the reader's to draw.
+      const g = MR.data.geography, painted = new Set(["elevation", "timeline", "genealogy"].includes(g?.chart) ? g.owners : []);
+      if (MR.aheadLayout) renderer.drawJourneysLayer(octx, c, MR.aheadLayout, factor, { displayOpts: MR.displayOpts, zoomRatio, showPresenceRings: false, painted, ahead: true });
       renderer.drawJourneysLayer(octx, c, MR.lastJourneyLayout, factor, {
         showChevrons: MR.displayOpts.chevrons,
         showBadges: MR.displayOpts.badges,
@@ -825,6 +838,7 @@
         showPresenceRings: MR.displayOpts.presenceRings,
         hoveredRoute: -1,
         hoveredStop: null,
+        painted,
       });
     }
     octx.restore();
@@ -925,17 +939,15 @@
     // On a phone the dock rests on the Contents bar, or on the open drawer.
     const toggle = $("drawerToggle");
     const low = toggle && !toggle.hidden && toggle.offsetTop > MR.viewH / 2;
-    const barH = low ? toggle.offsetHeight : 0;
+    const barH = low ? toggle.offsetHeight + (window.innerWidth > 720 ? 10 : 0) : 0;
     const dockGap = window.innerWidth > 720 ? 14 : low ? barH + 8 : mobileDrawerH ? 8 : 56;
     const dockHeight = dock.hidden ? 0 : (dock.offsetHeight || 82) + dockGap;
-    const bottomInset = mobileDrawerH + (dockHeight || dynBarH + barH || barH || 24);
-    // On phones the zoom control sits at the top. A small Contents button up
-    // there also needs room above the route badges.
+    const bottomInset = mobileDrawerH + (dockHeight || dynBarH + barH || 24);
+    // A small Contents button at the top needs room above the route badges.
     const phone = window.innerWidth <= 720;
     const above = toggle && !toggle.hidden && !low ? toggle.offsetTop + toggle.offsetHeight : 0;
-    let topInset = mobileDrawerH || (phone && low && dockHeight) ? $("percent").parentElement?.offsetHeight || 0 :
-      phone && dockHeight ? above : 0;
-    const pad = MR.viewW < 620 ? 10 : 24;
+    let topInset = phone && dockHeight ? above : 0;
+    const pad = MR.viewW < 620 ? 10 : low ? 12 : 24;
     let availW = Math.max(120, MR.viewW - leftInset - 2 * pad);
     let availH = Math.max(120, MR.viewH - topInset - bottomInset - 2 * pad);
     MR.fitted = Math.min(availW / world[2], availH / world[3]);
@@ -958,9 +970,12 @@
       }
     }
     const s = Math.min(availW / box[2], availH / box[3], 32 * MR.fitted);
-    const tx = leftInset + pad + availW / 2 - (box[0] + box[2] / 2) * s;
-    const ty = topInset + pad + availH / 2 - (box[1] + box[3] / 2) * s;
-    return { x: tx, y: ty, scale: s };
+    // Room to spare beside the box goes to the sheet, and not to the bare table behind it.
+    const settle = (start, room, from, side, whole) => {
+      const spare = Math.max(0, (room - side * s) / 2), at = start + (room - side * s) / 2 - from * s, over = room - whole * s;
+      return clamp(over > 0 ? start + over / 2 : clamp(at, start + over, start), at - spare, at + spare);
+    };
+    return { x: settle(leftInset + pad, availW, box[0], box[2], world[2]), y: settle(topInset + pad, availH, box[1], box[3], world[3]), scale: s };
   }
 
   function fit(box = MR.frame, animate = false, callout = null) {
@@ -994,17 +1009,51 @@
     MR.openFrame = null;
     if (window.innerWidth > 720 || MR.data._closed) return;
     MR.updateViewMetrics();
-    const h = world[3];
-    const w = Math.min(world[2], h * MR.viewW / Math.max(1, MR.viewH - ($("drawerToggle").offsetHeight || 48)));
     const g = MR.data.geography;
-    // A timeline starts at its first dates. Other sheets open on their
+    // The type of an older tree or timeline is smaller than the type of a map. A painting is seen from top to bottom.
+    const h = world[3] / (g.standard !== 3 && (g.nodes || g.events) ? 1.55 : 1);
+    const w = Math.min(world[2], h * MR.viewW / Math.max(1, MR.viewH - ($("drawerToggle").offsetHeight || 48)));
+    // A timeline starts at its first event. Other sheets open on their
     // principal figures or on the middle of what is charted.
-    const marks = g.nodes ? g.nodes.filter((n) => n.major).map((n) => n.at)
-      : g.events ? [] : Object.values(MR.data.places.settlements || {});
-    const xs = marks.map((m) => m[0]).filter(Number.isFinite).sort((a, b) => a - b);
-    const mid = g.events ? 0 : xs.length ? xs[xs.length >> 1] : world[2] / 2;
-    MR.openFrame = [clamp(mid - w / 2, 0, world[2] - w), 0, w, h];
+    const geom = g.nodes || g.events ? MR.getCurrentGeom?.() : null;
+    const drawn = [...(geom?.nodeById || geom?.eventById || new Map()).values()].filter((m) => Number.isFinite(m.at?.[0]));
+    const major = drawn.filter((m) => m.major);
+    const marks = (g.events ? drawn : g.nodes ? (major.length ? major : drawn) : Object.values(MR.data.places.settlements || {}).map((at) => ({ at })))
+      .map((m) => m.at).filter((at) => Number.isFinite(at?.[0])).sort((a, b) => a[0] - b[0]);
+    // A painted sheet opens on its name, which is the largest title on it.
+    // The picture usually lies toward the middle of the sheet, so the name is moved to the outer side of the screen.
+    const [words, name] = (g.standard === 3 && Object.entries(MR.data.places.titles || {}).sort(([, a], [, b]) => b[3] - a[3])[0]) || [];
+    if (name) {
+      const half = Math.min(w / 2 - 12, Math.min(words.length, name[6] || 99) * name[3] * 0.36) + 12, off = name[0] - world[2] / 2;
+      const x = Math.abs(off) < half ? name[0] - w / 2 : off < 0 ? name[0] - half : name[0] + half - w;
+      MR.openFrame = [clamp(x, 0, world[2] - w), clamp(name[1] - h * 0.3, 0, world[3] - h), w, h];
+      return fit(MR.openFrame, false);
+    }
+    // A painted line may start anywhere and run to either side.
+    const line = geom?.course && geom.playheadStops;
+    const [x, y] = line ? [line[0].x, line[0].y] : marks[g.events ? 0 : marks.length >> 1] || [world[2] / 2, world[3] / 2];
+    const left = line ? (line[1]?.x < line[0].x ? 0.7 : 0.3) : g.events ? 0.3 : 0.5;
+    MR.openFrame = [clamp(x - w * left, 0, world[2] - w), clamp(y - h * (g.events ? 0.4 : 0.5), 0, world[3] - h), w, h];
     fit(MR.openFrame, false);
+  }
+
+  // On a phone a long leg would shrink the names until nobody can read them. Then the view
+  // keeps a size that can be read, and shows the stop with as much of the way as fits.
+  function readableBox(box, [x, y]) {
+    const most = MR.viewW / 0.72;
+    if (window.innerWidth > 720 || Math.max(box[2], box[3]) <= most) return box;
+    const w = Math.min(box[2], most), h = Math.min(box[3], most);
+    const lean = (p, from, long, side) => clamp(from + (long - side) / 2, p - side * 0.8, p - side * 0.2);
+    return [lean(x, box[0], box[2], w), lean(y, box[1], box[3], h), w, h];
+  }
+
+  // On a painted sheet a stop is a scene and not a dot: show enough of it to know where one is.
+  function roomyBox(box, [x, y]) {
+    if (MR.data.geography?.standard !== 3) return box;
+    const wide = window.innerWidth <= 720 ? MR.viewW / 1.15 : 560, w = Math.max(box[2], wide), h = Math.max(box[3], (w * 2) / 3);
+    if (w === box[2] && h === box[3]) return box;
+    const lean = (p, from, long, side) => (long > side * 0.8 ? from + (long - side) / 2 : clamp(from + (long - side) / 2, p - side * 0.7, p - side * 0.3));
+    return [lean(x, box[0], box[2], w), lean(y, box[1], box[3], h), w, h];
   }
 
   function zoom(factor, u = (MR.viewW + drawerInsetLeft()) / 2, v = MR.viewH / 2) {
@@ -1063,7 +1112,17 @@
     }
     if (hit.kind === "settlement") return "settlement:" + (hit.settlement?.name ?? "");
     if (hit.kind === "detail") return "detail:" + (hit.detail?.name ?? "");
+    if (hit.kind === "title") return "title:" + (hit.title?.name ?? "");
     return hit.kind;
+  }
+
+  // The first sentence of what a click on the name will tell.
+  function tellTip(name) {
+    const places = MR.data.places || {}, about = places.about?.[name], stop = about?.stop && MR.findVisit(MR.data, about.stop);
+    const visit = stop?.route.visits[stop.index], note = visit?.note || about?.note || places.about?.[about?.place]?.note;
+    if (!note) return "";
+    const first = note.match(/^.*?[.!?](?=\s|$)/)?.[0] || note;
+    return `<strong>${esc(visit?.label || about.place || name)}</strong><small>${esc(first.length > 130 ? first.slice(0, 126).replace(/\s+\S*$/, "") + " …" : first)}</small>`;
   }
 
   function updateTooltip(px, py, hit, key) {
@@ -1151,7 +1210,7 @@
               : survey
                 ? "Address or local site"
                 : "Settlement / landmark";
-        tip.innerHTML = `<strong>${esc(s.name)}</strong><small>${s.fort ? majorLbl : minorLbl}</small>`;
+        tip.innerHTML = tellTip(s.name) || `<strong>${esc(s.name)}</strong><small>${s.fort ? majorLbl : minorLbl}</small>`;
       } else if (hit.kind === "detail") {
         const d = hit.detail;
         const labels = {
@@ -1166,8 +1225,8 @@
           station: "Waystation / outpost",
           estimate: "Approximate landmark",
         };
-        tip.innerHTML = `<strong>${esc(d.name)}</strong><small>${labels[d.kind] || "Detail landmark"}</small>`;
-      }
+        tip.innerHTML = tellTip(d.name) || `<strong>${esc(d.name)}</strong><small>${labels[d.kind] || "Detail landmark"}</small>`;
+      } else if (hit.kind === "title") tip.innerHTML = tellTip(hit.title.name) || `<strong>${esc(hit.title.name)}</strong>`;
     }
     tip.hidden = false;
     const tipW = tip.offsetWidth || 240;
@@ -1281,7 +1340,9 @@
 
     const DIAG_HIT_KINDS = new Set(["gnode", "gedge", "gunion", "tevent", "tlink", "tspan", "tribbon", "ditem"]);
     const DYN_DIRECT_HITS = new Set(["gportal", "gerastop", "gbandhdr"]);
+    let acted = false;
     view.onpointerup = (e) => {
+      acted = Boolean(MR.tap?.hit && MR.pointers.has(e.pointerId));
       if (MR.tap && MR.pointers.has(e.pointerId)) {
         if (DYN_DIRECT_HITS.has(MR.tap.hit?.kind) && MR.handleDynamicHit?.(MR.tap.hit, e)) {
           MR.selectedDiagHit = null;
@@ -1311,8 +1372,8 @@
             MR.renderActiveTray();
             MR.renderFollow();
             MR.renderNotes();
-          } else if (MR.tap.hit?.kind === "settlement" || MR.tap.hit?.kind === "detail") {
-            MR.openPlace((MR.tap.hit.settlement || MR.tap.hit.detail).name, { move: false });
+          } else if (["settlement", "detail", "title"].includes(MR.tap.hit?.kind)) {
+            MR.openPlace((MR.tap.hit.settlement || MR.tap.hit.detail || MR.tap.hit.title).name, { move: false });
           }
         }
       }
@@ -1320,6 +1381,13 @@
       MR.pointers.delete(e.pointerId);
       if (!MR.pointers.size) queueSettledPasses();
     };
+
+    // A touch sends its click afterwards, to whatever lies under the finger by
+    // then. A card that this very tap opened must not receive it.
+    view.addEventListener("touchend", (e) => {
+      if (acted && e.cancelable) e.preventDefault();
+      acted = false;
+    }, { passive: false });
 
     view.onlostpointercapture = view.onpointercancel = (e) => {
       MR.tap = null;
@@ -1415,6 +1483,8 @@
 
   MR.fit = fit;
   MR.openOnPhone = openOnPhone;
+  MR.readableBox = readableBox;
+  MR.roomyBox = roomyBox;
   MR.zoom = zoom;
   MR.getCameraView = getCameraView;
   MR.applyCameraView = applyCameraView;

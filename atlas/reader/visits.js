@@ -27,11 +27,15 @@
       const target = nodes ? { diagNode: mark.id } : { diagEvent: mark.id };
       return MR.focusDiagramEntry({ ...target, visitId: visit.id });
     }
-    MR.showStop(index, false);
-    if (window.innerWidth <= 720 && !MR.dom.drawer.inert) $("drawerClose").click();
-    if (route.visits) MR.fit(MR.frame, false);
+    const phone = window.innerWidth <= 720;
+    if (phone && !MR.dom.drawer.inert) $("drawerClose").click();
+    // A journey opens whole, and a link to one of its later stops opens there. A phone goes to
+    // the stop itself in any case: the whole journey would leave its words too small to read.
+    const near = index > (phone ? -1 : 0);
+    MR.showStop(index, near);
+    if (route.visits && !near) MR.fit(MR.frame, false);
     $("step").focus({ preventScroll: true });
-    if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+    if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "center" });
   }
 
   function visitLinks(hit) {
@@ -47,7 +51,7 @@
       for (const world of MR.shelfItems) for (const book of world.books) for (const route of book.routes) {
         for (const visit of route.visits || []) {
           if (visit.links.some(link => link.hash === target)) {
-            actions.push([MR.formatHashRoute(world.id, { visit: visit.id }), visit.label + " · " + visit.place]);
+            actions.push([MR.formatHashRoute(world.id, { visit: visit.id }), [visit.label, visit.place].filter(Boolean).join(" · ")]);
           }
         }
       }
@@ -70,39 +74,50 @@
       !(params.item && !(Array.isArray(g.spec) && g.spec.some(m => m.id === params.item)));
   }
 
-  function evidence(visit, book) {
+  function passages(visit, book) {
     const refs = visit.refs.map(i => MR.link(book.sources[i], i)).join("");
-    const links = visit.links.filter(link => reachable(link.hash))
-      .map(link => `<a class="scene-link" href="${esc(link.hash)}">${esc(link.label)} ↗</a>`).join("");
-    return `<strong>${esc(visit.label)}</strong> · ${esc(visit.locator)}
-      <p>${esc(visit.note)}</p>${links}<details><summary>Passage and sources</summary>
-      <div class="claim-links">${refs}</div></details>`;
+    return refs ? `<details><summary>Passage and sources</summary>
+      <div class="claim-links">${refs}</div></details>` : "";
   }
 
+  function told(visit) {
+    const links = visit.links.filter(link => reachable(link.hash))
+      .map(link => `<a class="scene-link" href="${esc(link.hash)}">${esc(link.label)} ↗</a>`).join("");
+    const head = [visit.label && `<strong>${esc(MR.capital(visit.label))}</strong>`, esc(visit.locator)].filter(Boolean).join(" · ");
+    const more = visit._later ? `<p class="later-note">More is told in ${esc(visit._later)}.</p>` : "";
+    return `${head}${visit.note ? `
+      <p>${esc(visit.note)}</p>` : ""}${more}${links}`;
+  }
+
+  const evidence = (visit, book) => told(visit) + passages(visit, book);
+
+  // The stop of a tour on the card of an event or a person. top goes before what the card tells,
+  // so that the way on and the story are both in view, and foot after it. rest holds the other
+  // tours that pass here.
   function tourReadings(hit) {
-    const mark = hit.node || hit.event;
-    if (!mark) return "";
-    const readings = [];
+    const mark = hit.node || hit.event, out = { top: "", foot: "", rest: "", told: false };
+    if (!mark) return out;
     for (const book of MR.data.books) for (const route of book.routes) {
       if (!route.visits) continue;
-      const linkTo = (other, label) => {
-        if (!other) return "";
-        const hash = MR.formatHashRoute(MR.data.id, { visit: other.id });
-        return `<a class="scene-link" href="${esc(hash)}">${label} · ${esc(other.place)}</a>`;
+      const linkTo = (other, rel, sign) => {
+        if (!other) return `<span class="tour-step" aria-hidden="true">${sign}</span>`;
+        const hash = MR.formatHashRoute(MR.data.id, { visit: other.id }), says = esc(`${rel === "prev" ? "Previous" : "Next"} · ${other.place}`);
+        return `<a class="tour-step" rel="${rel}" href="${esc(hash)}" title="${says}" aria-label="${says}">${sign}</a>`;
       };
       route.visits.forEach((visit, i) => {
         if (visit.place !== mark.name) return;
-        const selected = visit.id === hit.visitId;
-        const reading = `<details class="tour-reading"${selected ? " open" : ""}>
-          <summary>${esc(route.name)} · ${i + 1} of ${route.visits.length}</summary>
+        const where = `${esc(route.name)} · ${i + 1} of ${route.visits.length}`;
+        if (visit.id === hit.visitId) {
+          out.top = `<div class="tour-line"><span>${where}</span>${linkTo(route.visits[i - 1], "prev", "‹")}${linkTo(route.visits[i + 1], "next", "›")}</div>
+          <div class="tour-told">${told(visit)}</div>`;
+          out.foot = `<div class="tour-told">${passages(visit, book)}</div>`;
+          out.told = Boolean(visit.note);
+        } else out.rest += `<details class="tour-reading"><summary>${where}</summary>
           ${evidence(visit, book)}
-          ${linkTo(route.visits[i - 1], "Previous")}${linkTo(route.visits[i + 1], "Next")}
         </details>`;
-        if (selected) readings.unshift(reading);
-        else readings.push(reading);
       });
     }
-    return readings.join("");
+    return out;
   }
 
   function renderVisit(route) {
@@ -116,25 +131,31 @@
     }
   }
 
-  // Begin where a new reader begins, and name the journey without telling it.
+  // Begin where a new reader begins, with a tour before a person's whole way, and name the journey without telling it.
   function renderOpening(world) {
     const start = $("visitOpening");
     const order = MR.readingOrder(world.title);
-    const at = b => order.indexOf(b.title) < 0 ? order.length : order.indexOf(b.title);
+    const at = b => MR.volumeAt(b.title, world.title) < 0 ? order.length : MR.volumeAt(b.title, world.title);
     const books = [...world.books].sort((a, b) => at(a) - at(b));
     const book = books.find(b => b.routes.some(r => r.visits));
-    const route = book?.routes.find(r => r.visits);
-    start.hidden = !route;
+    const route = book?.routes.find(r => r.visits && MR.guided(r)) || book?.routes.find(r => r.visits);
+    const pill = $("startPill");
+    start.hidden = pill.hidden = !route;
     if (!route) return;
     start.href = MR.formatHashRoute(world.id, { visit: route.visits[0].id });
     const where = book.title === world.title || route.name.includes(book.title) ? "" : ` <span>in ${esc(book.title)}</span>`;
     start.innerHTML = `<span class="opening-kicker">Start here</span><span class="opening-body">${esc(route.name)}${where}</span><span class="opening-cta">Follow, ${route.visits.length} ${route.visits.length === 1 ? "stop" : "stops"} →</span>`;
     start.title = "Follow " + route.name;
+    pill.href = start.href;
+    pill.title = start.title;
+    pill.innerHTML = `<svg aria-hidden="true"><use href="#play"/></svg><b>Start here</b><span>${esc(route.name)}</span><small>${route.visits.length} ${route.visits.length === 1 ? "stop" : "stops"}</small>`;
   }
 
   // ── Places ──
 
-  const drawnPlaces = p => [...Object.keys(p.settlements || {}), ...Object.keys(p.estimates || {}), ...Object.keys(p.details || {})];
+  // A painted name counts as a place when it has something of its own to tell.
+  const speaking = p => Object.keys(p.titles || {}).filter(n => p.about?.[n]?.note || p.about?.[n]?.holds);
+  const drawnPlaces = p => [...new Set([...Object.keys(p.settlements || {}), ...Object.keys(p.estimates || {}), ...Object.keys(p.details || {}), ...speaking(p)])];
   const placeId = (world, name) => world.places?.ids?.[name];
 
   function placeNamed(world, slug) {
@@ -151,7 +172,8 @@
   // Everything that happens at one place, grouped by volume in reading order.
   function happenings(name, world = MR.data) {
     const order = MR.readingOrder(world.title);
-    const byVolume = new Map();
+    const byVolume = new Map(), here = new Set([name, ...(world.places?.about?.[name]?.holds || [])]);
+    const inside = place => place !== name ? place : "";
     const add = (volume, line) => {
       if (!byVolume.has(volume)) byVolume.set(volume, []);
       byVolume.get(volume).push(line);
@@ -161,25 +183,25 @@
       if (book.unit === "overview" && world.books.length > 1) return;
       for (const route of book.routes) route.stops.forEach((stop, i) => {
         const visit = route.visits?.[i];
-        if (stop !== name && !(visit && visit.place === name)) return;
+        if (!here.has(stop) && !(visit && here.has(visit.place))) return;
         for (const link of visit?.links || []) linked.add(link.hash);
-        add(book.title, { who: route.name, what: visit?.label || "", hash: visit
+        add(book.title, { who: route.name, what: visit?.label || "", place: inside(here.has(stop) ? stop : visit.place), hash: visit
           ? MR.formatHashRoute(world.id, { visit: visit.id })
           : MR.formatHashRoute(world.id, { volumes: MR.formatVolumes(world, [book]), journey: MR.slug(route.name),
             at: MR.slug(stop) + (route.stops.slice(0, i).includes(stop) ? "~" + (route.stops.slice(0, i).filter(s => s === stop).length + 1) : "") }) });
       });
     });
-    const id = placeId(world, name);
+    const ids = [...here].map(n => placeId(world, n)).filter(Boolean);
     for (const sheet of MR.companionsFor(world)) {
       for (const event of sheet.geography?.events || []) {
-        const here = event.place_ids ? id && event.place_ids.includes(id) : MR.eventNames?.(event, name);
+        const here = event.place_ids ? event.place_ids.some(id => ids.includes(id)) : MR.eventNames?.(event, name);
         const hash = MR.formatHashRoute(sheet.id, { event: event.id });
         if (!here || linked.has(hash)) continue;
         const books = [...(event.books || [])].sort((a, b) => order.indexOf(a) - order.indexOf(b));
         add(books[0] || "", { event: true, who: event.date || "", what: event.name, hash });
       }
     }
-    const at = t => order.indexOf(t) < 0 ? order.length : order.indexOf(t);
+    const at = t => MR.volumeAt(t, world.title) < 0 ? order.length : MR.volumeAt(t, world.title);
     return [...byVolume].sort((a, b) => at(a[0]) - at(b[0])).map(([volume, lines]) => ({ volume, lines }));
   }
 
@@ -192,10 +214,10 @@
 
   function placeCard(name) {
     const w = MR.data;
-    const parent = w.places.within?.[name];
+    const parent = w.places.within?.[name], about = w.places.about?.[name];
     const groups = happenings(name);
     const chosen = new Set(MR.selectedBooks.map(b => b.title));
-    const line = l => `<a class="place-line${l.event ? " is-event" : ""}" href="${esc(l.hash)}"><b>${esc(l.what || l.who)}</b>${l.what && l.who ? `<small>${esc(l.who)}</small>` : ""}</a>`;
+    const line = l => `<a class="place-line${l.event ? " is-event" : ""}" href="${esc(l.hash)}"><b>${esc(l.what || l.who)}</b>${l.what && l.who || l.place ? `<small>${esc([l.what && l.who, l.place].filter(Boolean).join(" · "))}</small>` : ""}</a>`;
     const several = groups.length > 1 || MR.readingOrder().length > 1;
     const body = groups.map(({ volume, lines }) => {
       const open = !chosen.size || chosen.has(volume) || groups.length === 1;
@@ -205,7 +227,8 @@
     const also = alsoDrawn(name).map(o =>
       `<a class="also-row" href="${esc(MR.formatHashRoute(o.world.id, { place: MR.slug(o.name) }))}"><span class="chart-dot ${esc(MR.chartKeyFor(o.world))}" aria-hidden="true"></span><span>${esc(MR.shortMapLabel(o.world))}</span></a>`).join("");
     return (parent ? `<p class="diag-meta">Within ${esc(parent)}</p>` : "") +
-      (body || `<p class="muted-meta">${MR.readThrough() ? "Nothing in the volumes you have read is set here." : "No journey or dated event is recorded here."}</p>`) +
+      (about?.note ? `<p class="place-note">${esc(about.note)}</p>${about.locator ? `<p class="diag-meta">${esc(about.locator)}</p>` : ""}` : "") +
+      (body || about?.note && !MR.readThrough() ? body : `<p class="muted-meta">${MR.readThrough() ? "Nothing in the volumes you have read is set here." : "No journey or dated event is recorded here."}</p>`) +
       (also ? `<div class="also-on"><h3>Also on</h3>${also}</div>` : "");
   }
 

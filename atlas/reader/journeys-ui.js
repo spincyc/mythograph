@@ -45,7 +45,7 @@
         const account = accounts.get(node.id);
         const names = [...account].flatMap((n) => [n.name, ...AtlasGenealogy.otherNames(n)]);
         const person = { item, node, names, account };
-        for (const key of new Set([node.name, ...(node.routeNames || [])])) {
+        for (const key of new Set([node.name, node._name, ...(node.routeNames || [])].filter(Boolean))) {
           people.set(key, people.has(key) ? null : person);
         }
         for (const id of [node.entity_id || []].flat()) byEntity.set(id, byEntity.has(id) ? null : person);
@@ -56,7 +56,7 @@
   function traveler(r) {
     if (r.members) return false;
     const ids = [r.entity_id || []].flat();
-    return ids.length ? ids.length === 1 && byEntity.get(ids[0]) : people.get(r.name);
+    return ids.length ? ids.length === 1 && byEntity.get(ids[0]) : people.get(r._name) || people.get(r.name);
   }
 
   function appearances(name, person) {
@@ -80,7 +80,7 @@
   // A volume keeps its place in the whole series, on every sheet that has it.
   function volumeNumber(b) {
     if (b.unit === "overview") return "All";
-    const at = MR.volumeOrder === "story" ? -1 : MR.readingOrder?.().indexOf(b.title) ?? -1;
+    const at = MR.volumeOrder === "story" ? -1 : MR.volumeAt?.(b.title) ?? -1;
     return (at >= 0 ? at : MR.cycles.filter((x) => x.unit !== "overview").indexOf(b)) + 1;
   }
 
@@ -175,6 +175,7 @@
         ...(apps.some(a => a.route.major) ? { major: true } : {}),
         ...(hasMembers ? { members: [...memberSet] } : {}),
         ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
+        ...(apps.some(a => a.route._name) ? { _name: apps.find(a => a.route._name).route._name } : {}),
         _books: apps.map((a) => a.book),
         _bookNums: apps.map((a) => a.bookNum),
         _segments: segments,
@@ -292,7 +293,7 @@
       hint.hidden = false;
       hint.className = "vol-hint";
       hint.textContent = "Choose a volume to highlight its passages.";
-    } else if (chart === "genealogy") {
+    } else if (chart === "genealogy" || MR.hasPaintedLine?.()) {
       hint.hidden = true;
     } else if (chart === "timeline" && selCount > 0 && MR.selectedBooks[0]?.unit !== "overview") {
       const ranges = formatIndexRanges(MR.selectedBooks.map((b) => volumeNumber(b) - 1).filter((n) => n >= 0));
@@ -302,13 +303,13 @@
       if (fitted) {
         hint.textContent =
           selCount >= 2
-            ? `Axes fitted to ${selCount} ${label.toLowerCase()} (${ranges})`
-            : "Axes fitted to selection · toggle Full in stage bar to compare";
+            ? `The chart shows ${selCount} ${label.toLowerCase()} (${ranges})`
+            : "The chart shows this volume. Press Full below it to see the rest.";
       } else {
         hint.textContent =
           selCount >= 2
-            ? `Full span · ${selCount} ${label.toLowerCase()} highlighted (${ranges})`
-            : "Full span · selection highlighted";
+            ? `The whole chart, with ${selCount} ${label.toLowerCase()} marked (${ranges})`
+            : "The whole chart, with this volume marked";
       }
     } else if (total <= 1) {
       hint.hidden = true;
@@ -332,6 +333,9 @@
     });
   }
 
+  // A painted map has short tours made to show it, and the whole ways of its people.
+  const guided = (r) => !r.members && ![r.entity_id || []].flat().length;
+
   function renderRoster() {
     if (!MR.mergedCatalog) return;
     const rosterEl = $("roster");
@@ -345,8 +349,9 @@
         return true;
       })
       // Keep the principal legs in the order of the story.
-      .sort((a, b) => a.major || b.major ? Number(!!b.major) - Number(!!a.major) :
-        a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      .sort((a, b) => (MR.data?.geography?.standard === 3 && guided(b) - guided(a)) || (a.major || b.major ? Number(!!b.major) - Number(!!a.major) :
+        a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    const parted = MR.data?.geography?.standard === 3 && filtered.some(guided) && !filtered.every(guided);
 
     $("rosterCount").textContent = filtered.length + " of " + MR.mergedCatalog.routes.length;
     const ch = MR.data?.geography?.chart || "land";
@@ -364,7 +369,8 @@
             : "No matching travelers or groups.";
     rosterEl.innerHTML =
       filtered
-        .map((r) => {
+        .map((r, i) => {
+          const part = parted && (!i || guided(r) !== guided(filtered[i - 1])) ? `<div class="roster-part" role="presentation">${guided(r) ? "Guided tours" : "People"}</div>` : "";
           const isAdded = activeNames.has(r.name);
           const isGroup = Array.isArray(r.members);
           const alias = q && !fold(r.name).includes(q) && r._names.find((n) => fold(n).includes(q));
@@ -374,7 +380,7 @@
               ? `<span class="roster-vols">${r._books.length} ${selectionLabel().toLowerCase()}</span>`
               : `<span class="roster-bk">#${r._bookNums[0]}</span>`
             : "";
-          return `<div class="roster-item${isAdded ? " selected" : ""}" role="listitem">
+          return `${part}<div class="roster-item${isAdded ? " selected" : ""}" role="listitem">
             <button type="button" class="roster-pick" data-pick="${esc(r.name)}" title="Show ${esc(r.name)}">
               <strong>${esc(r.name)}</strong>
               ${isGroup ? `<span class="roster-badge">${r.members.length ? r.members.length + " grp" : "group"}</span>` : ""}
@@ -494,7 +500,8 @@
     }
 
     const boardBooks = MR.hasBoardBooks();
-    if ((chart === "timeline" || boardBooks) && MR.dynamicView && !opts.fromPreset) {
+    // A painted timeline keeps its place: a volume only dims the others there, and tours stay on the line.
+    if (((chart === "timeline" && !MR.hasPaintedLine()) || boardBooks) && MR.dynamicView && !opts.fromPreset) {
       const nextBooks =
         MR.selectedBooks.length > 0 && MR.selectedBooks[0]?.unit !== "overview"
           ? MR.selectedBooks.map((b) => b.title)
@@ -580,14 +587,12 @@
   // that has the first of them.
   function openJourneys(books, { journey, at } = {}) {
     const wanted = String(journey || "").split(",").filter(Boolean);
-    const is = (r, slug) => MR.slug(r.name) === slug || (r._names || []).some((n) => MR.slug(n) === slug);
-    const visible = books.filter((b) => MR.data.books.includes(b));
-    if (books.length > visible.length) MR.showToast?.("Later volumes are hidden. Showing what you have read.", 4200);
-    const chosen = books.length ? visible : MR.data.books.filter((b) => b.unit !== "overview" && b.routes.some((r) => is(r, wanted[0])));
+    const visible = MR.data.books.filter((b) => books.includes(b._from || b));
+    const chosen = books.length ? visible : MR.data.books.filter((b) => b.unit !== "overview" && MR.routeFor(b.routes, wanted[0]));
     MR.routes = [];
     MR.previousName = "";
     setBooks(chosen);
-    const found = wanted.map((slug) => MR.mergedCatalog?.routes.find((r) => is(r, slug))).filter(Boolean).slice(0, MR.MAX_ROUTES);
+    const found = wanted.map((slug) => MR.routeFor(MR.mergedCatalog?.routes || [], slug)).filter(Boolean).slice(0, MR.MAX_ROUTES);
     if (!found.length) return;
     MR.routes = [...new Set(found)].map((r) => ({ ...r }));
     MR.activeRoute = 0;
@@ -715,7 +720,7 @@
             })
             .join("");
 
-          return `<article class="entry" style="--route:${esc(col)}">
+          return `<article class="entry" style="--route:${esc(col)};--route-number:${esc(trips.onDisc(col))};--route-deep:${esc(trips.deepened(col))}">
             <div class="entry-head">
               <span class="line"></span>
               <h3>${esc(r.name)}</h3>
@@ -735,7 +740,7 @@
             ? `<div class="entry-book-tag"><span>#${seg.bookNum} · ${esc(seg.book.title)}</span></div>`
             : "";
 
-        return `<article class="entry" style="--route:${esc(col)}">
+        return `<article class="entry" style="--route:${esc(col)};--route-number:${esc(trips.onDisc(col))};--route-deep:${esc(trips.deepened(col))}">
           <div class="entry-head"><span class="line"></span><h3>${esc(r.name)}</h3>${isGroup && !r.members.length ? '<span class="roster-badge">group</span>' : ""}</div>
           ${singleBookTag}
           ${seg?.aliases ? `<p class="muted-meta">Also known as ${esc(seg.aliases.join(", "))}</p>` : ""}
@@ -768,6 +773,10 @@
     $("whole").setAttribute("aria-pressed", String(MR.current < 0));
     if (!route) return;
     $("step").max = route.stops.length;
+    // A tour ends at its last stop. "Full route" shows it whole, and from there it begins again.
+    const last = MR.current === route.stops.length - 1;
+    if (last && $("next").matches?.(":focus")) $("prev").focus?.({ preventScroll: true });
+    $("next").disabled = last;
     $("step").value = MR.current < 0 ? route.stops.length : MR.current + 1;
     $("currentStop").textContent =
       MR.current < 0
@@ -810,10 +819,10 @@
       if (panCamera) {
         const pt = trips.position(MR.data, route.stops[index]);
         if (index === 0 || interrupted || reverseBreak || ["timeline", "genealogy"].includes(MR.data.geography.chart)) {
-          MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 95, pt[1] - 64, 190, 128], pt), !interrupted && !reverseBreak);
+          MR.fit(MR.clampBoxToWorldAndPanel(MR.roomyBox([pt[0] - 95, pt[1] - 64, 190, 128], pt), pt), !interrupted && !reverseBreak);
         } else {
           const seg = { name: route._stopNames?.[index] || route.name, stops: route.stops.slice(index - 1, index + 1) };
-          MR.fit(MR.clampBoxToWorldAndPanel(trips.bounds(MR.data, [seg]), pt), true);
+          MR.fit(MR.clampBoxToWorldAndPanel(MR.roomyBox(MR.readableBox(trips.bounds(MR.data, [seg]), pt), pt), pt), true);
         }
       } else {
         MR.schedule(true);
@@ -887,21 +896,28 @@
 
   function openPlace(name, { move = true, focus = false } = {}) {
     const p = MR.data.places;
-    const pt = [p.settlements, p.estimates, p.details].find((group) => group && Object.hasOwn(group, name))?.[name].slice(0, 2);
+    const about = p.about?.[name] || {}, told = about.stop && MR.findVisit(MR.data, about.stop);
+    // A painted caption opens the stop that tells its scene, or the place that it speaks of.
+    if (told) return !!(location.hash = MR.formatHashRoute(MR.data.id, { visit: about.stop }));
+    if (about.place && about.place !== name) return openPlace(about.place, { move, focus });
+    // The name on a painting stands beside what it names, so the view and the card go by the name.
+    const painted = MR.data.geography?.standard === 3, title = p.titles?.[name];
+    const pt = (painted ? [p.titles, p.settlements, p.estimates, p.details] : [p.settlements, p.estimates, p.details, p.titles]).find((group) => group && Object.hasOwn(group, name))?.[name].slice(0, 2);
     if (!pt) return false;
     if (window.innerWidth <= 720) setDrawerCollapsed(true);
-    if (move) MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - 170, pt[1] - 116, 340, 232], pt), false);
+    if (move) MR.fit(MR.clampBoxToWorldAndPanel(painted ? [pt[0] - 330, pt[1] - 220, 660, 440] : [pt[0] - 170, pt[1] - 116, 340, 232], pt), false);
     MR.a11y?.announce?.(name);
     $("visitName").textContent = name + (trips.estimated(MR.data, name) ? " · est." : "");
     $("visits").innerHTML = MR.placeCard(name);
     setPlace(name);
-    placeCallout(pt[0], pt[1]);
+    placeCallout(pt[0], pt[1], painted ? Math.max(70, title ? Math.min(name.length, title[6] || 99) * title[3] * 0.34 : 0) : 0);
     $("visits").scrollTop = 0;
     if (focus) $("hideVisit").focus({ preventScroll: true });
     return true;
   }
 
-  function placeCallout(x, y) {
+  // room is how far the thing itself reaches to either side, which the card leaves free.
+  function placeCallout(x, y, room = 0) {
     const el = $("callout");
     el.hidden = false;
     const sx = MR.x + x * MR.scale;
@@ -913,7 +929,8 @@
     const barEl = !$("dock")?.hidden ? $("dock") : !$("dynamicBar")?.hidden ? $("dynamicBar") : null;
     const bottomReserve = barEl ? (barEl.offsetHeight || 56) + 22 : 12;
     const maxTop = Math.max(12, MR.viewH - ch - bottomReserve);
-    el.style.left = clamp(sx + 16, minLeft, maxLeft) + "px";
+    const off = room * MR.scale + 16, right = sx + off, left = sx - off - cw;
+    el.style.left = clamp(room && right > maxLeft && left >= minLeft ? left : right, minLeft, maxLeft) + "px";
     el.style.top = clamp(sy - 24, 12, maxTop) + "px";
     liftAbove(el, sy);
   }
@@ -945,6 +962,13 @@
     if (collapsed) setDrawerFull(false);
   }
 
+  // A painted sheet opens on its picture, and the panel waits behind Contents. Once somebody has
+  // opened or folded the panel, it stays that way from sheet to sheet.
+  function settlePanel(world) {
+    if (window.innerWidth <= 720) setDrawerCollapsed(true);
+    else if (MR.panelOpen === undefined) setDrawerCollapsed(world.geography?.standard === 3);
+  }
+
   function setDrawerFull(full) {
     MR.dom.drawer.classList.toggle("full", full);
     $("drawerSize").setAttribute?.("aria-pressed", String(full));
@@ -953,7 +977,7 @@
   // The bar that opens the controls also says how much is on show.
   function syncReadPill(read) {
     $("readPill").hidden = !read;
-    $("readPill").textContent = read ? `Read to ${read.index + 1} · ${read.volume}` : "";
+    $("readPill").textContent = !read ? "" : read.unknown ? "Choose where you are" : `Read to ${read.index + 1} · ${read.volume}`;
   }
 
   function renderDiagramIndex({ keepDrawer = false } = {}) {
@@ -1166,7 +1190,10 @@
         : relation
           ? { kind: "tlink", link: relation, geom }
           : { kind: "ditem", item, geom };
-    if (visitId) hit.visitId = visitId;
+    if (visitId) {
+      hit.visitId = visitId;
+      hit.lit = MR.data.books.some((bk) => bk.routes.some((r) => MR.data.geography.owners?.includes(r.name) && r.visits?.some((v) => v.id === visitId)));
+    }
     const tracesSelection = geom.sceneMeta?.geometry?.kind === "scene-index" ||
       ["testimony", "score", "matrix", "board"].includes(MR.data.geography.archetype);
     if (trace && tracesSelection && item?.meta?.clickPatch) MR.handleDynamicHit?.(hit);
@@ -1191,15 +1218,18 @@
       MR.fit([item.x - 8, item.y - 8 - above, item.w + 16, item.h + 16 + above + below], false);
     } else if (!keepCamera) {
       const box = relation ? linkExtent(relation) : [a - width / 2, b - height / 2, width, height];
-      const focus = MR.clampBoxToWorldAndPanel(box, [a, b]);
-      // A phone rarely has room for a card beside an event or person.
+      const focus = MR.clampBoxToWorldAndPanel(item ? box : MR.roomyBox(box, [a, b]), [a, b]);
+      // A phone rarely has room for a card beside an event or person, and on a painted
+      // sheet the card would cover the scene that it tells of.
       // Measure the card first so the camera also leaves the controls free.
-      if (mobile && !item) fitBox = focus;
+      if ((mobile || MR.data.geography.standard === 3) && !item) fitBox = focus;
       else MR.fit(focus, false);
     }
+    // Whoever steps through a tour with the keyboard stays on the arrow.
+    const step = document.activeElement?.closest?.(".tour-step")?.rel;
     openDiagramCallout(hit, { fitBox });
     MR.drawHover?.();
-    $("hideVisit").focus({ preventScroll: true });
+    ((step && $("visits").querySelector(`.tour-step[rel="${step}"]`)) || $("hideVisit")).focus({ preventScroll: true });
     return true;
   }
 
@@ -1361,32 +1391,34 @@
       const geom = hit.geom;
       title = ev.name;
       pt = ev.at;
-      const badges = [];
-      if (ev.kind) badges.push(`<span class="diag-badge ${esc(ev.kind)}">${esc(ev.kind)}</span>`);
-      if (ev.certainty && ev.certainty !== "canonical") badges.push(`<span class="diag-badge ${esc(ev.certainty)}">${esc(ev.certainty)}</span>`);
-      if (ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(ev._trackObj.label)}</span>`);
-      const era = MR.eventEraLabel(ev);
-      if (era && era !== ev._trackObj?.label) badges.push(`<span class="diag-badge">${esc(era)}</span>`);
-      if (ev.books?.length) badges.push(`<span class="diag-badge">${esc(ev.books.join(", "))}</span>`);
-      if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      // A painted scene shows its kind and its track. Only a doubt, and a volume that the passage does not name, are news.
+      const painted = MR.data.geography?.standard === 3, books = (ev.books || []).filter((b) => !painted || !MR.fold(ev.locator || "").includes(MR.fold(b))).join(", ");
+      const doubt = ev.certainty && ev.certainty !== "canonical" ? ev.certainty : "", labels = new Map();
+      for (const [text, look] of [...(painted ? [] : [[ev.kind, ev.kind]]), [doubt, doubt], ...(painted ? [] : [[ev._trackObj?.label], [MR.eventEraLabel(ev)]]), [books]]) if (text && !labels.has(text)) labels.set(text, look || "");
+      const badges = [...labels].map(([text, look]) => `<span class="diag-badge${look ? ` ${esc(look)}` : ""}">${esc(text)}</span>`);
       const tActs = [];
       if (MR.dynamicView) {
         const traced = MR.dynamicView.traceEventId === ev.id;
-        tActs.push(`<button type="button" data-dyn-action="seek-event" data-event-id="${esc(ev.id)}">Center playhead</button>`);
+        if (!MR.hasPaintedLine()) tActs.push(`<button type="button" data-dyn-action="seek-event" data-event-id="${esc(ev.id)}">Move the marker here</button>`);
         if ((MR.data.geography.links || []).length) {
           tActs.push(
-            `<button type="button" data-dyn-action="trace-chain" data-event-id="${esc(ev.id)}" aria-pressed="${traced}">${traced ? "Clear causal trace" : "Trace causal chain"}</button>`,
+            `<button type="button" data-dyn-action="trace-chain" data-event-id="${esc(ev.id)}" aria-pressed="${traced}">${traced ? "Show everything again" : "What led to it and what follows"}</button>`,
           );
         }
       }
-      if (tActs.length) items.push(`<div class="diag-actions">${tActs.join("")}</div>`);
-      const dtMeta = [ev.date, ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");
+      // The stop of a tour gives the date already, beside its passage.
+      const said = hit.visitId && MR.data.books.some((b) => b.routes.some((r) => r.visits?.some((v) => v.id === hit.visitId && v.label === ev.date)));
+      const dtMeta = [said ? "" : MR.capital(ev.date), ev.altDate ? `Alt: ${ev.altDate}` : ""].filter(Boolean).join(" · ");
       if (dtMeta) items.push(`<div class="diag-meta">${esc(dtMeta)}</div>`);
       if (ev.note) items.push(`<p class="diag-note">${esc(ev.note)}</p>`);
       const here = MR.crossSheetActionsForCallout?.({ kind: "tevent", event: ev }) || [];
       if (here.length) items.push(`<div class="also-on"><h3>Where and who</h3>${here.join("")}</div>`);
+      if (badges.length) items.push(`<div class="diag-meta">${badges.join("")}</div>`);
+      if (tActs.length) items.push(`<div class="diag-actions">${tActs.join("")}</div>`);
 
-      items.push(claimLinks(ev));
+      // The stop of a tour has its sources beside its passage.
+      const told = hit.visitId && MR.findVisit?.(MR.data, hit.visitId), at = told && told.route.visits[told.index];
+      if (!at || (ev.locator && !at.locator)) items.push(claimLinks(ev));
       const adj = geom?.adjById?.get(ev.id);
       if (adj?.links?.length) {
         const relBtns = adj.links.map((l) => {
@@ -1397,7 +1429,7 @@
           const col = typeof AtlasTimeline !== "undefined" ? AtlasTimeline.linkColor(c, l.kind) : c.trim;
           return `<button type="button" data-diag-link="${l._idx}" style="--route:${esc(col)}"><span class="vdot"></span><span>${esc(dir)} ${esc(other.name)} · ${esc(lbl)}</span></button>`;
         });
-        items.push(`<div class="diag-rel-head">Temporal & Causal Links (${relBtns.length})</div>` + relBtns.join(""));
+        items.push(`<div class="diag-rel-head">Before and after (${relBtns.length})</div>` + relBtns.join(""));
       }
     } else if (hit.kind === "tlink") {
       const l = hit.link;
@@ -1412,7 +1444,7 @@
         const rootId = l.fromEv?.id || l.from;
         const traced = MR.dynamicView.traceEventId === rootId;
         items.push(
-          `<div class="diag-actions"><button type="button" data-dyn-action="trace-chain" data-event-id="${esc(rootId)}" aria-pressed="${traced}">${traced ? "Clear causal trace" : "Trace causal chain"}</button></div>`,
+          `<div class="diag-actions"><button type="button" data-dyn-action="trace-chain" data-event-id="${esc(rootId)}" aria-pressed="${traced}">${traced ? "Show everything again" : "What led to it and what follows"}</button></div>`,
         );
       }
       if (l.note) items.push(`<p class="diag-note">${esc(l.note)}</p>`);
@@ -1497,10 +1529,13 @@
     setPlace("");
     const sceneLinks = MR.visitLinks?.(hit);
     if (sceneLinks) items.unshift(sceneLinks);
-    const readings = MR.tourReadings?.(hit);
-    if (readings) {
-      if (hit.visitId) items.unshift(readings);
-      else items.push(readings);
+    const tour = MR.tourReadings?.(hit);
+    if (tour) {
+      // A stop without words of its own is told by the event that it stands on.
+      const note = tour.told ? -1 : items.findIndex((s) => s.startsWith('<p class="diag-note">'));
+      items.splice(note + 1, 0, tour.foot);
+      items.unshift(tour.top);
+      items.push(tour.rest);
     }
     $("visitName").textContent = title;
     $("visits").innerHTML = items.join("") || "<p class='muted-meta'>No additional notes.</p>";
@@ -1529,8 +1564,10 @@
     // Timeline labels can extend well to either side of the dot. Keep
     // the whole selectable area clear, including the date and stem.
     const eventBox = hit.event?._hitBox;
-    const right = eventBox ? MR.x + eventBox[2] * MR.scale + 12 : sx + offset;
-    const left = (eventBox ? MR.x + eventBox[0] * MR.scale - 12 : sx - offset) - cw;
+    // On a painted sheet a scene stands over the dot, and people round it.
+    const scene = MR.data.geography.standard === 3 ? (hit.event ? 78 : hit.node ? 46 : 0) * MR.scale + 12 : 0;
+    const right = Math.max(eventBox ? MR.x + eventBox[2] * MR.scale + 12 : sx + offset, sx + scene);
+    const left = Math.min(eventBox ? MR.x + eventBox[0] * MR.scale - 12 : sx - offset, sx - scene) - cw;
     const beside = right <= maxLeft || left >= minLeft;
     el.style.left = (right <= maxLeft ? right : left >= minLeft ? left : clamp(sx - cw / 2, minLeft, maxLeft)) + "px";
     const above = (eventBox ? MR.y + eventBox[1] * MR.scale - 12 : sy - margin) - ch;
@@ -1543,6 +1580,7 @@
   function bindJourneyEvents() {
     $("indexItems").onclick = focusIndexItem;
     $("drawerClose").onclick = () => {
+      MR.panelOpen = false;
       setDrawerCollapsed(true);
       $("drawerToggle").focus({ preventScroll: true });
       MR.fit(MR.focused, true);
@@ -1551,7 +1589,14 @@
       setDrawerFull(!MR.dom.drawer.classList.contains("full"));
       MR.fit(MR.focused, true);
     };
+    $("spoilerPill").onclick = () => {
+      $("drawerToggle").click();
+      MR.setInspectorTab?.("explore");
+      $("readMenu").open = true;
+      $("readChoices").querySelector("input")?.focus({ preventScroll: true });
+    };
     $("drawerToggle").onclick = () => {
+      MR.panelOpen = true;
       setDrawerCollapsed(false);
       (indexTrigger?.isConnected && $("diagramIndex").open ? indexTrigger : $("drawerClose")).focus({ preventScroll: true });
       // The half-open drawer leaves room for the whole sheet, not for a crop.
@@ -1856,7 +1901,7 @@
       renderNotes();
       showStop(+btn.dataset.index, true);
       $("callout").hidden = true;
-      if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+      if (!MR.dom.drawer.inert) $("record").querySelector(".selected")?.scrollIntoView({ block: "center" });
     };
 
     $("dockAlso").onclick = (e) => {
@@ -1920,6 +1965,7 @@
   MR.findAppearances = appearances;
   MR.buildMergedCatalog = buildMergedCatalog;
   MR.renderBooks = renderBooks;
+  MR.guided = guided;
   MR.renderRoster = renderRoster;
   MR.assignColors = assignColors;
   MR.renderActiveTray = renderActiveTray;
@@ -1937,6 +1983,7 @@
   MR.openPlace = openPlace;
   MR.openJourneys = openJourneys;
   MR.setDrawerCollapsed = setDrawerCollapsed;
+  MR.settlePanel = settlePanel;
   MR.syncReadPill = syncReadPill;
   MR.renderDiagramIndex = renderDiagramIndex;
   MR.commitReading = MR.selectDiagramMark = commitReading;
