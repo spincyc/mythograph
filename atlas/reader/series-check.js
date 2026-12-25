@@ -2,10 +2,10 @@
 // Checks that a series can be read up to a volume without giving a later one
 // away. This is for the people who write sheets. The site does not load it.
 //
-//   node atlas/reader/series-check.js [series title]
+//   node atlas/reader/series-check.js [series title | 1/4]
 //
 // Name the series while you work on it, which takes a second. All of them are
-// read only before publishing.
+// read only before publishing. 1/4 to 4/4 share them out among four runs.
 //
 // volumes.json states the volumes of every series in reading order. ahead.json
 // holds the notes that use a name before its volume. `reasons` says why that
@@ -86,6 +86,8 @@ function readNotes(worlds) {
       name(x.name || x.title, range[0], where);
       note(where, range[1], [x.note, x.text].flat().filter(Boolean).join(" "));
     });
+    // What the name of a place tells waits for the volume it states, or for the first.
+    for (const [place, a] of Object.entries(w.places?.about || {})) note(w.id + " / place " + place, a.reveal ? series.place(order, a.reveal) : 0, a.note);
   }
   return { order, names, uses, use, notes };
 }
@@ -143,13 +145,15 @@ if (require.main === module) {
   const fs = require("node:fs"), path = require("node:path");
   const { library } = require("../../tools/data");
   const { defaultSpec, discoverMaps } = require("../../engine/spec");
-  const wanted = process.argv[2];
+  const part = /^([1-9]\d*)\/([1-9]\d*)$/.exec(process.argv[2])?.slice(1).map(Number), wanted = part ? undefined : process.argv[2];
+  if (part?.[0] > part?.[1]) throw new Error(`There is no part ${process.argv[2]}.`);
   // One series at a time, so that the whole library is never in memory.
   const shelves = new Map();
   for (const file of discoverMaps()) {
     const { id, title } = JSON.parse(fs.readFileSync(path.resolve(path.dirname(defaultSpec), file), "utf8"));
     if (!wanted || title === wanted) shelves.set(title, [...(shelves.get(title) || []), id]);
   }
+  if (part) [...shelves.keys()].forEach((title, i) => { if (i % part[1] !== part[0] - 1) shelves.delete(title); });
   let faults = 0, several = 0;
   for (const ids of shelves.values()) {
     const { worlds } = library({ ids, vectorOnly: true, reliefTier: "none" });
@@ -161,7 +165,7 @@ if (require.main === module) {
     if (joined.length) console.log("\nDoes the reader know by then that both names are one person? If not, state it under `same` in progress.js.\n  " + joined.join("\n  "));
     if (later.length) console.log("\nDoes this note tell only what its own volume tells?\n  " + later.join("\n  "));
   }
-  if (!shelves.size) console.log(`No published series is called “${wanted}”.`);
+  if (!shelves.size) console.log(`No published series is ${part ? "in this part" : `called “${wanted}”`}.`);
   console.log(`${shelves.size} collections read, ${several} of them in volumes, ${faults} faults`);
   process.exitCode = faults || !shelves.size ? 1 : 0;
 }

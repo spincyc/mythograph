@@ -493,6 +493,9 @@ test("a note that uses a name before its volume is refused until somebody says w
   const early = changed(monte, "monte-cristo", w => { w.books[0].routes.find(r => r.name === part.routes.at(-1).name).note += " He outlives the suicide of Morcerf."; });
   assert.match(nameFaults(early, ahead).join(), /“morcerf” is first met in/);
   assert.deepEqual(nameFaults(coldfire, ahead), []);
+  // A place tells its note as soon as the volume that it states is read.
+  const place = changed(coldfire, "coldfire", w => { w.places.about.Briand.note += " Years on Jenseny sleeps here."; });
+  assert.match(nameFaults(place, ahead).join(), /coldfire \/ place Briand: “jenseny” is first met in/);
 });
 
 test("what no word can prove is put to a judge", () => {
