@@ -39,7 +39,7 @@ One cast of figures in `tools/generators/coldfire/cast.js` and one palette in `c
 
 ### Words
 
-Captions are short and in the present tense. A date stands on a sheet only where a page gives it. A note does not give away in an early volume what a later one shows.
+Captions are short and in the present tense. A date stands on a sheet only where a page gives it.
 
 ### Sources
 

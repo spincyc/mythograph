@@ -9,8 +9,8 @@ const { series } = require("../atlas/reader/progress");
 const AtlasTimelineLayout = require("../atlas/render/timeline-layout");
 const AtlasGenealogy = require("../atlas/render/genealogy");
 const AtlasDiagram = require("../atlas/render/diagram");
-const { volumeFaults, nameFaults, joinedNames, looksAhead } = require("../atlas/reader/series-check");
-const stated = require("../atlas/reader/volumes.json"), ahead = require("../atlas/reader/ahead.json");
+const { volumeFaults } = require("../atlas/reader/series-check");
+const stated = require("../atlas/reader/volumes.json");
 
 const { worlds } = library({
   ids: ["coldfire", "coldfire-genealogy", "coldfire-timeline", "coldfire-phase", "coldfire-east", "coldfire-camp", "coldfire-bond", "coldfire-forest", "coldfire-longmonth",
@@ -476,33 +476,6 @@ test("a volume title that differs on one sheet is refused", () => {
   // The reader of a renamed volume is not shown the whole series.
   const order = series.readingOrder(changed(dune, "dune-timeline", w => { w.books[0].title = "Dune (1965)"; }));
   assert.equal(series.place(order, "Dune (1965)"), 0);
-});
-
-test("a note that uses a name before its volume is refused until somebody says why", () => {
-  const monte = shelf("The Count of Monte Cristo");
-  assert.deepEqual(nameFaults(monte, ahead), []);
-  assert.deepEqual(nameFaults(solar, ahead), []);
-  const line = changed(solar, "solar-cycle-timeline", w => { w.geography.events.find(e => e.id === "sc-necropolis").note += " Years on he stands before Tzadkiel."; });
-  const faults = nameFaults(line, ahead);
-  assert.equal(faults.length, 1, faults.join("\n"));
-  assert.match(faults[0], /sc-necropolis: “tzadkiel” is first met in/);
-  const say = reason => nameFaults(line, { unread: ahead.unread, reasons: { ...ahead.reasons, "solar-cycle-timeline / sc-necropolis": { tzadkiel: reason } } }).length;
-  assert.equal(say("The first map already prints this name."), 0);
-  assert.equal(say("ok"), 1, "a reason is a sentence");
-  const part = monte.find(w => w.id === "monte-cristo").books[0];
-  const early = changed(monte, "monte-cristo", w => { w.books[0].routes.find(r => r.name === part.routes.at(-1).name).note += " He outlives the suicide of Morcerf."; });
-  assert.match(nameFaults(early, ahead).join(), /“morcerf” is first met in/);
-  assert.deepEqual(nameFaults(coldfire, ahead), []);
-  // A place tells its note as soon as the volume that it states is read.
-  const place = changed(coldfire, "coldfire", w => { w.places.about.Briand.note += " Years on Jenseny sleeps here."; });
-  assert.match(nameFaults(place, ahead).join(), /coldfire \/ place Briand: “jenseny” is first met in/);
-});
-
-test("what no word can prove is put to a judge", () => {
-  // Both names are met in this volume. Only somebody who has read it can say.
-  const line = changed(solar, "solar-cycle-timeline", w => { w.geography.events.find(e => e.id === "sc-necropolis").note += " He will send Thecla the knife."; });
-  assert.equal(looksAhead(line).length, looksAhead(solar).length + 1);
-  assert.ok(joinedNames(shelf(world("hyperion-timeline").title)).some(q => /Rachel \/ Moneta” from The Fall of Hyperion/.test(q)));
 });
 
 test("a painting shows what the volumes read so far have told, and keeps the rest dark", () => {

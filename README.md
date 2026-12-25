@@ -14,7 +14,7 @@ The [web reader](https://spincyc.github.io/mythograph/) loads sheets as you open
 
 To create or redraw a sheet, start with [AGENTS.md](AGENTS.md), the [authoring handbook](docs/briefs/README.md), [form craft guide](docs/briefs/forms.md) and [drawing kit](docs/kit.md). For schemas, themes and a minimal demo, see the [example atlas](https://spincyc.github.io/mythograph/examples/), [map specification guide](docs/maps.md) and [style definitions](docs/styles.md).
 
-**Expect spoilers throughout.** Names, relationships, annotations, search results and sources can reveal the end of a work. Volume selection changes the emphasis of a sheet.
+**A companion, not a read-along.** Expect spoilers throughout: every sheet tells the whole story. Choosing a volume changes what a sheet shows first.
 
 [![The Mythograph library, with plates from its maps, figures and studies](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 

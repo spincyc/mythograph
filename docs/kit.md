@@ -463,7 +463,7 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 - **Visual hierarchy (`solid`, `size`, `major`):** Set `solid: true` and `size: 13..16` on anchor figures (such as Severian or Silk) so key cards read at plate scale while minor figures recede.
 - **Multi-form identities (`forms`, `capsules`):** Attach `forms: [{ name, kind, context }]` (`kind` in `"name" | "alias" | "title" | "disguise" | "transformation" | "incarnation" | "identity"`, plus optional `certainty`, `refs`, `era`, `eraOrder`) to keep one person on one card across masks and offices, or group co-hosted/composite figures with a shared `capsule`.
 - **Epistemic discipline (`certainty: "false-belief"`, `annotations`):** Mark narrated-but-false kinships with `certainty: "false-belief"` (excluded from vertical descent and marked `×` in the key) and use `annotations` for archival margin notes.
-- **Reading-gate progressive disclosure (`eraOrder` / `eraSpan` + `dynamic.presets`):** Author era-indexed presets so readers can inspect who is known at Volume I versus after late reveals.
+- **Eras (`eraOrder` / `eraSpan` + `dynamic.presets`):** Give presets by era when a family or a company changes, so that readers can compare its state at two points of the story.
 - **Rank-inconsistent descent:** In lineage cone views, the renderer checks signed-path consistency (`g(child) - g(parent) = 1` across direct-descent edges); on cycles or multi-generation diamond contradictions, numeric `GEN ±N` tags are automatically suppressed in favor of layout levels and a `"Rank inconsistent"` (or `"∞ Paradox return"`) notice.
 
 ### write.js and sheet.js

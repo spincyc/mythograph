@@ -163,7 +163,7 @@ Write them last, when you know what the picture shows.
 | A liminal nexus of contested sovereignty. | Both armies claim the bridge. |
 | This sheet visualises the narrative topology of grief. | Where Clarissa walks, and when the clocks strike. |
 
-Curly quotes. No exclamation marks. No words about the sheet’s own data. Everything assumes that the reader does not mind spoilers.
+Curly quotes. No exclamation marks. No words about the sheet’s own data. Tell the whole story: these sheets are [a companion, not a read-along](../algorithm.md#a-companion-not-a-read-along).
 
 ### 9. Register it
 

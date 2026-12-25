@@ -441,11 +441,8 @@ function sliceSource(g, { work_ids: workIds }) {
 }
 
 /**
- * The volume a reader must have finished before a record is safe to show.
- *   exists  the first volume that cites it: the reader has met the thing itself
- *   text    the last volume that cites it: its wording may use anything up to there
- * Volumes count in reading order. A record may set reveal_work_id when its wording
- * gives away less or more than its citations say. A group of one volume has nothing to hold back.
+ * The first and the last volume that a record cites, in reading order, for the reader's choice of volumes.
+ * A record may state reveal_work_id in place of the last. A group of one volume has neither.
  */
 function revealOf(g, record) {
   if (g.manifest.volumes.length < 2) return null;
@@ -583,9 +580,9 @@ function tellNames(g, sheetId, places, books = []) {
 }
 
 /**
- * The volume in which each caption of a painted sheet is first told, so that somebody who is still
- * reading sees no later one. A name follows its record. The other captions follow wording.volumes,
- * { volume id: [caption keys, or names as they stand on the sheet] }. Whatever has neither is named at the end of the build.
+ * The volume in which each caption of a painted sheet is first told, for the reader's
+ * choice of volumes. A name follows its record. Other captions may be given in wording.volumes,
+ * { volume id: [caption keys, or names as they stand on the sheet] }.
  */
 function captionVolumes(g, sheet, texts) {
   const out = {}, captions = sheet.wording?.captions || {}, own = new Map();
@@ -606,13 +603,10 @@ function captionVolumes(g, sheet, texts) {
   // A caption may be one line of a longer one, and a tree calls people by their first names.
   const part = (plain) => [...own].find(([caption]) => plain.length > 3 && caption.includes(plain))?.[1];
   const first = (plain) => { const found = [...g.byId.entities.values()].filter((e) => plainText(e.name).startsWith(plain + " ")); return found.length === 1 ? revealOf(g, found[0])?.exists : undefined; };
-  const credits = [sheet.name, sheet.title, sheet.author, sheet.subtitle].filter(Boolean).map(plainText), open = [];
   for (const text of texts) {
     const plain = plainText(text), at = own.get(plain) || named.get(plain) || part(plain) || first(plain);
     if (at) out[text] = at;
-    else if (!credits.some((c) => plain.includes(c) || c.includes(plain))) open.push(text);
   }
-  if (open.length) console.log(`LOOK  ${sheet.sheet_id}: no volume is known for ${open.length} captions, so somebody who is still reading sees them only once their words are met. Name it in wording.volumes: ${open.join(" | ")}`);
   return out;
 }
 

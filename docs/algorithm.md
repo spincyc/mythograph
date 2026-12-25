@@ -17,6 +17,24 @@ Four rules carry the weight.
 3. **A checker that examined nothing fails.** Each one prints how many things it looked at.
 4. **Write facts once.** A person, place or scene has one record and one id. Sheets select ids. Drawing code holds shapes and positions, never facts.
 
+## A companion, not a read-along
+
+These sheets stand beside the books for people who know them or do not mind knowing. Every sheet tells the whole story: endings, deaths, disguises and answers stand in plain sight wherever the picture is better for them. Nobody checks for spoilers, words a note around them, holds a caption back or judges a sheet by them. That time goes into the picture.
+
+What a character knows, and when a reader learns it, is still worth recording. It is part of the story and can be drawn.
+
+## The best sources there are
+
+The book comes first and has the last word on what happens in it. Beside it, look for everything of quality that makes the picture truer or richer, and use it:
+
+- the author: interviews, essays, letters, working notes, published maps and appendices;
+- scholarship: annotated editions, companions, lexicons, journal articles, theses;
+- the real world behind the book: survey maps, gazetteers, tide and train tables, almanacs, plans of houses and ships, dress, arms, coins, plants, geology, the law of the time;
+- pictures of the time: paintings, engravings, photographs, museum objects;
+- careful readers: rereads, chronologies and concordances that cite the page.
+
+Prefer the one who was there or did the work over the one who repeats it. Name each source where it is used, and mark it as research. Two that repeat each other count as one. Facts may be used freely. Words and pictures in copyright are not copied: look at a published map to learn, and draw your own from the text.
+
 ## The eight stages
 
 | Stage | Artifact | Checker |
@@ -83,11 +101,11 @@ Decide who is who, and join chapter to chapter and volume to volume.
 
 Write the public facts, in plain original prose, with no trace of how anything is drawn. [The source layer](sources.md) gives the format.
 
-- A scene, person, place or object is one record. Journeys, events, custody and boards point to it by id. State that changes by volume is kept by volume, so that one volume or arc can be cut out whole, and a reader can be shown only what they have read.
+- A scene, person, place or object is one record. Journeys, events, custody and boards point to it by id. State that changes by volume is kept by volume, so that one volume or arc can be cut out whole.
 - `facts.py` hands each row of the registry to the sources: it has a home there, or it is set aside with a reason. The people and places that carry the volume are written first, by hand. Scenes, journeys, owners, ties and riddles are drafted from the rows and corrected against the page. Someone else then samples what was set aside.
 - Write each note with the cited paragraphs open. Every actor, act, object and place in one clause must come from the same scene. Two scenes make two clauses.
 - `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs, a chapter at a time, to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
-- Outside research (real coordinates, period maps, scholarship, other editions) is welcome and is marked as research with its own source. It never replaces what the book says. If they differ, say so in the note.
+- Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It is marked as research with its own source. It never replaces what the book says. If they differ, say so in the note.
 - Never write twelve or more words in a row from a book in copyright.
 
 ### 4 · Choose
@@ -95,6 +113,7 @@ Write the public facts, in plain original prose, with no trace of how anything i
 Decide which pictures the work deserves. [The forms](briefs/forms.md) gives what each form is for.
 
 - List the candidates for each volume, each arc and the whole. For each, write the question it answers and the ids that answer it. Drop any whose question another sheet already answers, and write down why.
+- Before you rank, look at what others have drawn, mapped and written about the book, so that these sheets show what nobody has shown, or show it better.
 - Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks, a second does it again without seeing the first, and `fitness.json` names both. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
 - A family tree needs at least 60 in 100 of its links to be descent, marriage, adoption, succession or another passing on of life or self. A list of comrades is not a family.

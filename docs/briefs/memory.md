@@ -114,7 +114,7 @@ One cast of figures in `tools/generators/wizard-knight/cast.js` and one palette 
 
 ### Words
 
-Captions are short and in the present tense. A note about somebody with two shapes does not give away in an early chapter what a later one shows. No sentence turns the slow time of Aelfrice into a number that the book does not give.
+Captions are short and in the present tense. No sentence turns the slow time of Aelfrice into a number that the book does not give.
 
 ### Sources
 

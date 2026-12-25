@@ -245,12 +245,12 @@ These are never typed in, so they cannot go stale. All are in [`tools/kit/source
 | `loadSourceGroup(group)` | Every file, with an index for each kind of record in `byId`. |
 | `unitCoverage(g)` | For each chapter, which files cite it. |
 | `sliceSource(g, { work_ids })` | The part of a group that rests on those volumes. |
-| `revealOf(g, record)` | `{ exists, text }`: the volume where a thing first appears, and the volume after which its text gives nothing away. |
+| `revealOf(g, record)` | `{ exists, text }`: the first and the last volume that a record cites. |
 | `sheetBooks(g, sheetId)`, `sheetTours(g, sheetId)` | The journeys and tours one sheet draws. |
 | `sheetWords(g, sheetId)` | `say(key)` and `road(id)`: a sheet’s captions and road names. |
 | `tagSheet(g, sheetId, docs)` | Puts ids, evidence and `reveal` on a finished sheet. [The fields](maps.md#keys-into-sources) are in the map specification. |
 
-A thing exists for a reader from the first volume that cites it. Its text may use anything up to the last volume it cites, so it is safe only after that one. Volumes count in reading order. Where the citations give the wrong answer, set `reveal_work_id`.
+The build works out both from the citations, in reading order, for the reader’s choice of volumes. Nobody sets them by hand or words a note for them.
 
 ## What the checker checks
 
