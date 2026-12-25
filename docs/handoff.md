@@ -46,7 +46,7 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 
 | | Step | For | Size | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Finish [The War of the Worlds](#the-war-of-the-worlds) and put it on the site | eyes; its open questions: any | 5 sheets | `check-verdicts.js --group war-worlds` says 5 of 5 |
+| 1 | Finish [The War of the Worlds](#the-war-of-the-worlds) and put it on the site | eyes | 5 sheets | `check-verdicts.js --group war-worlds` says 5 of 5 |
 | 2 | [Small mends](#small-mends) on accepted sheets, whenever a painter has time | eyes | 5 short lists | each mend has its short look by a judge |
 | 3 | Read Dracula, Wuthering Heights and The War of the Worlds as rows: the best trial for new readers | **any** | 91 chapters, 336,000 words | no `read` job is open |
 | 4 | Read the rest of the Solar Cycle | **any**, with good trials | 298 chapters, 1.3 million words | the same |
@@ -120,7 +120,7 @@ Generators are in `tools/generators/war-worlds/`. Changes to `cast*.js` reach ev
 - Stop 9 and the third stop “On the hill” cut the hood at the top. On a phone, stop 8 loses the narrator.
 - The row of dead Martians can be read as skulls, and the shreds at the hood as running blood.
 - The way has a sharp corner at 1118, 584.
-- The Imperial Institute and the Langham Hotel were drawn from general knowledge. The height and the dome of the first now stand in `research.json` as `imperial-institute-towers`; hold the drawing against them. The question about the second is open in `$CORPUS/questions/war-worlds.jsonl`.
+- The Imperial Institute and the Langham Hotel were drawn from general knowledge. Both now stand in `research.json` as `imperial-institute-towers` and `langham-hotel-front`; hold the drawing against them.
 
 When all five are accepted, add `{ "group": "war-worlds" }` to `data/site.json`.
 
