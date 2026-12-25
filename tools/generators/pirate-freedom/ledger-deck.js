@@ -38,8 +38,8 @@ function weather(open) {
     cloud(560, 118, 330, 34, "#eef0e4", 3), cloud(1010, 92, 420, 40, "#cbd6d1", 5), cloud(1120, 170, 330, 34, "#e3e9e2", 8), cloud(470, 214, 250, 24, "#f8f2e0", 11), cloud(880, 262, 210, 20, "#f7f1de", 14), cloud(1090, 300, 330, 26, "#eceddf", 17), cloud(130, 66, 260, 26, "#eceee3", 21), cloud(640, 372, 210, 15, "#fff5d8", 23),
     [[668, 136, 9], [702, 118, 7], [742, 146, 6]].map(([x, y, w]) => [pen([[x - w, y - w * 0.3], [x - w * 0.45, y - w * 0.62], [x, y]], 1.7, { tint: "#5d5a4e", press: [0.1, 0.8] }), pen([[x, y], [x + w * 0.5, y - w * 0.7], [x + w * 1.1, y - w * 0.5]], 1.7, { tint: "#5d5a4e", press: [0.8, 0.1] })]),
     S.atmosphere(SEA, { box: [0, HORIZON, 1400, 210], seed: 8, drift: 4 }),
-    // Toward the ship the water lies in her shade, dark enough for light words in every style.
-    times(2, (i) => shadow([[0, 468 + i * 12], [180, 461 + i * 16], [420, 466 + i * 10], [700, 460 + i * 15], [980, 466 + i * 11], [1220, 461 + i * 16], [1400, 467 + i * 12], [1400, 630], [0, 630]])),
+    // Nearly to the horizon the water lies in shade, dark enough for light words in every style.
+    times(2, (i) => shadow([[0, 427 + i * 5], [180, 425 + i * 3], [420, 427 + i * 5], [700, 425 + i * 3], [980, 427 + i * 5], [1220, 425 + i * 3], [1400, 427 + i * 5], [1400, 630], [0, 630]])),
     // The low sun lies on the water below it.
     strokes(times(26, (i) => { const y = HORIZON + 5 + i * 6.4, l = 10 + i * 0.5 + rnd(-5, 7), x = SUN + rnd(-3, 3); return [[x - l, y], [x + l, y + rnd(-0.6, 0.6)]]; }), 2, "#f4dc9b"),
     strokes(times(86, () => { const t = rnd(0, 1), y = HORIZON + 8 + t * 168, x = rnd(16, 1360), l = 9 + t * 26; return [[x, y], [x + l, y + rnd(-0.8, 0.8)]]; }).filter(open), 1.5, "#7fb0b0"),

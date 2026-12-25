@@ -493,7 +493,7 @@ const BACK_RUNS = strokesOf(BACK), AHEAD_RUNS = strokesOf(AHEAD).filter((q) => d
 const TITLE = { x: 700, key: 222 };
 // The title and the small key under it.
 function titles(sheet, brotherName) {
-  const [solid, dashed] = sheet.subtitle.split(/, and /), size = 15.6;
+  const [solid, dashed] = sheet.subtitle.split(/, and /).map((part) => part[0].toUpperCase() + part.slice(1)), size = 15.6;
   const beside = (text, y) => ({ at: [TITLE.x - 80 + letters.typeWidth(text, size, true) / 2, y], size, kind: "plain" });
   return {
     ...Object.fromEntries(letters.wrapped(sheet.name, 14).map((line, i) => [line, { at: [TITLE.x, K.round(80 + 36 * (0.72 + i * 1.06))], size: 36, kind: "polity" }])),

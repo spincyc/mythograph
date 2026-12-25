@@ -30,8 +30,8 @@ const { group, smooth, times, dist, round } = K;
 const COURSES = {
   "rd-who-is-the-visitor": { via: [[50, 480], [36, 300], [52, 130], [130, 58], [330, 40], [560, 56], [800, 70], [1040, 40], [1210, 34]], end: 52, word: [800, 70, -1] },
   "rd-how-does-he-cross-the-ages": { via: [[106, 480], [90, 370], [122, 268], [230, 226], [400, 236], [570, 222], [730, 150], [900, 106], [1060, 110], [1200, 122]], end: 108, word: [930, 106, -1] },
-  "th-valentin-cave-forensics": { via: [[362, 500], [374, 410], [450, 340], [570, 318], [680, 288], [760, 230]], end: 232, word: [552, 322, -1] },
-  "rd-who-is-the-english-penitent": { via: [[438, 490], [472, 406], [570, 360], [700, 326], [840, 264], [970, 190], [1110, 160]], end: 174, word: [1124, 160, -1] },
+  "th-valentin-cave-forensics": { via: [[362, 500], [374, 410], [450, 338], [570, 310], [680, 262], [758, 186]], end: 186, word: [552, 314, -1] },
+  "rd-who-is-the-english-penitent": { via: [[438, 490], [472, 406], [570, 362], [700, 332], [840, 279], [972, 196], [1110, 160]], end: 174, word: [1124, 160, -1] },
   "rd-does-he-lie-to-his-reader": { via: [[118, 478], [130, 448], [168, 432], [270, 427], [400, 431], [500, 423], [610, 393], [740, 358], [850, 308], [930, 282]], end: 276, word: [691, 376, -1, 1.5] },
   "rd-what-did-the-crew-hear": { via: [[812, 530], [786, 478]], end: 418, free: [778, 395.5], from: -1, wrap: 16 },
   "rd-who-set-the-white-ship-on-fire": { via: [[922, 520], [898, 462]], end: 394, free: [917, 338], from: -1, wrap: 12 },
@@ -143,9 +143,11 @@ function wayBetween(from, to) {
 }
 
 // ── The signs, each beside its words ──
-const KEY = { x: 146, y: 268, step: 26, long: 48 };
+// The first line takes two rows: what is left open, and why its end hangs where it does.
+const KEY = { x: 146, y: 263, step: 22, long: 48 };
+const keyRow = (i) => KEY.y + i * KEY.step + (i ? 21 : 0);
 function key() {
-  const { x, y, step, long } = KEY, at = (i) => y + i * step, bow = (v, d) => smooth([[x, v], [x + long * 0.5, v + d], [x + long, v]], 6);
+  const { x, long } = KEY, at = keyRow, bow = (v, d) => smooth([[x, v], [x + long * 0.5, v + d], [x + long, v]], 6);
   return [
     Object.values(R.loose(smooth([[x, at(0) + 5], [x + 14, at(0) - 1], [x + long - 20, at(0) - 2]], 6), THIN + 1, { red: 18, seed: 5 })), Object.values(R.chafed(bow(at(1) + 4, -7), THIN + 1, { seed: 9, gap: 17 })),
     R.laid(bow(at(2) - 4, 8), THIN + 1), R.turn([x + 1, at(2) - 4], THIN + 1, 6), R.turn([x + long - 1, at(2) - 4], THIN + 1, 6),
@@ -169,9 +171,8 @@ function buildLedgerBoard(outBase) {
     if (free) lines(titles, r.name, free, size, { wrap: r.way.wrap, from: r.way.from }); else titles[r.name] = onRope(r, word, size);
   }
   // Every tenth number says what it counts, and so do the first and the last.
-  for (let n = 0; n <= LAST; n++) titles[n % 10 && n > 1 && n < LAST ? String(n) : chapter(n)] = { at: [D.pinX(n), round(D.CAP + D.sheer(D.pinX(n)) + 20)], size: n ? 13.4 : 12.2, kind: "plain" };
-  ["key-loose", "key-thread", "key-tied", "key-clue"].forEach((id, i) => lines(titles, say(id), [KEY.x + KEY.long + 24, KEY.y + i * KEY.step + 5], 15, { kind: "plain", from: 1 }));
-  lines(titles, say("ends"), [1180, 252], 15, { kind: "plain", wrap: 29 });
+  for (let n = 0; n <= LAST; n++) titles[n % 10 && n > 1 && n < LAST ? String(n) : chapter(n)] = { at: [D.pinX(n) - (n ? 0 : 10), round(D.CAP + D.sheer(D.pinX(n)) + 21)], size: n ? 16.4 : 15.6, kind: "plain" };
+  ["key-loose", "key-thread", "key-tied", "key-clue"].forEach((id, i) => lines(titles, say(id), [KEY.x + KEY.long + 24, keyRow(i) + 5], 15.6, { kind: "plain", from: 1, wrap: 28 }));
   Object.assign(titles, { [sheet.name]: { at: [300, 128], size: 52, kind: "polity" }, [sheet.title]: { at: [300, 166], size: 22, kind: "plain" }, [sheet.author]: { at: [300, 190], size: 15.5, kind: "plain" } });
 
   const boxes = rooms(titles), open = (line) => !boxes.some((b) => times(9, (i) => P.lerp(line[0], line.at(-1), i / 8)).some((p) => on(b, p, 3)));

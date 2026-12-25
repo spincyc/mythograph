@@ -25,8 +25,8 @@ const LETTERS = [
   [[312, 508], { "hardaway-tells": 361, "halloween-tale": 460 }], [[512, 588], { "hires-nick": 550 }], [[592, 682], { "l24-writes": 637 }], [[686, 784], { "skotos-described": 735 }],
   [[788, 1172], { "naber-twins": 837, "how-he-knew": 932, "tells-faerie": 1024, "geas-motherhood": 1121 }], [[1176, 1270], { "third-mourner": 1222 }], [[1274, 1374], { "zwart-unmasked": 1324 }],
 ];
-// The number of a letter stands on one fold of it, under a mark.
-const NUMBERED = { 3: "hardaway-tells", 7: "tells-faerie" };
+// The number of a letter stands on the first fold of it, under a mark.
+const NUMBERED = { 3: "hardaway-tells", 7: "naber-twins" };
 const AT = Object.assign({}, ...LETTERS.map((l) => l[1]));
 const TWINS = ["naber-twins", "tells-faerie", "geas-motherhood"];
 const WORDS = {
