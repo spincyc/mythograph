@@ -102,11 +102,12 @@ const KINDS = [
   [[[-11, 0], [-13, -20], [-8, -44], [-10, -58], [-5, -67], [3, -68], [8, -62], [9, -50], [7, -42], [12, -18], [11, 0]], [[2, -84], [6, -81], [6.4, -77], [8.6, -74], [6.6, -70], [2, -67], [-1, -70]], [[-10, -48], [-10, -66], [-8, -82], [-1, -89], [5.6, -86], [6.4, -80], [2, -78], [1, -68], [-1, -54]]],
   [[[-15, 0], [-18, -36], [-17, -62], [-10, -74], [-3, -78], [5, -77], [13, -71], [17, -58], [24, -50], [23, -43], [10, -46], [13, -30], [12, 0]], [[1, -96], [6, -93], [7, -88], [9, -84], [8, -76], [2, -74], [-3, -78]], [[-6, -80], [-8, -88], [-5, -97], [2, -100], [6, -97], [6, -93], [0, -91], [-2, -82]]],
 ];
-// Everybody has come and nobody knows why. They look to the right, where he stands.
+// Everybody has come and nobody knows why. They look to the right, where he stands. The first three stand behind the last
+// posts of the fence, so no boot may come lower than its foot.
 function crowd() {
   const rnd = dice(12), line = (n, x, step, y, s) => times(n, (i) => ({ kind: [0, 1, 2, 1, 0, 2, 0, 1][(i + (s > 0.6 ? 3 : 0)) % 8], tone: (i * 2 + (s > 0.6 ? 1 : 0)) % 3, x: x + i * step + rnd(-3, 3), y: y + (i % 2) * 5, s: s + rnd(-0.03, 0.03) }));
   const row = (list, bodies, faces, hairs) => group([bodies, faces, hairs].map((tints, part) => tints.map((t, k) => many(list.filter((p) => p.tone % tints.length === k).map(({ kind, x, y, s }) => KINDS[kind][part].map(([a, b]) => [x + a * s, y + b * s])), t))));
-  return group(row(line(8, 796, 17, 782, 0.56), ["#4d3a38", "#46465a", "#5a4a34"], ["#a87a58", "#7a5038"], ["#2a1d1e", "#5b3a26"]), row(line(8, 786, 18, 806, 0.62), ["#33272d", "#2c3446", "#443526"], ["#c79468", "#8a5a3e"], ["#1a1318", "#4e301f"]), ["dani", "angie", "lise"].map((n, i) => F.one(n, { x: 934 + i * 21, y: 800 + i * 7, scale: 0.72, from: [1, -0.6], hands: [[12, -58], [8, -60]], head: -6 })));
+  return group(row(line(8, 796, 17, 782, 0.56), ["#4d3a38", "#46465a", "#5a4a34"], ["#a87a58", "#7a5038"], ["#2a1d1e", "#5b3a26"]), row(line(8, 786, 18, 806, 0.62), ["#33272d", "#2c3446", "#443526"], ["#c79468", "#8a5a3e"], ["#1a1318", "#4e301f"]), [["dani", 930, 800], ["angie", 951.5, 804.5], ["lise", 973, 809]].map(([n, x, y]) => F.one(n, { x, y, scale: 0.72, from: [1, -0.6], hands: [[12, -58], [8, -60]], head: -6 })));
 }
 // Leo Case stands on a tarp before the gate, a hand in his pocket (Ch. 22). He has done nothing yet.
 const LEO = [1054, 812];

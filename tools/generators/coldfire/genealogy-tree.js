@@ -45,13 +45,28 @@ const fallen = () => group(timber([{ line: [[246, 654], [206, 712], [140, 762], 
 const SEVEN = [[122, 448], [60, 388], [52, 312], [92, 252], [164, 230], [238, 226], [310, 228]];
 const STUBS = [[[92, 430], [62, 462]], [[52, 356], [16, 366]], [[60, 284], [22, 270]], [[126, 236], [112, 200]], [[200, 226], [208, 192]], [[272, 226], [284, 192]], [[346, 226], [360, 194]]];
 const survivorsCuts = () => STUBS.map(([a, b]) => stub(a, b, 13, { flatness: 0.55 }));
-// The eighth time: every bough of Reginal's house, all from the knot behind his medallion. The book counts brothers, sisters
-// and cousins and does not say which is which, so no bough here says it either. Where the blade went there is cold light.
-const LOST = { samiel: [[[450, 204], [502, 174], [544, 142]], [[572, 124], [604, 92], [648, 66]]], betrise: [[[450, 206], [510, 192], [556, 178]], [[592, 158], [664, 116], [752, 66]]], dianna: [[[450, 206], [516, 208], [562, 208]], [[602, 192], [644, 180], [700, 172]]], imelia: [[[450, 207], [512, 224], [562, 238]], [[604, 220], [708, 235], [800, 168]]], mark: [[[450, 208], [506, 238], [556, 265]], [[598, 254], [694, 252], [786, 266]]], abechar: [[[450, 209], [498, 246], [536, 290]], [[576, 296], [604, 294], [640, 290]]] };
+// The eighth time: every bough of Reginal's house. Each runs in one sweep from behind his medallion to its bearer, and the
+// blade has taken a piece out of it. The book says of Samiel alone whose son he is. It counts brothers, sisters and cousins
+// among the others and does not say which is which, so between him and those five the line is broken.
+const LOST = {
+  samiel: [[446, 206], [502, 176], [556, 134], [604, 92], [648, 66]], betrise: [[446, 206], [508, 189], [572, 166], [664, 116], [752, 66]], dianna: [[446, 206], [512, 205], [580, 198], [644, 180], [700, 172]],
+  imelia: [[446, 206], [512, 220], [582, 224], [700, 236], [756, 206], [800, 168]], mark: [[446, 206], [506, 234], [576, 252], [694, 252], [786, 266]], abechar: [[446, 206], [494, 246], [546, 280], [596, 292], [640, 290]],
+};
+const SURE = "samiel", TWIG = { betrise: [240, 26], imelia: [292, 17], mark: [280, 20] };
+const long = (line) => line.slice(1).reduce((sum, p, i) => sum + K.dist(line[i], p), 0);
+// The points of a line from one distance to another.
+const part = (line, from, to, n = Math.max(3, Math.round((to - from) / 16))) => Array.from({ length: n }, (_, i) => P.along(line, (from + ((to - from) * i) / (n - 1)) / long(line)).at);
 // What the stroke left in the air: a glint of cold light in every gap, and no edge that could be a second blade.
 const glint = (p, q) => { const m = lerp(p, q, 0.5), d = K.dist(p, q), [x, y] = [-(q[1] - p[1]) / d, (q[0] - p[0]) / d]; const lens = (h, w) => [[m[0] - x * h, m[1] - y * h], [m[0] + y * w, m[1] - x * w], [m[0] + x * h, m[1] + y * h], [m[0] - y * w, m[1] + x * w]]; return group(P.glow(lens(15, 5), COLD.light), f(lens(12.5, 1.8), "#e6f6ff")); };
+const turn = (a, b) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+const broken = (way, end) => group([[32, 43], [50, 61], [68, 79]].map(([a, b]) => flat(P.limb(part(way, a, b, 3), [5, 5.4, 5]), BARK.black)), timber([{ line: part(way, 85, end, 3), w: [6, 12], power: 1, knots: 0 }], { grain: 0 }));
 function house() {
-  return group(Object.entries(LOST).map(([id, [kept, lost]]) => { const [p, q] = kept.slice(-2), [u, v] = lost, t = (Math.atan2(v[1] - u[1], v[0] - u[0]) * 180) / Math.PI; return group(timber([{ line: lost, w: [13, 4] }, ...(id === "samiel" || id === "dianna" ? [] : [twig(lost[1], lerp(lost[1], lost[2], 0.4), [lerp(lost[1], lost[2], 0.4)[0] + 18, lerp(lost[1], lost[2], 0.4)[1] + 24], 5)])], { grain: 0 }), sawn(...u, 7.5, t + 180), timber([{ line: kept, w: [15, 12], power: 1 }], { grain: 0 }), sawn(...q, 7.5, (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI)); }), Object.values(LOST).map(([kept, lost]) => glint(kept.at(-1), lost[0])));
+  const ways = Object.entries(LOST).map(([id, line]) => [id, K.smooth(line, 4)]), stroke = (id) => (id === SURE ? [112, 144] : [104, 136]);
+  return group(ways.map(([id, way]) => {
+    const [from, to] = stroke(id), kept = part(way, 0, from), lost = part(way, to, long(way)), boughs = [{ line: lost, w: [13, 4] }];
+    if (TWIG[id]) { const [at, size] = TWIG[id], [x, y] = P.along(way, at / long(way)).at; boughs.push(twig([x, y], [x + 11, y + size * 0.4], [x + 17, y + size], 5)); }
+    return group(timber(boughs, { grain: 0 }), sawn(...lost[0], 7.5, turn(lost[1], lost[0])), id === SURE ? timber([{ line: kept, w: [14, 12], power: 1 }], { grain: 0 }) : broken(way, from), sawn(...kept.at(-1), 7.5, turn(kept.at(-2), kept.at(-1))));
+  }), ways.map(([id, way]) => glint(...part(way, ...stroke(id), 2))));
 }
 const STUMPS = [[684, 872, 30], [760, 864, 28], [834, 870, 30], [904, 862, 27], [648, 924, 32], [730, 926, 33], [812, 924, 32], [892, 918, 32]];
 // They stand on his own roots, for they were of one stock with him.

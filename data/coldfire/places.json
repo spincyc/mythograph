@@ -1,11 +1,9 @@
 {
   "settlements": {
     "Ganji-on-the-Cliffs": { "at": [66, 744], "offset": [4, 16], "kind": "illustrated", "minZoom": 2 },
-    "Merentha Castle": { "at": [230, 748], "offset": [0, 18], "kind": "illustrated", "minZoom": 1.4 },
     "Briand": { "at": [406, 738], "offset": [34, 2], "kind": "illustrated", "minZoom": 2 },
     "The daes": { "at": [398, 688], "offset": [34, 0], "kind": "illustrated", "minZoom": 3 },
     "Lasta": { "at": [478, 808], "offset": [16, 12], "kind": "illustrated", "minZoom": 2.4 },
-    "Seth": { "at": [494, 590], "offset": [26, 6], "kind": "illustrated", "minZoom": 1.7 },
     "The Church camp before the Forest": { "at": [408, 396], "offset": [0, 0], "kind": "illustrated", "minZoom": 4 },
     "The Hunter’s mountain": { "at": [370, 290], "offset": [0, 0], "kind": "illustrated", "minZoom": 5 },
     "The farmhouse west of the Forest": { "at": [124, 288], "offset": [-22, -26], "kind": "illustrated", "minZoom": 2.4 },
@@ -27,7 +25,9 @@
     "Lema": { "at": [1236, 726], "offset": [0, 14], "kind": "illustrated", "minZoom": 2.4 }
   },
   "estimates": {
+    "Merentha Castle": [230, 748],
     "Jaggonath": [392, 806],
+    "Seth": [494, 590],
     "Kale": [386, 594],
     "The Serpent Straits": [690, 492],
     "Morgot": [348, 512],
@@ -53,7 +53,9 @@
     "Gastine Pass": { "at": [796, 134], "minZoom": 2.4, "kind": "landmark", "offset": [0, 16] }
   },
   "titles": {
+    "Merentha Castle": { "at": [230, 774], "size": 16, "kind": "chamber", "wrap": 10 },
     "Jaggonath": { "at": [392, 850], "size": 21, "kind": "chamber" },
+    "Seth": { "at": [496, 562], "size": 16, "kind": "chamber" },
     "Kale": { "at": [319, 606], "size": 16, "kind": "chamber" },
     "The Serpent Straits": { "at": [592, 510], "size": 18, "kind": "sea", "wrap": 11 },
     "Morgot": { "at": [274, 518], "size": 16, "kind": "chamber" },
@@ -84,7 +86,7 @@
     "No Working passes here": { "size": 14.5, "kind": "warning", "at": [876, 880] },
     "The river takes Damien": { "size": 14.5, "kind": "warning", "at": [750, 634], "wrap": 10 },
     "Three faults meet here": { "size": 14.5, "kind": "warning", "at": [1112, 645], "wrap": 12 },
-    "The earth-fae runs north": { "at": [1243.4, 53.2], "size": 14.5, "kind": "plain" },
+    "Earth-fae, currents of power": { "at": [1252.5, 53.2], "size": 14.5, "kind": "plain" },
     "Broken inside the Canopy": { "at": [1245.6, 79.2], "size": 14.5, "kind": "plain" },
     "Damien’s way in the first book": { "at": [1258.5, 105.2], "size": 14.5, "kind": "plain" }
   },
@@ -95,11 +97,9 @@
   },
   "ids": {
     "Ganji-on-the-Cliffs": "ganji-on-the-cliffs",
-    "Merentha Castle": "merentha",
     "Briand": "briand",
     "The daes": "trade-road-daes",
     "Lasta": "lasta",
-    "Seth": "seth",
     "The Church camp before the Forest": "forest-camp-of-the-church",
     "The Hunter’s mountain": "hunters-mountain",
     "The farmhouse west of the Forest": "rural-farmhouse",
@@ -119,7 +119,9 @@
     "The eastern mountains of the rakhlands": "eastern-range",
     "The camp by the thicket": "forest-camp-in-the-east",
     "Lema": "lema",
+    "Merentha Castle": "merentha",
     "Jaggonath": "jaggonath",
+    "Seth": "seth",
     "Kale": "kale",
     "The Serpent Straits": "serpent-straits",
     "Morgot": "morgot",
@@ -143,7 +145,9 @@
     "Gastine Pass": "det-gastine-pass"
   },
   "reveal": {
+    "Merentha Castle": "Black Sun Rising",
     "Jaggonath": "Black Sun Rising",
+    "Seth": "Crown of Shadows",
     "Kale": "Black Sun Rising",
     "The Serpent Straits": "Black Sun Rising",
     "Morgot": "Black Sun Rising",
@@ -163,7 +167,7 @@
     "No Working passes here": "Black Sun Rising",
     "The river takes Damien": "Black Sun Rising",
     "Three faults meet here": "Black Sun Rising",
-    "The earth-fae runs north": "Black Sun Rising",
+    "Earth-fae, currents of power": "Black Sun Rising",
     "Broken inside the Canopy": "Black Sun Rising",
     "Damien’s way in the first book": "Black Sun Rising"
   },
@@ -171,11 +175,6 @@
     "Ganji-on-the-Cliffs": {
       "note": "The western city that sent Damien Vryce east. Its Great Cathedral stands among other buildings of the same faith.",
       "locator": "Black Sun Rising, Ch. 1",
-      "reveal": "Black Sun Rising"
-    },
-    "Merentha Castle": {
-      "note": "The seat of Gerald Tarrant, Neocount of Merentha, who designed it himself. Here he kills his wife and children in the prologue.",
-      "locator": "Black Sun Rising, Prologue; Ch. 25; Crown of Shadows, Prologue; Ch. 2",
       "reveal": "Black Sun Rising"
     },
     "Briand": {
@@ -193,11 +192,6 @@
       "locator": "Crown of Shadows, Ch. 29",
       "reveal": "Crown of Shadows"
     },
-    "Seth": {
-      "note": "A small port with one good harbor, where Damien and Tarrant look for a boat at night.",
-      "locator": "Black Sun Rising, Ch. 1; Crown of Shadows, Ch. 29",
-      "reveal": "Crown of Shadows"
-    },
     "The Church camp before the Forest": {
       "note": "Here Andrys puts on his armor and is shown to the army of the Church. At least a dozen of its people are to stay behind and guard the supply line.",
       "locator": "Crown of Shadows, Ch. 32",
@@ -209,7 +203,7 @@
       "reveal": "Crown of Shadows"
     },
     "The farmhouse west of the Forest": {
-      "note": "Tarrant wakes in its root cellar. He holds the family by fear, feeds, and at last can no longer refuse the call from the east.",
+      "note": "Tarrant wakes in its root cellar. He holds the family by sorcery, feeds, and at last chooses to follow the call to the east.",
       "locator": "Dominion, Year 613",
       "reveal": "Dominion"
     },
@@ -293,10 +287,20 @@
       "locator": "Black Sun Rising, Ch. 33; Ch. 34; Ch. 43",
       "reveal": "Black Sun Rising"
     },
+    "Merentha Castle": {
+      "note": "The seat of Gerald Tarrant, Neocount of Merentha, who designed it himself. Here he kills his wife and children in the prologue.",
+      "locator": "Black Sun Rising, Prologue; Ch. 25; Crown of Shadows, Prologue; Ch. 2",
+      "reveal": "Black Sun Rising"
+    },
     "Jaggonath": {
       "note": "The city in the east where Damien Vryce comes to serve the Patriarch, and where Ciani keeps her Fae Shoppe. The cathedral of his Church stands in the middle of a busy town, not among buildings of its own faith. The ground shakes several times a month, so houses rarely have more than two stories.",
       "locator": "Black Sun Rising, Ch. 1; Ch. 3; Ch. 19; Crown of Shadows, Ch. 11; Ch. 29",
       "reveal": "Black Sun Rising"
+    },
+    "Seth": {
+      "note": "A small port with one good harbor, where Damien and Tarrant look for a boat at night.",
+      "locator": "Black Sun Rising, Ch. 1; Crown of Shadows, Ch. 29",
+      "reveal": "Crown of Shadows"
     },
     "Kale": {
       "note": "A crowded port, muddy and hastily built, where rich and poor live wall to wall. The goods of the river are weighed, taxed and shipped here.",

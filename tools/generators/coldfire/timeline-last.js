@@ -43,7 +43,7 @@ const PEAK = [662, 196];
 function shaitan() {
   const [px, py] = PEAK, at = moved(px, py), west = at([[-176, 146], [-130, 134], [-94, 104], [-58, 60], [-32, 20], [-22, 0]]), east = at([[46, 2], [60, 26], [90, 70], [126, 108], [172, 134], [212, 146]]), rough = (q, s) => S.broken(q, { rough: 6, depth: 3, seed: s });
   const vein = K.smooth(at([[27, 4], [35, 38], [27, 74], [47, 108], [42, 138]]), 14);
-  return group(flat([...rough(west, 3), ...at([[-10, 6], [6, 1], [22, 8], [36, 2]]), ...rough(east, 5)], "#1a1320"), [[[-18, 6], [-42, 48], [-84, 104], [-124, 134], [-56, 130], [-26, 78], [-8, 28]], [[44, 8], [66, 58], [106, 110], [156, 138], [96, 134], [58, 78]]].map((q) => f(at(q), "#35212b")),
+  return group(flat([...rough(west, 3), ...at([[-10, 6], [6, 1], [22, 8], [36, 2]]), ...rough(east, 5)], "#1a1320"), [[[-18, 6], [-42, 48], [-84, 104], [-130, 143], [-60, 140], [-26, 78], [-8, 28]], [[44, 8], [66, 58], [106, 110], [156, 138], [96, 134], [58, 78]]].map((q) => f(at(q), "#35212b")),
     f(P.limb(vein, [4, 9, 6, 8, 3]), FIRE.deep), f(P.limb(vein, [2, 4, 3, 3, 1]), FIRE.light));
 }
 const crater = () => N.rings(PEAK[0] + 14, PEAK[1] - 16, 138, 142, [[1, "#191a33"], [0.84, "#2b1f36"], [0.66, "#4a2836"], [0.48, "#713632"], [0.32, "#a3502f"]], { seed: 18, frame: [440, -4, 900, LEVEL + 4] });
@@ -55,7 +55,7 @@ const mountainFlame = () => { const x = PEAK[0] + 18, y = PEAK[1] + 6; return gr
 const hunter = () => C.person(like("gerald-tarrant", "veiled", { sheath: null }), { x: PEAK[0] - 4, y: PEAK[1] + 4, scale: 0.88, light: "dawn", from: [1, -0.4], hands: [[30, -88], [-10, -46]], open: [1, 0], head: -8, fine: false });
 
 // ---- the river ----
-const RIVER = [954, 392];
+const RIVER = [954, 392], BLOOD = "#cf4049";
 const DAY = [[1, "#24325a"], [0.9, "#3a4f7c"], [0.79, "#587aa3"], [0.67, "#82a9c4"], [0.54, "#b4d0d6"], [0.38, "#e4ead6"]];
 const day = () => group(N.rings(RIVER[0], LEVEL, 196, 262, DAY, { seed: 27, frame: [-4, -4, 1404, LEVEL + 4], drift: 0.02 }), N.beams(RIVER[0], 160, 34, 58, { n: 20, from: 0, to: 360, tint: "#fff3c8", w: 2.8 }), f(P.circle(RIVER[0], 160, 26, 18), "#fffbe8"));
 function river() {
@@ -72,7 +72,9 @@ function patriarch() {
   return group(C.person("patriarch-jaxom", { state: "silk", x: x + 4, y: y + 2, scale: 0.98, light: "day", from: [0, -1], hands: [[14, -60], [-17, -58]], open: [1, 1], head: -16, fine: false }),
     C.person(like("damien-vryce", "bearded", { harness: null, back: null }), { x: x - 25, y: y + 3, scale: 0.94, light: "day", from: [0, -1], pose: "wade", hands: [[25, -62], [22, -48]], head: -2, fine: false }),
     // The water covers their legs.
-    f(wet([[-66, -14], [-20, -21], [30, -20], [66, -12], [50, 6], [-52, 7]]), "#8fc7cc"), P.pen(wet([[-54, -13], [-18, -20], [30, -19], [56, -12]]), 2.4, { tint: "#f4fbf0" }), P.strokes([[[-44, -5], [-14, -6]], [[4, -8], [36, -7]], [[-24, 2], [14, 1]]].map((q) => wet(q)), 1.8, "#f4fbf0"));
+    f(wet([[-66, -14], [-20, -21], [30, -20], [66, -12], [50, 6], [-52, 7]]), "#8fc7cc"), P.pen(wet([[-54, -13], [-18, -20], [30, -19], [56, -12]]), 2.4, { tint: "#f4fbf0" }), P.strokes([[[-44, -5], [-14, -6]], [[4, -8], [36, -7]], [[-24, 2], [14, 1]]].map((q) => wet(q)), 1.8, "#f4fbf0"),
+    // From his open palm a thin red thread falls into the river, and the current takes it away (pp. 466-468).
+    [[[23.4, -57], [25.4, -48], [26.2, -34], [26.4, -15]], [[27.4, -15.4], [17, -12.4], [5, -13], [-9, -9.6], [-31, -11]], [[26.8, -15.8], [21, -8.6], [9, -7.4], [-3, -4], [-17, -4.6]]].map((q, i) => P.pen(wet(q), 1.5, { tint: BLOOD, press: i ? [1, 0.1] : [0.6, 0.9] })));
 }
 const people = () => group([[-146, -36, 0.4, "narilka-lessing", 0], [-128, -34, 0.42, "andrys-tarrant", 0], [122, -38, 0.4, "senzei-reese", 1], [142, -36, 0.38, "ian-casca", 1]].map(([a, b, s, who, flip]) => { const art = C.person(who, { x: RIVER[0] + a, y: RIVER[1] + b, scale: s, flip: Boolean(flip), light: "none", fine: false, bare: true, sheath: null }); return { lines: [], structures: art.structures.filter((q) => q.kind !== "pen").map((q) => ({ ...q, tint: "#2f4a3c" })) }; }));
 

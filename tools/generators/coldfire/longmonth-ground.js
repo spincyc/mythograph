@@ -5,6 +5,7 @@
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
 const S = require("../../kit/scene");
+const { LOOKS, STATES } = require("./cast");
 const { f, flat, l, rough, hollow, ROCK, TINT, mix } = require("./bond-hill");
 const { group, times, dice } = K;
 const { glow, strokes } = P;
@@ -101,4 +102,14 @@ function sea() {
   return group(f([[606, 706], [660, 704], [716, 707], [722, 740], [694, 800], [640, 800], [612, 750]], "#13233f"), f([[612, 730], [664, 724], [716, 732], [694, 800], [640, 800]], "#0e1930"), strokes(times(14, () => { const x = rnd(626, 700), y = rnd(709, 724); return [[x, y], [x + rnd(5, 14), y]]; }), 1.3, "#6f8fb4"));
 }
 
-module.exports = { range, valley, shoulder, SICK, NIGHT, ASH, BLACK, CUT, BED, f, flat, l, rough, hollow, mix, ROCK, TINT, sky, ash, rock, mouth, lava, rim, road, sea, ROAD, top, broken, MOUTH };
+// ---- his scar ----
+// It is all that is left of his wounds (Ch. 21, p. 226), from the jaw to the corner of the eye, and he has it to the end. The light
+// carves it out in the attic (Ch. 25, p. 262). After the false night his face is burned and only the scar is still white (Ch. 36,
+// p. 361). The silk that he winds about his face is thin as smoke (Ch. 36, p. 369), so it shows there too.
+const SCAR = { core: "#fff3ec", edge: "#93555a", w: 1.3 };
+function tarrant(state, more) {
+  const own = STATES["gerald-tarrant"][state];
+  return { ...LOOKS["gerald-tarrant"], ...own, scar: own.silk ? { core: "#b3abb0", w: 1.4 } : SCAR, ...more };
+}
+
+module.exports = { tarrant, range, valley, shoulder, SICK, NIGHT, ASH, BLACK, CUT, BED, f, flat, l, rough, hollow, mix, ROCK, TINT, sky, ash, rock, mouth, lava, rim, road, sea, ROAD, top, broken, MOUTH };

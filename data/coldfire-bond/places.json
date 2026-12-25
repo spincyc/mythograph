@@ -6,13 +6,14 @@
     "the plains": { "at": [92, 452], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the caverns": { "at": [420, 708], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the cave near the surface": { "at": [566, 708], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "the eastern mountains": { "at": [590, 396], "offset": [9, 4], "major": false, "minZoom": 1.7 },
+    "the eastern mountains": { "at": [604, 412], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the escape tunnel": { "at": [752, 582], "offset": [-9, 14], "major": false, "minZoom": 1.7 },
+    "Tarrant’s crater": { "at": [544, 388], "offset": [10, -26], "major": false, "minZoom": 1.7 },
     "the pass to the valley": { "at": [628, 372], "offset": [9, 4], "major": false, "kind": "pass", "minZoom": 1.7 },
-    "the cave above the pass": { "at": [682, 290], "offset": [9, 4], "major": false, "minZoom": 1.7 },
+    "the cave above the pass": { "at": [668, 316], "offset": [16, 4], "major": false, "minZoom": 1.7 },
     "the river of the Black Lands": { "at": [870, 662], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the prison": { "at": [856, 372], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "the roof of the palace": { "at": [858, 236], "offset": [9, 4], "major": false, "minZoom": 1.7 },
+    "the roof of the palace": { "at": [887, 248], "offset": [-16, 4], "major": false, "minZoom": 1.7 },
     "Freeshore": { "at": [920, 316], "offset": [9, 4], "major": false, "kind": "port", "minZoom": 1.7 },
     "God’s Mercy": { "at": [950, 284], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the lodging house": { "at": [990, 700], "offset": [9, 4], "major": false, "minZoom": 1.7 },
@@ -39,7 +40,7 @@
     "I · Ciani, out of the crater": { "at": [318, 344], "size": 20, "kind": "warning", "wrap": 14 },
     "II · into the dark before sunrise": { "at": [522, 226], "size": 20, "kind": "warning", "wrap": 18 },
     "II · he thinks himself sold": { "at": [872, 682], "size": 20, "kind": "warning" },
-    "II · off the roof at daybreak": { "at": [978, 74], "size": 20, "kind": "warning", "wrap": 20 },
+    "II · off the roof at daybreak": { "at": [1008, 66], "size": 20, "kind": "warning", "wrap": 20 },
     "III · out of Hell, on his shoulder": { "at": [812, 916], "size": 22, "kind": "warning" },
     "III · a heart made to beat": { "at": [1076, 298], "size": 20, "kind": "warning" },
     "III · the door shuts": { "at": [1126, 644], "size": 20, "kind": "warning" },
@@ -54,6 +55,7 @@
   },
   "ids": {
     "Briand": "briand",
+    "Tarrant’s crater": "tarrants-crater",
     "Freeshore": "freeshore",
     "God’s Mercy": "gods-mercy",
     "Tarrant’s Hell": "tarrants-hell",
@@ -113,6 +115,11 @@
     "Briand": {
       "note": "A dae on the road from Jaggonath to the north, a fortified stop for travelers. Damien’s party meets a stranger named Gerald Tarrant here, and a boy who cannot be woken.",
       "locator": "Black Sun Rising, Ch. 14; Ch. 15",
+      "reveal": "Black Sun Rising"
+    },
+    "Tarrant’s crater": {
+      "note": "Tarrant blasts it open from below to let in the morning sun. When the quakes are over, loose earth fills it almost to the top, and Damien prays there for the Hunter.",
+      "locator": "Black Sun Rising, Ch. 45",
       "reveal": "Black Sun Rising"
     },
     "Freeshore": {
@@ -263,7 +270,7 @@
     "I · out of the fire": { "stop": "foot/fire" },
     "I · out of the fallen earth": { "stop": "foot/earth" },
     "I · Ciani, out of the crater": {
-      "note": "Tarrant drives the sword into the roof, and the sun falls in. As they climb the wall of the crater Ciani screams. The one who robbed her is dead, and everything that it took comes back to her in a single burning moment. Damien and Hesseth hold her fast and drag her over the edge. Her face is peaceful. They do not look back.",
+      "note": "Tarrant drives the sword into the roof, and the sun falls in. As they climb the wall of the crater Ciani screams. The one who robbed her is dead, and everything that it took comes back to her in a single burning moment. Damien and Hesseth hold her fast and drag her over the edge. Her face is peaceful. Damien carries her away.",
       "locator": "Black Sun Rising, Ch. 45",
       "reveal": "Black Sun Rising"
     },

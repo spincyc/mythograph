@@ -15,6 +15,9 @@ const W = 1400, H = 960, LEVEL = 336;
 const flat = (points, tint) => P.facet(points, tint, false), f = (points, tint) => P.facet(points, tint);
 const clip = (pts, [x0, y0, x1, y1] = [-4, -4, W + 4, H + 4]) => pts.map(([x, y]) => [Math.max(x0, Math.min(x1, x)), Math.max(y0, Math.min(y1, y))]).filter((q, i, all) => !i || K.dist(q, all[i - 1]) > 0.4);
 
+// Where the words by the wolf stand, on the road: nothing small lies on the ground there.
+const WORDS = [[1250, 812, 1380, 872], [1190, 866, 1346, 934]], worded = (x, y) => WORDS.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1);
+
 const NIGHT = { sky: "#121b37", low: "#1f2b50", haze: "#33406a", far: "#303554", mid: "#272a45", near: "#1d1f32", foot: "#151622", ink: "#08080f" };
 
 // Light in rings about a point, each with a drifting edge. frame cuts it off, so that light in the air ends on the ground.
@@ -78,16 +81,16 @@ function plain() {
   const band = (y, amp, s, tint) => flat([...edge(y, amp, s), [W + 4, H + 4], [-4, H + 4]], tint);
   return group(band(LEVEL, 2, 2, NIGHT.far), band(432, 7, 5, NIGHT.mid), band(610, 12, 9, NIGHT.near), band(806, 14, 12, NIGHT.foot));
 }
-// Tufts of grass, larger the nearer they stand, so that the ground runs away to the horizon.
+// Tufts of grass, larger the nearer they stand, so that the ground runs away to the horizon. None stands behind the lowest words.
 function grass() {
-  const rnd = dice(17), all = times(74, () => { const t = rnd(0, 1) ** 1.2, y = LEVEL + 14 + t * 590; return [rnd(8, W - 10), y, 1.6 + t * 8]; }).filter(([x, y]) => (x - 322) ** 2 / 340 ** 2 + (y - 800) ** 2 / 250 ** 2 > 1);
+  const rnd = dice(17), all = times(74, () => { const t = rnd(0, 1) ** 1.2, y = LEVEL + 14 + t * 590; return [rnd(8, W - 10), y, 1.6 + t * 8]; }).filter(([x, y]) => (x - 322) ** 2 / 340 ** 2 + (y - 800) ** 2 / 250 ** 2 > 1 && !worded(x, y - 5));
   return P.strokes(all.flatMap(([x, y, l]) => [-0.7, -0.1, 0.55].map((u, i) => [[x + u * l * 0.3, y], [x + u * l * 0.95, y - l * (i === 1 ? 1.25 : 0.9)]])), 1.4, "#454a6b");
 }
-// The track that has been trodden from fire to fire. It narrows as it goes away, and embers lie on it.
+// The track that has been trodden from fire to fire. It narrows as it goes away, and embers lie on it, but none among words.
 const way = () => K.smooth(COURSE.slice(0, 19), 12), wide = (y) => Math.max(2.4, (y - LEVEL) * 0.06);
 const road = () => { const line = way(), at = (k) => line.map((p, i) => wide(p[1]) * k * Math.min(1, 0.1 + i / 11)); return group(f(P.limb(line, at(1.5)), "#33303f"), f(P.limb(line, at(0.95)), "#504858")); };
 function embers() {
-  const rnd = dice(29), line = way(), all = times(96, (i) => { const p = P.along(line, 0.05 + 0.94 * (i + rnd(-0.4, 0.4)) / 96).at, w = wide(p[1]); return P.diamond(p[0] + rnd(-0.6, 0.6) * w, p[1] + rnd(-0.34, 0.34) * w, 0.8 + w * 0.052, 0.6 + w * 0.036); });
+  const rnd = dice(29), line = way(), all = times(96, (i) => { const p = P.along(line, 0.05 + 0.94 * (i + rnd(-0.4, 0.4)) / 96).at, w = wide(p[1]); return P.diamond(p[0] + rnd(-0.6, 0.6) * w, p[1] + rnd(-0.34, 0.34) * w, 0.8 + w * 0.052, 0.6 + w * 0.036); }).filter((q) => !q.some(([x, y]) => worded(x, y)));
   return group(flat(P.joined(all.filter((_, i) => i % 3)), "#ff9a4a"), flat(P.joined(all.filter((_, i) => i % 3 === 0)), "#ffe3a6"));
 }
 

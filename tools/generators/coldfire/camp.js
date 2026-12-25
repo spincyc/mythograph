@@ -25,7 +25,7 @@ function buildCamp(out) {
     scene: scene(), cartouche: [1204, 100], block: { kind: "open", width: 330, small: 13, size: 40 }, allEstimated: false,
     buildings: [[0, 540, 1400, 420], [220, 40, 960, 560]],
     places: {
-      "colony-camp": at([752, 716], "the camp", [9, 6]), palisade: at([566, 832], "the palisade", [0, 22]), "southern-gate": at([1120, 740], "the southern gate", [30, -4]), "southern-field": at([1116, 802], "the southern field"), "north-field": at([524, 760], "the north field", [-9, -14]), "northern-gate": at([386, 740], "the northern gate", [-30, 4]),
+      "colony-camp": at([745, 700], "the camp", [-9, 4]), palisade: at([566, 832], "the palisade", [0, 22]), "southern-gate": at([1120, 740], "the southern gate", [30, -4]), "southern-field": at([1116, 802], "the southern field"), "north-field": at([524, 760], "the north field", [-9, -14]), "northern-gate": at([386, 740], "the northern gate", [-30, 4]),
       "mess-tent": at([700, 724], "the mess tent"), "waste-tent": at([510, 690], "the waste tent"), "last-row-of-tents": at([596, 698], "the last row of tents", [0, 15]), "leos-pods": at([936, 716], "Leo’s offices", [0, -12]), "clinic-pod": at([796, 730], "the clinic"), "quarantine-pod": at([384, 774], "the quarantine pod", [-9, 14]),
       "southwest-forest": at([1284, 932], "the southwestern tree line", [-9, 5]), "northern-woods": at([90, 640], "the northern woods"), "ians-clearing": at([112, 884], "Ian’s clearing", [9, 5]), "landing-module": at([198, 540], "the landing module", [44, -6]), "land-round-the-camp": at([700, 900], "the land around the camp"),
     },
@@ -35,7 +35,7 @@ function buildCamp(out) {
       told("cold", "sally-chang", [950, 556], { size: 19, wrap: 8 }), told("son", "faux-julian", [1256, 336], { size: 23, wrap: 14 }), told("ship", "nb-module-burns", [124, 376], { size: 20, wrap: 17 }), told("offering", "nb-ian-at-the-altar", [172, 776], { size: 20 }), told("gate", "cf-leo-sacrifice", [1052, 850], { size: 21 }),
     ],
     figures: [
-      leo([1054, 812], 104, 40), leo([976, 738], 72, 44), lise([1026, 738], 78, 30), lise([976, 814], 70, 30), who("tia-reyes", ["Dark honey skin"])([1222, 906], 100, 40), who("jeff-hodges", ["Ashen skin"])([424, 757], 50, 44),
+      leo([1054, 812], 104, 40), leo([976, 738], 72, 44), lise([1026, 738], 78, 30), lise([973, 809], 70, 30), who("tia-reyes", ["Dark honey skin"])([1222, 906], 100, 40), who("jeff-hodges", ["Ashen skin"])([424, 757], 50, 44),
       who("beast-in-the-mess-tent", ["the head of a rat", "black spider legs"])([712, 590], 520, 400),
     ],
     // Three stops of the second tour happen at the southern gate, one after the other. The middle one stands on the field

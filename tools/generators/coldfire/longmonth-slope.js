@@ -67,9 +67,9 @@ function watchers() {
 }
 // He stands open as he hung in the pit, and this time nobody holds him. The sword is already on its way (Ch. 36).
 function rim() {
-  const T = { state: "veiled", x: 1130, y: 431, scale: 1.42, flip: true, light: "fire", from: [1, 0.3], hip: [0, -52], chest: [0, -82], feet: [[9, -4], [-9, -4]], hands: [[39, -76], [-33, -108]], elbows: [-1, 1], open: [1, 1], head: 6, sway: [-6, 0], drawn: true };
+  const T = { x: 1130, y: 431, scale: 1.42, flip: true, light: "fire", from: [1, 0.3], hip: [0, -52], chest: [0, -82], feet: [[9, -4], [-9, -4]], hands: [[39, -76], [-33, -108]], elbows: [-1, 1], open: [1, 1], head: 6, sway: [-6, 0], drawn: true };
   return group(glow(P.ellipse(1130, 362, 80, 96, 20), "#8a3a20"), glow(P.ellipse(1132, 356, 56, 80, 20), FIRE.hot), glow(P.ellipse(1132, 350, 40, 66, 18), FIRE.light),
-    C.person("calesta", { x: 1070, y: 432, scale: 1.18, hip: [-6, -49], chest: [9, -76], feet: [[-4, -4], [-15, -6]], hands: [[27, -78], [16, -58]], head: 10 }), C.person("gerald-tarrant", T));
+    C.person("calesta", { x: 1070, y: 432, scale: 1.18, hip: [-6, -49], chest: [9, -76], feet: [[-4, -4], [-15, -6]], hands: [[27, -78], [16, -58]], head: 10 }), C.person(G.tarrant("veiled"), T));
 }
 function sword() {
   return group(glow(P.ellipse(1204, 346, 22, 62, 18), "#0c0f22"), glow(P.ellipse(1204, 350, 15, 54, 18), "#1a2f78"), l([[1181, 272], [1192, 268], [1201, 278], [1203, 298]], 5, COLD.deep, [0.1, 1]), l([[1183, 272], [1192, 269], [1200, 280], [1202, 298]], 2, COLD.light, [0.1, 1]), place(C.THINGS.cold(58), 1203, 314, { turn: 176, scale: 1.3 }));
@@ -77,14 +77,14 @@ function sword() {
 // He lies at the lip, and the priest has his head in his hands (Ch. 36).
 function weeps() {
   const at = { state: "veiled", scale: 0.84, fine: false, light: "fire" };
-  return group(glow(P.ellipse(1344, 416, 50, 36, 18), "#4a2230"), C.person("damien-vryce", { ...at, empty: true, x: 1324, y: 446, from: [-1, -0.2], hip: [-4, -12], chest: [6, -40], feet: [[20, -4], [14, -4]], hands: [[17, -48], [13, -46]], head: 36, turn: [0, 0] }), C.person("gerald-tarrant", { ...at, x: 1352, y: 452, from: [-0.6, -1], pose: "lie", drawn: true }));
+  return group(glow(P.ellipse(1344, 416, 50, 36, 18), "#4a2230"), C.person("damien-vryce", { ...at, empty: true, x: 1324, y: 446, from: [-1, -0.2], hip: [-4, -12], chest: [6, -40], feet: [[20, -4], [14, -4]], hands: [[17, -48], [13, -46]], head: 36, turn: [0, 0] }), C.person(G.tarrant("veiled"), { ...at, state: undefined, x: 1352, y: 452, from: [-0.6, -1], pose: "lie", drawn: true }));
 }
 // Nobody expected him to see it: the sun, and a drink of water (Ch. 38).
 function sunlight() {
   const at = { scale: 0.84, light: "dawn" };
   return group(hollow([[1268, 742], [1264, 684], [1286, 640], [1330, 616], [1396, 604], [1404, 742]], { back: "#6e5148", lip: "#3a2a28", seed: 14, by: 5, wide: 5, pools: [[1378, 650, 122, "#dca268", 4]] }), glow(C.inside(P.circle(1366, 646, 38, 18), [[1290, 740], [1290, 640], [1392, 610], [1392, 740]]), "#f8dc9c"), f(P.circle(1368, 645, 17, 18), "#fffaf0"),
     f([[1268, 744], [1276, 728], [1312, 722], [1360, 726], [1394, 732], [1394, 744]], "#1c1514"), f([[1284, 732], [1286, 700], [1298, 682], [1312, 686], [1322, 710], [1326, 732]], "#2a1f1e"), f([[1298, 682], [1312, 686], [1322, 710], [1326, 732], [1316, 728], [1310, 704]], "#6a4c3e"),
-    C.person("karril", { ...at, state: "robe", x: 1286, y: 730, from: [1, -0.2], hands: [[24, -48], [16, -52]], head: 16, chest: [4, -80] }), C.person("gerald-tarrant", { ...at, state: "waking", x: 1322, y: 728, from: [1, -0.4], hip: [0, -9], chest: [-3, -40], feet: [[31, -4], [24, -4]], hands: [[17, -44], [11, -20]], head: -10 }), C.person("damien-vryce", { ...at, state: "veiled", empty: true, x: 1364, y: 730, flip: true, pose: "crouch", from: [1, -0.4], hands: [[33, -46], [15, -28]] }),
+    C.person("karril", { ...at, state: "robe", x: 1286, y: 730, from: [1, -0.2], hands: [[24, -48], [16, -52]], head: 16, chest: [4, -80] }), C.person(G.tarrant("waking"), { ...at, x: 1322, y: 728, from: [1, -0.4], hip: [0, -9], chest: [-3, -40], feet: [[31, -4], [24, -4]], hands: [[17, -44], [11, -20]], head: -10 }), C.person("damien-vryce", { ...at, state: "veiled", empty: true, x: 1364, y: 730, flip: true, pose: "crouch", from: [1, -0.4], hands: [[33, -46], [15, -28]] }),
     f([[1332, 694], [1337, 689], [1342, 692], [1341, 701], [1334, 702]], "#7a5a3c"));
 }
 

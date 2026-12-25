@@ -26,7 +26,7 @@
     "the way south from Hellsport": { "at": [1108, 392], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "The Wasting": { "at": [1096, 624], "offset": [-9, 4], "major": false, "minZoom": 1.7 },
     "the granite island": { "at": [1250, 400], "offset": [9, 4], "major": false, "minZoom": 1.7 },
-    "the chasm": { "at": [1265, 520], "offset": [9, 4], "major": false, "minZoom": 1.7 },
+    "the chasm": { "at": [1265, 632], "offset": [18, 4], "major": false, "minZoom": 1.7 },
     "the haven": { "at": [1276, 430], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the river of the Black Lands": { "at": [1282, 520], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "The Black Lands": { "at": [1280, 380], "offset": [9, 4], "major": false, "minZoom": 1.7 },
@@ -34,7 +34,7 @@
     "the chamber underground": { "at": [1290, 560], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "the roof of the palace": { "at": [1354, 100], "offset": [9, 4], "major": false, "minZoom": 1.7 },
     "Freeshore": { "at": [1280, 300], "offset": [9, 4], "major": false, "kind": "port", "minZoom": 1.7 },
-    "Jenseny’s grave": { "at": [802, 440], "offset": [9, 4], "major": false, "minZoom": 1.7 }
+    "the grave": { "at": [802, 440], "offset": [-18, 4], "major": false, "minZoom": 1.7 }
   },
   "estimates": {},
   "details": {},
@@ -53,9 +53,10 @@
     "Children, as it seems": { "at": [896, 676], "size": 19, "kind": "warning", "wrap": 12 },
     "One honest church": { "at": [1000, 622], "size": 19, "kind": "warning", "wrap": 10 },
     "Under each white tree": { "at": [1164, 722], "size": 19, "kind": "warning", "wrap": 12 },
-    "Hesseth": { "at": [1262, 732], "size": 19, "kind": "warning" },
+    "Hesseth falls": { "at": [1262, 739], "size": 19, "kind": "warning", "wrap": 9 },
     "The Prince’s own body": { "at": [1337, 604], "size": 19, "kind": "warning", "wrap": 12 },
     "The city celebrates": { "at": [612, 356], "size": 19, "kind": "warning", "wrap": 9 },
+    "Jenseny’s grave": { "at": [812, 338], "size": 19, "kind": "warning", "wrap": 10 },
     "What the Water Shows": { "at": [262, 48], "size": 33, "kind": "polity" },
     "The Coldfire Trilogy": { "at": [108, 88], "size": 18, "kind": "plain" },
     "C. S. Friedman": { "at": [416, 88], "size": 18, "kind": "plain" },
@@ -74,10 +75,10 @@
     "The Wasting": "the-wasting",
     "The Black Lands": "black-lands",
     "Freeshore": "freeshore",
-    "Jenseny’s grave": "grave-of-jenseny",
     "The valley of the Terata": "valley-of-the-terata",
     "The Sea of Dreams": "sea-of-dreams",
     "The crystal palace": "citadel-undying-prince",
+    "Jenseny’s grave": "wtnf-the-grave-on-the-green-shore",
     "the gates of the inland sea": "det-inland-sea-gate",
     "the inland sea": "inland-sea",
     "the Regent’s Manor": "regents-manor",
@@ -100,6 +101,7 @@
     "the crystal palace": "citadel-undying-prince",
     "the chamber underground": "vat-chamber",
     "the roof of the palace": "crystal-roof",
+    "the grave": "grave-of-jenseny",
     "The Matria of Mercia": "matria-mercia",
     "Bait for the night": "wtnf-sara-is-chained-as-bait",
     "Not her father": "wtnf-the-thing-in-her-fathers-place",
@@ -107,7 +109,7 @@
     "Children, as it seems": "cf-wtnf-terata",
     "One honest church": "wtnf-the-church-is-clean",
     "Under each white tree": "wtnf-what-the-first-trees-hide",
-    "Hesseth": "cf-hesseth",
+    "Hesseth falls": "cf-hesseth",
     "The Prince’s own body": "wtnf-his-first-body",
     "The city celebrates": "wtnf-mercia-burns-its-matria"
   },
@@ -126,9 +128,10 @@
     "Children, as it seems": "When True Night Falls",
     "One honest church": "When True Night Falls",
     "Under each white tree": "When True Night Falls",
-    "Hesseth": "When True Night Falls",
+    "Hesseth falls": "When True Night Falls",
     "The Prince’s own body": "When True Night Falls",
-    "The city celebrates": "When True Night Falls"
+    "The city celebrates": "When True Night Falls",
+    "Jenseny’s grave": "When True Night Falls"
   },
   "about": {
     "Mercia": {
@@ -193,14 +196,10 @@
       "locator": "When True Night Falls, Ch. 34; Ch. 37; Ch. 49",
       "reveal": "When True Night Falls"
     },
-    "Jenseny’s grave": {
-      "note": "Damien and Tarrant bury Jenseny where no blood has been shed.",
-      "locator": "When True Night Falls, Ch. 49",
-      "reveal": "When True Night Falls"
-    },
     "The valley of the Terata": { "place": "the valley of the Terata" },
     "The Sea of Dreams": { "place": "the Sea of Dreams" },
     "The crystal palace": { "place": "the crystal palace" },
+    "Jenseny’s grave": { "stop": "back/grave" },
     "the gates of the inland sea": {
       "note": "The narrow way in, with sheer granite on both sides and rockfalls in the water. Forts with cannon stand on both heights.",
       "locator": "When True Night Falls, Ch. 4; Ch. 6",
@@ -301,7 +300,7 @@
       "note": "The seat of the undying Prince, grown and not built. False walls and mirrors hide the door, and humans and rakh serve in it side by side. The light of day clings to its walls after sunset.",
       "locator": "When True Night Falls, Ch. 26; Ch. 35; Ch. 42; Ch. 43; Ch. 44; Ch. 48",
       "reveal": "When True Night Falls",
-      "holds": ["the chamber underground", "the roof of the palace"]
+      "holds": ["the roof of the palace"]
     },
     "the chamber underground": {
       "note": "The Prince’s first body floats here in a tank of glass. Nobody will ever find it, he says.",
@@ -311,6 +310,11 @@
     "the roof of the palace": {
       "note": "The Prince has Tarrant carried up here so that the dawn will burn him. Damien climbs after him and drags him back down the stairs as the sun comes up.",
       "locator": "When True Night Falls, Ch. 46; Ch. 48",
+      "reveal": "When True Night Falls"
+    },
+    "the grave": {
+      "note": "Damien and Tarrant bury Jenseny where no blood has been shed.",
+      "locator": "When True Night Falls, Ch. 49",
       "reveal": "When True Night Falls"
     },
     "The Matria of Mercia": {
@@ -324,7 +328,7 @@
     "Children, as it seems": { "stop": "way/island" },
     "One honest church": { "stop": "masks/faith" },
     "Under each white tree": { "stop": "masks/bones" },
-    "Hesseth": { "stop": "way/chasm" },
+    "Hesseth falls": { "stop": "way/chasm" },
     "The Prince’s own body": { "stop": "masks/tank" },
     "The city celebrates": { "stop": "back/stake" }
   }

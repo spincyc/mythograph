@@ -37,7 +37,7 @@ const EVENTS = {
   [E.flask]: { on: [B.FLASK[0], 626], x: B.FLASK[0] + 6, y: 645, wrap: 14, size: MIDDLE },
   [E.girl]: { on: [L.GIRL[0], 600], x: L.GIRL[0] - 5, y: 616, wrap: 18, size: MIDDLE },
   [E.refused]: { on: [L.LAID[0], 570], x: L.LAID[0] - 7, y: 590, wrap: 15, size: MIDDLE },
-  [E.mountain]: { on: [690, 326], x: 586, y: 350, wrap: 24, size: FAR },
+  [E.mountain]: { on: [650, 230], x: 586, y: 350, wrap: 24, size: FAR },
   [E.river]: { on: [L.RIVER[0], 408], x: L.RIVER[0] - 4, y: 426, wrap: 28, size: FAR },
   [E.name]: { on: [1276, 412], x: 1276, y: 442, wrap: 24, size: FAR },
 };
@@ -64,7 +64,7 @@ function titles(sheet) {
   const x = 134, out = {};
   sheet.name.split(/ (?=Given|the Fire)/).forEach((t, i) => { out[t] = { at: [x, 74 + i * 46], size: 38, kind: "polity" }; });
   // How long the dark bend of the road is. From the Neocount to the shop it is nearly a thousand years, with the wolf between.
-  out[sheet.wording.captions.gap] = { at: [1272, 898], size: 17, kind: "plain", wrap: 24 };
+  out[sheet.wording.captions.gap] = { at: [1268, 905], size: 17, kind: "plain", wrap: 24 };
   out[sheet.title] = { at: [x, 204], size: 19, kind: "plain" };
   out[sheet.author] = { at: [x, 230], size: 17, kind: "plain" };
   return out;
@@ -73,10 +73,13 @@ function titles(sheet) {
 function buildTimeline(outBase, options) {
   const dir = resolveSheetDir(SHEET, outBase), all = loadColdfireGroup(), { sheet } = loadColdfireSheet(SHEET);
   // Marks stand on this line. It rises over the stone at Merentha, so that no mark lies on the children, and climbs the
-  // mountain, so that its stop shows who stands at the top.
+  // mountain to his feet, so that its stop shows him, all of the flame and the words below, on a phone too.
   const built = timelineSheet(all, sheet, {
     companion: sheet.companion, major: [E.ship, ...WHITE], names: { ...NAMES, [E.refused]: sheet.wording.captions.refused, [E.girl]: sheet.wording.captions.girl }, form: "chronicle",
-    picture: { scene: scene(sheet), path: N.COURSE.map((p) => (p[0] === 1000 ? [1000, 856] : p[0] === 690 ? [690, 326] : p)), events: EVENTS, titles: titles(sheet) },
+    picture: { scene: scene(sheet), path: N.COURSE.map((p) => (p[0] === 1000 ? [1000, 856] : p[0] === 690 ? [650, 230] : p)), events: EVENTS, titles: titles(sheet),
+      // From the Neocount to the mountain the line runs in the gap between "Tarrant turned down a life" and the words of the mountain,
+      // and its own words stand to the left of that gap.
+      links: { "lk-bsr-others-then-himself": { via: [[840, 800], [680, 680], [690, 430]] } } },
   });
   const spec = writeTimeline(dir, built, options);
   if (!options?.draft) writeStage(dir, "live");

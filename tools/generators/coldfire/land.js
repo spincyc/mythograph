@@ -44,8 +44,8 @@ const ID = "coldfire";
 
 // ---- where everything stands: the spot, and where its name is set. A fifth number is the zoom the name waits for ----
 const SPOT = {
-  "ganji-on-the-cliffs": [66, 744, 4, 16, 2], "the-dividers": [130, 800, 0, 14, 2], merentha: [230, 748, 0, 18, 1.4], jaggonath: [392, 806, 0, 44], briand: [406, 738, 34, 2, 2], "trade-road-daes": [398, 688, 34, 0, 3], "stekkis-river": [502, 890, 32, 0, 2], lasta: [478, 808, 16, 12, 2.4], "det-naigra-falls": [474, 702, 20, 0, 2.4],
-  seth: [494, 590, 26, 6, 1.7], kale: [386, 594, -67, 12], "serpent-straits": [690, 492, -98, 18], morgot: [348, 512, -74, 6], mordreth: [404, 438, 80, -10], "forest-camp-of-the-church": [408, 396, 0, 0, 4],
+  "ganji-on-the-cliffs": [66, 744, 4, 16, 2], "the-dividers": [130, 800, 0, 14, 2], merentha: [230, 748, 0, 26], jaggonath: [392, 806, 0, 44], briand: [406, 738, 34, 2, 2], "trade-road-daes": [398, 688, 34, 0, 3], "stekkis-river": [502, 890, 32, 0, 2], lasta: [478, 808, 16, 12, 2.4], "det-naigra-falls": [474, 702, 20, 0, 2.4],
+  seth: [494, 590, 2, -28], kale: [386, 594, -67, 12], "serpent-straits": [690, 492, -98, 18], morgot: [348, 512, -74, 6], mordreth: [404, 438, 80, -10], "forest-camp-of-the-church": [408, 396, 0, 0, 4],
   "forbidden-forest": [382, 328, 0, 0], "hunters-keep": [338, 268, -18, 42], "hunters-mountain": [370, 290, 0, 0, 5], yamas: [612, 218, 0, 16, 2.4], "rural-farmhouse": [124, 288, -22, -26, 2.4], "forest-borderlands": [196, 412, 0, 16, 2.4], sheva: [566, 262, 0, 16], "raksha-valley": [742, 342, 112, 6, 1.7], "river-lethe": [506, 128, 0, 0, 3], sattin: [904, 426, 6, -26],
   "det-hade": [704, 464, 0, -8, 2.4], "det-asmody": [540, 464, 0, -8, 2.4], "landing-between-hade-and-asmody": [626, 458, 0, -10, 4], "black-ridge": [712, 120, 74, 62], "black-ridge-pass": [600, 134, 0, 16, 2.4], "det-gastine-pass": [796, 134, 0, 16, 2.4], "shaitans-valley": [634, 100, 0, 0, 5], "mount-shaitan": [664, 66, -72, -18, 1.7], "tunnel-under-tarrants-keep": [476, 128, 0, 0, 5],
   "worldsend-mountains": [646, 740, 76, 24], canopy: [908, 506, -30, 356], rakhlands: [994, 712, 0, -10], "rakhland-shore": [892, 552, 0, 16, 3], "achron-river": [806, 584, -42, 4, 2.4], "hesseths-camp": [846, 704, 0, 14, 2.4], "rakhland-plains": [956, 756, 0, 0, 2.4], "lowland-pass-of-the-east": [1124, 798, -46, 20, 3], "eastern-range": [1140, 720, 0, 14, 2.4], "forest-camp-in-the-east": [1174, 786, 0, 14, 5], lema: [1236, 726, 0, 14, 2.4], "citadel-of-lema": [1190, 632, -78, -30],
@@ -108,7 +108,7 @@ function buildLand(out) {
   const passages = [...legs.values()], visited = new Set(books.flatMap((b) => b.routes.flatMap((r) => r.stops)));
 
   // Every place is a guess. The names that are seen at once are set by hand, the others come nearer in.
-  const settlements = {}, estimates = {}, details = {}, SET = { "serpent-straits": { kind: "sea", size: 18, wrap: 11 }, "worldsend-mountains": { kind: "range", size: 16, angle: -90 }, canopy: { size: 17 }, rakhlands: { kind: "polity", size: 21 }, "citadel-of-lema": { size: 16, wrap: 9 }, "black-ridge": { size: 17 }, "forbidden-forest": { size: 17, along: times(19, (i) => F.about(F.R - 25, 196 + i * 8.2).map(round)) } };
+  const settlements = {}, estimates = {}, details = {}, SET = { "serpent-straits": { kind: "sea", size: 18, wrap: 11 }, "worldsend-mountains": { kind: "range", size: 16, angle: -90 }, canopy: { size: 17 }, rakhlands: { kind: "polity", size: 21 }, "citadel-of-lema": { size: 16, wrap: 9 }, "black-ridge": { size: 17 }, merentha: { wrap: 10 }, "forbidden-forest": { size: 17, along: times(19, (i) => F.about(F.R - 25, 196 + i * 8.2).map(round)) } };
   for (const { id, name } of scoped) {
     const [x, y, dx, dy, zoom] = SPOT[id];
     if (!visited.has(name)) details[name] = { at: [x, y], minZoom: zoom, kind: "landmark", offset: [dx, dy] };

@@ -47,9 +47,10 @@ function moonlight() {
   return group([[1, "#1e2740"], [0.74, "#2b3a5c"], [0.5, "#40547c"]].map(([k, t], i) => f([[x - 12 * k + 26, y - 132 + i * 4], [x + 12 * k + 26, y - 132 + i * 4], [x + 58 * k, y - 6], [x + 44 * k, y + 10 * k], [x - 44 * k, y + 10 * k], [x - 64 * k, y - 4]], t)));
 }
 function wolf() {
-  const [x, y] = WOLF, dark = "#0c1222", man = like("amoril", { skin: [dark, dark], hair: dark, sheen: dark, top: dark, hose: dark, boot: dark, vest: null, belt: null, veins: null, eyes: null, lips: null, brow: null });
-  // What stands in the moonlight is a wolf, and its shadow is a man's.
-  return group(C.person(man, { x: x + 20, y: y - 2, scale: 0.8, light: "none", fine: false, hands: [[16, -46], [-10, -44]] }),
+  const [x, y] = WOLF, dark = "#0f1630", man = like("amoril", { style: "matted", vest: null, belt: null, boot: null, top: dark, hose: dark, sleeve: dark, gown: true, tail: 0.9, flare: 6, cloak: "#141d3c", cloakOver: true, line: false });
+  // What stands in the moonlight is a wolf, and behind it stands the man, as white as its coat: skin like milk and hair like
+  // moonlight (p. 271). The cloak that Tarrant gives him is wrapped about him like a shadow (pp. 277-278).
+  return group(C.person(man, { x: x + 20, y: y - 2, scale: 0.86, light: "moon", from: [0.2, -1], fine: false, hands: [[17, -58], [7, -60]], open: [1, 1], head: 10 }),
     B.beast({ x: x + 16, y: y + 6, s: 0.5, pose: "stand", fur: "white", flip: true }),
     C.person(like("gerald-tarrant", { sheath: null }), { x: x - 46, y: y + 5, scale: 0.72, light: "cold", from: [1, -0.5], hands: [[17, -50], [-6, -46]], fine: false }));
 }
@@ -79,7 +80,8 @@ const FLASK = [1064, 626];
 const flaskGround = () => N.lit(FLASK[0] + 12, FLASK[1] - 1, 78, 18, [[1, "#2f2933"], [0.76, "#4b3a33"], [0.5, "#725431"]], 9);
 function flask() {
   const [x, y] = FLASK, rnd = dice(6), at = moved(x + 34, y + 2);
-  return group(times(2, (k) => flat(P.joined(times(11, () => { const a = x + rnd(-66, 66), b = y + rnd(-3, 9), r = rnd(-0.6, 0.6); return P.leaf([a - 4, b - r * 3], [a + 4, b + r * 3], 3.6, 1); })), k ? "#a5662e" : "#7a4426")),
+  // The leaves of autumn lie round his knees, and none of them under the words on the left.
+  return group(times(2, (k) => flat(P.joined(times(11, () => { const a = x + rnd(-66, 66), b = y + rnd(-3, 9), r = rnd(-0.6, 0.6); return a > x - 48 && P.leaf([a - 4, b - r * 3], [a + 4, b + r * 3], 3.6, 1); }).filter(Boolean)), k ? "#a5662e" : "#7a4426")),
     C.person("senzei-reese", { pose: "beg", x: x - 14, y: y + 2, scale: 0.94, light: "lamp", from: [1, -0.2], hands: [[15, -70], [16, -49]], head: 6, fine: false }),
     // the silver flask lies open. What is left in it is one small flame, and smoke.
     flat(at([[-13, -1], [-12, -9], [2, -10], [5, -7], [12, -7], [12, -3], [5, -3], [2, 0]]), "#c9d2da"), flat(at([[-12, -9], [2, -10], [5, -7], [-11, -6]]), "#ffffff"),

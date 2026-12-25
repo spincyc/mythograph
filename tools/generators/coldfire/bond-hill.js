@@ -26,7 +26,8 @@ const PALACE = [[643, 222], [690, 218], [740, 221], [872, 225], [892, 242], [903
 const RIDGE = [[934, 312], [946, 286], [972, 258], [990, 222], [1048, 214], [1060, 152], [1084, 90], [1104, 97], [1130, 140], [1146, 196], [1158, 246], [1230, 252], [1300, 258], [1312, 326], [1324, 420], [1356, 496], [1400, 540]];
 
 // ---- the sky ----
-const HOURS = ["#0c1428", "#101b36", "#152443", "#1d2c4e", "#2c3557", "#46405f", "#6b4d63", "#985f60", "#c27d60", "#dfa069", "#efc081", "#f3cf95", "#f0bd7e", "#e59f63", "#d8814f"];
+// The night holds until the cliff, so that the pale words before it stand on dark in every style, and the east is light under dark ones.
+const HOURS = ["#0c1428", "#111d3a", "#101b36", "#131b39", "#171a3b", "#1e193b", "#523e5a", "#8a585f", "#c27d60", "#e9b784", "#f5d5a4", "#f6daab", "#f2c488", "#e59f63", "#d8814f"];
 function sky() {
   const n = HOURS.length, rnd = dice(5), wave = (i) => { const p = rnd(0, 6), x = 40 + (1400 * i) / n; return times(9, (k) => [x + Math.sin(k * 0.9 + p) * 15 + (k - 4) * -9, k * 80]); };
   // No star stands among the letters.

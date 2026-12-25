@@ -35,9 +35,10 @@ function buildPhase(out) {
     buildings: [[0, 80, 1400, 880]],
     places, tours, ways,
     titles: { "The Fae Shoppe": [327, 480, 0, 20, "region"] },
+    // Each stands against its own scene: the tide under its name, the wards beside the spire, the dark over the two in it.
     captions: [
       power("fae-solar", [140, 254]), power("fae-earth", [190, 710]), power("fae-tidal", [1000, 58]), power("fae-dark", [1284, 874]),
-      told("noon", "fae-solar", [140, 280]), told("siren", "cf-bsr-quake", [402, 312], { wrap: 10, size: 21 }), told("windows", "cf-bsr-patriarch-window", [1124, 316], { wrap: 13 }), told("tide", "cf-bsr-tides-and-death", [1084, 252]), told("violet", "narilka-lessing", [1130, 428], { wrap: 12 }), told("dark", "cf-bsr-true-night", [1322, 318], { size: 20, wrap: 14 }), told("flask", "cf-bsr-fire", [776, 866], { wrap: 11 }),
+      told("noon", "fae-solar", [140, 280]), told("siren", "cf-bsr-quake", [402, 312], { wrap: 10, size: 21 }), told("windows", "cf-bsr-patriarch-window", [1082, 290], { wrap: 13 }), told("tide", "cf-bsr-tides-and-death", [1000, 81]), told("violet", "narilka-lessing", [1130, 428], { wrap: 12 }), told("dark", "cf-bsr-true-night", [1322, 318], { size: 20, wrap: 14 }), told("flask", "cf-bsr-fire", [776, 866], { wrap: 11 }),
     ],
     figures: [],
     tints: { "fae-street": "#e6a552", "fae-four": "#5aa9dc" },

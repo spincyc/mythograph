@@ -81,9 +81,10 @@ const KEY = [[990, 890], [990, 928], [1190, 890], [1190, 928]];
 const key = () => { const [a, b, c, d] = KEY; return group(W.stub([a[0] - 20, a[1] + 5], [a[0] + 8, a[1] - 3], 17), W.timber([{ line: [[b[0] - 20, b[1]], [b[0], b[1]], [b[0] + 16, b[1]]], w: [12, 10] }], { tint: "#3a2f3a", grain: 0 }), H.graft(b[0] - 2, b[1], 0, 14), [-22, -7, 8].map((d) => l([[c[0] + d, c[1]], [c[0] + d + 10, c[1]]], 4, "#fbe7c2", [1, 1])), l([[d[0] - 22, d[1] + 4], [d[0], d[1] - 5], [d[0] + 16, d[1] + 3]], 2.4, "#fff0c4", [1, 1])); };
 
 // ---- the words ----
+// A name takes a heavy outline where the ground under it changes, so each stands where the ground is even.
 const NAMES = { // entity: where its name stands
-  almea: ["almea-tarrant", [188, 793]], tory: ["tory", [100, 903]], alix: ["alix", [262, 893]], eric: ["eric-tarrant", [212, 512]], reginal: ["reginal-tarrant", [446, 247]], samiel: ["samiel-tarrant", [648, 108]], betrise: ["betrise-tarrant", [752, 107]], dianna: ["dianna", [696, 213]], imelia: ["imelia", [806, 202]], mark: ["mark", [786, 310]], abechar: ["abechar", [702, 298]],
-  andrys: ["andrys-tarrant", [382, 42]], narilka: ["narilka-lessing", [482, 42]], church: ["unified-church", [684, 524]], beasts: ["forest-beasts", [676, 668]], riven: ["riven-forrest", [806, 576]], karril: ["karril", [934, 283]], saris: ["saris", [1270, 246]], calesta: ["calesta", [1294, 366]], mother: ["mother-iezu", [1216, 404]], seekers: ["seekers-of-shaitans-power", [812, 768]],
+  almea: ["almea-tarrant", [260, 744]], tory: ["tory", [100, 903]], alix: ["alix", [262, 893]], eric: ["eric-tarrant", [212, 517]], reginal: ["reginal-tarrant", [446, 247]], samiel: ["samiel-tarrant", [648, 108]], betrise: ["betrise-tarrant", [752, 107]], dianna: ["dianna", [696, 213]], imelia: ["imelia", [806, 202]], mark: ["mark", [786, 310]], abechar: ["abechar", [702, 298]],
+  andrys: ["andrys-tarrant", [382, 42]], narilka: ["narilka-lessing", [482, 42]], church: ["unified-church", [684, 524]], beasts: ["forest-beasts", [664, 674]], riven: ["riven-forrest", [806, 576]], karril: ["karril", [954, 286]], saris: ["saris", [1268, 254]], calesta: ["calesta", [1294, 372]], mother: ["mother-iezu", [1216, 404]], seekers: ["seekers-of-shaitans-power", [812, 768]],
 };
 const FULL = new Set(["church", "beasts", "riven", "mother", "seekers"]), WRAP = { church: 15, beasts: 18, mother: 12 };
 const CAPTIONS = { eldest: [92, 502, 12], brothers: [776, 808], massacre: [838, 74, 18], wedding: [374, 174], centuries: [226, 330, 18], family: [110, 660, 19], story: [1216, 448], riven: [806, 599], ridge: [1250, 792] };
@@ -92,7 +93,7 @@ function words(sheet, { byId }, say) {
   put(sheet.name, [182, 70], 38, "polity", { wrap: 11 });
   put(sheet.subtitle, [182, 124], 17, "plain", { wrap: 30 });
   put(`${sheet.title} · ${sheet.author}`, [182, 168], 15.6);
-  put(byId.entities.get("gerald-tarrant").name, [446, 716], 26, "polity", { wrap: 8 });
+  put(byId.entities.get("gerald-tarrant").name, [444, 716], 26, "polity", { wrap: 8 });
   for (const [id, [entity, at]] of Object.entries(NAMES)) { const name = byId.entities.get(entity).name; put(FULL.has(id) ? name : name.split(" ")[0], at, ["andrys", "narilka", "almea", "eric", "mother"].includes(id) ? 19 : 17, "plain", WRAP[id] && { wrap: WRAP[id] }); }
   for (const [key, [x, y, wrap]] of Object.entries(CAPTIONS)) put(say(key), [x, y], 16.5, "warning", wrap ? { wrap } : {});
   ["keyCut", "keyGraft", "keyOpen", "keyThread"].forEach((k, i) => { const text = say(k); put(text, [KEY[i][0] + 28 + text.length * 3.5, KEY[i][1] + 1], 15.6); });
@@ -103,7 +104,7 @@ function words(sheet, { byId }, say) {
 const STOPS = {
   "price/night": [272, 618], "price/brothers": [752, 842], "price/prophet": [726, 440], "price/face": [318, 384],
   "east/maker": [1088, 420], "east/kind": [972, 208], "east/eldest": [242, 452],
-  "spared/massacre": [588, 180], "spared/eighth": [676, 50], "spared/likeness": [336, 90], "spared/armor": [342, 132], "spared/two": [386, 156], "spared/head": [426, 160], "spared/wedding": [436, 84], "spared/title": [404, 56],
+  "spared/massacre": [614, 169], "spared/eighth": [676, 50], "spared/likeness": [336, 90], "spared/armor": [342, 132], "spared/two": [386, 156], "spared/head": [426, 160], "spared/wedding": [436, 84], "spared/title": [404, 56],
   "mother/restless": [1140, 430], "mother/gather": [960, 500], "mother/story": [1110, 300], "mother/alive": [1050, 440], "mother/proposal": [1240, 176], "mother/riven": [850, 508], "mother/ridge": [1290, 734],
 };
 const between = (a, b) => [K.round((a[0] + b[0]) / 2 + (b[1] - a[1]) * 0.12), K.round((a[1] + b[1]) / 2 - (b[0] - a[0]) * 0.12)];
