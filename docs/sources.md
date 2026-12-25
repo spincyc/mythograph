@@ -93,7 +93,8 @@ unit: unit label also? title cite_id pages? kind?
     # also: Other names a locator may use for it.
     # cite_id: The citation that stands for this unit.
     # pages: First and last page.
-sheet: sheet_id chart name file archetype?
+sheet: sheet_id chart name file archetype? tier?
+    # tier: canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after).
 revision: date summary
 
 citations.json: version sources
@@ -138,9 +139,12 @@ road: id name kind theater_id basis note locator? refs? allow?
 shared: name ids
 
 itineraries.json: version itineraries
-itinerary: id work_id traveler_ids lead_id? name aliases? role major? time? note? refs? visits
+itinerary: id work_id traveler_ids lead_id? group_id? group_label? certainty? name aliases? role
+    major? time? note? refs? visits
     # id: The volume, a slash, and a key.
     # lead_id: Whose journey it is when two travel.
+    # group_id: Faction, company, or character-group entity id for per-character-group maps.
+    # group_label: Plain name of the traveling group or faction when grouping routes across characters.
 visit: id seq work_id? place_id theater_id? scene_id? label locator note refs links? break?
     certainty? witness? allow?
     # work_id: Only where another volume tells this visit.
@@ -196,14 +200,17 @@ research.json: version layer summary? findings
 finding: id kind title? note real_geo? refs
 
 sheet.json: version sheet_id group title name subtitle? kind? former? kicker? author category
-    companion? lead? brief reader_question idea? recommended_form note sources scope books? tours?
-    presets? modes? default_mode? actors? groupings? annotations? emblems? edge_lenses? node_kinds?
-    all_estimated? key_labels? key_entries? headings? region_labels? feature_labels? axis_title?
-    axis_marks? time_unit? calendar_title? edition_label? book_order? projections?
-    default_projection? scale_label? scale_units? click_action? wording?
+    companion? lead? brief reader_question idea? recommended_form tier? canon_only?
+    character_groups? note sources scope books? tours? presets? modes? default_mode? actors?
+    groupings? annotations? emblems? edge_lenses? node_kinds? all_estimated? key_labels?
+    key_entries? headings? region_labels? feature_labels? axis_title? axis_marks? time_unit?
+    calendar_title? edition_label? book_order? projections? default_projection? scale_label?
+    scale_units? click_action? wording?
     # kind: One word for the tab, such as Family, where the way it is drawn says another.
     # former: The volumes before the sheet was drawn again, in their old order. Old shared links count on it.
     # idea: The one thing the sheet should teach, in a sentence.
+    # canon_only: When true, drawing engines filter to certainty=canonical facts only and omit hypotheses/epistemic threads.
+    # character_groups: Per-character-group route collections shown on or split from the canonical map.
 scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids?
     epistemic_thread_ids? era_ids? estimate_place_ids? event_ids? event_link_ids?
     frame_interruption_ids? house_ids? hypothesis_ids? item_ids? place_ids? region_ids?
@@ -229,6 +236,7 @@ emblem: id system_id? name? heading? subheading note? locator? refs?
 labelled: id text kind? lens_ids?
 named: id label
 mark: id? t label major? era_id?
+character_group: id label entity_id? itinerary_ids note?
 ```
 <!-- /records -->
 
@@ -242,7 +250,8 @@ These are never typed in, so they cannot go stale. All are in [`tools/kit/source
 | --- | --- |
 | `loadSourceGroup(group)` | Every file, with an index for each kind of record in `byId`. |
 | `unitCoverage(g)` | For each chapter, which files cite it. |
-| `sliceSource(g, { work_ids })` | The part of a group that rests on those volumes. |
+| `sliceSource(g, { work_ids, canonicalOnly })` | The part of a group resting on those volumes; with `canonicalOnly: true`, strips speculative layers (`epistemic_threads`, `hypotheses`) and non-canonical records (`inferred`, `disputed`, `false-belief`) for non-speculative maps. |
+| `groupItineraries(g, { work_ids, canonicalOnly })` | Groups itineraries by individual character (`byCharacter`) and by character group (`byGroup`, via `group_id` / `group_label`) for per-character-group maps. |
 | `toldOf(g, record)` | `{ from, through }`: [where the book tells a record](#where-a-thing-is-told). |
 | `sheetBooks(g, sheetId)`, `sheetTours(g, sheetId)` | The journeys and tours one sheet draws. |
 | `sheetWords(g, sheetId)` | `say(key)` and `road(id)`: a sheet’s captions and road names. |
@@ -321,6 +330,18 @@ The order of the volumes is decided in `$CORPUS/series/<group>.json`. The manife
 Units in the manifest carry the same names as units in `$CORPUS`. That is why the public checker can refuse a chapter that does not exist without seeing the book.
 
 If a fact is missing, read the chapter again and add it to the unit first. Then bring it here.
+
+## Sharing research across agents and visual engines
+
+`sources/<group>/` is engine-agnostic and carries zero coordinates, colours, or rendering primitives. Any agent or visual engine can export a self-contained JSON bundle directly from the verified sources:
+
+```sh
+node tools/export-research.js --group coldfire --mode canonical --out .scratch/coldfire-canon.json
+node tools/export-research.js --group coldfire --mode full --out .scratch/coldfire-full.json
+```
+
+- `--mode canonical` emits strictly non-speculative canon-tracking data (`geography`, `entities`, `scenes`, `itineraries`, `routes_by_character`, `routes_by_group`, `chronology`, `custody_chains`) with `epistemic_threads`, `hypotheses`, and non-canonical certainty records excluded.
+- `--mode full` adds `interpretive_layer` (`epistemic_threads`, `hypotheses`, non-canonical claims, and `research.json`) as a separate top-level object so speculative visuals never contaminate the canonical map layer.
 
 ## Older groups
 

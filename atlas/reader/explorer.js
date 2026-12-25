@@ -577,18 +577,87 @@
     MR.setBooks(matchedBooks);
   }
 
+  function sheetTierOf(w) {
+    if (w.tier === "canonical" || w.tier === "speculative") return w.tier;
+    const k = fold(w.kind || "");
+    const id = fold(w.id || "");
+    if (k === "riddle" || k === "riddles" || id.includes("epistemic") || id.endsWith("-board") || id.endsWith("-letters")) {
+      return "speculative";
+    }
+    return "canonical";
+  }
+
+  function setSheetMenuExpanded(open) {
+    const bar = $("mapSwitch");
+    const btn = $("sheetMenuBtn");
+    const filterWrap = $("sheetFilterWrap");
+    const filterInput = $("sheetFilter");
+    if (!bar || !btn) return;
+    const next = Boolean(open);
+    bar.classList.toggle("is-expanded", next);
+    btn.setAttribute("aria-expanded", String(next));
+    if (filterWrap) filterWrap.hidden = !next || MR.shelfItems.length <= 7;
+    if (!next && filterInput && filterInput.value) {
+      filterInput.value = "";
+      applySheetFilter("");
+    }
+    if (next && filterWrap && !filterWrap.hidden) filterInput?.focus();
+    else syncSheetOverflow();
+  }
+
+  function applySheetFilter(raw) {
+    const q = fold(raw || "");
+    for (const el of $("mapTabs").children) {
+      if (el.tagName !== "BUTTON") continue;
+      const hay = fold((el.textContent || "") + " " + (el.dataset.tier || "") + " " + (el.dataset.mapId || ""));
+      el.hidden = Boolean(q) && !hay.includes(q);
+    }
+  }
+
+  function syncSheetOverflow() {
+    const bar = $("mapSwitch");
+    const strip = $("mapTabs");
+    const badge = $("sheetOverflowBadge");
+    if (!bar || !strip || !badge || bar.hidden) return;
+    if (bar.classList.contains("is-expanded")) {
+      badge.hidden = true;
+      return;
+    }
+    const btns = [...strip.querySelectorAll("button[data-map-id]")];
+    const stripRect = strip.getBoundingClientRect?.();
+    const clipped = stripRect && strip.scrollWidth > strip.clientWidth + 4
+      ? btns.filter((b) => {
+          const r = b.getBoundingClientRect();
+          return r.right > stripRect.right + 2 || r.left < stripRect.left - 2;
+        }).length
+      : 0;
+    bar.classList.toggle("has-overflow", clipped > 0);
+    badge.textContent = clipped > 0 ? `+${clipped} more` : "";
+    badge.hidden = clipped === 0;
+  }
+
+  function stepSheet(delta) {
+    if (MR.shelfItems.length < 2) return;
+    const idx = MR.shelfItems.findIndex((w) => w.id === MR.data?.id);
+    const next = MR.shelfItems[(Math.max(0, idx) + delta + MR.shelfItems.length) % MR.shelfItems.length];
+    if (next && next.id !== MR.data?.id) selectCompanion(next);
+  }
+
   function selectMap(item, preferredSeries = null, preserveBookTitles = null) {
     const keepTrav = MR.previousName || (MR.routes[MR.activeRoute] || MR.routes[0])?.name || "";
     const prevSeries = MR.activeSeries;
     if (item.id !== MR.data?.id || MR.dom.main.hidden) selectWorld(item);
     MR.previousName = keepTrav;
 
-    for (const btn of $("mapTabs").children) {
+    for (const btn of $("mapTabs").querySelectorAll("button[data-map-id]")) {
       const sel = btn.dataset.mapId === item.id;
       btn.setAttribute("aria-selected", String(sel));
       btn.tabIndex = sel ? 0 : -1;
-      if (sel) btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      if (sel && !$("mapSwitch")?.classList.contains("is-expanded")) {
+        btn.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      }
     }
+    requestAnimationFrame?.(syncSheetOverflow);
 
     const seriesList = item.books.length ? [...new Set(item.books.map((b) => b.series))] : [];
     const nextSeries =
@@ -647,10 +716,32 @@
 
     const mapTabs = $("mapTabs");
     mapTabs.replaceChildren();
+    setSheetMenuExpanded(false);
     $("mapSwitch").hidden = MR.shelfItems.length < 2;
     if (MR.shelfItems.length >= 2) {
       $("mapCount").textContent = String(MR.shelfItems.length);
+      const hasBothTiers = new Set(MR.shelfItems.map(sheetTierOf)).size > 1;
+      const ordered = hasBothTiers
+        ? [...MR.shelfItems.filter((w) => sheetTierOf(w) === "canonical"), ...MR.shelfItems.filter((w) => sheetTierOf(w) === "speculative")]
+        : MR.shelfItems;
+      MR.shelfItems = ordered;
+      let lastTier = null;
       for (const w of MR.shelfItems) {
+        const tier = sheetTierOf(w);
+        if (hasBothTiers && tier !== lastTier) {
+          if (lastTier !== null) {
+            const sep = document.createElement("span");
+            sep.className = "sheet-tier-sep";
+            sep.setAttribute("aria-hidden", "true");
+            mapTabs.append(sep);
+          }
+          const heading = document.createElement("div");
+          heading.className = "sheet-tier-heading";
+          heading.setAttribute("role", "presentation");
+          heading.textContent = tier === "canonical" ? "Canonical Maps & Tracking" : "Speculative & Interpretive Studies";
+          mapTabs.append(heading);
+          lastTier = tier;
+        }
         const ck = MR.chartKeyFor(w);
         const sel = w.id === target.id;
         const label = MR.shortMapLabel(w);
@@ -660,17 +751,20 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.dataset.mapId = w.id;
+        btn.dataset.tier = tier;
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(sel));
         btn.tabIndex = sel ? 0 : -1;
-        btn.title = `${label} (${kind})`;
+        btn.title = `${label} (${kind} · ${tier})`;
         btn.innerHTML = `<span class="chart-dot ${esc(ck)}" aria-hidden="true"></span><span class="sheet-name">${esc(label)}</span>${kindHtml}`;
         btn.onclick = () => {
+          setSheetMenuExpanded(false);
           if (MR.data?.id === w.id) return;
           selectCompanion(w);
         };
         mapTabs.append(btn);
       }
+      requestAnimationFrame?.(syncSheetOverflow);
     }
     MR.settlePanel(target);
     selectMap(target, series);
@@ -1212,6 +1306,24 @@
     }
 
     wireTablistKeyboard($("mapTabs"));
+    const sheetMenuBtn = $("sheetMenuBtn");
+    if (sheetMenuBtn) {
+      sheetMenuBtn.onclick = () => setSheetMenuExpanded(!$("mapSwitch")?.classList.contains("is-expanded"));
+    }
+    const sheetPrev = $("sheetPrev");
+    if (sheetPrev) sheetPrev.onclick = () => stepSheet(-1);
+    const sheetNext = $("sheetNext");
+    if (sheetNext) sheetNext.onclick = () => stepSheet(1);
+    const sheetFilter = $("sheetFilter");
+    if (sheetFilter) sheetFilter.oninput = (e) => applySheetFilter(e.target.value);
+    document.addEventListener("click", (e) => {
+      const bar = $("mapSwitch");
+      if (bar?.classList.contains("is-expanded") && !bar.contains(e.target)) setSheetMenuExpanded(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $("mapSwitch")?.classList.contains("is-expanded")) setSheetMenuExpanded(false);
+    });
+    window.addEventListener("resize", syncSheetOverflow);
   }
 
   MR.hasOpenPopover = hasOpenPopover;

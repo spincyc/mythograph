@@ -143,6 +143,12 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     if (said(c.reason) < LEAST_REASON) wrong(`gives a reason of ${wordCount(said(c.reason))}: “${c.reason}”. Say why it was ${c.decision}, in ${LEAST_REASON} words or more`);
 
     const shown = evidence(source, c.shows || view?.scope, wrong), cited = new Set([...shown.values()].flatMap(r => [...r.volumes]));
+    if (c.tier === "canonical") {
+      const sc = c.shows || view?.scope || {};
+      if ((sc.epistemic_thread_ids?.length || 0) > 0 || (sc.hypothesis_ids?.length || 0) > 0) {
+        wrong("has tier \"canonical\" but includes epistemic_thread_ids or hypothesis_ids; speculative studies belong in tier \"speculative\"");
+      }
+    }
     if (!shown.size) wrong("names no ids that answer its question");
     const least = Math.min(2, shown.size);
     if (shown.size && said(c.idea) >= LEAST_IDEA && told(c.idea, shown.values()).size < least) wrong(`has an idea that would fit any sheet: “${c.idea}”. Name in it at least ${least === 1 ? "one thing" : "two things"} that the picture shows, such as ${someNames(shown.values())}`);
@@ -210,6 +216,23 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
 
   for (const id of Object.keys(source.sheets)) if (!byId.has(id)) say(`${id} has a view but is no candidate`);
 
+  // Two-tier canonical-first policy: when tiers are declared, canonical sheets precede speculative
+  // sheets, and geographic groups must lead with a canonical geographic map (land, city, or stars).
+  if (admitted.some(c => c.tier)) {
+    const MAP_FORMS = new Set(["land", "city", "stars"]);
+    let seenSpeculative = false;
+    for (const c of admitted) {
+      if (!c.tier) say(`${c.id} has no tier ("canonical" or "speculative") while sibling admitted sheets declare one`);
+      else if (c.tier === "speculative") seenSpeculative = true;
+      else if (seenSpeculative) say(`${c.id} is "canonical" but appears after a "speculative" sheet; canonical maps and tracking visuals must come first`);
+    }
+    const hasGeography = (source.geography?.places?.length || 0) >= 4 && (source.itineraries?.itineraries?.length || 0) >= 1;
+    const first = admitted[0];
+    if (hasGeography && first && (first.tier !== "canonical" || !MAP_FORMS.has(first.form.split(":")[0]))) {
+      say(`first admitted sheet "${first.id}" is ${first.tier || "untiered"} ${first.form}; books with travel must lead with a canonical non-speculative map (land, city, or stars)`);
+    }
+  }
+
   for (const v of source.manifest.volumes) {
     const by = admitted.filter(c => c.work_ids.includes(v.work_id)).flatMap(c => {
       if (c.work_ids.length === 1) return [{ sheet: c.id }];
@@ -227,7 +250,9 @@ function draft(group, options) {
   const source = loadSourceGroup(group, options), all = source.manifest.volumes.map(v => v.work_id);
   const candidates = Object.entries(source.sheets).map(([id, view]) => {
     const cited = new Set([...evidence(source, view.scope, () => {}).values()].flatMap(r => [...r.volumes])), own = PARTS.book(view), work_ids = all.filter(w => cited.has(w) && (!own?.length || own.includes(w)));
-    return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, kind: "", id: "" })) } : {}), decision: "admitted", reason: "" };
+    const isSpec = (view.scope?.epistemic_thread_ids?.length || 0) > 0 || (view.scope?.hypothesis_ids?.length || 0) > 0;
+    const tier = view.tier || (isSpec ? "speculative" : "canonical");
+    return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, tier, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, kind: "", id: "" })) } : {}), decision: "admitted", reason: "" };
   });
   return { version: 2, group, candidates, ranking: candidates.slice(1).map((c, i) => ({ better: candidates[i].id, worse: c.id, reason: "" })) };
 }

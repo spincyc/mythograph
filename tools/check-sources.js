@@ -106,9 +106,9 @@ const POINTS_TO = {
   settlement_place_ids: "places", estimate_place_ids: "places", detail_place_ids: "places", title_place_ids: "places",
   connection_ids: "connections", region_ids: "regions", road_ids: "named_roads",
   house_id: "houses", house_ids: "houses", union_ids: "unions", relationship_ids: "relationships",
-  entity_id: "entities", entity_ids: "entities", traveler_ids: "entities", lead_id: "entities",
+  entity_id: "entities", entity_ids: "entities", traveler_ids: "entities", lead_id: "entities", group_id: "entities",
   partner_ids: "entities", child_ids: "entities", witness: "entities", root_event_ids: "events",
-  itinerary_id: "itineraries", scene_id: "scenes",
+  itinerary_id: "itineraries", itinerary_ids: "itineraries", scene_id: "scenes",
   era_id: "eras", era_ids: "eras reading_eras", era: "eras reading_eras", track_id: "tracks", track_ids: "tracks", span_ids: "spans",
   event_id: "events", event_ids: "events", interrupts_event_id: "events", event_link_ids: "event_links", link_ids: "event_links item_links",
   calendar_seam_ids: "calendar_seams", frame_interruption_ids: "frame_interruptions", loop_id: "loops",
@@ -680,6 +680,10 @@ function checkSheets(g, stands, opts, report) {
     if (!fs.existsSync(path.join(dir, "map.json"))) { report.fail(`data/${id}: the sheet is missing`); continue; }
     const map = JSON.parse(fs.readFileSync(path.join(dir, "map.json"), "utf8"));
     if (map.id !== id) report.fail(`data/${id}/map.json: calls itself ${map.id}`);
+    const sheetMeta = g.sheets[id];
+    if (sheetMeta.tier === "canonical" && ((sheetMeta.scope?.epistemic_thread_ids?.length || 0) > 0 || (sheetMeta.scope?.hypothesis_ids?.length || 0) > 0)) {
+      report.fail(`sheets/${id}.json: tier is "canonical" but scope includes epistemic_thread_ids or hypothesis_ids; move speculative threads to a "speculative" sheet`);
+    }
     report.counts.sheets++;
     const captions = Object.values(g.sheets[id].wording?.captions || {}).map(flat);
     const things = new Set([...placeNames, ...captions]);

@@ -45,6 +45,17 @@
           "$ref": "common.schema.json#/$defs/id",
           "description": "Whose journey it is when two travel."
         },
+        "group_id": {
+          "$ref": "common.schema.json#/$defs/id",
+          "description": "Faction, company, or character-group entity id for per-character-group maps."
+        },
+        "group_label": {
+          "$ref": "common.schema.json#/$defs/text",
+          "description": "Plain name of the traveling group or faction when grouping routes across characters."
+        },
+        "certainty": {
+          "$ref": "common.schema.json#/$defs/certainty"
+        },
         "name": {
           "$ref": "common.schema.json#/$defs/text"
         },

@@ -132,8 +132,24 @@
     </div>
   </div>
   <nav id="mapSwitch" class="sheet-bar" hidden aria-label="Collection artifacts">
-    <span class="sheet-bar-label">Sheets <span id="mapCount" class="sheet-count"></span></span>
-    <div id="mapTabs" class="sheet-strip" role="tablist" aria-label="Collection artifacts"></div>
+    <div class="sheet-bar-head">
+      <button id="sheetMenuBtn" class="sheet-menu-btn" type="button" aria-expanded="false" aria-controls="sheetNavPanel" title="Show all visuals in this collection">
+        <span class="sheet-menu-title">Visuals</span>
+        <span id="mapCount" class="sheet-count"></span>
+        <span id="sheetOverflowBadge" class="sheet-overflow-badge" hidden></span>
+        <span class="sheet-menu-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="sheet-steppers" role="group" aria-label="Previous and next visual">
+        <button id="sheetPrev" class="sheet-step-btn" type="button" aria-label="Previous visual" title="Previous visual">‹</button>
+        <button id="sheetNext" class="sheet-step-btn" type="button" aria-label="Next visual" title="Next visual">›</button>
+      </div>
+    </div>
+    <div id="sheetNavPanel" class="sheet-nav-panel">
+      <div id="sheetFilterWrap" class="sheet-filter-wrap" hidden>
+        <input id="sheetFilter" type="search" placeholder="Filter visuals by title, form, or tier…" aria-label="Filter collection visuals" autocomplete="off">
+      </div>
+      <div id="mapTabs" class="sheet-strip" role="tablist" aria-label="Collection artifacts"></div>
+    </div>
   </nav>
 </header>
 

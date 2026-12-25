@@ -64,39 +64,113 @@ header.reader-hdr {
   gap: 6px;
 }
 .sheet-bar {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 38px;
+  gap: 8px;
+  min-height: 38px;
   padding: 0 14px;
   background: #091516;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   min-width: 0;
 }
-.sheet-bar-label {
+.sheet-bar-head {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 9.8px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #9bb0aa;
   padding-right: 10px;
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
   flex: none;
+}
+.sheet-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #e6dfd0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(228, 191, 116, 0.28);
   white-space: nowrap;
+}
+.sheet-menu-btn:hover,
+.sheet-bar.is-expanded .sheet-menu-btn {
+  background: rgba(228, 191, 116, 0.18);
+  border-color: var(--gold);
+  color: #fff;
+}
+.sheet-menu-caret {
+  font-size: 11px;
+  transition: transform 0.16s ease;
+}
+.sheet-bar.is-expanded .sheet-menu-caret {
+  transform: rotate(180deg);
+}
+.sheet-overflow-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink-deep);
+}
+.sheet-steppers {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.sheet-step-btn {
+  width: 24px;
+  height: 26px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+  color: #c8d6d0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.sheet-step-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(228, 191, 116, 0.4);
 }
 .sheet-count {
   font-size: 10px;
   font-weight: 800;
   padding: 1px 5.5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ece4d2;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4ecda;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
+.sheet-nav-panel {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sheet-filter-wrap {
+  margin-bottom: 8px;
+}
+.sheet-filter-wrap input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(228, 191, 116, 0.32);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f6f0e2;
+  font-size: 12.5px;
+}
+.sheet-filter-wrap input::placeholder { color: #9db2ac; }
 .sheet-strip {
   display: flex;
   align-items: center;
@@ -104,10 +178,58 @@ header.reader-hdr {
   flex: 1 1 auto;
   min-width: 0;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(228, 191, 116, 0.45) transparent;
   padding: 4px 0;
 }
-.sheet-strip::-webkit-scrollbar { display: none; }
+.sheet-bar.is-expanded .sheet-nav-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: block;
+  padding: 12px 14px 14px;
+  background: #0b191a;
+  border-bottom: 1px solid rgba(228, 191, 116, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+  max-height: 70dvh;
+  overflow-y: auto;
+}
+.sheet-bar.is-expanded .sheet-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow-x: visible;
+  gap: 7px;
+  padding: 0;
+}
+.sheet-tier-heading {
+  display: none;
+}
+.sheet-bar.is-expanded .sheet-tier-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 0 100%;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 6px 0 2px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sheet-bar.is-expanded .sheet-tier-heading:first-child { margin-top: 0; }
+.sheet-tier-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(228, 191, 116, 0.32);
+  flex: none;
+  margin: 0 3px;
+}
+.sheet-bar.is-expanded .sheet-tier-sep { display: none; }
 .sheet-strip button {
   flex: none;
   height: 28px;
@@ -116,10 +238,21 @@ header.reader-hdr {
   font-size: 12px;
   font-weight: 650;
   color: #c8d6d0;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   gap: 6px;
   white-space: nowrap;
+}
+.sheet-bar.is-expanded .sheet-strip button {
+  height: auto;
+  min-height: 32px;
+  padding: 6px 11px;
+  white-space: normal;
+  text-align: left;
+}
+.sheet-strip button[data-tier="speculative"] {
+  border-style: dashed;
+  border-color: rgba(228, 191, 116, 0.25);
 }
 .sheet-strip button:hover {
   color: #fff;
@@ -130,11 +263,12 @@ header.reader-hdr {
   background: var(--paper);
   color: var(--ink-deep);
   font-weight: 750;
+  border-style: solid;
   border-color: var(--gold);
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
 }
 .sheet-strip .sheet-name {
-  line-height: 1.1;
+  line-height: 1.15;
 }
 .sheet-strip .sheet-kind {
   font-size: 9.2px;
@@ -620,8 +754,10 @@ main {
   .reader-hdr .icon-btn, .reader-hdr .accent-btn { height: 30px; min-width: 30px; padding: 0 7px; }
   .reader-hdr #export .btn-label { display: none; }
   .reader-hdr .hdr-right .accent-btn { margin-left: 1px; }
-  .sheet-bar { height: 50px; padding: 0 8px; }
-  .sheet-bar-label { display: none; }
+  .sheet-bar { min-height: 46px; padding: 0 8px; }
+  .sheet-bar-head { padding-right: 6px; gap: 4px; }
+  .sheet-menu-btn { height: 32px; padding: 0 8px; }
+  .sheet-step-btn { width: 26px; height: 30px; }
   .sheet-strip { gap: 5px; }
   /* The form of a sheet is what a reader looks for. Its title comes second. */
   .sheet-strip button {

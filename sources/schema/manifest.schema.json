@@ -230,6 +230,13 @@
         },
         "archetype": {
           "$ref": "common.schema.json#/$defs/id"
+        },
+        "tier": {
+          "enum": [
+            "canonical",
+            "speculative"
+          ],
+          "description": "canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after)."
         }
       },
       "additionalProperties": false

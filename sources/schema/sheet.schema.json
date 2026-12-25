@@ -78,6 +78,24 @@
     "recommended_form": {
       "$ref": "common.schema.json#/$defs/text"
     },
+    "tier": {
+      "enum": [
+        "canonical",
+        "speculative"
+      ],
+      "description": "canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after)."
+    },
+    "canon_only": {
+      "type": "boolean",
+      "description": "When true, drawing engines filter to certainty=canonical facts only and omit hypotheses/epistemic threads."
+    },
+    "character_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character_group"
+      },
+      "description": "Per-character-group route collections shown on or split from the canonical map."
+    },
     "note": {
       "$ref": "common.schema.json#/$defs/text"
     },
@@ -824,6 +842,32 @@
         },
         "era_id": {
           "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "character_group": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "itinerary_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "entity_id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "itinerary_ids": {
+          "$ref": "common.schema.json#/$defs/ids"
+        },
+        "note": {
+          "$ref": "common.schema.json#/$defs/text"
         }
       },
       "additionalProperties": false

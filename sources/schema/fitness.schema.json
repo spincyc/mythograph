@@ -80,6 +80,13 @@
           "$ref": "common.schema.json#/$defs/text",
           "description": "The chart, with its archetype after a colon."
         },
+        "tier": {
+          "enum": [
+            "canonical",
+            "speculative"
+          ],
+          "description": "canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after)."
+        },
         "idea": {
           "$ref": "common.schema.json#/$defs/text",
           "description": "What it looks like, in a sentence that fits no other sheet."

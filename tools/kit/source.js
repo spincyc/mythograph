@@ -422,22 +422,66 @@ function unitCoverage(g) {
   }));
 }
 
-/** The part of a group that rests on some of its volumes, for work on one book of a long series. */
-function sliceSource(g, { work_ids: workIds }) {
-  const keep = new Set(workIds);
-  for (const id of keep) if (!g.byId.volumes.has(id)) throw new Error(`sliceSource: unknown work_id "${id}"`);
+/**
+ * The part of a group that rests on some of its volumes, for work on one book of a long series.
+ * When canonicalOnly is true, strips speculative/interpretive layers (epistemic_threads, hypotheses)
+ * and non-canonical certainty records (inferred, disputed, false-belief) so any visual engine can
+ * consume a strictly non-speculative canon-tracking slice.
+ */
+function sliceSource(g, { work_ids: workIds = null, canonicalOnly = false } = {}) {
+  const keep = workIds ? new Set(workIds) : null;
+  if (keep) for (const id of keep) if (!g.byId.volumes.has(id)) throw new Error(`sliceSource: unknown work_id "${id}"`);
   // A record with no volume of its own, such as a track, is kept.
+  const isCanon = (r) => !canonicalOnly || !r?.certainty || r.certainty === "canonical";
   const holds = (r) => {
+    if (!isCanon(r)) return false;
+    if (!keep) return true;
     const own = [...(r.work_ids || []), ...(r.work_id ? [r.work_id] : [])];
     const works = own.length ? own : (r.refs || []).map((ref) => g.unitOf.get(ref)?.work_id).filter(Boolean);
     return !works.length || works.some((id) => keep.has(id));
   };
-  const out = { ...g, manifest: { ...g.manifest, volumes: g.manifest.volumes.filter((v) => keep.has(v.work_id)) } };
+  const out = { ...g, manifest: { ...g.manifest, volumes: keep ? g.manifest.volumes.filter((v) => keep.has(v.work_id)) : [...g.manifest.volumes] } };
+  const SPECULATIVE_KINDS = new Set(["epistemic_threads", "hypotheses"]);
   for (const [file, kinds] of Object.entries(RECORDS)) {
     out[file] = { ...g[file] };
-    for (const kind of kinds) if (g[file][kind]) out[file][kind] = g[file][kind].filter(holds);
+    for (const kind of kinds) {
+      if (!g[file][kind]) continue;
+      if (canonicalOnly && SPECULATIVE_KINDS.has(kind)) { out[file][kind] = []; continue; }
+      out[file][kind] = g[file][kind].filter(holds).map((r) => (
+        canonicalOnly && kind === "itineraries" && Array.isArray(r.visits)
+          ? { ...r, visits: r.visits.filter(isCanon) }
+          : r
+      ));
+    }
   }
   return out;
+}
+
+/**
+ * Organizes itineraries by individual character and by character group (group_id / group_label),
+ * giving any visual engine first-class per-character and per-character-group map routes.
+ */
+function groupItineraries(g, { work_ids: workIds = null, canonicalOnly = false } = {}) {
+  const sliced = sliceSource(g, { work_ids: workIds, canonicalOnly });
+  const byCharacter = new Map();
+  const byGroup = new Map();
+  for (const it of sliced.itineraries.itineraries || []) {
+    const lead = it.lead_id || it.traveler_ids?.[0] || it.id;
+    const ent = g.byId.entities.get(lead);
+    if (!byCharacter.has(lead)) byCharacter.set(lead, { entity_id: lead, name: ent?.name || it.name, itineraries: [] });
+    byCharacter.get(lead).itineraries.push(it);
+    const gid = it.group_id || (it.group_label ? `group:${plainText(it.group_label).replace(/\s+/g, "-")}` : null);
+    if (gid) {
+      const gent = it.group_id ? g.byId.entities.get(it.group_id) : null;
+      const glabel = it.group_label || gent?.name || gid;
+      if (!byGroup.has(gid)) byGroup.set(gid, { id: gid, entity_id: it.group_id || null, label: glabel, itineraries: [] });
+      byGroup.get(gid).itineraries.push(it);
+    }
+  }
+  return {
+    byCharacter: [...byCharacter.values()],
+    byGroup: [...byGroup.values()],
+  };
 }
 
 /**
@@ -785,6 +829,7 @@ module.exports = {
   eventActors,
   unitCoverage,
   sliceSource,
+  groupItineraries,
   toldOf,
   plainText,
   tagSheet,
