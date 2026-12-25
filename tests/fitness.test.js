@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
-const { check, draft, evidence } = require("../tools/check-fitness");
+const { blind, check, draft, evidence } = require("../tools/check-fitness");
 const { loadSourceGroup } = require("../tools/kit/source");
 
 const root = path.resolve(__dirname, "..");
@@ -148,4 +148,17 @@ test("the old form, a missing file and an unknown group all exit with 1", t => {
   const done = spawnSync(process.execPath, ["tools/check-fitness.js", "--group", "no-such-group"], { cwd: root, encoding: "utf8" });
   assert.equal(done.status, 1);
   assert.match(done.stderr, /no-such-group/);
+});
+
+test("the list for the second reader does not say what the first one chose", () => {
+  const candidates = ["a-tree", "a-map", "a-house"].map((id, i) => ({ id, question: "Who " + i + "?", form: "land", idea: "A picture with a river in it.", decision: i ? "rejected" : "admitted", reason: "Because." }));
+  const list = blind("book", { candidates });
+  assert.deepEqual(list.map(c => c.letter), ["A", "B", "C"]);
+  assert.deepEqual(list.map(c => c.id).sort(), ["a-house", "a-map", "a-tree"]);
+  for (const c of list) assert.deepEqual(Object.keys(c), ["letter", "id", "question", "form", "idea"]);
+  candidates[0].idea = candidates[0].idea.repeat(2);
+  assert.throws(() => blind("book", { candidates }), /give the choice away/);
+  // On the command line the letters stand alone.
+  const run = flag => spawnSync(process.execPath, ["tools/check-fitness.js", flag], { cwd: root, encoding: "utf8" });
+  assert.match(run("--blind").stderr, /need --group/);
 });

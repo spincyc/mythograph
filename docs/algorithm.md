@@ -114,7 +114,7 @@ Decide which pictures the work deserves. [The forms](briefs/forms.md) gives what
 
 - List the candidates for each volume, each arc and the whole. For each, write the question it answers and the ids that answer it. Drop any whose question another sheet already answers, and write down why.
 - Before you rank, look at what others have drawn, mapped and written about the book, so that these sheets show what nobody has shown, or show it better.
-- Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks, a second does it again without seeing the first, and `fitness.json` names both. Admit from the top until a new sheet adds little.
+- Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks. A second does it again from the list that `check-fitness.js --blind` prints, which has letters for ids and no word of the first ranking, and `fitness.json` names both when they admit the same set. Write every idea at the same length, the refused ones too: a list with ten short ideas and five long ones has told its reader everything. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
 - A family tree needs at least 60 in 100 of its links to be descent, marriage, adoption, succession or another passing on of life or self. A list of comrades is not a family.
 - A sheet about an event or a journey must show that event or journey at rest, before anyone clicks.

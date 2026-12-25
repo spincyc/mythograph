@@ -7,6 +7,9 @@
 //   node tools/check-fitness.js                           every group of sources/registry.json
 //   node tools/check-fitness.js --group coldfire --json   the counts as data
 //   node tools/check-fitness.js --group coldfire --draft  a first fitness.json from the views, to fill in
+//   node tools/check-fitness.js --group coldfire --blind  the candidates for the second reader, with letters for ids
+//   node tools/check-fitness.js --group coldfire --key    which letter is which, for you and not for them
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
@@ -229,6 +232,18 @@ function draft(group, options) {
   return { version: 2, group, candidates, ranking: candidates.slice(1).map((c, i) => ({ better: candidates[i].id, worse: c.id, reason: "" })) };
 }
 
+// The list for the one who ranks a second time. It must not say what the first
+// one chose: no ids, an order that means nothing, and ideas of the same fullness.
+const EVEN = 1.4;
+function blind(group, fitness) {
+  const middle = decision => fitness.candidates.filter(c => c.decision === decision).map(c => c.idea.length).sort((a, b) => a - b).reduce((_, n, i, all) => all[all.length >> 1], 0);
+  const [taken, left] = ["admitted", "rejected"].map(middle);
+  if (Math.max(taken, left) > EVEN * Math.min(taken, left)) throw new Error(`The ideas give the choice away: those of the admitted sheets have about ${taken} letters, those of the others ${left}. Write all of them at the same length. The long form belongs in the view.`);
+  const mark = c => crypto.createHash("sha256").update(group + " " + c.id).digest("hex");
+  return [...fitness.candidates].sort((a, b) => mark(a) < mark(b) ? -1 : 1)
+    .map(({ id, question, form, idea }, i) => ({ letter: String.fromCharCode(65 + i % 26).repeat(1 + Math.floor(i / 26)), id, question, form, idea }));
+}
+
 function print(r) {
   console.log(`\n${r.group} · ${r.candidates.length} candidates, ${r.candidates.filter(c => c.decision === "admitted").length} admitted · ${r.errors.length} to fix`);
   for (const c of r.candidates) console.log(`  ${c.decision.padEnd(9)} ${c.id.padEnd(34)} ${c.form.padEnd(20)} ${String(c.records).padStart(4)} records · ${c.volumes} vol. · wins ${c.better}, loses ${c.worse}${c.lineage === undefined ? "" : ` · ${percent(c.lineage)} of ${c.links} links are lineage`}`);
@@ -238,13 +253,18 @@ function print(r) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { group: { type: "string" }, json: { type: "boolean" }, draft: { type: "boolean" }, help: { type: "boolean" } } });
-  if (values.help) return console.log("node tools/check-fitness.js [--group GROUP] [--json | --draft]");
+  const { values } = parseArgs({ options: { group: { type: "string" }, json: { type: "boolean" }, draft: { type: "boolean" }, blind: { type: "boolean" }, key: { type: "boolean" }, help: { type: "boolean" } } });
+  if (values.help) return console.log("node tools/check-fitness.js [--group GROUP] [--json | --draft | --blind | --key]");
   const groups = values.group ? [values.group] : Object.keys(loadRegistry().groups);
   if (!groups.length) throw new Error("There is no group to check.");
   if (values.draft) {
     if (!values.group) throw new Error("--draft needs --group.");
     return console.log(JSON.stringify(draft(values.group), null, 2));
+  }
+  if (values.blind || values.key) {
+    if (!values.group) throw new Error("--blind and --key need --group.");
+    const list = blind(values.group, JSON.parse(fs.readFileSync(path.join(SOURCES_DIR, values.group, "fitness.json"), "utf8")));
+    return console.log(JSON.stringify(values.key ? Object.fromEntries(list.map(c => [c.letter, c.id])) : list.map(({ id, ...rest }) => rest), null, 1));
   }
   const reports = groups.map(g => check(g));
   if (values.json) console.log(JSON.stringify(values.group ? reports[0] : reports, null, 2));
@@ -255,4 +275,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exitCode = 1; }
 }
-module.exports = { check, draft, evidence };
+module.exports = { blind, check, draft, evidence };
