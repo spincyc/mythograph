@@ -15,7 +15,9 @@ One page owns each subject. If two pages disagree, the one listed here is right 
 
 | Subject | Page |
 | --- | --- |
+| Where the project stands and what comes next | [docs/handoff.md](docs/handoff.md) |
 | From a book file to published sheets: the eight stages, what each produces and what proves it | [docs/algorithm.md](docs/algorithm.md) |
+| Whether you do research or pictures, and what an agent that cannot see pictures can do | [Two crafts](docs/algorithm.md#two-crafts-research-and-picture) |
 | What good looks like, and how to look at a picture | [docs/briefs/README.md](docs/briefs/README.md) |
 | Which form suits a work, and how each goes wrong | [docs/briefs/forms.md](docs/briefs/forms.md) |
 | The public fact files in `sources/` | [docs/sources.md](docs/sources.md) |
@@ -41,7 +43,7 @@ Works whose full text is not held privately still follow the older research plan
 6. **Substance, not bulk:** `make depth-audit` looks for thin sheets, stubs and repeated notes. Close a gap with something the book says. **Never** pad with invented coast, unsupported routes or template notes (“X passes through Y during Z”).
 7. **Continuous single-character routes:** On every spatial sheet (`land`, `elevation`), lead each volume with **one unbroken protagonist route** (`routes[0]`) plus individual solo routes for major companions or antagonists. Never split a protagonist’s journey into partial chapter-chunk sub-routes, and never bundle characters who travel separately into grab-bag multi-character routes (see [forms.md](docs/briefs/forms.md#map)).
 8. **Look at it:** Render the plate in every style, each quarter enlarged, and the reader on a desk and a phone with `tools/shots.py`, and look at every picture beside the model sheets in [the craft guide](docs/briefs/README.md#what-good-looks-like). `review.js` finds faults it knows about. It cannot say that a plate is good, and a clean result never excuses a dull one.
-9. **Facts apart from drawing:** Every group in `sources/registry.json` keeps its facts in `sources/<group>/`, joined by id, and its drawing code reads them through `tools/kit/source.js`. A fact missing from a drawing is added to the sources, never to the code. New and rebuilt sheets set `"standard": 3` in `map.json`, which turns on the strict drawing rules and the full review.
+9. **Facts apart from drawing:** Every group in `sources/registry.json` keeps its facts in `sources/<group>/`, joined by id, and its drawing code reads them through `tools/kit/source.js`. A fact missing from a drawing is asked for and added to the sources by research, never to the code. New and rebuilt sheets set `"standard": 3` in `map.json`, which turns on the strict drawing rules and the full review.
 10. **A companion, not a read-along:** Sheets tell the whole story. Spend no work on spoilers: no checks, no veiled notes, no captions held back. Put it into the picture, and into [the best sources there are](docs/algorithm.md#a-companion-not-a-read-along).
 11. **Whoever makes a thing does not judge it.** Notes are judged against their paragraphs with `claims.py`. Plates are judged by someone who has not seen the code, and the verdict is kept in `verdicts/`.
 

@@ -35,22 +35,50 @@ The book comes first and has the last word on what happens in it. Beside it, loo
 
 Prefer the one who was there or did the work over the one who repeats it. Name each source where it is used, and mark it as research. Two that repeat each other count as one. Facts may be used freely. Words and pictures in copyright are not copied: look at a published map to learn, and draw your own from the text. If a site turns automated readers away, in its robots.txt or with a block, leave it alone: no copy from an archive, no other way round. Write down what you could not read, so that a person can decide.
 
+## Two crafts: research and picture
+
+The work has two halves, and they need different hands.
+
+| | Research | Picture |
+| --- | --- | --- |
+| Stages | 0 to 3: ingest, read, resolve, source | 4 to 6: choose, draw, judge |
+| Question | What is true, and where does it stand? | What is worth seeing, and is it beautiful? |
+| Result | text only: rows, notes, citations in `sources/<group>/` | sheets in `data/<sheet>/`, verdicts |
+| What proves it | a script, or a second reader with the page open | someone who looks at it |
+| Who can do it | many agents, also small ones, with exact instructions | the strongest model there is, and it must see |
+
+**The border is `sources/<group>/`.** Research ends when everything there is written, cited and judged. The picture begins there and reads it by id. Neither side needs to know how the other works.
+
+- **Research never draws.** It holds no colour, no coordinate of a plate and no idea for a sheet. It writes down what an artist would need: how something looks, how far, how many, in what order.
+- **The picture side adds no facts.** If a drawing needs something that no source says, whoever draws asks one question in writing with `$CORPUS/tools/look.py ask`, and goes on with something else. The question becomes a job of its own, a researcher answers it with its sources, and the sheet waits for that answer and for no other. If a fact is wrong, it goes back to research with the paragraph.
+- **The two run side by side.** One group can be read while another is drawn. More readers never disturb a painter, and a picture that fails its judge never sends anybody back to the book, unless the verdict says `source` or `read`.
+
+Within research there is a second line. Some jobs have exact instructions and a check that catches most faults: reading one chapter, and answering one question from outside the book. Any capable agent can do these. Others fail quietly, such as deciding that two names are one person, or that a note is true. They need care and a strong model. The job graph knows which is which:
+
+```sh
+make take GROUP=<group> ME=<name> FOR=any       # read, look: for every capable agent, also a small one
+make take GROUP=<group> ME=<name> FOR=careful   # names, joins, riddles, facts, claims
+make take GROUP=<group> ME=<name> FOR=eyes      # choose, draw, judge
+```
+
+A new helper starts with `$CORPUS/docs/research-guide.md`. It gives five steps to follow to the letter, ten rules, examples of right and wrong, what each message of the checker means, and when to stop. The first job of every new reader is a trial: a stronger agent holds a sample of it against the page before the second job begins.
+
 ## The eight stages
 
-| Stage | Artifact | Checker |
-| --- | --- | --- |
-| 0 · Ingest | `$CORPUS/books/<group>/<work>/` | `verify_ingest.py` |
-| 1 · Read | `$CORPUS/units/<group>/<work>/<unit>.json` | `check_units.py` |
-| 2 · Resolve | `$CORPUS/registry/<group>/` | `check_registry.py` |
-| 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py` |
-| 4 · Choose | `sources/<group>/fitness.json` and `sheets/*.json` | `check-fitness.js` |
-| 5 · Draw | `data/<sheet>/` | `check.js`, `review.js` |
-| 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` |
-| 7 · Publish | the registers and the library | `make check`, `check_leakage.py` |
+| Side | Stage | Artifact | Checker | For |
+| --- | --- | --- | --- | --- |
+| research | 0 · Ingest | `$CORPUS/books/<group>/<work>/` | `verify_ingest.py` | a tool |
+| | 1 · Read | `$CORPUS/units/<group>/<work>/<unit>.json` | `check_units.py` | any |
+| | 2 · Resolve | `$CORPUS/registry/<group>/` | `check_registry.py` | careful |
+| | 3 · Source | `sources/<group>/` | `check-sources.js`, `claims.py`, `look.py` | careful; questions from outside the book: any |
+| picture | 4 · Choose | `sources/<group>/fitness.json` and `sheets/*.json` | `check-fitness.js` | eyes |
+| | 5 · Draw | `data/<sheet>/` | `check.js`, `review.js` | eyes |
+| | 6 · Judge | `verdicts/<sheet>.json` | `check-verdicts.js` | eyes |
+| | 7 · Publish | the registers and the library | `make check`, `check_leakage.py` | a tool |
 
 ### One job at a time
 
-The stages are cut into jobs, and each job is one unit of work with one output and one check: one chapter read, one volume’s names decided, the notes on one chapter judged, one sheet drawn. `$CORPUS/tools/dag.py` holds the graph and `$CORPUS/Makefile` is its front door.
+The stages are cut into jobs, and each job is one unit of work with one output and one check: one chapter read, one volume’s names decided, the notes on one chapter judged, one question looked up, one sheet drawn. `$CORPUS/tools/dag.py` holds the graph and `$CORPUS/Makefile` is its front door.
 
 ```sh
 make status GROUP=<group>                     # what is done, ready or waiting
@@ -105,7 +133,7 @@ Write the public facts, in plain original prose, with no trace of how anything i
 - `facts.py` hands each row of the registry to the sources: it has a home there, or it is set aside with a reason. The people and places that carry the volume are written first, by hand. Scenes, journeys, owners, ties and riddles are drafted from the rows and corrected against the page. Someone else then samples what was set aside.
 - Write each note with the cited paragraphs open. Every actor, act, object and place in one clause must come from the same scene. Two scenes make two clauses.
 - `claims.py` pairs every note a reader can open with its paragraphs and gives the pairs, a chapter at a time, to someone who did not write them. Each is judged right, imprecise, wrong or unsupported. A changed note must be judged again. Nothing wrong or unsupported may remain, and an imprecise note is rewritten.
-- Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It is marked as research with its own source. It never replaces what the book says. If they differ, say so in the note.
+- Outside research is expected, not only allowed: see [the best sources there are](#the-best-sources-there-are). It goes one question at a time. `look.py ask` puts the question, `look.py answer` stores the finding in `research.json` with its citations, and refuses an answer that rests on one page that only repeats others. An honest “not found”, with what was searched, is an answer too. A finding never replaces what the book says. If they differ, say so in the note.
 - Never write twelve or more words in a row from a book in copyright.
 
 ### 4 · Choose
@@ -119,10 +147,11 @@ Decide which pictures the work deserves. [The forms](briefs/forms.md) gives what
 - A family tree needs at least 60 in 100 of its links to be descent, marriage, adoption, succession or another passing on of life or self. A list of comrades is not a family.
 - A sheet about an event or a journey must show that event or journey at rest, before anyone clicks.
 - Each admitted sheet gets a view, `sheets/<sheet-id>.json`: its question, its form, its one idea in a sentence, and the ids it shows.
+- Ask now for what each picture needs and no source says, so that research can answer while the first sheets are drawn.
 
 ### 5 · Draw
 
-Write the drawing code. It reads the sources, holds only shapes and positions, and gives the same bytes every time.
+Write the drawing code. It reads the sources, holds only shapes and positions, and gives the same bytes every time. Whoever draws does no research: a missing fact is asked for, and the place stays open until the answer comes. Looking at pictures of a hat, a bridge or a tree to see its shape is drawing.
 
 - Start from the shared builders in [the drawing kit](kit.md). Hand placement is for composition, not for repairing what the kit should do. If the kit cannot do it, improve the kit.
 - Work from large to small. Before any detail, the one idea must be visible in blocks.
@@ -154,7 +183,8 @@ Register the sheets, reconcile the old tests, and run everything.
 A stage is done by agents that can work at once, each on files that no other touches.
 
 - Give each agent only what its stage needs. No agent reads a whole catalogue or another lane. Cost grows with the lane, never with the library.
-- Use scripts for anything a script can decide. Use the strongest model for the judgments that fail quietly: who is who, what is worth drawing, whether a note is true, whether a plate is good.
+- Use scripts for anything a script can decide. Give the jobs marked `any` to whoever is there, and keep the strongest model for what fails quietly, who is who and whether a note is true, and for everything that must be seen.
+- Keep each agent on its side of [the border](#two-crafts-research-and-picture). A painter who looks up a date and a reader who suggests a colour both do the other’s work badly.
 - Whoever made a thing does not judge it.
 - At most eight agents run at once, or `$WT_MAX_SUBAGENTS`.
 
