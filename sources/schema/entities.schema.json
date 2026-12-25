@@ -254,9 +254,8 @@
           },
           "description": "What changes from volume to volume."
         },
-        "reveal_work_id": {
-          "$ref": "common.schema.json#/$defs/id",
-          "description": "Overrides the volume after which the wording is safe to show."
+        "told": {
+          "$ref": "common.schema.json#/$defs/told"
         },
         "allow": {
           "$ref": "common.schema.json#/$defs/allow"
@@ -300,6 +299,12 @@
         },
         "refs": {
           "$ref": "common.schema.json#/$defs/refs"
+        },
+        "told": {
+          "$ref": "common.schema.json#/$defs/told"
+        },
+        "allow": {
+          "$ref": "common.schema.json#/$defs/allow"
         }
       },
       "additionalProperties": false
@@ -375,9 +380,8 @@
           "$ref": "common.schema.json#/$defs/id",
           "description": "The person whose word is the only support."
         },
-        "reveal_work_id": {
-          "$ref": "common.schema.json#/$defs/id",
-          "description": "Overrides the volume after which the wording is safe to show."
+        "told": {
+          "$ref": "common.schema.json#/$defs/told"
         },
         "allow": {
           "$ref": "common.schema.json#/$defs/allow"
@@ -438,9 +442,8 @@
           "$ref": "common.schema.json#/$defs/id",
           "description": "The person whose word is the only support."
         },
-        "reveal_work_id": {
-          "$ref": "common.schema.json#/$defs/id",
-          "description": "Overrides the volume after which the wording is safe to show."
+        "told": {
+          "$ref": "common.schema.json#/$defs/told"
         },
         "allow": {
           "$ref": "common.schema.json#/$defs/allow"

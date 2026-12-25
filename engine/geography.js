@@ -41,19 +41,30 @@ function referenceIndices(item, loc, urls, required = false) {
   }), at);
 }
 
-// Keys copied from a sheet's source record. They let the reader join sheets by id
-// and hold back what a later volume tells, so nothing has to be matched by name.
-const TAGS = ["entity_id", "reveal", "reveal_from"];
-const CLAIM = ["locator", "refs", "reveal", "reveal_from"];
+// A place in a series: a volume, or a unit of it. Paragraphs stay out of public files.
+function position(v, at) {
+  expect(/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(string(v, at)), at, "expected a position such as crown-of-shadows/ch38");
+  return v;
+}
+// Where the book tells a record, and the last place its wording rests on.
+function told(v, at) {
+  record(v, at, ["from", "through"]);
+  position(v.from, at + ".from");
+  if (v.through !== undefined) expect(position(v.through, at + ".through") !== v.from, at + ".through", "leave it out when it equals from");
+  return v;
+}
+
+// Keys copied from a sheet's source record. They let the reader join sheets by id,
+// so nothing has to be matched by name, and they say where the book tells each thing.
+const TAGS = ["entity_id", "told"];
+const CLAIM = ["locator", "refs", "told"];
 function recordTags(item, loc) {
   const ids = item.entity_id;
-  const tag = (key) => (item[key] === undefined ? {} : { [key]: string(item[key], loc + "." + key) });
   return {
     ...(Array.isArray(ids)
       ? { entity_id: unique(list(ids, loc + ".entity_id", 2).map((v, i) => string(v, loc + ".entity_id[" + i + "]")), loc + ".entity_id") }
-      : tag("entity_id")),
-    ...tag("reveal"),
-    ...tag("reveal_from"),
+      : ids === undefined ? {} : { entity_id: string(ids, loc + ".entity_id") }),
+    ...(item.told === undefined ? {} : { told: told(item.told, loc + ".told") }),
   };
 }
 function claimTags(item, loc, urls) {
@@ -585,7 +596,7 @@ function geometry(spec, file, origin = file, options = {}) {
       });
       const forms = list(item.forms ?? [], loc + ".forms").map((form, j) => {
         const here = loc + ".forms[" + j + "]";
-        record(form, here, ["name", "kind", "context", "certainty", "refs", "era", "eraOrder"]);
+        record(form, here, ["name", "kind", "context", "certainty", "refs", "era", "eraOrder", "told"]);
         const kinds = ["name", "alias", "title", "disguise", "transformation", "incarnation", "identity"];
         expect(kinds.includes(form.kind), here + ".kind", "invalid form kind");
         const certainty = form.certainty ?? "canonical";
@@ -605,6 +616,7 @@ function geometry(spec, file, origin = file, options = {}) {
           ...(sources.length ? { refs: sources } : {}),
           ...(form.era !== undefined ? { era: string(form.era, here + ".era") } : {}),
           ...(formEraOrder !== undefined ? { eraOrder: formEraOrder } : {}),
+          ...(form.told !== undefined ? { told: told(form.told, here + ".told") } : {}),
         };
       });
       let generation;
@@ -2583,8 +2595,8 @@ function geometry(spec, file, origin = file, options = {}) {
   const settlementKinds = ["capital", "city", "town", "village", "fortress", "port", "ruin", "temple", "camp", "pass", "battlefield", "landmark", "cross", "illustrated"];
   const hasStop = (name) => Object.hasOwn(places.settlements, name) || Object.hasOwn(places.estimates, name);
   const curves = new Map();
-  parts("places", [...Object.keys(places), "ids", "reveal", "about"], (key, items, label) => {
-    if (["ids", "reveal", "about"].includes(key)) places[key] ||= {};
+  parts("places", [...Object.keys(places), "ids", "told", "about"], (key, items, label) => {
+    if (["ids", "told", "about"].includes(key)) places[key] ||= {};
     for (const [name, input] of Object.entries(record(items, label))) {
       const loc = label + "." + name;
       expect(!Object.hasOwn(places[key], name), loc, "duplicate place");
@@ -2596,11 +2608,14 @@ function geometry(spec, file, origin = file, options = {}) {
           record(v, loc, ["at", "minZoom"]);
           v = [...vertex(v.at, loc + ".at"), ...(v.minZoom === undefined ? [] : [number(v.minZoom, loc + ".minZoom", 1, 16)])];
         } else v = vertex(v, loc);
-      } else if (key === "within" || key === "ids" || key === "reveal") {
+      } else if (key === "within" || key === "ids") {
         v = string(v, loc);
+      } else if (key === "told") {
+        v = position(v, loc);
       } else if (key === "about") {
-        record(v, loc, ["stop", "place", "note", "locator", "reveal", "holds"]);
-        for (const field of ["stop", "place", "note", "locator", "reveal"]) if (v[field] !== undefined) string(v[field], loc + "." + field);
+        record(v, loc, ["stop", "place", "note", "locator", "told", "holds"]);
+        for (const field of ["stop", "place", "note", "locator"]) if (v[field] !== undefined) string(v[field], loc + "." + field);
+        if (v.told !== undefined) told(v.told, loc + ".told");
         if (v.holds !== undefined) list(v.holds, loc + ".holds", 1, 200).forEach((n, i) => string(n, `${loc}.holds[${i}]`));
       } else if (key === "details") {
         if (Array.isArray(v)) {
@@ -2707,7 +2722,7 @@ function geometry(spec, file, origin = file, options = {}) {
   }
   for (const name of Object.keys(places.ids || {}))
     expect(hasStop(name) || Object.hasOwn(places.details, name) || Object.hasOwn(places.titles, name), origin + ".places.ids." + name, "unknown place " + name);
-  for (const name of Object.keys(places.reveal || {})) expect(Object.hasOwn(places.titles, name), origin + ".places.reveal." + name, "no caption reads " + name);
+  for (const name of Object.keys(places.told || {})) expect(Object.hasOwn(places.titles, name), origin + ".places.told." + name, "no caption reads " + name);
   for (const [name, to] of Object.entries(places.about || {})) {
     const at = origin + ".places.about." + name;
     expect(hasStop(name) || Object.hasOwn(places.details, name) || Object.hasOwn(places.titles, name), at, "nothing on the sheet reads " + name);
@@ -2768,4 +2783,4 @@ function geometry(spec, file, origin = file, options = {}) {
   });
   return { geography, land, places, passages };
 }
-module.exports = { geometry, box, sources, color };
+module.exports = { geometry, box, sources, color, told };

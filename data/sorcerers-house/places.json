@@ -119,10 +119,40 @@
     "They cannot find the stair again": "sh-cellar-search",
     "Something scratches inside the trunk": "sh-garage-limousine"
   },
+  "told": {
+    "Living Room": "sorcerers-house/letter04",
+    "Dining Room": "sorcerers-house/letter11",
+    "Kitchen": "sorcerers-house/letter04",
+    "Winding stair": "sorcerers-house/letter09",
+    "Attic": "sorcerers-house/letter05",
+    "Ieuan’s Bedroom": "sorcerers-house/letter09",
+    "Master Bedroom": "sorcerers-house/letter11",
+    "Goldwurm’s Spire": "sorcerers-house/letter09",
+    "Forest beyond the window": "sorcerers-house/letter20",
+    "Shrine": "sorcerers-house/letter38",
+    "Cellar": "sorcerers-house/letter05",
+    "Laundry": "sorcerers-house/letter20",
+    "Candlelit room": "sorcerers-house/letter31",
+    "Three-car garage": "sorcerers-house/letter08",
+    "Mushrooms": "sorcerers-house/letter07",
+    "Wood": "sorcerers-house/letter04",
+    "The River": "sorcerers-house/letter04",
+    "Winkle’s cage": "sorcerers-house/letter05",
+    "Laboratory": "sorcerers-house/letter38",
+    "Nine rooms on the first day": "sorcerers-house/letter02",
+    "Then at least forty": "sorcerers-house/letter02",
+    "The attic is larger than the house": "sorcerers-house/letter07",
+    "Kate Finn sees the tower too": "sorcerers-house/letter38",
+    "Behind the screen, a road at night": "sorcerers-house/letter38",
+    "They cannot find the stair again": "sorcerers-house/letter31",
+    "Something scratches inside the trunk": "sorcerers-house/letter14",
+    "The Black House": "sorcerers-house/letter02"
+  },
   "about": {
     "The Black House": {
       "note": "Bax moves in without leave, and then Martha Murrey hands him a deed with his name on it. Emlyn calls the house his father’s. The compiler reports that it still stands and is a private house.",
       "locator": "Letter 2, pp. 11–12; Letter 4, p. 27; Letter 5, p. 35; Letter 11, p. 84; Letter 20, p. 146; Letter 28, p. 213; Letter 34, p. 247; Letter 41, p. 278; Compiler’s Note, p. 300",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/compilers-note" },
       "holds": [
         "Attic",
         "Tramps’ rooms",
@@ -159,155 +189,199 @@
     "Attic": {
       "note": "Bax finds the fox in her cage here, then gold coins in a writing desk and, with Emlyn and Winkle, a dormer window that looks out on another country.",
       "locator": "Letter 5, pp. 40–42; Letter 9, pp. 70–76; Letter 20, p. 143; Letter 38, p. 269",
+      "told": { "from": "sorcerers-house/letter05", "through": "sorcerers-house/letter38" },
       "holds": ["Winkle’s cage", "Coins in the writing desk"]
     },
     "Tramps’ rooms": {
       "note": "In one room up here Bax comes upon an old tramp who calls himself Nick, with his dog, and turns him out. Another has a fireplace and is the tramps’ favorite.",
-      "locator": "Letter 17, p. 118"
+      "locator": "Letter 17, p. 118",
+      "told": { "from": "sorcerers-house/letter17" }
     },
     "Winding stair": {
       "note": "Emlyn shows Bax this stair, and he and Winkle run up it far ahead. On the way Bax opens a door on the second floor and looks into Ieuan’s room.",
-      "locator": "Letter 9, pp. 70–71"
+      "locator": "Letter 9, pp. 70–71",
+      "told": { "from": "sorcerers-house/letter09" }
     },
     "Ieuan’s Bedroom": {
       "note": "Ieuan, who plays Emlyn, says that the door is left unlocked when Ieuan hopes to catch something. Later the dead animals are gone, and a dwarf is chained to the door frame.",
       "locator": "Letter 9, pp. 70–71; Letter 17, p. 118; Letter 31, p. 228",
+      "told": { "from": "sorcerers-house/letter09", "through": "sorcerers-house/letter31" },
       "holds": ["Quorn’s staple"]
     },
     "Living Room": {
       "note": "Bax sleeps and cooks before its fire in the first weeks. The boy Ieuan beats him here, and Emlyn explains the triannulus to him.",
       "locator": "Letter 4, pp. 27–28; Letter 7, pp. 47–50; Letter 8, pp. 51–52; Letter 9, pp. 63–66; Letter 12, p. 94; Letter 20, p. 138; Letter 31, pp. 230–232",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter31" },
       "holds": ["Triannulus"]
     },
     "Dining Room": {
       "note": "Nick furnishes it for Bax and sets the writing desk from the attic in a room beside it.",
-      "locator": "Letter 11, p. 83; Letter 12, p. 94; Letter 20, p. 138"
+      "locator": "Letter 11, p. 83; Letter 12, p. 94; Letter 20, p. 138",
+      "told": { "from": "sorcerers-house/letter11", "through": "sorcerers-house/letter20" }
     },
     "Butler’s Pantry": {
       "note": "Martha looks surprised when Bax mentions it. From the winding stair at its back one gets to the attic, and Winker leads everyone out of the candlelit room by way of it.",
-      "locator": "Letter 9, p. 70; Letter 11, p. 83; Letter 12, p. 94; Letter 20, p. 138; Letter 31, p. 230"
+      "locator": "Letter 9, p. 70; Letter 11, p. 83; Letter 12, p. 94; Letter 20, p. 138; Letter 31, p. 230",
+      "told": { "from": "sorcerers-house/letter09", "through": "sorcerers-house/letter31" }
     },
     "Kitchen": {
       "note": "Bax washes the ring here that he found in one of the fish. Nick later makes the coffee here and talks about his past.",
-      "locator": "Letter 4, p. 29; Letter 5, p. 31; Letter 8, pp. 56–57; Letter 12, p. 94; Letter 20, pp. 138–149; Letter 36, p. 257"
+      "locator": "Letter 4, p. 29; Letter 5, p. 31; Letter 8, pp. 56–57; Letter 12, p. 94; Letter 20, pp. 138–149; Letter 36, p. 257",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter36" }
     },
     "Master Bedroom": {
       "note": "Winker comes to Bax here. Its window once opens on a great forest instead of the lawn, and behind the silk screen lies the way to Manjushri.",
       "locator": "Letter 11, p. 88; Letter 20, pp. 138–144; Letter 31, p. 233; Letter 36, pp. 259–260; Letter 38, pp. 263–264",
+      "told": { "from": "sorcerers-house/letter11", "through": "sorcerers-house/letter38" },
       "holds": ["Silk screen"]
     },
     "Cellar": {
       "note": "Bax and Doris go down with flashlights and pistols, are attacked by a rat, and cannot find the stair by which they came.",
-      "locator": "Letter 5, p. 40; Letter 8, p. 54; Letter 11, pp. 82–83; Letter 20, p. 139; Letter 31, pp. 226–227"
+      "locator": "Letter 5, p. 40; Letter 8, p. 54; Letter 11, pp. 82–83; Letter 20, p. 139; Letter 31, pp. 226–227",
+      "told": { "from": "sorcerers-house/letter05", "through": "sorcerers-house/letter31" }
     },
     "Candlelit room": {
       "note": "Bax shoots at the lock and breaks in. Quorn holds Cathy Ruth and Madame Orizia here until Bax orders him out, and here Winker gives Bax the Fox Sword.",
       "locator": "Letter 31, pp. 227–230",
+      "told": { "from": "sorcerers-house/letter31" },
       "holds": ["Gift of the Fox Sword"]
     },
     "Three-car garage": {
       "note": "Les Nilsen burns the padlocks off the doors. The first bay holds old gardening tools in neat order, the second old furniture and pictures, and the third the great limousine.",
       "locator": "Letter 8, p. 54; Letter 14, pp. 108–109; Letter 20, p. 150; Letter 38, p. 270",
+      "told": { "from": "sorcerers-house/letter08", "through": "sorcerers-house/letter38" },
       "holds": ["Trunk of the limousine", "The limousine"]
     },
     "The River": {
       "note": "Bax throws a leg into it and Nick a head, and Lupine calls back out of it what was thrown in. Emlyn has heard that Goldwurm threw his strangled master in.",
-      "locator": "Letter 4, p. 27; Letter 9, p. 74; Letter 11, p. 86; Letter 18, pp. 125–130; Letter 22, p. 160; Letter 41, pp. 282–284"
+      "locator": "Letter 4, p. 27; Letter 9, p. 74; Letter 11, p. 86; Letter 18, pp. 125–130; Letter 22, p. 160; Letter 41, pp. 282–284",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter41" }
     },
     "Goldwurm’s Spire": {
       "note": "The home of the warlock Goldwurm, who took it from the master he killed. Kate Finn sees it too, although she says that there is no such tower.",
-      "locator": "Letter 9, pp. 73–74; Letter 38, pp. 269–270"
+      "locator": "Letter 9, pp. 73–74; Letter 38, pp. 269–270",
+      "told": { "from": "sorcerers-house/letter09", "through": "sorcerers-house/letter38" }
     },
     "Forest beyond the window": {
       "note": "When Winker has vanished Bax climbs out of the window, meets Madame Orizia in her trance, and walks around his own house to get back in.",
-      "locator": "Letter 20, pp. 143–148"
+      "locator": "Letter 20, pp. 143–148",
+      "told": { "from": "sorcerers-house/letter20" }
     },
     "Winkle’s cage": {
       "note": "Bax frees a fox from it. Emlyn says that Ieuan caught and caged her.",
-      "locator": "Letter 5, pp. 41–42; Letter 9, p. 69"
+      "locator": "Letter 5, pp. 41–42; Letter 9, p. 69",
+      "told": { "from": "sorcerers-house/letter05", "through": "sorcerers-house/letter09" }
     },
     "Quorn’s staple": {
       "note": "Ieuan chains the dwarf Quorn here, who snatches at Bax’s belt as he goes by.",
-      "locator": "Letter 17, p. 118; Letter 31, p. 228"
+      "locator": "Letter 17, p. 118; Letter 31, p. 228",
+      "told": { "from": "sorcerers-house/letter17", "through": "sorcerers-house/letter31" }
     },
     "Silk screen": {
       "note": "It hides one of the fireplaces in Letter 20. In Letter 38 Winker swings its middle panel back like a door, and there is a dark road behind it.",
-      "locator": "Letter 20, p. 140; Letter 38, p. 264"
+      "locator": "Letter 20, p. 140; Letter 38, p. 264",
+      "told": { "from": "sorcerers-house/letter20", "through": "sorcerers-house/letter38" }
     },
     "Trunk of the limousine": {
       "note": "Nicholas lies in it until somebody opens the lock and lets him out. Later he is hunted back into it.",
-      "locator": "Letter 14, pp. 108–109; Letter 20, pp. 151–152; Letter 28, pp. 212–216; Letter 31, pp. 232–233; Letter 42, pp. 290–291"
+      "locator": "Letter 14, pp. 108–109; Letter 20, pp. 151–152; Letter 28, pp. 212–216; Letter 31, pp. 232–233; Letter 42, pp. 290–291",
+      "told": { "from": "sorcerers-house/letter14", "through": "sorcerers-house/letter42" }
     },
     "Gift of the Fox Sword": {
       "note": "Winker kneels here with the Fox Sword on a pillow and presents it to Bax.",
-      "locator": "Letter 31, p. 230"
+      "locator": "Letter 31, p. 230",
+      "told": { "from": "sorcerers-house/letter31" }
     },
     "Laboratory": {
       "note": "One of the many rooms that Bax and Kate Finn find when they search the house for George.",
-      "locator": "Letter 38, p. 269"
+      "locator": "Letter 38, p. 269",
+      "told": { "from": "sorcerers-house/letter38" }
     },
-    "Musashi’s ridge": { "note": "Miyamoto Musashi stands at the top and lets Bax go by.", "locator": "Letter 38, pp. 264–265" },
+    "Musashi’s ridge": {
+      "note": "Miyamoto Musashi stands at the top and lets Bax go by.",
+      "locator": "Letter 38, pp. 264–265",
+      "told": { "from": "sorcerers-house/letter38" }
+    },
     "The limousine": {
       "note": "Huge old car, the largest that Bax has ever seen. He finds it in his garage, and he and Doris are attacked in it by wolves.",
-      "locator": "Letter 14, pp. 108–109; Letter 20, pp. 150–152; Letter 23, p. 182; Letter 25, p. 200; Letter 26, pp. 201–202; Letter 41, pp. 278–279"
+      "locator": "Letter 14, pp. 108–109; Letter 20, pp. 150–152; Letter 23, p. 182; Letter 25, p. 200; Letter 26, pp. 201–202; Letter 41, pp. 278–279",
+      "told": { "from": "sorcerers-house/letter14", "through": "sorcerers-house/letter41" }
     },
     "Back lawn": {
       "note": "Bax mows it himself. He sees dancers on it in a dream and finds a ring of mushrooms there.",
-      "locator": "Letter 4, p. 27; Letter 7, pp. 46–47; Letter 8, pp. 55–56; Letter 20, p. 144"
+      "locator": "Letter 4, p. 27; Letter 7, pp. 46–47; Letter 8, pp. 55–56; Letter 20, p. 144",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter20" }
     },
     "Front stairs": {
       "note": "The only stair that Bax knows at first. He climbs it by flashlight to find out who is walking upstairs, and later sees the old tramp down it and out of the door.",
-      "locator": "Letter 2, p. 15; Letter 17, p. 118"
+      "locator": "Letter 2, p. 15; Letter 17, p. 118",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter17" }
     },
     "Coins in the writing desk": {
       "note": "Bax finds old gold coins here, and Emlyn is horrified that money has come to him in this way.",
-      "locator": "Letter 9, pp. 74–76; Letter 10, p. 80; Letter 34, p. 247"
+      "locator": "Letter 9, pp. 74–76; Letter 10, p. 80; Letter 34, p. 247",
+      "told": { "from": "sorcerers-house/letter09", "through": "sorcerers-house/letter34" }
     },
-    "Sunrise over the sea": { "note": "Bax remembers this more than anything else of the walk home.", "locator": "Letter 38, p. 266" },
+    "Sunrise over the sea": {
+      "note": "Bax remembers this more than anything else of the walk home.",
+      "locator": "Letter 38, p. 266",
+      "told": { "from": "sorcerers-house/letter38" }
+    },
     "Closed window": {
       "note": "Bax sees a boy with a candle here before dawn, and the boy runs at a window and is gone as if it had been an open door.",
-      "locator": "Letter 2, p. 15; Letter 7, p. 50"
+      "locator": "Letter 2, p. 15; Letter 7, p. 50",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter07" }
     },
     "Side door": {
       "note": "Somebody broke this door open before Bax came, and he nails it shut. He supposes that the boy came in this way.",
-      "locator": "Letter 2, p. 12; Letter 3, p. 23; Letter 5, pp. 35–41; Letter 8, pp. 53–54"
+      "locator": "Letter 2, p. 12; Letter 3, p. 23; Letter 5, pp. 35–41; Letter 8, pp. 53–54",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter08" }
     },
     "Front porch": {
       "note": "Bax stumbles over a severed leg here in the dark. After the dwarf has been driven off, he and the women come out across it.",
-      "locator": "Letter 2, p. 12; Letter 11, p. 86; Letter 17, p. 118; Letter 18, p. 122; Letter 31, p. 230"
+      "locator": "Letter 2, p. 12; Letter 11, p. 86; Letter 17, p. 118; Letter 18, p. 122; Letter 31, p. 230",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter31" }
     },
     "Laundry": {
       "note": "Nick has a washer and a dryer installed here for the household.",
-      "locator": "Letter 20, p. 140; Letter 31, p. 226"
+      "locator": "Letter 20, p. 140; Letter 31, p. 226",
+      "told": { "from": "sorcerers-house/letter20", "through": "sorcerers-house/letter31" }
     },
     "Mailbox": {
       "note": "The caller with the lamp parks his truck here, Doris fetches Bax here, and the limousine stands here when its trunk is to be opened. The postman puts down the flag of the box when he takes a letter.",
-      "locator": "Letter 4, p. 28; Letter 5, p. 40; Letter 9, p. 66; Letter 12, p. 96; Letter 28, p. 212; Letter 31, pp. 230–231"
+      "locator": "Letter 4, p. 28; Letter 5, p. 40; Letter 9, p. 66; Letter 12, p. 96; Letter 28, p. 212; Letter 31, pp. 230–231",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter31" }
     },
     "Mushrooms": {
       "note": "Bax finds a ring of mushrooms on the lawn after his dream of dancers, and jumps over it when he runs to the river and back.",
-      "locator": "Letter 7, pp. 46–47; Letter 8, pp. 55–56"
+      "locator": "Letter 7, pp. 46–47; Letter 8, pp. 55–56",
+      "told": { "from": "sorcerers-house/letter07", "through": "sorcerers-house/letter08" }
     },
     "Wood": {
       "note": "Bax gathers his firewood here, runs down to the water and back, and at night carries a severed leg through it while things whisper around him.",
-      "locator": "Letter 4, p. 27; Letter 8, pp. 55–56; Letter 11, p. 86"
+      "locator": "Letter 4, p. 27; Letter 8, pp. 55–56; Letter 11, p. 86",
+      "told": { "from": "sorcerers-house/letter04", "through": "sorcerers-house/letter11" }
     },
     "Shrine": {
       "note": "Winker brings Bax within sight of the shrine, where Manjushri comes to meet him and has him read George’s challenge aloud.",
       "locator": "Letter 38, pp. 264–266",
+      "told": { "from": "sorcerers-house/letter38" },
       "holds": ["Musashi’s ridge", "Sunrise over the sea"]
     },
     "Triannulus": {
       "note": "Bax keeps the triannulus that the boy left behind on the shelf in the closet, and Ieuan looks for it there and does not see it.",
-      "locator": "Letter 2, p. 15; Letter 4, pp. 26–27; Letter 7, p. 50"
+      "locator": "Letter 2, p. 15; Letter 4, pp. 26–27; Letter 7, p. 50",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter07" }
     },
     "Nine rooms on the first day": {
       "note": "Bax starts with nine rooms and two baths. Then he finds eight rooms on the ground floor alone, and then at least forty in all. The house grows when people live in it, Martha explains.",
-      "locator": "Letter 2, p. 11; Letter 8, p. 54; Letter 11, p. 88; Letter 38, p. 269; Letter 41, p. 278"
+      "locator": "Letter 2, p. 11; Letter 8, p. 54; Letter 11, p. 88; Letter 38, p. 269; Letter 41, p. 278",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter41" }
     },
     "Then at least forty": {
       "note": "Bax starts with nine rooms and two baths. Then he finds eight rooms on the ground floor alone, and then at least forty in all. The house grows when people live in it, Martha explains.",
-      "locator": "Letter 2, p. 11; Letter 8, p. 54; Letter 11, p. 88; Letter 38, p. 269; Letter 41, p. 278"
+      "locator": "Letter 2, p. 11; Letter 8, p. 54; Letter 11, p. 88; Letter 38, p. 269; Letter 41, p. 278",
+      "told": { "from": "sorcerers-house/letter02", "through": "sorcerers-house/letter41" }
     },
     "The attic is larger than the house": { "stop": "grows/attic-treetops" },
     "Kate Finn sees the tower too": { "stop": "grows/spire-kate" },

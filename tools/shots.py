@@ -22,8 +22,6 @@ Two packs are made at a time on one machine, at low priority, and the others wai
 for their turn: ten browsers at once are slower than ten in a row. MYTHOGRAPH_BROWSERS
 sets another number. A small pack, of eight pictures at most, has a turn kept for it.
 
---read "The Coldfire Trilogy=Black Sun Rising" shows what somebody sees who has read so far.
-
 tools/preview.py does more and needs Playwright. This tool speaks to Chromium
 directly, so it runs wherever tools/world.py does.
 """
@@ -192,8 +190,6 @@ class Browser(ChromiumCDP):
 class Camera:
     """One tab. Each step is a generator of protocol calls, so that several tabs can take turns."""
 
-    first = ""  # what a page runs before anything else
-
     def __init__(self, cdp):
         self.cdp = cdp
         self.target = cdp.call("Target.createTarget", {"url": "about:blank", "newWindow": True})["targetId"]
@@ -205,7 +201,7 @@ class Camera:
         cdp.call("Emulation.setFocusEmulationEnabled", {"enabled": True}, self.sid)
         cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source":
             "window.__errors=[];addEventListener('error',e=>__errors.push(e.message));"
-            "addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));" + Camera.first}, self.sid)
+            "addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));"}, self.sid)
 
     def sizing(self, view):
         yield "Emulation.setDeviceMetricsOverride", view
@@ -482,7 +478,6 @@ def main():
     ap.add_argument("--only", choices=("plate", "reader"), help="capture one half of the pack")
     ap.add_argument("--reader", action="store_true", help="also open each sheet in the live reader")
     ap.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="reader selection, such as node=ID, journey=NAME or journey=NAME#4-9 (repeat)")
-    ap.add_argument("--read", metavar="SERIES=VOLUME", help="open the reader as somebody who has read up to that volume")
     ap.add_argument("--crop", action="append", default=[], type=box, metavar="X,Y,W,H", help="extra enlargement (repeat)")
     ap.add_argument("--no-quarters", action="store_true", help="skip the four enlarged quarters")
     ap.add_argument("--contact", action="store_true", help="also put the whole pack on one picture, contact.png")
@@ -510,9 +505,6 @@ def main():
     pack = []
     many = len(args.sheets or [1]) * ((args.only != "reader") * ((len(args.styles) or 3) + (0 if args.no_quarters else 4) + 3 * len(args.crop)) + live * 2 * (1 + len(args.select)))
     small = many <= 8
-    if args.read:
-        series, _, volume = args.read.partition("=")
-        Camera.first = f"localStorage.setItem('mythograph.read.1',{json.dumps(json.dumps({series: volume}))});"
     with turn(small=small), TemporaryDirectory(prefix="mythograph-shots-site.") as site, Browser() as cdp:
         started = time.time()
         building = build_site(site, args.sheets) if live else None

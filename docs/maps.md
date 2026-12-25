@@ -139,13 +139,12 @@ A sheet built from [`sources/`](sources.md) repeats the ids and evidence of its 
 | `place_ids` | events | Places where the event happens. The main place comes first. |
 | `roles` | events | Entity id to role, for people the event is about but who are not there: `subject`, `teller`, `descendant` or `mentioned`. Those on stage are in `actors`. |
 | `places.ids` | `places` | Place name, as drawn, to place id. |
-| `places.reveal` | `places` | Caption, as drawn, to the title of the first volume that its record cites. The build writes it. |
-| `places.about` | `places` | Printed name to what a click on it opens: `{ stop }`, a stop of a tour; `{ place }`, the drawn place it speaks of; or `{ note, locator, reveal, holds }`, what the sources say of it and the drawn places inside it. The build writes it from the sources. |
+| `places.told` | `places` | Caption, as drawn, to the position where its record is first told, or to a volume alone when only that is known. |
+| `places.about` | `places` | Printed name to what a click on it opens: `{ stop }`, a stop of a tour; `{ place }`, the drawn place it speaks of; or `{ note, locator, told, holds }`, what the sources say of it and the drawn places inside it. The build writes it from the sources. |
 | `refs`, `locator` | unions and edges | As on a node: indices into `geography.sources`, and the chapter or page. |
-| `reveal` | nodes, unions, edges, events, clickable board marks | The last volume that the record cites, by its title in `books[].title`. The build writes it. |
-| `reveal_from` | the same | The first volume that the record cites. Given only when it differs from `reveal`. |
+| `told` | nodes and their `forms`, unions, edges, events, clickable board marks, `visits` | `{ from, through }`: where the book tells it, as positions such as `crown-of-shadows/ch38`. `through` is left out when it equals `from`. |
 
-A series has `reveal`. A single book has none. Both serve only the choice of volumes: write every name and note for somebody who knows the whole story.
+The build writes `told` and `places.told` from the citations. [The source layer](sources.md#where-a-thing-is-told) defines them. They describe the book, and the reader does not use them.
 
 ### Terrain and labels
 
@@ -184,7 +183,7 @@ In [Piranesi’s torn pages route](../data/piranesi/piranesi.json#L330), the fir
 
 A shared link names volumes and places by their titles: `#coldfire/b:black-sun-rising,when-true-night-falls/j:damien-vryce/at:jaggonath`. Two dots join a run of volumes, as in `b:first-title..last-title`, and `~2` after a place means the second visit there. `#coldfire?place=jaggonath` opens a place. Older links count volumes from zero in the order of the `books` list, as in `b2,3`. Add new volumes only at the end of that list so those links keep their meaning.
 
-In a series the reader can choose “I have read up to…”. The reader then hides everything with a later `reveal`, on every sheet and in search. It takes the reading order from `dynamic.bookOrder` on the timeline, or else from the longest `books` list. A volume is a title that a map, a timeline or a board lists. A title that only trees use counts as a section, and so does one with `unit: "overview"`. A journey loses each stop at a hidden event, so file a route under the volume that tells it. All of this follows from the citations and needs no care from whoever writes a sheet. When you add or rename a volume, run `node atlas/reader/series-check.js "<title of the collection>"`. It refuses a volume that `atlas/reader/volumes.json` does not list. In a name such as “Rachel / Moneta” the second part waits until the reader has met it. A person found by a shared `entity_id` is linked across sheets even when each sheet uses another name.
+In a series a reader can choose one or more volumes, and their journeys and events light up. The reader takes the reading order from `dynamic.bookOrder` on the timeline, or else from the longest `books` list. A volume is a title that a map, a timeline or a board lists. A title that only trees use counts as a section, and so does one with `unit: "overview"`. File a route under the volume that tells it. When you add or rename a volume, run `node atlas/reader/series-check.js "<title of the collection>"`. It refuses a volume that `atlas/reader/volumes.json` does not list. A person found by a shared `entity_id` is linked across sheets even when each sheet uses another name.
 
 To give a route these addresses, add a `visits` array with one record per stop in the same order. Each `place` must exactly match its corresponding stop. This example shows the third record with two of its companion links.
 

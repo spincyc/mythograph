@@ -262,47 +262,6 @@
     return MR.searchIndexPromise;
   }
 
-  // A series the reader is part-way through is searched as its sheets now
-  // show it. That needs the sheets, because the index holds no volumes.
-  async function loadPartlyRead() {
-    const titles = MR.partlyRead?.() || [];
-    await Promise.all(titles.flatMap(t => MR.shelves.get(t) || []).map(w => MR.ensureWorldLoaded(w)));
-  }
-
-  const entryNames = new WeakMap();
-  // The hit as this reader may see it, or null when it belongs to a later volume.
-  function readable(hit) {
-    const read = hit.item?.title && MR.readThrough?.(hit.item.title);
-    if (!read) return hit;
-    const view = MR.shown(MR.worldsById.get(hit.item.id) || hit.item);
-    if (view._closed) return null;
-    const { type, label } = hit;
-    const { nodes = [], events = [] } = view.geography;
-    const { regions, settlements, details, estimates } = view.places;
-    if (type === "Map" || type === "Collection") return hit;
-    if (type === "Region") return Object.hasOwn(regions, label) ? hit : null;
-    if (type === "Person") {
-      const node = nodes.find(n => (n._name || n.name) === label);
-      return node ? { ...hit, label: node.name, term: fold(node.name), aliases: AtlasGenealogy.otherNames(node), aliasTerms: null } : null;
-    }
-    if (type === "Event") return events.some(e => e.name === label) ? hit : null;
-    if (type === "Entry") {
-      if (!entryNames.has(view)) entryNames.set(view, new Set([...MR.diagramHits(view).values()].map(h => h.title)));
-      return entryNames.get(view).has(label) ? hit : null;
-    }
-    const title = hit.b?.title || hit.bookTitle;
-    if (!title) return [settlements, details, estimates].some(table => Object.hasOwn(table || {}, label)) ? hit : null;
-    const book = view.books.find(b => b.title === title);
-    if (!book) return null;
-    const name = hit.r?.name || hit.routeName;
-    const route = name && book.routes.find(r => (r._name || r.name) === name);
-    if (!name) return hit;
-    if (!route) return null;
-    // The index knows every name. The reader gets those the sheet now shows.
-    if (!hit.stop) return { ...hit, b: book, r: route, label: route.name, term: fold(route.name), aliases: route.aliases, aliasTerms: null };
-    return route.stops.includes(hit.stop) ? { ...hit, b: book, r: route } : null;
-  }
-
   let pendingSearch;
   function search(token = ++MR.searchToken) {
     pendingSearch = rankMatches(token);
@@ -313,7 +272,6 @@
     let idx;
     try {
       idx = await ensureSearchIndex();
-      await loadPartlyRead();
     } catch (err) {
       if (myToken !== MR.searchToken) return;
       console.error(err);
@@ -332,7 +290,7 @@
       const works = [], people = [], places = [];
       for (let i = 0; i < idx.length; i++) {
         const hit = idx[i];
-        if (scopeTitle && hit.item.title !== scopeTitle || !readable(hit)) continue;
+        if (scopeTitle && hit.item.title !== scopeTitle) continue;
         const work = hit.type === "Book" || (!hit.item.books?.length && !hit.item._bookCount && hit.type === "Map");
         if (scopeTitle) {
           if (work) works.push(hit);
@@ -350,10 +308,9 @@
       const buckets = [[], [], [], [], [], []];
       const places = new Set();
       for (let i = 0; i < idx.length; i++) {
-        let hit = idx[i];
+        const hit = idx[i];
         if (scopeTitle && hit.item.title !== scopeTitle) continue;
-        // Reading a sheet is slower than comparing a name, so names go first.
-        if (!hit.term.includes(q) && !hit.aliases?.length || !(hit = readable(hit))) continue;
+        if (!hit.term.includes(q) && !hit.aliases?.length) continue;
         const term = hit.term;
         let score = term === q ? 0 : term.startsWith(q) ? 2 : term.includes(q) ? 4 : 6;
         let matchedName;
@@ -570,11 +527,7 @@
   }
 
   function scopeNote() {
-    const title = MR.searchFilterTitle;
-    const read = title && MR.readThrough?.(title);
-    if (read?.unknown) return `${title} · Say first how far you have read, on any of its sheets.`;
-    if (read) return `${title} · Later volumes than ${read.volume} are left out.`;
-    return (title || "All worlds") + " · Results may contain spoilers.";
+    return (MR.searchFilterTitle || "All worlds") + " · Results may contain spoilers.";
   }
 
   function find(saved = null) {
@@ -735,7 +688,6 @@
       let loaded;
       try {
         loaded = await MR.ensureWorldLoaded(hit.item);
-        if (loaded && MR.shown) loaded = MR.shown(loaded);
       } catch (err) {
         if (myNav === MR.navToken && stillWanted()) {
           console.error(err);

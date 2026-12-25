@@ -1,9 +1,11 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 const { library } = require("../tools/data");
+const { writeSheet } = require("../tools/build");
 const { series } = require("../atlas/reader/progress");
 
 const { worlds } = library({ ids: ["coldfire", "wizard-knight-mythgarthr", "urth"], vectorOnly: true, reliefTier: "none" });
@@ -33,17 +35,21 @@ test("the order that older volume links count on has not moved", () => {
   assert.deepEqual(Array.from(world("coldfire").former), ["Nightborn: Coldfire Rising", "Dominion", "Black Sun Rising", "When True Night Falls", "Crown of Shadows"]);
 });
 
-test("b2,3 opens the volumes it always did, also when later volumes are hidden", () => {
+test("b2,3 opens the volumes it always did", () => {
   const MR = reader(), w = world("coldfire");
   const { params } = MR.parseHashRoute("#coldfire/b2,3");
   const unknown = [];
   assert.deepEqual(titles(MR.volumesFrom(w, params, unknown)), ["Black Sun Rising"]);
   assert.deepEqual(unknown, ["When True Night Falls"], "a volume that has moved to another sheet is named");
-  const order = ["Black Sun Rising", "Crown of Shadows", "Dominion"];
-  const partial = series.maskWorld(w, order, 0);
-  assert.deepEqual(titles(partial.books), ["Black Sun Rising"]);
-  assert.deepEqual(titles(MR.volumesFrom(partial, params)), ["Black Sun Rising"]);
-  assert.deepEqual(titles(MR.volumesFrom(partial, MR.parseHashRoute("#coldfire/b1,2,4").params)), ["Dominion", "Black Sun Rising", "Crown of Shadows"]);
+  assert.deepEqual(titles(MR.volumesFrom(w, MR.parseHashRoute("#coldfire/b1,2,4").params)), ["Dominion", "Black Sun Rising", "Crown of Shadows"]);
+});
+
+test("the site hands the old list of volumes to the reader", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "volume-links-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "data"));
+  writeSheet(world("coldfire"), dir, {}, { skipThumb: true, vectorOnly: true });
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "data/coldfire.json"), "utf8")).former, world("coldfire").former);
 });
 
 test("a volume link names its volumes and survives the round trip", () => {

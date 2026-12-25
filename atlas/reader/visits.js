@@ -59,20 +59,8 @@
     return actions.map(([hash, label]) => `<a class="scene-link" href="${esc(hash)}">${esc(label)} ↗</a>`).join("");
   }
 
-  // Offer only what the reader could open: a sheet in this edition, and a mark
-  // or stop in a volume already read.
-  function reachable(hash) {
-    const { worldId, params } = MR.parseHashRoute(hash);
-    const sheet = MR.worldsById.get(worldId);
-    if (!sheet) return false;
-    const view = MR.shown(sheet);
-    if (view === sheet || !view.geography) return true;
-    const g = view.geography;
-    return !(params.event && !g.events?.some(e => e.id === params.event)) &&
-      !(params.node && !g.nodes?.some(n => n.id === params.node)) &&
-      !(params.visit && !findVisit(view, params.visit)) &&
-      !(params.item && !(Array.isArray(g.spec) && g.spec.some(m => m.id === params.item)));
-  }
+  // Offer only what the reader could open: a sheet in this edition.
+  const reachable = hash => MR.worldsById.has(MR.parseHashRoute(hash).worldId);
 
   function passages(visit, book) {
     const refs = visit.refs.map(i => MR.link(book.sources[i], i)).join("");
@@ -84,9 +72,8 @@
     const links = visit.links.filter(link => reachable(link.hash))
       .map(link => `<a class="scene-link" href="${esc(link.hash)}">${esc(link.label)} ↗</a>`).join("");
     const head = [visit.label && `<strong>${esc(MR.capital(visit.label))}</strong>`, esc(visit.locator)].filter(Boolean).join(" · ");
-    const more = visit._later ? `<p class="later-note">More is told in ${esc(visit._later)}.</p>` : "";
     return `${head}${visit.note ? `
-      <p>${esc(visit.note)}</p>` : ""}${more}${links}`;
+      <p>${esc(visit.note)}</p>` : ""}${links}`;
   }
 
   const evidence = (visit, book) => told(visit) + passages(visit, book);
@@ -228,7 +215,7 @@
       `<a class="also-row" href="${esc(MR.formatHashRoute(o.world.id, { place: MR.slug(o.name) }))}"><span class="chart-dot ${esc(MR.chartKeyFor(o.world))}" aria-hidden="true"></span><span>${esc(MR.shortMapLabel(o.world))}</span></a>`).join("");
     return (parent ? `<p class="diag-meta">Within ${esc(parent)}</p>` : "") +
       (about?.note ? `<p class="place-note">${esc(about.note)}</p>${about.locator ? `<p class="diag-meta">${esc(about.locator)}</p>` : ""}` : "") +
-      (body || about?.note && !MR.readThrough() ? body : `<p class="muted-meta">${MR.readThrough() ? "Nothing in the volumes you have read is set here." : "No journey or dated event is recorded here."}</p>`) +
+      (body || about?.note ? body : `<p class="muted-meta">No journey or dated event is recorded here.</p>`) +
       (also ? `<div class="also-on"><h3>Also on</h3>${also}</div>` : "");
   }
 
@@ -236,7 +223,7 @@
   function renderPlaces() {
     const box = $("places");
     if (!box) return;
-    const names = MR.isDynamicChart() || MR.data._closed ? [] : drawnPlaces(MR.data.places);
+    const names = MR.isDynamicChart() ? [] : drawnPlaces(MR.data.places);
     box.hidden = names.length < 2;
     if (box.hidden) return;
     $("placesCount").textContent = String(names.length);

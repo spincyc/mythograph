@@ -17,7 +17,7 @@ Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph,
 
 <!-- /guide -->
 
-**A companion, not a read-along.** Expect spoilers throughout: every sheet tells the whole story. Choosing a volume changes what a sheet shows first.
+**A companion, not a read-along.** Expect spoilers throughout: every sheet tells the whole story. Choosing a volume lights up what it tells and hides nothing.
 
 ## The rest of the library
 

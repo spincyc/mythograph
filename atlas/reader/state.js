@@ -833,13 +833,10 @@ var _MR = (() => {
 
   MR.slug = (text) => fold(text).normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
 
-  // The sheet, or volume, as it was published. A view for one reader can hold less.
-  const published = (w) => w?._from || w;
-
   // Neighbours in the published list are written as "first..last".
   MR.formatVolumes = function formatVolumes(w, books) {
-    const all = published(w).books || [];
-    const at = [...new Set(books.map((b) => all.indexOf(published(b))).filter((i) => i >= 0))].sort((a, b) => a - b);
+    const all = w.books || [];
+    const at = [...new Set(books.map((b) => all.indexOf(b)).filter((i) => i >= 0))].sort((a, b) => a - b);
     const runs = [];
     for (const i of at) {
       const run = runs.at(-1);
@@ -855,7 +852,7 @@ var _MR = (() => {
   // sheet that was drawn again with other volumes. unknown collects the names
   // that this sheet does not have.
   MR.volumesFrom = function volumesFrom(w, { volumes, booksIdx } = {}, unknown = []) {
-    const all = published(w)?.books || [];
+    const all = w?.books || [];
     if (volumes) {
       const at = (name) => all.findIndex((b) => MR.slug(b.title) === MR.slug(name));
       return [...new Set(String(volumes).split(",").flatMap((part) => {
@@ -865,7 +862,7 @@ var _MR = (() => {
         return a < 0 || b < 0 ? [] : all.slice(Math.min(a, b), Math.max(a, b) + 1);
       }))];
     }
-    const picks = String(booksIdx || "").split(",").filter(Boolean), former = published(w)?.former;
+    const picks = String(booksIdx || "").split(",").filter(Boolean), former = w?.former;
     const counted = (i) => (former ? all.find((b) => b.title === former[i]) : all[i]);
     unknown.push(...picks.filter((i) => !counted(Number(i))).map((i) => former?.[Number(i)] || "number " + (Number(i) + 1)));
     return [...new Set(picks.map((i) => counted(Number(i))).filter(Boolean))];
@@ -884,12 +881,12 @@ var _MR = (() => {
     return { journey: names, at: MR.slug(stop) + (nth > 1 ? "~" + nth : "") };
   };
 
-  // The journey an address means. A name that is cut to what the reader has
-  // met still answers to the whole name, and the whole name to its beginning.
+  // The journey an address means. A name in two parts, such as "Vin / Valette",
+  // answers to its first part too.
   MR.routeFor = function routeFor(routes, slug) {
     const first = (name) => String(name || "").split(/\s+(?:\/|→)\s+|\s\(/)[0];
     return routes.find((r) => MR.slug(r.name) === slug) || routes.find((r) => (r._names || r.aliases || []).some((n) => MR.slug(n) === slug)) ||
-      routes.find((r) => MR.slug(r._name) === slug || MR.slug(first(r.name)) === slug);
+      routes.find((r) => MR.slug(first(r.name)) === slug);
   };
 
   MR.stopFrom = function stopFrom(route, at) {
@@ -898,81 +895,20 @@ var _MR = (() => {
     return route ? route.stops.findIndex((s) => MR.slug(s) === slug && ++seen === Number(nth)) : -1;
   };
 
-  // ── How far this reader has read ──
+  // ── Volumes in the order they are read ──
 
-  const lib = () => typeof MythographSeries !== "undefined" ? MythographSeries : null;
-  const session = new Map();
-  let reads;
   const orders = new Map();
-  const views = new WeakMap();
 
-  const storedRead = (title) => {
-    if (session.has(title)) return session.get(title);
-    if (!lib() || typeof localStorage === "undefined") return null;
-    try {
-      reads ??= lib().store(localStorage);
-      return reads.get(title);
-    } catch {
-      return null; // Storage can be refused outright.
-    }
-  };
-
-  // Volumes of a collection in the order they are read.
   MR.readingOrder = function readingOrder(title = MR.data?.title) {
-    if (!lib()) return [];
     const shelf = (MR.shelves?.get(title) || []).filter((w) => Array.isArray(w.books));
     const key = shelf.map((w) => w.id).join();
-    if (orders.get(title)?.key !== key) orders.set(title, { key, list: lib().readingOrder(shelf) });
+    if (orders.get(title)?.key !== key) orders.set(title, { key, list: MythographSeries.readingOrder(shelf) });
     return orders.get(title).list;
   };
 
   // The position of a volume in that order, or -1.
   MR.volumeAt = function volumeAt(volume, title = MR.data?.title) {
-    return lib() ? lib().place(MR.readingOrder(title), volume) : -1;
-  };
-
-  // null means that everything is on show. A volume that the series no longer
-  // has under that name cannot say how far the reader has come. It shows
-  // nothing until the reader chooses again, never everything.
-  MR.readThrough = function readThrough(title = MR.data?.title) {
-    const volume = storedRead(title);
-    if (!volume) return null;
-    const order = MR.readingOrder(title);
-    const index = MR.volumeAt(volume, title);
-    // With one volume there is no list to choose from, and no way back.
-    if (order.length < 2 || index === order.length - 1) return null;
-    return { volume: order[index] || volume, index, order, unknown: index < 0 };
-  };
-
-  // The sheet as this reader may see it. Every form, list, search and link
-  // reads from here, so one rule covers all of them.
-  MR.shown = function shown(w) {
-    const full = published(w);
-    if (!full?.books || !full.places) return full;
-    const read = MR.readThrough(full.title);
-    if (!read) return full;
-    const key = read.volume + "|" + read.index + "|" + read.order.length;
-    if (views.get(full)?.key !== key) {
-      views.set(full, { key, view: lib().maskWorld(full, read.order, read.index) });
-    }
-    return views.get(full).view;
-  };
-
-  // Titles of the collections the reader is part-way through.
-  MR.partlyRead = function partlyRead() {
-    return [...(MR.shelves?.keys() || [])].filter(storedRead);
-  };
-
-  MR.saveReadThrough = function saveReadThrough(title, volume) {
-    session.set(title, volume || null);
-    try {
-      if (lib() && typeof localStorage !== "undefined") (reads ??= lib().store(localStorage)).set(title, volume || null);
-    } catch {} // The choice still holds for this visit.
-  };
-
-  // Another tab, or this browser's settings, changed what is stored.
-  MR.forgetReads = function forgetReads() {
-    session.clear();
+    return MythographSeries.place(MR.readingOrder(title), volume);
   };
 
   MR.replaceHashRaw = function replaceHashRaw(nextHash) {

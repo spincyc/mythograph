@@ -45,7 +45,7 @@
         const account = accounts.get(node.id);
         const names = [...account].flatMap((n) => [n.name, ...AtlasGenealogy.otherNames(n)]);
         const person = { item, node, names, account };
-        for (const key of new Set([node.name, node._name, ...(node.routeNames || [])].filter(Boolean))) {
+        for (const key of new Set([node.name, ...(node.routeNames || [])])) {
           people.set(key, people.has(key) ? null : person);
         }
         for (const id of [node.entity_id || []].flat()) byEntity.set(id, byEntity.has(id) ? null : person);
@@ -56,7 +56,7 @@
   function traveler(r) {
     if (r.members) return false;
     const ids = [r.entity_id || []].flat();
-    return ids.length ? ids.length === 1 && byEntity.get(ids[0]) : people.get(r._name) || people.get(r.name);
+    return ids.length ? ids.length === 1 && byEntity.get(ids[0]) : people.get(r.name);
   }
 
   function appearances(name, person) {
@@ -175,7 +175,6 @@
         ...(apps.some(a => a.route.major) ? { major: true } : {}),
         ...(hasMembers ? { members: [...memberSet] } : {}),
         ...(single && apps[0].route.visits ? { visits: apps[0].route.visits } : {}),
-        ...(apps.some(a => a.route._name) ? { _name: apps.find(a => a.route._name).route._name } : {}),
         _books: apps.map((a) => a.book),
         _bookNums: apps.map((a) => a.bookNum),
         _segments: segments,
@@ -587,8 +586,7 @@
   // that has the first of them.
   function openJourneys(books, { journey, at } = {}) {
     const wanted = String(journey || "").split(",").filter(Boolean);
-    const visible = MR.data.books.filter((b) => books.includes(b._from || b));
-    const chosen = books.length ? visible : MR.data.books.filter((b) => b.unit !== "overview" && MR.routeFor(b.routes, wanted[0]));
+    const chosen = books.length ? books : MR.data.books.filter((b) => b.unit !== "overview" && MR.routeFor(b.routes, wanted[0]));
     MR.routes = [];
     MR.previousName = "";
     setBooks(chosen);
@@ -974,12 +972,6 @@
     $("drawerSize").setAttribute?.("aria-pressed", String(full));
   }
 
-  // The bar that opens the controls also says how much is on show.
-  function syncReadPill(read) {
-    $("readPill").hidden = !read;
-    $("readPill").textContent = !read ? "" : read.unknown ? "Choose where you are" : `Read to ${read.index + 1} · ${read.volume}`;
-  }
-
   function renderDiagramIndex({ keepDrawer = false } = {}) {
     indexTrigger = null;
     const g = MR.data.geography;
@@ -1300,7 +1292,6 @@
       const other = (n.aliases || []).filter((a) => !n.forms?.some((f) => f.name === a));
       if (other.length) items.push(`<div class="diag-meta">Other names · ${esc(other.join(", "))}</div>`);
       if (n.note) items.push(`<p class="diag-note">${esc(n.note)}</p>`);
-      if (n._later) items.push(`<p class="later-note">More is told in ${esc(n._later)}.</p>`);
       items.push(alsoBlock(MR.crossSheetActionsForCallout?.({ kind: "gnode", node: n }) || []));
 
       if (n.forms?.length) {
@@ -1588,12 +1579,6 @@
     $("drawerSize").onclick = () => {
       setDrawerFull(!MR.dom.drawer.classList.contains("full"));
       MR.fit(MR.focused, true);
-    };
-    $("spoilerPill").onclick = () => {
-      $("drawerToggle").click();
-      MR.setInspectorTab?.("explore");
-      $("readMenu").open = true;
-      $("readChoices").querySelector("input")?.focus({ preventScroll: true });
     };
     $("drawerToggle").onclick = () => {
       MR.panelOpen = true;
@@ -1984,7 +1969,6 @@
   MR.openJourneys = openJourneys;
   MR.setDrawerCollapsed = setDrawerCollapsed;
   MR.settlePanel = settlePanel;
-  MR.syncReadPill = syncReadPill;
   MR.renderDiagramIndex = renderDiagramIndex;
   MR.commitReading = MR.selectDiagramMark = commitReading;
   MR.focusDiagramEntry = focusDiagramEntry;

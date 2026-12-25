@@ -116,7 +116,7 @@ function boardSheet(groupOrId, sheetOrId, layout) {
   });
   const books = shelves(group, sheet, new Map(plain.filter((m) => m.note).map((m) => [m.id, m])));
   geography.sources = src.list;
-  if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places: {} });
+  if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places: {}, books: Object.values(books.files) });
   return {
     id,
     map: clean({ version: 1, id, name: about.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books.files) }),

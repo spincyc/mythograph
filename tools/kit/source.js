@@ -441,16 +441,18 @@ function sliceSource(g, { work_ids: workIds }) {
 }
 
 /**
- * The first and the last volume that a record cites, in reading order, for the reader's choice of volumes.
- * A record may state reveal_work_id in place of the last. A group of one volume has neither.
+ * Where the book tells a record: { from, through }, each a position WORK/UNIT, in reading order.
+ * It follows from the citations. A record states its own told only where they give the wrong
+ * answer. Outside research tells nothing, so a record that cites nothing else gets null. A list
+ * of names in front of a volume tells nothing yet either, unless the record rests on it alone.
  */
-function revealOf(g, record) {
-  if (g.manifest.volumes.length < 2) return null;
-  const cited = [...(record.refs || []).map((ref) => g.unitOf.get(ref)?.work_id), ...(record.work_ids || []), record.work_id];
-  const volumes = [...new Set(cited)].map((id) => g.byId.volumes.get(id)).filter(Boolean).sort((a, b) => a.order - b.order);
-  const own = record.reveal_work_id && g.byId.volumes.get(record.reveal_work_id);
-  if (!volumes.length && !own) return null;
-  return { exists: (volumes[0] || own).title, text: (own || volumes.at(-1)).title };
+function toldOf(g, record) {
+  if (record.told) return { ...record.told };
+  const cited = (record.refs || []).map((id) => g.unitOf.get(id)).filter(Boolean).sort((a, b) => a.position - b.position);
+  if (!cited.length) return null;
+  const first = cited.find((u) => u.kind !== "glossary") || cited[0];
+  const [from, through] = [first, cited.at(-1)].map((u) => `${u.work_id}/${u.unit}`);
+  return from === through ? { from } : { from, through };
 }
 
 // Sheets curl their quotes and sources need not, so text is compared without either.
@@ -458,26 +460,35 @@ const plainText = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g
 
 /**
  * Copy the source keys onto a finished sheet, by id: entity_id, place_ids, roles, refs, locator,
- * reveal and places.ids. It runs last, so citations that already have a number keep it.
+ * told and places.ids. It runs last, so citations that already have a number keep it.
  * docs is what a generator is about to write: { geography, places?, books? }.
  */
 function tagSheet(g, sheetId, { geography, places, books = [] }) {
   const sheet = g.sheets[sheetId];
-  const reveal = (record) => {
-    const safe = revealOf(g, record);
-    return safe ? { reveal: safe.text, ...(safe.exists !== safe.text ? { reveal_from: safe.exists } : {}) } : {};
+  const told = (record) => {
+    const at = toldOf(g, record);
+    return at ? { told: at } : {};
   };
+  // A stop, or a line made from another kind of record, is told where its own citations are. They stand on the sheet as text.
+  const idOf = new Map([...g.unitOf.keys()].map((id) => [plainText(getCitationMap(g)[id]), id]));
+  const printed = (refs, sources) => told({ refs: (refs || []).map((n) => idOf.get(plainText(sources[n]))) });
   const numbers = new Map((geography.sources || []).map((text, i) => [plainText(text), i]));
   const cite = (ids) => resolveCitations(g, ids).map((text) => {
     const key = plainText(text);
     if (!numbers.has(key)) numbers.set(key, geography.sources.push(text) - 1);
     return numbers.get(key);
   });
-  const claim = (r) => ({ ...(r.locator ? { locator: r.locator } : {}), ...(r.refs?.length ? { refs: cite(r.refs) } : {}), ...reveal(r) });
+  const claim = (r) => ({ ...(r.locator ? { locator: r.locator } : {}), ...(r.refs?.length ? { refs: cite(r.refs) } : {}), ...told(r) });
 
   for (const node of geography.nodes || []) {
     const entity = g.byId.entities.get(node.id);
-    if (entity) Object.assign(node, { entity_id: entity.id }, reveal(entity));
+    if (!entity) continue;
+    Object.assign(node, { entity_id: entity.id }, told(entity));
+    // A mask and the face under it are each told in their own place.
+    for (const form of node.forms || []) {
+      const own = entity.forms?.find((f) => plainText(f.name) === plainText(form.name) && f.kind === form.kind);
+      if (own) Object.assign(form, told(own));
+    }
   }
   const between = (records, ends, own) => {
     const key = [...ends].sort().join();
@@ -491,7 +502,7 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
   }
   for (const edge of geography.edges || []) {
     // An edge made from another kind of record, such as a deed, brings its own citation.
-    if (!edge.refs) Object.assign(edge, claim(between(g.entities.relationships, [edge.from, edge.to], edge)));
+    Object.assign(edge, edge.refs ? printed(edge.refs, geography.sources) : claim(between(g.entities.relationships, [edge.from, edge.to], edge)));
   }
   for (const event of geography.events || []) {
     const e = g.byId.events.get(event.id);
@@ -499,11 +510,12 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
     // actors holds who is there. The others keep their role, so no reader takes a teller for a witness.
     const roles = (e.people || []).filter((p) => p.entity_id && !isPresent(p)).map((p) => [p.entity_id, p.role]);
     if (event.actors && !event.actors.length) delete event.actors;
-    Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, roles.length ? { roles: Object.fromEntries(roles) } : {}, reveal(e));
+    Object.assign(event, e.place_ids?.length ? { place_ids: e.place_ids } : {}, roles.length ? { roles: Object.fromEntries(roles) } : {}, told(e));
   }
   for (const mark of geography.chart === "diagram" ? geography.spec : []) {
     const item = mark.id && ["items", "item_links", "systems_and_motifs", "hypotheses"].map((kind) => g.byId[kind].get(mark.id)).find(Boolean);
-    if (item) Object.assign(mark, item.entity_ids?.length ? { entity_id: entityTag(item.entity_ids) } : {}, reveal(item));
+    if (item) Object.assign(mark, item.entity_ids?.length ? { entity_id: entityTag(item.entity_ids) } : {}, told(item));
+    else if (mark.id) Object.assign(mark, printed(mark.refs, geography.sources));
   }
   const cast = new Map((sheet.actors || []).map((a) => [a.id, a.entity_id]));
   for (const actor of geography.dynamic?.actors || []) if (cast.get(actor.id)) actor.entity_id = cast.get(actor.id);
@@ -519,6 +531,7 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
       route.entity_id = own.entity_id;
     }));
   }
+  for (const book of books) for (const visit of book.routes.flatMap((r) => r.visits || [])) Object.assign(visit, printed(visit.refs, book.sources));
   if (sheet.scope.place_ids) {
     const byName = new Map();
     for (const id of sheet.scope.place_ids) {
@@ -529,20 +542,67 @@ function tagSheet(g, sheetId, { geography, places, books = [] }) {
     const drawn = ["settlements", "estimates", "details", "titles"].flatMap((kind) => Object.keys(places[kind] || {}));
     places.ids = Object.fromEntries(drawn.filter((name) => byName.has(plainText(name))).map((name) => [name, byName.get(plainText(name))]));
   }
-  if (geography.structures && places.titles && g.manifest.volumes.length > 1) places.reveal = captionVolumes(g, sheet, Object.keys(places.titles));
-  if (!geography.nodes && !geography.events && geography.chart !== "diagram") tellNames(g, sheetId, places, books); // those have cards of their own
+  if (geography.nodes || geography.events || geography.chart === "diagram") tellCaptions(g, sheet, places, namedRecords(g, sheet, places)); // those have cards of their own
+  else tellNames(g, sheetId, places, books);
+}
+
+/**
+ * The record behind each printed name, as named { name: id }: from places.ids, from wording.tells
+ * { caption key: record id }, or from the name itself, when just one place or person bears it.
+ * guessed holds the names of the last kind.
+ */
+function namedRecords(g, sheet, places) {
+  const titles = Object.keys(places.titles || {}), named = { ...places.ids }, guessed = new Set(), credits = [sheet.name, sheet.title, sheet.author].filter(Boolean).map(plainText);
+  for (const [key, id] of titles.length ? Object.entries(sheet.wording?.tells || {}) : []) {
+    const text = plainText(sheet.wording.captions?.[key] || key), title = titles.find((t) => plainText(t) === text);
+    if (!title) throw new Error(`${sheet.sheet_id}: wording.tells names the caption ${key}, which does not stand on the sheet`);
+    if (!recordOf(g, id)) throw new Error(`${sheet.sheet_id}: wording.tells.${key} names ${id}, which no record bears`);
+    named[title] = id;
+  }
+  for (const kind of ["places", "entities"]) for (const t of titles) {
+    const plain = plainText(t), found = named[t] || credits.includes(plain) ? [] : [...g.byId[kind].values()].filter((r) => plainText(r.name) === plain || kind === "entities" && r.aliases?.some((a) => plainText(a) === plain));
+    if (found.length === 1) named[t] = found[0].id, guessed.add(t);
+  }
+  return { named, guessed };
+}
+const recordOf = (g, id) => Object.values(g.byId).map((kind) => kind.get?.(id)).find(Boolean);
+
+/**
+ * Where each caption is told, as places.told: where the record it speaks of begins, or else the
+ * volume that wording.volumes gives, { volume id: [caption keys, or names as they stand on the sheet] }.
+ * That volume also has the last word against a record known only by its name, because the caption
+ * may say more of somebody than that they are there.
+ */
+function tellCaptions(g, sheet, places, { named, guessed }) {
+  const texts = Object.keys(places.titles || {}), captions = sheet.wording?.captions || {}, volumes = new Map(), out = {};
+  for (const [work, keys] of texts.length ? Object.entries(sheet.wording?.volumes || {}) : []) {
+    if (!g.byId.volumes.has(work)) throw new Error(`${sheet.sheet_id}: wording.volumes names ${work}, which is no volume`);
+    for (const key of keys) {
+      const text = captions[key] || texts.find((t) => t === key);
+      if (!text) throw new Error(`${sheet.sheet_id}: wording.volumes names the caption ${key}, which does not exist`);
+      volumes.set(plainText(text), work);
+    }
+  }
+  // A caption may be one line of a longer one, and a tree calls people by their first names.
+  const whole = (plain) => [...volumes].find(([caption]) => plain.length > 3 && caption.includes(plain))?.[1];
+  const person = (plain) => { const found = [...g.byId.entities.values()].filter((e) => e.kind === "person" && plainText(e.name).startsWith(plain + " ")); return found.length === 1 ? found[0] : null; };
+  for (const text of texts) {
+    const plain = plainText(text), record = named[text] && recordOf(g, named[text]);
+    const volume = volumes.get(plain) || (record ? undefined : whole(plain)), from = toldOf(g, record || (!volume && person(plain)) || {})?.from;
+    const at = from && !(volume && guessed.has(text) && !from.startsWith(volume + "/")) ? from : volume;
+    if (at) out[text] = at;
+  }
+  if (Object.keys(out).length) places.told = out; else delete places.told;
 }
 
 /**
  * What a click on a printed name opens, as places.about: the stop of a tour that shows the scene
  * { stop }, the place under the name that has its mark { place }, or what the sources say of it
- * { note, locator, reveal, holds }. holds names the drawn places inside it. The record comes from
- * places.ids, from wording.tells { caption key: record id }, or from the name itself. Whoever adds
- * to places.ids calls it again.
+ * { note, locator, told, holds }. holds names the drawn places inside it. It also dates the
+ * captions, in places.told. Whoever adds to places.ids calls it again.
  */
 function tellNames(g, sheetId, places, books = []) {
   const visits = new Set(books.flatMap((b) => b.routes.flatMap((r) => (r.visits || []).map((v) => v.id)))), stops = new Map(), { events, places: spots } = g.byId;
-  const sheet = g.sheets[sheetId], titles = Object.keys(places.titles || {});
   for (const tour of g.sheets[sheetId].tours || []) for (const stop of tour.stops) {
     const scene = events.get(stop.event_id)?.scene_id;
     if (visits.has(stop.id)) for (const id of [stop.event_id, scene]) if (id && !stops.has(id)) stops.set(id, stop.id);
@@ -552,19 +612,9 @@ function tellNames(g, sheetId, places, books = []) {
     const id = v.id.replaceAll("_", "-");
     if (visits.has(id) && v.scene_id && !stops.has(v.scene_id)) stops.set(v.scene_id, id);
   }
-  // A caption says in wording.tells which record it speaks of. A name that a record bears needs no word.
-  const known = { ...places.ids }, said = Object.entries(sheet.wording?.tells || {}), credits = [sheet.name, sheet.title, sheet.author].filter(Boolean).map(plainText);
-  for (const [key, id] of said) {
-    const text = plainText(sheet.wording.captions?.[key] || key), title = titles.find((t) => plainText(t) === text);
-    if (!title) throw new Error(`${sheetId}: wording.tells names the caption ${key}, which does not stand on the sheet`);
-    if (!Object.values(g.byId).some((kind) => kind.has?.(id))) throw new Error(`${sheetId}: wording.tells.${key} names ${id}, which no record bears`);
-    known[title] = id;
-  }
-  for (const kind of ["places", "entities"]) for (const t of titles) {
-    const plain = plainText(t), found = known[t] || credits.includes(plain) ? [] : [...g.byId[kind].values()].filter((r) => plainText(r.name) === plain || kind === "entities" && r.aliases?.some((a) => plainText(a) === plain));
-    if (found.length === 1) known[t] = found[0].id;
-  }
-  const ids = Object.entries(known), marked = (name) => ["settlements", "estimates", "details"].some((kind) => places[kind]?.[name]);
+  const { named, guessed } = namedRecords(g, g.sheets[sheetId], places);
+  tellCaptions(g, g.sheets[sheetId], places, { named, guessed });
+  const ids = Object.entries(named), marked = (name) => ["settlements", "estimates", "details"].some((kind) => places[kind]?.[name]);
   const inside = (id, whole) => { for (let p = spots.get(id), n = 0; p?.within_id && n < 12; p = spots.get(p.within_id), n++) if (p.within_id === whole) return true; return false; };
   const about = {};
   for (const [name, id] of ids) {
@@ -574,40 +624,9 @@ function tellNames(g, sheetId, places, books = []) {
     if (other) { about[name] = { place: other }; continue; }
     const record = (drawn && place) || scene || place || Object.values(g.byId).map((kind) => kind.get?.(id)).find((r) => r?.note || r?.description), note = record?.note || record?.description;
     const holds = place ? ids.filter(([n, i]) => i !== id && marked(n) && inside(i, id)).map(([n]) => n) : [];
-    if (note || holds.length) about[name] = { ...(note ? { note, ...(record.locator ? { locator: record.locator } : {}), ...(revealOf(g, record) ? { reveal: revealOf(g, record).text } : {}) } : {}), ...(holds.length ? { holds } : {}) };
+    if (note || holds.length) about[name] = { ...(note ? { note, ...(record.locator ? { locator: record.locator } : {}), ...(toldOf(g, record) ? { told: toldOf(g, record) } : {}) } : {}), ...(holds.length ? { holds } : {}) };
   }
   if (Object.keys(about).length) places.about = about; else delete places.about;
-}
-
-/**
- * The volume in which each caption of a painted sheet is first told, for the reader's
- * choice of volumes. A name follows its record. Other captions may be given in wording.volumes,
- * { volume id: [caption keys, or names as they stand on the sheet] }.
- */
-function captionVolumes(g, sheet, texts) {
-  const out = {}, captions = sheet.wording?.captions || {}, own = new Map();
-  for (const [work, keys] of Object.entries(sheet.wording?.volumes || {})) {
-    const volume = g.byId.volumes.get(work);
-    if (!volume) throw new Error(`${sheet.sheet_id}: wording.volumes names ${work}, which is no volume`);
-    for (const key of keys) {
-      const text = captions[key] || texts.find((t) => t === key); // a key, or a name as it stands on the sheet
-      if (!text) throw new Error(`${sheet.sheet_id}: wording.volumes names the caption ${key}, which does not exist`);
-      own.set(plainText(text), volume.title);
-    }
-  }
-  const named = new Map();
-  for (const kind of ["places", "entities", "events", "regions"]) for (const record of g.byId[kind]?.values() || []) {
-    const name = plainText(record.name), at = revealOf(g, record)?.exists;
-    if (at && !named.has(name)) named.set(name, at);
-  }
-  // A caption may be one line of a longer one, and a tree calls people by their first names.
-  const part = (plain) => [...own].find(([caption]) => plain.length > 3 && caption.includes(plain))?.[1];
-  const first = (plain) => { const found = [...g.byId.entities.values()].filter((e) => plainText(e.name).startsWith(plain + " ")); return found.length === 1 ? revealOf(g, found[0])?.exists : undefined; };
-  for (const text of texts) {
-    const plain = plainText(text), at = own.get(plain) || named.get(plain) || part(plain) || first(plain);
-    if (at) out[text] = at;
-  }
-  return out;
 }
 
 function getCitationMap(groupData) {
@@ -765,7 +784,7 @@ module.exports = {
   eventActors,
   unitCoverage,
   sliceSource,
-  revealOf,
+  toldOf,
   plainText,
   tagSheet,
   tellNames,

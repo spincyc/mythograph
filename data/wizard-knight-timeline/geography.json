@@ -97,7 +97,7 @@
       "note": "A call from Geri takes Ben home, and Able is to fish until he comes back. He goes hiking instead and cuts a straight branch from a tree with white bark. Looking back he thinks that this may have been his main mistake.",
       "refs": [0],
       "place_ids": ["america-cabin"],
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch01" }
     },
     {
       "id": "wk-k-bluestone",
@@ -115,7 +115,7 @@
       "note": "Able drinks rainwater from a broken fountain. A knight with a black dragon on helm and shield watches him and fades into the wind. Able writes that only this water set him securely in Mythgarthr, and that he learned much later who the knight was.",
       "refs": [1, 0],
       "place_ids": ["bluestone-ruin"],
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch01", "through": "the-knight/ch02" }
     },
     {
       "id": "wk-k-disiri-manhood",
@@ -134,7 +134,7 @@
       "note": "Able thinks he has saved Seaxneat’s wife from a fallen tree and carries her to a cave. She is Disiri the Mossmaiden, and he has called her by her name. He feels that he can never leave her, and tells her that he is not a man, only a kid. By morning he has a man’s body.",
       "refs": [2, 3, 4],
       "place_ids": ["disiris-cave"],
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch06", "through": "the-knight/ch08" }
     },
     {
       "id": "wk-k-three-years",
@@ -152,7 +152,7 @@
       "note": "Able swims up into sunlight and finds no island, only a ship: the Western Trader. The lookout who kneels to him is Pouk, bearded now. He says that Able was gone for three years. Pouk wants to leave the ship and be his man again, for this is his great chance.",
       "refs": [5],
       "place_ids": ["open-sea-return", "detail-western-trader"],
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch28" }
     },
     {
       "id": "wk-k-one-year",
@@ -171,7 +171,7 @@
       "refs": [6],
       "place_ids": ["mountain-of-fire-rim"],
       "roles": { "lord_olof": "subject" },
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch31" }
     },
     {
       "id": "wk-k-grengarm-skai",
@@ -190,7 +190,7 @@
       "note": "Between the moon and the Valfather’s castle griffin and dragon close with each other, and men on the walls cheer. Able climbs over on to the dragon, drives Eterne in where his arrow has hit, and feels him die. As they fall he sheathes her. Then the jaws open before him, and he understands things that he does not tell.",
       "refs": [7],
       "place_ids": ["skai"],
-      "reveal": "The Knight"
+      "told": { "from": "the-knight/ch69" }
     },
     {
       "id": "wk-w-20yr-skai",
@@ -208,7 +208,7 @@
       "note": "Alvit carries Able to Skai, and the Valfather takes him into his band. He feasts, sings, trains and fights the Giants of Winter and Old Night, and for a time he is lent to the Lady. He counts about twenty years; Toug and Mani count a few days.",
       "refs": [8, 9],
       "place_ids": ["valfathers-castle", "folkvangr", "skai"],
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch03", "through": "the-wizard/ch05" }
     },
     {
       "id": "w-spring-mimir",
@@ -227,7 +227,7 @@
       "refs": [9],
       "place_ids": ["spring-mimir", "valfathers-castle"],
       "roles": { "disiri": "subject", "toug": "subject", "gylf": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch05" }
     },
     {
       "id": "wk-w-able-returns",
@@ -246,7 +246,7 @@
       "note": "Fires set by a far-off horseman drive the stolen animals away from the giants. A dark beast kills a giant in front of Toug, who takes its knife. Then a knight on a tall gray takes off his helmet, and it is Able, whom everyone thought dead.",
       "refs": [8],
       "place_ids": ["bymirs-farm"],
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch03" }
     },
     {
       "id": "w-able-remembers-disiri-as-a-child",
@@ -265,7 +265,7 @@
       "refs": [10],
       "place_ids": ["dungeon-of-thortower"],
       "roles": { "disiri": "subject", "baki": "subject", "fiach": "subject", "cloud": "subject", "gylf": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch34" }
     },
     {
       "id": "w-escan-at-swords-point",
@@ -285,7 +285,7 @@
       "refs": [11],
       "place_ids": ["thortower"],
       "roles": { "arnthor": "subject", "gaynor": "subject", "idnn": "subject", "baki": "subject", "setr_garsecg": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch35" }
     },
     {
       "id": "w-kingsdoom-has-fallen",
@@ -304,7 +304,7 @@
       "refs": [12],
       "place_ids": ["kingsdoom", "inn-near-thortower"],
       "roles": { "payn": "subject", "wistan": "subject", "pouk": "subject", "cloud": "subject", "osterlings": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch36" }
     },
     {
       "id": "w-able-breaks-his-oath-by-a-trifle",
@@ -323,7 +323,7 @@
       "refs": [12],
       "place_ids": ["wood-near-redhall"],
       "roles": { "valfather": "subject", "osterlings": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch36" }
     },
     {
       "id": "w-oath-broken-openly",
@@ -343,7 +343,7 @@
       "refs": [13],
       "place_ids": ["camp-at-the-greenflood"],
       "roles": { "lothur": "subject", "valfather": "subject", "cloud": "subject", "mag": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch40" }
     },
     {
       "id": "w-disiri-drinks-his-blood",
@@ -362,7 +362,7 @@
       "refs": [13],
       "place_ids": ["camp-at-the-greenflood"],
       "roles": { "ben": "subject" },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch40" }
     },
     {
       "id": "w-helm-in-the-river",
@@ -381,7 +381,7 @@
       "note": "Weak from loss of blood, Able comes to the river leaning on Disiri. In the water he sees a beautiful young woman holding up a knight, and the knight is no boy but a grim warrior. He takes off the helm and throws it in. When the ripples are gone, the two look just the same.",
       "refs": [13],
       "place_ids": ["greenflood"],
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch40" }
     },
     {
       "id": "wk-letter",
@@ -406,7 +406,7 @@
         "bold_berthold": "subject",
         "schildstarr": "subject"
       },
-      "reveal": "The Wizard"
+      "told": { "from": "the-wizard/ch40" }
     }
   ],
   "links": [

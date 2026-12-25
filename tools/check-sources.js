@@ -16,7 +16,7 @@ const { execFileSync } = require("node:child_process");
 const { parseArgs } = require("node:util");
 const {
   SOURCES_DIR, DOMAIN_FILES, RECORDS,
-  findVisualViolations, isPresent, loadRegistry, loadSourceGroup, revealOf, sheetIdOf, unitCoverage,
+  findVisualViolations, isPresent, loadRegistry, loadSourceGroup, sheetIdOf, toldOf, unitCoverage,
 } = require("./kit/source");
 const { loadSchemas, outline } = require("./kit/schema");
 const { EVENT_SIGN } = require("./kit/timeline");
@@ -99,7 +99,7 @@ function makeExceptions(report) {
  */
 const POINTS_TO = {
   refs: "citations", sources: "citations", cite_id: "citations",
-  work_id: "volumes", work_ids: "volumes", reveal_work_id: "volumes", book_order: "volumes", arc_id: "arcs",
+  work_id: "volumes", work_ids: "volumes", book_order: "volumes", arc_id: "arcs",
   sheet_id: "sheets", companion: "sheets groups",
   theater_id: "theaters", theater_ids: "theaters", also_theater_ids: "theaters", layer_id: "layers",
   place_id: "places", place_ids: "places", within_id: "places",
@@ -369,8 +369,8 @@ const MANY_UNITS = 6;
 
 function checkLocators(g, report, except) {
   const read = makeLocatorReader(g);
-  const volumeOf = (id) => g.byId.volumes.get(g.unitOf.get(id).work_id);
-  let loose = 0, many = 0;
+  const at = (id) => g.unitOf.get(id).position;
+  let loose = 0, many = 0, narrow = 0;
   const visit = (r, label) => {
     if (Array.isArray(r)) return r.forEach((one) => visit(one, one?.id ? `${label.split(" ")[0]} ${one.id}` : label));
     if (!r || typeof r !== "object") return;
@@ -382,11 +382,11 @@ function checkLocators(g, report, except) {
       const { units, volume, problems } = read(value, works);
       for (const problem of problems) report.fail(`${label}: ${key} ${JSON.stringify(value)}: ${problem}`);
       if (problems.length || key !== "locator" || !cited.length) continue;
-      // The volume a record waits for comes from its refs, so a volume only its locator names would be given away.
-      const safe = !label.startsWith("sheets") && revealOf(g, r);
-      const last = safe && g.manifest.volumes.find((v) => v.title === safe.text).order;
-      const late = safe ? [...new Set([...units].map(volumeOf).filter((v) => v.order > last).map((v) => v.title))] : [];
-      if (late.length) except.fail(r, "reveal", `${label}: locator ${JSON.stringify(value)} names ${late.join(" and ")}, but the record shows from ${safe.text} on`);
+      // Where a record is told follows from its refs, so they reach as far as its locator does: to the volume always, and to the chapter where they can.
+      const [first, last] = [Math.min(...cited.map(at)), Math.max(...cited.map(at))], beyond = [...units].filter((id) => at(id) < first || at(id) > last).map((id) => g.unitOf.get(id));
+      const lost = [...new Set(beyond.map((u) => u.work_id))].filter((id) => !cited.some((ref) => g.unitOf.get(ref).work_id === id));
+      if (lost.length) report.fail(`${label}: locator ${JSON.stringify(value)} names ${lost.map((id) => g.byId.volumes.get(id).title).join(" and ")}, and refs do not reach it`);
+      if (beyond.length) narrow++;
       if (!units.size && !volume && cited.length === r.refs.length) report.fail(`${label}: locator ${JSON.stringify(value)} names no unit`);
       else if (units.size && !cited.some((id) => units.has(id))) report.fail(`${label}: locator ${JSON.stringify(value)} and refs ${cited.join(", ")} name different units`);
       else if (units.size) {
@@ -401,6 +401,42 @@ function checkLocators(g, report, except) {
   for (const file of [...Object.keys(RECORDS), "sheets"]) visit(g[file], file);
   if (loose) report.note(`${loose} records cite a unit their locator does not name`);
   if (many) report.note(`${many} records cite more than ${MANY_UNITS} units`);
+  if (narrow) report.note(`${narrow} locators name a unit before the first or after the last one cited, so told is a little narrow there`);
+}
+
+/**
+ * A record that cites the book is told somewhere in it. It states that place itself only where its
+ * citations give the wrong answer, and then it says why.
+ */
+function checkTold(g, report, except) {
+  const read = makeLocatorReader(g), missing = new Map();
+  // A volume alone stands for its first page as from, and for its last one as through.
+  const place = (position, end) => {
+    const [work, unit] = position.split("/"), v = g.byId.volumes.get(work);
+    if (!v || (unit && !v.units.some((u) => u.unit === unit))) return null;
+    return v.order * 1000 + (unit ? v.units.findIndex((u) => u.unit === unit) : end);
+  };
+  let all = 0;
+  const look = (r, label, kind) => {
+    all++;
+    const { told: own, ...bare } = r, cited = toldOf(g, bare);
+    if (own) {
+      const [from, through] = [place(own.from, 0), place(own.through || own.from, 999)];
+      for (const [key, found] of [["from", from], ["through", through]]) if (found === null) report.fail(`${label}: told.${key} is ${JSON.stringify(own[key] || own.from)}, which is no volume or unit of this group`);
+      if (from !== null && through !== null && from > through) report.fail(`${label}: told runs from ${own.from} back to ${own.through}`);
+      if (own.from === cited?.from && own.through === cited?.through) report.fail(`${label}: told says no more than the citations do; take it out`);
+      else except.fail(r, "told", `${label}: states where it is told, and its citations say ${cited ? [cited.from, cited.through].filter(Boolean).join(" to ") : "nothing"}`);
+    } else if (!cited) {
+      missing.set(kind, (missing.get(kind) || 0) + 1);
+      if (read(r.locator || "", []).units.size) report.fail(`${label}: locator ${JSON.stringify(r.locator)} names a part of the book, and refs do not cite it, so nothing says where it is told`);
+    }
+  };
+  for (const [file, kinds] of Object.entries(RECORDS)) for (const kind of kinds) for (const r of g[file][kind] || []) {
+    look(r, `${file} ${r.id}`, kind);
+    for (const form of r.forms || []) look(form, `${file} ${r.id}: ${form.name}`, "forms");
+  }
+  const none = [...missing.values()].reduce((a, b) => a + b, 0);
+  report.note(`told: ${all - none} of ${all} records${none ? `, and not ${[...missing].map(([kind, n]) => `${n} ${kind.replace(/_/g, " ")}`).join(", ")}, which cite no part of the book` : ""}`);
 }
 
 /**
@@ -599,7 +635,7 @@ const UNSEEN = new Set((
   + "archetype certainty chart class clickAction climate defaultMode defaultProjection eraMode mode projection projections segment orderSegment readingSegment status narrativeRole axisId room"
 ).split(" "));
 // Values may be drawing while the keys are names, or the other way round.
-const NAMED = new Set(["ids", "settlements", "estimates", "details", "titles"]);
+const NAMED = new Set(["ids", "told", "settlements", "estimates", "details", "titles"]);
 // What a renderer types under these keys is a fact, however short.
 const PRINTED = new Set([
   "name", "title", "label", "note", "locator", "text", "epithet", "dates", "date", "sublabel", "shortLabel", "shortName", "axisLabel",
@@ -920,6 +956,7 @@ function validateSeparatedGroup(group, entry, opts) {
   }
   checkLocators(g, report, except);
   if (!sound) return result; // the rest follows ids too, and would stop at the first that leads nowhere
+  checkTold(g, report, except);
   except.close(g);
   checkOrder(g, report);
   checkEvidence(g, opts, report);

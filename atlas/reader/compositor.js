@@ -1007,7 +1007,7 @@
   // The whole sheet is one tap away on the fit button.
   function openOnPhone() {
     MR.openFrame = null;
-    if (window.innerWidth > 720 || MR.data._closed) return;
+    if (window.innerWidth > 720) return;
     MR.updateViewMetrics();
     const g = MR.data.geography;
     // The type of an older tree or timeline is smaller than the type of a map. A painting is seen from top to bottom.

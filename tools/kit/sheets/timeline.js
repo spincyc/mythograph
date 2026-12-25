@@ -128,8 +128,8 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
 
   const books = shelves(group, sheet, geography, layout);
   geography.sources = src.list;
-  // The ids and the volume limits of each record go with it into the reader.
-  if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places: {} });
+  // The id of each record, and where the book tells it, go with it into the reader.
+  if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places: {}, books: Object.values(books) });
   const regions = Object.fromEntries(geom.eras.map((e) => [e.label, [e.xLeft, e.yTop, e.xRight - e.xLeft, e.yBottom - e.yTop].map(Math.round)]));
   return {
     id,

@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { expect, record, list, string, boolean, unique, readJSON, document } = require("./validation");
 const { nightStyles, paintedStyles, isPainted } = require("./styles");
-const { geometry, box, sources, color } = require("./geography");
+const { geometry, box, sources, color, told } = require("./geography");
 const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
@@ -134,7 +134,7 @@ function book(source, at, title, places, chart, companion) {
     if (route.visits !== undefined) {
       entry.visits = list(route.visits, loc + ".visits", stops.length, stops.length).map((visit, j) => {
         const field = loc + ".visits[" + j + "]";
-        record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links"]);
+        record(visit, field, ["id", "place", "label", "locator", "note", "refs", "links", "told"]);
         const { id, place, label, locator } = visit;
         // On a timeline a stop is an event, and the event tells what happened. The stop needs a
         // note only when the tour adds something to that.
@@ -153,7 +153,7 @@ function book(source, at, title, places, chart, companion) {
           expect(visitTargetPattern.test(string(link.hash, dest + ".hash")), dest, "expected event or item link");
           return link;
         });
-        return { id, place, label, locator, note, refs, links };
+        return { id, place, label, locator, note, refs, links, ...(visit.told === undefined ? {} : { told: told(visit.told, field + ".told") }) };
       });
     }
     if (route.aliases !== undefined) {

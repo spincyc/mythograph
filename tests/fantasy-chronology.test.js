@@ -43,7 +43,7 @@ test("Fantasy chronologies source each scene and keep routes, participants and b
       const expected = new Set(g.events.filter((e) => e.books.includes(book.title)).map((e) => e.name));
       if (!painted) assert.deepEqual(new Set(book.routes[0].stops), expected, book.title);
       assert.ok(expected.size >= 4, book.title);
-      // A tour of a painted sheet may end in a later volume, and the reader hides that stop until it is read.
+      // A tour of a painted sheet may end in a later volume.
       const told = painted ? new Set(g.events.map((e) => e.name)) : expected;
       for (const r of book.routes) {
         assert.ok(r.stops.every((s) => told.has(s)), book.title + " " + r.name);

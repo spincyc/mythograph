@@ -381,30 +381,20 @@
 
   // What an address asked for and did not get. The sheet opens all the same,
   // so that one name that has changed does not cost the reader the page.
-  function missing(full, params, strange = []) {
+  function missing(params, strange = []) {
     const unknown = [];
-    const books = MR.volumesFrom(full, params, unknown);
+    MR.volumesFrom(MR.data, params, unknown);
     const gone = unknown.map(name => `the volume “${name}”`);
-    const hides = MR.data._from && books.some(b => !MR.data.books.some(x => (x._from || x) === b));
-    const told = full.books.flatMap(b => b.routes);
     const shown = MR.mergedCatalog?.routes || MR.data.books.flatMap(b => b.routes);
-    let ahead = false;
     const wanted = String(params.journey || "").split(",").filter(Boolean);
-    for (const slug of wanted.filter(slug => !MR.routeFor(shown, slug))) {
-      if (MR.data._from && MR.routeFor(told, slug)) ahead = true;
-      else gone.push(`the journey “${slug}”`);
-    }
+    for (const slug of wanted) if (!MR.routeFor(shown, slug)) gone.push(`the journey “${slug}”`);
     if (params.at && wanted.length && !MR.isDynamicChart() && MR.current < 0 && MR.routeFor(shown, wanted[0])) {
       const [slug, nth] = params.at.split("~");
-      if (MR.data._from && told.some(r => MR.routeFor([r], wanted[0]) && r.stops.some(s => MR.slug(s) === slug))) ahead = true;
-      else gone.push(`the stop “${slug}”${nth ? ", visit " + nth : ""}`);
+      gone.push(`the stop “${slug}”${nth ? ", visit " + nth : ""}`);
     }
-    if (params.region && !Object.hasOwn(MR.data.places?.regions || {}, params.region)) {
-      if (Object.hasOwn(full.places?.regions || {}, params.region)) ahead = true;
-      else gone.push(`the region “${params.region}”`);
-    }
-    return [strange.length && `This address holds a part that means nothing here: “${strange.join("/")}”.`, gone.length && `This sheet does not have ${gone.join(" or ")}.`,
-      (ahead || hides) && "Later volumes are hidden. Showing what you have read."].filter(Boolean).join(" ");
+    if (params.region && !Object.hasOwn(MR.data.places?.regions || {}, params.region)) gone.push(`the region “${params.region}”`);
+    return [strange.length && `This address holds a part that means nothing here: “${strange.join("/")}”.`,
+      gone.length && `This sheet does not have ${gone.join(" or ")}.`].filter(Boolean).join(" ");
   }
 
   // Hash navigation, comparisons and tours share the same commit point.
@@ -448,21 +438,6 @@
       return current() && unavailable("Could not load " + target.name + ". Check your connection and retry.");
     }
     if (!current()) return false;
-    const full = target;
-    target = MR.shown(full);
-    // Until the reader says again how far they are, only the bare sheet opens,
-    // and it asks them.
-    if (MR.readThrough(full.title)?.unknown) {
-      params = {};
-      hasParams = false;
-    }
-    // Say why a saved link opens nothing. Do not say what it would show.
-    const ahead = () => {
-      const all = full.geography;
-      return target !== full && Boolean((params.visit && MR.findVisit(full, params.visit)) ||
-        all.events?.some(e => e.id === params.event) || all.nodes?.some(n => n.id === params.node) || params.item || params.place);
-    };
-    const refuse = () => unavailable(ahead() ? "That belongs to a later volume than you have read." : undefined);
     const g = target.geography;
     const visit = params.visit && MR.findVisit(target, params.visit);
     const selectors = ["event", "node", "item", "visit"].filter(key => params[key]);
@@ -470,9 +445,9 @@
         (params.preset && !MR.resolvePreset(MR.describeDynamicControls(target), params.preset)) ||
         (params.event && !g.events?.some(e => e.id === params.event)) ||
         (params.node && !g.nodes?.some(n => n.id === params.node)) ||
-        (params.item && g.chart !== "diagram")) return refuse();
+        (params.item && g.chart !== "diagram")) return unavailable();
     const place = params.place && MR.placeNamed?.(target, params.place);
-    if (params.place && !place) return refuse();
+    if (params.place && !place) return unavailable();
 
     const aliases = g.spec?.bookmarkAliases;
     if (aliases) {
@@ -489,7 +464,7 @@
           "cell:" + c.motifId + ":" + c.unitId === params.item && c.unavailable);
         const excerpt = g.archetype === "concordance" && g.spec.excerpts?.find(c => c.id === params.item);
         const alias = old || excerpt;
-        if (!alias || !hits.has(alias.unitId)) return refuse();
+        if (!alias || !hits.has(alias.unitId)) return unavailable();
         params.item = alias.unitId;
         params.lens = alias.motifId;
       }
@@ -525,7 +500,7 @@
         const found = MR.focusDiagramEntry({
           diagEvent: params.event, diagNode: params.node, diagItem: params.item,
         }, false, !!restore || Boolean(cam));
-        if (!found) return refuse();
+        if (!found) return unavailable();
         if (params.event) MR.focusTimelinePlayheadOn?.(MR.selectedDiagHit.event);
       }
       if (place) MR.openPlace(place, { move: !cam });
@@ -541,7 +516,7 @@
       }
       return true;
     }, { fromHash, replace, params, beforeCommit, returnTo });
-    const note = opened && !restore && !target._closed && missing(full, params, strange);
+    const note = opened && !restore && missing(params, strange);
     if (note) MR.showToast?.(note, 6000);
     // The source modal made the destination inert until it closed.
     if (opened && beforeCommit && selectors.length) {

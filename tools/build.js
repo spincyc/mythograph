@@ -1678,6 +1678,7 @@ function writeSheet(w, dir, defaults, options = {}) {
   const worldPayload = {
     id: w.id,
     ...(w.companion ? { companion: w.companion } : {}),
+    ...(w.former ? { former: w.former } : {}),
     geography: w.geography,
     land: w.land,
     places: w.places,

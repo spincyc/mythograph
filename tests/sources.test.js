@@ -134,7 +134,12 @@ const PLANTED = [
   ["custody told backwards", (c) => c.source("structures", (d) => d.custody_chains.forEach((chain) => chain.transitions.reverse())), /starts with .* but step \d ended with/],
   ["a holder nobody passed the thing to", (c) => c.source("structures", (d) => (d.custody_chains.find((one) => one.id === CHAIN.id).transitions[2].from = { id: STRANGER.id, label: STRANGER.name })), /step 3 starts with "[^"]+", but step 2 ended with "[^"]+"/],
   ["the reading order turned round", (c) => c.source("manifest", (d) => { const n = d.volumes.length + 1; d.volumes.forEach((v) => (v.order = n - v.order)); }), /is read before .* but its scenes are told after/],
-  ["evidence from a volume after the record is shown", (c) => c.source("entities", (d) => { const r = d.relationships.find((one) => one.id === "rel-25"); r.refs = r.refs.slice(0, 1); }), /names Crown of Shadows, but the record shows from Black Sun Rising on/],
+  ["evidence from a volume after the record is shown", (c) => c.source("entities", (d) => { const r = d.relationships.find((one) => one.id === "rel-25"); r.refs = r.refs.slice(0, 1); }), /names Crown of Shadows, and refs do not reach it/],
+  ["a record told in a chapter that is not there", (c) => c.source("entities", (d) => Object.assign(d.relationships[0], { told: { from: "crown-of-shadows/ch999" }, allow: { told: "The mask falls only at the river, late in the book." } })), /told\.from is "crown-of-shadows\/ch999", which is no volume or unit/],
+  ["a record told from its end to its beginning", (c) => c.source("entities", (d) => Object.assign(d.relationships[0], { told: { from: "crown-of-shadows/ch38", through: "black-sun-rising" }, allow: { told: "The mask falls only at the river, late in the book." } })), /told runs from crown-of-shadows\/ch38 back to black-sun-rising/],
+  ["a record that states where it is told and not why", (c) => c.source("entities", (d) => (d.relationships[0].told = { from: "crown-of-shadows/ch38" })), /states where it is told, and its citations say .*allow\.told/],
+  ["a record that states what its citations say", (c) => c.source("entities", (d) => { const r = d.relationships.find((one) => one.refs.length === 1); r.told = S.toldOf(S.loadSourceGroup(G), r); r.allow = { told: "The mask falls only at the river, late in the book." }; }), /told says no more than the citations do/],
+  ["a record of the book that cites only research", (c) => { c.source("citations", (d) => (d.sources.talk = "A. Reader, “A talk”, Some Journal 3 (2001), 4–9")); c.source("structures", (d) => (d.items.find((one) => one.locator).refs = ["talk"])); }, /names a part of the book, and refs do not cite it, so nothing says where it is told/],
   ["an exception nobody needs", (c) => c.source("chronology", (d) => (d.events[0].allow = { era: "The year is counted from another start here." })), /allow\.era excuses nothing/],
   ["an exception that says nothing", (c) => c.source("chronology", (d) => Object.assign(d.events[0], { t: 9999, allow: { era: "It is so." } })), /is no reason/],
   ["one reason pasted onto many records", (c) => c.source("chronology", (d) => d.events.slice(0, 5).forEach((e) => Object.assign(e, { t: 9999, allow: { era: "The year is counted from another start here." } }))), /5 records give the one reason/],
@@ -293,16 +298,37 @@ const tiny = () => ({
     { work_id: "two", title: "Second Book", order: 2, story_order: 1, short_names: ["B2"], units: [{ unit: "c1", label: "Ch. 1", title: "Chapter 1", cite_id: "two-1" }, { unit: "end", label: "Epilogue", title: "Epilogue", cite_id: "two-end" }] },
   ] },
 });
-const indexed = (g) => ({ ...g, byId: { volumes: new Map(g.manifest.volumes.map((v) => [v.work_id, v])) }, unitOf: new Map(g.manifest.volumes.flatMap((v) => v.units.map((u) => [u.cite_id, { ...u, work_id: v.work_id }]))) });
+const indexed = (g) => ({ ...g, byId: { volumes: new Map(g.manifest.volumes.map((v) => [v.work_id, v])) }, unitOf: new Map(g.manifest.volumes.flatMap((v) => v.units.map((u) => [u.cite_id, { ...u, work_id: v.work_id, position: v.order * 1000 + v.units.indexOf(u) }]))) });
 
-test("reveal: a thing exists from its first volume and its text is safe after its last", () => {
+test("told: from the first part of the book that a record cites to the last, in reading order", () => {
   const g = indexed(tiny());
-  assert.deepEqual(S.revealOf(g, { refs: ["two-end", "one-1"] }), { exists: "First Book", text: "Second Book" });
-  assert.deepEqual(S.revealOf(g, { refs: ["one-1"] }), { exists: "First Book", text: "First Book" });
-  assert.deepEqual(S.revealOf(g, { refs: ["one-1"], reveal_work_id: "two" }), { exists: "First Book", text: "Second Book" });
-  assert.equal(S.revealOf(g, { refs: ["elsewhere"] }), null);
+  assert.deepEqual(S.toldOf(g, { refs: ["two-end", "one-2", "two-1"] }), { from: "one/c2", through: "two/end" });
+  assert.deepEqual(S.toldOf(g, { refs: ["one-1"] }), { from: "one/c1" }, "through is left out when it equals from");
+  assert.equal(S.toldOf(g, { refs: ["elsewhere"], work_ids: ["one"], locator: "Ch. 1" }), null, "research tells nothing");
+  assert.equal(S.toldOf(g, {}), null);
+  // A disguise is told where it falls, and the record says so itself.
+  assert.deepEqual(S.toldOf(g, { refs: ["one-1", "two-end"], told: { from: "two/end" } }), { from: "two/end" });
+  // A list of names in front of the story tells nothing yet, unless nobody else does.
+  Object.assign(g.unitOf.get("one-1"), { kind: "glossary" });
+  assert.deepEqual(S.toldOf(g, { refs: ["one-1", "two-1"] }), { from: "two/c1" });
+  assert.deepEqual(S.toldOf(g, { refs: ["one-1"] }), { from: "one/c1" });
+  // One volume is told by chapter too.
   g.manifest.volumes.pop();
-  assert.equal(S.revealOf(g, { refs: ["one-1"] }), null, "one volume has nothing to hold back");
+  assert.deepEqual(S.toldOf(g, { refs: ["one-2"] }), { from: "one/c2" });
+});
+
+test("a caption is told where its record begins, or else in the volume given for it", () => {
+  const g = S.loadSourceGroup(G), sheet = g.sheets[FIRST], [place] = sheet.scope.place_ids.map((id) => g.byId.places.get(id));
+  const texts = [place.name, "Words of the plate", "A title nobody dated"], own = { ...sheet, sheet_id: "x", scope: { place_ids: [place.id] }, tours: [], wording: { captions: { plate: texts[1] }, volumes: { "crown-of-shadows": ["plate"] } } };
+  const places = { settlements: {}, titles: Object.fromEntries(texts.map((t) => [t, [1, 1, 0, 9]])) };
+  S.tagSheet({ ...g, sheets: { x: own } }, "x", { geography: { chart: "land", sources: [] }, places });
+  assert.deepEqual(places.told, { [place.name]: S.toldOf(g, place).from, [texts[1]]: "crown-of-shadows" });
+  assert.deepEqual(places.about[place.name].told, S.toldOf(g, place));
+  // A caption can be told by a record too, and then that has the word.
+  const event = g.chronology.events.find((e) => S.toldOf(g, e).from.startsWith("dominion/"));
+  Object.assign(own.wording, { tells: { plate: event.id } });
+  S.tagSheet({ ...g, sheets: { x: own } }, "x", { geography: { chart: "land", sources: [] }, places });
+  assert.equal(places.told[texts[1]], S.toldOf(g, event).from);
 });
 
 test("locators are read against the units and pages of their volume", () => {
@@ -381,7 +407,7 @@ test("the guard finds visual keys, SVG paths and colours, and lets real places t
 test("sheets carry the ids and evidence of their records", () => {
   for (const group of groups) {
     const g = S.loadSourceGroup(group);
-    const titles = new Set(g.manifest.volumes.map((v) => v.title));
+    const positions = new Set(g.manifest.volumes.flatMap((v) => [v.work_id, ...v.units.map((u) => `${v.work_id}/${u.unit}`)]));
     const known = new Set([g.geography, g.chronology, g.entities, g.itineraries, g.structures].flatMap((part) => [...JSON.stringify(part).matchAll(/"id":"([^"]+)"/g)].map((m) => m[1])));
     for (const id of Object.keys(g.sheets)) {
       const geography = read(path.join(ROOT, "data", id, "geography.json"));
@@ -391,11 +417,13 @@ test("sheets carry the ids and evidence of their records", () => {
         for (const n of line.refs) assert.ok(geography.sources[n], `${id}: citation ${n}`);
       }
       for (const e of geography.events || []) for (const place of e.place_ids || []) assert.ok(g.byId.places.has(place), `${id} ${e.id} ${place}`);
-      const marked = [...(geography.nodes || []), ...(geography.edges || []), ...(geography.events || []), ...(geography.chart === "diagram" ? geography.spec : [])].filter((r) => r.reveal);
-      if (titles.size > 1 && (geography.nodes || geography.events)) assert.ok(marked.length, `${id} reveals nothing by volume`);
-      for (const r of marked) assert.ok(titles.has(r.reveal), `${id}: ${r.reveal} is no volume`);
-      if (titles.size === 1) assert.equal(marked.length, 0, `${id} has one volume`);
-      const names = read(path.join(ROOT, "data", id, "places.json")).ids || {};
+      const places = read(path.join(ROOT, "data", id, "places.json")), books = read(path.join(ROOT, "data", id, "map.json")).books.map((file) => read(path.join(ROOT, "data", id, file)));
+      const cited = [...["nodes", "unions", "edges", "events"].flatMap((kind) => geography[kind] || []), ...(geography.chart === "diagram" ? geography.spec.filter((m) => m.id && m.refs) : []), ...books.flatMap((b) => b.routes.flatMap((r) => r.visits || []))];
+      // Whatever cites the book says where in it, by chapter, also when there is only one volume.
+      for (const r of cited) assert.match(r.told?.from || "", /\//, `${id}: ${r.id || r.note} is told nowhere`);
+      for (const at of [...cited.flatMap((r) => [r.told.from, r.told.through]), ...Object.values(places.about || {}).flatMap((a) => [a.told?.from, a.told?.through]), ...Object.values(places.told || {})].filter(Boolean)) assert.ok(positions.has(at), `${id}: ${at} is no part of the book`);
+      assert.doesNotMatch(JSON.stringify([geography.nodes, geography.edges, geography.events, places]), /"reveal(?:_from)?":/, id);
+      const names = places.ids || {};
       // A room of a cutaway may be known by what happens in it, or by who is there.
       for (const place of Object.values(names)) assert.ok(known.has(place), `${id} ${place}`);
     }

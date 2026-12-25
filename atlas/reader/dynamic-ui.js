@@ -314,36 +314,7 @@
     };
   }
 
-  // Suggested views and lenses are named after what the whole work reveals.
-  // Part-way through a series only the neutral ones are offered.
   function describeDynamicControls(worldObj = MR.data) {
-    const ctrl = controlsFor(worldObj);
-    if (!ctrl || !worldObj._from) return ctrl;
-    const g = worldObj.geography;
-    const named = (list, all) => list?.filter((x) => (all || []).find((y) => y.id === x.id)?.label);
-    const kept = { ...ctrl, presets: [] };
-    if (g.chart === "timeline") {
-      // An id can tell what its hidden name did, so nothing is named after one.
-      kept.phases = ctrl.phases?.filter((p) => p.isPrologue ? g.clock?.prologue?.label : (g.clock?.phases || []).some((y) => y.label === p.label));
-      kept.hasPhases = kept.phases?.length > 0;
-    }
-    if (g.chart === "genealogy") {
-      kept.panels = named(ctrl.panels, g.bands);
-      // Without stated eras the drawing would sort everybody into its own.
-      if (!g.dynamic?.eras?.length) {
-        kept.eras = [];
-        kept.modes = ctrl.modes?.filter((m) => m.id !== "era");
-      }
-    }
-    if (g.chart === "diagram") {
-      kept.modes = ctrl.modes?.slice(0, 1);
-      kept.lenses = [];
-      kept.scrubber = null;
-    }
-    return kept;
-  }
-
-  function controlsFor(worldObj) {
     if (!MR.isDynamicChart(worldObj)) return null;
     const geo = worldObj.geography;
     const ch = geo.chart;
@@ -2174,7 +2145,7 @@
           MR.setBooks?.(allMatched, { fromPreset: true });
           base.activeBooks = allMatched.filter((b) => b.unit !== "overview").map((b) => b.title);
         } else {
-          base.activeBooks = MR.data._from ? [] : [...rawBooks];
+          base.activeBooks = [...rawBooks];
         }
       } else if (MR.selectedBooks?.length) {
         // A bare event following a book preset must clear the old drawer
@@ -2192,17 +2163,17 @@
       }
       if (params.actor) {
         const resolved = resolveOptionByIdOrWord(ctrl?.actors || [], params.actor, (a) => a.id, (a) => a.label);
-        base.actor = resolved || (MR.data._from ? null : String(params.actor));
+        base.actor = resolved || String(params.actor);
       }
       const rawPhase = params.phase ?? params.phaseId;
       if (rawPhase) {
         const resolved = resolveOptionByIdOrWord(ctrl?.phases || [], rawPhase, (p) => p.id, (p) => p.label);
-        base.phaseId = resolved || (MR.data._from ? null : String(rawPhase));
+        base.phaseId = resolved || String(rawPhase);
       }
       const rawLoop = params.loop ?? params.loopId;
       if (rawLoop) {
         const resolved = resolveOptionByIdOrWord(ctrl?.loops || [], rawLoop, (l) => l.id, (l) => l.label);
-        base.loopId = resolved || (MR.data._from ? null : String(rawLoop));
+        base.loopId = resolved || String(rawLoop);
       }
       const rawLinks = params.links ?? params.linkFilter;
       if (rawLinks && ["all", "causal", "temporal", "none"].includes(rawLinks)) {
@@ -2211,7 +2182,7 @@
       const rawAlt = parseBoolParam(params.alt ?? params.variantDate);
       if (rawAlt !== undefined) base.variantDate = rawAlt;
       const rawTrace = params.trace ?? params.traceEventId;
-      if (rawTrace && !(MR.data._from && !MR.data.geography.events?.some((e) => e.id === rawTrace))) base.traceEventId = String(rawTrace);
+      if (rawTrace) base.traceEventId = String(rawTrace);
       const rawTracks = params.tracks ?? params.trackIds;
       if (rawTracks) {
         const arr = String(rawTracks)
@@ -2224,7 +2195,7 @@
       if (rawFit !== undefined) base.fitAxes = rawFit;
     } else if (ch === "genealogy") {
       const validModes = new Set(["atlas", "panel", "cone", "era"]);
-      if (params.mode && validModes.has(params.mode) && !(params.mode === "era" && MR.data._from && !ctrl?.eras?.length)) base.mode = params.mode;
+      if (params.mode && validModes.has(params.mode)) base.mode = params.mode;
       const rawPanel = params.panel ?? params.panelId;
       if (rawPanel) {
         const resolved = resolveOptionByIdOrWord(ctrl?.panels || [], rawPanel, (p) => p.id, (p) => p.label);
@@ -2469,7 +2440,6 @@
     const person = MR.lookupPerson?.(node.name);
     for (const n of new Set([node, ...(person?.node?.id === node.id ? person.account || [] : [])])) {
       add(n.name);
-      add(n._name);
       for (const rn of n.routeNames || []) add(rn);
       for (const fm of n.forms || []) add(fm.name);
     }
@@ -2492,7 +2462,7 @@
   // A figure is what a card stands for, whichever sheet the card is on.
   function figureOf(source) {
     const names = source.at && source.name && MR.data.geography.nodes ? canonicalNamesForNode(source)
-      : new Set([source.name, source._name, source.label, ...(source._names || [])].filter(Boolean).flatMap((n) => [fold(n), ...slashParts(n)]));
+      : new Set([source.name, source.label, ...(source._names || [])].filter(Boolean).flatMap((n) => [fold(n), ...slashParts(n)]));
     return { entity_id: idsOf(source), names, id: source.id, label: source.name || source.label || source.title };
   }
 
@@ -2504,7 +2474,7 @@
 
   function journeysOf(figure, w) {
     return (w.books || []).flatMap((book, bookIdx) => book.routes
-      .filter((r) => !r.members && matches(figure, r, [r.name, r._name].filter(Boolean)))
+      .filter((r) => !r.members && matches(figure, r, [r.name]))
       .map((route) => ({ book, bookIdx, route })));
   }
 
@@ -2578,7 +2548,7 @@
     const byId = nodes.filter((n) => sharesId(figure, n));
     if (byId.length) return byId[0];
     const named = nodes.filter((n) => !(figure.entity_id.length && idsOf(n).length) &&
-      [n.name, n._name, ...(n.routeNames || [])].some((x) => figure.names.has(fold(x))));
+      [n.name, ...(n.routeNames || [])].some((x) => figure.names.has(fold(x))));
     return named.length === 1 ? named[0] : null;
   }
 

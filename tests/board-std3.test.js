@@ -160,7 +160,7 @@ test("a board is built from its sources, cited and opened", () => {
     assert.ok(oath.note && oath.locator && oath.refs.length && oath.tint === "teal");
     // The meaning stays in the file, so a colour changed there by hand no longer compiles.
     assert.equal(oath.means, "oath");
-    const recoloured = structuredClone(built.geography.spec).map(({ entity_id: _, reveal: __, ...m }) => m); recoloured.find((m) => m.id === "oath-alvit").tint = "red";
+    const recoloured = structuredClone(built.geography.spec).map(({ entity_id: _, told: __, ...m }) => m); recoloured.find((m) => m.id === "oath-alvit").tint = "red";
     assert.throws(() => engine.read(recoloured, "board", built.geography.sources.length), /is red and means "Oath", which is teal in the key/);
     // One ribbon and one dot leave most of the plate bare, and the review will not have that.
     assert.throws(() => writeBoard(path.join(dir, "refused"), built), /was not written:[\s\S]*Bare ground/);

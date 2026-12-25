@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks that every sheet of a series calls its volumes by the same titles, in
-// the order that volumes.json states. The site does not load it.
+// the order that volumes.json states. The site loads neither file.
 //
 //   node atlas/reader/series-check.js [series title | 1/4]
 //
@@ -11,8 +11,8 @@ const { series } = require("./progress");
 const dated = w => (w.books || []).filter(b => b.unit !== "overview");
 
 // Every volume title is the one the series states, letter for letter. A title
-// that differs on one sheet would make a second volume, and a section that is
-// not marked as an overview would make a last one that unlocks everything.
+// that differs on one sheet would make a second volume, and so would a
+// section that is not marked as an overview.
 function volumeFaults(worlds, stated) {
   const title = worlds[0].title;
   const order = series.readingOrder(worlds);
@@ -25,13 +25,6 @@ function volumeFaults(worlds, stated) {
     if (w.geography?.chart !== "genealogy") for (const b of dated(w)) {
       const lone = dated(w).length === 1 && b.title === w.title;
       if (!known(b.title) && !lone) faults.push(`${w.id}: “${b.title}” is not a volume of ${title}. Use a title from volumes.json, or mark a section with "unit": "overview".`);
-    }
-    const g = w.geography || {};
-    for (const key of ["nodes", "edges", "unions", "events", "links", "spans", "ribbons", "spec", "annotations", "vignettes"]) for (const x of Array.isArray(g[key]) ? g[key] : []) {
-      for (const field of ["reveal", "reveal_from"]) if (x[field] !== undefined && !known(x[field]))
-        faults.push(`${w.id}: ${x.name || x.title || x.id || key} has ${field} “${x[field]}”, which is not a volume of ${title}.`);
-      if (known(x.reveal ?? "") && known(x.reveal_from ?? "") && series.place(list, x.reveal_from) > series.place(list, x.reveal))
-        faults.push(`${w.id}: ${x.name || x.title || x.id || key} is first shown after all of it is told.`);
     }
   }
   if (!faults.length && order.join("\n") !== list.join("\n")) faults.push(`${title}: the reader would list ${JSON.stringify(order)}, and volumes.json says ${JSON.stringify(list)}.`);

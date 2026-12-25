@@ -89,6 +89,29 @@
       },
       "additionalProperties": false
     },
+    "position": {
+      "description": "A volume, or a unit of it: crown-of-shadows, crown-of-shadows/ch38. Paragraphs stay out of public files.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(/[a-z0-9-]+)?$"
+    },
+    "told": {
+      "description": "Where the book tells this. The build works it out from refs, so a record states it only where they give the wrong answer.",
+      "type": "object",
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "common.schema.json#/$defs/position",
+          "description": "The first place that tells the thing itself. For a disguise or a riddle, where the book discloses it."
+        },
+        "through": {
+          "$ref": "common.schema.json#/$defs/position",
+          "description": "The last place the wording rests on. Left out when it equals from."
+        }
+      },
+      "additionalProperties": false
+    },
     "allow": {
       "description": "Rules this record breaks on purpose, each with its reason. The checker fails when a reason is not needed.",
       "type": "object",
@@ -113,9 +136,9 @@
           "$ref": "common.schema.json#/$defs/text",
           "description": "Why a child has a second set of birth parents, or is an ancestor of a parent."
         },
-        "reveal": {
+        "told": {
           "$ref": "common.schema.json#/$defs/text",
-          "description": "Why the wording is safe before a volume its locator names."
+          "description": "Why the citations do not show where the book tells this."
         },
         "order": {
           "$ref": "common.schema.json#/$defs/text",

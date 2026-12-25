@@ -541,7 +541,7 @@ function generate(outBase) {
     books: ["book-01.json"],
   };
 
-  tagSheet(group, SHEET_ID, { geography, places });
+  tagSheet(group, SHEET_ID, { geography, places, books: [book01] });
   writeJSON(path.join(outDir, "map.json"), mapDoc);
   writeJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);

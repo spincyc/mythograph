@@ -64,7 +64,7 @@ Books break rules. A man may be his own ancestor, and an owner may lose a ring t
 | `people` | a visit | a traveller who is not in its scene |
 | `join` | a change of owner | a start that is not where the last step ended |
 | `parents` | a union or tie | a second set of birth parents, or a child who is his own ancestor |
-| `reveal` | most records | a locator that names a later volume than the record is shown from |
+| `told` | most records | [a place of its own](#where-a-thing-is-told), where the citations give the wrong one |
 | `order` | an event or a visit | a step back in time: a clock that runs back, or a visit whose scene happens before the last one |
 | `cites` | most records | more than six cited chapters of which the locator names fewer than half |
 
@@ -105,18 +105,16 @@ era: id order? label dates note? kind? t0? t1? locator? refs? allow?
 house: id name kind era_id? period? world? note locator refs allow?
 entity: id name aliases? route_names? epithet? kind house_id? world era_id? era_order? era_span?
     generation? period? dates? role_summary physical_and_visual_motifs? fate? major? note? locator
-    refs certainty? witness? forms? volume_states? reveal_work_id? allow?
+    refs certainty? witness? forms? volume_states? told? allow?
     # route_names: Names of routes that follow this person.
     # witness: The person whose word is the only support.
     # forms: Names, masks and shapes the same one takes.
     # volume_states: What changes from volume to volume.
-    # reveal_work_id: Overrides the volume after which the wording is safe to show.
-form: name kind context era_id? era_order? period? certainty witness? refs
+form: name kind context era_id? era_order? period? certainty witness? refs told? allow?
 state: work_id note epithet? status? refs
-union: id partner_ids child_ids? kind label? dates? note locator refs certainty? witness?
-    reveal_work_id? allow?
-relationship: id from_id to_id kind layer? label note locator refs certainty? witness?
-    reveal_work_id? allow?
+union: id partner_ids child_ids? kind label? dates? note locator refs certainty? witness? told?
+    allow?
+relationship: id from_id to_id kind layer? label note locator refs certainty? witness? told? allow?
 shared: name ids
 
 geography.json: version theaters places connections regions named_features? named_roads?
@@ -126,7 +124,7 @@ theater: id name climate? scale_clues? elevation_layers lighting_and_atmosphere?
 layer: id name relative_position description rank? time_rate?
 place: id name aliases? theater_id also_theater_ids? layer_id? within_id? kind estimated
     visited_in_text major? real_geo? spatial_clues? material_and_architectural_description? note
-    locator refs certainty? witness? reveal_work_id? allow?
+    locator refs certainty? witness? told? allow?
     # within_id: The place this one is part of.
     # estimated: True when the text gives no firm position.
 connection: id from_id to_id mode? directed break? duration_or_distance? elevation_transition?
@@ -151,7 +149,7 @@ visit: id seq work_id? place_id theater_id? scene_id? label locator note refs li
 
 scenes.json: version scenes
 scene: id work_id unit order story_order title place_id? place_ids? no_place? other_places?
-    entity_ids? locator refs reveal_work_id? allow?
+    entity_ids? locator refs told? allow?
     # unit: A unit of that volume.
     # order: Place in the telling.
     # place_id: Where it mainly happens. Needed when place_ids has more than one.
@@ -165,7 +163,7 @@ era: id label dates kind t0 t1 summary? note? refs?
 track: id label sublabel? kind description?
 span: id label t0 t1 kind track_id era_id? work_ids entity_ids? note locator refs allow?
 event: id scene_id name reading_order story_order calendar_date t era_id track_id kind work_ids
-    people? major? note locator refs certainty? witness? reveal_work_id? allow?
+    people? major? note locator refs certainty? witness? told? allow?
     # t: Position on the story clock.
 person: entity_id? label? role?
     # label: For someone who has no record.
@@ -188,11 +186,11 @@ system: id name category textual_mechanics material_and_emblem_description? note
 lens: id label note? refs?
 item: id name title? label? text? category scene_id? entity_ids? work_ids? lens_ids? hypothesis_ids?
     only_hypothesis_id? hide_hypothesis_id? highlight_hypothesis_id? custody_chain_ids? thread_ids?
-    note locator refs certainty? witness? reveal_work_id? allow? ext?
+    note locator refs certainty? witness? told? allow? ext?
     # entity_ids: Whose thing it is, or who it is about.
     # ext: The one open object: what only this group needs.
 link: id from_id to_id kind name? label? note? lens_ids? hypothesis_ids? only_hypothesis_id?
-    focus_item_id? work_ids? locator? refs certainty? witness? reveal_work_id? allow?
+    focus_item_id? work_ids? locator? refs certainty? witness? told? allow?
 
 research.json: version layer summary? findings
 finding: id kind title? note real_geo? refs
@@ -245,12 +243,40 @@ These are never typed in, so they cannot go stale. All are in [`tools/kit/source
 | `loadSourceGroup(group)` | Every file, with an index for each kind of record in `byId`. |
 | `unitCoverage(g)` | For each chapter, which files cite it. |
 | `sliceSource(g, { work_ids })` | The part of a group that rests on those volumes. |
-| `revealOf(g, record)` | `{ exists, text }`: the first and the last volume that a record cites. |
+| `toldOf(g, record)` | `{ from, through }`: [where the book tells a record](#where-a-thing-is-told). |
 | `sheetBooks(g, sheetId)`, `sheetTours(g, sheetId)` | The journeys and tours one sheet draws. |
 | `sheetWords(g, sheetId)` | `say(key)` and `road(id)`: a sheet’s captions and road names. |
-| `tagSheet(g, sheetId, docs)` | Puts ids, evidence and `reveal` on a finished sheet. [The fields](maps.md#keys-into-sources) are in the map specification. |
+| `tagSheet(g, sheetId, docs)` | Puts ids, evidence and `told` on a finished sheet. [The fields](maps.md#keys-into-sources) are in the map specification. |
 
-The build works out both from the citations, in reading order, for the reader’s choice of volumes. Nobody sets them by hand or words a note for them.
+## Where a thing is told
+
+`told` says where in the book a record is told: `{ "from": "black-sun-rising/ch03", "through": "crown-of-shadows/ch38" }`. It describes the book and hides nothing.
+
+- A position is a volume, `crown-of-shadows`, or a unit of it, `crown-of-shadows/ch38`. The finest one that is known is written. Paragraph numbers stay in the private repository.
+- `from` is the first place that tells the thing itself. For a secret identity, a disguise or the answer to a riddle, that is where the book discloses it.
+- `through` is the last place the wording rests on. It is left out when it equals `from`.
+- Positions follow the reading order: the `order` of the volumes in the manifest, then the order of their `units`. A single book has them too, by chapter.
+
+`toldOf` works it out from `refs`, and nobody types it. The first unit cited is `from` and the last is `through`. A unit of the kind `glossary`, a list of names that may stand in front of a volume, is `from` only when the record cites nothing else. Outside research does not count, so a record without citations to the book has no `told`. A form with citations of its own has its own `told`, and a mask and the face under it can differ.
+
+A record states its own `told` only where the citations give the wrong answer, and says why in `allow.told`. This is for a tie whose first chapter shows only the disguise:
+
+```json
+"told": { "from": "crown-of-shadows/ch38" },
+"allow": { "told": "Chapter 5 shows the stranger, and only chapter 38 says who it is." }
+```
+
+On a finished sheet every person, tie, event, clickable mark and stop carries its `told`, and so do the names and captions of a map ([the fields](maps.md#keys-into-sources)). A caption takes the `from` of its record. Without a record it takes the volume that `wording.volumes` gives, and then it is only a volume. To ask for the state of the story at chapter N, compare N with these positions. Nothing else is needed.
+
+### A reading position, later
+
+The reader once had a control, “I have read up to…”, that hid later volumes. It was taken out, because it cut the pictures and nobody had written down what it should do. The code is at commit `53c4225f`, in `atlas/reader/progress.js`. Nothing in the reader uses `told` now. Whoever specifies such a feature will have to decide:
+
+- **What it does.** Hiding things leaves holes in a picture. Showing the state of the story at a chapter may be better: who is alive, who holds what, how far each journey has come.
+- **How fine it is.** The data goes by chapter, so a single novel can have it too.
+- **What comes before its chapter.** A name, a disguise, a portrait and a painted part each need an answer. A form has its own `told`. A painted part names a journey or a volume (`belongs`) and has no position of its own.
+- **Which sheets hold still.** A cutaway or a board may show one moment, or lose its meaning when parts are missing.
+- **What older sheets do.** A sheet without sources knows only the volume, by `books[].title`.
 
 ## What the checker checks
 
@@ -268,7 +294,8 @@ The build works out both from the citations, in reading order, for the reader’
 - An event lies in the years of its era. Its people are those of its scene.
 - A visit is at a place of its scene, or at one inside or around it (`within_id`), and the traveller is in the scene.
 - In a chain of owners, each step starts with whoever the last one ended with.
-- No locator names a volume that comes after the one from which the record is shown.
+- `refs` reach as far as the locator does, to the volume at least, so that `told` is right. A record whose locator names a chapter cites a chapter.
+- A `told` that a record states itself names places that exist, runs forward, says something the citations do not, and has a reason. The checker prints how many records have a `told` and what kind the others are.
 - Every text on a sheet stands in the sources, whatever its key. Only keys that no reader sees are left out, and those are listed in the checker. A renderer may not type a name or a note, in any kind of quotes.
 - A generator reads only the sources, never a finished sheet in `data/`. Running it again gives the bytes that are there.
 - No file holds a local path, an ebook file name or a hash.

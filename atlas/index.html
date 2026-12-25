@@ -45,7 +45,7 @@
       </div>
       <div class="banner-meta">
         <p id="corpusStats" class="corpus-stats"></p>
-        <p class="spoilers"><svg aria-hidden="true"><use href="#info-icon"/></svg>Readings cover entire works. In a series, set how far you have read and the rest stays hidden.</p>
+        <p class="spoilers"><svg aria-hidden="true"><use href="#info-icon"/></svg>Every sheet tells the whole story.</p>
       </div>
     </section>
 
@@ -165,14 +165,6 @@
             <svg><use href="#panel"/></svg>
           </button>
         </div>
-      </div>
-      <div id="readThrough" class="read-through" hidden>
-        <h2 id="readTitle">I have read up to…</h2>
-        <details id="readMenu">
-          <summary id="readVolume" aria-describedby="readTitle readNote"></summary>
-          <div id="readChoices" role="radiogroup" aria-labelledby="readTitle"></div>
-        </details>
-        <p><span id="readNote"></span> <button id="readAll" class="quiet" type="button" hidden>Show everything</button></p>
       </div>
       <div class="drawer-scroll">
         <div id="paneExplore" class="drawer-pane" role="tabpanel" aria-labelledby="tabExplore">
@@ -363,12 +355,11 @@
     </aside>
 
     <button id="drawerToggle" class="float-btn" type="button" hidden title="Open controls (B)" aria-label="Open controls">
-      <svg aria-hidden="true"><use href="#panel"/></svg><span>Contents</span><span id="readPill" class="read-pill" hidden></span>
+      <svg aria-hidden="true"><use href="#panel"/></svg><span>Contents</span>
     </button>
 
     <div id="startRow">
       <a id="startPill" class="float-btn scene-link" hidden></a>
-      <button id="spoilerPill" class="float-btn" type="button" hidden title="Choose how far you have read">Still reading? Hide later volumes</button>
     </div>
 
     <button id="navBackPill" class="nav-back-pill" type="button" hidden title="Return to previous sheet (Alt+Left)" aria-label="Return to previous sheet">
@@ -382,15 +373,6 @@
       <button id="hideVisit" type="button" aria-label="Close visits"><svg aria-hidden="true"><use href="#cross"/></svg></button>
       <h4 id="visitName"></h4>
       <div id="visits"></div>
-    </div>
-
-    <div id="closedSheet" role="note" hidden>
-      <div>
-        <h2 id="closedTitle">This sheet can wait</h2>
-        <p id="closedNote"></p>
-        <button id="closedChoose" class="quiet-btn" type="button" hidden>Choose a volume</button>
-        <button id="closedAll" class="quiet-btn" type="button">Show everything</button>
-      </div>
     </div>
 
     <div id="dock" hidden>

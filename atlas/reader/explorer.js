@@ -335,8 +335,7 @@
     btn.setAttribute("aria-label", (on ? "Hide " : "Show ") + lbl);
   }
 
-  function selectWorld(sheet) {
-    const item = MR.shown(sheet);
+  function selectWorld(item) {
     MR.releaseCatalogueMemory();
     MR.stopPlayback();
     MR.stopDynamicPlay?.();
@@ -385,7 +384,6 @@
 
     MR.activePlace = "";
     MR.renderOpening?.(MR.data);
-    renderReadThrough();
     MR.renderPlaces?.();
     $("realm").textContent = MR.data.name;
     $("stage").classList.toggle("stellar", MR.data.geography.chart === "stars");
@@ -615,90 +613,6 @@
     });
   }
 
-  // ── "I have read up to…" ──
-
-  function renderReadThrough() {
-    const box = $("readThrough");
-    const order = MR.readingOrder();
-    box.hidden = order.length < 2;
-    $("spoilerPill").hidden = box.hidden || Boolean(MR.readThrough());
-    if (box.hidden) return;
-    const read = MR.readThrough();
-    const everything = `Everything (all ${order.length} volumes)`;
-    $("readVolume").textContent = !read ? everything : read.unknown ? "Choose a volume" : `${read.index + 1} · ${read.volume}`;
-    // Keep the list in place while the arrow keys move through it.
-    const key = order.join("\n");
-    const list = $("readChoices");
-    if (list.dataset.order !== key) {
-      list.dataset.order = key;
-      list.innerHTML = ["", ...order.slice(0, -1)].map((t, i) =>
-        `<label><input type="radio" name="readUpTo" value="${esc(t)}"><i>${i || ""}</i><span>${esc(t || everything)}</span></label>`).join("");
-    }
-    for (const input of list.querySelectorAll("input")) input.checked = input.value === (read?.volume || "");
-    box.classList.toggle("is-on", Boolean(read));
-    $("readNote").textContent = read?.unknown
-      ? `“${read.volume}” is no longer in this list.`
-      : read ? `Later volumes are hidden on every sheet and in search.`
-      : "Choose a volume to hide everything after it.";
-    $("readAll").hidden = !read;
-    MR.syncReadPill?.(read);
-    const closed = $("closedSheet");
-    closed.hidden = !MR.data._closed;
-    if (MR.data._closed) {
-      const chart = MR.data.geography.chart;
-      $("closedChoose").hidden = !read.unknown;
-      $("closedTitle").textContent = read.unknown ? "How far have you read?" : "This sheet can wait";
-      $("closedNote").textContent = read.unknown
-        ? `You had read as far as “${read.volume}”, and that name is no longer in this series. Choose again, so that nothing is given away.`
-        : `You have read as far as ${read.volume}. ` + (MR.data._opensWith ? `This sheet is about ${MR.data._opensWith}, and it opens once you have read that far.`
-          : MR.data.books.length || ["timeline", "genealogy"].includes(chart)
-          ? "Too little of this sheet is safe to show yet."
-          : "This sheet looks back over later volumes, so it stays closed for now.");
-    }
-  }
-
-  // Redraw the open sheet for a new point in the series. The journey and
-  // volumes stay chosen when the reader has reached them.
-  function readUpTo(volume) {
-    const title = MR.data.title;
-    const before = MR.readThrough(title)?.volume || "";
-    if ((volume || "") === before) return;
-    MR.saveReadThrough(title, volume);
-    redrawForReader();
-  }
-
-  function redrawForReader() {
-    const kept = MR.selectedBooks.map((b) => b.title);
-    const sheet = MR.worldsById.get(MR.data.id);
-    const camera = MR.getCameraView?.();
-    const tab = MR.inspectorTab;
-    // A return address can name a card that has just been hidden.
-    MR.clearNavReturnStack?.();
-    renderer.clearCaches?.();
-    map.clearGeomCache?.();
-    trips.clearSegCache?.();
-    MR.lastGeom = null;
-    MR.lastGeomKey = "";
-    MR.shelfItems = MR.shelfItems.map(MR.shown);
-    MR.indexPeople(MR.shelfItems);
-    $("callout").hidden = true;
-    MR.commitReading(() => {
-      selectWorld(sheet);
-      selectSeries(MR.activeSeries, kept);
-      setInspectorTab(tab);
-      if (camera) MR.applyCameraView?.(camera);
-    });
-    MR.a11y?.announce?.(MR.readThrough() ? `Showing the series up to ${MR.readThrough().volume}` : "Showing every volume");
-  }
-
-  // A limit set in one tab holds in every other tab that is open.
-  function followOtherTabs(e) {
-    if (e.key !== null && e.key !== MythographSeries.KEY) return;
-    MR.forgetReads();
-    // A sheet that is closed takes the new limit when it opens.
-    if (MR.data && !MR.dom.main.hidden && MR.shown(MR.data) !== MR.data) redrawForReader();
-  }
-
   async function openShelf(target, series = null, opts = {}) {
     const myToken = ++MR.navToken;
     const list = MR.shelves.get(target.title) || [target];
@@ -726,7 +640,7 @@
       MR.clearNavReturnStack?.();
     }
 
-    MR.shelfItems = list.map(MR.shown);
+    MR.shelfItems = list;
     MR.indexPeople(MR.shelfItems);
     MR.previousName = "";
     MR.activeSeries = "";
@@ -1298,23 +1212,6 @@
     }
 
     wireTablistKeyboard($("mapTabs"));
-    window.addEventListener("storage", followOtherTabs);
-    $("readChoices").onchange = (e) => readUpTo(e.target.value);
-    // A pointer has made its choice. The arrow keys may still be on their way.
-    $("readChoices").onclick = (e) => {
-      if (e.target.name !== "readUpTo" || !e.detail) return;
-      $("readMenu").open = false;
-      $("readVolume").focus({ preventScroll: true });
-    };
-    $("closedChoose").onclick = () => {
-      if (MR.dom.drawer.classList.contains("collapsed")) $("drawerToggle").click();
-      $("readMenu").open = true;
-      $("readChoices").querySelector("input[value]:not([value=''])")?.focus();
-    };
-    $("readAll").onclick = $("closedAll").onclick = () => {
-      readUpTo("");
-      $("readVolume").focus({ preventScroll: true });
-    };
   }
 
   MR.hasOpenPopover = hasOpenPopover;
@@ -1331,8 +1228,6 @@
   MR.selectSeries = selectSeries;
   MR.setVolumeOrder = setVolumeOrder;
   MR.twoOrders = twoOrders;
-  MR.readUpTo = readUpTo;
-  MR.followOtherTabs = followOtherTabs;
   MR.selectMap = selectMap;
   MR.openShelf = openShelf;
   MR.selectCompanion = selectCompanion;

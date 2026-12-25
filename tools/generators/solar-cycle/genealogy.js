@@ -795,7 +795,7 @@ function generate(outBase) {
     books: ["lineages.json"],
   };
 
-  tagSheet(group, SHEET_ID, { geography, places });
+  tagSheet(group, SHEET_ID, { geography, places, books: [book01] });
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), geography);
   writeCompactJSON(path.join(dir, "places.json"), places);
