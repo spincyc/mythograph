@@ -328,7 +328,8 @@ def plates(cameras, args, out):
                                               "deviceScaleFactor": 1, "mobile": False})
                     yield from camera.evaluating(f"document.querySelector('svg').setAttribute('viewBox', '{x:g} {y:g} {w:g} {h:g}')")
                     dest = yield from camera.shooting(out / f"{stem}{tail}.png")
-                    shots.append({"file": dest.name, "kind": "plate", **({} if fonts else {"problem": "a font did not load"})})
+                    # The box says that this is a piece, so that nobody measures it as if it were the plate.
+                    shots.append({"file": dest.name, "kind": "plate", **({"box": [x, y, w, h]} if tail.startswith("-crop-") else {}), **({} if fonts else {"problem": "a font did not load"})})
                 return shots
             return steps
 

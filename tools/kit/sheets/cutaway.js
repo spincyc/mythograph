@@ -205,7 +205,7 @@ function cutawaySheet(groupOrId, sheetOrId, layout = {}) {
   const files = Object.fromEntries(books.map((b, i) => [`book-${String(i + 1).padStart(2, "0")}.json`, b]));
   const built = {
     id, geography, places, passages: used, books: files, things, block: block.box, buildings: layout.buildings || [], figures, drawn, worlds: layout.worlds, data: { ...data, geography },
-    map: clean({ version: 1, id, name: data.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: layout.companion, geography: "geography.json", places: "places.json", passages: used.length ? "passages.json" : undefined, books: Object.keys(files) }),
+    map: clean({ version: 1, id, name: data.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: layout.companion ?? sheet.companion, geography: "geography.json", places: "places.json", passages: used.length ? "passages.json" : undefined, books: Object.keys(files) }),
   };
   const wrong = [...faults({ id, name: data.name, note: geography.note, sources: geography.sources, geography, places, passages: used, books }), ...misdrawn(built)];
   if (wrong.length) throw new Error(`${id} was not built:\n  - ${wrong.join("\n  - ")}`);

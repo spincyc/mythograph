@@ -164,10 +164,11 @@ function checkReferences(g, docs, report) {
   const known = new Set(Object.values(targets).flatMap((map) => [...map.keys()]));
   for (const sheet of Object.values(g.sheets)) {
     for (const id of Object.keys(sheet.node_kinds || {})) if (!g.byId.entities.has(id)) report.fail(`sheets/${sheet.sheet_id}: node_kinds names ${id}, which is no entity`);
+    const stops = new Set((sheet.tours || []).flatMap((tour) => tour.stops.map((stop) => stop.id)));
     for (const [table, texts] of Object.entries(sheet.wording || {})) {
       // The keys of these are captions. The builders refuse one that does not stand on the sheet.
       if (table === "captions" || table === "volumes") continue;
-      for (const id of table === "tells" ? Object.values(texts) : Object.keys(texts)) if (!known.has(id)) report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
+      for (const id of table === "tells" ? Object.values(texts) : Object.keys(texts)) if (!known.has(id) && !(table === "tells" && stops.has(id))) report.fail(`sheets/${sheet.sheet_id}: wording.${table} words ${id}, which is no record`);
     }
   }
 }

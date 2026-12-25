@@ -29,3 +29,14 @@ test("a name under the ring gives way, stays in view and keeps to its own marker
   assert.ok(box[0] >= frame[0] && box[2] <= frame[0] + frame[2], `the name leaves the view: ${box}`);
   assert.ok(gap(box, [622, 500]) < gap(box, [606, 511]), "the name stands beside the marker of another place");
 });
+
+test("the words of a key begin where they are put, at every size of type", () => {
+  const at = [900, 600], map = geometry({ standard: 3, geography: { chart: "elevation" }, places: { titles: { "to be married": { at, size: 16, kind: "plain", align: "left" }, "born an Earnshaw": { at: [900, 640], size: 16, kind: "plain" } } } }, "key");
+  for (const scale of [1, 0.4]) {
+    const [left, middle] = labels.layout(styles.elevation.parchment, map.places, undefined, scale).titles;
+    assert.equal(left.start, 900);
+    assert.ok(Math.abs(left.aabb[0] - 900) < 1 && left.x > 900, `at ${scale} the words begin at ${left.aabb[0]}`);
+    assert.ok(middle.start === undefined && middle.x === 900);
+  }
+  assert.throws(() => geometry({ standard: 3, geography: { chart: "elevation" }, places: { titles: { a: { at, size: 16, kind: "plain", align: "right" } } } }, "key"), /align/);
+});

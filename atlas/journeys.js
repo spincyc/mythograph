@@ -354,6 +354,11 @@ const Journeys = ((map, labelsMod) => {
     return out;
   }
 
+  // Whose scenes are lit: those of every journey on show, and of the one that is followed only the scene
+  // of the stop that has been reached. With the full route all of them are.
+  function lit(routes, active, current) {
+    return routes.flatMap((r, i) => [r.name, ...(r.visits || []).filter((_, n) => current < 0 || (r._origIdx ?? i) !== active || n === current).map((v) => v.id)]);
+  }
   function keys(routes) {
     return [...new Set(routes.flatMap((r) => r.stops))];
   }
@@ -1509,6 +1514,7 @@ const Journeys = ((map, labelsMod) => {
     compute,
     overlay,
     keys,
+    lit,
     letter,
     color,
     dashFor,

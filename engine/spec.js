@@ -9,7 +9,8 @@ const { loadEngine, WORLD_W, WORLD_H } = require("./config");
 
 const defaultSpec = path.join(__dirname, "..", "data", "collection.json");
 const idPattern = /^[a-z][a-z0-9-]*$/;
-const visitTargetPattern = /^#([a-z][a-z0-9-]*)\?(event|item)=[a-z][a-z0-9-]*$/;
+// A stop can lead on to an event of a timeline, to a thing on a diagram, or to a stop of a tour on a painted sheet.
+const visitTargetPattern = /^#([a-z][a-z0-9-]*)\?(?:(event|item)=[a-z][a-z0-9-]*|visit=[a-z][a-z0-9-]*%2F[a-z][a-z0-9-]*)$/;
 const STAGES = ["note", "wip", "beta", "live", "off"];
 const BUILD_STAGES = {
   live: new Set(["live"]),
@@ -150,7 +151,7 @@ function book(source, at, title, places, chart, companion) {
           const dest = field + ".links[" + k + "]";
           record(link, dest, ["label", "hash"]);
           string(link.label, dest + ".label");
-          expect(visitTargetPattern.test(string(link.hash, dest + ".hash")), dest, "expected event or item link");
+          expect(visitTargetPattern.test(string(link.hash, dest + ".hash")), dest, "expected a link to an event, an item or a visit");
           return link;
         });
         return { id, place, label, locator, note, refs, links, ...(visit.told === undefined ? {} : { told: told(visit.told, field + ".told") }) };
@@ -261,9 +262,9 @@ function compileMap(input, at, owner, engine, options = {}) {
         expect(titles.has(title), at + ".geography.spec[" + i + "].books", "unknown volume " + title);
   }
   const travelers = new Set(books.flatMap((b) => b.routes.map((r) => r.name)));
-  // A mark belongs to a journey, or to the volume that first tells of it.
-  const volumes = new Set(books.map((b) => b.title));
-  for (const n of shape.geography.owners || []) expect(travelers.has(n) || volumes.has(n), at + ".geography.structures", "a mark belongs to " + n + ", which is no journey and no volume of this sheet");
+  // A mark belongs to a journey, to one stop of it, or to the volume that first tells of it.
+  const volumes = new Set(books.map((b) => b.title)), visits = new Set(books.flatMap((b) => b.routes.flatMap((r) => (r.visits || []).map((v) => v.id))));
+  for (const n of shape.geography.owners || []) expect(travelers.has(n) || visits.has(n) || volumes.has(n), at + ".geography.structures", "a mark belongs to " + n + ", which is no journey, no stop and no volume of this sheet");
   for (const [i, p] of shape.passages.entries())
     for (const n of p.names || []) {
       expect(travelers.has(n), at + ".passages[" + i + "].names", "unknown traveler " + n);

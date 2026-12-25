@@ -2641,7 +2641,7 @@ function geometry(spec, file, origin = file, options = {}) {
         if (town) expect(!hasStop(name), loc, "ambiguous stop");
         if (typeof v === "string" || (Array.isArray(v) && v.length === 2)) v = { at: v };
         if (!Array.isArray(v)) {
-          record(v, loc, town ? ["at", "offset", "major", "minZoom", "kind"] : ["at", "angle", "size", "kind", ...(spec.standard === 3 ? ["along", "wrap"] : [])]);
+          record(v, loc, town ? ["at", "offset", "major", "minZoom", "kind"] : ["at", "angle", "size", "kind", ...(spec.standard === 3 ? ["along", "wrap", "align"] : [])]);
           const xy = vertex(v.at, loc + ".at");
           if (town) {
             const offset = list(v.offset ?? [9, 4], loc + ".offset", 2, 2);
@@ -2655,10 +2655,12 @@ function geometry(spec, file, origin = file, options = {}) {
               v = mz > 1 ? [...xy, ...offset, maj, mz] : [...xy, ...offset, ...(maj ? [1] : [])];
             }
           } else {
-            // along sets a title on a curve; wrap breaks a caption into lines of so many letters.
+            // along sets a title on a curve; wrap breaks a caption into lines of so many letters; align "left" lets
+            // it begin at its point, as the words of a key do, where every other title has its middle there.
             const set = v.along !== undefined ? line(v.along, loc + ".along", 2) : null;
             if (v.wrap !== undefined) number(v.wrap, loc + ".wrap", 6, 60);
-            v = [...xy, v.angle ?? 0, v.size ?? 18, ...(Object.hasOwn(v, "kind") ? [v.kind] : []), ...(set || v.wrap ? [set, v.wrap] : [])];
+            expect(v.align === undefined || (v.align === "left" && !set), loc + ".align", 'the only other setting is "left", and not along a line');
+            v = [...xy, v.angle ?? 0, v.size ?? 18, ...(Object.hasOwn(v, "kind") ? [v.kind] : []), ...(v.align ? [set, v.wrap ?? null, v.align] : set || v.wrap ? [set, v.wrap] : [])];
             if (v.length > 5) {
               expect(typeof v[4] === "string", loc, "a title set along a line or wrapped needs a kind");
               curves.set(v, v.splice(5));

@@ -11,7 +11,9 @@ const { paletteFor, GROUPS, contrast, PAPERS } = require("../tools/kit/palette")
 const { cutawaySheet, misdrawn, beside, titleBox, clearTitle } = require("../tools/kit/sheets/cutaway");
 const { loadSourceGroup } = require("../tools/kit/source");
 const elevation = require("../atlas/render/elevation");
-const { structKinds } = require("../engine/geography");
+const labels = require("../atlas/render/labels");
+const { structKinds, geometry } = require("../engine/geography");
+const styles = require("../engine/styles").loadStyles();
 const A = F.engraved;
 const names = (choices) => (Array.isArray(choices) ? choices : Object.keys(choices));
 
@@ -126,6 +128,15 @@ test("words are light on dark ground and dark on light, with a thin edge", () =>
   // The review's complaint was a cream sticker 3.6 wide behind every name.
   for (const tone of [night, day]) assert.ok(tone.haloWidth < 2 && tone.haloOpacity < 1);
   assert.ok(contrast(night.halo, "#141a2c") < 1.5, "the edge of light words is as dark as the ground");
+});
+test("in ink, words on middle grey are light, and the lines of one caption share a tone", () => {
+  const ink = styles.elevation.ink, plate = (...facets) => ({ horizon: 960, structures: elevation.prepare({ standard: 3, structures: facets.map(([tint, y0, y1]) => ({ kind: "facet", tint, points: [[0, y0], [900, y0], [900, y1], [0, y1]] })) }).structures });
+  const at = [100, 100, 200, 120], under = (tint) => elevation.letterTone(ink, plate([tint, 0, 900]), at);
+  assert.ok(under("#4a4a4a").dark && !under("#ffffff").dark);
+  const places = geometry({ standard: 3, geography: { chart: "elevation" }, places: { titles: { "one two three": { at: [300, 300], size: 16, kind: "plain", wrap: 6 } } } }, "tone").places;
+  const geom = plate(["#20242c", 0, 303], ["#ffffff", 303, 900]), lines = Object.defineProperty([], "_letter", { value: (c, box) => elevation.letterTone(c, geom, box) });
+  const set = labels.layout(ink, places, undefined, 1, { lines }).titles;
+  assert.ok(set.length > 1 && new Set(set.map((t) => t.st.fill)).size === 1, `${set.map((t) => t.st.fill)}`);
 });
 
 test("a cutaway with the faults of the review is refused", () => {

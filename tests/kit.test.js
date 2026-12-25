@@ -29,6 +29,14 @@ test("a part can belong to journeys, and the compiler numbers them", () => {
   assert.ok(owners.length > 1 && owners.every((n) => travellers.includes(n)));
   assert.ok(structures.some((s) => s.of?.length > 1) && structures.every((s) => !s.of || s.of.every((n) => owners[n])));
 });
+test("the scene of one stop is lit only while the reader stands there, or on the full route", () => {
+  const { lit } = require("../atlas/journeys");
+  const at = (...ids) => ids.map((id) => ({ id })), ada = { name: "Ada", _origIdx: 3, visits: at("ada/one", "ada/two") }, ben = { name: "Ben", _origIdx: 5, visits: at("ben/one") };
+  assert.deepEqual(lit([ada], 3, 1), ["Ada", "ada/two"]);
+  assert.deepEqual(lit([ada], 3, -1), ["Ada", "ada/one", "ada/two"]);
+  assert.deepEqual(lit([ada, ben], 3, 0), ["Ada", "ada/one", "Ben", "ben/one"], "a second journey on show keeps all its scenes");
+  assert.deepEqual(lit([], -1, -1), []);
+});
 test.after(() => made.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true })));
 
 function elevation(part, what) {

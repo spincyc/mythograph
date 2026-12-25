@@ -430,7 +430,8 @@ const AtlasElevation = ((base, elevObjs) => {
   // Dark words on light ground and light words on dark, with an edge just thick
   // enough to part them from the drawing and never so thick that it reads as a label.
   function letterTone(c, geom, box) {
-    const g = groundUnder(c, geom, box), dark = g.light < 0.46; // where dark and light words stand out alike
+    // Where dark and light words stand out alike. On plain grey the eye needs light words longer than on a colour.
+    const g = groundUnder(c, geom, box), dark = g.light < (c.ink ? 0.62 : 0.46);
     const pale = c.ink ? "#ffffff" : c.dark ? c.pen : "#fbf0d6", deep = c.ink ? c.pen : c.dark ? c.fade : "#24170f";
     return { fill: dark ? pale : deep, halo: dark ? deep : pale, haloWidth: g.uneven > 0.09 ? 1.9 : 1.1, haloOpacity: g.uneven > 0.09 ? 0.85 : g.uneven > 0.03 ? 0.5 : 0.25, dark, ...g };
   }

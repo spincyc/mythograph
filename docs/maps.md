@@ -204,7 +204,7 @@ To give a route these addresses, add a `visits` array with one record per stop i
 
 - Give each visit a `route/visit` ID unique across all books and routes on the sheet. Each component starts with a lowercase ASCII letter and contains only lowercase ASCII letters, digits and hyphens.
 - Supply nonempty text for `label`, `locator` and `note`. On a timeline a stop may go without a `note`, because the event itself tells what happened. Each visit needs its own nonempty `refs` array of distinct zero-based indices into the containing book’s `sources`. The route keeps its separate references.
-- Optional `links` pair a nonempty `label` with a single timeline event (`#sheet?event=id`) or selectable diagram item (`#sheet?item=id`). Use the same letter, digit and hyphen rules for both IDs. The [compiler](../engine/spec.js) checks the format. Run `node tools/lint-canon.js` to check destinations in the default collection. A build that omits a companion sheet hides links to it.
+- Optional `links` pair a nonempty `label` with a single timeline event (`#sheet?event=id`), a selectable diagram item (`#sheet?item=id`) or a stop of a tour on another sheet (`#sheet?visit=route%2Fvisit`). Use the same letter, digit and hyphen rules for all of these IDs. The [compiler](../engine/spec.js) checks the format. Run `node tools/lint-canon.js` to check destinations in the default collection. A build that omits a companion sheet hides links to it.
 
 Routes without `visits` still support stepping through stops. Their stop numbers have no public visit URL. The reader shows visit evidence for a route from one book. When it combines the same route across several books, select the individual book to see its visit records.
 

@@ -30,7 +30,7 @@ Every figure and building takes `(x, y, options)`: the middle of the thing and t
 | `shape(points, kind, tint, hatch)` | One filled outline. Kinds: `masonry`, `cutaway`, `interior`, `roof`, `foundation`, `water`, `glass`, `metal`, `scaffold`. Hatches: `brick`, `diagonal`, `cross`, `horizontal`, `wave`. |
 | `line(points, weight, kind, minZoom)` | A stroke over everything. Kinds: `wall`, `shaft`, `deck`, `cable`, `rail`, `canal`, `guide`. |
 | `stroke(points, kind, tint)` | A line drawn as a thin shape, so later shapes cover it |
-| `belongs(journey, ...parts)` | Parts that light up when a reader chooses this journey, or one of a list, on a sheet with standard 3. It may also be the title of a volume: that says which one the parts come from, and nothing in the reader uses it now |
+| `belongs(journey, ...parts)` | Parts that light up when a reader chooses this journey, or one of a list, on a sheet with standard 3. With the id of a stop, `"tour/stop"`, they light up only at that stop, and with the full route. It may also be the title of a volume: that says which one the parts come from, and nothing in the reader uses it now |
 | `group(...parts)`, `place(part, x, y, { scale, flip, turn })` | Join parts; move one drawn about its own origin |
 | `box`, `ring`, `arc`, `turned`, `offset` | Point lists: a rectangle, an ellipse, part of one, a turned list, a parallel line |
 | `smooth(points, step, closed)`, `rough(points, { amp, seed })` | A curve through points; an outline made ragged |

@@ -252,7 +252,7 @@ function checkVisitLinks(book, at, worlds, chapters, errors) {
           errors.push(`${where} invalid visit target ${hash}`);
           continue;
         }
-        const kind = match[2] === "event" ? "timeline" : "diagram";
+        const kind = { event: "timeline", item: "diagram" }[match[2]] ?? worlds.get(match[1])?.geography.chart ?? "land";
         checkLink({ worldId: match[1], kind, deepLinkHash: hash }, where, worlds, chapters, errors);
       }
     }

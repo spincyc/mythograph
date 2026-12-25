@@ -2,6 +2,8 @@
 ((MR) => {
   const { trips, esc, world, $, clamp, fold, link } = MR;
 
+  // Before a stop that nobody travels to: what lies between, when it is short enough, such as a date.
+  const pause = (text) => (text ? `‖ ${text.length <= 40 ? text.replace(/\.$/, "") : "Break"} · ` : "");
   function formatIndexRanges(indices) {
     if (!indices.length) return "";
     const sorted = [...new Set(indices)].sort((a, b) => a - b);
@@ -686,7 +688,7 @@
       const isSel = MR.activeRoute === routeIdx && MR.current === globalIdx && !continued;
       const interruption = !continued && trips.breakBefore(MR.data, MR.routes[routeIdx], globalIdx);
       return `<button type="button" data-route="${routeIdx}" data-index="${globalIdx}"${continued ? ' data-cont="1"' : ""} class="${isSel ? "selected" : ""}">
-        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${interruption ? "‖ Break · " : ""}${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
+        <b class="${approx ? "approx" : ""}">${badgeText}</b><span>${esc(pause(interruption))}${esc(stopName)}</span>${continued ? '<em class="cont-tag">cont.</em>' : ""}${approx ? "<small>est.</small>" : ""}</button>`;
     };
 
     $("record").innerHTML = MR.routes
@@ -785,7 +787,7 @@
     } else {
       const stopBook = MR.mergedCatalog?.isMulti ? route._stopBooks?.[MR.current] : null;
       const interruption = trips.breakBefore(MR.data, route, MR.current);
-      const place = (interruption ? "‖ Break · " : "") + route.stops[MR.current];
+      const place = pause(interruption) + route.stops[MR.current];
       if (stopBook) {
         $("place").innerHTML = `${esc(place)} <span class="place-book">· ${esc(stopBook.title)}</span>`;
       } else {
@@ -1190,7 +1192,7 @@
           : { kind: "ditem", item, geom };
     if (visitId) {
       hit.visitId = visitId;
-      hit.lit = MR.data.books.some((bk) => bk.routes.some((r) => MR.data.geography.owners?.includes(r.name) && r.visits?.some((v) => v.id === visitId)));
+      hit.lit = MR.data.books.some((bk) => bk.routes.some((r) => r.visits?.some((v) => v.id === visitId) && [r.name, visitId].some((n) => MR.data.geography.owners?.includes(n))));
     }
     const tracesSelection = geom.sceneMeta?.geometry?.kind === "scene-index" ||
       ["testimony", "score", "matrix", "board"].includes(MR.data.geography.archetype);

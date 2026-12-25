@@ -223,17 +223,18 @@ const AtlasLabels = ((base) => {
   }
 
   // Every entry of the titles, or null for one that the view cuts.
-  function setTitle(c, name, [x, y, angle, size, kind, along, wrap], scale) {
+  function setTitle(c, name, [x, y, angle, size, kind, along, wrap, align], scale) {
     const st = titleStyle(c, kind, size, scale);
     st.fontSize = Math.max(st.fontSize, FLOOR * scale);
     const display = st.upper ? name.toUpperCase() : name;
     if (along) return setAlong(name, display, along, kind, st);
     const lines = wrap ? wrapped(display, wrap) : [display], lead = st.fontSize * 1.14, rad = (angle * Math.PI) / 180;
     return lines.map((line, i) => {
-      const off = (i - (lines.length - 1) / 2) * lead, cx = x - Math.sin(rad) * off, cy = y + Math.cos(rad) * off;
-      const w = typeWidth(line, st.fontSize, st.isItalic, st.tracking) / 2, h = st.fontSize * 0.5, cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+      const w = typeWidth(line, st.fontSize, st.isItalic, st.tracking) / 2, off = (i - (lines.length - 1) / 2) * lead, on = align === "left" ? w : 0;
+      const cx = x - Math.sin(rad) * off + Math.cos(rad) * on, cy = y + Math.cos(rad) * off + Math.sin(rad) * on;
+      const h = st.fontSize * 0.5, cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
       const mx = cx + Math.sin(rad) * h * 0.6, my = cy - Math.cos(rad) * h * 0.6;
-      return { name, display: line, x: cx, y: cy, angle, kind, st, aabb: [mx - cos * w - sin * h, my - sin * w - cos * h, mx + cos * w + sin * h, my + sin * w + cos * h] };
+      return { name, display: line, x: cx, y: cy, ...(on ? { start: cx - w } : {}), angle, kind, st, aabb: [mx - cos * w - sin * h, my - sin * w - cos * h, mx + cos * w + sin * h, my + sin * w + cos * h] };
     });
   }
 
@@ -782,15 +783,17 @@ const AtlasLabels = ((base) => {
     // On a standard 3 cutaway each word takes its tone from the ground under it.
     const toneOf = opts.lines?._letter;
     if (toneOf) {
-      let line = null; // the tone of a title along a curve, which all its letters share
+      let line = null; // the tone of a title along a curve or of a wrapped caption, which all its letters and lines share
       placedTitles.forEach((t, i) => {
         if (t.set) {
           let end = i + 1;
           while (placedTitles[end]?.letter) end++;
           line = toneOf(c, placedTitles.slice(i, end).map((l) => [l.x, l.y - t.st.fontSize * 0.3]));
         }
-        const { fill, halo, haloWidth, haloOpacity } = t.set || t.letter ? line
-          : toneUnder(c, toneOf, t.x, t.y, t.display, (t.st.fontSize * 1.3) / scale, scale, "middle", typeWidth(t.display, t.st.fontSize, t.st.isItalic, t.st.tracking), t.angle);
+        const lines = t.set || t.letter ? [] : placedTitles.filter((l) => l.name === t.name), wide = (l) => typeWidth(l.display, t.st.fontSize, t.st.isItalic, t.st.tracking);
+        if (lines[1] && lines[0] === t) line = toneOf(c, lines.flatMap((l) => pointsUnder(l.x - wide(l) / 2, l.x, l.y, wide(l), t.st.fontSize * 1.3, t.angle)));
+        const { fill, halo, haloWidth, haloOpacity } = t.set || t.letter || lines[1] ? line
+          : toneUnder(c, toneOf, t.x, t.y, t.display, (t.st.fontSize * 1.3) / scale, scale, "middle", wide(t), t.angle);
         t.st = { ...t.st, fill, haloColor: halo, ...(t.st.haloOpacity ? { haloWidth: haloWidth * scale, haloOpacity } : {}) };
       });
       for (const s of placedSettlements) if (s.label) s.tone = toneUnder(c, toneOf, s.x + s.label.ox * scale, s.y + s.label.oy * scale, s.name, s.label.fontSize, scale, s.label.anchor);
@@ -811,12 +814,16 @@ const AtlasLabels = ((base) => {
   // Words that slant are measured on their slant.
   function toneUnder(c, toneOf, x, y, words, size, scale, anchor, wide, angle = 0) {
     const w = wide ?? words.length * size * 0.5 * scale, x0 = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x;
-    const box = [x0, y - size * 0.8 * scale, x0 + w, y + size * 0.2 * scale], rad = (angle * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
-    if (!angle) return toneOf(c, box);
-    return toneOf(c, Array.from({ length: 21 }, (_, n) => {
-      const dx = x0 + (w * (Math.floor(n / 3) + 0.5)) / 7 - x, dy = ((n % 3) - 1.9) * 0.33 * size * scale;
+    if (!angle) return toneOf(c, [x0, y - size * 0.8 * scale, x0 + w, y + size * 0.2 * scale]);
+    return toneOf(c, pointsUnder(x0, x, y, w, size * scale, angle));
+  }
+  // Points under a line of words that begins at x0 and turns about x, y.
+  function pointsUnder(x0, x, y, w, size, angle = 0) {
+    const rad = (angle * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+    return Array.from({ length: 21 }, (_, n) => {
+      const dx = x0 + (w * (Math.floor(n / 3) + 0.5)) / 7 - x, dy = ((n % 3) - 1.9) * 0.33 * size;
       return [x + cos * dx - sin * dy, y + sin * dx + cos * dy];
-    }));
+    });
   }
 
   function lettering(c, places, box = world, scale = 1, opts = {}) {
@@ -866,7 +873,7 @@ const AtlasLabels = ((base) => {
       const attrs =
         `transform="rotate(${t.angle} ${round(t.x)} ${round(t.y)})" fill="${st.fill}" ${halo} ` +
         `letter-spacing="${round(st.tracking)}" font-style="${st.isItalic ? "italic" : "normal"}"`;
-      content += text(t.display, t.x, t.y, st.fontSize, attrs);
+      content += text(t.display, t.start ?? t.x, t.y, st.fontSize, attrs + (t.start === undefined ? "" : ' text-anchor="start"'));
     }
     if (!c.layers.markers && !c.layers.names) return content;
     const haloW = c.elevation ? "3.6" : c.ink ? "3.8" : "3.3";

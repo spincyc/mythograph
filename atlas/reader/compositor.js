@@ -821,7 +821,7 @@
     ];
 
     // On a painted plate a chosen journey stands out, because everything else steps back.
-    const chosen = MR.data.geography?.standard === 3 ? shown.map((r) => r.name) : [];
+    const chosen = MR.data.geography?.standard === 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
     baseCanvas.classList.toggle("stands-back", chosen.length > 0);
     if (chosen.length) {
       renderer.drawChosenLayer(octx, c, getCurrentGeom(), MR.data.geography.owners, chosen, viewBox, { zoomRatio, strokeScale: 1 / Math.pow(Math.max(1, zoomRatio), 0.56), pxPerWorld: MR.scale });

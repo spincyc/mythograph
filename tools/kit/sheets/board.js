@@ -119,7 +119,7 @@ function boardSheet(groupOrId, sheetOrId, layout) {
   if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places: {}, books: Object.values(books.files) });
   return {
     id,
-    map: clean({ version: 1, id, name: about.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books.files) }),
+    map: clean({ version: 1, id, name: about.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: layout.companion ?? sheet.companion, geography: "geography.json", places: "places.json", books: Object.keys(books.files) }),
     geography, places: { regions: layout.regions || { [about.name]: [24, 24, 1352, 912] } }, books: books.files,
     report: { structure: layout.structure, looks, marks: plain.length, opened: plain.filter((m) => m.note).length, omitted: omit, leftOut: byReason(Object.entries(omit).map(([k, why]) => ({ why, name: all.get(k).name || all.get(k).item_name || all.get(k).title }))),
       // For whoever judges: words of the board's own, and what each coloured mark is said to be.

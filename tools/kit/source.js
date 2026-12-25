@@ -556,7 +556,7 @@ function namedRecords(g, sheet, places) {
   for (const [key, id] of titles.length ? Object.entries(sheet.wording?.tells || {}) : []) {
     const text = plainText(sheet.wording.captions?.[key] || key), title = titles.find((t) => plainText(t) === text);
     if (!title) throw new Error(`${sheet.sheet_id}: wording.tells names the caption ${key}, which does not stand on the sheet`);
-    if (!recordOf(g, id)) throw new Error(`${sheet.sheet_id}: wording.tells.${key} names ${id}, which no record bears`);
+    if (!recordOf(g, id, sheet)) throw new Error(`${sheet.sheet_id}: wording.tells.${key} names ${id}, which no record bears`);
     named[title] = id;
   }
   for (const kind of ["places", "entities"]) for (const t of titles) {
@@ -565,7 +565,8 @@ function namedRecords(g, sheet, places) {
   }
   return { named, guessed };
 }
-const recordOf = (g, id) => Object.values(g.byId).map((kind) => kind.get?.(id)).find(Boolean);
+// A caption may also speak of one stop of a tour of its sheet; then the record is the event told there.
+const recordOf = (g, id, sheet) => Object.values(g.byId).map((kind) => kind.get?.(id)).find(Boolean) || g.byId.events.get((sheet?.tours || []).flatMap((tour) => tour.stops).find((stop) => stop.id === id)?.event_id);
 
 /**
  * Where each caption is told, as places.told: where the record it speaks of begins, or else the
@@ -587,7 +588,7 @@ function tellCaptions(g, sheet, places, { named, guessed }) {
   const whole = (plain) => [...volumes].find(([caption]) => plain.length > 3 && caption.includes(plain))?.[1];
   const person = (plain) => { const found = [...g.byId.entities.values()].filter((e) => e.kind === "person" && plainText(e.name).startsWith(plain + " ")); return found.length === 1 ? found[0] : null; };
   for (const text of texts) {
-    const plain = plainText(text), record = named[text] && recordOf(g, named[text]);
+    const plain = plainText(text), record = named[text] && recordOf(g, named[text], sheet);
     const volume = volumes.get(plain) || (record ? undefined : whole(plain)), from = toldOf(g, record || (!volume && person(plain)) || {})?.from;
     const at = from && !(volume && guessed.has(text) && !from.startsWith(volume + "/")) ? from : volume;
     if (at) out[text] = at;

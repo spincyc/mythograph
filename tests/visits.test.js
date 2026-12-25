@@ -40,7 +40,9 @@ test("a visit is bound to a place and local source, not its current ordinal", t 
   assert.throws(() => read(r => r.visits[2].id = r.visits[0].id), /duplicate/);
   assert.throws(() => read(r => r.visits[1].place = r.stops[0]), /visit must match/);
   assert.throws(() => read(r => r.visits[1].refs[0] = 999), /bad visit source/);
-  assert.throws(() => read(r => r.visits[2].links[0].hash = "/elsewhere"), /event or item/);
+  assert.throws(() => read(r => r.visits[2].links[0].hash = "/elsewhere"), /an event, an item or a visit/);
+  assert.throws(() => read(r => r.visits[2].links[0].hash = "#piranesi?visit=pages"), /an event, an item or a visit/);
+  assert.doesNotThrow(() => read(r => r.visits[2].links[0].hash = "#piranesi?visit=pages%2Fdeparture"));
   assert.throws(() => read(r => r.visits[2].links[0].hash = [r.visits[2].links[0].hash]), /hash: expected nonempty text/);
 });
 
