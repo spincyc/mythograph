@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "calendar_basis": "Day-of-year axis (121 = 1 May to 310 = 6 November in non-leap year 1893), followed by an explicit time break to 327 for the seven-years-later Closing Note.",
-  "uncertainty_note": "Stoker never prints a calendar year; topical clues and weekday checks favor 1893, while the Closing Note seven years before 1897 implies 1890. Preserved contradictions remain explicitly flagged rather than smoothed over.",
-  "travel_note": "Read down the four parallel tracks to see Jonathan's journal, Mina's Whitby diary, Seward's cylinders, and Dracula's cargo converge at Carfax and again at Galatz.",
+  "calendar_basis": "Day of the year: 121 is 1 May and 310 is 6 November. The book prints days and months but never a year. After a break, 327 stands for the closing Note, seven years later.",
+  "uncertainty_note": "The book never names its year. Stoker’s own notes and the mention of Charcot’s death point to 1893, the closing Note to 1890 or before. Neither the weekdays nor the moon fit one year.",
+  "travel_note": "Jonathan and Mina, Dr. Seward and the log of the Demeter tell of the same months in turn. Their stories come together at Carfax, and at Galatz the hunters find the trail of the last box.",
   "refs": [
     "dr-pref",
     "dr-ch01",
@@ -17,15 +17,17 @@
   "calendar_seams": [
     {
       "id": "seam-1893-1890",
-      "title": "1893 calendar vs 1890 note",
-      "description": "Weekday alignments, Charcot's death, and Westminster Gazette references point to 1893, whereas 'Seven years ago' in an 1897 novel implies 1890.",
+      "title": "Which year is it?",
+      "description": "Charcot, who died in August 1893, is spoken of as dead, and Stoker planned with a calendar of 1893. But the book gives 22 September as a Thursday and 31 October as a Wednesday, and in 1893 they were a Friday and a Tuesday. “Seven years ago”, in a book of 1897, gives 1890 at the latest.",
       "certainty": "disputed",
-      "locator": "Ch. 14, Closing Note",
+      "locator": "Ch. 14, Ch. 26, Closing Note",
       "refs": [
         "dr-ch14",
+        "dr-ch26",
         "dr-note",
         "dr-res-miller",
-        "dr-res-klinger"
+        "dr-res-klinger",
+        "dr-res-rosenbach"
       ]
     },
     {
@@ -99,6 +101,29 @@
         "dr-ch18",
         "dr-ch19"
       ]
+    },
+    {
+      "id": "seam-moon",
+      "title": "A moon that belongs to the story",
+      "description": "A “bright full moon” lights the churchyard at one in the morning on 11 August, and brilliant moonlight the ladies’ wing on 15 May. In 1893 the moon was new on both dates. In 1889 it was full on both.",
+      "certainty": "inferred",
+      "locator": "Ch. 3, Ch. 8",
+      "refs": [
+        "dr-ch03",
+        "dr-ch08",
+        "dr-res-moon"
+      ]
+    },
+    {
+      "id": "seam-east-window",
+      "title": "South window, east window",
+      "description": "On 25 June Jonathan climbs out of the south window. On 30 June he runs to “the east window” to climb down “as before”. In the ladies’ wing, too, the room looks west and south, and the couch looks east and south.",
+      "certainty": "canonical",
+      "locator": "Ch. 3-4",
+      "refs": [
+        "dr-ch03",
+        "dr-ch04"
+      ]
     }
   ],
   "eras": [
@@ -124,7 +149,7 @@
       "dates": "1 – 30 Sept",
       "kind": "era",
       "t0": 244,
-      "t1": 273
+      "t1": 273.9
     },
     {
       "id": "era-pursuit",
@@ -146,22 +171,22 @@
   "tracks": [
     {
       "id": "harker-east",
-      "label": "Jonathan & Launch",
+      "label": "Jonathan",
       "kind": "strand"
     },
     {
       "id": "whitby-london-women",
-      "label": "Mina, Lucy & Carriage",
+      "label": "Mina and Lucy",
       "kind": "strand"
     },
     {
       "id": "seward-vanhelsing",
-      "label": "Doctors, Peers & Bank",
+      "label": "The doctors and their friends",
       "kind": "strand"
     },
     {
       "id": "dracula-cargo",
-      "label": "Dracula & Earth Boxes",
+      "label": "The Count and his boxes",
       "kind": "strand"
     }
   ],
@@ -285,6 +310,25 @@
       "work_ids": [
         "dracula"
       ]
+    },
+    {
+      "id": "span-lucy-ill",
+      "label": "Lucy’s last weeks",
+      "t0": 236,
+      "t1": 263,
+      "kind": "illness",
+      "note": "From the end of August until 20 September Lucy grows pale and rallies and grows pale again, while four men give her their blood.",
+      "locator": "Ch. 9-12",
+      "refs": [
+        "dr-ch09",
+        "dr-ch10",
+        "dr-ch11",
+        "dr-ch12"
+      ],
+      "track_id": "whitby-london-women",
+      "work_ids": [
+        "dracula"
+      ]
     }
   ],
   "events": [
@@ -308,7 +352,7 @@
         }
       ],
       "major": true,
-      "note": "Jonathan opens his shorthand journal departing Munich for Vienna and Buda-Pesth.",
+      "note": "Jonathan’s journal, kept in shorthand, opens with the train from Munich to Vienna and Buda-Pesth.",
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
@@ -316,12 +360,42 @@
       "scene_id": "scn-ev-munich-depart"
     },
     {
-      "id": "ev-borgo-caleche",
-      "name": "Midnight Borgo transfer",
+      "id": "ev-crucifix-bistritz",
+      "scene_id": "scn-ev-crucifix-bistritz",
+      "name": "A crucifix on St. George’s Eve",
       "reading_order": 2,
       "story_order": 2,
-      "calendar_date": "4-5 May",
+      "calendar_date": "4 May",
       "t": 124,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "krone-landlady"
+        }
+      ],
+      "major": false,
+      "note": "The landlady of the Golden Krone kneels to Jonathan and begs him not to go. When he will not stay, she hangs her own crucifix round his neck.",
+      "locator": "Ch. 1",
+      "refs": [
+        "dr-ch01"
+      ]
+    },
+    {
+      "id": "ev-borgo-caleche",
+      "name": "A calèche at the Borgo Pass",
+      "reading_order": 3,
+      "story_order": 3,
+      "calendar_date": "4-5 May",
+      "t": 124.9,
       "era_id": "era-transylvania",
       "track_id": "harker-east",
       "kind": "turning-point",
@@ -338,7 +412,7 @@
         }
       ],
       "major": true,
-      "note": "After St. George's Eve warnings, a black calèche carries Jonathan through blue flames to Castle Dracula.",
+      "note": "The coach reaches the Borgo Pass an hour early, and still a calèche with four black horses comes up behind it. Its tall driver has red eyes and a grip of steel.",
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
@@ -346,10 +420,100 @@
       "scene_id": "scn-ev-borgo-caleche"
     },
     {
+      "id": "ev-blue-flames",
+      "scene_id": "scn-ev-blue-flames",
+      "name": "Wolves and blue flames",
+      "reading_order": 4,
+      "story_order": 4,
+      "calendar_date": "4-5 May",
+      "t": 124.95,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "The driver leaves the calèche again and again to mark small blue flames in the wood. When a ring of wolves closes round Jonathan, one sweep of the driver’s arm sends them back.",
+      "locator": "Ch. 1",
+      "refs": [
+        "dr-ch01"
+      ]
+    },
+    {
+      "id": "ev-castle-door",
+      "scene_id": "scn-ev-castle-door",
+      "name": "The door opens",
+      "reading_order": 5,
+      "story_order": 5,
+      "calendar_date": "5 May",
+      "t": 125,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "arrival",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "An old man in black stands in the door with a silver lamp and tells Jonathan to enter freely. He carries the bags himself, up the winding stair to a fire and a laid table.",
+      "locator": "Ch. 2",
+      "refs": [
+        "dr-ch02"
+      ]
+    },
+    {
+      "id": "ev-library-atlas",
+      "scene_id": "scn-ev-library-atlas",
+      "name": "Three rings in the atlas",
+      "reading_order": 6,
+      "story_order": 6,
+      "calendar_date": "7 May",
+      "t": 127,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "The Count signs for Carfax and goes away. The atlas he has left falls open at England, with small rings drawn near London, at Exeter and at Whitby.",
+      "locator": "Ch. 2",
+      "refs": [
+        "dr-ch02"
+      ]
+    },
+    {
       "id": "ev-shave-mirror",
       "name": "No reflection in mirror",
-      "reading_order": 3,
-      "story_order": 3,
+      "reading_order": 7,
+      "story_order": 7,
       "calendar_date": "8 May",
       "t": 128,
       "era_id": "era-transylvania",
@@ -368,7 +532,7 @@
         }
       ],
       "major": true,
-      "note": "Jonathan watches the Count behind him cast no glass image; his crucifix halts Dracula's lunge at the cut chin.",
+      "note": "Jonathan watches the Count behind him cast no glass image; his crucifix halts Dracula’s lunge at the cut chin.",
       "locator": "Ch. 2",
       "refs": [
         "dr-ch02"
@@ -376,10 +540,67 @@
       "scene_id": "scn-ev-shave-mirror"
     },
     {
+      "id": "ev-south-view",
+      "scene_id": "scn-ev-south-view",
+      "name": "The castle is a prison",
+      "reading_order": 8,
+      "story_order": 8,
+      "calendar_date": "8 May",
+      "t": 128.3,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        }
+      ],
+      "major": false,
+      "note": "After breakfast Jonathan finds a window to the south, and nothing under it for a thousand feet. Then he tries the doors, and every one is locked.",
+      "locator": "Ch. 2",
+      "refs": [
+        "dr-ch02"
+      ]
+    },
+    {
+      "id": "ev-lizard",
+      "scene_id": "scn-ev-lizard",
+      "name": "The Count goes down the wall",
+      "reading_order": 9,
+      "story_order": 9,
+      "calendar_date": "12 May",
+      "t": 132,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "From the south window Jonathan sees the Count put out his head, then his whole body, and creep down the wall over the abyss with his face to the ground.",
+      "locator": "Ch. 3",
+      "refs": [
+        "dr-ch03"
+      ]
+    },
+    {
       "id": "ev-three-sisters",
       "name": "Three sisters in south wing",
-      "reading_order": 4,
-      "story_order": 4,
+      "reading_order": 10,
+      "story_order": 10,
       "calendar_date": "15-16 May",
       "t": 135,
       "era_id": "era-transylvania",
@@ -411,8 +632,8 @@
     {
       "id": "ev-postdated-letters",
       "name": "Coerced June letters",
-      "reading_order": 5,
-      "story_order": 5,
+      "reading_order": 11,
+      "story_order": 11,
       "calendar_date": "19 May",
       "t": 139,
       "era_id": "era-transylvania",
@@ -441,8 +662,8 @@
     {
       "id": "ev-three-proposals",
       "name": "Three proposals to Lucy",
-      "reading_order": 6,
-      "story_order": 6,
+      "reading_order": 17,
+      "story_order": 12,
       "calendar_date": "24 May",
       "t": 144,
       "era_id": "era-transylvania",
@@ -477,8 +698,8 @@
     {
       "id": "ev-seward-renfield",
       "name": "Phonograph starts on Renfield",
-      "reading_order": 7,
-      "story_order": 7,
+      "reading_order": 18,
+      "story_order": 13,
       "calendar_date": "25 May",
       "t": 145,
       "era_id": "era-transylvania",
@@ -510,9 +731,9 @@
     },
     {
       "id": "ev-boxes-arrive-castle",
-      "name": "Fifty empty boxes unloaded",
-      "reading_order": 8,
-      "story_order": 8,
+      "name": "Empty boxes for the castle",
+      "reading_order": 12,
+      "story_order": 14,
       "calendar_date": "17 June",
       "t": 168,
       "era_id": "era-transylvania",
@@ -525,10 +746,16 @@
       "people": [
         {
           "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "slovak-boatmen"
+        },
+        {
+          "entity_id": "szgany"
         }
       ],
       "major": true,
-      "note": "Two eight-horse Slovak wagons deliver fifty great wooden boxes to the castle courtyard.",
+      "note": "Two leiter-wagons, each with eight horses, bring a load of great empty boxes. The Slovaks pile them in a corner of the courtyard and laugh at the man in the window.",
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
@@ -536,10 +763,103 @@
       "scene_id": "scn-ev-boxes-arrive-castle"
     },
     {
+      "id": "ev-mother-gate",
+      "scene_id": "scn-ev-mother-gate",
+      "name": "The mother at the gate",
+      "reading_order": 13,
+      "story_order": 15,
+      "calendar_date": "24 June",
+      "t": 175,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        },
+        {
+          "entity_id": "mother-at-the-gate"
+        }
+      ],
+      "major": false,
+      "note": "The Count has gone out in Jonathan’s clothes and come back with a child. Its mother cries at the gate, and from high overhead he calls the wolves.",
+      "locator": "Ch. 4",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "ev-down-to-chapel",
+      "scene_id": "scn-ev-down-to-chapel",
+      "name": "Jonathan climbs to the chapel",
+      "reading_order": 14,
+      "story_order": 16,
+      "calendar_date": "25 June",
+      "t": 176,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "Jonathan climbs down to the Count’s window, finds a heap of old gold and a stair, and follows it to the chapel. Fifty great boxes are there for the earth dug out of its floor. In the third vault lies the Count with open eyes.",
+      "locator": "Ch. 4",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "ev-wolves-at-door",
+      "scene_id": "scn-ev-wolves-at-door",
+      "name": "The door stands open",
+      "reading_order": 15,
+      "story_order": 17,
+      "calendar_date": "29 June",
+      "t": 180,
+      "era_id": "era-transylvania",
+      "track_id": "harker-east",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "The Count offers to let Jonathan go at once, and draws the bolts. In the gap are the jaws of the wolves, and Jonathan asks him to shut it.",
+      "locator": "Ch. 4",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
       "id": "ev-shovel-escape",
       "name": "Shovel blow & departure",
-      "reading_order": 9,
-      "story_order": 9,
+      "reading_order": 16,
+      "story_order": 18,
       "calendar_date": "30 June",
       "t": 181,
       "era_id": "era-transylvania",
@@ -555,10 +875,16 @@
         },
         {
           "entity_id": "count-dracula"
+        },
+        {
+          "entity_id": "szgany"
+        },
+        {
+          "entity_id": "slovak-boatmen"
         }
       ],
       "major": true,
-      "note": "Jonathan gashes Dracula's brow in the vault before Slovaks haul away the fifty earth-filled boxes.",
+      "note": "The Count lies in his box, younger and full of blood. Jonathan strikes at his face with a shovel and marks the forehead. Then the gipsies nail down the boxes and carry them out by a way that Jonathan never finds.",
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
@@ -568,8 +894,8 @@
     {
       "id": "ev-demeter-sails",
       "name": "Demeter clears Varna",
-      "reading_order": 10,
-      "story_order": 10,
+      "reading_order": 23,
+      "story_order": 19,
       "calendar_date": "6 July",
       "t": 187,
       "era_id": "era-whitby",
@@ -582,10 +908,19 @@
       "people": [
         {
           "entity_id": "count-dracula"
+        },
+        {
+          "entity_id": "demeter-captain"
+        },
+        {
+          "entity_id": "demeter-mate"
+        },
+        {
+          "entity_id": "olgaren"
         }
       ],
       "major": true,
-      "note": "Russian schooner sails west with silver sand and fifty invoiced earth boxes.",
+      "note": "Nine men set sail from Varna at noon with silver sand and fifty boxes of earth.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
@@ -593,10 +928,46 @@
       "scene_id": "scn-ev-demeter-sails"
     },
     {
+      "id": "ev-tall-man-aboard",
+      "scene_id": "scn-ev-tall-man-aboard",
+      "name": "A stranger aboard the Demeter",
+      "reading_order": 24,
+      "story_order": 20,
+      "calendar_date": "16-17 July",
+      "t": 198,
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "olgaren"
+        },
+        {
+          "entity_id": "demeter-captain"
+        },
+        {
+          "entity_id": "demeter-mate"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "One man is already missing when Olgaren sees a tall, thin man walk to the bows and disappear. The crew search the ship with lanterns and find only boxes.",
+      "locator": "Ch. 7",
+      "refs": [
+        "dr-ch07"
+      ]
+    },
+    {
       "id": "ev-mina-whitby",
       "name": "Mina joins Lucy at Whitby",
-      "reading_order": 11,
-      "story_order": 11,
+      "reading_order": 19,
+      "story_order": 21,
       "calendar_date": "24 July",
       "t": 205,
       "era_id": "era-whitby",
@@ -626,10 +997,133 @@
       "scene_id": "scn-ev-mina-whitby"
     },
     {
+      "id": "ev-lying-stones",
+      "scene_id": "scn-ev-lying-stones",
+      "name": "Mr. Swales reads the gravestones",
+      "reading_order": 20,
+      "story_order": 22,
+      "calendar_date": "1 Aug",
+      "t": 212.9,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "talk",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mr-swales"
+        },
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        }
+      ],
+      "major": false,
+      "note": "Mr. Swales tells the girls that the stones lie, for the sailors are not under them. Then Lucy hears whose grave her favourite seat stands on.",
+      "locator": "Ch. 6",
+      "refs": [
+        "dr-ch06"
+      ]
+    },
+    {
+      "id": "ev-two-bands",
+      "scene_id": "scn-ev-two-bands",
+      "name": "Evening on the East Cliff",
+      "reading_order": 21,
+      "story_order": 23,
+      "calendar_date": "1 Aug",
+      "t": 213,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "rest",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        }
+      ],
+      "major": false,
+      "note": "Mina sits alone at nine in the evening. Lights run up the valley, one band plays on the pier and one in a back street, and neither hears the other.",
+      "locator": "Ch. 6",
+      "refs": [
+        "dr-ch06"
+      ]
+    },
+    {
+      "id": "ev-mate-overboard",
+      "scene_id": "scn-ev-mate-overboard",
+      "name": "The mate leaps overboard",
+      "reading_order": 25,
+      "story_order": 24,
+      "calendar_date": "3 Aug",
+      "t": 215,
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
+      "kind": "death",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "demeter-mate"
+        },
+        {
+          "entity_id": "demeter-captain"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "The mate goes into the hold with tools and a lantern. He comes up mad with fear and throws himself into the sea.",
+      "locator": "Ch. 7",
+      "refs": [
+        "dr-ch07"
+      ]
+    },
+    {
+      "id": "ev-captain-at-wheel",
+      "scene_id": "scn-ev-captain-at-wheel",
+      "name": "The captain ties his hands",
+      "reading_order": 26,
+      "story_order": 25,
+      "calendar_date": "4 Aug",
+      "t": 216,
+      "era_id": "era-whitby",
+      "track_id": "dracula-cargo",
+      "kind": "sacrifice",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "demeter-captain"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "Alone in the fog, the captain sees Him. He will not leave his ship, so he binds himself to the wheel together with a crucifix.",
+      "locator": "Ch. 7",
+      "refs": [
+        "dr-ch07"
+      ]
+    },
+    {
       "id": "ev-demeter-wreck",
       "name": "Storm wrecks Demeter",
-      "reading_order": 12,
-      "story_order": 12,
+      "reading_order": 22,
+      "story_order": 26,
       "calendar_date": "7-8 Aug",
       "t": 219,
       "era_id": "era-whitby",
@@ -644,12 +1138,11 @@
           "entity_id": "count-dracula"
         },
         {
-          "entity_id": "mina-harker",
-          "role": "teller"
+          "entity_id": "demeter-captain"
         }
       ],
       "major": true,
-      "note": "A dead captain lashed to the wheel brings the schooner onto Tate Hill Pier as a black hound leaps ashore.",
+      "note": "Between the piers comes a schooner with all sails set and a dead man tied to her wheel. She runs up on the sand beside Tate Hill Pier, and an immense dog leaps from her bow and makes for the churchyard cliff.",
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
@@ -659,8 +1152,8 @@
     {
       "id": "ev-swales-dead",
       "name": "Swales found dead",
-      "reading_order": 13,
-      "story_order": 13,
+      "reading_order": 27,
+      "story_order": 27,
       "calendar_date": "10 Aug",
       "t": 222,
       "era_id": "era-whitby",
@@ -682,20 +1175,50 @@
         }
       ],
       "major": false,
-      "note": "While townsfolk bury the captain, Mr. Swales lies neck-broken on his churchyard bench.",
-      "locator": "Ch. 8",
+      "note": "On the morning of the captain’s funeral Mr. Swales is found on the girls’ seat with a broken neck and a look of horror. A dog dragged onto the stone cowers there and trembles.",
+      "locator": "Ch. 7",
       "refs": [
-        "dr-ch08"
+        "dr-ch07"
       ],
       "scene_id": "scn-ev-swales-dead"
     },
     {
+      "id": "ev-mina-wakes",
+      "scene_id": "scn-ev-mina-wakes",
+      "name": "An empty bed",
+      "reading_order": 28,
+      "story_order": 28,
+      "calendar_date": "11 Aug, before one",
+      "t": 223.04,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        }
+      ],
+      "major": false,
+      "note": "In the first hour of 11 August Mina wakes with a sense of fear and finds Lucy’s bed empty and the hall door open. She takes a heavy shawl and runs out as the clock strikes one.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
       "id": "ev-lucy-cliff",
-      "name": "East Cliff attack",
-      "reading_order": 14,
-      "story_order": 14,
-      "calendar_date": "11 Aug",
-      "t": 223,
+      "name": "A white figure across the harbour",
+      "reading_order": 29,
+      "story_order": 29,
+      "calendar_date": "11 Aug, one o’clock",
+      "t": 223.06,
       "era_id": "era-whitby",
       "track_id": "whitby-london-women",
       "kind": "attack",
@@ -715,7 +1238,7 @@
         }
       ],
       "major": true,
-      "note": "Mina spots gleaming red eyes bending over sleepwalking Lucy and blames two throat dots on her shawl pin.",
+      "note": "From the West Cliff Mina sees a figure, white as snow, on their seat across the harbour, and something dark that stands behind it and bends over it. Then a cloud comes.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
@@ -723,10 +1246,166 @@
       "scene_id": "scn-ev-lucy-cliff"
     },
     {
+      "id": "ev-mina-runs",
+      "scene_id": "scn-ev-mina-runs",
+      "name": "Mina runs round the harbour",
+      "reading_order": 30,
+      "story_order": 30,
+      "calendar_date": "11 Aug, after one",
+      "t": 223.07,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "pursuit",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        }
+      ],
+      "major": true,
+      "note": "Down the steep steps to the pier, along the fish-market, over the bridge and up the endless stairs Mina runs with knees that tremble. She meets nobody.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "ev-lucy-found",
+      "scene_id": "scn-ev-lucy-found",
+      "name": "Red eyes over the seat",
+      "reading_order": 31,
+      "story_order": 31,
+      "calendar_date": "11 Aug, in the night",
+      "t": 223.08,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "Mina calls, and a white face with red eyes looks up. When she has passed the church, Lucy is alone. Mina wraps her in the shawl and fastens it with a big safety-pin.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "ev-mud-shoes",
+      "scene_id": "scn-ev-mud-shoes",
+      "name": "Mud on her feet",
+      "reading_order": 32,
+      "story_order": 32,
+      "calendar_date": "11 Aug, before dawn",
+      "t": 223.12,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        }
+      ],
+      "major": false,
+      "note": "Mina gives Lucy her own shoes and daubs her bare feet with mud, so that nobody will notice. The two girls hide in a doorway from the one man they meet.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "ev-bat-crescent",
+      "scene_id": "scn-ev-bat-crescent",
+      "name": "The bat at the window",
+      "reading_order": 33,
+      "story_order": 33,
+      "calendar_date": "13 Aug",
+      "t": 225,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "Lucy sits up in her sleep and points to the window. A great bat wheels between Mina and the moonlight, then flies over the harbour towards the abbey.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "ev-red-eyes",
+      "scene_id": "scn-ev-red-eyes",
+      "name": "“His red eyes again!”",
+      "reading_order": 34,
+      "story_order": 34,
+      "calendar_date": "14 Aug",
+      "t": 226,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "lucy-westenra"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "At sunset a dark figure sits alone on their seat across the harbour, and Lucy murmurs of red eyes. That night she leans out asleep, with something like a big bird beside her.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
       "id": "ev-boxes-rail-london",
       "name": "Fifty boxes leave Whitby",
-      "reading_order": 15,
-      "story_order": 15,
+      "reading_order": 35,
+      "story_order": 35,
       "calendar_date": "17-21 Aug",
       "t": 229,
       "era_id": "era-whitby",
@@ -753,9 +1432,9 @@
     {
       "id": "ev-renfield-carfax",
       "name": "Renfield cries Master is near",
-      "reading_order": 16,
-      "story_order": 16,
-      "calendar_date": "18 Aug",
+      "reading_order": 37,
+      "story_order": 36,
+      "calendar_date": "18-19 Aug",
       "t": 230,
       "era_id": "era-whitby",
       "track_id": "seward-vanhelsing",
@@ -777,7 +1456,7 @@
         }
       ],
       "major": false,
-      "note": "Matching the boxes' London arrival, Renfield breaks out and presses against Carfax chapel door.",
+      "note": "Some hours after the boxes are due in London, Renfield breaks out of his window, climbs the wall, and presses himself against the chapel door of the empty house to greet his master.",
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
@@ -785,10 +1464,40 @@
       "scene_id": "scn-ev-renfield-carfax"
     },
     {
+      "id": "ev-lucy-dream",
+      "scene_id": "scn-ev-lucy-dream",
+      "name": "The lighthouse under her",
+      "reading_order": 36,
+      "story_order": 37,
+      "calendar_date": "told on 18 Aug",
+      "t": 230.2,
+      "era_id": "era-whitby",
+      "track_id": "whitby-london-women",
+      "kind": "vision",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "lucy-westenra"
+        },
+        {
+          "entity_id": "mina-harker"
+        }
+      ],
+      "major": false,
+      "note": "Lucy remembers something long and dark with red eyes, and then how her soul left her body and floated in the air with the West Lighthouse right under her.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
       "id": "ev-harker-wedding",
       "name": "Buda-Pesth sickbed marriage",
-      "reading_order": 17,
-      "story_order": 17,
+      "reading_order": 38,
+      "story_order": 38,
       "calendar_date": "24 Aug",
       "t": 236,
       "era_id": "era-whitby",
@@ -820,8 +1529,8 @@
     {
       "id": "ev-whitby-letter-seam",
       "name": "Lucy's Aug 30 Whitby clash",
-      "reading_order": 18,
-      "story_order": 18,
+      "reading_order": 39,
+      "story_order": 39,
       "calendar_date": "30 Aug*",
       "t": 242,
       "era_id": "era-whitby",
@@ -852,8 +1561,8 @@
     {
       "id": "ev-transfusion-1",
       "name": "Arthur gives blood (#1)",
-      "reading_order": 19,
-      "story_order": 19,
+      "reading_order": 40,
+      "story_order": 40,
       "calendar_date": "7 Sept",
       "t": 250,
       "era_id": "era-siege",
@@ -888,8 +1597,8 @@
     {
       "id": "ev-transfusion-2",
       "name": "Seward gives blood (#2)",
-      "reading_order": 20,
-      "story_order": 20,
+      "reading_order": 41,
+      "story_order": 41,
       "calendar_date": "10 Sept",
       "t": 253,
       "era_id": "era-siege",
@@ -925,8 +1634,8 @@
     {
       "id": "ev-transfusion-3",
       "name": "Van Helsing gives blood (#3)",
-      "reading_order": 21,
-      "story_order": 21,
+      "reading_order": 42,
+      "story_order": 42,
       "calendar_date": "13 Sept",
       "t": 256,
       "era_id": "era-siege",
@@ -960,9 +1669,9 @@
     },
     {
       "id": "ev-wolf-mrs-westenra",
-      "name": "Bersicker breaks window",
-      "reading_order": 22,
-      "story_order": 22,
+      "name": "The wolf breaks the window",
+      "reading_order": 43,
+      "story_order": 43,
       "calendar_date": "17 Sept",
       "t": 260,
       "era_id": "era-siege",
@@ -988,7 +1697,7 @@
         }
       ],
       "major": true,
-      "note": "A misrouted Sussex telegram keeps Seward away while the Zoo wolf shatters Lucy's window and shocks Mrs. Westenra dead.",
+      "note": "The wolf Bersicker has broken out of the Zoological Gardens. It breaks Lucy’s window, and her mother dies. The telegram that called Seward went to Sussex, because no county was given.",
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
@@ -998,8 +1707,8 @@
     {
       "id": "ev-transfusion-4",
       "name": "Quincey gives blood (#4)",
-      "reading_order": 23,
-      "story_order": 23,
+      "reading_order": 44,
+      "story_order": 44,
       "calendar_date": "18 Sept",
       "t": 261,
       "era_id": "era-siege",
@@ -1024,7 +1733,7 @@
         }
       ],
       "major": false,
-      "note": "Quincey gives the fourth transfusion and points to a Pampas vampire-bat parallel.",
+      "note": "Quincey gives his blood. Then he tells Seward of a mare on the Pampas that a vampire bat bled in a single night.",
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
@@ -1034,8 +1743,8 @@
     {
       "id": "ev-lucy-dies",
       "name": "Lucy dies; Hawkins dies",
-      "reading_order": 24,
-      "story_order": 24,
+      "reading_order": 45,
+      "story_order": 45,
       "calendar_date": "20 Sept",
       "t": 263,
       "era_id": "era-siege",
@@ -1067,7 +1776,7 @@
         }
       ],
       "major": true,
-      "note": "Van Helsing blocks Arthur's fatal kiss as Lucy dies; Peter Hawkins has already died two days earlier.",
+      "note": "Van Helsing keeps Arthur from the kiss that Lucy asks for, and she dies. Peter Hawkins has died two days before.",
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
@@ -1077,8 +1786,8 @@
     {
       "id": "ev-piccadilly-sighting",
       "name": "Piccadilly sighting",
-      "reading_order": 25,
-      "story_order": 25,
+      "reading_order": 46,
+      "story_order": 46,
       "calendar_date": "22 Sept",
       "t": 265,
       "era_id": "era-siege",
@@ -1104,7 +1813,7 @@
         }
       ],
       "major": true,
-      "note": "As Lucy is buried at Hampstead, Jonathan spots a younger Dracula in Piccadilly and collapses in shock.",
+      "note": "On the day of Lucy’s funeral Jonathan sees the Count in Piccadilly, grown young. Pale and terrified, he leans on Mina. She leads him to a seat in the Green Park, and there he falls asleep on her shoulder.",
       "locator": "Ch. 13",
       "refs": [
         "dr-ch13"
@@ -1114,8 +1823,8 @@
     {
       "id": "ev-exeter-verify",
       "name": "Diary verified in Exeter",
-      "reading_order": 26,
-      "story_order": 26,
+      "reading_order": 47,
+      "story_order": 47,
       "calendar_date": "25 Sept",
       "t": 268,
       "era_id": "era-siege",
@@ -1145,12 +1854,51 @@
       "scene_id": "scn-ev-exeter-verify"
     },
     {
+      "id": "ev-lucy-walks",
+      "scene_id": "scn-ev-lucy-walks",
+      "name": "Lucy comes back to her tomb",
+      "reading_order": 48,
+      "story_order": 48,
+      "calendar_date": "28 Sept",
+      "t": 271.9,
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "lucy-westenra"
+        },
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "dr-seward"
+        },
+        {
+          "entity_id": "quincey-morris"
+        }
+      ],
+      "major": true,
+      "note": "Between the yews comes Lucy in her grave clothes with a child at her breast. She calls Arthur to her arms, and Van Helsing steps between them with his crucifix.",
+      "locator": "Ch. 16",
+      "refs": [
+        "dr-ch16"
+      ]
+    },
+    {
       "id": "ev-lucy-staked",
       "name": "Lucy staked in Kingstead",
-      "reading_order": 27,
-      "story_order": 27,
+      "reading_order": 49,
+      "story_order": 49,
       "calendar_date": "29 Sept",
-      "t": 272,
+      "t": 272.5,
       "era_id": "era-siege",
       "track_id": "seward-vanhelsing",
       "kind": "climax",
@@ -1176,7 +1924,7 @@
         }
       ],
       "major": true,
-      "note": "Arthur drives the oak stake through Un-Dead Lucy's heart; the four swear to hunt the master vampire.",
+      "note": "Arthur drives the stake through the heart of the Un-Dead Lucy. The four men promise to find the one who made her so.",
       "locator": "Ch. 16",
       "refs": [
         "dr-ch16"
@@ -1186,8 +1934,8 @@
     {
       "id": "ev-manifold-reunion",
       "name": "Six unite; manifold copies",
-      "reading_order": 28,
-      "story_order": 28,
+      "reading_order": 50,
+      "story_order": 50,
       "calendar_date": "30 Sept",
       "t": 273,
       "era_id": "era-siege",
@@ -1227,11 +1975,98 @@
       "scene_id": "scn-ev-manifold-reunion"
     },
     {
+      "id": "ev-bat-shot",
+      "scene_id": "scn-ev-bat-shot",
+      "name": "Quincey shoots at a bat",
+      "reading_order": 51,
+      "story_order": 51,
+      "calendar_date": "30 Sept, evening",
+      "t": 273.6,
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "quincey-morris"
+        },
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "dr-seward"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": false,
+      "note": "The friends hold council in the study while a big bat sits on the sill and listens. Quincey goes out and fires at it, and the bullet comes in through the glass.",
+      "locator": "Ch. 18",
+      "refs": [
+        "dr-ch18"
+      ]
+    },
+    {
+      "id": "ev-renfield-pleads",
+      "scene_id": "scn-ev-renfield-pleads",
+      "name": "Renfield begs to be sent away",
+      "reading_order": 52,
+      "story_order": 52,
+      "calendar_date": "30 Sept, night",
+      "t": 273.8,
+      "era_id": "era-siege",
+      "track_id": "seward-vanhelsing",
+      "kind": "warning",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "renfield"
+        },
+        {
+          "entity_id": "dr-seward"
+        },
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "quincey-morris"
+        },
+        {
+          "entity_id": "jonathan-harker"
+        }
+      ],
+      "major": true,
+      "note": "Renfield, courteous and quite clear, asks to be sent out of the house that very night. He cannot say why, so nobody listens, and the men go to Carfax.",
+      "locator": "Ch. 18",
+      "refs": [
+        "dr-ch18"
+      ]
+    },
+    {
       "id": "ev-carfax-29",
       "name": "Carfax holds only 29 boxes",
-      "reading_order": 29,
-      "story_order": 29,
-      "calendar_date": "1 Oct",
+      "reading_order": 53,
+      "story_order": 53,
+      "calendar_date": "1 Oct, before dawn",
       "t": 274,
       "era_id": "era-pursuit",
       "track_id": "harker-east",
@@ -1257,20 +2092,11 @@
           "entity_id": "quincey-morris"
         },
         {
-          "entity_id": "mina-harker",
-          "role": "subject"
-        },
-        {
-          "entity_id": "count-dracula",
-          "role": "subject"
-        },
-        {
-          "entity_id": "joseph-smollet",
-          "role": "mentioned"
+          "entity_id": "count-dracula"
         }
       ],
       "major": true,
-      "note": "Pre-dawn raid reveals 21 missing boxes; Jonathan tracks Smollet while Dracula visits Mina as mist.",
+      "note": "Five men pass the wall and count the boxes in the chapel. Twenty-nine of fifty are left. Then the floor comes alive with rats, and Arthur whistles for his terriers.",
       "locator": "Ch. 19-20",
       "refs": [
         "dr-ch19",
@@ -1279,10 +2105,70 @@
       "scene_id": "scn-ev-carfax-29"
     },
     {
+      "id": "ev-renfield-lets-him-in",
+      "scene_id": "scn-ev-renfield-lets-him-in",
+      "name": "“Come in, Lord and Master!”",
+      "reading_order": 55,
+      "story_order": 54,
+      "calendar_date": "1 Oct, before dawn",
+      "t": 274.05,
+      "era_id": "era-pursuit",
+      "track_id": "dracula-cargo",
+      "kind": "betrayal",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "renfield"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "While the dogs bark in Carfax, the Count stands at Renfield’s window and shows him a lawn full of rats. Renfield opens the sash and asks him in.",
+      "locator": "Ch. 21",
+      "refs": [
+        "dr-ch21"
+      ]
+    },
+    {
+      "id": "ev-mist-in-room",
+      "scene_id": "scn-ev-mist-in-room",
+      "name": "Mist in Mina’s room",
+      "reading_order": 54,
+      "story_order": 55,
+      "calendar_date": "1 Oct, before dawn",
+      "t": 274.1,
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "count-dracula"
+        }
+      ],
+      "major": true,
+      "note": "Mina sees a streak of mist creep over the grass. Then it pours in at the cracks of her door, stands up like a pillar and looks at her with two red eyes. She takes it for a dream.",
+      "locator": "Ch. 19",
+      "refs": [
+        "dr-ch19"
+      ]
+    },
+    {
       "id": "ev-fire-and-blood",
       "name": "Mina attacked; archive burned",
-      "reading_order": 30,
-      "story_order": 30,
+      "reading_order": 56,
+      "story_order": 56,
       "calendar_date": "2-3 Oct",
       "t": 276,
       "era_id": "era-pursuit",
@@ -1319,7 +2205,7 @@
         }
       ],
       "major": true,
-      "note": "Dracula kills Renfield, forces Mina to drink his blood, burns papers and wax cylinders; safe duplicate survives.",
+      "note": "The Count breaks Renfield, who had tried to hold him. Upstairs the men burst in a door and find him holding Mina’s mouth to his own breast. He burns the papers in the study and is gone.",
       "locator": "Ch. 21",
       "refs": [
         "dr-ch21"
@@ -1327,10 +2213,52 @@
       "scene_id": "scn-ev-fire-and-blood"
     },
     {
+      "id": "ev-wafer-scar",
+      "scene_id": "scn-ev-wafer-scar",
+      "name": "The Wafer burns Mina",
+      "reading_order": 57,
+      "story_order": 57,
+      "calendar_date": "3 Oct, morning",
+      "t": 276.3,
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "dr-seward"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "quincey-morris"
+        }
+      ],
+      "major": true,
+      "note": "Van Helsing touches her forehead with the Wafer to guard her, and it burns in like white-hot metal. The red mark stays until the Count is dust.",
+      "locator": "Ch. 22",
+      "refs": [
+        "dr-ch22"
+      ]
+    },
+    {
       "id": "ev-sweep-49",
       "name": "49 boxes cleansed; ambush fails",
-      "reading_order": 31,
-      "story_order": 31,
+      "reading_order": 58,
+      "story_order": 58,
       "calendar_date": "3 Oct",
       "t": 276.4,
       "era_id": "era-pursuit",
@@ -1364,7 +2292,7 @@
         }
       ],
       "major": true,
-      "note": "Wafer sears Mina's forehead; hunters sterilize Carfax (29), Piccadilly (8), Mile End (6), Bermondsey (6), missing box #50.",
+      "note": "In one day the men lay the Wafer in the boxes at Carfax (29), Piccadilly (8), Mile End (6) and Bermondsey (6). Then they wait for the Count in the house in Piccadilly, and he escapes through the window.",
       "locator": "Ch. 22-23",
       "refs": [
         "dr-ch22",
@@ -1374,9 +2302,9 @@
     },
     {
       "id": "ev-czarina-escape",
-      "name": "Dawn trance & steamer escape",
-      "reading_order": 32,
-      "story_order": 32,
+      "name": "The last box sails; Mina hears the water",
+      "reading_order": 59,
+      "story_order": 59,
       "calendar_date": "4 Oct",
       "t": 277,
       "era_id": "era-pursuit",
@@ -1410,7 +2338,7 @@
         }
       ],
       "major": true,
-      "note": "Mina hears lapping water at sunrise; dockmen confirm Dracula carried his last box onto the Czarina Catherine.",
+      "note": "Before sunrise Mina, in a trance, hears water lap against a ship. The men at Doolittle’s Wharf tell of a tall, thin man who brought one great box to the Czarina Catherine, a sailing ship for Varna.",
       "locator": "Ch. 23-24",
       "refs": [
         "dr-ch23",
@@ -1421,8 +2349,8 @@
     {
       "id": "ev-gap-oct-6-11",
       "name": "Unrecorded 5-day gap",
-      "reading_order": 33,
-      "story_order": 33,
+      "reading_order": 60,
+      "story_order": 60,
       "calendar_date": "6-11 Oct*",
       "t": 281,
       "era_id": "era-pursuit",
@@ -1458,8 +2386,8 @@
     {
       "id": "ev-orient-varna",
       "name": "Orient Express to Varna",
-      "reading_order": 34,
-      "story_order": 34,
+      "reading_order": 61,
+      "story_order": 61,
       "calendar_date": "12-15 Oct",
       "t": 285,
       "era_id": "era-pursuit",
@@ -1500,8 +2428,8 @@
     {
       "id": "ev-galatz-bypass",
       "name": "Ship bypasses Varna to Galatz",
-      "reading_order": 35,
-      "story_order": 35,
+      "reading_order": 62,
+      "story_order": 62,
       "calendar_date": "28 Oct",
       "t": 301,
       "era_id": "era-pursuit",
@@ -1531,12 +2459,11 @@
           "entity_id": "quincey-morris"
         },
         {
-          "entity_id": "count-dracula",
-          "role": "subject"
+          "entity_id": "count-dracula"
         }
       ],
       "major": true,
-      "note": "Dracula read Mina's mind on 25 Oct and slipped through fog straight past Varna to unload in Galatz.",
+      "note": "Van Helsing believes that the Count has used Mina’s mind to keep them in Varna, while his ship ran on through the fog to Galatz.",
       "locator": "Ch. 25-26",
       "refs": [
         "dr-ch25",
@@ -1546,9 +2473,9 @@
     },
     {
       "id": "ev-three-prongs",
-      "name": "Galatz 3-prong launch",
-      "reading_order": 36,
-      "story_order": 36,
+      "name": "Three ways out of Galatz",
+      "reading_order": 63,
+      "story_order": 63,
       "calendar_date": "30 Oct",
       "t": 303,
       "era_id": "era-pursuit",
@@ -1589,7 +2516,7 @@
         }
       ],
       "major": true,
-      "note": "Launch ascends Sereth, horsemen ride the bank, and Mina with Van Helsing board the 11:40 p.m. train to Veresti.",
+      "note": "The box is somewhere on the river. Jonathan and Arthur take a steam launch, Seward and Quincey ride along the right bank, and Mina and Van Helsing take the night train to Veresti.",
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
@@ -1597,10 +2524,233 @@
       "scene_id": "scn-ev-three-prongs"
     },
     {
+      "id": "ev-veresti-carriage",
+      "scene_id": "scn-ev-veresti-carriage",
+      "name": "A carriage at Veresti",
+      "reading_order": 65,
+      "story_order": 64,
+      "calendar_date": "31 Oct",
+      "t": 304,
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "van-helsing"
+        }
+      ],
+      "major": false,
+      "note": "At noon the train sets Mina and Van Helsing down in Veresti. He buys a carriage, horses, furs and food for a week, and they drive off within the hour.",
+      "locator": "Ch. 26",
+      "refs": [
+        "dr-ch26"
+      ]
+    },
+    {
+      "id": "ev-fundu-flag",
+      "scene_id": "scn-ev-fundu-flag",
+      "name": "A Roumanian flag at Fundu",
+      "reading_order": 64,
+      "story_order": 65,
+      "calendar_date": "1 Nov",
+      "t": 305,
+      "era_id": "era-pursuit",
+      "track_id": "harker-east",
+      "kind": "pursuit",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "slovak-boatmen"
+        }
+      ],
+      "major": false,
+      "note": "Where the Bistritza joins the Sereth, Jonathan and Arthur hoist a Roumanian flag, and every boat lets them look aboard. A big boat with a double crew has passed in the night.",
+      "locator": "Ch. 26",
+      "refs": [
+        "dr-ch26"
+      ]
+    },
+    {
+      "id": "ev-pass-sunrise",
+      "scene_id": "scn-ev-pass-sunrise",
+      "name": "Mina knows the way",
+      "reading_order": 66,
+      "story_order": 66,
+      "calendar_date": "3 Nov",
+      "t": 307,
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "van-helsing"
+        }
+      ],
+      "major": true,
+      "note": "Just after sunrise they reach the Borgo Pass from the east. Mina points to a side road and says that this is the way.",
+      "locator": "Ch. 27",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "ev-rapids",
+      "scene_id": "scn-ev-rapids",
+      "name": "The launch breaks in the rapids",
+      "reading_order": 68,
+      "story_order": 67,
+      "calendar_date": "by 4 Nov",
+      "t": 307.6,
+      "era_id": "era-pursuit",
+      "track_id": "harker-east",
+      "kind": "pursuit",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "jonathan-harker"
+        },
+        {
+          "entity_id": "arthur-holmwood"
+        },
+        {
+          "entity_id": "slovak-boatmen"
+        }
+      ],
+      "major": false,
+      "note": "The launch is hurt on the way up the rapids, which the Slovak boats climb on a rope. Jonathan and Arthur take horses and go on by land.",
+      "locator": "Ch. 26-27",
+      "refs": [
+        "dr-ch26",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "ev-ring-in-snow",
+      "scene_id": "scn-ev-ring-in-snow",
+      "name": "The ring in the snow",
+      "reading_order": 67,
+      "story_order": 68,
+      "calendar_date": "4-5 Nov",
+      "t": 308.9,
+      "era_id": "era-pursuit",
+      "track_id": "whitby-london-women",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "mina-harker"
+        },
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "three-sisters"
+        }
+      ],
+      "major": true,
+      "note": "Van Helsing draws a ring round the place where Mina sits and breaks the Wafer over it. The fire is outside. Three women come out of the whirling snow and call her sister, but they cannot step over the ring.",
+      "locator": "Ch. 27",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "ev-szgany-dawn",
+      "scene_id": "scn-ev-szgany-dawn",
+      "name": "The wagon leaves the river",
+      "reading_order": 69,
+      "story_order": 69,
+      "calendar_date": "5 Nov, dawn",
+      "t": 308.95,
+      "era_id": "era-pursuit",
+      "track_id": "seward-vanhelsing",
+      "kind": "pursuit",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "dr-seward"
+        },
+        {
+          "entity_id": "quincey-morris"
+        },
+        {
+          "entity_id": "szgany"
+        }
+      ],
+      "major": true,
+      "note": "In the first light Seward and Quincey see the gipsies dash away from the river, all in a cluster round one leiter-wagon.",
+      "locator": "Ch. 27",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "ev-chapel-tombs",
+      "scene_id": "scn-ev-chapel-tombs",
+      "name": "Four tombs in the chapel",
+      "reading_order": 70,
+      "story_order": 70,
+      "calendar_date": "5 Nov",
+      "t": 309,
+      "era_id": "era-pursuit",
+      "track_id": "seward-vanhelsing",
+      "kind": "death",
+      "certainty": "canonical",
+      "work_ids": [
+        "dracula"
+      ],
+      "people": [
+        {
+          "entity_id": "van-helsing"
+        },
+        {
+          "entity_id": "three-sisters"
+        }
+      ],
+      "major": true,
+      "note": "Van Helsing breaks the castle’s doors off their hinges, finds the three women in their tombs, and gives them their death. In the largest tomb, which is empty, he leaves a piece of the Wafer.",
+      "locator": "Ch. 27",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
       "id": "ev-borgo-sunset",
-      "name": "Borgo Pass sunset climax",
-      "reading_order": 37,
-      "story_order": 37,
+      "name": "Sunset under the castle",
+      "reading_order": 71,
+      "story_order": 71,
       "calendar_date": "6 Nov",
       "t": 310,
       "era_id": "era-pursuit",
@@ -1633,11 +2783,11 @@
           "entity_id": "count-dracula"
         },
         {
-          "entity_id": "three-sisters"
+          "entity_id": "szgany"
         }
       ],
       "major": true,
-      "note": "After Van Helsing stakes the three sisters (5 Nov), Jonathan and Quincey destroy Dracula at sunset; Quincey dies smiling.",
+      "note": "Below the castle the riders stop the gipsies’ wagon. As the sun touches the hills, Jonathan’s knife goes through the Count’s throat and Quincey’s into his heart. He is dust before they can breathe, and Quincey dies smiling.",
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
@@ -1647,8 +2797,8 @@
     {
       "id": "ev-closing-note",
       "name": "Seven years later: safe papers",
-      "reading_order": 38,
-      "story_order": 38,
+      "reading_order": 72,
+      "story_order": 72,
       "calendar_date": "+7 yrs",
       "t": 327,
       "era_id": "era-note",
@@ -1676,7 +2826,7 @@
         }
       ],
       "major": true,
-      "note": "Back from summer in Transylvania with young Quincey, Jonathan admits hardly one authentic original remains.",
+      "note": "Home from a summer journey to Transylvania, Jonathan takes the papers from the safe. There is hardly one authentic document among them. Van Helsing sums it all up with young Quincey on his knee.",
       "locator": "Closing Note",
       "refs": [
         "dr-note",

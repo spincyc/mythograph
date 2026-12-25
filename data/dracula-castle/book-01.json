@@ -1,0 +1,303 @@
+{
+  "title": "Dracula",
+  "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 2",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 3",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 4",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 21",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "k.u.k. Militärgeographisches Institut, Generalkarte von Mitteleuropa 1:200,000, sheets 42-47 Besztercze, 43-47 Gyergyósztmiklós and 44-47 Piatra, https://commons.wikimedia.org/wiki/Category:3rd_Military_Mapping_Survey_of_Austria-Hungary",
+    "Hans Corneel de Roos, “Exploring the Route to Castle Dracula”, Bulletin of the Transilvania University of Brașov, Series IV, 18(67) no. 1 (2025), https://doi.org/10.31926/but.pcs.2025.67.18.1.1",
+    "Elizabeth Miller, Dracula: Sense and Nonsense (Desert Island Books, 2000)",
+    "Paul Murray and Brian Coffey in Journal of Vampire Studies 3 (2023), https://archive.org/details/journal_of_vampire_studies_3_2023, as answered by de Roos (2025)",
+    "Bram Stoker, Dracula (Constable, 1897), Closing Note"
+  ],
+  "routes": [
+    {
+      "name": "Eight weeks a prisoner",
+      "major": true,
+      "tint": "#e8c37a",
+      "note": "Jonathan comes as a guest, finds that every door is locked, and learns room by room whose house this is. On the last morning he goes over the wall.",
+      "refs": [0, 1, 2],
+      "stops": [
+        "Great door", "Library", "Jonathan’s bedroom", "Look-out", "South wall", "Ladies’ wing",
+        "Jonathan’s bedroom", "Courtyard", "Great gateway", "Ruined chapel", "Great door", "Vaults"
+      ],
+      "visits": [
+        {
+          "id": "dr-castle-eight-weeks/ev-castle-door",
+          "place": "Great door",
+          "label": "The door opens",
+          "locator": "Ch. 2",
+          "note": "An old man in black stands in the door with a silver lamp and tells Jonathan to enter freely. He carries the bags himself, up a great stair and along a passage to a fire and a laid table.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-library-atlas",
+          "place": "Library",
+          "label": "Three rings in the atlas",
+          "locator": "Ch. 2",
+          "note": "The Count signs for Carfax and goes away. The atlas he has left falls open at England, with small rings drawn near London, at Exeter and at Whitby.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-shave-mirror",
+          "place": "Jonathan’s bedroom",
+          "label": "The glass shows nobody",
+          "locator": "Ch. 2",
+          "note": "On 8 May Jonathan shaves at his window. A hand is laid on his shoulder, and the glass shows the whole room and no one in it but himself. The Count throws the glass out of the window.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-south-view",
+          "place": "Look-out",
+          "label": "The castle is a prison",
+          "locator": "Ch. 2",
+          "note": "After breakfast Jonathan finds a window to the south, and nothing under it for a thousand feet. Then he tries the doors, and every one is locked.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-lizard",
+          "place": "South wall",
+          "label": "The Count goes down the wall",
+          "locator": "Ch. 3",
+          "note": "From the south window Jonathan sees the Count put out his head, then his whole body, and creep down the wall over the abyss with his face to the ground.",
+          "refs": [1],
+          "told": { "from": "dracula/u0004" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-three-sisters",
+          "place": "Ladies’ wing",
+          "label": "Three women in the moonlight",
+          "locator": "Ch. 3",
+          "note": "The Count has warned him to sleep nowhere but in his own rooms. Jonathan lies down in this wing all the same, and three women stand opposite him who throw no shadow. The Count drives them off with a bag in which something moves.",
+          "refs": [1],
+          "told": { "from": "dracula/u0004" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-postdated-letters",
+          "place": "Jonathan’s bedroom",
+          "label": "Three letters, dated ahead",
+          "locator": "Ch. 4",
+          "note": "The Count has him write three letters home, for 12, 19 and 29 June. Jonathan throws two of his own through the bars to the gipsies. Both come back to the Count, and the one in shorthand burns at the lamp.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-boxes-arrive-castle",
+          "place": "Courtyard",
+          "label": "Empty boxes for the castle",
+          "locator": "Ch. 4",
+          "note": "Two leiter-wagons, each with eight horses, bring a load of great empty boxes. The Slovaks pile them in a corner of the courtyard and laugh at the man in the window.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-mother-gate",
+          "place": "Great gateway",
+          "label": "The mother at the gate",
+          "locator": "Ch. 4",
+          "note": "The Count has gone out in Jonathan’s clothes and come back with a child. Its mother cries at the gate, and from high overhead he calls the wolves.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-down-to-chapel",
+          "place": "Ruined chapel",
+          "label": "Down to the chapel",
+          "locator": "Ch. 4",
+          "note": "Jonathan climbs down to the Count’s window, finds a heap of old gold and a stair, and follows it to the chapel. Fifty great boxes are there for the earth dug out of its floor. In the third vault lies the Count with open eyes.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-wolves-at-door",
+          "place": "Great door",
+          "label": "The door stands open",
+          "locator": "Ch. 4",
+          "note": "The Count offers to let Jonathan go at once, and draws the bolts. In the gap are the jaws of the wolves, and Jonathan asks him to shut it.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-shovel-escape",
+          "place": "Vaults",
+          "label": "The blow with the shovel",
+          "locator": "Ch. 4",
+          "note": "The Count lies in his box, younger and full of blood. Jonathan strikes at his face with a shovel and marks the forehead. Then the gipsies nail down the boxes and carry them out by a way that Jonathan never finds.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        }
+      ]
+    },
+    {
+      "name": "The only way to the chapel",
+      "major": true,
+      "tint": "#9fd0e6",
+      "note": "Every door is locked, but the Count’s window is open. Follow Jonathan along the outside of the castle and down inside it.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Look-out", "South wall", "Count’s own room", "Winding stair", "Vaults", "Ruined chapel"],
+      "visits": [
+        {
+          "id": "dr-castle-way-down/ev-south-view",
+          "place": "Look-out",
+          "label": "The window over the drop",
+          "locator": "Ch. 2",
+          "note": "It looks south, and it is the first window from which he sees more than the courtyard. Under it the wall goes down into the precipice, and far below are the green tops of trees.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-way-down/ev-lizard",
+          "place": "South wall",
+          "label": "The Count shows the way",
+          "locator": "Ch. 3",
+          "note": "The stones of the wall are big and roughly cut, and time has washed the mortar out between them. What gives the Count a hold will hold Jonathan too.",
+          "refs": [1],
+          "told": { "from": "dracula/u0004" }
+        },
+        {
+          "id": "dr-castle-way-down/thing-gold-heap",
+          "place": "Count’s own room",
+          "label": "In at the Count’s window",
+          "locator": "Ch. 4",
+          "note": "On 25 June Jonathan takes off his boots and climbs along a ledge over the abyss. The room is empty, and seems never to have been used. In one corner lies a heap of old gold. The key that he came for is not there.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-way-down/ev-down-to-chapel",
+          "place": "Winding stair",
+          "label": "Down the winding stair",
+          "locator": "Ch. 4",
+          "note": "In another corner is a heavy door, and it is not locked. Behind it a passage leads to a stair that winds steeply down, with no light but the loopholes. At its foot a dark tunnel smells of old earth.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-way-down/ev-shovel-escape",
+          "place": "Vaults",
+          "label": "The same way once more",
+          "locator": "Ch. 4",
+          "note": "On 30 June he climbs down again to look for the key. This time the Count lies in his box as if he were young, and the lid is ready to be nailed down.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-way-down/thing-shovel",
+          "place": "Ruined chapel",
+          "label": "The shovel",
+          "locator": "Ch. 4, Ch. 21",
+          "note": "The gipsies have filled the boxes with it. In Jonathan’s hands it turns and only gashes the forehead, and the mark is still there in London.",
+          "refs": [2, 3],
+          "told": { "from": "dracula/u0005", "through": "dracula/u0022" }
+        }
+      ]
+    },
+    {
+      "name": "The three women",
+      "tint": "#d9a7c0",
+      "note": "They were ladies once, and one of them had the finest tomb. Jonathan meets them in May and Van Helsing in November.",
+      "refs": [1, 2, 4],
+      "stops": ["Ladies’ wing", "Great gateway", "Tomb with one word"],
+      "visits": [
+        {
+          "id": "dr-castle-women/ev-three-sisters",
+          "place": "Ladies’ wing",
+          "label": "Opposite him in the moonlight",
+          "locator": "Ch. 3",
+          "note": "Two are dark and have the Count’s high nose. The third is fair, and Jonathan feels that he knows her face from some dream.",
+          "refs": [1],
+          "told": { "from": "dracula/u0004" }
+        },
+        {
+          "id": "dr-castle-women/ev-mother-gate",
+          "place": "Great gateway",
+          "label": "Somebody’s child",
+          "locator": "Ch. 4",
+          "note": "What the Count carries home in his bag is for the women. On 24 June a mother stands at the gate and wants her child back. The wolves come instead.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-women/ev-chapel-tombs",
+          "place": "Tomb with one word",
+          "label": "Four tombs in the chapel",
+          "locator": "Ch. 27",
+          "note": "In November every door stands open, and Van Helsing breaks them off their hinges so that none can shut behind him. He finds the three women in their tombs and gives them their death. In the largest tomb, which is empty, he leaves a piece of the Wafer.",
+          "refs": [4],
+          "told": { "from": "dracula/u0028" }
+        }
+      ]
+    },
+    {
+      "name": "Things in the rooms",
+      "tint": "#c6d08a",
+      "note": "What a guest sees when he looks about him, and what he misses.",
+      "refs": [0, 1, 2, 3, 5],
+      "stops": ["Great door", "Jonathan’s bedroom", "Courtyard", "Count’s own room", "Ruined chapel", "Vaults"],
+      "visits": [
+        {
+          "id": "dr-castle-things/thing-silver-lamp",
+          "place": "Great door",
+          "label": "The silver lamp",
+          "locator": "Ch. 2",
+          "note": "An antique lamp without chimney or globe, in the hand of the old man at the door. Its flame throws long shadows in the draught.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-things/thing-rosary",
+          "place": "Jonathan’s bedroom",
+          "label": "The crucifix from Bistritz",
+          "locator": "Ch. 1-3",
+          "note": "The old landlady at Bistritz hung it round his neck. The Count grasps at Jonathan’s bleeding throat, touches the beads, and his fury is gone in an instant. From 12 May the crucifix hangs over the bed.",
+          "refs": [5, 0, 1],
+          "told": { "from": "dracula/u0002", "through": "dracula/u0004" }
+        },
+        {
+          "id": "dr-castle-things/thing-shaving-glass",
+          "place": "Courtyard",
+          "label": "The shaving glass",
+          "locator": "Ch. 2",
+          "note": "Jonathan’s little mirror shows the whole room behind him and not the Count. It ends in splinters on the courtyard stones. After it there is no mirror in the castle at all.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "dr-castle-things/thing-gold-heap",
+          "place": "Count’s own room",
+          "label": "The heap of old gold",
+          "locator": "Ch. 4",
+          "note": "Roman, British, Austrian, Hungarian, Greek and Turkish coins and stained jewels in the corner of an empty room, all under a film of dust. None that Jonathan notices is less than three hundred years old.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-things/box-castle-load",
+          "place": "Ruined chapel",
+          "label": "Fifty boxes",
+          "locator": "Ch. 4",
+          "note": "They come empty from the Slovaks’ wagons, with handles of rope. The gipsies fill them with earth out of the chapel floor, and in one of them the Count himself will leave the castle.",
+          "refs": [2],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-castle-things/thing-shovel",
+          "place": "Vaults",
+          "label": "The shovel",
+          "locator": "Ch. 4, Ch. 21",
+          "note": "It belongs to the workmen who filled the boxes. On the last morning Jonathan takes it up against the Count. It turns in his hand and only marks the forehead.",
+          "refs": [2, 3],
+          "told": { "from": "dracula/u0005", "through": "dracula/u0022" }
+        }
+      ]
+    }
+  ]
+}

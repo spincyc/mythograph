@@ -2,549 +2,445 @@
   "title": "Dracula",
   "unit": "book",
   "series": "Dracula",
-  "limits": "Day-of-year axis (121 = 1 May to 310 = 6 November in non-leap year 1893), followed by an explicit time break to 327 for the seven-years-later Closing Note.",
+  "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note.",
   "sources": [
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
-    "Bram Stoker, Dracula (Constable, 1897), Prefatory Note",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 2",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 3",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 4",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 7",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 6",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 8",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 9",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 19",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 20",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 22",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 23",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 24",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 25",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 5",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 10",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 11",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 12",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 16",
-    "Elizabeth Miller, Dracula: Sense and Nonsense (Desert Island Books, 2000)",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 3",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 9",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 13",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 17",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 18",
     "Bram Stoker, Dracula (Constable, 1897), Ch. 21",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 24",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 25",
     "Bram Stoker, Dracula (Constable, 1897), Closing Note",
-    "Leslie S. Klinger, ed., The New Annotated Dracula (Norton, 2008)",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 14",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 23",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
-    "Bram Stoker, Dracula (Constable, 1897), Ch. 27"
+    "Leslie S. Klinger, ed., The New Annotated Dracula (Norton, 2008)"
   ],
   "routes": [
     {
-      "name": "Captivity & Escape",
+      "name": "The fifty boxes",
       "major": true,
-      "tint": "#3e7bbd",
-      "time": "1 May – 30 June",
-      "note": "Follow Jonathan’s May-June ordeal from Munich into Castle Dracula and the vault strike.",
-      "refs": [
-        0,
-        2,
-        3,
-        4
-      ],
+      "tint": "#e2b26c",
+      "note": "Fifty go out, and twenty-one of them are soon spread over London. On one day in October forty-nine are made harmless, and one goes home.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "stops": [
-        "Leaves Munich eastbound",
-        "Bistritz & Borgo",
-        "No reflection in mirror",
-        "Three sisters in south wing",
-        "Coerced June letters",
-        "50 empty boxes for earth",
-        "Shovel blow & departure"
-      ],
-      "visits": [
-        {
-          "id": "tour-tl-east/ev-munich-depart-1",
-          "place": "Leaves Munich eastbound",
-          "label": "Leaves Munich eastbound",
-          "locator": "Ch. 1",
-          "note": "Editorial front matter — Anonymous compiler guarantees chronological arrangement and removal of useless matter.",
-          "refs": [
-            0,
-            1
-          ],
-          "told": {
-            "from": "dracula/u0001",
-            "through": "dracula/u0002"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-borgo-caleche-2",
-          "place": "Bistritz & Borgo",
-          "label": "Bistritz & Borgo",
-          "locator": "Ch. 1",
-          "note": "Pitman shorthand pocketbook — Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
-          "refs": [
-            0
-          ],
-          "told": {
-            "from": "dracula/u0002"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-shave-mirror-3",
-          "place": "No reflection in mirror",
-          "label": "No reflection in mirror",
-          "locator": "Ch. 2",
-          "note": "Jonathan keeps his Castle Dracula entries in Pitman shorthand; Dracula cannot decode the curves and leaves the book in Jonathan’s pocket.",
-          "refs": [
-            2
-          ],
-          "told": {
-            "from": "dracula/u0003"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-three-sisters-4",
-          "place": "Three sisters in south wing",
-          "label": "Three sisters in south wing",
-          "locator": "Ch. 3",
-          "note": "Castle captivity: Jonathan learns Dracula’s secrets while confined inside Castle Dracula.",
-          "refs": [
-            3
-          ],
-          "told": {
-            "from": "dracula/u0004"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-postdated-letters-5",
-          "place": "Coerced June letters",
-          "label": "Coerced June letters",
-          "locator": "Ch. 4",
-          "note": "Castle Dracula library — Dracula coerces three June departure letters to mask Jonathan’s detention.",
-          "refs": [
-            4
-          ],
-          "told": {
-            "from": "dracula/u0005"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-boxes-arrive-castle-6",
-          "place": "50 empty boxes for earth",
-          "label": "50 empty boxes for earth",
-          "locator": "Ch. 4",
-          "note": "Post-dated departure notes — Forced from Jonathan on 18 May to hide his imprisonment while his own shorthand letters to Mina go into Dracula’s lamp flame.",
-          "refs": [
-            4
-          ],
-          "told": {
-            "from": "dracula/u0005"
-          }
-        },
-        {
-          "id": "tour-tl-east/ev-shovel-escape-7",
-          "place": "Shovel blow & departure",
-          "label": "Shovel blow & departure",
-          "locator": "Ch. 4",
-          "note": "Forehead mark: The scar from Jonathan’s shovel stays open on Dracula’s brow until sunset in Transylvania.",
-          "refs": [
-            4
-          ],
-          "told": {
-            "from": "dracula/u0005"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Demeter & Whitby",
-      "tint": "#b45680",
-      "time": "6 July – 18 Aug",
-      "note": "Watch the fifty boxes sail from Varna while Lucy’s sleepwalking begins beneath East Cliff.",
-      "refs": [
-        5,
-        6,
-        7
-      ],
-      "stops": [
+        "Empty boxes for the castle",
+        "Shovel blow",
         "Demeter clears Varna",
-        "Mina joins Lucy at Whitby",
         "Storm wrecks Demeter",
-        "Swales found dead",
-        "East Cliff attack",
         "Fifty boxes leave Whitby",
-        "Renfield cries Master is near"
+        "Carfax holds 29 boxes",
+        "49 boxes cleansed",
+        "The last box sails",
+        "Ship bypasses Varna",
+        "The wagon leaves the river",
+        "Sunset under the castle"
       ],
       "visits": [
         {
-          "id": "tour-tl-whitby/ev-demeter-sails-1",
+          "id": "dr-year-boxes/ev-boxes-arrive-castle",
+          "place": "Empty boxes for the castle",
+          "label": "Two wagons, sixteen horses",
+          "locator": "Ch. 4",
+          "note": "On 17 June Jonathan sees two great wagons come up to the castle, each drawn by eight horses. They bring square boxes with handles of thick rope. The boxes are empty, and the Slovaks handle them with ease.",
+          "refs": [0],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-year-boxes/ev-shovel-escape",
+          "place": "Shovel blow",
+          "label": "Fifty boxes, and he lies in one",
+          "locator": "Ch. 4",
+          "note": "On the last morning the Count lies in one of the fifty boxes, with his youth half renewed. Jonathan strikes at the hateful face. The shovel turns in his hand and only gashes the forehead. Then the wheels roll away down the rocky road.",
+          "refs": [0],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-year-boxes/ev-demeter-sails",
           "place": "Demeter clears Varna",
-          "label": "Demeter clears Varna",
+          "label": "Silver sand and earth",
           "locator": "Ch. 7",
-          "note": "33-day sail: Fifty earth boxes sail from Varna to Tate Hill Pier.",
-          "refs": [
-            5
-          ],
-          "told": {
-            "from": "dracula/u0008"
-          }
+          "note": "At Varna the boxes go aboard the schooner Demeter, with silver sand for ballast. She sails at noon on 6 July. The captain does not know that he has a passenger.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
         },
         {
-          "id": "tour-tl-whitby/ev-mina-whitby-2",
-          "place": "Mina joins Lucy at Whitby",
-          "label": "Mina joins Lucy at Whitby",
-          "locator": "Ch. 6",
-          "note": "Delayed lie: One coerced June note reaches Mina in late July through Hawkins, hiding Jonathan’s captivity.",
-          "refs": [
-            6
-          ],
-          "told": {
-            "from": "dracula/u0007"
-          }
-        },
-        {
-          "id": "tour-tl-whitby/ev-demeter-wreck-3",
+          "id": "dr-year-boxes/ev-demeter-wreck",
           "place": "Storm wrecks Demeter",
-          "label": "Storm wrecks Demeter",
+          "label": "Aground at Whitby",
           "locator": "Ch. 7",
-          "note": "Whitby cuttings book — Consecutive 8 and 9 August Dailygraph dispatches appear beneath one pasted header.",
-          "refs": [
-            5
-          ],
-          "told": {
-            "from": "dracula/u0008"
-          }
+          "note": "The Demeter runs on the sand with no living man aboard, and an immense dog leaps from her bow. A lawyer of the town takes charge of the cargo. It has come to the right address.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
         },
         {
-          "id": "tour-tl-whitby/ev-swales-dead-4",
-          "place": "Swales found dead",
-          "label": "Swales found dead",
-          "locator": "Ch. 8",
-          "note": "Shipping & carter paperwork — Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "dracula/u0009"
-          }
-        },
-        {
-          "id": "tour-tl-whitby/ev-lucy-cliff-5",
-          "place": "East Cliff attack",
-          "label": "East Cliff attack",
-          "locator": "Ch. 8",
-          "note": "Carfax freight invoices, Smollet’s thick pencil notebook, and Mitchell’s cash-sale letter (dated 1 Oct despite a 2 Oct visit) expose every box.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "dracula/u0009"
-          }
-        },
-        {
-          "id": "tour-tl-whitby/ev-boxes-rail-london-6",
+          "id": "dr-year-boxes/ev-boxes-rail-london",
           "place": "Fifty boxes leave Whitby",
-          "label": "Fifty boxes leave Whitby",
+          "label": "By goods train",
           "locator": "Ch. 8",
-          "note": "Whitby invoice file — Carter Paterson’s 21 August receipt sits ahead of 18-19 August journal entries.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "dracula/u0009"
-          }
+          "note": "All fifty leave Whitby by the goods train on the night of 17 August. Carters bring them from King’s Cross to the old chapel at Carfax.",
+          "refs": [2],
+          "told": { "from": "dracula/u0009" }
         },
         {
-          "id": "tour-tl-whitby/ev-renfield-carfax-7",
-          "place": "Renfield cries Master is near",
-          "label": "Renfield cries Master is near",
-          "locator": "Ch. 8",
-          "note": "Seward’s 20 Aug ‘first week’: Seward dates his entry 20 August yet mentions ‘the first week after his attack’ one day after Renfield’s 18-19 August breakout.",
-          "refs": [
-            7,
-            8
-          ],
-          "told": {
-            "from": "dracula/u0009",
-            "through": "dracula/u0010"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Four Transfusions",
-      "tint": "#288778",
-      "time": "7 Sept – 29 Sept",
-      "note": "Trace every blood transfer from Arthur through Quincey down to the Kingstead vault staking.",
-      "refs": [
-        9,
-        10,
-        11,
-        12
-      ],
-      "stops": [
-        "Blood #1: Arthur",
-        "#2: Seward",
-        "#3: Van Helsing",
-        "Bersicker attack; Mrs. Westenra dies",
-        "#4: Quincey",
-        "Lucy dies (Hawkins: 18 Sept)",
-        "Lucy staked in Kingstead"
-      ],
-      "visits": [
-        {
-          "id": "tour-tl-lucy/ev-transfusion-1-1",
-          "place": "Blood #1: Arthur",
-          "label": "Blood #1: Arthur",
-          "locator": "Ch. 10",
-          "note": "4 donors / 11 days: Escalating blood loss pushes Quincey toward the vampire-bat clue.",
-          "refs": [
-            9
-          ],
-          "told": {
-            "from": "dracula/u0011"
-          }
+          "id": "dr-year-boxes/ev-carfax-29",
+          "place": "Carfax holds 29 boxes",
+          "label": "Twenty-nine are left",
+          "locator": "Ch. 19-20",
+          "note": "Before dawn on 1 October five men count the boxes in the chapel. Twenty-one are gone. Then the place comes alive with rats, and Arthur blows a little silver whistle for his three terriers.",
+          "refs": [3, 4],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0021" }
         },
         {
-          "id": "tour-tl-lucy/ev-transfusion-2-2",
-          "place": "#2: Seward",
-          "label": "#2: Seward",
-          "locator": "Ch. 10",
-          "note": "First transfusion (7 Sept) — Stalwart young donor chosen first; afterward Arthur feels his blood bound Lucy to him like a true marriage.",
-          "refs": [
-            9
-          ],
-          "told": {
-            "from": "dracula/u0011"
-          }
+          "id": "dr-year-boxes/ev-sweep-49",
+          "place": "49 boxes cleansed",
+          "label": "Forty-nine in one day",
+          "locator": "Ch. 22-23",
+          "note": "On 3 October the men lay a piece of the Wafer in every box they find: twenty-nine at Carfax, eight in Piccadilly, six at Mile End and six in Bermondsey. In Piccadilly there should be nine.",
+          "refs": [5, 6],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
         },
         {
-          "id": "tour-tl-lucy/ev-transfusion-3-3",
-          "place": "#3: Van Helsing",
-          "label": "#3: Van Helsing",
-          "locator": "Ch. 11",
-          "note": "Pall Mall & Westminster papers — An 18 September zoo interview and 25 September child-bite reports connect Bersicker’s breakout and Un-Dead Lucy to the plot.",
-          "refs": [
-            10
-          ],
-          "told": {
-            "from": "dracula/u0012"
-          }
-        },
-        {
-          "id": "tour-tl-lucy/ev-wolf-mrs-westenra-4",
-          "place": "Bersicker attack; Mrs. Westenra dies",
-          "label": "Bersicker attack; Mrs. Westenra dies",
-          "locator": "Ch. 11",
-          "note": "An 18 September zoo interview and 25 September child-bite reports connect Bersicker’s breakout and Un-Dead Lucy to the plot.",
-          "refs": [
-            10
-          ],
-          "told": {
-            "from": "dracula/u0012"
-          }
-        },
-        {
-          "id": "tour-tl-lucy/ev-transfusion-4-5",
-          "place": "#4: Quincey",
-          "label": "#4: Quincey",
-          "locator": "Ch. 12",
-          "note": "Escalating blood loss pushes Quincey toward the vampire-bat clue.",
-          "refs": [
-            11
-          ],
-          "told": {
-            "from": "dracula/u0013"
-          }
-        },
-        {
-          "id": "tour-tl-lucy/ev-lucy-dies-6",
-          "place": "Lucy dies (Hawkins: 18 Sept)",
-          "label": "Lucy dies (Hawkins: 18 Sept)",
-          "locator": "Ch. 12",
-          "note": "True death: Nine days after bodily death, staking frees Lucy from undead predation.",
-          "refs": [
-            11
-          ],
-          "told": {
-            "from": "dracula/u0013"
-          }
-        },
-        {
-          "id": "tour-tl-lucy/ev-lucy-staked-7",
-          "place": "Lucy staked in Kingstead",
-          "label": "Lucy staked in Kingstead",
-          "locator": "Ch. 16",
-          "note": "Nine days after bodily death, staking frees Lucy from undead predation.",
-          "refs": [
-            12
-          ],
-          "told": {
-            "from": "dracula/u0017"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Calendar Clashes",
-      "tint": "#b57a2a",
-      "time": "30 Aug* – +7 yrs",
-      "note": "Inspect Stoker’s preserved date collisions and the open 1893-versus-1890 debate.",
-      "refs": [
-        8,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18
-      ],
-      "stops": [
-        "Lucy’s Aug 30 Whitby clash",
-        "Mina blood-bond; Renfield & fire",
-        "Unrecorded 5-day gap",
-        "7 yrs later: safe copies only"
-      ],
-      "visits": [
-        {
-          "id": "tour-tl-seams/ev-whitby-letter-seam-1",
-          "place": "Lucy’s Aug 30 Whitby clash",
-          "label": "Lucy’s Aug 30 Whitby clash",
-          "locator": "Ch. 9",
-          "note": "Whitby 30 Aug vs Hillingham: Lucy’s letter headed ‘Whitby, 30 August’ describing good health contradicts her Hillingham diary reporting attacks on 24-25 August.",
-          "refs": [
-            8,
-            13
-          ],
-          "told": {
-            "from": "dracula/u0010"
-          }
-        },
-        {
-          "id": "tour-tl-seams/ev-fire-and-blood-2",
-          "place": "Mina blood-bond; Renfield & fire",
-          "label": "Mina blood-bond; Renfield & fire",
-          "locator": "Ch. 21",
-          "note": "Seward’s study fireplace — Originals and cylinders burn; only the duplicate copy locked inside the safe preserves the story.",
-          "refs": [
-            14
-          ],
-          "told": {
-            "from": "dracula/u0022"
-          }
-        },
-        {
-          "id": "tour-tl-seams/ev-gap-oct-6-11-3",
-          "place": "Unrecorded 5-day gap",
-          "label": "Unrecorded 5-day gap",
-          "locator": "Ch. 24-25",
-          "note": "Five-day unrecorded gap: Ch. XXIV ends on 6 October planning to leave the next morning, yet Ch. XXV jumps to 11 October repeating the same departure line.",
-          "refs": [
-            15,
-            16
-          ],
-          "told": {
-            "from": "dracula/u0025",
-            "through": "dracula/u0026"
-          }
-        },
-        {
-          "id": "tour-tl-seams/ev-closing-note-4",
-          "place": "7 yrs later: safe copies only",
-          "label": "7 yrs later: safe copies only",
-          "locator": "Closing Note",
-          "note": "1893 calendar vs 1890 note: Weekday alignments, Charcot’s death, and Westminster Gazette references point to 1893, whereas ‘Seven years ago’ in an 1897 novel implies 1890.",
-          "refs": [
-            17,
-            18,
-            19,
-            13
-          ],
-          "told": {
-            "from": "dracula/u0015",
-            "through": "dracula/u0029"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Race to Sunset",
-      "tint": "#c4453f",
-      "time": "4 Oct – 6 Nov",
-      "note": "Follow the final October-November dash from Doolittle’s Wharf across Europe to the Borgo Pass.",
-      "refs": [
-        20,
-        15,
-        16,
-        21,
-        22
-      ],
-      "stops": [
-        "Dawn trance & steamer escape",
-        "Orient Express to Varna",
-        "Ship bypasses Varna to Galatz",
-        "Galatz 3-prong launch",
-        "Borgo sunset: Dracula & Quincey die"
-      ],
-      "visits": [
-        {
-          "id": "tour-tl-pincer/ev-czarina-escape-1",
-          "place": "Dawn trance & steamer escape",
-          "label": "Dawn trance & steamer escape",
+          "id": "dr-year-boxes/ev-czarina-escape",
+          "place": "The last box sails",
+          "label": "A hat of straw",
           "locator": "Ch. 23-24",
-          "note": "5 October three-way clash: Mina logs a 5 p.m. meeting, Seward cites a morning council knowing the steamer sailed ‘yesterday morning’, and Jonathan writes ‘this morning’ that afternoon.",
-          "refs": [
-            20,
-            15
-          ],
-          "told": {
-            "from": "dracula/u0024",
-            "through": "dracula/u0025"
-          }
+          "note": "The Count brings the last box to Doolittle’s Wharf himself, in black, with a hat of straw that suits neither him nor the time. Fog holds the ship until he has seen where his box lies. She sails with the ebb.",
+          "refs": [6, 7],
+          "told": { "from": "dracula/u0024", "through": "dracula/u0025" }
         },
         {
-          "id": "tour-tl-pincer/ev-orient-varna-2",
-          "place": "Orient Express to Varna",
-          "label": "Orient Express to Varna",
-          "locator": "Ch. 25",
-          "note": "Varna leak: Dracula reads the Varna trap from Mina’s sleeping mind on 25 October and redirects to Galatz.",
-          "refs": [
-            16
-          ],
-          "told": {
-            "from": "dracula/u0026"
-          }
-        },
-        {
-          "id": "tour-tl-pincer/ev-galatz-bypass-3",
-          "place": "Ship bypasses Varna to Galatz",
-          "label": "Ship bypasses Varna to Galatz",
+          "id": "dr-year-boxes/ev-galatz-bypass",
+          "place": "Ship bypasses Varna",
+          "label": "The ship that does not come",
           "locator": "Ch. 25-26",
-          "note": "Hotel Odessus, Varna — Delegated drafting: Jonathan asks Seward to write 11 October, and Mina types Seward’s 28 October account.",
-          "refs": [
-            16,
-            21
-          ],
-          "told": {
-            "from": "dracula/u0026",
-            "through": "dracula/u0027"
-          }
+          "note": "The hunters wait for her at Varna. On 28 October a telegram tells them that the Czarina Catherine is reported at Galatz instead. Her captain had a fair wind, and a fog that travelled with him.",
+          "refs": [8, 9],
+          "told": { "from": "dracula/u0026", "through": "dracula/u0027" }
         },
         {
-          "id": "tour-tl-pincer/ev-three-prongs-4",
-          "place": "Galatz 3-prong launch",
-          "label": "Galatz 3-prong launch",
-          "locator": "Ch. 26",
-          "note": "Six vs four horses on 30 Oct: Mina counts ‘half a dozen’ good horses for Seward and Quincey, while Jonathan’s entry the same night counts ‘four in all’.",
-          "refs": [
-            21
-          ],
-          "told": {
-            "from": "dracula/u0027"
-          }
-        },
-        {
-          "id": "tour-tl-pincer/ev-borgo-sunset-5",
-          "place": "Borgo sunset: Dracula & Quincey die",
-          "label": "Borgo sunset: Dracula & Quincey die",
+          "id": "dr-year-boxes/ev-szgany-dawn",
+          "place": "The wagon leaves the river",
+          "label": "One wagon in the snow",
           "locator": "Ch. 27",
-          "note": "Carpathian camp — Van Helsing takes up handwritten longhand when Mina’s exhaustion halts her stenography.",
-          "refs": [
-            22
-          ],
-          "told": {
-            "from": "dracula/u0028"
-          }
+          "note": "At dawn on 5 November Seward and Quincey see the gipsies dash away from the river, close round one long wagon. Snow is falling lightly. Far off the wolves howl.",
+          "refs": [10],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-year-boxes/ev-borgo-sunset",
+          "place": "Sunset under the castle",
+          "label": "Home",
+          "locator": "Ch. 27",
+          "note": "The last box comes within sight of the castle, and there the riders stop it. The sun is almost down. Two knives strike, and the Count is dust.",
+          "refs": [10],
+          "told": { "from": "dracula/u0028" }
+        }
+      ]
+    },
+    {
+      "name": "Nine men aboard the Demeter",
+      "major": true,
+      "tint": "#ffc562",
+      "note": "The captain keeps a log of the voyage. In less than five weeks it tells how his men are lost, until he is alone with one other.",
+      "refs": [1],
+      "stops": [
+        "Demeter clears Varna", "A stranger aboard", "The mate leaps overboard", "The captain ties his hands",
+        "Storm wrecks Demeter"
+      ],
+      "visits": [
+        {
+          "id": "dr-year-demeter/ev-demeter-sails",
+          "place": "Demeter clears Varna",
+          "label": "Noon, with a fresh east wind",
+          "locator": "Ch. 7",
+          "note": "On 6 July nine men take the Demeter out of Varna: five hands, two mates, a cook and the captain. A week later the men seem scared, and will not say of what.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-year-demeter/ev-tall-man-aboard",
+          "place": "A stranger aboard",
+          "label": "Not like any of the crew",
+          "locator": "Ch. 7",
+          "note": "Petrofsky is missing already. In the rain Olgaren sees a tall, thin man come up the companion-way, go forward along the deck and disappear. They search the ship from stem to stern and find nobody.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-year-demeter/ev-mate-overboard",
+          "place": "The mate leaps overboard",
+          "label": "The sea will save him",
+          "locator": "Ch. 7",
+          "note": "The first mate goes down into the hold with a lantern to look into the boxes. There is a scream. He comes up raging with fear, springs on the bulwark and throws himself into the sea.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-year-demeter/ev-captain-at-wheel",
+          "place": "The captain ties his hands",
+          "label": "The captain stays",
+          "locator": "Ch. 7",
+          "note": "On 4 August the captain is alone in the fog, and he has seen Him too. He will not leave his ship. When his strength fails he will tie his hands to the wheel, with a thing that He dare not touch.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-year-demeter/ev-demeter-wreck",
+          "place": "Storm wrecks Demeter",
+          "label": "A dead man steers",
+          "locator": "Ch. 7",
+          "note": "The Demeter comes in between the piers in the storm with all sails set. The man at the wheel has been dead for two days. Round his wrists and the spoke are the beads of a crucifix.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        }
+      ]
+    },
+    {
+      "name": "Lucy Westenra",
+      "major": true,
+      "tint": "#e9b7cf",
+      "note": "In May three men propose to her on one day. In September four men give her their blood, and at the end of the month the same four stand at her tomb.",
+      "refs": [11, 2, 12, 13, 14, 15],
+      "stops": [
+        "Three proposals to Lucy", "A white figure across the harbour", "Arthur", "Seward", "Van Helsing",
+        "The wolf", "Quincey", "Lucy dies", "Lucy comes back to her tomb", "Lucy staked"
+      ],
+      "visits": [
+        {
+          "id": "dr-year-lucy/ev-three-proposals",
+          "place": "Three proposals to Lucy",
+          "label": "Three on one day",
+          "locator": "Ch. 5",
+          "note": "On 24 May three men ask Lucy to marry them, one after the other: Dr. Seward, Quincey Morris and Arthur Holmwood. She says yes to Arthur. The other two stay her friends.",
+          "refs": [11],
+          "told": { "from": "dracula/u0006" }
+        },
+        {
+          "id": "dr-year-lucy/ev-lucy-cliff",
+          "place": "A white figure across the harbour",
+          "label": "White on the dark cliff",
+          "locator": "Ch. 8",
+          "note": "In the night of 11 August a cloud moves off, and Mina sees a white figure across the harbour, on their own seat. Something dark stands behind it and bends over it.",
+          "refs": [2],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-year-lucy/ev-transfusion-1",
+          "place": "Arthur",
+          "label": "7 September: Arthur",
+          "locator": "Ch. 10",
+          "note": "Lucy lies chalkily pale, and Van Helsing asks for blood at once. Arthur comes in at the door, takes off his coat and gives her his.",
+          "refs": [12],
+          "told": { "from": "dracula/u0011" }
+        },
+        {
+          "id": "dr-year-lucy/ev-transfusion-2",
+          "place": "Seward",
+          "label": "10 September: Seward",
+          "locator": "Ch. 10",
+          "note": "Dr. Seward sleeps in the next room with the door open, and in the morning Lucy is white again. This time the blood is his. Van Helsing tells him to say nothing to Arthur.",
+          "refs": [12],
+          "told": { "from": "dracula/u0011" }
+        },
+        {
+          "id": "dr-year-lucy/ev-transfusion-3",
+          "place": "Van Helsing",
+          "label": "13 September: Van Helsing",
+          "locator": "Ch. 11",
+          "note": "Lucy’s mother has taken the garlic flowers out of the room and opened the window. Seward has been weakened already. The professor takes off his own coat and rolls up his sleeve.",
+          "refs": [13],
+          "told": { "from": "dracula/u0012" }
+        },
+        {
+          "id": "dr-year-lucy/ev-wolf-mrs-westenra",
+          "place": "The wolf",
+          "label": "17 September: the wolf",
+          "locator": "Ch. 11",
+          "note": "The telegram that calls Seward to Hillingham comes twenty-two hours late. In that night a great grey wolf puts its head through the window, and Lucy’s mother dies of the fright.",
+          "refs": [13],
+          "told": { "from": "dracula/u0012" }
+        },
+        {
+          "id": "dr-year-lucy/ev-transfusion-4",
+          "place": "Quincey",
+          "label": "18 September: Quincey",
+          "locator": "Ch. 12",
+          "note": "Van Helsing and Seward have no strength left to give. Then Quincey Morris stands before them, sent by Arthur. A brave man’s blood, says Van Helsing, is the best thing on this earth when a woman is in trouble.",
+          "refs": [14],
+          "told": { "from": "dracula/u0013" }
+        },
+        {
+          "id": "dr-year-lucy/ev-lucy-dies",
+          "place": "Lucy dies",
+          "label": "20 September",
+          "locator": "Ch. 12",
+          "note": "Lucy asks Arthur for a kiss, and Van Helsing drags him back by the neck. A moment later she kisses Van Helsing’s hand and begs him to guard Arthur. Then she dies.",
+          "refs": [14],
+          "told": { "from": "dracula/u0013" }
+        },
+        {
+          "id": "dr-year-lucy/ev-lucy-walks",
+          "place": "Lucy comes back to her tomb",
+          "label": "Between the yews",
+          "locator": "Ch. 16",
+          "note": "The four men wait at her tomb by night. Lucy comes with a child at her breast, flings it to the ground and calls Arthur to her arms. Van Helsing springs between them with his little golden crucifix.",
+          "refs": [15],
+          "told": { "from": "dracula/u0017" }
+        },
+        {
+          "id": "dr-year-lucy/ev-lucy-staked",
+          "place": "Lucy staked",
+          "label": "Arthur’s hand",
+          "locator": "Ch. 16",
+          "note": "The next day they open her coffin. Arthur drives in the stake himself, and his hand does not shake. Then Lucy lies there as they knew her in life.",
+          "refs": [15],
+          "told": { "from": "dracula/u0017" }
+        }
+      ]
+    },
+    {
+      "name": "Jonathan and Mina",
+      "major": true,
+      "tint": "#8fd0c4",
+      "note": "They are apart from May to August and again in the last week. The first time he is a prisoner in the castle, and the second time they come to it by two different roads.",
+      "refs": [16, 17, 0, 18, 19, 20, 21, 22, 8, 10, 23, 24],
+      "stops": [
+        "Leaves Munich",
+        "A calèche at the Borgo Pass",
+        "Three sisters",
+        "Shovel blow",
+        "Buda-Pesth sickbed marriage",
+        "Piccadilly sighting",
+        "Six unite",
+        "Mina attacked",
+        "Orient Express to Varna",
+        "The ring in the snow",
+        "Sunset under the castle",
+        "Seven years later"
+      ],
+      "visits": [
+        {
+          "id": "dr-year-harkers/ev-munich-depart",
+          "place": "Leaves Munich",
+          "label": "8:35 in the evening",
+          "locator": "Ch. 1",
+          "note": "On 1 May Jonathan Harker, a young solicitor, takes the train out of Munich for the East. On the way he makes a note to get a recipe for Mina.",
+          "refs": [16],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "dr-year-harkers/ev-borgo-caleche",
+          "place": "A calèche at the Borgo Pass",
+          "label": "Four coal-black horses",
+          "locator": "Ch. 1",
+          "note": "The coach is at the Borgo Pass an hour before its time. All the same a calèche comes up behind it. Its driver is a tall man with a great black hat, and his eyes look red in the lamplight.",
+          "refs": [16],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "dr-year-harkers/ev-three-sisters",
+          "place": "Three sisters",
+          "label": "Three women in the moonlight",
+          "locator": "Ch. 3",
+          "note": "Jonathan has been told to sleep nowhere but in his own rooms. In the ladies’ wing three young women stand opposite him in the moonlight, two dark and one fair. They throw no shadow on the floor.",
+          "refs": [17],
+          "told": { "from": "dracula/u0004" }
+        },
+        {
+          "id": "dr-year-harkers/ev-shovel-escape",
+          "place": "Shovel blow",
+          "label": "The journal breaks off",
+          "locator": "Ch. 4",
+          "note": "Jonathan has marked the Count with a shovel, and the doors are locked again. He will climb down the castle wall, farther than he has yet tried. There his journal breaks off.",
+          "refs": [0],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dr-year-harkers/ev-harker-wedding",
+          "place": "Buda-Pesth sickbed marriage",
+          "label": "A wedding at a bedside",
+          "locator": "Ch. 9",
+          "note": "Mina finds Jonathan in a hospital in Buda-Pesth and marries him there, while he sits up in bed. She ties up his journal with a blue ribbon and seals it with her wedding ring.",
+          "refs": [18],
+          "told": { "from": "dracula/u0010" }
+        },
+        {
+          "id": "dr-year-harkers/ev-piccadilly-sighting",
+          "place": "Piccadilly sighting",
+          "label": "He has grown young",
+          "locator": "Ch. 13",
+          "note": "On 22 September Jonathan and Mina walk down Piccadilly arm in arm. He goes pale and clutches her arm. The man who stares at a pretty girl in a carriage is the Count, and he has grown young.",
+          "refs": [19],
+          "told": { "from": "dracula/u0014" }
+        },
+        {
+          "id": "dr-year-harkers/ev-manifold-reunion",
+          "place": "Six unite",
+          "label": "Six people, one story",
+          "locator": "Ch. 17-18",
+          "note": "Mina has typed out everybody’s papers, even what Dr. Seward spoke into his phonograph. On 30 September all six sit down round a table, take hands and promise to hunt the Count.",
+          "refs": [20, 21],
+          "told": { "from": "dracula/u0018", "through": "dracula/u0019" }
+        },
+        {
+          "id": "dr-year-harkers/ev-fire-and-blood",
+          "place": "Mina attacked",
+          "label": "The night before 3 October",
+          "locator": "Ch. 21",
+          "note": "The men break in the door. The Count is forcing Mina’s face down on his own breast, where blood runs. In the morning a touch of the Wafer burns a red mark into her forehead.",
+          "refs": [22],
+          "told": { "from": "dracula/u0022" }
+        },
+        {
+          "id": "dr-year-harkers/ev-orient-varna",
+          "place": "Orient Express to Varna",
+          "label": "Faster than a ship",
+          "locator": "Ch. 25",
+          "note": "On 12 October all six leave Charing Cross, and three days later they are at Varna. The ship with the last box is still at sea. Mina can follow it when Van Helsing puts her into a trance.",
+          "refs": [8],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "dr-year-harkers/ev-ring-in-snow",
+          "place": "The ring in the snow",
+          "label": "The ring in the snow",
+          "locator": "Ch. 27",
+          "note": "Mina sits in the ring that Van Helsing has drawn round her, and she cannot step out of it. Three women come in the whirling snow and call her sister. They cannot step in.",
+          "refs": [10],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-year-harkers/ev-borgo-sunset",
+          "place": "Sunset under the castle",
+          "label": "Clean again",
+          "locator": "Ch. 27",
+          "note": "Jonathan’s great knife goes through the Count’s throat, and Quincey’s goes into the heart. Quincey is dying when he sees that the red mark has gone from Mina’s forehead.",
+          "refs": [10],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-year-harkers/ev-closing-note",
+          "place": "Seven years later",
+          "label": "With the boy on his knee",
+          "locator": "Closing Note",
+          "note": "Seven years later Jonathan and Mina have a boy, and his birthday is the day on which Quincey Morris died. Van Helsing takes him on his knee. We want no proofs, he says: one day the boy will know how brave his mother was.",
+          "refs": [23, 24],
+          "told": { "from": "dracula/u0029" }
         }
       ]
     }

@@ -1,0 +1,442 @@
+{
+  "title": "Dracula",
+  "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Hans Corneel de Roos, “Exploring the Route to Castle Dracula”, Bulletin of the Transilvania University of Brașov, Series IV, 18(67) no. 1 (2025), https://doi.org/10.31926/but.pcs.2025.67.18.1.1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 2",
+    "k.u.k. Militärgeographisches Institut, Generalkarte von Mitteleuropa 1:200,000, sheets 42-47 Besztercze, 43-47 Gyergyósztmiklós and 44-47 Piatra, https://commons.wikimedia.org/wiki/Category:3rd_Military_Mapping_Survey_of_Austria-Hungary",
+    "Elizabeth Miller, Dracula: Sense and Nonsense (Desert Island Books, 2000)",
+    "Paul Murray and Brian Coffey in Journal of Vampire Studies 3 (2023), https://archive.org/details/journal_of_vampire_studies_3_2023, as answered by de Roos (2025)",
+    "OpenStreetMap contributors, https://www.openstreetmap.org"
+  ],
+  "routes": [
+    {
+      "name": "The last box",
+      "major": true,
+      "tint": "#8f2632",
+      "time": "29 October to 6 November",
+      "note": "The Count lies in the fiftieth box and cannot leave it on the water. Others carry him.",
+      "refs": [0, 1, 2],
+      "stops": ["Galatz", "Fundu", "Bistritza", "Strasba", "The hollow"],
+      "visits": [
+        {
+          "id": "the-box/galatz",
+          "place": "Galatz",
+          "label": "Landed before sunrise",
+          "locator": "Ch. 26",
+          "note": "The box is taken off the Czarina Catherine an hour before the sun is up. The man who fetched it is found with his throat torn.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-box/fundu",
+          "place": "Fundu",
+          "label": "Past Fundu in the night",
+          "locator": "Ch. 26",
+          "note": "A big boat with a double crew goes by faster than any other, and nobody at Fundu has seen it.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-box/rapids",
+          "place": "Bistritza",
+          "label": "Up the rapids on a rope",
+          "locator": "Ch. 26",
+          "note": "The Slovaks know how to steer here, and their boats get up without harm. The launch behind them is damaged.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-box/landing",
+          "place": "Strasba",
+          "label": "From the boat to a wagon",
+          "locator": "Ch. 27",
+          "note": "Gipsies are waiting with a leiter-wagon and fast horses. The book does not name the place, but Stoker’s notes seem to.",
+          "refs": [1, 2],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "the-box/hollow",
+          "place": "The hollow",
+          "label": "A few minutes too late",
+          "locator": "Ch. 27",
+          "note": "He sees the sun going down and triumphs. It is the last thing he sees.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "count-dracula"
+    },
+    {
+      "name": "The launch",
+      "major": true,
+      "tint": "#2b5a86",
+      "time": "30 October to 6 November",
+      "note": "Jonathan and Arthur steam up the river by day and by night and look into every boat.",
+      "refs": [0, 1],
+      "stops": ["Galatz", "Fundu", "Bistritza", "The hollow"],
+      "visits": [
+        {
+          "id": "the-launch/galatz",
+          "place": "Galatz",
+          "label": "Steam up at night",
+          "locator": "Ch. 26",
+          "note": "In the night of 30 October Jonathan writes by the light of the furnace door while Arthur shovels coal.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-launch/fundu",
+          "place": "Fundu",
+          "label": "Under a false flag",
+          "locator": "Ch. 26",
+          "note": "On 1 November, with the Roumanian colours up, Jonathan and Arthur pass for officials, and nobody refuses them.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-launch/rapids",
+          "place": "Bistritza",
+          "label": "The engine fails",
+          "locator": "Ch. 26-27",
+          "note": "Arthur mends her, but she stops again and again. By the evening of 4 November they have horses.",
+          "refs": [0, 1],
+          "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
+        },
+        {
+          "id": "the-launch/hollow",
+          "place": "The hollow",
+          "label": "Two riders from the north",
+          "locator": "Ch. 27",
+          "note": "Jonathan and Arthur come at breakneck speed on the north side of the wagon.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": ["jonathan-harker", "arthur-holmwood"]
+    },
+    {
+      "name": "The riders",
+      "major": true,
+      "tint": "#2b5a86",
+      "time": "30 October to 6 November",
+      "note": "Seward and Quincey ride along the right bank with spare horses, in case the Count should land.",
+      "refs": [0, 1],
+      "stops": ["Galatz", "Fundu", "Strasba", "The hollow"],
+      "visits": [
+        {
+          "id": "the-riders/galatz",
+          "place": "Galatz",
+          "label": "Horses on the right bank",
+          "locator": "Ch. 26",
+          "note": "On 30 October Seward and Quincey ride off along the right bank. They have hunted together before, and they carry Winchesters against men and wolves.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-riders/fundu",
+          "place": "Fundu",
+          "label": "News of the launch",
+          "locator": "Ch. 26",
+          "note": "On 3 November they hear at Fundu that she has gone up the Bistritza. Snow is in the air.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-riders/dawn",
+          "place": "Strasba",
+          "label": "The wagon in sight",
+          "locator": "Ch. 27",
+          "note": "At daybreak on 5 November the gipsies are before them, already moving.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "the-riders/hollow",
+          "place": "The hollow",
+          "label": "Two riders from the south",
+          "locator": "Ch. 27",
+          "note": "Seward and Quincey reach the wagon at the same moment as the others. Quincey does not ride away again.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": ["dr-seward", "quincey-morris"]
+    },
+    {
+      "name": "The carriage",
+      "major": true,
+      "tint": "#1f6f6a",
+      "time": "30 October to 6 November",
+      "note": "Mina and Van Helsing go round the whole range by train and carriage and reach the castle first.",
+      "refs": [0, 1],
+      "stops": ["Galatz", "Veresti", "Borgo Pass", "By-road", "The ring in the snow", "The hollow"],
+      "visits": [
+        {
+          "id": "the-carriage/galatz",
+          "place": "Galatz",
+          "label": "The 11:40 night train",
+          "locator": "Ch. 26",
+          "note": "Mina says good-bye to Jonathan and does not let herself weep.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-carriage/veresti",
+          "place": "Veresti",
+          "label": "Furs, food and a hammer",
+          "locator": "Ch. 26",
+          "note": "On 31 October Mina and Van Helsing take a carriage here. They tell people that they are hurrying to Bistritz, and pay well for fresh horses.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "the-carriage/pass",
+          "place": "Borgo Pass",
+          "label": "The other side of the pass",
+          "locator": "Ch. 27",
+          "note": "They come up from the Bukovina side just after sunrise.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "the-carriage/by-road",
+          "place": "By-road",
+          "label": "Mina sleeps by day",
+          "locator": "Ch. 27",
+          "note": "For two days she sleeps and will not eat, and at night she is wide awake.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "the-carriage/ring",
+          "place": "The ring in the snow",
+          "label": "Three women in the snow",
+          "locator": "Ch. 27",
+          "note": "They laugh and hold out their arms to Mina. She cannot leave the ring, and she does not want to.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "the-carriage/hollow",
+          "place": "The hollow",
+          "label": "A door between two boulders",
+          "locator": "Ch. 27",
+          "note": "On 6 November Mina and Van Helsing stand on the rock and pass one pair of field-glasses between them. All three parties race towards them over the snow.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": ["mina-harker", "van-helsing"]
+    },
+    {
+      "name": "The first ride",
+      "major": true,
+      "tint": "#2b5a86",
+      "time": "2 to 5 May",
+      "note": "Jonathan comes from the west in spring, by train, by coach and at last behind the Count’s own horses.",
+      "refs": [3, 4, 2],
+      "stops": ["Klausenburgh", "Bistritz", "Borgo Prund", "Borgo Pass", "By-road", "Castle Dracula"],
+      "visits": [
+        {
+          "id": "first-ride/klausenburgh",
+          "place": "Klausenburgh",
+          "label": "Paprika chicken and a bad night",
+          "locator": "Ch. 1",
+          "note": "He sleeps badly at the Hotel Royale, with a dog howling under the window, and blames the paprika.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "first-ride/bistritz",
+          "place": "Bistritz",
+          "label": "The Golden Krone",
+          "locator": "Ch. 1",
+          "note": "A letter from the Count waits for him, and so does a landlady who is afraid for him.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "first-ride/prund",
+          "place": "Borgo Prund",
+          "label": "Blossom on both sides",
+          "locator": "Ch. 1",
+          "note": "It is 4 May, and apple, plum, pear and cherry are in flower. Petals lie in the grass. The coach goes much too fast.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "first-ride/pass",
+          "place": "Borgo Pass",
+          "label": "A calèche with black horses",
+          "locator": "Ch. 1",
+          "note": "The coach is an hour early, to be gone before anybody comes. Somebody comes.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "first-ride/by-road",
+          "place": "By-road",
+          "label": "Up and up in the dark",
+          "locator": "Ch. 1",
+          "note": "The driver goes over the same ground again and again, as if he waited for midnight.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "first-ride/castle",
+          "place": "Castle Dracula",
+          "label": "The court of a ruined castle",
+          "locator": "Ch. 1-2",
+          "note": "No light shows in any window. The book does not say where the castle stands; its place here is worked out from Stoker’s notes.",
+          "refs": [3, 4, 2],
+          "told": { "from": "dracula/u0002", "through": "dracula/u0003" }
+        }
+      ],
+      "entity_id": "jonathan-harker"
+    },
+    {
+      "name": "From Galatz to the hollow",
+      "major": true,
+      "tint": "#ffd98a",
+      "note": "On 30 October the box is somewhere on the river. A week later it is almost home.",
+      "refs": [0, 1],
+      "stops": [
+        "Galatz", "Veresti", "Fundu", "Borgo Pass", "Bistritza", "The ring in the snow", "Strasba",
+        "Castle Dracula", "The hollow"
+      ],
+      "visits": [
+        {
+          "id": "dr-map-last-week/ev-three-prongs",
+          "place": "Galatz",
+          "label": "Three ways out of Galatz",
+          "locator": "Ch. 26",
+          "note": "The box is somewhere on the river. Jonathan and Arthur follow it in a steam launch, and Seward and Quincey on horses along the right bank. Mina and Van Helsing take the night train to Veresti, to be at the castle before it.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dr-map-last-week/ev-veresti-carriage",
+          "place": "Veresti",
+          "label": "A carriage at Veresti",
+          "locator": "Ch. 26",
+          "note": "At noon the train sets Mina and Van Helsing down in Veresti. He buys a carriage, horses, furs and food for a week, and they drive off within the hour.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dr-map-last-week/ev-fundu-flag",
+          "place": "Fundu",
+          "label": "A Roumanian flag at Fundu",
+          "locator": "Ch. 26",
+          "note": "Where the Bistritza joins the Sereth, Jonathan and Arthur hoist a Roumanian flag, and every boat lets them look aboard. A big boat with a double crew has passed in the night.",
+          "refs": [0],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dr-map-last-week/ev-pass-sunrise",
+          "place": "Borgo Pass",
+          "label": "Mina knows the way",
+          "locator": "Ch. 27",
+          "note": "Just after sunrise the carriage comes up to the Borgo Pass from the east. Mina points to a side road and says that this is the way. It is the road that Jonathan was driven along in May.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-map-last-week/ev-rapids",
+          "place": "Bistritza",
+          "label": "The launch breaks in the rapids",
+          "locator": "Ch. 26-27",
+          "note": "The launch is hurt on the way up the rapids, which the Slovak boats climb on a rope. Jonathan and Arthur take horses and go on by land.",
+          "refs": [0, 1],
+          "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
+        },
+        {
+          "id": "dr-map-last-week/ev-ring-in-snow",
+          "place": "The ring in the snow",
+          "label": "The ring in the snow",
+          "locator": "Ch. 27",
+          "note": "Van Helsing draws a ring round the place where Mina sits and breaks the Wafer over it. The fire is outside. Three women come out of the whirling snow and call her sister, but they cannot step over the ring.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-map-last-week/ev-szgany-dawn",
+          "place": "Strasba",
+          "label": "The wagon leaves the river",
+          "locator": "Ch. 27",
+          "note": "In the first light Seward and Quincey see the gipsies dash away from the river, all in a cluster round one leiter-wagon.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-map-last-week/ev-chapel-tombs",
+          "place": "Castle Dracula",
+          "label": "Four tombs in the chapel",
+          "locator": "Ch. 27",
+          "note": "Van Helsing breaks the castle’s doors off their hinges, finds the three women in their tombs, and gives them their death. In the largest tomb, which is empty, he leaves a piece of the Wafer.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dr-map-last-week/ev-borgo-sunset",
+          "place": "The hollow",
+          "label": "The hollow at sunset",
+          "locator": "Ch. 27",
+          "note": "From the rock Van Helsing sees the wagon through his field-glasses, and then two riders from the south. Mina sees the other two, from the north. When the sun is down, the Count can change his shape. They reach the box with minutes to spare.",
+          "refs": [1],
+          "told": { "from": "dracula/u0028" }
+        }
+      ]
+    },
+    {
+      "name": "The night of 4 May",
+      "major": true,
+      "tint": "#ffe2a8",
+      "note": "Half a year earlier Jonathan comes to the same castle from the other side, in blossom time.",
+      "refs": [3, 4],
+      "stops": ["Bistritz", "Borgo Pass", "By-road", "Castle Dracula"],
+      "visits": [
+        {
+          "id": "dr-map-first-ride/ev-crucifix-bistritz",
+          "place": "Bistritz",
+          "label": "A crucifix on St. George’s Eve",
+          "locator": "Ch. 1",
+          "note": "The landlady of the Golden Krone kneels to Jonathan and begs him not to go. When he will not stay, she hangs her own crucifix round his neck.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "dr-map-first-ride/ev-borgo-caleche",
+          "place": "Borgo Pass",
+          "label": "A calèche at the Borgo Pass",
+          "locator": "Ch. 1",
+          "note": "The coach reaches the Borgo Pass an hour early, and still a calèche with four black horses comes up behind it. Its tall driver has red eyes and a grip of steel.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "dr-map-first-ride/ev-blue-flames",
+          "place": "By-road",
+          "label": "Wolves and blue flames",
+          "locator": "Ch. 1",
+          "note": "The driver leaves the calèche again and again to mark small blue flames in the wood. When a ring of wolves closes round Jonathan, one sweep of the driver’s arm sends them back.",
+          "refs": [3],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "dr-map-first-ride/ev-castle-door",
+          "place": "Castle Dracula",
+          "label": "The door opens",
+          "locator": "Ch. 2",
+          "note": "An old man in black stands in the door with a silver lamp and tells Jonathan to enter freely. He carries the bags himself, up the winding stair to a fire and a laid table.",
+          "refs": [4],
+          "told": { "from": "dracula/u0003" }
+        }
+      ]
+    }
+  ]
+}

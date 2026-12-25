@@ -133,14 +133,6 @@ function trace(worldId, focusId) {
   return { inspector: text.slice(start + 1, end).join(" "), card: [hit.subtitle, ...hit.badges].join(" ") };
 }
 
-test("Dracula’s cold-room evidence board keeps wax cylinders distinct from Mina’s manifold copy and preserves Demeter log provenance", () => {
-  const items = require("../sources/dracula/structures.json").items;
-  const byId = id => items.find(i => i.id === id);
-  assert.match(byId("doc-seward-cylinders").note, /phonograph|wax/i);
-  assert.match(byId("doc-mina-manifold").title + " " + byId("doc-mina-manifold").note, /manifold.*three carbon-backed/i);
-  assert.match(byId("doc-demeter-log").note, /log|Dailygraph|Whitby/i);
-});
-
 test("inferred connections cannot establish copyists", () => {
   for (const id of ["cr-mob-hearsay", "cr-clearing-echo"]) {
     for (const text of Object.values(trace("outer-dark-testimony", id))) {

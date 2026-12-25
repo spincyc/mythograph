@@ -133,58 +133,10 @@ function expectedProjection(sheet, original) {
 
 // Charts redrawn since the review. The Black Company has every family in it and three more views.
 // Gormenghast has its office-holders and the people of Titus Alone. Coldfire upgraded from phase-space to board.
+// Painted sheets are later than all of these. One that was drawn again as a painting leaves the old lists.
+const painted = id => require(`../data/${id}/map.json`).standard === 3;
 const redrawn = {
   "gormenghast-genealogy": { nodes: 38 },
-  "dracula-timeline": {
-    projections: [
-      {
-        id: "preset-all-tracks",
-        events: [
-          "ev-munich-depart", "ev-borgo-caleche", "ev-shave-mirror", "ev-three-sisters", "ev-postdated-letters",
-          "ev-three-proposals", "ev-seward-renfield", "ev-boxes-arrive-castle", "ev-shovel-escape", "ev-demeter-sails",
-          "ev-mina-whitby", "ev-demeter-wreck", "ev-swales-dead", "ev-lucy-cliff", "ev-boxes-rail-london",
-          "ev-renfield-carfax", "ev-harker-wedding", "ev-whitby-letter-seam", "ev-transfusion-1", "ev-transfusion-2",
-          "ev-transfusion-3", "ev-wolf-mrs-westenra", "ev-transfusion-4", "ev-lucy-dies", "ev-piccadilly-sighting",
-          "ev-exeter-verify", "ev-lucy-staked", "ev-manifold-reunion", "ev-carfax-29", "ev-fire-and-blood",
-          "ev-sweep-49", "ev-czarina-escape", "ev-gap-oct-6-11", "ev-orient-varna", "ev-galatz-bypass",
-          "ev-three-prongs", "ev-borgo-sunset", "ev-closing-note",
-        ],
-        tracks: ["harker-east", "whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
-      },
-      {
-        id: "preset-castle-east",
-        events: [
-          "ev-munich-depart", "ev-borgo-caleche", "ev-shave-mirror", "ev-three-sisters",
-          "ev-postdated-letters", "ev-boxes-arrive-castle", "ev-shovel-escape",
-        ],
-        tracks: ["harker-east", "dracula-cargo"],
-      },
-      {
-        id: "preset-demeter-whitby",
-        events: [
-          "ev-demeter-sails", "ev-mina-whitby", "ev-demeter-wreck", "ev-swales-dead", "ev-lucy-cliff",
-          "ev-boxes-rail-london", "ev-renfield-carfax", "ev-harker-wedding", "ev-whitby-letter-seam",
-        ],
-        tracks: ["whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
-      },
-      {
-        id: "preset-transfusions",
-        events: [
-          "ev-transfusion-1", "ev-transfusion-2", "ev-transfusion-3", "ev-wolf-mrs-westenra",
-          "ev-transfusion-4", "ev-lucy-dies", "ev-exeter-verify", "ev-lucy-staked", "ev-manifold-reunion",
-        ],
-        tracks: ["whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
-      },
-      {
-        id: "preset-pincer-chase",
-        events: [
-          "ev-carfax-29", "ev-fire-and-blood", "ev-sweep-49", "ev-czarina-escape",
-          "ev-gap-oct-6-11", "ev-orient-varna", "ev-galatz-bypass", "ev-three-prongs", "ev-borgo-sunset",
-        ],
-        tracks: ["harker-east", "whitby-london-women", "seward-vanhelsing", "dracula-cargo"],
-      },
-    ],
-  },
   "coldfire-phase": {
     projections: [
       { id: "four-currents", key: "y=pattern-view;l=currents", hotspots: 23, active: true },
@@ -214,7 +166,6 @@ test("Wave 21 · all added sheets and their preset projections, including swappe
   // Eight post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
   const postWave21 = new Set([
     "coldfire-genealogy",
-    "dracula-dossier",
     "kharkanas-genealogy",
     "kharkanas-schism",
     "malazan-capustan",
@@ -224,8 +175,6 @@ test("Wave 21 · all added sheets and their preset projections, including swappe
     "malazan-yghatan",
   ]);
   for (const id of postWave21) assert.ok(worlds.has(id), id);
-  // Painted sheets are later than all of these. One that was drawn again as a painting leaves both lists.
-  const painted = id => require(`../data/${id}/map.json`).standard === 3;
   const added = [...worlds].filter(
     id => !previous.has(id) && !postWave21.has(id) && !painted(id) && !require(`../data/${id}/map.json`).companion && !geography(id).brief,
   );
@@ -287,8 +236,7 @@ function checkContent(fixture, rule, g) {
   switch (rule) {
     case "spatial-order": {
       const [a, b, axis] = fixture.order;
-      const resolve = name => g.settlements[name] ?? (id === "dracula" && name === "London" ? g.settlements["London (Piccadilly)"] : undefined);
-      assert.ok(resolve(a).at[axis] < resolve(b).at[axis], id);
+      assert.ok(g.settlements[a].at[axis] < g.settlements[b].at[axis], id);
       break;
     }
     case "tier-order": {
@@ -387,7 +335,7 @@ test("Wave 21 · spatial, chronology, relation and analytical counterexamples", 
   let count = 0;
   let skipped = 0;
   for (const fixture of sheets.fixtures) {
-    if (retiredAliases.has(fixture.id) || !worlds.has(fixture.id) || geography(fixture.id).brief) {
+    if (retiredAliases.has(fixture.id) || !worlds.has(fixture.id) || geography(fixture.id).brief || painted(fixture.id)) {
       skipped += fixture.mutations.filter(m => m.rule !== "preset-binding").length;
       continue;
     }
@@ -407,19 +355,10 @@ test("Wave 21 · spatial, chronology, relation and analytical counterexamples", 
       }
       if (fixture.id === "name-of-the-rose-testimony") record = byId(changed.spec.actions, "act-2");
       if (fixture.id === "outer-dark-testimony") record = byId(changed.spec.actions, "act-04-tinker-rescue");
-      let fieldKey = field;
-      let replacement = rule === "missing" ? true : value;
-      if (fixture.id === "dracula" && rule === "spatial-order") {
-        replacement = 320;
-      }
-      if (fixture.id === "dracula-timeline" && rule === "clipping") {
-        record = byId(changed.events, "ev-demeter-sails");
-        fieldKey = "t";
-        replacement = byId(changed.events, "ev-demeter-wreck").t;
-      }
+      const replacement = rule === "missing" ? true : value;
       const reason = rule === "missing" ? "Exclude verified Chapter 96" : reject;
-      assert.notEqual(record[fieldKey], replacement, reason);
-      record[fieldKey] = replacement;
+      assert.notEqual(record[field], replacement, reason);
+      record[field] = replacement;
       assert.throws(() => checkContent(fixture, rule, changed), assert.AssertionError, reason);
       count++;
     }
@@ -448,7 +387,7 @@ test("Wave 15 · corrected clocks, handovers and map scales", () => {
   assert.ok(hour >= 300 && hour <= 360, "Venantius discovered at Lauds");
 
   assert.equal(geography("iliad").scale.width, undefined);
-  for (const [world, units, width] of [["aeneid", "nmi", 154.4], ["dracula", "mi", 150.3], ["monte-cristo", "km", 97.1]]) {
+  for (const [world, units, width] of [["aeneid", "nmi", 154.4], ["monte-cristo", "km", 97.1]]) {
     assert.partialDeepStrictEqual(geography(world).scale, { units, width }, world);
   }
 });
@@ -688,7 +627,6 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
 const draculaEventHashMap = {
   "#dracula-timeline?event=dr-demeter-wreck": "#dracula-timeline?event=ev-demeter-wreck",
   "#dracula-timeline?event=dr-wolf-window": "#dracula-timeline?event=ev-wolf-mrs-westenra",
-  "#dracula-timeline?event=dr-postdated": "#dracula-timeline?event=ev-postdated-letters",
   "#dracula-timeline?event=dr-galatz-redirect": "#dracula-timeline?event=ev-galatz-bypass",
   "#dracula-timeline?event=dr-collate": "#dracula-timeline?event=ev-manifold-reunion",
   "#dracula-timeline?event=dr-final-note": "#dracula-timeline?event=ev-closing-note",
@@ -699,11 +637,16 @@ const draculaEventHashMap = {
   "#dracula-timeline?event=dr-rail": "#dracula-timeline?event=ev-munich-depart",
   "#dracula-timeline?event=dr-sisters": "#dracula-timeline?event=ev-three-sisters",
 };
-function normalizeColdRoomHash(entry) {
-  if (entry.deepLinkHash === "#dracula-timeline?event=dr-borgo" && entry.facet === "absent reflection") {
-    return "#dracula-timeline?event=ev-shave-mirror";
-  }
-  return draculaEventHashMap[entry.deepLinkHash] ?? entry.deepLinkHash;
+// Two of the scenes are told on the castle sheet now, as stops of a tour.
+const castle = (visit, label) => ({
+  worldId: "dracula-castle", chart: "elevation", targetLabel: label,
+  localCalendarOrScope: "Dracula · Jonathan’s eight weeks in the castle, May and June · Primary witness",
+  deepLinkHash: "#dracula-castle?visit=dr-castle-eight-weeks%2F" + visit,
+});
+function onNewSheet(entry) {
+  if (/event=(dr|ev)-postdated/.test(entry.deepLinkHash)) return castle("ev-postdated-letters", "Three letters, dated ahead (19 May)");
+  if (/event=dr-borgo$/.test(entry.deepLinkHash) && entry.facet === "absent reflection") return castle("ev-shave-mirror", "The glass shows nobody (8 May)");
+  return { deepLinkHash: draculaEventHashMap[entry.deepLinkHash] ?? entry.deepLinkHash };
 }
 
 test("The ten unification-v2 atlases include exactly the 82 live witnesses", () => {
@@ -720,8 +663,8 @@ test("The ten unification-v2 atlases include exactly the 82 live witnesses", () 
     assert.equal(entries.length, live.length, id);
     for (const [i, card] of live.entries()) {
       const { work, worldId, chart, locator, quoteOrFact, evidence, facet } = card;
-      const deepLinkHash = normalizeColdRoomHash(card);
-      const expected = { work, worldId, chart, locator, quoteOrFact, deepLinkHash, evidence, facet };
+      const now = onNewSheet(card), { deepLinkHash } = now;
+      const expected = { work, worldId, chart, locator, quoteOrFact, evidence, facet, ...now };
       if (chart === "bible") Object.assign(expected, { bibleRef: card.bibleRef, targetLabel: card.targetLabel });
       assert.partialDeepStrictEqual(entries[i], expected, `${id}/${card.id}`);
       const standalone = card.destination.url.split("/mythograph/")[1];
@@ -729,12 +672,13 @@ test("The ten unification-v2 atlases include exactly the 82 live witnesses", () 
         id: `${id}/${card.id}`, line: card.destination.line,
         standalone: standalone.replace(/#dracula-timeline\?event=dr-[a-z-]+/, deepLinkHash),
         dated: !["objects", "homecomings", "feasts"].includes(id),
+        ...(now.targetLabel ? { visit: now.targetLabel.replace(/ \(.*/, "") } : {}),
       });
     }
   }
   const entries = atlases.slice(15, 25).flatMap(a => a.entries);
   assert.equal(entries.filter(c => c.chart === "bible").length, 30);
-  assert.equal(entries.filter(c => c.chart === "timeline").length, 52);
+  assert.equal(entries.filter(c => c.chart === "timeline").length, 51);
 });
 
 test("Wave 34 · atlases 26–40 contain exactly their 176 live witnesses in order", () => {
@@ -745,14 +689,14 @@ test("Wave 34 · atlases 26–40 contain exactly their 176 live witnesses in ord
     assert.equal(dossier.number, 26 + i, atlas.id);
     const expectedAtlas = {
       ...dossier.atlas,
-      entries: dossier.atlas.entries.map(e => ({ ...e, deepLinkHash: normalizeColdRoomHash(e) })),
+      entries: dossier.atlas.entries.map(e => ({ ...e, ...onNewSheet(e) })),
     };
     assert.deepEqual(atlas, expectedAtlas, atlas.id);
   }
   const entries = additions.flatMap(a => a.entries);
   assert.equal(entries.length, 176);
   assert.equal(entries.filter(e => e.chart === "bible").length, 92);
-  assert.equal(entries.filter(e => e.chart === "timeline").length, 84);
+  assert.equal(entries.filter(e => e.chart === "timeline").length, 83);
 });
 
 // Wave 14 includes starter records and editorial questions alongside executable
@@ -1146,14 +1090,6 @@ test("Wave 14 · aliases stay on one record and relatives retain their own ident
   assert.ok(forms("monte-cristo", "benedetto").includes("Andrea Cavalcanti"));
   assert.ok(forms("monte-cristo", "fernand-mondego").includes("Count of Morcerf"));
 
-  const { routes } = require("../data/dracula/dracula.json");
-  const drEntities = require("../sources/dracula/entities.json").entities;
-  assert.ok(routes.some(r => r.name === "Mina Harker"));
-  assert.ok(byId(drEntities, "mina-harker").aliases.some(a => /Murray/.test(a)));
-  assert.ok(byId(drEntities, "arthur-holmwood").aliases.some(a => /Lord Godalming/.test(a)));
-  const dracula = geography("dracula-timeline").events;
-  assert.match(byId(dracula, "ev-borgo-sunset").note, /Quincey dies smiling/);
-  assert.match(byId(dracula, "ev-closing-note").note, /young Quincey/);
   const abbey = geography("name-of-the-rose-timeline").events;
   assert.match(byId(abbey, "nr-manuscript").note, /editor.*Adso/);
   assert.deepEqual(byId(abbey, "nr-prologue").actors, ["adso", "william"]);

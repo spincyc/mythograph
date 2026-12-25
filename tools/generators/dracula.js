@@ -3,14 +3,18 @@
 "use strict";
 
 const { outBase } = require("../kit/source");
-const land = require("./dracula/land");
-const board = require("./dracula/board");
+const race = require("./dracula/race");
 const timeline = require("./dracula/timeline");
+const castle = require("./dracula/castle");
+const whitby = require("./dracula/whitby");
+const dossier = require("./dracula/dossier");
 
 function generateAll(out) {
-  land.generate(out);
-  board.generate(out);
+  race.generate(out);
   timeline.generate(out);
+  castle.generate(out);
+  whitby.generate(out);
+  dossier.generate(out);
 }
 
 if (require.main === module) {

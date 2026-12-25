@@ -26,6 +26,18 @@ const originals = [
 ];
 const steps = new Map(originals.flatMap((tour) => tour.steps.map((s) => [s.id, s])));
 
+// Sheets that were drawn again have new addresses, and some stops now open another sheet.
+const redrawn = {
+  "news-08": { chart: "timeline", sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-orient-varna", target: "ev-orient-varna" },
+  "news-09": { sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-galatz-bypass", target: "ev-galatz-bypass" },
+  "archives-02": { chart: "elevation", sheet: "dracula-castle", route: "#dracula-castle?visit=dr-castle-eight-weeks%2Fev-postdated-letters", target: "dr-castle-eight-weeks/ev-postdated-letters" },
+  "archives-04": { chart: "elevation", sheet: "dracula-dossier", route: "#dracula-dossier?visit=dr-house-papers%2Fdoc-mina-manifold", target: "dr-house-papers/doc-mina-manifold" },
+  "enclosure-03": { chart: "elevation", sheet: "dracula-castle", route: "#dracula-castle?visit=dr-castle-eight-weeks%2Fev-south-view", target: "dr-castle-eight-weeks/ev-south-view" },
+  "enclosure-04": { chart: "elevation", sheet: "dracula-castle", route: "#dracula-castle?visit=dr-castle-eight-weeks%2Fev-postdated-letters", target: "dr-castle-eight-weeks/ev-postdated-letters" },
+};
+for (const [id, now] of Object.entries(redrawn)) steps.set(id, { ...steps.get(id), ...now });
+const kindOf = (chart) => (["land", "stars", "elevation"].includes(chart) ? "map" : chart);
+
 test("all fourteen tours keep their ordered stops, sources and inclusive reading thresholds", () => {
   assert.equal(version, 1);
   assert.equal(tours.length, 14);
@@ -42,7 +54,7 @@ test("all fourteen tours keep their ordered stops, sources and inclusive reading
   for (const { id, kind, prompt, source, readingThreshold } of stops) {
     const step = steps.get(id);
     const [url, atlasUrl] = step.sources ? step.sources.map((key) => citations.get(key)) : [step.url, step.source];
-    assert.equal(kind, step.chart === "land" ? "map" : step.chart, id);
+    assert.equal(kind, kindOf(step.chart), id);
     assert.match(prompt, /\S/, id);
     assert.equal(source.locator, step.locator, id);
     assert.equal(source.evidence, step.evidence, id);
@@ -137,23 +149,14 @@ test("every sheet link in all 40 atlases and 14 tours resolves in the compiled r
     assert.equal(world.geography.chart, chart, deepLinkHash);
     checkRoute(reader, world, deepLinkHash);
   }
-  // Cold-room rebuild of Dracula consolidated dracula-timeline IDs (ev-*) and replaced
-  // dracula-testimony with the open-parchment board dracula-dossier (aliased in collection.json).
-  const coldRoomTourMap = {
-    "news-09": { sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-galatz-bypass", target: "ev-galatz-bypass" },
-    "archives-02": { sheet: "dracula-timeline", route: "#dracula-timeline?event=ev-postdated-letters", target: "ev-postdated-letters" },
-    "archives-04": { sheet: "dracula-dossier", route: "#dracula-dossier?preset=preset-archive", target: "preset-archive" },
-    "enclosure-04": { sheet: "dracula-dossier", route: "#dracula-dossier?preset=preset-archive", target: "preset-archive" },
-  };
   for (const { id, kind, bibleRef, worldId, deepLinkHash } of atlas) {
     const world = worlds.get(worldId);
-    const step = { ...steps.get(id), ...coldRoomTourMap[id] };
+    const step = steps.get(id);
     assert.ok(world, id);
     assert.equal(bibleRef, undefined, id);
     assert.equal(worldId, step.sheet, id);
     assert.equal(deepLinkHash, step.route, id);
-    const chart = world.geography.chart;
-    assert.equal(kind, ["land", "stars", "elevation"].includes(chart) ? "map" : chart, id);
+    assert.equal(kind, kindOf(world.geography.chart), id);
     checkRoute(reader, world, deepLinkHash, step.target);
     // A map hash opens the sheet. The prompt guides the reader to the visit.
     if (step.visit) {

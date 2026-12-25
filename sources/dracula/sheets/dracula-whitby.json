@@ -1,0 +1,256 @@
+{
+  "version": 2,
+  "sheet_id": "dracula-whitby",
+  "group": "dracula",
+  "title": "Dracula",
+  "kind": "Harbour",
+  "name": "The Night on the Cliff",
+  "subtitle": "Whitby at one in the morning, 11 August",
+  "kicker": "Bram Stoker",
+  "author": "Bram Stoker",
+  "category": "Literary & historical",
+  "brief": "dracula",
+  "reader_question": "What does Mina see across the harbour at one in the morning, and why can she not be there in time?",
+  "recommended_form": "elevation",
+  "idea": "Whitby lies in moonlight between its two cliffs. On the far one, in a band of light as sharp as a sword-cut, Lucy sits white on the seat among the graves, and something dark bends over her. Mina stands on the near cliff with the whole harbour between them. Below the churchyard the Demeter still lies on the sand.",
+  "note": "Everything that happens in Whitby happens in this one view: the storm, the wreck, the dog, the funeral on the steps, and the night on the cliff. The place is real, and a photograph of the 1890s shows it from almost the same spot.",
+  "sources": [
+    "dr-ch06",
+    "dr-ch07",
+    "dr-ch08",
+    "dr-ch17",
+    "dr-res-eh-dracula",
+    "dr-res-osm",
+    "dr-res-photochrom",
+    "dr-res-whitby",
+    "dr-res-whitby-bridge",
+    "dr-res-whitby-lights",
+    "dr-res-whitby-steps"
+  ],
+  "scope": {
+    "theater_ids": [
+      "whitby-harbour"
+    ],
+    "place_ids": [
+      "whitby-seat",
+      "whitby-st-marys",
+      "whitby-abbey-ruin",
+      "whitby-church-steps",
+      "whitby-tate-hill",
+      "whitby-bridge",
+      "whitby-west-cliff",
+      "whitby-crescent",
+      "whitby-piers",
+      "whitby-reef",
+      "whitby"
+    ],
+    "entity_ids": [
+      "mina-harker",
+      "lucy-westenra",
+      "count-dracula",
+      "demeter-captain",
+      "mr-swales"
+    ],
+    "event_ids": [
+      "ev-mina-wakes",
+      "ev-lucy-cliff",
+      "ev-mina-runs",
+      "ev-lucy-found",
+      "ev-mud-shoes",
+      "ev-demeter-wreck",
+      "ev-swales-dead",
+      "ev-boxes-rail-london",
+      "ev-mina-whitby",
+      "ev-lying-stones",
+      "ev-two-bands",
+      "ev-bat-crescent",
+      "ev-red-eyes",
+      "ev-lucy-dream"
+    ],
+    "item_ids": [
+      "thing-shawl-pin",
+      "thing-wheel-beads",
+      "thing-canon-stone"
+    ],
+    "calendar_seam_ids": [
+      "seam-moon"
+    ],
+    "connection_ids": [
+      "conn-whitby-crescent-cliff",
+      "conn-whitby-cliff-bridge",
+      "conn-whitby-bridge-steps",
+      "conn-whitby-steps-church",
+      "conn-whitby-church-seat",
+      "conn-whitby-hill-steps"
+    ]
+  },
+  "books": [
+    {
+      "id": "dracula-vol1",
+      "work_id": "dracula",
+      "title": "Dracula",
+      "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note."
+    }
+  ],
+  "tours": [
+    {
+      "id": "dr-whitby-run",
+      "work_id": "dracula",
+      "name": "Mina’s run",
+      "major": true,
+      "note": "Over the water it is some four hundred yards to the seat. On foot, by way of the bridge, it is more than half a mile, and the end of it is stairs.",
+      "stops": [
+        {
+          "id": "dr-whitby-run/ev-mina-wakes",
+          "event_id": "ev-mina-wakes",
+          "label": "An empty bed",
+          "note": "Mina starts up in fear, and the other bed is empty. The hall door stands open. She runs out with a big, heavy shawl, and the clock strikes one while she is in the Crescent."
+        },
+        {
+          "id": "dr-whitby-run/ev-lucy-cliff",
+          "event_id": "ev-lucy-cliff",
+          "label": "Moonlight on the churchyard",
+          "note": "A cloud moves off, and for a moment the moon falls on the girls’ own seat. A white figure half lies on it, and something dark bends over it. Man or beast, Mina cannot tell."
+        },
+        {
+          "id": "dr-whitby-run/ev-mina-runs",
+          "event_id": "ev-mina-runs",
+          "label": "The long way round",
+          "note": "Down the steps, along by the fish-market and over the bridge: to come to Lucy she has to run away from her first. The town seems dead, and she meets nobody."
+        },
+        {
+          "id": "dr-whitby-run/ev-lucy-found",
+          "event_id": "ev-lucy-found",
+          "label": "A white face and red eyes",
+          "note": "Almost at the top of the stairs Mina calls out, and something raises its head from Lucy. Then the church hides the seat. When she has come round it, Lucy is asleep and quite alone."
+        },
+        {
+          "id": "dr-whitby-run/thing-shawl-pin",
+          "item_id": "thing-shawl-pin",
+          "label": "The shawl and the pin",
+          "note": "Mina closes the shawl at Lucy’s throat with a big safety-pin. In the morning there are two red points on the throat. She believes that the pin did it, and is sorry."
+        },
+        {
+          "id": "dr-whitby-run/ev-mud-shoes",
+          "event_id": "ev-mud-shoes",
+          "label": "Mud for shoes",
+          "note": "Lucy goes home in Mina’s shoes. At a puddle outside the churchyard Mina covers her own feet with mud, so that nobody on the way will see that they are bare."
+        }
+      ]
+    },
+    {
+      "id": "dr-whitby-ship",
+      "work_id": "dracula",
+      "name": "The ship with the dead man",
+      "major": true,
+      "note": "A schooner comes in out of the storm without a living hand aboard. Ten days later her cargo leaves by train.",
+      "stops": [
+        {
+          "id": "dr-whitby-ship/ev-demeter-wreck",
+          "event_id": "ev-demeter-wreck",
+          "label": "In out of the storm",
+          "note": "The searchlight on the East Cliff finds a schooner with every sail set. She runs past the reef and in between the piers, and a dead man stands at her wheel."
+        },
+        {
+          "id": "dr-whitby-ship/thing-wheel-beads",
+          "item_id": "thing-wheel-beads",
+          "label": "Tied to the wheel",
+          "note": "On this sand she runs ashore, and an immense dog leaps from her bow. The dead captain’s hands are tied to a spoke, and the beads of a crucifix go round both wrists."
+        },
+        {
+          "id": "dr-whitby-ship/ev-swales-dead",
+          "event_id": "ev-swales-dead",
+          "label": "The captain goes up the steps",
+          "note": "Captains carry him from the pier to his grave by the church. That same morning Mr. Swales, almost a hundred years old, has been found dead on the girls’ seat with a broken neck."
+        },
+        {
+          "id": "dr-whitby-ship/ev-boxes-rail-london",
+          "event_id": "ev-boxes-rail-london",
+          "label": "By the train at half past nine",
+          "note": "Ten days after the storm fifty boxes of earth out of her hold go to London by the Great Northern. They are for Carfax, the house next to Dr. Seward’s."
+        }
+      ]
+    },
+    {
+      "id": "dr-whitby-summer",
+      "work_id": "dracula",
+      "name": "Lucy’s summer",
+      "major": true,
+      "note": "Three weeks of sun and sea air, and one seat with the best view in Whitby.",
+      "stops": [
+        {
+          "id": "dr-whitby-summer/ev-mina-whitby",
+          "event_id": "ev-mina-whitby",
+          "label": "Summer in the Crescent",
+          "note": "Mina comes on 24 July to stay with Lucy and her mother. The two girls soon have a place of their own, a seat among the graves on the other cliff."
+        },
+        {
+          "id": "dr-whitby-summer/ev-lying-stones",
+          "event_id": "ev-lying-stones",
+          "label": "The stones that lie",
+          "note": "Old Mr. Swales tells the girls that almost half of these graves are empty. The men on the stones went down with their ships, and nobody ever brought them home."
+        },
+        {
+          "id": "dr-whitby-summer/thing-canon-stone",
+          "item_id": "thing-canon-stone",
+          "label": "Whose grave it is",
+          "note": "Their seat stands on the stone of George Canon, who fell from the rocks. He shot himself, says Mr. Swales. Lucy is sorry to hear it, for she can’t leave this seat."
+        },
+        {
+          "id": "dr-whitby-summer/ev-two-bands",
+          "event_id": "ev-two-bands",
+          "label": "Two bands at nine",
+          "note": "Mina sits up there alone, without a letter from Jonathan. One band plays a waltz on the pier and one plays in a back street, and neither hears the other. She hears both."
+        },
+        {
+          "id": "dr-whitby-summer/ev-swales-dead",
+          "event_id": "ev-swales-dead",
+          "label": "The old man on the seat",
+          "note": "On 10 August Mr. Swales is found here with a broken neck and a look of horror on his face. That same night Lucy walks to it in her sleep."
+        },
+        {
+          "id": "dr-whitby-summer/ev-lucy-cliff",
+          "event_id": "ev-lucy-cliff",
+          "label": "White, across the water",
+          "note": "Lucy goes out in her sleep on the night of 10 August. From this side Mina sees her on the seat, and something dark behind her."
+        },
+        {
+          "id": "dr-whitby-summer/ev-bat-crescent",
+          "event_id": "ev-bat-crescent",
+          "label": "The bat at the window",
+          "note": "Two nights later Lucy sits up asleep and points at the window. A great bat wheels in the moonlight outside. It sees Mina, and flies over the harbour to the abbey."
+        },
+        {
+          "id": "dr-whitby-summer/ev-red-eyes",
+          "event_id": "ev-red-eyes",
+          "label": "“His red eyes again!”",
+          "note": "At sunset a dark figure sits here alone, and for an instant its eyes seem to burn. Lucy looks over the harbour at it and says these words half in a dream."
+        },
+        {
+          "id": "dr-whitby-summer/ev-lucy-dream",
+          "event_id": "ev-lucy-dream",
+          "label": "The light under her feet",
+          "note": "Later Lucy remembers that night. She sank into deep green water, and then her soul seemed to go out of her body and float, with the West Lighthouse right under her."
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "band": "A band of light as sharp as a sword-cut",
+      "lucy": "Lucy, and something dark behind her",
+      "mina": "Mina, 11 August, one in the morning",
+      "water": "400 yards over the water",
+      "foot": "more than half a mile on foot",
+      "bridge": "The only way across",
+      "steps": "199 steps",
+      "wreck": "The Demeter, steered in by a dead man"
+    },
+    "tells": {
+      "A band of light as sharp as a sword-cut": "ev-lucy-cliff",
+      "Lucy, and something dark behind her": "ev-lucy-cliff",
+      "Mina, 11 August, one in the morning": "ev-mina-wakes",
+      "The Demeter, steered in by a dead man": "ev-demeter-wreck"
+    }
+  }
+}

@@ -1,36 +1,177 @@
 {
-  "settlements": {},
-  "titles": {},
-  "regions": {
-    "The compiled archive": [
-      28,
-      168,
-      1344,
-      224
-    ],
-    "Fifty earth boxes": [
-      28,
-      416,
-      1344,
-      232
-    ],
-    "Four donors & vault": [
-      28,
-      660,
-      560,
-      260
-    ],
-    "Wafer rule & Mina bond": [
-      588,
-      660,
-      784,
-      260
-    ],
-    "Box #50 & sunset climax": [
-      888,
-      416,
-      484,
-      232
-    ]
+  "settlements": {
+    "The Harkers’ room": { "at": [1020, 394], "offset": [-74, 197], "major": true, "kind": "illustrated", "minZoom": 3 },
+    "Dr. Seward’s study": { "at": [1316, 628], "offset": [-12, -110], "kind": "illustrated", "minZoom": 3 },
+    "Renfield’s window": { "at": [868, 640], "offset": [-22, -16], "kind": "illustrated", "minZoom": 3 },
+    "The study fire": { "at": [1282, 621], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "The safe": { "at": [1238, 637], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "The typed papers": { "at": [1350, 632], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Renfield’s room": { "at": [1046, 668], "offset": [-100, 159], "kind": "illustrated", "minZoom": 3 },
+    "The lawn": { "at": [640, 828], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The wall": { "at": [470, 580], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The chapel": { "at": [286, 402], "offset": [-136, -98], "major": true, "kind": "illustrated", "minZoom": 3 },
+    "The hall": { "at": [494, 448], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The old part": { "at": [498, 230], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The dark pond": { "at": [96, 530], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "Carfax": { "at": [86, 434], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "Seward’s Asylum": { "at": [1290, 640], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 }
+  },
+  "estimates": {},
+  "details": {},
+  "titles": {
+    "Carfax": [250, 262, 0, 19.6, "plain"],
+    "Seward’s Asylum": [1030, 329, 0, 19.6, "plain"],
+    "Twenty-nine boxes, and there should be fifty": { "at": [288, 336], "size": 17, "kind": "warning", "wrap": 24 },
+    "A face, for an instant": { "at": [498, 344], "size": 17, "kind": "warning", "wrap": 14 },
+    "Renfield climbed it in August": { "at": [306, 604], "size": 17, "kind": "warning", "along": [[146,645], [266,615], [376,588], [486,561]] },
+    "“All these lives will I give you”": { "at": [424, 845], "size": 22, "kind": "warning", "along": [[200,836], [340,841], [500,848], [640,854]] },
+    "“A dark mass spread over the grass, coming on like the shape of a flame of fire”": { "at": [1060, 886], "size": 19, "kind": "warning", "wrap": 44 },
+    "“Come in, Lord and Master!”": { "at": [962, 632], "size": 17, "kind": "warning", "wrap": 16 },
+    "Mina thinks that she is dreaming": { "at": [952, 428], "size": 17, "kind": "warning", "wrap": 16 },
+    "The diaries, all typed": { "at": [1340, 766], "size": 16.4, "kind": "warning", "wrap": 13 },
+    "The copy that does not burn": { "at": [1251, 734], "size": 16.4, "kind": "warning", "wrap": 16 },
+    "Quincey hid here two nights later": { "at": [664, 640], "size": 17, "kind": "warning", "wrap": 18 },
+    "The House Next Door": { "at": [1008, 85.2], "size": 34, "kind": "polity" },
+    "Dracula": { "at": [1008, 108.3], "size": 14, "kind": "plain" },
+    "Bram Stoker": { "at": [1008, 125.3], "size": 12, "kind": "plain" }
+  },
+  "ids": {
+    "The Harkers’ room": "asylum-harkers-room",
+    "Dr. Seward’s study": "asylum-study",
+    "Renfield’s window": "asylum-window",
+    "The study fire": "asylum-hearth",
+    "The safe": "asylum-safe",
+    "The typed papers": "asylum-papers",
+    "Renfield’s room": "asylum-renfield-room",
+    "The dark pond": "carfax-pond",
+    "Seward’s Asylum": "sewards-asylum",
+    "The lawn": "asylum-lawn",
+    "The wall": "purfleet-wall",
+    "The chapel": "carfax-chapel",
+    "The hall": "carfax-hall",
+    "The old part": "carfax-keep",
+    "Carfax": "carfax",
+    "Twenty-nine boxes, and there should be fifty": "ev-carfax-29",
+    "A face, for an instant": "conn-purfleet-hall-chapel",
+    "Renfield climbed it in August": "purfleet-wall",
+    "“All these lives will I give you”": "asylum-lawn",
+    "“A dark mass spread over the grass, coming on like the shape of a flame of fire”": "ev-renfield-lets-him-in",
+    "“Come in, Lord and Master!”": "ev-renfield-lets-him-in",
+    "Mina thinks that she is dreaming": "ev-mist-in-room",
+    "The diaries, all typed": "asylum-papers",
+    "The copy that does not burn": "doc-fire-ch21",
+    "Quincey hid here two nights later": "asylum-lawn"
+  },
+  "told": {
+    "Carfax": "dracula/u0003",
+    "Seward’s Asylum": "dracula/u0006",
+    "Twenty-nine boxes, and there should be fifty": "dracula/u0020",
+    "A face, for an instant": "dracula/u0020",
+    "Renfield climbed it in August": "dracula/u0003",
+    "“All these lives will I give you”": "dracula/u0020",
+    "“A dark mass spread over the grass, coming on like the shape of a flame of fire”": "dracula/u0022",
+    "“Come in, Lord and Master!”": "dracula/u0022",
+    "Mina thinks that she is dreaming": "dracula/u0020",
+    "The diaries, all typed": "dracula/u0018",
+    "The copy that does not burn": "dracula/u0022",
+    "Quincey hid here two nights later": "dracula/u0020"
+  },
+  "about": {
+    "The Harkers’ room": {
+      "note": "Mist comes in here through the cracks of the door while the men search the house next door.",
+      "locator": "Ch. 19, Ch. 21-23",
+      "told": { "from": "dracula/u0020", "through": "dracula/u0024" }
+    },
+    "Dr. Seward’s study": {
+      "note": "Here Mina types the diaries, the letters and what Dr. Seward has spoken on wax. The Count burns it in this fireplace, but one copy is in the safe.",
+      "locator": "Ch. 17-19, Ch. 21",
+      "told": { "from": "dracula/u0018", "through": "dracula/u0022" },
+      "holds": ["The study fire", "The safe", "The typed papers"]
+    },
+    "Renfield’s window": {
+      "note": "He raises the sash with his own hands, and the Count slides in through an opening an inch wide.",
+      "locator": "Ch. 21",
+      "told": { "from": "dracula/u0022" }
+    },
+    "The study fire": {
+      "note": "On 3 October blue flames flicker here among white ashes. The Count has thrown the papers and the wax cylinders in.",
+      "locator": "Ch. 21",
+      "told": { "from": "dracula/u0022" }
+    },
+    "The safe": { "note": "The other copy of the papers lies in it.", "locator": "Ch. 21", "told": { "from": "dracula/u0022" } },
+    "The typed papers": {
+      "note": "The diaries, letters and telegrams, typed and put in order of time.",
+      "locator": "Ch. 17-18",
+      "told": { "from": "dracula/u0018", "through": "dracula/u0019" }
+    },
+    "Renfield’s room": {
+      "note": "He asks the Count in with his own mouth on the night when the men are next door. Two nights later the Count breaks him on this floor.",
+      "locator": "Ch. 5-6, Ch. 8, Ch. 18, Ch. 21",
+      "told": { "from": "dracula/u0006", "through": "dracula/u0022" },
+      "holds": ["Renfield’s window"]
+    },
+    "The dark pond": {
+      "note": "The Count, who cannot pass running water as he likes, has bought a park with a stream in it.",
+      "locator": "Ch. 2",
+      "told": { "from": "dracula/u0003" }
+    },
+    "Seward’s Asylum": {
+      "note": "The hunters meet here and put all their papers together. In this house Renfield dies, and here the Count comes to Mina and burns the papers in the study.",
+      "locator": "Ch. 5-6, Ch. 8-9, Ch. 17-24",
+      "told": { "from": "dracula/u0006", "through": "dracula/u0025" },
+      "holds": [
+        "The Harkers’ room", "Dr. Seward’s study", "Renfield’s window", "The study fire", "The safe",
+        "The typed papers", "Renfield’s room", "The lawn"
+      ]
+    },
+    "The lawn": {
+      "note": "A streak of white mist creeps over it to the house. Rats cover it like a flame, and the Count says to Renfield: “All these lives will I give you”. Two nights later Quincey hides under the yew and sees a bat fly west.",
+      "locator": "Ch. 19, Ch. 21",
+      "told": { "from": "dracula/u0020", "through": "dracula/u0022" }
+    },
+    "The wall": {
+      "note": "Renfield climbs it in August. The five men pass it in October.",
+      "locator": "Ch. 2, Ch. 8, Ch. 19",
+      "told": { "from": "dracula/u0003", "through": "dracula/u0020" }
+    },
+    "The chapel": {
+      "note": "All fifty boxes are brought here in August. When the men count them on 1 October, twenty-nine are left.",
+      "locator": "Ch. 2, Ch. 7-8, Ch. 19, Ch. 22",
+      "told": { "from": "dracula/u0003", "through": "dracula/u0023" }
+    },
+    "The hall": {
+      "note": "The men come in here with lamps on their breasts and garlic round their necks.",
+      "locator": "Ch. 19",
+      "told": { "from": "dracula/u0020" }
+    },
+    "The old part": {
+      "note": "Jonathan photographed it with his Kodak and brought the pictures to the castle.",
+      "locator": "Ch. 2",
+      "told": { "from": "dracula/u0003" }
+    },
+    "Carfax": {
+      "note": "The Count’s house in England. All fifty boxes go into its chapel from 18 August on; on 1 October twenty-nine are left there.",
+      "locator": "Ch. 2, Ch. 8, Ch. 17, Ch. 19, Ch. 22",
+      "told": { "from": "dracula/u0003", "through": "dracula/u0023" },
+      "holds": ["The dark pond", "The wall", "The chapel", "The hall", "The old part"]
+    },
+    "Twenty-nine boxes, and there should be fifty": { "stop": "dr-house-one-night/ev-carfax-29" },
+    "A face, for an instant": {
+      "note": "For an instant the men think that they see a face in this passage.",
+      "locator": "Ch. 19",
+      "told": { "from": "dracula/u0020" }
+    },
+    "Renfield climbed it in August": { "place": "The wall" },
+    "“All these lives will I give you”": { "place": "The lawn" },
+    "“A dark mass spread over the grass, coming on like the shape of a flame of fire”": { "stop": "dr-house-one-night/ev-renfield-lets-him-in" },
+    "“Come in, Lord and Master!”": { "stop": "dr-house-one-night/ev-renfield-lets-him-in" },
+    "Mina thinks that she is dreaming": { "stop": "dr-house-one-night/ev-mist-in-room" },
+    "The diaries, all typed": { "place": "The typed papers" },
+    "The copy that does not burn": {
+      "note": "The Count throws the papers and the wax cylinders into the study fire. One copy lies in the safe, and so the story is not lost.",
+      "locator": "Ch. 21-22",
+      "told": { "from": "dracula/u0022", "through": "dracula/u0023" }
+    },
+    "Quincey hid here two nights later": { "place": "The lawn" }
   }
 }

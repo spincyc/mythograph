@@ -1,0 +1,310 @@
+{
+  "version": 2,
+  "sheet_id": "dracula-castle",
+  "group": "dracula",
+  "title": "Dracula",
+  "kind": "Castle",
+  "name": "The Castle Cut Open",
+  "subtitle": "From the look-out down to the fifty boxes, as Jonathan Harker finds it",
+  "kicker": "Bram Stoker",
+  "author": "Bram Stoker",
+  "category": "Literary & historical",
+  "brief": "dracula",
+  "reader_question": "How do the rooms of Castle Dracula hang together, and which ways are open to a prisoner?",
+  "recommended_form": "elevation",
+  "idea": "Castle Dracula stands cut open on its rock in moonlight, seen from the south. Jonathan leans out of the look-out, and one storey below him the Count creeps down the wall head first. In the ladies’ wing three women stand in the moonbeams. A winding stair runs from the Count’s room down to a dark chapel with fifty boxes of earth.",
+  "note": "The book gives no plan, but it says where each window lies from the next, and all of it fits when the castle is seen from the south. The rooms stand here as Jonathan finds them between 5 May and 30 June, each at its own hour. The windows of the ladies’ wing look west and south over the precipice; some stand at the back here, because the near wall is cut away.",
+  "sources": [
+    "dr-ch01",
+    "dr-ch02",
+    "dr-ch03",
+    "dr-ch04",
+    "dr-ch21",
+    "dr-ch27",
+    "dr-res-armymap",
+    "dr-res-deroos",
+    "dr-res-miller",
+    "dr-res-murray",
+    "dr-note"
+  ],
+  "scope": {
+    "theater_ids": [
+      "castle-dracula-rock"
+    ],
+    "place_ids": [
+      "castle-south-window",
+      "castle-counts-room",
+      "castle-south-wall",
+      "castle-supper-room",
+      "castle-octagon",
+      "castle-bedroom",
+      "castle-library",
+      "castle-ladies-wing",
+      "castle-courtyard",
+      "castle-gateway",
+      "castle-great-door",
+      "castle-winding-stair",
+      "castle-chapel",
+      "castle-vaults",
+      "castle-lordly-tomb",
+      "castle-precipice",
+      "castle-dracula"
+    ],
+    "entity_ids": [
+      "jonathan-harker",
+      "count-dracula",
+      "three-sisters",
+      "slovak-boatmen",
+      "szgany",
+      "mother-at-the-gate",
+      "van-helsing"
+    ],
+    "event_ids": [
+      "ev-castle-door",
+      "ev-library-atlas",
+      "ev-shave-mirror",
+      "ev-south-view",
+      "ev-lizard",
+      "ev-three-sisters",
+      "ev-postdated-letters",
+      "ev-boxes-arrive-castle",
+      "ev-mother-gate",
+      "ev-down-to-chapel",
+      "ev-wolves-at-door",
+      "ev-shovel-escape",
+      "ev-chapel-tombs"
+    ],
+    "item_ids": [
+      "box-castle-load",
+      "thing-gold-heap",
+      "thing-shovel",
+      "thing-silver-lamp",
+      "thing-rosary",
+      "thing-shaving-glass"
+    ],
+    "calendar_seam_ids": [
+      "seam-east-window"
+    ],
+    "connection_ids": [
+      "conn-castle-court-door",
+      "conn-castle-door-supper",
+      "conn-castle-supper-octagon",
+      "conn-castle-octagon-bedroom",
+      "conn-castle-supper-library",
+      "conn-castle-bedroom-south",
+      "conn-castle-south-count",
+      "conn-castle-door-ladies",
+      "conn-castle-count-stair",
+      "conn-castle-stair-chapel",
+      "conn-castle-chapel-vaults",
+      "conn-castle-chapel-court",
+      "conn-castle-gate-court"
+    ]
+  },
+  "books": [
+    {
+      "id": "dracula-vol1",
+      "work_id": "dracula",
+      "title": "Dracula",
+      "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note."
+    }
+  ],
+  "tours": [
+    {
+      "id": "dr-castle-eight-weeks",
+      "work_id": "dracula",
+      "name": "Eight weeks a prisoner",
+      "major": true,
+      "note": "Jonathan comes as a guest, finds that every door is locked, and learns room by room whose house this is. On the last morning he goes over the wall.",
+      "stops": [
+        {
+          "id": "dr-castle-eight-weeks/ev-castle-door",
+          "event_id": "ev-castle-door",
+          "note": "An old man in black stands in the door with a silver lamp and tells Jonathan to enter freely. He carries the bags himself, up a great stair and along a passage to a fire and a laid table."
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-library-atlas",
+          "event_id": "ev-library-atlas"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-shave-mirror",
+          "event_id": "ev-shave-mirror",
+          "label": "The glass shows nobody",
+          "note": "On 8 May Jonathan shaves at his window. A hand is laid on his shoulder, and the glass shows the whole room and no one in it but himself. The Count throws the glass out of the window."
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-south-view",
+          "event_id": "ev-south-view"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-lizard",
+          "event_id": "ev-lizard"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-three-sisters",
+          "event_id": "ev-three-sisters",
+          "label": "Three women in the moonlight",
+          "note": "The Count has warned him to sleep nowhere but in his own rooms. Jonathan lies down in this wing all the same, and three women stand opposite him who throw no shadow. The Count drives them off with a bag in which something moves."
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-postdated-letters",
+          "event_id": "ev-postdated-letters",
+          "label": "Three letters, dated ahead",
+          "note": "The Count has him write three letters home, for 12, 19 and 29 June. Jonathan throws two of his own through the bars to the gipsies. Both come back to the Count, and the one in shorthand burns at the lamp."
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-boxes-arrive-castle",
+          "event_id": "ev-boxes-arrive-castle"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-mother-gate",
+          "event_id": "ev-mother-gate"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-down-to-chapel",
+          "event_id": "ev-down-to-chapel",
+          "label": "Down to the chapel"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-wolves-at-door",
+          "event_id": "ev-wolves-at-door"
+        },
+        {
+          "id": "dr-castle-eight-weeks/ev-shovel-escape",
+          "event_id": "ev-shovel-escape",
+          "label": "The blow with the shovel"
+        }
+      ]
+    },
+    {
+      "id": "dr-castle-way-down",
+      "work_id": "dracula",
+      "name": "The only way to the chapel",
+      "major": true,
+      "note": "Every door is locked, but the Count’s window is open. Follow Jonathan along the outside of the castle and down inside it.",
+      "stops": [
+        {
+          "id": "dr-castle-way-down/ev-south-view",
+          "event_id": "ev-south-view",
+          "label": "The window over the drop",
+          "note": "It looks south, and it is the first window from which he sees more than the courtyard. Under it the wall goes down into the precipice, and far below are the green tops of trees."
+        },
+        {
+          "id": "dr-castle-way-down/ev-lizard",
+          "event_id": "ev-lizard",
+          "label": "The Count shows the way",
+          "note": "The stones of the wall are big and roughly cut, and time has washed the mortar out between them. What gives the Count a hold will hold Jonathan too."
+        },
+        {
+          "id": "dr-castle-way-down/thing-gold-heap",
+          "item_id": "thing-gold-heap",
+          "label": "In at the Count’s window",
+          "note": "On 25 June Jonathan takes off his boots and climbs along a ledge over the abyss. The room is empty, and seems never to have been used. In one corner lies a heap of old gold. The key that he came for is not there."
+        },
+        {
+          "id": "dr-castle-way-down/ev-down-to-chapel",
+          "event_id": "ev-down-to-chapel",
+          "label": "Down the winding stair",
+          "note": "In another corner is a heavy door, and it is not locked. Behind it a passage leads to a stair that winds steeply down, with no light but the loopholes. At its foot a dark tunnel smells of old earth."
+        },
+        {
+          "id": "dr-castle-way-down/ev-shovel-escape",
+          "event_id": "ev-shovel-escape",
+          "label": "The same way once more",
+          "note": "On 30 June he climbs down again to look for the key. This time the Count lies in his box as if he were young, and the lid is ready to be nailed down."
+        },
+        {
+          "id": "dr-castle-way-down/thing-shovel",
+          "item_id": "thing-shovel"
+        }
+      ]
+    },
+    {
+      "id": "dr-castle-women",
+      "work_id": "dracula",
+      "name": "The three women",
+      "note": "They were ladies once, and one of them had the finest tomb. Jonathan meets them in May and Van Helsing in November.",
+      "stops": [
+        {
+          "id": "dr-castle-women/ev-three-sisters",
+          "event_id": "ev-three-sisters",
+          "label": "Opposite him in the moonlight",
+          "note": "Two are dark and have the Count’s high nose. The third is fair, and Jonathan feels that he knows her face from some dream."
+        },
+        {
+          "id": "dr-castle-women/ev-mother-gate",
+          "event_id": "ev-mother-gate",
+          "label": "Somebody’s child",
+          "note": "What the Count carries home in his bag is for the women. On 24 June a mother stands at the gate and wants her child back. The wolves come instead."
+        },
+        {
+          "id": "dr-castle-women/ev-chapel-tombs",
+          "event_id": "ev-chapel-tombs",
+          "label": "Four tombs in the chapel",
+          "note": "In November every door stands open, and Van Helsing breaks them off their hinges so that none can shut behind him. He finds the three women in their tombs and gives them their death. In the largest tomb, which is empty, he leaves a piece of the Wafer."
+        }
+      ]
+    },
+    {
+      "id": "dr-castle-things",
+      "work_id": "dracula",
+      "name": "Things in the rooms",
+      "note": "What a guest sees when he looks about him, and what he misses.",
+      "stops": [
+        {
+          "id": "dr-castle-things/thing-silver-lamp",
+          "item_id": "thing-silver-lamp"
+        },
+        {
+          "id": "dr-castle-things/thing-rosary",
+          "item_id": "thing-rosary",
+          "note": "The old landlady at Bistritz hung it round his neck. The Count grasps at Jonathan’s bleeding throat, touches the beads, and his fury is gone in an instant. From 12 May the crucifix hangs over the bed."
+        },
+        {
+          "id": "dr-castle-things/thing-shaving-glass",
+          "item_id": "thing-shaving-glass"
+        },
+        {
+          "id": "dr-castle-things/thing-gold-heap",
+          "item_id": "thing-gold-heap"
+        },
+        {
+          "id": "dr-castle-things/box-castle-load",
+          "item_id": "box-castle-load",
+          "label": "Fifty boxes",
+          "note": "They come empty from the Slovaks’ wagons, with handles of rope. The gipsies fill them with earth out of the chapel floor, and in one of them the Count himself will leave the castle."
+        },
+        {
+          "id": "dr-castle-things/thing-shovel",
+          "item_id": "thing-shovel",
+          "label": "The shovel",
+          "note": "It belongs to the workmen who filled the boxes. On the last morning Jonathan takes it up against the Count. It turns in his hand and only marks the forehead."
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "lizard": "12 May: the Count goes out",
+      "lookout": "The first window with a view",
+      "ladies": "15 May: here Jonathan falls asleep",
+      "gold": "Old gold, under a film of dust",
+      "stair": "His only way to the chapel",
+      "boxes": "25 June: fifty boxes of earth",
+      "other-way": "They left by a way he never found",
+      "vault": "25 June: the Count, with open eyes",
+      "drop": "A thousand feet",
+      "gate": "24 June: a mother cries here",
+      "glass": "8 May: the Count is not in the glass",
+      "door": "5 May: “Enter freely”"
+    },
+    "tells": {
+      "5 May: “Enter freely”": "ev-castle-door",
+      "12 May: the Count goes out": "ev-lizard",
+      "15 May: here Jonathan falls asleep": "ev-three-sisters",
+      "25 June: the Count, with open eyes": "ev-down-to-chapel",
+      "24 June: a mother cries here": "ev-mother-gate",
+      "8 May: the Count is not in the glass": "ev-shave-mirror"
+    }
+  }
+}

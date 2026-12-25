@@ -3,28 +3,28 @@
   "group": "dracula",
   "candidates": [
     {
-      "id": "dracula",
+      "id": "dracula-castle",
       "level": "volume",
       "work_ids": [
         "dracula"
       ],
-      "question": "How do seven travelers, two sea voyages, and three river prongs converge on the Borgo Pass before sunset?",
-      "form": "land",
-      "idea": "All Europe lies on one map, from the pier at Whitby to the Borgo Pass. The Demeter carries the boxes west round Spain, the Czarina Catherine carries one back, and rails through Paris, Vienna and Buda-Pesth race her to Galatz.",
+      "question": "How do the rooms of Castle Dracula hang together, and which ways are open to a prisoner?",
+      "form": "elevation",
+      "idea": "Castle Dracula stands cut open on its rock in moonlight, seen from the south. Jonathan leans out of the look-out, and one storey below him the Count creeps down the wall head first. In the ladies’ wing three women stand in the moonbeams. A winding stair runs from the Count’s room down to a dark chapel with fifty boxes of earth.",
       "decision": "admitted",
-      "reason": "The book is a chase across a continent, told by people who look up trains. Only a map shows that the hunters go by land and the boxes by sea, and why they can still arrive first."
+      "reason": "Everybody who reads the first four chapters tries to picture this house. The book says which window lies above, below and beside which, and nobody has drawn that. Climb, rooms, women and boxes stand in one picture that can be walked through."
     },
     {
-      "id": "dracula-dossier",
+      "id": "dracula-whitby",
       "level": "volume",
       "work_ids": [
         "dracula"
       ],
-      "question": "How did the typed archive survive fire, where did all fifty boxes go, and who bound Lucy and Mina by blood?",
-      "form": "diagram:board",
-      "idea": "Three boards stand one over another. On the first, diaries, wax and telegrams run into Mina Harker’s typed copies, and one set outlives the fire. On the second, fifty boxes go from the castle to Carfax and out over London. On the third, four men give blood to Lucy.",
+      "question": "What does Mina see across the harbour at one in the morning, and why can she not be there in time?",
+      "form": "elevation",
+      "idea": "Whitby lies in moonlight between its two cliffs. On the far one, in a band of light as sharp as a sword-cut, Lucy sits white on the seat among the graves, and something dark bends over her. Mina stands on the near cliff with the whole harbour between them. Below the churchyard the Demeter still lies on the sand.",
       "decision": "admitted",
-      "reason": "Readers lose count of the boxes and forget how the papers came through the fire. Here both can be followed to the end, and so can the blood of the four men."
+      "reason": "The best-known English scene of the book depends on one view and one long way round, and a reader who does not know the town cannot see it. The place is real, so the picture can be true as well as frightening."
     },
     {
       "id": "dracula-timeline",
@@ -32,11 +32,162 @@
       "work_ids": [
         "dracula"
       ],
-      "question": "Where do parallel journals lock together, and where do Stoker's own dates slip apart?",
-      "form": "timeline:braid",
-      "idea": "Four colored threads run side by side from May to November, one each for Jonathan, for Mina and Lucy, for Van Helsing and his friends, and for Dracula. Lucy’s death leads from the second thread to the third, and all four meet in one knot at sunset in the Borgo Pass.",
+      "question": "Fifty boxes leave the castle at the end of June. Where does each of them end, and how does the last one come home?",
+      "form": "timeline:cycle",
+      "idea": "From May to November the year bends into one ring of country. Fifty boxes of earth go out from the castle, over the night sea in the Demeter, to Whitby and to Carfax. One by one they are made harmless and grow light, until a single dark box hurries home through the snow to a red sunset.",
       "decision": "admitted",
-      "reason": "The book is made of journals that overlap. Only side by side does one see that Lucy dies while Jonathan and Mina know nothing of it."
+      "reason": "The boxes are what the hunters chase, and a reader loses count of them. In one ring they can be counted, the voyage out and the flight home answer each other, and Lucy’s September lies between."
+    },
+    {
+      "id": "dracula-dossier",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "What goes on in the asylum while the five men count the boxes in the house next door?",
+      "form": "elevation",
+      "idea": "Two houses stand side by side at night with a high wall between them. In the dark chapel of Carfax five men with lamps on their breasts count twenty-nine boxes, and rats come out of the floor. In the lit house that they have left, Renfield opens his window to the Count, and at Mina’s bed the mist stands up like a pillar with red eyes.",
+      "decision": "admitted",
+      "reason": "Three people tell this one night in three chapters, and few readers notice that they tell the same hour. Side by side the two houses show at once that the hunters look for the Count while he is in their home."
+    },
+    {
+      "id": "dracula",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "How do a steam launch, two riders and a carriage find one box in the Carpathians before the sun goes down?",
+      "form": "elevation",
+      "idea": "The sun goes down beside the castle, and one blade of its light falls into the snow. Mina and Van Helsing stand on a rock and look down: a black chest on a wagon, riders all round it, and four more riders who come up from two sides. Behind the mountains on the left it is still May. On the right a launch, a boat, horses and a carriage are under way through November to this one place.",
+      "decision": "admitted",
+      "reason": "Most maps of the book show all Europe and stop being useful where the chase begins. This one stays on the ground of the last week, where three parties take three ways, and joins it to the first ride. The rivers and the pass explain why they split up."
+    },
+    {
+      "id": "dracula-europe",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Which ways do the travellers and the boxes take across Europe?",
+      "form": "land",
+      "idea": "All Europe from Whitby to the Borgo Pass, with the Demeter sailing west round Spain, the Czarina Catherine sailing back, and the railways through Paris, Vienna and Buda-Pesth.",
+      "shows": {
+        "place_ids": [
+          "whitby",
+          "gibraltar",
+          "bosphorus",
+          "varna",
+          "galatz",
+          "paris",
+          "vienna",
+          "buda-pesth",
+          "castle-dracula"
+        ],
+        "entity_ids": [
+          "count-dracula",
+          "jonathan-harker",
+          "mina-harker"
+        ],
+        "event_ids": [
+          "ev-demeter-sails",
+          "ev-demeter-wreck",
+          "ev-orient-varna",
+          "ev-galatz-bypass"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "This is the Dracula map that everybody has seen already, and most of it is empty railway line. The ring of the year shows both voyages, and the new map takes up where they end."
+    },
+    {
+      "id": "dracula-london",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Where in London do the twenty-one missing boxes stand?",
+      "form": "land",
+      "idea": "London by night, with six boxes in Mile End, six in Bermondsey and nine in Piccadilly, and Hillingham and the churchyard at Kingstead to the north.",
+      "shows": {
+        "place_ids": [
+          "london-piccadilly",
+          "mile-end",
+          "bermondsey",
+          "hillingham",
+          "kingstead",
+          "carfax",
+          "doolittles-wharf"
+        ],
+        "entity_ids": [
+          "sam-bloxam",
+          "joseph-smollet",
+          "count-dracula"
+        ],
+        "item_ids": [
+          "box-piccadilly-9",
+          "box-mile-end-6",
+          "box-bermondsey-6"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Four addresses and two invented suburbs make a thin map. Nothing happens on the way between them, and the count of the boxes is told better by the ring."
+    },
+    {
+      "id": "dracula-papers",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "How did the diaries, letters and wax cylinders become one book?",
+      "form": "diagram:board",
+      "idea": "A table covered with shorthand, wax cylinders, telegrams, a ship’s log and newspaper cuttings, all running into the three copies that Mina types.",
+      "shows": {
+        "item_ids": [
+          "doc-shorthand",
+          "doc-demeter-log",
+          "doc-seward-cylinders",
+          "doc-press-clippings",
+          "doc-mina-manifold",
+          "doc-fire-ch21",
+          "doc-closing-note"
+        ],
+        "entity_ids": [
+          "mina-harker",
+          "dr-seward",
+          "jonathan-harker"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "It was drawn once as three boards of boxes and lines, and a second reader would rather have had the castle. The papers now lie in the study of the house next door, with the fire that nearly ate them."
+    },
+    {
+      "id": "dracula-blood",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Whose blood runs in whom by the end?",
+      "form": "diagram:board",
+      "idea": "Four men give their blood to Lucy, the Count drinks it, and Mina is made to drink his. In the middle stands one dark figure to whom all the lines run.",
+      "shows": {
+        "entity_ids": [
+          "lucy-westenra",
+          "arthur-holmwood",
+          "dr-seward",
+          "van-helsing",
+          "quincey-morris",
+          "count-dracula",
+          "mina-harker"
+        ],
+        "item_ids": [
+          "bld-donor-arthur",
+          "bld-donor-seward",
+          "bld-donor-vanhelsing",
+          "bld-donor-quincey",
+          "bld-mina-baptism"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "It is one good thought and not a sheet. Seven people and six lines are soon read, and the four gifts have their place in Lucy’s September on the ring. One later reader put it second and another ninth."
     },
     {
       "id": "dracula-kin",
@@ -61,56 +212,212 @@
         ]
       },
       "decision": "rejected",
-      "reason": "Two couples and one child make no tree. The dossier tells better what binds these people, which is blood."
+      "reason": "Two couples and one child make no tree. What binds these people is a promise and a danger, and the other sheets show both."
     },
     {
-      "id": "dracula-castle",
+      "id": "dracula-hillingham",
       "level": "volume",
       "work_ids": [
         "dracula"
       ],
-      "question": "Which way does Jonathan Harker find through the locked castle?",
+      "question": "How does the Count get into Lucy’s room again and again?",
       "form": "elevation",
-      "idea": "Castle Dracula stands cut open on its rock, from the room of the three women in the south wing down the wall to the chapel, where the Count lies among fifty boxes of earth.",
+      "idea": "The villa at Hillingham by night, with garlic at Lucy’s window, a wolf’s head in the broken pane, four maids asleep over the sherry, and Van Helsing at the bedside.",
       "shows": {
         "place_ids": [
-          "castle-dracula"
+          "hillingham"
         ],
         "entity_ids": [
-          "count-dracula",
-          "jonathan-harker",
-          "three-sisters"
+          "lucy-westenra",
+          "mrs-westenra",
+          "van-helsing",
+          "dr-seward"
         ],
-        "item_ids": [
-          "box-castle-load"
+        "event_ids": [
+          "ev-transfusion-1",
+          "ev-transfusion-3",
+          "ev-wolf-mrs-westenra",
+          "ev-transfusion-4",
+          "ev-lucy-dies"
         ]
       },
       "decision": "rejected",
-      "reason": "It would make a fine picture, but it serves four chapters out of twenty-seven. The map shows the castle and keeps the whole chase. A second reader would rather have it than the board, so it is the next sheet to draw for this book."
+      "reason": "All of it happens in one bedroom, and the book hardly describes the house around it. The scene is strong enough for the ring, where it stands between the sea and the tomb."
+    },
+    {
+      "id": "dracula-demeter",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "What happens aboard the Demeter between Varna and Whitby?",
+      "form": "elevation",
+      "idea": "The schooner cut open in the fog, with the captain at the wheel, the mate at the hatch with his lantern, and fifty boxes in silver sand below them.",
+      "shows": {
+        "entity_ids": [
+          "demeter-captain",
+          "demeter-mate",
+          "olgaren",
+          "count-dracula"
+        ],
+        "event_ids": [
+          "ev-demeter-sails",
+          "ev-tall-man-aboard",
+          "ev-mate-overboard",
+          "ev-captain-at-wheel"
+        ],
+        "item_ids": [
+          "box-demeter-whitby",
+          "thing-wheel-beads"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "It is a fine picture for one chapter, but the log hardly says what the ship looks like inside. She sails across the bottom of the ring instead, and lies wrecked under the cliff at Whitby. Two later readers put it sixth. If the set ever grows, this comes first."
+    },
+    {
+      "id": "dracula-count",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "In how many shapes does the Count appear?",
+      "form": "diagram:board",
+      "idea": "One figure that changes from an old man with a white moustache to a driver, a lizard on a wall, a dog, a bat, mist, a wolf and a younger man with a pointed beard.",
+      "shows": {
+        "entity_ids": [
+          "count-dracula"
+        ],
+        "event_ids": [
+          "ev-borgo-caleche",
+          "ev-lizard",
+          "ev-demeter-wreck",
+          "ev-bat-crescent",
+          "ev-piccadilly-sighting",
+          "ev-mist-in-room"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "A row of portraits is a poster and answers no question that a reader of the book still has. Each shape is seen where it belongs, on the wall, on the sand, at the window."
+    },
+    {
+      "id": "dracula-clock",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "When is the Count weak, and when is he free?",
+      "form": "timeline:cycle",
+      "idea": "A day as a ring, light above and dark below, with noon, sunset, midnight and dawn, and what the Count can and cannot do at each of them.",
+      "shows": {
+        "entity_ids": [
+          "count-dracula",
+          "van-helsing",
+          "mina-harker"
+        ],
+        "event_ids": [
+          "ev-czarina-escape",
+          "ev-borgo-sunset"
+        ],
+        "item_ids": [
+          "bld-telepathy-link"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Van Helsing’s rules are a list, and a list is quicker to read than a dial. Sunset itself ends the map and the ring."
     }
   ],
   "ranking": [
     {
-      "better": "dracula-dossier",
+      "better": "dracula-castle",
+      "worse": "dracula-whitby",
+      "reason": "Both are places that a reader wants to see. The castle is the harder one to picture from the words, and nobody can go there or look at a photograph."
+    },
+    {
+      "better": "dracula-whitby",
       "worse": "dracula-timeline",
-      "reason": "The boxes and the papers are what the hunters work with. Without this sheet a reader would miss how the count is kept, while the dates also stand in the journals."
+      "reason": "One white figure seen across black water needs no explaining. The ring has to be read before it gives anything."
+    },
+    {
+      "better": "dracula-timeline",
+      "worse": "dracula-dossier",
+      "reason": "The ring holds the whole book from the first box to the last. The two houses hold one autumn, and mostly one night."
+    },
+    {
+      "better": "dracula-dossier",
+      "worse": "dracula",
+      "reason": "That the Count is in their own house while they search his is the best discovery in the set. The map tells of a chase whose end every reader remembers."
     },
     {
       "better": "dracula",
-      "worse": "dracula-dossier",
-      "reason": "Everybody who loves the book wants to follow the chase to the pass, and the board only counts what the map lets one see."
+      "worse": "dracula-europe",
+      "reason": "The last week is where a reader needs a map, because three parties go three ways on rivers with unknown names. The way from London to Varna is one line."
+    },
+    {
+      "better": "dracula-timeline",
+      "worse": "dracula-papers",
+      "reason": "A reader can count the boxes on the ring and follow each to its end. The papers tell how the book was made, which matters less than what happens in it."
+    },
+    {
+      "better": "dracula-dossier",
+      "worse": "dracula-papers",
+      "reason": "The house shows the papers where they lie and burn, together with the people who wrote them."
+    },
+    {
+      "better": "dracula-whitby",
+      "worse": "dracula-hillingham",
+      "reason": "Whitby gives the Count’s first attack on Lucy a cliff, a harbour and a town. The later ones all take place at one bed."
+    },
+    {
+      "better": "dracula-europe",
+      "worse": "dracula-london",
+      "reason": "A chase over a continent makes at least a large picture. London has four doors with boxes behind them."
+    },
+    {
+      "better": "dracula-castle",
+      "worse": "dracula-demeter",
+      "reason": "The castle has a dozen rooms with something in each. Of the ship we know a deck, a hold and a wheel."
+    },
+    {
+      "better": "dracula-timeline",
+      "worse": "dracula-blood",
+      "reason": "The gifts of blood gain by standing in their days, one failing after another. Alone they are a small diagram."
+    },
+    {
+      "better": "dracula-papers",
+      "worse": "dracula-kin",
+      "reason": "The papers at least concern everybody in the book. The tree would hold two weddings and a child."
+    },
+    {
+      "better": "dracula-demeter",
+      "worse": "dracula-count",
+      "reason": "The ship tells a story with an end. A row of shapes does not."
+    },
+    {
+      "better": "dracula-count",
+      "worse": "dracula-clock",
+      "reason": "The shapes can at least be looked at with pleasure. The hours are a rule."
+    },
+    {
+      "better": "dracula",
+      "worse": "dracula-london",
+      "reason": "On the map of the last week the way matters at every bend. In London the way is a cab ride from one address to the next."
     },
     {
       "better": "dracula-timeline",
       "worse": "dracula-kin",
-      "reason": "The four threads hold every main scene. The tree would hold two weddings and a child."
+      "reason": "The ring shows a wedding, a deathbed and a birth in their time. The tree would show the names alone."
     },
     {
-      "better": "dracula-dossier",
-      "worse": "dracula-castle",
-      "reason": "The board covers the whole book. Of the castle only a few rooms are told, and only in the first chapters."
+      "better": "dracula-whitby",
+      "worse": "dracula-count",
+      "reason": "On the sand, on the seat and at the window three of the shapes are seen doing something."
+    },
+    {
+      "better": "dracula-timeline",
+      "worse": "dracula-clock",
+      "reason": "Sunrise and sunset can be drawn all round the ring where they decide a scene. A dial of rules has no scene in it."
     }
   ],
-  "ranked_by": "fen-chooser",
-  "agreed_by": "tansy-assessor"
+  "ranked_by": "whitby-chooser",
+  "agreed_by": "durham-ranker"
 }

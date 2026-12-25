@@ -1,207 +1,98 @@
 {
   "settlements": {
-    "Exeter": { "at": [392.8, 304.7], "offset": [-2, -11], "major": true, "kind": "city" },
-    "London (Piccadilly)": { "at": [470.3, 288.9], "offset": [-4, -20], "major": true, "kind": "capital" },
-    "Hillingham": { "at": [459.9, 282.6], "offset": [-11, -2], "major": true, "minZoom": 2.2, "kind": "landmark" },
-    "Kingstead (Hampstead)": { "at": [458.2, 275.7], "offset": [-10, -7], "major": true, "minZoom": 2.2, "kind": "landmark" },
-    "Mile End": { "at": [481.8, 283.8], "offset": [9, -6], "minZoom": 2.2, "kind": "city" },
-    "Bermondsey": { "at": [481.3, 296], "offset": [9, 8], "minZoom": 2.2, "kind": "city" },
-    "Doolittle’s Wharf": { "at": [483.1, 288.8], "offset": [8, -7], "major": true, "minZoom": 2.2, "kind": "port" },
-    "Carfax (Purfleet)": { "at": [493.2, 292.9], "offset": [-8, 12], "major": true, "minZoom": 2.2, "kind": "landmark" },
-    "Seward’s Asylum": { "at": [495.3, 287.4], "offset": [6, -7], "major": true, "minZoom": 2.2, "kind": "landmark" },
-    "Whitby": { "at": [474.5, 184.5], "offset": [11, -5], "major": true, "kind": "port" },
-    "Hull": { "at": [476.6, 211], "offset": [-10, 4], "kind": "port" },
-    "Hamburg": { "at": [689.5, 233], "offset": [11, -5], "kind": "port" },
-    "Amsterdam": { "at": [581, 270.1], "offset": [11, -6], "major": true, "kind": "capital" },
-    "Paris": { "at": [514.5, 386.9], "offset": [-12, 8], "kind": "capital" },
-    "Munich": { "at": [725, 421.1], "offset": [0, 15], "kind": "city" },
-    "Vienna": { "at": [835.5, 413.8], "offset": [-18, -11], "kind": "capital" },
-    "Buda-Pesth": { "at": [899.4, 432.7], "offset": [-14, 15], "major": true, "kind": "capital" },
-    "Klausenburgh": { "at": [1009.8, 443.1], "offset": [-10, -6], "kind": "city" },
-    "Bistritz": { "at": [1028.1, 427.2], "offset": [-11, 5], "major": true, "kind": "city" },
-    "Borgo Pass": { "at": [1039.3, 420.5], "offset": [0, 18], "major": true, "kind": "pass" },
-    "Castle Dracula": { "at": [1042.5, 409.3], "offset": [0, -20], "major": true, "kind": "fortress" },
-    "Veresti": { "at": [1075.8, 401.7], "offset": [11, 4], "major": true, "kind": "city" },
-    "Galatz": { "at": [1123, 468.3], "offset": [11, -8], "major": true, "kind": "port" },
-    "Varna": { "at": [1136.2, 543.9], "offset": [-12, -8], "major": true, "kind": "port" },
-    "Bosphorus": { "at": [1178.5, 609.2], "offset": [12, 6], "kind": "landmark" },
-    "Dardanelles": { "at": [1119.6, 653.9], "offset": [12, 10], "kind": "landmark" },
-    "Strait of Gibraltar": { "at": [244.4, 801.2], "offset": [-12, 5], "kind": "landmark" }
+    "Klausenburgh": { "at": [58, 424], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Bistritz": { "at": [140, 464], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "Borgo Prund": { "at": [226, 412], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Borgo Pass": { "at": [1012, 292], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "By-road": { "at": [1000, 398], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "Castle Dracula": { "at": [848, 214], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "The ring in the snow": { "at": [946, 482], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The hollow": { "at": [596, 760], "offset": [0, 18], "major": true, "kind": "illustrated", "minZoom": 3 },
+    "Strasba": { "at": [1098, 676], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Bistritza": { "at": [1236, 726], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 3 },
+    "Fundu": { "at": [1276, 770], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Veresti": { "at": [1362, 452], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "Galatz": { "at": [1300, 906], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 }
   },
-  "estimates": { "Ring": [431.4, 306.6], "Fundu": [1089.2, 436.7], "Sereth & Bistritza Rivers": [1074, 428.5] },
-  "details": {
-    "Launceston": { "at": [374.4, 304.2], "minZoom": 1.5, "kind": "town", "offset": [-10, -9] },
-    "Regent’s Park Zoo": { "at": [468.1, 278.5], "minZoom": 2.2, "kind": "landmark", "offset": [9, -6] },
-    "Robin Hood’s Bay": { "at": [481.3, 193.6], "minZoom": 2.2, "kind": "village", "offset": [10, 6] },
-    "Bucharest": { "at": [1083.3, 512.2], "minZoom": 1.5, "kind": "town", "offset": [-10, 4] }
-  },
-  "regions": {
-    "Transylvania & Borgo Pass": [957.8, 367.3, 136.7, 117.8],
-    "Whitby & Yorkshire Coast": [426.5, 150.5, 102.8, 94.5],
-    "London & Purfleet Siege": [418.2, 243.7, 117.1, 84.3],
-    "Danube & Black Sea": [169.4, 410.3, 1084.1, 448.9],
-    "Galatz Three-Prong Pincer": [981.3, 355.7, 199.7, 158.6],
-    "Exeter & Buda-Pesth Arc": [304.4, 177, 665, 311.7]
-  },
+  "estimates": {},
+  "details": {},
   "titles": {
-    "Atlantic Ocean": [170.7, 475, -58, 17, "sea"],
-    "Bay of Biscay": [335.4, 467.4, -14, 12, "sea"],
-    "North Sea": [562.8, 158.8, 10, 14, "sea"],
-    "Baltic Sea": [801.9, 168.5, 12, 10, "sea"],
-    "English Channel": [422.6, 347.3, -8, 10, "sea"],
-    "Mediterranean Sea": [538.9, 753, -14, 15, "sea"],
-    "Tyrrhenian Sea": [745.1, 692.3, -12, 9, "sea"],
-    "Ionian Sea": [907.3, 777.1, -12, 9, "sea"],
-    "Adriatic Sea": [833.7, 587.7, 48, 11, "sea"],
-    "Aegean Sea": [1093.3, 718, 0, 10, "sea"],
-    "Black Sea": [1207, 497.1, -4, 14, "sea"],
-    "Demeter · July–Aug": [264.5, 400.9, -40, 7.2, "sea"],
-    "Czarina Catherine · Oct": [962.3, 868.4, 0, 7.2, "sea"],
-    "Danube": [948.2, 527.3, -8, 8.5, "river"],
-    "Rhine": [621.7, 360.1, -58, 8.5, "river"],
-    "Elbe": [745, 284.8, -28, 8, "river"],
-    "Po": [677.9, 535.9, 0, 8, "river"],
-    "Sereth": [1096.4, 456.8, -56, 8.2, "river"],
-    "GREAT BRITAIN": [423.2, 240.6, -2, 6.7, "polity"],
-    "IRELAND": [319.6, 196.1, 0, 9, "polity"],
-    "FRANCE": [517, 467.4, 0, 15, "polity"],
-    "SPAIN": [311.6, 669, 0, 14, "polity"],
-    "GERMAN EMPIRE": [708.8, 327.1, 0, 11, "polity"],
-    "AUSTRIA-HUNGARY": [867.2, 477.5, -4, 9.2, "polity"],
-    "ITALY": [724.1, 600.7, 48, 12, "polity"],
-    "ROUMANIA": [1039.3, 519.6, -3, 8.8, "polity"],
-    "TRANSYLVANIA": [996.8, 471.5, -3, 8, "region"],
-    "CARPATHIANS": [953.3, 344.9, -8, 9, "range"],
-    "ALPS": [678.2, 510.7, -14, 10, "range"],
-    "OTTOMAN EMPIRE": [1008.9, 633.3, -4, 10, "polity"],
-    "RUSSIAN EMPIRE": [1125.3, 328.5, 0, 12, "polity"],
-    "NORTH AFRICA": [505.3, 891, 0, 11, "region"]
+    "Castle Dracula": [918, 86, 0, 19.6, "plain"],
+    "Klausenburgh": [72, 350, 0, 19.6, "plain"],
+    "Bistritz": [100, 494, 0, 19.6, "plain"],
+    "Borgo Prund": [226, 356, 0, 19.6, "plain"],
+    "Borgo Pass": [1014, 206, 0, 19.6, "plain"],
+    "Veresti": [1334, 418, 0, 19.6, "plain"],
+    "Fundu": [1336, 746, 0, 19.6, "plain"],
+    "Strasba": [1208, 634, 0, 19.6, "plain"],
+    "Galatz": [1346, 860, 0, 19.6, "plain"],
+    "Transylvania in May": { "at": [440, 366], "size": 19, "kind": "warning" },
+    "4 May: a crucifix for Jonathan": { "at": [84, 524], "size": 17, "kind": "warning", "wrap": 20 },
+    "Placed here from Stoker’s notes": { "at": [918, 120], "size": 17, "kind": "warning", "wrap": 17 },
+    "4 May, before midnight: four black horses": { "at": [1014, 238], "size": 17, "kind": "warning", "wrap": 19 },
+    "31 October: Mina and Van Helsing": { "at": [1248, 476], "size": 17, "kind": "warning" },
+    "Moldavia in November, drawn far too small": { "at": [1238, 566], "size": 19, "kind": "warning", "wrap": 24 },
+    "5 November: the wagon leaves the river": { "at": [1208, 662], "size": 17, "kind": "warning", "wrap": 22 },
+    "The last box, by boat": { "at": [1080, 757], "size": 17, "kind": "warning" },
+    "1 November: Jonathan and Arthur": { "at": [1332, 811], "size": 17, "kind": "warning", "wrap": 13 },
+    "30 October: Seward and Quincey": { "at": [1094, 902], "size": 17, "kind": "warning" },
+    "Seward and Quincey, from the south": { "at": [274, 720], "size": 17, "kind": "warning", "wrap": 20 },
+    "Jonathan and Arthur, from the north": { "at": [736, 540], "size": 17, "kind": "warning" },
+    "“They are racing for the sunset.”": { "at": [712, 494], "size": 17, "kind": "warning" },
+    "Mina and Van Helsing, 6 November": { "at": [462, 864], "size": 17, "kind": "warning" },
+    "The wolves gather": { "at": [270, 780], "size": 17, "kind": "warning" },
+    "The Race for the Sunset": { "at": [614, 895], "size": 32, "kind": "polity" },
+    "Dracula": { "at": [614, 916], "size": 16, "kind": "plain" },
+    "Bram Stoker": { "at": [614, 935], "size": 16, "kind": "plain" }
   },
-  "within": {},
   "ids": {
-    "Exeter": "exeter",
-    "London (Piccadilly)": "london-piccadilly",
-    "Hillingham": "hillingham",
-    "Kingstead (Hampstead)": "kingstead",
-    "Mile End": "mile-end",
-    "Bermondsey": "bermondsey",
-    "Doolittle’s Wharf": "doolittles-wharf",
-    "Carfax (Purfleet)": "carfax",
-    "Seward’s Asylum": "sewards-asylum",
-    "Whitby": "whitby",
-    "Hull": "hull",
-    "Hamburg": "hamburg",
-    "Amsterdam": "amsterdam",
-    "Paris": "paris",
-    "Munich": "munich",
-    "Vienna": "vienna",
-    "Buda-Pesth": "buda-pesth",
     "Klausenburgh": "klausenburgh",
     "Bistritz": "bistritz",
+    "Borgo Prund": "borgo-prund",
     "Borgo Pass": "borgo-pass",
     "Castle Dracula": "castle-dracula",
+    "The ring in the snow": "holy-circle",
+    "Strasba": "strasba",
+    "Fundu": "fundu",
     "Veresti": "veresti",
     "Galatz": "galatz",
-    "Varna": "varna",
-    "Bosphorus": "bosphorus",
-    "Dardanelles": "dardanelles",
-    "Strait of Gibraltar": "gibraltar",
-    "Ring": "ring",
-    "Fundu": "fundu",
-    "Sereth & Bistritza Rivers": "sereth-bistritza",
-    "Launceston": "launceston",
-    "Regent’s Park Zoo": "zoo-regents-park",
-    "Robin Hood’s Bay": "robin-hoods-bay",
-    "Bucharest": "bucharest"
+    "By-road": "borgo-by-road",
+    "The hollow": "sunset-hollow",
+    "Bistritza": "sereth-bistritza",
+    "Transylvania in May": "first-ride/prund",
+    "4 May: a crucifix for Jonathan": "ev-crucifix-bistritz",
+    "Placed here from Stoker’s notes": "first-ride/castle",
+    "4 May, before midnight: four black horses": "ev-borgo-caleche",
+    "31 October: Mina and Van Helsing": "the-carriage/veresti",
+    "Moldavia in November, drawn far too small": "the-launch/fundu",
+    "5 November: the wagon leaves the river": "the-riders/dawn",
+    "The last box, by boat": "the-box/landing",
+    "1 November: Jonathan and Arthur": "the-launch/fundu",
+    "30 October: Seward and Quincey": "the-riders/galatz",
+    "Seward and Quincey, from the south": "the-riders/hollow",
+    "Jonathan and Arthur, from the north": "the-launch/hollow",
+    "“They are racing for the sunset.”": "ev-borgo-sunset",
+    "Mina and Van Helsing, 6 November": "the-carriage/hollow",
+    "The wolves gather": "ev-borgo-sunset"
+  },
+  "told": {
+    "Castle Dracula": "dracula/u0002",
+    "Klausenburgh": "dracula/u0002",
+    "Bistritz": "dracula/u0002",
+    "Borgo Prund": "dracula/u0002",
+    "Borgo Pass": "dracula/u0002",
+    "Veresti": "dracula/u0027",
+    "Fundu": "dracula/u0027",
+    "Strasba": "dracula/u0027",
+    "Galatz": "dracula/u0026",
+    "4 May: a crucifix for Jonathan": "dracula/u0002",
+    "4 May, before midnight: four black horses": "dracula/u0002",
+    "“They are racing for the sunset.”": "dracula/u0028",
+    "The wolves gather": "dracula/u0028"
   },
   "about": {
-    "Exeter": {
-      "note": "Home of solicitor Peter Hawkins and later Jonathan and Mina Harker, where Mina first types Jonathan's Transylvanian journal.",
-      "locator": "Ch. 2, Ch. 12-14",
-      "told": { "from": "dracula/u0003", "through": "dracula/u0015" }
-    },
-    "London (Piccadilly)": {
-      "note": "Count de Ville's cash-bought West End stronghold holding nine earth boxes, eight destroyed and one carried off.",
-      "locator": "Ch. 5, Ch. 13, Ch. 20, Ch. 22-23",
-      "told": { "from": "dracula/u0006", "through": "dracula/u0024" }
-    },
-    "Hillingham": {
-      "note": "Site of Lucy Westenra's four blood transfusions, garlic wards, wolf break-in, Mrs. Westenra's death, and Lucy's passing.",
-      "locator": "Ch. 9-13",
-      "told": { "from": "dracula/u0010", "through": "dracula/u0014" }
-    },
-    "Kingstead (Hampstead)": {
-      "note": "Burial vault of Lucy Westenra, haunt of the child-stalking Bloofer Lady, and site of her staking on 29 September.",
-      "locator": "Ch. 13, Ch. 15-16",
-      "told": { "from": "dracula/u0014", "through": "dracula/u0017" }
-    },
-    "Mile End": {
-      "note": "East-north depot holding six boxes carted from Carfax by Smollet and sterilized by Godalming and Morris on 3 October.",
-      "locator": "Ch. 20, Ch. 22-23",
-      "told": { "from": "dracula/u0021", "through": "dracula/u0024" }
-    },
-    "Bermondsey": {
-      "note": "South-east depot storing six earth boxes, sterilized just ahead of Dracula's mid-day check on 3 October.",
-      "locator": "Ch. 20, Ch. 22-23",
-      "told": { "from": "dracula/u0021", "through": "dracula/u0024" }
-    },
-    "Doolittle’s Wharf": {
-      "note": "On 4 October Dracula himself delivers his last earth box here and boards the Czarina Catherine in dense fog.",
-      "locator": "Ch. 24",
-      "told": { "from": "dracula/u0025" }
-    },
-    "Carfax (Purfleet)": {
-      "note": "Dracula's English hub receiving all fifty boxes on 21 August; twenty-nine remain when hunters inspect and later sterilize them.",
-      "locator": "Ch. 2, Ch. 8, Ch. 17, Ch. 19, Ch. 22",
-      "told": { "from": "dracula/u0003", "through": "dracula/u0023" }
-    },
-    "Seward’s Asylum": {
-      "note": "Headquarters of the hunters, site of Renfield's death, Mina's blood assault, and the study fire that spares the safe duplicate.",
-      "locator": "Ch. 5-6, Ch. 8-9, Ch. 17-24",
-      "told": { "from": "dracula/u0006", "through": "dracula/u0025" }
-    },
-    "Whitby": {
-      "note": "Landfall of the wrecked Demeter on 7-8 August, death of Mr. Swales, Lucy's sleepwalking attacks, and rail dispatch of fifty boxes.",
-      "locator": "Ch. 6-8, Ch. 17",
-      "told": { "from": "dracula/u0007", "through": "dracula/u0018" }
-    },
-    "Hull": {
-      "note": "Mina boards a North Sea packet here after leaving Whitby to reach sick Jonathan in Buda-Pesth.",
-      "locator": "Ch. 9",
-      "told": { "from": "dracula/u0010" }
-    },
-    "Hamburg": {
-      "note": "Transit port where Mina switches from ship to continental railway bound for Buda-Pesth by 24 August.",
-      "locator": "Ch. 9",
-      "told": { "from": "dracula/u0010" }
-    },
-    "Amsterdam": {
-      "note": "Van Helsing's base for books, Indulgence-backed Hosts, and overnight trips between London crises.",
-      "locator": "Ch. 9-11, Ch. 13, Ch. 16",
-      "told": { "from": "dracula/u0010", "through": "dracula/u0017" }
-    },
-    "Paris": {
-      "note": "Reached the night of 12 October by all six hunters as they board the Orient Express for Varna.",
-      "locator": "Ch. 25",
-      "told": { "from": "dracula/u0026" }
-    },
-    "Munich": {
-      "note": "Jonathan departs Munich at 8:35 p.m. on 1 May. An excised storm detour outside Munich later appeared as Dracula's Guest (1914).",
-      "locator": "Ch. 1",
-      "told": { "from": "dracula/u0002" }
-    },
-    "Vienna": {
-      "note": "Jonathan arrives early on 2 May after a late train from Munich and passes straight on toward Buda-Pesth.",
-      "locator": "Ch. 1",
-      "told": { "from": "dracula/u0002" }
-    },
-    "Buda-Pesth": {
-      "note": "Jonathan passes through on 2 May; weeks later Sister Agatha nurses him here through brain fever and Mina marries him by his bed.",
-      "locator": "Ch. 1, Ch. 8-9, Ch. 18, Ch. 23",
-      "told": { "from": "dracula/u0002", "through": "dracula/u0024" }
-    },
     "Klausenburgh": {
-      "note": "Jonathan dines on paprika hendl here on 2 May; after escaping the castle he bolts into its station begging for the furthest ticket west.",
+      "note": "Jonathan dines on paprika hendl here on 2 May; after his escape he rushes into the station and shouts for a ticket home, and gets one for the furthest station on that way.",
       "locator": "Ch. 1, Ch. 8",
       "told": { "from": "dracula/u0002", "through": "dracula/u0009" }
     },
@@ -210,15 +101,35 @@
       "locator": "Ch. 1, Ch. 4, Ch. 26-27",
       "told": { "from": "dracula/u0002", "through": "dracula/u0028" }
     },
+    "Borgo Prund": {
+      "note": "The driver makes all haste to it, and nobody tells Jonathan why.",
+      "locator": "Ch. 1",
+      "told": { "from": "dracula/u0002" }
+    },
     "Borgo Pass": {
-      "note": "Site of Jonathan's midnight transfer to Dracula's black calèche on 4 May and the hunters' final sunrise-to-sunset encirclement on 3-6 November.",
+      "note": "Late on 4 May, an hour before the coach was due, a black calèche takes Jonathan off the coach here. At sunrise on 3 November Mina and Van Helsing come up from the other side and turn into the same by-road.",
       "locator": "Ch. 1, Ch. 26-27",
       "told": { "from": "dracula/u0002", "through": "dracula/u0028" }
     },
     "Castle Dracula": {
-      "note": "Jonathan's prison in May-June, loading point of fifty earth boxes, tomb of the three sisters, and backdrop to Dracula's sunset crumble on 6 November.",
+      "note": "Jonathan’s prison from 5 May to 30 June. Fifty boxes of its earth leave for England, and on 6 November the last one comes back to within a mile or two of its gate.",
       "locator": "Ch. 1-4, Ch. 27, Closing Note",
       "told": { "from": "dracula/u0002", "through": "dracula/u0029" }
+    },
+    "The ring in the snow": {
+      "note": "Mina sits inside it in the night of 4 November while three women call her sister from the edge. In the morning the horses are dead.",
+      "locator": "Ch. 27",
+      "told": { "from": "dracula/u0028" }
+    },
+    "Strasba": {
+      "note": "Jonathan hopes to meet the horsemen before the launch comes so far. Near here, it seems, the box leaves the river for a wagon.",
+      "locator": "Ch. 26",
+      "told": { "from": "dracula/u0027" }
+    },
+    "Fundu": {
+      "note": "On 1 November Godalming and Jonathan raise a Roumanian flag here to impersonate officials; Seward and Morris pass it two days later.",
+      "locator": "Ch. 26",
+      "told": { "from": "dracula/u0027" }
     },
     "Veresti": {
       "note": "Van Helsing and Mina arrive by night train on 31 October and outfit a carriage to intercept the Borgo Pass from the east.",
@@ -230,60 +141,35 @@
       "locator": "Ch. 25-26",
       "told": { "from": "dracula/u0026", "through": "dracula/u0027" }
     },
-    "Varna": {
-      "note": "Departure port of the Demeter on 6 July and decoy trap where the hunters wait in vain from 15 to 28 October.",
-      "locator": "Ch. 4, Ch. 7, Ch. 24-26",
-      "told": { "from": "dracula/u0005", "through": "dracula/u0027" }
+    "By-road": {
+      "note": "The Count drives Jonathan along it among wolves and blue flames. In November Mina knows the way without being told.",
+      "locator": "Ch. 1, Ch. 27",
+      "told": { "from": "dracula/u0002", "through": "dracula/u0028" }
     },
-    "Bosphorus": {
-      "note": "Both the Demeter (11 July) and the Czarina Catherine (late October) pass through this chokepoint.",
-      "locator": "Ch. 7, Ch. 26",
-      "told": { "from": "dracula/u0008", "through": "dracula/u0027" }
+    "The hollow": {
+      "note": "The gipsies’ wagon is stopped here on 6 November, a few minutes before the sun is down.",
+      "locator": "Ch. 27",
+      "told": { "from": "dracula/u0028" }
     },
-    "Dardanelles": {
-      "note": "Rufus Smith telegraphs Varna on 24 October that the Czarina Catherine cleared these narrows.",
-      "locator": "Ch. 7, Ch. 25-26",
-      "told": { "from": "dracula/u0008", "through": "dracula/u0027" }
-    },
-    "Strait of Gibraltar": {
-      "note": "Passed outbound by the Demeter on 22 July and homebound in fog without signalling by the Czarina Catherine.",
-      "locator": "Ch. 7, Ch. 26",
-      "told": { "from": "dracula/u0008", "through": "dracula/u0027" }
-    },
-    "Ring": {
-      "note": "Arthur Holmwood's father falls ill and dies here by 20 September, pulling Arthur away during Lucy's final decline.",
-      "locator": "Ch. 6, Ch. 9, Ch. 13",
-      "told": { "from": "dracula/u0007", "through": "dracula/u0014" }
-    },
-    "Fundu": {
-      "note": "On 1 November Godalming and Jonathan raise a Roumanian flag here to impersonate officials; Seward and Morris pass it two days later.",
-      "locator": "Ch. 26",
-      "told": { "from": "dracula/u0027" }
-    },
-    "Sereth & Bistritza Rivers": {
+    "Bistritza": {
       "note": "Double-crewed Slovak boatmen race Dracula's box upstream while the steam launch and mounted hunters pursue along water and bank.",
       "locator": "Ch. 26-27",
       "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
     },
-    "Launceston": {
-      "note": "Jonathan travels here on business on 25 September while Van Helsing visits Mina in Exeter.",
-      "locator": "Ch. 14",
-      "told": { "from": "dracula/u0015" }
-    },
-    "Regent’s Park Zoo": {
-      "note": "A red-eyed stranger calms the grey wolf Bersicker before it breaks out on 17 September and shatters Lucy's window.",
-      "locator": "Ch. 11",
-      "told": { "from": "dracula/u0012" }
-    },
-    "Robin Hood’s Bay": {
-      "note": "Mina takes Lucy on a long cliff walk here for tea on 10 August before Lucy's first nighttime summons.",
-      "locator": "Ch. 8",
-      "told": { "from": "dracula/u0009" }
-    },
-    "Bucharest": {
-      "note": "Hunters endure a three-hour delay here on 29 October en route from Varna to Galatz while recording Mina's rail trances.",
-      "locator": "Ch. 25-26",
-      "told": { "from": "dracula/u0026", "through": "dracula/u0027" }
-    }
+    "Transylvania in May": { "stop": "first-ride/prund" },
+    "4 May: a crucifix for Jonathan": { "stop": "dr-map-first-ride/ev-crucifix-bistritz" },
+    "Placed here from Stoker’s notes": { "stop": "first-ride/castle" },
+    "4 May, before midnight: four black horses": { "stop": "dr-map-first-ride/ev-borgo-caleche" },
+    "31 October: Mina and Van Helsing": { "stop": "the-carriage/veresti" },
+    "Moldavia in November, drawn far too small": { "stop": "the-launch/fundu" },
+    "5 November: the wagon leaves the river": { "stop": "the-riders/dawn" },
+    "The last box, by boat": { "stop": "the-box/landing" },
+    "1 November: Jonathan and Arthur": { "stop": "the-launch/fundu" },
+    "30 October: Seward and Quincey": { "stop": "the-riders/galatz" },
+    "Seward and Quincey, from the south": { "stop": "the-riders/hollow" },
+    "Jonathan and Arthur, from the north": { "stop": "the-launch/hollow" },
+    "“They are racing for the sunset.”": { "stop": "dr-map-last-week/ev-borgo-sunset" },
+    "Mina and Van Helsing, 6 November": { "stop": "the-carriage/hollow" },
+    "The wolves gather": { "stop": "dr-map-last-week/ev-borgo-sunset" }
   }
 }

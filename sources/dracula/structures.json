@@ -253,7 +253,7 @@
       "planted_locator": "Ch. 14",
       "payoff_locator": "Closing Note",
       "surface_claim": "No year number appears anywhere in the text.",
-      "textual_evidence": "1893 weekdays, Charcot's death, and the Westminster Gazette conflict with 1897 minus seven years.",
+      "textual_evidence": "Charcot is dead, which gives autumn 1893 or later. “Seven years ago” in a book of 1897 gives 1890 at the latest. The weekdays and the moon fit neither.",
       "refs": [
         "dr-ch14",
         "dr-note",
@@ -323,11 +323,12 @@
       "id": "cal-1893",
       "label": "1893 Calendar",
       "default": true,
-      "note": "Weekday alignments, Charcot's death, and Westminster Gazette clues fit 1893.",
+      "note": "Charcot’s death in August 1893, the Westminster Gazette of the same year, and Stoker’s notes fit 1893. The book’s own weekdays miss it by a day.",
       "locator": "Ch. 14",
       "refs": [
         "dr-ch14",
-        "dr-res-miller"
+        "dr-res-miller",
+        "dr-res-rosenbach"
       ]
     },
     {
@@ -603,7 +604,7 @@
       "hypothesis_ids": [
         "archive-copy"
       ],
-      "note": "Mina types shorthand, cylinders, letters, and cuttings simultaneously onto three carbon-backed stacks so the hunters read one shared record.",
+      "note": "Mina types the diaries, the letters and what Dr. Seward has spoken on wax, three copies at a time, so that all of them can read the same story.",
       "locator": "Ch. 14, Ch. 17",
       "refs": [
         "dr-ch14",
@@ -628,7 +629,7 @@
       "hypothesis_ids": [
         "archive-copy"
       ],
-      "note": "In Ch. XXI Dracula feeds Seward's wax cylinders and the loose original sheets to the study fireplace; only Mina's safe duplicate saves the case.",
+      "note": "The Count throws the papers and the wax cylinders into the study fire. One copy lies in the safe, and so the story is not lost.",
       "locator": "Ch. 21-22",
       "refs": [
         "dr-ch21",
@@ -1110,6 +1111,245 @@
       "entity_ids": [
         "mina-harker",
         "count-dracula"
+      ]
+    },
+    {
+      "id": "thing-silver-lamp",
+      "name": "The silver lamp",
+      "category": "object",
+      "entity_ids": [
+        "count-dracula"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "An antique lamp without chimney or globe, in the hand of the old man at the door. Its flame throws long shadows in the draught.",
+      "locator": "Ch. 2",
+      "refs": [
+        "dr-ch02"
+      ]
+    },
+    {
+      "id": "thing-shaving-glass",
+      "name": "The shaving glass",
+      "category": "object",
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "Jonathan’s little mirror shows the whole room behind him and not the Count. It ends in splinters on the courtyard stones. After it there is no mirror in the castle at all.",
+      "locator": "Ch. 2",
+      "refs": [
+        "dr-ch02"
+      ]
+    },
+    {
+      "id": "thing-rosary",
+      "name": "The crucifix from Bistritz",
+      "category": "ritual",
+      "entity_ids": [
+        "jonathan-harker",
+        "krone-landlady"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "The beads of the old landlady at Bistritz, who hung them round Jonathan’s neck. They turn the Count’s fury in an instant when he grasps at Jonathan’s bleeding throat.",
+      "locator": "Ch. 1-3",
+      "refs": [
+        "dr-ch01",
+        "dr-ch02",
+        "dr-ch03"
+      ]
+    },
+    {
+      "id": "thing-gold-heap",
+      "name": "The heap of old gold",
+      "category": "money",
+      "entity_ids": [
+        "count-dracula"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "Roman, British, Austrian, Hungarian, Greek and Turkish coins and stained jewels in the corner of an empty room, all under a film of dust. None that Jonathan notices is less than three hundred years old.",
+      "locator": "Ch. 4",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "thing-shovel",
+      "name": "The shovel",
+      "category": "weapon",
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "The gipsies have filled the boxes with it. In Jonathan’s hands it turns and only gashes the forehead, and the mark is still there in London.",
+      "locator": "Ch. 4, Ch. 21",
+      "refs": [
+        "dr-ch04",
+        "dr-ch21"
+      ]
+    },
+    {
+      "id": "thing-wheel-beads",
+      "name": "The beads at the wheel",
+      "category": "ritual",
+      "entity_ids": [
+        "demeter-captain"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "The dead captain’s crucifix lies between his hand and the spoke, with its beads round both wrists and the wheel.",
+      "locator": "Ch. 7",
+      "refs": [
+        "dr-ch07"
+      ]
+    },
+    {
+      "id": "thing-shawl-pin",
+      "name": "The shawl and the safety-pin",
+      "category": "object",
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "Mina fastens her shawl round sleeping Lucy with a big pin. Next day she blames the pin for two small red points on Lucy’s throat.",
+      "locator": "Ch. 8",
+      "refs": [
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "thing-canon-stone",
+      "name": "George Canon’s gravestone",
+      "category": "other",
+      "entity_ids": [
+        "mr-swales",
+        "lucy-westenra"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "A mother’s pious words over a son who, says Mr. Swales, hated her and shot himself on the cliff. The girls’ favourite seat stands on it.",
+      "locator": "Ch. 6",
+      "refs": [
+        "dr-ch06"
+      ]
+    },
+    {
+      "id": "thing-terriers",
+      "name": "Three terriers",
+      "category": "animal",
+      "entity_ids": [
+        "arthur-holmwood"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "They come at Arthur’s silver whistle, stop at the chapel door and begin to howl. Lifted in, they clear the floor of rats.",
+      "locator": "Ch. 19",
+      "refs": [
+        "dr-ch19"
+      ]
+    },
+    {
+      "id": "thing-breast-lamps",
+      "name": "Electric lamps for the breast",
+      "category": "object",
+      "entity_ids": [
+        "van-helsing"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "Small lamps that leave both hands free. Each man also has a silver crucifix, a wreath of garlic, a revolver and a knife, and a piece of the Wafer.",
+      "locator": "Ch. 19",
+      "refs": [
+        "dr-ch19"
+      ]
+    },
+    {
+      "id": "thing-kukri",
+      "name": "Jonathan’s kukri",
+      "category": "weapon",
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "A great curved Gurkha knife. In Piccadilly it cuts only the Count’s coat, and a stream of gold falls out. At sunset it goes through his throat.",
+      "locator": "Ch. 23, Ch. 27",
+      "refs": [
+        "dr-ch23",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "thing-bowie",
+      "name": "Quincey’s bowie knife",
+      "category": "weapon",
+      "entity_ids": [
+        "quincey-morris"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "He parries the gipsies’ knives with it, prises at the lid with it, and with it strikes the Count’s heart.",
+      "locator": "Ch. 18, Ch. 27",
+      "refs": [
+        "dr-ch18",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "thing-launch",
+      "name": "The steam launch",
+      "category": "vessel",
+      "entity_ids": [
+        "arthur-holmwood",
+        "jonathan-harker"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "A swift little boat bought or hired in Galatz with Arthur’s money. By night the men write by the light of her furnace door, and she carries an electric lamp.",
+      "locator": "Ch. 26-27",
+      "refs": [
+        "dr-ch26",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "thing-leiter-wagon",
+      "name": "The leiter-wagon",
+      "category": "vessel",
+      "entity_ids": [
+        "szgany",
+        "slovak-boatmen"
+      ],
+      "work_ids": [
+        "dracula"
+      ],
+      "note": "A long, jointed peasant cart that bends with the road and sways like a dog’s tail. Such wagons bring the boxes to the castle, and one carries the last box back.",
+      "locator": "Ch. 1, Ch. 4, Ch. 27",
+      "refs": [
+        "dr-ch01",
+        "dr-ch04",
+        "dr-ch27"
       ]
     }
   ],

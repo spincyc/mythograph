@@ -1,0 +1,138 @@
+{
+  "settlements": {
+    "The seat": { "at": [474, 332], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "St. Mary’s Church": { "at": [700, 314], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Whitby Abbey": { "at": [1020, 296], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "Church steps": { "at": [874, 440], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "Tate Hill Pier": { "at": [640, 604], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 3 },
+    "The bridge": { "at": [1284, 672], "offset": [10, 4], "kind": "illustrated", "minZoom": 16 },
+    "West Cliff": { "at": [206, 922], "offset": [6, 22], "kind": "illustrated", "minZoom": 3 },
+    "The Crescent": { "at": [90, 934], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The two piers": { "at": [182, 512], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "The reef": { "at": [206, 474], "offset": [10, 4], "kind": "illustrated", "minZoom": 3 },
+    "Whitby": { "at": [1368, 720], "offset": [10, 4], "major": true, "kind": "illustrated", "minZoom": 3 }
+  },
+  "estimates": {},
+  "details": {},
+  "titles": {
+    "The seat": [268, 257, 0, 19.6, "plain"],
+    "St. Mary’s Church": [716, 341, 0, 19.6, "plain"],
+    "Whitby Abbey": [1020, 318, 0, 19.6, "plain"],
+    "The bridge": [1150, 676, 0, 19.6, "plain"],
+    "A band of light as sharp as a sword-cut": { "at": [540, 134], "size": 17, "kind": "warning", "along": [[400,212], [470,167], [530,129], [660,47]] },
+    "Lucy, and something dark behind her": { "at": [262, 290], "size": 17, "kind": "warning", "wrap": 20 },
+    "Mina, 11 August, one in the morning": { "at": [104, 900], "size": 17, "kind": "warning", "wrap": 18 },
+    "400 yards over the water": { "at": [800, 746], "size": 19, "kind": "warning" },
+    "more than half a mile on foot": { "at": [900, 838], "size": 19, "kind": "warning", "along": [[690,884], [850,850], [1000,813], [1130,768]] },
+    "The only way across": { "at": [1150, 701], "size": 17, "kind": "warning" },
+    "199 steps": { "at": [912, 392], "size": 17, "kind": "warning" },
+    "The Demeter, steered in by a dead man": { "at": [754, 674], "size": 17, "kind": "warning" },
+    "The Night on the Cliff": { "at": [270, 88.6], "size": 32, "kind": "polity" },
+    "Dracula": { "at": [270, 111.4], "size": 14, "kind": "plain" },
+    "Bram Stoker": { "at": [270, 128.4], "size": 12, "kind": "plain" }
+  },
+  "ids": {
+    "The bridge": "whitby-bridge",
+    "Whitby": "whitby",
+    "The seat": "whitby-seat",
+    "St. Mary’s Church": "whitby-st-marys",
+    "Whitby Abbey": "whitby-abbey-ruin",
+    "Church steps": "whitby-church-steps",
+    "Tate Hill Pier": "whitby-tate-hill",
+    "West Cliff": "whitby-west-cliff",
+    "The Crescent": "whitby-crescent",
+    "The two piers": "whitby-piers",
+    "The reef": "whitby-reef",
+    "A band of light as sharp as a sword-cut": "ev-lucy-cliff",
+    "Lucy, and something dark behind her": "ev-lucy-cliff",
+    "Mina, 11 August, one in the morning": "ev-mina-wakes",
+    "400 yards over the water": "whitby-west-cliff",
+    "more than half a mile on foot": "whitby-bridge",
+    "The only way across": "whitby-bridge",
+    "199 steps": "whitby-church-steps",
+    "The Demeter, steered in by a dead man": "ev-demeter-wreck"
+  },
+  "told": {
+    "The seat": "dracula/u0007",
+    "St. Mary’s Church": "dracula/u0007",
+    "Whitby Abbey": "dracula/u0007",
+    "The bridge": "dracula/u0008",
+    "A band of light as sharp as a sword-cut": "dracula/u0009",
+    "Lucy, and something dark behind her": "dracula/u0009",
+    "Mina, 11 August, one in the morning": "dracula/u0009",
+    "400 yards over the water": "dracula/u0008",
+    "more than half a mile on foot": "dracula/u0008",
+    "The only way across": "dracula/u0008",
+    "199 steps": "dracula/u0007",
+    "The Demeter, steered in by a dead man": "dracula/u0008"
+  },
+  "about": {
+    "The bridge": {
+      "note": "To reach the figure on the other cliff Mina has to run away from it first, up to the bridge and back. On foot it is a little more than half a mile.",
+      "locator": "Ch. 7-8",
+      "told": { "from": "dracula/u0008", "through": "dracula/u0009" }
+    },
+    "Whitby": {
+      "note": "Landfall of the wrecked Demeter on 7-8 August, death of Mr. Swales, Lucy's sleepwalking attacks, and rail dispatch of fifty boxes.",
+      "locator": "Ch. 6-8, Ch. 17",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0018" },
+      "holds": [
+        "The bridge", "The seat", "St. Mary’s Church", "Whitby Abbey", "Church steps", "Tate Hill Pier",
+        "West Cliff", "The Crescent", "The two piers", "The reef"
+      ]
+    },
+    "The seat": {
+      "note": "Lucy’s favourite seat. Mr. Swales is found dead on it on the morning of 10 August, and that same night the Count finds Lucy there.",
+      "locator": "Ch. 6-8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "St. Mary’s Church": {
+      "note": "Mr. Swales says that almost half of these graves are empty: the stones lie, because the sailors were lost at sea.",
+      "locator": "Ch. 6-8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "Whitby Abbey": {
+      "note": "Mina knows a legend about a white lady in one of its windows. The moonlight reaches it first.",
+      "locator": "Ch. 6, Ch. 8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "Church steps": {
+      "note": "For centuries the dead were carried up here, and the dead captain goes up on 10 August. That night Mina runs up them. There are 199 today, and to her they seem endless.",
+      "locator": "Ch. 6-8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "Tate Hill Pier": {
+      "note": "The Demeter runs up on the sand with a dead man at her wheel, and an immense dog jumps ashore from her bow.",
+      "locator": "Ch. 7-8",
+      "told": { "from": "dracula/u0008", "through": "dracula/u0009" }
+    },
+    "West Cliff": {
+      "note": "From here Mina sees a white figure on the far cliff and something dark that bends over it. Over the water it is about 400 yards to the edge of the churchyard.",
+      "locator": "Ch. 7-8",
+      "told": { "from": "dracula/u0008", "through": "dracula/u0009" }
+    },
+    "The Crescent": {
+      "note": "Mina and Lucy share a room here. Mina wakes in it after midnight on 11 August and finds the other bed empty.",
+      "locator": "Ch. 6-8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "The two piers": {
+      "note": "The schooner comes between them with all sails set. Lucy dreams later that the west light is right under her.",
+      "locator": "Ch. 6-8",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+    },
+    "The reef": {
+      "note": "By rights the Demeter should have struck here.",
+      "locator": "Ch. 6-7",
+      "told": { "from": "dracula/u0007", "through": "dracula/u0008" }
+    },
+    "A band of light as sharp as a sword-cut": { "stop": "dr-whitby-run/ev-lucy-cliff" },
+    "Lucy, and something dark behind her": { "stop": "dr-whitby-run/ev-lucy-cliff" },
+    "Mina, 11 August, one in the morning": { "stop": "dr-whitby-run/ev-mina-wakes" },
+    "400 yards over the water": { "place": "West Cliff" },
+    "more than half a mile on foot": { "place": "The bridge" },
+    "The only way across": { "place": "The bridge" },
+    "199 steps": { "place": "Church steps" },
+    "The Demeter, steered in by a dead man": { "stop": "dr-whitby-ship/ev-demeter-wreck" }
+  }
+}

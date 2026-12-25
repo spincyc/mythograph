@@ -1,0 +1,223 @@
+{
+  "title": "Dracula",
+  "limits": "The whole novel, from the first page of Jonathan’s journal to the closing Note.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 8",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 7",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 6",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 17",
+    "English Heritage, “How Dracula Came to Whitby”, https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/dracula",
+    "OpenStreetMap contributors, https://www.openstreetmap.org",
+    "Library of Congress, Photochrom prints of Whitby, about 1890–1900, https://www.loc.gov/item/2002708335/ and the prints beside it",
+    "https://www.english-heritage.org.uk/visit/places/whitby-abbey/",
+    "Wikipedia, “Whitby Swing Bridge”, https://en.wikipedia.org/wiki/Whitby_Swing_Bridge",
+    "Wikipedia, “Whitby West Pier Lighthouse” and “Whitby East Pier Lighthouse”, citing Historic England, https://en.wikipedia.org/wiki/Whitby_West_Pier_Lighthouse",
+    "Wikipedia, “Whitby 199 steps”, https://en.wikipedia.org/wiki/Whitby_199_steps"
+  ],
+  "routes": [
+    {
+      "name": "Mina’s run",
+      "major": true,
+      "tint": "#e8c37a",
+      "note": "Over the water it is some four hundred yards to the seat. On foot, by way of the bridge, it is more than half a mile, and the end of it is stairs.",
+      "refs": [0],
+      "stops": ["The Crescent", "The seat", "The bridge", "The seat", "St. Mary’s Church", "Church steps"],
+      "visits": [
+        {
+          "id": "dr-whitby-run/ev-mina-wakes",
+          "place": "The Crescent",
+          "label": "An empty bed",
+          "locator": "Ch. 8",
+          "note": "Mina starts up in fear, and the other bed is empty. The hall door stands open. She runs out with a big, heavy shawl, and the clock strikes one while she is in the Crescent.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-run/ev-lucy-cliff",
+          "place": "The seat",
+          "label": "Moonlight on the churchyard",
+          "locator": "Ch. 8",
+          "note": "A cloud moves off, and for a moment the moon falls on the girls’ own seat. A white figure half lies on it, and something dark bends over it. Man or beast, Mina cannot tell.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-run/ev-mina-runs",
+          "place": "The bridge",
+          "label": "The long way round",
+          "locator": "Ch. 8",
+          "note": "Down the steps, along by the fish-market and over the bridge: to come to Lucy she has to run away from her first. The town seems dead, and she meets nobody.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-run/ev-lucy-found",
+          "place": "The seat",
+          "label": "A white face and red eyes",
+          "locator": "Ch. 8",
+          "note": "Almost at the top of the stairs Mina calls out, and something raises its head from Lucy. Then the church hides the seat. When she has come round it, Lucy is asleep and quite alone.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-run/thing-shawl-pin",
+          "place": "St. Mary’s Church",
+          "label": "The shawl and the pin",
+          "locator": "Ch. 8",
+          "note": "Mina closes the shawl at Lucy’s throat with a big safety-pin. In the morning there are two red points on the throat. She believes that the pin did it, and is sorry.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-run/ev-mud-shoes",
+          "place": "Church steps",
+          "label": "Mud for shoes",
+          "locator": "Ch. 8",
+          "note": "Lucy goes home in Mina’s shoes. At a puddle outside the churchyard Mina covers her own feet with mud, so that nobody on the way will see that they are bare.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        }
+      ]
+    },
+    {
+      "name": "The ship with the dead man",
+      "major": true,
+      "tint": "#9fd0e6",
+      "note": "A schooner comes in out of the storm without a living hand aboard. Ten days later her cargo leaves by train.",
+      "refs": [0, 1],
+      "stops": ["The two piers", "Tate Hill Pier", "Church steps", "Whitby"],
+      "visits": [
+        {
+          "id": "dr-whitby-ship/ev-demeter-wreck",
+          "place": "The two piers",
+          "label": "In out of the storm",
+          "locator": "Ch. 7",
+          "note": "The searchlight on the East Cliff finds a schooner with every sail set. She runs past the reef and in between the piers, and a dead man stands at her wheel.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-whitby-ship/thing-wheel-beads",
+          "place": "Tate Hill Pier",
+          "label": "Tied to the wheel",
+          "locator": "Ch. 7",
+          "note": "On this sand she runs ashore, and an immense dog leaps from her bow. The dead captain’s hands are tied to a spoke, and the beads of a crucifix go round both wrists.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-whitby-ship/ev-swales-dead",
+          "place": "Church steps",
+          "label": "The captain goes up the steps",
+          "locator": "Ch. 7",
+          "note": "Captains carry him from the pier to his grave by the church. That same morning Mr. Swales, almost a hundred years old, has been found dead on the girls’ seat with a broken neck.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-whitby-ship/ev-boxes-rail-london",
+          "place": "Whitby",
+          "label": "By the train at half past nine",
+          "locator": "Ch. 8",
+          "note": "Ten days after the storm fifty boxes of earth out of her hold go to London by the Great Northern. They are for Carfax, the house next to Dr. Seward’s.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        }
+      ]
+    },
+    {
+      "name": "Lucy’s summer",
+      "major": true,
+      "tint": "#d9a7c0",
+      "note": "Three weeks of sun and sea air, and one seat with the best view in Whitby.",
+      "refs": [0, 1, 2],
+      "stops": [
+        "The Crescent", "St. Mary’s Church", "The seat", "St. Mary’s Church", "The seat", "West Cliff",
+        "The Crescent", "The seat", "The two piers"
+      ],
+      "visits": [
+        {
+          "id": "dr-whitby-summer/ev-mina-whitby",
+          "place": "The Crescent",
+          "label": "Summer in the Crescent",
+          "locator": "Ch. 6",
+          "note": "Mina comes on 24 July to stay with Lucy and her mother. The two girls soon have a place of their own, a seat among the graves on the other cliff.",
+          "refs": [2],
+          "told": { "from": "dracula/u0007" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-lying-stones",
+          "place": "St. Mary’s Church",
+          "label": "The stones that lie",
+          "locator": "Ch. 6",
+          "note": "Old Mr. Swales tells the girls that almost half of these graves are empty. The men on the stones went down with their ships, and nobody ever brought them home.",
+          "refs": [2],
+          "told": { "from": "dracula/u0007" }
+        },
+        {
+          "id": "dr-whitby-summer/thing-canon-stone",
+          "place": "The seat",
+          "label": "Whose grave it is",
+          "locator": "Ch. 6",
+          "note": "Their seat stands on the stone of George Canon, who fell from the rocks. He shot himself, says Mr. Swales. Lucy is sorry to hear it, for she can’t leave this seat.",
+          "refs": [2],
+          "told": { "from": "dracula/u0007" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-two-bands",
+          "place": "St. Mary’s Church",
+          "label": "Two bands at nine",
+          "locator": "Ch. 6",
+          "note": "Mina sits up there alone, without a letter from Jonathan. One band plays a waltz on the pier and one plays in a back street, and neither hears the other. She hears both.",
+          "refs": [2],
+          "told": { "from": "dracula/u0007" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-swales-dead",
+          "place": "The seat",
+          "label": "The old man on the seat",
+          "locator": "Ch. 7",
+          "note": "On 10 August Mr. Swales is found here with a broken neck and a look of horror on his face. That same night Lucy walks to it in her sleep.",
+          "refs": [1],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-lucy-cliff",
+          "place": "West Cliff",
+          "label": "White, across the water",
+          "locator": "Ch. 8",
+          "note": "Lucy goes out in her sleep on the night of 10 August. From this side Mina sees her on the seat, and something dark behind her.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-bat-crescent",
+          "place": "The Crescent",
+          "label": "The bat at the window",
+          "locator": "Ch. 8",
+          "note": "Two nights later Lucy sits up asleep and points at the window. A great bat wheels in the moonlight outside. It sees Mina, and flies over the harbour to the abbey.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-red-eyes",
+          "place": "The seat",
+          "label": "“His red eyes again!”",
+          "locator": "Ch. 8",
+          "note": "At sunset a dark figure sits here alone, and for an instant its eyes seem to burn. Lucy looks over the harbour at it and says these words half in a dream.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "dr-whitby-summer/ev-lucy-dream",
+          "place": "The two piers",
+          "label": "The light under her feet",
+          "locator": "Ch. 8",
+          "note": "Later Lucy remembers that night. She sank into deep green water, and then her soul seemed to go out of her body and float, with the West Lighthouse right under her.",
+          "refs": [0],
+          "told": { "from": "dracula/u0009" }
+        }
+      ]
+    }
+  ]
+}
