@@ -264,18 +264,39 @@ const AtlasLabels = ((base) => {
 
   const NEAR = [[9, 4], [-9, 4], [8, -5], [-8, -5], [8, 12], [-8, 12], [0, -10], [0, 17], [14, 4], [-14, 4], [11, -11], [-11, -11], [11, 18], [-11, 18]];
   const FAR = [24, 34, 46].flatMap((r) => Array.from({ length: 12 }, (_, k) => { const a = ((k + 0.5) * Math.PI) / 6; return [Math.round(r * Math.cos(a)), Math.round(r * Math.sin(a)) + 4]; }));
+  // The stop where a reader is has a ring round it, of r units of type. A name begins outside it.
+  function outside(r, [ox, oy], size) {
+    const up = size * 0.7, down = size * 0.24, away = Math.max(0, oy - up, -oy - down);
+    if (!oy && !ox || away >= r) return [ox, oy];
+    if (!ox) return [0, oy < 0 ? -r - down : r + up];
+    return [Math.sign(ox) * Math.max(Math.abs(ox), Math.sqrt(r * r - away * away)), oy];
+  }
+  const discOf = (ring, items, scale) => { const at = ring && items.find((it) => it.name === ring.name), r = at && ring.r * scale; return at && { x: at.x, y: at.y, r, box: [at.x - r, at.y - r, at.x + r, at.y + r] }; };
+  const apart = (a, b) => Math.hypot(Math.max(b[0] - a[2], a[0] - b[2], 0), Math.max(b[1] - a[3], a[1] - b[3], 0));
+  // What the ring costs the name of another stop in the box lb. own is the box that it has without the ring, mine its
+  // marker. A name that gives way stays in the frame of the view, and beside no marker but its own.
+  function crowded(disc, frame, lb, own, mine, markers, scale) {
+    const under = apart(lb, [disc.x, disc.y, disc.x, disc.y]) < disc.r, held = (b) => b[0] >= frame[0] && b[2] <= frame[0] + frame[2] && b[1] >= frame[1] && b[3] <= frame[1] + frame[3];
+    const lost = lb !== own && frame && held(own) && !held(lb), wrong = lb !== own && markers.some((m) => m !== mine && apart(lb, m) < apart(lb, mine) + 2 * scale);
+    return (under ? 160 + (overlapArea(lb, disc.box) * 3) / (scale * scale) : 0) + (lost ? 400 : 0) + (wrong ? 200 : 0);
+  }
+
   /**
    * Chooses the side of its marker for every name at once. items carry x, y, offset, w, h,
    * size and mBox; the author's side is kept unless something is under it. With far, a name
-   * that has no room beside its marker moves off and is tied to it by a dotted leader.
+   * that has no room beside its marker moves off and is tied to it by a dotted leader. No name
+   * stays under ring, { name, r, frame }, the circle round the stop where a reader is, in the frame
+   * [x, y, width, height] that the view shows.
    */
-  function choose(items, { scale, fits, ground, titles, blocks, markers, density, far = false, passes = 1 }) {
-    const gap = (a, b) => Math.hypot(Math.max(b[0] - a[2], a[0] - b[2], 0), Math.max(b[1] - a[3], a[1] - b[3], 0));
+  function choose(items, { scale, fits, ground, titles, blocks, markers, density, ring, far = false, passes = 1 }) {
     const over = (a, list, base, weight, skip) => { let sum = 0; for (const b of list) if (b !== skip) { const o = overlapArea(a, b); if (o > 0) sum += base + (o * weight) / (scale * scale); } return sum; };
+    const disc = discOf(ring, items, scale);
     for (const it of items) {
       const lift = it.tall ? -7 : 0, own = it.fixed ? [it.offset[0] / scale, it.offset[1] / scale] : it.offset;
       const spots = [own, ...NEAR.map(([x, y]) => [x + Math.sign(x) * it.grow, y < 0 ? y + lift : y]), ...(far ? FAR : [])];
-      it.spots = spots.map(([ox, oy], k) => {
+      let first = null;
+      it.spots = spots.map((spot, k) => {
+        const [ox, oy] = disc && it.name === ring.name ? outside(ring.r, spot, it.size) : spot;
         const anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle", w = it.w * scale, x0 = it.x + ox * scale - (anchor === "end" ? w : anchor === "middle" ? w / 2 : 0), y0 = it.y + (oy - it.size * 0.7) * scale;
         const lb = [x0, y0, x0 + w, y0 + it.h * scale], away = Math.hypot(ox, oy);
         // Once a sheet is built its choice stands, unless the view has changed what is near.
@@ -283,8 +304,10 @@ const AtlasLabels = ((base) => {
         for (const b of blocks) if (overlapArea(lb, b) && !(it.x > b[0] && it.x < b[2] && it.y > b[1] && it.y < b[3])) cost += 400;
         if (!fits(lb)) cost += 4000;
         cost += inkUnder(ground, lb) + over(lb, titles, 70, 1.4) + over(lb, markers, 90, 3, it.mBox) + density(lb) * 0.5;
+        first ||= lb;
+        if (disc && it.name !== ring.name) cost += crowded(disc, ring.frame, lb, first, it.mBox, markers, scale);
         // A name that stands nearer to another town reads as that town's.
-        if (it.mBox) { const mine = gap(lb, it.mBox); for (const m of markers) if (m !== it.mBox && gap(lb, m) < mine + 2 * scale) cost += 60; }
+        if (it.mBox) { const mine = apart(lb, it.mBox); for (const m of markers) if (m !== it.mBox && apart(lb, m) < mine + 2 * scale) cost += 60; }
         return { ox, oy, anchor, lb, cost };
       });
     }
@@ -473,8 +496,9 @@ const AtlasLabels = ((base) => {
           it.size = Math.max(FLOOR, (it.kind === "capital" ? 15.6 : it.fort ? 14.8 : 12.2) * c.font.placeScale);
           Object.assign(it, { w: typeWidth(it.name, it.size), h: it.size * 0.92, offset: [it.dx, it.dy], tall: it.tallIcon, grow: it.kind === "illustrated" ? 18 : it.fort || it.kind === "capital" ? 2 : 0, fixed: it.suppressMarker && scale < 1 });
         }
-        choose(visibleEntries, { scale, fits: fitsBox, ground, titles: titleGrid.boxes, blocks: ground.blocks || [], markers: markerGrid.boxes, density: densityPenalty, far: opts.far, passes: opts.passes ?? 2 });
+        choose(visibleEntries, { scale, fits: fitsBox, ground, titles: titleGrid.boxes, blocks: ground.blocks || [], markers: markerGrid.boxes, density: densityPenalty, ring: opts.ring, far: opts.far, passes: opts.passes ?? 2 });
       }
+      const disc = discOf(opts.ring, visibleEntries, scale);
       for (const item of visibleEntries) {
         const { name, x, y, dx, dy, fort, kind, tallIcon, mBox, suppressMarker, bodyR } = item;
         if (item.pick) {
@@ -534,9 +558,11 @@ const AtlasLabels = ((base) => {
             if (Math.hypot(f[0] - dx, f[1] - dy) > 3) candidates.push(f);
           }
 
-          let bestScore = Infinity;
+          // Beside the ring a name is as wide as its letters, and no wider.
+          const spare = disc && name !== opts.ring.name ? Math.max(0, estW - typeWidth(name, fontSize)) * scale : 0;
+          let bestScore = Infinity, own = null;
           for (let ci = 0; ci < candidates.length; ci++) {
-            let [ox, oy] = candidates[ci];
+            let [ox, oy] = disc && name === opts.ring.name ? outside(opts.ring.r, candidates[ci], fontSize) : candidates[ci];
             let anchor = ox < 0 ? "end" : ox > 0 ? "start" : "middle";
             const calcBox = (cx, cy, anc) => {
               const x0 = x + cx * scale - (anc === "end" ? estW * scale : anc === "middle" ? (estW * scale) / 2 : 0);
@@ -566,6 +592,11 @@ const AtlasLabels = ((base) => {
             score += labelGrid.overlapScore(lb, 220, 4, null);
             score += markerGrid.overlapScore(lb, 160, 3, mBox);
             score += titleGrid.overlapScore(lb, 85, 1.6, null);
+            if (disc && name !== opts.ring.name) {
+              const side = anchor === "end" ? 1 : anchor === "middle" ? 0.5 : 0, type = [lb[0] + spare * side, lb[1], lb[2] - spare * (1 - side), lb[3]];
+              own ||= type;
+              score += crowded(disc, opts.ring.frame, type, own, mBox, markerGrid.boxes, scale);
+            }
             if (objGrid) score += objGrid.overlapScore(lb, 90, 1.8, null);
             score += densityPenalty(lb);
             if (score < bestScore) {

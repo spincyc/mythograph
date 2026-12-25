@@ -722,6 +722,9 @@
     MR.lastOverlayLabelScale = labelScale;
 
     const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
+    const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes(Boolean(c.genealogy)) : [];
+    // The stop where a reader is has a ring round it, and the names give it room.
+    const here = MR.data.geography?.standard === 3 && MR.current >= 0 && shown.find((r) => r._origIdx === MR.activeRoute)?.stops[MR.current];
     const anyLabels = MR.displayOpts.settlements || MR.displayOpts.titles || MR.displayOpts.zoomLandmarks;
     const lblKey = [
       MR.data.id,
@@ -732,6 +735,7 @@
       MR.displayOpts.titles ? 1 : 0,
       MR.displayOpts.zoomLandmarks ? 1 : 0,
       dynKey,
+      here ? here + factor : "",
     ].join("|");
     if (MR.lastLabelKey !== lblKey) {
       const chart = c.diagram
@@ -761,12 +765,12 @@
             trees: geom.trees,
             diagramStops: geom.diagramStops,
             survey: !!MR.data.geography?.survey,
+            ring: here ? { name: here, r: (12.3 * factor) / labelScale + 2, frame: frameAhead() } : undefined,
           })
         : null;
       MR.lastLabelKey = lblKey;
     }
 
-    const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes(Boolean(c.genealogy)) : [];
     const jKey = [
       MR.data.id,
       MR.style,
@@ -1001,6 +1005,12 @@
       MR.scale = tgt.scale;
     }
     schedule(!doAnimate);
+  }
+
+  // The part of the sheet that is seen, or that will be when the view has come to rest.
+  function frameAhead() {
+    const { x1: x, y1: y, s1: s } = MR.anim || { x1: MR.x, y1: MR.y, s1: MR.scale };
+    return [-x / s, -y / s, MR.viewW / s, MR.viewH / s];
   }
 
   // A phone opens on a full screen of picture, at a size that can be read.

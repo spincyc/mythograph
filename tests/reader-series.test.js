@@ -316,3 +316,11 @@ test("a choice that an older edition saved in the browser is never read", () => 
   assert.match(MR.placeCard("Jaggonath"), /Crown of Shadows/);
   for (const file of fs.readdirSync(path.join(__dirname, "../atlas/reader")).filter(f => f.endsWith(".js"))) assert.doesNotMatch(source(file), /mythograph\.read\b/, file);
 });
+
+test("a sheet opens on a tour, but not on an aside when somebody's own way is the main one", () => {
+  const MR = reader("coldfire"), visits = [{}], chris = { name: "Chris", entity_id: "chris", major: true, visits }, aside = { name: "What really happened here", visits };
+  assert.equal(MR.opening([chris, aside]), chris);
+  assert.equal(MR.opening([{ ...chris, major: false }, aside]), aside);
+  assert.equal(MR.opening([chris, aside, { ...aside, name: "The main tour", major: true }]), aside, "the tours stand in their own order");
+  assert.equal(MR.opening([{ name: "Told nowhere" }]), undefined);
+});

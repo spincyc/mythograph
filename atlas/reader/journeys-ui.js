@@ -903,7 +903,13 @@
     const pt = (painted ? [p.titles, p.settlements, p.estimates, p.details] : [p.settlements, p.estimates, p.details, p.titles]).find((group) => group && Object.hasOwn(group, name))?.[name].slice(0, 2);
     if (!pt) return false;
     if (window.innerWidth <= 720) setDrawerCollapsed(true);
-    if (move) MR.fit(MR.clampBoxToWorldAndPanel(painted ? [pt[0] - 330, pt[1] - 220, 660, 440] : [pt[0] - 170, pt[1] - 116, 340, 232], pt), false);
+    if (move) {
+      const [w, h] = painted ? [660, 440] : [340, 232], frame = (k) => MR.fit(MR.clampBoxToWorldAndPanel([pt[0] - (w * k) / 2, pt[1] - (h * k) / 2, w * k, h * k], pt), false);
+      frame(1);
+      // A name that is drawn only from close by is opened close enough to be read. One that waits for 12 or more is never drawn, because the picture names the place.
+      const from = painted && !title && p.settlements?.[name]?.[5], need = from < 12 ? from * MR.fitted * 1.15 : 0;
+      if (MR.scale < need) frame(MR.scale / need);
+    }
     MR.a11y?.announce?.(name);
     $("visitName").textContent = name + (trips.estimated(MR.data, name) ? " · est." : "");
     $("visits").innerHTML = MR.placeCard(name);

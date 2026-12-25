@@ -118,14 +118,20 @@
     }
   }
 
-  // Begin where a new reader begins, with a tour before a person's whole way, and name the journey without telling it.
+  // A tour comes before a person's whole way, unless such a way is a main one here and no tour is: then the tours are asides.
+  MR.opening = routes => {
+    const told = routes.filter(r => r.visits), tours = told.filter(MR.guided), main = told.filter(r => r.major);
+    return (main.length && !main.some(MR.guided) ? main[0] : tours[0]) || told[0];
+  };
+
+  // Begin where a new reader begins, and name the journey without telling it.
   function renderOpening(world) {
     const start = $("visitOpening");
     const order = MR.readingOrder(world.title);
     const at = b => MR.volumeAt(b.title, world.title) < 0 ? order.length : MR.volumeAt(b.title, world.title);
     const books = [...world.books].sort((a, b) => at(a) - at(b));
     const book = books.find(b => b.routes.some(r => r.visits));
-    const route = book?.routes.find(r => r.visits && MR.guided(r)) || book?.routes.find(r => r.visits);
+    const route = MR.opening(book?.routes || []);
     const pill = $("startPill");
     start.hidden = pill.hidden = !route;
     if (!route) return;
