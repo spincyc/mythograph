@@ -101,7 +101,7 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 | The Case-Book of Sherlock Holmes | Arthur Conan Doyle | Atlas | — | [Record](../data/works/britain.json#L234) · [Evidence](readings/britain.md#reading-358) · [Data](../data/plates/britain.json) |
 | A Tale of Two Cities | Charles Dickens | Atlas | — | [Record](../data/works/britain.json#L252) · [Evidence](readings/britain.md#reading-359) · [Data](../data/plates/britain.json) |
 | The Woman in White | Wilkie Collins | Atlas | — | [Record](../data/works/britain.json#L270) · [Evidence](readings/britain.md#reading-360) · [Data](../data/plates/britain.json) |
-| Wuthering Heights | Emily Brontë | Atlas | — | [Record](../data/works/britain.json#L288) · [Evidence](readings/britain.md#reading-361) · [Data](../data/plates/britain.json) |
+| Wuthering Heights | Emily Brontë | [Atlas](https://spincyc.github.io/mythograph/#work/wuthering-heights) | — | [Record](../data/works/britain.json#L288) · [Evidence](readings/britain.md#reading-361) · [Data](../data/plates/britain.json) |
 | Frankenstein | Mary Shelley | Atlas | — | [Record](../data/works/britain.json#L306) · [Evidence](readings/britain.md#reading-362) · [Data](../data/plates/britain.json) |
 | The Last Man | Mary Shelley | Atlas | — | [Record](../data/works/britain.json#L324) · [Evidence](readings/britain.md#reading-363) · [Data](../data/plates/britain.json) |
 
@@ -232,7 +232,7 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 | Journey to the West | Wu Cheng'en | Atlas | — | [Record](../data/works/classics.json#L6) · [Evidence](readings/classics.md#reading-240) · [Data](../data/plates/classics.json) |
 | Moby-Dick | Herman Melville | Atlas · Study | — | [Record](../data/works/classics.json#L7) · [Evidence](readings/classics.md#reading-241) · [Data](../data/plates/classics.json) |
 | The Count of Monte Cristo | Alexandre Dumas | Atlas | — | [Record](../data/works/classics.json#L8) · [Evidence](readings/classics.md#reading-248) · [Data](../data/plates/classics.json) |
-| Dracula | Bram Stoker | Atlas | — | [Record](../data/works/classics.json#L9) · [Evidence](readings/classics.md#reading-249) · [Data](../data/plates/classics.json) |
+| Dracula | Bram Stoker | [Atlas](https://spincyc.github.io/mythograph/#work/dracula) | — | [Record](../data/works/classics.json#L9) · [Evidence](readings/classics.md#reading-249) · [Data](../data/plates/classics.json) |
 | The Name of the Rose | Umberto Eco | Atlas | — | [Record](../data/works/classics.json#L10) · [Evidence](readings/classics.md#reading-250) · [Data](../data/plates/classics.json) |
 
 <a id="subject-europe"></a>
