@@ -27,14 +27,18 @@ The best visual companions to these books that anybody has made: every fact read
 | The Wizard Knight, 2 volumes | complete | 7 of 7 accepted | yes |
 | Pirate Freedom | complete | 5 of 5 accepted | yes |
 | The Sorcerer’s House | complete | 5 of 5 accepted | yes |
-| Dracula | sources complete and checked; chapters not read again as rows | 5 of 5 accepted | yes, new |
+| Dracula | sources written from the text; chapters not yet read as rows, notes not yet judged blind | 5 of 5 accepted | yes, new |
 | Wuthering Heights | the same | 5 of 5 accepted | yes, new |
 | The War of the Worlds | the same | 5 drawn, none accepted in its present state | no |
 | The Solar Cycle, 12 volumes | 31 of 329 chapters read | 6 old sheets, none judged | no |
 | Malazan, 31 volumes | text extracted and proved | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
-The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`.
+The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`. By the owner’s decision the three older books join it as soon as their pictures are accepted, before their chapters are read again.
+
+## Checks not yet run on this state
+
+The full gates were stopped at the owner’s word, for the next agent to take over. On the last commits these passed: the site build with its size budgets, `check.js`, `review.js` and `check-sources.js` for all fifteen new sheets, the tests of the three books and of the shared lists, `guide.js --check`, the leakage scan over every public file, and all tests of `$CORPUS`. **Not run:** the whole test suite, `lint-canon.js`, `check-sources.js` over all groups, the browser checks, and `BOOKS=all`. Begin with `make verify` while nobody holds a lease, and mend what it finds. The most likely places are `atlas/journeys.js`, `atlas/render/labels.js` and `engine/spec.js`, which every sheet uses.
 
 ## Next steps, in order
 
@@ -54,6 +58,8 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 
 **Steps 3, 4 and 8 need no eye for pictures and no knowledge of this repository.** They can run at any time, beside each other and beside the drawing, with as many hands as there are. Step 8 need not wait for step 7 if readers are free: a chapter that has been read well stays read.
 
+Beside step 3, somebody careful judges the notes of the same three books: 92 `claims` jobs, `KIND=claims`. Two of these books are on the site already, so do this soon.
+
 The reading of the Solar Cycle was stopped on purpose, by the owner. Ask before you begin step 4.
 
 ## How to begin
@@ -68,7 +74,7 @@ The reading of the Solar Cycle was stopped on purpose, by the owner. Ask before 
 
 ## The War of the Worlds
 
-Every sheet builds and passes its own checks. A judge has returned each of them, and each has been changed since, so each needs a full round by somebody who has not judged it. The complaints of the last round are kept in `verdicts/<sheet>.json`. The painters’ own lists are here. Numbers are places on the plate, in units of 1400 by 960. Every sheet is within 8 KiB of the limit of 320 KiB: to add something, take something out.
+Every sheet builds and passes its own checks. A judge has returned four of them, and they have been mended since. The fifth has never been judged. So each needs a full round, by somebody who has not judged it before. The complaints of the last round are kept in `verdicts/<sheet>.json`. The painters’ own lists are here. Numbers are places on the plate, in units of 1400 by 960. Every sheet is within 8 KiB of the limit of 320 KiB, so to add something, take something out.
 
 Generators are in `tools/generators/war-worlds/`. Changes to `cast*.js` reach every sheet of the book, so rebuild all five.
 
@@ -123,7 +129,7 @@ When all five are accepted, add `{ "group": "war-worlds" }` to `data/site.json`.
 None of these misleads. After a mend, a judge gives it a short look: `node tools/check-verdicts.js --blank <sheet> --maker <name> --mend`.
 
 - **dracula-timeline:** the bottom captions do not stand under their own marks (180 to 670, 912), and month names stand before their bars. On a phone, Demeter 5, boxes 7 and Lucy 9 cut something off. The Count’s hair on deck and Lucy’s on the cliff differ from their other figures.
-- **dracula:** stop 4 of “The riders” leaves two of them out of view. The last stop shows a grey sun. The main tour lights every scene from its first stop. The first line of the longest caption touches “Borgo Pass” (1014, 215), and another stands over two gipsies who are not its people. There are three lines of space left before the size limit.
+- **dracula:** stop 4 of “The riders” leaves two of them out of view. The last stop shows a grey sun. The main tour lights every scene from its first stop. The first line of the longest caption touches “Borgo Pass” (1014, 215), and another stands over two gipsies who are not its people. Only about 1 KiB is left before the size limit.
 - **dracula-castle:** the caption of 12 May is far from the climbing Count (1075, 180).
 - **dracula-dossier:** the dotted way of Renfield runs through the legs of the Count (800, 800).
 - **wuthering-heights-timeline:** the property tour shows everything from its first stop. The titles of the weather tour lack years. The shadow lies on Grange land before 1801. The pony should be black.
