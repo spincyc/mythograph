@@ -3,32 +3,28 @@
   "sheet_id": "wuthering-heights-moors",
   "group": "wuthering-heights",
   "title": "Wuthering Heights",
-  "name": "The Yorkshire Moors & Estates",
-  "subtitle": "Ridge farmhouse to sheltered valley manor",
+  "kind": "Moor",
+  "name": "Four Miles of Moor",
+  "subtitle": "From the Grange in the valley to the last light on the crags",
   "kicker": "Emily Brontë",
   "author": "Emily Brontë",
   "category": "Literary & historical",
   "companion": "wuthering-heights",
   "brief": "wuthering-heights",
-  "reader_question": "How do elevation, four miles of moor, Penistone Crags, and one carved crossroads divide storm-swept Wuthering Heights from sheltered Thrushcross Grange?",
-  "idea": "One slope falls from left to right under the moon. Wuthering Heights stands at the top, open to the wind like a doll’s house, with Penistone Crags close by. Below it come the guide-post and the three headstones, and at the bottom Thrushcross Grange behind its park.",
+  "reader_question": "How far is it from Thrushcross Grange up to Wuthering Heights, and what lies on the way and beyond?",
   "recommended_form": "elevation",
-  "note": "Purely invented moorland cutaway with zero fake map coordinates; real West Yorkshire inspiration sites live separately inside research notes.",
+  "idea": "The sun has gone down behind the Grange. Its park lies in blue shadow in front, and from there the road climbs the glen past the kirk, the guide-post and the white stones to Wuthering Heights, black on its hill top. Far above and behind it Penistone Crags still shine like gold.",
+  "note": "Nobody in the book stands where you stand, high above the Grange on an evening in September 1802. From the Grange itself the farm cannot be seen. Four miles lie between the two houses, and two of them are park. The crags are another mile and a half behind the farm. The book gives these distances, the white stones, and the letters on the guide-post. Where the village and the marsh lie, and how the road winds, is guessed.",
   "sources": [
     "wh-ch01",
     "wh-ch02",
     "wh-ch03",
     "wh-ch04",
-    "wh-ch05",
     "wh-ch06",
-    "wh-ch07",
-    "wh-ch08",
     "wh-ch09",
     "wh-ch10",
     "wh-ch11",
     "wh-ch12",
-    "wh-ch13",
-    "wh-ch14",
     "wh-ch15",
     "wh-ch16",
     "wh-ch17",
@@ -37,60 +33,46 @@
     "wh-ch20",
     "wh-ch21",
     "wh-ch22",
-    "wh-ch23",
-    "wh-ch24",
     "wh-ch25",
     "wh-ch26",
     "wh-ch27",
     "wh-ch28",
     "wh-ch29",
-    "wh-ch30",
     "wh-ch31",
     "wh-ch32",
-    "wh-ch33",
     "wh-ch34",
-    "wh-res-architecture",
-    "wh-res-topwithens"
+    "wh-res-daley",
+    "wh-res-moon",
+    "wh-res-sanger",
+    "wh-res-os",
+    "wh-res-ponden-kirk",
+    "wh-res-withens",
+    "wh-res-guidestones"
   ],
   "scope": {
     "theater_ids": [
       "yorkshire-moors"
     ],
     "place_ids": [
-      "wuthering-heights",
-      "wh-1500-lintel",
-      "wh-the-house",
-      "wh-back-kitchen",
-      "wh-oak-bed-closet",
-      "wh-twin-garrets",
-      "wh-best-room",
-      "wh-flowerbed-firs",
-      "wh-barn-porch",
       "penistone-crags",
-      "sand-pillar-guidepost",
+      "wuthering-heights",
       "the-nab",
+      "limed-stones-road",
+      "sand-pillar-guidepost",
       "gimmerton-kirk",
       "three-headstones",
+      "gimmerton-beck",
       "gimmerton-village",
       "blackhorse-marsh",
       "thrushcross-park",
       "thrushcross-grange",
-      "grange-drawing-room",
-      "grange-library",
-      "grange-recovery-chamber",
       "liverpool",
       "london-and-south"
     ],
     "connection_ids": [
-      "conn-wh-lintel-house",
-      "conn-wh-house-kitchen",
-      "conn-wh-house-oak",
-      "conn-wh-house-garrets",
-      "conn-wh-house-best",
-      "conn-wh-oak-firs",
-      "conn-wh-barn",
       "conn-wh-crags",
       "conn-wh-guidepost",
+      "conn-guidepost-stones",
       "conn-wh-nab",
       "conn-guidepost-gimmerton",
       "conn-gimmerton-kirk",
@@ -99,18 +81,42 @@
       "conn-park-grange",
       "conn-marsh-shortcut",
       "conn-marsh-park",
-      "conn-grange-drawing",
-      "conn-grange-library",
-      "conn-grange-recovery",
+      "conn-beck-kirk",
       "conn-wh-liverpool",
       "conn-grange-london"
     ],
     "region_ids": [
-      "reg-heights-house",
       "reg-crags-moor",
       "reg-gimmerton-slope",
       "reg-thrushcross-valley",
       "reg-distant-roads"
+    ],
+    "entity_ids": [
+      "heathcliff",
+      "catherine-earnshaw",
+      "isabella-linton",
+      "cathy-linton",
+      "hareton-earnshaw",
+      "linton-heathcliff",
+      "nelly-dean",
+      "mr-lockwood"
+    ],
+    "event_ids": [
+      "ev-04",
+      "ev-08",
+      "ev-14",
+      "ev-17",
+      "ev-22",
+      "ev-25",
+      "ev-27",
+      "ev-29",
+      "ev-32",
+      "ev-35",
+      "ev-43",
+      "ev-45",
+      "ev-46",
+      "ev-48",
+      "ev-38"
     ]
   },
   "books": [
@@ -120,33 +126,222 @@
       "title": "Wuthering Heights",
       "unit": "book",
       "series": "Wuthering Heights",
-      "limits": "All 34 chapters from Lockwood’s 1801 arrival through September 1802.",
+      "limits": "The book gives miles and compass points but no map. The guide-post says which way the houses lie. Where the village and the marsh are has to be guessed.",
       "routes": [
         {
-          "itinerary_id": "wuthering-heights/heathcliff"
+          "itinerary_id": "wuthering-heights/heathcliff",
+          "name": "Heathcliff",
+          "major": true
         },
         {
-          "itinerary_id": "wuthering-heights/catherine-earnshaw"
+          "itinerary_id": "wuthering-heights/catherine-earnshaw",
+          "name": "Catherine",
+          "major": true
         },
         {
-          "itinerary_id": "wuthering-heights/cathy-linton"
+          "itinerary_id": "wuthering-heights/cathy-linton",
+          "name": "Cathy",
+          "major": true
         },
         {
-          "itinerary_id": "wuthering-heights/hareton-earnshaw"
+          "itinerary_id": "wuthering-heights/hareton-earnshaw",
+          "name": "Hareton"
         },
         {
-          "itinerary_id": "wuthering-heights/nelly-dean"
+          "itinerary_id": "wuthering-heights/nelly-dean",
+          "name": "Nelly"
         },
         {
-          "itinerary_id": "wuthering-heights/mr-lockwood"
+          "itinerary_id": "wuthering-heights/mr-lockwood",
+          "name": "Lockwood",
+          "major": true
+        }
+      ]
+    }
+  ],
+  "tours": [
+    {
+      "id": "tour-crossings",
+      "work_id": "wuthering-heights",
+      "name": "Four times across the moor",
+      "major": true,
+      "note": "Two children, a bride in thin slippers and a gentleman from the South all find out how long four miles can be.",
+      "stops": [
+        {
+          "id": "tour-crossings/ev-08",
+          "event_id": "ev-08",
+          "heading": "A race to the Grange",
+          "locator": "Ch. 6, ¶7",
+          "note": "They have seen the lights in the valley, and run from the top of the Heights to the park without stopping. It rains. Catherine loses the race, because her shoes are in the bog.",
+          "refs": [
+            "wh-ch06"
+          ]
+        },
+        {
+          "id": "tour-crossings/ev-22",
+          "event_id": "ev-22",
+          "heading": "Straight across the moor",
+          "locator": "Ch. 17, ¶5–6, 66",
+          "note": "Isabella leaves the road, rolls over banks and wades through marshes towards the light of the Grange. She wears a silk frock and thin slippers, nothing on her head, and has a deep cut under one ear.",
+          "refs": [
+            "wh-ch17"
+          ]
+        },
+        {
+          "id": "tour-crossings/ev-35",
+          "event_id": "ev-35",
+          "heading": "The white stones are gone",
+          "locator": "Ch. 3, ¶65–66",
+          "note": "In the morning the whole hill is one white ocean. Heathcliff tells Lockwood when to steer right or left, and turns back at the park gate. Lockwood makes four miles of the last two.",
+          "refs": [
+            "wh-ch03"
+          ]
+        },
+        {
+          "id": "tour-crossings/ev-38",
+          "event_id": "ev-38",
+          "heading": "Home by way of the kirk",
+          "locator": "Ch. 34, ¶83–85",
+          "note": "On his walk back from the farm Lockwood stops by the three stones, watches the moths in the heath and the harebells, and cannot think that anybody sleeps badly in that quiet earth.",
+          "refs": [
+            "wh-ch34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-kirkyard",
+      "work_id": "wuthering-heights",
+      "name": "The corner by the low wall",
+      "major": true,
+      "note": "A grave that is dug once and opened twice.",
+      "stops": [
+        {
+          "id": "tour-kirkyard/ev-48",
+          "event_id": "ev-48",
+          "heading": "Carried up from the Grange",
+          "locator": "Ch. 16, ¶20–21",
+          "note": "Edgar walks behind the coffin with tenants and servants. Her brother does not come, and nobody has asked Isabella. She will not lie with the Lintons nor with her own family, but in the corner next the moor.",
+          "refs": [
+            "wh-ch16"
+          ]
+        },
+        {
+          "id": "tour-kirkyard/ev-46",
+          "event_id": "ev-46",
+          "heading": "Two yards of loose earth",
+          "locator": "Ch. 29, ¶18",
+          "note": "That evening it snows. Heathcliff digs down to the coffin, hears a sigh close to his ear, and stops. He is sure that she is not under him but on the earth, and he talks to her all the way home.",
+          "refs": [
+            "wh-ch29"
+          ]
+        },
+        {
+          "id": "tour-kirkyard/ev-32",
+          "event_id": "ev-32",
+          "heading": "A bribe for the sexton",
+          "locator": "Ch. 29, ¶14",
+          "note": "Seventeen years later the sexton is digging Edgar’s grave. Heathcliff has him clear the next coffin and sees her face again. He pays the man to lay him beside her with nothing between them.",
+          "refs": [
+            "wh-ch29"
+          ]
+        },
+        {
+          "id": "tour-kirkyard/ev-38",
+          "event_id": "ev-38",
+          "heading": "The third stone is still bare",
+          "locator": "Ch. 34, ¶70, 84",
+          "note": "The middle stone is grey and half buried in heath. Turf and moss creep up the foot of Edgar’s. Hareton has laid green sods over Heathcliff, so the grave looks like the others, but nothing grows on the stone yet.",
+          "refs": [
+            "wh-ch34"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tour-crags-road",
+      "work_id": "wuthering-heights",
+      "name": "The way to the golden rocks",
+      "note": "Cathy only wants to see the crags. The road goes past the one house that nobody has told her about.",
+      "stops": [
+        {
+          "id": "tour-crags-road/ev-25",
+          "event_id": "ev-25",
+          "heading": "The Fairy Cave at last",
+          "locator": "Ch. 18, ¶13, 56",
+          "note": "Cathy is thirteen. At the farm gate her dogs fight with Hareton’s, and so they meet. He shows her the cave and twenty other queer places. She takes him for a servant, and he is her cousin.",
+          "refs": [
+            "wh-ch18"
+          ]
+        },
+        {
+          "id": "tour-crags-road/ev-27",
+          "event_id": "ev-27",
+          "heading": "Two men on the hill",
+          "locator": "Ch. 21, ¶7–20",
+          "note": "She is sixteen today and has run ahead of Nelly to look for the nests of moor-game. She finds none. The land is Heathcliff’s, and he asks who her papa is.",
+          "refs": [
+            "wh-ch21"
+          ]
+        },
+        {
+          "id": "tour-crags-road/ev-29",
+          "event_id": "ev-29",
+          "heading": "Linton lies in the heath",
+          "locator": "Ch. 26, ¶2–5",
+          "note": "They were to meet at the guide-stone. A herd-boy sends the two women on, almost to his door. He has no horse, gets up only when they are close, and can hardly walk.",
+          "refs": [
+            "wh-ch26"
+          ]
+        },
+        {
+          "id": "tour-crags-road/ev-45",
+          "event_id": "ev-45",
+          "heading": "“There’s Heathcliff and a woman yonder”",
+          "locator": "Ch. 34, ¶70–73",
+          "note": "A boy with a sheep and two lambs says so, crying. They stand under the nab, and he will not pass. It is a dark evening with thunder coming. Nelly sees nothing, but the sheep will not go on either.",
+          "refs": [
+            "wh-ch34"
+          ]
         }
       ]
     }
   ],
   "wording": {
     "captions": {
-      "road-south": "Long off-moor coaching road south.",
-      "road-west": "Off-moor road west."
+      "crags": "The last sun of the day",
+      "cave": "1797: Cathy finds the Fairy Cave",
+      "beyond": "Another mile and a half",
+      "heights": "Four miles from the Grange",
+      "stones": "Limed white, to show in the dark",
+      "north": "W. H.",
+      "east": "G.",
+      "south": "T. G.",
+      "graves": "Three stones next the moor",
+      "park": "Two miles from gate to door",
+      "window": "1777: two children at the crimson window",
+      "marsh": "1784: Isabella runs across in slippers",
+      "nab": "1802: a boy will not pass",
+      "liverpool": "To Liverpool, sixty miles",
+      "london": "To London, three hundred miles"
+    },
+    "tells": {
+      "crags": "penistone-crags",
+      "cave": "ev-25",
+      "marsh": "ev-22",
+      "beyond": "penistone-crags",
+      "heights": "wuthering-heights",
+      "stones": "limed-stones-road",
+      "north": "sand-pillar-guidepost",
+      "east": "sand-pillar-guidepost",
+      "south": "sand-pillar-guidepost",
+      "graves": "three-headstones",
+      "park": "thrushcross-park",
+      "window": "ev-08",
+      "nab": "ev-45",
+      "liverpool": "liverpool",
+      "london": "london-and-south",
+      "Wuthering Heights": "wuthering-heights"
     }
   }
 }

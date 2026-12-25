@@ -1,180 +1,248 @@
 {
   "title": "Wuthering Heights",
-  "series": "Wuthering Heights",
-  "limits": "Elder Catherine Earnshaw, daughter Cathy Linton, and the disputed window apparition stay apart; disputed origin and haunting ties remain marked rather than asserted.",
   "sources": [
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 4",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 5",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 6",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 9",
     "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 17",
-    "C. P. Sanger, The Structure of Wuthering Heights (Hogarth Press, 1926)",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 1",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 10",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 29",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 34",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 8",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 24",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 32",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 28",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 15",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 5",
     "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 13",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 31",
     "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 18",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 19",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 33",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 9",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 16",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 3",
     "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 27",
     "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 30",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 3",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 12",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 16",
-    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 2"
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 34",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 4",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 19",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 1",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 8",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 24",
+    "Emily Brontë, Wuthering Heights (Newby, 1847), Ch. 32"
   ],
   "routes": [
     {
-      "name": "Earnshaw & Heights Inheritance",
+      "name": "The Earnshaw eyes",
+      "tint": "#c8502a",
       "major": true,
-      "tint": "#96602a",
-      "note": "Trace how an impulsive Liverpool adoption turns Hindley’s debt into Heathcliff’s mortgage over the 1500 house.",
-      "stops": ["Old Mr. Earnshaw", "Hindley Earnshaw", "Heathcliff", "Hareton Earnshaw"],
+      "note": "Dark eyes pass from Hindley and Catherine to both their children. In the end they are what Heathcliff cannot bear to look at.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": [
+        "Hindley has exactly her eyes", "The bonniest eye in the parish", "Catherine looks out of Hindley’s son",
+        "Dark eyes in a Linton face", "Two pairs of her eyes look up"
+      ],
       "visits": [
         {
-          "id": "tour-earnshaw-inheritance/old-mr-earnshaw",
-          "place": "Old Mr. Earnshaw",
-          "label": "Patriarch who walked to Liverpool",
-          "locator": "Ch. 4-5",
-          "note": "Carries young Heathcliff home inside his greatcoat, alienates Hindley, and dies in his chimney-corner chair.",
-          "refs": [0, 1],
-          "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0006" }
+          "id": "tour-eyes/hindley-earnshaw",
+          "place": "Hindley has exactly her eyes",
+          "label": "Hindley has exactly her eyes",
+          "locator": "Ch. 17, ¶63",
+          "note": "Isabella tells Heathcliff so to his face when Catherine is dead. She would see her in Hindley, she says, if Heathcliff had not made his eyes black and red the night before.",
+          "refs": [0],
+          "told": { "from": "wuthering-heights/u0018" }
         },
         {
-          "id": "tour-earnshaw-inheritance/hindley-earnshaw",
-          "place": "Hindley Earnshaw",
-          "label": "Bitter heir who mortgaged the Heights",
-          "locator": "Ch. 4-9, 13, 17",
-          "note": "Degrades Heathcliff after inheriting, collapses into drink when Frances dies, and loses every yard of land to debt.",
-          "refs": [0, 2, 3, 4, 5],
-          "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0018" }
+          "id": "tour-eyes/catherine-earnshaw",
+          "place": "The bonniest eye in the parish",
+          "label": "The bonniest eye in the parish",
+          "locator": "Ch. 5, ¶5",
+          "note": "That is how Nelly remembers Catherine as a child, with the sweetest smile and the lightest foot. She adds that the girl was much too fond of Heathcliff.",
+          "refs": [1],
+          "told": { "from": "wuthering-heights/u0006" }
         },
         {
-          "id": "tour-earnshaw-inheritance/heathcliff",
-          "place": "Heathcliff",
-          "label": "Foundling who seized Heights and Grange",
-          "locator": "Ch. 1-17, 20-21, 27-34",
-          "note": "Bears only one name, vanishes three years, captures both estates by mortgage and forced marriage, then dies staring at the open lattice.",
-          "refs": [6, 0, 7, 4, 8, 9, 5],
-          "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0035" }
+          "id": "tour-eyes/hareton-earnshaw",
+          "place": "Catherine looks out of Hindley’s son",
+          "label": "Catherine looks out of Hindley’s son",
+          "locator": "Ch. 13, ¶16; Ch. 31, ¶30",
+          "note": "Isabella finds a dirty child by the fire with a look of Catherine in his eyes and about his mouth. Heathcliff searches the same face for Hindley when the boy is grown, and finds her every day more.",
+          "refs": [2, 3],
+          "told": { "from": "wuthering-heights/u0014", "through": "wuthering-heights/u0032" }
         },
         {
-          "id": "tour-earnshaw-inheritance/hareton-earnshaw",
-          "place": "Hareton Earnshaw",
-          "label": "Disinherited heir bearing the lintel name",
-          "locator": "Ch. 8-9, 17-18, 24, 30-34",
-          "note": "Born heir to Wuthering Heights, kept rough and unlettered by Heathcliff, yet learns to read and wins Cathy.",
-          "refs": [10, 4, 11, 12, 9],
-          "told": { "from": "wuthering-heights/u0009", "through": "wuthering-heights/u0035" }
+          "id": "tour-eyes/cathy-linton",
+          "place": "Dark eyes in a Linton face",
+          "label": "Dark eyes in a Linton face",
+          "locator": "Ch. 18, ¶2; Ch. 33, ¶44",
+          "note": "Cathy has fair skin, small features and yellow curls. From her mother she has only the eyes, a broad forehead and the arch of the nostril.",
+          "refs": [4, 5],
+          "told": { "from": "wuthering-heights/u0019", "through": "wuthering-heights/u0034" }
+        },
+        {
+          "id": "tour-eyes/heathcliff",
+          "place": "Two pairs of her eyes look up",
+          "label": "Two pairs of her eyes look up",
+          "locator": "Ch. 33, ¶44–45",
+          "note": "Cathy and Hareton lift their eyes from a book together. He takes it out of Hareton’s hand, looks at the page and gives it back. He could pull both houses down now, and has lost the wish to do it.",
+          "refs": [5],
+          "told": { "from": "wuthering-heights/u0034" }
         }
-      ],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      ]
     },
     {
-      "name": "Linton Entailment & Capture",
+      "name": "Two Catherines",
+      "tint": "#b98a2e",
+      "major": true,
+      "note": "One is born Earnshaw and dies Linton. The other is born Linton, becomes Heathcliff, and is going to be Earnshaw.",
+      "refs": [6, 7, 4, 8, 9, 10, 11],
+      "stops": [
+        "Catherine Earnshaw will be a Linton", "Edgar loses her within a year",
+        "Catherine Linton is married by force", "A widow at seventeen", "With Hareton she will be an Earnshaw"
+      ],
+      "visits": [
+        {
+          "id": "tour-two-catherines/catherine-earnshaw",
+          "place": "Catherine Earnshaw will be a Linton",
+          "label": "Catherine Earnshaw will be a Linton",
+          "locator": "Ch. 9, ¶84–92, 126",
+          "note": "She tells Nelly that she has no more business to marry Edgar Linton than to be in heaven, and that she is Heathcliff. Three years later she marries Edgar.",
+          "refs": [6],
+          "told": { "from": "wuthering-heights/u0010" }
+        },
+        {
+          "id": "tour-two-catherines/edgar-linton",
+          "place": "Edgar loses her within a year",
+          "label": "Edgar loses her within a year",
+          "locator": "Ch. 16, ¶2; Ch. 18, ¶2–4",
+          "note": "She dies two hours after their daughter is born. The child is given her name, and Edgar brings her up behind the wall of his park.",
+          "refs": [7, 4],
+          "told": { "from": "wuthering-heights/u0017", "through": "wuthering-heights/u0019" }
+        },
+        {
+          "id": "tour-two-catherines/cathy-linton",
+          "place": "Catherine Linton is married by force",
+          "label": "Catherine Linton is married by force",
+          "locator": "Ch. 3, ¶5; Ch. 27, ¶57–82",
+          "note": "Heathcliff locks her in until she has married his dying son. Now she is Catherine Heathcliff. That is a name her mother once scratched on the ledge and never bore.",
+          "refs": [8, 9],
+          "told": { "from": "wuthering-heights/u0004", "through": "wuthering-heights/u0028" }
+        },
+        {
+          "id": "tour-two-catherines/linton-heathcliff",
+          "place": "A widow at seventeen",
+          "label": "A widow at seventeen",
+          "locator": "Ch. 30, ¶9–20",
+          "note": "Her cousin Linton dies a few weeks after the wedding. He has left all his goods and hers to his father, who takes the land as well.",
+          "refs": [10],
+          "told": { "from": "wuthering-heights/u0031" }
+        },
+        {
+          "id": "tour-two-catherines/hareton-earnshaw",
+          "place": "With Hareton she will be an Earnshaw",
+          "label": "With Hareton she will be an Earnshaw",
+          "locator": "Ch. 34, ¶75",
+          "note": "They are to be married on New Year’s Day. So the second Catherine will end with the name with which the first began.",
+          "refs": [11],
+          "told": { "from": "wuthering-heights/u0035" }
+        }
+      ]
+    },
+    {
+      "name": "A name for a stranger",
+      "tint": "#8fa6b6",
       "major": false,
-      "tint": "#6ca88f",
-      "note": "Follow the tail-male settlement through Isabella’s elopement, Linton’s coerced will, and Green’s paid delay.",
-      "stops": ["Old Mr. Linton", "Edgar Linton", "Isabella Linton", "Linton Heathcliff", "Mr. Green"],
+      "note": "A dead boy’s name is given to a child from Liverpool. He has no other, and it ends with him.",
+      "refs": [12, 11, 0, 13, 10],
+      "stops": [
+        "A son who died in childhood", "A child inside his coat", "One name for Christian and surname",
+        "Isabella takes his name and runs", "The name ends with his son"
+      ],
       "visits": [
         {
-          "id": "tour-linton-entailment/old-mr-linton",
-          "place": "Old Mr. Linton",
-          "label": "Magistrate who entailed the Grange",
-          "locator": "Ch. 6, 9, 28",
-          "note": "Bars Heathcliff from the drawing room, lectures Hindley on neglect, and settles the Grange on his male line.",
-          "refs": [2, 3, 13, 5],
-          "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0029" }
+          "id": "tour-one-name/first-heathcliff",
+          "place": "A son who died in childhood",
+          "label": "A son who died in childhood",
+          "locator": "Ch. 4, ¶40",
+          "note": "The old Earnshaws had another boy. The book tells nothing of him but this, and that he was called Heathcliff.",
+          "refs": [12],
+          "told": { "from": "wuthering-heights/u0005" }
         },
         {
-          "id": "tour-linton-entailment/edgar-linton",
-          "place": "Edgar Linton",
-          "label": "Scholarly magistrate devoted to two Catherines",
-          "locator": "Ch. 6-12, 15-16, 18-28",
-          "note": "Marries Catherine, raises young Cathy inside the Grange library, and dies before Mr. Green amends his will.",
-          "refs": [2, 3, 14, 13, 5],
-          "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0029" }
+          "id": "tour-one-name/old-mr-earnshaw",
+          "place": "A child inside his coat",
+          "label": "A child inside his coat",
+          "locator": "Ch. 4, ¶37–38",
+          "note": "Old Mr. Earnshaw opens his great-coat. He has carried the boy home from Liverpool, where he found him starving in the street. Some readers have suspected that it is his own son. The book gives no proof.",
+          "refs": [12],
+          "told": { "from": "wuthering-heights/u0005" }
         },
         {
-          "id": "tour-linton-entailment/isabella-linton",
-          "place": "Isabella Linton",
-          "label": "Eloped bride whose son carried the entail",
-          "locator": "Ch. 6, 10-14, 17-19",
-          "note": "Infatuated with Heathcliff, endures brutal weeks at the Heights, escapes to the south, and bears Linton.",
-          "refs": [7, 15, 4, 16],
-          "told": { "from": "wuthering-heights/u0011", "through": "wuthering-heights/u0019" }
+          "id": "tour-one-name/heathcliff",
+          "place": "One name for Christian and surname",
+          "label": "One name for Christian and surname",
+          "locator": "Ch. 4, ¶40; Ch. 34, ¶35",
+          "note": "The boy is christened with the dead son’s name and never gets another. When he dies, nobody knows what surname or what age to put on his stone.",
+          "refs": [12, 11],
+          "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0035" }
         },
         {
-          "id": "tour-linton-entailment/linton-heathcliff",
-          "place": "Linton Heathcliff",
-          "label": "Dying minor used to capture the Grange",
-          "locator": "Ch. 17, 19-20, 23-30",
-          "note": "Lured north after Isabella’s death, wed to Cathy under duress, and pressured into willing personal property to his father.",
-          "refs": [4, 17, 18, 19, 5],
+          "id": "tour-one-name/isabella-linton",
+          "place": "Isabella takes his name and runs",
+          "label": "Isabella takes his name and runs",
+          "locator": "Ch. 17, ¶2–6, 67",
+          "note": "She elopes with him and leaves him in the third month, through the snow, without a hat. Near London she has his son and calls him Linton.",
+          "refs": [0],
+          "told": { "from": "wuthering-heights/u0018" }
+        },
+        {
+          "id": "tour-one-name/linton-heathcliff",
+          "place": "The name ends with his son",
+          "label": "The name ends with his son",
+          "locator": "Ch. 17, ¶68; Ch. 19, ¶6; Ch. 30, ¶9–20",
+          "note": "“They wish me to hate it too, do they?” says Heathcliff when he hears what the child is called. Linton looks like Edgar’s younger brother. He dies before his father and leaves no child.",
+          "refs": [0, 13, 10],
           "told": { "from": "wuthering-heights/u0018", "through": "wuthering-heights/u0031" }
-        },
-        {
-          "id": "tour-linton-entailment/mr-green",
-          "place": "Mr. Green",
-          "label": "Solicitor bribed to stall Edgar’s will",
-          "locator": "Ch. 28, 34",
-          "note": "Delays answering Edgar Linton’s dying summons so Heathcliff secures Thrushcross Grange uncontested; later dismissed before Heathcliff dies.",
-          "refs": [13, 9, 5],
-          "told": { "from": "wuthering-heights/u0029", "through": "wuthering-heights/u0035" }
         }
-      ],
-      "refs": [2, 3, 13, 5, 14, 7, 15, 4, 16, 17, 18, 19, 9]
+      ]
     },
     {
-      "name": "Second-Generation Reunion",
-      "major": true,
-      "tint": "#a3223e",
-      "note": "Compare elder Catherine’s torn loyalties with her daughter’s quiet restoration of Hareton’s books and name.",
-      "stops": ["Catherine Earnshaw", "Cathy Linton", "Hareton Earnshaw", "Nelly Dean"],
+      "name": "From the door to the book",
+      "tint": "#7f9a62",
+      "major": false,
+      "note": "The first name on the sheet is cut in stone. The last man to bear it has to learn how to read it.",
+      "refs": [14, 0, 15, 16, 17],
+      "stops": [
+        "A name and a date in stone", "Hindley plays the farm away", "Hareton’s mother is dead within the year",
+        "“Miss Catherine! I can read yon, now”"
+      ],
       "visits": [
         {
-          "id": "tour-second-gen-reunion/catherine-earnshaw",
-          "place": "Catherine Earnshaw",
-          "label": "Elder Catherine torn between two worlds",
-          "locator": "Ch. 3-16",
-          "note": "Runs wild with Heathcliff on the moors, marries Edgar Linton for station, and dies after giving birth to Cathy.",
-          "refs": [20, 2, 3, 21, 22, 5],
-          "told": { "from": "wuthering-heights/u0004", "through": "wuthering-heights/u0017" }
+          "id": "tour-hareton-door/hareton-of-1500",
+          "place": "A name and a date in stone",
+          "label": "A name and a date in stone",
+          "locator": "Ch. 1, ¶12",
+          "note": "Lockwood reads them among crumbling griffins over the front door and would like to hear the history of the place. The book never tells who this Hareton Earnshaw was.",
+          "refs": [14],
+          "told": { "from": "wuthering-heights/u0002" }
         },
         {
-          "id": "tour-second-gen-reunion/cathy-linton",
-          "place": "Cathy Linton",
-          "label": "Daughter who restores books and garden",
-          "locator": "Ch. 2, 16, 18-34",
-          "note": "Coerced into marrying dying Linton Heathcliff, endures hostile widowhood, then teaches Hareton to read.",
-          "refs": [23, 22, 11, 18, 12, 9],
-          "told": { "from": "wuthering-heights/u0003", "through": "wuthering-heights/u0035" }
+          "id": "tour-hareton-door/hindley-earnshaw",
+          "place": "Hindley plays the farm away",
+          "label": "Hindley plays the farm away",
+          "locator": "Ch. 17, ¶93",
+          "note": "When his wife is dead he drinks and plays for money until every yard of the land is mortgaged to Heathcliff. His son grows up as a servant in his own house.",
+          "refs": [0],
+          "told": { "from": "wuthering-heights/u0018" }
         },
         {
-          "id": "tour-second-gen-reunion/hareton-earnshaw",
-          "place": "Hareton Earnshaw",
-          "label": "Disinherited heir bearing the lintel name",
-          "locator": "Ch. 8-9, 17-18, 24, 30-34",
-          "note": "Born heir to Wuthering Heights, kept rough and unlettered by Heathcliff, yet learns to read and wins Cathy.",
-          "refs": [10, 4, 11, 12, 9],
-          "told": { "from": "wuthering-heights/u0009", "through": "wuthering-heights/u0035" }
+          "id": "tour-hareton-door/frances-earnshaw",
+          "place": "Hareton’s mother is dead within the year",
+          "label": "Hareton’s mother is dead within the year",
+          "locator": "Ch. 8, ¶2–13",
+          "note": "She is ill when he is born and will not believe it, and neither will Hindley. Nelly brings up the baby.",
+          "refs": [15],
+          "told": { "from": "wuthering-heights/u0009" }
         },
         {
-          "id": "tour-second-gen-reunion/nelly-dean",
-          "place": "Nelly Dean",
-          "label": "Foster-sister, housekeeper, and chief narrator",
-          "locator": "Ch. 4-34",
-          "note": "Shares her childhood between the Heights and Hindley, moves to the Grange with Catherine, and edits the entire chronicle for Lockwood.",
-          "refs": [0, 10, 3, 18, 12, 9],
-          "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0035" }
+          "id": "tour-hareton-door/hareton-earnshaw",
+          "place": "“Miss Catherine! I can read yon, now”",
+          "label": "“Miss Catherine! I can read yon, now”",
+          "locator": "Ch. 24, ¶22–28; Ch. 32, ¶22",
+          "note": "By moonlight he spells out his own name over the door. She laughs, because he cannot read the figures. Nearly two years later she is teaching him. The book lies before him, and she looks over his shoulder.",
+          "refs": [16, 17],
+          "told": { "from": "wuthering-heights/u0025", "through": "wuthering-heights/u0033" }
         }
-      ],
-      "refs": [20, 2, 3, 21, 22, 5, 23, 11, 18, 12, 9, 10, 4, 0]
+      ]
     }
   ]
 }

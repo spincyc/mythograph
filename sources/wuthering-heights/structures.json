@@ -3,22 +3,38 @@
   "custody_chains": [
     {
       "id": "cust-wh-mortgage",
-      "item_name": "Wuthering Heights Mortgage Deeds",
+      "item_name": "The Land of Wuthering Heights",
       "category": "deed",
-      "origin_locator": "Ch. 17",
+      "origin_locator": "Ch. 17, ¶93",
       "transitions": [
         {
           "from": {
+            "id": "old-mr-earnshaw",
+            "label": "Old Mr. Earnshaw"
+          },
+          "to": {
             "id": "hindley-earnshaw",
-            "label": "Hindley Earnshaw"
+            "label": "Hindley"
+          },
+          "event": "inherited",
+          "locator": "Ch. 6, ¶2–5",
+          "note": "He comes home to the funeral with a wife and is master.",
+          "refs": [
+            "wh-ch06"
+          ]
+        },
+        {
+          "from": {
+            "id": "hindley-earnshaw",
+            "label": "Hindley"
           },
           "to": {
             "id": "heathcliff",
             "label": "Heathcliff"
           },
-          "event": "mortgaged for gaming debts",
-          "locator": "Ch. 17",
-          "note": "Every yard pledged against loans until Heathcliff enters possession at Hindley’s death.",
+          "event": "mortgaged, yard by yard",
+          "locator": "Ch. 17, ¶83–93",
+          "note": "He borrows money to play with, and Heathcliff lends it. When he dies the lender is already in the house.",
           "refs": [
             "wh-ch17",
             "wh-res-sanger"
@@ -31,18 +47,18 @@
           },
           "to": {
             "id": "hareton-earnshaw",
-            "label": "Hareton Earnshaw"
+            "label": "Hareton"
           },
-          "event": "restored on intestacy",
-          "locator": "Ch. 34",
-          "note": "Heathcliff leaves no new will in May 1802; Hareton reclaims his ancestral house.",
+          "event": "no will",
+          "locator": "Ch. 34, ¶52, 67",
+          "note": "Heathcliff has not made a will and has no heir. Joseph thanks God that the old family has its rights again.",
           "refs": [
             "wh-ch34",
             "wh-res-sanger"
           ]
         }
       ],
-      "final_state": "Reunited through planned 1803 marriage",
+      "final_state": "It goes with the last of the Earnshaws, and he is going to marry Cathy",
       "refs": [
         "wh-ch17",
         "wh-ch34",
@@ -51,9 +67,9 @@
     },
     {
       "id": "cust-grange-entail",
-      "item_name": "Thrushcross Grange Entailment",
+      "item_name": "Thrushcross Grange",
       "category": "settlement",
-      "origin_locator": "Ch. 28",
+      "origin_locator": "Ch. 10, ¶64",
       "transitions": [
         {
           "from": {
@@ -62,30 +78,30 @@
           },
           "to": {
             "id": "edgar-linton",
-            "label": "Edgar Linton"
+            "label": "Edgar"
           },
-          "event": "tail-male settlement",
-          "locator": "Ch. 9, 28",
-          "note": "Passes to Edgar’s son or, failing one, to Isabella’s male line.",
+          "event": "settled on the men",
+          "locator": "Ch. 16, ¶2",
+          "note": "If Edgar has no son, the Grange is to go to Isabella. Nelly abuses the old man in her thoughts for it.",
           "refs": [
-            "wh-ch09",
-            "wh-ch28",
+            "wh-ch16",
             "wh-res-sanger"
           ]
         },
         {
           "from": {
             "id": "edgar-linton",
-            "label": "Edgar Linton"
+            "label": "Edgar"
           },
           "to": {
             "id": "linton-heathcliff",
             "label": "Linton Heathcliff"
           },
-          "event": "vests at Edgar’s death",
-          "locator": "Ch. 28",
-          "note": "Attorney Green stalls Edgar’s trust amendment until Edgar dies.",
+          "event": "through his dead mother",
+          "locator": "Ch. 20, ¶40; Ch. 28, ¶19",
+          "note": "The sick boy owns it for a few weeks and boasts of it.",
           "refs": [
+            "wh-ch20",
             "wh-ch28",
             "wh-res-sanger"
           ]
@@ -99,113 +115,163 @@
             "id": "heathcliff",
             "label": "Heathcliff"
           },
-          "event": "held in claim",
-          "locator": "Ch. 30",
-          "note": "Heathcliff claims the estate in wife’s and son’s right despite Linton’s minority.",
+          "event": "claimed and kept",
+          "locator": "Ch. 30, ¶20",
+          "note": "Linton is too young to leave land by will. Heathcliff takes it all the same, and Cathy has neither money nor friends to stop him.",
           "refs": [
             "wh-ch30",
             "wh-res-sanger"
           ]
+        },
+        {
+          "from": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "to": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "event": "no will",
+          "locator": "Ch. 34, ¶52, 75",
+          "note": "He thinks of making a will and does not make it. Cathy goes home.",
+          "refs": [
+            "wh-ch34",
+            "wh-res-sanger"
+          ]
         }
       ],
-      "final_state": "Descends cleanly to Cathy and Hareton after May 1802",
+      "final_state": "It goes to Cathy, the last of the Lintons",
       "refs": [
-        "wh-ch28",
+        "wh-ch10",
+        "wh-ch16",
         "wh-ch30",
-        "wh-ch34",
+        "wh-ch33",
         "wh-res-sanger"
       ]
     },
     {
       "id": "cust-testament-diary",
-      "item_name": "Catherine’s Mildewed Testament Diary",
+      "item_name": "Catherine’s Testament",
       "category": "manuscript",
-      "origin_locator": "Ch. 3",
+      "origin_locator": "Ch. 3, ¶5–7",
       "transitions": [
         {
           "from": {
             "id": "catherine-earnshaw",
-            "label": "Catherine Earnshaw"
+            "label": "Catherine"
           },
           "to": {
-            "label": "Oak box-bed ledge",
+            "label": "The shelf by the oak bed",
             "kind": "group"
           },
-          "event": "left behind in youth",
-          "locator": "Ch. 3",
-          "note": "Marginalia scribbled after Old Earnshaw’s burial stays locked inside the forbidden room.",
+          "event": "left behind",
+          "locator": "Ch. 3, ¶5–7",
+          "note": "She has filled every margin with a child’s handwriting, a quarter of a century before.",
           "refs": [
             "wh-ch03"
           ]
         },
         {
           "from": {
-            "label": "Oak box-bed ledge",
+            "label": "The shelf by the oak bed",
             "kind": "group"
           },
           "to": {
             "id": "mr-lockwood",
-            "label": "Mr. Lockwood"
+            "label": "Lockwood"
           },
-          "event": "read overnight",
-          "locator": "Ch. 3",
-          "note": "Lockwood deciphers the faded pages before falling asleep; he hides reading it from Heathcliff.",
+          "event": "read by one candle",
+          "locator": "Ch. 3, ¶7–16",
+          "note": "He reads until his eyes close. When something taps at the window he piles the books against the hole.",
           "refs": [
             "wh-ch03"
           ]
         }
       ],
-      "final_state": "Preserved on the box-bed ledge",
+      "final_state": "On the shelf beside the bed",
       "refs": [
         "wh-ch03"
       ]
     },
     {
       "id": "cust-gold-locket",
-      "item_name": "Double Gold Miniature Locket",
+      "item_name": "Catherine’s Locket",
       "category": "keepsake",
-      "origin_locator": "Ch. 16",
+      "origin_locator": "Ch. 16, ¶19",
       "transitions": [
         {
           "from": {
+            "id": "edgar-linton",
+            "label": "Edgar"
+          },
+          "to": {
             "id": "catherine-earnshaw",
-            "label": "Catherine Earnshaw"
+            "label": "Catherine"
+          },
+          "event": "a fair curl round her neck",
+          "locator": "Ch. 16, ¶19",
+          "note": "In it lies a curl of light hair, tied with a silver thread.",
+          "refs": [
+            "wh-ch16"
+          ]
+        },
+        {
+          "from": {
+            "id": "catherine-earnshaw",
+            "label": "Catherine"
+          },
+          "to": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "event": "the curl thrown out",
+          "locator": "Ch. 16, ¶19",
+          "note": "He comes in through the window at night, throws the fair curl on the floor and puts in a black one of his own.",
+          "refs": [
+            "wh-ch16"
+          ]
+        },
+        {
+          "from": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
           },
           "to": {
             "label": "Catherine’s coffin",
             "kind": "group"
           },
-          "event": "hair curls swapped",
-          "locator": "Ch. 16",
-          "note": "Nelly twists Edgar’s pale lock and Heathcliff’s dark lock together inside the hinged locket.",
+          "event": "two locks twisted together",
+          "locator": "Ch. 16, ¶19",
+          "note": "Nelly finds the fair curl, twists the two together and shuts them in.",
           "refs": [
             "wh-ch16"
           ]
         }
       ],
-      "final_state": "Buried around Catherine’s neck at Gimmerton Kirk",
+      "final_state": "In the grave, with both locks in it",
       "refs": [
         "wh-ch16"
       ]
     },
     {
       "id": "cust-cathy-letters",
-      "item_name": "Cathy’s Secret Letters to Linton",
+      "item_name": "The Secret Letters",
       "category": "letters",
-      "origin_locator": "Ch. 21",
+      "origin_locator": "Ch. 21, ¶98–99",
       "transitions": [
         {
           "from": {
             "id": "cathy-linton",
-            "label": "Cathy Linton"
+            "label": "Cathy"
           },
           "to": {
             "id": "linton-heathcliff",
-            "label": "Linton Heathcliff"
+            "label": "Linton"
           },
-          "event": "secret correspondence",
-          "locator": "Ch. 21",
-          "note": "Smuggled across moorland roads until Nelly intercepts the drawer stash and burns them.",
+          "event": "sent by the milk-boy",
+          "locator": "Ch. 21, ¶98–99",
+          "note": "Letters go both ways for weeks. Nelly thinks that some of Linton’s sound like his father.",
           "refs": [
             "wh-ch21"
           ]
@@ -213,15 +279,15 @@
         {
           "from": {
             "id": "nelly-dean",
-            "label": "Nelly Dean"
+            "label": "Nelly"
           },
           "to": {
-            "label": "Library grate",
+            "label": "The library fire",
             "kind": "group"
           },
-          "event": "intercepted & burned",
-          "locator": "Ch. 21",
-          "note": "Nelly keeps one final reply unwritten and ends the secret exchange temporarily.",
+          "event": "burnt",
+          "locator": "Ch. 21, ¶110–119",
+          "note": "Cathy snatches a few scraps out of the flames and then throws them back herself.",
           "refs": [
             "wh-ch21"
           ],
@@ -230,36 +296,36 @@
           }
         }
       ],
-      "final_state": "Destroyed by Nelly in the Grange grate",
+      "final_state": "Ashes in the library grate",
       "refs": [
         "wh-ch21"
       ]
     },
     {
       "id": "cust-linton-will",
-      "item_name": "Linton Heathcliff’s Coerced Will",
+      "item_name": "Linton’s Will",
       "category": "will",
-      "origin_locator": "Ch. 30",
+      "origin_locator": "Ch. 30, ¶20",
       "transitions": [
         {
           "from": {
             "id": "linton-heathcliff",
-            "label": "Linton Heathcliff"
+            "label": "Linton"
           },
           "to": {
             "id": "heathcliff",
             "label": "Heathcliff"
           },
-          "event": "personalty bequest",
-          "locator": "Ch. 30",
-          "note": "Forced to leave every movable belonging to his father before dying.",
+          "event": "signed while Cathy was away",
+          "locator": "Ch. 30, ¶20",
+          "note": "He leaves his father everything that can be moved, and everything of hers.",
           "refs": [
             "wh-ch30",
             "wh-res-sanger"
           ]
         }
       ],
-      "final_state": "Shown once to widow Cathy after Linton dies",
+      "final_state": "Shown to the widow once",
       "refs": [
         "wh-ch30",
         "wh-res-sanger"
@@ -269,12 +335,12 @@
   "epistemic_threads": [
     {
       "id": "ep-nelly-eavesdrop",
-      "title": "Nelly’s kitchen eavesdropping lie",
+      "title": "What Nelly keeps to herself",
       "kind": "narrator_omission",
-      "planted_locator": "Ch. 9, ¶84-85",
-      "payoff_locator": "Ch. 9-10",
-      "surface_claim": "Nelly implies Heathcliff just left for the barn before Catherine admits loving him.",
-      "textual_evidence": "She saw Heathcliff slip out behind the settle mid-speech yet withheld that warning until after he vanished.",
+      "planted_locator": "Ch. 9, ¶84–85",
+      "payoff_locator": "Ch. 9, ¶97–103",
+      "surface_claim": "Catherine asks whether anybody was in the kitchen, and Nelly tries to turn it aside.",
+      "textual_evidence": "Nelly saw Heathcliff get up from the bench and steal out. She tells Catherine only later that he has heard a good part of it.",
       "refs": [
         "wh-ch09"
       ],
@@ -282,12 +348,12 @@
     },
     {
       "id": "ep-fanny-survival",
-      "title": "Fanny’s survival vs Heathcliff’s boast",
+      "title": "The little dog that did not die",
       "kind": "contradiction",
       "planted_locator": "Ch. 12, ¶62",
       "payoff_locator": "Ch. 17, ¶67",
-      "surface_claim": "Heathcliff hangs Isabella’s springer Fanny by a handkerchief during the elopement.",
-      "textual_evidence": "Nelly frees the dog alive at two in the morning; Fanny later accompanies Isabella south forever.",
+      "surface_claim": "On the night of the elopement Nelly finds Isabella’s dog hanging from a bridle hook, and Heathcliff boasts of it later.",
+      "textual_evidence": "She sets it free in time. It rides away with Isabella, wild with joy.",
       "refs": [
         "wh-ch12",
         "wh-ch17"
@@ -296,12 +362,12 @@
     },
     {
       "id": "ep-ghost-ambiguity",
-      "title": "Window apparition ambiguity",
+      "title": "Is there a ghost?",
       "kind": "ambiguity",
-      "planted_locator": "Ch. 3, ¶37",
-      "payoff_locator": "Ch. 34, ¶70",
-      "surface_claim": "Lockwood grips a weeping child’s ice-cold wrist; a shepherd later fears two figures under the Nab.",
-      "textual_evidence": "Both sights follow severe stress, storm, and diary reading, leaving dream projection and haunting equally open.",
+      "planted_locator": "Ch. 3, ¶26–37",
+      "payoff_locator": "Ch. 34, ¶70–73",
+      "surface_claim": "Lockwood feels a small cold hand. A boy sees Heathcliff and a woman under the nab.",
+      "textual_evidence": "Lockwood has just read Catherine’s name and her diary, and the boy has heard what people say. The sheep will not pass either.",
       "refs": [
         "wh-ch03",
         "wh-ch34"
@@ -310,12 +376,12 @@
     },
     {
       "id": "ep-hindley-neglect",
-      "title": "Hindley’s death neglect dispute",
+      "title": "Did Hindley have fair play?",
       "kind": "ambiguity",
-      "planted_locator": "Ch. 17, ¶75-84",
-      "payoff_locator": "Ch. 17",
-      "surface_claim": "Dr. Kenneth suspects foul play behind Hindley’s solitary locked-door death.",
-      "textual_evidence": "Heathcliff insists Hindley drank himself senseless behind barred doors; no direct violence is witnessed.",
+      "planted_locator": "Ch. 17, ¶82–87",
+      "payoff_locator": "Ch. 17, ¶82–87",
+      "surface_claim": "Heathcliff says that Hindley drank himself to death behind barred doors.",
+      "textual_evidence": "Joseph mutters that the master was not dead when he left to fetch the doctor. Nelly cannot get the question out of her head.",
       "refs": [
         "wh-ch17"
       ],
@@ -323,16 +389,17 @@
     },
     {
       "id": "ep-heathcliff-origin",
-      "title": "Heathcliff’s disputed origin",
+      "title": "Where does Heathcliff come from?",
       "kind": "origin_gap",
-      "planted_locator": "Ch. 4, ¶35",
-      "payoff_locator": "Ch. 7, ¶31",
-      "surface_claim": "Nelly calls him a starving Liverpool orphan; later he dreams of royal ancestry.",
-      "textual_evidence": "Scholars weigh literal foundling against Old Earnshaw’s natural son or colonial outsider with no proof in text.",
+      "planted_locator": "Ch. 4, ¶37–40",
+      "payoff_locator": "Ch. 7, ¶31; Ch. 34, ¶35",
+      "surface_claim": "He is found in Liverpool, speaks a language nobody understands, and is called a gipsy, a Lascar and an American castaway.",
+      "textual_evidence": "Nelly tells him as a boy that his father may have been Emperor of China. When he is dead she still knows no name and no age to put on his stone.",
       "refs": [
         "wh-ch04",
+        "wh-ch06",
         "wh-ch07",
-        "wh-res-sanger"
+        "wh-ch34"
       ],
       "certainty": "disputed"
     }
@@ -340,97 +407,106 @@
   "hypotheses": [
     {
       "id": "foundling-outsider",
-      "label": "Liverpool foundling",
+      "label": "A child from nowhere",
       "default": true,
-      "note": "Reads Heathcliff literally as an unrelated orphan rescued in Liverpool.",
-      "locator": "Ch. 4",
+      "note": "Mr. Earnshaw tells the truth: he found the boy in the street and could not leave him there.",
+      "locator": "Ch. 4, ¶37–38",
       "refs": [
         "wh-ch04"
       ]
     },
     {
       "id": "earnshaw-bastard",
-      "label": "Illegitimate half-brother",
+      "label": "Mr. Earnshaw’s own son",
       "default": false,
-      "note": "Weighs the unproven scholarly conjecture that Old Earnshaw fathered him.",
-      "locator": "Ch. 4",
+      "note": "Then Heathcliff and Catherine would be brother and sister. Readers have suspected it. Nothing in the book proves it.",
+      "locator": "Ch. 4, ¶37–41",
       "refs": [
-        "wh-ch04",
-        "wh-res-sanger"
+        "wh-ch04"
       ]
     },
     {
       "id": "psychological-haunting",
-      "label": "Dream projection",
+      "label": "Lockwood dreams",
       "default": true,
-      "note": "Treats Lockwood’s window waif as a dream sparked by Catherine’s diary and storm.",
-      "locator": "Ch. 3",
+      "note": "He has read the names on the ledge and the diary, a fir branch scratches at the pane, and he has slept badly.",
+      "locator": "Ch. 3, ¶5–37",
       "refs": [
         "wh-ch03"
       ]
     },
     {
       "id": "literal-ghost",
-      "label": "Literal haunting",
+      "label": "She really comes",
       "default": false,
-      "note": "Reads the cold wrist and shepherd’s sighting beneath the Nab as genuine apparitions.",
-      "locator": "Ch. 3, 34",
+      "note": "The child knows the name Linton and says that it is twenty years. Heathcliff believes it at once.",
+      "locator": "Ch. 3, ¶35–57",
       "refs": [
-        "wh-ch03",
-        "wh-ch34"
+        "wh-ch03"
       ]
     }
   ],
   "systems_and_motifs": [
     {
       "id": "motif-weather-windows",
-      "name": "Weather, glass & thresholds",
+      "name": "Windows",
       "category": "atmosphere",
-      "textual_mechanics": "Locked doors, soldered lattices, and storm-driven panes mark every crossing between sheltered calm and wild passion.",
-      "material_and_emblem_description": "Leaded casements brushed by fir boughs, carved stone doorways, and heavy oak shutters.",
-      "locator": "Ch. 1, 3, 6, 34",
+      "textual_mechanics": "Again and again somebody stands outside in the dark and looks in, or somebody inside wants to get out. The glass is broken twice.",
+      "material_and_emblem_description": "Small lattices set deep in dark stone, a fir branch at the pane, frost, snow and rain on the sill.",
+      "locator": "Ch. 3, ¶26–57; Ch. 6, ¶7; Ch. 12, ¶33–44; Ch. 16, ¶19; Ch. 17, ¶35–41; Ch. 28, ¶38; Ch. 34, ¶64",
       "refs": [
-        "wh-ch01",
         "wh-ch03",
         "wh-ch06",
-        "wh-ch34"
+        "wh-ch12",
+        "wh-ch16",
+        "wh-ch17",
+        "wh-ch28",
+        "wh-ch34",
+        "wh-res-van-ghent"
       ]
     },
     {
       "id": "motif-dogs-guards",
-      "name": "Watchdogs & hostile greetings",
+      "name": "Dogs",
       "category": "material_emblem",
-      "textual_mechanics": "Pointer packs at the Heights and bulldog Skulker at the Grange mirror territorial rivalry.",
-      "material_and_emblem_description": "Shaggy sheep-dogs under hearth chairs, pointer pups, guarded stone thresholds.",
-      "locator": "Ch. 1-2, 6, 12",
+      "textual_mechanics": "Both houses set dogs on strangers. One of them changes Catherine’s life when it takes her by the ankle.",
+      "material_and_emblem_description": "Pointers under the dresser, two shaggy beasts at the kitchen door, the bulldog Skulker, the little dog Fanny.",
+      "locator": "Ch. 1, ¶13–20; Ch. 2, ¶69; Ch. 6, ¶9; Ch. 12, ¶62; Ch. 13, ¶66",
       "refs": [
         "wh-ch01",
         "wh-ch02",
-        "wh-ch06"
+        "wh-ch06",
+        "wh-ch12",
+        "wh-ch13"
       ]
     },
     {
       "id": "motif-names-hair",
-      "name": "Repeated names & hair locks",
+      "name": "Names, eyes and hair",
       "category": "lineage",
-      "textual_mechanics": "Shared names (Catherine, Hareton, Heathcliff, Linton) bind two generations inside one house.",
-      "material_and_emblem_description": "Scratched oak ledge signatures, carved lintel lettering, intertwined gold-locket curls.",
-      "locator": "Ch. 1, 3, 16, 24",
+      "textual_mechanics": "There are two Catherines, two Haretons and two Heathcliffs, and Linton is both a surname and a first name. Dark eyes go with the Earnshaws and fair hair with the Lintons.",
+      "material_and_emblem_description": "Three names scratched into the paint of a window ledge, a name in stone over a door, two locks of hair twisted together.",
+      "locator": "Ch. 1, ¶12; Ch. 3, ¶5; Ch. 4, ¶40; Ch. 16, ¶19; Ch. 17, ¶63; Ch. 33, ¶44",
       "refs": [
         "wh-ch01",
         "wh-ch03",
+        "wh-ch04",
         "wh-ch16",
-        "wh-ch24"
-      ]
+        "wh-ch17",
+        "wh-ch33",
+        "wh-res-sanger"
+      ],
+      "note": "Catherine, her brother Hindley, his son Hareton and her daughter Cathy have the same dark eyes. When she is dead, they look at Heathcliff out of the other three."
     },
     {
       "id": "motif-property-law",
-      "name": "Pre-1837 English property law",
+      "name": "Who owns the houses",
       "category": "legal_system",
-      "textual_mechanics": "Mortgage foreclosure, tail-male settlement, coverture, minor incapacity, and intestacy steer the plot cleanly.",
-      "material_and_emblem_description": "Wax-sealed parchment deeds, estate books replaced with simple title papers, lawyer’s satchel.",
-      "locator": "Ch. 17, 28, 30, 34",
+      "textual_mechanics": "A lender takes one house. The other goes round Cathy to a dying boy, because old Mr. Linton preferred sons. C. P. Sanger showed that the law in the book is right almost everywhere.",
+      "material_and_emblem_description": "A mortgage, a settlement, two wills that come too late, and one that is never written.",
+      "locator": "Ch. 16, ¶2; Ch. 17, ¶83–93; Ch. 28, ¶29–36; Ch. 30, ¶20; Ch. 34, ¶52",
       "refs": [
+        "wh-ch16",
         "wh-ch17",
         "wh-ch28",
         "wh-ch30",
@@ -442,17 +518,15 @@
   "items": [
     {
       "id": "item-wh-mortgage",
-      "name": "Heights mortgage",
-      "title": "Heights mortgage",
-      "text": "Hindley pledges every yard to Heathcliff.",
+      "name": "The mortgage",
+      "title": "The mortgage",
+      "text": "Hindley’s land, yard by yard, for money to play with.",
       "category": "deed",
-      "hypothesis_ids": [
-        "foundling-outsider"
-      ],
-      "note": "Foreclosure delivers Wuthering Heights legally upon Hindley’s death.",
-      "locator": "Ch. 17",
+      "note": "When Hindley dies there is nothing left for his son.",
+      "locator": "Ch. 17, ¶83–93",
       "refs": [
-        "wh-ch17"
+        "wh-ch17",
+        "wh-res-sanger"
       ],
       "work_ids": [
         "wuthering-heights"
@@ -460,17 +534,15 @@
     },
     {
       "id": "item-grange-entail",
-      "name": "Grange entail",
-      "title": "Grange entail",
-      "text": "Tail-male settlement passes through Isabella.",
+      "name": "Old Mr. Linton’s settlement",
+      "title": "Old Mr. Linton’s settlement",
+      "text": "The Grange goes to a son. If there is none, it goes to Isabella.",
       "category": "settlement",
-      "hypothesis_ids": [
-        "foundling-outsider"
-      ],
-      "note": "Edgar’s death activates the entail before Green arrives.",
-      "locator": "Ch. 28",
+      "note": "So Edgar’s only daughter is left out from the day she is born.",
+      "locator": "Ch. 16, ¶2",
       "refs": [
-        "wh-ch28"
+        "wh-ch16",
+        "wh-res-sanger"
       ],
       "work_ids": [
         "wuthering-heights"
@@ -478,15 +550,15 @@
     },
     {
       "id": "item-testament",
-      "name": "Testament diary",
-      "title": "Testament diary",
-      "text": "Faded marginalia on the box-bed ledge.",
+      "name": "Catherine’s Testament",
+      "title": "Catherine’s Testament",
+      "text": "A child’s diary in the margins of a holy book.",
       "category": "manuscript",
       "hypothesis_ids": [
         "psychological-haunting"
       ],
-      "note": "Plants Catherine’s names inside Lockwood’s mind before sleep.",
-      "locator": "Ch. 3",
+      "note": "It lies on the shelf beside the oak bed and smells of the calf-skin that Lockwood’s candle has burnt.",
+      "locator": "Ch. 3, ¶5–16",
       "refs": [
         "wh-ch03"
       ],
@@ -496,15 +568,12 @@
     },
     {
       "id": "item-gold-locket",
-      "name": "Gold locket",
-      "title": "Gold locket",
-      "text": "Light and dark curls buried together.",
+      "name": "The locket",
+      "title": "The locket",
+      "text": "One fair lock and one black lock, twisted together.",
       "category": "keepsake",
-      "hypothesis_ids": [
-        "literal-ghost"
-      ],
-      "note": "Unites Edgar and Heathcliff silently inside Catherine’s coffin.",
-      "locator": "Ch. 16",
+      "note": "Heathcliff has thrown Edgar’s hair out. Nelly puts it back beside his.",
+      "locator": "Ch. 16, ¶19",
       "refs": [
         "wh-ch16"
       ],
@@ -513,16 +582,28 @@
       ]
     },
     {
-      "id": "item-cathy-letters",
-      "name": "Secret letters",
-      "title": "Secret letters",
-      "text": "Intercepted and burned in the grate.",
-      "category": "letters",
-      "hypothesis_ids": [
-        "foundling-outsider"
+      "id": "item-gold-case",
+      "name": "Cathy’s gold case",
+      "title": "Cathy’s gold case",
+      "text": "Her mother on one side and her father on the other.",
+      "category": "keepsake",
+      "note": "She wears it round her neck at the Heights. When Linton wants it she breaks it in two and hides one half. Heathcliff crushes that half, her father’s picture, under his foot.",
+      "locator": "Ch. 28, ¶19",
+      "refs": [
+        "wh-ch28"
       ],
-      "note": "Forces Cathy’s later clandestine rides across snow.",
-      "locator": "Ch. 21",
+      "work_ids": [
+        "wuthering-heights"
+      ]
+    },
+    {
+      "id": "item-cathy-letters",
+      "name": "The letters in the drawer",
+      "title": "The letters in the drawer",
+      "text": "A bundle of Linton’s love-letters, tied in a handkerchief.",
+      "category": "letters",
+      "note": "Nelly burns them one after another while Cathy watches.",
+      "locator": "Ch. 21, ¶99–119",
       "refs": [
         "wh-ch21"
       ],
@@ -534,15 +615,28 @@
       "id": "item-linton-will",
       "name": "Linton’s will",
       "title": "Linton’s will",
-      "text": "Personalty willed under father’s pressure.",
+      "text": "Everything that can be moved, for his father.",
       "category": "will",
-      "hypothesis_ids": [
-        "foundling-outsider"
-      ],
-      "note": "Completes Heathcliff’s control over Thrushcross Grange goods.",
-      "locator": "Ch. 30",
+      "note": "He is not old enough to leave land.",
+      "locator": "Ch. 30, ¶20",
       "refs": [
-        "wh-ch30"
+        "wh-ch30",
+        "wh-res-sanger"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ]
+    },
+    {
+      "id": "item-white-parcel",
+      "name": "The book in white paper",
+      "title": "The book in white paper",
+      "text": "Tied with a bit of ribbon, for Mr. Hareton Earnshaw.",
+      "category": "book",
+      "note": "If he takes it, she will teach him to read it. If he will not, she will never tease him again.",
+      "locator": "Ch. 32, ¶72–79",
+      "refs": [
+        "wh-ch32"
       ],
       "work_ids": [
         "wuthering-heights"

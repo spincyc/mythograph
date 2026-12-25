@@ -1,110 +1,113 @@
 {
   "version": 2,
-  "calendar_basis": "Internal age and interval chronology (1757-1803) reconstructed by C. P. Sanger around the five printed years 1500, 1777, 1778, 1801, and 1802.",
-  "uncertainty_note": "Dates outside those five printed numbers carry derived labels; planned New Year’s Day 1803 marriage stays unperformed at the close.",
-  "travel_note": "Compare reading order against true story order to untangle nested diaries, letters, and frame pauses.",
+  "calendar_basis": "Emily Brontë prints few dates: 1500 over the door, 1801 and 1802 as the first words of two chapters, and the summer of 1778. All the others follow from ages, months, weekdays and spans of time in the text, as C. P. Sanger showed in 1926.",
+  "uncertainty_note": "Where the text gives only a season, only the season stands here. The weekdays of March 1784 are the book’s own. In the real year 20 March was a Saturday.",
+  "travel_note": "Lockwood comes in at the end of the story and hears the beginning by the fire. The book opens in November 1801 and goes back thirty years.",
   "refs": [
     "wh-ch01",
     "wh-ch07",
-    "wh-ch08",
     "wh-ch32",
-    "wh-ch34",
-    "wh-res-sanger"
+    "wh-res-sanger",
+    "wh-res-daley"
   ],
   "calendar_seams": [
     {
       "id": "seam-printed-years",
-      "title": "Only five years printed explicitly",
-      "description": "Printed year digits are solely 1500 (lintel), 1777/1778 (Ch. 7-8), 1801 (Ch. 1), and 1802 (Ch. 32); every other date relies on age and interval math.",
+      "title": "Few dates are printed",
+      "description": "The year 1500 over the door, 1801 and 1802 at the head of two chapters, and the summer of 1778. Every other date has to be worked out.",
       "certainty": "canonical",
-      "locator": "Ch. 1, 7-8, 32",
+      "locator": "Ch. 1, ¶2, 12; Ch. 7, ¶61; Ch. 32, ¶2",
       "refs": [
         "wh-ch01",
         "wh-ch07",
-        "wh-ch08",
         "wh-ch32",
         "wh-res-sanger"
       ]
     },
     {
       "id": "seam-twenty-vs-twentyfive",
-      "title": "Ghost twenty vs diary twenty-five",
-      "description": "The window waif says she wandered twenty years, while Catherine’s Testament diary dates back a quarter century.",
+      "title": "Twenty years, or seventeen",
+      "description": "The child at the window says that it has been lost for twenty years. Catherine has been dead for seventeen and a half, and her diary is older than that.",
       "certainty": "canonical",
-      "locator": "Ch. 3, ¶7, 37",
+      "locator": "Ch. 3, ¶7, 37; Ch. 16, ¶2",
       "refs": [
-        "wh-ch03"
-      ]
-    },
-    {
-      "id": "seam-parlour-vs-stairs",
-      "title": "Parlour floor vs stairs seam",
-      "description": "Catherine’s Grange recovery room sits level with the parlour in Ch. 13, yet characters climb stairs to reach her in Ch. 15.",
-      "certainty": "canonical",
-      "locator": "Ch. 13, ¶7; Ch. 15, ¶4, 34, 43",
-      "refs": [
-        "wh-ch13",
-        "wh-ch15"
+        "wh-ch03",
+        "wh-ch16",
+        "wh-res-sanger"
       ]
     },
     {
       "id": "seam-hareton-two-years",
-      "title": "Hareton’s compressed two years",
-      "description": "Nelly claims Hareton gained two years between July at age thirteen and March at age sixteen—about two years eight months.",
+      "title": "Hareton’s two years",
+      "description": "Nelly says that Cathy finds Hareton two years older and stronger. Between the two meetings lie two years and eight months.",
       "certainty": "canonical",
-      "locator": "Ch. 21, ¶20",
+      "locator": "Ch. 18, ¶22; Ch. 21, ¶20",
       "refs": [
+        "wh-ch18",
         "wh-ch21"
       ]
     },
     {
       "id": "seam-zillah-fortnight",
-      "title": "Zillah’s fortnight vs month",
-      "description": "Zillah remembers Cathy staying upstairs a fortnight while Cathy herself cries she suffered over a month.",
+      "title": "A fortnight upstairs",
+      "description": "Zillah says that Cathy stayed upstairs for a fortnight after Linton’s death.",
       "certainty": "canonical",
       "locator": "Ch. 30, ¶19",
       "refs": [
         "wh-ch30"
+      ]
+    },
+    {
+      "id": "seam-moon-1801",
+      "title": "The moon keeps other years",
+      "description": "A harvest moon stands high at three in the morning when Edgar dies, and there is no moon on the night when Isabella elopes. Neither fits the real almanac for 1801 or 1784. Both fit 1827 and 1826, when Emily was a child.",
+      "certainty": "inferred",
+      "locator": "Ch. 12, ¶35; Ch. 28, ¶31",
+      "refs": [
+        "wh-ch12",
+        "wh-ch28",
+        "wh-res-daley",
+        "wh-res-moon"
       ]
     }
   ],
   "eras": [
     {
       "id": "era-earnshaw-youth",
-      "label": "Foundling & Youth",
-      "dates": "1757-1776",
+      "label": "The Child from Liverpool",
+      "dates": "1757–1777",
       "kind": "era",
       "t0": 1757,
       "t1": 1777
     },
     {
       "id": "era-fracture",
-      "label": "Exile & Betrayal",
-      "dates": "1777-1783",
+      "label": "Savages, and a Young Lady",
+      "dates": "1777–1783",
       "kind": "era",
       "t0": 1777,
       "t1": 1783
     },
     {
       "id": "era-climax",
-      "label": "Return & Mortgage",
-      "dates": "1783-1785",
+      "label": "He Comes Back",
+      "dates": "1783–1784",
       "kind": "era",
       "t0": 1783,
       "t1": 1785
     },
     {
       "id": "era-second-gen",
-      "label": "Second Generation",
-      "dates": "1785-1801",
+      "label": "The Children’s Turn",
+      "dates": "1784–1801",
       "kind": "era",
       "t0": 1785,
       "t1": 1801.8
     },
     {
       "id": "era-frame-reckoning",
-      "label": "Frame & Reckoning",
-      "dates": "1801-1803",
+      "label": "The Winter of the Telling",
+      "dates": "1801–1803",
       "kind": "era",
       "t0": 1801.8,
       "t1": 1803.2
@@ -113,39 +116,39 @@
   "tracks": [
     {
       "id": "lockwood-frame",
-      "label": "Lockwood Frame",
+      "label": "What Lockwood sees",
       "kind": "frame"
     },
     {
       "id": "nelly-history",
-      "label": "Nelly’s History",
+      "label": "What Nelly sees",
       "kind": "narration"
     },
     {
       "id": "embedded-letters",
-      "label": "Diaries & Letters",
+      "label": "Told by others, or written down",
       "kind": "document"
     },
     {
       "id": "earnshaw-heights",
-      "label": "Heights Estate",
+      "label": "At the Heights",
       "kind": "estate"
     },
     {
       "id": "linton-grange",
-      "label": "Grange Estate",
+      "label": "At the Grange",
       "kind": "estate"
     }
   ],
   "spans": [
     {
       "id": "span-heathcliff-exile",
-      "label": "Heathcliff’s 3-year absence",
+      "label": "Heathcliff is away",
       "t0": 1780.6,
       "t1": 1783.7,
       "kind": "absence",
-      "note": "Unrecorded years during which Heathcliff gains fortune and gentleman’s bearing.",
-      "locator": "Ch. 9-10",
+      "note": "Three years. Nobody ever learns where he was or how he came by his money.",
+      "locator": "Ch. 9, ¶105; Ch. 10, ¶14–62",
       "refs": [
         "wh-ch09",
         "wh-ch10"
@@ -157,14 +160,14 @@
     },
     {
       "id": "span-nelly-grange",
-      "label": "Nelly’s 18 years at Grange",
+      "label": "Nelly at the Grange",
       "t0": 1783.3,
       "t1": 1802.1,
       "kind": "service",
-      "note": "Spans Edgar’s marriage, Cathy’s youth, and recall to the Heights in early 1802.",
-      "locator": "Ch. 4, 9, 32",
+      "note": "She goes there with the bride and stays eighteen years.",
+      "locator": "Ch. 9, ¶127; Ch. 32, ¶42",
       "refs": [
-        "wh-ch04",
+        "wh-ch09",
         "wh-ch32"
       ],
       "track_id": "nelly-history",
@@ -174,12 +177,12 @@
     },
     {
       "id": "span-cathy-shelter",
-      "label": "Cathy’s 12 sheltered years",
+      "label": "Cathy inside the park",
       "t0": 1784.2,
       "t1": 1797.5,
       "kind": "childhood",
-      "note": "Edgar keeps young Cathy inside the two-mile walled park without visiting the Heights.",
-      "locator": "Ch. 18",
+      "note": "Twelve quiet years, which Nelly calls the happiest of her life.",
+      "locator": "Ch. 18, ¶2",
       "refs": [
         "wh-ch18"
       ],
@@ -190,14 +193,16 @@
     },
     {
       "id": "span-lockwood-lease",
-      "label": "Lockwood’s Grange tenancy",
-      "t0": 1801.85,
-      "t1": 1802.75,
+      "label": "Lockwood’s year",
+      "t0": 1801.86,
+      "t1": 1802.72,
       "kind": "frame",
-      "note": "Covers autumn storm, winter illness, spring departure, and September 1802 epilogue.",
-      "locator": "Ch. 1-34",
+      "note": "One storm, a long illness, a flight to London and one evening in September.",
+      "locator": "Ch. 1, ¶2; Ch. 10, ¶2; Ch. 31, ¶39–41; Ch. 32, ¶2–14",
       "refs": [
         "wh-ch01",
+        "wh-ch10",
+        "wh-ch31",
         "wh-ch32"
       ],
       "track_id": "lockwood-frame",
@@ -207,15 +212,14 @@
     },
     {
       "id": "span-planned-reunion",
-      "label": "Planned 1803 marriage",
+      "label": "The wedding is still to come",
       "t0": 1802.72,
-      "t1": 1803.05,
+      "t1": 1803.01,
       "kind": "future",
-      "note": "Scheduled New Year’s Day 1803 union restoring both estates to Hareton and Cathy.",
-      "locator": "Ch. 34",
+      "note": "Cathy and Hareton are to be married on New Year’s Day and to live at the Grange.",
+      "locator": "Ch. 34, ¶75–77",
       "refs": [
-        "wh-ch34",
-        "wh-res-sanger"
+        "wh-ch34"
       ],
       "track_id": "earnshaw-heights",
       "work_ids": [
@@ -226,11 +230,11 @@
   "events": [
     {
       "id": "ev-34",
-      "name": "Lockwood rents Grange",
+      "name": "The new tenant pays a call",
       "reading_order": 1,
-      "story_order": 34,
-      "calendar_date": "Nov 1801 (printed)",
-      "t": 1801.85,
+      "story_order": 45,
+      "calendar_date": "November 1801",
+      "t": 1801.86,
       "era_id": "era-frame-reckoning",
       "track_id": "lockwood-frame",
       "kind": "frame",
@@ -250,19 +254,60 @@
         }
       ],
       "major": true,
-      "note": "Lockwood rides up to the 1500 carved door and meets Heathcliff and the dogs.",
-      "locator": "Ch. 1",
+      "note": "Lockwood has rented the Grange to be alone. He rides up to see his landlord, reads the date over the door, and is attacked by the dogs in the main room.",
+      "locator": "Ch. 1, ¶2–28",
       "refs": [
-        "wh-ch01"
+        "wh-ch01",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-34"
     },
     {
-      "id": "ev-35",
-      "name": "Blizzard & ghost window",
+      "id": "ev-07",
+      "name": "Catherine writes in her Testament",
       "reading_order": 2,
-      "story_order": 35,
-      "calendar_date": "Nov 1801 (printed)",
+      "story_order": 7,
+      "calendar_date": "A wet Sunday in November 1777",
+      "t": 1777.86,
+      "era_id": "era-fracture",
+      "track_id": "embedded-letters",
+      "kind": "document",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "catherine-earnshaw"
+        },
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "hindley-earnshaw"
+        },
+        {
+          "entity_id": "frances-earnshaw"
+        },
+        {
+          "entity_id": "joseph"
+        }
+      ],
+      "major": true,
+      "note": "Joseph preaches to the children in the cold garret while Hindley and his wife sit by the fire. Catherine puts it all down in the margins of a book, and then they run out on the moor.",
+      "locator": "Ch. 3, ¶7–16",
+      "refs": [
+        "wh-ch03",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-07"
+    },
+    {
+      "id": "ev-35",
+      "name": "The hand at the broken pane",
+      "reading_order": 3,
+      "story_order": 46,
+      "calendar_date": "A night in November 1801",
       "t": 1801.88,
       "era_id": "era-frame-reckoning",
       "track_id": "lockwood-frame",
@@ -299,8 +344,8 @@
         }
       ],
       "major": true,
-      "note": "Snowbound overnight, Lockwood dreams of Jabez Branderham and grips a weeping child’s wrist.",
-      "locator": "Ch. 2-3",
+      "note": "Snow keeps Lockwood at the Heights. In the oak bed he dreams that he breaks the window to stop a fir branch tapping, and that a small cold hand takes hold of his. Heathcliff tears the lattice open and begs her to come in.",
+      "locator": "Ch. 2, ¶2–86; Ch. 3, ¶26–57",
       "refs": [
         "wh-ch02",
         "wh-ch03"
@@ -308,52 +353,12 @@
       "scene_id": "scn-ev-35"
     },
     {
-      "id": "ev-07",
-      "name": "Testament marginalia",
-      "reading_order": 3,
-      "story_order": 7,
-      "calendar_date": "Nov 1777 (derived)",
-      "t": 1777.88,
-      "era_id": "era-fracture",
-      "track_id": "embedded-letters",
-      "kind": "document",
-      "certainty": "canonical",
-      "work_ids": [
-        "wuthering-heights"
-      ],
-      "people": [
-        {
-          "entity_id": "catherine-earnshaw"
-        },
-        {
-          "entity_id": "heathcliff"
-        },
-        {
-          "entity_id": "hindley-earnshaw"
-        },
-        {
-          "entity_id": "frances-earnshaw"
-        },
-        {
-          "entity_id": "joseph"
-        }
-      ],
-      "major": true,
-      "note": "Locked inside Catherine’s old book roughly twenty-five years before 1801, recounting Joseph’s rainy garret sermon.",
-      "locator": "Ch. 3",
-      "refs": [
-        "wh-ch03",
-        "wh-res-sanger"
-      ],
-      "scene_id": "scn-ev-07"
-    },
-    {
       "id": "ev-01",
-      "name": "Hindley Earnshaw born",
+      "name": "Hindley Earnshaw is born",
       "reading_order": 4,
       "story_order": 1,
-      "calendar_date": "1757 (derived)",
-      "t": 1757.4,
+      "calendar_date": "Summer 1757",
+      "t": 1757.6,
       "era_id": "era-earnshaw-youth",
       "track_id": "earnshaw-heights",
       "kind": "birth",
@@ -373,8 +378,8 @@
         }
       ],
       "major": false,
-      "note": "Earliest generation-two anchor derived from Hindley dying aged twenty-seven in 1784.",
-      "locator": "Ch. 4, 17",
+      "note": "He is fourteen when Heathcliff comes and barely twenty-seven when he dies. Nelly is born in the same year.",
+      "locator": "Ch. 4, ¶39; Ch. 17, ¶81",
       "refs": [
         "wh-ch04",
         "wh-ch17",
@@ -383,46 +388,12 @@
       "scene_id": "scn-ev-01"
     },
     {
-      "id": "ev-02",
-      "name": "Edgar Linton born",
-      "reading_order": 5,
-      "story_order": 2,
-      "calendar_date": "1762 (derived)",
-      "t": 1762.4,
-      "era_id": "era-earnshaw-youth",
-      "track_id": "linton-grange",
-      "kind": "birth",
-      "certainty": "inferred",
-      "work_ids": [
-        "wuthering-heights"
-      ],
-      "people": [
-        {
-          "entity_id": "edgar-linton"
-        },
-        {
-          "entity_id": "old-mr-linton"
-        },
-        {
-          "entity_id": "old-mrs-linton"
-        }
-      ],
-      "major": false,
-      "note": "Derived from Nelly’s statement that Edgar could still live to sixty twenty years past 1800.",
-      "locator": "Ch. 22",
-      "refs": [
-        "wh-ch22",
-        "wh-res-sanger"
-      ],
-      "scene_id": "scn-ev-02"
-    },
-    {
       "id": "ev-03",
-      "name": "Catherine Earnshaw born",
-      "reading_order": 6,
+      "name": "Catherine Earnshaw is born",
+      "reading_order": 5,
       "story_order": 3,
-      "calendar_date": "c. 1765 (derived)",
-      "t": 1765.4,
+      "calendar_date": "Summer 1765",
+      "t": 1765.6,
       "era_id": "era-earnshaw-youth",
       "track_id": "earnshaw-heights",
       "kind": "birth",
@@ -441,22 +412,22 @@
           "entity_id": "old-mrs-earnshaw"
         }
       ],
-      "major": true,
-      "note": "Calculated backward from age twelve in late 1777 and nineteen at death in March 1784.",
-      "locator": "Ch. 4, 6",
+      "major": false,
+      "note": "She is not yet six when her father walks to Liverpool, and she never lives to be nineteen.",
+      "locator": "Ch. 4, ¶35; Ch. 8, ¶16",
       "refs": [
         "wh-ch04",
-        "wh-ch06",
+        "wh-ch08",
         "wh-res-sanger"
       ],
       "scene_id": "scn-ev-03"
     },
     {
       "id": "ev-04",
-      "name": "Heathcliff brought from Liverpool",
-      "reading_order": 7,
+      "name": "A child from Liverpool",
+      "reading_order": 6,
       "story_order": 4,
-      "calendar_date": "1771 (derived)",
+      "calendar_date": "The beginning of harvest, 1771",
       "t": 1771.6,
       "era_id": "era-earnshaw-youth",
       "track_id": "earnshaw-heights",
@@ -483,11 +454,15 @@
         },
         {
           "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "first-heathcliff",
+          "role": "mentioned"
         }
       ],
       "major": true,
-      "note": "Old Mr. Earnshaw walks sixty miles each way and brings home a starving unnamed child.",
-      "locator": "Ch. 4",
+      "note": "Mr. Earnshaw comes home at eleven at night after three days on foot. The fiddle for Hindley is crushed and Catherine’s whip is lost. Out of his coat comes a black-haired child.",
+      "locator": "Ch. 4, ¶35–40",
       "refs": [
         "wh-ch04",
         "wh-res-sanger"
@@ -496,11 +471,11 @@
     },
     {
       "id": "ev-05",
-      "name": "Mrs. Earnshaw dies; college",
-      "reading_order": 8,
+      "name": "Mrs. Earnshaw dies",
+      "reading_order": 7,
       "story_order": 5,
-      "calendar_date": "1774 (derived)",
-      "t": 1774.5,
+      "calendar_date": "Spring 1773",
+      "t": 1773.4,
       "era_id": "era-earnshaw-youth",
       "track_id": "earnshaw-heights",
       "kind": "death",
@@ -526,20 +501,21 @@
         }
       ],
       "major": false,
-      "note": "Hindley is sent away after his mother’s death while Heathcliff dominates Earnshaw’s affection.",
-      "locator": "Ch. 4-5",
+      "note": "She has been dead for some time when old Mr. Earnshaw sends Hindley away to college, to have peace in the house.",
+      "locator": "Ch. 4, ¶43; Ch. 5, ¶2–4",
       "refs": [
         "wh-ch04",
-        "wh-ch05"
+        "wh-ch05",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-05"
     },
     {
       "id": "ev-06",
-      "name": "Old Earnshaw dies",
-      "reading_order": 9,
+      "name": "The old master dies by the fire",
+      "reading_order": 8,
       "story_order": 6,
-      "calendar_date": "Oct 1777 (printed anchor)",
+      "calendar_date": "A stormy evening in October 1777",
       "t": 1777.8,
       "era_id": "era-fracture",
       "track_id": "earnshaw-heights",
@@ -563,30 +539,24 @@
         },
         {
           "entity_id": "joseph"
-        },
-        {
-          "entity_id": "hindley-earnshaw"
-        },
-        {
-          "entity_id": "frances-earnshaw"
         }
       ],
       "major": true,
-      "note": "Hindley returns with secret bride Frances and demotes Heathcliff to farm labour.",
-      "locator": "Ch. 5-6",
+      "note": "Catherine leans against his knee and Heathcliff lies on the floor with his head in her lap. She wants to say good-night and finds that he is dead.",
+      "locator": "Ch. 5, ¶7–10",
       "refs": [
         "wh-ch05",
-        "wh-ch06"
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-06"
     },
     {
       "id": "ev-08",
-      "name": "Grange window raid",
-      "reading_order": 10,
+      "name": "Two children at the Grange window",
+      "reading_order": 9,
       "story_order": 8,
-      "calendar_date": "Nov 1777 (derived)",
-      "t": 1777.91,
+      "calendar_date": "A Sunday evening in November 1777",
+      "t": 1777.89,
       "era_id": "era-fracture",
       "track_id": "linton-grange",
       "kind": "turning-point",
@@ -618,21 +588,21 @@
         }
       ],
       "major": true,
-      "note": "Bulldog Skulker bites Catherine beneath the crimson parlour; she stays five weeks inside.",
-      "locator": "Ch. 6-7",
+      "note": "They stand on the ledge and look into a crimson room where Edgar and Isabella are crying over a little dog. The bulldog takes Catherine by the ankle. She is carried in, and he is sent away.",
+      "locator": "Ch. 6, ¶7–14",
       "refs": [
         "wh-ch06",
-        "wh-ch07"
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-08"
     },
     {
       "id": "ev-09",
-      "name": "Christmas flogging & vow",
-      "reading_order": 11,
+      "name": "A young lady comes home",
+      "reading_order": 10,
       "story_order": 9,
-      "calendar_date": "Dec 1777 (derived)",
-      "t": 1777.97,
+      "calendar_date": "Christmas 1777",
+      "t": 1777.98,
       "era_id": "era-fracture",
       "track_id": "nelly-history",
       "kind": "conflict",
@@ -664,19 +634,20 @@
         }
       ],
       "major": true,
-      "note": "Clean Heathcliff is locked in the garret and vows to settle scores with Hindley.",
-      "locator": "Ch. 7",
+      "note": "After five weeks Catherine gets down from a black pony in silk and feathers. On Christmas Day Heathcliff throws hot apple sauce at Edgar, is flogged and locked up in the garret, and swears to pay Hindley back.",
+      "locator": "Ch. 7, ¶2–46",
       "refs": [
-        "wh-ch07"
+        "wh-ch07",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-09"
     },
     {
       "id": "ev-10",
-      "name": "Hareton Earnshaw born",
-      "reading_order": 12,
+      "name": "Hareton is born in the hay time",
+      "reading_order": 11,
       "story_order": 10,
-      "calendar_date": "June 1778 (printed)",
+      "calendar_date": "A morning in June 1778",
       "t": 1778.45,
       "era_id": "era-fracture",
       "track_id": "earnshaw-heights",
@@ -703,19 +674,20 @@
         }
       ],
       "major": true,
-      "note": "Explicit 1777-1778 text hinge marks the arrival of the rightful yeoman heir.",
-      "locator": "Ch. 8",
+      "note": "Nelly is raking in a far field when a girl comes running to tell her. The doctor says that the mother will not live to see the winter out.",
+      "locator": "Ch. 8, ¶2–8",
       "refs": [
-        "wh-ch08"
+        "wh-ch08",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-10"
     },
     {
       "id": "ev-11",
-      "name": "Frances dies; Hindley falls",
-      "reading_order": 13,
+      "name": "Frances dies",
+      "reading_order": 12,
       "story_order": 11,
-      "calendar_date": "Late 1778 (derived)",
+      "calendar_date": "Late in 1778",
       "t": 1778.85,
       "era_id": "era-fracture",
       "track_id": "earnshaw-heights",
@@ -742,20 +714,58 @@
         }
       ],
       "major": false,
-      "note": "Hindley rejects Kenneth’s warning until consumption kills Frances, plunging him into drink.",
-      "locator": "Ch. 8",
+      "note": "She says that she will be up tomorrow, coughs, and is dead. Hindley neither weeps nor prays. He curses, and begins to drink.",
+      "locator": "Ch. 8, ¶12–14",
       "refs": [
-        "wh-ch08"
+        "wh-ch08",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-11"
     },
     {
-      "id": "ev-12",
-      "name": "Kitchen eavesdrop & flight",
-      "reading_order": 14,
+      "id": "ev-44",
+      "name": "The child over the banister",
+      "reading_order": 13,
       "story_order": 12,
-      "calendar_date": "1780 (derived)",
-      "t": 1780.6,
+      "calendar_date": "A summer evening in 1780",
+      "t": 1780.58,
+      "era_id": "era-fracture",
+      "track_id": "earnshaw-heights",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "hindley-earnshaw"
+        },
+        {
+          "entity_id": "hareton-earnshaw"
+        },
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "nelly-dean"
+        }
+      ],
+      "major": true,
+      "note": "Hindley comes home raving drunk and holds his son over the stairs. A step below makes him turn, the child slips, and Heathcliff catches him.",
+      "locator": "Ch. 9, ¶2–14",
+      "refs": [
+        "wh-ch09",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-44"
+    },
+    {
+      "id": "ev-12",
+      "name": "He hears half of it",
+      "reading_order": 14,
+      "story_order": 13,
+      "calendar_date": "The same evening, 1780",
+      "t": 1780.581,
       "era_id": "era-fracture",
       "track_id": "nelly-history",
       "kind": "betrayal",
@@ -775,26 +785,58 @@
         },
         {
           "entity_id": "hareton-earnshaw"
-        },
-        {
-          "entity_id": "hindley-earnshaw"
         }
       ],
       "major": true,
-      "note": "Heathcliff overhears only half Catherine’s confession while Nelly stays silent; he vanishes three years.",
-      "locator": "Ch. 9",
+      "note": "In the kitchen Catherine says that it would degrade her to marry Heathcliff. He gets up from the bench behind the settle and goes. He does not hear her say that she is Heathcliff.",
+      "locator": "Ch. 9, ¶22–101",
       "refs": [
-        "wh-ch09"
+        "wh-ch09",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-12"
     },
     {
-      "id": "ev-13",
-      "name": "Old Lintons die of fever",
+      "id": "ev-47",
+      "name": "The storm over the Heights",
       "reading_order": 15,
-      "story_order": 13,
-      "calendar_date": "1780 (derived)",
-      "t": 1780.85,
+      "story_order": 14,
+      "calendar_date": "Midnight, the same night",
+      "t": 1780.582,
+      "era_id": "era-fracture",
+      "track_id": "earnshaw-heights",
+      "kind": "crisis",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "catherine-earnshaw"
+        },
+        {
+          "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "joseph"
+        }
+      ],
+      "major": true,
+      "note": "Wind and thunder split a tree, and it knocks down part of the chimney-stack. Catherine stands by the wall without a shawl and calls for him until she is soaked. In the morning she is ill.",
+      "locator": "Ch. 9, ¶105–117",
+      "refs": [
+        "wh-ch09",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-47"
+    },
+    {
+      "id": "ev-13",
+      "name": "The old Lintons die",
+      "reading_order": 16,
+      "story_order": 15,
+      "calendar_date": "Autumn 1780",
+      "t": 1780.8,
       "era_id": "era-fracture",
       "track_id": "linton-grange",
       "kind": "death",
@@ -814,26 +856,23 @@
         },
         {
           "entity_id": "edgar-linton"
-        },
-        {
-          "entity_id": "nelly-dean",
-          "role": "teller"
         }
       ],
       "major": false,
-      "note": "Mary and old Mr. Linton catch Catherine’s delirium fever, leaving Edgar master of the Grange.",
-      "locator": "Ch. 9",
+      "note": "They have taken Catherine to the Grange to get well. They catch her fever and die within a few days of each other.",
+      "locator": "Ch. 9, ¶124–125",
       "refs": [
-        "wh-ch09"
+        "wh-ch09",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-13"
     },
     {
       "id": "ev-14",
       "name": "Catherine marries Edgar",
-      "reading_order": 16,
-      "story_order": 14,
-      "calendar_date": "Apr 1783 (derived)",
+      "reading_order": 17,
+      "story_order": 16,
+      "calendar_date": "Spring 1783",
       "t": 1783.28,
       "era_id": "era-climax",
       "track_id": "linton-grange",
@@ -854,20 +893,21 @@
         }
       ],
       "major": true,
-      "note": "Held at Gimmerton Chapel; Nelly relocates to Thrushcross Grange as housekeeper.",
-      "locator": "Ch. 9",
+      "note": "He believes himself the happiest man alive as he leads her to Gimmerton Chapel. Nelly has to leave little Hareton and go with her to the Grange.",
+      "locator": "Ch. 9, ¶126–127; Ch. 25, ¶7",
       "refs": [
         "wh-ch09",
+        "wh-ch25",
         "wh-res-sanger"
       ],
       "scene_id": "scn-ev-14"
     },
     {
       "id": "ev-15",
-      "name": "Heathcliff returns transformed",
-      "reading_order": 17,
-      "story_order": 15,
-      "calendar_date": "Sept 1783 (derived)",
+      "name": "A stranger in the porch",
+      "reading_order": 18,
+      "story_order": 17,
+      "calendar_date": "A mellow evening in September 1783",
       "t": 1783.7,
       "era_id": "era-climax",
       "track_id": "nelly-history",
@@ -888,27 +928,25 @@
         },
         {
           "entity_id": "nelly-dean"
-        },
-        {
-          "entity_id": "hindley-earnshaw",
-          "role": "mentioned"
         }
       ],
       "major": true,
-      "note": "Arrives polished and monied at dusk, lodging at the Heights to play Hindley at cards.",
-      "locator": "Ch. 10",
+      "note": "The moon looks over the high wall of the court, and Nelly hears a voice that she knows. Upstairs husband and wife sit at the open window and look at the valley. Heathcliff has come back a gentleman.",
+      "locator": "Ch. 10, ¶13–40",
       "refs": [
-        "wh-ch10"
+        "wh-ch10",
+        "wh-res-sanger",
+        "wh-res-daley"
       ],
       "scene_id": "scn-ev-15"
     },
     {
       "id": "ev-16",
-      "name": "Library ambush & Isabella",
-      "reading_order": 18,
-      "story_order": 16,
-      "calendar_date": "Oct 1783 (derived)",
-      "t": 1783.82,
+      "name": "Isabella is laughed at",
+      "reading_order": 19,
+      "story_order": 18,
+      "calendar_date": "Autumn 1783",
+      "t": 1783.85,
       "era_id": "era-climax",
       "track_id": "linton-grange",
       "kind": "conflict",
@@ -931,21 +969,53 @@
         }
       ],
       "major": false,
-      "note": "Catherine mocks Isabella’s infatuation; Heathcliff quizzes Nelly on Grange inheritance.",
-      "locator": "Ch. 10-11",
+      "note": "Catherine tells Heathcliff in front of Isabella that the girl is in love with him. Isabella digs her nails into Catherine’s hand to get away. Heathcliff asks whether she is her brother’s heir.",
+      "locator": "Ch. 10, ¶64–102",
       "refs": [
         "wh-ch10",
-        "wh-ch11"
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-16"
     },
     {
+      "id": "ev-43",
+      "name": "The child with the flint",
+      "reading_order": 20,
+      "story_order": 19,
+      "calendar_date": "A frosty afternoon in January 1784",
+      "t": 1784.02,
+      "era_id": "era-climax",
+      "track_id": "nelly-history",
+      "kind": "mission",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "hareton-earnshaw"
+        }
+      ],
+      "major": false,
+      "note": "By the guide-post Nelly remembers how she and Hindley hid snail-shells there, and for a moment she sees him as a child. She goes up to the Heights and finds his son, who throws a stone at her and swears.",
+      "locator": "Ch. 11, ¶3–12",
+      "refs": [
+        "wh-ch11",
+        "wh-res-sanger",
+        "wh-res-daley"
+      ],
+      "scene_id": "scn-ev-43"
+    },
+    {
       "id": "ev-17",
-      "name": "Fever & Isabella elopes",
-      "reading_order": 19,
-      "story_order": 17,
-      "calendar_date": "Jan 1784 (derived)",
-      "t": 1784.06,
+      "name": "Feathers, and an open window",
+      "reading_order": 21,
+      "story_order": 20,
+      "calendar_date": "A night without a moon in January 1784",
+      "t": 1784.04,
       "era_id": "era-climax",
       "track_id": "linton-grange",
       "kind": "crisis",
@@ -974,21 +1044,23 @@
         }
       ],
       "major": true,
-      "note": "After Edgar bans Heathcliff, Catherine enters winter delirium while Isabella slips away by night.",
-      "locator": "Ch. 11-12",
+      "note": "After three days without food Catherine pulls the feathers out of her pillow and names the birds. She leans out into the frost and thinks that she sees her candle at the Heights. In the same night Isabella runs away with Heathcliff.",
+      "locator": "Ch. 12, ¶12–78",
       "refs": [
-        "wh-ch11",
-        "wh-ch12"
+        "wh-ch12",
+        "wh-res-sanger",
+        "wh-res-daley",
+        "wh-res-moon"
       ],
       "scene_id": "scn-ev-17"
     },
     {
       "id": "ev-18",
-      "name": "Isabella’s nested letter",
-      "reading_order": 20,
-      "story_order": 18,
-      "calendar_date": "Feb 1784 (derived)",
-      "t": 1784.14,
+      "name": "Isabella’s letter",
+      "reading_order": 22,
+      "story_order": 21,
+      "calendar_date": "The middle of March 1784",
+      "t": 1784.2,
       "era_id": "era-climax",
       "track_id": "embedded-letters",
       "kind": "document",
@@ -1014,20 +1086,21 @@
         }
       ],
       "major": true,
-      "note": "First-person account exposing Hindley’s knife-pistol hatred and Heathcliff’s cold brutality.",
-      "locator": "Ch. 13",
+      "note": "She asks Nelly whether Mr. Heathcliff is a man. She has found dust, a snarling child, a man with a pistol that has a knife on it, and no bed.",
+      "locator": "Ch. 13, ¶10–67",
       "refs": [
-        "wh-ch13"
+        "wh-ch13",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-18"
     },
     {
       "id": "ev-19",
-      "name": "Nelly visits Heights",
-      "reading_order": 21,
-      "story_order": 19,
-      "calendar_date": "Mar 1784 (derived)",
-      "t": 1784.18,
+      "name": "Nelly carries a message",
+      "reading_order": 23,
+      "story_order": 22,
+      "calendar_date": "The day after the letter",
+      "t": 1784.203,
       "era_id": "era-climax",
       "track_id": "nelly-history",
       "kind": "mission",
@@ -1047,20 +1120,21 @@
         }
       ],
       "major": false,
-      "note": "Finds squalid Isabella trapped and takes Heathcliff’s short letter for Catherine.",
-      "locator": "Ch. 14",
+      "note": "Isabella sits there unwashed and without hope, and Heathcliff looks like a born gentleman. He makes Nelly take a letter to Catherine.",
+      "locator": "Ch. 14, ¶2–43",
       "refs": [
-        "wh-ch14"
+        "wh-ch14",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-19"
     },
     {
       "id": "ev-20",
-      "name": "Final Grange embrace",
-      "reading_order": 22,
-      "story_order": 20,
-      "calendar_date": "Mar 16, 1784 (derived)",
-      "t": 1784.21,
+      "name": "The last embrace",
+      "reading_order": 24,
+      "story_order": 23,
+      "calendar_date": "Sunday, 19 March 1784",
+      "t": 1784.214,
       "era_id": "era-climax",
       "track_id": "nelly-history",
       "kind": "climax",
@@ -1083,21 +1157,22 @@
         }
       ],
       "major": true,
-      "note": "Sunday parting between Heathcliff and failing Catherine while the kirk empties.",
-      "locator": "Ch. 15",
+      "note": "The church bells are ringing and the beck is full. Catherine sits at the open window in a loose white dress. He holds her until the people come back from church and her husband is on the stairs.",
+      "locator": "Ch. 15, ¶4–49",
       "refs": [
         "wh-ch15",
-        "wh-res-sanger"
+        "wh-res-sanger",
+        "wh-res-daley"
       ],
       "scene_id": "scn-ev-20"
     },
     {
       "id": "ev-21",
-      "name": "Cathy born; Catherine dies",
-      "reading_order": 23,
-      "story_order": 21,
-      "calendar_date": "Mar 20, 1784 (derived)",
-      "t": 1784.22,
+      "name": "One Catherine is born, one dies",
+      "reading_order": 25,
+      "story_order": 24,
+      "calendar_date": "Monday, 20 March 1784",
+      "t": 1784.217,
       "era_id": "era-climax",
       "track_id": "linton-grange",
       "kind": "death",
@@ -1123,21 +1198,90 @@
         }
       ],
       "major": true,
-      "note": "Midnight birth of young Cathy precedes Catherine’s death and moor-edge burial.",
-      "locator": "Ch. 16",
+      "note": "The child is born at midnight, two months too early. At two in the morning the mother is dead. Heathcliff stands under an old ash-tree in the park, his hair wet with dew, and already knows.",
+      "locator": "Ch. 16, ¶2–18",
       "refs": [
         "wh-ch16",
-        "wh-res-sanger"
+        "wh-res-sanger",
+        "wh-res-daley"
       ],
       "scene_id": "scn-ev-21"
     },
     {
+      "id": "ev-39",
+      "name": "Nelly opens the window",
+      "reading_order": 26,
+      "story_order": 25,
+      "calendar_date": "Tuesday night, 21 March 1784",
+      "t": 1784.22,
+      "era_id": "era-climax",
+      "track_id": "linton-grange",
+      "kind": "mission",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "catherine-earnshaw",
+          "role": "subject"
+        }
+      ],
+      "major": true,
+      "note": "Edgar has watched by the coffin day and night and goes to lie down for two hours. Nelly opens one of the windows of the drawing-room. In the morning the hair in Catherine’s locket has been changed.",
+      "locator": "Ch. 16, ¶19",
+      "refs": [
+        "wh-ch16",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-39"
+    },
+    {
+      "id": "ev-48",
+      "name": "The grave by the low wall",
+      "reading_order": 27,
+      "story_order": 26,
+      "calendar_date": "Friday, 24 March 1784",
+      "t": 1784.228,
+      "era_id": "era-climax",
+      "track_id": "linton-grange",
+      "kind": "death",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "catherine-earnshaw",
+          "role": "subject"
+        },
+        {
+          "entity_id": "edgar-linton"
+        }
+      ],
+      "major": true,
+      "note": "Catherine is buried neither with the Lintons nor with her own family, but on a green slope where the heath climbs over the wall. In the night it snows.",
+      "locator": "Ch. 16, ¶20–21; Ch. 17, ¶2",
+      "refs": [
+        "wh-ch16",
+        "wh-ch17",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-48"
+    },
+    {
       "id": "ev-22",
-      "name": "Isabella flees south",
-      "reading_order": 24,
-      "story_order": 22,
-      "calendar_date": "Mar 23, 1784 (derived)",
-      "t": 1784.23,
+      "name": "Isabella runs",
+      "reading_order": 28,
+      "story_order": 29,
+      "calendar_date": "Saturday, 25 March 1784",
+      "t": 1784.231,
       "era_id": "era-climax",
       "track_id": "linton-grange",
       "kind": "escape",
@@ -1159,25 +1303,93 @@
           "entity_id": "hareton-earnshaw"
         },
         {
-          "entity_id": "nelly-dean",
-          "role": "teller"
+          "entity_id": "joseph"
+        },
+        {
+          "entity_id": "nelly-dean"
         }
       ],
-      "major": false,
-      "note": "After a knife struggle over breakfast, Isabella smashes her ring and departs for the South.",
-      "locator": "Ch. 17",
+      "major": true,
+      "note": "A dinner-knife hits her under the ear. She runs through the kitchen and straight across the moor in thin slippers, laughs in Nelly’s parlour, and drives away for good.",
+      "locator": "Ch. 17, ¶2–17, 66–67",
       "refs": [
-        "wh-ch17"
+        "wh-ch17",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-22"
     },
     {
-      "id": "ev-23",
-      "name": "Hindley dies; mortgage closes",
-      "reading_order": 25,
-      "story_order": 23,
-      "calendar_date": "Sept 1784 (derived)",
+      "id": "ev-40",
+      "name": "The face in the window",
+      "reading_order": 29,
+      "story_order": 28,
+      "calendar_date": "The same night",
+      "t": 1784.2284,
+      "era_id": "era-climax",
+      "track_id": "earnshaw-heights",
+      "kind": "conflict",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "isabella-linton"
+        },
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "hindley-earnshaw"
+        }
+      ],
+      "major": true,
+      "note": "Hindley has barred the doors and waits with the pistol. Isabella looks up and sees Heathcliff at the lattice, his hair white with snow. He tears the weapon away, breaks the window frame and climbs in.",
+      "locator": "Ch. 17, ¶20–47",
+      "refs": [
+        "wh-ch17",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-40"
+    },
+    {
+      "id": "ev-24",
+      "name": "Linton Heathcliff is born",
+      "reading_order": 30,
+      "story_order": 31,
+      "calendar_date": "September 1784",
       "t": 1784.72,
+      "era_id": "era-climax",
+      "track_id": "linton-grange",
+      "kind": "birth",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "linton-heathcliff"
+        },
+        {
+          "entity_id": "isabella-linton"
+        }
+      ],
+      "major": false,
+      "note": "Isabella’s son is born near London a few months after her flight. She gives him her own family’s name.",
+      "locator": "Ch. 17, ¶67–72",
+      "refs": [
+        "wh-ch17",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-24"
+    },
+    {
+      "id": "ev-23",
+      "name": "Hindley dies, and Heathcliff is master",
+      "reading_order": 31,
+      "story_order": 30,
+      "calendar_date": "September 1784",
+      "t": 1784.7,
       "era_id": "era-climax",
       "track_id": "earnshaw-heights",
       "kind": "transfer",
@@ -1206,8 +1418,8 @@
         }
       ],
       "major": true,
-      "note": "Died aged twenty-seven; Heathcliff holds Wuthering Heights as mortgagee in possession.",
-      "locator": "Ch. 17",
+      "note": "Every yard of the land is mortgaged, and Heathcliff holds the mortgage. He lifts Hindley’s child on to a table and says that now he is his.",
+      "locator": "Ch. 17, ¶75–93",
       "refs": [
         "wh-ch17",
         "wh-res-sanger"
@@ -1215,47 +1427,42 @@
       "scene_id": "scn-ev-23"
     },
     {
-      "id": "ev-24",
-      "name": "Linton Heathcliff born",
-      "reading_order": 26,
-      "story_order": 24,
-      "calendar_date": "Sept 1784 (derived)",
-      "t": 1784.74,
-      "era_id": "era-climax",
+      "id": "ev-41",
+      "name": "Golden rocks from the nursery",
+      "reading_order": 32,
+      "story_order": 32,
+      "calendar_date": "The early 1790s",
+      "t": 1794.5,
+      "era_id": "era-second-gen",
       "track_id": "linton-grange",
-      "kind": "birth",
+      "kind": "meeting",
       "certainty": "canonical",
       "work_ids": [
         "wuthering-heights"
       ],
       "people": [
         {
-          "entity_id": "linton-heathcliff"
+          "entity_id": "cathy-linton"
         },
         {
-          "entity_id": "isabella-linton"
-        },
-        {
-          "entity_id": "old-mr-linton",
-          "role": "mentioned"
+          "entity_id": "nelly-dean"
         }
       ],
-      "major": false,
-      "note": "Born in southern England, carrying Old Mr. Linton’s tail-male settlement claim.",
-      "locator": "Ch. 17",
+      "major": true,
+      "note": "The setting sun shines on Penistone Crags when everything else is in shadow. Cathy asks how old she must be before she may go there.",
+      "locator": "Ch. 18, ¶3–13",
       "refs": [
-        "wh-ch17",
-        "wh-res-sanger"
+        "wh-ch18"
       ],
-      "scene_id": "scn-ev-24"
+      "scene_id": "scn-ev-41"
     },
     {
       "id": "ev-25",
-      "name": "Isabella dies; crags trespass",
-      "reading_order": 27,
-      "story_order": 25,
-      "calendar_date": "July 1797 (derived)",
-      "t": 1797.52,
+      "name": "Cathy rides to the crags",
+      "reading_order": 33,
+      "story_order": 33,
+      "calendar_date": "July 1797",
+      "t": 1797.54,
       "era_id": "era-second-gen",
       "track_id": "earnshaw-heights",
       "kind": "turning-point",
@@ -1276,19 +1483,11 @@
         {
           "entity_id": "isabella-linton",
           "role": "subject"
-        },
-        {
-          "entity_id": "edgar-linton",
-          "role": "subject"
-        },
-        {
-          "entity_id": "linton-heathcliff",
-          "role": "mentioned"
         }
       ],
       "major": true,
-      "note": "Age thirteen, Cathy rides toward Penistone Crags while Edgar collects her cousin.",
-      "locator": "Ch. 18",
+      "note": "Her father has gone to his dying sister. Cathy leaps her pony over the hedge and rides as far as the farm. Hareton shows her the Fairy Cave. She takes him for a servant and is told that he is her cousin.",
+      "locator": "Ch. 18, ¶14–56",
       "refs": [
         "wh-ch18",
         "wh-res-sanger"
@@ -1297,11 +1496,11 @@
     },
     {
       "id": "ev-26",
-      "name": "Linton delivered to Heights",
-      "reading_order": 28,
-      "story_order": 26,
-      "calendar_date": "Sept 1797 (derived)",
-      "t": 1797.7,
+      "name": "Linton is handed over",
+      "reading_order": 34,
+      "story_order": 34,
+      "calendar_date": "Later in July 1797",
+      "t": 1797.6,
       "era_id": "era-second-gen",
       "track_id": "earnshaw-heights",
       "kind": "arrival",
@@ -1330,21 +1529,22 @@
         }
       ],
       "major": false,
-      "note": "Heathcliff demands his boy from Edgar’s carriage, sending Nelly across with pony Minny.",
-      "locator": "Ch. 19-20",
+      "note": "He sleeps one night at the Grange. Before anybody is up Nelly takes him over the hill on Cathy’s pony. Heathcliff laughs when he sees what has been sent to him.",
+      "locator": "Ch. 19, ¶6–14; Ch. 20, ¶2–46",
       "refs": [
         "wh-ch19",
-        "wh-ch20"
+        "wh-ch20",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-26"
     },
     {
       "id": "ev-27",
-      "name": "Cathy’s 16th birthday ride",
-      "reading_order": 29,
-      "story_order": 27,
-      "calendar_date": "Mar 20, 1800 (derived)",
-      "t": 1800.22,
+      "name": "Larks on Cathy’s birthday",
+      "reading_order": 35,
+      "story_order": 35,
+      "calendar_date": "20 March 1800",
+      "t": 1800.217,
       "era_id": "era-second-gen",
       "track_id": "earnshaw-heights",
       "kind": "meeting",
@@ -1369,21 +1569,54 @@
           "entity_id": "hareton-earnshaw"
         }
       ],
-      "major": false,
-      "note": "Poaching on Heathcliff’s ridge reveals his marriage plot and Nelly’s Hareton age slip.",
-      "locator": "Ch. 21",
+      "major": true,
+      "note": "She is sixteen. Looking for the nests of moor-game she runs too far, and meets Heathcliff on his own land. He takes her home to show her a cousin.",
+      "locator": "Ch. 21, ¶5–79",
       "refs": [
-        "wh-ch21"
+        "wh-ch21",
+        "wh-res-sanger",
+        "wh-res-daley"
       ],
       "scene_id": "scn-ev-27"
     },
     {
+      "id": "ev-49",
+      "name": "The letters burn",
+      "reading_order": 36,
+      "story_order": 36,
+      "calendar_date": "Spring 1800",
+      "t": 1800.3,
+      "era_id": "era-second-gen",
+      "track_id": "linton-grange",
+      "kind": "conflict",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "cathy-linton"
+        },
+        {
+          "entity_id": "nelly-dean"
+        }
+      ],
+      "major": false,
+      "note": "The milk-boy has carried them. Nelly finds the bundle and drops the letters into the fire one after another. Cathy burns her fingers to save a few scraps.",
+      "locator": "Ch. 21, ¶94–121",
+      "refs": [
+        "wh-ch21",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-49"
+    },
+    {
       "id": "ev-28",
-      "name": "Secret winter visits tale",
-      "reading_order": 30,
-      "story_order": 28,
-      "calendar_date": "Oct-Dec 1800 (derived)",
-      "t": 1800.88,
+      "name": "Rides in the moonlight",
+      "reading_order": 37,
+      "story_order": 37,
+      "calendar_date": "November and December 1800",
+      "t": 1800.92,
       "era_id": "era-second-gen",
       "track_id": "embedded-letters",
       "kind": "document",
@@ -1402,8 +1635,7 @@
           "entity_id": "hareton-earnshaw"
         },
         {
-          "entity_id": "nelly-dean",
-          "role": "teller"
+          "entity_id": "nelly-dean"
         },
         {
           "entity_id": "michael-groom",
@@ -1411,23 +1643,24 @@
         }
       ],
       "major": true,
-      "note": "Cathy narrates her moonlight rides, Hareton’s carved-name humiliation, and book burning.",
-      "locator": "Ch. 22-24",
+      "note": "For three weeks Cathy rides to the Heights almost every evening while Nelly is ill. One night Nelly waits in her room in the dark, and Cathy comes up from the drawing-room window with snow on her shoes.",
+      "locator": "Ch. 23, ¶42–43; Ch. 24, ¶2–52",
       "refs": [
-        "wh-ch22",
-        "wh-ch24"
+        "wh-ch23",
+        "wh-ch24",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-28"
     },
     {
       "id": "ev-29",
-      "name": "Edgar allows moor rides",
-      "reading_order": 31,
-      "story_order": 29,
-      "calendar_date": "June 1801 (derived)",
-      "t": 1801.46,
+      "name": "The first ride to Linton",
+      "reading_order": 38,
+      "story_order": 38,
+      "calendar_date": "A close, sultry day in August 1801",
+      "t": 1801.6,
       "era_id": "era-second-gen",
-      "track_id": "linton-grange",
+      "track_id": "earnshaw-heights",
       "kind": "turning-point",
       "certainty": "canonical",
       "work_ids": [
@@ -1442,27 +1675,23 @@
         },
         {
           "entity_id": "nelly-dean"
-        },
-        {
-          "entity_id": "edgar-linton",
-          "role": "subject"
         }
       ],
       "major": false,
-      "note": "Failing Edgar approves weekly summer meetings beside the guide-stone.",
-      "locator": "Ch. 25-26",
+      "note": "They were to meet at the guide-stone. A boy sends them on, and they find Linton lying in the heath a quarter of a mile from his door. He can hardly walk.",
+      "locator": "Ch. 26, ¶2–29",
       "refs": [
-        "wh-ch25",
-        "wh-ch26"
+        "wh-ch26",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-29"
     },
     {
       "id": "ev-30",
-      "name": "Ambush & forced marriage",
-      "reading_order": 32,
-      "story_order": 30,
-      "calendar_date": "Aug 1801 (derived)",
+      "name": "The door is locked",
+      "reading_order": 39,
+      "story_order": 39,
+      "calendar_date": "A Thursday in August 1801, and the days after",
       "t": 1801.62,
       "era_id": "era-second-gen",
       "track_id": "earnshaw-heights",
@@ -1483,26 +1712,58 @@
         },
         {
           "entity_id": "heathcliff"
-        },
-        {
-          "entity_id": "hareton-earnshaw"
         }
       ],
       "major": true,
-      "note": "Cathy and Nelly are locked up five days while Cathy is forced to wed dying Linton.",
-      "locator": "Ch. 27",
+      "note": "Linton clings to Cathy’s dress because he is afraid of his father. She helps him to the house, and Heathcliff turns the key. In the morning she is taken out of Zillah’s room, and before the week is over she is married.",
+      "locator": "Ch. 27, ¶4–82; Ch. 28, ¶8",
       "refs": [
         "wh-ch27",
+        "wh-ch28",
         "wh-res-sanger"
       ],
       "scene_id": "scn-ev-30"
     },
     {
+      "id": "ev-02",
+      "name": "Edgar Linton is born",
+      "reading_order": 40,
+      "story_order": 2,
+      "calendar_date": "1762",
+      "t": 1762.4,
+      "era_id": "era-earnshaw-youth",
+      "track_id": "linton-grange",
+      "kind": "birth",
+      "certainty": "inferred",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "edgar-linton"
+        },
+        {
+          "entity_id": "old-mr-linton"
+        },
+        {
+          "entity_id": "old-mrs-linton"
+        }
+      ],
+      "major": false,
+      "note": "He is thirty-nine when he dies in 1801.",
+      "locator": "Ch. 28, ¶26",
+      "refs": [
+        "wh-ch28",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-02"
+    },
+    {
       "id": "ev-31",
-      "name": "Edgar dies; Green stalls",
-      "reading_order": 33,
-      "story_order": 31,
-      "calendar_date": "Aug/Sept 1801 (derived)",
+      "name": "Cathy comes home in time",
+      "reading_order": 41,
+      "story_order": 41,
+      "calendar_date": "Three in the morning, under the harvest moon, 1801",
       "t": 1801.68,
       "era_id": "era-second-gen",
       "track_id": "linton-grange",
@@ -1526,22 +1787,89 @@
         }
       ],
       "major": true,
-      "note": "Bribed solicitor Mr. Green waits until Edgar dies before arriving, sealing the Grange entail.",
-      "locator": "Ch. 28-29",
+      "note": "There is a knock at the door. Nelly thinks that it is the lawyer, but it is Cathy. Edgar dies looking at her. The lawyer comes at noon, too late to change the will.",
+      "locator": "Ch. 28, ¶29–37",
       "refs": [
         "wh-ch28",
-        "wh-ch29",
-        "wh-res-sanger"
+        "wh-res-sanger",
+        "wh-res-daley",
+        "wh-res-moon"
       ],
       "scene_id": "scn-ev-31"
     },
     {
+      "id": "ev-50",
+      "name": "Down the fir-tree",
+      "reading_order": 42,
+      "story_order": 40,
+      "calendar_date": "Early September 1801, in the night",
+      "t": 1801.679,
+      "era_id": "era-second-gen",
+      "track_id": "earnshaw-heights",
+      "kind": "escape",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "cathy-linton"
+        },
+        {
+          "entity_id": "linton-heathcliff",
+          "role": "mentioned"
+        }
+      ],
+      "major": true,
+      "note": "Linton has let her out of the locked room. She tries the windows one after another, comes to her mother’s, and climbs down the fir close by.",
+      "locator": "Ch. 28, ¶38",
+      "refs": [
+        "wh-ch28",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-50"
+    },
+    {
+      "id": "ev-51",
+      "name": "The same room, the same moon",
+      "reading_order": 43,
+      "story_order": 43,
+      "calendar_date": "The evening after the funeral",
+      "t": 1801.695,
+      "era_id": "era-second-gen",
+      "track_id": "linton-grange",
+      "kind": "arrival",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "cathy-linton"
+        },
+        {
+          "entity_id": "nelly-dean"
+        }
+      ],
+      "major": false,
+      "note": "Heathcliff walks into the library as its owner. The moon shines through the window as it did when he came as a guest. He takes Cathy away with him to nurse his son.",
+      "locator": "Ch. 29, ¶2–24",
+      "refs": [
+        "wh-ch29",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-51"
+    },
+    {
       "id": "ev-32",
-      "name": "Catherine’s grave opened",
-      "reading_order": 34,
-      "story_order": 32,
-      "calendar_date": "Sept 1801 (derived)",
-      "t": 1801.7,
+      "name": "The coffin is opened",
+      "reading_order": 44,
+      "story_order": 42,
+      "calendar_date": "The day before Edgar’s funeral",
+      "t": 1801.69,
       "era_id": "era-second-gen",
       "track_id": "earnshaw-heights",
       "kind": "supernatural",
@@ -1559,26 +1887,54 @@
         {
           "entity_id": "catherine-earnshaw",
           "role": "subject"
-        },
-        {
-          "entity_id": "edgar-linton",
-          "role": "mentioned"
         }
       ],
       "major": true,
-      "note": "Heathcliff pays the sexton to reveal Catherine’s face and promise removable coffin sides.",
-      "locator": "Ch. 29",
+      "note": "The sexton is digging Edgar’s grave. Heathcliff has him clear the coffin next to it and opens the lid. He says that it is her face yet, after seventeen years in the peat.",
+      "locator": "Ch. 29, ¶14–18",
       "refs": [
-        "wh-ch29"
+        "wh-ch29",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-32"
     },
     {
+      "id": "ev-46",
+      "name": "He digs in the snow",
+      "reading_order": 45,
+      "story_order": 27,
+      "calendar_date": "The evening of the same day",
+      "t": 1784.2282,
+      "era_id": "era-climax",
+      "track_id": "earnshaw-heights",
+      "kind": "supernatural",
+      "certainty": "disputed",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "catherine-earnshaw",
+          "role": "subject"
+        }
+      ],
+      "major": true,
+      "note": "He has dug down to the coffin when he hears a sigh close to his ear. He is sure that she is not under him but there, and he goes home to look for her.",
+      "locator": "Ch. 29, ¶18",
+      "refs": [
+        "wh-ch29"
+      ],
+      "scene_id": "scn-ev-46"
+    },
+    {
       "id": "ev-33",
-      "name": "Linton dies; Zillah’s report",
-      "reading_order": 35,
-      "story_order": 33,
-      "calendar_date": "Oct 1801 (derived)",
+      "name": "Cathy alone with the dying",
+      "reading_order": 46,
+      "story_order": 44,
+      "calendar_date": "October 1801",
       "t": 1801.78,
       "era_id": "era-second-gen",
       "track_id": "embedded-letters",
@@ -1602,15 +1958,11 @@
         },
         {
           "entity_id": "hareton-earnshaw"
-        },
-        {
-          "entity_id": "nelly-dean",
-          "role": "teller"
         }
       ],
       "major": true,
-      "note": "Linton wills personalty to Heathcliff; Zillah gives a sharp account of Cathy’s bitter widowhood.",
-      "locator": "Ch. 30",
+      "note": "Nobody will send for a doctor. When Linton is dead Heathcliff holds a candle to his face and asks her how she feels. Then he shows her the will that leaves him everything.",
+      "locator": "Ch. 30, ¶2–20",
       "refs": [
         "wh-ch30",
         "wh-res-sanger"
@@ -1619,10 +1971,10 @@
     },
     {
       "id": "ev-36",
-      "name": "Lockwood gives notice",
-      "reading_order": 36,
-      "story_order": 36,
-      "calendar_date": "Jan 1802 (printed)",
+      "name": "Lockwood has had enough",
+      "reading_order": 47,
+      "story_order": 47,
+      "calendar_date": "A bright, frosty day in January 1802",
       "t": 1802.04,
       "era_id": "era-frame-reckoning",
       "track_id": "lockwood-frame",
@@ -1646,60 +1998,21 @@
         }
       ],
       "major": false,
-      "note": "Returns to the Heights to warn Heathcliff he leaves for London and quits Thrushcross Grange.",
-      "locator": "Ch. 31",
+      "note": "He brings Cathy a note from Nelly, watches Hareton take it from her, and tells Heathcliff that he is going back to London.",
+      "locator": "Ch. 31, ¶2–41",
       "refs": [
-        "wh-ch31"
+        "wh-ch31",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-36"
     },
     {
-      "id": "ev-37",
-      "name": "Heathcliff dies intestate",
-      "reading_order": 37,
-      "story_order": 37,
-      "calendar_date": "May 1802 (printed)",
-      "t": 1802.38,
-      "era_id": "era-frame-reckoning",
-      "track_id": "earnshaw-heights",
-      "kind": "death",
-      "certainty": "canonical",
-      "work_ids": [
-        "wuthering-heights"
-      ],
-      "people": [
-        {
-          "entity_id": "heathcliff"
-        },
-        {
-          "entity_id": "nelly-dean"
-        },
-        {
-          "entity_id": "hareton-earnshaw"
-        },
-        {
-          "entity_id": "joseph"
-        },
-        {
-          "entity_id": "dr-kenneth"
-        }
-      ],
-      "major": true,
-      "note": "Found dead in Catherine’s rain-soaked box-bed without altering his will, clearing the estate path.",
-      "locator": "Ch. 34",
-      "refs": [
-        "wh-ch34",
-        "wh-res-sanger"
-      ],
-      "scene_id": "scn-ev-37"
-    },
-    {
       "id": "ev-38",
-      "name": "Return & three headstones",
-      "reading_order": 38,
-      "story_order": 38,
-      "calendar_date": "Sept 1802 (printed)",
-      "t": 1802.72,
+      "name": "Three stones under one moon",
+      "reading_order": 48,
+      "story_order": 51,
+      "calendar_date": "A moonlit evening in September 1802",
+      "t": 1802.7,
       "era_id": "era-frame-reckoning",
       "track_id": "lockwood-frame",
       "kind": "frame",
@@ -1729,13 +2042,125 @@
         }
       ],
       "major": true,
-      "note": "Lockwood finds Cathy teaching Hareton, hears of their New Year’s Day 1803 wedding, and visits the three graves.",
-      "locator": "Ch. 32-34",
+      "note": "Lockwood finds the gate unlocked, flowers in the air, and Cathy teaching Hareton by the window. On his way home he stops at the kirk and looks for the three headstones on the slope next the moor.",
+      "locator": "Ch. 32, ¶2–40; Ch. 34, ¶74–85",
       "refs": [
         "wh-ch32",
-        "wh-ch34"
+        "wh-ch34",
+        "wh-res-sanger"
       ],
       "scene_id": "scn-ev-38"
+    },
+    {
+      "id": "ev-42",
+      "name": "A book in white paper",
+      "reading_order": 49,
+      "story_order": 48,
+      "calendar_date": "Easter Monday 1802",
+      "t": 1802.3,
+      "era_id": "era-frame-reckoning",
+      "track_id": "nelly-history",
+      "kind": "turning-point",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "cathy-linton"
+        },
+        {
+          "entity_id": "hareton-earnshaw"
+        },
+        {
+          "entity_id": "nelly-dean"
+        }
+      ],
+      "major": true,
+      "note": "Cathy draws pictures on the window-pane because she is bored. Then she kisses Hareton’s cheek, wraps a handsome book in white paper and offers to teach him to read it. Next morning they are digging a flower-bed.",
+      "locator": "Ch. 32, ¶54–79; Ch. 33, ¶2–4",
+      "refs": [
+        "wh-ch32",
+        "wh-ch33",
+        "wh-res-sanger",
+        "wh-res-moon"
+      ],
+      "scene_id": "scn-ev-42"
+    },
+    {
+      "id": "ev-37",
+      "name": "The window swings open",
+      "reading_order": 50,
+      "story_order": 49,
+      "calendar_date": "A night of rain in spring 1802",
+      "t": 1802.38,
+      "era_id": "era-frame-reckoning",
+      "track_id": "earnshaw-heights",
+      "kind": "death",
+      "certainty": "canonical",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "heathcliff"
+        },
+        {
+          "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "hareton-earnshaw"
+        },
+        {
+          "entity_id": "joseph"
+        },
+        {
+          "entity_id": "dr-kenneth"
+        }
+      ],
+      "major": true,
+      "note": "He has eaten nothing for four days, and he is happy. In the morning Nelly finds him in the oak bed, his face and throat washed with rain and the lattice flapping to and fro. She cannot close his eyes.",
+      "locator": "Ch. 34, ¶2–69",
+      "refs": [
+        "wh-ch34",
+        "wh-res-sanger"
+      ],
+      "scene_id": "scn-ev-37"
+    },
+    {
+      "id": "ev-45",
+      "name": "A boy who will not pass",
+      "reading_order": 51,
+      "story_order": 50,
+      "calendar_date": "August 1802",
+      "t": 1802.62,
+      "era_id": "era-frame-reckoning",
+      "track_id": "nelly-history",
+      "kind": "supernatural",
+      "certainty": "disputed",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "people": [
+        {
+          "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "heathcliff",
+          "role": "subject"
+        },
+        {
+          "entity_id": "catherine-earnshaw",
+          "role": "subject"
+        }
+      ],
+      "major": true,
+      "note": "On a dark evening with thunder coming Nelly meets a boy with a sheep and two lambs, crying. He says that Heathcliff and a woman are standing under the nab. She sees nothing, and neither he nor the sheep will go on.",
+      "locator": "Ch. 34, ¶70–73",
+      "refs": [
+        "wh-ch34"
+      ],
+      "scene_id": "scn-ev-45"
     }
   ],
   "frame_interruptions": [
@@ -1744,8 +2169,8 @@
       "work_id": "wuthering-heights",
       "unit": "u0002",
       "locator": "Ch. 1, ¶15",
-      "writing_venue": "Wuthering Heights hall",
-      "summary": "Lockwood breaks off his first call to recall last summer’s sea-coast flirtation.",
+      "writing_venue": "The main room at the Heights",
+      "summary": "Lockwood breaks off to confess how he once frightened away a girl by the sea.",
       "interrupts_event_id": "ev-34",
       "refs": [
         "wh-ch01"
@@ -1755,9 +2180,9 @@
       "id": "fi-ch03-dream-gap",
       "work_id": "wuthering-heights",
       "unit": "u0004",
-      "locator": "Ch. 3, ¶16-31",
-      "writing_venue": "Oak box-bed closet",
-      "summary": "Manuscript gap marks transition from Catherine’s diary to Branderham’s sermon and ghost window.",
+      "locator": "Ch. 3, ¶16–26",
+      "writing_venue": "The oak bed at the Heights",
+      "summary": "The diary stops, and the sermon that Lockwood has just read turns into a dream.",
       "interrupts_event_id": "ev-07",
       "refs": [
         "wh-ch03"
@@ -1767,9 +2192,9 @@
       "id": "fi-ch04-handoff",
       "work_id": "wuthering-heights",
       "unit": "u0005",
-      "locator": "Ch. 4, ¶17-34",
-      "writing_venue": "Thrushcross Grange sickroom",
-      "summary": "Lockwood realizes living Mrs. Heathcliff is not the ghost before handing narration to Nelly.",
+      "locator": "Ch. 4, ¶3–35",
+      "writing_venue": "By the fire at the Grange",
+      "summary": "Lockwood asks Nelly whether she is a gossip, and she begins to tell.",
       "interrupts_event_id": "ev-35",
       "refs": [
         "wh-ch04"
@@ -1779,9 +2204,9 @@
       "id": "fi-ch07-gruel",
       "work_id": "wuthering-heights",
       "unit": "u0008",
-      "locator": "Ch. 7, ¶47-61",
-      "writing_venue": "Thrushcross Grange sickroom",
-      "summary": "Nelly apologizes over cold gruel; Lockwood demands full detail before pivoting to 1778.",
+      "locator": "Ch. 7, ¶47–61",
+      "writing_venue": "By the fire at the Grange",
+      "summary": "Nelly wants to stop and give him his gruel. He asks for every detail, and she goes on to the summer of 1778.",
       "interrupts_event_id": "ev-10",
       "refs": [
         "wh-ch07"
@@ -1791,9 +2216,9 @@
       "id": "fi-ch08-portrait",
       "work_id": "wuthering-heights",
       "unit": "u0009",
-      "locator": "Ch. 8, ¶16-19",
-      "writing_venue": "Thrushcross Grange hearth",
-      "summary": "Nelly lifts the candle to Edgar’s chimney portrait while noting Catherine’s was moved.",
+      "locator": "Ch. 8, ¶16–18",
+      "writing_venue": "By the fire at the Grange",
+      "summary": "Nelly lifts the candle to Edgar’s picture. His wife’s used to hang on the other side.",
       "interrupts_event_id": "ev-11",
       "refs": [
         "wh-ch08"
@@ -1803,9 +2228,9 @@
       "id": "fi-ch09-clock",
       "work_id": "wuthering-heights",
       "unit": "u0010",
-      "locator": "Ch. 9, ¶128-129",
-      "writing_venue": "Thrushcross Grange hearth",
-      "summary": "Chimney clock strikes half-past one in the morning, suspending Nelly’s first sitting.",
+      "locator": "Ch. 9, ¶128–129",
+      "writing_venue": "By the fire at the Grange",
+      "summary": "The clock strikes, and she will not stay another second.",
       "interrupts_event_id": "ev-14",
       "refs": [
         "wh-ch09"
@@ -1815,9 +2240,9 @@
       "id": "fi-ch10-illness",
       "work_id": "wuthering-heights",
       "unit": "u0011",
-      "locator": "Ch. 10, ¶1-11",
-      "writing_venue": "Thrushcross Grange sickroom",
-      "summary": "Four weeks of illness intervene as Heathcliff sends grouse and pays a polite bedside visit.",
+      "locator": "Ch. 10, ¶2–11",
+      "writing_venue": "The sickroom at the Grange",
+      "summary": "Four weeks of illness. Heathcliff has sent a brace of grouse, the last of the season.",
       "interrupts_event_id": "ev-15",
       "refs": [
         "wh-ch10"
@@ -1827,9 +2252,9 @@
       "id": "fi-ch15-condensed",
       "work_id": "wuthering-heights",
       "unit": "u0016",
-      "locator": "Ch. 15, ¶2-10",
-      "writing_venue": "Thrushcross Grange sickroom",
-      "summary": "After a week-long pause, Lockwood resumes Nelly’s chronicle in slightly tighter summary.",
+      "locator": "Ch. 15, ¶2",
+      "writing_venue": "By the fire at the Grange",
+      "summary": "Another week is over. Lockwood goes on in her own words, only a little shorter.",
       "interrupts_event_id": "ev-20",
       "refs": [
         "wh-ch15"
@@ -1842,9 +2267,9 @@
       "from_id": "ev-35",
       "to_id": "ev-07",
       "kind": "triggers",
-      "label": "diary precedes dream",
-      "note": "Reading Catherine’s old Testament margin primes Lockwood’s nightmare names.",
-      "locator": "Ch. 3",
+      "label": "the diary, then the dream",
+      "note": "Lockwood reads the names on the window ledge and the diary before he falls asleep.",
+      "locator": "Ch. 3, ¶5–37",
       "refs": [
         "wh-ch03"
       ],
@@ -1856,16 +2281,16 @@
     {
       "id": "cl-02",
       "from_id": "ev-35",
-      "to_id": "ev-21",
+      "to_id": "ev-37",
       "kind": "echo",
-      "label": "ghost echoes 1784 death",
-      "note": "The window waif bears Catherine’s married name twenty years after her decline.",
-      "locator": "Ch. 3, 16",
+      "label": "the same window",
+      "note": "She begs to be let in at the window where he will die with the rain on his face.",
+      "locator": "Ch. 3, ¶34–57; Ch. 34, ¶64",
       "refs": [
         "wh-ch03",
-        "wh-ch16"
+        "wh-ch34"
       ],
-      "certainty": "inferred",
+      "certainty": "canonical",
       "work_ids": [
         "wuthering-heights"
       ]
@@ -1873,16 +2298,16 @@
     {
       "id": "cl-03",
       "from_id": "ev-07",
-      "to_id": "ev-06",
+      "to_id": "ev-08",
       "kind": "records",
-      "label": "after Earnshaw burial",
-      "note": "Written on a rainy Sunday shortly after Old Earnshaw’s funeral.",
-      "locator": "Ch. 3, 5",
+      "label": "where they ran to",
+      "note": "The diary ends with two children under a dairywoman’s cloak, running out in the rain. That night they look in at the Grange.",
+      "locator": "Ch. 3, ¶16; Ch. 6, ¶7",
       "refs": [
         "wh-ch03",
-        "wh-ch05"
+        "wh-ch06"
       ],
-      "certainty": "canonical",
+      "certainty": "inferred",
       "work_ids": [
         "wuthering-heights"
       ]
@@ -1892,9 +2317,9 @@
       "from_id": "ev-12",
       "to_id": "ev-15",
       "kind": "causes",
-      "label": "exile fuels return",
-      "note": "Half-hearing the kitchen confession drives Heathcliff’s three-year disappearance.",
-      "locator": "Ch. 9-10",
+      "label": "three years",
+      "note": "He goes in the dark because of half a sentence, and comes back under a full moon.",
+      "locator": "Ch. 9, ¶85; Ch. 10, ¶13–62",
       "refs": [
         "wh-ch09",
         "wh-ch10"
@@ -1907,11 +2332,11 @@
     {
       "id": "cl-05",
       "from_id": "ev-18",
-      "to_id": "ev-22",
+      "to_id": "ev-40",
       "kind": "foreshadow",
-      "label": "letter predicts flight",
-      "note": "Isabella describes the knife-pistol weapon days before her bloody escape.",
-      "locator": "Ch. 13, 17",
+      "label": "the pistol with the knife",
+      "note": "Hindley shows Isabella the weapon in his first talk with her. A few nights later he tries to use it.",
+      "locator": "Ch. 13, ¶40; Ch. 17, ¶32–41",
       "refs": [
         "wh-ch13",
         "wh-ch17"
@@ -1924,14 +2349,14 @@
     {
       "id": "cl-06",
       "from_id": "ev-23",
-      "to_id": "ev-30",
+      "to_id": "ev-51",
       "kind": "parallel",
-      "label": "first estate, then second",
-      "note": "Heathcliff moves from foreclosing Wuthering Heights to forcing the Grange marriage.",
-      "locator": "Ch. 17, 27",
+      "label": "first one house, then the other",
+      "note": "Seventeen years lie between the day he becomes master of the Heights and the night he walks into the Grange.",
+      "locator": "Ch. 17, ¶93; Ch. 29, ¶4–5",
       "refs": [
         "wh-ch17",
-        "wh-ch27"
+        "wh-ch29"
       ],
       "certainty": "canonical",
       "work_ids": [
@@ -1943,9 +2368,9 @@
       "from_id": "ev-31",
       "to_id": "ev-33",
       "kind": "causes",
-      "label": "entail passes to son",
-      "note": "Edgar’s death lets Linton hold Thrushcross Grange just long enough to will personalty.",
-      "locator": "Ch. 28, 30",
+      "label": "an heir for a few weeks",
+      "note": "Edgar’s death makes Linton the owner of the Grange. He lives just long enough to sign a will.",
+      "locator": "Ch. 28, ¶35; Ch. 30, ¶20",
       "refs": [
         "wh-ch28",
         "wh-ch30"
@@ -1957,15 +2382,14 @@
     },
     {
       "id": "cl-08",
-      "from_id": "ev-32",
-      "to_id": "ev-37",
-      "kind": "foreshadow",
-      "label": "grave pact precedes end",
-      "note": "Opening Catherine’s grave prepares Heathcliff’s quiet refusal to eat or resist death.",
-      "locator": "Ch. 29, 34",
+      "from_id": "ev-46",
+      "to_id": "ev-32",
+      "kind": "callback",
+      "label": "seventeen years later",
+      "note": "He stopped digging in the snow because he felt her beside him. This time he opens the lid.",
+      "locator": "Ch. 29, ¶14–18",
       "refs": [
-        "wh-ch29",
-        "wh-ch34"
+        "wh-ch29"
       ],
       "certainty": "canonical",
       "work_ids": [
@@ -1975,11 +2399,11 @@
     {
       "id": "cl-09",
       "from_id": "ev-28",
-      "to_id": "ev-38",
+      "to_id": "ev-42",
       "kind": "callback",
-      "label": "mocked name redeemed",
-      "note": "Cathy later repairs the literacy insult from her moonlight winter visit.",
-      "locator": "Ch. 24, 32",
+      "label": "the dunce learns to read",
+      "note": "She laughs at him under the carved name. Later she wraps up a book for him.",
+      "locator": "Ch. 24, ¶22–28; Ch. 32, ¶72–79",
       "refs": [
         "wh-ch24",
         "wh-ch32"
@@ -1988,6 +2412,23 @@
       "work_ids": [
         "wuthering-heights"
       ]
+    },
+    {
+      "id": "cl-10",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "from_id": "ev-15",
+      "to_id": "ev-51",
+      "kind": "echo",
+      "label": "the same moon",
+      "note": "Heathcliff stands twice in the same room, once as a guest and once as the owner.",
+      "locator": "Ch. 10, ¶13–40; Ch. 29, ¶4–5",
+      "refs": [
+        "wh-ch10",
+        "wh-ch29"
+      ],
+      "certainty": "canonical"
     }
   ]
 }

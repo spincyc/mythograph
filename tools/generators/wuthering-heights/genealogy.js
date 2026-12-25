@@ -1,865 +1,141 @@
-// Pure visual genealogy renderer for `wuthering-heights` (Emily Brontë, 1847).
-// Round 2 topological & multi-style redesign:
-//   - Left vertical frame pillar (`THE NARRATOR`: Nelly's Mother -> Nelly Dean + eavesdrop note + purple narration rail)
-//   - Central `Heathcliff` wedge directly between Earnshaws (Wuthering Heights, left) and Lintons (Thrushcross Grange, right)
-//   - Distinct edge hues, dash rhythms, unique non-colliding icons, and inline `pinLabel` custody/reversion callouts
-//   - Luminance-separated 4-house palette readable across parchment, relief (dark), and ink (monochrome ramp)
-// Loads 100% of houses, entities, forms, unions, relationships, custody chains, epistemic threads,
-// hypotheses, tours, and citations strictly from `sources/wuthering-heights/` via `./common.js`.
+// "Two Families and a Stranger": the family tree of Wuthering Heights as a picture. The two families
+// look out of two houses that are one shape and its reflection, dark stone with fire behind the windows
+// and pale stone with moonlight on it. Between them stands a man in black with nothing above him. The
+// lines are living wood: a thorn for the Earnshaws, honeysuckle for the Lintons (Ch. 10, ¶12). The three
+// cousins stand in front, and at the foot is the ledge with the three names (Ch. 3, ¶5).
+// Names, dates, notes and citations come from sources/wuthering-heights. The people are in cast.js and
+// cast-front.js, the houses in genealogy-walls.js, the stems in genealogy-stems.js, the rest in genealogy-foot.js.
 "use strict";
 
 const path = require("node:path");
-const { round } = require("../../kit/shapes");
-const { weigh } = require("../../kit/write");
-const {
-  ROOT,
-  getGroup,
-  getSheet,
-  resolveSheetDir,
-  scopeFilter,
-  writeCompactJSON,
-  writeStage,
-  sheetTours,
-} = require("./common");
+const K = require("../../kit/shapes");
+const P = require("../../kit/paths");
+const { tidy, merge, lean, weigh } = require("../../kit/write");
 const { sheetWords, tagSheet } = require("../../kit/source");
+const { getGroup, getSheet, resolveSheetDir, buildSourceIndex, sheetTours, writeCompactJSON, writeStage } = require("./common");
+const C = require("./cast");
+const { between } = require("./cast-front");
+const W = require("./genealogy-walls");
+const S = require("./genealogy-stems");
+const F = require("./genealogy-foot");
+const { group, belongs, box } = K;
+const { mirror, over } = W;
 
-const SHEET_ID = "wuthering-heights";
-const { say } = sheetWords(getGroup(), SHEET_ID);
+const SHEET = "wuthering-heights";
+const EYES = "The Earnshaw eyes", TWO = "Two Catherines", NAME = "A name for a stranger", DOOR = "From the door to the book";
+const TINT = { [EYES]: "#c8502a", [TWO]: "#b98a2e", [NAME]: "#8fa6b6", [DOOR]: "#7f9a62" };
 
-// ── Luminance-Separated 4-House Palette (Parchment, Relief & Ink Ramp) ───────
-// Perceived luminances (0.299R+0.587G+0.114B)/255 are evenly spaced so `ink`
-// solid cards render as 4 distinct tones (#4c -> #6a -> #93 -> #b9), while
-// `relief` left stripes & legend dots all stay clearly visible against #16212c.
-const HOUSE_COLOR = {
-  "house-heathcliff": "#a3223e", // L~0.30 deep claret / oxblood   (ink #4d4d4d, white text)
-  "house-earnshaw": "#96602a",   // L~0.42 gritstone umber-bronze  (ink #6a6a6a, white text)
-  "house-linton": "#6ca88f",     // L~0.58 valley manor sage       (ink #939393, dark text)
-  "house-observers": "#adbcc7",  // L~0.73 moorland pewter-slate   (ink #b9b9b9, dark text)
+// ---- where everything stands: the left house, and the right one is its mirror ----
+const ROOM = { // x, y, width and height of the opening, then how high the sill is
+  parents: [64, 110, 234, 112, 38], elder: [44, 324, 140, 154, 44], inner: [234, 306, 180, 188, 42], guest: [84, 612, 132, 142, 44], blind: [366, 174, 54, 42, 54],
 };
+const MAN = { x: 700, y: 412, scale: 1.72, low: 236, wide: [120, 92] };
+const ROW = { "hareton-earnshaw": { x: 482, y: 752, scale: 1.03 }, "cathy-linton": { x: 706, y: 752, scale: 1.03, flip: true }, "linton-heathcliff": { x: 918, y: 756, scale: 1, flip: true } };
+const RING = { old: [390, 574], love: [700, 575], stranger: [1010, 574], forced: [813, 728], open: [592, 742] };
 
-// ── Signature Silhouette: Vertical `THE NARRATOR` Pillar + 4 Chronological Story Bands ──
-//   Gen I (1757–1780) -> Gen II · The Wedge (1757–1802) -> Frame & Parish (1771–1802) -> Gen III · 1803 Reunion
-// Placing `Frame & Parish` chronologically BEFORE the 1803 climax lets ALL of Heathcliff's parish ties
-// fan cleanly downward with ZERO Gen III marriage-bar wall in between, keeping crossings <= 4!
-const BAND_SPECS = [
-  { id: "narrator", label: say("the-narrator"), left: 20, right: 222, top: 66, bottom: 888, kind: "program" },
-  { id: "gen-1", left: 232, right: 1380, top: 66, bottom: 202, kind: "world" },
-  { id: "gen-2", left: 232, right: 1380, top: 208, bottom: 382, kind: "world" },
-  { id: "frame", left: 232, right: 1380, top: 390, bottom: 684, kind: "world" },
-  { id: "gen-3", left: 232, right: 1380, top: 692, bottom: 888, kind: "world" },
-];
-
-const BAND_INDEX = new Map(["gen-1", "gen-2", "frame", "gen-3"].map((id, i) => [id, i]));
-const BAND_BY_ID = new Map(BAND_SPECS.map((b) => [b.id, b]));
-
-const FORM_KIND_MAP = {
-  name: "name",
-  title: "title",
-  married: "alias",
-  planned: "title",
-  apparition: "incarnation",
-  dream: "disguise",
-};
-
-// Distinct hue + dash + non-colliding glyph mapping using atlas/render/genealogy.js EDGE_META:
-//   marriage          =   solid/dashed double, union brown/gold
-//   parent            —   solid sepia/taupe
-//   adoptive / foster ◇   short dash, sepia/taupe
-//   kin               ∼   dotted (disputed), sepia/taupe
-//   oath              ❖   medium dash [5,2.5], union brown/gold (deed / entail / will)
-//   reincarnation     ↻   long dash [7,3.5], TEAL/CYAN (estate reversion!)
-//   recursive-liaison ≈   extra-long dash [14,5], CRIMSON/CORAL (soul-bond & grief!)
-//   memory-transfer   ◈   dot-dash [3,2,1,2], PURPLE/LAVENDER (oral narration!)
-//   creation          ✧   disputed dots [3,3], AMBER/GOLD (window apparition!)
-//   divine            ✶   dash-dot [5,2.5,1.5,2.5], AMBER/GOLD (sermon dream!)
-//   patronage         §   fine dots [1.5,3] (`dotted: true`), brown/gold (service / bribe / care)
-//   bond              —   dash [5,3], brown/gold (landlord/tenant & tutor reconciliation)
-const REL_KIND_MAP = {
-  adoption: "adoptive",
-  kin: "kin",
-  "foster-sibling": "foster",
-  ward: "foster",
-  service: "patronage",
-  mortgage: "oath",
-  entail: "oath",
-  will: "oath",
-  bribery: "patronage",
-  tenancy: "bond",
-  obsession: "counterpart",
-  apparition: "creation",
-  dream: "divine",
-  narration: "memory-transfer",
-  informant: "patronage",
-  physician: "patronage",
-  reconciliation: "bond",
-};
-
-const REL_KIND_OVERRIDE = {
-  "rel-mother-nelly": "parent",
-};
-
-const REL_DOTTED = new Set([
-  "rel-mother-hindley-nurse",
-  "rel-heathcliff-bribe-green",
-  "rel-heathcliff-bribe-sexton",
-  "rel-shielders-linton",
-  "rel-robert-linton",
-  "rel-cathy-michael",
-  "rel-joseph-heathcliff",
-  "rel-zillah-heathcliff",
-  "rel-kenneth-hindley",
-  "rel-kenneth-heathcliff",
-]);
-
-const REL_LAYER_OVERRIDE = {
-  "rel-earnshaw-adopt-heathcliff": "structural",
-  "rel-earnshaw-halfbrother": "structural",
-  "rel-nelly-hindley-foster": "structural",
-  "rel-mother-hindley-nurse": "structural",
-  "rel-mother-nelly": "structural",
-  "rel-hindley-mortgage": "structural",
-  "rel-linton-entail-isabella": "structural",
-  "rel-isabella-entail-linton": "structural",
-  "rel-linton-will-heathcliff": "structural",
-  "rel-heathcliff-bribe-green": "structural",
-  "rel-heathcliff-bribe-sexton": "structural",
-  "rel-heathcliff-ward-hareton": "structural",
-  "rel-lockwood-heathcliff-tenant": "structural",
-  "rel-heathcliff-catherine-love": "overlay",
-  "rel-heathcliff-apparition": "overlay",
-  "rel-lockwood-apparition": "overlay",
-  "rel-lockwood-branderham": "overlay",
-  "rel-lockwood-nelly-narration": "overlay",
-  "rel-cathy-hareton-tutor": "structural",
-};
-
-// Pin concise inline labels on key non-obvious/legal/frame ties (never silent edges!)
-const REL_PIN_LABEL = new Set([
-  "rel-hindley-mortgage",
-  "rel-linton-entail-isabella",
-  "rel-isabella-entail-linton",
-  "rel-linton-will-heathcliff",
-  "rel-heathcliff-catherine-love",
-  "rel-lockwood-heathcliff-tenant",
-  "rel-lockwood-nelly-narration",
-  "rel-heathcliff-bribe-green",
-  "rel-heathcliff-bribe-sexton",
-  "rel-cathy-hareton-tutor",
-]);
-
-const KEY_LABELS = {
-  marriage: "union (dash=planned)",
-  adoptive: "adopt / foster / ward",
-  kin: "possible kin",
-  oath: "deed / entail / will",
-  reincarnation: "estate reversion",
-  counterpart: "soul-bond & grief",
-  patronage: "service / bribe",
-  "memory-transfer": "oral narration",
-  creation: "apparition (?)",
-  divine: "sermon dream",
-};
-
-// ── Node Layout: Narrator Pillar + Central Heathcliff Wedge + Frame + 1803 Reunion ──
-const NODE_LAYOUT = {
-  // Left Vertical Pillar: `The Narrator` (x = 20..222)
-  "nellys-mother": { at: [128, 146], band: "narrator", era: "gen-1", w: 146 },
-  "nelly-dean":    { at: [128, 294], band: "narrator", era: "gen-2", solid: true, size: 12.5, w: 152 },
-
-  // Band `gen-1`: Founders (1757–1780), y = 66..202
-  "old-mrs-earnshaw": { at: [340, 146], band: "gen-1", w: 134 },
-  "old-mr-earnshaw":  { at: [502, 146], band: "gen-1", w: 134 },
-  "old-mr-linton":    { at: [940, 160], band: "gen-1", w: 116 },
-  "old-mrs-linton":   { at: [1075, 160], band: "gen-1", w: 120 },
-  robert:             { at: [1202, 139], band: "gen-1", w: 108 },
-  "curate-shielders": { at: [1202, 181], band: "gen-1", w: 108 },
-
-  // Band `gen-2`: The Wedge (1757–1802), y = 204..382
-  // Optimal ordering: Frances = Hindley | Catherine ⇄ HEATHCLIFF = Isabella | Edgar
-  // Edgar sits left of Cathy Linton's drop (x=1320) so union-edgar-catherine NEVER pierces Edgar!
-  "frances-earnshaw":   { at: [372, 294], band: "gen-2", w: 120 },
-  "hindley-earnshaw":   { at: [512, 294], band: "gen-2", w: 120 },
-  "catherine-earnshaw": { at: [668, 294], band: "gen-2", solid: true, size: 13, w: 134 },
-  heathcliff:           { at: [894, 294], band: "gen-2", solid: true, size: 15, w: 162 },
-  "isabella-linton":    { at: [1080, 294], band: "gen-2", w: 128 },
-  "edgar-linton":       { at: [1238, 294], band: "gen-2", solid: true, size: 13, w: 138 },
-
-  // Band `frame`: Frame & Parish (1771–1802), y = 390..684
-  // Row A at cy=490 leaves a generous 57px header-free corridor (y=416..473) for horizontal legal/bribe labels!
-  "dr-kenneth":       { at: [414, 490], band: "frame", w: 120 },
-  joseph:             { at: [558, 490], band: "frame", w: 120 },
-  zillah:             { at: [701, 490], band: "frame", w: 118 },
-  "mr-green":         { at: [936, 490], band: "frame", w: 120 },
-  "gimmerton-sexton": { at: [1072, 490], band: "frame", w: 126 },
-  "michael-groom":    { at: [1238, 490], band: "frame", w: 112 },
-  // Row B (`cy = 584`) — ALL three left of Heathcliff's ward/reversion drop (x=860, 870)!
-  "mr-lockwood":          { at: [446, 584], band: "frame", w: 154 },
-  "jabez-branderham":     { at: [609, 584], band: "frame", w: 146 },
-  "catherine-apparition": { at: [772, 584], band: "frame", w: 154 },
-
-  // Band `gen-3`: 1803 Reunion (1778–1803), y = 692..888 (chronological climax at base!)
-  "hareton-earnshaw":  { at: [344, 804], band: "gen-3", solid: true, size: 13.5, w: 154 },
-  "linton-heathcliff": { at: [1156, 804], band: "gen-3", w: 134 },
-  "cathy-linton":      { at: [1320, 804], band: "gen-3", solid: true, size: 13.5, w: 114 },
-};
-
-const UNION_LAYOUT = {
-  "union-old-earnshaws":       { y: 146, busY: 200 },
-  "union-old-lintons":         { y: 160, busY: 203 },
-  "union-hindley-frances":     { y: 294, busY: 368 },
-  "union-heathcliff-isabella": { y: 294, busY: 368 },
-  "union-edgar-catherine":     { y: 118, at: [1320, 118], busY: 204, bridge: true },
-  "union-linton-cathy":        { y: 804 },
-  "union-hareton-cathy":       { y: 862, at: [832, 862], bridge: true },
-};
-
-// Orthogonal corridor waypoints (near-planar 3-crossing routing across central Heathcliff wedge!)
-// Every labeled edge keeps its longest interior segment HORIZONTAL so no stroke ever bisects text!
-// Every terminal waypoint stays well clear of card borders (unless collinear) so arrowheads orient cleanly!
-const EDGE_VIA = {
-  // ── Left Pillar (`The Narrator`) -> Earnshaws & Lockwood ───────────────────
-  "rel-mother-nelly": null,
-  "rel-mother-hindley-nurse": [[224, 146], [224, 246], [492, 246]],
-  "rel-nelly-hindley-foster": [[206, 260], [472, 260]],
-  // Interior horizontal segment [128..330, 584] keeps "oral chronicle" horizontal & clear of crossing at x=344!
-  "rel-lockwood-nelly-narration": [[128, 584], [330, 584]],
-
-  // ── Gen I Earnshaws -> Central `Heathcliff` (strictly nested, y=99 clears headerRect+6=98,
-  // collinear [610,99] pins ◇ at (742,99) — 58px clear of ~ and 132px clear of crossing at x=874!)
-  "rel-earnshaw-adopt-heathcliff": [[502, 99], [610, 99], [874, 99], [874, 256]],
-  "rel-earnshaw-halfbrother":      [[509, 109], [865, 109], [865, 256]],
-
-  // ── Gen I Lintons -> retainers & entailment (clears old-mrs-linton & union y=118!)
-  "rel-robert-linton": [[1142, 127], [970, 127]],
-  "rel-shielders-linton": [[1141, 181], [1141, 136], [984, 136]],
-  "rel-linton-entail-isabella": [[936, 244], [1062, 244]],
-
-  // ── Central Gen II ties (focal short spans!) ───────────────────────────────
-  // Catherine Earnshaw ⇄ Heathcliff: 78px horizontal crimson/coral soul-bond (exact legend match!)
-  "rel-heathcliff-catherine-love": [[774, 294]],
-  // Hindley -> Heathcliff (Heights mortgage): leftmost port (820) clears Dr. Kenneth (826)!
-  "rel-hindley-mortgage": [[524, 354], [820, 354], [820, 316]],
-
-  // ── Isabella -> Linton entail carrier & Linton -> Heathcliff coerced will ──
-  // Strictly orthogonal 90° drop from Isabella (x=1080) with horizontal label shelf at y=344 (len 99 > 90*1.25);
-  // collinear vertical waypoints keep coerced will's label horizontal on [1146..970, 426] (below header y=416)!
-  "rel-isabella-entail-linton": [[1074, 344], [1174, 344], [1174, 434], [1174, 524], [1174, 614], [1174, 704], [1174, 720]],
-  "rel-linton-will-heathcliff": [[1146, 680], [1146, 560], [1146, 460], [1146, 426], [970, 426], [970, 316]],
-
-  // ── Estate Reversion (teal `↻`) + Ward returning Heights to Hareton! ───────
-  // y=726 clears GEN III header-rect +6px buffer (718+6=724), keeping BOTH medallions on horizontal shelves!
-  "cust-reversion-heights":      [[860, 316], [860, 726], [358, 726]],
-  "rel-heathcliff-ward-hareton": [[870, 316], [870, 745], [392, 745]],
-
-  // ── Gen III Hareton ↔ Cathy tutor link (pinned horizontal label, clear of union-hareton-cathy y=862!)
-  "rel-cathy-hareton-tutor": [[1276, 834], [412, 834]],
-
-  // ── Heathcliff -> Frame & Parish (strictly nested 428/438/448 -> 826/834/842, 0 X!)
-  "rel-kenneth-hindley":            [[466, 456], [466, 326]],
-  "rel-kenneth-heathcliff":         [[474, 470], [474, 428], [826, 428], [826, 316]],
-  "rel-joseph-heathcliff":          [[558, 470], [558, 438], [834, 438], [834, 316]],
-  "rel-zillah-heathcliff":          [[701, 470], [701, 448], [842, 448], [842, 316]],
-  "rel-lockwood-heathcliff-tenant": [[446, 534], [848, 534], [848, 316]],
-  "rel-heathcliff-apparition":      [[854, 316], [854, 544], [772, 544]],
-  // Horizontal shelves cleanly below FRAME & PARISH header (y=416) & Heathcliff crimson frame (y=374)!
-  "rel-heathcliff-bribe-green":     [[948, 316], [948, 372], [948, 426], [880, 426]],
-  "rel-heathcliff-bribe-sexton":    [[958, 316], [958, 454], [1110, 454]],
-
-  // ── Frame & Parish short local links (from cathy-linton -> michael-groom!)
-  "rel-cathy-michael":       [[1278, 784], [1278, 530]],
-  "rel-lockwood-branderham": [[530, 584]],
-  "rel-lockwood-apparition": [[446, 616], [772, 616]],
-};
-
-// Engraved ink-safe SVG masthead vignettes + subtle 3-zone estate column dividers
-function buildVignetteMarks(slot, titleText, subtitleText) {
-  if (slot === "left") {
-    return [
-      { path: "M24 16 L18 20 L18 54 L24 58", stroke: "trim", weight: 0.85 },
-      { path: "M138 16 L144 20 L144 54 L138 58", stroke: "trim", weight: 0.85 },
-      { path: "M28 53 L134 53", stroke: "pen", weight: 0.9 },
-      { path: "M34 53 L34 26 L68 15 L102 26 L102 53 Z", fill: "paper", stroke: "pen", weight: 1.0 },
-      { path: "M34 26 L68 15 L102 26", stroke: "#96602a", weight: 1.9 },
-      { path: "M34 32 L40 32 M34 39 L39 39 M34 46 L40 46", stroke: "trim", weight: 0.65 },
-      { path: "M96 32 L102 32 M97 39 L102 39 M96 46 L102 46", stroke: "trim", weight: 0.65 },
-      { path: "M48 27 L88 27 L88 37 L48 37 Z", fill: "card", stroke: "#96602a", weight: 1.05 },
-      { path: "M50 29 L86 29 M50 35 L86 35", stroke: "trim", weight: 0.45 },
-      { path: "M56 30 L56 34 M55 30.8 L56 30 M54.8 34 L57.2 34 M61 30 L64 30 M61 30 L61 32 L63.6 32 L64 32.8 L63.6 34 L61 34 M68.5 30 C67.4 30 67.4 34 68.5 34 L70 34 C71.1 34 71.1 30 70 30 Z M76 30 C74.9 30 74.9 34 76 34 L77.5 34 C78.6 34 78.6 30 77.5 30 Z", stroke: "pen", weight: 0.85 },
-      { path: "M56 53 L56 39 C56 37.5 80 37.5 80 39 L80 53 Z", fill: "#96602a", stroke: "pen", weight: 0.95 },
-      { path: "M64 39 L64 53 M72 39 L72 53", stroke: "paper", weight: 0.55 },
-      { path: "M114 53 Q115 39 124 27", stroke: "#96602a", weight: 1.55 },
-      { path: "M117 42 Q125 38 133 40 M120 34 Q127 29 135 32 M123 27 Q130 22 137 25", stroke: "pen", weight: 1.05 },
-      { path: "M121 30 L132 25 M118 38 L131 35 M126 23 L134 21", stroke: "#6ca88f", weight: 1.2 },
-      { path: "M108 21 L113 23 M105 27 L109 28.5 M107 34 L111 35.5", stroke: "trim", weight: 0.65, dash: [2, 2] },
-      { text: titleText, at: [314, 33], size: 12.2, fill: "pen", spacing: 0.35 },
-      { text: subtitleText, at: [314, 49], size: 11, italic: true, fill: "trim" },
-    ];
-  }
-  if (slot === "right") {
-    return [
-      { path: "M1260 16 L1254 20 L1254 54 L1260 58", stroke: "trim", weight: 0.85 },
-      { path: "M1374 16 L1380 20 L1380 54 L1374 58", stroke: "trim", weight: 0.85 },
-      { path: "M1264 53 L1318 53 Q1344 48 1370 53", stroke: "pen", weight: 0.9 },
-      { path: "M1268 30 L1292 18 L1316 30 Z", fill: "card", stroke: "#6ca88f", weight: 1.1 },
-      { path: "M1270 30 L1314 30 L1314 53 L1270 53 Z", fill: "paper", stroke: "pen", weight: 0.95 },
-      { path: "M1274 30 L1274 53 M1278 30 L1278 53 M1306 30 L1306 53 M1310 30 L1310 53", stroke: "#6ca88f", weight: 0.8 },
-      { path: "M1283 53 L1283 41 C1283 33 1301 33 1301 41 L1301 53 Z", fill: "#6ca88f", stroke: "pen", weight: 0.9 },
-      { path: "M1285 41 C1285 35 1299 35 1299 41", stroke: "paper", weight: 0.6 },
-      { path: "M1292 31 L1292 53", stroke: "paper", weight: 0.55 },
-      { path: "M1318 33 Q1344 24 1370 31", stroke: "trim", weight: 0.7, dash: [2.2, 2] },
-      { path: "M1325 51 L1325 40 C1325 36.5 1334 36.5 1334 40 L1334 51 Z", fill: "card", stroke: "pen", weight: 0.9 },
-      { path: "M1339 50 L1339.6 36 C1340 32 1349.5 32.3 1349.5 36.3 L1349 50 Z", fill: "card", stroke: "#a3223e", weight: 1.05 },
-      { path: "M1354 51 L1354.8 40.5 C1355.3 37 1364 37.3 1364 41 L1363.2 51 Z", fill: "#a3223e", stroke: "pen", weight: 0.9 },
-      { path: "M1327.5 42 L1331.5 42 M1342 38.5 L1347 38.5 M1357 43 L1361 43", stroke: "trim", weight: 0.55 },
-      { text: titleText, at: [1084, 33], size: 12.2, fill: "pen", spacing: 0.35 },
-      { text: subtitleText, at: [1084, 49], size: 11, italic: true, fill: "trim" },
-    ];
-  }
-  // Subtle engraved framing for the central `Heathcliff` wedge column in Gen II (works cleanly in ink!)
-  return [
-    { path: "M804 214 L804 374 M984 214 L984 374", stroke: "#a3223e", weight: 0.9, dash: [5, 3.5] },
-    { path: "M804 214 L984 214 M804 374 L984 374", stroke: "#a3223e", weight: 1.1 },
-    { path: "M810 219 L978 219 M810 369 L978 369", stroke: "trim", weight: 0.5 },
-  ];
+// ---- the picture ----
+const light = (part, crisp = 24, reach = 0.32) => merge(part, { crisp, reach, tiny: 1.3, back: 900 });
+// The whole plate once more: curves as straight steps wherever nobody could tell them apart.
+const slim = (part) => merge(lean(part, { off: 0.36, under: 420 }), { crisp: 0, reach: 0.3, tiny: 1.4, back: 1500 });
+function room(side, key, people, more = {}) {
+  const [x, y, w, h, sill] = ROOM[key], X = side === "heights" ? x : mirror(x) - w, mullion = key === "parents" && X + w / 2;
+  return group(W.hollow(side, X, y, w, h, more), people.map(([who, bx, by, scale, tours]) => (tours ? (part) => belongs(tours, part) : (part) => part)(C.within(light(C.bust(who, { x: side === "heights" ? bx : mirror(bx), y: by, scale, flip: side !== "heights" }), scale < 0.8 ? 40 : 28, scale < 0.8 ? 0.4 : 0.34), [X - 1, y - 40, X + w + 1, y + h + 2]))), W.frame(side, X, y, w, h, { sill, mullion }));
+}
+function scene() {
+  const of = belongs, E = "heights", G = "grange";
+  const hid = Object.values(ROOM).map(([x, y, w, h, s]) => [x - 20, y - 20, x + w + 20, y + h + s]);
+  return group(F.sky(290, 1110), F.moor(440, 960), of([EYES, NAME], light(between({ ...MAN, only: "back" }), 20, 0.3)), C.within(light(between({ ...MAN, only: "body" }), 20, 0.3), [0, 0, 1400, F.COPING[0]]), of([EYES, NAME], light(between({ ...MAN, only: "face" }), 20, 0.3)),
+    W.heights([...hid, [30, 12, 300, 70]]), W.grange(), of(DOOR, W.lintel(38, 20, 252, 45)), W.garland(mirror(290), 20, 252, 45),
+    // the old people
+    room(E, "parents", [["old-mrs-earnshaw", 122, 210, 0.64], ["old-mr-earnshaw", 240, 210, 0.66, NAME]], { hot: [0.5, 0.7] }), room(G, "parents", [["old-mrs-linton", 122, 210, 0.64], ["old-mr-linton", 240, 210, 0.66]], { hot: [0.5, 0.7] }),
+    of(NAME, W.blind(...ROOM.blind)),
+    // their children, and the wife from nowhere
+    of([EYES, DOOR], room(E, "elder", [["hindley-earnshaw", 116, 462, 0.9]])), of([EYES, TWO], room(E, "inner", [["catherine-earnshaw", 321, 468, 1.1]])), of(TWO, room(G, "inner", [["edgar-linton", 321, 468, 1.08]])), of(NAME, room(G, "elder", [["isabella-linton", 116, 462, 0.9]])), of(DOOR, room(E, "guest", [["frances-earnshaw", 148, 738, 0.82]])),
+    stems(), F.wall(), cousins(), F.ledge(), key());
+}
+// Linton is the child of a bare stem and a honeysuckle, as Cathy is of a thorn and a honeysuckle.
+const half = (points, more) => S.twined(points, { ...more, core: (p, w) => S.bare(p, { w, twigs: 1, tip: 0.9, reach: 0.7 }) });
+function stems() {
+  const of = belongs, down = [[180, 259], [181, 268], [172, 278], [140, 288], [116, 300]], across = [[181, 264], [190, 274], [214, 278], [244, 283]];
+  return group(S.thorn([[186, 270], [226, 264], [290, 268], [346, 258]], { w: 4.6, seed: 4, tip: 0.35 }), S.thorn(down, { w: 6.4 }), S.thorn(across, { w: 6.4, seed: 8 }), S.vine(over(down), { w: 4.6, blooms: [[0.72, 12]] }), S.vine(over(across), { w: 4.6, seed: 8 }),
+    // Hindley and Frances, and across from them Isabella and a man with a dead stem
+    of(DOOR, S.bare([[234, 632], [280, 624], [334, 604], [379, 583]], { w: 4.6, tint: { dark: "#1a110b", mid: "#3b2c22", light: "#b7a488" } })), of([EYES, DOOR], S.thorn([[118, 519], [160, 546], [256, 562], [377, 571]], { w: 7, seed: 5 }), S.thorn([[402, 578], [436, 584], [462, 598], [474, 614]], { w: 6.6, seed: 6 }), S.bare([[401, 584], [418, 577], [434, 588], [452, 587], [462, 602], [478, 606]], { w: 3.4, twigs: 2, tip: 0.6, reach: 0.6, tint: { dark: "#1a110b", mid: "#3b2c22", light: "#b7a488" } })), of(DOOR, S.ring(...RING.old, 13)),
+    of(NAME, S.bare([[806, 612], [866, 594], [936, 579], [998, 573]], { w: 6 }), S.vine(over([[118, 519], [160, 546], [256, 562], [377, 571]]), { w: 5, blooms: [[0.3, 13], [0.72, 12, 3]] }), half([[998, 581], [964, 587], [938, 598], [926, 613]], { w: 5, seed: 6, turns: 2, swing: 6, leafy: 9 }), S.ring(...RING.stranger, 13)),
+    // Catherine and Edgar meet across his breast
+    of(TWO, S.thorn([[436, 514], [500, 549], [592, 571], [687, 575]], { w: 7, seed: 3 }), S.vine(over([[436, 514], [500, 549], [592, 571], [687, 575]]), { w: 5, seed: 9, blooms: [[0.24, 13], [0.66, 14, -2]] }), S.twined([[700, 589], [702, 602], [700, 616]], { w: 6 }), S.ring(...RING.love, 14)),
+    of(NAME, S.broken([[321, 142], [366, 148], [432, 162], [470, 208], [481, 290], [492, 356], [528, 404], [582, 430]]), S.thin([[438, 214], [456, 238], [464, 300], [470, 366], [496, 418], [545, 453]])),
+    of([TWO, EYES], S.red([[372, 478], [430, 462], [486, 474], [560, 496], [630, 495], [674, 474]])));
+}
+function cousins() {
+  const of = belongs, who = (id) => light(C.bust(id, ROW[id]), 28, 0.34), skin = C.SKIN;
+  const brown = { sleeve: "#553a25", under: "#35241a", light: "#8b6a48", cuff: "#efe6d2", skin: skin.weathered.base }, white = { sleeve: "#e3dccb", shade: "#a69d8b", cuff: "#fbf6ea", skin: skin.linton.base, line: "#a0705f" };
+  const front = (part) => C.within(part, [0, 560, 1400, F.COPING[0] + 1]);
+  return group(of([NAME, TWO], front(who("linton-heathcliff"))), of([EYES, TWO, DOOR], front(who("hareton-earnshaw"))), of([EYES, TWO, DOOR], front(who("cathy-linton"))),
+    of(TWO, S.twined([[770, 712], [784, 722], [800, 727]], { w: 5, turns: 1, swing: 5 }), half([[868, 715], [847, 725], [826, 728]], { w: 4.6, seed: 3, turns: 1, swing: 5, leafy: 8 }), S.ring(...RING.forced, 12), S.ring(...RING.open, 14, { open: true })), of([TWO, DOOR], F.hands(592, 797, brown, white)));
 }
 
-function generate(outBase) {
-  const group = getGroup();
-  const loaded = getSheet(SHEET_ID);
-  const sheet = loaded.sheet;
-  const st = loaded.buildSourceIndex([]);
-  const dir = resolveSheetDir(SHEET_ID, outBase);
-  const genealogy = require(path.join(ROOT, "atlas/render/genealogy.js"));
-  const { cardRect } = genealogy;
-  const manifestSheet = (group.manifest.sheets || []).find((s) => s.sheet_id === SHEET_ID);
+// ---- the key, on a smooth stone where the other house has a window ----
+const KEY = [1138, 586, 240, 212], LINE = 21.6;
+const signs = ["key-thorn", "key-vine", "key-both", "key-bare", "key-ring", "key-open", "key-broken", "key-thin", "key-red"];
+const signAt = (i) => KEY[1] + 20 + i * LINE;
+function key() {
+  const [x, y, w, h] = KEY, c = W.GRANGE, a = x + 12, b = x + 52, at = (i) => [[a, signAt(i) + 1], [(a + b) / 2, signAt(i) - 1], [b, signAt(i) + 1]], m = (a + b) / 2;
+  return group(W.f(box(x - 5, y + h - 3, w + 10, 8), c.shade), W.f(box(x, y, w, h), "#dbe4e8"), W.l([[x, y + 1.5], [x + w, y + 1.5]], 3, "#fbfdfc"), W.l([[x + 1.5, y], [x + 1.5, y + h]], 2.4, "#fbfdfc"), W.l([[x + w - 1.5, y], [x + w - 1.5, y + h]], 2.4, c.shade),
+    S.thorn(at(0), { w: 5 }), S.vine(at(1), { w: 3.6, size: 0.7, blooms: [[0.55, 8]] }), S.twined(at(2), { w: 4, turns: 2, swing: 3.6, leafy: 5 }), S.bare(at(3), { w: 4, twigs: 2, reach: 0.5 }), S.ring(m, signAt(4), 6.6), S.ring(m, signAt(5), 6.8, { open: true }), S.broken(at(6), { w: 3 }), S.thin(at(7)), S.red(at(8), 5));
+}
 
-  const entitySet = new Set(sheet.scope.entity_ids);
-  const scopedEntities = scopeFilter(group.entities.entities, sheet.scope.entity_ids);
+// ---- the words ----
+// "1757–Sept 1784" is too much under a face: the years alone.
+const years = (dates) => dates.replace(/\b(?:\d{1,2} )?(?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec|late|spring|summer|autumn|winter) (?=\d)/g, "").replace(/^d\. c\. /, "died about ").replace(/^d\. /, "died ").replace(/^b\. /, "born ").replace(/^c\. /, "about ");
+function words(sheet, byId, say) {
+  const out = {}, put = (text, x, y, size, kind = "plain", more = {}) => { if (out[text]) throw Error(`${SHEET}: "${text}" stands on the sheet twice`); out[text] = { at: [K.round(x), K.round(y)], size, ...(kind && { kind }), ...more }; };
+  const who = (id) => byId.entities.get(id), named = (id, x, y, size = 17.6) => { put(who(id).name, x, y, size); put(years(who(id).dates), x, y + 16.6, 16); };
+  const mid = (key, flip) => { const [x, y, w, h] = ROOM[key], m = x + w / 2; return [flip ? mirror(m) : m, y + h + 17]; };
+  put(sheet.name, 700, 931, 31, "");
+  put(`${sheet.title} · ${sheet.author}`, 1122, 928, 17.4);
+  put(say("ledge"), 278, 928, 17);
+  named("old-mrs-earnshaw", 114, 235.6, 16.6); named("old-mr-earnshaw", 249, 235.6, 16.6);
+  put(who("old-mrs-linton").name, mirror(114), 235.6, 16.6); put(who("old-mr-linton").name, mirror(249), 235.6, 16.6); put(say("lintons"), mirror(181), 252.4, 16);
+  named("hindley-earnshaw", ...mid("elder")); named("isabella-linton", ...mid("elder", true)); named("catherine-earnshaw", ...mid("inner")); named("edgar-linton", ...mid("inner", true)); named("frances-earnshaw", ...mid("guest"));
+  put(say("dead-boy"), 393, 239, 16, "plain", { wrap: 10 }); put(who("first-heathcliff").dates, 393, 263.8, 16);
+  put(who("heathcliff").name, 700, 520, 27, ""); put(years(who("heathcliff").dates), 700, 537, 16.4);
+  for (const [id, x] of [["wuthering-heights", 212], ["thrushcross-grange", mirror(212)]]) put(byId.places.get(id).name, x, 838, 17.4, "polity");
+  for (const [id, x] of [["hareton-earnshaw", 477], ["cathy-linton", 700], ["linton-heathcliff", 920]]) named(id, x, 829, 18);
+  put(say("love"), 536, 256, 17.4, "plain", { wrap: 12 }); put(say("stranger"), 874, 254, 17.4, "plain", { wrap: 11 });
+  put(say("eyes"), 372, 672, 17.4, "plain", { wrap: 11 }); put(say("hair"), 1079, 668, 17.4, "plain", { wrap: 10 });
+  put(say("door"), 180, 80, 16.4); put(say("wedding"), 592, 706, 16.6, "plain", { wrap: 11 });
+  signs.forEach((k, i) => put(say(k), KEY[0] + 62, signAt(i) + 5, 16, "plain", { align: "left" }));
+  return out;
+}
 
-  // Concise single-row legend names so all houses + edge keys share one level footer baseline
-  const scopedHouses = scopeFilter(group.entities.houses, sheet.scope.house_ids);
-  const houses = scopedHouses.map((h) => ({
-    id: h.id,
-    name: sheet.wording.house_labels[h.id],
-    color: HOUSE_COLOR[h.id],
-    note: h.note,
-  }));
-
-  const eras = group.entities.eras;
-  const eraById = new Map(eras.map((e) => [e.id, e]));
-  const bands = BAND_SPECS.map((b) => ({
-    id: b.id,
-    label: b.label || eraById.get(b.id).label,
-    left: b.left,
-    right: b.right,
-    top: b.top,
-    bottom: b.bottom,
-    kind: b.kind,
-  }));
-
-  const eraLabelById = new Map(eras.map((e) => [e.id, e.label.split(" · ")[0]]));
-  const epById = new Map((group.structures.epistemic_threads || []).map((t) => [t.id, t]));
-  const epGhost = epById.get("ep-ghost-ambiguity");
-  const epOrigin = epById.get("ep-heathcliff-origin");
-  const epEavesdrop = epById.get("ep-nelly-eavesdrop");
-
-  const rawNodes = scopedEntities.map((e) => {
-    const lay = NODE_LAYOUT[e.id];
-    if (!lay) throw new Error(`Missing NODE_LAYOUT for entity "${e.id}"`);
-    const bandId = lay.band;
-    const eraId = lay.era || bandId;
-    return {
-      id: e.id,
-      name: e.name,
-      epithet: sheet.wording.epithets[e.id],
-      ...(e.major || e.dates ? { dates: sheet.wording.dates[e.id] } : {}),
-      kind: "person",
-      ...(e.certainty === "disputed" ? { status: "disputed" } : {}),
-      house: e.house_id,
-      world: e.world,
-      major: Boolean(e.major),
-      ...(lay.solid ? { solid: true } : {}),
-      ...(lay.size ? { size: lay.size } : {}),
-      ...(lay.w ? { w: lay.w } : {}),
-      ...(e.aliases && e.aliases.length ? { aliases: e.aliases } : {}),
-      ...(e.route_names && e.route_names.length ? { routeNames: e.route_names } : {}),
-      ...(e.forms && e.forms.length
-        ? {
-            forms: e.forms.map((f) => ({
-              name: f.name,
-              kind: FORM_KIND_MAP[f.kind] || "alias",
-              certainty: f.certainty || "canonical",
-              ...(f.era_id || f.period ? { era: f.era_id || f.period } : {}),
-              refs: st.refs(f.refs),
-              context: f.context,
-            })),
-          }
-        : {}),
-      era: eraLabelById.get(e.era_id) || eraLabelById.get(eraId),
-      eraOrder: BAND_INDEX.has(e.era_id) ? BAND_INDEX.get(e.era_id) : BAND_INDEX.get(eraId),
-      generation: BAND_INDEX.get(eraId),
-      locator: e.locator,
-      note: e.note,
-      refs: st.refs(e.refs),
-      at: lay.at,
-    };
-  });
-  const nodeById = new Map(rawNodes.map((n) => [n.id, n]));
-
-  const layoutErrors = [];
-  for (const n of rawNodes) {
-    const r = cardRect(n);
-    const lay = NODE_LAYOUT[n.id];
-    const b = BAND_BY_ID.get(lay.band);
-    if (r.x < b.left + 3 || r.x + r.w > b.right - 3 || r.y < b.top + 20 || r.y + r.h > b.bottom - 3) {
-      layoutErrors.push(
-        `Card ${n.id} [${round(r.x)}..${round(r.x + r.w)}, ${round(r.y)}..${round(r.y + r.h)}] overflows band ${b.id} [${b.left}..${b.right}, ${b.top}..${b.bottom}]`,
-      );
-    }
-  }
-  for (let i = 0; i < rawNodes.length; i++) {
-    const a = cardRect(rawNodes[i]);
-    for (let j = i + 1; j < rawNodes.length; j++) {
-      const b = cardRect(rawNodes[j]);
-      const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-      const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-      if (ox > -8 && oy > -8) {
-        layoutErrors.push(
-          `Card overlap/graze: ${rawNodes[i].id} & ${rawNodes[j].id} (ox=${ox.toFixed(1)}, oy=${oy.toFixed(1)})`,
-        );
-      }
-    }
-  }
-
-  const midX = (idA, idB) => {
-    const a = cardRect(nodeById.get(idA));
-    const b = cardRect(nodeById.get(idB));
-    const left = a.x < b.x ? a : b;
-    const right = a.x < b.x ? b : a;
-    return round((left.x + left.w + right.x) / 2);
-  };
-
-  const unions = group.entities.unions.map((u) => {
-    const lay = UNION_LAYOUT[u.id];
-    if (!lay) throw new Error(`Missing UNION_LAYOUT for union "${u.id}"`);
-    const kids = (u.child_ids || []).filter((cid) => entitySet.has(cid));
-    return {
-      id: u.id,
-      kind: u.kind === "planned" ? "marriage" : u.kind,
-      certainty: u.certainty || "canonical",
-      partners: u.partner_ids,
-      ...(kids.length ? { children: kids } : {}),
-      at: lay.at || [midX(u.partner_ids[0], u.partner_ids[1]), lay.y],
-      ...(lay.busY !== undefined ? { busY: lay.busY } : {}),
-      ...(lay.bridge ? { bridge: true } : {}),
-      ...(u.kind === "planned" ? { pinLabel: true } : {}),
-      label: u.kind === "planned" ? u.dates || u.label : u.label,
-      note: u.note,
-    };
-  });
-
-  // Relationships from entities.json
-  const edges = group.entities.relationships.map((r) => {
-    const nFrom = nodeById.get(r.from_id);
-    const nTo = nodeById.get(r.to_id);
-    if (!nFrom || !nTo) throw new Error(`Unknown edge endpoint: ${r.from_id} -> ${r.to_id}`);
-    const via = EDGE_VIA[r.id];
-    const kind = REL_KIND_OVERRIDE[r.id] || REL_KIND_MAP[r.kind] || "bond";
-    const layer = REL_LAYER_OVERRIDE[r.id] || (r.layer === "structural" ? "structural" : "overlay");
-    return {
-      from: r.from_id,
-      to: r.to_id,
-      kind,
-      certainty: r.certainty || "canonical",
-      layer,
-      ...(REL_DOTTED.has(r.id) ? { dotted: true } : {}),
-      ...(REL_PIN_LABEL.has(r.id) ? { pinLabel: true } : {}),
-      ...(via ? { via } : {}),
-      label: r.label,
-      note: r.note,
-    };
-  });
-
-  // Explicit Estate Reversion edges loaded strictly from structures.json custody_chains
-  // (answers the second half of `reader_question`: returning Heights & Grange after Heathcliff dies intestate!)
-  const custById = new Map(
-    scopeFilter(group.structures.custody_chains || [], sheet.scope.custody_chain_ids).map((c) => [c.id, c]),
-  );
-  const custMortgage = custById.get("cust-wh-mortgage");
-  const hypById = new Map(scopeFilter(group.structures.hypotheses, sheet.scope.hypothesis_ids).map((h) => [h.id, h]));
-  const whRevert = custMortgage && custMortgage.transitions.find((t) => t.from.id === "heathcliff" && t.to.id === "hareton-earnshaw");
-  if (whRevert) {
-    edges.push({
-      from: "heathcliff",
-      to: "hareton-earnshaw",
-      kind: "reincarnation",
-      certainty: "canonical",
-      layer: "structural",
-      pinLabel: true,
-      via: EDGE_VIA["cust-reversion-heights"],
-      label: say("estates-restored-hareton-cathy"),
-      note: say("heights-reversion"),
-      locator: whRevert.locator,
-      refs: st.refs(whRevert.refs),
+// ---- the tours ----
+const STOPS = {
+  "hareton-of-1500": [292, 32], "old-mr-earnshaw": [286, 204], "first-heathcliff": [386, 206], "hindley-earnshaw": [44, 462], "catherine-earnshaw": [246, 352], "frances-earnshaw": [100, 738], "edgar-linton": [1154, 478], "isabella-linton": [1356, 462],
+  heathcliff: [774, 484], "tour-eyes/heathcliff": [798, 262], "tour-two-catherines/hareton-earnshaw": [592, 770], "tour-hareton-door/hareton-earnshaw": [652, 770], "hareton-earnshaw": [420, 786], "cathy-linton": [742, 786], "linton-heathcliff": [972, 786],
+};
+const bend = ([a, b], [c, d]) => [K.round((a + c) / 2), K.round((b + d) / 2 + 10)];
+function generate(out) {
+  const dir = resolveSheetDir(SHEET, out), source = getGroup(), { sheet } = getSheet(SHEET), { say } = sheetWords(source, SHEET), { byId } = source;
+  const about = buildSourceIndex(source, sheet.sources), src = buildSourceIndex(source), settlements = {}, passages = new Map(), tours = sheetTours(source, SHEET);
+  const routes = tours.map((tour) => {
+    const visits = tour.stops.map((stop) => {
+      const who = byId.entities.get(stop.entity_id), at = STOPS[stop.id] || STOPS[stop.entity_id];
+      if (!at) throw Error(`${SHEET}: ${stop.id} has no place on the sheet`);
+      settlements[stop.place] = { at, minZoom: 16, kind: "illustrated" };
+      return { id: stop.id, place: stop.place, label: stop.place, locator: stop.locator || who.locator, note: stop.note || who.note || who.role_summary, refs: src.refs(stop.refs || who.refs) };
     });
-  }
-
-  // Contextual annotations placed directly beside their subjects (all prose loaded from sources/)
-  const annotations = [
-    {
-      at: [32, 622],
-      width: 174,
-      kind: "note",
-      title: say("nelly-lie"),
-      text: epEavesdrop.surface_claim,
-    },
-    {
-      at: [706, 132],
-      width: 154,
-      kind: "note",
-      title: epOrigin.title,
-      text: say("heathcliff-origin"),
-    },
-    {
-      at: [580, 758],
-      width: 472,
-      kind: "note",
-      title: say("custody-reversion"),
-      text: say("custody-summary"),
-    },
-    {
-      at: [576, 628],
-      width: 224,
-      kind: "note",
-      title: epGhost.title,
-      text: epGhost.surface_claim,
-    },
-  ];
-
-  // Vignettes from loaded house entities + central `Heathcliff` wedge frame
-  const earnshawHouse = group.byId.houses.get("house-earnshaw");
-  const lintonHouse = group.byId.houses.get("house-linton");
-  const heathcliffHouse = group.byId.houses.get("house-heathcliff");
-  const vignettes = [
-    {
-      name: earnshawHouse.name,
-      note: earnshawHouse.note,
-      locator: earnshawHouse.locator,
-      refs: st.refs(earnshawHouse.refs),
-      marks: buildVignetteMarks("left", earnshawHouse.name, say("heights-dates")),
-    },
-    {
-      name: lintonHouse.name,
-      note: lintonHouse.note,
-      locator: lintonHouse.locator,
-      refs: st.refs(lintonHouse.refs),
-      marks: buildVignetteMarks("right", lintonHouse.name, say("grange-dates")),
-    },
-    {
-      name: heathcliffHouse.name,
-      note: heathcliffHouse.note,
-      locator: heathcliffHouse.locator,
-      refs: st.refs(heathcliffHouse.refs),
-      marks: buildVignetteMarks("wedge"),
-    },
-  ];
-
-  const dynEras = eras.map((b, idx) => ({
-    id: b.id,
-    order: idx,
-    label: b.label.split(" · ")[0],
-    dates: b.dates,
-    note: b.label,
-  }));
-
-  const dynPresets = [
-    { id: "full-plate", label: say("full-plate"), mode: "atlas", note: sheet.subtitle },
-    { id: "earnshaw-cone", label: say("heathcliff-web"), mode: "cone", focusId: "heathcliff", direction: "both", depth: 2, note: (hypById.get("foundling-outsider") || {}).note || nodeById.get("heathcliff").note },
-    { id: "cathy-cone", label: say("cathy-linton-reunion"), mode: "cone", focusId: "cathy-linton", direction: "both", depth: 2, note: nodeById.get("cathy-linton").note },
-    { id: "ontological-readings", label: say("apparition-dreams"), mode: "atlas", edgeLens: "ontological", note: (hypById.get("literal-ghost") || {}).note || epGhost.surface_claim },
-    { id: "gen-3-panel", label: say("third-generation"), mode: "panel", panelId: "gen-3", note: eraById.get("gen-3").label },
-  ];
-
-  const geography = {
-    chart: "genealogy",
-    subtitle: (manifestSheet && manifestSheet.name) || sheet.name,
-    cartouche: [700, 38],
-    note: sheet.note,
-    sources: st.list,
-    houses,
-    bands,
-    nodes: rawNodes,
-    unions,
-    edges,
-    annotations,
-    keyLabels: KEY_LABELS,
-    vignettes,
-    dynamic: {
-      eras: dynEras,
-      presets: dynPresets,
-    },
-  };
-
-  // ── Exact Rendered-Geometry Invariant Suite (zoom-1 planar check) ──────────
-  const geom = genealogy.prepare(geography);
-  const segCross = (a, b, c, d) => {
-    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1];
-    const den = rx * sy - ry * sx;
-    if (Math.abs(den) < 1e-6) return null;
-    const t = ((c[0] - a[0]) * sy - (c[1] - a[1]) * sx) / den;
-    const u = ((c[0] - a[0]) * ry - (c[1] - a[1]) * rx) / den;
-    return t > 0.001 && t < 0.999 && u > 0.001 && u < 0.999 ? [a[0] + t * rx, a[1] + t * ry] : null;
-  };
-  const passage = (pts, [x0, y0, x1, y1]) => {
-    let total = 0;
-    for (let i = 1; i < pts.length; i++) {
-      const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay;
-      let t0 = 0, t1 = 1;
-      for (const [p, q] of [[-dx, ax - x0], [dx, x1 - ax], [-dy, ay - y0], [dy, y1 - ay]]) {
-        if (Math.abs(p) < 1e-9) { if (q < 0) t1 = -1; }
-        else if (p < 0) t0 = Math.max(t0, q / p);
-        else t1 = Math.min(t1, q / p);
-      }
-      if (t1 > t0) total += (t1 - t0) * Math.hypot(dx, dy);
-    }
-    return total;
-  };
-
-  const z1Edges = geom.edges.filter((e) => (e.minZoom ?? 1) <= 1);
-  const hiddenEdges = geom.edges.filter((e) => (e.minZoom ?? 1) > 1);
-
-  const piercingIssues = [];
-  for (const e of geom.edges) {
-    for (const n of geom.nodes) {
-      if (n.id === e.from || n.id === e.to) continue;
-      const r = n._rect;
-      if (passage(e.pts, [r.x - 1, r.y - 1, r.x + r.w + 1, r.y + r.h + 1]) >= 0.5) {
-        piercingIssues.push(`Card piercing: ${e.from}->${e.to} pierces ${n.id} [${r.x}..${r.x + r.w},${r.y}..${r.y + r.h}]`);
-      }
-    }
-    for (const a of geom.annotations) {
-      if (passage(e.pts, [a.at[0] - 2, a.at[1] - 2, a.at[0] + a.width + 2, a.at[1] + a.h + 2]) >= 1) {
-        piercingIssues.push(`Annotation piercing: ${e.from}->${e.to} hits "${a.title}"`);
-      }
-    }
-  }
-  for (const u of geom.unions) {
-    const own = new Set(u.childNodes.map((n) => n.id));
-    const partnerIds = new Set(u.partnerNodes.map((n) => n.id));
-    for (const seg of u.partnerSegs) {
-      for (const n of geom.nodes) {
-        if (own.has(n.id) || partnerIds.has(n.id)) continue;
-        const r = n._rect;
-        if (passage(seg.pts, [r.x - 1, r.y - 1, r.x + r.w + 1, r.y + r.h + 1]) >= 0.5) {
-          piercingIssues.push(`Union piercing: union:${u.id} pierces ${n.id}`);
-        }
-      }
-      for (const a of geom.annotations) {
-        if (passage(seg.pts, [a.at[0] - 2, a.at[1] - 2, a.at[0] + a.width + 2, a.at[1] + a.h + 2]) >= 1) {
-          piercingIssues.push(`Union annotation piercing: union:${u.id} hits "${a.title}"`);
-        }
-      }
-    }
-    for (const seg of u.childSegs) {
-      // Child drops must NEVER pierce a partner card (e.g., Edgar Linton) either!
-      for (const n of geom.nodes) {
-        if (own.has(n.id)) continue;
-        const r = n._rect;
-        if (passage(seg.pts, [r.x - 1, r.y - 1, r.x + r.w + 1, r.y + r.h + 1]) >= 0.5) {
-          piercingIssues.push(`Union child-drop piercing: union:${u.id} pierces ${n.id}`);
-        }
-      }
-      for (const a of geom.annotations) {
-        if (passage(seg.pts, [a.at[0] - 2, a.at[1] - 2, a.at[0] + a.width + 2, a.at[1] + a.h + 2]) >= 1) {
-          piercingIssues.push(`Union annotation piercing: union:${u.id} hits "${a.title}"`);
-        }
-      }
-    }
-  }
-
-  const allLines = [
-    ...geom.unions.map((u) => ({ name: `union:${u.id}`, parts: [...u.partnerSegs, ...u.childSegs].map((s) => s.pts) })),
-    ...z1Edges.map((e) => ({ name: `${e.from}->${e.to}`, parts: [e.pts] })),
-  ];
-  const foundX = [];
-  for (let i = 0; i < allLines.length; i++) {
-    for (let j = i + 1; j < allLines.length; j++) {
-      const a = allLines[i], b = allLines[j];
-      const hits = [];
-      for (const p of a.parts) {
-        for (const q of b.parts) {
-          for (let k = 1; k < p.length; k++) {
-            for (let m = 1; m < q.length; m++) {
-              const x = segCross(p[k - 1], p[k], q[m - 1], q[m]);
-              if (x && !hits.some((o) => Math.hypot(o[0] - x[0], o[1] - x[1]) < 6)) hits.push(x);
-            }
-          }
-        }
-      }
-      for (const x of hits) foundX.push(`${a.name} X ${b.name} @ (${Math.round(x[0])},${Math.round(x[1])})`);
-    }
-  }
-
-  const adj = new Map(geom.nodes.map((n) => [n.id, new Set()]));
-  for (const e of z1Edges) {
-    if (e.from !== e.to) {
-      adj.get(e.from).add(e.to);
-      adj.get(e.to).add(e.from);
-    }
-  }
-  for (const u of geom.unions) {
-    const members = [...u.partnerNodes, ...u.childNodes].map((n) => n.id);
-    for (let i = 1; i < members.length; i++) {
-      adj.get(members[0]).add(members[i]);
-      adj.get(members[i]).add(members[0]);
-    }
-  }
-  const orphans = geom.nodes.filter((n) => adj.get(n.id).size === 0).map((n) => n.id);
-  const visited = new Set();
-  let components = 0;
-  for (const n of geom.nodes) {
-    if (visited.has(n.id)) continue;
-    components++;
-    const stack = [n.id];
-    visited.add(n.id);
-    while (stack.length) {
-      for (const nxt of adj.get(stack.pop())) {
-        if (!visited.has(nxt)) {
-          visited.add(nxt);
-          stack.push(nxt);
-        }
-      }
-    }
-  }
-
-  const x0 = Math.min(...geom.nodes.map((n) => n._rect.x));
-  const y0 = Math.min(...geom.nodes.map((n) => n._rect.y));
-  const x1 = Math.max(...geom.nodes.map((n) => n._rect.x + n._rect.w));
-  const y1 = Math.max(...geom.nodes.map((n) => n._rect.y + n._rect.h));
-  const detours = [];
-  for (const e of z1Edges) {
-    let len = 0, maxOut = 0;
-    for (let i = 1; i < e.pts.length; i++) len += Math.hypot(e.pts[i][0] - e.pts[i - 1][0], e.pts[i][1] - e.pts[i - 1][1]);
-    for (const [px, py] of e.pts) maxOut = Math.max(maxOut, x0 - px, px - x1, y0 - py, py - y1);
-    if ((len > 800 && maxOut > 45) || maxOut > 60) {
-      detours.push(`${e.from}->${e.to} (len=${Math.round(len)}, maxOut=${Math.round(maxOut)})`);
-    }
-  }
-
-  if (process.env.WH_GENE_DIAG) {
-    console.log(`DIAG layoutErrors=${layoutErrors.length}, piercings=${piercingIssues.length}, crossings=${foundX.length}, orphans=${orphans.length}, comps=${components}, detours=${detours.length}`);
-    for (const s of layoutErrors) console.log("  LAY:", s);
-    for (const s of piercingIssues) console.log("  PRC:", s);
-    for (const s of foundX) console.log("  X  :", s);
-    for (const s of detours) console.log("  DET:", s);
-    console.log("  NODE BBOX:", { x0, y0, x1, y1 });
-    for (const n of geom.nodes) {
-      const r = n._rect;
-      console.log(`  N ${n.id}: [${r.x}..${r.x + r.w}, ${r.y}..${r.y + r.h}] cx=${r.cx} cy=${r.cy} w=${r.w} h=${r.h}`);
-    }
-    for (const a of geom.annotations) {
-      console.log(`  A ${a.title}: [${a.at[0]}..${a.at[0] + a.width}, ${a.at[1]}..${a.at[1] + a.h}]`);
-    }
-  } else {
-    if (layoutErrors.length) throw new Error(`Layout errors (${layoutErrors.length}):\n  ${layoutErrors.join("\n  ")}`);
-    if (piercingIssues.length) throw new Error(`Piercing regressions (${piercingIssues.length}):\n  ${piercingIssues.join("\n  ")}`);
-    if (foundX.length > 4) throw new Error(`Crossing regressions (${foundX.length} > 4):\n  ${foundX.join("\n  ")}`);
-    if (orphans.length) throw new Error(`Orphan nodes: ${orphans.join(", ")}`);
-    if (components !== 1) throw new Error(`Expected 1 connected web, found ${components} components`);
-    if (detours.length) throw new Error(`Perimeter wire detours:\n  ${detours.join("\n  ")}`);
-  }
-
-  const places = {
-    settlements: {},
-    titles: {},
-    regions: Object.fromEntries(
-      bands.map((b) => [b.label, [b.left, b.top, b.right - b.left, b.bottom - b.top]]),
-    ),
-  };
-
-  const bookSt = loaded.buildSourceIndex([]);
-  const TOUR_TINT = {
-    "tour-earnshaw-inheritance": HOUSE_COLOR["house-earnshaw"],
-    "tour-linton-entailment": HOUSE_COLOR["house-linton"],
-    "tour-second-gen-reunion": HOUSE_COLOR["house-heathcliff"],
-  };
-  const routes = sheetTours(group, SHEET_ID).map((t) => {
-    const visits = t.stops.map((stop) => ({
-      id: stop.id,
-      place: stop.place,
-      label: stop.label,
-      locator: stop.locator,
-      note: stop.note,
-      refs: bookSt.refs(stop.refs),
-    }));
-    return {
-      name: t.name,
-      major: Boolean(t.major),
-      tint: TOUR_TINT[t.id],
-      note: t.note,
-      stops: visits.map((v) => v.place),
-      visits,
-      refs: bookSt.refs([...new Set(t.stops.flatMap((stop) => stop.refs))]),
-    };
+    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; if (!passages.has(`${to}>${from}`)) passages.set(`${from}>${to}`, { from, to, via: [bend(settlements[from].at, settlements[to].at)], mode: "sea" }); });
+    return { name: tour.name, tint: TINT[tour.name], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
   });
-
-  const book01 = {
-    title: sheet.title,
-    series: sheet.title,
-    limits: sheet.note,
-    sources: bookSt.list,
-    routes,
-  };
-
-  const mapDoc = {
-    version: 1,
-    id: sheet.sheet_id,
-    name: sheet.title,
-    title: sheet.title,
-    author: sheet.author,
-    category: sheet.category,
-    companion: "wuthering-heights",
-    layout: "dense",
-    preview: [14, 14, 1372, 932],
-    geography: "geography.json",
-    places: "places.json",
-    books: ["book-01.json"],
-  };
-
-  tagSheet(group, SHEET_ID, { geography, places, books: [book01] });
-  writeCompactJSON(path.join(dir, "map.json"), mapDoc);
-  writeCompactJSON(path.join(dir, "geography.json"), geography);
-  writeCompactJSON(path.join(dir, "places.json"), places);
-  writeCompactJSON(path.join(dir, "book-01.json"), book01);
+  const art = tidy(slim(scene())), titles = words(sheet, byId, say), volume = sheet.books?.[0] || {};
+  const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
+  const books = [{ title: volume.title || sheet.title, sources: src.list, routes }], places = { settlements, titles };
+  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, ...(sheet.lead && { lead: true }), geography: "geography.json", places: "places.json", passages: "passages.json", books: ["book-01.json"] };
+  tagSheet(source, SHEET, { geography, places, books });
+  for (const [file, data] of [["map.json", map], ["geography.json", geography], ["places.json", places], ["passages.json", [...passages.values()]], ["book-01.json", books[0]]]) writeCompactJSON(path.join(dir, file), data);
   writeStage(dir, "live");
-
-  const stats = weigh(path.join(dir, "map.json"));
-  return {
-    ...stats,
-    dir,
-    spec: path.join(dir, "map.json"),
-    nodes: geom.nodes.length,
-    unions: geom.unions.length,
-    edges: geom.edges.length,
-    zoom1Edges: z1Edges.length,
-    hiddenEdges: hiddenEdges.length,
-    crossings: foundX.length,
-    piercings: piercingIssues.length,
-    orphans: orphans.length,
-    components,
-    detours: detours.length,
-    books: 1,
-  };
+  return dir;
 }
 
-if (require.main === module) {
-  const outBase = process.argv[2] || undefined;
-  const res = generate(outBase);
-  console.log(
-    `${SHEET_ID} built: ${res.nodes} nodes, ${res.unions} unions, ${res.zoom1Edges}/${res.edges} zoom-1 edges (${res.hiddenEdges} overlay), ` +
-      `${res.crossings} crossings, ${res.piercings} piercings, ${res.orphans} orphans, ${res.components} component(s), ` +
-      `${res.detours} detours, ${(res.bytes / 1024).toFixed(1)} / ${(res.limit / 1024).toFixed(0)} KiB`,
-  );
-}
-
-module.exports = { generate, buildGenealogy: generate };
+module.exports = { generate, scene: () => tidy(slim(scene())) };
+if (require.main === module) { const { bytes, limit } = weigh(path.join(generate(process.argv[2]), "map.json")); console.log(`${(bytes / 1024).toFixed(1)} KiB of ${(limit / 1024).toFixed(0)}`); }

@@ -1,11 +1,273 @@
 {
-  "settlements": {},
-  "titles": {},
-  "regions": {
-    "The Narrator": [20, 66, 202, 822],
-    "Gen I · Founders": [232, 66, 1148, 136],
-    "Gen II · Wedge": [232, 208, 1148, 174],
-    "Frame & Parish": [232, 390, 1148, 294],
-    "Gen III · Reunion": [232, 692, 1148, 196]
+  "settlements": {
+    "Hindley has exactly her eyes": { "at": [44, 462], "minZoom": 16, "kind": "illustrated" },
+    "The bonniest eye in the parish": { "at": [246, 352], "minZoom": 16, "kind": "illustrated" },
+    "Catherine looks out of Hindley’s son": { "at": [420, 786], "minZoom": 16, "kind": "illustrated" },
+    "Dark eyes in a Linton face": { "at": [742, 786], "minZoom": 16, "kind": "illustrated" },
+    "Two pairs of her eyes look up": { "at": [798, 262], "minZoom": 16, "kind": "illustrated" },
+    "Catherine Earnshaw will be a Linton": { "at": [246, 352], "minZoom": 16, "kind": "illustrated" },
+    "Edgar loses her within a year": { "at": [1154, 478], "minZoom": 16, "kind": "illustrated" },
+    "Catherine Linton is married by force": { "at": [742, 786], "minZoom": 16, "kind": "illustrated" },
+    "A widow at seventeen": { "at": [972, 786], "minZoom": 16, "kind": "illustrated" },
+    "With Hareton she will be an Earnshaw": { "at": [592, 770], "minZoom": 16, "kind": "illustrated" },
+    "A son who died in childhood": { "at": [386, 206], "minZoom": 16, "kind": "illustrated" },
+    "A child inside his coat": { "at": [286, 204], "minZoom": 16, "kind": "illustrated" },
+    "One name for Christian and surname": { "at": [774, 484], "minZoom": 16, "kind": "illustrated" },
+    "Isabella takes his name and runs": { "at": [1356, 462], "minZoom": 16, "kind": "illustrated" },
+    "The name ends with his son": { "at": [972, 786], "minZoom": 16, "kind": "illustrated" },
+    "A name and a date in stone": { "at": [292, 32], "minZoom": 16, "kind": "illustrated" },
+    "Hindley plays the farm away": { "at": [44, 462], "minZoom": 16, "kind": "illustrated" },
+    "Hareton’s mother is dead within the year": { "at": [100, 738], "minZoom": 16, "kind": "illustrated" },
+    "“Miss Catherine! I can read yon, now”": { "at": [652, 770], "minZoom": 16, "kind": "illustrated" }
+  },
+  "titles": {
+    "Two Families and a Stranger": { "at": [700, 931], "size": 31 },
+    "Wuthering Heights · Emily Brontë": { "at": [1122, 928], "size": 17.4, "kind": "plain" },
+    "Scratched into the ledge of her bed": { "at": [278, 928], "size": 17, "kind": "plain" },
+    "Old Mrs. Earnshaw": { "at": [114, 235.6], "size": 16.6, "kind": "plain" },
+    "died about 1773": { "at": [114, 252.2], "size": 16, "kind": "plain" },
+    "Old Mr. Earnshaw": { "at": [249, 235.6], "size": 16.6, "kind": "plain" },
+    "died 1777": { "at": [249, 252.2], "size": 16, "kind": "plain" },
+    "Old Mrs. Linton": { "at": [1286, 235.6], "size": 16.6, "kind": "plain" },
+    "Old Mr. Linton": { "at": [1151, 235.6], "size": 16.6, "kind": "plain" },
+    "both died 1780": { "at": [1219, 252.4], "size": 16, "kind": "plain" },
+    "Hindley Earnshaw": { "at": [114, 495], "size": 17.6, "kind": "plain" },
+    "1757–1784": { "at": [114, 511.6], "size": 16, "kind": "plain" },
+    "Isabella Linton": { "at": [1286, 495], "size": 17.6, "kind": "plain" },
+    "1765–1797": { "at": [1286, 511.6], "size": 16, "kind": "plain" },
+    "Catherine Earnshaw": { "at": [324, 511], "size": 17.6, "kind": "plain" },
+    "1765–1784": { "at": [324, 527.6], "size": 16, "kind": "plain" },
+    "Edgar Linton": { "at": [1076, 511], "size": 17.6, "kind": "plain" },
+    "1762–1801": { "at": [1076, 527.6], "size": 16, "kind": "plain" },
+    "Frances Earnshaw": { "at": [150, 771], "size": 17.6, "kind": "plain" },
+    "died 1778": { "at": [150, 787.6], "size": 16, "kind": "plain" },
+    "The first Heathcliff": { "at": [393, 239], "size": 16, "kind": "plain", "wrap": 10 },
+    "died a child": { "at": [393, 263.8], "size": 16, "kind": "plain" },
+    "Heathcliff": { "at": [700, 520], "size": 27 },
+    "about 1764–1802": { "at": [700, 537], "size": 16.4, "kind": "plain" },
+    "Wuthering Heights": { "at": [212, 838], "size": 17.4, "kind": "polity" },
+    "Thrushcross Grange": { "at": [1188, 838], "size": 17.4, "kind": "polity" },
+    "Hareton Earnshaw": { "at": [477, 829], "size": 18, "kind": "plain" },
+    "born 1778": { "at": [477, 845.6], "size": 16, "kind": "plain" },
+    "Cathy Linton": { "at": [700, 829], "size": 18, "kind": "plain" },
+    "born 1784": { "at": [700, 845.6], "size": 16, "kind": "plain" },
+    "Linton Heathcliff": { "at": [920, 829], "size": 18, "kind": "plain" },
+    "1784–1801": { "at": [920, 845.6], "size": 16, "kind": "plain" },
+    "“Nelly, I am Heathcliff!”": { "at": [536, 256], "size": 17.4, "kind": "plain", "wrap": 12 },
+    "Nobody knows where he comes from": { "at": [874, 254], "size": 17.4, "kind": "plain", "wrap": 11 },
+    "The same dark eyes, four times": { "at": [372, 672], "size": 17.4, "kind": "plain", "wrap": 11 },
+    "Fair hair from the valley": { "at": [1079, 668], "size": 17.4, "kind": "plain", "wrap": 10 },
+    "Cut over the door in 1500": { "at": [180, 80], "size": 16.4, "kind": "plain" },
+    "New Year’s Day 1803": { "at": [592, 706], "size": 16.6, "kind": "plain", "wrap": 11 },
+    "thorn: born an Earnshaw": { "at": [1200, 611], "size": 16, "kind": "plain", "align": "left" },
+    "honeysuckle: born a Linton": { "at": [1200, 632.6], "size": 16, "kind": "plain", "align": "left" },
+    "both: their child, Cathy": { "at": [1200, 654.2], "size": 16, "kind": "plain", "align": "left" },
+    "bare stem: family unknown": { "at": [1200, 675.8], "size": 16, "kind": "plain", "align": "left" },
+    "married": { "at": [1200, 697.4], "size": 16, "kind": "plain", "align": "left" },
+    "to be married": { "at": [1200, 719], "size": 16, "kind": "plain", "align": "left" },
+    "taken in, not born": { "at": [1200, 740.6], "size": 16, "kind": "plain", "align": "left" },
+    "given a dead boy’s name": { "at": [1200, 762.2], "size": 16, "kind": "plain", "align": "left" },
+    "one soul": { "at": [1200, 783.8], "size": 16, "kind": "plain", "align": "left" }
+  },
+  "told": {
+    "Scratched into the ledge of her bed": "wuthering-heights/u0004",
+    "Old Mrs. Earnshaw": "wuthering-heights/u0005",
+    "Old Mr. Earnshaw": "wuthering-heights/u0005",
+    "Old Mrs. Linton": "wuthering-heights/u0007",
+    "Old Mr. Linton": "wuthering-heights/u0007",
+    "both died 1780": "wuthering-heights/u0007",
+    "Hindley Earnshaw": "wuthering-heights/u0005",
+    "Isabella Linton": "wuthering-heights/u0007",
+    "Catherine Earnshaw": "wuthering-heights/u0005",
+    "Edgar Linton": "wuthering-heights/u0008",
+    "Frances Earnshaw": "wuthering-heights/u0007",
+    "The first Heathcliff": "wuthering-heights/u0005",
+    "Heathcliff": "wuthering-heights/u0002",
+    "Thrushcross Grange": "wuthering-heights/u0007",
+    "Hareton Earnshaw": "wuthering-heights/u0009",
+    "Cathy Linton": "wuthering-heights/u0019",
+    "Linton Heathcliff": "wuthering-heights/u0020",
+    "“Nelly, I am Heathcliff!”": "wuthering-heights/u0010",
+    "Nobody knows where he comes from": "wuthering-heights/u0002",
+    "The same dark eyes, four times": "wuthering-heights/u0002",
+    "Fair hair from the valley": "wuthering-heights/u0007",
+    "Cut over the door in 1500": "wuthering-heights/u0002",
+    "New Year’s Day 1803": "wuthering-heights/u0035",
+    "thorn: born an Earnshaw": "wuthering-heights/u0002",
+    "honeysuckle: born a Linton": "wuthering-heights/u0007",
+    "both: their child, Cathy": "wuthering-heights/u0010",
+    "bare stem: family unknown": "wuthering-heights/u0002",
+    "married": "wuthering-heights/u0007",
+    "to be married": "wuthering-heights/u0035",
+    "taken in, not born": "wuthering-heights/u0005",
+    "given a dead boy’s name": "wuthering-heights/u0005",
+    "one soul": "wuthering-heights/u0010"
+  },
+  "about": {
+    "Nobody knows where he comes from": {
+      "note": "He has only one name, and his age and birthday are not known. The book never says that he is Mr. Earnshaw’s own son. Some readers have thought so.",
+      "locator": "Ch. 1, ¶14; Ch. 4, ¶37–41; Ch. 7, ¶4–36; Ch. 9, ¶85; Ch. 10, ¶14–40; Ch. 17, ¶35–93; Ch. 29, ¶2–19; Ch. 33, ¶45–50; Ch. 34, ¶8–66",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0035" }
+    },
+    "The same dark eyes, four times": {
+      "note": "Catherine, her brother Hindley, his son Hareton and her daughter Cathy have the same dark eyes. When she is dead, they look at Heathcliff out of the other three.",
+      "locator": "Ch. 1, ¶12; Ch. 3, ¶5; Ch. 4, ¶40; Ch. 16, ¶19; Ch. 17, ¶63; Ch. 33, ¶44",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0034" }
+    },
+    "Fair hair from the valley": {
+      "note": "Landowners and magistrates down in the valley. Light hair and blue eyes.",
+      "locator": "Ch. 6, ¶7–14; Ch. 7, ¶28–30; Ch. 18, ¶2",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0019" }
+    },
+    "Cut over the door in 1500": {
+      "note": "Nearly three hundred years later another Hareton Earnshaw stands under the same words and cannot read them.",
+      "locator": "Ch. 1, ¶12",
+      "told": { "from": "wuthering-heights/u0002" }
+    },
+    "“Nelly, I am Heathcliff!”": {
+      "note": "Catherine says that she is Heathcliff. After her death he begs her to haunt him.",
+      "locator": "Ch. 9, ¶98–101; Ch. 15, ¶13–49; Ch. 16, ¶17; Ch. 29, ¶14–18",
+      "told": { "from": "wuthering-heights/u0010", "through": "wuthering-heights/u0030" }
+    },
+    "New Year’s Day 1803": {
+      "note": "Hareton and Cathy will marry. Nelly tells Lockwood so in September 1802, and the book ends before the day.",
+      "locator": "Ch. 34, ¶75",
+      "told": { "from": "wuthering-heights/u0035" }
+    },
+    "Scratched into the ledge of her bed": {
+      "note": "Catherine slept here as a child. Heathcliff lets nobody sleep there. The ghost comes to this window, Cathy escapes through it, and Heathcliff dies under it.",
+      "locator": "Ch. 3, ¶2–5, 26–57; Ch. 28, ¶38; Ch. 34, ¶34, 64–66",
+      "told": { "from": "wuthering-heights/u0004", "through": "wuthering-heights/u0035" }
+    },
+    "both died 1780": {
+      "note": "They have a son and a daughter, as the Earnshaws have.",
+      "locator": "Ch. 6, ¶7–9; Ch. 9, ¶124–125",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0010" }
+    },
+    "The first Heathcliff": {
+      "note": "Heathcliff has a dead boy’s name, both for Christian and surname.",
+      "locator": "Ch. 4, ¶40",
+      "told": { "from": "wuthering-heights/u0005" }
+    },
+    "thorn: born an Earnshaw": {
+      "note": "Farmers on their own land on the hill top. Dark eyes.",
+      "locator": "Ch. 1, ¶12; Ch. 4, ¶35; Ch. 33, ¶44",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0034" }
+    },
+    "honeysuckle: born a Linton": {
+      "note": "Landowners and magistrates down in the valley. Light hair and blue eyes.",
+      "locator": "Ch. 6, ¶7–14; Ch. 7, ¶28–30; Ch. 18, ¶2",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0019" }
+    },
+    "both: their child, Cathy": {
+      "note": "Edgar and Catherine are married in Gimmerton Chapel and have less than a year.",
+      "locator": "Ch. 9, ¶126; Ch. 16, ¶2",
+      "told": { "from": "wuthering-heights/u0010", "through": "wuthering-heights/u0017" }
+    },
+    "bare stem: family unknown": {
+      "note": "He has only one name, and his age and birthday are not known. The book never says that he is Mr. Earnshaw’s own son. Some readers have thought so.",
+      "locator": "Ch. 1, ¶14; Ch. 4, ¶37–41; Ch. 7, ¶4–36; Ch. 9, ¶85; Ch. 10, ¶14–40; Ch. 17, ¶35–93; Ch. 29, ¶2–19; Ch. 33, ¶45–50; Ch. 34, ¶8–66",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0035" }
+    },
+    "married": {
+      "note": "Hindley has married Frances without telling his father.",
+      "locator": "Ch. 6, ¶2; Ch. 8, ¶2–13",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0009" }
+    },
+    "to be married": {
+      "note": "Hareton and Cathy will marry. Nelly tells Lockwood so in September 1802, and the book ends before the day.",
+      "locator": "Ch. 34, ¶75",
+      "told": { "from": "wuthering-heights/u0035" }
+    },
+    "taken in, not born": {
+      "note": "Mr. Earnshaw finds Heathcliff in Liverpool, brings him up and loves him above his own children.",
+      "locator": "Ch. 4, ¶37–41",
+      "told": { "from": "wuthering-heights/u0005" }
+    },
+    "given a dead boy’s name": {
+      "note": "The foundling is christened with the name of a dead son of the house.",
+      "locator": "Ch. 4, ¶40",
+      "told": { "from": "wuthering-heights/u0005" }
+    },
+    "one soul": {
+      "note": "Catherine says that she is Heathcliff. After her death he begs her to haunt him.",
+      "locator": "Ch. 9, ¶98–101; Ch. 15, ¶13–49; Ch. 16, ¶17; Ch. 29, ¶14–18",
+      "told": { "from": "wuthering-heights/u0010", "through": "wuthering-heights/u0030" }
+    },
+    "Wuthering Heights": {
+      "note": "The farm of the Earnshaws, and in 1801 the property of Heathcliff. Wuthering is a country word for the wild weather up there.",
+      "locator": "Ch. 1, ¶8–13; Ch. 2, ¶2–3; Ch. 10, ¶22; Ch. 20, ¶18",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0021" }
+    },
+    "Thrushcross Grange": {
+      "note": "The house of the Lintons. Lockwood rents it from Heathcliff in 1801.",
+      "locator": "Ch. 6, ¶7; Ch. 10, ¶13–22; Ch. 20, ¶18",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0021" }
+    },
+    "Old Mrs. Earnshaw": {
+      "note": "She never says a word for Heathcliff when Hindley beats him.",
+      "locator": "Ch. 4, ¶36–43",
+      "told": { "from": "wuthering-heights/u0005" }
+    },
+    "Old Mr. Earnshaw": {
+      "note": "Everything begins with his walk to Liverpool. He names the boy after a son of his own who died in childhood.",
+      "locator": "Ch. 4, ¶35–41; Ch. 5, ¶2–8",
+      "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0006" }
+    },
+    "Old Mrs. Linton": {
+      "note": "Her husband calls her Mary.",
+      "locator": "Ch. 6, ¶9–14; Ch. 9, ¶124–125",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0010" }
+    },
+    "Old Mr. Linton": {
+      "note": "He and his wife both catch Catherine’s fever and die within a few days of each other.",
+      "locator": "Ch. 6, ¶9–14; Ch. 9, ¶124–126; Ch. 16, ¶2",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0017" }
+    },
+    "Hindley Earnshaw": {
+      "note": "He dies at twenty-seven, behind a barred door, drunk.",
+      "locator": "Ch. 4, ¶35–43; Ch. 6, ¶2–5; Ch. 9, ¶2–14; Ch. 11, ¶3; Ch. 13, ¶26–40; Ch. 17, ¶18–93",
+      "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0018" }
+    },
+    "Isabella Linton": {
+      "note": "Heathcliff hangs her little dog on the night they elope. Nelly takes it down alive.",
+      "locator": "Ch. 6, ¶7–10; Ch. 10, ¶41–98; Ch. 12, ¶62–68; Ch. 13, ¶10–67; Ch. 17, ¶2–67",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0018" }
+    },
+    "Catherine Earnshaw": {
+      "note": "Her daughter has her name and her eyes and is somebody else. The child at the window calls herself Catherine Linton.",
+      "locator": "Ch. 4, ¶35–41; Ch. 5, ¶5–8; Ch. 6, ¶7–14; Ch. 7, ¶2–5; Ch. 9, ¶33–103; Ch. 12, ¶12–54; Ch. 15, ¶4–49; Ch. 16, ¶2–21",
+      "told": { "from": "wuthering-heights/u0005", "through": "wuthering-heights/u0017" }
+    },
+    "Edgar Linton": {
+      "note": "His portrait hangs over the chimney at the Grange while Nelly tells the story.",
+      "locator": "Ch. 7, ¶28–39; Ch. 8, ¶16–17; Ch. 10, ¶40; Ch. 12, ¶44–56; Ch. 18, ¶2–4; Ch. 25, ¶3–7; Ch. 28, ¶10–26",
+      "told": { "from": "wuthering-heights/u0008", "through": "wuthering-heights/u0029" }
+    },
+    "Frances Earnshaw": {
+      "note": "She dies of consumption in the year in which Hareton is born.",
+      "locator": "Ch. 6, ¶2–5; Ch. 8, ¶2–13",
+      "told": { "from": "wuthering-heights/u0007", "through": "wuthering-heights/u0009" }
+    },
+    "Heathcliff": {
+      "note": "He has only one name, and his age and birthday are not known. The book never says that he is Mr. Earnshaw’s own son. Some readers have thought so.",
+      "locator": "Ch. 1, ¶14; Ch. 4, ¶37–41; Ch. 7, ¶4–36; Ch. 9, ¶85; Ch. 10, ¶14–40; Ch. 17, ¶35–93; Ch. 29, ¶2–19; Ch. 33, ¶45–50; Ch. 34, ¶8–66",
+      "told": { "from": "wuthering-heights/u0002", "through": "wuthering-heights/u0035" }
+    },
+    "Hareton Earnshaw": {
+      "note": "He is the last of the Earnshaws, and the one person who weeps for Heathcliff.",
+      "locator": "Ch. 8, ¶2–13; Ch. 11, ¶3–12; Ch. 13, ¶16; Ch. 18, ¶22–40; Ch. 24, ¶22–28; Ch. 31, ¶30; Ch. 32, ¶22–79; Ch. 33, ¶43–47",
+      "told": { "from": "wuthering-heights/u0009", "through": "wuthering-heights/u0034" }
+    },
+    "Cathy Linton": {
+      "note": "She and Hareton have the same eyes: her mother’s. She has little else of her.",
+      "locator": "Ch. 18, ¶2–22; Ch. 21, ¶10–39; Ch. 24, ¶9–28; Ch. 27, ¶39; Ch. 30, ¶21; Ch. 32, ¶22–79; Ch. 33, ¶43–44",
+      "told": { "from": "wuthering-heights/u0019", "through": "wuthering-heights/u0034" }
+    },
+    "Linton Heathcliff": {
+      "note": "Nothing in his looks comes from Heathcliff.",
+      "locator": "Ch. 19, ¶6–8; Ch. 20, ¶22–33; Ch. 21, ¶34–39; Ch. 26, ¶5–29; Ch. 27, ¶5–60; Ch. 28, ¶8–23; Ch. 30, ¶9–20",
+      "told": { "from": "wuthering-heights/u0020", "through": "wuthering-heights/u0031" }
+    }
   }
 }

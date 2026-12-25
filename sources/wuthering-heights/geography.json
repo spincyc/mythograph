@@ -3,52 +3,51 @@
   "theaters": [
     {
       "id": "yorkshire-moors",
-      "name": "The Yorkshire Moors & Estates",
+      "name": "The Moor between the Two Houses",
       "climate": "temperate-moorland",
-      "scale_clues": "Four miles separate Thrushcross Grange in the sheltered valley from hilltop Wuthering Heights, including two miles inside the walled park. Penistone Crags rise one and a half miles beyond the Heights. Liverpool lies sixty miles away; London and southern England lie three hundred miles distant.",
+      "scale_clues": "Four miles lie between Thrushcross Grange and Wuthering Heights, and two of them are inside the park. Penistone Crags rise about a mile and a half beyond the Heights. Liverpool is sixty miles away and London three hundred.",
       "elevation_layers": [
         {
           "id": "ridge-crest",
-          "name": "Exposed ridge & farmhouse crest",
+          "name": "The crags",
           "relative_position": "highest",
-          "description": "Wind-raked gritstone spur bearing Wuthering Heights, twin garrets, oak box-bed closet, causeway, barn, and bent firs."
+          "description": "Penistone Crags, bare stone above everything else, still lit when the rest of the country lies in shadow."
         },
         {
           "id": "high-moor",
-          "name": "High crags & cross-roads",
+          "name": "The Heights",
           "relative_position": "upper-slope",
-          "description": "Penistone Crags and Fairy Cave above heather ridges, the sand-pillar guide-post, lime-daubed stones, and the Nab hollow."
+          "description": "The hill top with the farmhouse, which stands where the ground dips on the far side. The nab of heath lies just under it."
         },
         {
           "id": "slope-parish",
-          "name": "Moor slope & parish",
+          "name": "The moor and the glen",
           "relative_position": "mid-slope",
-          "description": "Gimmerton Kirk with three corner headstones beside the peat-bound wall, Gimmerton village, smithy, and Blackhorse Marsh."
+          "description": "The road with its limed stones, the guide-post, the swamps, and the hollow between two hills where the kirk stands."
         },
         {
           "id": "valley-estate",
-          "name": "Sheltered valley estate",
+          "name": "The valley",
           "relative_position": "valley-floor",
-          "description": "Two-mile walled Thrushcross Park, untenanted lodge, sheltered manor house, chandelier drawing room, library, and sickroom."
+          "description": "The beck, the park with its wall, and Thrushcross Grange among its trees."
         },
         {
           "id": "off-moor-horizon",
           "name": "Beyond the moor",
           "relative_position": "distant",
-          "description": "Off-moor markers framing Old Earnshaw’s sixty-mile road to Liverpool and Lockwood’s three-hundred-mile road south to London."
+          "description": "Liverpool to one side, London and the South to the other."
         }
       ],
-      "lighting_and_atmosphere": "Driving sleet, storm-cloud amber at dusk, snow-blinded heather ridges, thin blue valley mist, warm firelight inside mullioned panes.",
-      "architectural_and_natural_motifs": "Dark West Riding gritstone masonry, deep-set narrow lattices, carved 1500 lintel, stunted slantwise firs, golden crag lichen, pewter dresser, crimson-and-gold valley parlour, peat turf, and limestone walls.",
-      "note": "Invented moorland cutaway theater keeping real West Yorkshire inspiration prototypes strictly inside research notes.",
-      "locator": "Ch. 1-34",
+      "lighting_and_atmosphere": "The sun sets behind the Grange and touches the crags last. Mist lies along the beck in the evening. In winter the snow fills the pits and hides the road.",
+      "architectural_and_natural_motifs": "Dark stone, narrow lattices, firs and thorns bent by one wind, heath, bilberry, bog, a beck; in the valley larches, old trees and a high park wall.",
+      "note": "Emily Brontë gives miles and bearings between the places, and no name that can be found on a map.",
+      "locator": "Ch. 1, ¶11; Ch. 3, ¶65; Ch. 10, ¶22; Ch. 11, ¶3; Ch. 18, ¶3–18",
       "refs": [
         "wh-ch01",
-        "wh-ch02",
+        "wh-ch03",
+        "wh-ch10",
         "wh-ch11",
-        "wh-ch18",
-        "wh-ch34",
-        "wh-res-architecture"
+        "wh-ch18"
       ]
     }
   ],
@@ -64,21 +63,22 @@
       "estimated": false,
       "visited_in_text": true,
       "major": true,
-      "spatial_clues": "High exposed ridge four miles north-east of Thrushcross Grange; faces north wind directly.",
-      "material_and_architectural_description": "Thick-walled gritstone yeoman farmhouse with narrow deep-set windows, corner buttresses, carved front door, paved causeway, and slanted firs.",
-      "note": "Built to withstand fierce moorland storms; seat of the Earnshaws and later Heathcliff.",
-      "locator": "Ch. 1-3, 17, 31-34",
+      "spatial_clues": "On a bleak hill top, four miles from Thrushcross Grange. The ground dips on the far side, so the hill can be seen from the Grange and the house cannot. From the door the country is seen all round.",
+      "material_and_architectural_description": "Narrow windows set deep in the wall, large jutting stones at the corners, a carved front. A few stunted firs slant at one end, and a range of gaunt thorns all lean one way.",
+      "note": "The farm of the Earnshaws, and in 1801 the property of Heathcliff. Wuthering is a country word for the wild weather up there.",
+      "locator": "Ch. 1, ¶8–13; Ch. 2, ¶2–3; Ch. 10, ¶22; Ch. 20, ¶18",
       "refs": [
         "wh-ch01",
         "wh-ch02",
-        "wh-ch34"
+        "wh-ch10",
+        "wh-ch20"
       ]
     },
     {
       "id": "wh-1500-lintel",
-      "name": "1500 Carved Door",
+      "name": "The Carved Front Door",
       "aliases": [
-        "Front Lintel"
+        "The date over the door"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "threshold",
@@ -86,64 +86,21 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": false,
-      "spatial_clues": "Main south-facing entrance opening straight off the paved yard.",
-      "material_and_architectural_description": "Low heavy door framed by grotesques, crumbling griffins, and date 1500 beneath the name Hareton Earnshaw.",
-      "note": "Explicit printed year anchor and bitter badge of Hareton’s lost literacy.",
-      "locator": "Ch. 1, 24",
+      "spatial_clues": "The principal door, at the end of a flagged causeway. One step leads straight into the main room.",
+      "material_and_architectural_description": "Grotesque carving over the whole front, thickest round the door: crumbling griffins, shameless little boys, the date 1500 and the name Hareton Earnshaw.",
+      "note": "The boy who bears the name cannot read it. When he has learned to, he reads it to Cathy by moonlight, and she laughs because he cannot read the date.",
+      "locator": "Ch. 1, ¶12; Ch. 21, ¶67–69; Ch. 24, ¶22–28",
       "refs": [
         "wh-ch01",
+        "wh-ch21",
         "wh-ch24"
       ]
     },
     {
       "id": "wh-the-house",
-      "name": "The House Hall",
+      "name": "The House",
       "aliases": [
-        "Main Sitting-Room"
-      ],
-      "theater_id": "yorkshire-moors",
-      "kind": "room",
-      "estimated": false,
-      "visited_in_text": true,
-      "within_id": "wuthering-heights",
-      "major": false,
-      "spatial_clues": "Entered directly from the outer door without lobby or passage.",
-      "material_and_architectural_description": "Flagged limestone floor, open rafters hung with oatcakes and hams, wide fireplace, high oak dresser glinting with pewter and silver tankards.",
-      "note": "Heart of farmhouse hospitality, tea blunders, card games, and dog-pack ambushes.",
-      "locator": "Ch. 1-2, 9, 32",
-      "refs": [
-        "wh-ch01",
-        "wh-ch02",
-        "wh-ch09"
-      ]
-    },
-    {
-      "id": "wh-back-kitchen",
-      "name": "Back-Kitchen & Settle",
-      "aliases": [
-        "Kitchen Hearth"
-      ],
-      "theater_id": "yorkshire-moors",
-      "kind": "room",
-      "estimated": false,
-      "visited_in_text": true,
-      "within_id": "wuthering-heights",
-      "major": false,
-      "spatial_clues": "Rear service room linked straight off the main hall.",
-      "material_and_architectural_description": "High-backed wooden settle screening the hearth, coal-hole, flagged stones, embers warming the cat Grimalkin.",
-      "note": "Scene of Catherine’s eavesdropped confession, Nelly’s silence, and Lockwood’s night vigil.",
-      "locator": "Ch. 3, 7, 9",
-      "refs": [
-        "wh-ch03",
-        "wh-ch07",
-        "wh-ch09"
-      ]
-    },
-    {
-      "id": "wh-oak-bed-closet",
-      "name": "Oak Box-Bed Closet",
-      "aliases": [
-        "Catherine’s Chamber"
+        "The Main Room"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "room",
@@ -151,22 +108,68 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": true,
-      "spatial_clues": "Forbidden upstairs chamber overlooking the swaying fir boughs.",
-      "material_and_architectural_description": "Large oak-panelled box-bed enclosing a candle-ledge scratched with three surnames and a soldered casement lattice window.",
-      "note": "Site of Lockwood’s ghost nightmare and Heathcliff’s rain-soaked death.",
-      "locator": "Ch. 3, 34",
+      "spatial_clues": "The main room, which the people of the county call the house. A side door leads down to the cellar, another to the kitchen, and the stairs go up.",
+      "material_and_architectural_description": "A floor of smooth white stone, a huge fireplace with coal, peat and wood, a vast oak dresser with pewter and silver to the very roof, open rafters with oatcakes and hams, old guns over the chimney, high-backed green chairs, dogs under everything.",
+      "note": "The room keeps the state of the family. In 1777 the floor is white and the pewter shines. In 1784 all is grey with dust. In 1802 a red fire lights it again.",
+      "locator": "Ch. 1, ¶13; Ch. 2, ¶10; Ch. 6, ¶4; Ch. 13, ¶32; Ch. 32, ¶18",
+      "refs": [
+        "wh-ch01",
+        "wh-ch02",
+        "wh-ch06",
+        "wh-ch13",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "wh-back-kitchen",
+      "name": "The Back-Kitchen",
+      "aliases": [
+        "The Kitchen"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": true,
+      "spatial_clues": "Behind the house, with a door of its own into the yard. A ladder goes up from it through a trap to Joseph’s garret.",
+      "material_and_architectural_description": "Two benches curved like parts of a circle almost close in the hearth. A settle with a high back stands against the light, and a grey cat sleeps in the ashes.",
+      "note": "Behind the settle Heathcliff lies on a bench while Catherine tells Nelly that it would degrade her to marry him.",
+      "locator": "Ch. 3, ¶58–59; Ch. 9, ¶22–85; Ch. 13, ¶27–49; Ch. 32, ¶23",
       "refs": [
         "wh-ch03",
-        "wh-ch34",
-        "wh-res-architecture"
+        "wh-ch09",
+        "wh-ch13",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "wh-oak-bed-closet",
+      "name": "The Room with the Oak Bed",
+      "aliases": [
+        "Catherine’s Room"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": true,
+      "spatial_clues": "Upstairs. Its window is wide enough for anybody to get through (Ch. 34, ¶34), and a fir stands close outside.",
+      "material_and_architectural_description": "A chair, a clothes-press, and a large oak case with squares cut near the top like coach windows. Its sides slide. Inside is a bed, and the window ledge serves as a table, with three names scratched all over the paint.",
+      "note": "Catherine slept here as a child. Heathcliff lets nobody sleep there. The ghost comes to this window, Cathy escapes through it, and Heathcliff dies under it.",
+      "locator": "Ch. 3, ¶2–5, 26–57; Ch. 28, ¶38; Ch. 34, ¶34, 64–66",
+      "refs": [
+        "wh-ch03",
+        "wh-ch28",
+        "wh-ch34"
       ]
     },
     {
       "id": "wh-twin-garrets",
-      "name": "Twin Garrets",
+      "name": "The Two Garrets",
       "aliases": [
-        "Joseph’s Garret",
-        "Prison Garret"
+        "Joseph’s Garret"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "room",
@@ -174,21 +177,21 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": false,
-      "spatial_clues": "Under the eaves above the main hall, reached by trap ladder or narrow stairs.",
-      "material_and_architectural_description": "Bare roof timbers, small skylight, low rafters, stacked sacks of corn and old sermons.",
-      "note": "Used for Joseph’s rainy-day sermons, Heathcliff’s lockup, and Cathy’s forced detention.",
-      "locator": "Ch. 3, 7, 27",
+      "spatial_clues": "Under the roof, up wooden steps or up the ladder from the kitchen. Each has a skylight.",
+      "material_and_architectural_description": "One is a lumber-hole with sacks of corn and malt. In the other Joseph has a low bed without curtains and a blue quilt.",
+      "note": "The children are preached at here on a wet Sunday. At Christmas Catherine creeps over the roof from one skylight to the other, to the locked-up Heathcliff.",
+      "locator": "Ch. 3, ¶10; Ch. 7, ¶44; Ch. 13, ¶54–58",
       "refs": [
         "wh-ch03",
         "wh-ch07",
-        "wh-ch27"
+        "wh-ch13"
       ]
     },
     {
       "id": "wh-best-room",
-      "name": "Hindley’s Best Room",
+      "name": "The Master’s Bedroom",
       "aliases": [
-        "Little Parlour"
+        "The Best Room"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "room",
@@ -196,20 +199,19 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": false,
-      "spatial_clues": "Smaller upstairs and parlour chambers separated from the common kitchen.",
-      "material_and_architectural_description": "Carpeted nook with cushioned chair, fireplace, and small window sheltered from the common hall.",
-      "note": "Retreat for Frances, Hindley’s drinking, and later Linton’s winter receptions of Cathy.",
-      "locator": "Ch. 6, 8, 23-24",
+      "spatial_clues": "Upstairs, at the foot of the wooden steps from the garrets.",
+      "material_and_architectural_description": "A good carpet under the dust, cut paper falling from the fireplace, an oak bedstead with crimson curtains torn from their rings, dents in the panels of the wall.",
+      "note": "Hindley’s room. Isabella looks in for a place to sleep and sees what his nights have made of it.",
+      "locator": "Ch. 13, ¶62–63",
       "refs": [
-        "wh-ch06",
-        "wh-ch24"
+        "wh-ch13"
       ]
     },
     {
       "id": "wh-flowerbed-firs",
-      "name": "Currant Garden & Fir Ledge",
+      "name": "The Firs and the Garden",
       "aliases": [
-        "Fir-Tree Escape Ledge"
+        "The Fir-Trees"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "courtyard",
@@ -217,21 +219,22 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": false,
-      "spatial_clues": "Narrow hedged garden and outer fir-tree wall flanking the gable end.",
-      "material_and_architectural_description": "Black currant and gooseberry bushes uprooted for primroses and wallflowers beneath gaunt crooked firs brushing the upper sill.",
-      "note": "Cathy escapes down the fir ledge to Edgar and later rebuilds the garden beside Hareton.",
-      "locator": "Ch. 3, 28, 32",
+      "spatial_clues": "At the end of the house. The firs stand near the window of the oak bed, and two dwarf apple-trees grow by the southern wall.",
+      "material_and_architectural_description": "Stunted firs, black-currant and gooseberry bushes, and later a flower-bed with plants from the Grange.",
+      "note": "Cathy climbs down one of the firs at night. The next spring she and Hareton dig up Joseph’s currant bushes here to plant flowers.",
+      "locator": "Ch. 1, ¶11; Ch. 28, ¶38; Ch. 33, ¶2–9; Ch. 34, ¶3",
       "refs": [
-        "wh-ch03",
+        "wh-ch01",
         "wh-ch28",
-        "wh-ch32"
+        "wh-ch33",
+        "wh-ch34"
       ]
     },
     {
       "id": "wh-barn-porch",
-      "name": "Laith-Barn & Stables",
+      "name": "The Barn",
       "aliases": [
-        "Barn Porch"
+        "The Laith"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "outbuilding",
@@ -239,75 +242,75 @@
       "visited_in_text": true,
       "within_id": "wuthering-heights",
       "major": false,
-      "spatial_clues": "Flanks the paved yard opposite the farmhouse door.",
-      "material_and_architectural_description": "West Riding stone barn with round pitching window, sheltered porch for sheep, and dark horse stalls.",
-      "note": "Provides winter shelter for livestock and cover during household quarrels.",
-      "locator": "Ch. 2, 7, 9",
+      "spatial_clues": "Across the yard from the house. A shed for the cows stands behind it.",
+      "material_and_architectural_description": "A stone barn with a round window, stables with a porch, a hay-loft.",
+      "note": "Joseph puts his head out of the round window and tells Lockwood that nobody will let him in.",
+      "locator": "Ch. 2, ¶4; Ch. 24, ¶41",
       "refs": [
         "wh-ch02",
-        "wh-ch07"
+        "wh-ch24"
       ]
     },
     {
       "id": "penistone-crags",
-      "name": "Penistone Crags & Fairy Cave",
+      "name": "Penistone Crags",
       "aliases": [
-        "Golden Rocks",
-        "Penistone Crags"
+        "The Golden Rocks",
+        "The Fairy Cave"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "landmark",
       "estimated": false,
       "visited_in_text": true,
       "major": true,
-      "spatial_clues": "Roughly one and a half miles from Wuthering Heights across open turf.",
-      "material_and_architectural_description": "Bare sunlit gritstone outcrop towering over heather slopes, hollowed by the narrow Fairy Cave crevice.",
-      "note": "Childhood freedom ground for elder Catherine and forbidden landmark calling young Cathy north.",
-      "locator": "Ch. 18, 21, 24",
+      "spatial_clues": "About a mile and a half beyond Wuthering Heights, and higher than everything else. The road to them winds close by the farm.",
+      "material_and_architectural_description": "Bare masses of stone that fall away abruptly, with hardly enough earth in the clefts for a stunted tree. Under them is the Fairy Cave, and in a black hollow on the north-east side snow lies deep into summer.",
+      "note": "From the nursery at the Grange, Cathy sees them shine after sunset like golden rocks. To get there she has to pass the house nobody has told her about.",
+      "locator": "Ch. 12, ¶17; Ch. 18, ¶3–18, 56",
       "refs": [
-        "wh-ch18",
-        "wh-ch21"
+        "wh-ch12",
+        "wh-ch18"
       ]
     },
     {
       "id": "sand-pillar-guidepost",
-      "name": "Sand-Pillar Guide-Post",
+      "name": "The Guide-Post",
       "aliases": [
-        "Cross-Roads Guide-Post"
+        "The Guide-Stone"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "junction",
       "estimated": false,
       "visited_in_text": true,
       "major": true,
-      "spatial_clues": "Moorland junction marking W.H. north, G. (Gimmerton) east, and T.G. (Thrushcross Grange) south-west.",
-      "material_and_architectural_description": "Hollow weathered sand-pillar post accompanied along the track by squat lime-daubed guide-stones set to gleam in fog.",
-      "note": "Fixes the entire novel’s bearing geometry and hosts the ambush leading to Cathy’s forced marriage.",
-      "locator": "Ch. 3, 11, 26-27",
+      "spatial_clues": "Where a road to the moor branches off to the left of the highway from the Grange to Gimmerton. It is still on the land of the Grange.",
+      "material_and_architectural_description": "A rough sand-pillar with a grey head. W. H. is cut on its north side, G. on the east, T. G. on the south-west. A hole near the bottom is full of snail-shells and pebbles.",
+      "note": "The one thing in the book that gives directions. As children Hindley and Nelly hid their treasures in the hole.",
+      "locator": "Ch. 11, ¶3; Ch. 26, ¶2–3",
       "refs": [
-        "wh-ch03",
         "wh-ch11",
-        "wh-ch26",
-        "wh-ch27"
+        "wh-ch26"
       ]
     },
     {
       "id": "the-nab",
-      "name": "The Nab of Heath",
+      "name": "The Nab",
       "aliases": [
-        "Under t’ Nab"
+        "The Bank of Heath"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "landmark",
       "estimated": false,
       "visited_in_text": true,
       "major": false,
-      "spatial_clues": "Shallow moorland hollow and ridge shoulder beneath Wuthering Heights.",
-      "material_and_architectural_description": "Steep heather brow cradling grouse nests and shadowed hollows where thunderclouds gather.",
-      "note": "Linton scans its rim in terror; later a shepherd boy claims to see Heathcliff and a woman beneath it.",
-      "locator": "Ch. 26, 34",
+      "spatial_clues": "A brow of heath just under Wuthering Heights, a quarter of a mile from the door.",
+      "material_and_architectural_description": "A steep bank of heath and bilberry with the hill frowning above it.",
+      "note": "On this slope Heathcliff talks Cathy into his house, and there she finds her cousin Linton on the hearth. Later he uses the dying Linton as bait here. After Heathcliff’s death a shepherd boy will not pass it.",
+      "locator": "Ch. 21, ¶22–26; Ch. 26, ¶4–5, 29; Ch. 27, ¶5; Ch. 34, ¶70–73",
       "refs": [
+        "wh-ch21",
         "wh-ch26",
+        "wh-ch27",
         "wh-ch34"
       ]
     },
@@ -315,28 +318,31 @@
       "id": "gimmerton-kirk",
       "name": "Gimmerton Kirk",
       "aliases": [
-        "The Kirk"
+        "The Kirk",
+        "Gimmerton Chapel"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "church",
       "estimated": false,
       "visited_in_text": true,
       "major": true,
-      "spatial_clues": "Exposed moor slope east of the guide-post and visible from the Grange side.",
-      "material_and_architectural_description": "Low grey stone chapel falling into cracked slate and mossy decay, ringed by peat wall and lean fir trees.",
-      "note": "Holds Catherine’s wedding, parish burials, and Lockwood’s final view of decaying roofs.",
-      "locator": "Ch. 9, 15, 29, 34",
+      "spatial_clues": "In a hollow between two hills, high in the glen and near a swamp. The way from the Grange to the Heights goes past it, and both the porch and the graves can be seen from the Grange.",
+      "material_and_architectural_description": "A small old church with two fir-trees and a few scattered gravestones. By 1802 windows are black gaps and slates have slipped from the roof.",
+      "note": "Nobody has wanted to be minister there. The moor climbs over the wall of the kirkyard.",
+      "locator": "Ch. 3, ¶22; Ch. 12, ¶42; Ch. 15, ¶30–31; Ch. 25, ¶6–7; Ch. 34, ¶83",
       "refs": [
-        "wh-ch09",
+        "wh-ch03",
+        "wh-ch12",
         "wh-ch15",
+        "wh-ch25",
         "wh-ch34"
       ]
     },
     {
       "id": "three-headstones",
-      "name": "Three Headstones",
+      "name": "The Three Headstones",
       "aliases": [
-        "Kirkyard Green Corner"
+        "The Corner of the Kirkyard"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "grave",
@@ -344,31 +350,30 @@
       "visited_in_text": true,
       "within_id": "gimmerton-kirk",
       "major": true,
-      "spatial_clues": "Green corner slope of Gimmerton kirkyard beside the crumbling peat-bound wall.",
-      "material_and_architectural_description": "Three weathered stone slabs half sunk in soft heather, turf, harebells, and moths.",
-      "note": "Edgar, Catherine, and Heathcliff rest side by side overlooking open moor.",
-      "locator": "Ch. 16, 29, 34",
+      "spatial_clues": "On a green slope in a corner of the kirkyard, where the wall is so low that heath and bilberry have climbed over it from the moor.",
+      "material_and_architectural_description": "Three plain stones. The middle one is grey and half buried in heath. Edgar’s has turf and moss at its foot. Nothing grows on Heathcliff’s yet, but Hareton has laid green sods over the grave.",
+      "note": "Catherine lies in the middle, with her husband on one side and Heathcliff on the other.",
+      "locator": "Ch. 16, ¶21; Ch. 34, ¶70, 83–85",
       "refs": [
         "wh-ch16",
-        "wh-ch29",
         "wh-ch34"
       ]
     },
     {
       "id": "gimmerton-village",
-      "name": "Gimmerton Village",
+      "name": "Gimmerton",
       "aliases": [
-        "Gimmerton"
+        "Gimmerton Village"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "hamlet",
       "estimated": false,
       "visited_in_text": true,
       "major": false,
-      "spatial_clues": "East along the road from the sand-pillar guide-post.",
-      "material_and_architectural_description": "Small cluster of cottages, smithy two miles out, dissenting chapel, fairground lane, and attorney Green’s office.",
-      "note": "Supplies rumours, mail, blacksmith news, Dr. Kenneth’s rounds, and the annual cattle fair.",
-      "locator": "Ch. 11, 28, 30, 32",
+      "spatial_clues": "East of the guide-post. The road from there comes down the valley past the church to the Grange.",
+      "material_and_architectural_description": "A village with an inn, a fair on Easter Monday, a doctor, a lawyer and, by 1801, a chapel for the Methodists or Baptists.",
+      "note": "Everybody here knows everything, and much of it is wrong: Nelly and Cathy are said to have drowned in the marsh.",
+      "locator": "Ch. 11, ¶3; Ch. 28, ¶3–5; Ch. 32, ¶6, 54",
       "refs": [
         "wh-ch11",
         "wh-ch28",
@@ -379,42 +384,40 @@
       "id": "blackhorse-marsh",
       "name": "Blackhorse Marsh",
       "aliases": [
-        "Bog-Hole"
+        "The Marsh"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "wetland",
-      "estimated": false,
+      "estimated": true,
       "visited_in_text": true,
       "major": false,
-      "spatial_clues": "Low mire crossing between the Heights ridge and Thrushcross Park.",
-      "material_and_architectural_description": "Dark peat bog ringed by sedge and shallow pools hazardous after storm or thaw.",
-      "note": "Source of the false village rumour that Nelly and Cathy sank during their five-day lockup.",
-      "locator": "Ch. 3, 9, 28",
+      "spatial_clues": "Somewhere on the moor between the two houses. The book does not say where.",
+      "material_and_architectural_description": "Deep bog.",
+      "note": "Hindley says he has put the doctor into it head first. The village believes that Nelly and Cathy sank in it.",
+      "locator": "Ch. 9, ¶3; Ch. 28, ¶3–5",
       "refs": [
-        "wh-ch03",
         "wh-ch09",
         "wh-ch28"
       ]
     },
     {
       "id": "thrushcross-park",
-      "name": "Thrushcross Park & Lodge",
+      "name": "The Park",
       "aliases": [
-        "Porter’s Lodge",
-        "Park Wall"
+        "Thrushcross Park"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "park",
       "estimated": false,
       "visited_in_text": true,
       "major": false,
-      "spatial_clues": "Two-mile walled approach enclosing the valley estate below the guide-post road.",
-      "material_and_architectural_description": "High limestone wall draped in wild-rose hips, oak groves, broad carriage drive, and empty stone lodge.",
-      "note": "Shelters young Cathy for twelve years until her dropped hat sends her over the wall.",
-      "locator": "Ch. 2, 11, 22",
+      "spatial_clues": "Round the Grange. From the gate to the house it is two miles. The lodge at the gate stands empty.",
+      "material_and_architectural_description": "A high wall with a locked door on the road, wild roses along the top, larches, an old ash, a plantation, and bluebells in the hollows.",
+      "note": "Until she is thirteen Cathy has never been outside it alone. Then she jumps her pony over the hedge.",
+      "locator": "Ch. 3, ¶66; Ch. 18, ¶2, 17; Ch. 22, ¶5–22",
       "refs": [
-        "wh-ch02",
-        "wh-ch11",
+        "wh-ch03",
+        "wh-ch18",
         "wh-ch22"
       ]
     },
@@ -429,65 +432,21 @@
       "estimated": false,
       "visited_in_text": true,
       "major": true,
-      "spatial_clues": "Sheltered green valley four miles south-west of Wuthering Heights.",
-      "material_and_architectural_description": "Polished stone gentry manor with wide lawn, walled flower garden, kitchen court, and shuttered tall windows.",
-      "note": "Embodies quiet comfort, books, and order—yet passes legally to Heathcliff through tail-male entailment.",
-      "locator": "Ch. 1, 6, 10, 28-31",
+      "spatial_clues": "Down in the valley, four miles south-west of Wuthering Heights and buried in trees.",
+      "material_and_architectural_description": "A large house with many projecting parts, a court behind a high wall, a garden with a flower-plot under the windows.",
+      "note": "The house of the Lintons. Lockwood rents it from Heathcliff in 1801.",
+      "locator": "Ch. 6, ¶7; Ch. 10, ¶13–22; Ch. 20, ¶18",
       "refs": [
-        "wh-ch01",
         "wh-ch06",
         "wh-ch10",
-        "wh-ch28"
+        "wh-ch20"
       ]
     },
     {
       "id": "grange-drawing-room",
-      "name": "Crimson Drawing Room",
+      "name": "The Drawing-Room",
       "aliases": [
-        "Grange Parlour"
-      ],
-      "theater_id": "yorkshire-moors",
-      "kind": "room",
-      "estimated": false,
-      "visited_in_text": true,
-      "within_id": "thrushcross-grange",
-      "major": false,
-      "spatial_clues": "Ground-floor reception room visible from the low terrace window.",
-      "material_and_architectural_description": "Pure white ceiling edged in gold, deep crimson carpet and curtains, sparkling hanging glass chandelier.",
-      "note": "Where young Catherine and Heathcliff peer in at Edgar and Isabella, splitting childhood in two.",
-      "locator": "Ch. 6, 10",
-      "refs": [
-        "wh-ch06",
-        "wh-ch10"
-      ]
-    },
-    {
-      "id": "grange-library",
-      "name": "Thrushcross Library",
-      "aliases": [
-        "Edgar’s Library"
-      ],
-      "theater_id": "yorkshire-moors",
-      "kind": "room",
-      "estimated": false,
-      "visited_in_text": true,
-      "within_id": "thrushcross-grange",
-      "major": false,
-      "spatial_clues": "Quiet study overlooking garden wall and park oaks; Catherine’s portrait removed from over the chimney.",
-      "material_and_architectural_description": "Tall oak shelves packed with English, Greek, Latin, and French books; writing desk and coal hearth.",
-      "note": "Edgar’s refuge and scene of Cathy’s reading lessons, Heathcliff’s inheritance questions, and Lockwood’s hearth talks.",
-      "locator": "Ch. 8, 10, 18, 24",
-      "refs": [
-        "wh-ch08",
-        "wh-ch10",
-        "wh-ch24"
-      ]
-    },
-    {
-      "id": "grange-recovery-chamber",
-      "name": "Catherine’s Recovery Chamber",
-      "aliases": [
-        "Lockwood’s Sickroom"
+        "The Crimson Room"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "room",
@@ -495,12 +454,57 @@
       "visited_in_text": true,
       "within_id": "thrushcross-grange",
       "major": true,
-      "spatial_clues": "Placed beside the parlour on one chapter yet approached via stairs in another—flagged as a spatial seam.",
-      "material_and_architectural_description": "Bright breezy sickroom opening toward Gimmerton Kirk bells, white curtains, wide bedstead, quiet hearth.",
-      "note": "Witnesses elder Catherine’s final embrace and death, Cathy’s birth, and Lockwood’s winter illness.",
-      "locator": "Ch. 10, 12-16",
+      "spatial_clues": "On the ground floor. Two children standing on the ledge outside can look in.",
+      "material_and_architectural_description": "A crimson carpet, chairs and tables covered in crimson, a white ceiling bordered by gold, and from its middle a shower of glass-drops on silver chains with small soft tapers.",
+      "note": "Catherine and Heathcliff look in here in 1777. Six years later her coffin stands in the same room, and he comes in through the window.",
+      "locator": "Ch. 6, ¶7; Ch. 16, ¶19; Ch. 24, ¶9",
       "refs": [
+        "wh-ch06",
+        "wh-ch16",
+        "wh-ch24"
+      ]
+    },
+    {
+      "id": "grange-library",
+      "name": "The Library",
+      "aliases": [
+        "The Parlour Upstairs"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "thrushcross-grange",
+      "major": true,
+      "spatial_clues": "Upstairs. One window looks over the park and up the valley of Gimmerton, the other into the court.",
+      "material_and_architectural_description": "Shelves with English, Greek, Latin and French books, a fire, a clock, and the portraits of Edgar and Catherine.",
+      "note": "Heathcliff is shown into this room as a guest in 1783 and walks into it as the owner in 1801, with the same moon in the window. Here Nelly tells Lockwood the story.",
+      "locator": "Ch. 7, ¶61; Ch. 10, ¶21–40; Ch. 19, ¶13; Ch. 29, ¶4–5, 19",
+      "refs": [
+        "wh-ch07",
         "wh-ch10",
+        "wh-ch19",
+        "wh-ch29"
+      ]
+    },
+    {
+      "id": "grange-recovery-chamber",
+      "name": "Catherine’s Room at the Grange",
+      "aliases": [
+        "Catherine’s Chamber"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "thrushcross-grange",
+      "major": true,
+      "spatial_clues": "Upstairs, on the floor of the parlour. The window looks up the valley to the kirk.",
+      "material_and_architectural_description": "A bed, a dark press that Catherine takes for her own at home, and a window that she makes Nelly open to the north-east wind.",
+      "note": "She tears her pillow here and counts the feathers. From this window she thinks that she can see the candle in her old room.",
+      "locator": "Ch. 12, ¶13–54; Ch. 13, ¶7; Ch. 15, ¶4–49; Ch. 16, ¶2–3",
+      "refs": [
+        "wh-ch12",
         "wh-ch13",
         "wh-ch15",
         "wh-ch16"
@@ -508,43 +512,192 @@
     },
     {
       "id": "liverpool",
-      "name": "Liverpool (60 mi)",
+      "name": "Liverpool",
       "aliases": [
-        "Liverpool"
+        "Liverpool Streets"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "off-moor",
       "estimated": true,
       "visited_in_text": false,
       "major": false,
-      "spatial_clues": "Sixty miles away on foot from Wuthering Heights along the western road.",
-      "material_and_architectural_description": "Off-moor seaport marker evoked only as a crowded mercantile town of starving street orphans.",
-      "note": "Where Old Mr. Earnshaw finds Heathcliff starving and ragged before carrying him home.",
-      "locator": "Ch. 4",
+      "spatial_clues": "Sixty miles from the Heights. Mr. Earnshaw walks there and back in three days.",
+      "material_and_architectural_description": "Streets where a child can starve and nobody knows whose it is.",
+      "note": "Mr. Earnshaw finds the boy here and carries him home in his great-coat.",
+      "locator": "Ch. 4, ¶35–37",
       "refs": [
         "wh-ch04"
       ]
     },
     {
       "id": "london-and-south",
-      "name": "London & South (300 mi)",
+      "name": "London and the South",
       "aliases": [
-        "Southern England",
-        "London"
+        "The South"
       ],
       "theater_id": "yorkshire-moors",
       "kind": "off-moor",
       "estimated": true,
       "visited_in_text": false,
       "major": false,
-      "spatial_clues": "Three hundred miles south of Thrushcross Grange across long coaching roads.",
-      "material_and_architectural_description": "Off-moor distance marker framing Isabella’s exile, Linton’s birth, and Lockwood’s brief return to society.",
-      "note": "Marks the polite southern world forever outside the storm-swept moorland basin.",
-      "locator": "Ch. 17-19, 31-32",
+      "spatial_clues": "Three hundred miles from the Grange.",
+      "material_and_architectural_description": "The world where people like Lockwood live.",
+      "note": "Isabella flees to the south, near London, and her son is born there. Lockwood goes back to it after one winter.",
+      "locator": "Ch. 17, ¶67; Ch. 19, ¶1; Ch. 20, ¶24; Ch. 31, ¶41",
       "refs": [
         "wh-ch17",
         "wh-ch19",
+        "wh-ch20",
         "wh-ch31"
+      ]
+    },
+    {
+      "id": "wh-stairs",
+      "name": "The Stairs and the Lobby",
+      "aliases": [
+        "The Banister"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": false,
+      "spatial_clues": "They go up from the ground floor to narrow lobbies, and wooden steps go on to the garrets.",
+      "material_and_architectural_description": "A banister over a drop deep enough to kill a child, and dark passages where a stranger loses the way.",
+      "note": "Hindley holds his son over the banister, forgets what he has in his hands, and Heathcliff catches the boy below.",
+      "locator": "Ch. 9, ¶8–9; Ch. 13, ¶62–66; Ch. 3, ¶57",
+      "refs": [
+        "wh-ch09",
+        "wh-ch13",
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "wh-little-parlour",
+      "name": "Linton’s Little Parlour",
+      "aliases": [
+        "The Little Parlour"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": false,
+      "spatial_clues": "Upstairs. In Hindley’s day the house had no parlour at all.",
+      "material_and_architectural_description": "Small, tidy and carpeted, with a fire and a sofa.",
+      "note": "A small, tidy room upstairs, with a carpet and a fire. Cathy visits Linton here in the winter of 1800.",
+      "locator": "Ch. 21, ¶3; Ch. 24, ¶45–49; Ch. 28, ¶38",
+      "refs": [
+        "wh-ch21",
+        "wh-ch24",
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "wh-zillahs-chamber",
+      "name": "Zillah’s Room",
+      "aliases": [
+        "The Locked Room"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": false,
+      "spatial_clues": "Upstairs, reached through the kitchen. The trap to a garret opens from it.",
+      "material_and_architectural_description": "A bed, a narrow window with a lattice, a locked door.",
+      "note": "Heathcliff locks Nelly and Cathy in here for the first night. Cathy is fetched at seven in the morning, and Nelly stays five nights and four days.",
+      "locator": "Ch. 27, ¶73–82; Ch. 28, ¶2–5",
+      "refs": [
+        "wh-ch27",
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "wh-yard",
+      "name": "The Yard and the Gate",
+      "aliases": [
+        "The Causeway"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "courtyard",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "wuthering-heights",
+      "major": false,
+      "spatial_clues": "Before the house. A gate with a chain, a flagged causeway to the front door, and at the back a wash-house, a coal-shed, a pump and a pigeon-cot.",
+      "material_and_architectural_description": "Grass between the flags and straggling gooseberry bushes. In September 1802 the gate opens to the hand and stocks and wallflowers scent the air.",
+      "note": "Lockwood has to climb over the gate in 1801. The next year it is not even locked.",
+      "locator": "Ch. 1, ¶8–9; Ch. 2, ¶3–10; Ch. 9, ¶108; Ch. 32, ¶17",
+      "refs": [
+        "wh-ch01",
+        "wh-ch02",
+        "wh-ch09",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "limed-stones-road",
+      "name": "The Road with the White Stones",
+      "aliases": [
+        "The Moor Road"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "road",
+      "estimated": false,
+      "visited_in_text": true,
+      "major": false,
+      "spatial_clues": "From the guide-post over the open moor to the Heights, with deep swamps on both sides.",
+      "material_and_architectural_description": "Upright stones every six or seven yards along one side, daubed with lime so that they show in the dark. Between them pits and the waste heaps of quarries.",
+      "note": "One night of snow hides all of it. Only a dark point here and there shows Lockwood where the road was.",
+      "locator": "Ch. 3, ¶65; Ch. 32, ¶17",
+      "refs": [
+        "wh-ch03",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "gimmerton-beck",
+      "name": "The Beck and the Mist",
+      "aliases": [
+        "Gimmerton Beck"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "water",
+      "estimated": false,
+      "visited_in_text": true,
+      "major": false,
+      "spatial_clues": "Down the valley of Gimmerton. Soon after the chapel a drain from the marshes runs into it.",
+      "material_and_architectural_description": "A stream that follows the bends of the glen, with a long line of mist over it in the evening.",
+      "note": "At the Grange it is heard while the trees are bare, and at the Heights on still days after a thaw or long rain.",
+      "locator": "Ch. 10, ¶22; Ch. 15, ¶7; Ch. 34, ¶29",
+      "refs": [
+        "wh-ch10",
+        "wh-ch15",
+        "wh-ch34"
+      ]
+    },
+    {
+      "id": "grange-nursery",
+      "name": "The Nursery Window",
+      "aliases": [
+        "The Nursery"
+      ],
+      "theater_id": "yorkshire-moors",
+      "kind": "room",
+      "estimated": false,
+      "visited_in_text": true,
+      "within_id": "thrushcross-grange",
+      "major": false,
+      "spatial_clues": "High in the Grange, towards the hills.",
+      "material_and_architectural_description": "A window from which a child looks at the farthest thing it can see.",
+      "note": "Cathy asks here why the rocks are bright so long after it is evening at home.",
+      "locator": "Ch. 18, ¶3–13",
+      "refs": [
+        "wh-ch18"
       ]
     }
   ],
@@ -555,9 +708,9 @@
       "to_id": "wh-the-house",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Direct threshold",
-      "note": "No lobby stands between outer causeway and family hall.",
-      "locator": "Ch. 1",
+      "duration_or_distance": "One step",
+      "note": "There is no lobby and no passage between the door and the main room.",
+      "locator": "Ch. 1, ¶13",
       "refs": [
         "wh-ch01"
       ]
@@ -568,54 +721,51 @@
       "to_id": "wh-back-kitchen",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Rear doorway",
-      "note": "Back-kitchen shares the hall’s hearth wall.",
-      "locator": "Ch. 3, 9",
+      "duration_or_distance": "Inner door",
+      "note": "Catherine can sing in the one and be heard in the other.",
+      "locator": "Ch. 9, ¶22–85",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "conn-wh-house-oak",
+      "from_id": "wh-stairs",
+      "to_id": "wh-oak-bed-closet",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Along the lobby",
+      "note": "Zillah brings Lockwood up with a candle and tells him to hide the light.",
+      "locator": "Ch. 3, ¶2",
+      "refs": [
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "conn-wh-house-garrets",
+      "from_id": "wh-back-kitchen",
+      "to_id": "wh-twin-garrets",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Ladder and trap",
+      "note": "Joseph comes down and goes up by the ladder.",
+      "locator": "Ch. 3, ¶59; Ch. 9, ¶112",
       "refs": [
         "wh-ch03",
         "wh-ch09"
       ]
     },
     {
-      "id": "conn-wh-house-oak",
-      "from_id": "wh-the-house",
-      "to_id": "wh-oak-bed-closet",
-      "mode": "interior",
-      "directed": false,
-      "duration_or_distance": "Upper stair",
-      "note": "Leads to the forbidden oak-panelled chamber.",
-      "locator": "Ch. 3, 34",
-      "refs": [
-        "wh-ch03",
-        "wh-ch34"
-      ]
-    },
-    {
-      "id": "conn-wh-house-garrets",
-      "from_id": "wh-the-house",
-      "to_id": "wh-twin-garrets",
-      "mode": "interior",
-      "directed": false,
-      "duration_or_distance": "Ladder & narrow stair",
-      "note": "Connects eaves chapel and prison garrets above the kitchen.",
-      "locator": "Ch. 3, 7, 27",
-      "refs": [
-        "wh-ch03",
-        "wh-ch27"
-      ]
-    },
-    {
       "id": "conn-wh-house-best",
-      "from_id": "wh-the-house",
+      "from_id": "wh-stairs",
       "to_id": "wh-best-room",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Inner door",
-      "note": "Separates polite guests from farmhands.",
-      "locator": "Ch. 6, 24",
+      "duration_or_distance": "Below the wooden steps",
+      "note": "Joseph stops here with his candle and calls it the master’s.",
+      "locator": "Ch. 13, ¶62–63",
       "refs": [
-        "wh-ch06",
-        "wh-ch24"
+        "wh-ch13"
       ]
     },
     {
@@ -624,23 +774,22 @@
       "to_id": "wh-flowerbed-firs",
       "mode": "climb",
       "directed": false,
-      "duration_or_distance": "Window drop",
-      "note": "Fir boughs reach the lattice; Cathy later climbs out the lower sill.",
-      "locator": "Ch. 3, 28",
+      "duration_or_distance": "Out of the lattice, down a fir",
+      "note": "Cathy gets out this way before daybreak.",
+      "locator": "Ch. 28, ¶38",
       "refs": [
-        "wh-ch03",
         "wh-ch28"
       ]
     },
     {
       "id": "conn-wh-barn",
-      "from_id": "wuthering-heights",
+      "from_id": "wh-yard",
       "to_id": "wh-barn-porch",
       "mode": "foot",
       "directed": false,
-      "duration_or_distance": "Across paved yard",
-      "note": "Short crossing used in snowstorms and secret talks.",
-      "locator": "Ch. 2, 9",
+      "duration_or_distance": "Across the yard",
+      "note": "Joseph calls from the barn to whoever knocks.",
+      "locator": "Ch. 2, ¶4",
       "refs": [
         "wh-ch02"
       ]
@@ -651,26 +800,25 @@
       "to_id": "penistone-crags",
       "mode": "moor-track",
       "directed": false,
-      "duration_or_distance": "1.5 mi",
-      "note": "Open heather walk to the sunlit sandstone outcrop.",
-      "locator": "Ch. 18, 21",
+      "duration_or_distance": "About 1½ miles",
+      "note": "The road goes on past the farm to the crags.",
+      "locator": "Ch. 18, ¶13–18",
       "refs": [
-        "wh-ch18",
-        "wh-ch21"
+        "wh-ch18"
       ]
     },
     {
       "id": "conn-wh-guidepost",
-      "from_id": "wuthering-heights",
-      "to_id": "sand-pillar-guidepost",
+      "from_id": "limed-stones-road",
+      "to_id": "wuthering-heights",
       "mode": "road",
       "directed": false,
-      "duration_or_distance": "North arm (W.H.)",
-      "note": "Marked by lime-daubed guide-stones visible through mist.",
-      "locator": "Ch. 3, 11",
+      "duration_or_distance": "Up to the hill top",
+      "note": "The stones stop where the farm begins.",
+      "locator": "Ch. 3, ¶65; Ch. 32, ¶17",
       "refs": [
         "wh-ch03",
-        "wh-ch11"
+        "wh-ch32"
       ]
     },
     {
@@ -679,12 +827,12 @@
       "to_id": "the-nab",
       "mode": "moor-track",
       "directed": false,
-      "duration_or_distance": "Short ridge slope",
-      "note": "Open hollow beneath the ridge crest.",
-      "locator": "Ch. 26, 34",
+      "duration_or_distance": "A quarter of a mile",
+      "note": "Linton can walk no farther than this.",
+      "locator": "Ch. 26, ¶4–5; Ch. 27, ¶5",
       "refs": [
         "wh-ch26",
-        "wh-ch34"
+        "wh-ch27"
       ]
     },
     {
@@ -693,9 +841,9 @@
       "to_id": "gimmerton-village",
       "mode": "road",
       "directed": false,
-      "duration_or_distance": "East arm (G.)",
-      "note": "Cross-road descending past the smithy and chapel.",
-      "locator": "Ch. 11",
+      "duration_or_distance": "East, G.",
+      "note": "The highway goes on to the village.",
+      "locator": "Ch. 11, ¶3",
       "refs": [
         "wh-ch11"
       ]
@@ -704,14 +852,13 @@
       "id": "conn-gimmerton-kirk",
       "from_id": "gimmerton-village",
       "to_id": "gimmerton-kirk",
-      "mode": "foot",
+      "mode": "road",
       "directed": false,
-      "duration_or_distance": "Edge of moor slope",
-      "note": "Path climbing from village lanes to the kirkyard gate.",
-      "locator": "Ch. 15, 34",
+      "duration_or_distance": "Down the valley",
+      "note": "Lockwood passes the church on his way from the village to the Grange.",
+      "locator": "Ch. 32, ¶6",
       "refs": [
-        "wh-ch15",
-        "wh-ch34"
+        "wh-ch32"
       ]
     },
     {
@@ -720,11 +867,10 @@
       "to_id": "three-headstones",
       "mode": "foot",
       "directed": false,
-      "duration_or_distance": "Green corner wall",
-      "note": "Quiet edge abutting unenclosed heather.",
-      "locator": "Ch. 16, 34",
+      "duration_or_distance": "The corner next the moor",
+      "note": "Lockwood looks for the three stones and soon finds them.",
+      "locator": "Ch. 34, ¶84",
       "refs": [
-        "wh-ch16",
         "wh-ch34"
       ]
     },
@@ -734,9 +880,9 @@
       "to_id": "thrushcross-park",
       "mode": "road",
       "directed": false,
-      "duration_or_distance": "South-west arm (T.G.)",
-      "note": "Descending road skirting the walled park boundary.",
-      "locator": "Ch. 11, 22",
+      "duration_or_distance": "South-west, T. G.",
+      "note": "The highway follows the park wall.",
+      "locator": "Ch. 11, ¶3; Ch. 22, ¶17",
       "refs": [
         "wh-ch11",
         "wh-ch22"
@@ -748,12 +894,11 @@
       "to_id": "thrushcross-grange",
       "mode": "carriage",
       "directed": false,
-      "duration_or_distance": "2 mi walled park",
-      "note": "Half of the full four-mile trek from the Heights.",
-      "locator": "Ch. 2, 11",
+      "duration_or_distance": "2 miles from the gate",
+      "note": "Half the way between the two houses lies inside the park.",
+      "locator": "Ch. 3, ¶66",
       "refs": [
-        "wh-ch02",
-        "wh-ch11"
+        "wh-ch03"
       ]
     },
     {
@@ -762,12 +907,11 @@
       "to_id": "blackhorse-marsh",
       "mode": "moor-track",
       "directed": false,
-      "duration_or_distance": "Bog crossing",
-      "note": "Wet moor hollow linking ridge and valley.",
-      "locator": "Ch. 3, 28",
+      "duration_or_distance": "Straight across the moor",
+      "note": "Isabella leaves the winding road and wades through marshes towards the light of the Grange.",
+      "locator": "Ch. 17, ¶66",
       "refs": [
-        "wh-ch03",
-        "wh-ch28"
+        "wh-ch17"
       ]
     },
     {
@@ -776,12 +920,11 @@
       "to_id": "thrushcross-park",
       "mode": "moor-track",
       "directed": false,
-      "duration_or_distance": "Low valley seam",
-      "note": "Flooded seam where young Catherine loses her shoes.",
-      "locator": "Ch. 6, 28",
+      "duration_or_distance": "Bog",
+      "note": "Catherine loses both shoes in the bog on the race to the Grange.",
+      "locator": "Ch. 6, ¶7",
       "refs": [
-        "wh-ch06",
-        "wh-ch28"
+        "wh-ch06"
       ]
     },
     {
@@ -790,11 +933,12 @@
       "to_id": "grange-drawing-room",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Terrace window",
-      "note": "Ground-floor reception room opening onto the lawn.",
-      "locator": "Ch. 6",
+      "duration_or_distance": "Ground floor",
+      "note": "The windows are low enough to look in and to climb in.",
+      "locator": "Ch. 6, ¶7; Ch. 24, ¶9",
       "refs": [
-        "wh-ch06"
+        "wh-ch06",
+        "wh-ch24"
       ]
     },
     {
@@ -803,12 +947,12 @@
       "to_id": "grange-library",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Main hall",
-      "note": "Quiet book-lined chamber facing the garden.",
-      "locator": "Ch. 10, 24",
+      "duration_or_distance": "Up the stairs",
+      "note": "Visitors are shown up to it.",
+      "locator": "Ch. 10, ¶36–40; Ch. 19, ¶13",
       "refs": [
         "wh-ch10",
-        "wh-ch24"
+        "wh-ch19"
       ]
     },
     {
@@ -817,9 +961,9 @@
       "to_id": "grange-recovery-chamber",
       "mode": "interior",
       "directed": false,
-      "duration_or_distance": "Parlour floor / stairs seam",
-      "note": "Both adjacent to the parlour and reached by stairs in different chapters.",
-      "locator": "Ch. 13, 15",
+      "duration_or_distance": "Up the stairs",
+      "note": "It is on the same floor as the parlour, and both are upstairs.",
+      "locator": "Ch. 13, ¶7; Ch. 15, ¶34",
       "refs": [
         "wh-ch13",
         "wh-ch15"
@@ -831,10 +975,10 @@
       "to_id": "liverpool",
       "mode": "walk",
       "directed": false,
-      "duration_or_distance": "60 mi each way",
-      "break": "Off-moor walk bringing Heathcliff to Yorkshire.",
-      "note": "Off-moor walk bringing Heathcliff to Yorkshire.",
-      "locator": "Ch. 4",
+      "duration_or_distance": "60 miles each way",
+      "break": "Sixty miles on foot, and back with a child in his coat.",
+      "note": "Mr. Earnshaw comes back so tired that he would not walk it again for the three kingdoms.",
+      "locator": "Ch. 4, ¶35–37",
       "refs": [
         "wh-ch04"
       ]
@@ -845,53 +989,164 @@
       "to_id": "london-and-south",
       "mode": "coach",
       "directed": false,
-      "duration_or_distance": "300 mi south",
-      "break": "Long off-moor road taken by Isabella and Lockwood.",
-      "note": "Long off-moor road taken by Isabella and Lockwood.",
-      "locator": "Ch. 17, 31, 10",
+      "duration_or_distance": "300 miles",
+      "break": "The road Isabella takes in a carriage, never to come back.",
+      "note": "Isabella takes this road, and Lockwood takes it later.",
+      "locator": "Ch. 17, ¶67; Ch. 20, ¶24",
       "refs": [
         "wh-ch17",
-        "wh-ch31",
+        "wh-ch20"
+      ]
+    },
+    {
+      "id": "conn-wh-house-stairs",
+      "from_id": "wh-the-house",
+      "to_id": "wh-stairs",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Up",
+      "note": "From the rail one looks down on whoever comes to the foot of the stairs.",
+      "locator": "Ch. 9, ¶8",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "conn-wh-stairs-parlour",
+      "from_id": "wh-stairs",
+      "to_id": "wh-little-parlour",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Upstairs",
+      "note": "After Nelly is freed, Linton is carried up here.",
+      "locator": "Ch. 28, ¶38",
+      "refs": [
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "conn-wh-kitchen-zillah",
+      "from_id": "wh-back-kitchen",
+      "to_id": "wh-zillahs-chamber",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Upstairs, through the kitchen",
+      "note": "The way Nelly and Cathy are sent for the night.",
+      "locator": "Ch. 27, ¶73",
+      "refs": [
+        "wh-ch27"
+      ]
+    },
+    {
+      "id": "conn-wh-stairs-garrets",
+      "from_id": "wh-stairs",
+      "to_id": "wh-twin-garrets",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Wooden steps",
+      "note": "Isabella follows Joseph up here in search of a bed.",
+      "locator": "Ch. 13, ¶54–62",
+      "refs": [
+        "wh-ch13"
+      ]
+    },
+    {
+      "id": "conn-wh-yard-door",
+      "from_id": "wh-yard",
+      "to_id": "wh-1500-lintel",
+      "mode": "foot",
+      "directed": false,
+      "duration_or_distance": "Flagged causeway",
+      "note": "From the gate between gooseberry bushes to the front door.",
+      "locator": "Ch. 1, ¶9–12; Ch. 2, ¶3",
+      "refs": [
+        "wh-ch01",
+        "wh-ch02"
+      ]
+    },
+    {
+      "id": "conn-guidepost-stones",
+      "from_id": "sand-pillar-guidepost",
+      "to_id": "limed-stones-road",
+      "mode": "road",
+      "directed": false,
+      "duration_or_distance": "North, W. H.",
+      "note": "The road to the moor turns off here.",
+      "locator": "Ch. 11, ¶3; Ch. 3, ¶65",
+      "refs": [
+        "wh-ch11",
+        "wh-ch03"
+      ]
+    },
+    {
+      "id": "conn-beck-kirk",
+      "from_id": "gimmerton-kirk",
+      "to_id": "gimmerton-beck",
+      "mode": "water",
+      "directed": false,
+      "duration_or_distance": "Just below the chapel",
+      "note": "The drain from the marshes joins the beck here.",
+      "locator": "Ch. 10, ¶22",
+      "refs": [
         "wh-ch10"
+      ]
+    },
+    {
+      "id": "conn-grange-nursery",
+      "from_id": "thrushcross-grange",
+      "to_id": "grange-nursery",
+      "mode": "interior",
+      "directed": false,
+      "duration_or_distance": "Upstairs",
+      "note": "From here the crags can be seen, and Wuthering Heights cannot.",
+      "locator": "Ch. 18, ¶3–12",
+      "refs": [
+        "wh-ch18"
       ]
     }
   ],
   "regions": [
     {
       "id": "reg-heights-house",
-      "name": "Wuthering Heights Crest",
+      "name": "Wuthering Heights",
       "theater_id": "yorkshire-moors",
       "place_ids": [
         "wuthering-heights",
+        "wh-yard",
         "wh-1500-lintel",
         "wh-the-house",
         "wh-back-kitchen",
+        "wh-stairs",
         "wh-oak-bed-closet",
-        "wh-twin-garrets",
         "wh-best-room",
+        "wh-little-parlour",
+        "wh-zillahs-chamber",
+        "wh-twin-garrets",
         "wh-flowerbed-firs",
         "wh-barn-porch"
       ],
-      "note": "Wind-raked gritstone farmhouse cutaway from 1500 door up to twin garrets.",
-      "locator": "Ch. 1-3, 24, 34",
+      "note": "A farmhouse of dark stone on the hill top, with every room that the book enters.",
+      "locator": "Ch. 1, ¶11–13; Ch. 3, ¶2–5; Ch. 13, ¶54–66",
       "refs": [
         "wh-ch01",
         "wh-ch03",
-        "wh-ch34"
+        "wh-ch13"
       ]
     },
     {
       "id": "reg-crags-moor",
-      "name": "High Crags & Guide-Post",
+      "name": "The High Moor",
       "theater_id": "yorkshire-moors",
       "place_ids": [
         "penistone-crags",
-        "sand-pillar-guidepost",
-        "the-nab"
+        "the-nab",
+        "limed-stones-road",
+        "sand-pillar-guidepost"
       ],
-      "note": "Exposed sandstone outcrops, Fairy Cave, and bearing stone setting the novel’s compass.",
-      "locator": "Ch. 11, 18, 26",
+      "note": "The crags behind the farm, the slope of heath below it, and the road that comes up from the guide-post.",
+      "locator": "Ch. 3, ¶65; Ch. 11, ¶3; Ch. 18, ¶13–18; Ch. 26, ¶4",
       "refs": [
+        "wh-ch03",
         "wh-ch11",
         "wh-ch18",
         "wh-ch26"
@@ -899,51 +1154,53 @@
     },
     {
       "id": "reg-gimmerton-slope",
-      "name": "Gimmerton Parish & Graves",
+      "name": "The Glen of Gimmerton",
       "theater_id": "yorkshire-moors",
       "place_ids": [
         "gimmerton-kirk",
         "three-headstones",
+        "gimmerton-beck",
         "gimmerton-village",
         "blackhorse-marsh"
       ],
-      "note": "Crumbling moor-edge church, village lane, marsh crossing, and three final graves.",
-      "locator": "Ch. 15, 28-29, 34",
+      "note": "The old church in its hollow, the beck with its line of mist, the marsh and the village.",
+      "locator": "Ch. 3, ¶22; Ch. 10, ¶22; Ch. 34, ¶83–85",
       "refs": [
-        "wh-ch15",
-        "wh-ch29",
+        "wh-ch03",
+        "wh-ch10",
         "wh-ch34"
       ]
     },
     {
       "id": "reg-thrushcross-valley",
-      "name": "Thrushcross Park & Grange",
+      "name": "The Park and the Grange",
       "theater_id": "yorkshire-moors",
       "place_ids": [
         "thrushcross-park",
         "thrushcross-grange",
         "grange-drawing-room",
         "grange-library",
-        "grange-recovery-chamber"
+        "grange-recovery-chamber",
+        "grange-nursery"
       ],
-      "note": "Sheltered two-mile park, chandelier parlour, book-lined library, and sickroom.",
-      "locator": "Ch. 6, 10, 16, 22",
+      "note": "The large house in the valley, shut in by two miles of park and a wall.",
+      "locator": "Ch. 6, ¶7; Ch. 10, ¶22; Ch. 18, ¶2–3",
       "refs": [
         "wh-ch06",
-        "wh-ch16",
-        "wh-ch22"
+        "wh-ch10",
+        "wh-ch18"
       ]
     },
     {
       "id": "reg-distant-roads",
-      "name": "Off-Moor Roads",
+      "name": "Far Away",
       "theater_id": "yorkshire-moors",
       "place_ids": [
         "liverpool",
         "london-and-south"
       ],
-      "note": "Distant seaport and southern capital framing origin, exile, and tenancy.",
-      "locator": "Ch. 4, 17, 31",
+      "note": "Where Heathcliff comes from, and where Isabella and Lockwood go.",
+      "locator": "Ch. 4, ¶35; Ch. 17, ¶67; Ch. 31, ¶41",
       "refs": [
         "wh-ch04",
         "wh-ch17",
