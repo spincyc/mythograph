@@ -1,117 +1,121 @@
 {
-  "version": 1,
+  "version": 2,
   "group": "war-worlds",
-  "summary": "Three complementary sheets pass Stage 6 review across geography, vertical siege architecture, and parallel wartime chronology.",
-  "axes": [
-    "spatial_or_structural_density",
-    "primary_text_grounding",
-    "distinct_reader_question",
-    "multi_thread_depth",
-    "visual_clarity"
-  ],
-  "admitted_sheets": [
+  "candidates": [
     {
-      "sheet_id": "war-worlds",
+      "id": "war-worlds",
+      "level": "volume",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "question": "How did ten Martian cylinders push survivors from Surrey across London to the Essex coast?",
       "form": "land",
-      "scores": {
-        "spatial_or_structural_density": 5,
-        "primary_text_grounding": 5,
-        "distinct_reader_question": 5,
-        "multi_thread_depth": 5,
-        "visual_clarity": 5
-      },
-      "total": 25,
-      "max_total": 25,
-      "verdict": "ADMIT",
-      "rationale": "Exact southern England geography unites five unbroken retreat arcs from Woking through Dead London to the Blackwater sea battle."
+      "idea": "The Thames winds from the sand pits of Horsell Common through London to the open sea. Red names mark where the cylinders fall. The narrator’s way runs by Leatherhead and Shepperton to Primrose Hill, his brother’s by High Barnet and Chelmsford to the coast, where the Thunder Child burns.",
+      "decision": "admitted",
+      "reason": "Wells names real roads and stations on purpose, and the reader walks them. The map shows how quickly the war comes from a Surrey common to the capital."
     },
     {
-      "sheet_id": "war-worlds-sheen",
+      "id": "war-worlds-sheen",
+      "level": "volume",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "question": "How did two trapped fugitives survive right on the rim of an active Martian crater?",
       "form": "elevation",
-      "scores": {
-        "spatial_or_structural_density": 5,
-        "primary_text_grounding": 5,
-        "distinct_reader_question": 5,
-        "multi_thread_depth": 4,
-        "visual_clarity": 4
-      },
-      "total": 23,
-      "max_total": 25,
-      "verdict": "ADMIT",
-      "rationale": "Fifteen days of cramped indoor sightlines, subterranean coal hiding, and the adjacent deep crater demand a vertical cutaway impossible on the regional map."
+      "idea": "The ruined house at Sheen lies cut open beside the pit that has swallowed its garden. A tripod stands over the rim. In the wall is one slit, with two small men behind it, and a steel arm reaches for the coal cellar.",
+      "decision": "admitted",
+      "reason": "These days behind a wall are the most frightening of the book, and all depends on what can be seen and heard through it. A map cannot show that."
     },
     {
-      "sheet_id": "war-worlds-timeline",
+      "id": "war-worlds-timeline",
+      "level": "volume",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "question": "When do Surrey battles, London’s flight, and the Sheen burial overlap on the same clock?",
       "form": "timeline:braid",
-      "scores": {
-        "spatial_or_structural_density": 4,
-        "primary_text_grounding": 5,
-        "distinct_reader_question": 5,
-        "multi_thread_depth": 5,
-        "visual_clarity": 4
+      "idea": "Four threads run side by side, for the Martians, the narrator, the house at Sheen and the brother. While the narrator lies buried for fifteen days, the brother’s thread runs on to the Essex coast and the Thunder Child, and the Martians’ thread ends in Dead London.",
+      "decision": "admitted",
+      "reason": "The first book jumps back to Sunday when the brother’s tale begins, and it is easy to lose the day there. This sheet puts both men on one clock."
+    },
+    {
+      "id": "war-worlds-dead-london",
+      "level": "volume",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "question": "Which streets does the narrator walk through Dead London before he finds the Martians dead?",
+      "form": "city",
+      "idea": "Empty streets lead from Putney Hill through black dust and red weed to Primrose Hill, where the machines stand still and birds circle over the pit.",
+      "shows": {
+        "place_ids": [
+          "putney-hill",
+          "fulham",
+          "south-kensington",
+          "hyde-park",
+          "regents-park",
+          "primrose-hill",
+          "st-johns-wood"
+        ],
+        "system_ids": [
+          "sys-red-weed",
+          "sys-black-smoke"
+        ]
       },
-      "total": 23,
-      "max_total": 25,
-      "verdict": "ADMIT",
-      "rationale": "Untangles Book I's four-chapter jump-back, aligns seven landings with four overlapping threads, and marks real calendar seams openly."
+      "decision": "rejected",
+      "reason": "It is one walk in one chapter, and the great map already has each of its stops. A second reader would rather have it than the timeline, so it is the next sheet to draw for this book."
+    },
+    {
+      "id": "war-worlds-machines",
+      "level": "volume",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "question": "With what machines do the Martians fight, build and feed?",
+      "form": "diagram:board",
+      "idea": "Tripod, handling machine, Heat-Ray and Black Smoke stand in a row like plates in an engineer’s handbook, each with what the narrator saw of it at Shepperton or Sheen.",
+      "shows": {
+        "system_ids": [
+          "sys-heat-ray",
+          "sys-black-smoke",
+          "sys-tripod",
+          "sys-handling-machine"
+        ],
+        "item_ids": [
+          "itm-brass-cowl",
+          "itm-aluminium-bars"
+        ],
+        "place_ids": [
+          "shepperton",
+          "east-sheen"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Such a board would describe and tell no story. The house at Sheen shows two of the machines in use."
     }
   ],
-  "rejections": [
+  "ranking": [
     {
-      "form": "genealogy",
-      "scores": {
-        "spatial_or_structural_density": 1,
-        "primary_text_grounding": 2,
-        "distinct_reader_question": 1,
-        "multi_thread_depth": 1,
-        "visual_clarity": 2
-      },
-      "total": 7,
-      "max_total": 25,
-      "verdict": "REJECT",
-      "rationale": "Only one marriage and three unnamed sibling or cousin links exist; kinship drives almost nothing beyond the Leatherhead parting."
+      "better": "war-worlds-sheen",
+      "worse": "war-worlds-timeline",
+      "reason": "The scenes at the slit are what readers remember, and without this sheet they would not see where the two men hide."
     },
     {
-      "form": "city",
-      "scores": {
-        "spatial_or_structural_density": 3,
-        "primary_text_grounding": 4,
-        "distinct_reader_question": 2,
-        "multi_thread_depth": 3,
-        "visual_clarity": 2
-      },
-      "total": 14,
-      "max_total": 25,
-      "verdict": "REJECT",
-      "rationale": "Dead London occupies one swift boulevard walk and repeats stops already mapped across central London on the main land sheet."
+      "better": "war-worlds",
+      "worse": "war-worlds-sheen",
+      "reason": "The map holds the whole invasion and both brothers. The house holds one part of one of them."
     },
     {
-      "form": "stars",
-      "scores": {
-        "spatial_or_structural_density": 1,
-        "primary_text_grounding": 2,
-        "distinct_reader_question": 2,
-        "multi_thread_depth": 1,
-        "visual_clarity": 3
-      },
-      "total": 9,
-      "max_total": 25,
-      "verdict": "REJECT",
-      "rationale": "Mars, Venus, and Earth opposition cues span only brief bookend paragraphs rather than a full celestial atlas."
+      "better": "war-worlds-timeline",
+      "worse": "war-worlds-dead-london",
+      "reason": "The timeline covers the whole book, and the walk through Dead London is already marked on it and on the map."
     },
     {
-      "form": "diagram:board",
-      "scores": {
-        "spatial_or_structural_density": 2,
-        "primary_text_grounding": 3,
-        "distinct_reader_question": 2,
-        "multi_thread_depth": 2,
-        "visual_clarity": 2
-      },
-      "total": 11,
-      "max_total": 25,
-      "verdict": "REJECT",
-      "rationale": "No mystery whodunit or competing suspect network anchors the novel; scientific uncertainties fit cleanly as timeline and map annotations."
+      "better": "war-worlds-sheen",
+      "worse": "war-worlds-machines",
+      "reason": "The house shows a tripod and a handling machine at work, with people to measure them by. Alone they would be a catalogue."
     }
-  ]
+  ],
+  "ranked_by": "fen-chooser",
+  "agreed_by": "tansy-assessor"
 }

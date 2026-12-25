@@ -1,76 +1,116 @@
 {
-  "version": 1,
+  "version": 2,
   "group": "dracula",
-  "stage": 6,
-  "scoring_rubric": "5 criteria x 5 points = 25 max (primary richness, structural clarity, reader payoff, distinct angle, non-redundant scope)",
-  "admitted": [
+  "candidates": [
     {
-      "sheet_id": "dracula",
-      "chart": "land",
-      "score": 25,
-      "breakdown": {
-        "primary_richness": 5,
-        "structural_clarity": 5,
-        "reader_payoff": 5,
-        "distinct_angle": 5,
-        "non_redundant_scope": 5
-      },
-      "decision": "ADMIT",
-      "rationale": "Spans 34 verified European, maritime, British, and Carpathian points with 7 unbroken solo routes including the twin sea voyages and three-prong Galatz pincer."
+      "id": "dracula",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "How do seven travelers, two sea voyages, and three river prongs converge on the Borgo Pass before sunset?",
+      "form": "land",
+      "idea": "All Europe lies on one map, from the pier at Whitby to the Borgo Pass. The Demeter carries the boxes west round Spain, the Czarina Catherine carries one back, and rails through Paris, Vienna and Buda-Pesth race her to Galatz.",
+      "decision": "admitted",
+      "reason": "The book is a chase across a continent, told by people who look up trains. Only a map shows that the hunters go by land and the boxes by sea, and why they can still arrive first."
     },
     {
-      "sheet_id": "dracula-dossier",
-      "chart": "diagram:board",
-      "score": 25,
-      "breakdown": {
-        "primary_richness": 5,
-        "structural_clarity": 5,
-        "reader_payoff": 5,
-        "distinct_angle": 5,
-        "non_redundant_scope": 5
-      },
-      "decision": "ADMIT",
-      "rationale": "Unifies the three signature engines — seven documentary media saved by the safe copy, all fifty earth boxes, and four blood donors plus asymmetric trance — into 28 linked stations and 4 guided tours."
+      "id": "dracula-dossier",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "How did the typed archive survive fire, where did all fifty boxes go, and who bound Lucy and Mina by blood?",
+      "form": "diagram:board",
+      "idea": "Three boards stand one over another. On the first, diaries, wax and telegrams run into Mina Harker’s typed copies, and one set outlives the fire. On the second, fifty boxes go from the castle to Carfax and out over London. On the third, four men give blood to Lucy.",
+      "decision": "admitted",
+      "reason": "Readers lose count of the boxes and forget how the papers came through the fire. Here both can be followed to the end, and so can the blood of the four men."
     },
     {
-      "sheet_id": "dracula-timeline",
-      "chart": "timeline:braid",
-      "score": 25,
-      "breakdown": {
-        "primary_richness": 5,
-        "structural_clarity": 5,
-        "reader_payoff": 5,
-        "distinct_angle": 5,
-        "non_redundant_scope": 5
+      "id": "dracula-timeline",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Where do parallel journals lock together, and where do Stoker's own dates slip apart?",
+      "form": "timeline:braid",
+      "idea": "Four colored threads run side by side from May to November, one each for Jonathan, for Mina and Lucy, for Van Helsing and his friends, and for Dracula. Lucy’s death leads from the second thread to the third, and all four meet in one knot at sunset in the Borgo Pass.",
+      "decision": "admitted",
+      "reason": "The book is made of journals that overlap. Only side by side does one see that Lucy dies while Jonathan and Mina know nothing of it."
+    },
+    {
+      "id": "dracula-kin",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Who is married or betrothed to whom among those who hunt the Count?",
+      "form": "genealogy",
+      "idea": "Jonathan and Mina Harker stand in the middle with their son below them, and Lucy Westenra stands beside Arthur Holmwood, with the two suitors whom she refused.",
+      "shows": {
+        "entity_ids": [
+          "jonathan-harker",
+          "mina-harker",
+          "lucy-westenra",
+          "arthur-holmwood",
+          "mrs-westenra"
+        ],
+        "union_ids": [
+          "union-harkers",
+          "union-arthur-lucy"
+        ]
       },
-      "decision": "ADMIT",
-      "rationale": "Four braided tracks from 1 May to 6 November plus the seven-year Closing Note expose every preserved date clash, unrecorded gap, and simultaneous turning point."
+      "decision": "rejected",
+      "reason": "Two couples and one child make no tree. The dossier tells better what binds these people, which is blood."
+    },
+    {
+      "id": "dracula-castle",
+      "level": "volume",
+      "work_ids": [
+        "dracula"
+      ],
+      "question": "Which way does Jonathan Harker find through the locked castle?",
+      "form": "elevation",
+      "idea": "Castle Dracula stands cut open on its rock, from the room of the three women in the south wing down the wall to the chapel, where the Count lies among fifty boxes of earth.",
+      "shows": {
+        "place_ids": [
+          "castle-dracula"
+        ],
+        "entity_ids": [
+          "count-dracula",
+          "jonathan-harker",
+          "three-sisters"
+        ],
+        "item_ids": [
+          "box-castle-load"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "It would make a fine picture, but it serves four chapters out of twenty-seven. The map shows the castle and keeps the whole chase. A second reader would rather have it than the board, so it is the next sheet to draw for this book."
     }
   ],
-  "rejected": [
+  "ranking": [
     {
-      "chart": "genealogy",
-      "score": 11,
-      "decision": "REJECT",
-      "rationale": "Only two marriages/betrothals and one child (young Quincey) exist across the cast; blood transfusions and telepathy are better shown as a diagram than a family tree."
+      "better": "dracula-dossier",
+      "worse": "dracula-timeline",
+      "reason": "The boxes and the papers are what the hunters work with. Without this sheet a reader would miss how the count is kept, while the dates also stand in the journals."
     },
     {
-      "chart": "elevation",
-      "score": 13,
-      "decision": "REJECT",
-      "rationale": "Although Castle Dracula sits 1,000 feet above a precipice, the novel's key tensions span horizontal rail, sea, and river distances rather than multi-tier subterranean cross-sections."
+      "better": "dracula",
+      "worse": "dracula-dossier",
+      "reason": "Everybody who loves the book wants to follow the chase to the pass, and the board only counts what the map lets one see."
     },
     {
-      "chart": "city",
-      "score": 14,
-      "decision": "REJECT",
-      "rationale": "Action jumps rapidly among Whitby, Exeter, Hillingham, Kingstead, Purfleet, Piccadilly, Mile End, Bermondsey, and Doolittle's Wharf; a single town survey would strand most routes."
+      "better": "dracula-timeline",
+      "worse": "dracula-kin",
+      "reason": "The four threads hold every main scene. The tree would hold two weddings and a child."
     },
     {
-      "chart": "stars",
-      "score": 6,
-      "decision": "REJECT",
-      "rationale": "Sunrises, sunsets, and moonlight govern vampire hours, yet no astronomical system or celestial coordinate chart appears in the novel."
+      "better": "dracula-dossier",
+      "worse": "dracula-castle",
+      "reason": "The board covers the whole book. Of the castle only a few rooms are told, and only in the first chapters."
     }
-  ]
+  ],
+  "ranked_by": "fen-chooser",
+  "agreed_by": "tansy-assessor"
 }

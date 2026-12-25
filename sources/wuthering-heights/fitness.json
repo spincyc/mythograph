@@ -1,80 +1,185 @@
 {
-  "version": 1,
+  "version": 2,
   "group": "wuthering-heights",
-  "stage": 6,
-  "scoring_rubric": "Five criteria (spatial_fit, density, contrast, uniqueness, reader_payoff), 0-5 each, max 25.",
-  "admitted": [
+  "candidates": [
     {
-      "sheet_id": "wuthering-heights",
-      "chart": "genealogy",
-      "decision": "ADMIT",
-      "score": 25,
-      "breakdown": {
-        "spatial_fit": 5,
-        "density": 5,
-        "contrast": 5,
-        "uniqueness": 5,
-        "reader_payoff": 5
-      },
-      "rationale": "Three tightly doubled generations with reused names (Catherine, Hareton, Heathcliff, Linton), foster-kin, disputed apparition, and legal estate shifts make a layered tree essential."
+      "id": "wuthering-heights",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "How do three doubled generations, a foster-sister narrator, a mortgage, and an entailment deliver both houses to Heathcliff and then back to Hareton and Cathy?",
+      "form": "genealogy",
+      "idea": "Earnshaws stand on the left and Lintons on the right, in three rows, with Heathcliff in red between them. All lines of debt and deed run into him, and one line runs out again at the foot, to Hareton and Cathy.",
+      "decision": "admitted",
+      "reason": "Names repeat over three generations, and every new reader draws this tree by hand. It also shows how a man without a family takes both houses.",
+      "shows": {
+        "entity_ids": [
+          "old-mr-earnshaw",
+          "old-mrs-earnshaw",
+          "hindley-earnshaw",
+          "frances-earnshaw",
+          "catherine-earnshaw",
+          "hareton-earnshaw",
+          "old-mr-linton",
+          "old-mrs-linton",
+          "edgar-linton",
+          "isabella-linton",
+          "cathy-linton",
+          "heathcliff",
+          "linton-heathcliff",
+          "catherine-apparition",
+          "mr-lockwood",
+          "nelly-dean",
+          "nellys-mother",
+          "joseph",
+          "zillah",
+          "dr-kenneth",
+          "mr-green",
+          "curate-shielders",
+          "michael-groom",
+          "robert",
+          "gimmerton-sexton",
+          "jabez-branderham"
+        ],
+        "union_ids": [
+          "union-old-earnshaws",
+          "union-old-lintons",
+          "union-hindley-frances",
+          "union-edgar-catherine",
+          "union-heathcliff-isabella",
+          "union-linton-cathy",
+          "union-hareton-cathy"
+        ],
+        "relationship_ids": [
+          "rel-earnshaw-adopt-heathcliff",
+          "rel-earnshaw-halfbrother",
+          "rel-nelly-hindley-foster",
+          "rel-mother-hindley-nurse",
+          "rel-mother-nelly",
+          "rel-hindley-mortgage",
+          "rel-linton-entail-isabella",
+          "rel-isabella-entail-linton",
+          "rel-linton-will-heathcliff",
+          "rel-heathcliff-bribe-green",
+          "rel-heathcliff-bribe-sexton",
+          "rel-heathcliff-ward-hareton",
+          "rel-heathcliff-catherine-love",
+          "rel-heathcliff-apparition",
+          "rel-lockwood-apparition",
+          "rel-lockwood-branderham",
+          "rel-lockwood-heathcliff-tenant",
+          "rel-lockwood-nelly-narration",
+          "rel-shielders-linton",
+          "rel-robert-linton",
+          "rel-cathy-michael",
+          "rel-joseph-heathcliff",
+          "rel-zillah-heathcliff",
+          "rel-kenneth-hindley",
+          "rel-kenneth-heathcliff",
+          "rel-cathy-hareton-tutor"
+        ],
+        "custody_chain_ids": [
+          "cust-wh-mortgage",
+          "cust-grange-entail",
+          "cust-linton-will"
+        ]
+      }
     },
     {
-      "sheet_id": "wuthering-heights-moors",
-      "chart": "elevation",
-      "decision": "ADMIT",
-      "score": 25,
-      "breakdown": {
-        "spatial_fit": 5,
-        "density": 5,
-        "contrast": 5,
-        "uniqueness": 5,
-        "reader_payoff": 5
-      },
-      "rationale": "Contrast between storm-lashed hilltop gritstone Heights, Penistone Crags, moor-edge graves, and sheltered valley Grange turns vertical cutaway profile into the novel’s signature picture."
+      "id": "wuthering-heights-moors",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "How do elevation, four miles of moor, Penistone Crags, and one carved crossroads divide storm-swept Wuthering Heights from sheltered Thrushcross Grange?",
+      "form": "elevation",
+      "idea": "One slope falls from left to right under the moon. Wuthering Heights stands at the top, open to the wind like a doll’s house, with Penistone Crags close by. Below it come the guide-post and the three headstones, and at the bottom Thrushcross Grange behind its park.",
+      "decision": "admitted",
+      "reason": "The height and the valley are what the book is about. One look tells the storm at the one house from the calm at the other, and how short the way between them is. The crags have to move to the far side of the Heights when this sheet is next drawn: they rise a mile and a half beyond the house."
     },
     {
-      "sheet_id": "wuthering-heights-timeline",
-      "chart": "timeline:warp",
-      "decision": "ADMIT",
-      "score": 25,
-      "breakdown": {
-        "spatial_fit": 5,
-        "density": 5,
-        "contrast": 5,
-        "uniqueness": 5,
-        "reader_payoff": 5
+      "id": "wuthering-heights-timeline",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "Where does the novel fold diaries, letters, and Nelly’s memory out of sequence, and which calendar years are printed versus derived?",
+      "form": "timeline:warp",
+      "idea": "One line climbs through the chapters while the years rise beside it. It starts high, at Lockwood’s night in 1801, drops steeply to Catherine’s childhood, and climbs back through Nelly’s tale until Heathcliff dies.",
+      "decision": "admitted",
+      "reason": "Lockwood hears the tale thirty years late and out of order. This is the only sheet that shows where the book jumps, and how much of it one voice tells."
+    },
+    {
+      "id": "wuthering-heights-deeds",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "By which papers does Heathcliff take both houses?",
+      "form": "diagram:board",
+      "idea": "A mortgage, a forced marriage and a will lie side by side, and arrows carry Wuthering Heights and Thrushcross Grange from Hindley and Edgar into Heathcliff’s hands.",
+      "shows": {
+        "custody_chain_ids": [
+          "cust-wh-mortgage",
+          "cust-grange-entail",
+          "cust-linton-will"
+        ],
+        "union_ids": [
+          "union-linton-cathy"
+        ],
+        "place_ids": [
+          "wuthering-heights",
+          "thrushcross-grange"
+        ]
       },
-      "rationale": "Nested Lockwood, Nelly, diary, letter, and Zillah layers folded across 1757-1803 reward a reading-order versus story-order warp showing all five calendar seams."
+      "decision": "rejected",
+      "reason": "The tree already draws the mortgage, the marriage and the will as lines between the people whom they ruin."
+    },
+    {
+      "id": "wuthering-heights-yorkshire",
+      "level": "volume",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "question": "Where in Yorkshire do the two houses stand?",
+      "form": "land",
+      "idea": "The moors round Gimmerton lie on a map, with Liverpool far to the south-west, from where Mr. Earnshaw brought Heathcliff home on foot.",
+      "shows": {
+        "place_ids": [
+          "gimmerton-village",
+          "wuthering-heights",
+          "thrushcross-grange",
+          "liverpool",
+          "london-and-south"
+        ]
+      },
+      "decision": "rejected",
+      "reason": "Brontë gives no place that can be found on a map, only miles between the houses. A map would have to invent the rest."
     }
   ],
-  "rejected": [
+  "ranking": [
     {
-      "candidate": "macro land map",
-      "chart": "land",
-      "decision": "REJECT",
-      "score": 9,
-      "rationale": "Core action spans four miles of invented moorland; a macro regional map forces fake coastline geometry and wastes canvas on blank distance to Liverpool and London."
+      "better": "wuthering-heights-moors",
+      "worse": "wuthering-heights-timeline",
+      "reason": "The two houses on their slope are the picture everybody carries away from this book. The order of telling is a question for a second reading."
     },
     {
-      "candidate": "city survey",
-      "chart": "city",
-      "decision": "REJECT",
-      "score": 7,
-      "rationale": "Gimmerton is a tiny hamlet with a church, smithy, and cottages rather than an urban street grid."
+      "better": "wuthering-heights",
+      "worse": "wuthering-heights-moors",
+      "reason": "Without the tree a new reader cannot tell the two Catherines apart, and then no other sheet helps."
     },
     {
-      "candidate": "star chart",
-      "chart": "stars",
-      "decision": "REJECT",
-      "score": 4,
-      "rationale": "No celestial mechanics, constellations, or invented sky lore operate inside the novel."
+      "better": "wuthering-heights-timeline",
+      "worse": "wuthering-heights-deeds",
+      "reason": "The timeline carries the whole tale. The deeds are three papers, and the tree shows them already."
     },
     {
-      "candidate": "clue board",
-      "chart": "diagram:board",
-      "decision": "REJECT",
-      "score": 13,
-      "rationale": "Mortgage, entailment, and witness conflicts land more clearly directly inside the tree, timeline seams, and reading notes without crowding a fourth sheet."
+      "better": "wuthering-heights-moors",
+      "worse": "wuthering-heights-yorkshire",
+      "reason": "The slope shows what the book describes. A map of Yorkshire would show what it leaves open."
     }
-  ]
+  ],
+  "ranked_by": "fen-chooser",
+  "agreed_by": "tansy-assessor"
 }
