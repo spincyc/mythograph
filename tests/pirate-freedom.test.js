@@ -95,10 +95,13 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
     "Santa Maria", "Curaçao", "Maracaibo", "Strait of Magellan", "Río Hato", "Puntarenas", "Managua", "Mexico City"]) {
     assert.ok(chris.stops.includes(stop), `Chris comes to ${stop}`);
   }
-  // Every journey has one traveller, and every stop is where the sources put the visit. A visit in a
-  // room or on a ship stands at the town or water of its scene.
+  // Every journey but the tour of true history has one traveller, and every stop is where the sources put
+  // the visit. A visit in a room or on a ship stands at the town or water of its scene.
   const around = (id) => { const out = []; for (let p = facts.byId.places.get(id); p; p = facts.byId.places.get(p.within_id)) out.push(p.name); return out; };
-  for (const r of routes) {
+  const history = routes.filter((r) => !r.entity_id);
+  assert.deepEqual(history.map((r) => r.name), ["What really happened here"]);
+  for (const v of history[0].visits) assert.ok(v.note && v.locator, v.label);
+  for (const r of routes.filter((x) => x.entity_id)) {
     const journey = facts.itineraries.itineraries.find((i) => i.traveler_ids.length === 1 && i.traveler_ids[0] === r.entity_id);
     assert.ok(journey, `${r.name} is the journey of one person`);
     const told = new Map(journey.visits.map((v) => [v.id, v]));

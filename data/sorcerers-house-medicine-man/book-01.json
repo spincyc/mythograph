@@ -7,8 +7,12 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 11, “Of Various Women”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 18, “Lupine”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”",
+    "Stephen Return Riggs, A Dakota-English Dictionary, ed. James Owen Dorsey (Government Printing Office, 1890), https://archive.org/details/adakotaenglishd00rigggoog",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”",
+    "John Gregorson Campbell, Superstitions of the Highlands and Islands of Scotland (MacLehose, 1900), https://www.gutenberg.org/ebooks/61730",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 25, “The Hitchhiker”",
+    "Jojo Galvan, “Resurrection Mary, The Hitchhiking Ghost of Archer Avenue”, Chicago History Museum (October 2022), https://www.chicagohistory.org/resurrection-mary/",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 14, “Is It a Ghost?”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 12, “A Big Deal in Prospect”",
@@ -28,8 +32,7 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 30, “Freedom”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”"
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”"
   ],
   "routes": [
     {
@@ -96,7 +99,7 @@
       "major": true,
       "note": "Bax and his mother go out with two pistols, a sword, a fox and a dog, and meet a pack of werewolves. When their backs are to the water, Martha tells him what to shout.",
       "stops": ["The Black House", "The Skotos Strip", "The Skotos Strip", "The Skotos Strip", "The Skotos Strip"],
-      "refs": [2],
+      "refs": [2, 3],
       "visits": [
         {
           "id": "fight/arms-for-lupine",
@@ -121,8 +124,8 @@
           "place": "The Skotos Strip",
           "label": "The Rivermen come",
           "locator": "Letter 41, pp. 283–284",
-          "note": "Bax will not buy his life with his friends. He points the sword at the sun and cries out four strange words after Martha. Three hairy giants come out of the wood, and one salutes him.",
-          "refs": [2],
+          "note": "Bax points the sword at the sun and cries out four strange words after Martha. The last two, “wokpah wechoshtah,” sound like the Dakota for river and man, wakpa and wichashta. So he calls the river man, as we read it. Three hairy giants come out of the wood, and one salutes him.",
+          "refs": [2, 3],
           "told": { "from": "sorcerers-house/letter41" }
         },
         {
@@ -150,10 +153,10 @@
       "tint": "#34508c",
       "note": "The road grows narrow and loses its signs. Bax passes his own car, eats late at an inn, and drives home with loaded pistols.",
       "stops": [
-        "Road to the lake", "Road to the lake", "Lakeshore Inn", "Lakeshore Inn", "Ruined church and graveyard",
-        "Road of the wolves"
+        "Road to the lake", "Road to the lake", "Road to the lake", "Lakeshore Inn", "Lakeshore Inn",
+        "Ruined church and graveyard", "Road of the wolves"
       ],
-      "refs": [3, 4, 5],
+      "refs": [4, 5, 6, 7, 8, 9],
       "visits": [
         {
           "id": "lake/white-horse",
@@ -161,7 +164,7 @@
           "label": "A white horse in the woods",
           "locator": "Letter 23, p. 180",
           "note": "After little more than a hundred steps the headlights seem very far away. What Bax was about to say of it is lost, because Ieuan comes in as he writes.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -170,8 +173,17 @@
           "label": "Bax sees himself beside a parked car",
           "locator": "Letter 23, pp. 182–183",
           "note": "He and Doris have taken up a barefoot old woman called Kiki. In a stopped car he sees Doris, and himself beside it with pistols in his belt. Kiki warns of one who sits in the dark behind.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
+        },
+        {
+          "id": "lake/kiki",
+          "place": "Road to the lake",
+          "label": "Kiki washes her shroud in the lake",
+          "locator": "Letter 23, pp. 182–184; Letter 36, p. 258",
+          "note": "Kiki goes home by a path that Bax can hardly see. In the lake, Doris says, she washes her shroud. In the Highlands a fairy woman is said to wash the linen of those soon to die. That same night Bax shoots a wolf, and it falls from the car as a man.",
+          "refs": [4, 5, 6],
+          "told": { "from": "sorcerers-house/letter23", "through": "sorcerers-house/letter36" }
         },
         {
           "id": "lake/silver-note",
@@ -179,7 +191,7 @@
           "label": "The bullets are silver",
           "locator": "Letter 23, pp. 189–191",
           "note": "The unsigned note says that a werewolf will claim the writer’s son, and asks that she be spared. The jeweler knows the metal, but goes when Doris names Alexander Skotos.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -188,7 +200,7 @@
           "label": "Bax arms himself for the way home",
           "locator": "Letter 23, pp. 195–196",
           "note": "Doris asks whether he loves her. Then he loads a pistol, and tells her that he has seen her in a stopped car and himself beside it with pistols in his belt.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -196,8 +208,8 @@
           "place": "Ruined church and graveyard",
           "label": "Mary King asks for a ride",
           "locator": "Letter 25, p. 200",
-          "note": "She is going where they are going, she says. Doris is looking at her when she disappears. Beyond the road stand a ruined church and old graves.",
-          "refs": [4],
+          "note": "She is going where they are going, she says. Doris is looking at her when she disappears. Beyond the road stand a ruined church and old graves. Near Chicago people tell the same of Resurrection Mary. Dressed in white, she rides along Archer Avenue and is gone when the car reaches her cemetery.",
+          "refs": [7, 8],
           "told": { "from": "sorcerers-house/letter25" }
         },
         {
@@ -206,7 +218,7 @@
           "label": "Bax shoots a wolf on the lake road",
           "locator": "Letter 26, pp. 201–202",
           "note": "Half a dozen huge wolves or more close in on the slow car. Bax sends Doris into the closed part behind and fires a dueling pistol at the one that comes in to him.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         }
       ]
@@ -219,7 +231,7 @@
         "Country Hill office", "The Finns’ house", "Garden of Happiness", "Garden of Happiness",
         "Public library and county courthouse", "Mrs. Naber’s house"
       ],
-      "refs": [6, 7, 5, 8, 3, 9],
+      "refs": [10, 11, 9, 12, 4, 13],
       "visits": [
         {
           "id": "town/hardaway-tells",
@@ -227,7 +239,7 @@
           "label": "Bax is taken for the heir of Skotos",
           "locator": "Letter 14, pp. 103–105; Letter 12, pp. 95–96, 98",
           "note": "The Skotos Strip measures a square mile and a half on the river. Hardaway thinks it worth some four million as lots, and a hundred and five thousand dollars lie in the bank.",
-          "refs": [6, 7],
+          "refs": [10, 11],
           "told": { "from": "sorcerers-house/letter12", "through": "sorcerers-house/letter14" }
         },
         {
@@ -236,7 +248,7 @@
           "label": "Biddy has seen Mr. Black",
           "locator": "Letter 26, pp. 203–208",
           "note": "He is small, with a sharp nose, fair hair going gray and black eyes. A few years ago he stood in the sports store with a stylish woman and asked for black powder.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -245,7 +257,7 @@
           "label": "Mr. Black’s first name is Zwart",
           "locator": "Letter 28, pp. 214–215",
           "note": "Jake likes names that are short and odd. Bax knows from Emlyn who bears this one, so the boys’ father once owned the house. Black was married, Jake says, and is cut short.",
-          "refs": [8],
+          "refs": [12],
           "told": { "from": "sorcerers-house/letter28" }
         },
         {
@@ -254,7 +266,7 @@
           "label": "Skotos always carried a forked stick",
           "locator": "Letter 28, pp. 216–218; Letter 23, p. 194; Letter 26, pp. 202–203",
           "note": "It reached his shoulder and had a V on top, and he did not need it for walking. Jake has heard that he died abroad and that three people came to the funeral. Bax writes down whom he guesses.",
-          "refs": [8, 3, 5],
+          "refs": [12, 4, 9],
           "told": { "from": "sorcerers-house/letter23", "through": "sorcerers-house/letter28" }
         },
         {
@@ -263,7 +275,7 @@
           "label": "Martha was president of GEAS",
           "locator": "Letter 34, pp. 242–247",
           "note": "The company owned the house before Bax. The list of its officers names Z. Black and Alexander Skotos under her.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         },
         {
@@ -272,7 +284,7 @@
           "label": "Mrs. Naber’s lost twin was a Martha",
           "locator": "Letter 34, pp. 243–244",
           "note": "In her wedding picture the old neighbor looks like Martha Murrey. Her sister ran off one night with a man she never saw, and she believes that she is still alive.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         }
       ]
@@ -326,7 +338,7 @@
         "The Skotos Strip",
         "The Skotos Strip"
       ],
-      "refs": [10, 11, 12, 13, 14, 15, 0, 7, 6, 1, 16, 17, 3, 4, 5, 8, 18, 9, 19, 2],
+      "refs": [14, 15, 16, 17, 18, 19, 0, 11, 10, 1, 20, 21, 4, 7, 9, 12, 22, 13, 23, 2],
       "visits": [
         {
           "id": "bax-dunn/letter01-mm-riverman-inn",
@@ -334,7 +346,7 @@
           "label": "Room 12 at the Riverman Inn",
           "locator": "Letter 1, pp. 9–10",
           "note": "Once out of prison he takes a cheap motel room on Riverpath Road.",
-          "refs": [10],
+          "refs": [14],
           "told": { "from": "sorcerers-house/letter01" }
         },
         {
@@ -343,7 +355,7 @@
           "label": "In by the side door",
           "locator": "Letter 2, pp. 12–13",
           "note": "Half a mile from the motel he finds a white house standing empty. A small side door is broken open, and the next day he moves in.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -352,7 +364,7 @@
           "label": "To the nearest neighbor",
           "locator": "Letter 2, p. 13",
           "note": "He asks for a lawn mower, for a man who mows his lawn looks like the owner of the house.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -361,7 +373,7 @@
           "label": "To the agency where Doris works",
           "locator": "Letter 2, p. 14",
           "note": "He wants to offer the owner his work for free lodging, and Doris telephones for him.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -370,7 +382,7 @@
           "label": "To Martha’s on foot",
           "locator": "Letter 2, pp. 15–20",
           "note": "He has no money for the bus. He comes to ask for work as a caretaker and leaves as owner of the house.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -379,7 +391,7 @@
           "label": "To the pawnshop",
           "locator": "Letter 4, pp. 26–27",
           "note": "He shows the triannulus there, is offered little, and carries it home again.",
-          "refs": [12],
+          "refs": [16],
           "told": { "from": "sorcerers-house/letter04" }
         },
         {
@@ -388,7 +400,7 @@
           "label": "Fishing in the river",
           "locator": "Letter 4, p. 27",
           "note": "He goes down through the wood behind the house with a stick, string and a safety pin.",
-          "refs": [12],
+          "refs": [16],
           "told": { "from": "sorcerers-house/letter04" }
         },
         {
@@ -397,7 +409,7 @@
           "label": "To a jeweler",
           "locator": "Letter 5, pp. 31–32",
           "note": "He passes the pawnshop and shows the ring in the nearest jeweler’s shop.",
-          "refs": [13],
+          "refs": [17],
           "told": { "from": "sorcerers-house/letter05" }
         },
         {
@@ -406,7 +418,7 @@
           "label": "To the neighbor’s telephone",
           "locator": "Letter 5, p. 32",
           "note": "He brings the mower back and calls Doris about lunch.",
-          "refs": [13],
+          "refs": [17],
           "told": { "from": "sorcerers-house/letter05" }
         },
         {
@@ -415,7 +427,7 @@
           "label": "Lunch by the lake",
           "locator": "Letter 5, pp. 36–37",
           "note": "Here Doris gives him the ring of her dead husband to wear.",
-          "refs": [13],
+          "refs": [17],
           "told": { "from": "sorcerers-house/letter05" }
         },
         {
@@ -424,7 +436,7 @@
           "label": "Martha takes him home",
           "locator": "Letter 8, pp. 51–53",
           "note": "She stops her car when she sees his face, bandages him and gives him lunch. Afterward she drives him to get a telephone.",
-          "refs": [14],
+          "refs": [18],
           "told": { "from": "sorcerers-house/letter08" }
         },
         {
@@ -433,7 +445,7 @@
           "label": "Round the outside of the house",
           "locator": "Letter 8, pp. 53–54",
           "note": "At the back he finds a cellar door that anybody can open. The garage has room for three cars and three padlocks.",
-          "refs": [14],
+          "refs": [18],
           "told": { "from": "sorcerers-house/letter08" }
         },
         {
@@ -442,7 +454,7 @@
           "label": "To town to raise money",
           "locator": "Letter 9, p. 76",
           "note": "Doris is out, so he cannot get to the coin dealer. He leaves the smallest coin with the pawnbroker.",
-          "refs": [15],
+          "refs": [19],
           "told": { "from": "sorcerers-house/letter09" }
         },
         {
@@ -487,7 +499,7 @@
           "label": "To Mr. Hardaway’s office",
           "locator": "Letter 12, p. 98; Letter 14, pp. 101–105",
           "note": "Doris fetches him from the Black House, and he learns that he may own the Skotos Strip.",
-          "refs": [7, 6],
+          "refs": [11, 10],
           "told": { "from": "sorcerers-house/letter12", "through": "sorcerers-house/letter14" }
         },
         {
@@ -496,7 +508,7 @@
           "label": "Dinner at the Hilton",
           "locator": "Letter 14, pp. 105–106",
           "note": "He hears there of the second dead woman.",
-          "refs": [6],
+          "refs": [10],
           "told": { "from": "sorcerers-house/letter14" }
         },
         {
@@ -505,7 +517,7 @@
           "label": "To Doris’s for the night",
           "locator": "Letter 14, p. 108",
           "note": "She has been drinking, so he drives. In the morning she takes him home.",
-          "refs": [6],
+          "refs": [10],
           "told": { "from": "sorcerers-house/letter14" }
         },
         {
@@ -514,7 +526,7 @@
           "label": "Into the garage with the locksmith",
           "locator": "Letter 14, pp. 108–109",
           "note": "They open all three doors, and a huge old car stands behind the last.",
-          "refs": [6],
+          "refs": [10],
           "told": { "from": "sorcerers-house/letter14" }
         },
         {
@@ -568,7 +580,7 @@
           "label": "Across the yard to the car",
           "locator": "Letter 20, pp. 149–152",
           "note": "Joe teaches him to drive it, and they go ten miles together.",
-          "refs": [16],
+          "refs": [20],
           "told": { "from": "sorcerers-house/letter20" }
         },
         {
@@ -577,7 +589,7 @@
           "label": "To the lawyer’s in the limousine",
           "locator": "Letter 22, pp. 163–171",
           "note": "He drives it alone for the first time. George breaks in and is arrested.",
-          "refs": [17],
+          "refs": [21],
           "told": { "from": "sorcerers-house/letter22" }
         },
         {
@@ -586,7 +598,7 @@
           "label": "The wrong road to the lake",
           "locator": "Letter 23, pp. 182–183",
           "note": "It grows narrow and shows no signs. He and Doris take an old woman a few miles along it.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -595,7 +607,7 @@
           "label": "The Lakeshore Inn at night",
           "locator": "Letter 23, pp. 185–191",
           "note": "The rough track ends at the parking lot. He carries the pistols inside, and their bullets prove to be silver.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -604,7 +616,7 @@
           "label": "A ruined church by the road",
           "locator": "Letter 25, p. 200",
           "note": "Here a girl in white, whom he and Doris have picked up, is suddenly gone from the back seat.",
-          "refs": [4],
+          "refs": [7],
           "told": { "from": "sorcerers-house/letter25" }
         },
         {
@@ -613,7 +625,7 @@
           "label": "Wolves on a narrow road",
           "locator": "Letter 26, pp. 201–202",
           "note": "He is driving slowly when they close in, and shoots one that comes in to him.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -622,7 +634,7 @@
           "label": "Lunch with the Finns",
           "locator": "Letter 26, pp. 203–204",
           "note": "A reporter drives him there. Biddy Finn has seen Mr. Black.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -631,7 +643,7 @@
           "label": "Dinner with Jake",
           "locator": "Letter 28, pp. 212–215",
           "note": "Doris fetches him. He hears Mr. Black’s first name, and two calls from his own house reach him at the table.",
-          "refs": [8],
+          "refs": [12],
           "told": { "from": "sorcerers-house/letter28" }
         },
         {
@@ -640,7 +652,7 @@
           "label": "Home to an empty house",
           "locator": "Letter 31, pp. 225–226",
           "note": "The reporter, Winker and Toby are all missing, and the doors to the cellar stand open.",
-          "refs": [18],
+          "refs": [22],
           "told": { "from": "sorcerers-house/letter31" }
         },
         {
@@ -649,7 +661,7 @@
           "label": "To the library and the courthouse",
           "locator": "Letter 34, pp. 242–247",
           "note": "He goes by cab to find out who owned his house.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         },
         {
@@ -658,7 +670,7 @@
           "label": "To Mrs. Naber once more",
           "locator": "Letter 34, pp. 243–244",
           "note": "He asks her about the past, and she shows him her wedding picture.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         },
         {
@@ -667,7 +679,7 @@
           "label": "To Martha by another cab",
           "locator": "Letter 34, pp. 244–250",
           "note": "He comes with what he has guessed, and learns that she is his mother.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         },
         {
@@ -676,7 +688,7 @@
           "label": "Practice by the river",
           "locator": "Letter 35, p. 251",
           "note": "He shoots at bottles in the water and misses most of them.",
-          "refs": [19],
+          "refs": [23],
           "told": { "from": "sorcerers-house/letter35" }
         },
         {
@@ -718,7 +730,7 @@
         "Martha Murrey’s house", "Front porch and reception room", "The Skotos Strip", "The Skotos Strip",
         "The Black House", "The Skotos Strip", "The Skotos Strip"
       ],
-      "refs": [0, 1, 3, 5, 2],
+      "refs": [0, 1, 4, 9, 2],
       "visits": [
         {
           "id": "lupine/letter11-mm-martha-star",
@@ -726,7 +738,7 @@
           "label": "The neighbor of Martha",
           "locator": "Letter 11, pp. 83–84; Letter 18, pp. 129–132; Letter 23, p. 191",
           "note": "Star Paxton is killed there. Bax later believes that Lupine did it.",
-          "refs": [0, 1, 3],
+          "refs": [0, 1, 4],
           "told": { "from": "sorcerers-house/letter11", "through": "sorcerers-house/letter23" }
         },
         {
@@ -762,7 +774,7 @@
           "label": "In the house with Emlyn",
           "locator": "Letter 26, p. 202",
           "note": "He presents her to Bax the morning after the wolves.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -813,7 +825,7 @@
         "The Black House",
         "Medicine Man Hilton"
       ],
-      "refs": [11, 13, 7, 6, 1, 17, 3, 4, 5, 8, 18, 20],
+      "refs": [15, 17, 11, 10, 1, 21, 4, 7, 9, 12, 22, 24],
       "visits": [
         {
           "id": "doris-griffin/letter02-mm-country-hill",
@@ -821,7 +833,7 @@
           "label": "At her desk",
           "locator": "Letter 2, p. 14",
           "note": "Bax comes in from the street, and she makes an appointment for him.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -830,7 +842,7 @@
           "label": "To Bax’s driveway",
           "locator": "Letter 5, p. 33",
           "note": "She blows her horn and takes him to lunch.",
-          "refs": [13],
+          "refs": [17],
           "told": { "from": "sorcerers-house/letter05" }
         },
         {
@@ -839,7 +851,7 @@
           "label": "Lunch at the Lakeshore Inn",
           "locator": "Letter 5, pp. 36–37",
           "note": "She tells Bax of her husband’s death and gives him the ring.",
-          "refs": [13],
+          "refs": [17],
           "told": { "from": "sorcerers-house/letter05" }
         },
         {
@@ -848,7 +860,7 @@
           "label": "Back to the office with Bax",
           "locator": "Letter 12, p. 98; Letter 14, pp. 101–105",
           "note": "She sits in while Mr. Hardaway asks him about Skotos.",
-          "refs": [7, 6],
+          "refs": [11, 10],
           "told": { "from": "sorcerers-house/letter12", "through": "sorcerers-house/letter14" }
         },
         {
@@ -857,7 +869,7 @@
           "label": "Dinner at the Hilton",
           "locator": "Letter 14, pp. 105–108",
           "note": "The news of the Hound frightens her. She has three drinks and lets Bax drive.",
-          "refs": [6],
+          "refs": [10],
           "told": { "from": "sorcerers-house/letter14" }
         },
         {
@@ -866,7 +878,7 @@
           "label": "Home with Bax",
           "locator": "Letter 14, p. 108",
           "note": "In the morning she brings him back and goes to work.",
-          "refs": [6],
+          "refs": [10],
           "told": { "from": "sorcerers-house/letter14" }
         },
         {
@@ -911,7 +923,7 @@
           "label": "To the reading of the will",
           "locator": "Letter 22, pp. 164–170; Letter 23, p. 175",
           "note": "She clings to Bax when George comes in. Later she goes out to find him ice.",
-          "refs": [17, 3],
+          "refs": [21, 4],
           "told": { "from": "sorcerers-house/letter22", "through": "sorcerers-house/letter23" }
         },
         {
@@ -920,7 +932,7 @@
           "label": "The road that gets narrower",
           "locator": "Letter 23, pp. 182–184",
           "note": "She has said that it is the right one. She talks with Kiki, who tells her that she washes her shroud in the lake.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -929,7 +941,7 @@
           "label": "The Lakeshore Inn at night",
           "locator": "Letter 23, pp. 185–196",
           "note": "She hears that Bax has been in prison for fraud, and asks whether he loves her.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -938,7 +950,7 @@
           "label": "By the ruined church",
           "locator": "Letter 25, p. 200",
           "note": "She is looking at the girl in the back when the girl vanishes.",
-          "refs": [4],
+          "refs": [7],
           "told": { "from": "sorcerers-house/letter25" }
         },
         {
@@ -947,7 +959,7 @@
           "label": "Shut in behind",
           "locator": "Letter 26, pp. 201–202",
           "note": "She climbs through the little window to lock the doors against the wolves.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -956,7 +968,7 @@
           "label": "To the Chinese restaurant",
           "locator": "Letter 28, p. 212",
           "note": "She fetches Bax to dinner with Jake.",
-          "refs": [8],
+          "refs": [12],
           "told": { "from": "sorcerers-house/letter28" }
         },
         {
@@ -965,7 +977,7 @@
           "label": "Into the cellar in borrowed clothes",
           "locator": "Letter 31, pp. 225–227",
           "note": "She goes down in high heels, and a rat gets into her hair.",
-          "refs": [18],
+          "refs": [22],
           "told": { "from": "sorcerers-house/letter31" }
         },
         {
@@ -974,7 +986,7 @@
           "label": "To the hospital",
           "locator": "Letter 31, pp. 230–231",
           "note": "She takes Cathy to the emergency room.",
-          "refs": [18],
+          "refs": [22],
           "told": { "from": "sorcerers-house/letter31" }
         },
         {
@@ -983,7 +995,7 @@
           "label": "Packing, and staying",
           "locator": "Letter 42, pp. 289–290",
           "note": "She finds Ted in tears on her bed and makes up her mind not to move to Minneapolis.",
-          "refs": [20],
+          "refs": [24],
           "told": { "from": "sorcerers-house/letter42" }
         },
         {
@@ -992,7 +1004,7 @@
           "label": "The hunt for Nicholas",
           "locator": "Letter 42, pp. 290–291",
           "note": "She gets a crucifix and garlic from the butler, and gives Nicholas her telephone.",
-          "refs": [20],
+          "refs": [24],
           "told": { "from": "sorcerers-house/letter42" }
         },
         {
@@ -1001,7 +1013,7 @@
           "label": "To the hotel with Madame Orizia",
           "locator": "Letter 42, pp. 290–291",
           "note": "They have food sent up and talk. Then she goes home to bed alone.",
-          "refs": [20],
+          "refs": [24],
           "told": { "from": "sorcerers-house/letter42" }
         }
       ],
@@ -1015,7 +1027,7 @@
         "Martha Murrey’s house", "Martha Murrey’s house", "The Black House", "Martha Murrey’s house",
         "Martha Murrey’s house", "The Skotos Strip", "The Skotos Strip"
       ],
-      "refs": [11, 14, 0, 9, 2],
+      "refs": [15, 18, 0, 13, 2],
       "visits": [
         {
           "id": "martha-murrey/letter02-mm-martha-star",
@@ -1023,7 +1035,7 @@
           "label": "At her own door",
           "locator": "Letter 2, pp. 16–20",
           "note": "She gives Bax breakfast, and the deed.",
-          "refs": [11],
+          "refs": [15],
           "told": { "from": "sorcerers-house/letter02" }
         },
         {
@@ -1032,7 +1044,7 @@
           "label": "Home with a beaten man",
           "locator": "Letter 8, pp. 51–53",
           "note": "She sees Bax on the road and stops. After lunch she drives him to get a telephone, and home.",
-          "refs": [14],
+          "refs": [18],
           "told": { "from": "sorcerers-house/letter08" }
         },
         {
@@ -1041,7 +1053,7 @@
           "label": "To the door of the Black House",
           "locator": "Letter 8, p. 53",
           "note": "She has waited while Bax gets his telephone, and drives him home.",
-          "refs": [14],
+          "refs": [18],
           "told": { "from": "sorcerers-house/letter08" }
         },
         {
@@ -1059,7 +1071,7 @@
           "label": "Telling the truth",
           "locator": "Letter 34, pp. 244–250",
           "note": "Bax asks her about faerie, and she owns that she is his mother.",
-          "refs": [9],
+          "refs": [13],
           "told": { "from": "sorcerers-house/letter34" }
         },
         {
@@ -1091,7 +1103,7 @@
         "Trelawny’s office", "Police headquarters and jail", "Medicine Man Hilton", "The Black House",
         "Police headquarters and jail", "The Black House", "Public library and county courthouse"
       ],
-      "refs": [17, 21, 18, 22, 23, 20, 24],
+      "refs": [21, 25, 22, 26, 27, 24, 28],
       "visits": [
         {
           "id": "george-dunn/letter22-mm-trelawny-office",
@@ -1099,7 +1111,7 @@
           "label": "Into the lawyer’s office",
           "locator": "Letter 22, pp. 168–171",
           "note": "He forces his way in, calls Bax a cheat and is led away when he has struck Kate Finn.",
-          "refs": [17],
+          "refs": [21],
           "told": { "from": "sorcerers-house/letter22" }
         },
         {
@@ -1108,7 +1120,7 @@
           "label": "In jail and out on bail",
           "locator": "Letter 22, p. 159; Letter 30, p. 223",
           "note": "He sits there until somebody finds him the money. He may not leave the town.",
-          "refs": [17, 21],
+          "refs": [21, 25],
           "told": { "from": "sorcerers-house/letter22", "through": "sorcerers-house/letter30" }
         },
         {
@@ -1117,7 +1129,7 @@
           "label": "To his hotel room",
           "locator": "Letter 31, p. 231; Letter 33, p. 238; Letter 38, pp. 266–268",
           "note": "Madame Orizia sees him in the lobby and takes him for Bax.",
-          "refs": [18, 22, 23],
+          "refs": [22, 26, 27],
           "told": { "from": "sorcerers-house/letter31", "through": "sorcerers-house/letter38" }
         },
         {
@@ -1126,7 +1138,7 @@
           "label": "Into the house and gone",
           "locator": "Letter 31, p. 233",
           "note": "He runs in after Nicholas, and nobody can find him.",
-          "refs": [18],
+          "refs": [22],
           "told": { "from": "sorcerers-house/letter31" }
         },
         {
@@ -1135,7 +1147,7 @@
           "label": "Back to jail",
           "locator": "Letter 38, pp. 269–270",
           "note": "The police pick him up on the street.",
-          "refs": [23],
+          "refs": [27],
           "told": { "from": "sorcerers-house/letter38" }
         },
         {
@@ -1144,7 +1156,7 @@
           "label": "At the trunk with the others",
           "locator": "Letter 42, pp. 290–291",
           "note": "He helps to drive Nicholas into a corner.",
-          "refs": [20],
+          "refs": [24],
           "told": { "from": "sorcerers-house/letter42" }
         },
         {
@@ -1153,7 +1165,7 @@
           "label": "Before the judge",
           "locator": "Letter 44, p. 296",
           "note": "He pleads guilty and is let off with reading to children.",
-          "refs": [24],
+          "refs": [28],
           "told": { "from": "sorcerers-house/letter44" }
         }
       ],
@@ -1164,7 +1176,7 @@
       "tint": "#8a5a12",
       "note": "From a table at the lake she comes to the Black House with a note, and leaves it for the hospital.",
       "stops": ["Lakeshore Inn", "The Black House", "The Finns’ house", "The Black House", "Hospital and its parking lot"],
-      "refs": [3, 5, 8, 18],
+      "refs": [4, 9, 12, 22],
       "visits": [
         {
           "id": "cathy-ruth/letter23-mm-lakeshore-inn",
@@ -1172,7 +1184,7 @@
           "label": "At a nearby table",
           "locator": "Letter 23, pp. 185–191",
           "note": "She has listened, and she strikes a bargain with Bax. Among the bullets she finds a note.",
-          "refs": [3],
+          "refs": [4],
           "told": { "from": "sorcerers-house/letter23" }
         },
         {
@@ -1181,7 +1193,7 @@
           "label": "Back with the note",
           "locator": "Letter 26, pp. 202–203",
           "note": "She hears of the cellar and wants to see it at midnight.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -1190,7 +1202,7 @@
           "label": "Driving Bax to lunch",
           "locator": "Letter 26, p. 203",
           "note": "She takes him to the Finns’ house on Walnut.",
-          "refs": [5],
+          "refs": [9],
           "told": { "from": "sorcerers-house/letter26" }
         },
         {
@@ -1199,7 +1211,7 @@
           "label": "Too early for the cellar",
           "locator": "Letter 28, p. 219; Letter 31, p. 225",
           "note": "Winker lets her in while Bax is out, and then nobody can find her.",
-          "refs": [8, 18],
+          "refs": [12, 22],
           "told": { "from": "sorcerers-house/letter28", "through": "sorcerers-house/letter31" }
         },
         {
@@ -1208,7 +1220,7 @@
           "label": "To the emergency room",
           "locator": "Letter 31, pp. 230–231",
           "note": "Doris puts her into her car and drives round George’s.",
-          "refs": [18],
+          "refs": [22],
           "told": { "from": "sorcerers-house/letter31" }
         }
       ],
@@ -1256,7 +1268,7 @@
       "tint": "#4a4650",
       "note": "He was the butler of the Black House. Bax is sure that he is the man in black who comes to a house two miles down the river. Afterward he is locked in again.",
       "stops": ["The Black House", "House two miles down the river", "The Black House"],
-      "refs": [6, 25, 2, 20],
+      "refs": [10, 5, 2, 24],
       "visits": [
         {
           "id": "nicholas-butler/letter14-mm-black-house",
@@ -1264,7 +1276,7 @@
           "label": "Butler of the Black House",
           "locator": "Letter 14, pp. 106–107; Letter 36, p. 259",
           "note": "He serves Mr. Black here until another takes his place. Children tell of a head on his tray.",
-          "refs": [6, 25],
+          "refs": [10, 5],
           "told": { "from": "sorcerers-house/letter14", "through": "sorcerers-house/letter36" }
         },
         {
@@ -1282,7 +1294,7 @@
           "label": "Locked in again",
           "locator": "Letter 41, pp. 282–283; Letter 42, pp. 290–291",
           "note": "Doris buys his consent with her telephone, and from the trunk he calls Bax.",
-          "refs": [2, 20],
+          "refs": [2, 24],
           "told": { "from": "sorcerers-house/letter41", "through": "sorcerers-house/letter42" }
         }
       ],
@@ -1293,7 +1305,7 @@
       "tint": "#1f4a5c",
       "note": "The Black House was his. On the day of the fight he walks out of the wood on the Strip.",
       "stops": ["The Black House", "The Skotos Strip"],
-      "refs": [8, 25, 23, 2],
+      "refs": [12, 5, 27, 2],
       "visits": [
         {
           "id": "zwart-black/letter28-mm-black-house",
@@ -1301,7 +1313,7 @@
           "label": "In the Black House",
           "locator": "Letter 28, pp. 214–215; Letter 36, p. 259; Letter 38, p. 270; Letter 41, p. 277",
           "note": "He lives here with his wife and two of his sons, and leaves it to his servants.",
-          "refs": [8, 25, 23, 2],
+          "refs": [12, 5, 27, 2],
           "told": { "from": "sorcerers-house/letter28", "through": "sorcerers-house/letter41" }
         },
         {

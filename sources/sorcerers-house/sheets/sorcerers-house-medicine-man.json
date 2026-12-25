@@ -48,7 +48,10 @@
     "sh-l42",
     "sh-l44",
     "sh-compiler",
-    "sh-names"
+    "sh-names",
+    "sh-res-riggs",
+    "sh-res-resurrection-mary",
+    "sh-res-campbell"
   ],
   "scope": {
     "theater_ids": [
@@ -178,7 +181,8 @@
       "star_paxton",
       "rivermen",
       "werewolves",
-      "mary_king"
+      "mary_king",
+      "kiki"
     ],
     "event_ids": [
       "sh-star-paxton",
@@ -321,7 +325,12 @@
         },
         {
           "id": "fight/riverman-battle",
-          "event_id": "sh-riverman-battle"
+          "event_id": "sh-riverman-battle",
+          "note": "Bax points the sword at the sun and cries out four strange words after Martha. The last two, “wokpah wechoshtah,” sound like the Dakota for river and man, wakpa and wichashta. So he calls the river man, as we read it. Three hairy giants come out of the wood, and one salutes him.",
+          "refs": [
+            "sh-l41",
+            "sh-res-riggs"
+          ]
         },
         {
           "id": "fight/zwart-unmasked",
@@ -348,6 +357,18 @@
           "event_id": "sh-warped-lakeshore"
         },
         {
+          "id": "lake/kiki",
+          "entity_id": "kiki",
+          "label": "Kiki washes her shroud in the lake",
+          "note": "Kiki goes home by a path that Bax can hardly see. In the lake, Doris says, she washes her shroud. In the Highlands a fairy woman is said to wash the linen of those soon to die. That same night Bax shoots a wolf, and it falls from the car as a man.",
+          "locator": "Letter 23, pp. 182–184; Letter 36, p. 258",
+          "refs": [
+            "sh-l23",
+            "sh-l36",
+            "sh-res-campbell"
+          ]
+        },
+        {
           "id": "lake/silver-note",
           "event_id": "sh-silver-note"
         },
@@ -357,7 +378,12 @@
         },
         {
           "id": "lake/mary-king",
-          "event_id": "sh-mary-king"
+          "event_id": "sh-mary-king",
+          "note": "She is going where they are going, she says. Doris is looking at her when she disappears. Beyond the road stand a ruined church and old graves. Near Chicago people tell the same of Resurrection Mary. Dressed in white, she rides along Archer Avenue and is gone when the car reaches her cemetery.",
+          "refs": [
+            "sh-l25",
+            "sh-res-resurrection-mary"
+          ]
         },
         {
           "id": "lake/return-splits",
@@ -404,7 +430,7 @@
       "porch": "A leg lies on Bax’s porch",
       "river": "He throws it into the river",
       "strip": "It crawls out at Lupine’s feet",
-      "fight": "Bax calls, and the Rivermen come",
+      "fight": "He calls the river man: three come",
       "town": "Medicine Man",
       "key-leg": "Way of the leg",
       "key-car": "Way of the car",
@@ -420,7 +446,8 @@
       "river": "sh-leg-porch",
       "town": "reg-mm-town-core",
       "town-library": "mm-library-courthouse",
-      "town-courthouse": "mm-library-courthouse"
+      "town-courthouse": "mm-library-courthouse",
+      "fight": "sh-riverman-battle"
     }
   }
 }

@@ -100,7 +100,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Mrs Dalloway · London (1923)](data/mrs-dalloway/map.json) | Urban Survey (1923) | 4 | 9 | 52 | 12 | 16 | 186 |
 | [Outer Dark · Appalachian Hollows & Roads](data/outer-dark/map.json) | Elevation | 1 | 8 | 14 | 1 | 3 | 69 |
 | [Piranesi](data/piranesi/map.json) | Elevation | 1 | 11 | 18 | 3 | 2 | 90 |
-| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 6 | 0 | 0 | 42 |
+| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 7 | 0 | 0 | 45 |
 | [Pirate Freedom · Loose Ends](data/pirate-freedom-board/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [Pirate Freedom · The White Ship](data/pirate-freedom-castillo-blanco/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [Pirate Freedom · The Ship’s Company](data/pirate-freedom-genealogy/map.json) | Elevation | 1 | 0 | 15 | 0 | 0 | 48 |
@@ -159,7 +159,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Wizard Knight · Through the Old Helm](data/wizard-knight-helm/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 7 | 15 | 0 | 0 | 69 |
 | [The Wizard Knight · The Black Sword and the Gray](data/wizard-knight-oaths/map.json) | Elevation | 2 | 0 | 3 | 0 | 0 | 12 |
-| [The Wizard Knight · Small People in the House of the Giants](data/wizard-knight-utgard/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
+| [The Wizard Knight · Small People in the House of the Giants](data/wizard-knight-utgard/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 0 | 4 | 0 | 0 | 15 |
 | [Ulysses](data/ulysses/map.json) | Urban Survey (1904) | 6 | 9 | 59 | 11 | 10 | 207 |
 | [Vineland · Northern California & Vineland County](data/vineland/map.json) | Land (2-Panel) | 1 | 9 | 28 | 4 | 0 | 114 |
@@ -299,7 +299,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Snow Crash · One pizza, two couriers](data/snow-crash/map.json) | Urban Survey | 1 | 0 | 12 | 0 | 0 | 39 |
 | [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Sorcerer’s House · Strangers and Kin](data/sorcerers-house-genealogy/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
-| [The Sorcerer’s House · Who Comes Home?](data/sorcerers-house-letters/map.json) | Elevation | 1 | 0 | 5 | 0 | 0 | 18 |
+| [The Sorcerer’s House · Who Comes Home?](data/sorcerers-house-letters/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [The Sorcerer’s House · Medicine Man & the River Valley](data/sorcerers-house-medicine-man/map.json) | Land | 1 | 5 | 13 | 0 | 0 | 57 |
 | [The Space Trilogy · The fourth ring](data/space-trilogy/map.json) | Star Chart | 3 | 4 | 4 | 0 | 0 | 27 |
 | [The Sprawl trilogy · Where the body goes](data/sprawl-crossings/map.json) | Land | 3 | 5 | 9 | 0 | 0 | 45 |
@@ -341,7 +341,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Wuthering Heights · The Yorkshire Moors & Estates](data/wuthering-heights-moors/map.json) | Elevation | 1 | 5 | 6 | 0 | 0 | 36 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **701** | **1,662** | **9,525** | **1,346** | **1,095** | **34,386** |
+| **Total** |  | **701** | **1,662** | **9,528** | **1,346** | **1,095** | **34,395** |
 
 <!-- /guide -->
 

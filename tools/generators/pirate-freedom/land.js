@@ -12,7 +12,7 @@ const M = require("../../kit/map");
 const { weigh, writeJSON: writeText } = require("../../kit/write");
 const labels = require("../../../atlas/render/labels");
 const { sheetWords, tagSheet } = require("../../kit/source");
-const { loadPirateFreedomSheet, scopeFilter, readJSON, writeStage, resolveSheetDir, sheetBooks, placeTier, legNames } = require("./common");
+const { loadPirateFreedomSheet, scopeFilter, readJSON, writeStage, resolveSheetDir, sheetBooks, sheetTours, placeTier, legNames } = require("./common");
 const S = require("./land-scenes");
 
 const { group, place, round, dist, times, ring } = K;
@@ -178,6 +178,13 @@ const ROUND_THE_WORLD = [
 ];
 // The other journeys have colours of their own, so that they can be told from his.
 const TINT = { chris: RED, ignacio: "#6b4a1f", novia: "#1d5a8a", burt: "#2f2a26", lesage: "#6a3a78", azuka: "#1f6f55" };
+// The tour of what really happened keeps to his waters and to his road over land.
+const TRUE = { id: "pf-true-stories", tint: "#0c6672", ways: [
+  ["tortuga", UNDER, ...OUT.toReversed().slice(0, -2), [-75.9, 16.9], ...PEARLS, ...COAST, [-79.15, 9.7], "portobelo"],
+  ["portobelo", ...OVERLAND, "santa-maria"],
+  ["santa-maria", ...OVERLAND.toReversed(), [-79.6, 9.75], [-80.15, 10.7], [-79.75, 11.4], ...EAST.slice(1), [-71.75, 12.75], [-71.15, 12.05], "gulf-of-venezuela"],
+  ["gulf-of-venezuela", "pigeon-island-fort"],
+] };
 // The gold: solid where the book has it moving, dotted on the road it was bound for.
 const GOLD_WAY = [
   { id: "conn-gold-callao-to-panama-city", main: [[-78.8, 3.2], [-78.84, 5.6], [-78.9, 7.6], [-79.15, 8.4], [-79.5, 8.93]], ball: [[-77.12, -12.06], [-80, -8.5], [-82.2, -4], [-80.2, 1.5], [-79.5, 8.6]] },
@@ -194,7 +201,7 @@ const COINS = {
   marooned: { at: [1110, 205], to: "marooning-beach", words: [1262, 178], wrap: 25, of: ["Chris", "Capt. Burt"] },
   burt: { at: [1150, 556], to: "rosa-capture-grounds", words: [1284, 550], wrap: 20, of: ["Chris", "Capt. Burt"] },
   "white-ship": { at: [908, 578], to: "calm-off-cow-island", words: [792, 596], wrap: 15, scene: "whiteShip", of: ["Chris", "Novia"] },
-  "santa-maria": { at: [1018, 838], to: "santa-maria", words: [901, 860], wrap: 16, scene: "mules", of: ["Chris", "Novia", "Capt. Burt", "Azuka"] },
+  "santa-maria": { at: [1018, 838], to: "santa-maria", words: [901, 860], wrap: 16, scene: "mules", of: ["Chris", "Novia", "Capt. Burt", "Azuka", "What really happened here"] },
   "rio-hato": { at: [596, 868], to: "ambush-road", words: [484, 868], wrap: 16, scene: "camp", of: ["Chris", "Capt. Burt", "Lesage"] },
   altar: { at: [173, 244], to: "veracruz", words: [206, 152], wrap: 24, of: ["Chris", "Novia"] },
 };
@@ -336,6 +343,14 @@ function buildLandMap(outBase) {
     return { from: c.from, to: c.to, ...(!why && c.mode && { mode: c.mode }), ...(c.directed && { directed: true }), ...(c.traveler_ids && { names: legNames(books, c) }), ...(why ? { break: why } : { via: bends.length ? bends : [P.lerp(spot[c.from_id], spot[c.to_id], 0.5).map(round)] }) };
   });
 
+  // The tour, with passages of its own.
+  const tour = sheetTours(g, ID).find((t) => t.id === TRUE.id), told = tour.stops.map((s, i) => { const at = i ? TRUE.ways[i - 1].at(-1) : TRUE.ways[0][0]; return { id: s.id, place: byId.get(at).name, label: s.label, locator: s.locator, note: s.note, refs: bookSrc.refs(s.refs) }; });
+  routes.push({ name: tour.name, tint: TRUE.tint, note: tour.note, stops: told.map((s) => s.place), refs: [...new Set(told.flatMap((s) => s.refs))], visits: told });
+  for (const [i, way] of TRUE.ways.entries()) {
+    const pts = way.map((q) => spot[q] || main.at(...q));
+    passages.push({ from: told[i].place, to: told[i + 1].place, directed: true, names: [tour.name], via: way.length > 2 ? pts.slice(1, -1) : [P.lerp(pts[0], pts[1], 0.5).map(round)] });
+  }
+
   // The plate, from the ground up: globe, gold, line, coins, title, key.
   const scene = [];
   scene.push(ball(traced.globe));
@@ -392,6 +407,7 @@ function buildLandMap(outBase) {
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
   const book = { title: books[0].title, unit: books[0].unit, series: books[0].series, limits: books[0].limits, sources: bookSrc.list, routes };
   tagSheet(g, ID, { geography, places, books: [book] });
+  places.about[say("santa-maria")] = { stop: "chris/santa-maria" }; // her coin opens his own journey, and not the tour
   const map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", companion: sheet.companion, preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: ["pirate-freedom.json"] };
   for (const [file, doc] of Object.entries({ map, geography, land, places, passages, "pirate-freedom": book })) writeText(path.join(dir, `${file}.json`), doc);
   writeStage(dir);

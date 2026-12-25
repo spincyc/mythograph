@@ -131,6 +131,7 @@ function seaCut() {
 const waterline = () => group([[0, 168], [cross(STEM, L.water), 1400]].map(([a, b]) => flat(curve((x) => L.water + Math.sin(x * 0.011) * 0.8, a, b, Math.ceil((b - a) / 50)), 1.5, "#a9c0d0")));
 
 // ---- the rig ----
+const GAFF = 0.86; // so much of the boom lies under the gaff
 const MAIN = [[628, 474], [561.2, -22]], FORE = [[956, 474], [1016.4, -22]], SPRIT = [[1206, 438], [1386, 352]];
 const at = ([a, b], y) => lerp(a[0], b[0], (y - a[1]) / (b[1] - a[1]));
 function sailOn([x0, y0], [x1, y1], seed) {
@@ -140,7 +141,16 @@ function sailOn([x0, y0], [x1, y1], seed) {
   const ties = times(n - 1, (i) => { const t = (i + 1) / n, [x, y] = p(t, bump(t) - 1); return [[x, y - 1], [x + 1.5, p(t, 0)[1] - 6], [x - 0.6, p(t, -5)[1]]]; });
   const folds = times(n, (i) => { const t = i / n + 0.012, u = t + 0.085; return [p(t, bump(t) * 0.62), p((t + u) / 2, bump(t) * 0.36), p(u, bump(t) * 0.52)]; });
   return group(soft(body, "#dcdbd2"), facet([p(0, bump(0) * 0.42), ...times(n, (i) => p((i + 1) / n, bump(i / n) * 0.4)), p(1, 0), p(0, 0)], "#a7adb4", false), strokes(folds, 1, "#868d96"),
-    facet([p(-0.02, -1), p(1, -1), p(1, -7), p(-0.02, -6)], C.spar, false), flat([p(-0.02, -6.4), p(1, -7.2)], 1.2, "#6d5b41"), strokes(ties, 1.5, "#5f5a50"));
+    facet([p(-0.02, -1), p(1, -1), p(1, -7), p(-0.02, -6)], C.spar, false), flat([p(-0.02, -6.4), p(1, -7.2)], 1.2, "#6d5b41"), strokes(ties, 1.5, "#5f5a50"),
+    // The gaff, let down on the sail, with its jaws at the mast and its peak lifted a little.
+    facet([p(-0.03, 16.5), p(GAFF, 38), p(GAFF, 42.5), p(-0.03, 23)], C.spar, false), flat([p(-0.03, 17), p(GAFF, 38.4)], 1.4, "#6d5b41"), strokes([0.2, 0.5, 0.74].map((t) => { const d = 17 + 21.5 * (t / GAFF); return [p(t, d + 6.5), p(t + 0.004, bump(t) * 0.5)]; }), 1.5, "#5f5a50"));
+}
+// A square sail furled on its yard, which crosses under the bowsprit. The near arm hangs lower.
+function squareOn([x, y], half, seed) {
+  const rnd = dice(seed), n = 6, [dx, dy] = [0.33, 0.944], p = (t, d) => [x + dx * half * t + dy * d, y + dy * half * t - dx * d], fat = (t) => 3 + 9.5 * Math.sqrt(1 - 0.94 * t * t) + rnd(-0.6, 0.6);
+  const edge = times(2 * n + 1, (i) => { const t = -0.9 + (1.8 * i) / (2 * n); return p(t, fat(t) + (i % 2 ? 2.4 : -1)); }), ties = times(n - 1, (i) => { const t = -0.9 + (1.8 * (i + 1)) / n; return [p(t, fat(t) - 1), p(t, -4)]; });
+  return group(soft([...edge, p(0.9, 0), p(-0.9, 0)], "#dcdbd2"), facet([p(-0.88, 4.4), p(0, 6), p(0.88, 4.4), p(0.9, 0), p(-0.9, 0)], "#a7adb4", false),
+    facet([p(-1, 1.2), p(0, 2.4), p(1, 1.2), p(1, -1.2), p(0, -2.8), p(-1, -1.2)], C.spar, false), flat([p(-1, -1), p(0, -2.6), p(1, -1)], 1.1, "#6d5b41"), strokes(ties, 1.4, "#5f5a50"));
 }
 function mast(line, w) {
   const [a, b] = line, side = (d, e) => [[a[0] + d * w, a[1]], [b[0] + e * w, b[1]]];
@@ -153,15 +163,16 @@ function shrouds(line, spread) {
   for (let y = y0 - 16; y > 80; y -= 15) { const xs = feet.map((f) => lerp(f[0], top[0], (y - y0) / (top[1] - y0))); rat.push([[Math.min(...xs), y], [Math.max(...xs), y]]); }
   return group(strokes(feet.map((f) => [f, top]), 1.2, C.rope), strokes(rat, 0.7, "#6b6d70"), feet.map((f) => facet(P.circle(f[0], f[1] - 3, 2.6), "#4a4134", false)));
 }
-// The two spritsail yards are not on the bowsprit. They were taken down and stowed in the hold (p. 190).
+// Two yards with square sails cross under her long bowsprit (p. 148). They come down only in Port Royal (p. 190).
 function rig() {
   const [a, b] = SPRIT, tip = [1384, 353], stays = [[[1014, 2], [1380, 354]], [[1013, 8], [1316, 384]], [[1009, 30], [1262, 410]], [[556, -22], [104, 362]], [[565, -6], [1008, 30]]];
-  const jib = (() => { const p = (t, d) => { const x = lerp(1232, 1352, t), y = lerp(425, 367, t); return [x - d * 0.43, y - d * 0.9]; }, rnd = dice(9), t = times(13, (i) => p(i / 12, i % 2 ? 12 - i * 0.45 : 8 - i * 0.35)); return group(soft([...t, p(1, 0), p(0, 0)], "#d5d6cf"), strokes(times(6, (i) => [p(0.08 + i * 0.16, 11 - i * 0.7), p(0.09 + i * 0.16, -4)]), 1.3, "#5f5a50")); })();
+  const yards = [[0.45, 50, 9], [0.83, 35, 4]].map(([t, half, seed]) => { const at = [lerp(a[0], b[0], t) + 3.4, lerp(a[1], b[1], t) + 8]; return { at, half, seed, arms: [-1, 1].map((k) => [at[0] + 0.33 * half * k, at[1] + 0.944 * half * k]) }; });
+  const slings = yards.flatMap(({ arms }, i) => arms.map((q) => [q, [lerp(a[0], b[0], i ? 0.99 : 0.74), lerp(a[1], b[1], i ? 0.99 : 0.74)]]));
   const lifts = [[[584, 150], [98, 261]], [[996, 150], [672, 285]], [[588, 178], [330, 266]], [[993, 178], [800, 284]], [[128, 268], [92, 346]], [[136, 268], [95, 346]], [[690, 292], [716, 460]], [[697, 292], [719, 460]]];
   const blocks = facet(P.joined([[132, 271], [94, 344], [693, 295], [717, 457], [584, 150], [996, 150]].map(([x, y]) => P.ellipse(x, y, 2.6, 3.8, 8))), "#6d5b41", false);
   return group(strokes(stays, 1.1, C.rope), lifts.map((l) => flat(l, 0.7, C.rope)), blocks, shrouds(MAIN, [-34, -14, 34, 58]), shrouds(FORE, [-46, -24, 28, 52]), mast(MAIN, 19), mast(FORE, 18),
     facet([[a[0], a[1] - 9], [tip[0], tip[1] - 3], [tip[0], tip[1] + 2], [a[0] + 4, a[1] + 9]], C.spar, false), facet([[a[0], a[1] + 1], [tip[0], tip[1]], [tip[0], tip[1] + 2], [a[0] + 4, a[1] + 9]], "#8d7a5a", false),
-    flat([[1218, 520], [1380, 356]], 1.3, C.rope), jib, sailOn([596, 288], [86, 262], 3), sailOn([972, 300], [664, 286], 8));
+    flat([[1218, 520], [1380, 356]], 1.3, C.rope), strokes(slings, 0.9, C.rope), yards.map((q) => squareOn(q.at, q.half, q.seed)), sailOn([596, 288], [86, 262], 3), sailOn([972, 300], [664, 286], 8));
 }
 
 module.exports = { L, C, MOON, MAIN, FORE, at, mix, flat, curve, rail, deck, low, rowAt, TOP, skin, floorOf, topsides, bottom, inside, night, seaTop, seaCut, waterline, rig };

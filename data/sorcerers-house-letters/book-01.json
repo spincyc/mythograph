@@ -9,8 +9,11 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 44, “Home”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 34, “Fox and Wolf”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 41, “The Riverman”",
+    "Urth List, “The Sorcerer’s House Questions” (March 2010), letters by Gwern Branwen, James Crossley, Dave Tallman, Thomas Bitterman and others, https://urth.darkrealm.vip/thread/urth/5563",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 16, “Be Careful”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 36, “Wherever You Are”",
+    "Marc Aramini, Does It Mean? Gene Wolfe: Perverse Puzzle Maker (thesis, University of Nevada, Las Vegas, 2019), pp. 233–248, https://oasis.library.unlv.edu/thesesdissertations/3563/",
+    "John C. Wright, “The Secrets of The Sorcerer’s House by Gene Wolfe” (March 2013), https://scifiwright.com/2013/03/the-secrets-of-the-sorcerers-house-by-gene-wolfe/",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 37, “The Challenge”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 30, “Freedom”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Compiler’s Note",
@@ -18,6 +21,10 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 26, “Bax Investigates”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 27, “Remember the Pistols?”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 35, “The Duelist”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”",
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 43, “Final Report”",
+    "WolfeWiki, “The Sorcerer’s House”, https://www.wolfewiki.com/pmwiki/pmwiki.php?n=WolfeWiki.TheSorcerersHouse",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 1, “Your Old Cellmate”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 2, “Your Brother”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 3, “From One Big House to Another”",
@@ -38,23 +45,20 @@
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 20, “A Very Strange House”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 21, “Who Was He?”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 23, “Silver Bullets” (second)",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 24, “Never Trust”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 28, “Cherchez la Femme”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 29, “Help Is on the Way”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 32, “A Request”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 33, “On the Home Front”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 38, “Manjushri”",
     "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 39, “Be Cool”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 40, “Dear John”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 43, “Final Report”",
-    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 42, “A Terrible Mistake”"
+    "Gene Wolfe, The Sorcerer’s House (Tor Books, 2010), Letter 40, “Dear John”"
   ],
   "routes": [
     {
       "name": "Could it be Bax?",
       "tint": "#2f8f8a",
       "major": true,
-      "note": "Some readers believe that Bax wrote the last letter. Small things from earlier letters come back in it. Each can be explained in another way, and the book never says which way is right.",
+      "note": "Many readers believe that Bax wrote the last letter, among them Gwern Branwen, John C. Wright and Marc Aramini. Small things from earlier letters come back in it. Each can be explained in another way, and the book never says which way is right.",
       "refs": [
         0,
         1,
@@ -63,7 +67,10 @@
         4,
         5,
         6,
-        7
+        7,
+        8,
+        9,
+        10
       ],
       "stops": [
         "He has been George",
@@ -72,6 +79,7 @@
         "The same few hours",
         "He promises to stay",
         "She has followed Bax",
+        "The last letter",
         "The last letter"
       ],
       "visits": [
@@ -160,15 +168,33 @@
           }
         },
         {
+          "id": "bax/greece",
+          "place": "The last letter",
+          "label": "Greece must wait",
+          "locator": "Letter 22, p. 167; Letter 44, p. 297",
+          "note": "The writer plans a tour of Europe from Moscow to London, and keeps Greece for a journey of its own. Gwern Branwen saw how well this suits Bax, whose other doctorate is in ancient history.",
+          "refs": [
+            1,
+            3,
+            6
+          ],
+          "told": {
+            "from": "sorcerers-house/letter22",
+            "through": "sorcerers-house/letter44"
+          }
+        },
+        {
           "id": "bax/letter",
           "place": "The last letter",
           "label": "A kinder husband",
           "locator": "Letter 16, p. 114; Letter 36, p. 255; Letter 44, pp. 295–297",
-          "note": "Millie once wrote to Bax that she had married the wrong brother, and Bax told George how lucky he was in her. The last letter cannot praise her enough. Or George has learned something at last.",
+          "note": "Millie once wrote to Bax that she had married the wrong brother, and Bax told George how lucky he was in her. The last letter cannot praise her enough. Aramini thinks that at least one letter must be forged, and most likely this one. Or George has learned something at last.",
           "refs": [
-            6,
             7,
-            3
+            8,
+            3,
+            9,
+            10
           ],
           "told": {
             "from": "sorcerers-house/letter16",
@@ -183,10 +209,10 @@
       "major": true,
       "note": "Nothing in the last letter is impossible for George. Millie has spoken with the writer by telephone. If she has doubts, she does not say so.",
       "refs": [
-        8,
+        11,
         3,
-        9,
-        10
+        12,
+        13
       ],
       "stops": [
         "Signed George before",
@@ -205,7 +231,7 @@
           "locator": "Letter 37, pp. 261–262",
           "note": "George proposes the duel here. The last letter tells how it ended, and calls it the duel that its writer proposed.",
           "refs": [
-            8,
+            11,
             3
           ],
           "told": {
@@ -220,7 +246,7 @@
           "locator": "Letter 37, pp. 261–262; Letter 44, p. 296",
           "note": "George wanted each brother to leave everything to the other before they fought. The writer holds the will that Bax has made.",
           "refs": [
-            8,
+            11,
             3
           ],
           "told": {
@@ -235,7 +261,7 @@
           "locator": "Letter 37, p. 261; Letter 44, p. 296",
           "note": "George has met a girl who knows her way about in faerie, and he dreams of ruling a country where nobody dies. So he too may have spent a few hours there.",
           "refs": [
-            8,
+            11,
             3
           ],
           "told": {
@@ -276,7 +302,7 @@
           "locator": "Letter 30, p. 223; Letter 44, p. 295",
           "note": "George telephoned her when he came out of jail. The last letter follows another call, so she has heard the man who writes it. If she has doubts, nobody tells us.",
           "refs": [
-            9,
+            12,
             3
           ],
           "told": {
@@ -292,7 +318,7 @@
           "note": "The letter says that Bax will never leave faerie, and that George is sorry and coming home. Millie calls the man who came her husband, and so does the compiler.",
           "refs": [
             3,
-            10
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter44",
@@ -307,11 +333,11 @@
       "major": false,
       "note": "Bax suits his story to the reader. Four people hear of one drive home from the lake, and no two of them hear the same.",
       "refs": [
-        11,
-        12,
-        13,
         14,
-        7
+        15,
+        16,
+        17,
+        8
       ],
       "stops": [
         "Letter 25 · Bax to Orizia",
@@ -327,7 +353,7 @@
           "locator": "Letter 25, pp. 199–200",
           "note": "A girl in white asks for a ride and vanishes from the car. Not far from the road stands a ruined church.",
           "refs": [
-            11
+            14
           ],
           "told": {
             "from": "sorcerers-house/letter25"
@@ -340,7 +366,7 @@
           "locator": "Letter 26, pp. 201–202",
           "note": "Huge wolves surround the car, and Bax shoots one of them.",
           "refs": [
-            12
+            15
           ],
           "told": {
             "from": "sorcerers-house/letter26"
@@ -353,8 +379,8 @@
           "locator": "Letter 27, p. 210; Letter 35, p. 251",
           "note": "He writes to his old cellmate that he hit an animal with one of the pistols, and does not say what it was. Eight letters later he calls it a wolf, as if Shell had known.",
           "refs": [
-            13,
-            14
+            16,
+            17
           ],
           "told": {
             "from": "sorcerers-house/letter27",
@@ -368,10 +394,103 @@
           "locator": "Letter 36, p. 258",
           "note": "Only here does Bax own that the wolf became a man, left on the road.",
           "refs": [
-            7
+            8
           ],
           "told": {
             "from": "sorcerers-house/letter36"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Who else saw it?",
+      "tint": "#b4504a",
+      "major": false,
+      "note": "Did Bax make up the wonders? On the Urth list Thomas Bitterman thought so of nearly all of them. Dave Tallman answered him with what other people write in this book.",
+      "refs": [
+        18,
+        11,
+        19,
+        20,
+        13,
+        6,
+        21
+      ],
+      "stops": [
+        "Letter 24 · Shell to Bax",
+        "Letter 37 · George to Bax",
+        "Letter 42 · Doris to Bax",
+        "Letter 43 · Orizia to Bax",
+        "An empty cabinet"
+      ],
+      "visits": [
+        {
+          "id": "who/shell",
+          "place": "Letter 24 · Shell to Bax",
+          "label": "A thin man with odd fingers",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Shell has it from a burglar. In a diner a man called the Greek asked about Bax. Beside him sat a long, thin man who never spoke, but grinned and ran a clothesline through his fingers.",
+          "refs": [
+            18
+          ],
+          "told": {
+            "from": "sorcerers-house/letter24"
+          }
+        },
+        {
+          "id": "who/george",
+          "place": "Letter 37 · George to Bax",
+          "label": "A country with gold",
+          "locator": "Letter 37, p. 261",
+          "note": "George wants to shoot his brother and has no reason to help him lie. Yet he too writes of a place where there is gold and nobody grows old or dies.",
+          "refs": [
+            11
+          ],
+          "told": {
+            "from": "sorcerers-house/letter37"
+          }
+        },
+        {
+          "id": "who/doris",
+          "place": "Letter 42 · Doris to Bax",
+          "label": "Her dead husband on the bed",
+          "locator": "Letter 42, pp. 289–291",
+          "note": "Doris has seen Ted, who is dead, sitting on her bed in tears. She writes of werewolves, and tells how she put on garlic and helped to hunt Nicholas into his trunk.",
+          "refs": [
+            19
+          ],
+          "told": {
+            "from": "sorcerers-house/letter42"
+          }
+        },
+        {
+          "id": "who/pogach",
+          "place": "Letter 43 · Orizia to Bax",
+          "label": "A vampire in a trunk",
+          "locator": "Letter 43, pp. 293–294",
+          "note": "Mrs. Pogach reports the same hunt, and calls him a vampire. In her letter she did it alone. Doris counts four hunters.",
+          "refs": [
+            20,
+            19
+          ],
+          "told": {
+            "from": "sorcerers-house/letter42",
+            "through": "sorcerers-house/letter43"
+          }
+        },
+        {
+          "id": "who/compiler",
+          "place": "An empty cabinet",
+          "label": "What the compiler can find",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "The Black House still stands, and the newspaper was full of the Hound of Horror. The sword is gone. Bitterman has an answer to all of it. Bax is the compiler too, George’s note is forged, Mrs. Pogach is in his pay, and Doris is too distraught to be believed.",
+          "refs": [
+            13,
+            6,
+            21
+          ],
+          "told": {
+            "from": "sorcerers-house/compilers-note"
           }
         }
       ]
@@ -382,8 +501,8 @@
       "major": false,
       "note": "Years later somebody puts the letters in order and looks for the sword. By then both twins have vanished.",
       "refs": [
-        6,
-        10
+        7,
+        13
       ],
       "stops": [
         "Out of the garbage",
@@ -399,8 +518,8 @@
           "locator": "Letter 16, pp. 113–114; Compiler’s Note, p. 299",
           "note": "She used to pick letters from Bax out of the garbage and tape them together. Most of the book comes from her, and part of it had belonged to her husband.",
           "refs": [
-            6,
-            10
+            7,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter16",
@@ -414,7 +533,7 @@
           "locator": "Compiler’s Note, p. 299",
           "note": "Fourteen letters were written to Bax. Nobody says who had kept them.",
           "refs": [
-            10
+            13
           ],
           "told": {
             "from": "sorcerers-house/compilers-note"
@@ -427,7 +546,7 @@
           "locator": "Compiler’s Note, p. 299",
           "note": "Two years before the book is made, the husband who came home vanishes.",
           "refs": [
-            10
+            13
           ],
           "told": {
             "from": "sorcerers-house/compilers-note"
@@ -440,7 +559,7 @@
           "locator": "Compiler’s Note, p. 300",
           "note": "By Millie’s account the sword was kept in the summer home. Only an empty cabinet with a lock is found there.",
           "refs": [
-            10
+            13
           ],
           "told": {
             "from": "sorcerers-house/compilers-note"
@@ -454,50 +573,50 @@
       "major": false,
       "note": "Half of the dates that Bax gives are wrong. The compiler leaves out all of them, and tries to find an order that makes sense.",
       "refs": [
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        10,
-        21,
         22,
-        0,
         23,
         24,
         25,
         26,
         27,
+        13,
         28,
-        6,
         29,
+        0,
         30,
         31,
         32,
         33,
-        1,
         34,
         35,
-        11,
-        12,
-        13,
+        7,
         36,
         37,
-        9,
-        2,
         38,
         39,
-        4,
-        14,
-        7,
-        8,
         40,
+        1,
         41,
+        18,
+        14,
+        15,
+        16,
         42,
-        5,
         43,
+        12,
+        2,
         44,
+        45,
+        4,
+        17,
+        8,
+        11,
+        46,
+        47,
+        48,
+        5,
+        20,
+        19,
         3
       ],
       "stops": [
@@ -554,7 +673,7 @@
           "locator": "Letter 1, “Your Old Cellmate,” pp. 9–10",
           "note": "Bax writes from the Riverman Inn soon after his release. He misses Shell and Lou, has no work, and hopes to get some money out of George.",
           "refs": [
-            15
+            22
           ],
           "told": {
             "from": "sorcerers-house/letter01"
@@ -567,7 +686,7 @@
           "locator": "Letter 2, “Your Brother,” pp. 11–21",
           "note": "Bax tells George how he moved into an empty house, saw a boy run through a closed window, and was handed the deed by Martha Murrey. He says that he writes on paper because George would not have read an e-mail to the end.",
           "refs": [
-            16
+            23
           ],
           "told": {
             "from": "sorcerers-house/letter02"
@@ -580,7 +699,7 @@
           "locator": "Letter 3, “From One Big House to Another,” pp. 23–24",
           "note": "Bax tells Shell that he has stopped looking for work and is repairing the house. He admits that he took money from George’s friends.",
           "refs": [
-            17
+            24
           ],
           "told": {
             "from": "sorcerers-house/letter03"
@@ -593,7 +712,7 @@
           "locator": "Letter 4, “Fisherman’s Luck,” pp. 25–29",
           "note": "Bax admits to George that his laptop is in pawn. He finds the instrument that the boy dropped, tries its rings, and is given three fish by a neighbor. In one of them is a ring.",
           "refs": [
-            18
+            25
           ],
           "told": {
             "from": "sorcerers-house/letter04"
@@ -606,7 +725,7 @@
           "locator": "Letter 5, “So Many Shades of Black,” pp. 31–42",
           "note": "A jeweler tells Bax that the ring is worthless. Doris takes him to lunch at the Lakeshore Inn and gives him Ted’s ring to wear. In the attic he finds a fox in a cage.",
           "refs": [
-            19
+            26
           ],
           "told": {
             "from": "sorcerers-house/letter05"
@@ -619,8 +738,8 @@
           "locator": "Letter 6, “Fresh Air,” pp. 43–44",
           "note": "Shell calls Bax Prof and hopes for another hearing in September. He tells him of a night in the woods when he was a boy, the best of his life.",
           "refs": [
-            20,
-            10
+            27,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter06",
@@ -634,7 +753,7 @@
           "locator": "Letter 7, “Bax Takes a Beating,” pp. 45–50",
           "note": "Bax tells George of a dream of dancers and of a ring of mushrooms on the lawn. The jeweler now calls the stone a fire opal. A boy beats Bax until a big man with a ring steps between them.",
           "refs": [
-            21
+            28
           ],
           "told": {
             "from": "sorcerers-house/letter07"
@@ -647,7 +766,7 @@
           "locator": "Letter 8, “The Good Boy,” pp. 51–62",
           "note": "Martha looks after Bax’s bruises and finds him a telephone. He meets Emlyn, the twin of the boy that beat him, and after an exchange of blows they make peace.",
           "refs": [
-            22
+            29
           ],
           "told": {
             "from": "sorcerers-house/letter08"
@@ -673,7 +792,7 @@
           "locator": "Letter 10, “Tough Question,” pp. 79–80; Letter 9, p. 76",
           "note": "Bax asks Shell what to do with three gold coins, and for a lawyer. He does not mention that one of the coins is already in pawn.",
           "refs": [
-            23,
+            30,
             0
           ],
           "told": {
@@ -688,7 +807,7 @@
           "locator": "Letter 11, “Of Various Women,” pp. 81–88",
           "note": "While Bax dines with Martha, her neighbor is killed outside. Officer Finn drives him home. He finds a woman’s leg on his porch and throws it into the river, and a young woman comes to his bed.",
           "refs": [
-            24
+            31
           ],
           "told": {
             "from": "sorcerers-house/letter11"
@@ -701,7 +820,7 @@
           "locator": "Letter 12, “A Big Deal in Prospect,” pp. 89–98",
           "note": "Bax sews up the mattress full of money, draws the police gossip out of Cathy Ruth, and hears from Doris that Hardaway has looked for a Baxter Dunn for three years.",
           "refs": [
-            25
+            32
           ],
           "told": {
             "from": "sorcerers-house/letter12"
@@ -714,8 +833,8 @@
           "locator": "Letter 13, “Mouthpiece,” p. 99",
           "note": "Shell names the lawyer Ben Ramsey, whom he knows of through the car thief Rick, and warns Bax about women.",
           "refs": [
-            26,
-            10
+            33,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter13",
@@ -729,7 +848,7 @@
           "locator": "Letter 14, “Is It a Ghost?,” pp. 101–109",
           "note": "Hardaway tells Bax about Alexander Skotos and his tract of land. A nurse is killed, Doris tells the story of Nicholas the Butler, and Les Nilsen opens the garage with the great car.",
           "refs": [
-            27
+            34
           ],
           "told": {
             "from": "sorcerers-house/letter14"
@@ -742,7 +861,7 @@
           "locator": "Letter 15, “Women,” pp. 111–112",
           "note": "Bax thanks Shell, speaks of his parole, and describes two women: Doris, and a small one whose name he does not know.",
           "refs": [
-            28
+            35
           ],
           "told": {
             "from": "sorcerers-house/letter15"
@@ -755,8 +874,8 @@
           "locator": "Letter 16, “Be Careful,” pp. 113–115",
           "note": "Millie has pieced the torn letters of Bax together. She warns him that George means to come, and that her psychic sees danger for both brothers.",
           "refs": [
-            6,
-            10
+            7,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter16",
@@ -770,7 +889,7 @@
           "locator": "Letter 17, “A Tramp,” pp. 117–119",
           "note": "Bax flatters Millie and asks her to let George come. He has met a chained dwarf in Ieuan’s room and turned out an old tramp called Nick.",
           "refs": [
-            29
+            36
           ],
           "told": {
             "from": "sorcerers-house/letter17"
@@ -783,7 +902,7 @@
           "locator": "Letter 18, “Lupine,” pp. 121–134",
           "note": "Nick shows Bax a severed head. Bax will not sell his coin in Port Saint Jude, loses Doris on the Skotos Strip, and meets Lupine by the river.",
           "refs": [
-            30
+            37
           ],
           "told": {
             "from": "sorcerers-house/letter18"
@@ -796,8 +915,8 @@
           "locator": "Letter 19, “The Professional,” pp. 135–136",
           "note": "Mrs. Pogach offers Bax her services as an exorcist, names her fees, and announces that they will soon meet in spirit.",
           "refs": [
-            31,
-            10
+            38,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter19",
@@ -811,7 +930,7 @@
           "locator": "Letter 20, “A Very Strange House,” pp. 137–153",
           "note": "Nick furnishes the house. The bedroom window opens on a forest in which Bax meets Madame Orizia, and Joe brings the car back and teaches him to drive it. Bax tells all of this to George.",
           "refs": [
-            32
+            39
           ],
           "told": {
             "from": "sorcerers-house/letter20"
@@ -824,7 +943,7 @@
           "locator": "Letter 21, “Who Was He?,” pp. 155–157",
           "note": "Bax boasts to Shell that he saw somebody hold a gun on George. He has invented a tutoring firm for his parole officer, and asks who Alexander Skotos was.",
           "refs": [
-            33
+            40
           ],
           "told": {
             "from": "sorcerers-house/letter21"
@@ -850,7 +969,7 @@
           "locator": "Letter 23, “Silver Bullets (second),” pp. 173–196",
           "note": "Bax writes to George in jail. He has the Skotos Strip and a pair of pistols, drives to the Lakeshore Inn with Doris by a road he does not know, and learns that the bullets are of silver.",
           "refs": [
-            34
+            41
           ],
           "told": {
             "from": "sorcerers-house/letter23"
@@ -863,8 +982,8 @@
           "locator": "Letter 24, “Never Trust,” pp. 197–198",
           "note": "Shell warns Bax about women, and tells what Iron Mike told him: a man called the Greek paid him for news of Bax and his friends.",
           "refs": [
-            35,
-            10
+            18,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter24",
@@ -878,7 +997,7 @@
           "locator": "Letter 25, “The Hitchhiker,” pp. 199–200",
           "note": "Bax asks Madame Orizia for help. He tells her of the hitchhiker Mary King and only hints at another strange thing on the same drive.",
           "refs": [
-            11
+            14
           ],
           "told": {
             "from": "sorcerers-house/letter25"
@@ -891,7 +1010,7 @@
           "locator": "Letter 26, “Bax Investigates,” pp. 201–208",
           "note": "Bax tells Millie that wolves attacked the car and that he shot one. He has soup with the Finns, and Biddy describes Mr. Black and the woman who was with him.",
           "refs": [
-            12
+            15
           ],
           "told": {
             "from": "sorcerers-house/letter26"
@@ -904,7 +1023,7 @@
           "locator": "Letter 27, “Remember the Pistols?,” pp. 209–210",
           "note": "Bax thanks Shell and is almost certain that the Greek was the man he had asked about. Of the wolf he writes only that he hit an animal.",
           "refs": [
-            13
+            16
           ],
           "told": {
             "from": "sorcerers-house/letter27"
@@ -917,7 +1036,7 @@
           "locator": "Letter 28, “Cherchez la Femme,” pp. 211–220",
           "note": "Jake Jacobs tells Bax and Doris about Mr. Black. Toby telephones that the trunk can be opened, and after that Jake tells of Skotos and his forked stick. Bax writes all of this to George in jail.",
           "refs": [
-            36
+            42
           ],
           "told": {
             "from": "sorcerers-house/letter28"
@@ -930,8 +1049,8 @@
           "locator": "Letter 29, “Help Is on the Way,” pp. 221–222",
           "note": "Mrs. Pogach is on her way. She thinks that the disturbance comes from Bax himself, and she does not believe in Millie’s werewolf.",
           "refs": [
-            37,
-            10
+            43,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter29",
@@ -945,8 +1064,8 @@
           "locator": "Letter 30, “Freedom,” pp. 223–224",
           "note": "Millie is glad that George is out of jail, although he may not leave town. She has noticed that Madame Orizia does not believe her about the werewolves.",
           "refs": [
-            9,
-            10
+            12,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter30",
@@ -973,8 +1092,8 @@
           "locator": "Letter 32, “A Request,” pp. 235–236",
           "note": "Shell thanks Bax for the package and has nothing new about the Greek. He gives him advice on how to hold and fire a pistol.",
           "refs": [
-            38,
-            10
+            44,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter32",
@@ -988,8 +1107,8 @@
           "locator": "Letter 33, “On the Home Front,” pp. 237–239",
           "note": "Millie worries about the women around Bax, sends him her picture, and tells how she came to marry George. Her letter answers Letter 31.",
           "refs": [
-            39,
-            10
+            45,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter33",
@@ -1018,7 +1137,7 @@
           "locator": "Letter 35, “The Duelist,” pp. 251–253",
           "note": "Bax sends Shell writing things and asks for advice. He has practiced on bottles in the river, and fears that George may want to fight him.",
           "refs": [
-            14
+            17
           ],
           "told": {
             "from": "sorcerers-house/letter35"
@@ -1031,7 +1150,7 @@
           "locator": "Letter 36, “Wherever You Are,” pp. 255–260",
           "note": "Bax writes to George, who is lost in the house, and sends the letter to Millie. He admits that the wolf he shot became a man. Nick tells him where the two butlers come from.",
           "refs": [
-            7
+            8
           ],
           "told": {
             "from": "sorcerers-house/letter36"
@@ -1044,9 +1163,9 @@
           "locator": "Letter 37, “The Challenge,” pp. 261–262; Letter 38, p. 265",
           "note": "George challenges Bax to fight him with the old pistols. He wants the house, because he has found a place with gold where nobody grows old. It is the only letter from George before the last one.",
           "refs": [
-            8,
-            10,
-            40
+            11,
+            13,
+            46
           ],
           "told": {
             "from": "sorcerers-house/letter37",
@@ -1060,7 +1179,7 @@
           "locator": "Letter 38, “Manjushri,” pp. 263–270",
           "note": "Winker takes Bax to Manjushri, who tells him how to find George. Bax hires Kate Finn, and they search the house and see the Spire. He does not tell Millie what stands in George’s note.",
           "refs": [
-            40
+            46
           ],
           "told": {
             "from": "sorcerers-house/letter38"
@@ -1073,8 +1192,8 @@
           "locator": "Letter 39, “Be Cool,” pp. 271–272",
           "note": "Shell advises Bax on a gunfight: practice at short range and in bad light, shoot fast, and cheat. He thinks that it will not come to a fight.",
           "refs": [
-            41,
-            10
+            47,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter39",
@@ -1088,8 +1207,8 @@
           "locator": "Letter 40, “Dear John,” pp. 273–274",
           "note": "Doris leaves Bax. She calls him and his house crazy, reminds him that he was in prison, and means to move to Minneapolis.",
           "refs": [
-            42,
-            10
+            48,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter40",
@@ -1104,7 +1223,7 @@
           "note": "Bax tells George that Martha is their mother. With her, Winker and Toby he looks for Lupine on the Strip, calls the Rivermen, and learns that old Nick is Zwart, their father.",
           "refs": [
             5,
-            43
+            20
           ],
           "told": {
             "from": "sorcerers-house/letter41",
@@ -1118,9 +1237,9 @@
           "locator": "Letter 42, “A Terrible Mistake,” pp. 289–291",
           "note": "Doris has seen Ted in tears on her bed and wants Bax back. In the postscript she tells how she, the butler, George and Mrs. Pogach got Nicholas into the trunk.",
           "refs": [
-            44,
-            10,
-            43
+            19,
+            13,
+            20
           ],
           "told": {
             "from": "sorcerers-house/letter42",
@@ -1134,8 +1253,8 @@
           "locator": "Letter 43, “Final Report,” pp. 293–294",
           "note": "Mrs. Pogach reports to Bax that she found the vampire and locked him up, as if she had done it alone. She asks for her travel costs.",
           "refs": [
-            43,
-            10
+            20,
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter43",
@@ -1150,7 +1269,7 @@
           "note": "The letter is signed George. It says that Bax has gone to faerie for good, and that George has pleaded guilty, resigns and comes home a changed man. Some readers take the writer for Bax; the book does not say so.",
           "refs": [
             3,
-            10
+            13
           ],
           "told": {
             "from": "sorcerers-house/letter44",

@@ -44,15 +44,17 @@ const ID = "coldfire";
 
 // ---- where everything stands: the spot, and where its name is set. A fifth number is the zoom the name waits for ----
 const SPOT = {
-  "ganji-on-the-cliffs": [66, 744, 4, 16, 2], "the-dividers": [130, 800, 0, 14, 2], merentha: [230, 748, 0, 26], jaggonath: [392, 806, 0, 44], briand: [406, 738, 34, 2, 2], "trade-road-daes": [398, 688, 34, 0, 3], "stekkis-river": [502, 890, 32, 0, 2], lasta: [478, 808, 16, 12, 2.4], "det-naigra-falls": [474, 702, 20, 0, 2.4],
-  seth: [494, 590, 2, -28], kale: [386, 594, -67, 12], "serpent-straits": [690, 492, -98, 18], morgot: [348, 512, -74, 6], mordreth: [404, 438, 80, -10], "forest-camp-of-the-church": [408, 396, 0, 0, 4],
-  "forbidden-forest": [382, 328, 0, 0], "hunters-keep": [338, 268, -18, 42], "hunters-mountain": [370, 290, 0, 0, 5], yamas: [612, 218, 0, 16, 2.4], "rural-farmhouse": [124, 288, -22, -26, 2.4], "forest-borderlands": [196, 412, 0, 16, 2.4], sheva: [566, 262, 0, 16], "raksha-valley": [742, 342, 112, 6, 1.7], "river-lethe": [506, 128, 0, 0, 3], sattin: [904, 426, 6, -26],
+  "ganji-on-the-cliffs": [66, 744, 4, 16, 2], "the-dividers": [130, 800, 0, 14, 2], merentha: [230, 748, 0, 26], "merentha-town": [148, 672, -38, -75], jaggonath: [392, 806, 0, 44], briand: [406, 738, 34, 2, 2], "trade-road-daes": [398, 688, 34, 0, 3], "stekkis-river": [502, 890, 26, -4], lasta: [478, 808, 16, 12, 2.4], "det-naigra-falls": [474, 702, 20, 0, 2.4],
+  seth: [494, 590, -10, -27], kale: [386, 594, -67, 12], "serpent-straits": [648, 509, -56, 1], morgot: [348, 512, -74, 6], mordreth: [404, 438, 80, -10], "forest-camp-of-the-church": [408, 396, 0, 0, 4],
+  "forbidden-forest": [382, 328, 0, 0], "hunters-keep": [338, 268, -18, 42], "hunters-mountain": [370, 290, 0, 0, 5], yamas: [612, 218, 0, 16], "rural-farmhouse": [124, 288, -22, -26, 3.4], "forest-borderlands": [196, 412, 0, 16, 2.4], sheva: [566, 262, 0, 16], "raksha-valley": [742, 342, 112, 6, 1.7], "river-lethe": [506, 128, 0, 0, 2], sattin: [904, 426, 6, -26],
   "det-hade": [704, 464, 0, -8, 2.4], "det-asmody": [540, 464, 0, -8, 2.4], "landing-between-hade-and-asmody": [626, 458, 0, -10, 4], "black-ridge": [712, 120, 74, 62], "black-ridge-pass": [600, 134, 0, 16, 2.4], "det-gastine-pass": [796, 134, 0, 16, 2.4], "shaitans-valley": [634, 100, 0, 0, 5], "mount-shaitan": [664, 66, -72, -18, 1.7], "tunnel-under-tarrants-keep": [476, 128, 0, 0, 5],
-  "worldsend-mountains": [646, 740, 76, 24], canopy: [908, 506, -30, 356], rakhlands: [994, 712, 0, -10], "rakhland-shore": [892, 552, 0, 16, 3], "achron-river": [806, 584, -42, 4, 2.4], "hesseths-camp": [846, 704, 0, 14, 2.4], "rakhland-plains": [956, 756, 0, 0, 2.4], "lowland-pass-of-the-east": [1124, 798, -46, 20, 3], "eastern-range": [1140, 720, 0, 14, 2.4], "forest-camp-in-the-east": [1174, 786, 0, 14, 5], lema: [1236, 726, 0, 14, 2.4], "citadel-of-lema": [1190, 632, -78, -30],
+  "worldsend-mountains": [646, 740, 76, 24], canopy: [908, 506, -30, 356], rakhlands: [994, 712, 0, -10], "rakhland-shore": [892, 552, 0, 16, 3], "achron-river": [806, 584, 22, 190], "hesseths-camp": [846, 704, -6, 22, 2.4], "rakhland-plains": [970, 762, -4, 28, 2.4], "lowland-pass-of-the-east": [1124, 798, -46, 20, 3], "eastern-range": [1140, 720, 0, 14, 2.4], "forest-camp-in-the-east": [1174, 786, 0, 14, 5], lema: [1236, 726, 12, 4, 2.4], "citadel-of-lema": [1190, 632, -78, -30],
   faraday: [1282, 366, 48, 42],
 };
 const LARGE = ["jaggonath"];
 const spot = (id) => SPOT[id].slice(0, 2);
+// A line that keeps to the right bank of a river, for its name.
+const beside = (river, d) => { const line = K.smooth(river, 6); return line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [round(p[0] - ((b[1] - a[1]) / l) * d), round(p[1] + ((b[0] - a[0]) / l) * d)]; }); };
 // Rooms, camps and paths that this sheet does not show are at the place beside them.
 const BESIDE = {
   "stream-camp": "eastern-range", "parting-point": "lowland-pass-of-the-east", "winter-camps-in-the-east": "forest-camp-in-the-east", "hunting-pit": "lema", "lost-ones-caverns": "lema", "granite-ridge-in-lema": "lema", "dark-ones-warren": "citadel-of-lema", "cave-of-recovery": "lema", "lema-escape-tunnel": "citadel-of-lema",
@@ -77,11 +79,11 @@ function plate({ say, tell, visitors }) {
   const key = group(G.flat(K.box(kx, ky, kw, kh), FIELD), rows.map(([word, draw], i) => { const y = ky + 19 + i * 26, text = say(word); tell(text, { at: [round(kx + 67 + labels.typeWidth(text, 14.5, true) / 2), y + 4.2], size: 14.5, kind: "plain" }); return draw(y); }));
   const near = ["Damien Vryce", "Into the black and round to the east"];
   return group(
-    whole(G.sea()), G.shelf(G.SOUTH, 8), G.shelf(G.NORTH, 9), swellsAndFields(), G.river("stekkis", 2, 6), G.delta(), G.river("lethe", 1.4, 4), G.river("achron", 1.6, 4), F.gloom(), at("mount-shaitan", H.shaitan), of("black-ridge-pass", H.ridge()), whole(H.behind()),
-    t.under, t.over, of("forbidden-forest", F.forest(), t.inner), F.faults([[880, 676, 1108, 712], [1070, 580, 1156, 656]]), H.crags([[694, 562], [716, 552], [740, 540], [764, 545], [822, 556], [846, 548], [872, 549], [930, 530], [956, 536], [980, 544], [1006, 534], [1030, 522], [1090, 534], [1116, 522], [1142, 512], [1168, 516], [1196, 526], [1222, 542]]), of("canopy", C.curtain(0, 0.42, { seed: 3 })), of("the-dividers", whole(H.dividers())), whole(H.worldsend()), whole(H.east()),
+    whole(G.sea()), G.shelf(G.SOUTH, 8), G.shelf(G.NORTH, 9), swellsAndFields(), G.dryBed(), G.river("stekkis", 2, 6), G.delta(), G.river("lethe", 1.4, 4), G.river("achron", 1.6, 4), F.gloom(), at("mount-shaitan", H.shaitan), of("black-ridge-pass", H.ridge()), whole(H.behind()),
+    t.under, t.over, of("forbidden-forest", F.forest(), t.inner), F.faults([[880, 676, 1108, 712], [1070, 580, 1156, 656]]), H.crags([[694, 562], [716, 552], [740, 540], [764, 545], [822, 556], [846, 548], [872, 549], [930, 530], [956, 536], [980, 544], [1006, 534], [1030, 522], [1090, 534], [1116, 522], [1142, 512], [1168, 516], [1196, 526], [1222, 542]]), of("canopy", C.curtain(0, 0.42, { seed: 3 })), of("the-dividers", whole(H.dividers())), whole(H.worldsend()), whole(H.east()), F.rifts(),
     K.belongs(near, Y.journey(spot).map((l) => Y.stitches(l)), B.riders([[210, 826, 0.9]]), B.riders([[1000, 768, 0.8], [972, 760, 0.8], [944, 750, 0.8], [916, 741, 0.8], [1030, 779, 0.8]])),
-    at("hunters-keep", B.keep), at("citadel-of-lema", B.storms), of("morgot", B.morgot(G.MORGOT)), at("mordreth", B.mordreth), at("sheva", B.town, 6, { n: 5 }), B.hamlets([[596, 284], [642, 268], [634, 322], [690, 316], [682, 356], [726, 362], [752, 326], [790, 372], [778, 408], [838, 424], [848, 384]]), at("sattin", B.town, 4, { n: 6 }), at("ganji-on-the-cliffs", B.town, 8, { n: 5 }), at("faraday", B.faraday), at("hesseths-camp", B.tents),
-    at("kale", B.kale), at("seth", B.town, 3), at("trade-road-daes", B.dae, 0.8), at("briand", B.dae), at("merentha", B.castle, 0.62, { body: "#b9ab98", lit: "#f7efdc", pane: "#4b4157" }), of("rural-farmhouse", B.farm(126, 303)), at("forest-borderlands", B.dead), of("landing-between-hade-and-asmody", B.wreck(628, 474)), of("forest-camp-of-the-church", B.pale(438, 398)), at("forest-camp-in-the-east", B.clearing), at("yamas", B.dead), at("lasta", B.town, 2, { n: 2, rows: 1 }), at("jaggonath", B.jaggonath),
+    at("hunters-keep", B.keep), at("citadel-of-lema", B.storms), of("morgot", B.morgot(G.MORGOT)), K.belongs([...visitors("mordreth"), near[1]], B.mordreth(...spot("mordreth"))), at("sheva", B.town, 6, { n: 5 }), B.hamlets([[596, 284], [642, 268], [634, 322], [690, 316], [682, 356], [726, 362], [752, 326], [790, 372], [778, 408], [838, 424], [848, 384]]), at("sattin", B.town, 4, { n: 6 }), at("ganji-on-the-cliffs", B.town, 8, { n: 5 }), at("faraday", B.faraday), at("hesseths-camp", B.tents),
+    at("kale", B.kale), at("seth", B.town, 3), at("trade-road-daes", B.dae, 0.8), at("briand", B.dae), at("merentha", B.castle, 0.62, { body: "#b9ab98", lit: "#f7efdc", pane: "#4b4157" }), of("rural-farmhouse", B.farm(126, 303)), at("forest-borderlands", B.dead), of("landing-between-hade-and-asmody", B.wreck(628, 474)), of("forest-camp-of-the-church", B.pale(438, 398)), at("forest-camp-in-the-east", B.clearing), at("yamas", B.dead), at("lasta", B.town, 2, { n: 2, rows: 1 }), at("merentha-town", B.town, 9, { n: 4 }), at("jaggonath", B.jaggonath),
     of("canopy", C.curtain(0.42, 1, { seed: 4 })), M.rose(...ROSE, { tint: "#c9bfe6" }), key,
   );
 }
@@ -101,17 +103,17 @@ function buildLand(out) {
   const tours = sheetTours(g, ID), books = sheetBooks(g, ID).map((volume) => {
     const index = buildSourceIndex(g), routes = [
       ...volume.routes.map((r) => route(index, r.name, TINT[r.key], g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id); return at ? [{ ...v, at }] : []; }), r)),
-      ...tours.filter((t) => t.work_id === volume.work_id).map((t) => route(index, t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, at: STOP[s.id] || home(e.place_id) }; }), t)),
+      ...tours.filter((t) => t.work_id === volume.work_id).map((t) => route(index, t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), at: STOP[s.id] || home(e.place_id) }; }), t)),
     ];
     return { title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: index.list, routes };
   });
   const passages = [...legs.values()], visited = new Set(books.flatMap((b) => b.routes.flatMap((r) => r.stops)));
 
   // Every place is a guess. The names that are seen at once are set by hand, the others come nearer in.
-  const settlements = {}, estimates = {}, details = {}, SET = { "serpent-straits": { kind: "sea", size: 18, wrap: 11 }, "worldsend-mountains": { kind: "range", size: 16, angle: -90 }, canopy: { size: 17 }, rakhlands: { kind: "polity", size: 21 }, "citadel-of-lema": { size: 16, wrap: 9 }, "black-ridge": { size: 17 }, merentha: { wrap: 10 }, "forbidden-forest": { size: 17, along: times(19, (i) => F.about(F.R - 25, 196 + i * 8.2).map(round)) } };
+  const settlements = {}, estimates = {}, details = {}, SET = { "serpent-straits": { kind: "sea", size: 18, wrap: 11 }, "worldsend-mountains": { kind: "range", size: 16, angle: -90 }, canopy: { size: 17 }, rakhlands: { kind: "polity", size: 21 }, "citadel-of-lema": { size: 16, wrap: 9 }, "black-ridge": { size: 17 }, merentha: { wrap: 10 }, "merentha-town": { wrap: 12 }, "stekkis-river": { kind: "river", along: beside(G.RIVERS.stekkis.slice(0, 5), 13) }, "achron-river": { kind: "river", along: K.smooth([[804, 834], [818, 788], [809, 740]], 6).map((p) => p.map(round)) }, "forbidden-forest": { size: 17, along: times(19, (i) => F.about(F.R - 25, 196 + i * 8.2).map(round)) } };
   for (const { id, name } of scoped) {
     const [x, y, dx, dy, zoom] = SPOT[id];
-    if (!visited.has(name)) details[name] = { at: [x, y], minZoom: zoom, kind: "landmark", offset: [dx, dy] };
+    if (!visited.has(name) && zoom) details[name] = { at: [x, y], minZoom: zoom, kind: "landmark", offset: [dx, dy] };
     else if (zoom) settlements[name] = { at: [x, y], offset: [dx, dy], kind: "illustrated", minZoom: zoom };
     else { estimates[name] = [x, y]; tell(name, { at: [x + dx, y + dy], size: LARGE.includes(id) ? 21 : 16, kind: "chamber", ...SET[id] }); }
   }
@@ -119,7 +121,7 @@ function buildLand(out) {
   // The words of the plate.
   tell(sheet.name, { at: TITLE, size: 27, kind: "polity", wrap: 10 });
   tell(`${sheet.title}, by ${sheet.author.replaceAll(" ", "\u00a0")}`, { at: [TITLE[0] - 16, TITLE[1] + 70], size: 14.5, kind: "plain", wrap: 20 });
-  for (const [word, spec] of Object.entries({ arrives: { at: [229, 864], wrap: 13 }, kale: { at: [324, 630], wrap: 12 }, canopy: { at: [876, 880] }, achron: { at: [750, 634], wrap: 10 }, storms: { at: [1112, 645], wrap: 12 } })) tell(say(word), { size: 14.5, kind: "warning", ...spec });
+  for (const [word, spec] of Object.entries({ arrives: { at: [229, 864], wrap: 13 }, kale: { at: [324, 630], wrap: 12 }, canopy: { at: [876, 880] }, achron: { at: [750, 634], wrap: 10 }, storms: { at: [1112, 645], wrap: 12 }, port: { at: [110, 633] }, cellar: { at: [58, 292], wrap: 8 }, towns: { at: [100, 398], wrap: 12 }, army: { at: [517, 400] }, boat: { at: [698, 486] } })) tell(say(word), { size: 14.5, kind: "warning", ...spec });
   const visitors = (id) => [...new Set(books.flatMap((b) => b.routes).filter((r) => r.stops.includes(nameOf.get(id))).map((r) => r.name))];
   const drawn = plate({ say, tell, visitors });
 

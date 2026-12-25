@@ -19,9 +19,18 @@ function sky() {
   const wave = (y, p) => times(11, (k) => [k * 140, y + Math.sin(k * 0.9 + p) * 12]);
   return group(flat(K.box(-4, -4, W + 8, LEVEL + 30), NIGHT.top), f([...wave(190, 1), [W, LEVEL + 20], [0, LEVEL + 20]], NIGHT.sky), f([...wave(372, 3), [W, LEVEL + 20], [0, LEVEL + 20]], NIGHT.low), f([...wave(494, 5), [W, LEVEL + 20], [0, LEVEL + 20]], NIGHT.haze));
 }
-// The stars keep out of the way of words.
-const WORDS = [[1060, 14, 300, 176], [396, 66, 176, 66], [236, 282, 144, 40], [56, 330, 134, 80], [1176, 296, 164, 66], [900, 230, 280, 340]];
-const stars = () => { const rnd = dice(23), some = (n, r) => times(n, () => [rnd(18, 1382), rnd(18, 450)]).filter(([x, y]) => !WORDS.some(([a, b, w, h]) => x > a && x < a + w && y > b && y < b + h)).map(([x, y]) => P.diamond(x, y, r, r * 1.4)); return group(flat(P.joined(some(60, 1.1)), "#e8ecf6"), flat(P.joined(some(16, 1.8)), "#ffffff")); };
+// Erna lies at the edge of the galaxy, so half of its sky is empty and black (When True Night Falls, Prologue). Near the
+// Core's rising the stars stand in one bank along the horizon, with a few of them overhead (the same, Ch. 37). They
+// keep out of the way of words.
+const HIGH = [[46, 60], [150, 214], [214, 116], [318, 44], [366, 232], [610, 34], [690, 92], [858, 40], [964, 70], [1010, 196], [1034, 40], [1378, 226]];
+function stars() {
+  // The crest of the mountains, down to which the bank reaches, and the glow of the moon, which drowns it.
+  const crest = [[1150, 506], [1196, 540], [1216, 552], [1240, 538], [1290, 498], [1350, 530], [1404, 518]], ridge = (x) => { const i = crest.findIndex(([a]) => a > x), [p, q] = [crest[i - 1], crest[i]]; return p[1] + ((q[1] - p[1]) * (x - p[0])) / (q[0] - p[0]) - 6; };
+  const clear = ([x, y]) => K.dist([x, y], [1217, 532]) > 46 && y < ridge(x) && (y > 456 || x > 1216);
+  const rnd = dice(23), low = (n, r0, r1) => times(n, () => { const x = 1392 - 214 * rnd() ** 1.4, lift = (rnd() + rnd()) * rnd() * 74; return [x, 520 - 10 * ((1392 - x) / 214) - lift, rnd(r0, r1)]; }).filter(clear), bank = low(330, 0.65, 1.15), bright = low(20, 1.5, 2);
+  const set = (list) => P.joined(list.map(([x, y, r]) => P.diamond(x, y, r, r * 1.4)));
+  return group(flat(set([...bank, ...HIGH.map(([x, y], i) => [x, y, i % 3 ? 1.1 : 1.7])]), "#dfe6f5"), flat(set(bright), "#ffffff"));
+}
 // Mountains stand in the east, and the last sliver of the moon Loki goes down between two of them (Ch. 8).
 const MOON = [1217, 530];
 function moon() {

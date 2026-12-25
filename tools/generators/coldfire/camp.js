@@ -19,14 +19,14 @@ const SHEET = "coldfire-camp";
 
 function buildCamp(out) {
   const group = loadSourceGroup("coldfire"), { say } = sheetWords(group, SHEET), dir = resolveSheetDir(SHEET, out);
-  const at = (p, name, offset = [9, 4]) => ({ at: p, offset, tier: "settlement", major: false, minZoom: 1.7, ...(name && { name }) }), told = (key, source, p, more) => ({ text: say(key), source, at: p, size: 21, ...more });
+  const at = (p, name, offset = [9, 4], more) => ({ at: p, offset, tier: "settlement", major: false, minZoom: 1.7, ...(name && { name }), ...more }), told = (key, source, p, more) => ({ text: say(key), source, at: p, size: 21, ...more });
   const who = (entity, look) => (p, height, wide) => ({ entity, look, at: p, height, wide }), leo = who("leon-case", ["Dark-skinned"]), lise = who("annalise-perez", ["Pale skin and yellow hair", "dark jacket"]);
   const built = cutawaySheet(group, SHEET, {
     scene: scene(), cartouche: [1204, 100], block: { kind: "open", width: 330, small: 13, size: 40 }, allEstimated: false,
     buildings: [[0, 540, 1400, 420], [220, 40, 960, 560]],
     places: {
-      "colony-camp": at([745, 700], "the camp", [-9, 4]), palisade: at([566, 832], "the palisade", [0, 22]), "southern-gate": at([1120, 740], "the southern gate", [30, -4]), "southern-field": at([1116, 802], "the southern field"), "north-field": at([524, 760], "the north field", [-9, -14]), "northern-gate": at([386, 740], "the northern gate", [-30, 4]),
-      "mess-tent": at([700, 724], "the mess tent"), "waste-tent": at([510, 690], "the waste tent"), "last-row-of-tents": at([596, 698], "the last row of tents", [0, 15]), "leos-pods": at([936, 716], "Leo’s offices", [0, -12]), "clinic-pod": at([796, 730], "the clinic"), "quarantine-pod": at([384, 774], "the quarantine pod", [-9, 14]),
+      "colony-camp": at([745, 700], "the camp", [-9, 4]), palisade: at([566, 832], "the palisade", [0, 22]), "southern-gate": at([1120, 740], "the southern gate", [30, -4]), "southern-field": at([1116, 802], "the southern field"), "north-field": at([524, 760], "the north field", [0, -10], { minZoom: 3.2 }), "northern-gate": at([386, 740], "the northern gate", [-30, 4]),
+      "mess-tent": at([700, 724], "the mess tent"), "waste-tent": at([510, 690], "the waste tent"), "last-row-of-tents": at([596, 698], "the last row of tents", [0, 15]), "leos-pods": at([936, 718], "Leo’s offices", [-9, 10]), "clinic-pod": at([796, 730], "the clinic"), "quarantine-pod": at([384, 774], "the quarantine pod", [-9, 14]),
       "southwest-forest": at([1284, 932], "the southwestern tree line", [-9, 5]), "northern-woods": at([90, 640], "the northern woods"), "ians-clearing": at([112, 884], "Ian’s clearing", [9, 5]), "landing-module": at([198, 540], "the landing module", [44, -6]), "land-round-the-camp": at([700, 900], "the land around the camp"),
     },
     omit: {},

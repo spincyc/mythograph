@@ -50,7 +50,7 @@ function wolf() {
   const [x, y] = WOLF, dark = "#0f1630", man = like("amoril", { style: "matted", vest: null, belt: null, boot: null, top: dark, hose: dark, sleeve: dark, gown: true, tail: 0.9, flare: 6, cloak: "#141d3c", cloakOver: true, line: false });
   // What stands in the moonlight is a wolf, and behind it stands the man, as white as its coat: skin like milk and hair like
   // moonlight (p. 271). The cloak that Tarrant gives him is wrapped about him like a shadow (pp. 277-278).
-  return group(C.person(man, { x: x + 20, y: y - 2, scale: 0.86, light: "moon", from: [0.2, -1], fine: false, hands: [[17, -58], [7, -60]], open: [1, 1], head: 10 }),
+  return group(C.person(man, { x: x + 27, y: y - 2, scale: 0.86, flip: true, light: "moon", from: [-0.2, -1], fine: false, hands: [[17, -58], [7, -60]], open: [1, 1], head: 10 }),
     B.beast({ x: x + 16, y: y + 6, s: 0.5, pose: "stand", fur: "white", flip: true }),
     C.person(like("gerald-tarrant", { sheath: null }), { x: x - 46, y: y + 5, scale: 0.72, light: "cold", from: [1, -0.5], hands: [[17, -50], [-6, -46]], fine: false }));
 }

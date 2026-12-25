@@ -82,12 +82,16 @@ const scenes = {
       set(folk("martha", { hip: [-6, -48], chest: [9, -73], tilt: 20, neck: [3, -4], hem: [-19, 10, -22], legs: [[[3, -26], [2, -2]], [[-9, -26], [-13, -2]]], arms: [[[22, -56], [30, -40]], [[17, -52], [29, -36]]] }), -38, 0, 1.08), baby(0, -32, 8));
   },
   // Told of by a boy who was not born yet: he strangled his master and threw him in the river (p. 74).
+  // Behind them sinks the ring that Bax will find in a catfish. Its stone is red and green (p. 29).
   "ambrosius-murder": () => {
-    const robe = { ...LOOKS.musashi, style: "wavy", w: [17, 13, 17], s: 1 };
+    const robe = { ...LOOKS.musashi, style: "wavy", w: [17, 13, 17], s: 1 }, [rx, ry] = [40, -17], gem = [rx + 3.4, ry - 10.4], stone = (r) => P.diamond(...gem, r, r * 1.05);
     return group(light(4, -78, 74, 80, "#2a9a5f"),
       // His tower on its hill, like a needle (p. 73).
       opalFringe(facet([[41, -66], [45, -124], [48, -152], [51, -124], [55, -66]], BEYOND.spire.near, false), { d: 1.8 }), box(46.6, -112, 2.6, 7, OPAL.gold), facet([[4, -20], [22, -46], [38, -70], [48, -76], [58, -66], [70, -46], [70, -8], [4, -8]], "#1d3a33"),
-      facet([[-68, 1], [-66, -10], [-40, -13], [4, -11], [20, -5], [26, 1]], "#1c2b26"), facet([[16, 1], [26, -7], [46, -10], [56, -9], [57, 1]], "#2f5a63"), strokes([[[32, -5], [50, -6]], [[40, -2], [55, -3]], [[45, -7], [54, -7.4]]], 1.8, "#8fc9c4"),
+      facet([[-68, 1], [-66, -10], [-40, -13], [4, -11], [20, -5], [26, 1]], "#1c2b26"), K.shape(circle(...gem, 15, 16), "glow", OPAL.gold), K.shape(circle(...gem, 9.5, 14), "glow", "#fff3c4"),
+      pen(times(25, (i) => K.ring(rx, ry, 8.4, 8.4, 24)[(i + 6) % 24]), 3.4, { tint: GOLD, press: [1, 1] }), facet(stone(6.4), GOLD, false), facet([[gem[0], gem[1] - 5], [gem[0], gem[1] + 5], [gem[0] - 4.8, gem[1]]], "#2fc27c", false), facet([[gem[0], gem[1] - 5], [gem[0] + 4.8, gem[1]], [gem[0], gem[1] + 5]], "#e8432c", false),
+      strokes([-150, -112, -74, -36].map((a) => [9.5, 14.5].map((r) => [gem[0] + Math.cos((a * Math.PI) / 180) * r, gem[1] + Math.sin((a * Math.PI) / 180) * r])), 1.5, "#fff3c4"),
+      facet([[2, 1], [6, -9.4], [26, -10.4], [58, -9.6], [58, 1]], "#2f5a63"), strokes([[[27, -10], [52, -10]], [[24, -6.4], [38, -6.8]], [[43, -5.6], [57, -5.8]], [[30, -3], [50, -3.2]]], 1.8, "#8fc9c4"),
       unknown([set(folk(robe, { hip: [6, -46], chest: [18, -74], tilt: -24, neck: [3, -4], hem: [-10, 20, -2], arms: [[[8, -88], [-2, -78]], [[4, -58], [-6, -66]]] }), 0, -8, 1.02)], { inside: "#23483b" }),
       unknown([set(folk(robe, { hip: [-6, -50], chest: [6, -82], tilt: 12, hem: [-20, 10, 0], arms: [[[20, -82], [34, -84]], [[14, -72], [32, -80]]] }), -32, -10, 1.06)], { inside: "#0f1f1a" }));
   },

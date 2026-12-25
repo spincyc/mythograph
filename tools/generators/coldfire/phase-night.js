@@ -11,6 +11,8 @@ const { K, P, group, times, dice, strokes, f, flat, l, many, quad, GROUND, DARK 
 // seen at all.
 const soft = (pts, w, t, end = 0.1) => { const n = pts.length - 1; return flat(P.limb(pts, pts.map((_, i) => Math.max(0.5, w * (1 - (1 - end) * (i / n) ** 1.2)))), t); };
 const thread = (pts, w, end = 0.1, core = DARK.mid) => { const s = K.smooth(pts, 4); return group(soft(s, w, DARK.deep, end), soft(s, w * 0.4, core, end)); };
+// One that rises out of the dark: thin at its root, strong in the middle and thinner again where it goes on.
+const rising = (pts, w) => { const s = K.smooth(pts, 4), n = s.length - 1, wide = (u) => 0.08 + 0.92 * Math.min(1, u / 0.42) ** 0.8 - 0.5 * Math.max(0, u - 0.42) / 0.58, limb = (k, t) => flat(P.limb(s, s.map((_, i) => Math.max(0.4, k * wide(i / n)))), t); return group(limb(w, DARK.deep), limb(w * 0.4, DARK.mid)); };
 const dim = (pts, w, end = 0.1) => soft(K.smooth(pts, 4), w, DARK.night, end);
 // From x, y up to a height of h, swaying, with a spiral of radius r at the end. d: the side it turns to.
 function strand(x, y, h, r, d = 1, sway = 0.1) {
@@ -23,9 +25,10 @@ function strand(x, y, h, r, d = 1, sway = 0.1) {
 const lying = (p, x, y) => p.map(([a, b]) => [x - (b - y) * 1, y + (a - x) * 0.7]);
 const asleep = () => group(f([[0, 882], [30, 862], [84, 868], [120, 856], [168, 876], [196, 912], [178, 944], [120, 960], [0, 960]], "#06050b"), [[2, 900, 110, 15, -1, 7], [30, 930, 126, 17, 1, 8], [4, 948, 70, 11, -1, 6], [92, 890, 52, 10, 1, 5]].map(([x, y, h, r, d, w]) => { const p = lying(strand(x, y, h, r, d, 0.13), x, y); return group(dim(p, w), soft(K.smooth(p, 4), w * 0.36, DARK.deep)); }));
 function roots() {
-  const up = [[1246, 1226, 9], [1330, 1368, 9], [1196, 1156, 6]].map(([a, b, w], i) => [[[a, 900], [a - 16 + (i % 2) * 34, 830], [b + 12 - (i % 2) * 26, 744], [b - 6 + (i % 2) * 12, 680], [b, 612]], w]);
+  const up = [[1246, 1226, 9], [1330, 1368, 9], [1196, 1156, 6]].map(([a, b, w], i) => [[[a + 4 - i * 6, 922], [a, 900], [a - 16 + (i % 2) * 34, 830], [b + 12 - (i % 2) * 26, 744], [b - 6 + (i % 2) * 12, 680], [b, 612]], w]);
   const side = [[1226, 948, 104, 20, -1], [1286, 958, 84, 17, -1], [1342, 954, 112, 21, 1], [1168, 956, 66, 14, -1], [1262, 838, 56, 13, 1], [1318, 834, 48, 12, -1], [1388, 960, 60, 13, -1]];
-  return group([[172, "#0f0a1c"], [128, "#170e2c"], [84, "#211243"]].map(([k, t]) => f(K.ring(1282, 884, k, k * 0.62, 18).map(([x, y]) => [Math.min(1400, x), Math.min(960, y)]), t)), side.map(([x, y, h, r, d], i) => thread(strand(x, y, h, r, d, 0.14), 7 - (i % 3), 0.1, DARK.deep)), up.map(([p, w]) => thread(p, w, 0.5)));
+  return group([[172, "#0f0a1c"], [128, "#170e2c"], [84, "#211243"]].map(([k, t]) => f(K.ring(1282, 884, k, k * 0.62, 18).map(([x, y]) => [Math.min(1400, x), Math.min(960, y)]), t)), side.map(([x, y, h, r, d], i) => (y < 900 ? rising(strand(x, y, h, r, d, 0.14), 6.4) : thread(strand(x, y, h, r, d, 0.14), 7 - (i % 3), 0.1, DARK.deep))), up.map(([p, w]) => rising(p, w)),
+    P.shadow(K.ring(1282, 884, 84, 84 * 0.62, 18))); // darkest in the middle, where its name stands
 }
 // Iron gratings over the drains.
 const drains = () => group([1226, 1368].map((x) => group(flat(quad(x - 18, GROUND + 1, 36, 12), "#05040a"), strokes(times(6, (i) => [[x - 14 + i * 5.6, GROUND + 1], [x - 14 + i * 5.6, GROUND + 13]]), 2.2, "#2c2444"))));

@@ -2,7 +2,7 @@
   "title": "Pirate Freedom",
   "unit": "book",
   "series": "Pirate Freedom",
-  "limits": "Towns, islands and straits stand where they really lie. The monastery, the cave and the sites of the captures have no exact place in the book and are set down by its hints. How long a passage takes is seldom told.",
+  "limits": "Towns, islands and straits stand where they really lie. The monastery, the cave and the sites of the captures have no exact place in the book and are set down by its hints. How long a passage takes is seldom told. The road of the gold is the one that Burt tells of. In history the gold of Peru crossed from Panama to Portobello and was shipped there.",
   "sources": [
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 1, “The Monastery”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 2, “The Santa Charita”",
@@ -34,7 +34,12 @@
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 32, “The Sea Fight”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 33, “Gold!”",
     "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 34, “Afterward”",
-    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 10, “He Was a Woman”"
+    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Ch. 10, “He Was a Woman”",
+    "Gene Wolfe, Pirate Freedom (Tor Books, 2007), Glossary",
+    "John Esquemeling, The Buccaneers of America (London, 1684; Swan Sonnenschein, 1893), Parts I–III",
+    "C. H. Haring, The Buccaneers in the West Indies in the XVII Century (Methuen, 1910)",
+    "Basil Ringrose, in The Buccaneers of America, Part IV (London, 1685; Swan Sonnenschein, 1893)",
+    "William Dampier, A New Voyage Round the World (London, 1697), in Dampier’s Voyages, ed. John Masefield (1906), vol. 1"
   ],
   "routes": [
     {
@@ -1556,6 +1561,60 @@
         }
       ],
       "entity_id": "azuka"
+    },
+    {
+      "name": "What really happened here",
+      "tint": "#0c6672",
+      "note": "Much in this story once took place, or something very like it. Five places on the way of Chris have a true story of their own. Their years do not agree with one another, and he names none.",
+      "stops": ["Tortuga", "Portobello", "Santa Maria", "Gulf of Venezuela", "Pigeon Island and its fort"],
+      "refs": [17, 31, 32, 33, 20, 21, 34, 24, 35, 25],
+      "visits": [
+        {
+          "id": "true/ogeron",
+          "place": "Tortuga",
+          "label": "A governor who got away",
+          "locator": "Ch. 21, pp. 200–202; Glossary, p. 318",
+          "note": "Bertrand d’Ogeron really governed Tortuga. In 1673 he was wrecked on Puerto Rico, and the Spanish caught him. He played the fool so well that they left him untied, and he got away. Wolfe’s governor plays the fool too, and he is Captain Burt’s partner.",
+          "refs": [17, 31, 32, 33],
+          "told": { "from": "pirate-freedom/ch21", "through": "pirate-freedom/glossary" }
+        },
+        {
+          "id": "true/portobello",
+          "place": "Portobello",
+          "label": "Four days’ march, in 1680",
+          "locator": "Ch. 25, pp. 233–239; Ch. 26, pp. 247–249",
+          "note": "In February 1680 buccaneers under Coxon and Sharp landed far down the coast, walked for four days and took Portobello from the land side. Burt’s men do the same, with the Kuna to guide them.",
+          "refs": [20, 21, 33],
+          "told": { "from": "pirate-freedom/ch25", "through": "pirate-freedom/ch26" }
+        },
+        {
+          "id": "true/santa-maria",
+          "place": "Santa Maria",
+          "label": "Three days too late, in 1680",
+          "locator": "Ch. 26, pp. 249–254",
+          "note": "In April 1680 more than three hundred buccaneers took Santa Maria, and the gold had left for Panama three days before. Their guides killed prisoners with lances until the buccaneers stopped it. In the book the pirates walk away from the screams.",
+          "refs": [21, 34, 33],
+          "told": { "from": "pirate-freedom/ch26" }
+        },
+        {
+          "id": "true/will",
+          "place": "Gulf of Venezuela",
+          "label": "Alone on an island for three years",
+          "locator": "Ch. 29, pp. 270–272",
+          "note": "Hoodahs is a Moskito whom his ship left behind on islands with goats. So was Will, who lived alone on Juan Fernández from 1681 to 1684. Hoodahs also meets a white man there and calls him Master, which reminds us of Robinson Crusoe and Friday.",
+          "refs": [24, 35],
+          "told": { "from": "pirate-freedom/ch29" }
+        },
+        {
+          "id": "true/pigeons",
+          "place": "Pigeon Island and its fort",
+          "label": "The island of pigeons",
+          "locator": "Ch. 29, p. 273; Ch. 30, pp. 278–281",
+          "note": "Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush before the fort, and in vain.",
+          "refs": [24, 25, 32],
+          "told": { "from": "pirate-freedom/ch29", "through": "pirate-freedom/ch30" }
+        }
+      ]
     }
   ]
 }

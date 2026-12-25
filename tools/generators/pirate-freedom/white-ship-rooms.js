@@ -7,7 +7,7 @@ const P = require("../../kit/paths");
 const H = require("./white-ship-hull");
 const { TIMBER, novia, chris, estrellita, ben, jose, jaime, broken } = require("./white-ship-people");
 const { times, dice, group } = K;
-const { facet, glow, shadow, pen, strokes, limb } = P;
+const { facet, glow, shadow, pen, strokes } = P;
 const { L, C, mix, flat, MAIN, FORE, at } = H;
 
 const box = (x, y, w, h, tint) => facet(K.box(x, y, w, h), tint, false);
@@ -113,12 +113,10 @@ function hold() {
   const mast = plate([[m(587) - 10, 587], [m(587) + 10, 587], [m(y) + 10, y], [m(y) - 10, y]], "#5d4a34"), post = group(box(754 - TIMBER * 1.08, 508, TIMBER * 2.16, y - 508, "#8a7350"), box(754 - TIMBER * 1.08, 508, 4.4, y - 508, "#4b3c2a"), strokes([[[753.4, 512], [753.8, y - 70]], [[757.6, 540], [757.2, y - 4]]], 0.8, "#5f4d35"));
   const slope = 36 / (y - 502), ladder = group([724, 741].map((x) => flat([[x - 20 * slope, 522], [x - 36, y]], 3, "#6d583c")), bars(times(10, (i) => { const v = 530 + i * 16, x = 724 - (v - 502) * slope; return [[x, v], [x + 17, v]]; }), 2.4, "#8a7150"));
   return group([[872, 0.9], [899, 1]].map(([x, k], i) => cask(x, y, 25 * k, 33 * k, ["#4a3828", "#3d2f23"][i])),
-    // Two yards that nobody aboard wants, stowed out of the way.
-    limbs([[618, y - 8], [716, y - 6]], 4.4, "#57482f"), limbs([[606, y - 3], [708, y - 3]], 4.4, "#6a573a"), mast,
+    mast,
     // Moonlight comes down the hatch as far as him.
     plate([[744, 500], [820, 500], [848, y], [716, y]], "#1d2736"), plate([[750, 500], [814, 500], [838, y], [728, y]], "#28354a"), plate([[757, 500], [806, 500], [824, y], [742, y]], "#33435a"), ladder, post, plate(P.ellipse(786, y + 1, 58, 4), "#53647a"), K.place(jose(), 754, y, { scale: 1.08 }));
 }
-const limbs = (line, w, tint) => plate(limb(line, [w, w * 0.6]), tint);
 function hatch() {
   const y = 500, m = (t) => at(MAIN, t);
   return group(plate([[m(520) - 10, 520], [m(520) + 10, 520], [m(588) + 10, 588], [m(588) - 10, 588]], "#5d4a34"), plate([[700, H.rail(700) + 3], [850, H.rail(850) + 3], [850, y], [700, y]], "#77838f"), flat([[700, 482], [850, 482]], 0.9, "#56616d"), plate([[700, H.rail(700)], [850, H.rail(850)], [850, H.rail(850) + 4], [700, H.rail(700) + 4]], "#c5cace"), plate([[604, y], [742, y], [742, y + 8], [604, y + 8]], "#b9b3a2"), plate([[820, y], [1130, H.deck(1130)], [1130, H.deck(1130) + 8], [820, y + 8]], "#b9b3a2"), beams(610, 742, y + 8, 14, "#3f3122", 33), box(738, y - 11, 5, 19, "#d9d2bf"), box(818, y - 11, 5, 19, "#d9d2bf"),
@@ -158,11 +156,17 @@ function below() {
   return group(sailLocker(), light(x, y - 10, [[150, "#110f12"], [108, "#1a1514"], [70, "#271d17"], [36, "#3d2c1e"]], room), glow(inRoom(P.circle(x, y - 10, 36, 20), room), C.amber), hold(), foreRooms(), guardedDoor(), keelPlace(),
     plankFloor(222, 636, y), plankFloor(928, 1176, L.fore), plankFloor(292, 1080, L.hold), K.place(ben(), 508, y, { scale: 1.04 }), lantern(x, y));
 }
-// Six small guns and the ports for the sweeps, along the white side.
+// Three small guns along the white side, and in her rail the locks for the sweeps.
 function guns() {
   const port = (x) => { const y = H.rowAt(2)(x) - 1; return group(box(x - 9, y - 9, 18, 17, "#8e8b80"), box(x - 7, y - 7, 14, 13, "#12131a"), facet(P.circle(x, y, 4.8, 14), "#5d6166"), facet(P.circle(x, y, 2.5), "#08080b"), plate([[x - 10, y - 19], [x + 10, y - 19], [x + 9, y - 9.6], [x - 9, y - 9.6]], "#d9d3c2")); };
-  const lock = (x) => { const y = H.rail(x); return group(box(x - 5, y - 5, 2.4, 6, "#6b543a"), box(x + 3, y - 5, 2.4, 6, "#6b543a")); };
-  return group([880, 1000, 1096].map(port), [664, 700, 842, 912, 940, 968, 1036, 1064].map(lock));
+  const lock = (x) => { const y = H.rail(x) + 1, t = 11; return group(bars([[[x, y], [x, y - 5]]], 2.6, "#d8c8a0"), pen([[x - 4.6, y - t], [x - 4, y - 6.4], [x, y - 4], [x + 4, y - 6.4], [x + 4.6, y - t]], 2.4, { tint: "#d8c8a0", press: [1, 1] })); };
+  return group([880, 1000, 1096].map(port), [712, 752, 792, 832, 872, 1034, 1070, 1106, 1142].map(lock));
+}
+// Three long sweeps, lashed down on their stands in the waist until the wind dies.
+function sweeps() {
+  const oar = ([x0, y0], [x1, y1], tint) => { const l = Math.hypot(x1 - x0, y1 - y0), [u, v] = [(x1 - x0) / l, (y1 - y0) / l], p = (t, d) => [x0 + u * t - v * d, y0 + v * t + u * d]; return group(plate([p(0, -1.5), p(20, -2), p(l - 66, -1.8), p(l - 54, -4), p(l - 3, -4.6), p(l, -3), p(l, 3), p(l - 3, 4.6), p(l - 54, 4), p(l - 66, 1.8), p(20, 2), p(0, 1.5)], tint), flat([p(l - 60, 0), p(l - 6, 0)], 0.9, "#7b6440")); };
+  const stand = (x) => group(bars([[[x, 432], [x, H.rail(x) + 2]]], 4, "#7a5b38"), bars([[[x - 7, 451], [x + 7, 451]]], 3, "#7a5b38"));
+  return group([738, 858].map(stand), oar([934, 445], [648, 446], "#cdb688"), oar([650, 438], [936, 437], "#dfcba0"), oar([926, 430.6], [662, 431.4], "#c2aa7b"), strokes([738, 858].flatMap((x) => [[[x - 3, 427], [x - 2, 451]], [[x + 3, 427], [x + 2, 451]]]), 1.6, "#3b3022"));
 }
 const crew = () => group(K.place(novia(), 180, L.sole, { scale: 1.07 }), K.place(chris(), 291, L.sole, { scale: 1.07 }), K.place(estrellita(), 360, L.sole - 2, { scale: 1.02 }), bag(395, L.sole, 23, 26, "#8a5a2c", true), bag(405, L.sole + 1, 19, 20, "#6d4520", false), heavy(WALL + 0.4, 413.6, FALSE + 1.6, L.sole - 0.6, 3.2));
 // The anchor, catted at her bow.
@@ -188,7 +192,7 @@ function burning() {
 // what lies under her deck, the Guzmans' cabin where they began, the wheel, and the fire far off.
 function scene({ deaths, wall }) {
   const dead = (...parts) => K.belongs(deaths, ...parts), white = (...parts) => K.belongs(wall, ...parts), both = (...parts) => K.belongs([deaths, wall], ...parts), { dark, open } = H.inside();
-  const ship = group(H.seaTop(), dead(burning()), wake(), H.rig(), H.seaCut(), dark, dead(open), hatch(), dead(below(), H.bottom()), white(H.topsides(), guns(), anchor()), cabins(white, both), white(steps(), crew()), both(cabinetDoor(), quarterdeck()), H.waterline());
+  const ship = group(H.seaTop(), dead(burning()), wake(), H.rig(), H.seaCut(), dark, dead(open), hatch(), dead(below(), H.bottom()), white(H.topsides(), guns(), sweeps(), anchor()), cabins(white, both), white(steps(), crew()), both(cabinetDoor(), quarterdeck()), H.waterline());
   return group(H.night(), K.place(ship, 0, L.down));
 }
 

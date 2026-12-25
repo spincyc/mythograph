@@ -41,7 +41,7 @@ function buildUtgard(out) {
       "room-of-lost-love": { at: [1014, 300], offset: [9, 4], tier: "settlement", major: false, minZoom: 12 },
     },
     omit: {
-      "stables-of-utgard": "They lie behind the keep, and nothing of these three tours happens in them.", "beels-lodging-at-utgard": "It is one lit window above the hall.", "throne-room-of-utgard": "Its scene belongs to the keep here, so that the hall is the one great room.", "room-of-tougs-sister": "It is one lit window high in the keep.",
+      "stables-of-utgard": "They lie behind the keep, and nothing of these tours happens in them.", "beels-lodging-at-utgard": "It is one lit window above the hall.", "throne-room-of-utgard": "Its scene belongs to the keep here, so that the hall is the one great room.", "room-of-tougs-sister": "It is one lit window high in the keep.",
       "kings-entertaining-room": "The council there is not among the scenes of this sheet.", "ables-chamber-at-utgard": "Able’s nights there belong to another sheet.", "dungeon-under-utgard": "Able only looks at it, and nobody of these tours is held there.",
     },
     titles: {
@@ -49,7 +49,7 @@ function buildUtgard(out) {
       "the Room of Lost Loves": { at: [1140, 160], size: 20, kind: "tier", along: [[1026, 200], [1072, 192], [1112, 171], [1168, 157], [1220, 133], [1290, 124]] },
     },
     captions: [
-      told("gifts", "w-gifts-for-gilling", [800, 424]), told("shoulder", "wk-w-utgard-combat", [546, 652], 15), told("killer", "w-gilling-falls", [566, 814], 9), told("org", "w-gilling-falls", [505, 746], 14),
+      told("gifts", "w-gifts-for-gilling", [800, 424]), told("shoulder", "wk-w-utgard-combat", [546, 652], 15), told("killer", "w-able-speaks-to-garvaon", [546, 780], 21), told("org", "w-gilling-falls", [505, 730], 14),
       told("bed", "w-under-the-kings-bed", [619, 326]), told("iron-door", "w-schildstarr-at-the-iron-door", [1276, 753]), told("turret", "w-toug-climbs-out", [234, 406], 12),
       told("picture", "w-the-giant-in-the-picture", [234, 262], 13), told("pale-door", "w-goldenlawn-in-the-room", [902, 327]), told("garden", "w-goldenlawn-in-the-room", [1298, 390]),
       told("glas", "wk-w-lost-love", [1186, 624]), told("forge", "wk-w-jotunhome-logi", [112, 632]),
@@ -71,9 +71,10 @@ function buildUtgard(out) {
       { entity: "parka", look: ["old lady", "too many teeth"], at: [1206, 507], height: 42, wide: 34 },
     ],
     tours: {
-      "wounds/gifts": "banquet-hall-of-utgard", "wounds/dark": "bailey-of-utgard", "wounds/who": "banquet-hall-of-utgard", "wounds/bed": "kings-bedchamber-of-utgard", "wounds/voice": "gate-of-utgard", "wounds/mud": "bailey-of-utgard", "wounds/silent": "thiazis-apartment", "wounds/crown": "town-of-utgard",
+      "wounds/gifts": "banquet-hall-of-utgard", "wounds/dark": "bailey-of-utgard", "wounds/who": "banquet-hall-of-utgard", "wounds/bed": "kings-bedchamber-of-utgard", "wounds/voice": "gate-of-utgard", "wounds/mud": "bailey-of-utgard", "wounds/silent": "thiazis-apartment", "wounds/crown": "town-of-utgard", "wounds/garvaon": "bailey-of-utgard", "wounds/love": "kings-bedchamber-of-utgard",
       "toug/bridge": "bridge-of-utgard", "toug/table": "keep-of-utgard", "toug/picture": "room-given-to-toug-and-mani", "toug/wall": "meeting-room-of-utgard", "toug/oaths": "keep-of-utgard", "toug/door": "sally-port-of-utgard", "toug/bed": "kings-bedchamber-of-utgard", "toug/girl": "gate-of-utgard", "toug/forge": "logis-house", "toug/logi": "town-of-utgard", "toug/market": "marketplace-of-utgard", "toug/enough": "thiazis-apartment",
       "door/boon": "thiazis-apartment", "door/home": "goldenlawn", "door/parka": "parkas-shore", "door/mother": "isle-of-glas",
+      "names/gate": "gate-of-utgard", "names/idun": "banquet-hall-of-utgard", "names/gilling": "bailey-of-utgard", "names/logi": "town-of-utgard",
     },
     ways: [
       ["banquet-hall-of-utgard", "bailey-of-utgard", [[812, 560], [812, 602], [794, 613], [700, 615]]], ["banquet-hall-of-utgard", "kings-bedchamber-of-utgard", [[738, 502], [712, 440], [708, 354], [718, 338], [758, 334], [760, 170]]],
@@ -84,8 +85,10 @@ function buildUtgard(out) {
       ["keep-of-utgard", "sally-port-of-utgard", [[798, 334], [1000, 335], [1022, 362], [1026, 700], [1044, 723], [1150, 722]]], ["sally-port-of-utgard", "kings-bedchamber-of-utgard", [[1130, 714], [1032, 712], [1014, 690], [1010, 366], [996, 343], [768, 343], [754, 320], [752, 170]]],
       ["gate-of-utgard", "logis-house", [[214, 620], [204, 656], [60, 690]]], ["logis-house", "town-of-utgard", [[14, 720]]], ["town-of-utgard", "marketplace-of-utgard", [[76, 674]]], ["marketplace-of-utgard", "thiazis-apartment", [[204, 648], [212, 500], [292, 446], [300, 356], [470, 354], [482, 339], [784, 334], [790, 196]]],
       ["thiazis-apartment", "goldenlawn", [[834, 182], [900, 185], [992, 236], [1040, 330]]], ["goldenlawn", "parkas-shore", [[1126, 392], [1122, 430], [1146, 470]]], ["parkas-shore", "isle-of-glas", [[1180, 530]]],
+      ["town-of-utgard", "bailey-of-utgard", [[204, 648], [240, 616], [440, 610], [480, 624], [640, 624]]], ["bailey-of-utgard", "kings-bedchamber-of-utgard", [[700, 615], [794, 613], [812, 602], [806, 560], [738, 502], [712, 440], [708, 354], [718, 338], [758, 334], [760, 170]]],
+      ["gate-of-utgard", "banquet-hall-of-utgard", [[440, 610], [480, 624], [640, 624], [794, 613], [812, 602], [812, 560]]],
     ],
-    tints: { "wk-utgard-wounds": "#b3282d", "wk-utgard-toug": "#bd8a26", "wk-utgard-door": "#2f7f6f" },
+    tints: { "wk-utgard-wounds": "#b3282d", "wk-utgard-toug": "#bd8a26", "wk-utgard-door": "#2f7f6f", "wk-utgard-names": "#6a5aa8" },
   });
   // The kit sets the book and its author smaller than anything else on this sheet.
   Object.assign(built.places.titles["The Wizard Knight"], { at: [250, 120], size: 17 });

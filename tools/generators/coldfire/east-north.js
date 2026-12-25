@@ -122,7 +122,7 @@ function beast(x, y, s) {
     many([[-64, -44], [-56, -43], [-48, -42]].map(([a, b]) => at([[a, b], [a + 5, b], [a + 2, b + 10]])), "#fbf3e2"), many([[-54, -23], [-46, -23]].map(([a, b]) => at([[a, b], [a + 5, b], [a + 2.4, b - 8]])), "#fbf3e2"), g([[-54, -51], [-46, -56], [-38, -53], [-45, -47]], "#d8502f"), g([[-51, -51], [-46, -54], [-41, -52], [-46, -49]], "#050507"));
 }
 function shown() {
-  return group(sunk(group(keep(), f(ROOM, "#5f8f98")), 0.22), sunk(group(f([[682, SHORE - 8], [680, 416], [692, 396], [716, 390], [744, 396], [752, 416], [752, SHORE - 8]], "#27505a"), flat(quad(674, SHORE - 6, 84, 4), "#070d11"), beast(741, SHORE - 10, 0.66)), 1), sunk(girl(), 0.62));
+  return group(sunk(keep(), 0.22), W.deeper(CLIFF, 548), sunk(f(ROOM, "#5f8f98"), 0.22), sunk(group(f([[682, SHORE - 8], [680, 416], [692, 396], [716, 390], [744, 396], [752, 416], [752, SHORE - 8]], "#27505a"), flat(quad(674, SHORE - 6, 84, 4), "#070d11"), beast(741, SHORE - 10, 0.66)), 1), sunk(girl(), 0.62));
 }
 
 module.exports = { gate, hills, houses, cathedral, sails, rider, pyre, square, crowd, bait, keep, room, girl, beast, shown, many, quad };

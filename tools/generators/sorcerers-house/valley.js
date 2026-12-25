@@ -83,9 +83,9 @@ function visitsOf(g, sheet, journey) {
   // room or on the drive there. Those scenes are told on the sheet of the house.
   return run.length < 30 ? run : run.filter((v, i) => v.at !== HOUSE || rank(v) < 2 || !i || i === run.length - 1);
 }
-// A tour stops where its event happens, but for two: Nick is to sink the head in the river, and
-// Bax meets Lupine on the far side of it.
-const STOP = { "river/head-on-tray": RIVER, "river/strip-lupine": STRIP };
+// A tour stops where its event happens, but for three: Nick is to sink the head in the river, Bax
+// meets Lupine on the far side of it, and Kiki leaves the car on the road to the lake.
+const STOP = { "river/head-on-tray": RIVER, "river/strip-lupine": STRIP, "lake/kiki": "mm-kiki-woods" };
 const TINT = { bax_dunn: "#8a2f1d", lupine: "#6b3a78", doris_griffin: "#1f6660", martha_murrey: "#7a2a5c", george_dunn: "#2f4f86", cathy_ruth: "#8a5a12", rivermen: "#6d4c2c", nicholas_butler: "#4a4650", zwart_black: "#1f4a5c", "river-back": "#b3202f", "river-fight": "#1d6b4a", "river-lake": "#34508c", "river-town": "#7d5a16" };
 
 // ---- words on the plate ----
@@ -146,7 +146,7 @@ function buildValley(out) {
     return { name, tint, ...(more.major && { major: true }), ...(more.time && { time: more.time }), note: more.note, stops: visits.map((v) => nameOf.get(v.at)), refs: [...new Set(visits.flatMap((v) => src.refs(v.refs)))], visits: visits.map((v) => ({ id: v.id.replaceAll("_", "-"), place: nameOf.get(v.at), label: v.label, locator: v.locator, note: v.note, refs: src.refs(v.refs), ...(v.links && { links: v.links }) })) };
   };
   const [volume] = sheetBooks(g, ID), routes = [
-    ...sheetTours(g, ID).map((t) => route(t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, at: STOP[s.id] || e.place_id }; }), { ...t, tour: true })),
+    ...sheetTours(g, ID).map((t) => route(t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id) || g.byId.entities.get(s.entity_id); return { ...e, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), id: s.id, label: s.label || e.name, at: STOP[s.id] || e.place_id }; }), { ...t, tour: true })),
     ...volume.routes.map((r) => route(r.name, TINT[r.key], visitsOf(g, sheet, r), r, r.traveler_ids)),
   ];
   const passages = [...legs.values()].map(({ names, ...p }) => ({ ...p, ...(p.break || p.mode === "river" ? { names: [...names] } : {}) }));
@@ -162,7 +162,7 @@ function buildValley(out) {
   for (const [id, [x, y, size = 18.5, kind = "plain", wrap]] of Object.entries(NAMES)) tell(nameOf.get(id), { at: [x, y], size, kind, ...(wrap && { wrap }) });
   tell(say("town"), { at: [128, 914], size: 18.5, kind: "polity" }); tell(nameOf.get("mm-riverman-inn"), { at: [347, 634], size: 18.5, kind: "plain", wrap: 9 }); tell(say("town-library"), { at: [122, 824], size: 18.5, kind: "plain" }); tell(say("town-courthouse"), { at: [108, 748], size: 18.5, kind: "plain" });
   tell(say("paxton"), { at: [1066, 720], size: 18.5, kind: "warning", wrap: 13 }); tell(road("road-state-route-37"), { at: [1254, 104], size: 18.5, kind: "plain", wrap: 9 });
-  for (const [word, x, y, wrap] of [["porch", 723, 677, 13], ["river", 590, 428], ["strip", 584, 366], ["fight", 960, 413]]) {
+  for (const [word, x, y, wrap] of [["porch", 723, 677, 13], ["river", 590, 428], ["strip", 584, 366], ["fight", 944, 408, 23]]) {
     const text = say(word), lines = wrap ? labels.wrapped(text, wrap) : [text];
     tell(text, { at: [x, y], size: 18.5, kind: "warning", ...(wrap && { wrap }) }); night.push(note(lines, x, y, 18.5));
   }

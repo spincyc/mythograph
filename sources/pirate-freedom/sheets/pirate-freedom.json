@@ -50,7 +50,8 @@
     "pf-ch34",
     "pf-glossary",
     "geo-ne-land",
-    "geo-ne-places"
+    "geo-ne-places",
+    "pf-res-haring"
   ],
   "scope": {
     "theater_ids": [
@@ -299,7 +300,7 @@
       "title": "Pirate Freedom",
       "unit": "book",
       "series": "Pirate Freedom",
-      "limits": "Towns, islands and straits stand where they really lie. The monastery, the cave and the sites of the captures have no exact place in the book and are set down by its hints. How long a passage takes is seldom told.",
+      "limits": "Towns, islands and straits stand where they really lie. The monastery, the cave and the sites of the captures have no exact place in the book and are set down by its hints. How long a passage takes is seldom told. The road of the gold is the one that Burt tells of. In history the gold of Peru crossed from Panama to Portobello and was shipped there.",
       "routes": [
         {
           "itinerary_id": "pirate-freedom/chris",
@@ -370,5 +371,75 @@
       "rio-hato": "pf-rio-hato",
       "altar": "pf-veracruz-wedding"
     }
-  }
+  },
+  "tours": [
+    {
+      "id": "pf-true-stories",
+      "work_id": "pirate-freedom",
+      "name": "What really happened here",
+      "note": "Much in this story once took place, or something very like it. Five places on the way of Chris have a true story of their own. Their years do not agree with one another, and he names none.",
+      "stops": [
+        {
+          "id": "true/ogeron",
+          "event_id": "pf-tortuga-ogeron",
+          "label": "A governor who got away",
+          "note": "Bertrand d’Ogeron really governed Tortuga. In 1673 he was wrecked on Puerto Rico, and the Spanish caught him. He played the fool so well that they left him untied, and he got away. Wolfe’s governor plays the fool too, and he is Captain Burt’s partner.",
+          "locator": "Ch. 21, pp. 200–202; Glossary, p. 318",
+          "refs": [
+            "pf-ch21",
+            "pf-glossary",
+            "pf-res-esquemeling",
+            "pf-res-haring"
+          ]
+        },
+        {
+          "id": "true/portobello",
+          "event_id": "pf-portobello",
+          "label": "Four days’ march, in 1680",
+          "note": "In February 1680 buccaneers under Coxon and Sharp landed far down the coast, walked for four days and took Portobello from the land side. Burt’s men do the same, with the Kuna to guide them.",
+          "locator": "Ch. 25, pp. 233–239; Ch. 26, pp. 247–249",
+          "refs": [
+            "pf-ch25",
+            "pf-ch26",
+            "pf-res-haring"
+          ]
+        },
+        {
+          "id": "true/santa-maria",
+          "event_id": "pf-santa-maria",
+          "label": "Three days too late, in 1680",
+          "note": "In April 1680 more than three hundred buccaneers took Santa Maria, and the gold had left for Panama three days before. Their guides killed prisoners with lances until the buccaneers stopped it. In the book the pirates walk away from the screams.",
+          "locator": "Ch. 26, pp. 249–254",
+          "refs": [
+            "pf-ch26",
+            "pf-res-ringrose",
+            "pf-res-haring"
+          ]
+        },
+        {
+          "id": "true/will",
+          "event_id": "pf-english-on-the-gulf",
+          "label": "Alone on an island for three years",
+          "note": "Hoodahs is a Moskito whom his ship left behind on islands with goats. So was Will, who lived alone on Juan Fernández from 1681 to 1684. Hoodahs also meets a white man there and calls him Master, which reminds us of Robinson Crusoe and Friday.",
+          "locator": "Ch. 29, pp. 270–272",
+          "refs": [
+            "pf-ch29",
+            "pf-res-dampier"
+          ]
+        },
+        {
+          "id": "true/pigeons",
+          "event_id": "pf-fort-from-behind",
+          "label": "The island of pigeons",
+          "note": "Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush before the fort, and in vain.",
+          "locator": "Ch. 29, p. 273; Ch. 30, pp. 278–281",
+          "refs": [
+            "pf-ch29",
+            "pf-ch30",
+            "pf-res-esquemeling"
+          ]
+        }
+      ]
+    }
+  ]
 }

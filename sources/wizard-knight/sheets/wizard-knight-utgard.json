@@ -13,7 +13,7 @@
   "reader_question": "Who stabs the king of the giants in the dark, and how do a few small people stay alive in his castle?",
   "recommended_form": "elevation",
   "idea": "The castle of the giants stands cut open, and the people in it are no bigger than mice. Its gate is a stone face with bars for teeth. In a hall that could hold a village the gifts come in past the fire to a king who makes his own giants look like children. In the yard two knights fight two giants while the torches go out one by one, and somebody without a face stands behind the king. Above, he bleeds in a bed as large as a house, and three listen under it. One narrow pale door stands ajar, and behind it lies a manor among marigolds, with a way down to the sea.",
-  "note": "Lord Beel has brought gifts and his daughter to King Gilling. That night somebody stabs the king in the dark, and a handful of people are shut in with him among thousands of giants. Able comes to know who did it, and does not say.",
+  "note": "Lord Beel has brought gifts and his daughter to King Gilling. That night somebody stabs the king in the dark, and a handful of people are shut in with him among thousands of giants. Able comes to know who did it. He tells only the man himself, and the page never puts name and deed together.",
   "sources": [
     "wk-k-gloss",
     "wk-k10",
@@ -38,7 +38,13 @@
     "wk-w25",
     "wk-w26",
     "wk-w27",
-    "wk-w40"
+    "wk-w40",
+    "wk-k-intro",
+    "wk-res-younger-edda",
+    "wk-res-elder-edda",
+    "wk-res-urth-4282",
+    "wk-res-urth-4290",
+    "wk-res-urth-4441"
   ],
   "scope": {
     "place_ids": [
@@ -152,7 +158,9 @@
       "w-goldenlawn-in-the-room",
       "w-parka-points-to-sea",
       "wk-w-lost-love",
-      "w-schildstarr-takes-the-crown"
+      "w-schildstarr-takes-the-crown",
+      "w-able-speaks-to-garvaon",
+      "w-able-will-not-name-the-killer"
     ]
   },
   "books": [
@@ -161,7 +169,7 @@
       "title": "The Wizard",
       "unit": "book",
       "series": "The Wizard Knight",
-      "limits": "The book walks through the castle and never gives a plan of it. That the turret room is high, that Beel lodges above the hall and that the iron door is a long way round from the main one is told. The rest is laid out by guess. Nobody saw who stabbed the king."
+      "limits": "The book walks through the castle and never gives a plan of it. That the turret room is high, that Beel lodges above the hall and that the stable is a long way round from the main door is told. The rest is laid out by guess. Who stabbed the king is never told outright. Able’s words to Garvaon point to him."
     }
   ],
   "tours": [
@@ -205,6 +213,31 @@
         {
           "id": "wounds/crown",
           "event_id": "w-schildstarr-takes-the-crown"
+        },
+        {
+          "id": "wounds/garvaon",
+          "event_id": "w-able-speaks-to-garvaon",
+          "label": "No crime, neither time",
+          "locator": "The Wizard, Ch. 26, pp. 752–753; Ch. 13, p. 574",
+          "note": "The king was struck twice, both times in this yard. Later, on the shore of Aelfrice, Able tells Garvaon that what he did was no crime, neither the first time nor the second. He names no deed, and Garvaon says nothing. Most readers on the Urth list take him for the killer. Two give the first blow to Baki, as her sister Uri does in the book.",
+          "refs": [
+            "wk-w13",
+            "wk-w26",
+            "wk-res-urth-4282",
+            "wk-res-urth-4290",
+            "wk-res-urth-4441"
+          ]
+        },
+        {
+          "id": "wounds/love",
+          "event_id": "w-able-will-not-name-the-killer",
+          "label": "The cat asks whether it was for love",
+          "locator": "The Wizard, Ch. 27, pp. 761–762; Ch. 26, p. 755",
+          "note": "Idnn wants to know who killed the husband who lay in this bed. Able will not say, for no good could come of it. Softly the cat Mani asks whether it was for love, and Able nods. Garvaon is dead by then. Dying, he sent his love to a woman and did not name her.",
+          "refs": [
+            "wk-w27",
+            "wk-w26"
+          ]
         }
       ]
     },
@@ -288,12 +321,62 @@
           "event_id": "wk-w-lost-love"
         }
       ]
+    },
+    {
+      "id": "wk-utgard-names",
+      "work_id": "the-wizard",
+      "name": "Names out of the Eddas",
+      "note": "Wolfe takes the names of his giants from the old books of the North, and some of their deeds with them. Often he turns the story round.",
+      "stops": [
+        {
+          "id": "names/gate",
+          "event_id": "w-over-the-bridge-of-utgard",
+          "label": "Thor could not open the gate",
+          "note": "Thrym walks Toug up to a gate like a face, with thick bars for teeth. In Snorri’s Edda Thor comes to Utgard too, cannot open the gate, and creeps in between the bars. Thrym’s name is as old. In the Elder Edda he is the giant who wants the goddess Freyja for his wife.",
+          "refs": [
+            "wk-w06",
+            "wk-res-younger-edda",
+            "wk-res-elder-edda"
+          ]
+        },
+        {
+          "id": "names/idun",
+          "event_id": "w-gifts-for-gilling",
+          "label": "Idun had to be stolen",
+          "note": "In the Edda the giant Thjasse carries off Idun, who keeps the apples of youth, and the gods grow old without her. Here nobody needs to steal Idnn. Her own father brings her, and Thiazi is only the king’s minister. Yves Meynard points to the pair in his introduction to the book.",
+          "refs": [
+            "wk-w12",
+            "wk-k-intro",
+            "wk-res-younger-edda"
+          ]
+        },
+        {
+          "id": "names/gilling",
+          "event_id": "w-gilling-falls",
+          "label": "Another Gilling was murdered",
+          "note": "In Snorri’s Edda two dwarfs take a giant named Gilling out in a boat and drown him, and tell his wife that it was a mishap. In this yard too small people stand near when a Gilling falls, and they keep it as quiet as they can.",
+          "refs": [
+            "wk-w12",
+            "wk-res-younger-edda"
+          ]
+        },
+        {
+          "id": "names/logi",
+          "event_id": "wk-w-jotunhome-logi",
+          "label": "Loge was wildfire",
+          "note": "In the Edda one of Thor’s friends loses an eating match at Utgard. The other man is Loge, who is wildfire and eats up the bones and the trough as well. Wolfe gives the name to a smith, and gives him three arms.",
+          "refs": [
+            "wk-w17",
+            "wk-res-younger-edda"
+          ]
+        }
+      ]
     }
   ],
   "wording": {
     "captions": {
       "gifts": "Gifts for King Gilling",
-      "killer": "Nobody saw who",
+      "killer": "Never told outright. Able believes it was Garvaon",
       "org": "Org puts the torches out",
       "shoulder": "Idnn, on the king’s shoulder",
       "bed": "Toug, Baki and Mani under the bed",
@@ -320,6 +403,9 @@
         "glas",
         "forge"
       ]
+    },
+    "tells": {
+      "killer": "w-able-speaks-to-garvaon"
     }
   }
 }

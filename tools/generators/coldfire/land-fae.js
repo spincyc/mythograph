@@ -34,7 +34,7 @@ const EDGE = 196, SPRINGS = [
 ];
 // Small ones that fall into the others.
 const BROOKS = [
-  [[72, 850], [84, 780], [66, 700], [120, 664], [196, 664]], [[318, 1000], [330, 930], [300, 880], [268, 852]], [[560, 1000], [540, 940], [576, 868]], [[128, 980], [186, 960], [234, 930]], [[1150, 414], [1100, 396], [1040, 378]], [[1100, 270], [1010, 268], [930, 306]], [[880, 252], [800, 262], [742, 300]], [[1290, 244], [1180, 262], [1080, 192]], [[1010, 186], [930, 186], [872, 202]], [[690, 176], [640, 180], [590, 184]], [[830, 440], [800, 424], [770, 384], [736, 366]], [[640, 960], [620, 920], [584, 880]], [[400, 1000], [420, 960], [404, 916]], [[60, 916], [110, 900], [150, 860], [172, 834]], [[330, 700], [320, 660], [346, 640], [364, 634]], [[528, 760], [500, 720], [470, 640], [446, 600]],
+  [[318, 1000], [330, 930], [300, 880], [268, 852]], [[560, 1000], [540, 940], [576, 868]], [[128, 980], [186, 960], [234, 930]], [[1150, 414], [1100, 396], [1040, 378]], [[1100, 270], [1010, 268], [930, 306]], [[880, 252], [800, 262], [742, 300]], [[1290, 244], [1180, 262], [1080, 192]], [[1010, 186], [930, 186], [872, 202]], [[690, 176], [640, 180], [590, 184]], [[830, 440], [800, 424], [770, 384], [736, 366]], [[640, 960], [620, 920], [584, 880]], [[400, 1000], [420, 960], [404, 916]], [[60, 916], [110, 900], [150, 860], [172, 834]], [[330, 700], [320, 660], [346, 640], [364, 634]], [[528, 760], [500, 720], [470, 640], [446, 600]],
 ];
 // Rounds a line by taking each point among its neighbours.
 const eased = (line, k = 7) => line.map((_, i) => { const m = Math.min(k, i, line.length - 1 - i), near = line.slice(i - m, i + m + 1); return [0, 1].map((j) => near.reduce((a, p) => a + p[j], 0) / near.length); });
@@ -59,7 +59,8 @@ const pieces = lines.flatMap((line, n) => {
   }
   return out;
 });
-const laid = (zones, tint, k = 1, more = 0) => flat(P.joined(pieces.filter((p) => zones.includes(p.zone)).map(({ piece, w }) => band(piece, (t) => w(t) * k + more))), tint);
+// The broad dim bed under a thread needs fewer points than the thread itself.
+const laid = (zones, tint, k = 1, more = 0) => flat(P.joined(pieces.filter((p) => zones.includes(p.zone)).map(({ piece, w }) => band(more ? M.simplify(piece, 0.9) : piece, (t) => w(t) * k + more))), tint);
 function threads() {
   const brooks = BROOKS.map((given) => band(M.simplify(K.smooth(given, 10), 0.42), (t) => 0.8 + 1.4 * t));
   return {
@@ -91,4 +92,14 @@ function faults(clear = []) {
   return flat(P.joined(cut), FAE.sunk);
 }
 
-module.exports = { FAE, SUN, R, away, about, lines, pieces, threads, faults, FAULTS, gloom, forest };
+// The faults themselves, sharp red lines on the survey map that was made before the Landing. One runs up through
+// the eastern mountains to where another, sharply angled, meets it, and three plates touch there. The citadel
+// stands right on the point (Black Sun Rising, Ch. 30, 34 and 43). Each is given from its far end.
+const RIFTS = [[[1186, 934], [1174, 884], [1194, 838], [1180, 794], [1206, 744], [1192, 700], [1204, 668], [1192, 636]], [[884, 646], [936, 662], [984, 648], [1046, 672], [1096, 664], [1150, 670], [1186, 634]], [[1262, 640], [1246, 626], [1230, 638], [1206, 624]]];
+function rifts() {
+  const rnd = dice(8), lines = RIFTS.map((given) => given.flatMap((p, i) => { if (!i) return [p]; const a = given[i - 1], l = dist(a, p), t = rnd(0.4, 0.6), k = rnd(2, 3.6) * (i % 2 ? 1 : -1); return [[a[0] + (p[0] - a[0]) * t - ((p[1] - a[1]) / l) * k, a[1] + (p[1] - a[1]) * t + ((p[0] - a[0]) / l) * k], p]; }));
+  const wide = (more) => lines.map((l) => band(l, (t) => (0.5 + 2.1 * Math.min(1, t * 1.8)) + more * Math.min(1, t * 6)));
+  return group(jet(P.joined(wide(2))), flat(P.joined(wide(0)), "#d2483f"));
+}
+
+module.exports = { FAE, SUN, R, away, about, lines, pieces, threads, faults, FAULTS, rifts, gloom, forest };

@@ -51,11 +51,14 @@ test("all Wizard Knight sheets are live, hold to standard 3 and pass review and 
   }
 });
 
+// What Wolfe has said and what readers have found, by name and address. The facts never rest on it.
+const RESEARCH = Object.entries(require("../sources/wizard-knight/citations.json").sources).filter(([id]) => id.startsWith("wk-res-")).map(([, s]) => s);
+
 test("the facts rest on the printed books alone, and the generators read nothing older", () => {
   for (const { units } of unitCoverage(facts)) assert.deepEqual(units.filter((u) => !u.cited_in.length).map((u) => u.label), []);
   for (const id of ids) {
-    const raw = jsonText(id);
-    assert.doesNotMatch(raw, /https?:\/\//i, `${id} cites print and no web page`);
+    const raw = RESEARCH.reduce((text, s) => text.replaceAll(JSON.stringify(s), '"research"'), jsonText(id));
+    assert.doesNotMatch(raw, /https?:\/\//i, `${id} cites print, and a web page only as named research`);
     // The book does not say where in America the cabin stands.
     assert.doesNotMatch(raw, /minnesota/i, `${id} names no state`);
     assert.doesNotMatch(raw, /Mountain of Fire \(Island\)/i, `${id} knows one Mountain of Fire`);

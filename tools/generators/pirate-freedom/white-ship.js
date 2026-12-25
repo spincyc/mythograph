@@ -42,6 +42,7 @@ function buildWhiteShip(out) {
       { text: say("locker"), source: "pf-ben-strangled", at: at(478, 684), size: 15.4 },
       { text: say("galley"), source: "pf-second-body", at: at(1010, 559), size: 14.4 },
       { text: say("door"), source: "pf-crew-wants-off", at: at(1048, 647), size: 14.4 },
+      { text: say("sweeps"), source: "pf-white-ship", at: at(798, 412), size: 15.4 },
       { text: say("fire"), source: "pf-cow-island-fire", at: at(1122, 386), size: 14.4 },
       { text: say("hold"), source: "pf-don-jose-strangled", at: at(852, 736), size: 15.4 },
       { text: say("keel"), source: "pf-jaime-explained", at: at(600, 806), size: 15.4 },

@@ -61,7 +61,11 @@
     "sh-l43",
     "sh-l44",
     "sh-compiler",
-    "sh-names"
+    "sh-names",
+    "sh-res-urth-march-2010",
+    "sh-res-aramini-2019",
+    "sh-res-wright-2013",
+    "sh-res-wolfewiki"
   ],
   "scope": {
     "item_ids": [
@@ -172,7 +176,7 @@
       "work_id": "sorcerers-house",
       "name": "Could it be Bax?",
       "major": true,
-      "note": "Some readers believe that Bax wrote the last letter. Small things from earlier letters come back in it. Each can be explained in another way, and the book never says which way is right.",
+      "note": "Many readers believe that Bax wrote the last letter, among them Gwern Branwen, John C. Wright and Marc Aramini. Small things from earlier letters come back in it. Each can be explained in another way, and the book never says which way is right.",
       "stops": [
         {
           "id": "bax/name",
@@ -238,15 +242,29 @@
           ]
         },
         {
+          "id": "bax/greece",
+          "item_id": "l44",
+          "label": "Greece must wait",
+          "locator": "Letter 22, p. 167; Letter 44, p. 297",
+          "note": "The writer plans a tour of Europe from Moscow to London, and keeps Greece for a journey of its own. Gwern Branwen saw how well this suits Bax, whose other doctorate is in ancient history.",
+          "refs": [
+            "sh-l22",
+            "sh-l44",
+            "sh-res-urth-march-2010"
+          ]
+        },
+        {
           "id": "bax/letter",
           "item_id": "l44",
           "label": "A kinder husband",
           "locator": "Letter 16, p. 114; Letter 36, p. 255; Letter 44, pp. 295–297",
-          "note": "Millie once wrote to Bax that she had married the wrong brother, and Bax told George how lucky he was in her. The last letter cannot praise her enough. Or George has learned something at last.",
+          "note": "Millie once wrote to Bax that she had married the wrong brother, and Bax told George how lucky he was in her. The last letter cannot praise her enough. Aramini thinks that at least one letter must be forged, and most likely this one. Or George has learned something at last.",
           "refs": [
             "sh-l16",
             "sh-l36",
-            "sh-l44"
+            "sh-l44",
+            "sh-res-aramini-2019",
+            "sh-res-wright-2013"
           ]
         }
       ]
@@ -380,6 +398,67 @@
           "note": "Only here does Bax own that the wolf became a man, left on the road.",
           "refs": [
             "sh-l36"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-witness",
+      "work_id": "sorcerers-house",
+      "name": "Who else saw it?",
+      "note": "Did Bax make up the wonders? On the Urth list Thomas Bitterman thought so of nearly all of them. Dave Tallman answered him with what other people write in this book.",
+      "stops": [
+        {
+          "id": "who/shell",
+          "item_id": "l24",
+          "label": "A thin man with odd fingers",
+          "locator": "Letter 24, pp. 197–198",
+          "note": "Shell has it from a burglar. In a diner a man called the Greek asked about Bax. Beside him sat a long, thin man who never spoke, but grinned and ran a clothesline through his fingers.",
+          "refs": [
+            "sh-l24"
+          ]
+        },
+        {
+          "id": "who/george",
+          "item_id": "l37",
+          "label": "A country with gold",
+          "locator": "Letter 37, p. 261",
+          "note": "George wants to shoot his brother and has no reason to help him lie. Yet he too writes of a place where there is gold and nobody grows old or dies.",
+          "refs": [
+            "sh-l37"
+          ]
+        },
+        {
+          "id": "who/doris",
+          "item_id": "l42",
+          "label": "Her dead husband on the bed",
+          "locator": "Letter 42, pp. 289–291",
+          "note": "Doris has seen Ted, who is dead, sitting on her bed in tears. She writes of werewolves, and tells how she put on garlic and helped to hunt Nicholas into his trunk.",
+          "refs": [
+            "sh-l42"
+          ]
+        },
+        {
+          "id": "who/pogach",
+          "item_id": "l43",
+          "label": "A vampire in a trunk",
+          "locator": "Letter 43, pp. 293–294",
+          "note": "Mrs. Pogach reports the same hunt, and calls him a vampire. In her letter she did it alone. Doris counts four hunters.",
+          "refs": [
+            "sh-l43",
+            "sh-l42"
+          ]
+        },
+        {
+          "id": "who/compiler",
+          "item_id": "u45-compiler",
+          "label": "What the compiler can find",
+          "locator": "Compiler’s Note, pp. 299–300",
+          "note": "The Black House still stands, and the newspaper was full of the Hound of Horror. The sword is gone. Bitterman has an answer to all of it. Bax is the compiler too, George’s note is forged, Mrs. Pogach is in his pay, and Doris is too distraught to be believed.",
+          "refs": [
+            "sh-compiler",
+            "sh-res-urth-march-2010",
+            "sh-res-wolfewiki"
           ]
         }
       ]

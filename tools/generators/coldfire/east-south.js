@@ -81,6 +81,8 @@ function palace(sunken) {
   return group(TOWERS.map(([x, w, h, t]) => { const top = SHORE - h, at = (u, v) => [x + w * u + t * v, SHORE - (h - w * 2.6) * v]; return [flat([[x - w, SHORE], at(-0.86, 1), [x + t, top], at(0.86, 0.98), [x + w, SHORE]], g[0]), flat([[x - w, SHORE], at(-0.86, 1), [x + t, top], at(-0.2, 0.95), [x - w * 0.34, SHORE]], g[2]), flat([at(-0.2, 0.95), [x + t, top], at(0.34, 0.92), [x + w * 0.16, SHORE], [x - w * 0.34, SHORE]], g[1]),
     flat([at(-0.98, 0.5), at(-0.88, 0.84), at(-0.32, 0.72), at(-0.4, 0.42)], g[3]), flat([at(0.3, 0.62), at(0.33, 0.8), at(0.84, 0.7), at(0.86, 0.56)], g[1]), flat([[x - w * 0.36 + t, top + w * 1.1], [x + t, top], [x + w * 0.22 + t, top + w * 1.3]], g[4])]; }));
 }
+// The outline of all five together.
+const PALACE = [[1287, 416], [1386, 416], [1384, 296], [1379, 262], [1374, 266], [1363, 190], [1355, 211], [1337, 86], [1322, 186], [1312, 172], [1301, 256], [1295, 242], [1288, 296]];
 const HALL = [[1286, SHORE], [1286, 408], [1300, 388], [1337, 374], [1370, 388], [1382, 408], [1382, SHORE]], INNER = [[1292, SHORE - 6], [1292, 412], [1304, 396], [1337, 383], [1366, 396], [1376, 412], [1376, SHORE - 6]];
 // He has taken his captain's body for his own, and she has made him believe that she will be the next. She binds him with
 // the light that only she can weave (Ch. 46, p. 601; Ch. 47, pp. 609 to 612).
@@ -102,7 +104,7 @@ function tank() {
     many([[14, -70, 1], [-14, -64, -1], [15, -16, -1]].map(([u, v, d]) => at([[u - 3 * d, v], [u, v - 2], [u + 3 * d, v], [u + 5 * d, v - 2], [u + 5 * d, v + 2], [u, v + 2]])), STEEL.light));
 }
 
-const below = () => group(sunk(strait(), 0.34), under(), sunk(palace(true), 0.72), deep());
+const below = () => group(sunk(strait(), 0.34), under(), sunk(palace(true), 0.72), W.deeper(PALACE, 540), deep());
 const vault = () => sunk(group(flat(HALL, "#0b161b"), flat(INNER, "#17303a"), tank(), her()), 1);
 const mirrored = () => sunk(walkers(), 0.62);
 

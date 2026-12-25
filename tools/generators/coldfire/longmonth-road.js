@@ -85,6 +85,10 @@ function night() {
   return group(flat(torn.map(([x, y]) => [914 + (x - 914) * 1.2, 640 + (y - 640) * 1.05]), "#26325a"), flat(torn, "#5d5f7d"), light(92, "#8c7d86"), light(64, "#c19a80"), light(40, "#eac795"), f(P.circle(912, 620, 15, 18), "#fffaf0"),
     f([[910, 404], [922, 452], [936, 470], [930, 520], [946, 500], [954, 462], [940, 440]], "#1a2850"), f([[886, 474], [902, 446], [910, 404], [892, 420], [872, 470], [874, 520], [886, 512]], "#1a2850"), flat(P.joined(stars.map(([x, y, r]) => P.diamond(x, y, r, r * 1.4))), "#e8eefa"));
 }
+// The constellation of Arago over the top of the ridge, brighter than all the rest. It never stands so high before the
+// sun is nearly up, and that is the flaw in Calesta's night (Ch. 33 and 36).
+const ARAGO = [[768, 206, 2.6], [784, 178, 3.2], [806, 188, 2.4], [823, 158, 3.6], [848, 170, 2.6], [842, 203, 3]];
+const arago = () => group(l(ARAGO.map(([x, y]) => [x, y]), 1.2, "#8fa6d6", [1, 1]), flat(P.joined(ARAGO.map(([x, y, r]) => P.star(x, y, r * 1.75, r * 0.62, 4))), "#f4f8ff"));
 // Karril has driven them down off the slope, and the Hunter goes in under the rock (Ch. 33).
 function cave() {
   const at = { fine: false, light: "day" };
@@ -113,4 +117,4 @@ function follow() {
   return group(glow(P.ellipse(886, 706, 50, 64, 18), "#232838"), C.person(tarrant("veiled"), { ...at, state: undefined, x: 872, y: 762, hands: [[14, -52], [4, -48]], head: 4 }), C.person("damien-vryce", { ...at, x: 902, y: 762, hip: [1, -51], chest: [3, -80], feet: [[17, -5], [-9, -4]], hands: [[28, -66], [-9, -48]], open: [1, 0] }));
 }
 
-module.exports = { moon, lodging, town, attic, cellar, riders, boat, landing, pass, night, cave, shelter, almea, follow };
+module.exports = { moon, lodging, town, attic, cellar, riders, boat, landing, pass, night, arago, cave, shelter, almea, follow };

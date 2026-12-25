@@ -472,6 +472,58 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 8,
+      "picture": "c8ba79dffbe6f8de",
+      "words": "7e01fee9b0c2e3a9",
+      "maker": "fox-mender",
+      "judge": "cedar-juror",
+      "read": "The new tour What really happened here, its introduction and its five stops, and the new sentences on the limits of the sheet. Held against ch. 14, pp. 136–139, ch. 21, pp. 200–202, ch. 25, pp. 233–239, ch. 26, pp. 247–254, ch. 29, pp. 270–274, ch. 30, pp. 278–283, and the glossary, p. 318, and against the texts of Haring, Ringrose, Dampier and Esquemeling themselves. What is said of the book is true. Stops 2, 3 and 4 and the limits are true to their sources. Stop 5 is not, and stop 1 names the wrong one. Seen in the reader on desktop and phone, where the tour runs well.",
+      "faults": [
+        {
+          "what": "The note gives Esquemeling two things that he does not say. He puts the sandbank El Tablazo, ten feet down, forty leagues inside the lake; the banks beside the fort have fourteen feet of water. It is Wolfe who moves it into the strait. And in Esquemeling the governor lays his ambush only after he has seen the pirates land, a league from the fort, to cut them off from behind on their march; it does not wait where they are to land. Better: “Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush for the pirates before the fort, and it does not help them.” The same two points stand in sources/pirate-freedom/research.json, r6-maracaibo-bar.",
+          "where": "tour What really happened here, stop 5, The island of pigeons",
+          "misleads": true
+        },
+        {
+          "what": "The sources of this stop name Haring, and Haring has neither the year 1673 nor the capture and the escape; he only mentions the shipwreck in his list of books. All of it stands in Esquemeling, Part III, ch. 9 (pp. 242–247 of the edition cited), so pf-res-esquemeling belongs here. That chapter also tells that d’Ogeron got away because he played the fool before the Spaniards. The note gives the playing of the fool to the book alone and so leaves out the best of the true story.",
+          "where": "tour What really happened here, stop 1, A governor who got away",
+          "misleads": false
+        },
+        {
+          "what": "Because it is the only guided tour of the sheet, the reader now offers it first: “Start here: What really happened here, 5 stops”. Somebody who opens the map for the first time is led to a footnote on d’Ogeron and not to the way of Chris. The reader takes the first tour that belongs to no person; it should be possible to name another beginning.",
+          "where": "the button under the map at rest, on desktop",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 9,
+      "picture": "c8ba79dffbe6f8de",
+      "words": "523b20f3f78f7007",
+      "maker": "fox-mender",
+      "judge": "cedar-juror",
+      "read": "The tour What really happened here, all five stops with their references, and the limits, held against the novel, chs. 21, 25, 26, 29 and 30, and against Esquemeling, Haring, Ringrose and Dampier. Stops 1 and 5 are rewritten and are now true to Esquemeling, Part III, ch. 9, and to his account of the way into the lake of Maracaibo; stops 2 to 4 read as before. Both corrected stops were read in the reader on desktop and phone and fit their cards. Start here was opened and followed on both.",
+      "answered": [
+        {
+          "fault": "The note gives Esquemeling two things that he does not say. He puts the sandbank El Tablazo, ten feet down, forty leagues inside the lake; the banks beside the fort have fourteen feet of water. It is Wolfe who moves it into the strait. And in Esquemeling the governor lays his ambush only after he has seen the pirates land, a league from the fort, to cut them off from behind on their march; it does not wait where they are to land. Better: “Esquemeling, a buccaneer himself, describes this way into the lake: an island with a lookout, an island of pigeons with a fort, and a channel that brings every ship under its guns. In his story, too, men lie in ambush for the pirates before the fort, and it does not help them.” The same two points stand in sources/pirate-freedom/research.json, r6-maracaibo-bar.",
+          "now": "Mended. The note now says only what Esquemeling says: the lookout, the island of pigeons with its fort, the channel under its guns, and men in ambush before the fort, in vain. The ambush in the novel, ch. 30, p. 281, is in vain too. The finding r6-maracaibo-bar puts El Tablazo forty leagues inside the lake and says that Wolfe moved it."
+        },
+        {
+          "fault": "The sources of this stop name Haring, and Haring has neither the year 1673 nor the capture and the escape; he only mentions the shipwreck in his list of books. All of it stands in Esquemeling, Part III, ch. 9 (pp. 242–247 of the edition cited), so pf-res-esquemeling belongs here. That chapter also tells that d’Ogeron got away because he played the fool before the Spaniards. The note gives the playing of the fool to the book alone and so leaves out the best of the true story.",
+          "now": "Mended. Esquemeling is among the sources of the stop, and Haring stays for the governor. The note tells that d’Ogeron played the fool, was left untied and got away, and then that Wolfe’s governor plays the fool too."
+        },
+        {
+          "fault": "Because it is the only guided tour of the sheet, the reader now offers it first: “Start here: What really happened here, 5 stops”. Somebody who opens the map for the first time is led to a footnote on d’Ogeron and not to the way of Chris. The reader takes the first tour that belongs to no person; it should be possible to name another beginning.",
+          "now": "Mended. The map now offers “Start here: Chris, 80 stops”, on the desktop below the plate and on the phone in Contents. It opens at stop 1, To Havana with his father, with Havana marked and the card easy to read. The tour of true stories stays in the list of journeys."
+        }
+      ],
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

@@ -1,31 +1,37 @@
 {
   "title": "The Wizard",
   "series": "The Wizard Knight",
-  "limits": "The book walks through the castle and never gives a plan of it. That the turret room is high, that Beel lodges above the hall and that the iron door is a long way round from the main one is told. The rest is laid out by guess. Nobody saw who stabbed the king.",
+  "limits": "The book walks through the castle and never gives a plan of it. That the turret room is high, that Beel lodges above the hall and that the stable is a long way round from the main door is told. The rest is laid out by guess. Who stabbed the king is never told outright. Able’s words to Garvaon point to him.",
   "sources": [
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 12, “By Combat”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 17, “Tools”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 20, “That Was King Gilling”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 21, “A Bargain with Thiazi”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 22, “Lost Loves”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 13, “The Third Knight”",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 26, “Sea Dragons”",
+    "Urth List, “The Wizard - do not read until Jan 1” (December 2004 to January 2005), https://urth.darkrealm.vip/thread/urth/4282",
+    "Urth List, “The Wizard - questions -- answers” (January 2005), https://urth.darkrealm.vip/thread/urth/4290",
+    "Urth List, “TWK - Why Able?” (June 2005), https://urth.darkrealm.vip/thread/urth/4441",
+    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 6, “Utgard”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 8, “Mani’s Owners”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 10, “Oaths and Ill Mews”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 14, “Utgard and the Plain”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 15, “Giant’s Blood”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 16, “Into Danger”",
+    "Snorri Sturluson, The Younger Edda, trans. Rasmus B. Anderson (Griggs, 1880)",
+    "The Elder Eddas of Saemund Sigfusson, trans. Benjamin Thorpe (Norrœna Society, 1906)",
+    "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Introduction",
     "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Glossary (Significant Names)",
     "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 10, “Frost”",
     "Gene Wolfe, The Knight (Tor Essentials omnibus, 2020), Chapter 31, “Back to Sea”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 3, “A Green Knight from Skai”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 13, “The Third Knight”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 18, “Night”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 19, “Toug’s Boon”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 23, “The Battle of Utgard”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 24, “A Ride After Supper”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 25, “Lost”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 26, “Sea Dragons”",
-    "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 27, “Redhall”",
     "Gene Wolfe, The Wizard (Tor Essentials omnibus, 2020), Chapter 40, “The River Battle”"
   ],
   "routes": [
@@ -34,10 +40,10 @@
       "major": true,
       "tint": "#b3282d",
       "note": "A ring is given, a herald is struck dead, and in the dark a blade finds the king. The doors are barred so that nobody outside shall hear of it. Days later he hears his wife’s voice and runs out into the yard.",
-      "refs": [0, 1, 2, 3, 4],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
       "stops": [
         "the banquet hall", "the bailey", "the banquet hall", "the king’s bedchamber", "the Great Gate",
-        "the bailey", "Thiazi’s apartment", "the town"
+        "the bailey", "Thiazi’s apartment", "the town", "the bailey", "the king’s bedchamber"
       ],
       "visits": [
         {
@@ -111,6 +117,24 @@
           "note": "Toug asks each of them whether the Room gave back a lost love. Able found a mother, and Lynnet saw the dead of Goldenlawn. Thiazi gives Pouk to Able. Pouk tells that Schildstarr has the crown, and Thiazi joins the new king’s parade through the town. The faces there tell Able that they must leave soon.",
           "refs": [4],
           "told": { "from": "the-wizard/ch22" }
+        },
+        {
+          "id": "wounds/garvaon",
+          "place": "the bailey",
+          "label": "No crime, neither time",
+          "locator": "The Wizard, Ch. 26, pp. 752–753; Ch. 13, p. 574",
+          "note": "The king was struck twice, both times in this yard. Later, on the shore of Aelfrice, Able tells Garvaon that what he did was no crime, neither the first time nor the second. He names no deed, and Garvaon says nothing. Most readers on the Urth list take him for the killer. Two give the first blow to Baki, as her sister Uri does in the book.",
+          "refs": [5, 6, 7, 8, 9],
+          "told": { "from": "the-wizard/ch13", "through": "the-wizard/ch26" }
+        },
+        {
+          "id": "wounds/love",
+          "place": "the king’s bedchamber",
+          "label": "The cat asks whether it was for love",
+          "locator": "The Wizard, Ch. 27, pp. 761–762; Ch. 26, p. 755",
+          "note": "Idnn wants to know who killed the husband who lay in this bed. Able will not say, for no good could come of it. Softly the cat Mani asks whether it was for love, and Able nods. Garvaon is dead by then. Dying, he sent his love to a woman and did not name her.",
+          "refs": [10, 6],
+          "told": { "from": "the-wizard/ch26", "through": "the-wizard/ch27" }
         }
       ]
     },
@@ -119,7 +143,7 @@
       "major": true,
       "tint": "#bd8a26",
       "note": "Toug comes in on foot with a cat on his shoulder and is set down on a table to be looked at. He finds his sister and a girl who has made up her mind about him. With an ogre’s help he kills a smith who has three arms.",
-      "refs": [1, 2, 3, 5, 6, 7, 8, 9, 10],
+      "refs": [1, 2, 3, 11, 12, 13, 14, 15, 16],
       "stops": [
         "the bridge", "the keep", "the turret room", "the meeting room", "the keep", "the sally port",
         "the king’s bedchamber", "the Great Gate", "Logi’s house", "the town", "the marketplace",
@@ -132,7 +156,7 @@
           "label": "Thrym walks Toug over the bridge",
           "locator": "The Wizard, Ch. 6, pp. 493–495",
           "note": "Toug trots for hours beside the giant with the cat on his shoulder. Thrym boasts that the bridge is built to burn under an army and that no man could climb the steps of the keep. Sword Breaker, which has no edge, makes him laugh.",
-          "refs": [5],
+          "refs": [11],
           "told": { "from": "the-wizard/ch06" }
         },
         {
@@ -141,7 +165,7 @@
           "label": "Toug stands on the king’s table",
           "locator": "The Wizard, Ch. 6, pp. 495–497",
           "note": "Toug is lifted on to a table before King Gilling, who wants to hear the cat talk. Toug says that Mani will not do it in a crowd. The king orders clothes for him, asks to see Idnn, and hears that the cat was once Sir Able’s.",
-          "refs": [5],
+          "refs": [11],
           "told": { "from": "the-wizard/ch06" }
         },
         {
@@ -150,7 +174,7 @@
           "label": "The minister who walks out of a picture",
           "locator": "The Wizard, Ch. 8, pp. 511–517",
           "note": "Toug and Mani are locked in a turret room. The figure in a painting is gone, and Thiazi, the king’s minister, comes in at the door. He owns that the king’s Borderers robbed the embassy to test it, and offers gold and land to horsemen who will serve Gilling. Toug lets out that the green horseman is Able.",
-          "refs": [6],
+          "refs": [12],
           "told": { "from": "the-wizard/ch08" }
         },
         {
@@ -159,7 +183,7 @@
           "label": "Toug climbs out of the turret",
           "locator": "The Wizard, Ch. 8, pp. 517–520",
           "note": "Toug has seen his sister among the king’s slaves. When Thiazi is back in his picture, the cat leaves by the window and Toug follows down the icy wall. Baki, in the shape of a Khimaira, carries his belt and boots. She slips, he catches her wrist, and they tumble inside without the boots.",
-          "refs": [6],
+          "refs": [12],
           "told": { "from": "the-wizard/ch08" }
         },
         {
@@ -168,7 +192,7 @@
           "label": "Three oaths by the fire",
           "locator": "The Wizard, Ch. 10, pp. 536–539",
           "note": "Baki makes brother and sister swear by the Valfather, his sons and the Lady to help each other and her to their hearts’ desires. It seems to Toug that tall shining figures watch him. She swears by the two of them and by Able, and gives up the worship of Setr for good.",
-          "refs": [7],
+          "refs": [13],
           "told": { "from": "the-wizard/ch10" }
         },
         {
@@ -177,7 +201,7 @@
           "label": "Schildstarr at the iron door",
           "locator": "The Wizard, Ch. 14, pp. 584–585",
           "note": "Just past dawn giants crowd the passage behind the iron door. The largest, Schildstarr, calls Gilling the true king. Svon would let him in alone, or all of them by night. Then he has to own to the sergeant that Idnn has married the king, and sends Toug for Thiazi.",
-          "refs": [8],
+          "refs": [14],
           "told": { "from": "the-wizard/ch14" }
         },
         {
@@ -186,7 +210,7 @@
           "label": "A council under the king’s bed",
           "locator": "The Wizard, Ch. 15, pp. 602–606; The Wizard, Ch. 16, p. 607",
           "note": "Gilling does not answer when Garvaon asks who is to command. Under the great bed Baki warns Toug: her sister has told Beel that she means to send Able to Aelfrice. Mani says that the witch visits the king in Idnn’s shape. Then blood drips through the mattress, for the stitches have torn.",
-          "refs": [9, 10],
+          "refs": [15, 16],
           "told": { "from": "the-wizard/ch15", "through": "the-wizard/ch16" }
         },
         {
@@ -195,7 +219,7 @@
           "label": "Toug snatches a girl from Org",
           "locator": "The Wizard, Ch. 16, pp. 613–614",
           "note": "The gate of Utgard stands open and unguarded. Toug goes from house to house in the snow and finds none that could hide such ladders. A small shadow moves ahead with a much larger one close behind. He shouts at Org, picks up a frightened child and runs.",
-          "refs": [10],
+          "refs": [16],
           "told": { "from": "the-wizard/ch16" }
         },
         {
@@ -278,6 +302,51 @@
           "note": "A peasant woman on the beach calls him her son. She is Mag, wife of Berthold the Black, and he wonders whether she was Ben’s mother too. His childhood comes back: the Aelf took him to be the playmate of their young queen, Disiri, and all memory of it was taken when they sent him to Mythgarthr. He reaches into the tube that held her scroll and is drawn back.",
           "refs": [4],
           "told": { "from": "the-wizard/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Names out of the Eddas",
+      "tint": "#6a5aa8",
+      "note": "Wolfe takes the names of his giants from the old books of the North, and some of their deeds with them. Often he turns the story round.",
+      "refs": [0, 1, 11, 17, 18, 19],
+      "stops": ["the Great Gate", "the banquet hall", "the bailey", "the town"],
+      "visits": [
+        {
+          "id": "names/gate",
+          "place": "the Great Gate",
+          "label": "Thor could not open the gate",
+          "locator": "The Wizard, Ch. 6, pp. 493–495",
+          "note": "Thrym walks Toug up to a gate like a face, with thick bars for teeth. In Snorri’s Edda Thor comes to Utgard too, cannot open the gate, and creeps in between the bars. Thrym’s name is as old. In the Elder Edda he is the giant who wants the goddess Freyja for his wife.",
+          "refs": [11, 17, 18],
+          "told": { "from": "the-wizard/ch06" }
+        },
+        {
+          "id": "names/idun",
+          "place": "the banquet hall",
+          "label": "Idun had to be stolen",
+          "locator": "The Wizard, Ch. 12, pp. 559–564",
+          "note": "In the Edda the giant Thjasse carries off Idun, who keeps the apples of youth, and the gods grow old without her. Here nobody needs to steal Idnn. Her own father brings her, and Thiazi is only the king’s minister. Yves Meynard points to the pair in his introduction to the book.",
+          "refs": [0, 19, 17],
+          "told": { "from": "the-knight/introduction", "through": "the-wizard/ch12" }
+        },
+        {
+          "id": "names/gilling",
+          "place": "the bailey",
+          "label": "Another Gilling was murdered",
+          "locator": "The Wizard, Ch. 12, pp. 567–569",
+          "note": "In Snorri’s Edda two dwarfs take a giant named Gilling out in a boat and drown him, and tell his wife that it was a mishap. In this yard too small people stand near when a Gilling falls, and they keep it as quiet as they can.",
+          "refs": [0, 17],
+          "told": { "from": "the-wizard/ch12" }
+        },
+        {
+          "id": "names/logi",
+          "place": "the town",
+          "label": "Loge was wildfire",
+          "locator": "The Wizard, Ch. 17, pp. 621–622",
+          "note": "In the Edda one of Thor’s friends loses an eating match at Utgard. The other man is Loge, who is wildfire and eats up the bones and the trough as well. Wolfe gives the name to a smith, and gives him three arms.",
+          "refs": [1, 17],
+          "told": { "from": "the-wizard/ch17" }
         }
       ]
     }

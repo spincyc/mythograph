@@ -136,14 +136,14 @@ function clear(titles, threads, photographs) {
 
 // ── The tours: the leaf at which each stop stands, and the colours of the ways ──
 const STOPS = {
-  "bax/name": "name", "bax/hands": "hand", "bax/quilp": "voice", "bax/forger": "hours-bax", "bax/promise": "stays", "bax/fox": "fox", "bax/letter": "letter",
+  "bax/name": "name", "bax/hands": "hand", "bax/quilp": "voice", "bax/forger": "hours-bax", "bax/promise": "stays", "bax/fox": "fox", "bax/greece": "letter", "bax/letter": "letter",
   "george/challenge": "sign", "george/wills": "will", "george/land": "hours-george", "george/duel": "duel", "george/trial": "trial", "george/call": "call", "george/letter": "letter",
-  "after/millie": "basket", "after/fourteen": "fourteen", "after/george": "letter", "after/cabinet": "cabinet",
+  "after/millie": "basket", "after/fourteen": "fourteen", "after/george": "letter", "after/cabinet": "cabinet", "who/compiler": "cabinet",
 };
-const TRAIL = { "home-bax": "#2f8f8a", "home-george": "#b9791f", "home-readers": "#6f83c4", "home-after": "#9a6aa8", "home-order": "#8a7550" };
-// The last tour keeps to the foot of the row, and goes up and down beside the fox.
+const TRAIL = { "home-bax": "#2f8f8a", "home-george": "#b9791f", "home-readers": "#6f83c4", "home-witness": "#b4504a", "home-after": "#9a6aa8", "home-order": "#8a7550" };
+// Two tours keep to the foot of the row. One of them goes up and down beside the fox.
 const footway = (from, to) => times(13, (i) => [Math.round(from + ((to - from) * i) / 12), 906]), UP = [[752, 880], [752, 830], [752, 780], [752, 735]];
-const alongFoot = (x) => ({ "basket>fourteen": footway(112, x - 12), "fourteen>letter": [...footway(x - 12, 766), ...UP], "letter>cabinet": [...[...UP].reverse(), ...footway(766, 1270)] });
+const alongFoot = (x, at) => ({ "l24>l37": footway(at("l24"), at("l37")),  "basket>fourteen": footway(112, x - 12), "fourteen>letter": [...footway(x - 12, 766), ...UP], "letter>cabinet": [...[...UP].reverse(), ...footway(766, 1270)] });
 const middle = ([s]) => [s.x + s.w / 2];
 
 // ── A way for the tours: out along a thread, down or up the profile, and in along the next ──
@@ -186,7 +186,7 @@ function buildLettersBoard(outBase) {
   spot(named.letter, [MID, SIGN.y - 12]); spot(named.cabinet, [1312, 860]); spot(named.basket, [72, 830]); spot(named.fourteen, [...middle(strips.filter((s) => s.id === "l33")), ROW.foot - 30]);
   for (const s of strips) spot(s.item.name, s.last ? [s.x + 18, ROW.foot - 26] : NIGHT_OF[s.id] ? [s.x + s.w / 2, ROW.foot - ROW.high - 22] : [s.x + s.w / 2, ROW.foot - 26]);
 
-  const src = buildSourceIndex(source), about = buildSourceIndex(source, sheet.sources), passages = new Map(), followed = new Map(), foot = alongFoot(middle(strips.filter((s) => s.id === "l33"))[0]);
+  const src = buildSourceIndex(source), about = buildSourceIndex(source, sheet.sources), passages = new Map(), followed = new Map(), at = (id) => middle(strips.filter((s) => s.id === id))[0], foot = alongFoot(at("l33"), at);
   const routes = sheetTours(source, SHEET).map((tour) => {
     const visits = tour.stops.map((stop) => {
       const key = STOPS[stop.id], item = source.byId.items.get(stop.item_id), own = !key && item, strip = own && strips.find((s) => s.item === item);

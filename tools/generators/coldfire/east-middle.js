@@ -59,8 +59,9 @@ function old() {
 // ---- Esperanova ----
 // A ridge two hundred feet high, a waterfall that comes down in steps, a crescent of lights at the foot (Ch. 29). The sunset
 // is rose and mauve with the gold of the Core in it (Ch. 30).
+const RIDGE = [[944, SHORE], [956, 356], [966, 322], [990, 312], [1024, 318], [1040, 344], [1046, 400], [1056, SHORE]];
 function ridge() {
-  return group(flat([[944, SHORE], [956, 356], [966, 322], [990, 312], [1024, 318], [1040, 344], [1046, 400], [1056, SHORE]], "#8f5a58"), flat([[944, SHORE], [956, 356], [966, 322], [990, 312], [984, 360], [970, 410], [962, SHORE]], "#b8765f"), flat([[1024, 318], [1040, 344], [1046, 400], [1056, SHORE], [1036, SHORE], [1030, 380]], "#5f3e4e"),
+  return group(flat(RIDGE, "#8f5a58"), flat([[944, SHORE], [956, 356], [966, 322], [990, 312], [984, 360], [970, 410], [962, SHORE]], "#b8765f"), flat([[1024, 318], [1040, 344], [1046, 400], [1056, SHORE], [1036, SHORE], [1030, 380]], "#5f3e4e"),
     flat([[1008, 315], [1018, 316], [1016, 344], [1024, 348], [1021, 380], [1030, 386], [1028, 440], [1008, 440], [1012, 388], [1004, 384], [1008, 350], [1002, 346]], "#f4e6d0"), flat([[1014, 316], [1018, 316], [1016, 344], [1024, 348], [1021, 380], [1030, 386], [1028, 440], [1020, 440], [1021, 390], [1014, 384], [1017, 350], [1011, 346]], "#cfa9a0"));
 }
 // The village lay on their way in the Protectorates, and everything in it was dead (Ch. 16 and 17). Dark doors, no smoke.
@@ -81,7 +82,7 @@ function church(sunken) {
 
 // ---- in the water ----
 const island = () => group(sunk(valley(), 0.2), sunk(group(flat([[842, SHORE], [848, 424], [868, 392], [896, 380], [924, 392], [946, 424], [954, SHORE]], WATER.pale), rocks()), 0.55), sunk(group(idol(true), old()), 1));
-const clean = () => group(sunk(group(ridge(), town()), 0.2), sunk(church(true), 1));
+const clean = () => group(sunk(group(ridge(), town()), 0.2), W.deeper(RIDGE, 545), sunk(church(true), 1));
 const dead = () => sunk(village(), 1);
 
 module.exports = { grave, valley, idol, rocks, dance, ridge, town, church, island, clean, village: dead, DAMIEN };

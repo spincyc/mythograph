@@ -30,6 +30,9 @@ function sunk(part, k = 0.45, { into = WATER.deep, about = SHORE } = {}) {
   return { structures: part.structures.map((s) => ({ ...s, points: s.points.map(over).reverse(), ...(s.tint && { tint: coarse(mix(into, s.tint, k)) }) })), lines: part.lines.map((s) => ({ ...s, points: s.points.map(over) })) };
 }
 
+// Deeper down the other face is darker, and pale words stand out on it in every style. The edge lies under what is drawn next.
+const deeper = (points, y) => P.shadow(within(points.map(([a, b]) => [a, 2 * SHORE - b]), 0, y, 1400, 960), false);
+
 // ---- the sky ----
 // All light comes from behind her head and goes out over the land in rings. It grows old on the way south.
 const RINGS = [[1500, LIGHT.night], [1010, LIGHT.dusk], [890, LIGHT.plum], [770, LIGHT.rose], [640, LIGHT.clay], [500, LIGHT.amber], [360, LIGHT.gold], [230, LIGHT.pale]];
@@ -64,4 +67,4 @@ function north(x, y) {
   return group(flat([[x, y], [x + 22, y - 7], [x + 18, y], [x + 22, y + 7]], t), l([[x + 16, y], [x + 120, y]], 1.8, t, [1, 0.3]), l([[x - 27, y + 9], [x - 27, y - 9]], 2.6, t, [1, 1]), l([[x - 27, y - 9], [x - 14, y + 9]], 2.6, t, [1, 1]), l([[x - 14, y + 9], [x - 14, y - 9]], 2.6, t, [1, 1]));
 }
 
-module.exports = { f, flat, l, SHORE, HALO, LIGHT, STONE, CLAY, GREEN, LAVA, WATER, SHEET, within, sunk, coarse, sky, halo, water, eclipse, ripples, north, mix };
+module.exports = { f, flat, l, SHORE, HALO, LIGHT, STONE, CLAY, GREEN, LAVA, WATER, SHEET, within, sunk, deeper, coarse, sky, halo, water, eclipse, ripples, north, mix };

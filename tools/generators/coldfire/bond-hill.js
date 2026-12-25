@@ -30,9 +30,11 @@ const RIDGE = [[934, 312], [946, 286], [972, 258], [990, 222], [1048, 214], [106
 const HOURS = ["#0c1428", "#111d3a", "#101b36", "#131b39", "#171a3b", "#1e193b", "#523e5a", "#8a585f", "#c27d60", "#e9b784", "#f5d5a4", "#f6daab", "#f2c488", "#e59f63", "#d8814f"];
 function sky() {
   const n = HOURS.length, rnd = dice(5), wave = (i) => { const p = rnd(0, 6), x = 40 + (1400 * i) / n; return times(9, (k) => [x + Math.sin(k * 0.9 + p) * 15 + (k - 4) * -9, k * 80]); };
+  // The day begins in small steps beside the climber, and not with one edge.
+  const step = (w, i) => (i === 5 ? [[-22, "#2a2144"], [0, "#372b4b"], [22, "#453453"], [44, HOURS[6]]].map(([dx, t], n) => f([...w.map(([x, y], k) => [x + dx + (dx ? Math.sin(k * 1.1 + n * 2) * 4 : 0), y]), [1400, 640], [1400, 0]], t)) : f([...w, [1400, 640], [1400, 0]], HOURS[i + 1]));
   // No star stands among the letters.
   const free = ([x, y]) => ![[24, 60, 470, 190], [150, 180, 346, 250], [252, 300, 384, 364], [444, 190, 600, 244]].some(([a, b, c, d]) => x > a && x < c && y > b && y < d);
-  return group(flat(K.box(0, 0, 1400, 640), HOURS[0]), times(n - 1, (i) => f([...wave(i + 1), [1400, 640], [1400, 0]], HOURS[i + 1])),
+  return group(flat(K.box(0, 0, 1400, 640), HOURS[0]), times(n - 1, (i) => step(wave(i + 1), i)),
     flat(P.joined(times(74, () => [rnd(16, 640), rnd(18, 330), rnd(0.7, 1.5)]).filter(free).map(([x, y, r]) => P.diamond(x, y, r, r * 1.3))), "#dfe8f4"));
 }
 const MOON = [74, 344, 47];

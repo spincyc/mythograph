@@ -39,7 +39,7 @@ const MORGOT = [348, 512];
 
 function sea() {
   const rnd = dice(12), waves = [];
-  for (let y = 24; y < 950; y += 23) for (let x = 14 + rnd(0, 70); x < 1390; x += rnd(90, 210)) waves.push([x, y + rnd(-6, 6), rnd(7, 13)]);
+  for (let y = 24; y < 950; y += 26) for (let x = 14 + rnd(0, 70); x < 1390; x += rnd(110, 236)) waves.push([x, y + rnd(-6, 6), rnd(7, 13)]);
   const wet = waves.filter(([x, y]) => ![NORTH, SOUTH].some((o) => within(o, x, y + 3, 16)));
   return group(flat(K.box(-4, -4, 1408, 968), SEA.mid), jet(P.joined(wet.map(([x, y, w]) => [[x - w, y], [x, y - 2.2], [x + w, y], [x, y - 1]]))));
 }
@@ -56,7 +56,7 @@ function within(o, x, y, d = 0) {
 const dry = (x, y) => within(NORTH, x, y) || within(SOUTH, x, y);
 // The land stands on its cliffs, so every shore that looks south shows a face of rock with the moon on its edge.
 function shelf(outline, cliff) {
-  const o = M.simplify([...outline, outline[0]], 1.3).slice(0, -1), broad = M.simplify([...outline, outline[0]], 5).slice(0, -1), n = o.length;
+  const o = M.simplify([...outline, outline[0]], 1.75).slice(0, -1), broad = M.simplify([...outline, outline[0]], 5).slice(0, -1), n = o.length;
   const turn = Math.sign(o.reduce((s, [x, y], i) => { const [a, b] = o[(i + 1) % n]; return s + x * b - a * y; }, 0)), faces = [];
   let run = null;
   for (let i = 0; i <= n; i++) { const a = o[i % n], b = o[(i + 1) % n], south = (a[0] - b[0]) * turn > 0.8; if (south && i < n) (run ||= [a]).push(b); else if (run) { faces.push(run); run = null; } }
@@ -78,6 +78,15 @@ const river = (id, a = 1.6, b = 5) => { const line = M.simplify(K.smooth(RIVERS[
 const DELTA = [[[462, 646], [436, 626], [424, 602]], [[466, 640], [480, 612], [476, 588]]];
 const delta = () => many(DELTA.map((l) => band(K.smooth(l, 9), (t) => 2.4 + 2.6 * t)), SEA.shoal);
 
+// The old bed of the Stekkis. On the survey map from before the Landing it runs west and meets the sea at
+// Merentha; five centuries ago the river turned north and left the port on dry land (I chs. 19 and 30, II ch. 24).
+// It is a shallow trough with loose stones along both banks, and no water.
+const OLD_BED = [[474, 702], [440, 717], [404, 707], [364, 719], [326, 706], [290, 716], [252, 692], [216, 690], [190, 676], [166, 664], [148, 650]];
+function dryBed() {
+  const rnd = dice(27), line = M.simplify(K.smooth(OLD_BED, 9), 0.8), stones = times(70, (i) => { const { at: [x, y], dir: [u, v] } = P.along(line, (i + rnd(0.2, 0.8)) / 70), s = i % 2 ? 1 : -1, o = s * (2.6 + 1.4 * (i / 70) + rnd(-0.7, 0.7)), r = rnd(1.1, 1.7), a = x - v * o, b = y + u * o; return [[a - r, b + r * 0.7], [a, b - r], [a + r, b + r * 0.7]]; });
+  return group(flat(band(line, (t) => 5.4 + 3.4 * t), LAND.deep), many(stones, "#918798"));
+}
+
 // ---- what grows and what is tilled ----
 const tuft = ([x, y]) => [[x - 12, y], [x - 7, y - 6], [x - 8.4, y], [x - 2, y - 9], [x - 4.4, y], [x + 4, y - 10], [x, y], [x + 9, y - 8], [x + 4.6, y], [x + 13, y - 5], [x + 9, y]];
 // Tall grass on the plains of the rakh, dead grass on the way to the Forest.
@@ -89,4 +98,4 @@ function fields(line, n, seed = 6) {
   return group(many(sets[0], LAND.mid), many(sets[1], "#2f3b3f"));
 }
 
-module.exports = { LAND, SEA, ROCK, NORTH, SOUTH, MORGOT, flat, soft, many, jet, down, band, within, dry, sea, shelf, swells, RIVERS, river, delta, grass, fields };
+module.exports = { LAND, SEA, ROCK, NORTH, SOUTH, MORGOT, flat, soft, many, jet, down, band, within, dry, sea, shelf, swells, RIVERS, river, delta, dryBed, grass, fields };

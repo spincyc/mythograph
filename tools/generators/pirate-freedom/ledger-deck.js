@@ -58,12 +58,12 @@ function horizon() {
     // The hills of Hispaniola with the cave in them.
     facet([[452, y], [486, y - 12], [530, y - 20], [566, y - 17], [604, y - 27], [650, y - 19], [700, y - 13], [748, y]], far), facet([[508, y], [560, y - 9], [600, y - 15], [640, y - 8], [690, y]], haze), facet([[590, y], [591, y - 6], [596, y - 9], [602, y - 6], [603, y]], "#6e7a63"),
     facet([[1130, y], [1186, y - 11], [1230, y - 8], [1290, y - 19], [1344, y - 14], [1400, y - 22], [1400, y]], "#b7bfa9"),
-    burning(850, y + 9),
+    burning(845, y + 9),
   ];
 }
 // The white ship burns, a long way off.
 function burning(x, y) {
-  const mast = (dx, h) => pen([[x + dx, y - 6], [x + dx, y - h]], 1.5, { tint: DARK, press: [1, 0.7] }), smoke = (k, tint) => facet([[x - 4, y - 24], [x + 4, y - 38], [x + 18, y - 45], [x + 40, y - 47], [x + 24, y - 40], [x + 14, y - 26]], tint);
+  const mast = (dx, h) => pen([[x + dx, y - 6], [x + dx, y - h]], 1.5, { tint: DARK, press: [1, 0.7] }), smoke = (k, tint) => facet([[x + 2, y - 12], [x - 2, y - 25], [x + 1, y - 40], [x + 9, y - 52], [x + 22, y - 62], [x + 16, y - 50], [x + 12, y - 38], [x + 11.6, y - 25], [x + 8, y - 12]], tint);
   return [S.pool(x, y - 14, 27, "#ffcf73", { rings: 3 }), smoke(0, "#a5a08c"), mast(-9, 35), mast(5, 38), facet(P.flame(x - 9, y - 5, 13, 24, 4), "#e88a2d"), facet(P.flame(x + 5, y - 5, 15, 30, 6), "#e88a2d"), facet(P.flame(x - 8, y - 5, 7, 13, 2), "#ffdf8a"), facet(P.flame(x + 6, y - 5, 8, 17, 3), "#ffdf8a"),
     facet([[x - 22, y - 8], [x - 18, y + 1], [x + 14, y + 1.4], [x + 23, y - 7], [x + 14, y - 5], [x - 14, y - 5]], CREAM), strokes([[[x - 20, y - 3], [x + 18, y - 3]]], 1.2, "#8c7a5c"), strokes(times(5, (i) => [[x - 13 + i * 2, y + 4 + i * 3], [x + 14 - i * 2, y + 4 + i * 3]]), 1.6, "#f1b45c")];
 }

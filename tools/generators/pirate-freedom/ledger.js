@@ -34,7 +34,7 @@ const COURSES = {
   "rd-who-is-the-english-penitent": { via: [[438, 490], [472, 406], [570, 362], [700, 332], [840, 279], [972, 196], [1110, 160]], end: 174, word: [1124, 160, -1] },
   "rd-does-he-lie-to-his-reader": { via: [[118, 478], [130, 448], [168, 432], [270, 427], [400, 431], [500, 423], [610, 393], [740, 358], [850, 308], [930, 282]], end: 276, word: [691, 376, -1, 1.5] },
   "rd-what-did-the-crew-hear": { via: [[812, 530], [786, 478]], end: 418, free: [778, 395.5], from: -1, wrap: 16 },
-  "rd-who-set-the-white-ship-on-fire": { via: [[922, 520], [898, 462]], end: 394, free: [917, 338], from: -1, wrap: 12 },
+  "rd-who-set-the-white-ship-on-fire": { via: [[923, 520], [905, 462], [907, 424]], end: 394, lean: -7, free: [917, 338], from: -1, wrap: 12 },
   "th-who-told-the-spaniards": { via: [[953, 520], [951, 440], [955, 392], [978, 365], [1012, 359]], end: 342, free: [1068, 394] },
   "th-dobkin-vote-contradiction": { via: [[966, 524], [976, 474], [998, 438], [1026, 431]], end: 438, lean: 2, free: [1042, 417] },
   "th-lesage-anachronism-hole": { via: [[936, 500], [928, 400], [940, 300], [1010, 226], [1100, 208], [1210, 214]], end: 226, word: [1130, 209, -1] },
@@ -50,8 +50,8 @@ const COURSES = {
   "th-jaime-stowaway-fire": { sag: 92, full: 2.2, word: [784, 746, 1] },
   "th-ignacio-chicken-loop": { sag: 256, full: 12, word: [640, 908, -1] },
   "th-preface-michet": { sag: 108, full: 2.6, word: [290, 756, -1] },
-  "th-hoodahs-crusoe-slip": { sag: 30, full: 2, free: [1152, 693], wrap: 14 },
-  "rd-who-is-captain-cos": { sag: 99, full: 2.6, word: [1170, 751, 1] },
+  "th-hoodahs-crusoe-slip": { sag: 30, full: 2, stop: 20, free: [1152, 693], wrap: 14 },
+  "rd-who-is-captain-cos": { sag: 99, full: 2.6, stop: 96, word: [1170, 751, 1] },
 };
 // The colours in which the reader follows the tours. Red is kept for what is loose.
 const TRAIL = { "pf-rd-ignacio": "#7a2f7f", "pf-rd-lesage": "#26315f", "pf-rd-names": "#1f6654", "pf-rd-silence": "#8a4b12", "pf-rd-clues": "#3b4a58", "pf-rd-last-words": "#5a3a6e" };
@@ -149,7 +149,7 @@ const keyRow = (i) => KEY.y + i * KEY.step + (i ? 21 : 0);
 function key() {
   const { x, long } = KEY, at = keyRow, bow = (v, d) => smooth([[x, v], [x + long * 0.5, v + d], [x + long, v]], 6);
   return [
-    Object.values(R.loose(smooth([[x, at(0) + 5], [x + 14, at(0) - 1], [x + long - 20, at(0) - 2]], 6), THIN + 1, { red: 18, seed: 5 })), Object.values(R.chafed(bow(at(1) + 4, -7), THIN + 1, { seed: 9, gap: 17 })),
+    Object.values(R.loose(smooth([[x, at(0) + 5], [x + 14, at(0) + 1], [x + long - 20, at(0) + 2]], 6), THIN + 1, { red: 18, seed: 5 })), Object.values(R.chafed(bow(at(1) + 4, -7), THIN + 1, { seed: 9, gap: 17 })),
     R.laid(bow(at(2) - 4, 8), THIN + 1), R.turn([x + 1, at(2) - 4], THIN + 1, 6), R.turn([x + long - 1, at(2) - 4], THIN + 1, 6),
     R.laid([[x, at(3)], [x + long * 0.5, at(3)], [x + long, at(3)]], THIN + 1), R.twine([[x, at(3)], [x + long, at(3)]], x + long / 2, THIN + 1),
   ];
@@ -184,7 +184,7 @@ function buildLedgerBoard(outBase) {
   const routes = sheetTours(source, SHEET).map((tour) => {
     const visits = tour.stops.map((stop) => {
       const [way, id] = stop.id.split("/"), t = threads.get(id), first = way === "clue";
-      return { id: stop.id, place: placeOf(stop), label: way === "clue" || way === "last" ? `${say(way)} ${t.title}` : t.title, locator: first ? t.planted_locator : t.payoff_locator, note: stop.note || (first ? t.surface_claim : t.textual_evidence), refs: src.refs(t.refs) };
+      return { id: stop.id, place: placeOf(stop), label: way === "clue" || way === "last" ? `${say(way)} ${t.title}` : t.title, locator: first ? t.planted_locator : t.payoff_locator, note: stop.note || (first ? t.surface_claim : t.textual_evidence), refs: src.refs(stop.refs || t.refs) };
     });
     tour.stops.slice(1).forEach((stop, i) => {
       const [from, to] = [tour.stops[i], stop].map(placeOf);

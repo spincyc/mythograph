@@ -17,9 +17,9 @@ const both = (at) => (who, options) => C.layers(who, { shared: true, ...at, ...o
 const PIT = [[172, 866], [198, 806], [248, 764], [318, 740], [410, 724], [520, 716], [640, 722], [740, 722], [830, 734], [910, 764], [950, 816], [962, 884], [956, 950], [164, 950]];
 function hell() {
   const at = { x: 430, y: 940, scale: 2.12, light: "lamp", from: [-1, -0.5] }, one = both(at), rnd = dice(17);
-  const D = one("damien-vryce", { state: "bearded", face: -1, hip: [6, -45], chest: [-8, -70], feet: [[-22, -4], [25, -7]], hands: [[-15, -46], [-25, -58]], elbows: [-1, 1], head: 10, turn: [0, 26], bare: true, belt: null });
-  const T = one("gerald-tarrant", { state: "ragged", face: 1, hip: [6, -84], chest: [29, -70], feet: [[-17, -38], [-29, -40]], turn: [52, 68], hands: [[23, -38], [45, -42]], elbows: [1, 1], knees: [-1, -1], head: 176, light: "cold", from: [0.5, -1], style: "hung" });
-  // The boots hang below the hand that holds him by the shins, and the candle ahead lights the back of each.
+  const D = one("damien-vryce", { state: "bearded", face: -1, hip: [6, -45], chest: [-8, -70], feet: [[-22, -4], [25, -7]], hands: [[2, -46], [-23, -54]], open: [null, 0], elbows: [-1, -1], head: 10, turn: [0, 26], bare: true, belt: null });
+  const T = one("gerald-tarrant", { state: "ragged", face: 1, hip: [6, -84], chest: [29, -70], feet: [[-22, -36], [-31, -42]], turn: [58, 70], hands: [[23, -38], [45, -42]], elbows: [1, 1], knees: [-1, -1], head: 176, light: "cold", from: [0.5, -1], style: "hung" });
+  // The boots hang below the arm that lies across his shins, and the candle ahead lights the back of each.
   const size = at.scale * C.LOOKS["gerald-tarrant"].s, put = ([x, y]) => [at.x + x * size, at.y + y * size], boots = T.at.legs.map(([knee, ankle], i) => {
     const a = put(ankle), k = put(knee), d = Math.hypot(a[0] - k[0], a[1] - k[1]), u = [(a[0] - k[0]) / d, (a[1] - k[1]) / d], on = (t, s) => [a[0] + u[0] * t - u[1] * s, a[1] + u[1] * t + u[0] * s];
     return f([on(-30, 7.2), on(-29, 3), on(-12, 1.6), on(0, 2.4), on(1, 4.8), on(-12, 5.8)], i ? "#6f5a48" : "#4a3d38");

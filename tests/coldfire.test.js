@@ -31,11 +31,15 @@ test("every sheet is live, drawn to the present standard, and names its books as
   assert.deepEqual(volumes.filter((v) => !told.has(v)), [], "every volume is told on some sheet");
 });
 
-test("every tour has its stops told, and every source is a printed chapter", () => {
+// What the author has said and what readers have drawn, by name and address. Everything else is a chapter of the books.
+const RESEARCH = new Set(Object.entries(require("../sources/coldfire/citations.json").sources).filter(([id]) => id.startsWith("cf-res-")).map(([, s]) => s));
+
+test("every tour has its stops told, and every source is a printed chapter or a named piece of research", () => {
   for (const id of IDS) {
     const w = world[id], sources = [...(w.geography.sources || []), ...w.books.flatMap((b) => b.sources || [])];
     assert.ok(sources.length >= 10, id);
     for (const s of sources) {
+      if (RESEARCH.has(s)) { assert.match(s, /^[^h].+, https?:/, `${id}: ${s}`); continue; }
       assert.ok(isPrintCitation(s) && !/https?:/.test(s), `${id}: ${s}`);
       assert.deepEqual(checkCitationEntry(s, { sheet: id, group: "coldfire" }), [], `${id}: ${s}`);
     }

@@ -21,8 +21,8 @@ function buildPhase(out) {
   const group = loadSourceGroup("coldfire"), { say } = sheetWords(group, SHEET), dir = resolveSheetDir(SHEET, out);
   const at = (p, name, offset = [9, 4]) => ({ at: p, offset, tier: "settlement", major: false, minZoom: 1.7, ...(name && { name }) }), told = (key, source, p, more) => ({ text: say(key), source, at: p, size: 19, ...more });
   const places = {
-    jaggonath: at([197, 342]), "the-core": at([372, 150]), "det-fae-shoppe": { ...at([443, 548], undefined, [-9, 4]), minZoom: 3.4 }, "jaggonath-plaza": at([700, 596], "The central plaza"), "det-senzeis-house": at([802, 520]), "patriarchs-chambers": at([984, 480]), "det-jaggonath-cathedral": at([960, 318], "The cathedral"),
-    "cathedral-relic-chamber": at([866, 890], "The relic chamber"), "three-moons": at([1000, 150]), "narilkas-home": at([1132, 470]), annex: at([1278, 434], undefined, [-9, 4]),
+    jaggonath: at([210, 332]), "the-core": at([372, 150]), "det-fae-shoppe": { ...at([443, 548], undefined, [-9, 4]), minZoom: 3.4 }, "jaggonath-plaza": at([700, 596], "The central plaza"), "det-senzeis-house": at([802, 520]), "patriarchs-chambers": at([958, 474], undefined, [0, 14]), "det-jaggonath-cathedral": at([1035, 340], "The cathedral"),
+    "cathedral-relic-chamber": at([866, 890], "The relic chamber"), "three-moons": at([1093, 62]), "narilkas-home": at([1132, 470]), annex: at([1278, 434], undefined, [-9, 4]),
   }, tours = {
     "street/noon": "jaggonath", "street/shop": "det-fae-shoppe", "street/siren": "jaggonath-plaza", "street/burned": "det-senzeis-house", "street/windows": "patriarchs-chambers", "street/violet": "narilkas-home", "street/dark": "annex",
     "four/sun": "cathedral-relic-chamber", "four/earth": "jaggonath-plaza", "four/tide": "three-moons", "four/night": "annex",
@@ -38,7 +38,7 @@ function buildPhase(out) {
     // Each stands against its own scene: the tide under its name, the wards beside the spire, the dark over the two in it.
     captions: [
       power("fae-solar", [140, 254]), power("fae-earth", [190, 710]), power("fae-tidal", [1000, 58]), power("fae-dark", [1284, 874]),
-      told("noon", "fae-solar", [140, 280]), told("siren", "cf-bsr-quake", [402, 312], { wrap: 10, size: 21 }), told("windows", "cf-bsr-patriarch-window", [1082, 290], { wrap: 13 }), told("tide", "cf-bsr-tides-and-death", [1000, 81]), told("violet", "narilka-lessing", [1130, 428], { wrap: 12 }), told("dark", "cf-bsr-true-night", [1322, 318], { size: 20, wrap: 14 }), told("flask", "cf-bsr-fire", [776, 866], { wrap: 11 }),
+      told("noon", "fae-solar", [140, 280]), told("siren", "cf-bsr-quake", [426, 323], { wrap: 10, size: 21 }), told("windows", "cf-bsr-patriarch-window", [1082, 290], { wrap: 13 }), told("tide", "cf-bsr-tides-and-death", [1000, 81]), told("violet", "narilka-lessing", [1130, 428], { wrap: 12 }), told("dark", "cf-bsr-true-night", [1322, 318], { size: 20, wrap: 14 }), told("flask", "cf-bsr-fire", [776, 866], { wrap: 11 }),
     ],
     figures: [],
     tints: { "fae-street": "#e6a552", "fae-four": "#5aa9dc" },

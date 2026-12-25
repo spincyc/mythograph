@@ -8,7 +8,7 @@ const C = require("./cast");
 const { STEEL, INK } = require("./common");
 const { Z, STONE, SNOW, FROST, NIGHT, mix, f, F, dim, lamp, flame, torch, drift, snowfall, shorn } = require("./utgard-castle");
 // Where names and captions stand, and no flake falls on a letter.
-const LETTERED = [[484, 634, 124, 38], [452, 726, 106, 40], [528, 794, 78, 40], [724, 624, 96, 26]];
+const LETTERED = [[484, 634, 124, 38], [452, 710, 106, 40], [492, 752, 120, 50], [724, 624, 96, 26]];
 const { group, times, dice, shade } = K;
 const { strokes, pen } = P;
 

@@ -55,7 +55,7 @@ const mountainFlame = () => { const x = PEAK[0] + 18, y = PEAK[1] + 6; return gr
 const hunter = () => C.person(like("gerald-tarrant", "veiled", { sheath: null }), { x: PEAK[0] - 4, y: PEAK[1] + 4, scale: 0.88, light: "dawn", from: [1, -0.4], hands: [[30, -88], [-10, -46]], open: [1, 0], head: -8, fine: false });
 
 // ---- the river ----
-const RIVER = [954, 392], BLOOD = "#cf4049";
+const RIVER = [954, 392], BLOOD = "#b01c28";
 const DAY = [[1, "#24325a"], [0.9, "#3a4f7c"], [0.79, "#587aa3"], [0.67, "#82a9c4"], [0.54, "#b4d0d6"], [0.38, "#e4ead6"]];
 const day = () => group(N.rings(RIVER[0], LEVEL, 196, 262, DAY, { seed: 27, frame: [-4, -4, 1404, LEVEL + 4], drift: 0.02 }), N.beams(RIVER[0], 160, 34, 58, { n: 20, from: 0, to: 360, tint: "#fff3c8", w: 2.8 }), f(P.circle(RIVER[0], 160, 26, 18), "#fffbe8"));
 function river() {
@@ -74,7 +74,7 @@ function patriarch() {
     // The water covers their legs.
     f(wet([[-66, -14], [-20, -21], [30, -20], [66, -12], [50, 6], [-52, 7]]), "#8fc7cc"), P.pen(wet([[-54, -13], [-18, -20], [30, -19], [56, -12]]), 2.4, { tint: "#f4fbf0" }), P.strokes([[[-44, -5], [-14, -6]], [[4, -8], [36, -7]], [[-24, 2], [14, 1]]].map((q) => wet(q)), 1.8, "#f4fbf0"),
     // From his open palm a thin red thread falls into the river, and the current takes it away (pp. 466-468).
-    [[[23.4, -57], [25.4, -48], [26.2, -34], [26.4, -15]], [[27.4, -15.4], [17, -12.4], [5, -13], [-9, -9.6], [-31, -11]], [[26.8, -15.8], [21, -8.6], [9, -7.4], [-3, -4], [-17, -4.6]]].map((q, i) => P.pen(wet(q), 1.5, { tint: BLOOD, press: i ? [1, 0.1] : [0.6, 0.9] })));
+    [[[23.4, -57], [25.4, -48], [26.2, -34], [26.4, -15]], [[27.4, -15.4], [17, -12.4], [5, -13], [-9, -9.6], [-31, -11]], [[26.8, -15.8], [21, -8.6], [9, -7.4], [-3, -4], [-17, -4.6]]].map((q, i) => P.pen(wet(q), 2.1, { tint: BLOOD, press: i ? [1, 0.1] : [0.6, 0.9] })).map((k) => ({ ...k, structures: k.structures.map((v) => ({ ...v, kind: "facet" })) })));
 }
 const people = () => group([[-146, -36, 0.4, "narilka-lessing", 0], [-128, -34, 0.42, "andrys-tarrant", 0], [122, -38, 0.4, "senzei-reese", 1], [142, -36, 0.38, "ian-casca", 1]].map(([a, b, s, who, flip]) => { const art = C.person(who, { x: RIVER[0] + a, y: RIVER[1] + b, scale: s, flip: Boolean(flip), light: "none", fine: false, bare: true, sheath: null }); return { lines: [], structures: art.structures.filter((q) => q.kind !== "pen").map((q) => ({ ...q, tint: "#2f4a3c" })) }; }));
 

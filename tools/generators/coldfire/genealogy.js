@@ -118,7 +118,7 @@ function buildGenealogy(out) {
       const it = stop.item_id ? byId.items.get(stop.item_id) : stop.event_id ? byId.events.get(stop.event_id) : byId.entities.get(stop.entity_id);
       if (!STOPS[stop.id]) throw Error(`${SHEET}: ${stop.id} has no place on the sheet`);
       settlements[stop.place] = { at: STOPS[stop.id], minZoom: 16, kind: "illustrated" };
-      return { id: stop.id, place: stop.place, label: stop.heading || it.title || it.name, locator: it.locator, note: stop.note || it.note || it.role_summary, refs: list.refs(it.refs) };
+      return { id: stop.id, place: stop.place, label: stop.heading || it.title || it.name, locator: stop.locator || it.locator, note: stop.note || it.note || it.role_summary, refs: list.refs(stop.refs || it.refs) };
     });
     visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; if (!passages.has(`${to}>${from}`)) passages.set(`${from}>${to}`, { from, to, via: [between(settlements[from].at, settlements[to].at)], mode: "sea" }); });
     return { name: tour.name, tint: TINT[i], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };

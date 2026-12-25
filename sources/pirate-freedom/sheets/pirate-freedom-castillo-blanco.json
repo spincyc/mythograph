@@ -22,7 +22,8 @@
     "pf-ch19",
     "pf-ch20",
     "pf-ch22",
-    "pf-ch23"
+    "pf-ch23",
+    "pf-res-charles-galley"
   ],
   "scope": {
     "theater_ids": [
@@ -105,7 +106,7 @@
   "books": [
     {
       "work_id": "pirate-freedom",
-      "limits": "The cabins stand here as they were before the carpenters in Port Royal took out the wall, and the dead of the later voyage lie below them. The cabins, the false wall and the quarterdeck follow what Chris says of them. He says little of the hold, the galley and the sail locker. The second hiding place is his own reasoning, and nobody ever sees it."
+      "limits": "The rig and the cabins stand here as Chris first finds them. In Port Royal the carpenters take out the wall, and the two yards under the bowsprit come down. The dead of the later voyage lie below. The cabins, the false wall and the quarterdeck follow what Chris says of them. He says little of the hold, the galley and the sail locker. The second hiding place is his own reasoning, and nobody ever sees it."
     }
   ],
   "tours": [
@@ -160,7 +161,13 @@
       "stops": [
         {
           "id": "wall/ship",
-          "event_id": "pf-white-ship"
+          "event_id": "pf-white-ship",
+          "note": "Chris loves her at first sight. She is low, white and slender, with two square sails under a long bowsprit. She is a galley too, for in a dead calm her crew pull long oars called sweeps. Such ships were really built. In 1676 England built two galley frigates against the corsairs of North Africa.",
+          "refs": [
+            "pf-ch15",
+            "pf-res-charles-galley"
+          ],
+          "locator": "Ch. 15, p. 148"
         },
         {
           "id": "wall/woman",
@@ -199,10 +206,12 @@
       "door": "Pete dies on guard",
       "fire": "The same deck, the evening she burns",
       "hold": "Don José, tied to a timber and dead by morning",
-      "keel": "Never found: a place about as large as a coffin"
+      "keel": "Never found: a place about as large as a coffin",
+      "sweeps": "Long oars for a dead calm"
     },
     "tells": {
-      "Estrellita and the gold, behind the cabinet": "pf-novia-reveal"
+      "Estrellita and the gold, behind the cabinet": "pf-novia-reveal",
+      "sweeps": "pf-white-ship"
     }
   }
 }
