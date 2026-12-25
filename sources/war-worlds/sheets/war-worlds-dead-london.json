@@ -1,0 +1,215 @@
+{
+  "version": 2,
+  "sheet_id": "war-worlds-dead-london",
+  "group": "war-worlds",
+  "title": "The War of the Worlds",
+  "name": "The Voice in the Empty City",
+  "subtitle": "From Putney Hill to Primrose Hill, a day and a night",
+  "kind": "View",
+  "kicker": "H. G. Wells",
+  "author": "H. G. Wells",
+  "category": "Literary & historical",
+  "companion": "war-worlds",
+  "brief": "war-worlds",
+  "reader_question": "What does he find when he walks through the empty city towards the voice?",
+  "recommended_form": "elevation",
+  "idea": "It is sunrise on Primrose Hill. In front lies the great earthwork with the dead Martians in it, and over it stands a machine with birds round its hood. Beyond the hill two more stand in Regent’s Park, and behind them all London lies without smoke, small and clear, to St. Paul’s with a hole in its dome and the two bright towers of the Crystal Palace. His way comes towards us through it, from Putney Bridge by the Exhibition Road and Baker Street, along a cry that is cut off at the bridge over the canal.",
+  "note": "For a whole day one voice calls two notes over London, and he walks towards it. This is what he sees the next morning from the hill where he meant to die.",
+  "sources": [
+    "ww-b2-ch07",
+    "ww-b2-ch08",
+    "ww-b2-ch09",
+    "ww-res-os-six-inch",
+    "ww-res-balloon-1884",
+    "ww-res-os-open"
+  ],
+  "scope": {
+    "theater_ids": [
+      "surrey-london-essex"
+    ],
+    "place_ids": [
+      "putney-hill",
+      "putney-bridge",
+      "fulham",
+      "walham-green",
+      "south-kensington",
+      "exhibition-road",
+      "hyde-park",
+      "marble-arch",
+      "baker-street-top",
+      "regents-park",
+      "park-road",
+      "canal-bridge",
+      "st-johns-wood-road",
+      "harrow-road-shelter",
+      "st-edmunds-terrace",
+      "primrose-hill",
+      "albert-terrace",
+      "langham-hotel",
+      "albert-hall",
+      "imperial-institute",
+      "brompton-road",
+      "westminster",
+      "st-pauls",
+      "st-martins-le-grand",
+      "crystal-palace"
+    ],
+    "connection_ids": [
+      "conn-dl-putney-hill-putney-bridge",
+      "conn-dl-putney-bridge-fulham",
+      "conn-dl-fulham-walham-green",
+      "conn-dl-walham-green-south-kensington",
+      "conn-dl-south-kensington-exhibition-road",
+      "conn-dl-exhibition-road-hyde-park",
+      "conn-dl-hyde-park-marble-arch",
+      "conn-dl-marble-arch-baker-street-top",
+      "conn-dl-baker-street-top-park-road",
+      "conn-dl-park-road-canal-bridge",
+      "conn-dl-canal-bridge-st-johns-wood-road",
+      "conn-dl-st-johns-wood-road-harrow-road-shelter",
+      "conn-dl-harrow-road-shelter-st-edmunds-terrace",
+      "conn-dl-st-edmunds-terrace-primrose-hill"
+    ],
+    "region_ids": [
+      "reg-dead-london"
+    ],
+    "entity_ids": [
+      "narrator",
+      "martians"
+    ],
+    "event_ids": [
+      "ev-fulham-walk",
+      "ev-dead-london",
+      "ev-marble-arch",
+      "ev-howling-giant",
+      "ev-handling-wreck",
+      "ev-cry-stops",
+      "ev-cab-shelter",
+      "ev-primrose-hill",
+      "ev-city-sunrise",
+      "ev-telegraph"
+    ],
+    "event_link_ids": [
+      "lnk-cry-sunrise",
+      "lnk-cyl7-primrose"
+    ],
+    "system_ids": [
+      "sys-ulla",
+      "sys-red-weed",
+      "sys-black-smoke",
+      "sys-tripod",
+      "sys-handling-machine",
+      "sys-flying-machine"
+    ],
+    "epistemic_thread_ids": [
+      "ep-carver-bacteria"
+    ]
+  },
+  "books": [
+    {
+      "work_id": "the-war-of-the-worlds",
+      "limits": "Everything that he names from the hill stands where it stood in the real London of the 1890s. The place of the wrecked machine and of the cabmen’s shelter are estimates. Who destroyed Westminster, and when, the book does not say.",
+      "routes": [
+        {
+          "itinerary_id": "the-war-of-the-worlds/narrator",
+          "name": "Towards the voice",
+          "major": true,
+          "time": "Thursday, Day 21, to sunrise on Friday, Day 22",
+          "note": "He leaves the artilleryman and walks into London. Far off somebody is crying, and he goes to see who.",
+          "refs": [
+            "ww-b2-ch08"
+          ]
+        }
+      ]
+    }
+  ],
+  "tours": [
+    {
+      "id": "dl-the-voice",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Towards the voice",
+      "major": true,
+      "note": "He first takes it for the city itself. It grows in every street that runs north, until he sees who it is that cries.",
+      "stops": [
+        {
+          "id": "dl-the-voice/fulham-walk",
+          "event_id": "ev-fulham-walk"
+        },
+        {
+          "id": "dl-the-voice/dead-london",
+          "event_id": "ev-dead-london"
+        },
+        {
+          "id": "dl-the-voice/marble-arch",
+          "event_id": "ev-marble-arch"
+        },
+        {
+          "id": "dl-the-voice/howling-giant",
+          "event_id": "ev-howling-giant"
+        },
+        {
+          "id": "dl-the-voice/handling-wreck",
+          "event_id": "ev-handling-wreck"
+        },
+        {
+          "id": "dl-the-voice/cry-stops",
+          "event_id": "ev-cry-stops"
+        },
+        {
+          "id": "dl-the-voice/cab-shelter",
+          "event_id": "ev-cab-shelter"
+        },
+        {
+          "id": "dl-the-voice/primrose-hill",
+          "event_id": "ev-primrose-hill"
+        },
+        {
+          "id": "dl-the-voice/city-sunrise",
+          "event_id": "ev-city-sunrise"
+        }
+      ]
+    },
+    {
+      "id": "dl-sunrise",
+      "work_id": "the-war-of-the-worlds",
+      "name": "On the hill",
+      "note": "He goes up to be killed. What he finds there others have found in the night, and the news is already in Paris.",
+      "stops": [
+        {
+          "id": "dl-sunrise/telegraph",
+          "event_id": "ev-telegraph"
+        },
+        {
+          "id": "dl-sunrise/primrose-hill",
+          "event_id": "ev-primrose-hill"
+        },
+        {
+          "id": "dl-sunrise/city-sunrise",
+          "event_id": "ev-city-sunrise"
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "cry-1": "“Ulla, ulla, ulla, ulla”",
+      "cut": "Here the cry is cut off",
+      "first-hearing": "Here he hears it first",
+      "bridge": "Red weed on Putney Bridge",
+      "fire": "A terrace on fire",
+      "bus": "A bus overturned",
+      "sofa": "He sleeps behind the bar",
+      "wreck": "It ran into a house",
+      "shelter": "He hides until long past midnight",
+      "one-that-cried": "The one that cried",
+      "silent": "The silent one",
+      "dead": "Nearly fifty, all dead",
+      "flying": "The flying-machine",
+      "westminster": "Westminster, in ruins",
+      "hole": "A hole in St. Paul’s",
+      "palace": "Crystal Palace, like two silver rods",
+      "telegraph": "From here Paris was told",
+      "him": "He had come here to die"
+    }
+  }
+}

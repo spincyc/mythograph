@@ -3,17 +3,17 @@
   "sheet_id": "war-worlds-sheen",
   "group": "war-worlds",
   "title": "The War of the Worlds",
-  "name": "Ruined House at Sheen",
-  "subtitle": "Fifteen days beside the fifth crater",
+  "name": "The House on the Edge of the Pit",
+  "subtitle": "Fifteen days at Sheen",
   "kicker": "H. G. Wells",
   "author": "H. G. Wells",
   "category": "Literary & historical",
   "companion": "war-worlds",
   "brief": "war-worlds",
-  "reader_question": "How did two trapped fugitives survive right on the rim of an active Martian crater?",
-  "idea": "The ruined house at Sheen lies cut open beside the pit that has swallowed its garden. A tripod stands over the rim. In the wall is one slit, with two small men behind it, and a steel arm reaches for the coal cellar.",
+  "reader_question": "How do two men live for two weeks within reach of the Martians without being seen?",
   "recommended_form": "elevation",
-  "note": "Vertical cross-section joins the ruined brick villa, coal cellar, and food shelves directly to the deep crater pit outside.",
+  "idea": "The buried house is cut open at the very edge of the pit. Kitchen, scullery, pantry and coal cellar lie in a row in the dark, and all the light there is comes from the pit through one hole in the wall. Through that hole the curate has just been dragged out. Now a tentacle of the handling-machine feels its way back in, along the same track and through the scullery, to the coal cellar where the narrator lies under the coal.",
+  "note": "The fifth cylinder falls on the house next door. What is left of this one hangs over the pit, with earth heaped upon it, and nobody outside knows that there are two men in it.",
   "sources": [
     "ww-b2-ch01",
     "ww-b2-ch02",
@@ -71,29 +71,43 @@
       "cust-sheen-pantry"
     ],
     "system_ids": [
+      "sys-cylinder",
       "sys-handling-machine",
-      "sys-red-weed",
-      "sys-tripod"
+      "sys-digging-machine",
+      "sys-tripod",
+      "sys-red-weed"
+    ],
+    "event_ids": [
+      "ev-cyl5-sheen",
+      "ev-sheen-watch",
+      "ev-sheen-first-man",
+      "ev-sheen-tunnel",
+      "ev-sheen-gunfire",
+      "ev-curate-death",
+      "ev-coal-cellar",
+      "ev-sheen-stillness",
+      "ev-sheen-escape"
+    ],
+    "relationship_ids": [
+      "rel-narrator-curate",
+      "rel-martians-curate"
     ]
   },
   "books": [
     {
       "id": "war-worlds-sheen-siege",
       "work_id": "the-war-of-the-worlds",
-      "title": "Ruined House at Sheen",
+      "title": "The House on the Edge of the Pit",
       "unit": "episode",
       "series": "The War of the Worlds",
-      "limits": "Book II, Chapters 1-6 interior cutaway across fifteen days.",
+      "limits": "The book names the rooms and says which opens into which. How large they are, and on which side each lies, it leaves open.",
       "routes": [
         {
           "itinerary_id": "the-war-of-the-worlds/narrator",
-          "name": "Narrator in the Ruined House",
+          "name": "The narrator in the house",
           "major": true,
-          "aliases": [
-            "Sheen fugitive"
-          ],
-          "time": "Day 4 midnight through Day 19 emergence",
-          "note": "Moves between peep-hole, utility rooms, coal cellar, and rubble crest inside the crater ruin.",
+          "time": "Monday night of Day 4 to Tuesday, Day 19",
+          "note": "From the kitchen to the hole and back into the dark, then under the coal, and at last out over the ruin.",
           "refs": [
             "ww-b2-ch01",
             "ww-b2-ch02",
@@ -103,13 +117,10 @@
         },
         {
           "itinerary_id": "the-war-of-the-worlds/curate",
-          "name": "The Curate in the Ruined House",
+          "name": "The curate in the house",
           "major": true,
-          "aliases": [
-            "Trapped curate"
-          ],
-          "time": "Day 4 midnight through Day 9 capture",
-          "note": "Paces between pantry wine, peep-hole panic, and the copper boiler until the final strike.",
+          "time": "Monday night of Day 4 to Sunday, Day 13",
+          "note": "From the pantry to the hole and back, until he walks into the kitchen crying aloud.",
           "refs": [
             "ww-b2-ch01",
             "ww-b2-ch02",
@@ -122,32 +133,104 @@
       ]
     }
   ],
+  "tours": [
+    {
+      "id": "sh-fifteen-days",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Fifteen days",
+      "major": true,
+      "note": "From the green flash to the empty pit. At first they fight for a place at the hole. Later one of them would give much not to have looked.",
+      "stops": [
+        {
+          "id": "sh-fifteen-days/cyl5-sheen",
+          "event_id": "ev-cyl5-sheen"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-watch",
+          "event_id": "ev-sheen-watch"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-first-man",
+          "event_id": "ev-sheen-first-man"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-tunnel",
+          "event_id": "ev-sheen-tunnel"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-gunfire",
+          "event_id": "ev-sheen-gunfire"
+        },
+        {
+          "id": "sh-fifteen-days/curate-death",
+          "event_id": "ev-curate-death"
+        },
+        {
+          "id": "sh-fifteen-days/coal-cellar",
+          "event_id": "ev-coal-cellar"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-stillness",
+          "event_id": "ev-sheen-stillness"
+        },
+        {
+          "id": "sh-fifteen-days/sheen-escape",
+          "event_id": "ev-sheen-escape"
+        }
+      ]
+    },
+    {
+      "id": "sh-ninth-day",
+      "work_id": "the-war-of-the-worlds",
+      "name": "The ninth day",
+      "note": "It begins with a man who wants to bear witness, and ends with a hand of steel on the latch of a coal cellar.",
+      "stops": [
+        {
+          "id": "sh-ninth-day/curate-death",
+          "event_id": "ev-curate-death",
+          "label": "The blow",
+          "locator": "Book II, Ch. 4",
+          "note": "The curate walks towards the pit, and calls out that he must bear his witness. The narrator takes the meat chopper from the wall and overtakes him halfway across the kitchen. He turns the blade back and strikes. The curate falls headlong and lies still.",
+          "refs": [
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "id": "sh-ninth-day/curate-dragged",
+          "event_id": "ev-curate-death",
+          "label": "What is dragged to the hole",
+          "locator": "Book II, Ch. 4",
+          "note": "A handling-machine comes slowly across the hole, with the face of a Martian behind its glass. A long tentacle feels its way in. From the coal cellar the narrator hears a heavy body dragged over the kitchen floor. He knows too well what it is.",
+          "refs": [
+            "ww-b2-ch04"
+          ]
+        },
+        {
+          "id": "sh-ninth-day/coal-cellar",
+          "event_id": "ev-coal-cellar"
+        }
+      ]
+    }
+  ],
   "wording": {
     "captions": {
-      "way-to-villa": "Approaches along the unburned street before impact",
-      "way-to-garden": "Crosses the dark street into the white house yard",
-      "way-to-kitchen": "Enters the house before the crater existed",
-      "fifth-cylinder": "Fifth Cylinder",
-      "smelter": "Smelter",
-      "aluminium-bars": "Aluminium Bars",
-      "clinker-mound": "Clinker Mound",
-      "handling-machine": "Handling-Machine",
-      "deserted-tripod": "Deserted Tripod",
-      "pale-green-dresser": "Pale-Green Dresser",
-      "meat-chopper": "Meat-Chopper",
-      "oven-handle": "Oven Handle",
-      "washing-copper": "Washing Copper",
-      "rain-water-pump": "Rain-Water Pump",
-      "two-foot-dig": "Two-Foot Dig",
-      "cellar-stairs": "Cellar Stairs",
-      "cellar-latch": "Cellar Latch",
-      "coal-heap": "Coal Heap",
-      "six-foot-wall": "Six-Foot Wall",
-      "larder-shelves": "Larder Shelves",
-      "title-fifth-cylinder-crater": "Fifth Cylinder Crater",
-      "title-ruined-white-house": "Ruined White House",
-      "title-cellar-pantry": "Cellar & Pantry",
-      "title-escape-crest": "Escape Crest"
+      "hole": "All the light there is",
+      "cylinder": "The fifth cylinder, thirty yards across",
+      "deserted-tripod": "Deserted, on the far edge",
+      "handling-machine": "Handling-machine",
+      "bars": "Aluminium out of clay",
+      "kitchen": "Kitchen",
+      "scullery": "Scullery",
+      "pantry": "Pantry",
+      "coal-cellar": "Coal cellar",
+      "pump": "The pump that creaks",
+      "dig": "Two feet, and no farther",
+      "chopper": "The meat chopper hung here",
+      "boot": "It touches the heel of his boot",
+      "garden": "Onions, bulbs and carrots",
+      "weed": "On the fourteenth day the red weed shuts the hole",
+      "track": "Along this track the curate was dragged to the hole"
     }
-  }
+  },
+  "scale_label": "Five feet are marked under the coal cellar; the pit lies farther off"
 }

@@ -3,25 +3,23 @@
   "sheet_id": "war-worlds",
   "group": "war-worlds",
   "title": "The War of the Worlds",
-  "name": "Surrey, London & the Blackwater",
-  "subtitle": "Martian landings and five escape routes",
+  "name": "Ink on the Chart",
+  "subtitle": "Surrey, London and the sea, one morning in June",
   "kicker": "H. G. Wells",
   "author": "H. G. Wells",
   "category": "Literary & historical",
   "companion": "war-worlds",
   "brief": "war-worlds",
-  "reader_question": "How did ten Martian cylinders push survivors from Surrey across London to the Essex coast?",
-  "idea": "The Thames winds from the sand pits of Horsell Common through London to the open sea. Red names mark where the cylinders fall. The narrator’s way runs by Leatherhead and Shepperton to Primrose Hill, his brother’s by High Barnet and Chelmsford to the coast, where the Thunder Child burns.",
+  "reader_question": "What would one have seen from a balloon over London on that Monday morning, and where were the two brothers?",
   "recommended_form": "land",
-  "note": "Real southern England coastlines, rail towns, and hills anchor all five retreat paths, with the Ostend crossing continuing offstage beyond Foulness.",
+  "idea": "London lies far below in the blue June morning, with the sea and the edge of the world behind it. Every road to the north and east is stippled black with people. In the southwest the Black Smoke has run together over the valleys like ink flung on a chart, and it creeps along the Thames into the town. Four green stars have fallen, and three rings wait for the nights to come. On the rim of the balloon’s car lies a field-glass, and each eyepiece has found one of the two brothers.",
+  "note": "On the fourth day of the war Wells asks his reader to hang in a balloon above London, and this is what is seen from there. North is at the top, and the miles shrink towards the horizon. The roads, rivers and hills are the real ones. People and machines are far too large for the country, but they keep one measure: every speck is somebody, and the machines stand among them a hundred feet high. The field-glass on the rim of the car has found both brothers on that same day.",
   "sources": [
-    "ww-epigraph",
     "ww-b1-ch01",
     "ww-b1-ch02",
     "ww-b1-ch03",
     "ww-b1-ch04",
     "ww-b1-ch05",
-    "ww-b1-ch06",
     "ww-b1-ch07",
     "ww-b1-ch08",
     "ww-b1-ch09",
@@ -34,15 +32,12 @@
     "ww-b1-ch16",
     "ww-b1-ch17",
     "ww-b2-ch01",
-    "ww-b2-ch06",
+    "ww-b2-ch02",
     "ww-b2-ch07",
     "ww-b2-ch08",
     "ww-b2-ch09",
-    "ww-b2-ch10",
-    "ww-res-serial",
-    "ww-res-hughes",
-    "ww-res-wells-auto",
-    "ww-res-polyphemus"
+    "ww-res-balloon-1884",
+    "ww-res-os-open"
   ],
   "scope": {
     "theater_ids": [
@@ -60,7 +55,10 @@
       "addlestone",
       "chertsey",
       "byfleet",
+      "byfleet-golf-links",
+      "st-georges-hill",
       "weybridge",
+      "shepperton-lock",
       "shepperton",
       "walton",
       "halliford",
@@ -92,8 +90,10 @@
       "chelmsford",
       "tillingham",
       "blackwater-estuary",
+      "off-blackwater",
       "foulness",
-      "ostend"
+      "ostend",
+      "balloon"
     ],
     "connection_ids": [
       "conn-ottershaw-horsell",
@@ -133,7 +133,11 @@
       "conn-ongar-chelmsford",
       "conn-chelmsford-tillingham",
       "conn-tillingham-blackwater",
-      "conn-blackwater-ostend"
+      "conn-blackwater-ostend",
+      "conn-blackwater-off",
+      "conn-horsell-maybury",
+      "conn-weybridge-walton",
+      "conn-shepperton-putney"
     ],
     "region_ids": [
       "reg-woking-horsell",
@@ -161,8 +165,9 @@
       "martians"
     ],
     "system_ids": [
-      "sys-heat-ray",
+      "sys-cylinder",
       "sys-black-smoke",
+      "sys-heat-ray",
       "sys-red-weed",
       "sys-tripod",
       "sys-thunder-child"
@@ -175,6 +180,25 @@
       "road-portsmouth",
       "road-leatherhead",
       "road-ostend-steamer-crossing"
+    ],
+    "event_ids": [
+      "ev-cyl1-impact",
+      "ev-cyl2-impact",
+      "ev-cyl3-tripods",
+      "ev-cyl4-bushey",
+      "ev-cyl5-sheen",
+      "ev-cyl6-wimbledon",
+      "ev-cyl7-primrose",
+      "ev-st-georges-hill",
+      "ev-halliford-smoke",
+      "ev-london-alarm",
+      "ev-barnet-crossing",
+      "ev-balloon-monday",
+      "ev-leatherhead-falls"
+    ],
+    "calendar_seam_ids": [
+      "seam-cyl2-name",
+      "seam-two-stars-one-night"
     ]
   },
   "books": [
@@ -184,16 +208,13 @@
       "title": "The War of the Worlds",
       "unit": "book",
       "series": "The War of the Worlds",
-      "limits": "All 28 units spanning Surrey, London, and the Blackwater coast.",
+      "limits": "The crowds, the smoke and the machines are shown as on Monday morning. How far the smoke reached the book says in a few names. Here it is poured over the real heights from there, and it spares Halliford, Hampton Court and Bushey Park, as it does in the book. The ways of the two brothers are painted as far as they have come. Where the last three cylinders fell the book does not say.",
       "routes": [
         {
           "itinerary_id": "the-war-of-the-worlds/narrator",
           "major": true,
-          "aliases": [
-            "Philosophical writer"
-          ],
-          "time": "Pre-landing vigil through Day 21+ return",
-          "note": "Unbroken arc from Ottershaw across Surrey, Sheen, and Dead London back to Maybury Hill.",
+          "time": "The nights before the landing to about Day 29",
+          "note": "From Ottershaw through Surrey and Sheen into the empty city, and home to Maybury.",
           "refs": [
             "ww-b1-ch01",
             "ww-b1-ch12",
@@ -210,11 +231,8 @@
         {
           "itinerary_id": "the-war-of-the-worlds/curate",
           "major": true,
-          "aliases": [
-            "Weybridge curate"
-          ],
-          "time": "Day 3 Walton meeting through Day 9 Sheen capture",
-          "note": "Refuses calm survival from Weybridge to Sheen, collapsing inside the crater ruin.",
+          "time": "Day 3 to Day 13",
+          "note": "From his burnt church at Weybridge to the house at Sheen.",
           "refs": [
             "ww-b1-ch13",
             "ww-b1-ch15",
@@ -228,24 +246,135 @@
       ]
     }
   ],
+  "tours": [
+    {
+      "id": "ww-ink",
+      "work_id": "the-war-of-the-worlds",
+      "name": "The ink",
+      "major": true,
+      "note": "How the smoke comes down in the dusk of Sunday, how London wakes and leaves, and what all this looks like from above.",
+      "stops": [
+        {
+          "id": "ww-ink/halliford-smoke",
+          "event_id": "ev-halliford-smoke",
+          "note": "Black hills rise in the dusk over Sunbury and Walton. They sink and run down into the valleys, poured here over the real ground. The white ring is the empty house where the narrator and the curate are shut in, on an island of daylight.",
+          "locator": "Book I, Ch. 15; Book II, Ch. 1",
+          "refs": [
+            "ww-b1-ch15",
+            "ww-b2-ch01",
+            "ww-res-os-open"
+          ]
+        },
+        {
+          "id": "ww-ink/london-alarm",
+          "event_id": "ev-london-alarm",
+          "note": "Newsboys cry that London is in danger of suffocation, and at dawn the streets fill. The brother leaves his lodgings near Regent’s Park. At Chalk Farm he struggles in vain for a train. He takes a bicycle and follows the gold line.",
+          "locator": "Book I, Ch. 14, 16",
+          "refs": [
+            "ww-b1-ch14",
+            "ww-b1-ch16"
+          ]
+        },
+        {
+          "id": "ww-ink/barnet-crossing",
+          "event_id": "ev-barnet-crossing",
+          "note": "The gold line ends where a lane comes out upon the Great North Road. The brother leads the pony, and at the corner he stops. The black road is a stream of people, all rushing northward, and beside it a villa burns.",
+          "locator": "Book I, Ch. 16",
+          "refs": [
+            "ww-b1-ch16"
+          ]
+        },
+        {
+          "id": "ww-ink/balloon-monday",
+          "event_id": "ev-balloon-monday",
+          "note": "Each dot is one of six million people, without order and without a goal. Over Richmond and Wimbledon it is as if a monstrous pen had flung ink upon the chart. Readers knew such views. The Graphic had printed London from a balloon in 1884.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17",
+            "ww-res-balloon-1884"
+          ]
+        },
+        {
+          "id": "ww-ink/two-brothers",
+          "event_id": "ev-balloon-monday",
+          "heading": "Two brothers in a field-glass",
+          "note": "The same morning, close up. In the empty house at Halliford the smoke keeps the narrator in. He has gone to the schoolroom with its globes to be alone, and the curate comes after him. On the lane to Barnet his brother leads the pony. Neither has news of the other.",
+          "locator": "Book I, Ch. 16; Book II, Ch. 1",
+          "refs": [
+            "ww-b1-ch16",
+            "ww-b2-ch01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ww-stars",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Seven stars",
+      "note": "They fall night after night, and most of them a little nearer to London. A star is a cylinder that has come down by Monday morning, and a ring is one that has yet to fall.",
+      "stops": [
+        {
+          "id": "ww-stars/cyl1-impact",
+          "event_id": "ev-cyl1-impact"
+        },
+        {
+          "id": "ww-stars/cyl2-impact",
+          "event_id": "ev-cyl2-impact"
+        },
+        {
+          "id": "ww-stars/cyl3-tripods",
+          "event_id": "ev-cyl3-tripods",
+          "note": "Pyrford Church strikes midnight behind him, and a thread of green fire falls into the field on his left. Then the lightning shows a thing on three legs, higher than many houses, that strides over the young pines.",
+          "locator": "Book I, Ch. 10",
+          "refs": [
+            "ww-b1-ch10"
+          ],
+          "heading": "The third cylinder"
+        },
+        {
+          "id": "ww-stars/cyl4-bushey",
+          "event_id": "ev-cyl4-bushey"
+        },
+        {
+          "id": "ww-stars/cyl5-sheen",
+          "event_id": "ev-cyl5-sheen",
+          "note": "On the morning of this sheet the ring is still empty. That night the fifth cylinder falls right into the first house that the narrator and the curate have searched at Sheen, and buries them in the ruins of the next.",
+          "locator": "Book II, Ch. 1, 2",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02"
+          ]
+        },
+        {
+          "id": "ww-stars/cyl6-wimbledon",
+          "event_id": "ev-cyl6-wimbledon",
+          "note": "The brother keeps watch beside the chaise in a meadow near East Barnet, and sees the green flash of it far beyond the hills. It falls on Monday night, as the fifth does.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        },
+        {
+          "id": "ww-stars/cyl7-primrose",
+          "event_id": "ev-cyl7-primrose"
+        }
+      ]
+    }
+  ],
   "wording": {
     "captions": {
-      "to-ostend": "to Ostend →",
-      "title-thames-estuary": "Thames Estuary",
-      "title-north-sea": "North Sea",
-      "title-river-thames": "River Thames",
-      "title-tidal-thames": "Tidal Thames",
-      "title-surrey": "Surrey",
-      "title-essex": "Essex",
-      "title-kent": "Kent",
-      "title-hertfordshire": "Hertfordshire",
-      "title-london": "London",
-      "title-north-downs": "North Downs",
-      "title-epping-forest": "Epping Forest",
-      "title-cylinder-1-landing": "Cylinder 1 · Landing ↓",
-      "title-cylinder-5-fifth-crater": "Cylinder 5 · Fifth crater ↓",
-      "title-cylinder-7-bacteria-end": "Cylinder 7 · Bacteria end",
-      "title-hms-thunder-child": "HMS Thunder Child"
+      "crowd": "Six million people, without a goal",
+      "smoke": "The Black Smoke",
+      "hills": "The Martians, going to and fro",
+      "in-halliford": "The narrator, shut in by the smoke",
+      "at-barnet": "His brother, on the road north",
+      "tonight": "Where the green rings are, stars will fall"
+    },
+    "tells": {
+      "in-halliford": "ev-halliford-smoke",
+      "at-barnet": "ev-barnet-crossing",
+      "crowd": "ev-barnet-crossing",
+      "hills": "sys-tripod"
     }
   }
 }

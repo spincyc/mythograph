@@ -1,0 +1,205 @@
+{
+  "version": 2,
+  "sheet_id": "war-worlds-thunder-child",
+  "group": "war-worlds",
+  "title": "The War of the Worlds",
+  "name": "One in the River, Two at Sea",
+  "subtitle": "The Thames at Shepperton on Sunday, the sea off the Blackwater on Wednesday",
+  "kind": "Scene",
+  "kicker": "H. G. Wells",
+  "author": "H. G. Wells",
+  "category": "Literary & historical",
+  "companion": "war-worlds",
+  "brief": "war-worlds",
+  "reader_question": "How tall are the Martians’ machines, and how do people bring them down?",
+  "recommended_form": "elevation",
+  "idea": "One waterline runs across the whole sheet. On the left it is the Thames at Shepperton, which hardly reaches the knees of the machines, and one of them reels without a head towards the church tower. On the right it has become the open sea, which nearly covers their legs, and the Thunder Child drives burning at the second of three, before the crowded rail of the paddle steamer.",
+  "note": "On the left the Thames between Weybridge and Shepperton, on the right the sea off Essex. The machines in the river and in the sea, and the measure beside them, are drawn at one scale. What is far off is smaller, and the ram comes towards us. The narrator and his brother each see a Martian fall, three days and nearly seventy miles apart, and neither knows of the other.",
+  "sources": [
+    "ww-b1-ch12",
+    "ww-b1-ch15",
+    "ww-b1-ch17",
+    "ww-res-os-six-inch",
+    "ww-res-polyphemus",
+    "ww-res-ram",
+    "ww-res-shepperton-church"
+  ],
+  "scope": {
+    "theater_ids": [
+      "surrey-london-essex"
+    ],
+    "place_ids": [
+      "weybridge",
+      "shepperton-lock",
+      "shepperton",
+      "shepperton-church",
+      "st-georges-hill",
+      "blackwater-estuary",
+      "off-blackwater",
+      "paddle-steamer-deck",
+      "foulness"
+    ],
+    "entity_ids": [
+      "narrator",
+      "artilleryman",
+      "narrator-brother",
+      "miss-elphinstone",
+      "mrs-elphinstone",
+      "hms-thunder-child-crew",
+      "martians"
+    ],
+    "relationship_ids": [
+      "rel-thunder-child-martians"
+    ],
+    "event_ids": [
+      "ev-shepperton-kill",
+      "ev-shepperton-boil",
+      "ev-st-georges-hill",
+      "ev-steamer",
+      "ev-thunder-child",
+      "ev-thunder-child-wreck",
+      "ev-flying-shape"
+    ],
+    "event_link_ids": [
+      "lnk-shepperton-blackwater"
+    ],
+    "system_ids": [
+      "sys-tripod",
+      "sys-heat-ray",
+      "sys-black-smoke",
+      "sys-hidden-guns",
+      "sys-thunder-child",
+      "sys-paddle-steamer",
+      "sys-flying-machine"
+    ],
+    "item_ids": [
+      "itm-brass-cowl"
+    ],
+    "custody_chain_ids": [
+      "cust-thunder-child"
+    ]
+  },
+  "books": [
+    {
+      "work_id": "the-war-of-the-worlds",
+      "limits": "The book gives one height, a hundred feet. The length of the ram is that of the one real ship of her kind. How deep the sea is where they meet is reckoned from what the brother sees: their legs are almost covered."
+    }
+  ],
+  "tours": [
+    {
+      "id": "tc-two-waters",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Sunday on the river, Wednesday at sea",
+      "major": true,
+      "note": "The narrator sees one die from the water of the Thames. Three days later his brother sees two go down from the deck of a steamer.",
+      "stops": [
+        {
+          "id": "tc-two-waters/shepperton-kill",
+          "event_id": "ev-shepperton-kill"
+        },
+        {
+          "id": "tc-two-waters/shepperton-boil",
+          "event_id": "ev-shepperton-boil"
+        },
+        {
+          "id": "tc-two-waters/steamer",
+          "event_id": "ev-steamer"
+        },
+        {
+          "id": "tc-two-waters/thunder-child",
+          "event_id": "ev-thunder-child",
+          "note": "Three Martians come along the coast from Foulness and wade out after the ships. The ram drives at them without a shot, until the ray goes through her side like a white-hot rod through paper. She cuts the first down all the same.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        },
+        {
+          "id": "tc-two-waters/thunder-child-wreck",
+          "event_id": "ev-thunder-child-wreck"
+        },
+        {
+          "id": "tc-two-waters/flying-shape",
+          "event_id": "ev-flying-shape",
+          "note": "Look up. In deep twilight the captain cries out and points: something flat and broad rushes up into the western sky, sweeps round and is gone. And as it flies it rains down darkness upon the land.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tc-how-one-falls",
+      "work_id": "the-war-of-the-worlds",
+      "name": "What it takes",
+      "note": "Four are brought down in the whole book, and one of those gets up again. It takes a lucky shell, or a ship that does not turn away.",
+      "stops": [
+        {
+          "id": "tc-how-one-falls/shepperton-kill",
+          "event_id": "ev-shepperton-kill",
+          "note": "Six guns at close range, and luck. Three shells burst too early, and the hood turns just in time to meet the fourth. After that nobody steers. The real tower that it runs into is of brick, from about 1710, and still stands.",
+          "locator": "Book I, Ch. 12",
+          "refs": [
+            "ww-b1-ch12",
+            "ww-res-shepperton-church",
+            "ww-res-os-six-inch"
+          ]
+        },
+        {
+          "id": "tc-how-one-falls/st-georges-hill",
+          "event_id": "ev-st-georges-hill",
+          "note": "A shell in the leg is not enough. The others burn the battery and stand guard for half an hour, while the driver repairs his machine. From this night on they send the black smoke ahead, and no gun gets such a chance again.",
+          "locator": "Book I, Ch. 15",
+          "refs": [
+            "ww-b1-ch15"
+          ]
+        },
+        {
+          "id": "tc-how-one-falls/thunder-child",
+          "event_id": "ev-thunder-child",
+          "note": "She holds her fire, and they let her come, for they do not know what she is. Her one real sister was HMS Polyphemus of 1881, 240 feet long and almost awash. Wells added a funnel, high upperworks and guns.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17",
+            "ww-res-polyphemus",
+            "ww-res-ram"
+          ]
+        },
+        {
+          "id": "tc-how-one-falls/thunder-child-wreck",
+          "event_id": "ev-thunder-child-wreck",
+          "note": "The ray finds her a hundred yards short, and she blows up. But so much iron does not stop at once. The second falls to a ship that is already dead.",
+          "locator": "Book I, Ch. 17",
+          "refs": [
+            "ww-b1-ch17"
+          ]
+        }
+      ]
+    }
+  ],
+  "wording": {
+    "captions": {
+      "river": "The Thames, Sunday at noon",
+      "sea": "The open sea, late on Wednesday",
+      "height": "A hundred feet",
+      "person": "A man, to the same scale",
+      "narrator": "The narrator, in the river",
+      "guns": "Six guns nobody knew of",
+      "no-head": "It runs on without a head",
+      "ram": "HMS Thunder Child comes towards us, 240 feet long",
+      "first": "The first, cut down",
+      "second": "The second",
+      "third": "The third, lost in the steam",
+      "brother": "The brother at the rail"
+    },
+    "tells": {
+      "guns": "sys-hidden-guns",
+      "no-head": "shepperton-church",
+      "first": "tc-two-waters/thunder-child",
+      "second": "tc-two-waters/thunder-child-wreck",
+      "third": "third-martian-at-sea",
+      "brother": "tc-two-waters/steamer"
+    }
+  }
+}

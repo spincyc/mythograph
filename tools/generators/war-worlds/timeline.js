@@ -1,616 +1,75 @@
-// Pure visual timeline renderer for war-worlds-timeline (timeline:braid).
-// Reads 100% of events, eras, tracks, spans, links, calendar seams,
-// frame interruptions, presets, citations, and 4 timeline tours strictly
-// from sources/war-worlds/ via ./common.js. Holds ONLY visual piecewise
-// scale geometry, track order/tints/sublabels, link routing, zoom tiers,
-// preset view parameters, actor/route palettes, and region camera boxes.
+// Three Weeks under One Moon: the whole of The War of the Worlds as one country under one sky. It begins in the dusk of a Friday on
+// Horsell Common and ends in the sunrise on Primrose Hill; the moon of every night is in the sky, seven green stars come down, and
+// below the ground lie the fifteen days in the house at Sheen.
+// Names, dates, notes and citations come from sources/war-worlds. The sky is in timeline-air.js, the land in timeline-land.js, the
+// house in timeline-house.js, and what happens in timeline-acts.js. Machines, ship and people are the cast of the set (cast.js).
 "use strict";
 
 const path = require("node:path");
-const { weigh } = require("../../kit/write");
-const {
-  getGroup,
-  getSheet,
-  resolveSheetDir,
-  buildSourceIndex,
-  scopeFilter,
-  writeJSON,
-  writeStage,
-  curly,
-  sheetTours,
-} = require("./common");
-const { sheetWords, tagSheet } = require("../../kit/source");
+const K = require("../../kit/shapes");
+const { tidy, merge, lean, weigh, faults, writeJSON } = require("../../kit/write");
+const { sheetWords, tagSheet, sheetBooks } = require("../../kit/source");
+const { getGroup, getSheet, resolveSheetDir, buildSourceIndex, sheetTours, writeStage } = require("./common");
+const { scene, TINT } = require("./timeline-scene");
+const A = require("./timeline-air");
 
-const SHEET_ID = "war-worlds-timeline";
-const { say } = sheetWords(getGroup(), SHEET_ID);
+const SHEET = "war-worlds-timeline";
 
-// ── Visual Piecewise Scale Geometry (1400 x 960 plate) ──────────────────────
-const SCALE_CHROME = {
-  unit: "day",
-  xLeft: 168,
-  xRight: 1368,
-  breakGap: 18,
-};
+const slim = (part) => merge(lean(part, { off: 0.26, under: 420 }), { crisp: 0, reach: 0.2, tiny: 1, back: 1500 });
 
-// Sub-segments allocate generous horizontal breathing room to dense Days 1-6,
-// smoothly space Days 7-18 in Sheen and Days 19-27 aftermath, and draw explicit
-// // scale breaks isolating the 1894 prelude and +6-year Epilogue columns.
-const SCALE_SEGMENTS = [
-  { id: "prelude-epi", t0: -10.8, t1: -9.2, weight: 0.76, mode: "linear" },
-  { id: "prelude-1894", t0: -9.2, t1: -7.8, weight: 0.76, mode: "linear", breakAfter: true },
-  { id: "prelude-watch", t0: -7.8, t1: 0.5, weight: 1.54, mode: "linear" },
-  { id: "surrey-day12", t0: 0.5, t1: 2.15, weight: 2.65, mode: "linear" },
-  { id: "surrey-day23", t0: 2.15, t1: 4.0, weight: 1.75, mode: "linear" },
-  { id: "exodus-days", t0: 4.0, t1: 7.2, weight: 2.95, mode: "linear" },
-  { id: "sheen-days", t0: 7.2, t1: 19.0, weight: 1.95, mode: "linear" },
-  { id: "aftermath-climax", t0: 19.0, t1: 21.8, weight: 1.72, mode: "linear" },
-  { id: "aftermath-recovery", t0: 21.8, t1: 27.2, weight: 1.12, mode: "linear", breakAfter: true },
-  { id: "epilogue-frame", t0: 27.2, t1: 30.4, weight: 1.08, mode: "linear" },
-];
-
-// Uniform major ticks aligned to exact era-boundary hairlines (Day 1=0.5, Day 4=4.0, Day 19=19.0).
-const AXIS_TICKS = [
-  { t: -8.5, segment: "prelude-1894", label: "1894", major: true },
-  { t: -6.0, segment: "prelude-watch", label: say("day-10"), major: true },
-  { t: 0.5, segment: "surrey-day12", label: "Day 1", major: true },
-  { t: 2.0, segment: "surrey-day12", label: "Day 2", major: true },
-  { t: 3.3, segment: "surrey-day23", label: "Day 3", major: true },
-  { t: 4.0, segment: "exodus-days", label: "Day 4", major: true },
-  { t: 5.0, segment: "exodus-days", label: "Day 5", major: true },
-  { t: 6.65, segment: "exodus-days", label: "Day 6", major: true },
-  { t: 13.0, segment: "sheen-days", label: "Day 13", major: true },
-  { t: 19.0, segment: "aftermath-climax", label: "Day 19", major: true },
-  { t: 21.2, segment: "aftermath-climax", label: "Day 21", major: true },
-  { t: 25.5, segment: "aftermath-recovery", label: say("day-25"), major: true },
-  { t: 29.6, segment: "epilogue-frame", label: say("6-yrs"), major: true },
-];
-
-// Visual lane order places sheen-captivity immediately beneath narrator-surrey
-// so the narrator ribbon visibly braids down into Sheen and back out on Day 19.
-const TRACK_ORDER = [
-  "martian-advance",
-  "narrator-surrey",
-  "sheen-captivity",
-  "brother-exodus",
-];
-
-// Mid-bright cartographic pigments keep strong legibility in both parchment and dark relief.
-const TRACK_VISUAL = {
-  "martian-advance": { sublabel: say("cylinders-1-7"), ribbonLabel: "Martians", kind: "realm", weight: 1.15, tint: "#cf5b43" },
-  "narrator-surrey": { sublabel: say("woking-thames"), ribbonLabel: "Narrator", kind: "realm", weight: 1.60, tint: "#4690a3" },
-  "sheen-captivity": { sublabel: say("days-5-19-siege"), ribbonLabel: "Sheen", kind: "thread", weight: 0.92, tint: "#c15f6d" },
-  "brother-exodus": { sublabel: say("london-foulness"), ribbonLabel: "Brother", kind: "thread", weight: 0.85, tint: "#d48236" },
-};
-
-const SPAN_KIND_MAP = {
-  campaign: "era",
-  journey: "voyage",
-  captivity: "exile",
-  ecology: "era",
-  aftermath: "location",
-};
-
-const EVENT_KIND_MAP = {
-  frame: "milestone",
-  astronomy: "discovery",
-  observation: "discovery",
-  context: "milestone",
-  landing: "apocalypse",
-  gathering: "milestone",
-  emergence: "revelation",
-  battle: "death",
-  dialogue: "milestone",
-  journey: "milestone",
-  encounter: "milestone",
-  weapon: "death",
-  panic: "divergence",
-  rescue: "divergence",
-  signal: "milestone",
-  climax: "death",
-  suspense: "milestone",
-  escape: "divergence",
-  resolution: "revelation",
-  epilogue: "discovery",
-};
-
-// Per-event visual glyph overrides keeping every rendered glyph inside the 4-item legend
-// plus un-ringed minor milestone dots (all 7 cylinders share apocalypse star; zero unkeyed rings).
-const EVENT_KIND_OVERRIDE = {
-  "ev-cyl3-tripods": "apocalypse",
-  "ev-chobham-stampede": "divergence",
-  "ev-putney-hill": "discovery",
-};
-
-const KEY_LABELS = {
-  apocalypse: "Cylinder impact",
-  divergence: "Panic / Escape",
-  discovery: "Sighting / Reveal",
-  death: "Death / Collapse",
-};
-
-// Synchrony and echo links use dotted foreshadow arcs (zero un-legendized mid-arc badges).
-const LINK_KIND_MAP = {
-  cause: "causal",
-  synchrony: "foreshadow",
-  echo: "foreshadow",
-  foreshadow: "foreshadow",
-};
-
-const CERTAINTY_MAP = {
-  canonical: "canonical",
-  stated: "canonical",
-  inferred: "inferred",
-  relative: "inferred",
-  disputed: "disputed",
-};
-
-// Curated visual curves and rounded-elbow waypoints keep arcs clear of event labels, italic dates, and span pills.
-const LINK_VISUAL = {
-  "lnk-1894-cyl1": { via: [[262.5, 254], [442.8, 254]] },
-  "lnk-vigil-cyl2": { via: [[335.4, 162], [589.7, 162]] },
-  "lnk-ray-chobham": { curve: -24 },
-  "lnk-leatherhead-reunion": { curve: 54 },
-  "lnk-shepperton-curate": { curve: 26 },
-  "lnk-london-sync": { via: [[745, 818], [745, 640], [700, 560]] },
-  // Exits straight downward from ev-halliford-smoke (739.7, 229.9) while its label sits above-right,
-  // skirts cleanly left and beneath ev-cyl4-bushey's label box, drops through the clear x=783 corridor
-  // (outside Walton/Sheen/Barnet boxes), and enters ev-london-alarm (762.1, 843) from above.
-  "lnk-smoke-alarm": { via: [[739.7, 250], [686, 250], [686, 306], [783, 306], [783, 756], [762.1, 756]] },
-  "lnk-cyl5-watch": { via: [[807.5, 667], [876, 667], [876, 710.2]] },
-  "lnk-cyl7-primrose": { via: [[865.9, 230], [1169.4, 230]] },
-  "lnk-thunder-sync": { via: [[932, 843], [932, 728], [947.2, 728]] },
-  "lnk-curate-stillness": { curve: -18 },
-  "lnk-primrose-epilogue": { curve: 36 },
-};
-
-// Keep Sheen events strictly single-member so the engine never draws unexplained
-// multi-member outer concentric session rings on Track 3.
-const SHEEN_JOINT_EVENTS = new Set();
-
-// Map preset IDs from structures.json to visual timeline camera/filter views.
-const PRESET_VIEW = {
-  "preset-all-routes": {
-    projection: "story",
-    fitAxes: false,
-  },
-  "preset-narrator-arc": {
-    projection: "story",
-    trackIds: ["narrator-surrey", "sheen-captivity"],
-    fitAxes: false,
-  },
-  "preset-brother-exodus": {
-    projection: "story",
-    trackIds: ["brother-exodus", "martian-advance"],
-    domain: [3.0, 7.2],
-    fitAxes: true,
-  },
-  "preset-sheen-interior": {
-    projection: "story",
-    trackIds: ["sheen-captivity", "martian-advance"],
-    domain: [4.8, 19.6],
-    fitAxes: true,
-  },
-};
-
-const ERA_REGION_BOXES = [
-  [160, 66, 220, 860],
-  [376, 66, 368, 860],
-  [740, 66, 384, 860],
-  [1120, 66, 256, 860],
-];
-
-const ROUTE_TINTS = ["#cf5b43", "#4690a3", "#d48236", "#c15f6d"];
-
-function findSegmentForT(t) {
-  for (let i = 0; i < SCALE_SEGMENTS.length; i++) {
-    const seg = SCALE_SEGMENTS[i];
-    const isLast = i === SCALE_SEGMENTS.length - 1;
-    if (t >= seg.t0 && (isLast ? t <= seg.t1 : t < seg.t1)) return seg.id;
-  }
-  return SCALE_SEGMENTS[SCALE_SEGMENTS.length - 1].id;
+// ---- the words ----
+function words(sheet, say) {
+  const out = {}, put = (text, x, y, size, more = {}) => { if (out[text]) throw Error(`${SHEET}: "${text}" stands on the sheet twice`); out[text] = { at: [x, y], size, kind: "plain", ...more }; };
+  const told = { kind: "warning" }; // what happens there
+  const [first, second] = say("name").split(" / ");
+  put(first, 932, 58, 37, { kind: undefined }); put(second, 932, 98, 37.2, { kind: undefined }); /* the wider line is the larger, so a phone opens on all of it */ put(`${sheet.title} · ${sheet.author}`, 932, 126, 17.6);
+  // The weekdays hang under the moons of their nights.
+  for (const [key, x, y] of [["friday", 42, 280], ["saturday", 246, 226], ["sunday", 466, 284], ["monday", 604, 200], ["tuesday", 662, 176], ["wednesday", 732, 164], ["thursday", 800, 178]]) put(say(key), x, y, 15.4);
+  put(say("moon-thin"), 466, 304, 16.4); put(say("moon-bright"), 1096, 334, 17.6, { wrap: 17 }); put(say("moon-late"), 1168, 398, 16.4);
+  put(say("mars"), 196, 60, 16.4);
+  // Each star carries the name of the place where it falls.
+  for (const [key, t] of [["horsell", 0.5], ["pines", 0.5], ["pyrford", 0.8], ["bushey", 0.5], ["sheen", 0.42], ["wimbledon", 0.55], ["primrose", 0.5]]) { const [x, y, angle] = A.along(A.FALLS[key], t, 13); put(say(key), x, y, 17, { angle }); }
+  put(say("flag"), 70, 846, 16.4, told); put(say("engine"), 328, 690, 17, { ...told, wrap: 20 }); put(say("church"), 546, 836, 16.4, told); put(say("smoke"), 552, 668, 19, told);
+  put(say("brother"), 738, 634, 17, { ...told, wrap: 16 });
+  put(say("under"), 868, 764, 22); put(say("one-day-coal"), 1022, 862, 15.4, { ...told, wrap: 12 }); put(say("weed-red"), 1012, 710, 16.4, told); put(say("weed-white"), 1216, 730, 16.4, told);
+  put(say("slain"), 1300, 680, 17, { ...told, wrap: 24 }); put(say("lost"), 1228, 802, 17, { ...told, wrap: 11 });
+  return out;
 }
 
-const COMMON_HEADING_WORDS = new Set(["great", "panic"]);
+// ---- the tours ----
+// Where each stop stands: beside what it tells of, and never on a face.
+const STOPS = {
+  "ev-first-flare": [88, 66], "ev-ottershaw-vigil": [70, 92], "ev-cyl1-impact": [142, 800], "ev-heat-ray-deputation": [104, 742], "ev-cyl2-impact": [246, 650], "ev-cyl3-tripods": [388, 868], "ev-shepperton-kill": [592, 742], "ev-halliford-smoke": [560, 636], "ev-cyl4-bushey": [588, 622], "ev-cyl5-sheen": [652, 696], "ev-cyl7-primrose": [722, 534], "ev-thunder-child": [836, 575], "ev-sheen-gunfire": [802, 868], "ev-late-moon": [1062, 616], "ev-cry-stops": [1142, 566], "ev-primrose-hill": [1232, 622], "ev-reunion": [1264, 874],
+  "ev-london-sunday": [690, 503], "ev-london-alarm": [640, 568], "ev-barnet-crossing": [657, 622], "ev-cyl6-wimbledon": [668, 540], "ev-steamer": [862, 522], "ev-flying-shape": [764, 450],
+  "ev-sheen-first-man": [684, 810], "ev-curate-death": [936, 814], "ev-coal-cellar": [1046, 886], "ev-sheen-stillness": [1092, 850], "ev-sheen-escape": [1104, 712],
+};
+const bend = ([a, b], [c, d]) => [K.round((a + c) / 2 - (d - b) * 0.08), K.round((b + d) / 2 + Math.abs(c - a) * 0.06)];
 
-// Pure typographic sentence-case normalizer for link and tour-stop headings.
-function sentenceCaseHeading(text, preserveFirst = true) {
-  const tokens = String(text || "").split(/(\s+)/);
-  let seenFirst = false;
-  return tokens
-    .map((tok) => {
-      if (/^\s+$/.test(tok)) return tok;
-      if (!seenFirst) {
-        seenFirst = true;
-        if (preserveFirst) return tok;
-      }
-      return COMMON_HEADING_WORDS.has(tok.toLowerCase()) ? tok.toLowerCase() : tok;
-    })
-    .join("");
+function generate(out) {
+  const dir = resolveSheetDir(SHEET, out), source = getGroup(), { sheet } = getSheet(SHEET), { say } = sheetWords(source, SHEET), { byId } = source;
+  const about = buildSourceIndex(source, sheet.sources), src = buildSourceIndex(source), settlements = {}, passages = new Map();
+  const [volume] = sheetBooks(source, SHEET);
+  const tours = sheetTours(source, SHEET).map((tour) => {
+    const visits = tour.stops.map((stop) => {
+      const at = STOPS[stop.event_id]; if (!at) throw Error(`${SHEET}: ${stop.event_id} has no place on the sheet`);
+      settlements[stop.place] = { at, minZoom: 16, kind: "illustrated" };
+      const event = byId.events.get(stop.event_id);
+      return { id: stop.id, place: stop.place, label: stop.place, locator: stop.locator || event.locator, note: stop.note || event.note, refs: src.refs(stop.refs || event.refs) };
+    });
+    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; passages.set(`${from}>${to}`, { from, to, via: [bend(settlements[from].at, settlements[to].at)], mode: "sea" }); });
+    return { name: tour.name, tint: TINT[tour.name], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
+  });
+  const art = tidy(slim(scene())), places = { settlements, titles: words(sheet, say) };
+  const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
+  const books = [{ title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: src.list, routes: tours }], legs = [...passages.values()];
+  const wrong = faults({ id: sheet.sheet_id, name: sheet.name, note: sheet.note, sources: about.list, geography, places, passages: legs, books });
+  if (wrong.length) throw Error(wrong.join("\n"));
+  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: ["book-01.json"] };
+  tagSheet(source, SHEET, { geography, places, books });
+  for (const [file, data] of [["map.json", map], ["geography.json", geography], ["places.json", places], ["passages.json", legs], ["book-01.json", books[0]]]) writeJSON(path.join(dir, file), data);
+  writeStage(dir, "live");
+  return dir;
 }
 
-function shortEraLabel(label) {
-  const s = curly(label);
-  return s.length <= 22 ? s : s.slice(0, 20);
-}
-
-function generate(outBase) {
-  const { group, sheet } = getSheet(SHEET_ID);
-  const outDir = resolveSheetDir(SHEET_ID, outBase);
-  const ch = group.chronology;
-  const geoSrc = buildSourceIndex(group);
-
-  const scopedEras = scopeFilter(ch.eras, sheet.scope.era_ids);
-  const scopedTracks = scopeFilter(ch.tracks, sheet.scope.track_ids);
-  const scopedSpans = scopeFilter(ch.spans, sheet.scope.span_ids);
-  const scopedEvents = scopeFilter(ch.events, sheet.scope.event_ids);
-  const scopedLinks = ch.links || [];
-
-  const trackById = new Map(scopedTracks.map((t) => [t.id, t]));
-  const orderedTracks = TRACK_ORDER.map((id) => trackById.get(id)).filter(Boolean);
-
-  const regions = orderedTracks.map((tr) => {
-    const vis = TRACK_VISUAL[tr.id];
-    return {
-      id: tr.id,
-      label: curly(tr.label),
-      sublabel: vis.sublabel,
-      kind: vis.kind,
-      weight: vis.weight,
-      tint: vis.tint,
-    };
-  });
-
-  // Six non-broken era columns keep both // scale breaks strictly between headers
-  // and align vertical era hairlines exactly with Day 1 (0.5), Day 4 (4.0), and Day 19 (19.0).
-  const eraById = new Map(scopedEras.map((e) => [e.id, e]));
-  const preludeEra = eraById.get("astronomical-prelude");
-  const surreyEra = eraById.get("surrey-outbreak");
-  const exodusEra = eraById.get("sheen-and-exodus");
-  const aftermathEra = eraById.get("dead-london-aftermath");
-  const eras = [
-    {
-      id: "prelude-1894",
-      label: say("1894-prelude"),
-      shortLabel: "1894",
-      dates: say("frame-1894"),
-      t0: -10.8,
-      t1: -7.8,
-      kind: "prologue",
-    },
-    {
-      id: preludeEra.id,
-      label: curly(preludeEra.label),
-      shortLabel: shortEraLabel(preludeEra.label),
-      dates: say("days-10-to-1"),
-      t0: -7.8,
-      t1: 0.5,
-      segment: "prelude-watch",
-      kind: "era",
-    },
-    {
-      id: surreyEra.id,
-      label: curly(surreyEra.label),
-      shortLabel: shortEraLabel(surreyEra.label),
-      dates: "Days 1–3",
-      t0: 0.5,
-      t1: 4.0,
-      kind: "era",
-    },
-    {
-      id: exodusEra.id,
-      label: curly(exodusEra.label),
-      shortLabel: shortEraLabel(exodusEra.label),
-      dates: "Days 4–18",
-      t0: 4.0,
-      t1: 19.0,
-      kind: "era",
-    },
-    {
-      id: aftermathEra.id,
-      label: curly(aftermathEra.label),
-      shortLabel: shortEraLabel(aftermathEra.label),
-      dates: say("days-19-28"),
-      t0: 19.0,
-      t1: 27.2,
-      kind: "epoch",
-    },
-    {
-      id: "epilogue-frame",
-      label: "Epilogue",
-      shortLabel: "Epilogue",
-      dates: say("6-years"),
-      t0: 27.2,
-      t1: 30.4,
-      segment: "epilogue-frame",
-      kind: "epoch",
-    },
-  ];
-
-  const volumeTitle = group.manifest.volumes[0].title;
-
-  const spanById = new Map(scopedSpans.map((sp) => [sp.id, sp]));
-  const spans = scopedSpans.map((sp) => {
-    const s0 = findSegmentForT(sp.t0);
-    const s1 = findSegmentForT(sp.t1);
-    return {
-      id: sp.id,
-      label: curly(sp.label),
-      track: sp.track_id,
-      t0: sp.t0,
-      t1: sp.t1,
-      ...(s0 === s1 ? { segment: s0 } : {}),
-      kind: SPAN_KIND_MAP[sp.kind] || "era",
-      books: sp.books,
-      note: curly(sp.note),
-    };
-  });
-
-  // Braided ribbons derive labels & prose strictly from source spans; lead-in origin caps
-  // sit cleanly >=16px left of each track's opening event marker (zero half-clipped C-rings).
-  const ribbonDefs = [
-    { id: "rb-martians", spanId: "span-red-weed-surge", color: "#cf5b43", t0: -10.75, t1: 29.6, region: "martian-advance" },
-    { id: "rb-narrator", spanId: "span-surrey-flight", color: "#4690a3", t0: -7.5, t1: 25.5, region: "narrator-surrey" },
-    { id: "rb-sheen", spanId: "span-sheen-fifteen", color: "#c15f6d", t0: 4.90, t1: 19.1, region: "sheen-captivity" },
-    { id: "rb-brother", spanId: "span-brother-exodus", color: "#d48236", t0: 3.10, t1: 6.65, region: "brother-exodus" },
-  ];
-  const ribbons = ribbonDefs.map((rd) => {
-    const sp = spanById.get(rd.spanId);
-    const vis = TRACK_VISUAL[rd.region];
-    return {
-      id: rd.id,
-      label: vis.ribbonLabel,
-      color: rd.color,
-      region: rd.region,
-      tStart: rd.t0,
-      tEnd: rd.t1,
-      note: curly(sp.note),
-    };
-  });
-
-  // All 36 events remain labeled at zoom 1 (zero silent anonymous pips).
-  const events = scopedEvents.map((ev) => {
-    const seg = findSegmentForT(ev.t);
-    const cert = CERTAINTY_MAP[ev.certainty];
-    const actors = SHEEN_JOINT_EVENTS.has(ev.id)
-      ? ["rb-narrator", "rb-sheen"]
-      : ev.track_id === "martian-advance"
-        ? ["rb-martians"]
-        : ev.track_id === "sheen-captivity"
-          ? ["rb-sheen"]
-          : ev.track_id === "brother-exodus"
-            ? ["rb-brother"]
-            : ["rb-narrator"];
-    return {
-      id: ev.id,
-      name: curly(ev.name),
-      t: ev.t,
-      readingOrder: ev.reading_order,
-      segment: seg,
-      era: ev.era_id,
-      track: ev.track_id,
-      date: curly(ev.calendar_date),
-      kind: EVENT_KIND_OVERRIDE[ev.id] || EVENT_KIND_MAP[ev.kind] || "milestone",
-      books: ev.books,
-      actors,
-      ...(ev.major ? { major: true } : {}),
-      ...(cert === "inferred" || cert === "disputed" ? { certainty: cert } : {}),
-      locator: curly(ev.locator),
-      note: curly(ev.note),
-      refs: geoSrc.refs(ev.refs),
-    };
-  });
-
-  const eventMap = new Map(events.map((e) => [e.id, e]));
-
-  // Every event (including ev-epigraph) snaps to an exact-time session centerline so all 36 markers
-  // attach cleanly to their track ribbons with zero detached dots.
-  const sessions = events.map((ev) => ({
-    id: `sess-${ev.id}`,
-    name: ev.name,
-    t0: ev.t,
-    t1: ev.t,
-    segment: ev.segment,
-    region: ev.track,
-    members: ev.actors,
-    eventId: ev.id,
-    books: ev.books,
-  }));
-
-  const links = scopedLinks.map((lk) => {
-    const vis = LINK_VISUAL[lk.id] || {};
-    const fromEv = eventMap.get(lk.from_id);
-    const toEv = eventMap.get(lk.to_id);
-    const linkLabel = sentenceCaseHeading(curly(lk.label), false);
-    return {
-      from: lk.from_id,
-      to: lk.to_id,
-      kind: LINK_KIND_MAP[lk.kind] || "causal",
-      certainty: CERTAINTY_MAP[lk.certainty] || "canonical",
-      label: linkLabel,
-      shortLabel: linkLabel,
-      ...(vis.curve !== undefined ? { curve: vis.curve } : {}),
-      ...(vis.via !== undefined ? { via: vis.via } : {}),
-      books: lk.books,
-      locator: curly(lk.locator || `${fromEv.locator} ↔ ${toEv.locator}`),
-      note: curly(lk.note),
-      refs: geoSrc.refs(lk.refs),
-    };
-  });
-
-  const seamRefs = (ch.calendar_seams || []).flatMap((s) => s.refs || []);
-  const frameRefs = (ch.frame_interruptions || []).flatMap((f) => f.refs || []);
-  const spanRefs = scopedSpans.flatMap((s) => s.refs || []);
-  const chronoRefs = [...new Set([...(ch.refs || []), ...seamRefs, ...frameRefs, ...spanRefs])];
-
-  const jumpbackSeam = (ch.calendar_seams || []).find((s) => s.id === "seam-ch14-17-jumpback");
-
-  const chronology = {
-    basis: curly(ch.calendar_basis),
-    uncertainty: say("uncertainty"),
-    travel: jumpbackSeam
-      ? curly(jumpbackSeam.description)
-      : curly(ch.travel_note),
-    refs: geoSrc.refs(chronoRefs),
-  };
-
-  const actors = ribbons.map((rb) => ({
-    id: rb.id,
-    label: rb.label,
-    color: rb.color,
-  }));
-
-  const presets = sheet.presets.map((p) => {
-    const view = PRESET_VIEW[p.id] || { projection: "story", fitAxes: false };
-    return {
-      id: p.id,
-      label: curly(p.label),
-      note: curly(p.note),
-      projection: view.projection,
-      ...(view.trackIds ? { trackIds: view.trackIds } : {}),
-      ...(view.domain ? { domain: view.domain } : {}),
-      fitAxes: view.fitAxes,
-    };
-  });
-
-  const geography = {
-    chart: "timeline",
-    archetype: "braid",
-    cartouche: [700, 36],
-    calendar: curly(sheet.subtitle),
-    scale: {
-      ...SCALE_CHROME,
-      segments: SCALE_SEGMENTS,
-    },
-    axis: { ticks: AXIS_TICKS },
-    eras,
-    regions,
-    ribbons,
-    sessions,
-    spans,
-    events,
-    links,
-    keyLabels: KEY_LABELS,
-    chronology,
-    dynamic: {
-      defaultProjection: "story",
-      projections: ["story", "reading"],
-      timeUnit: "Invasion day",
-      playheadLabel: "Timeline day",
-      bookOrder: [volumeTitle],
-      actors,
-      presets,
-    },
-    note: curly(sheet.note),
-    sources: geoSrc.list,
-  };
-
-  const places = {
-    regions: Object.fromEntries(
-      scopedEras.map((era, idx) => [curly(era.label), ERA_REGION_BOXES[idx]]),
-    ),
-  };
-
-  // Build book-01.json strictly from chronology.json tours[] (zero hardcoded prose)
-  const bSrc = buildSourceIndex(group);
-  const routes = sheetTours(group, SHEET_ID).map((tour, idx) => {
-    const visits = tour.stops.map((stop) => ({
-      id: stop.id,
-      place: curly(stop.place),
-      label: curly(stop.label),
-      locator: curly(stop.locator),
-      note: curly(stop.note),
-      refs: bSrc.refs(stop.refs),
-    }));
-    return {
-      name: curly(tour.name),
-      ...(tour.major ? { major: true } : {}),
-      tint: ROUTE_TINTS[idx % ROUTE_TINTS.length],
-      time: curly(tour.time),
-      note: curly(tour.note),
-      refs: bSrc.refs([...new Set(tour.stops.flatMap((stop) => stop.refs))]),
-      stops: visits.map((v) => v.place),
-      visits,
-    };
-  });
-
-  // Invariants: 36 events, 4 tracks, 6 spans, 12 links, 4 tours, 0% duplicate notes
-  const mustHold = (cond, msg) => {
-    if (!cond) throw new Error(`[${SHEET_ID}] invariant failed: ${msg}`);
-  };
-  mustHold(events.length === 36, `expected 36 events, got ${events.length}`);
-  mustHold(regions.length === 4, `expected 4 tracks, got ${regions.length}`);
-  mustHold(spans.length === 6, `expected 6 spans, got ${spans.length}`);
-  mustHold(links.length === 12, `expected 12 links, got ${links.length}`);
-  mustHold(routes.length === 4, `expected 4 tours, got ${routes.length}`);
-
-  const evNotes = new Set(events.map((e) => e.note));
-  const seenVisitIds = new Set();
-  const seenVisitNotes = new Set();
-  for (const r of routes) {
-    mustHold(r.stops.length >= 2 && r.visits.length === r.stops.length, `route ${r.name} length`);
-    for (const v of r.visits) {
-      mustHold(!seenVisitIds.has(v.id), `duplicate visit ID ${v.id}`);
-      seenVisitIds.add(v.id);
-      mustHold(!evNotes.has(v.note), `visit note duplicates event note: ${v.id}`);
-      mustHold(!seenVisitNotes.has(v.note), `duplicate visit note: ${v.id}`);
-      seenVisitNotes.add(v.note);
-    }
-  }
-
-  const bookFile = "book-01.json";
-  const bookDoc = {
-    title: curly(sheet.title),
-    unit: "book",
-    series: curly(volumeTitle),
-    limits: curly(ch.calendar_basis),
-    sources: bSrc.list,
-    routes,
-  };
-
-  const mapDoc = {
-    version: 1,
-    id: sheet.sheet_id,
-    name: curly(sheet.name),
-    title: curly(sheet.title),
-    author: curly(sheet.author),
-    category: curly(sheet.category),
-    companion: "war-worlds",
-    layout: "dense",
-    preview: [14, 14, 1372, 932],
-    geography: "geography.json",
-    places: "places.json",
-    books: [bookFile],
-  };
-
-  tagSheet(group, SHEET_ID, { geography, places, books: [bookDoc] });
-  writeJSON(path.join(outDir, "map.json"), mapDoc);
-  writeJSON(path.join(outDir, "geography.json"), geography);
-  writeJSON(path.join(outDir, "places.json"), places);
-  writeJSON(path.join(outDir, bookFile), bookDoc);
-  writeStage(outDir, "live");
-
-  return {
-    ...weigh(path.join(outDir, "map.json")),
-    outDir,
-    events: events.length,
-    tracks: regions.length,
-    spans: spans.length,
-    links: links.length,
-    presets: presets.length,
-    routes: routes.length,
-    visits: seenVisitIds.size,
-    seams: (ch.calendar_seams || []).length,
-    frames: (ch.frame_interruptions || []).length,
-    sources: geoSrc.list.length,
-  };
-}
-
-if (require.main === module) {
-  const outBase = process.argv[2];
-  const stats = generate(outBase);
-  console.log(
-    `[${SHEET_ID}] wrote ${stats.outDir} (${stats.events} events, ${stats.tracks} tracks, ${stats.spans} spans, ${stats.links} links, ${stats.presets} presets, ${stats.routes} routes, ${stats.visits} visits, ${stats.seams} seams, ${stats.frames} frames, ${stats.sources} geo sources)`,
-  );
-}
-
-module.exports = { generate };
+module.exports = { generate, SHEET };
+if (require.main === module) { const { bytes, limit } = weigh(path.join(generate(process.argv[2]), "map.json")); console.log(`${(bytes / 1024).toFixed(1)} KiB of ${(limit / 1024).toFixed(0)}`); }

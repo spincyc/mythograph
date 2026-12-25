@@ -1,116 +1,171 @@
 {
   "settlements": {
-    "Mortlake Road Bend": { "at": [1346, 468], "offset": [-12, -26], "minZoom": 1.35 },
-    "Shattered First Villa": { "at": [86, 376], "offset": [14, -18], "major": true, "minZoom": 1.35, "kind": "ruin" },
-    "Crater Floor & Smelter Pit": { "at": [428, 796], "offset": [0, 30], "major": true },
-    "Pit Rim Shrubbery": { "at": [222, 344], "offset": [8, -14], "minZoom": 1.35 },
-    "Walled Garden & Red Weed": { "at": [1252, 384], "offset": [0, -24], "major": true },
-    "Collapsed Gable & Rubble Slope": { "at": [834, 286], "offset": [8, -24], "major": true, "minZoom": 1.35, "kind": "ruin" },
-    "Triangular Peep-Hole Slit": { "at": [650, 404], "offset": [-30, 6], "major": true },
-    "Wash-up Kitchen": { "at": [792, 581], "offset": [0, 21], "major": true },
-    "Scullery & Pump": { "at": [1038, 424], "offset": [0, 22], "major": true },
-    "Rear Pantry": { "at": [1152, 782], "offset": [0, 24], "major": true },
-    "Coal Cellar": { "at": [816, 782], "offset": [0, 24], "major": true }
+    "Mortlake Road Bend": { "at": [60, 556], "offset": [10, 4], "minZoom": 16 },
+    "Shattered First Villa": { "at": [190, 852], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "The Pit": { "at": [252, 828], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "Pit Rim Shrubbery": { "at": [284, 594], "offset": [10, 4], "minZoom": 16 },
+    "Walled Garden & Red Weed": { "at": [1336, 120], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "Collapsed Gable & Rubble Slope": { "at": [634, 140], "offset": [10, 4], "major": true, "kind": "ruin", "minZoom": 16 },
+    "The Hole in the Wall": { "at": [546, 688], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "The Kitchen": { "at": [640, 788], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "The Scullery": { "at": [1000, 762], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "The Pantry": { "at": [984, 620], "offset": [10, 4], "major": true, "minZoom": 16 },
+    "Coal Cellar": { "at": [1376, 806], "offset": [10, 4], "major": true, "minZoom": 16 }
   },
+  "estimates": {},
+  "details": {},
   "titles": {
-    "Fifth Cylinder Crater": [424, 110, 0, 13.5, "region"],
-    "Ruined White House": [848, 122, 0, 13.5, "region"],
-    "Cellar & Pantry": [998, 846, 0, 11.5, "region"],
-    "Escape Crest": [1258, 286, 0, 11.5, "region"]
-  },
-  "details": {
-    "Fifth Cylinder": { "at": [298, 694], "minZoom": 1.35, "offset": [-10, -28] },
-    "Smelter": { "at": [428, 742], "minZoom": 1.35, "offset": [0, -28] },
-    "Aluminium Bars": { "at": [531, 752], "minZoom": 1.7, "offset": [10, -22] },
-    "Clinker Mound": { "at": [338, 770], "minZoom": 1.9, "offset": [-10, -18] },
-    "Handling-Machine": { "at": [496, 608], "minZoom": 1.4, "offset": [24, -14] },
-    "Deserted Tripod": { "at": [166, 174], "minZoom": 1.45, "offset": [44, -18] },
-    "Pale-Green Dresser": { "at": [832, 488], "minZoom": 1.65, "offset": [8, -34] },
-    "Meat-Chopper": { "at": [770, 454], "minZoom": 1.85, "offset": [0, -18] },
-    "Oven Handle": { "at": [720, 524], "minZoom": 1.9, "offset": [-14, -22] },
-    "Washing Copper": { "at": [946, 524], "minZoom": 1.65, "offset": [0, -28] },
-    "Rain-Water Pump": { "at": [1106, 504], "minZoom": 1.8, "offset": [10, -26] },
-    "Two-Foot Dig": { "at": [1144, 548], "minZoom": 1.35, "offset": [-12, -32] },
-    "Cellar Stairs": { "at": [1018, 650], "minZoom": 1.5, "offset": [10, -14] },
-    "Cellar Latch": { "at": [924, 698], "minZoom": 1.7, "offset": [-16, -14] },
-    "Coal Heap": { "at": [770, 720], "minZoom": 1.35, "offset": [-14, -28] },
-    "Six-Foot Wall": { "at": [1277, 434], "minZoom": 1.55, "offset": [12, -18] },
-    "Larder Shelves": { "at": [1152, 646], "minZoom": 1.75, "offset": [8, -18] }
-  },
-  "regions": {
-    "Crater Floor & Smelter Pit": [20, 74, 610, 860],
-    "Peep-Hole & Ruined Kitchen": [600, 340, 340, 290],
-    "Scullery, Pantry & Cellar": [674, 396, 560, 440],
-    "Gable Crest & Red Garden": [690, 150, 690, 390]
+    "Kitchen": { "at": [494, 846], "size": 19.6, "kind": "warning" },
+    "Scullery": { "at": [1016, 846], "size": 19.6, "kind": "warning" },
+    "Coal cellar": { "at": [1300, 846], "size": 19.6, "kind": "warning" },
+    "Pantry": { "at": [983, 536], "size": 16, "kind": "warning" },
+    "All the light there is": { "at": [500, 566], "size": 17, "kind": "warning", "wrap": 10 },
+    "It touches the heel of his boot": { "at": [1172, 850], "size": 17, "kind": "warning", "wrap": 17 },
+    "Along this track the curate was dragged to the hole": { "at": [690, 850], "size": 17, "kind": "warning", "wrap": 26 },
+    "Two feet, and no farther": { "at": [905, 830], "size": 15.8, "kind": "warning", "wrap": 9 },
+    "The meat chopper hung here": { "at": [900, 388], "size": 15.6, "kind": "warning" },
+    "The pump that creaks": { "at": [1062, 556], "size": 15.8, "kind": "warning", "wrap": 10 },
+    "The fifth cylinder, thirty yards across": { "at": [112, 810], "size": 16, "kind": "warning", "wrap": 20 },
+    "Deserted, on the far edge": { "at": [300, 420], "size": 16, "kind": "warning", "wrap": 12 },
+    "Handling-machine": { "at": [238, 640], "size": 16, "kind": "warning" },
+    "Aluminium out of clay": { "at": [226, 774], "size": 15.4, "kind": "warning" },
+    "Onions, bulbs and carrots": { "at": [1306, 184], "size": 15.6, "kind": "warning" },
+    "On the fourteenth day the red weed shuts the hole": { "at": [664, 336], "size": 15.6, "kind": "warning", "wrap": 24 },
+    "The House on the": { "at": [1156, 227.8], "size": 29.6875, "kind": "polity" },
+    "Edge of the Pit": { "at": [1156, 261], "size": 29.6875, "kind": "polity" },
+    "The War of the Worlds": { "at": [1156, 283.6], "size": 14, "kind": "plain" },
+    "H. G. Wells": { "at": [1156, 300.6], "size": 12, "kind": "plain" },
+    "Five feet are marked under the coal": { "at": [1156, 327.3], "size": 15.2, "kind": "plain" },
+    "cellar; the pit lies farther off": { "at": [1156, 345], "size": 15.2, "kind": "plain" }
   },
   "ids": {
     "Mortlake Road Bend": "sheen-mortlake-road",
     "Shattered First Villa": "sheen-first-villa",
-    "Crater Floor & Smelter Pit": "sheen-crater-floor",
+    "The Pit": "sheen-crater-floor",
     "Pit Rim Shrubbery": "sheen-pit-rim",
     "Walled Garden & Red Weed": "sheen-walled-garden",
     "Collapsed Gable & Rubble Slope": "sheen-rubble-slope",
-    "Triangular Peep-Hole Slit": "sheen-peep-hole",
-    "Wash-up Kitchen": "sheen-wash-up-kitchen",
-    "Scullery & Pump": "sheen-scullery-pump",
-    "Rear Pantry": "sheen-rear-pantry",
-    "Coal Cellar": "sheen-coal-cellar"
+    "The Hole in the Wall": "sheen-peep-hole",
+    "The Kitchen": "sheen-wash-up-kitchen",
+    "The Scullery": "sheen-scullery-pump",
+    "The Pantry": "sheen-rear-pantry",
+    "Coal Cellar": "sheen-coal-cellar",
+    "Kitchen": "sheen-wash-up-kitchen",
+    "Scullery": "sheen-scullery-pump",
+    "Coal cellar": "sheen-coal-cellar",
+    "Pantry": "sheen-rear-pantry",
+    "All the light there is": "sheen-peep-hole",
+    "It touches the heel of his boot": "ev-coal-cellar",
+    "Along this track the curate was dragged to the hole": "ev-curate-death",
+    "Two feet, and no farther": "ev-sheen-tunnel",
+    "The meat chopper hung here": "itm-meat-chopper",
+    "The pump that creaks": "sheen-scullery-pump",
+    "The fifth cylinder, thirty yards across": "sys-cylinder",
+    "Deserted, on the far edge": "sheen-pit-rim",
+    "Handling-machine": "sys-handling-machine",
+    "Aluminium out of clay": "itm-aluminium-bars",
+    "Onions, bulbs and carrots": "sheen-walled-garden",
+    "On the fourteenth day the red weed shuts the hole": "sys-red-weed"
   },
   "about": {
     "Mortlake Road Bend": {
-      "note": "Quiet suburban corner where the narrator and curate enter unburned Sheen near midnight.",
+      "note": "They come along here between eleven and midnight, and the curate is faint and thirsty.",
       "locator": "Book II, Ch. 1",
       "told": { "from": "the-war-of-the-worlds/u0019" }
     },
     "Shattered First Villa": {
-      "note": "Semi-detached villa raided for hatchet and cheese, then vaporized by the fifth cylinder.",
+      "note": "They find water, mouldy cheese and a hatchet here, and leave it just in time.",
       "locator": "Book II, Ch. 1-2",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0020" }
     },
-    "Crater Floor & Smelter Pit": {
-      "note": "Deep sandy pit holding the open cylinder, smelting crucible, blue-green dust mound, aluminium bars, and bones.",
+    "The Pit": {
+      "note": "Machines build other machines here day and night, and to the pit the men in the cages are brought.",
       "locator": "Book II, Ch. 2-5",
       "told": { "from": "the-war-of-the-worlds/u0020", "through": "the-war-of-the-worlds/u0023" }
     },
     "Pit Rim Shrubbery": {
-      "note": "Broken hedges overlooking the sand pit where a deserted fighting-machine stands tall.",
+      "note": "A great fighting-machine stands here, stiff and tall, with nobody in it.",
       "locator": "Book II, Ch. 2-3",
       "told": { "from": "the-war-of-the-worlds/u0020", "through": "the-war-of-the-worlds/u0021" }
     },
     "Walled Garden & Red Weed": {
-      "note": "Unburied rear yard smothered knee-deep in crimson creeper, crossed during final escape.",
+      "note": "What the pit has left of the garden. He wades to it through weed up to his neck, finds something to eat and gets over the wall.",
       "locator": "Book II, Ch. 1, 5-6",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0024" }
     },
     "Collapsed Gable & Rubble Slope": {
-      "note": "Practicable brick slope rising to the jagged crest above Sheen and the empty crater.",
+      "note": "He climbs it on the fifteenth day and sees no Martian anywhere, and a sky glowing blue.",
       "locator": "Book II, Ch. 5-6",
       "told": { "from": "the-war-of-the-worlds/u0023", "through": "the-war-of-the-worlds/u0024" }
     },
-    "Triangular Peep-Hole Slit": {
-      "note": "Single-person crack between fallen beams framing the pit; later choked with red weed.",
+    "The Hole in the Wall": {
+      "note": "All the light in the house comes through it. They fight for the place, and in the end the tentacle comes in by it.",
       "locator": "Book II, Ch. 1-5",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0023" }
     },
-    "Wash-up Kitchen": {
-      "note": "Impact buries the hearth with garden mould; site of peep-hole fights, meat-chopper blow, and tentacle extraction.",
+    "The Kitchen": {
+      "note": "They are eating here when the cylinder falls. Here the narrator strikes the curate down.",
       "locator": "Book II, Ch. 1-4",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0022" }
     },
-    "Scullery & Pump": {
-      "note": "Back room with creaking rain-water pump, sink, copper boiler, and failed two-foot escape tunnel.",
+    "The Scullery": {
+      "note": "They sleep, whisper and quarrel here, out of sight of the hole.",
       "locator": "Book II, Ch. 1-5",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0023" }
     },
-    "Rear Pantry": {
-      "note": "Shelved storehouse holding bread, ham, biscuits, and burgundy bottles before the Martian raid.",
+    "The Pantry": {
+      "note": "This is all they have for the next two weeks. The tentacle takes what is left of it.",
       "locator": "Book II, Ch. 1, 4-5",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0023" }
     },
     "Coal Cellar": {
-      "note": "Pitch-dark latched cupboard where the narrator buries himself under coal while a tentacle touches his boot.",
+      "note": "He covers himself with coal here while the tentacle works the latch, and lies still for more than a day.",
       "locator": "Book II, Ch. 4-5",
       "told": { "from": "the-war-of-the-worlds/u0022", "through": "the-war-of-the-worlds/u0023" }
-    }
+    },
+    "Kitchen": { "place": "The Kitchen" },
+    "Scullery": { "place": "The Scullery" },
+    "Coal cellar": { "place": "Coal Cellar" },
+    "Pantry": { "place": "The Pantry" },
+    "All the light there is": { "place": "The Hole in the Wall" },
+    "It touches the heel of his boot": { "stop": "sh-fifteen-days/coal-cellar" },
+    "Along this track the curate was dragged to the hole": { "stop": "sh-fifteen-days/curate-death" },
+    "Two feet, and no farther": { "stop": "sh-fifteen-days/sheen-tunnel" },
+    "The meat chopper hung here": {
+      "note": "He turns the blade back and strikes with the butt, with one last touch of humanity.",
+      "locator": "Book II, Ch. 4",
+      "told": { "from": "the-war-of-the-worlds/u0022" }
+    },
+    "The pump that creaks": { "place": "The Scullery" },
+    "The fifth cylinder, thirty yards across": {
+      "note": "Each is about thirty yards across and buries itself where it falls. The lid is a screw, and it is turned from inside.",
+      "locator": "Book I, Ch. 2–4",
+      "told": { "from": "the-war-of-the-worlds/u0003", "through": "the-war-of-the-worlds/u0005" }
+    },
+    "Deserted, on the far edge": { "place": "Pit Rim Shrubbery" },
+    "Aluminium out of clay": {
+      "note": "A handling-machine makes more than a hundred of them between sunset and starlight. Some are still there when the pit is empty.",
+      "locator": "Book II, Ch. 3, 5",
+      "told": { "from": "the-war-of-the-worlds/u0021", "through": "the-war-of-the-worlds/u0023" }
+    },
+    "Onions, bulbs and carrots": { "place": "Walled Garden & Red Weed" }
+  },
+  "told": {
+    "Kitchen": "the-war-of-the-worlds/u0019",
+    "Scullery": "the-war-of-the-worlds/u0019",
+    "Coal cellar": "the-war-of-the-worlds/u0022",
+    "Pantry": "the-war-of-the-worlds/u0019",
+    "All the light there is": "the-war-of-the-worlds/u0019",
+    "It touches the heel of his boot": "the-war-of-the-worlds/u0022",
+    "Along this track the curate was dragged to the hole": "the-war-of-the-worlds/u0022",
+    "Two feet, and no farther": "the-war-of-the-worlds/u0021",
+    "The meat chopper hung here": "the-war-of-the-worlds/u0022",
+    "The pump that creaks": "the-war-of-the-worlds/u0019",
+    "The fifth cylinder, thirty yards across": "the-war-of-the-worlds/u0003",
+    "Deserted, on the far edge": "the-war-of-the-worlds/u0020",
+    "Handling-machine": "the-war-of-the-worlds/u0020",
+    "Aluminium out of clay": "the-war-of-the-worlds/u0021",
+    "Onions, bulbs and carrots": "the-war-of-the-worlds/u0019",
+    "On the fourteenth day the red weed shuts the hole": "the-war-of-the-worlds/u0019"
   }
 }

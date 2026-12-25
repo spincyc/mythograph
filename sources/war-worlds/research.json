@@ -1,23 +1,24 @@
 {
   "version": 2,
   "layer": "research",
-  "summary": "Five vetted research tracks supplement the 28-unit primary extraction without overriding the 1898 text.",
+  "summary": "What maps, astronomers, naval records and scholars add to the book. Where they differ from it, the book goes first.",
   "findings": [
     {
       "id": "res-edition-history",
       "kind": "edition",
-      "title": "1897 magazine serial vs. 1898 Heinemann book",
-      "note": "Wells divided the single Pearson's Magazine serial into two books after HMS Thunder Child, expanded Book II Chapter 7 on Putney Hill, revised the Epilogue, added a dedication to Frank Wells, and dropped Warwick Goble's illustrations.",
+      "title": "The magazine of 1897 and the book of 1898",
+      "note": "The story ran in Pearson’s Magazine from April to December 1897 with pictures by Warwick Goble and, at the opening, Cosmo Rowe. For the book Wells divided it in two after the Thunder Child, enlarged the chapter on Putney Hill, wrote the ending again and left the pictures out.",
       "refs": [
         "ww-res-serial",
-        "ww-res-hughes"
+        "ww-res-hughes",
+        "ww-res-goble"
       ]
     },
     {
       "id": "res-authorial-background",
       "kind": "author",
-      "title": "Wells in Woking, 1895-1896",
-      "note": "Living at Lynton near Maybury Road, Wells cycled Horsell Common, Ottershaw, Chobham, and Byfleet choosing local landmarks for Martian fire after a walk with his brother Frank sparked the concept.",
+      "title": "Wells in Woking, 1895 and 1896",
+      "note": "Wells and his wife rented a small semi-detached house in the Maybury Road, facing the railway line, with goods trains shunting all night and the canal and the heath close by. He learned to ride the bicycle on the sandy tracks, and then rode about choosing places and people for his Martians to destroy. So the lanes and distances can be trusted.",
       "refs": [
         "ww-res-wells-auto"
       ]
@@ -25,31 +26,153 @@
     {
       "id": "res-historical-gazetteer",
       "kind": "gazetteer",
-      "title": "Verified southern England coordinates",
-      "note": "Real WGS84 positions anchor Surrey villages, London avenues, Barnet hills, and the Blackwater Estuary; primary text governs over secondary summaries that misplace HMS Thunder Child on the River Crouch.",
+      "title": "Real ground",
+      "note": "Nearly every place in the book is real and can be found on the Ordnance maps of its time. The sand pit on Horsell Common, the lock and the two ferries at Shepperton, Sheen Lane and the reservoir under Primrose Hill are all there. The place of the sea fight, of the wrecked machine in Park Road and of the cabmen’s shelter are estimates.",
       "refs": [
-        "ww-b1-ch17",
-        "ww-res-hughes"
+        "ww-res-os-six-inch",
+        "ww-b1-ch02",
+        "ww-b1-ch12",
+        "ww-b2-ch08"
       ]
     },
     {
       "id": "res-material-parallel",
       "kind": "consensus",
-      "title": "HMS Polyphemus naval inspiration",
-      "note": "The low-freeboard torpedo ram HMS Thunder Child echoes the Royal Navy's experimental HMS Polyphemus (1881-1903), augmented with heavier upperworks, twin funnels, and capital-ship guns.",
+      "title": "The one real torpedo ram",
+      "note": "HMS Polyphemus, launched in 1881, was the only torpedo ram of the Royal Navy: 240 feet long, 37 feet broad, nearly 18 knots, with a turtle back almost awash at speed and a light flying deck above it. She had torpedoes and small quick-firing guns only. The Thunder Child has two funnels, big upperworks and guns that sound one after the other. So Wells took the shape and made it heavier.",
       "refs": [
         "ww-b1-ch17",
-        "ww-res-polyphemus"
+        "ww-res-polyphemus",
+        "ww-res-ram"
       ]
     },
     {
       "id": "res-chronology-scholarship",
       "kind": "dispute",
-      "title": "Invasion clock and calendar year debate",
-      "note": "Critical editions reconstruct an approximately twenty-one-day war and weigh 1894 sightings, 1898 publication present, and the 1907 Mars opposition without resolving the unprinted year.",
+      "title": "Which June?",
+      "note": "Gangale and Dudley-Rowley compared the oppositions of Mars with the book. Only that of July 1907 brings Mars within about forty million miles in June, early in the twentieth century. The slender moon of the Sunday then gives Friday, 14 June 1907 for the first landing. They call this a reckoning and not a proof. Wells wrote ten years before that date.",
       "refs": [
         "ww-b1-ch01",
-        "ww-res-hughes"
+        "ww-b1-ch15",
+        "ww-res-wellsian"
+      ]
+    },
+    {
+      "id": "res-moon",
+      "kind": "consensus",
+      "title": "The moon keeps time",
+      "note": "The book shows the moon three times: slender on the first Sunday evening, bright on the fourth or fifth night in the house, and rising late on the night on Putney Hill. A real moon does just that in the time between: thin, then nearly full, then half and late. The sky of June 1907 agrees to within a day.",
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch03",
+        "ww-b2-ch07",
+        "ww-res-wellsian"
+      ]
+    },
+    {
+      "id": "res-light-of-1894",
+      "kind": "consensus",
+      "title": "The light on Mars was in the papers",
+      "note": "On 28 July 1894 Javelle at the observatory of Nice saw a bright projection at the edge of Mars, and Perrotin, the director, sent it round the world by telegram. Nature printed the news on 2 August. Wells names Nice and Perrotin, and his Lavelle of Java seems to be Javelle with the letters changed.",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-res-nature-1894",
+        "ww-res-wellsian"
+      ]
+    },
+    {
+      "id": "res-golf-links",
+      "kind": "gazetteer",
+      "title": "One golf course with two names",
+      "note": "Between Byfleet and Addlestone the map of the 1890s has one course, the New Zealand Golf Course, cut into pine woods north of the canal. It lies northeast of Woking, although the crowd there sees the star fall to the northwest.",
+      "real_geo": {
+        "lat": 51.344,
+        "lon": -0.519,
+        "basis": "Ordnance Survey six-inch map of the 1890s"
+      },
+      "refs": [
+        "ww-res-os-six-inch",
+        "ww-b1-ch08",
+        "ww-b1-ch09",
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "res-shepperton-bend",
+      "kind": "gazetteer",
+      "title": "Why he cannot see it fall",
+      "note": "The lock lies where the Wey comes in. From there the Thames turns round an island and a sharp bend, and the church stands about half a mile on, close to the water. So the machine can hit the tower and fall into the river out of his sight, as the book has it. The real church has a square brick tower of about 1710. Wells pretends that it was destroyed and replaced by a spire.",
+      "real_geo": {
+        "lat": 51.3881,
+        "lon": -0.454,
+        "basis": "Ordnance Survey six-inch map of the 1890s"
+      },
+      "refs": [
+        "ww-res-os-six-inch",
+        "ww-res-shepperton-church",
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "res-dengie-flats",
+      "kind": "gazetteer",
+      "title": "Two miles of mud",
+      "note": "Off Tillingham the map shows mudflats nearly two miles wide at low water, St. Peter’s Flat and the Dengie Flats. The Martians wade out over them before the sea begins to hide their legs. That is why one of them seems to walk on a shining mudflat between sea and sky.",
+      "real_geo": {
+        "lat": 51.7,
+        "lon": 0.97,
+        "basis": "Ordnance Survey six-inch map of the 1890s"
+      },
+      "refs": [
+        "ww-res-os-six-inch",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "res-hill-sight-lines",
+      "kind": "gazetteer",
+      "title": "What one sees from Primrose Hill",
+      "note": "The hill is a little over two hundred feet high. From the top the Langham, Westminster and the Crystal Palace stand almost behind one another to the south-southeast, and the Albert Hall and the Imperial Institute close together a little west of south. Everything that the narrator names can be seen, in the order in which he names it. St. Paul’s lies southeast, so in June the sun rises well to the left of it.",
+      "real_geo": {
+        "lat": 51.5397,
+        "lon": -0.1608,
+        "basis": "Ordnance Survey six-inch map of the 1890s"
+      },
+      "refs": [
+        "ww-res-os-six-inch",
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "res-balloon-views",
+      "kind": "consensus",
+      "title": "London from a balloon",
+      "note": "Readers of the 1890s knew such pictures. The Graphic gave its buyers a great view of London from a balloon in 1884, drawn by H. W. Brewer and W. L. Wyllie, and Banks sold one from the side of Hampstead in 1851. When Wells hangs his reader in a balloon over the fleeing city, he uses a picture that hung on many walls.",
+      "refs": [
+        "ww-res-balloon-1884",
+        "ww-res-balloon-altea",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "res-pictures",
+      "kind": "author",
+      "title": "Wells and the pictures",
+      "note": "Wells disliked the stiff tripods in the magazine. In the book the narrator complains of a pamphlet that shows the machines as tilted, stiff tripods, and says that they were no more like the Martians in action than a Dutch doll is like a human being. Much later he spoke of Goble’s work more kindly. Henrique Alvim Corrêa drew the story again in 1906, with big staring eyes on the hoods, and those are not in the book either.",
+      "refs": [
+        "ww-b2-ch02",
+        "ww-res-goble",
+        "ww-res-correa"
+      ]
+    },
+    {
+      "id": "imperial-institute-towers",
+      "kind": "gazetteer",
+      "title": "Main tower of the Imperial Institute, South Kensington",
+      "note": "The main tower, now the Queen's Tower, was approaching its full height of 287 feet (about 87 m) in summer 1892, according to the Survey of London. Wikipedia's Imperial Institute article gives 85 m instead. The Survey gives no stone, brick or top shape. A copper-covered dome is named by Wikipedia alone. Its stone and brick are not confirmed.",
+      "refs": [
+        "ww-res-survey-london-38",
+        "ww-res-wiki-queens-tower"
       ]
     }
   ]

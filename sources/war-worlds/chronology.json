@@ -1,47 +1,50 @@
 {
   "version": 2,
-  "calendar_basis": "Internal day count (Friday Day 1 through Primrose Hill Day ~21) aligned to unstated summer month and 1894-to-post-war bookends.",
-  "uncertainty_note": "No exact calendar year or month is printed in Book I, Ch. 1-5; Day 1 starts on a Friday morning, with Sheen spanning fifteen days inside Book II.",
-  "travel_note": "Compare reading order against story order across Book I, Chapters 14-17 to see how London and Surrey run simultaneously.",
+  "calendar_basis": "The days are counted from the Friday of the first landing, Day 1. Each number begins at midnight, so Day 2 is Saturday. The war ends at dawn on Day 22, three weeks to the day.",
+  "uncertainty_note": "The book names no year. It names the month: “that June morning” and “that terrible June”. The weekdays and the count of days in the ruined house fix everything else, but the two chapters about the sixth and the seventh cylinder do not quite agree with one shot in every twenty-four hours.",
+  "travel_note": "Two chapters go back to Sunday when the brother’s story begins. What they tell happens in the same hours as the fight on the Thames.",
   "refs": [
     "ww-b1-ch01",
     "ww-b1-ch14",
     "ww-b1-ch15",
     "ww-b2-ch05",
+    "ww-b1-ch17",
+    "ww-b2-ch03",
     "ww-res-hughes"
   ],
   "calendar_seams": [
     {
       "id": "seam-unstated-year",
       "title": "Unstated invasion year",
-      "description": "The opening cites 1894 flashes while setting the invasion early in the twentieth century; scholars compare 1898 publication time with the 1907 Mars opposition.",
+      "description": "The great light on Mars is of 1894, and the storm comes early in the twentieth century. Of the oppositions of Mars in those years only that of July 1907 brings it as near as the forty million miles of the book, in June. That is a reckoning by scholars. Wells never gives a year.",
       "certainty": "canonical",
       "locator": "Book I, Ch. 1",
       "refs": [
         "ww-b1-ch01",
-        "ww-res-hughes"
+        "ww-res-wellsian"
       ]
     },
     {
       "id": "seam-unstated-month",
-      "title": "Unnamed summer month",
-      "description": "Early chapters mention only hot weather and the twelfth night, without naming June, July, or August.",
+      "title": "A month named late",
+      "description": "The first chapters speak only of hot weather. The balloon over London hangs there on “that June morning”, and the sun on the pit at Sheen is that of “that terrible June”.",
       "certainty": "canonical",
-      "locator": "Book I, Ch. 1-5",
+      "locator": "Book I, Ch. 17; Book II, Ch. 3",
       "refs": [
-        "ww-b1-ch01",
-        "ww-b1-ch04"
+        "ww-b1-ch17",
+        "ww-b2-ch03"
       ]
     },
     {
       "id": "seam-cyl2-name",
       "title": "Byfleet vs. Addlestone links",
-      "description": "Cylinder #2's pine-wood links are called Byfleet Golf Links in Chapter 9 and Addlestone Golf Links in Chapter 13.",
+      "description": "The links where the second cylinder falls are called after Byfleet in one chapter and after Addlestone in another. The Ordnance map of the 1890s shows one golf course, laid out in the pine woods between the two places.",
       "certainty": "canonical",
       "locator": "Book I, Ch. 9, 13",
       "refs": [
         "ww-b1-ch09",
-        "ww-b1-ch13"
+        "ww-b1-ch13",
+        "ww-res-os-six-inch"
       ]
     },
     {
@@ -67,39 +70,50 @@
         "ww-b1-ch01",
         "ww-b2-ch10"
       ]
+    },
+    {
+      "id": "seam-two-stars-one-night",
+      "title": "Two stars on Monday night",
+      "description": "The fifth cylinder buries the house at Sheen near midnight on Monday, and the brother sees the sixth fall over Wimbledon the same night. One shot in every twenty-four hours would put it on Tuesday, and the seventh on Wednesday.",
+      "certainty": "canonical",
+      "locator": "Book I, Ch. 17; Book II, Ch. 1",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch01"
+      ]
     }
   ],
   "eras": [
     {
       "id": "astronomical-prelude",
-      "label": "Astronomical prelude",
-      "dates": "1894 & Days -10 to 0",
+      "label": "Before the landing",
+      "dates": "1894, and the nights of the ten shots",
       "kind": "prelude",
       "t0": -10,
-      "t1": 0.5
+      "t1": 1
     },
     {
       "id": "surrey-outbreak",
-      "label": "Surrey outbreak",
-      "dates": "Days 1-3",
+      "label": "Three days in Surrey",
+      "dates": "Days 1–3, Friday to Sunday",
       "kind": "invasion",
-      "t0": 0.5,
-      "t1": 3.8
+      "t0": 1,
+      "t1": 4
     },
     {
       "id": "sheen-and-exodus",
-      "label": "Exodus & Sheen siege",
-      "dates": "Days 4-18",
+      "label": "The flight, and the house at Sheen",
+      "dates": "Days 4–19",
       "kind": "siege",
-      "t0": 3.8,
-      "t1": 18.8
+      "t0": 4,
+      "t1": 19.3
     },
     {
       "id": "dead-london-aftermath",
-      "label": "Dead London & recovery",
-      "dates": "Days 19-30 & Epilogue",
+      "label": "Dead London and home again",
+      "dates": "Days 19–29, and six years later",
       "kind": "aftermath",
-      "t0": 18.8,
+      "t0": 19.3,
       "t1": 30
     }
   ],
@@ -128,11 +142,11 @@
   "spans": [
     {
       "id": "span-launches",
-      "label": "Ten nightly cylinder launches",
-      "t0": -6,
-      "t1": 6.2,
+      "label": "Ten cylinders, one a night",
+      "t0": -6.5,
+      "t1": 10,
       "kind": "campaign",
-      "note": "Ten projectiles fire at twenty-four-hour intervals; seven sites are witnessed across Surrey, London, and Sheen.",
+      "note": "Ten shots leave Mars, twenty-four hours apart, and the cylinders fall in the same order. The book tells where seven of them came down. Of the last three it says nothing.",
       "locator": "Book I, Ch. 1-17",
       "refs": [
         "ww-b1-ch01",
@@ -146,15 +160,16 @@
     {
       "id": "span-surrey-flight",
       "label": "Surrey retreat & Thames",
-      "t0": 0.7,
-      "t1": 4.2,
+      "t0": 1.1,
+      "t1": 4.98,
       "kind": "journey",
-      "note": "Narrator shifts from witness to fugitive across Woking, Leatherhead, Shepperton, and Halliford.",
-      "locator": "Book I, Ch. 2-15",
+      "note": "From the pit on the common to Leatherhead, back into the storm, down to the Thames at Shepperton and along it to Sheen.",
+      "locator": "Book I, Ch. 2–15; Book II, Ch. 1",
       "refs": [
         "ww-b1-ch02",
         "ww-b1-ch12",
-        "ww-b1-ch15"
+        "ww-b1-ch15",
+        "ww-b2-ch01"
       ],
       "track_id": "narrator-surrey",
       "work_ids": [
@@ -164,10 +179,10 @@
     {
       "id": "span-brother-exodus",
       "label": "Brother's London-Essex flight",
-      "t0": 3.2,
-      "t1": 6.9,
+      "t0": 2.8,
+      "t1": 6.95,
       "kind": "journey",
-      "note": "Runs parallel to Surrey events from Waterloo rumours to the Blackwater embarkation.",
+      "note": "From the first rumours at Waterloo to the deck of a steamer at sea, in five days.",
       "locator": "Book I, Ch. 14, 16-17",
       "refs": [
         "ww-b1-ch14",
@@ -182,10 +197,10 @@
     {
       "id": "span-sheen-fifteen",
       "label": "Fifteen days inside Sheen",
-      "t0": 5.2,
-      "t1": 19.1,
+      "t0": 4.98,
+      "t1": 19.3,
       "kind": "captivity",
-      "note": "Long compressed imprisonment bridging the gap between Tuesday's sea battle and Dead London.",
+      "note": "Tuesday is the first day in the house and the Tuesday two weeks later the fifteenth. The fight at sea, on Wednesday, falls on the second day.",
       "locator": "Book II, Ch. 1-5",
       "refs": [
         "ww-b2-ch01",
@@ -199,13 +214,14 @@
     {
       "id": "span-red-weed-surge",
       "label": "Red weed overgrowth & rot",
-      "t0": 5,
-      "t1": 22.2,
+      "t0": 4.8,
+      "t1": 24,
       "kind": "ecology",
-      "note": "Chokes Thames tributaries within days before bacterial blight bleaches and clears the stems.",
-      "locator": "Book II, Ch. 1, 6, 8",
+      "note": "It drifts down the Thames on the first Monday, shuts the slit at Sheen by the fourteenth day in the house, and is already whitening on Putney Bridge three days after he comes out of it.",
+      "locator": "Book II, Ch. 1, 5–6, 8",
       "refs": [
         "ww-b2-ch01",
+        "ww-b2-ch05",
         "ww-b2-ch06",
         "ww-b2-ch08"
       ],
@@ -216,11 +232,44 @@
     },
     {
       "id": "span-recovery-week",
-      "label": "Recovery & rail return",
-      "t0": 21.2,
-      "t1": 26.5,
+      "label": "Lost days, and the way home",
+      "t0": 22.2,
+      "t1": 29,
       "kind": "aftermath",
-      "note": "Delirium in St. John's Wood followed by free trains and the walk back up Maybury Hill.",
+      "note": "He wanders for three days and remembers nothing of them, is nursed for four, and then takes the train home.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "track_id": "narrator-surrey",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ]
+    },
+    {
+      "id": "span-coal-cellar",
+      "label": "A day in the coal",
+      "t0": 13.4,
+      "t1": 15,
+      "kind": "captivity",
+      "note": "From the curate’s end until the eleventh day he lies in the coal cellar and does not dare even to crawl out for a drink.",
+      "locator": "Book II, Ch. 4–5",
+      "refs": [
+        "ww-b2-ch04",
+        "ww-b2-ch05"
+      ],
+      "track_id": "sheen-captivity",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ]
+    },
+    {
+      "id": "span-lost-days",
+      "label": "Three days that he cannot remember",
+      "t0": 22.3,
+      "t1": 25.3,
+      "kind": "gap",
+      "note": "Others tell him later that he went about the streets of St. John’s Wood singing of the last man left alive.",
       "locator": "Book II, Ch. 9",
       "refs": [
         "ww-b2-ch09"
@@ -234,9 +283,9 @@
   "events": [
     {
       "id": "ev-epigraph",
-      "name": "Kepler epigraph & frame",
+      "name": "A question from Kepler",
       "reading_order": 1,
-      "story_order": 36,
+      "story_order": 56,
       "calendar_date": "Retrospective frame",
       "t": -10,
       "era_id": "astronomical-prelude",
@@ -253,7 +302,7 @@
         }
       ],
       "major": false,
-      "note": "Opens with Kepler's challenge to human supremacy before the narrator writes six years later.",
+      "note": "Kepler asks who lives in the other worlds, and whether they or we are lords of the world.",
       "locator": "Epigraph",
       "refs": [
         "ww-epigraph"
@@ -265,11 +314,11 @@
     },
     {
       "id": "ev-1894-flashes",
-      "name": "1894 Lick & Nice flares",
+      "name": "A great light on Mars",
       "reading_order": 2,
       "story_order": 1,
-      "calendar_date": "1894 opposition",
-      "t": -8.5,
+      "calendar_date": "1894",
+      "t": -9,
       "era_id": "astronomical-prelude",
       "track_id": "martian-advance",
       "kind": "astronomy",
@@ -284,7 +333,7 @@
         }
       ],
       "major": false,
-      "note": "Retrospectively tied to casting the great Martian gun on the cooling planet.",
+      "note": "Astronomers at Lick and at Nice see a great light on Mars. The narrator thinks later that the gun was being cast.",
       "locator": "Book I, Ch. 1",
       "refs": [
         "ww-b1-ch01"
@@ -292,11 +341,38 @@
       "scene_id": "scn-ev-1894-flashes"
     },
     {
-      "id": "ev-ottershaw-vigil",
-      "name": "Midnight vigil at Ottershaw",
+      "id": "ev-first-flare",
+      "name": "The first shot",
       "reading_order": 3,
       "story_order": 2,
-      "calendar_date": "Day -10, midnight",
+      "calendar_date": "Midnight of “the twelfth”",
+      "t": -6.5,
+      "era_id": "astronomical-prelude",
+      "track_id": "martian-advance",
+      "kind": "astronomy",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "lavelle"
+        }
+      ],
+      "major": false,
+      "note": "Lavelle of Java sees flaming gas rush out of Mars towards us, at midnight. A quarter of an hour later nothing is to be seen.",
+      "locator": "Book I, Ch. 1",
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "scene_id": "scn-ev-first-flare"
+    },
+    {
+      "id": "ev-ottershaw-vigil",
+      "name": "The second shot, seen from Ottershaw",
+      "reading_order": 4,
+      "story_order": 3,
+      "calendar_date": "The next night",
       "t": -6,
       "era_id": "astronomical-prelude",
       "track_id": "narrator-surrey",
@@ -314,7 +390,7 @@
         }
       ],
       "major": true,
-      "note": "Ogilvy and the narrator observe the green hydrogen jet while ten nightly launches begin.",
+      "note": "The two watch through the telescope. At midnight a reddish flash breaks out at the edge of Mars: the second shot, on the night after the first.",
       "locator": "Book I, Ch. 1",
       "refs": [
         "ww-b1-ch01"
@@ -323,11 +399,11 @@
     },
     {
       "id": "ev-press-complacency",
-      "name": "Ten nights of green flashes",
-      "reading_order": 4,
-      "story_order": 3,
-      "calendar_date": "Days -9 to -1",
-      "t": -2.5,
+      "name": "Ten nights, ten flashes",
+      "reading_order": 5,
+      "story_order": 4,
+      "calendar_date": "The nights after",
+      "t": -3,
       "era_id": "astronomical-prelude",
       "track_id": "narrator-surrey",
       "kind": "context",
@@ -345,14 +421,10 @@
         {
           "entity_id": "markham",
           "role": "mentioned"
-        },
-        {
-          "entity_id": "lavelle",
-          "role": "mentioned"
         }
       ],
       "major": false,
-      "note": "Newspapers mock Martian rumours as volcanic jets while the narrator strolls under the stars.",
+      "note": "Hundreds watch, one flash each midnight for ten nights. The papers joke about volcanoes on Mars, and he walks under the stars with his wife and learns to ride the bicycle.",
       "locator": "Book I, Ch. 1",
       "refs": [
         "ww-b1-ch01"
@@ -361,11 +433,11 @@
     },
     {
       "id": "ev-cyl1-impact",
-      "name": "Cylinder #1 lands at Horsell",
-      "reading_order": 5,
-      "story_order": 4,
-      "calendar_date": "Day 1, early dawn",
-      "t": 0.7,
+      "name": "The first cylinder",
+      "reading_order": 6,
+      "story_order": 5,
+      "calendar_date": "Day 1, Friday, before dawn",
+      "t": 1.1,
       "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "landing",
@@ -385,7 +457,7 @@
         }
       ],
       "major": true,
-      "note": "A thirty-yard projectile drops over Winchester into Horsell Common sand-pits; Ogilvy wakes Henderson.",
+      "note": "A falling star goes over Winchester. At dawn Ogilvy finds a cylinder thirty yards across, almost wholly buried in the sand of Horsell Common, and hears something turn inside it.",
       "locator": "Book I, Ch. 2",
       "refs": [
         "ww-b1-ch02"
@@ -394,11 +466,11 @@
     },
     {
       "id": "ev-horsell-crowd",
-      "name": "Afternoon crowd & Stent dig",
-      "reading_order": 6,
-      "story_order": 5,
-      "calendar_date": "Day 1, 9 AM - 5 PM",
-      "t": 1.1,
+      "name": "A crowd round the pit",
+      "reading_order": 7,
+      "story_order": 6,
+      "calendar_date": "Day 1, Friday, by day",
+      "t": 1.5,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "gathering",
@@ -421,7 +493,7 @@
         }
       ],
       "major": false,
-      "note": "Sweet-stalls and curious locals gather until Ogilvy sends the narrator to Woking station.",
+      "note": "Boys throw stones, a man sells apples and ginger beer, and Stent directs workmen from the top of the cylinder. Ogilvy sends the narrator to ask for a railing.",
       "locator": "Book I, Ch. 3",
       "refs": [
         "ww-b1-ch03"
@@ -430,11 +502,11 @@
     },
     {
       "id": "ev-cylinder-opens",
-      "name": "Martians emerge at sunset",
-      "reading_order": 7,
-      "story_order": 6,
-      "calendar_date": "Day 1, ~6 PM",
-      "t": 1.35,
+      "name": "The lid falls",
+      "reading_order": 8,
+      "story_order": 7,
+      "calendar_date": "Day 1, Friday, at sunset",
+      "t": 1.83,
       "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "emergence",
@@ -457,7 +529,7 @@
         }
       ],
       "major": true,
-      "note": "The lid unscrews; two glistening tentacled Martians drag themselves heavily onto the rim.",
+      "note": "The lid falls on the gravel. A round grey bulk as large as a bear, shining like wet leather, heaves itself up over the rim and drops into the pit, and another looks out behind it.",
       "locator": "Book I, Ch. 4",
       "refs": [
         "ww-b1-ch04"
@@ -466,11 +538,11 @@
     },
     {
       "id": "ev-heat-ray-deputation",
-      "name": "Heat-Ray kills deputation",
-      "reading_order": 8,
-      "story_order": 7,
-      "calendar_date": "Day 1, dusk",
-      "t": 1.5,
+      "name": "The white flag",
+      "reading_order": 9,
+      "story_order": 8,
+      "calendar_date": "Day 1, Friday, dusk",
+      "t": 1.845,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "battle",
@@ -496,7 +568,7 @@
         }
       ],
       "major": true,
-      "note": "Invisible directed heat incinerates Ogilvy, Stent, Henderson, and their white-flag parley.",
+      "note": "Three puffs of green smoke rise, and a humped shape comes up out of the pit. Whoever stands behind the white flag turns to fire without a sound: Ogilvy, Stent, Henderson and the rest.",
       "locator": "Book I, Ch. 5",
       "refs": [
         "ww-b1-ch05"
@@ -505,11 +577,11 @@
     },
     {
       "id": "ev-chobham-stampede",
-      "name": "Chobham Road stampede",
-      "reading_order": 9,
-      "story_order": 8,
-      "calendar_date": "Day 1, 8:30 PM",
-      "t": 1.65,
+      "name": "The crowd breaks",
+      "reading_order": 10,
+      "story_order": 9,
+      "calendar_date": "Day 1, Friday, half past eight",
+      "t": 1.855,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "battle",
@@ -527,7 +599,7 @@
         }
       ],
       "major": false,
-      "note": "A sandy hummock saves three hundred spectators as the beam ignites treetops overhead.",
+      "note": "A hump of heathery sand saves the crowd on the road, for the ray passes over their heads and lights the beeches. In the crush where the lane narrows two women and a little boy are trodden down.",
       "locator": "Book I, Ch. 6",
       "refs": [
         "ww-b1-ch06"
@@ -536,11 +608,11 @@
     },
     {
       "id": "ev-home-dinner",
-      "name": "Cold dinner & gravity error",
-      "reading_order": 10,
-      "story_order": 9,
-      "calendar_date": "Day 1, late night",
-      "t": 1.8,
+      "name": "A cold dinner at home",
+      "reading_order": 11,
+      "story_order": 10,
+      "calendar_date": "Day 1, Friday night",
+      "t": 1.9,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "dialogue",
@@ -561,7 +633,7 @@
         }
       ],
       "major": false,
-      "note": "Trembling at Maybury Hill, the narrator reassures his wife with Ogilvy's flawed gravity theory.",
+      "note": "He tells his wife that they can hardly move here, so heavy are they. She sits under the pink lamp shade, and he remembers this as the last civilised dinner for very many days.",
       "locator": "Book I, Ch. 7",
       "refs": [
         "ww-b1-ch07"
@@ -570,11 +642,11 @@
     },
     {
       "id": "ev-cyl2-impact",
-      "name": "Cylinder #2 hits Byfleet links",
-      "reading_order": 11,
-      "story_order": 10,
-      "calendar_date": "Day 2, ~midnight",
-      "t": 2,
+      "name": "The second cylinder",
+      "reading_order": 12,
+      "story_order": 11,
+      "calendar_date": "Day 2, seconds after midnight",
+      "t": 2.0,
       "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "landing",
@@ -589,7 +661,7 @@
         }
       ],
       "major": true,
-      "note": "Soldiers cordon the common while a second green flash hits pine woods near Addlestone.",
+      "note": "Seconds after midnight the crowd on the Chertsey road sees a greenish star fall into the pine woods to the northwest. It flashes silently, like summer lightning.",
       "locator": "Book I, Ch. 8",
       "refs": [
         "ww-b1-ch08"
@@ -598,11 +670,11 @@
     },
     {
       "id": "ev-oriental-college",
-      "name": "Oriental College shelled",
-      "reading_order": 12,
-      "story_order": 11,
-      "calendar_date": "Day 2, 6 PM",
-      "t": 2.45,
+      "name": "The minaret falls",
+      "reading_order": 13,
+      "story_order": 12,
+      "calendar_date": "Day 2, Saturday, about six",
+      "t": 2.75,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "battle",
@@ -625,7 +697,7 @@
         }
       ],
       "major": true,
-      "note": "Sappers fall back as a hooded tripod destroys Oriental College and drives Maybury Hill residents out.",
+      "note": "At tea there is firing from the common. The trees by the Oriental College go up in smoke and red flame, the pinnacle of the mosque is gone, and the chimney of his own house cracks and clatters down the tiles.",
       "locator": "Book I, Ch. 9",
       "refs": [
         "ww-b1-ch09"
@@ -634,11 +706,11 @@
     },
     {
       "id": "ev-leatherhead-drive",
-      "name": "Evacuation to Leatherhead",
-      "reading_order": 13,
-      "story_order": 12,
-      "calendar_date": "Day 2, 6-11 PM",
-      "t": 2.6,
+      "name": "The drive to Leatherhead",
+      "reading_order": 14,
+      "story_order": 13,
+      "calendar_date": "Day 2, Saturday evening",
+      "t": 2.85,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "journey",
@@ -658,7 +730,7 @@
         }
       ],
       "major": false,
-      "note": "Carting his wife twelve miles east, he leaves her with cousins and drives back toward Woking.",
+      "note": "He drives his wife twelve miles through hay scent and dog roses to his cousins at Leatherhead. She is white and silent. At about eleven he starts back alone, because he has promised to return the cart.",
       "locator": "Book I, Ch. 10",
       "refs": [
         "ww-b1-ch10"
@@ -667,11 +739,11 @@
     },
     {
       "id": "ev-cyl3-tripods",
-      "name": "Cylinder #3 & tripod ambush",
-      "reading_order": 14,
-      "story_order": 13,
-      "calendar_date": "Day 2/3, midnight",
-      "t": 2.85,
+      "name": "The third cylinder, and what walks in the storm",
+      "reading_order": 15,
+      "story_order": 14,
+      "calendar_date": "Night from Day 2 to Day 3, midnight",
+      "t": 3.0,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "battle",
@@ -692,7 +764,7 @@
         }
       ],
       "major": true,
-      "note": "Lightning reveals two striding tripods down Maybury Hill; his hired horse dies and cart shatters.",
+      "note": "Pyrford Church strikes midnight, and the third star falls. The lightning shows a thing on three legs, higher than many houses, that strides over the young pines. He wrenches the horse round and the cart goes over.",
       "locator": "Book I, Ch. 10",
       "refs": [
         "ww-b1-ch10"
@@ -701,11 +773,11 @@
     },
     {
       "id": "ev-artilleryman-window",
-      "name": "Artilleryman at the window",
-      "reading_order": 15,
-      "story_order": 14,
-      "calendar_date": "Day 3, pre-dawn",
-      "t": 3.05,
+      "name": "The gunner at the window",
+      "reading_order": 16,
+      "story_order": 15,
+      "calendar_date": "Day 3, Sunday, before dawn",
+      "t": 3.1,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "encounter",
@@ -722,7 +794,7 @@
         }
       ],
       "major": false,
-      "note": "A wounded gunner driver shelters at Maybury Hill and recalls his battery's destruction on the common.",
+      "note": "From the study window he sees the valley on fire. A gunner climbs the fence, drinks whisky and cries. He is what is left of his battery. At dawn three of the machines stand round the pit.",
       "locator": "Book I, Ch. 11",
       "refs": [
         "ww-b1-ch11"
@@ -731,11 +803,11 @@
     },
     {
       "id": "ev-shepperton-kill",
-      "name": "Tripod felled at Shepperton",
-      "reading_order": 16,
-      "story_order": 15,
-      "calendar_date": "Day 3, midday",
-      "t": 3.3,
+      "name": "One falls at Shepperton",
+      "reading_order": 17,
+      "story_order": 17,
+      "calendar_date": "Day 3, Sunday, midday",
+      "t": 3.5,
       "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "battle",
@@ -755,7 +827,7 @@
         }
       ],
       "major": true,
-      "note": "Six masked guns shatter a Martian hood at the lock; boiling Thames water separates the companions.",
+      "note": "A Martian wades the Thames in two strides. Six hidden guns behind Shepperton fire together, and the fourth shell bursts in its hood. It runs on without a head, knocks down the church tower and falls into the river.",
       "locator": "Book I, Ch. 12",
       "refs": [
         "ww-b1-ch12"
@@ -763,12 +835,45 @@
       "scene_id": "scn-ev-shepperton-kill"
     },
     {
+      "id": "ev-shepperton-boil",
+      "name": "The river boils",
+      "reading_order": 18,
+      "story_order": 18,
+      "calendar_date": "Day 3, Sunday, after midday",
+      "t": 3.51,
+      "era_id": "surrey-outbreak",
+      "track_id": "narrator-surrey",
+      "kind": "battle",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "artilleryman"
+        },
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": true,
+      "note": "Four more come down the bank. The rays go to and fro over Weybridge and across the water, which rises in a boiling weal. The narrator falls on the gravel spit, and they carry their dead one away between them.",
+      "locator": "Book I, Ch. 12",
+      "refs": [
+        "ww-b1-ch12"
+      ],
+      "scene_id": "scn-ev-shepperton-boil"
+    },
+    {
       "id": "ev-walton-curate",
-      "name": "Walton meeting with Curate",
-      "reading_order": 17,
-      "story_order": 16,
-      "calendar_date": "Day 3, sunset",
-      "t": 3.6,
+      "name": "The curate under the hedge",
+      "reading_order": 19,
+      "story_order": 19,
+      "calendar_date": "Day 3, Sunday, towards sunset",
+      "t": 3.8,
       "era_id": "surrey-outbreak",
       "track_id": "narrator-surrey",
       "kind": "encounter",
@@ -785,7 +890,7 @@
         }
       ],
       "major": false,
-      "note": "Scalded and half-clothed, the narrator paddles to Walton and clashes with a distraught clergyman.",
+      "note": "Burnt, in wet trousers and socks, he wakes near Walton and finds a clergyman in shirt sleeves beside him, who asks what these things mean.",
       "locator": "Book I, Ch. 13",
       "refs": [
         "ww-b1-ch13"
@@ -794,10 +899,10 @@
     },
     {
       "id": "ev-london-sunday",
-      "name": "Brother reads London rumours",
-      "reading_order": 18,
-      "story_order": 17,
-      "calendar_date": "Day 3, Sat-Sun",
+      "name": "A quiet Sunday in London",
+      "reading_order": 20,
+      "story_order": 16,
+      "calendar_date": "Day 3, Sunday, by day",
       "t": 3.45,
       "era_id": "surrey-outbreak",
       "track_id": "brother-exodus",
@@ -812,7 +917,7 @@
         }
       ],
       "major": false,
-      "note": "Unreachable Saturday wires and upbeat Sunday pink specials hide the collapse along the Thames.",
+      "note": "On Saturday afternoon he sent his brother a telegram that never arrived, and that night no train went through to Woking. On Sunday he sees people from West Surrey stream over Westminster Bridge, and in the streets the damp papers cry the fighting at Weybridge.",
       "locator": "Book I, Ch. 14",
       "refs": [
         "ww-b1-ch14"
@@ -820,13 +925,68 @@
       "scene_id": "scn-ev-london-sunday"
     },
     {
-      "id": "ev-halliford-smoke",
-      "name": "First Black Smoke barrage",
-      "reading_order": 19,
-      "story_order": 18,
-      "calendar_date": "Day 3/4, Sun night",
-      "t": 4.15,
+      "id": "ev-london-alarm",
+      "name": "London is woken",
+      "reading_order": 21,
+      "story_order": 23,
+      "calendar_date": "Day 4, Monday, before dawn",
+      "t": 4.1,
       "era_id": "sheen-and-exodus",
+      "track_id": "brother-exodus",
+      "kind": "panic",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator-brother"
+        }
+      ],
+      "major": true,
+      "note": "Newsboys cry that London is in danger of suffocation. Bells jangle, sickly yellow lights go to and fro in the houses, and as the sky turns pink the streets fill with people going north.",
+      "locator": "Book I, Ch. 14, 16",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b1-ch16"
+      ],
+      "scene_id": "scn-ev-london-alarm"
+    },
+    {
+      "id": "ev-st-georges-hill",
+      "name": "One goes down, and gets up again",
+      "reading_order": 22,
+      "story_order": 20,
+      "calendar_date": "Day 3, Sunday, soon after eight",
+      "t": 3.84,
+      "era_id": "surrey-outbreak",
+      "track_id": "martian-advance",
+      "kind": "battle",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": false,
+      "note": "The guns in the pines on St. George’s Hill smash a leg. A small brown figure crawls out of the hood and mends it, and at nine the cowl is seen above the trees again.",
+      "locator": "Book I, Ch. 15",
+      "refs": [
+        "ww-b1-ch15"
+      ],
+      "scene_id": "scn-ev-st-georges-hill"
+    },
+    {
+      "id": "ev-halliford-smoke",
+      "name": "The Black Smoke",
+      "reading_order": 23,
+      "story_order": 21,
+      "calendar_date": "Day 3, Sunday, after nine",
+      "t": 3.89,
+      "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "weapon",
       "certainty": "canonical",
@@ -845,7 +1005,7 @@
         }
       ],
       "major": true,
-      "note": "Heavy toxic vapour sweeps Halliford, Ripley, and Esher as Kingston and Richmond batteries fall silent.",
+      "note": "A slender moon stands over the mist, and nothing answers the heavy reports. Then a black hill rises towards Sunbury, another over Walton and a third to the north, and they grow lower and broader and pour into the valleys.",
       "locator": "Book I, Ch. 15",
       "refs": [
         "ww-b1-ch15"
@@ -854,12 +1014,12 @@
     },
     {
       "id": "ev-cyl4-bushey",
-      "name": "Cylinder #4 hits Bushey Park",
-      "reading_order": 20,
-      "story_order": 19,
-      "calendar_date": "Day 4, ~11:15 PM",
-      "t": 4.35,
-      "era_id": "sheen-and-exodus",
+      "name": "The fourth cylinder",
+      "reading_order": 24,
+      "story_order": 22,
+      "calendar_date": "Day 3, Sunday, before midnight",
+      "t": 3.97,
+      "era_id": "surrey-outbreak",
       "track_id": "martian-advance",
       "kind": "landing",
       "certainty": "canonical",
@@ -875,7 +1035,7 @@
         }
       ],
       "major": false,
-      "note": "Watched from Upper Halliford, the fourth green meteor streaks into royal parkland north of Hampton.",
+      "note": "The fourth falls while the two hide in a house at Upper Halliford and the guns are still heard. Where it fell, in Bushey Park, he learns only later.",
       "locator": "Book I, Ch. 15",
       "refs": [
         "ww-b1-ch15"
@@ -883,40 +1043,12 @@
       "scene_id": "scn-ev-cyl4-bushey"
     },
     {
-      "id": "ev-london-alarm",
-      "name": "Monday dawn Black Smoke alarm",
-      "reading_order": 21,
-      "story_order": 20,
-      "calendar_date": "Day 4, pre-dawn Mon",
-      "t": 4.5,
-      "era_id": "sheen-and-exodus",
-      "track_id": "brother-exodus",
-      "kind": "panic",
-      "certainty": "canonical",
-      "work_ids": [
-        "the-war-of-the-worlds"
-      ],
-      "people": [
-        {
-          "entity_id": "narrator-brother"
-        }
-      ],
-      "major": true,
-      "note": "Police hammering and church bells wake Regent's Park; six million Londoners burst outward.",
-      "locator": "Book I, Ch. 14, 16",
-      "refs": [
-        "ww-b1-ch14",
-        "ww-b1-ch16"
-      ],
-      "scene_id": "scn-ev-london-alarm"
-    },
-    {
       "id": "ev-barnet-crossing",
-      "name": "High Barnet rescue & jam",
-      "reading_order": 22,
-      "story_order": 21,
-      "calendar_date": "Day 4, Mon morning",
-      "t": 4.8,
+      "name": "Across the road at Barnet",
+      "reading_order": 25,
+      "story_order": 25,
+      "calendar_date": "Day 4, Monday, by day",
+      "t": 4.5,
       "era_id": "sheen-and-exodus",
       "track_id": "brother-exodus",
       "kind": "rescue",
@@ -939,7 +1071,7 @@
         }
       ],
       "major": true,
-      "note": "Brother fights robbers, partners with Miss Elphinstone, and forces the roaring Great North Road.",
+      "note": "He knocks one robber down and has two more upon him when Miss Elphinstone turns the chaise and fires her revolver. Then they must force a way across the road by which all London is leaving.",
       "locator": "Book I, Ch. 16",
       "refs": [
         "ww-b1-ch16"
@@ -947,45 +1079,43 @@
       "scene_id": "scn-ev-barnet-crossing"
     },
     {
-      "id": "ev-cyl5-sheen",
-      "name": "Cylinder #5 buries Sheen",
-      "reading_order": 23,
-      "story_order": 23,
-      "calendar_date": "Day 4/5, ~midnight",
-      "t": 5.2,
+      "id": "ev-balloon-monday",
+      "name": "London from a balloon",
+      "reading_order": 26,
+      "story_order": 24,
+      "calendar_date": "Day 4, Monday morning",
+      "t": 4.45,
       "era_id": "sheen-and-exodus",
-      "track_id": "sheen-captivity",
-      "kind": "landing",
+      "track_id": "martian-advance",
+      "kind": "observation",
       "certainty": "canonical",
       "work_ids": [
         "the-war-of-the-worlds"
       ],
       "people": [
         {
-          "entity_id": "narrator"
-        },
-        {
-          "entity_id": "curate"
+          "entity_id": "narrator",
+          "role": "teller"
         },
         {
           "entity_id": "martians"
         }
       ],
       "major": true,
-      "note": "Impact pulverizes the first villa and seals narrator and curate inside the damaged rear rooms.",
-      "locator": "Book II, Ch. 1",
+      "note": "From a balloon every road to the north and east would seem stippled black, each dot a human being: six million people, without order and without a goal. In the south the Black Smoke spreads over the houses like ink flung on a chart.",
+      "locator": "Book I, Ch. 17",
       "refs": [
-        "ww-b2-ch01"
+        "ww-b1-ch17"
       ],
-      "scene_id": "scn-ev-cyl5-sheen"
+      "scene_id": "scn-ev-balloon-monday"
     },
     {
       "id": "ev-cyl6-wimbledon",
-      "name": "Cylinder #6 hits Wimbledon",
-      "reading_order": 24,
-      "story_order": 22,
-      "calendar_date": "Day 4/5, Mon night",
-      "t": 5.05,
+      "name": "The sixth cylinder",
+      "reading_order": 27,
+      "story_order": 26,
+      "calendar_date": "Day 4, Monday night",
+      "t": 4.96,
       "era_id": "sheen-and-exodus",
       "track_id": "martian-advance",
       "kind": "landing",
@@ -1005,7 +1135,7 @@
         }
       ],
       "major": false,
-      "note": "Watched from East Barnet meadows while fleeing trains run north without orders.",
+      "note": "They rest in a field near the line at East Barnet, and the brother sees the sixth star fall on Wimbledon. The narrator’s own story puts the fifth in the same night.",
       "locator": "Book I, Ch. 17",
       "refs": [
         "ww-b1-ch17"
@@ -1014,11 +1144,11 @@
     },
     {
       "id": "ev-cyl7-primrose",
-      "name": "Cylinder #7 hits Primrose Hill",
-      "reading_order": 25,
-      "story_order": 24,
-      "calendar_date": "Day 5/6, Tue night",
-      "t": 6.1,
+      "name": "The seventh cylinder",
+      "reading_order": 28,
+      "story_order": 30,
+      "calendar_date": "Day 5, Tuesday night",
+      "t": 5.97,
       "era_id": "sheen-and-exodus",
       "track_id": "martian-advance",
       "kind": "landing",
@@ -1038,7 +1168,7 @@
         }
       ],
       "major": false,
-      "note": "Establishes the invaders' final stronghold earthwork overlooking central London.",
+      "note": "Miss Elphinstone is keeping watch, in turn with the brother, and sees it fall on Primrose Hill. The Martians make their last and largest place there.",
       "locator": "Book I, Ch. 17",
       "refs": [
         "ww-b1-ch17"
@@ -1046,12 +1176,45 @@
       "scene_id": "scn-ev-cyl7-primrose"
     },
     {
+      "id": "ev-steamer",
+      "name": "A place on the steamer",
+      "reading_order": 29,
+      "story_order": 31,
+      "calendar_date": "Day 6, Wednesday, from two to five",
+      "t": 6.6,
+      "era_id": "sheen-and-exodus",
+      "track_id": "brother-exodus",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator-brother"
+        },
+        {
+          "entity_id": "miss-elphinstone"
+        },
+        {
+          "entity_id": "mrs-elphinstone"
+        }
+      ],
+      "major": false,
+      "note": "Thirty-six pounds for the three of them, to Ostend. All afternoon the captain takes on more people. About two miles out an ironclad lies very low in the water.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ],
+      "scene_id": "scn-ev-steamer"
+    },
+    {
       "id": "ev-thunder-child",
-      "name": "HMS Thunder Child sacrifice",
-      "reading_order": 26,
-      "story_order": 25,
-      "calendar_date": "Day 6, Wed 5 PM",
-      "t": 6.65,
+      "name": "The Thunder Child cuts one down",
+      "reading_order": 30,
+      "story_order": 32,
+      "calendar_date": "Day 6, Wednesday, before six in the evening",
+      "t": 6.74,
       "era_id": "sheen-and-exodus",
       "track_id": "brother-exodus",
       "kind": "battle",
@@ -1077,7 +1240,7 @@
         }
       ],
       "major": true,
-      "note": "The low-slung torpedo ram charges three wading tripods off Foulness to cover the Ostend steamer.",
+      "note": "Three Martians wade out after the ships. The ram drives at them without a shot, until the ray goes through her side like a white-hot rod through paper. She cuts the first down all the same.",
       "locator": "Book I, Ch. 17",
       "refs": [
         "ww-b1-ch17"
@@ -1085,12 +1248,105 @@
       "scene_id": "scn-ev-thunder-child"
     },
     {
+      "id": "ev-thunder-child-wreck",
+      "name": "The burning wreck takes a second",
+      "reading_order": 31,
+      "story_order": 33,
+      "calendar_date": "Day 6, Wednesday, before six in the evening",
+      "t": 6.745,
+      "era_id": "sheen-and-exodus",
+      "track_id": "brother-exodus",
+      "kind": "battle",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "hms-thunder-child-crew"
+        },
+        {
+          "entity_id": "martians"
+        },
+        {
+          "entity_id": "narrator-brother"
+        }
+      ],
+      "major": true,
+      "note": "She comes out of the steam on fire and heads for another. Her decks and funnels leap upward, and what is left of her drives on and crumples him up like cardboard. “Two!” yells the captain.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ],
+      "scene_id": "scn-ev-thunder-child-wreck"
+    },
+    {
+      "id": "ev-flying-shape",
+      "name": "Something flat in the sky",
+      "reading_order": 32,
+      "story_order": 34,
+      "calendar_date": "Day 6, Wednesday, deep twilight",
+      "t": 6.92,
+      "era_id": "sheen-and-exodus",
+      "track_id": "brother-exodus",
+      "kind": "omen",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator-brother"
+        }
+      ],
+      "major": false,
+      "note": "Something flat and broad and very large rushes up out of the grey, sweeps round in a vast curve and is gone. And as it flies it rains down darkness upon the land.",
+      "locator": "Book I, Ch. 17",
+      "refs": [
+        "ww-b1-ch17"
+      ],
+      "scene_id": "scn-ev-flying-shape"
+    },
+    {
+      "id": "ev-cyl5-sheen",
+      "name": "The fifth cylinder",
+      "reading_order": 33,
+      "story_order": 27,
+      "calendar_date": "Day 4, Monday, near midnight",
+      "t": 4.98,
+      "era_id": "sheen-and-exodus",
+      "track_id": "sheen-captivity",
+      "kind": "landing",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "curate"
+        },
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": true,
+      "note": "The two eat ham in a dark kitchen. Everything leaps out in vivid green and black, and the house comes down round them. In the morning they lie buried at the edge of a pit.",
+      "locator": "Book II, Ch. 1",
+      "refs": [
+        "ww-b2-ch01"
+      ],
+      "scene_id": "scn-ev-cyl5-sheen"
+    },
+    {
       "id": "ev-sheen-watch",
-      "name": "Smelter & twilight feeding",
-      "reading_order": 27,
-      "story_order": 26,
-      "calendar_date": "Days 5-8 in Sheen",
-      "t": 7.8,
+      "name": "Through the slit",
+      "reading_order": 34,
+      "story_order": 28,
+      "calendar_date": "Day 5, Tuesday",
+      "t": 5.5,
       "era_id": "sheen-and-exodus",
       "track_id": "sheen-captivity",
       "kind": "observation",
@@ -1110,21 +1366,80 @@
         }
       ],
       "major": true,
-      "note": "Through the wedge slit, captives watch five-legged spiders smelt aluminium and feed Martians with human blood.",
-      "locator": "Book II, Ch. 2-3",
+      "note": "The cylinder lies open in the pit, a fighting-machine stands stiff on the far edge, and a thing like a metal spider with five legs lifts plates out of the cylinder. The Martians themselves crawl in the sand.",
+      "locator": "Book II, Ch. 2",
       "refs": [
-        "ww-b2-ch02",
-        "ww-b2-ch03"
+        "ww-b2-ch02"
       ],
       "scene_id": "scn-ev-sheen-watch"
     },
     {
+      "id": "ev-sheen-first-man",
+      "name": "What the cage is for",
+      "reading_order": 35,
+      "story_order": 29,
+      "calendar_date": "Day 5, Tuesday, at nightfall",
+      "t": 5.9,
+      "era_id": "sheen-and-exodus",
+      "track_id": "sheen-captivity",
+      "kind": "observation",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "curate"
+        },
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": true,
+      "note": "By the green light a tentacle reaches to the cage on a machine’s back and lifts out a man, stout and well dressed. He vanishes behind the mound. The narrator slides down and puts his hands over his ears.",
+      "locator": "Book II, Ch. 3",
+      "refs": [
+        "ww-b2-ch03"
+      ],
+      "scene_id": "scn-ev-sheen-first-man"
+    },
+    {
+      "id": "ev-sheen-tunnel",
+      "name": "A hole two feet deep",
+      "reading_order": 36,
+      "story_order": 36,
+      "calendar_date": "Day 7, Thursday, the third day in the house",
+      "t": 7.6,
+      "era_id": "sheen-and-exodus",
+      "track_id": "sheen-captivity",
+      "kind": "escape",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": false,
+      "note": "He takes the scullery door off, and digs with the hatchet as silently as he can. After about two feet the earth falls in with a noise, and he never tries again.",
+      "locator": "Book II, Ch. 3",
+      "refs": [
+        "ww-b2-ch03"
+      ],
+      "scene_id": "scn-ev-sheen-tunnel"
+    },
+    {
       "id": "ev-sheen-gunfire",
-      "name": "Twelve distant heavy shots",
-      "reading_order": 28,
-      "story_order": 27,
-      "calendar_date": "Day 8/9 night",
-      "t": 9,
+      "name": "Six guns, and six again",
+      "reading_order": 37,
+      "story_order": 37,
+      "calendar_date": "Night from Day 8 to Day 9, or a night later",
+      "t": 8.95,
       "era_id": "sheen-and-exodus",
       "track_id": "sheen-captivity",
       "kind": "signal",
@@ -1141,7 +1456,7 @@
         }
       ],
       "major": false,
-      "note": "Two salvos of six booms echo across London, signaling humanity's final artillery stands.",
+      "note": "On the fourth or fifth night the moon shines white into the pit. A dog howls, and he counts six heavy reports, and after a long time six more. Then nothing.",
       "locator": "Book II, Ch. 3",
       "refs": [
         "ww-b2-ch03"
@@ -1150,11 +1465,11 @@
     },
     {
       "id": "ev-curate-death",
-      "name": "Death of Curate & coal cellar",
-      "reading_order": 29,
-      "story_order": 28,
-      "calendar_date": "Day 13 (Sheen Day 9)",
-      "t": 13,
+      "name": "The curate cries aloud",
+      "reading_order": 38,
+      "story_order": 38,
+      "calendar_date": "Day 13, Sunday, the ninth day in the house",
+      "t": 13.4,
       "era_id": "sheen-and-exodus",
       "track_id": "sheen-captivity",
       "kind": "climax",
@@ -1174,7 +1489,7 @@
         }
       ],
       "major": true,
-      "note": "Narrator halts the shouting curate with the blunt chopper; a probing arm drags the body away.",
+      "note": "The curate gets up and walks towards the pit to bear witness. The narrator turns the blade back and strikes him with the butt of the chopper. Then the light in the wall goes dark, and a steel tentacle comes in.",
       "locator": "Book II, Ch. 4",
       "refs": [
         "ww-b2-ch04"
@@ -1182,11 +1497,41 @@
       "scene_id": "scn-ev-curate-death"
     },
     {
+      "id": "ev-coal-cellar",
+      "name": "It understands doors",
+      "reading_order": 39,
+      "story_order": 39,
+      "calendar_date": "Day 13, Sunday",
+      "t": 13.45,
+      "era_id": "sheen-and-exodus",
+      "track_id": "sheen-captivity",
+      "kind": "suspense",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": true,
+      "note": "He lies under coal and firewood and hears it at the latch. It sways like a blind black worm, touches the heel of his boot, takes a lump of coal and shuts the door behind it.",
+      "locator": "Book II, Ch. 4",
+      "refs": [
+        "ww-b2-ch04"
+      ],
+      "scene_id": "scn-ev-coal-cellar"
+    },
+    {
       "id": "ev-sheen-stillness",
-      "name": "Silence & red-choked slit",
-      "reading_order": 30,
-      "story_order": 29,
-      "calendar_date": "Days 15-18",
+      "name": "No food, and a red light",
+      "reading_order": 40,
+      "story_order": 40,
+      "calendar_date": "Days 15–18",
       "t": 16.5,
       "era_id": "sheen-and-exodus",
       "track_id": "sheen-captivity",
@@ -1201,7 +1546,7 @@
         }
       ],
       "major": false,
-      "note": "With food empty and pump creaking unanswered, thick crimson weed shuts out the daylight.",
+      "note": "The pantry is empty. On the twelfth day he works the creaking pump, gets two glasses of black rain water, and no tentacle comes. The light in the scullery turns from grey to red, for the weed has grown right across the hole.",
       "locator": "Book II, Ch. 5",
       "refs": [
         "ww-b2-ch05"
@@ -1210,11 +1555,11 @@
     },
     {
       "id": "ev-sheen-escape",
-      "name": "Emergence into red Sheen",
-      "reading_order": 31,
-      "story_order": 30,
-      "calendar_date": "Day 19 (Sheen Day 15)",
-      "t": 19.1,
+      "name": "Out of the house",
+      "reading_order": 41,
+      "story_order": 41,
+      "calendar_date": "Day 19, Tuesday, the fifteenth day",
+      "t": 19.4,
       "era_id": "dead-london-aftermath",
       "track_id": "sheen-captivity",
       "kind": "escape",
@@ -1228,7 +1573,7 @@
         }
       ],
       "major": true,
-      "note": "Dog paws and crows betray an empty crater; he climbs the rubble crest and wades toward Kew.",
+      "note": "A dog puts its nose through the red fronds. The pit is empty but for crows, a mound of powder and some bars of aluminium. He climbs the ruin and stands under a blue sky in a red country.",
       "locator": "Book II, Ch. 5-6",
       "refs": [
         "ww-b2-ch05",
@@ -1238,11 +1583,11 @@
     },
     {
       "id": "ev-putney-hill",
-      "name": "Man on Putney Hill",
-      "reading_order": 32,
-      "story_order": 31,
-      "calendar_date": "Day 20",
-      "t": 20.1,
+      "name": "The man on Putney Hill",
+      "reading_order": 42,
+      "story_order": 42,
+      "calendar_date": "Day 20, Wednesday",
+      "t": 20.5,
       "era_id": "dead-london-aftermath",
       "track_id": "narrator-surrey",
       "kind": "dialogue",
@@ -1259,7 +1604,7 @@
         }
       ],
       "major": true,
-      "note": "Reuniting with the Artilleryman, he rejects the ten-yard cellar burrow and leaves for London.",
+      "note": "A man with a cutlass bars his way: the artilleryman. He has a plan for living under London, and has dug ten yards in a week. They dig a little, then eat, smoke, play cards and drink champagne.",
       "locator": "Book II, Ch. 7",
       "refs": [
         "ww-b2-ch07"
@@ -1267,12 +1612,69 @@
       "scene_id": "scn-ev-putney-hill"
     },
     {
+      "id": "ev-late-moon",
+      "name": "On the roof at Putney",
+      "reading_order": 43,
+      "story_order": 43,
+      "calendar_date": "Night from Day 20 to Day 21",
+      "t": 20.98,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "observation",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "artilleryman"
+        }
+      ],
+      "major": false,
+      "note": "The weed glows violet in the valley, there are green lights at Highgate, and Mars stands red in the west. He throws the cigar away. When the late moon rises he is still up there.",
+      "locator": "Book II, Ch. 7",
+      "refs": [
+        "ww-b2-ch07"
+      ],
+      "scene_id": "scn-ev-late-moon"
+    },
+    {
+      "id": "ev-fulham-walk",
+      "name": "Across the bridge to Fulham",
+      "reading_order": 44,
+      "story_order": 44,
+      "calendar_date": "Day 21, Thursday morning",
+      "t": 21.35,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "journey",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": true,
+      "note": "The red weed nearly chokes the bridge, and its fronds are whitening. In the Fulham Road lie the dead, softened by black powder, and one white terrace is burning. He is glad of the noise.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-fulham-walk"
+    },
+    {
       "id": "ev-dead-london",
-      "name": "Wailing cry in Dead London",
-      "reading_order": 33,
-      "story_order": 32,
-      "calendar_date": "Day 20 night",
-      "t": 20.7,
+      "name": "A voice in South Kensington",
+      "reading_order": 45,
+      "story_order": 45,
+      "calendar_date": "Day 21, Thursday, before noon",
+      "t": 21.45,
       "era_id": "dead-london-aftermath",
       "track_id": "narrator-surrey",
       "kind": "journey",
@@ -1289,7 +1691,7 @@
         }
       ],
       "major": false,
-      "note": "Walks silent soot-caked boulevards to Regent's Park where a lonely howl stops at dusk.",
+      "note": "The streets are clean and empty. Two notes, over and over, come down the Exhibition Road: “Ulla, ulla, ulla, ulla”.",
       "locator": "Book II, Ch. 8",
       "refs": [
         "ww-b2-ch08"
@@ -1297,12 +1699,150 @@
       "scene_id": "scn-ev-dead-london"
     },
     {
+      "id": "ev-marble-arch",
+      "name": "Asleep behind the bar",
+      "reading_order": 46,
+      "story_order": 46,
+      "calendar_date": "Day 21, Thursday afternoon",
+      "t": 21.6,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "rest",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": false,
+      "note": "Powder and bodies again at the Marble Arch. He breaks into a public house, eats, and sleeps on a black horsehair sofa. When he wakes at dusk it is still crying.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-marble-arch"
+    },
+    {
+      "id": "ev-howling-giant",
+      "name": "The one that cries",
+      "reading_order": 47,
+      "story_order": 47,
+      "calendar_date": "Day 21, Thursday, sunset",
+      "t": 21.84,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "encounter",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        },
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": true,
+      "note": "From the top of Baker Street he sees the hood over the trees in the clear sunset. It does not move. It stands and yells, and he is too tired to be afraid.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-howling-giant"
+    },
+    {
+      "id": "ev-handling-wreck",
+      "name": "A machine in a fallen house",
+      "reading_order": 48,
+      "story_order": 48,
+      "calendar_date": "Day 21, Thursday, dusk",
+      "t": 21.86,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "discovery",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": false,
+      "note": "On the way to St. John’s Wood station a handling-machine has driven blindly into a house and lies in the ruin with its tentacles smashed. Dogs have been at the seat.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-handling-wreck"
+    },
+    {
+      "id": "ev-cry-stops",
+      "name": "The cry is cut off",
+      "reading_order": 49,
+      "story_order": 49,
+      "calendar_date": "Day 21, Thursday, nightfall",
+      "t": 21.87,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "suspense",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": true,
+      "note": "He crosses the bridge over a canal full of dark red weed, and the voice stops. The silence comes like a thunderclap. Only now is he alone.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-cry-stops"
+    },
+    {
+      "id": "ev-cab-shelter",
+      "name": "The cabmen’s shelter",
+      "reading_order": 50,
+      "story_order": 50,
+      "calendar_date": "Night from Day 21 to Day 22",
+      "t": 21.95,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "refuge",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": false,
+      "note": "He runs from the stillness down St. John’s Wood Road, and hides until long after midnight in a cabmen’s shelter in the Harrow Road. While there are still stars he turns back.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-cab-shelter"
+    },
+    {
       "id": "ev-primrose-hill",
-      "name": "Martians slain by bacteria",
-      "reading_order": 34,
-      "story_order": 33,
-      "calendar_date": "Day 21 dawn",
-      "t": 21.2,
+      "name": "The redoubt on Primrose Hill",
+      "reading_order": 51,
+      "story_order": 52,
+      "calendar_date": "Day 22, Friday, dawn",
+      "t": 22.17,
       "era_id": "dead-london-aftermath",
       "track_id": "martian-advance",
       "kind": "climax",
@@ -1319,7 +1859,7 @@
         }
       ],
       "major": true,
-      "note": "Scales Primrose Hill redoubt to find fifty dead Martians rotting beneath circling black birds.",
+      "note": "He runs up the hill to be killed, and birds are pecking at the hood. Inside the great earthwork lie the Martians, nearly fifty of them, dead of the smallest things on earth.",
       "locator": "Book II, Ch. 8",
       "refs": [
         "ww-b2-ch08"
@@ -1327,12 +1867,89 @@
       "scene_id": "scn-ev-primrose-hill"
     },
     {
+      "id": "ev-city-sunrise",
+      "name": "The city in the sunrise",
+      "reading_order": 52,
+      "story_order": 53,
+      "calendar_date": "Day 22, Friday, sunrise",
+      "t": 22.18,
+      "era_id": "dead-london-aftermath",
+      "track_id": "narrator-surrey",
+      "kind": "observation",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "narrator"
+        }
+      ],
+      "major": true,
+      "note": "No smoke hangs over London. He sees roofs white with light, Westminster in ruins, a great hole in the dome of St. Paul’s, and far off the towers of the Crystal Palace like two silver rods.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "scene_id": "scn-ev-city-sunrise"
+    },
+    {
+      "id": "ev-leatherhead-falls",
+      "name": "Leatherhead is destroyed",
+      "reading_order": 53,
+      "story_order": 35,
+      "calendar_date": "Two days after he was buried",
+      "t": 6.97,
+      "era_id": "sheen-and-exodus",
+      "track_id": "martian-advance",
+      "kind": "battle",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [
+        {
+          "entity_id": "martians"
+        }
+      ],
+      "major": false,
+      "note": "One Martian sweeps the town away with every soul in it, for no reason that anybody can see. He hears of it three weeks later, and thinks that his wife was there.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "scene_id": "scn-ev-leatherhead-falls"
+    },
+    {
+      "id": "ev-telegraph",
+      "name": "The first to know",
+      "reading_order": 54,
+      "story_order": 51,
+      "calendar_date": "Night from Day 21 to Day 22",
+      "t": 21.96,
+      "era_id": "dead-london-aftermath",
+      "track_id": "martian-advance",
+      "kind": "message",
+      "certainty": "canonical",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "people": [],
+      "major": false,
+      "note": "While the narrator hides in the shelter, another man has found them dead. He goes to St. Martin’s-le-Grand and telegraphs to Paris, and cities all over the world light up.",
+      "locator": "Book II, Ch. 9",
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "scene_id": "scn-ev-telegraph"
+    },
+    {
       "id": "ev-reunion",
-      "name": "Recovery & Maybury reunion",
-      "reading_order": 35,
-      "story_order": 34,
-      "calendar_date": "Days 22-28",
-      "t": 25.5,
+      "name": "The window at Maybury",
+      "reading_order": 55,
+      "story_order": 54,
+      "calendar_date": "About Day 29",
+      "t": 29,
       "era_id": "dead-london-aftermath",
       "track_id": "narrator-surrey",
       "kind": "resolution",
@@ -1352,7 +1969,7 @@
         }
       ],
       "major": true,
-      "note": "Nursed in St. John's Wood, he rides a relief train home and meets his wife outside the glass.",
+      "note": "The house is empty and his last sentence lies unfinished under the paperweight. He hears someone say that it is no use, and goes to the French window. There stand his cousin and his wife.",
       "locator": "Book II, Ch. 9",
       "refs": [
         "ww-b2-ch09"
@@ -1361,11 +1978,11 @@
     },
     {
       "id": "ev-epilogue",
-      "name": "Open science & Venus warning",
-      "reading_order": 36,
-      "story_order": 35,
+      "name": "It may happen again",
+      "reading_order": 56,
+      "story_order": 55,
       "calendar_date": "Six years later",
-      "t": 29.6,
+      "t": 30,
       "era_id": "dead-london-aftermath",
       "track_id": "martian-advance",
       "kind": "epilogue",
@@ -1388,7 +2005,7 @@
         }
       ],
       "major": true,
-      "note": "Carver's germ theory stays probable while Lessing's Venus markings leave future peace uncertain.",
+      "note": "Mars may fire again, and Lessing thinks that they have reached Venus. He sees the busy streets of London and thinks of them silent, and he holds his wife’s hand again.",
       "locator": "Book II, Ch. 10",
       "refs": [
         "ww-b2-ch10"
@@ -1489,7 +2106,7 @@
       "to_id": "ev-cyl1-impact",
       "kind": "cause",
       "label": "prepares launch",
-      "note": "Retrospective inference ties the 1894 flares to casting the gun that fires Cylinder #1.",
+      "note": "He thinks afterwards that the light of 1894 was the casting of the gun that fired the cylinders.",
       "locator": "Book I, Ch. 1-2",
       "refs": [
         "ww-b1-ch01",
@@ -1506,7 +2123,7 @@
       "to_id": "ev-cyl2-impact",
       "kind": "cause",
       "label": "watched firing",
-      "note": "The second green jet watched at Ottershaw drops onto Byfleet woods on Day 2.",
+      "note": "The flash that he saw at Ottershaw was the second shot, and the second cylinder falls on the golf links.",
       "locator": "Book I, Ch. 1, 8",
       "refs": [
         "ww-b1-ch01",
@@ -1523,7 +2140,7 @@
       "to_id": "ev-chobham-stampede",
       "kind": "synchrony",
       "label": "same sweep",
-      "note": "The same sweeping beam that kills the parley triggers the panic along Chobham Road.",
+      "note": "The ray that kills the men with the white flag passes over the crowd on the road in the same minute.",
       "locator": "Book I, Ch. 5-6",
       "refs": [
         "ww-b1-ch05",
@@ -1540,7 +2157,7 @@
       "to_id": "ev-reunion",
       "kind": "echo",
       "label": "parting & return",
-      "note": "Saturday's farewell at Leatherhead resolves weeks later at the Maybury Hill window.",
+      "note": "On Saturday he leaves her at Leatherhead. About four weeks later she stands at the window at Maybury.",
       "locator": "Book I, Ch. 10; Book II, Ch. 9",
       "refs": [
         "ww-b1-ch10",
@@ -1557,7 +2174,7 @@
       "to_id": "ev-walton-curate",
       "kind": "cause",
       "label": "sets pair adrift",
-      "note": "Boiling Thames water strands the narrator downstream beside the fleeing curate.",
+      "note": "The river carries him down to Walton in an empty boat, and there the curate finds him.",
       "locator": "Book I, Ch. 12-13",
       "refs": [
         "ww-b1-ch12",
@@ -1573,8 +2190,8 @@
       "from_id": "ev-london-sunday",
       "to_id": "ev-shepperton-kill",
       "kind": "synchrony",
-      "label": "same Sunday",
-      "note": "While pink London sheets celebrate one tripod kill, the Weybridge line collapses.",
+      "label": "same noon",
+      "note": "While the brother reads of the Martians in London, his brother stands to the neck in the Thames.",
       "locator": "Book I, Ch. 12, 14",
       "refs": [
         "ww-b1-ch12",
@@ -1590,8 +2207,8 @@
       "from_id": "ev-halliford-smoke",
       "to_id": "ev-london-alarm",
       "kind": "cause",
-      "label": "sparks Great Panic",
-      "note": "Collapse of the western batteries forces the pre-dawn evacuation order in London.",
+      "label": "wakes London",
+      "note": "The smoke silences the guns in the west in the evening, and before dawn London is running.",
       "locator": "Book I, Ch. 14-15",
       "refs": [
         "ww-b1-ch14",
@@ -1608,7 +2225,7 @@
       "to_id": "ev-sheen-watch",
       "kind": "cause",
       "label": "seals lookout",
-      "note": "The fifth cylinder crash opens the triangular wedge overlooking the smelter pit.",
+      "note": "The fall of the fifth cylinder tears the hole in the wall through which they watch the pit.",
       "locator": "Book II, Ch. 1-2",
       "refs": [
         "ww-b2-ch01",
@@ -1624,8 +2241,8 @@
       "from_id": "ev-cyl7-primrose",
       "to_id": "ev-primrose-hill",
       "kind": "foreshadow",
-      "label": "final redoubt",
-      "note": "Tuesday's seventh flare lands at the hill where the last invaders die of infection.",
+      "label": "the last place",
+      "note": "Where the seventh star falls on Tuesday, he finds them all dead at the end.",
       "locator": "Book I, Ch. 17; Book II, Ch. 8",
       "refs": [
         "ww-b1-ch17",
@@ -1641,14 +2258,14 @@
       "from_id": "ev-thunder-child",
       "to_id": "ev-sheen-watch",
       "kind": "synchrony",
-      "label": "coastal peak",
-      "note": "HMS Thunder Child fights off Foulness while the narrator crouches blinded inside Sheen.",
+      "label": "same week",
+      "note": "The ram goes down on the evening of the second day in the house. The narrator knows nothing of it for weeks.",
       "locator": "Book I, Ch. 17; Book II, Ch. 2",
       "refs": [
         "ww-b1-ch17",
         "ww-b2-ch02"
       ],
-      "certainty": "inferred",
+      "certainty": "canonical",
       "work_ids": [
         "the-war-of-the-worlds"
       ]
@@ -1659,7 +2276,7 @@
       "to_id": "ev-sheen-stillness",
       "kind": "cause",
       "label": "strips pantry",
-      "note": "The probe triggered by shouting clears the pantry, forcing days of silent fasting.",
+      "note": "The tentacle that takes the curate also empties the pantry. After it there are days without food.",
       "locator": "Book II, Ch. 4-5",
       "refs": [
         "ww-b2-ch04",
@@ -1676,11 +2293,44 @@
       "to_id": "ev-epilogue",
       "kind": "cause",
       "label": "sparks germ thesis",
-      "note": "Fifty unmarred corpses lead post-war biologists to suspect lethal terrestrial bacteria.",
+      "note": "In all the bodies that were examined there were only bacteria of the earth. That they were the cause he calls likely, and not proved.",
       "locator": "Book II, Ch. 8, 10",
       "refs": [
         "ww-b2-ch08",
         "ww-b2-ch10"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ]
+    },
+    {
+      "id": "lnk-cry-sunrise",
+      "from_id": "ev-cry-stops",
+      "to_id": "ev-primrose-hill",
+      "kind": "cause",
+      "label": "the last one",
+      "note": "The one that cried was perhaps the last to die. In the morning birds circle over its hood too.",
+      "locator": "Book II, Ch. 8",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "certainty": "inferred",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ]
+    },
+    {
+      "id": "lnk-shepperton-blackwater",
+      "from_id": "ev-shepperton-kill",
+      "to_id": "ev-thunder-child",
+      "kind": "echo",
+      "label": "one, then two",
+      "note": "Six guns fell one at Shepperton, and a ram takes two with her off the Blackwater. The book tells of no other that is killed by arms.",
+      "locator": "Book I, Ch. 12, 17",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch17"
       ],
       "certainty": "inferred",
       "work_ids": [

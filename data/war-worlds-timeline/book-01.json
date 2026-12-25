@@ -1,492 +1,362 @@
 {
   "title": "The War of the Worlds",
-  "unit": "book",
-  "series": "The War of the Worlds",
-  "limits": "Internal day count (Friday Day 1 through Primrose Hill Day ~21) aligned to unstated summer month and 1894-to-post-war bookends.",
+  "limits": "The book names June and the days of the week, and counts the days in the house. It shows the moon on three nights, and the other nights follow from those. Of the last three cylinders it says nothing, so their stars have no place to fall.",
   "sources": [
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 5",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 10",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 4",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 10",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 6",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 10",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 13",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 11",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 3"
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 6"
   ],
   "routes": [
     {
-      "name": "Complete 21-Day Invasion",
+      "name": "Night after night",
+      "tint": "#e3cf8e",
       "major": true,
-      "tint": "#cf5b43",
-      "time": "Day -10, midnight – Six years later",
-      "note": "Track every major flare, battle, panic shift, and reversal from Ottershaw to the Epilogue.",
-      "refs": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ],
+      "note": "What falls, what burns and what goes silent, from the first shot to the morning on the hill.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
       "stops": [
-        "Midnight vigil at Ottershaw",
-        "Cylinder #1 lands at Horsell",
-        "Heat-Ray kills deputation",
-        "Tripod felled at Shepperton",
-        "First Black Smoke barrage",
-        "Monday dawn Black Smoke alarm",
-        "HMS Thunder Child sacrifice",
-        "Death of Curate & coal cellar",
-        "Martians slain by bacteria",
-        "Open science & Venus warning"
+        "The first shot",
+        "The second shot, seen from Ottershaw",
+        "The first cylinder",
+        "The white flag",
+        "The second cylinder",
+        "What walks in the storm",
+        "One falls at Shepperton",
+        "The Black Smoke",
+        "The fourth cylinder",
+        "The fifth cylinder",
+        "The seventh cylinder",
+        "The Thunder Child cuts one down",
+        "Six guns, and six again",
+        "On the roof at Putney",
+        "The cry is cut off",
+        "The redoubt on Primrose Hill",
+        "The window at Maybury"
       ],
       "visits": [
         {
-          "id": "tour-complete-invasion/ev-ottershaw-vigil-1",
-          "place": "Midnight vigil at Ottershaw",
-          "label": "Night sky warning",
+          "id": "tl-nights/first-flare",
+          "place": "The first shot",
+          "label": "The first shot",
           "locator": "Book I, Ch. 1",
-          "note": "Begin at Ogilvy’s dome watching silent green flashes streak off the Martian disk.",
-          "refs": [
-            0
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0002"
-          }
+          "note": "Lavelle of Java sees flaming gas rush out of Mars towards us, at midnight. A quarter of an hour later nothing is to be seen.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0002" }
         },
         {
-          "id": "tour-complete-invasion/ev-cyl1-impact-2",
-          "place": "Cylinder #1 lands at Horsell",
-          "label": "First landing",
+          "id": "tl-nights/ottershaw-vigil",
+          "place": "The second shot, seen from Ottershaw",
+          "label": "The second shot, seen from Ottershaw",
+          "locator": "Book I, Ch. 1",
+          "note": "The two watch through the telescope. At midnight a reddish flash breaks out at the edge of Mars: the second shot, on the night after the first.",
+          "refs": [0],
+          "told": { "from": "the-war-of-the-worlds/u0002" }
+        },
+        {
+          "id": "tl-nights/cyl1-impact",
+          "place": "The first cylinder",
+          "label": "The first cylinder",
           "locator": "Book I, Ch. 2",
-          "note": "Dawn brings a scorched metal hull half-buried in the heather pits outside Woking.",
-          "refs": [
-            1
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0003"
-          }
+          "note": "A falling star goes over Winchester. At dawn Ogilvy finds a cylinder thirty yards across, almost wholly buried in the sand of Horsell Common, and hears something turn inside it.",
+          "refs": [1],
+          "told": { "from": "the-war-of-the-worlds/u0003" }
         },
         {
-          "id": "tour-complete-invasion/ev-heat-ray-deputation-3",
-          "place": "Heat-Ray kills deputation",
-          "label": "Parley incinerated",
+          "id": "tl-nights/heat-ray-deputation",
+          "place": "The white flag",
+          "label": "The white flag",
           "locator": "Book I, Ch. 5",
-          "note": "Victorian faith in white flags evaporates in one invisible flash across Horsell Common.",
-          "refs": [
-            2
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0006"
-          }
+          "note": "Three puffs of green smoke rise, and a humped shape comes up out of the pit. Whoever stands behind the white flag turns to fire without a sound: Ogilvy, Stent, Henderson and the rest.",
+          "refs": [2],
+          "told": { "from": "the-war-of-the-worlds/u0006" }
         },
         {
-          "id": "tour-complete-invasion/ev-shepperton-kill-4",
-          "place": "Tripod felled at Shepperton",
-          "label": "First tripod down",
-          "locator": "Book I, Ch. 12",
-          "note": "Ambush artillery finally pierces a hood, proving the brass giants can be destroyed.",
-          "refs": [
-            3
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0013"
-          }
+          "id": "tl-nights/cyl2-impact",
+          "place": "The second cylinder",
+          "label": "The second cylinder",
+          "locator": "Book I, Ch. 8",
+          "note": "Seconds after midnight the crowd on the Chertsey road sees a greenish star fall into the pine woods to the northwest. It flashes silently, like summer lightning.",
+          "refs": [3],
+          "told": { "from": "the-war-of-the-worlds/u0009" }
         },
         {
-          "id": "tour-complete-invasion/ev-halliford-smoke-5",
-          "place": "First Black Smoke barrage",
-          "label": "Black Smoke falls",
-          "locator": "Book I, Ch. 15",
-          "note": "Heavy chemical mist closes Surrey roads and pushes defeat across the Thames valley.",
-          "refs": [
-            4
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0016"
-          }
-        },
-        {
-          "id": "tour-complete-invasion/ev-london-alarm-6",
-          "place": "Monday dawn Black Smoke alarm",
-          "label": "Great panic erupts",
-          "locator": "Book I, Ch. 14, 16",
-          "note": "Before Monday sunup, church bells spill six million Londoners onto every outbound lane.",
-          "refs": [
-            5,
-            6
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0015",
-            "through": "the-war-of-the-worlds/u0017"
-          }
-        },
-        {
-          "id": "tour-complete-invasion/ev-thunder-child-7",
-          "place": "HMS Thunder Child sacrifice",
-          "label": "Naval last stand",
-          "locator": "Book I, Ch. 17",
-          "note": "Off Foulness, one fearless torpedo ram buys open sea for the fleeing steamers.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0018"
-          }
-        },
-        {
-          "id": "tour-complete-invasion/ev-curate-death-8",
-          "place": "Death of Curate & coal cellar",
-          "label": "Sheen turning point",
-          "locator": "Book II, Ch. 4",
-          "note": "Starvation and panic collide inside one kitchen wall until a metal probe sweeps the house.",
-          "refs": [
-            8
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0022"
-          }
-        },
-        {
-          "id": "tour-complete-invasion/ev-primrose-hill-9",
-          "place": "Martians slain by bacteria",
-          "label": "Silent deliverance",
-          "locator": "Book II, Ch. 8",
-          "note": "Microscopic Earth life succeeds where ninety-five-ton guns and fleets could not.",
-          "refs": [
-            9
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0026"
-          }
-        },
-        {
-          "id": "tour-complete-invasion/ev-epilogue-10",
-          "place": "Open science & Venus warning",
-          "label": "Restless peace",
-          "locator": "Book II, Ch. 10",
-          "note": "Human recovery shares a shadow with bright markings glimpsed across the evening sky.",
-          "refs": [
-            10
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0028"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Narrator’s Path",
-      "tint": "#4690a3",
-      "time": "Day -10, midnight – Days 22-28",
-      "note": "Follow the unnamed writer from calm stargazing through burial, ruin, and quiet recovery.",
-      "refs": [
-        0,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-      ],
-      "stops": [
-        "Midnight vigil at Ottershaw",
-        "Chobham Road stampede",
-        "Evacuation to Leatherhead",
-        "Walton meeting with Curate",
-        "Emergence into red Sheen",
-        "Man on Putney Hill",
-        "Recovery & Maybury reunion"
-      ],
-      "visits": [
-        {
-          "id": "tour-narrator-lifeline/ev-ottershaw-vigil-1",
-          "place": "Midnight vigil at Ottershaw",
-          "label": "Curious observer",
-          "locator": "Book I, Ch. 1",
-          "note": "Starts out as a philosophical neighbour enjoying late-night astronomy with tea-time comfort.",
-          "refs": [
-            0
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0002"
-          }
-        },
-        {
-          "id": "tour-narrator-lifeline/ev-chobham-stampede-2",
-          "place": "Chobham Road stampede",
-          "label": "Humbled witness",
-          "locator": "Book I, Ch. 6",
-          "note": "Narrow escape along the common strips away casual curiosity and fuels desperate flight.",
-          "refs": [
-            11
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0007"
-          }
-        },
-        {
-          "id": "tour-narrator-lifeline/ev-leatherhead-drive-3",
-          "place": "Evacuation to Leatherhead",
-          "label": "Painful parting",
+          "id": "tl-nights/cyl3-tripods",
+          "place": "What walks in the storm",
+          "label": "What walks in the storm",
           "locator": "Book I, Ch. 10",
-          "note": "Duty to his wife pulls him east; duty to a borrowed horse lures him straight back.",
-          "refs": [
-            12
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0011"
-          }
+          "note": "Pyrford Church strikes midnight, and the third star falls. The lightning shows a thing on three legs, higher than many houses, that strides over the young pines. He wrenches the horse round and the cart goes over.",
+          "refs": [4],
+          "told": { "from": "the-war-of-the-worlds/u0011" }
         },
         {
-          "id": "tour-narrator-lifeline/ev-walton-curate-4",
-          "place": "Walton meeting with Curate",
-          "label": "Burdened survivor",
-          "locator": "Book I, Ch. 13",
-          "note": "Emerging scalded from the Thames, he inherits a collapsing companion across Middlesex.",
-          "refs": [
-            13
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0014"
-          }
+          "id": "tl-nights/shepperton-kill",
+          "place": "One falls at Shepperton",
+          "label": "One falls at Shepperton",
+          "locator": "Book I, Ch. 12",
+          "note": "A Martian wades the Thames in two strides. Six hidden guns behind Shepperton fire together, and the fourth shell bursts in its hood. It runs on without a head, knocks down the church tower and falls into the river.",
+          "refs": [5],
+          "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
-          "id": "tour-narrator-lifeline/ev-sheen-escape-5",
-          "place": "Emergence into red Sheen",
-          "label": "Animal emergence",
-          "locator": "Book II, Ch. 5-6",
-          "note": "Half a month underground leaves him blinking at a reddened suburb emptied of masters.",
-          "refs": [
-            14,
-            15
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0023",
-            "through": "the-war-of-the-worlds/u0024"
-          }
+          "id": "tl-nights/halliford-smoke",
+          "place": "The Black Smoke",
+          "label": "The Black Smoke",
+          "locator": "Book I, Ch. 15",
+          "note": "A slender moon stands over the mist, and nothing answers the heavy reports. Then a black hill rises towards Sunbury, another over Walton and a third to the north, and they grow lower and broader and pour into the valleys.",
+          "refs": [6],
+          "told": { "from": "the-war-of-the-worlds/u0016" }
         },
         {
-          "id": "tour-narrator-lifeline/ev-putney-hill-6",
-          "place": "Man on Putney Hill",
-          "label": "Refuses illusion",
+          "id": "tl-nights/cyl4-bushey",
+          "place": "The fourth cylinder",
+          "label": "The fourth cylinder",
+          "locator": "Book I, Ch. 15",
+          "note": "The fourth falls while the two hide in a house at Upper Halliford and the guns are still heard. Where it fell, in Bushey Park, he learns only later.",
+          "refs": [6],
+          "told": { "from": "the-war-of-the-worlds/u0016" }
+        },
+        {
+          "id": "tl-nights/cyl5-sheen",
+          "place": "The fifth cylinder",
+          "label": "The fifth cylinder",
+          "locator": "Book II, Ch. 1",
+          "note": "The two eat ham in a dark kitchen. Everything leaps out in vivid green and black, and the house comes down round them. In the morning they lie buried at the edge of a pit.",
+          "refs": [7],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
+        },
+        {
+          "id": "tl-nights/cyl7-primrose",
+          "place": "The seventh cylinder",
+          "label": "The seventh cylinder",
+          "locator": "Book I, Ch. 17",
+          "note": "Miss Elphinstone is keeping watch, in turn with the brother, and sees it fall on Primrose Hill. The Martians make their last and largest place there.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
+        },
+        {
+          "id": "tl-nights/thunder-child",
+          "place": "The Thunder Child cuts one down",
+          "label": "The Thunder Child cuts one down",
+          "locator": "Book I, Ch. 17",
+          "note": "Three Martians wade out after the ships. The ram drives at them without a shot, until the ray goes through her side like a white-hot rod through paper. She cuts the first down all the same.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
+        },
+        {
+          "id": "tl-nights/sheen-gunfire",
+          "place": "Six guns, and six again",
+          "label": "Six guns, and six again",
+          "locator": "Book II, Ch. 3",
+          "note": "On the fourth or fifth night the moon shines white into the pit. A dog howls, and he counts six heavy reports, and after a long time six more. Then nothing.",
+          "refs": [9],
+          "told": { "from": "the-war-of-the-worlds/u0021" }
+        },
+        {
+          "id": "tl-nights/late-moon",
+          "place": "On the roof at Putney",
+          "label": "On the roof at Putney",
           "locator": "Book II, Ch. 7",
-          "note": "Watching the Artilleryman drink breaks the spell of heroic underground daydreams.",
-          "refs": [
-            16
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0025"
-          }
+          "note": "The weed glows violet in the valley, there are green lights at Highgate, and Mars stands red in the west. He throws the cigar away. When the late moon rises he is still up there.",
+          "refs": [10],
+          "told": { "from": "the-war-of-the-worlds/u0025" }
         },
         {
-          "id": "tour-narrator-lifeline/ev-reunion-7",
-          "place": "Recovery & Maybury reunion",
-          "label": "Unexpected grace",
+          "id": "tl-nights/cry-stops",
+          "place": "The cry is cut off",
+          "label": "The cry is cut off",
+          "locator": "Book II, Ch. 8",
+          "note": "He crosses the bridge over a canal full of dark red weed, and the voice stops. The silence comes like a thunderclap. Only now is he alone.",
+          "refs": [11],
+          "told": { "from": "the-war-of-the-worlds/u0026" }
+        },
+        {
+          "id": "tl-nights/primrose-hill",
+          "place": "The redoubt on Primrose Hill",
+          "label": "The redoubt on Primrose Hill",
+          "locator": "Book II, Ch. 8",
+          "note": "He runs up the hill to be killed, and birds are pecking at the hood. Inside the great earthwork lie the Martians, nearly fifty of them, dead of the smallest things on earth.",
+          "refs": [11],
+          "told": { "from": "the-war-of-the-worlds/u0026" }
+        },
+        {
+          "id": "tl-nights/reunion",
+          "place": "The window at Maybury",
+          "label": "The window at Maybury",
           "locator": "Book II, Ch. 9",
-          "note": "Returning to cold rubble turns grief upside down beside his open French window.",
-          "refs": [
-            17
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0027"
-          }
+          "note": "The house is empty and his last sentence lies unfinished under the paperweight. He hears someone say that it is no use, and goes to the French window. There stand his cousin and his wife.",
+          "refs": [12],
+          "told": { "from": "the-war-of-the-worlds/u0027" }
         }
       ]
     },
     {
-      "name": "Brother’s Sea Escape",
-      "tint": "#d48236",
-      "time": "Day 3, Sat-Sun – Day 6, Wed 5 PM",
-      "note": "Trace the medical student’s brisk sprint from London skepticism to the North Sea.",
-      "refs": [
-        5,
-        6,
-        7
-      ],
+      "name": "The brother, in the same days",
+      "tint": "#8fb6c9",
+      "major": false,
+      "note": "While the narrator is on the river and then under the ground, his brother goes from Waterloo to the sea.",
+      "refs": [13, 14, 8],
       "stops": [
-        "Brother reads London rumours",
-        "Monday dawn Black Smoke alarm",
-        "High Barnet rescue & jam",
-        "Cylinder #6 hits Wimbledon",
-        "HMS Thunder Child sacrifice"
+        "A quiet Sunday in London",
+        "London is woken",
+        "Across the road at Barnet",
+        "The sixth cylinder",
+        "A place on the steamer",
+        "The Thunder Child cuts one down",
+        "Something flat in the sky"
       ],
       "visits": [
         {
-          "id": "tour-brother-lifeline/ev-london-sunday-1",
-          "place": "Brother reads London rumours",
-          "label": "Paper-fed calm",
+          "id": "tl-brother/london-sunday",
+          "place": "A quiet Sunday in London",
+          "label": "A quiet Sunday in London",
           "locator": "Book I, Ch. 14",
-          "note": "Sunday streets still shrug at Surrey headlines until real carts pour over Westminster.",
-          "refs": [
-            5
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0015"
-          }
+          "note": "On Saturday afternoon he sent his brother a telegram that never arrived, and that night no train went through to Woking. On Sunday he sees people from West Surrey stream over Westminster Bridge, and in the streets the damp papers cry the fighting at Weybridge.",
+          "refs": [13],
+          "told": { "from": "the-war-of-the-worlds/u0015" }
         },
         {
-          "id": "tour-brother-lifeline/ev-london-alarm-2",
-          "place": "Monday dawn Black Smoke alarm",
-          "label": "Roused before dawn",
+          "id": "tl-brother/london-alarm",
+          "place": "London is woken",
+          "label": "London is woken",
           "locator": "Book I, Ch. 14, 16",
-          "note": "Drums from Albany Street end delay and hurl him toward packed northern tracks.",
-          "refs": [
-            5,
-            6
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0015",
-            "through": "the-war-of-the-worlds/u0017"
-          }
+          "note": "Newsboys cry that London is in danger of suffocation. Bells jangle, sickly yellow lights go to and fro in the houses, and as the sky turns pink the streets fill with people going north.",
+          "refs": [13, 14],
+          "told": { "from": "the-war-of-the-worlds/u0015", "through": "the-war-of-the-worlds/u0017" }
         },
         {
-          "id": "tour-brother-lifeline/ev-barnet-crossing-3",
-          "place": "High Barnet rescue & jam",
-          "label": "Grit on the highway",
+          "id": "tl-brother/barnet-crossing",
+          "place": "Across the road at Barnet",
+          "label": "Across the road at Barnet",
           "locator": "Book I, Ch. 16",
-          "note": "Teaming up with Miss Elphinstone keeps both sisters upright inside the crushing traffic.",
-          "refs": [
-            6
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0017"
-          }
+          "note": "He knocks one robber down and has two more upon him when Miss Elphinstone turns the chaise and fires her revolver. Then they must force a way across the road by which all London is leaving.",
+          "refs": [14],
+          "told": { "from": "the-war-of-the-worlds/u0017" }
         },
         {
-          "id": "tour-brother-lifeline/ev-cyl6-wimbledon-4",
-          "place": "Cylinder #6 hits Wimbledon",
-          "label": "Night sky omen",
+          "id": "tl-brother/cyl6-wimbledon",
+          "place": "The sixth cylinder",
+          "label": "The sixth cylinder",
           "locator": "Book I, Ch. 17",
-          "note": "Even miles north in quiet grass, green fire cuts eastward across the capital.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0018"
-          }
+          "note": "They rest in a field near the line at East Barnet, and the brother sees the sixth star fall on Wimbledon. The narrator’s own story puts the fifth in the same night.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
         },
         {
-          "id": "tour-brother-lifeline/ev-thunder-child-5",
-          "place": "HMS Thunder Child sacrifice",
-          "label": "Foam & sacrifice",
+          "id": "tl-brother/steamer",
+          "place": "A place on the steamer",
+          "label": "A place on the steamer",
           "locator": "Book I, Ch. 17",
-          "note": "Watching the torpedo ram disappear into spray closes his share of the invasion.",
-          "refs": [
-            7
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0018"
-          }
+          "note": "Thirty-six pounds for the three of them, to Ostend. All afternoon the captain takes on more people. About two miles out an ironclad lies very low in the water.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
+        },
+        {
+          "id": "tl-brother/thunder-child",
+          "place": "The Thunder Child cuts one down",
+          "label": "The Thunder Child cuts one down",
+          "locator": "Book I, Ch. 17",
+          "note": "Three Martians wade out after the ships. The ram drives at them without a shot, until the ray goes through her side like a white-hot rod through paper. She cuts the first down all the same.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
+        },
+        {
+          "id": "tl-brother/flying-shape",
+          "place": "Something flat in the sky",
+          "label": "Something flat in the sky",
+          "locator": "Book I, Ch. 17",
+          "note": "Something flat and broad and very large rushes up out of the grey, sweeps round in a vast curve and is gone. And as it flies it rains down darkness upon the land.",
+          "refs": [8],
+          "told": { "from": "the-war-of-the-worlds/u0018" }
         }
       ]
     },
     {
-      "name": "Artilleryman & Curate",
-      "tint": "#c15f6d",
-      "time": "Day 3, pre-dawn – Day 20",
-      "note": "Compare two human breakdowns: religious terror in Sheen versus boastful dreaming on Putney Hill.",
-      "refs": [
-        18,
-        13,
-        19,
-        20,
-        8,
-        16
-      ],
+      "name": "Under the ground",
+      "tint": "#c98a72",
+      "major": false,
+      "note": "Fifteen days that the world outside knows nothing of.",
+      "refs": [7, 9, 15, 16, 17],
       "stops": [
-        "Artilleryman at the window",
-        "Walton meeting with Curate",
-        "Smelter & twilight feeding",
-        "Death of Curate & coal cellar",
-        "Man on Putney Hill"
+        "The fifth cylinder", "What the cage is for", "Six guns, and six again", "The curate cries aloud",
+        "It understands doors", "No food, and a red light", "Out of the house"
       ],
       "visits": [
         {
-          "id": "tour-artillery-curate/ev-artilleryman-window-1",
-          "place": "Artilleryman at the window",
-          "label": "Sober gunner",
-          "locator": "Book I, Ch. 11",
-          "note": "Exhausted at Maybury Hill, the driver still offers clear tactical warnings about tripods.",
-          "refs": [
-            18
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0012"
-          }
+          "id": "tl-under/cyl5-sheen",
+          "place": "The fifth cylinder",
+          "label": "The fifth cylinder",
+          "locator": "Book II, Ch. 1",
+          "note": "The two eat ham in a dark kitchen. Everything leaps out in vivid green and black, and the house comes down round them. In the morning they lie buried at the edge of a pit.",
+          "refs": [7],
+          "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
-          "id": "tour-artillery-curate/ev-walton-curate-2",
-          "place": "Walton meeting with Curate",
-          "label": "Apocalyptic shock",
-          "locator": "Book I, Ch. 13",
-          "note": "Weybridge’s fallen steeple convinces the clergyman resistance is hopeless sin.",
-          "refs": [
-            13
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0014"
-          }
+          "id": "tl-under/sheen-first-man",
+          "place": "What the cage is for",
+          "label": "What the cage is for",
+          "locator": "Book II, Ch. 3",
+          "note": "By the green light a tentacle reaches to the cage on a machine’s back and lifts out a man, stout and well dressed. He vanishes behind the mound. The narrator slides down and puts his hands over his ears.",
+          "refs": [9],
+          "told": { "from": "the-war-of-the-worlds/u0021" }
         },
         {
-          "id": "tour-artillery-curate/ev-sheen-watch-3",
-          "place": "Smelter & twilight feeding",
-          "label": "Pressure cooker",
-          "locator": "Book II, Ch. 2-3",
-          "note": "Two incompatible minds share one crack in the wall while blood-feeding happens outside.",
-          "refs": [
-            19,
-            20
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0020",
-            "through": "the-war-of-the-worlds/u0021"
-          }
+          "id": "tl-under/sheen-gunfire",
+          "place": "Six guns, and six again",
+          "label": "Six guns, and six again",
+          "locator": "Book II, Ch. 3",
+          "note": "On the fourth or fifth night the moon shines white into the pit. A dog howls, and he counts six heavy reports, and after a long time six more. Then nothing.",
+          "refs": [9],
+          "told": { "from": "the-war-of-the-worlds/u0021" }
         },
         {
-          "id": "tour-artillery-curate/ev-curate-death-4",
-          "place": "Death of Curate & coal cellar",
-          "label": "Clergyman breaks",
+          "id": "tl-under/curate-death",
+          "place": "The curate cries aloud",
+          "label": "The curate cries aloud",
           "locator": "Book II, Ch. 4",
-          "note": "Terror turns loud enough to summon the spider arm probing past the hearth.",
-          "refs": [
-            8
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0022"
-          }
+          "note": "The curate gets up and walks towards the pit to bear witness. The narrator turns the blade back and strikes him with the butt of the chopper. Then the light in the wall goes dark, and a steel tentacle comes in.",
+          "refs": [15],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
         },
         {
-          "id": "tour-artillery-curate/ev-putney-hill-5",
-          "place": "Man on Putney Hill",
-          "label": "Gunner drifts",
-          "locator": "Book II, Ch. 7",
-          "note": "A week of boastful planning yields only shallow mud beside cellar burgundy.",
-          "refs": [
-            16
-          ],
-          "told": {
-            "from": "the-war-of-the-worlds/u0025"
-          }
+          "id": "tl-under/coal-cellar",
+          "place": "It understands doors",
+          "label": "It understands doors",
+          "locator": "Book II, Ch. 4",
+          "note": "He lies under coal and firewood and hears it at the latch. It sways like a blind black worm, touches the heel of his boot, takes a lump of coal and shuts the door behind it.",
+          "refs": [15],
+          "told": { "from": "the-war-of-the-worlds/u0022" }
+        },
+        {
+          "id": "tl-under/sheen-stillness",
+          "place": "No food, and a red light",
+          "label": "No food, and a red light",
+          "locator": "Book II, Ch. 5",
+          "note": "The pantry is empty. On the twelfth day he works the creaking pump, gets two glasses of black rain water, and no tentacle comes. The light in the scullery turns from grey to red, for the weed has grown right across the hole.",
+          "refs": [16],
+          "told": { "from": "the-war-of-the-worlds/u0023" }
+        },
+        {
+          "id": "tl-under/sheen-escape",
+          "place": "Out of the house",
+          "label": "Out of the house",
+          "locator": "Book II, Ch. 5-6",
+          "note": "A dog puts its nose through the red fronds. The pit is empty but for crows, a mound of powder and some bars of aluminium. He climbs the ruin and stands under a blue sky in a red country.",
+          "refs": [16, 17],
+          "told": { "from": "the-war-of-the-worlds/u0023", "through": "the-war-of-the-worlds/u0024" }
         }
       ]
     }

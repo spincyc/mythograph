@@ -1,81 +1,95 @@
 {
   "settlements": {
-    "Ottershaw": { "at": [203, 620.3], "offset": [10, -8], "minZoom": 1.5, "kind": "landmark" },
-    "Horsell Common": { "at": [190.7, 653.9], "offset": [0, -14], "major": true, "kind": "camp" },
-    "Woking": { "at": [182.9, 672.8], "offset": [-12, 8], "kind": "city" },
-    "Maybury Hill": { "at": [198.3, 667.8], "offset": [11, 6], "kind": "landmark" },
-    "Pyrford": { "at": [220, 659.8], "offset": [10, 4], "minZoom": 2, "kind": "landmark" },
-    "Leatherhead": { "at": [339.7, 696], "offset": [10, 6], "kind": "landmark" },
-    "Byfleet": { "at": [243, 645.4], "offset": [10, 6], "minZoom": 1.5, "kind": "landmark" },
-    "Weybridge": { "at": [253.4, 611], "offset": [12, 14], "kind": "landmark" },
-    "Shepperton": { "at": [260.7, 585.4], "offset": [-14, -12], "kind": "battlefield" },
-    "Walton": { "at": [285.3, 595.3], "offset": [10, 10], "minZoom": 1.5, "kind": "city" },
-    "Halliford": { "at": [273.2, 578.1], "offset": [-10, -8], "minZoom": 2, "kind": "landmark" },
-    "Sunbury": { "at": [284.3, 575.5], "offset": [10, -8], "minZoom": 2, "kind": "landmark" },
-    "Hampton Court": { "at": [337.8, 577], "offset": [10, 8], "minZoom": 2, "kind": "landmark" },
-    "Richmond": { "at": [361.8, 513.1], "offset": [-12, -4], "minZoom": 1.5, "kind": "city" },
-    "Kew": { "at": [367.6, 493.8], "offset": [-10, -9], "minZoom": 2, "kind": "landmark" },
-    "East Sheen": { "at": [386.1, 513.2], "offset": [-14, 11], "kind": "ruin" },
-    "Wimbledon Common": { "at": [407.1, 548.2], "offset": [-10, 6], "minZoom": 2, "kind": "landmark" },
-    "Putney Hill": { "at": [410.4, 536.4], "offset": [11, 9], "kind": "landmark" },
-    "Fulham": { "at": [433, 498.4], "offset": [10, 4], "minZoom": 2, "kind": "landmark" },
-    "South Kensington": { "at": [451.9, 477.2], "offset": [-10, 10], "minZoom": 1.5, "kind": "landmark" },
-    "Hyde Park": { "at": [457.6, 462.6], "offset": [10, -6], "minZoom": 2, "kind": "landmark" },
-    "Waterloo Station": { "at": [493.8, 467.4], "offset": [10, 8], "minZoom": 1.5, "kind": "city" },
-    "Fleet Street": { "at": [498, 455.1], "offset": [10, -8], "minZoom": 2, "kind": "landmark" },
-    "Regent’s Park": { "at": [463.7, 435.9], "offset": [10, -6], "minZoom": 1.5, "kind": "landmark" },
-    "Primrose Hill": { "at": [461, 427], "offset": [-14, -9], "kind": "landmark" },
-    "St. John’s Wood": { "at": [452, 432.1], "offset": [-10, -2], "minZoom": 2, "kind": "landmark" },
-    "Chalk Farm": { "at": [466, 421.7], "offset": [10, -8], "minZoom": 2, "kind": "landmark" },
-    "Edgware": { "at": [382.8, 344.1], "offset": [-10, 4], "minZoom": 1.5, "kind": "landmark" },
-    "High Barnet": { "at": [429.7, 300.2], "offset": [-12, -8], "kind": "city" },
-    "Chipping Barnet": { "at": [434.8, 297.5], "offset": [10, -10], "minZoom": 2, "kind": "landmark" },
-    "East Barnet": { "at": [458.8, 306.3], "offset": [10, 10], "minZoom": 2, "kind": "landmark" },
-    "Chipping Ongar": { "at": [741.2, 245], "offset": [0, -12], "minZoom": 1.5, "kind": "landmark" },
-    "Chelmsford": { "at": [895, 209.2], "offset": [0, -14], "major": true, "kind": "city" },
-    "Tillingham": { "at": [1178, 252.2], "offset": [-10, 12], "minZoom": 1.5, "kind": "landmark" },
-    "Blackwater Estuary": { "at": [1215.9, 209.8], "offset": [-12, 3], "kind": "port" }
+    "Ottershaw": { "at": [120, 684], "offset": [-10, 4], "major": true, "kind": "camp", "minZoom": 3 },
+    "Horsell Common": { "at": [111, 723], "offset": [0, -60], "major": true },
+    "Woking": { "at": [110, 752], "offset": [-10, 4], "major": true, "kind": "city", "minZoom": 2.4 },
+    "Maybury Hill": { "at": [127, 749], "offset": [0, 18], "major": true, "minZoom": 3 },
+    "Pyrford": { "at": [151, 742], "offset": [18, 9], "major": true, "kind": "camp", "minZoom": 2.4 },
+    "Leatherhead": { "at": [329, 809], "offset": [10, 4], "major": true, "kind": "city" },
+    "Byfleet": { "at": [177, 726], "offset": [10, 4], "major": true, "kind": "camp", "minZoom": 4 },
+    "Golf Links by Byfleet": { "at": [136, 716], "offset": [10, 4], "major": true, "minZoom": 4.6 },
+    "Weybridge": { "at": [185, 666], "offset": [-10, 4], "major": true, "kind": "city", "minZoom": 1.7 },
+    "Shepperton Lock": { "at": [182, 661], "offset": [10, 4], "major": true, "minZoom": 4 },
+    "Walton": { "at": [226, 655], "offset": [10, 4], "major": true, "kind": "city", "minZoom": 2.4 },
+    "Halliford": { "at": [205, 626], "offset": [0, -16], "major": true, "kind": "camp" },
+    "Sunbury": { "at": [221, 623], "offset": [10, 15], "major": true, "kind": "city", "minZoom": 2.4 },
+    "Hampton Court": { "at": [306, 628], "offset": [10, 4], "major": true, "kind": "landmark", "minZoom": 2.4 },
+    "Bushey Park": { "at": [300, 606], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Richmond": { "at": [342, 514], "offset": [-10, 4], "major": true, "kind": "city", "minZoom": 1.7 },
+    "Kew": { "at": [351, 479], "offset": [0, -10], "major": true, "minZoom": 1.7 },
+    "East Sheen": { "at": [387, 506], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Wimbledon": { "at": [466, 592], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Wimbledon Common": { "at": [426, 576], "offset": [0, 18], "major": true, "minZoom": 3 },
+    "Putney Hill": { "at": [431, 554], "offset": [10, 4], "major": true, "minZoom": 3 },
+    "Fulham": { "at": [466, 486], "offset": [10, 4], "major": true, "minZoom": 2.4 },
+    "South Kensington": { "at": [504, 443], "offset": [0, 18], "major": true, "minZoom": 2.4 },
+    "Hyde Park": { "at": [514, 416], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Waterloo Station": { "at": [580, 424], "offset": [10, 4], "major": true, "kind": "landmark", "minZoom": 2.4 },
+    "Fleet Street": { "at": [586, 402], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Regent’s Park": { "at": [523, 368], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "Primrose Hill": { "at": [518, 352], "offset": [10, 4], "major": true, "minZoom": 1.7 },
+    "St. John’s Wood": { "at": [502, 362], "offset": [-10, 4], "major": true, "minZoom": 2.4 },
+    "Chalk Farm": { "at": [526, 344], "offset": [0, -10], "major": true, "kind": "landmark", "minZoom": 2.4 },
+    "Edgware": { "at": [377, 225], "offset": [-10, 4], "major": true, "kind": "city" },
+    "High Barnet": { "at": [456, 161], "offset": [-15, 4], "major": true, "kind": "city" },
+    "Chipping Barnet": { "at": [464, 157], "offset": [0, -10], "major": true, "kind": "city", "minZoom": 2.4 },
+    "East Barnet": { "at": [504, 168], "offset": [8, -9], "major": true, "minZoom": 1.7 },
+    "Chipping Ongar": { "at": [862, 145], "offset": [0, -10], "major": true, "kind": "city", "minZoom": 1.7 },
+    "Chelmsford": { "at": [971, 154], "offset": [0, -10], "major": true, "kind": "city" },
+    "Tillingham": { "at": [1113, 256], "offset": [-10, -4], "major": true, "kind": "camp", "minZoom": 1.7 },
+    "Blackwater Estuary": { "at": [1115, 230], "offset": [0, -10], "major": true, "minZoom": 1.7 },
+    "Ostend": { "at": [1287, 563], "offset": [-10, 4], "kind": "port", "minZoom": 1.7 },
+    "The balloon": { "at": [1132, 818], "offset": [0, -14], "kind": "landmark", "minZoom": 4 }
   },
-  "estimates": { "Ostend": [1364, 406.7] },
+  "estimates": {},
   "details": {
-    "Chobham": { "at": [154.8, 636.2], "offset": [-10, -8], "minZoom": 1.5, "kind": "landmark" },
-    "Ripley": { "at": [230.6, 692.4], "offset": [-10, 12], "minZoom": 1.5, "kind": "landmark" },
-    "Addlestone": { "at": [232, 613.5], "offset": [-10, 4], "minZoom": 2, "kind": "landmark" },
-    "Chertsey": { "at": [220.6, 594.8], "offset": [-10, -9], "minZoom": 1.5, "kind": "town" },
-    "Esher": { "at": [318.5, 615.5], "offset": [10, 8], "minZoom": 1.5, "kind": "landmark" },
-    "Bushey Park": { "at": [335.2, 564.6], "offset": [-10, -10], "minZoom": 2, "kind": "landmark" },
-    "Barnes": { "at": [403.2, 500.4], "offset": [10, -6], "minZoom": 2, "kind": "landmark" },
-    "Wimbledon": { "at": [428.9, 557.8], "offset": [10, 10], "minZoom": 1.5, "kind": "landmark" },
-    "Foulness": { "at": [1204.8, 357.7], "offset": [-14, 10], "minZoom": 1, "kind": "battlefield" }
-  },
-  "regions": {
-    "Woking & Horsell Common": [128.8, 594.3, 127.8, 124.1],
-    "Weybridge & Thames Valley": [194.6, 538.6, 169.2, 132.8],
-    "Sheen, Richmond & Putney": [335.8, 467.8, 119.1, 116],
-    "Dead London & Primrose Hill": [407, 401, 117, 123.4],
-    "Barnet to Chelmsford Exodus": [356.8, 183.2, 564.2, 264.5],
-    "Blackwater & HMS Thunder Child": [1152, 183.8, 228, 246.2]
+    "Chobham": { "at": [70, 698], "offset": [-10, 4], "kind": "village", "minZoom": 4.5 },
+    "Ripley": { "at": [173, 788], "offset": [10, 4], "kind": "village", "minZoom": 4.5 },
+    "Addlestone": { "at": [155, 678], "offset": [10, 4], "kind": "town", "minZoom": 4.5 },
+    "Chertsey": { "at": [137, 648], "offset": [-10, 4], "kind": "town", "minZoom": 4.5 },
+    "St. George’s Hill": { "at": [201, 706], "offset": [10, 4], "minZoom": 4.5 },
+    "Shepperton": { "at": [186, 646], "offset": [-10, 4], "kind": "village", "minZoom": 4.5 },
+    "Esher": { "at": [280, 690], "offset": [10, 4], "kind": "town", "minZoom": 4.5 },
+    "Barnes": { "at": [416, 488], "offset": [10, 4], "minZoom": 4.5 },
+    "Off the Blackwater": { "at": [1144, 274], "offset": [10, 4], "minZoom": 4.5 },
+    "Foulness": { "at": [1139, 347], "offset": [10, 4], "minZoom": 4.5 }
   },
   "titles": {
-    "Thames Estuary": [1111.5, 480.7, -7, 17, "sea"],
-    "North Sea": [1322.6, 217.5, 0, 18.5, "sea"],
-    "River Thames": [115.8, 470.1, -3, 12, "river"],
-    "Tidal Thames": [945.5, 477.3, -9, 12.5, "river"],
-    "To Ostend →": [1341.6, 362.8, 24, 13.5, "sea"],
-    "Surrey": [452.9, 806.1, 0, 15, "region"],
-    "Essex": [910.2, 315.3, 0, 16, "region"],
-    "Kent": [1072.3, 800.9, 0, 16, "region"],
-    "Hertfordshire": [495.9, 162.1, 0, 10.8, "region"],
-    "London": [522.5, 411, 0, 14.5, "region"],
-    "North Downs": [814.5, 637.7, -6, 11.5, "range"],
-    "Epping Forest": [601.4, 332.3, -40, 9.5, "forest"],
-    "Foulness": [1204.4, 366.6, 0, 9.2, "region"],
-    "Cylinder 1 · Landing ↓": [186.2, 615.3, 0, 9.2, "warning"],
-    "Cylinder 5 · Fifth crater ↓": [385.4, 467, 0, 9.2, "warning"],
-    "Cylinder 7 · Bacteria end": [387.2, 399.2, 0, 9.2, "warning"],
-    "HMS Thunder Child": [1299.7, 317.8, 0, 10.2, "warning"]
+    "London": [612, 486, 0, 30, "polity"],
+    "Thames": [1000, 462, 0, 18, "river"],
+    "The Sea": [1262, 330, 78, 28, "sea"],
+    "Essex": [868, 232, 0, 22, "region"],
+    "Surrey": [236, 880, 0, 22, "region"],
+    "Six million people, without a goal": { "at": [562, 80], "size": 18, "kind": "warning", "wrap": 18 },
+    "The Black Smoke": { "at": [165, 556], "size": 31, "kind": "warning", "wrap": 14 },
+    "The Martians, going to and fro": { "at": [510, 798], "size": 16, "kind": "warning", "wrap": 20 },
+    "Where the green rings are, stars will fall": { "at": [566, 622], "size": 16, "kind": "warning", "wrap": 20 },
+    "The narrator, shut in by the smoke": {
+      "at": [1006, 818],
+      "size": 16,
+      "kind": "warning",
+      "along": [
+        [907.3,775.3], [911.9,766], [917.4,757.1], [923.7,748.8], [930.8,741.2], [938.6,734.3], [947,728.2],
+        [955.9,722.9], [965.4,718.5], [975.2,715], [985.3,712.5], [995.6,711], [1006,710.5], [1016.4,711],
+        [1026.7,712.5], [1036.8,715], [1046.6,718.5], [1056.1,722.9], [1065,728.2], [1073.4,734.3], [1081.2,741.2],
+        [1088.3,748.8], [1094.6,757.1], [1100.1,766], [1104.7,775.3]
+      ]
+    },
+    "His brother, on the road north": {
+      "at": [1258, 818],
+      "size": 16,
+      "kind": "warning",
+      "along": [
+        [1159.3,775.3], [1163.9,766], [1169.4,757.1], [1175.7,748.8], [1182.8,741.2], [1190.6,734.3], [1199,728.2],
+        [1207.9,722.9], [1217.4,718.5], [1227.2,715], [1237.3,712.5], [1247.6,711], [1258,710.5], [1268.4,711],
+        [1278.7,712.5], [1288.8,715], [1298.6,718.5], [1308.1,722.9], [1317,728.2], [1325.4,734.3], [1333.2,741.2],
+        [1340.3,748.8], [1346.6,757.1], [1352.1,766], [1356.7,775.3]
+      ]
+    },
+    "Ink on the Chart": { "at": [165, 68], "size": 25, "kind": "polity" },
+    "The War of the Worlds": { "at": [165, 93], "size": 17, "kind": "plain" },
+    "H. G. Wells": { "at": [165, 113], "size": 15.6, "kind": "plain" }
   },
-  "within": {},
   "ids": {
     "Ottershaw": "ottershaw",
     "Horsell Common": "horsell-common",
@@ -84,15 +98,18 @@
     "Pyrford": "pyrford",
     "Leatherhead": "leatherhead",
     "Byfleet": "byfleet",
+    "Golf Links by Byfleet": "byfleet-golf-links",
     "Weybridge": "weybridge",
-    "Shepperton": "shepperton",
+    "Shepperton Lock": "shepperton-lock",
     "Walton": "walton",
     "Halliford": "halliford",
     "Sunbury": "sunbury",
     "Hampton Court": "hampton-court",
+    "Bushey Park": "bushey-park",
     "Richmond": "richmond",
     "Kew": "kew",
     "East Sheen": "east-sheen",
+    "Wimbledon": "wimbledon",
     "Wimbledon Common": "wimbledon-common",
     "Putney Hill": "putney-hill",
     "Fulham": "fulham",
@@ -113,70 +130,90 @@
     "Tillingham": "tillingham",
     "Blackwater Estuary": "blackwater-estuary",
     "Ostend": "ostend",
+    "The balloon": "balloon",
     "Chobham": "chobham",
     "Ripley": "ripley",
     "Addlestone": "addlestone",
     "Chertsey": "chertsey",
+    "St. George’s Hill": "st-georges-hill",
+    "Shepperton": "shepperton",
     "Esher": "esher",
-    "Bushey Park": "bushey-park",
     "Barnes": "barnes",
-    "Wimbledon": "wimbledon",
-    "Foulness": "foulness"
+    "Off the Blackwater": "off-blackwater",
+    "Foulness": "foulness",
+    "Six million people, without a goal": "ev-balloon-monday",
+    "The Black Smoke": "ev-halliford-smoke",
+    "The Martians, going to and fro": "ev-balloon-monday",
+    "Where the green rings are, stars will fall": "ev-cyl6-wimbledon",
+    "The narrator, shut in by the smoke": "narrator",
+    "His brother, on the road north": "narrator-brother"
   },
-  "told": { "Foulness": "the-war-of-the-worlds/u0018" },
+  "told": {
+    "Six million people, without a goal": "the-war-of-the-worlds/u0017",
+    "The Black Smoke": "the-war-of-the-worlds/u0016",
+    "The Martians, going to and fro": "the-war-of-the-worlds/u0011",
+    "Where the green rings are, stars will fall": "the-war-of-the-worlds/u0018",
+    "The narrator, shut in by the smoke": "the-war-of-the-worlds/u0016",
+    "His brother, on the road north": "the-war-of-the-worlds/u0017"
+  },
   "about": {
     "Ottershaw": {
-      "note": "Hilltop observatory above Chertsey meadows where Ogilvy watches Mars fire.",
+      "note": "From here Ogilvy and the narrator see the second shot leave Mars.",
       "locator": "Book I, Ch. 1-2",
       "told": { "from": "the-war-of-the-worlds/u0002", "through": "the-war-of-the-worlds/u0003" }
     },
     "Horsell Common": {
-      "note": "Landing pit for Cylinder #1, white-flag deputation massacre, and Martian staging ground.",
+      "note": "The first cylinder lies here in the sand pits, and from here everything else goes out.",
       "locator": "Book I, Ch. 2-6, 8, 11-13",
       "told": { "from": "the-war-of-the-worlds/u0003", "through": "the-war-of-the-worlds/u0014" }
     },
     "Woking": {
-      "note": "Railway town linking Waterloo; Henderson wires London before flames ring the tracks.",
+      "note": "On Friday evening the trains still run here and shunt as if nothing had happened.",
       "locator": "Book I, Ch. 2-4, 7-11",
       "told": { "from": "the-war-of-the-worlds/u0003", "through": "the-war-of-the-worlds/u0009" }
     },
     "Maybury Hill": {
-      "note": "Site of the narrator's house, Saturday bombardment of Oriental College, tripod ambush, and final reunion.",
+      "note": "His house stands here. From the study window he looks over the burning valley.",
       "locator": "Book I, Ch. 3, 7, 9-12; Book II, Ch. 9",
       "told": { "from": "the-war-of-the-worlds/u0008", "through": "the-war-of-the-worlds/u0027" }
     },
     "Pyrford": {
-      "note": "Cylinder #3 strikes the fields beside Pyrford while the narrator returns from Leatherhead.",
+      "note": "The third cylinder falls in a field to the left of his road as the church strikes midnight.",
       "locator": "Book I, Ch. 9-10, 13, 15",
       "told": { "from": "the-war-of-the-worlds/u0011", "through": "the-war-of-the-worlds/u0014" }
     },
     "Leatherhead": {
-      "note": "Refuge where the narrator leaves his wife on Saturday evening; later reported destroyed.",
+      "note": "He leaves his wife here on Saturday evening. A Martian destroys the town a few days later, with every soul in it, he is told.",
       "locator": "Book I, Ch. 9-10; Book II, Ch. 9",
       "told": { "from": "the-war-of-the-worlds/u0011", "through": "the-war-of-the-worlds/u0027" }
     },
     "Byfleet": {
-      "note": "Cylinder #2 pine woods, masked twelve-pounder cordon, and return rail stop after the war.",
+      "note": "Soldiers clear the village on Sunday morning and dig guns in beside it. The golf links near it have the second cylinder.",
       "locator": "Book I, Ch. 9, 12, 15; Book II, Ch. 9",
       "told": { "from": "the-war-of-the-worlds/u0010", "through": "the-war-of-the-worlds/u0027" }
     },
+    "Golf Links by Byfleet": {
+      "note": "The second cylinder falls here. The guns shell the smouldering wood in the hope of breaking it before it opens.",
+      "locator": "Book I, Ch. 8–9, 12",
+      "told": { "from": "the-war-of-the-worlds/u0009", "through": "the-war-of-the-worlds/u0013" }
+    },
     "Weybridge": {
-      "note": "Evacuation bottleneck on Sunday and former parish of the traumatized curate.",
+      "note": "People pack and run for the station while the vicar still rings for early service. Then the rays go over it.",
       "locator": "Book I, Ch. 12-14",
       "told": { "from": "the-war-of-the-worlds/u0013", "through": "the-war-of-the-worlds/u0015" }
     },
-    "Shepperton": {
-      "note": "First fighting-machine killed by masked guns; falling hull crushes church spire and boils river.",
-      "locator": "Book I, Ch. 12-13",
-      "told": { "from": "the-war-of-the-worlds/u0013", "through": "the-war-of-the-worlds/u0014" }
+    "Shepperton Lock": {
+      "note": "He stands here in the river to his neck, and falls on the gravel spit in full sight of the Martians.",
+      "locator": "Book I, Ch. 12",
+      "told": { "from": "the-war-of-the-worlds/u0013" }
     },
     "Walton": {
-      "note": "Middlesex meadow bank where the scalded narrator lands his oarless boat and meets the curate.",
+      "note": "Here he crawls out of the empty boat, and wakes to find the curate beside him.",
       "locator": "Book I, Ch. 13, 15; Book II, Ch. 9",
       "told": { "from": "the-war-of-the-worlds/u0014", "through": "the-war-of-the-worlds/u0027" }
     },
     "Halliford": {
-      "note": "Roadside ditch ambush during the first Black Smoke barrage and overnight refuge.",
+      "note": "From the ditch they see the black hills rise. A house here shelters them until Monday afternoon.",
       "locator": "Book I, Ch. 13, 15; Book II, Ch. 1",
       "told": { "from": "the-war-of-the-worlds/u0014", "through": "the-war-of-the-worlds/u0019" }
     },
@@ -186,169 +223,199 @@
       "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
     },
     "Hampton Court": {
-      "note": "Brief untouched green oasis passed beside Bushey Park on Monday evening.",
+      "note": "Here, beside Bushey Park, the trees are still green on Monday evening.",
       "locator": "Book II, Ch. 1",
       "told": { "from": "the-war-of-the-worlds/u0019" }
     },
+    "Bushey Park": {
+      "note": "The fourth cylinder falls here on Sunday night. He learns of it afterwards.",
+      "locator": "Book I, Ch. 15; Book II, Ch. 1",
+      "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
+    },
     "Richmond": {
-      "note": "Siege-gun ridge that collapses Sunday night; narrator crosses the bridge past red weed.",
+      "note": "The siege guns on the hill fire on Sunday night until the smoke reaches them. On Monday they cross the bridge here and see the first red weed in the water.",
       "locator": "Book I, Ch. 15; Book II, Ch. 1",
       "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
     },
     "Kew": {
-      "note": "Site where the narrator first watches a tripod scoop live fugitives into its rear cage.",
+      "note": "A Martian rises over the houses here, not a hundred yards from him. At dusk he sees one pick up people and toss them into the carrier on its back.",
       "locator": "Book II, Ch. 1, 6",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0024" }
     },
     "East Sheen": {
-      "note": "Cylinder #5 demolishes a villa and buries narrator and curate for fifteen days.",
+      "note": "The fifth cylinder falls on the house next to theirs and buries them for fifteen days.",
       "locator": "Book II, Ch. 1-6",
       "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0024" }
     },
+    "Wimbledon": {
+      "note": "The sixth cylinder falls here on Monday night. Weeks later sappers are digging at it, with a Union Jack over it.",
+      "locator": "Book I, Ch. 17; Book II, Ch. 9",
+      "told": { "from": "the-war-of-the-worlds/u0018", "through": "the-war-of-the-worlds/u0027" }
+    },
     "Wimbledon Common": {
-      "note": "Swampy heath where the cutlass-armed Artilleryman ambushes the narrator and pitches his underground city.",
+      "note": "A man with a cutlass gets up out of the bushes here: the artilleryman.",
       "locator": "Book II, Ch. 7",
       "told": { "from": "the-war-of-the-worlds/u0025" }
     },
     "Putney Hill": {
-      "note": "Vantage overlooking blackened Putney and site of the ten-yard cellar burrow.",
+      "note": "He sleeps in the inn at the top. In the coal cellar of a house near by the artilleryman has dug ten yards towards the main drain.",
       "locator": "Book II, Ch. 6-8",
       "told": { "from": "the-war-of-the-worlds/u0024", "through": "the-war-of-the-worlds/u0026" }
     },
     "Fulham": {
-      "note": "Crossed after midnight amid whitening red weed, black-dust corpses, and glowing fires.",
+      "note": "He finds bread in a baker’s shop here, sour and mouldy but quite eatable, and passes a white terrace on fire.",
       "locator": "Book II, Ch. 8",
       "told": { "from": "the-war-of-the-worlds/u0026" }
     },
     "South Kensington": {
-      "note": "Clean deserted avenues echoing with the distant howling cry; later houses the Martian specimen.",
+      "note": "The streets are clean here, and he first hears the howling. Later a Martian stands here in spirits, in the Natural History Museum.",
       "locator": "Book II, Ch. 8, 10",
       "told": { "from": "the-war-of-the-worlds/u0026", "through": "the-war-of-the-worlds/u0028" }
     },
     "Hyde Park": {
-      "note": "Crossed in haunted silence past an overturned omnibus and clean-picked horse bones.",
+      "note": "He crosses it by the bridge over the Serpentine, and the voice grows stronger and stronger.",
       "locator": "Book II, Ch. 8",
       "told": { "from": "the-war-of-the-worlds/u0026" }
     },
     "Waterloo Station": {
-      "note": "Terminal of rumor and troop trains for the brother; later departs the free post-war relief train.",
+      "note": "The brother asks here twice why no train comes from Woking, and nobody can tell him. When it is over, the narrator goes home from here by a free train.",
       "locator": "Book I, Ch. 3, 14; Book II, Ch. 9",
       "told": { "from": "the-war-of-the-worlds/u0004", "through": "the-war-of-the-worlds/u0027" }
     },
     "Fleet Street": {
-      "note": "Press corridor issuing pink Sunday specials and haunting the narrator's post-war walks.",
+      "note": "On Sunday evening men run out of it with papers still wet from the press. Long afterwards the narrator sees the busy crowds here and takes them for ghosts.",
       "locator": "Book I, Ch. 14; Book II, Ch. 10",
       "told": { "from": "the-war-of-the-worlds/u0015", "through": "the-war-of-the-worlds/u0028" }
     },
     "Regent’s Park": {
-      "note": "Brother's home before Monday's alarm; later echoes with a dying Martian's howling call.",
+      "note": "The brother is woken near here on Monday morning. Three weeks later one Martian stands over the trees and cries, and another stands silent towards the Zoological Gardens.",
       "locator": "Book I, Ch. 14; Book II, Ch. 8",
       "told": { "from": "the-war-of-the-worlds/u0015", "through": "the-war-of-the-worlds/u0026" }
     },
     "Primrose Hill": {
-      "note": "Cylinder #7 earthen stronghold where fifty Martians lie dead of bacteria beneath the sunrise.",
+      "note": "The seventh cylinder falls here. Inside the earthwork nearly fifty Martians lie dead when the sun rises.",
       "locator": "Book I, Ch. 17; Book II, Ch. 8, 10",
       "told": { "from": "the-war-of-the-worlds/u0018", "through": "the-war-of-the-worlds/u0028" }
     },
     "St. John’s Wood": {
-      "note": "Smashed handling-machine site and kindly home where the narrator recovers from three days of delirium.",
+      "note": "Kind people take him in here. He has been wandering for three days and remembers nothing of them.",
       "locator": "Book II, Ch. 8-9",
       "told": { "from": "the-war-of-the-worlds/u0026", "through": "the-war-of-the-worlds/u0027" }
     },
     "Chalk Farm": {
-      "note": "Crowd-choked northern rail bottle-neck where the brother grabs a punctured bicycle.",
+      "note": "On Monday morning the trains plough through the crowd here, and the brother cannot get into one. He takes a bicycle out of a broken shop window.",
       "locator": "Book I, Ch. 14, 16",
       "told": { "from": "the-war-of-the-worlds/u0015", "through": "the-war-of-the-worlds/u0017" }
     },
     "Edgware": {
-      "note": "Suburban checkpoint reached on foot after the brother's looted bicycle fails.",
+      "note": "The brother comes in on foot at about seven on Monday morning, for his bicycle has broken down a mile away. He gets some food at an inn.",
       "locator": "Book I, Ch. 16",
       "told": { "from": "the-war-of-the-worlds/u0017" }
     },
     "High Barnet": {
-      "note": "Country lane where the brother rescues Mrs. and Miss Elphinstone from highway robbers.",
+      "note": "In a grass lane near here three men are dragging two women out of a pony-chaise. The brother comes just in time.",
       "locator": "Book I, Ch. 16",
       "told": { "from": "the-war-of-the-worlds/u0017" }
     },
     "Chipping Barnet": {
-      "note": "Boiling stream of London refugees crossed by force with the pony-chaise.",
+      "note": "The road north is full of people from wall to wall. The pony-chaise is swept through the town, and it takes a mile to get across.",
       "locator": "Book I, Ch. 16",
       "told": { "from": "the-war-of-the-worlds/u0017" }
     },
     "East Barnet": {
-      "note": "Monday night camp beside crowded runaway trains; sixth cylinder flares south over Wimbledon.",
+      "note": "Two trains go slowly by, full of people, even on the coal. The three rest near here on Monday, cold and hungry.",
       "locator": "Book I, Ch. 16-17",
       "told": { "from": "the-war-of-the-worlds/u0017", "through": "the-war-of-the-worlds/u0018" }
     },
     "Chipping Ongar": {
-      "note": "Tuesday passage past armed farmers and unfulfilled bread-relief notices.",
+      "note": "A placard promises bread within a day. The three go on eastward and hear no more of it.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
     },
     "Chelmsford": {
-      "note": "Committee confiscates the pony-chaise; party walks east toward the coast.",
+      "note": "On Wednesday a committee takes the pony here, to be eaten, and promises them a share of it next day. They go on.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
     },
     "Tillingham": {
-      "note": "Flat marsh village crossed amid furtive plunderers toward the shingle shore.",
+      "note": "They come through at midday on Wednesday. The village is silent, and soon after it they see the sea and all the ships.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
     },
     "Blackwater Estuary": {
-      "note": "Departure beach for the Ostend paddle-steamer under the cover of HMS Thunder Child.",
+      "note": "The brother and the two women go aboard a Thames paddle steamer here, bound for Ostend.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
     },
     "Ostend": {
-      "note": "Continental destination of the refugee steamer sailing northeast past the estuary smoke.",
+      "note": "The steamer goes there, eastward over the sea. The book does not tell of the landing.",
+      "locator": "Book I, Ch. 17",
+      "told": { "from": "the-war-of-the-worlds/u0018" }
+    },
+    "The balloon": {
+      "note": "The book wishes that one could have hung here on that June morning. Through the field-glass both brothers can be seen.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
     },
     "Chobham": {
-      "note": "Northwest approach beside the common where Friday crowds choke the banked lane.",
+      "note": "On the road from Woking the crowd stands when the ray comes, and in the narrow place people are trodden down.",
       "locator": "Book I, Ch. 3, 6, 8-9",
       "told": { "from": "the-war-of-the-worlds/u0007", "through": "the-war-of-the-worlds/u0009" }
     },
     "Ripley": {
-      "note": "Volunteer gunners fire wildly and scatter during Sunday evening's Martian breakout.",
+      "note": "On Sunday evening the volunteers at the guns fire once, too early, and run through the empty village. The Martian steps over their guns and leaves them.",
       "locator": "Book I, Ch. 10, 15",
       "told": { "from": "the-war-of-the-worlds/u0011", "through": "the-war-of-the-worlds/u0016" }
     },
     "Addlestone": {
-      "note": "Alternate naming for Cylinder #2 impact links alongside Byfleet.",
+      "note": "One of the two villages after which the golf links are called where the second cylinder falls.",
       "locator": "Book I, Ch. 8-9, 13",
       "told": { "from": "the-war-of-the-worlds/u0009", "through": "the-war-of-the-worlds/u0014" }
     },
     "Chertsey": {
-      "note": "Low meadows across which five Martians stride toward Shepperton Lock.",
+      "note": "Over the flat meadows on this side five Martians come striding to the river on Sunday. The ray strikes the town.",
       "locator": "Book I, Ch. 3, 12",
       "told": { "from": "the-war-of-the-worlds/u0004", "through": "the-war-of-the-worlds/u0013" }
     },
-    "Esher": {
-      "note": "Artillery hospital line wiped out silently beneath Sunday night's Black Smoke.",
+    "St. George’s Hill": {
+      "note": "The guns here smash the leg of a Martian. The pines burn, and he mends the leg and goes on.",
       "locator": "Book I, Ch. 15",
       "told": { "from": "the-war-of-the-worlds/u0016" }
     },
-    "Bushey Park": {
-      "note": "Cylinder #4 strikes in a flash of green flame late Sunday night.",
-      "locator": "Book I, Ch. 15; Book II, Ch. 1",
-      "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
+    "Shepperton": {
+      "note": "Here the first Martian is killed. It runs into the church tower and falls into the river round the bend.",
+      "locator": "Book I, Ch. 12-13",
+      "told": { "from": "the-war-of-the-worlds/u0013", "through": "the-war-of-the-worlds/u0014" }
+    },
+    "Esher": {
+      "note": "Guns wait here for the Martians on Sunday night. None of the gunners live.",
+      "locator": "Book I, Ch. 15",
+      "told": { "from": "the-war-of-the-worlds/u0016" }
     },
     "Barnes": {
-      "note": "Martians reach Barnes Monday morning, sealing London's western railway approach.",
+      "note": "By midday on Monday a Martian has been seen here, and the black vapour drives along the Thames and across the flats of Lambeth. That cuts off all escape over the bridges.",
       "locator": "Book I, Ch. 16",
       "told": { "from": "the-war-of-the-worlds/u0017" }
     },
-    "Wimbledon": {
-      "note": "Cylinder #6 lands Monday night across scarred nursery ground north of the village.",
-      "locator": "Book I, Ch. 17; Book II, Ch. 9",
-      "told": { "from": "the-war-of-the-worlds/u0018", "through": "the-war-of-the-worlds/u0027" }
-    },
-    "Foulness": {
-      "note": "Tidal shallows where three Martian tripods wade out to intercept the escaping fleet.",
+    "Off the Blackwater": {
+      "note": "Here the ram lies very low in the water, and here she takes two of the three with her.",
       "locator": "Book I, Ch. 17",
       "told": { "from": "the-war-of-the-worlds/u0018" }
-    }
+    },
+    "Foulness": {
+      "note": "From this side the Martians come along the muddy coast and wade out after the ships.",
+      "locator": "Book I, Ch. 17",
+      "told": { "from": "the-war-of-the-worlds/u0018" }
+    },
+    "Six million people, without a goal": { "stop": "ww-ink/barnet-crossing" },
+    "The Black Smoke": { "stop": "ww-ink/halliford-smoke" },
+    "The Martians, going to and fro": {
+      "note": "A hundred feet high, says the artilleryman, with three legs, a body like aluminium and a great head in a hood. On the coast it stands higher than the trees and the church towers.",
+      "locator": "Book I, Ch. 10–12, 15, 17; Book II, Ch. 1–3",
+      "told": { "from": "the-war-of-the-worlds/u0011", "through": "the-war-of-the-worlds/u0021" }
+    },
+    "Where the green rings are, stars will fall": { "stop": "ww-stars/cyl6-wimbledon" },
+    "The narrator, shut in by the smoke": { "stop": "ww-ink/halliford-smoke" },
+    "His brother, on the road north": { "stop": "ww-ink/barnet-crossing" }
   }
 }

@@ -5,11 +5,13 @@
 const { outBase } = require("../kit/source");
 const land = require("./war-worlds/land");
 const sheen = require("./war-worlds/sheen");
+const thunderChild = require("./war-worlds/thunder-child");
 const timeline = require("./war-worlds/timeline");
 
 function generateAll(out) {
   land.generate(out);
   sheen.generate(out);
+  thunderChild.generate(out);
   timeline.generate(out);
 }
 
