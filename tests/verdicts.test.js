@@ -241,3 +241,10 @@ test("each caption that tells of an event is held against its record", t => {
   assert.throws(() => record(answer(false), at), /accepts the sheet with the untrue caption/);
   assert.equal(record(answer(true), at).state, "accepted");
 });
+
+test("what a sheet says of its limits is read again when it changes", t => {
+  const { edit, now, put } = desk(t);
+  assert.equal(put().state, "accepted");
+  edit("books/treasure-island.json", b => { b.limits = "Nobody measured the island."; });
+  assert.equal(now().state, "reread");
+});

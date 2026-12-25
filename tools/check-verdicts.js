@@ -47,8 +47,8 @@ const filesOf = (dir) => fs.readdirSync(dir, { recursive: true }).map(String).fi
 
 // A mark for the words that open on a click: names, dates, notes and places in the book.
 // The picture does not show them, and a false one misleads all the same.
-function wordsOf(sheet, dataDir = DATA) {
-  const dir = path.join(dataDir, sheet), out = [], KEYS = new Set(["name", "label", "title", "text", "note", "date", "time", "locator"]);
+function wordsOf(sheet, dataDir = DATA, { limits = true } = {}) {
+  const dir = path.join(dataDir, sheet), out = [], KEYS = new Set(["name", "label", "title", "text", "note", "date", "time", "locator", ...(limits ? ["limits"] : [])]);
   const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") for (const [k, s] of Object.entries(v)) if (typeof s === "string") { if (KEYS.has(k)) out.push(k + "=" + s.trim()); } else walk(s); };
   for (const f of filesOf(dir)) walk(readJSON(path.join(dir, f)));
   return mark(...out);
@@ -238,7 +238,8 @@ function check(sheet, { dataDir = DATA, dir = DIR, picture = pictureOf(sheet, da
   const v = rounds.at(-1);
   if (v.picture !== picture) return { sheet, state: "stale", problems: [`looks different from the picture of round ${v.round} (${v.picture} then, ${picture} now). A small mend needs a short look, --blank ${sheet} --mend, and anything more a new round`] };
   if (v.verdict === "return") return { sheet, state: "returned", problems: [`was returned to ${v.return_to} in round ${v.round}: ${v.faults.slice(0, 3).map(f => f.what).join("; ")}`] };
-  if (v.words !== wordsOf(sheet, dataDir)) return { sheet, state: "reread", problems: [`has other words than in round ${v.round}, and the same picture. Someone who did not write them reads the new ones: --blank ${sheet} --words`] };
+  // Until December 2026 a round did not mark what a sheet says of its limits.
+  if (v.words !== wordsOf(sheet, dataDir) && v.words !== wordsOf(sheet, dataDir, { limits: false })) return { sheet, state: "reread", problems: [`has other words than in round ${v.round}, and the same picture. Someone who did not write them reads the new ones: --blank ${sheet} --words`] };
   return { sheet, state: "accepted", problems: [], round: v.round, mean: mean(rounds.findLast(r => r.scores).scores) };
 }
 
