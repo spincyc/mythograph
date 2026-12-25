@@ -33,7 +33,8 @@ function kept(id, make) {
   } catch { /* not there yet, or cut short */ }
   const world = make(), temporary = file + "." + process.pid;
   fs.mkdirSync(home, { recursive: true });
-  for (const old of fs.readdirSync(home)) if (old.startsWith(id + ".") && old !== name) fs.rmSync(path.join(home, old), { force: true });
+  // Another process may still be writing its own temporary file, which ends in a number.
+  for (const old of fs.readdirSync(home)) if (old.startsWith(id + ".") && old.endsWith(".json") && old !== name) fs.rmSync(path.join(home, old), { force: true });
   const text = JSON.stringify(world);
   fs.writeFileSync(temporary, text);
   fs.renameSync(temporary, file);

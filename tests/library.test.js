@@ -6,6 +6,7 @@ const path = require("node:path");
 const { compile, library } = require("../tools/data");
 const { buildSite } = require("../tools/build");
 const { curate, destination } = require("../tools/library");
+const { siteBooks } = require("../tools/site-books");
 const { packWorks } = require("../tools/works");
 const { figures } = require("../tools/volume-plates");
 const taxonomy = require("../data/taxonomy.json");
@@ -33,21 +34,6 @@ test("the published library omits retired figures and visual studies while keepi
   for (const w of register.filter(w => destination(w) === "sheet")) assert.ok(sheets.has(w.atlas || w.sheet), w.id);
   assert.equal(withdrawn.length, 15);
   for (const w of withdrawn) assert.ok(!w.atlas && !w.sheet && !w.bible && !figures.has(w.id), w.id);
-  assert.deepEqual(offered.catalogue.certifications.map(c => [c.id, c.rank]), [
-    ["full-text", 3],
-    ["primary", 2],
-    ["secondary", 1],
-    ["notice", 0],
-  ]);
-  assert.ok(offered.catalogue.fullTextCount >= 7);
-  for (const [title, m] of Object.entries(offered.catalogue.meta)) {
-    assert.ok(["full-text", "primary", "secondary"].includes(m.cert), title + " cert");
-    assert.ok(Number.isInteger(m.certRank) && m.certRank >= 1 && m.certRank <= 3, title + " certRank");
-  }
-  for (const w of offered.links.register) {
-    assert.ok(["full-text", "primary", "secondary", "notice"].includes(w.cert), w.id + " cert");
-    assert.ok(Number.isInteger(w.certRank) && w.certRank >= 0 && w.certRank <= 3, w.id + " certRank");
-  }
 });
 
 test("every earlier work address has one place to go in the published site", () => {
@@ -69,6 +55,29 @@ test("every earlier work address has one place to go in the published site", () 
       assert.equal(link.title, w.title);
     }
   }
+});
+
+test("the public site holds the books of data/site.json and nothing else", () => {
+  const { sheets: shown, groups } = siteBooks();
+  const { worlds, offered, bible, tours, taxonomy } = library({ published: true, vectorOnly: true });
+  assert.deepEqual(worlds.map(w => w.id).sort(), [...shown].sort());
+  assert.deepEqual(new Set(offered.links.register.map(w => w.sheet)).isSubsetOf(new Set(shown)), true);
+  assert.deepEqual([offered.entries, bible, tours, taxonomy], [[], undefined, undefined, undefined]);
+  assert.ok(offered.links.register.length >= groups.length);
+  // No card has a tag unless its book is listed with a reason.
+  assert.ok(Object.values(offered.catalogue.meta).every(m => m.limited === undefined && m.cert === undefined));
+
+  const registry = { groups: { one: { title: "One", sheets: ["a", "b"] }, two: { title: "Two", sheets: ["c"] } } };
+  const site = books => siteBooks({ version: 1, books }, registry);
+  assert.deepEqual(site([{ group: "one" }, { group: "two", limited: "Only the first half could be had." }]),
+    { groups: ["one", "two"], sheets: ["a", "b", "c"], limits: { Two: "Only the first half could be had." }, also: [] });
+  assert.throws(() => site([]), /at least 1/);
+  assert.throws(() => site([{ group: "three" }]), /not in sources\/registry/);
+  assert.throws(() => site([{ group: "one" }, { group: "one" }]), /duplicate/);
+  assert.throws(() => site([{ group: "one", limited: "" }]), /nonempty/);
+  assert.throws(() => siteBooks({ version: 1, books: [{ group: "one" }], also: ["figures"] }, registry), /unknown part/);
+  const meta = curate({ subjects, entries: register }, corpus.worlds, { limits: { Piranesi: "Read in excerpts." } }).catalogue.meta;
+  assert.deepEqual(Object.entries(meta).filter(([, m]) => m.limited).map(([title, m]) => [title, m.limited]), [["Piranesi", "Read in excerpts."]]);
 });
 
 test("a new sheet joins the library from its data without reintroducing retired figures", () => {

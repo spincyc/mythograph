@@ -7,6 +7,7 @@ const { kept } = require("./compiled");
 const { sharedAssets, attachRelief } = require("../engine/assets");
 const { assignment } = require("./inventory");
 const { curate, destination } = require("./library");
+const { selection } = require("./site-books");
 const { slug } = require("../engine/styles");
 
 // The catalogue as it stands is compiled once and kept; anything else is compiled as asked.
@@ -33,7 +34,9 @@ function library(options = {}, corpus) {
   if (options.work !== undefined && (typeof options.work !== "string" || !options.work.trim() ||
       !reviewed || options.collection !== undefined || options.ids?.length))
     throw new Error("--work requires one ID from the default catalogue without another selection");
-  const { works, ...model } = corpus ?? compile(options);
+  // published: only the books that the public site shows, or all of them with BOOKS=all.
+  const shown = options.published && !options.ids?.length ? selection() : null;
+  let { works, ...model } = corpus ?? compile(shown ? { ...options, only: shown.sheets } : options);
   if (works && !reviewed) throw new Error("Research works require the default catalogue");
   const full = !options.collection && !options.ids?.length && reviewed && !options.work;
   let worlds = filterCollection(model.worlds, options.collection);
@@ -45,10 +48,15 @@ function library(options = {}, corpus) {
     const sheet = worlds.find(w => w.id === (selected.atlas || selected.sheet));
     worlds = sheet ? worlds.filter(w => w.title === sheet.title) : [];
   }
-  const companions = full ? { bible: true, taxonomy: true, tours: true }
+  if (shown) {
+    worlds = worlds.filter(w => shown.sheets.includes(w.id));
+    works = { ...works, entries: works.entries.filter(w => shown.sheets.includes(w.atlas || w.sheet) || w.bible && shown.also.includes("bible")) };
+  }
+  const companions = shown ? Object.fromEntries(shown.also.map(part => [part, true]))
+    : full ? { bible: true, taxonomy: true, tours: true }
     : selected?.bible ? { bible: true } : {};
   const offered = works && (full || selected) &&
-    curate({ subjects: works.subjects, entries: selected ? [selected] : works.entries }, worlds, companions);
+    curate({ subjects: works.subjects, entries: selected ? [selected] : works.entries }, worlds, { ...companions, limits: shown?.limits });
   const reliefTier = options.vectorOnly ? "none" : (options.reliefTier ?? options.tier);
   const attached =
     reliefTier === "none"

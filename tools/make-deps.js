@@ -5,6 +5,7 @@ const { slug } = require("../engine/styles");
 const { resolvePart } = require("../engine/validation");
 const { loadEngine } = require("../engine/config");
 const { discoverMaps } = require("../engine/spec");
+const { selection } = require("./site-books");
 const engine = loadEngine();
 const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
 const root = "data/collection.json";
@@ -40,9 +41,13 @@ if (new Set(collections.map(([key]) => key)).size !== collections.length) throw 
 const ids = rows => rows.map(s => s.id).join(" ");
 console.log("# stage:", stage);
 console.log("SHEETS :=", ids(sheets));
+const shown = selection();
+const site = sheets.filter(s => !shown || shown.sheets.includes(s.id));
 console.log("LAND_SHEETS :=", ids(sheets.filter(s => s.relief)));
+console.log("SITE_SHEETS :=", ids(site));
+console.log("SITE_LAND_SHEETS :=", ids(site.filter(s => s.relief)));
 console.log("COLLECTIONS :=", collections.map(([key]) => key).join(" "));
-const layouts = Object.entries(Object.groupBy(sheets, s => s.layout));
+const layouts = Object.entries(Object.groupBy(site, s => s.layout));
 console.log("DEFAULT_LAYOUT :=", layouts.length ? layouts.sort((a, b) => b[1].length - a[1].length)[0][0] : engine.defaultLayout);
 for (const { id, deps } of sheets) console.log("$(BUILD)/worlds/" + id + ".json:", deps.join(" "));
 for (const [name, rows] of collections) {

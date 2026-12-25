@@ -1,57 +1,50 @@
 # Mythograph
 
-**[Explore Mythograph](https://spincyc.github.io/mythograph/)** · [Download offline bundles & print plates (Releases)](https://github.com/spincyc/mythograph/releases) · [Try the example atlas](https://spincyc.github.io/mythograph/examples/)
+**[Explore Mythograph](https://spincyc.github.io/mythograph/)** · [How a book becomes a set of sheets](docs/algorithm.md) · [Try the example atlas](https://spincyc.github.io/mythograph/examples/)
 
-Mythograph is an interactive atlas and reading room. Follow a character across books, compare witnesses to the same scene or inspect the evidence behind a proposed journey. The same engine turns your own JSON maps into standalone offline readers or static web apps.
+Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph, and then drawn: maps and family trees, timelines and cross-sections, and pictures made for one book alone. Every mark leads back to its chapter. The same engine turns your own JSON maps into standalone offline readers or static web apps.
 
-<!-- guide works -->
+[![The Mythograph library: a large plate for each book, with its question](docs/library.jpg)](https://spincyc.github.io/mythograph/)
 
-The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. The library illustrates 679 works, with 598 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 15 link to their research notes under **All 694 works**.
+## On the site
+
+<!-- guide site -->
+
+- **The Coldfire Trilogy**, C. S. Friedman. [The Black Sun in the North](https://spincyc.github.io/mythograph/#coldfire) · [One Carries the Other](https://spincyc.github.io/mythograph/#coldfire-bond) · [One Longmonth from Today](https://spincyc.github.io/mythograph/#coldfire-longmonth) · [Under the Roof of the Forest](https://spincyc.github.io/mythograph/#coldfire-forest) · [One Is Always Left](https://spincyc.github.io/mythograph/#coldfire-genealogy) · [What the Water Shows](https://spincyc.github.io/mythograph/#coldfire-east) · [What Was Given to the Fire](https://spincyc.github.io/mythograph/#coldfire-timeline) · [One Street, from Noon to True Night](https://spincyc.github.io/mythograph/#coldfire-phase) · [A Ring of Lamps](https://spincyc.github.io/mythograph/#coldfire-camp)
+- **The Wizard Knight**, Gene Wolfe. [One World Is Another’s Sky](https://spincyc.github.io/mythograph/#wizard-knight-worlds) · [Through the Old Helm](https://spincyc.github.io/mythograph/#wizard-knight-helm) · [The Boy in the Water](https://spincyc.github.io/mythograph/#wizard-knight-timeline) · [Small People in the House of the Giants](https://spincyc.github.io/mythograph/#wizard-knight-utgard) · [The Black Sword and the Gray](https://spincyc.github.io/mythograph/#wizard-knight-oaths) · [From the Ice to the Fire](https://spincyc.github.io/mythograph/#wizard-knight-mythgarthr) · [Children of Two Worlds](https://spincyc.github.io/mythograph/#wizard-knight-genealogy)
+- **Pirate Freedom**, Gene Wolfe. [From the Gate to the Altar](https://spincyc.github.io/mythograph/#pirate-freedom) · [The White Ship](https://spincyc.github.io/mythograph/#pirate-freedom-castillo-blanco) · [The Ship’s Company](https://spincyc.github.io/mythograph/#pirate-freedom-genealogy) · [The Brother at the Gate](https://spincyc.github.io/mythograph/#pirate-freedom-timeline) · [Loose Ends](https://spincyc.github.io/mythograph/#pirate-freedom-board)
+- **The Sorcerer’s House**, Gene Wolfe. [The Black House](https://spincyc.github.io/mythograph/#sorcerers-house) · [Who Comes Home?](https://spincyc.github.io/mythograph/#sorcerers-house-letters) · [Strangers and Kin](https://spincyc.github.io/mythograph/#sorcerers-house-genealogy) · [The Past Comes Last](https://spincyc.github.io/mythograph/#sorcerers-house-timeline) · [The River and the Far Bank](https://spincyc.github.io/mythograph/#sorcerers-house-medicine-man)
 
 <!-- /guide -->
 
-The [web reader](https://spincyc.github.io/mythograph/) loads sheets as you open them. Use **Save offline** for the library or **Save current world offline** for one sheet. Wait for **Saved offline** before disconnecting. If you see **Partial · Retry**, reconnect and select the same button to fetch missing files. You can also download a standalone edition from [Releases](https://github.com/spincyc/mythograph/releases).
+**A companion, not a read-along.** Expect spoilers throughout: every sheet tells the whole story. Choosing a volume changes what a sheet shows first.
+
+## The rest of the library
+
+<!-- guide works -->
+
+The [research index](docs/works.md) covers 694 works in 32 subjects and 235 research groups. 679 of them have a drawing here, with 598 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 15 have research notes only.
+
+<!-- /guide -->
+
+Those older sheets are not on the site. They were made before the present method and vary in quality. Each book returns when it has been read in full, drawn again and [accepted by someone who did not draw it](docs/algorithm.md#6--judge). Their data, sources and drawings stay in this repository, are still checked, and [can be built here](#build-your-own-atlas) with `make site BOOKS=all`. The list of books on the site is [data/site.json](data/site.json).
 
 To create or redraw a sheet, start with [AGENTS.md](AGENTS.md), the [authoring handbook](docs/briefs/README.md), [form craft guide](docs/briefs/forms.md) and [drawing kit](docs/kit.md). For schemas, themes and a minimal demo, see the [example atlas](https://spincyc.github.io/mythograph/examples/), [map specification guide](docs/maps.md) and [style definitions](docs/styles.md).
 
-**A companion, not a read-along.** Expect spoilers throughout: every sheet tells the whole story. Choosing a volume changes what a sheet shows first.
-
-[![The Mythograph library, with plates from its maps, figures and studies](docs/library.jpg)](https://spincyc.github.io/mythograph/)
-
 ## Finding your way
 
-Try these paths in a [complete build from this checkout](#build-your-own-atlas). Hosted work links need the corresponding build on Pages. Earlier downloads may have different controls.
-
-**Find a book.** The library shows plates from every map, family tree, timeline, diagram, figure and study, and the [Douay-Rheims Bible](#douay-rheims-bible). Choose a kind to see only those, or pick a shelf. Type a title, author, region or sheet name to narrow the page. Use **Search** for towns and people. **Index** lists the same entries by title with every sheet in each collection. The address keeps your filters, so you can share or return to them.
-
-**Open an atlas.** Most collections have several sheets. Choose one under a plate or in the index. Switch views from the header or the explorer. One book can appear on several sheets, and one sheet can span several books. The regional charts behind [Malazan](https://spincyc.github.io/mythograph/#malazan) have their own [review](research/cartography/malazan-revision.md).
-
-**Read a figure.** Some works have a [figure made for them](docs/volume-plates.md), such as [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3) or the two tracks of [*War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace). Select a mark for its note and source. Every mark has an address you can share, cite or return to.
-
-**Follow the torn pages in *Piranesi*.** Search for *Second Northern Hall*, choose the **Torn Pages** result, then select the return visit. Open **Read the Battersea interview · 2012** to see the older event the restored journal reveals. Use Back to return to the same visit. To share that stop, keep the fragment `#piranesi?visit=pages%2Freturn` in the reader URL.
-
-**Take a [guided tour](docs/tours.md).** Open **Guided tours** and choose *Recognising a shore*. Follow a prompt to its sheet, then choose **Return to tour**. At the fifth stop, **Compare maritime voyages** connects the arrival in Ithaca with the voyage in Acts. **Save here** keeps one place in this browser. Reading limits hide later prompts only. Destination sheets can still reveal later events.
-
-- **Browse** by kind, shelf or name. Choose **Plates**, **A–Z** or **Subject**. The **All 694 works** tab includes titles that have only research notes. **Themes** adds tradition, era, scale, time and visual form. Choose **Compare books** to compare source passages from works such as the *Odyssey* and *Ulysses*.
-- **Search** with `Ctrl+K` or `/`. Try *Dorin Rav*, *Cotillion*, *Cutter* or *Lady Stoneheart*. Keyboard shortcuts search across works, people, places, tours and comparisons. The search button in an open world starts in that collection. Select a person, event, or diagram stop to open its card and inspect its sources.
-- **Explore** with the arrow keys to pan, pinch or scroll to zoom, and `Home` to fit the view. Toggle the explorer drawer with `B`. The toolbar changes the map style, region and visible layers. Use **All levels** on multi-tier cutaways and **Key** for the legend.
-- **Select** companion sheets, a series and one or more books, parts or seasons. A whole-work overview already includes the parts. In *The Name of the Rose*, choose days 4–5 on the map and switch to the timeline. The interval stays selected under the timeline’s own caption.
-- **Follow** one traveler across their appearances. For verified alternate identities the reader keeps the local spelling on each segment. Select **Identity & kin** to inspect changes, family, hosts and related figures.
-- **Read a visit** on a timeline or family tree. Select an event or person, then expand a named journey on the card to see what happens at that stop. **Previous** and **Next** follow that journey. In the *Argonautica* timeline, open **One sandal** and expand **In the telling** to compare the two accounts of the flood.
-- **Compare** up to eight routes with `+`, or click **Expand** on a group to display its shared trunk alongside member branches. Step through individual stops (`[` / `]`), press `Space` for playback, or use **Sync all** to compare progress. A shared step number does not imply a simultaneous meeting.
-- **Export map** saves the whole world, a region, a framed journey or your current view. Choose SVG for scalable linework or PNG at 4,096 or 8,400 pixels on the long edge. During a journey, choose the part already covered or the full itinerary.
-
-![Comparing Corban and Veradis in Malice](docs/journeys.jpg)
-
-## Visual studies
-
-Choose **Studies** in the library to follow the same person through different names in *Malazan*, separate the words of a book from the copy that travels in *Dark*, or trace eight recurring words in Psalm 118. The [eight studies and findings](docs/visual-studies.md) include a movable engraving, an exchange of letters and a score for the punctuation of *Ulysses*. Each study works offline. Search for *Who wrote the book?* to open the *Dark* essay directly.
-
-Four more studies read a particular work. Compare the distances reported in [Mandeville](https://spincyc.github.io/mythograph/#work/travels-of-mandeville), watch the audience in [*Hamlet*](https://spincyc.github.io/mythograph/#study/hamlet), listen through the closed door in [*The Story of an Hour*](https://spincyc.github.io/mythograph/#work/story-of-an-hour) or compare natural histories starting with [*Children of Time*](https://spincyc.github.io/mythograph/#work/children-of-time).
+- **Open a book.** Choose its plate, or go straight to one of its sheets below the title. Switch sheets from the header.
+- **Search** with `Ctrl+K` or `/` for people, places and events across the library. In an open book, the search starts there. Choose a person, event or mark to open its card with its chapter and sources.
+- **Take a tour.** Many sheets have tours of their own. Choose one in the drawer (`B`) and step through its stops with `[` and `]`, or press `Space` to play it.
+- **Look closer** with the arrow keys to pan, pinch or scroll to zoom, and `Home` to fit the view. The toolbar changes the style and the visible layers. **Key** opens the legend.
+- **Choose volumes** of a series to light up what belongs to them.
+- **Follow** a traveler through all of their appearances, or **compare** several with `+`. A shared step number does not mean that they met.
+- **Share** copies the address of exactly what you see. **Export** saves the sheet or your view as SVG or PNG.
+- **Save offline** keeps the library in this browser. Wait for **Saved offline** before you disconnect. If you see **Partial · Retry**, reconnect and press it again.
 
 ## Douay-Rheims Bible
 
-The complete atlas includes a [Bible reader and source guide](docs/bible.md). Open **Douay-Rheims Bible** in the library or search for *John 3:16*. Read the books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
+A complete build includes a [Bible reader and source guide](docs/bible.md). Read the books of the 1899 American Edition alongside passage timelines, maps, family connections, relationships and chapter charts. **Compare passages across books** puts parallel accounts and differences in wording, chronology and descent together with their verses.
 
 <!-- guide travelers -->
 
@@ -61,7 +54,9 @@ Choose **Travelers** to follow Abraham, Paul or David, or follow Israel from Exo
 
 The text includes every numbered verse. The name index, kinship proposals and map locations are selective. Unplaced stops interrupt journeys. The standalone atlas includes the reader and text offline.
 
-## Collection
+## Everything in the repository
+
+This section counts all sheets, on the site or not.
 
 <!-- guide collection -->
 
@@ -384,7 +379,7 @@ Public previews, chapter guides, rereads, fan indexes, reviews and reader report
 The release workflow builds the downloadable readers, relief cache and optional print plates from source. Check the release tag for the edition you want.
 
 - The [live reader](https://spincyc.github.io/mythograph/) loads sheets on demand with SVG thumbnails, compact search, cacheable external WOFF2 fonts, dual-tier WebP relief (2,800 × 1,920 overview + 5,600 × 3,840 HD zoom), and offline PWA caching.
-- The [standalone vector edition](https://github.com/spincyc/mythograph/releases) is `mythograph-vector.html`. The complete build includes the Bible, guided tours and visual studies. Individual collection downloads include relief where available.
+- The [standalone vector edition](https://github.com/spincyc/mythograph/releases) is `mythograph-vector.html`. It holds the same books as the site. Individual collection downloads include relief where available.
 - When [a release](https://github.com/spincyc/mythograph/releases) includes **print plate packs**, each `plates-<id>.tar.zst` contains three 8,400 × 5,760 world plates in the [styles for that chart](docs/styles.md), including a lossless 8-bit grayscale `ink.png`. For any single regional or character journey sheet, use the reader's **Export** button or `node tools/export.js`.
 
 ## Build your own atlas
@@ -400,7 +395,13 @@ node tools/build.js --spec examples/island.json --out .scratch/island.html
 # Add a second map and an engine that supplies a fourth style (Indigo).
 node tools/build.js --spec examples/collection.json --engine examples/custom-engine --out .scratch/coast.html
 
-# Build the complete standalone reader and a local site with Node alone.
+# Build the site as it is published: the books in data/site.json.
+make site
+
+# Build the whole library as well, into its own folder.
+make site BOOKS=all SITE=.scratch/all
+
+# The same with Node alone: a standalone reader and a local site of everything.
 node tools/build.js --vector-only --out .scratch/mythograph-vector.html
 node tools/build.js --vector-only --site .scratch/site
 
@@ -430,7 +431,8 @@ Open the standalone HTML file directly in a browser. To try the site, run `pytho
 | --- | --- |
 | A work’s credit, edition, reading or destination | Its **Record** in the [research index](docs/works.md). The [subject index](data/works/index.json) orders the files. |
 | An individual map or its book order | Its manifest, for example [Urth](data/urth/map.json), and the JSON it references |
-| Which sheets ship (fail-closed) | Each sheet’s `data/<id>/STAGE` file (`note` / `wip` / `beta` / `live` / `off`), `make status`, and [Collection](data/collection.json) |
+| Which books are on the public site | [data/site.json](data/site.json) |
+| Which sheets are built at all (fail-closed) | Each sheet’s `data/<id>/STAGE` file (`note` / `wip` / `beta` / `live` / `off`), `make status`, and [Collection](data/collection.json) |
 | Reviewed selections shared across sheets | [Selection mappings](data/selection-identity.json) and the [inventory procedure](docs/inventory.md) |
 | Theme filters, paired readings and tour prompts | [Taxonomy](data/taxonomy.json) and [tours](data/tours.json) |
 | Reader title, route appearance, export sizes, framing, or default `allLevels` | [Engine settings](engine/atlas.json) or a separate [override directory](examples/custom-engine/) |
@@ -568,7 +570,9 @@ python3 -B tests/passage_browser.py
 python3 -B tests/natural_histories_browser.py
 ```
 
-With Playwright installed and the complete site and standalone reader built above, check both versions.
+The public site has a check of its own. `make browser-checks` runs it after `make site dist/mythograph-vector.html`.
+
+With Playwright installed and the complete site and standalone reader built above, check both versions of the whole library. `make browser-checks BOOKS=all SITE=.scratch/all` runs the first of these.
 
 ```sh
 python3 -B tests/works_browser.py --site .scratch/site --standalone .scratch/mythograph-vector.html --audit
@@ -579,7 +583,7 @@ python3 -B tests/studies_browser.py --gallery .scratch/site/studies.html --stand
 
 ### Publishing to GitHub Pages and Releases
 
-- The [GitHub Pages workflow](.github/workflows/pages.yml) tests the default collection and custom example, checks references and browser rendering, builds the two static sites, and enforces file and total site size limits. Pushes to `main` deploy to Pages. For a fork, select **GitHub Actions** in **Settings → Pages → Build and deployment**.
+- The [GitHub Pages workflow](.github/workflows/pages.yml) builds the site of the books in [data/site.json](data/site.json) and the custom example, checks them in a browser, and enforces file and total site size limits. Pushes to `main` deploy to Pages. For a fork, select **GitHub Actions** in **Settings → Pages → Build and deployment**.
 - The [release workflow](.github/workflows/release.yml) runs on `v*` tags or manual `workflow_dispatch`. It builds and attaches `mythograph-vector.html`, per-collection `offline-<slug>.html` readers, deterministic `relief-cache.tar.zst` (consumed by `tools/fetch-relief.py`), `SHA256SUMS`, and optionally 8,400 × 5,760 `plates-<id>.tar.zst` print plate packs.
 
 ### Reproducibility

@@ -7,7 +7,7 @@
 const path = require("node:path");
 const { expect } = require("../engine/validation");
 const { figures } = require("./volume-plates");
-const { GENRES, CERTIFICATIONS, metaForCollection, metaForWork, validateCertification } = require("./catalog-meta");
+const { GENRES, metaForCollection, metaForWork } = require("./catalog-meta");
 const groupQuestions = require("../data/questions.json");
 
 const repo = "https://github.com/spincyc/mythograph/blob/main/";
@@ -49,7 +49,7 @@ function studyAddress(work) {
   return "study/" + id + (section ? "?at=" + work.id : "");
 }
 
-function curate({ entries: works, subjects }, worlds, { bible = false, tours = false, taxonomy = false } = {}) {
+function curate({ entries: works, subjects }, worlds, { bible = false, tours = false, taxonomy = false, limits = {} } = {}) {
   for (const id of Object.keys(subjects)) expect(category[id], "library", "no shelf for subject " + id);
   const entries = [];
   const links = {};
@@ -72,7 +72,6 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
   }
 
   if (works.length > 1) {
-    validateCertification(bible ? worlds : null);
     const questions = {};
     const meta = {};
     const byTitle = new Map();
@@ -81,7 +80,7 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
       byTitle.get(w.title).push(w);
     }
     for (const [title, group] of byTitle) {
-      meta[title] = metaForCollection(title, group[0], group);
+      meta[title] = { ...metaForCollection(title, group[0]), ...(limits[title] ? { limited: limits[title] } : {}) };
       if (group[0].companion && groupQuestions[group[0].companion]) {
         questions[title] = groupQuestions[group[0].companion];
       }
@@ -90,7 +89,7 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
       meta["Douay-Rheims Bible"] = metaForCollection("Douay-Rheims Bible", {
         author: "73 books · 1899 American edition",
         category: "Scripture",
-      }, []);
+      });
     }
     data.links.register = works.map(w => {
       const sheet = w.atlas || w.sheet;
@@ -98,8 +97,6 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
       const title = hasSheet ? sheets.get(sheet)?.title : undefined;
       const question = groupQuestions[w.group] || w.question;
       if (title && question) questions[title] ??= question;
-      const colMeta = title ? meta[title] : w.bible ? meta["Douay-Rheims Bible"] : null;
-      const wMeta = metaForWork(w, title, colMeta);
       return {
         id: w.id,
         title: w.title,
@@ -107,21 +104,16 @@ function curate({ entries: works, subjects }, worlds, { bible = false, tours = f
         category: shelf(w),
         ...(hasSheet ? { sheet } : {}),
         ...(w.question ? { question: w.question } : {}),
-        ...wMeta,
+        ...metaForWork(w, title),
       };
     });
     for (const [title, group] of byTitle) {
       questions[title] ??= group[0].subtitle || title;
     }
-    const fullTextCount = Object.values(meta).filter(m => m.cert === "full-text").length;
-    const fullTextWorkCount = data.links.register.filter(w => w.cert === "full-text").length;
     data.catalogue = {
       works: works.length,
       questions,
       genres: GENRES,
-      certifications: CERTIFICATIONS,
-      fullTextCount,
-      fullTextWorkCount,
       meta,
       tours: tours ? deriveTours(worlds).tours.length : 0,
       themes: taxonomy ? deriveTaxonomy(worlds).collections.length : 0,

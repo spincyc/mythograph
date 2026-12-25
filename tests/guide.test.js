@@ -6,6 +6,7 @@ const { compile } = require("../tools/data");
 const { collection } = require("../tools/bible");
 const { generate, readGuides, bibleCounts } = require("../tools/guide");
 const { plan } = require("../tools/export");
+const { siteBooks } = require("../tools/site-books");
 const { destination } = require("../tools/library");
 
 const docs = readGuides();
@@ -22,9 +23,12 @@ test("the public guides agree with the current release, including reviewed shelf
   assert.ok(next.readme.includes(`**${collections.size} literary and screen collections**`));
   const places = model.works.entries.map(destination);
   const count = place => places.filter(p => p === place).length;
-  assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. The library illustrates ${places.length - count(null)} works`));
+  assert.ok(next.readme.includes(`covers ${places.length} works in 32 subjects and 235 research groups. ${places.length - count(null)} of them have a drawing here`));
   assert.ok(next.readme.includes(`${count("sheet")} on atlas sheets, ${count("figure")} in individual figures and ${count("bible")} in the Bible reader. The other ${count(null)} `));
   assert.equal(count("study"), 0);
+  // The front page links every sheet of the public site, and no other.
+  const linked = [...next.readme.matchAll(/github\.io\/mythograph\/#([\w-]+)/g)].map(m => m[1]);
+  assert.deepEqual(linked.sort(), [...siteBooks().sheets].sort());
   assert.doesNotMatch(next.readme, /\b0 in studies/);
   const local = model.worlds.reduce((n, w) => n + w.books.length, 0);
   assert.match(next.readme, new RegExp(`673 distinct selections.*${local} local records`));
@@ -64,15 +68,15 @@ test("the research index gives every work its record, notes and data, and links 
       assert.ok(notes.includes(`<a id="${anchor}"></a>`), work.id);
       const open = line.match(/\[([^\]]+)\]\(https:\/\/spincyc\.github\.io\/mythograph\/#work\/([\w-]+)\)/);
       const kind = { figure: "Figure", sheet: "Atlas", study: "Study", bible: "Bible" }[destination(work)];
-      assert.deepEqual(open?.slice(1), kind && [kind, work.id], work.id);
-      if (kind === "Figure" && work.sheet) {
-        assert.ok(line.includes(`[Atlas](https://spincyc.github.io/mythograph/#${work.sheet})`), work.id);
-      }
+      // A link leads to the public site, so only a book that is there has one.
+      const there = siteBooks().sheets.includes(work.atlas || work.sheet);
+      assert.deepEqual(open?.slice(1), there ? [kind, work.id] : undefined, work.id);
+      assert.ok(there || line.includes(`| ${kind || "—"}`), work.id);
       for (const [, file] of line.matchAll(/\]\(\.\.\/(data\/(?:plates|figures|bible)\/[^)]+)\)/g))
         assert.ok(fs.existsSync(path.join(__dirname, "..", file)), file);
     }
   }
-  assert.ok(lines.get("hamlet").includes("[Study](https://spincyc.github.io/mythograph/#study/hamlet)"));
+  assert.match(lines.get("hamlet"), /\| Atlas · Study \|/);
   assert.equal(lines.size, entries.length);
   for (const w of entries.filter(w => w.basis)) assert.match(lines.get(w.id), /\| (?:Records|Notices) \|/, w.id);
 });

@@ -23,6 +23,7 @@
   const study = id => inline ? inline.studies[id] : load("data/studies/" + id + ".html", true);
   const links = () => inline ? inline.links : load("data/links.json");
   MR.workLinks = links;
+  MR.notice = notice;
 
   function closeReader() {
     if ($("workPlateDialog").open) $("workPlateDialog").close();
@@ -135,10 +136,15 @@
       return MR.openBible(link.bible);
     }
     settle();
+    notice(link ? `<p><b>${esc(link.title)}</b> has no visual in the library.
+        <a href="${esc(data.notes + link.notes)}" target="_blank" rel="noopener noreferrer">Read its research notes</a></p>` : AWAY);
+  }
+
+  // A message above the plates that stays until the reader closes it.
+  const AWAY = "<p>That page is not on the site now. Each book returns once it has been read in full and drawn again.</p>";
+  function notice(html = AWAY) {
     const notice = $("libraryNotice");
-    notice.innerHTML = link ? `<p><b>${esc(link.title)}</b> has no visual in the library.
-        <a href="${esc(data.notes + link.notes)}" target="_blank" rel="noopener noreferrer">Read its research notes</a></p>`
-      : "<p>This address names no work in the library.</p>";
+    notice.innerHTML = html;
     notice.insertAdjacentHTML("beforeend", '<button type="button" aria-label="Dismiss">×</button>');
     notice.lastChild.onclick = () => { notice.hidden = true; $("catalogFilter").focus(); };
     notice.hidden = false;

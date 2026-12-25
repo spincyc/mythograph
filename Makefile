@@ -9,7 +9,9 @@ PYTHON ?= python3
 # subprocesses bounded while Make also runs the independent sheet jobs.
 TEST_JOBS ?= 3
 STAGE ?= live
-export PYTHON STAGE
+# The site shows the books in data/site.json. BOOKS=all builds the whole library.
+BOOKS ?= site
+export PYTHON STAGE BOOKS
 SITE ?= _site
 BUILD := .build
 EMIT := $(NODE) tools/emit.js
@@ -18,7 +20,7 @@ RENDER := $(wildcard atlas/render/*.js) atlas/cartography.js atlas/journeys.js
 JS := $(RENDER) $(wildcard atlas/canvas/*.js atlas/reader/*.js)
 CSS := $(wildcard atlas/*.css atlas/reader/*.css)
 COMPILER := $(ENGINE) atlas/render/base.js atlas/render/timeline-layout.js tools/inventory.js data/selection-identity.json
-BUILDER := tools/emit.js tools/build.js tools/data.js tools/library.js tools/catalog-meta.js tools/web-artifacts.py tools/bible.js data/publication-dates.json
+BUILDER := tools/emit.js tools/build.js tools/data.js tools/site-books.js tools/library.js tools/catalog-meta.js tools/web-artifacts.py tools/bible.js data/publication-dates.json
 REGISTER := $(wildcard data/*.json data/works/*.json data/figures/*.json data/plates/*.json data/bible/*.json \
   docs/*.html studies/*/* atlas/bible/* assets/plates/* research/volume-review/*.json)
 FONTS := $(wildcard assets/*.woff2) assets/OFL.txt
@@ -27,22 +29,21 @@ DEPS := $(BUILD)/deps.mk
 STAGE_STAMP := $(BUILD)/stage.stamp
 
 ifneq ($(MAKECMDGOALS),clean)
-STAGE_LIST := $(STAGE):$(sort $(wildcard data/*/STAGE))
+STAGE_LIST := $(STAGE):$(BOOKS):$(sort $(wildcard data/*/STAGE))
 $(shell mkdir -p $(BUILD) && tmp="$(STAGE_STAMP).tmp.$$$$" && printf '%s\n' '$(STAGE_LIST)' > "$$tmp" && (cmp -s "$$tmp" $(STAGE_STAMP) 2>/dev/null && rm -f "$$tmp" || mv "$$tmp" $(STAGE_STAMP)))
 include $(DEPS)
 endif
 
-$(DEPS): $(STAGE_STAMP) data/collection.json tools/make-deps.js $(ENGINE) $(wildcard data/*/STAGE data/*/map.json data/*/geography.json data/*/land.json)
+$(DEPS): $(STAGE_STAMP) data/collection.json data/site.json sources/registry.json tools/make-deps.js tools/site-books.js $(ENGINE) $(wildcard data/*/STAGE data/*/map.json data/*/geography.json data/*/land.json)
 	@mkdir -p $(@D)
 	@tmp="$@.tmp.$$$$"; $(NODE) tools/make-deps.js > "$$tmp" && (cmp -s "$$tmp" $@ 2>/dev/null && rm -f "$$tmp" || mv "$$tmp" $@)
 
 WORLDS := $(SHEETS:%=$(BUILD)/worlds/%.json)
-THUMBS := $(SHEETS:%=$(SITE)/thumbs/%.svg.json)
-JSONS := $(SHEETS:%=$(SITE)/data/%.json)
-TERRAIN := $(LAND_SHEETS:%=$(SITE)/relief/%.webp) $(LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
+THUMBS := $(SITE_SHEETS:%=$(SITE)/thumbs/%.svg.json)
+JSONS := $(SITE_SHEETS:%=$(SITE)/data/%.json)
+TERRAIN := $(SITE_LAND_SHEETS:%=$(SITE)/relief/%.webp) $(SITE_LAND_SHEETS:%=$(SITE)/relief-hd/%.webp)
 STATE := $(BUILD)/$(SITE)/site.json
-INDEXES := $(addprefix $(SITE)/data/,manifest.json search.json links.json taxonomy.json tours.json) \
-  $(SITE)/bible.html $(STATE)
+INDEXES := $(addprefix $(SITE)/data/,manifest.json search.json links.json) $(STATE)
 ifneq ($(wildcard $(STATE)),)
 INDEXES += $(addprefix $(SITE)/,$(shell $(NODE) -p 'JSON.parse(require("fs").readFileSync("$(STATE)")).extras.join(" ")'))
 endif
@@ -72,7 +73,7 @@ define sheet
 $(SITE)/data/$(1).json $(if $(filter $(1),$(LAND_SHEETS)),$(SITE)/relief/$(1).webp $(SITE)/relief-hd/$(1).webp) &: $(BUILD)/worlds/$(1).json $(BUILDER) $(if $(filter $(1),$(LAND_SHEETS)),$(RASTER) tools/site-relief.py)
 	@$$(EMIT) sheet $$(SITE) $(1) $$(DEFAULT_LAYOUT)
 endef
-$(foreach id,$(SHEETS),$(eval $(call sheet,$(id))))
+$(foreach id,$(SITE_SHEETS),$(eval $(call sheet,$(id))))
 
 $(sort $(INDEXES)) &: $(JSONS) $(TERRAIN) $(THUMBS) $(REGISTER) $(BUILDER) $(FONTS) $(DEPS)
 	@$(EMIT) indexes $(STATE) $(SITE)
@@ -81,7 +82,7 @@ $(SHELL_FILES) &: $(sort $(INDEXES)) $(ASSETS) $(FONT_FILES) $(STATIC) $(BUILDER
 $(SITE)/examples/index.html: $(ASSETS) $(EXAMPLES) $(STATIC) $(COMPILER) $(RASTER) $(FONTS)
 	@$(EMIT) examples $(SITE)/examples
 
-dist/mythograph-vector.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(WORLDS) $(REGISTER) $(FONTS)
+dist/mythograph-vector.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(SITE_SHEETS:%=$(BUILD)/worlds/%.json) $(REGISTER) $(FONTS)
 	@$(EMIT) offline $@
 dist/offline-%.html: $(BUILDER) $(COMPILER) $(ASSETS) $(STATIC) $(FONTS) $(RASTER) data/citations.json data/collection.json
 	@$(EMIT) offline $@ $(or $(IDS),$(error Unknown collection $*))
@@ -134,9 +135,15 @@ test:
 	$(NODE) --test --test-concurrency=$(TEST_JOBS) tests/*.test.js
 # Expects an already built $(SITE) and standalone reader, so CI can run it on
 # downloaded artifacts without rebuilding them.
+# The two larger suites need the whole library: make browser-checks BOOKS=all SITE=.scratch/all
 browser-checks:
+ifeq ($(BOOKS),all)
 	$(PYTHON) tests/browser_parity.py --site $(SITE)
 	$(PYTHON) tests/works_browser.py --site $(SITE) --standalone dist/mythograph-vector.html
+else
+	$(PYTHON) tests/site_browser.py --site $(SITE) --standalone dist/mythograph-vector.html
+	$(PYTHON) tests/browser_parity.py --canvas
+endif
 # Every gate the Pages workflow enforces before it deploys. A hand-picked subset
 # of tests/ passes while CI fails, so run this in full before pushing to main.
 verify: check

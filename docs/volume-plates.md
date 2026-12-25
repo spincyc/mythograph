@@ -4,7 +4,7 @@ The library shows a work when something was drawn for it: an [atlas sheet](../RE
 
 ## Figures
 
-A figure is drawn for one work or one series, in a form that its own material asks for. Start with [who holds power in *The Wire*](https://spincyc.github.io/mythograph/#work/the-wire-season-3), [war and home in *War and Peace*](https://spincyc.github.io/mythograph/#work/war-and-peace), [killings and silver in *Burnt Njal*](https://spincyc.github.io/mythograph/#work/burnt-njal) or [who is left in the *Mahabharata*](https://spincyc.github.io/mythograph/#work/mahabharata). The same fragments work in a standalone build.
+A figure is drawn for one work or one series, in a form that its own material asks for. Start with who holds power in *The Wire* (`#work/the-wire-season-3`), war and home in *War and Peace* (`#work/war-and-peace`), killings and silver in *Burnt Njal* (`#work/burnt-njal`) or who is left in the *Mahabharata* (`#work/mahabharata`). These addresses work in a [build of the whole library](../README.md#build-your-own-atlas). The public site shows only the books in [data/site.json](../data/site.json).
 
 | Figure | How to read it |
 | --- | --- |
@@ -18,7 +18,7 @@ Select a mark to read its note and open its source. **Search this figure** cover
 
 ## Companion maps
 
-A [companion sheet](maps.md#one-map) belongs to a group of works, outside the reviewed atlas collections. An address such as [`#work/voyage-of-the-dawn-treader`](https://spincyc.github.io/mythograph/#work/voyage-of-the-dawn-treader) opens the sheet at that book.
+A [companion sheet](maps.md#one-map) belongs to a group of works, outside the reviewed atlas collections. An address such as `#work/voyage-of-the-dawn-treader` opens the sheet at that book.
 
 * [Twin Peaks](../data/twin-peaks/map.json) follows Laura’s last night from Sparkwood Road to Black Lake and joins the grove of twelve sycamores to the Red Room. The United States inset uses public-domain boundaries and city locations from [Natural Earth](https://www.naturalearthdata.com/).
 * [Invisible Cities](../data/invisible-cities/map.json) gives each of Marco Polo’s fifty-five cities an emblem and traces the order in which the eleven series pass through Calvino’s nine chapters.

@@ -33,7 +33,7 @@ The book comes first and has the last word on what happens in it. Beside it, loo
 - pictures of the time: paintings, engravings, photographs, museum objects;
 - careful readers: rereads, chronologies and concordances that cite the page.
 
-Prefer the one who was there or did the work over the one who repeats it. Name each source where it is used, and mark it as research. Two that repeat each other count as one. Facts may be used freely. Words and pictures in copyright are not copied: look at a published map to learn, and draw your own from the text.
+Prefer the one who was there or did the work over the one who repeats it. Name each source where it is used, and mark it as research. Two that repeat each other count as one. Facts may be used freely. Words and pictures in copyright are not copied: look at a published map to learn, and draw your own from the text. If a site turns automated readers away, in its robots.txt or with a block, leave it alone: no copy from an archive, no other way round. Write down what you could not read, so that a person can decide.
 
 ## The eight stages
 
@@ -144,6 +144,8 @@ Someone who did not draw the sheet looks at the pictures beside the model sheets
 Register the sheets, reconcile the old tests, and run everything.
 
 - For a rebuilt sheet, keep its address and every id that is still right. Keep any test that checks a fact about the book. Correct a test that checks a count.
+- Put the book on the site: add its group to [data/site.json](../data/site.json). The public site shows only the books listed there, and `check-verdicts.js` fails while a listed book has a sheet that is not accepted. A book that was read whole needs no mark. If one is listed although part of its text could not be had, say so in `limited`, in one sentence. Its card then carries the tag “Limited sources” with that reason.
+- Everything else stays in `data/`, is checked like the rest, and is built with `BOOKS=all`.
 - `make check` passes here. `check_leakage.py` passes in `$CORPUS` over every public file, not only the changed ones.
 - Write down what this work taught. If a checker missed a fault, fix the checker. If a reader had no field for a fact, fix the schema. A lesson that stays in prose will be forgotten.
 

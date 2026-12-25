@@ -428,7 +428,12 @@
         aliasedHash = MR.formatHashRoute(worldId, hasParams ? params : null);
       }
     }
-    if (!target) return unavailable();
+    if (!target) {
+      if (!fromHash || $("library").hidden) return unavailable("That page is not on the site now.");
+      history.replaceState(history.state, "", location.pathname + location.search);
+      MR.notice();
+      return false;
+    }
     if ((aliasedHash || fromQuery) && typeof history !== "undefined" && typeof location !== "undefined") {
       const cleanHash = aliasedHash || MR.formatHashRoute(worldId, hasParams ? params : null);
       const nextUrl = fromQuery ? location.pathname + cleanHash : cleanHash;
@@ -556,7 +561,7 @@
       if (id.startsWith("bible/")) {
         const match = /^bible\/([A-Z0-9]{3})\/(\d+:\d+)$/.exec(id);
         if (typeof MR.openBible !== "function")
-          return unavailable("Douay-Rheims Bible is available in the full Mythograph build.");
+          return openReading(location.hash, { fromHash: true });
         if (!match || route.hasParams || !validBibleVerse(match[1], match[2])) return unavailable("Unknown verse.");
         // Consume the link so Back from bible.html cannot immediately reopen it.
         history.replaceState(history.state, "", location.pathname + location.search);

@@ -303,7 +303,8 @@ function bibliography(file, value) {
   return Object.fromEntries(pairs);
 }
 
-function compile({ spec = defaultSpec, engine: directory, ids = [], stage, allLevels, readWorld } = {}) {
+// ids picks sheets for one reader. only narrows the whole catalogue, with its register, to some sheets.
+function compile({ spec = defaultSpec, engine: directory, ids = [], only, stage, allLevels, readWorld } = {}) {
   if (allLevels !== undefined) boolean(allLevels, "allLevels");
   const engine = loadEngine(directory);
   const file = path.resolve(spec);
@@ -313,6 +314,11 @@ function compile({ spec = defaultSpec, engine: directory, ids = [], stage, allLe
   const explicitMaps = collection && Array.isArray(root.maps);
   if (collection) record(root, file, ["version", "maps", "citations", "works", "aliases"]);
   let refs = collection ? (explicitMaps ? list(root.maps, file + ".maps", 1) : discoverMaps(file, { stage })) : null;
+  if (only) {
+    const known = new Set(refs.map((r) => r.split("/")[0]));
+    for (const id of only) expect(known.has(id), file, "unknown map " + id);
+    refs = refs.filter((r) => only.includes(r.split("/")[0]));
+  }
   if (collection && !explicitMaps && ids.length) {
     const known = new Set(refs.map((r) => r.split("/")[0]));
     const dir = path.dirname(file);

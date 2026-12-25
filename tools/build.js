@@ -1745,11 +1745,11 @@ function writeIndexes(data, dir, options = {}) {
   }
 
   // Remove retired pages/assets and any sheets no longer in this build stage.
-  for (const stale of ["studies.html", "data/comparisons.json", "data/figures", "data/studies"]) {
+  for (const stale of ["bible.html", "studies.html", "data/taxonomy.json", "data/tours.json", "data/comparisons.json", "data/figures", "data/studies"]) {
     fs.rmSync(path.join(dir, stale), { recursive: true, force: true });
   }
   const keepData = new Set([
-    "manifest.json", "search.json", "links.json", "taxonomy.json", "tours.json",
+    "manifest.json", "search.json", "links.json",
     ...manifestWorlds.map((w) => w.id + ".json"),
   ]);
   for (const file of fs.readdirSync(path.join(dir, "data"))) {
@@ -1757,7 +1757,7 @@ function writeIndexes(data, dir, options = {}) {
   }
   const keepThumbs = new Set(manifestWorlds.map((w) => path.basename(w._thumbUrl)));
   for (const file of fs.readdirSync(path.join(dir, "thumbs"))) {
-    if (!file.startsWith("bible-") && !keepThumbs.has(file)) fs.rmSync(path.join(dir, "thumbs", file), { force: true });
+    if (!keepThumbs.has(file)) fs.rmSync(path.join(dir, "thumbs", file), { force: true });
   }
   const keepRelief = new Set(manifestWorlds.map((w) => w._reliefUrl && path.basename(w._reliefUrl)).filter(Boolean));
   if (fs.existsSync(path.join(dir, "relief"))) {
@@ -1786,12 +1786,8 @@ function writeIndexes(data, dir, options = {}) {
   }
   const derivedTaxonomy = data.taxonomy ? deriveTaxonomy(data.worlds) : null;
   const derivedTours = data.tours ? deriveTours(data.worlds) : null;
-  if (derivedTaxonomy) {
-    fs.writeFileSync(path.join(dir, "data", "taxonomy.json"), JSON.stringify(derivedTaxonomy, null, 2) + "\n");
-  }
-  if (derivedTours) {
-    fs.writeFileSync(path.join(dir, "data", "tours.json"), JSON.stringify(derivedTours, null, 2) + "\n");
-  }
+  if (derivedTaxonomy) put("data/taxonomy.json", JSON.stringify(derivedTaxonomy, null, 2) + "\n");
+  if (derivedTours) put("data/tours.json", JSON.stringify(derivedTours, null, 2) + "\n");
   const search = buildCompactSearch(data.worlds, null, derivedTours?.tours);
   fs.writeFileSync(path.join(dir, "data", "search.json"), siteJSON(search, options, ["t", "r", "g", "p", "a"]));
   fs.writeFileSync(
@@ -1815,10 +1811,8 @@ function writeIndexes(data, dir, options = {}) {
     }, options, ["worlds", "citations", "styles", "travels", "catalogue"]),
   );
 
-  if (data.bible) fs.writeFileSync(path.join(dir, "bible.html"),
-    renderBible(undefined, data.shared.font, corpus => siteJSON(corpus, options, Object.keys(corpus))));
-  return { title: data.title, subtitle: data.subtitle, taxonomy: data.taxonomy, tours: data.tours,
-    bible: data.bible, extras, manifestWorlds };
+  if (data.bible) put("bible.html", renderBible(undefined, data.shared.font, corpus => siteJSON(corpus, options, Object.keys(corpus))));
+  return { title: data.title, subtitle: data.subtitle, extras, manifestWorlds };
 }
 
 function writeFonts(dir) {
@@ -1974,9 +1968,6 @@ function writeShell(dir, data, options = {}) {
     "site.webmanifest",
   ];
   const files = [...shell, "og-image.png", "data/search.json", ...extras];
-  if (data.taxonomy) files.push("data/taxonomy.json");
-  if (data.tours) files.push("data/tours.json");
-  if (data.bible) files.push("bible.html");
   for (const world of manifestWorlds) {
     files.push(world._url, world._thumbUrl);
     if (world._reliefUrl) files.push(world._reliefUrl);

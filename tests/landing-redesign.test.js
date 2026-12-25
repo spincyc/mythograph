@@ -83,9 +83,10 @@ test("corpus metadata covers 100% of collections and works with zero unknowns an
 test("short shareable deep links round-trip landing states, sheet states, camera coordinates, and legacy query params", () => {
   const MR = loadStateModule();
 
-  // Default landing page (certification sort) produces empty hash; explicit title sort encodes #/sort/title
-  assert.equal(MR.formatLibraryHash({ scope: "library", group: "none", sort: "certification", genre: "", kind: "", view: "grid", q: "" }), "");
-  assert.equal(MR.formatLibraryHash({ scope: "library", group: "none", sort: "title", genre: "", kind: "", view: "grid", q: "" }), "#/sort/title");
+  // The plain library produces an empty hash. Addresses of the former certification tiers read as the plain library.
+  assert.equal(MR.formatLibraryHash({ scope: "library", group: "none", sort: "title", genre: "", kind: "", view: "grid", q: "" }), "");
+  assert.equal(MR.formatLibraryHash({ scope: "library", group: "none", sort: "author", genre: "", kind: "", view: "grid", q: "" }), "#/sort/author");
+  assert.equal(MR.parseHashRoute("#/cert/full-text").worldId, "library");
 
   // Landing page short path encoding & decoding
   const libHash = MR.formatLibraryHash({

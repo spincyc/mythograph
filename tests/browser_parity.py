@@ -847,6 +847,7 @@ def run_canvas_svg_parity(shot_dir: Path | None = None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, help="Full site directory (defaults to a temporary vector-only build)")
+    parser.add_argument("--canvas", action="store_true", help="Only compare the canvas with the exports, which needs no site")
     parser.add_argument("--shots", type=Path, help="Optional directory to save verification PNGs")
     args = parser.parse_args()
     if args.site is not None and not (args.site / "index.html").is_file():
@@ -854,7 +855,9 @@ def main():
     if args.shots:
         args.shots.mkdir(parents=True, exist_ok=True)
     (REPO / ".scratch").mkdir(exist_ok=True)
-    if args.site is not None:
+    if args.canvas:
+        pass
+    elif args.site is not None:
         run_site_checks(args.site, args.shots)
     else:
         with tempfile.TemporaryDirectory(dir=REPO / ".scratch", prefix="cdp-site-") as td:

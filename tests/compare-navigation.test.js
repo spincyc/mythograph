@@ -79,10 +79,11 @@ test("Bible hashes delegate only valid verses in the bundled Douay-Rheims index"
   }
   assert.deepEqual(opened, [["ACT", "27:39"], ["ACT", "27:44"]]);
   const limited = reader({ bible: false });
-  let message;
-  limited.mr.showToast = (text) => { message = text; };
+  // A build without the Bible says that the page is not there, and opens nothing.
+  let notices = 0;
+  limited.mr.notice = () => { notices++; };
   await limited.route("#bible/ACT/27:39");
-  assert.match(message, /full Mythograph build/);
+  assert.equal(notices, 1);
 });
 
 test("comparison badges distinguish inferred and unclassified evidence and filter on explicit primary", async () => {

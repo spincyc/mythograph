@@ -65,12 +65,12 @@ switch (op) {
     break;
   }
   case "register": check({ readWorld, registerOnly: true }); break;
-  case "indexes": save(build.writeIndexes(library({ readWorld, vectorOnly: true }), id, { prepared: true, pack: true })); break;
+  case "indexes": save(build.writeIndexes(library({ readWorld, published: true, vectorOnly: true }), id, { prepared: true, pack: true })); break;
   case "shell": build.writeShell(out, JSON.parse(read(id)), { assets: assets() }); break;
   case "examples": build.build({ site: out, spec: "examples/collection.json", engine: "examples/custom-engine", assets: assets() }); break;
   case "offline": {
     const ids = id ? [id, ...args] : [];
-    const model = library({ readWorld, ids, reliefTier: ids.length ? "web" : "none" });
+    const model = library({ readWorld, ids, published: true, reliefTier: ids.length ? "web" : "none" });
     save(build.renderHTML(model, { assets: assets() }));
     break;
   }

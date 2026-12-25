@@ -16,6 +16,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { readStage } = require("../engine/spec");
+const { siteBooks } = require("./site-books");
 const baseline = require("./review/baseline");
 const { isName, plainName } = require("./review/names");
 
@@ -286,12 +287,12 @@ function record({ sheet, pack, before, ...round }, { dataDir = DATA, dir = DIR }
 
 // ── Which sheets ───────────────────────────────────────────────────────────
 
-// A sheet that readers can see needs a verdict, unless it is one of the older ones.
+// A sheet on the public site needs a verdict. So does every other one, unless it is one of the older ones.
 function needed(dataDir = DATA) {
-  const old = baseline.read(), out = { now: [], drafts: [] };
+  const old = baseline.read(), out = { now: [], drafts: [] }, site = new Set(dataDir === DATA ? siteBooks().sheets : []);
   for (const id of fs.readdirSync(dataDir)) {
     const file = path.join(dataDir, id, "map.json");
-    if (!fs.existsSync(file) || Object.hasOwn(old, id) && readJSON(file).standard !== 3) continue;
+    if (!fs.existsSync(file) || !site.has(id) && Object.hasOwn(old, id) && readJSON(file).standard !== 3) continue;
     const stage = readStage(path.join(dataDir, id));
     if (["live", "beta"].includes(stage)) out.now.push(id);
     else if (stage !== "off") out.drafts.push(id);
