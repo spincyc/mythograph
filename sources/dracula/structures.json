@@ -221,12 +221,765 @@
             "dr-ch13",
             "dr-ch14"
           ]
+        },
+        {
+          "event": "returned after validation for the shared dossier",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker (Purfleet)"
+          },
+          "note": "Van Helsing confirms the truth of Jonathan's Transylvanian diary in writing, and Mina incorporates the verified text into the hunters' master dossier.",
+          "refs": [
+            "dr-ch14"
+          ],
+          "locator": "Ch. 14"
         }
       ],
       "final_state": "Core witness folded into the compiled typescript",
       "refs": [
         "dr-ch09",
         "dr-ch14"
+      ]
+    },
+    {
+      "id": "cust-last-earth-box",
+      "item_name": "Count Dracula's fiftieth earth box",
+      "category": "cargo",
+      "origin_locator": "Ch. 23",
+      "final_state": "Flung from the Szgany wagon and pried open below Castle Dracula at sunset",
+      "transitions": [
+        {
+          "event": "removed from Piccadilly before the raid",
+          "from": {
+            "place_id": "london-piccadilly",
+            "label": "Piccadilly house",
+            "kind": "place"
+          },
+          "to": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "note": "With forty-nine boxes traced or sterilized, Dracula carries his sole remaining earth box out of London to prepare his flight home.",
+          "refs": [
+            "dr-ch23",
+            "dr-ch24"
+          ],
+          "locator": "Ch. 23; Ch. 24"
+        },
+        {
+          "event": "shipped aboard the Czarina Catherine",
+          "from": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "to": {
+            "id": "capt-donelson",
+            "label": "Captain Donelson (Czarina Catherine)"
+          },
+          "note": "Dracula carts the chest to Doolittle's Wharf, pays Captain Donelson to stow it in the hold, and sails hidden within it to the Black Sea.",
+          "refs": [
+            "dr-ch24"
+          ],
+          "locator": "Ch. 24"
+        },
+        {
+          "event": "cleared at Galatz for Slovak river transit",
+          "from": {
+            "id": "capt-donelson",
+            "label": "Captain Donelson (Czarina Catherine)"
+          },
+          "to": {
+            "label": "Immanuel Hildesheim and Slovak boatmen",
+            "kind": "group"
+          },
+          "note": "Before sunrise at Galatz, Donelson surrenders the box on written order to Immanuel Hildesheim, who passes it via Petrof Skinsky to Slovak river boatmen.",
+          "refs": [
+            "dr-ch26"
+          ],
+          "locator": "Ch. 26"
+        },
+        {
+          "event": "transferred from river boat to Szgany wagon",
+          "from": {
+            "id": "slovak-boatmen",
+            "label": "Slovak boatmen"
+          },
+          "to": {
+            "id": "szgany",
+            "label": "Szgany escort wagon"
+          },
+          "note": "After the Slovaks haul the chest up the Bistritza rapids, waiting Szgany load it onto a horse-drawn leiter-wagon racing toward Castle Dracula.",
+          "refs": [
+            "dr-ch26",
+            "dr-ch27"
+          ],
+          "locator": "Ch. 26; Ch. 27"
+        },
+        {
+          "event": "flung from the wagon and pried open at sunset",
+          "from": {
+            "id": "szgany",
+            "label": "Szgany escort wagon"
+          },
+          "to": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker and Quincey Morris"
+          },
+          "note": "Cornering the wagon in Sunset Hollow, Jonathan flings the chest to the snow and helps Quincey wrench off the lid with Kukri and bowie knives.",
+          "refs": [
+            "dr-ch27"
+          ],
+          "locator": "Ch. 27"
+        }
+      ],
+      "refs": [
+        "dr-ch23",
+        "dr-ch24",
+        "dr-ch26",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "cust-harkers-letter-to-hawkins",
+      "item_name": "Jonathan Harker's castle letter to Peter Hawkins",
+      "category": "document",
+      "origin_locator": "Ch. 4",
+      "final_state": "Re-addressed by Jonathan under duress and taken back by Count Dracula",
+      "transitions": [
+        {
+          "event": "dropped from the castle window to a Szgany carrier",
+          "from": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker"
+          },
+          "to": {
+            "id": "szgany-letter-carrier",
+            "label": "Szgany letter carrier"
+          },
+          "note": "Jonathan writes a plain letter asking Peter Hawkins to contact Mina and tosses it through his window bars with a gold coin to a Szgany in the yard.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        },
+        {
+          "event": "surrendered by the Szgany to Count Dracula",
+          "from": {
+            "id": "szgany-letter-carrier",
+            "label": "Szgany letter carrier"
+          },
+          "to": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "note": "Loyal to their boyar, the Szgany hand Jonathan's sealed letters straight over to Count Dracula.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        },
+        {
+          "event": "shown back to Jonathan and taken again by Dracula",
+          "from": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "to": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker and back to Count Dracula"
+          },
+          "note": "Dracula offers Jonathan a fresh envelope to re-address the unobjectionable letter to Hawkins and takes it back claiming he will post it.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        }
+      ],
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "cust-harkers-shorthand-letter-mina",
+      "item_name": "Jonathan Harker's shorthand letter to Mina",
+      "category": "document",
+      "origin_locator": "Ch. 4",
+      "final_state": "Burned in the lamp flame by Count Dracula",
+      "transitions": [
+        {
+          "event": "thrown to a Szgany outside Jonathan's window",
+          "from": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker"
+          },
+          "to": {
+            "id": "szgany-letter-carrier",
+            "label": "Szgany letter carrier"
+          },
+          "note": "Hoping the shorthand will conceal his plight if intercepted, Jonathan drops Mina's letter out the barred window with a coin to a Szgany.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        },
+        {
+          "event": "handed by the Szgany to Count Dracula",
+          "from": {
+            "id": "szgany-letter-carrier",
+            "label": "Szgany letter carrier"
+          },
+          "to": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "note": "The Szgany turn the ciphered letter over to Count Dracula, who opens it beside Jonathan.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        },
+        {
+          "event": "burned in the lamp flame",
+          "from": {
+            "id": "count-dracula",
+            "label": "Count Dracula"
+          },
+          "to": {
+            "label": "Lamp flame (destroyed)",
+            "kind": "group"
+          },
+          "note": "Denouncing the unsigned shorthand symbols as an outrage on hospitality, Dracula holds letter and envelope in the lamp flame until they burn to ash.",
+          "refs": [
+            "dr-ch04"
+          ],
+          "locator": "Ch. 4"
+        }
+      ],
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "cust-lucys-17-sept-memo",
+      "item_name": "Lucy Westenra's 17 September memorandum",
+      "category": "document",
+      "origin_locator": "Ch. 11",
+      "final_state": "Torn in half by Lucy in sleep and preserved in Van Helsing's pocket-book",
+      "transitions": [
+        {
+          "event": "hidden inside Lucy's breast",
+          "from": {
+            "id": "lucy-westenra",
+            "label": "Lucy Westenra"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Dreading she will not survive the night, Lucy hides her account of the wolf and drugged maids in her breast, where it falls free as Van Helsing carries her to the bath.",
+          "refs": [
+            "dr-ch11",
+            "dr-ch12"
+          ],
+          "locator": "Ch. 11; Ch. 12"
+        },
+        {
+          "event": "passed to Dr. Seward and reclaimed",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "note": "Van Helsing hands the sheets to Seward to read after the fourth transfusion and takes them back to restore before Lucy wakes.",
+          "refs": [
+            "dr-ch12"
+          ],
+          "locator": "Ch. 12"
+        },
+        {
+          "event": "replaced in Lucy's breast and torn in her sleep",
+          "from": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward and Van Helsing"
+          },
+          "to": {
+            "id": "lucy-westenra",
+            "label": "Lucy Westenra"
+          },
+          "note": "Finding the memorandum still tucked in her breast when she wakes, Lucy later draws it out while dozing and tears the sheet in two.",
+          "refs": [
+            "dr-ch12"
+          ],
+          "locator": "Ch. 12"
+        },
+        {
+          "event": "salvaged and pocketed by Van Helsing",
+          "from": {
+            "id": "lucy-westenra",
+            "label": "Lucy Westenra"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Van Helsing steps forward to take the torn halves from Lucy's fingers and preserves the memorandum in his pocket-book.",
+          "refs": [
+            "dr-ch12",
+            "dr-ch13"
+          ],
+          "locator": "Ch. 12; Ch. 13"
+        }
+      ],
+      "refs": [
+        "dr-ch11",
+        "dr-ch12",
+        "dr-ch13"
+      ]
+    },
+    {
+      "id": "cust-renfields-notebook",
+      "item_name": "Renfield's pocket note-book",
+      "category": "document",
+      "origin_locator": "Ch. 6",
+      "final_state": "Restored to Renfield in his asylum room",
+      "transitions": [
+        {
+          "event": "confiscated by Dr. Seward under an opiate",
+          "from": {
+            "id": "renfield",
+            "label": "R. M. Renfield"
+          },
+          "to": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "note": "After observing Renfield adding figures in batches, Seward drugs him on 1 July and removes his pocket-book to verify his life-eating tally.",
+          "refs": [
+            "dr-ch06"
+          ],
+          "locator": "Ch. 6"
+        },
+        {
+          "event": "returned to Renfield in his own room",
+          "from": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "to": {
+            "id": "renfield",
+            "label": "R. M. Renfield"
+          },
+          "note": "Humouring the suddenly contrite patient on 4 September, Seward leads Renfield back from the padded room and restores his note-book.",
+          "refs": [
+            "dr-ch09"
+          ],
+          "locator": "Ch. 9"
+        }
+      ],
+      "refs": [
+        "dr-ch06",
+        "dr-ch09"
+      ]
+    },
+    {
+      "id": "cust-van-helsings-golden-crucifix",
+      "item_name": "Van Helsing's little golden crucifix",
+      "category": "artifact",
+      "origin_locator": "Ch. 13",
+      "final_state": "Recovered by Van Helsing and wielded at Kingstead and Purfleet",
+      "transitions": [
+        {
+          "event": "stolen from dead Lucy's mouth during the night",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "crucifix-thief",
+            "label": "Hillingham maid (crucifix thief)"
+          },
+          "note": "Van Helsing places his little gold crucifix over Lucy's lips, only for a Hillingham servant to steal it before morning.",
+          "refs": [
+            "dr-ch13"
+          ],
+          "locator": "Ch. 13"
+        },
+        {
+          "event": "recovered and wielded by Van Helsing",
+          "from": {
+            "id": "crucifix-thief",
+            "label": "Hillingham maid (crucifix thief)"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Van Helsing recovers the stolen golden crucifix and later holds it between Arthur and Un-Dead Lucy at Kingstead and over Mina at Purfleet.",
+          "refs": [
+            "dr-ch13",
+            "dr-ch16",
+            "dr-ch21"
+          ],
+          "locator": "Ch. 13; Ch. 16; Ch. 21"
+        }
+      ],
+      "refs": [
+        "dr-ch13",
+        "dr-ch16",
+        "dr-ch21"
+      ]
+    },
+    {
+      "id": "cust-carfax-labelled-keys",
+      "item_name": "Labelled bunch of Carfax keys",
+      "category": "artifact",
+      "origin_locator": "Ch. 8",
+      "final_state": "Collected from Carfax hall table by Van Helsing",
+      "transitions": [
+        {
+          "event": "mailed to Carter Paterson for box delivery",
+          "from": {
+            "id": "samuel-f-billington-son",
+            "label": "S. F. Billington & Son"
+          },
+          "to": {
+            "id": "carter-paterson",
+            "label": "Carter, Paterson & Co."
+          },
+          "note": "Billington encloses the labelled Carfax keys with his instructions so Carter Paterson vans can enter the empty estate and unload fifty boxes.",
+          "refs": [
+            "dr-ch08"
+          ],
+          "locator": "Ch. 8"
+        },
+        {
+          "event": "left in the Carfax main hall after unloading",
+          "from": {
+            "id": "carter-paterson",
+            "label": "Carter, Paterson & Co."
+          },
+          "to": {
+            "place_id": "carfax-hall",
+            "label": "Carfax main hall table",
+            "kind": "place"
+          },
+          "note": "Confirming delivery of all fifty boxes, Carter Paterson report leaving the labelled keys inside Carfax's main hall for the proprietor.",
+          "refs": [
+            "dr-ch08"
+          ],
+          "locator": "Ch. 8"
+        },
+        {
+          "event": "lifted from the dusty hall table by Van Helsing",
+          "from": {
+            "place_id": "carfax-hall",
+            "label": "Carfax main hall table",
+            "kind": "place"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Entering Carfax on 1 October, Van Helsing lifts the time-yellowed bunch of keys from the dusty hall table and pockets the front-door key on leaving.",
+          "refs": [
+            "dr-ch19"
+          ],
+          "locator": "Ch. 19"
+        }
+      ],
+      "refs": [
+        "dr-ch08",
+        "dr-ch19"
+      ]
+    },
+    {
+      "id": "cust-westminster-gazette-clipping",
+      "item_name": "Westminster Gazette Hampstead report",
+      "category": "document",
+      "origin_locator": "Ch. 14",
+      "final_state": "Retained by Van Helsing after alerting Dr. Seward to the throat wounds",
+      "transitions": [
+        {
+          "event": "bought at Exeter station for Van Helsing",
+          "from": {
+            "id": "jonathan-harker",
+            "label": "Jonathan Harker"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Jonathan hands Van Helsing the London evening papers at the Exeter train window, where the Westminster Gazette turns the Professor pale.",
+          "refs": [
+            "dr-ch14"
+          ],
+          "locator": "Ch. 14"
+        },
+        {
+          "event": "thrust into Dr. Seward's hand at Purfleet",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "note": "Bounding into Seward's Purfleet room the same evening, Van Helsing pushes the Westminster Gazette into Seward's hand.",
+          "refs": [
+            "dr-ch14"
+          ],
+          "locator": "Ch. 14"
+        },
+        {
+          "event": "reclaimed to point out the throat-wound paragraph",
+          "from": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Seeing Seward baffled, Van Helsing takes the paper back and points directly to the report of tiny throat punctures on the decoyed children.",
+          "refs": [
+            "dr-ch14"
+          ],
+          "locator": "Ch. 14"
+        }
+      ],
+      "refs": [
+        "dr-ch14"
+      ]
+    },
+    {
+      "id": "cust-van-helsings-field-glasses",
+      "item_name": "Van Helsing's field-glasses",
+      "category": "artifact",
+      "origin_locator": "Ch. 27",
+      "final_state": "Shared between Van Helsing and Mina atop the Sunset Hollow shelter rock",
+      "transitions": [
+        {
+          "event": "handed to Mina to sight the Szgany wagon",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "note": "Spotting horsemen and a leiter-wagon against the snow, Van Helsing passes his field-glasses to Mina on top of the rock.",
+          "refs": [
+            "dr-ch27"
+          ],
+          "locator": "Ch. 27"
+        },
+        {
+          "event": "taken back by Van Helsing after drawing the ring",
+          "from": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "note": "Returning after laying a wafer circle around the rock, Van Helsing takes the glasses back to watch the gypsies flogging their horses toward sunset.",
+          "refs": [
+            "dr-ch27"
+          ],
+          "locator": "Ch. 27"
+        },
+        {
+          "event": "passed again to Mina to identify the four pursuers",
+          "from": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "note": "Sighting two horsemen from the south, Van Helsing thrusts the glass back to Mina, who identifies Seward, Morris, Jonathan, and Godalming converging.",
+          "refs": [
+            "dr-ch27"
+          ],
+          "locator": "Ch. 27"
+        }
+      ],
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "cust-seward-diary-cylinders",
+      "item_name": "Dr. Seward's phonograph diary cylinders",
+      "category": "document",
+      "origin_locator": "Ch. 5",
+      "final_state": "Burned on the study fire by Count Dracula; preserved via Mina's typescript",
+      "transitions": [
+        {
+          "event": "lent to Mina Harker for transcription",
+          "from": {
+            "id": "dr-seward",
+            "label": "Dr. John Seward"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "note": "Seward brings the phonograph and diary cylinders from Mina's room into his study and sets them up so she can transcribe them on her typewriter.",
+          "refs": [
+            "dr-ch05",
+            "dr-ch17"
+          ],
+          "locator": "Ch. 5; Ch. 17"
+        },
+        {
+          "event": "kept in Seward's study after transcription",
+          "from": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "to": {
+            "place_id": "asylum-study",
+            "label": "Dr. Seward's study",
+            "kind": "place"
+          },
+          "note": "Once typed into the master dossier, the wax cylinders remain beside the loose manuscripts inside Dr. Seward's study.",
+          "refs": [
+            "dr-ch17",
+            "dr-ch21"
+          ],
+          "locator": "Ch. 17; Ch. 21"
+        },
+        {
+          "event": "thrown on the study fireplace by Dracula",
+          "from": {
+            "place_id": "asylum-study",
+            "label": "Dr. Seward's study",
+            "kind": "place"
+          },
+          "to": {
+            "label": "Study fireplace (destroyed)",
+            "kind": "group"
+          },
+          "note": "During his raid on the asylum on 3 October, Count Dracula flings Seward's phonograph cylinders onto the fire, where the melting wax feeds the flames.",
+          "refs": [
+            "dr-ch21"
+          ],
+          "locator": "Ch. 21"
+        }
+      ],
+      "refs": [
+        "dr-ch05",
+        "dr-ch17",
+        "dr-ch21"
+      ]
+    },
+    {
+      "id": "cust-mina-journal",
+      "item_name": "Mina Harker's journal",
+      "category": "document",
+      "origin_locator": "Ch. 6",
+      "final_state": "Kept by Mina through the Carpathian chase and preserved in the safe dossier",
+      "transitions": [
+        {
+          "event": "transcribed into the hunters' shared dossier",
+          "from": {
+            "id": "mina-harker",
+            "label": "Mina Harker"
+          },
+          "to": {
+            "label": "Compiled chronological dossier",
+            "kind": "group"
+          },
+          "note": "Mina records events from Whitby and Purfleet and types her journal entries alongside Jonathan's and Seward's diaries into the chronological record.",
+          "refs": [
+            "dr-ch06",
+            "dr-ch17"
+          ],
+          "locator": "Ch. 6; Ch. 17"
+        },
+        {
+          "event": "preserved in the locked safe and resumed in Transylvania",
+          "from": {
+            "label": "Compiled chronological dossier",
+            "kind": "group"
+          },
+          "to": {
+            "id": "mina-harker",
+            "label": "Mina Harker (locked safe copy)"
+          },
+          "note": "After Dracula burns the study originals, Jonathan entrusts the safe duplicate and all ongoing papers back to Mina, who keeps her journal up through the Borgo Pass vigil.",
+          "refs": [
+            "dr-ch21",
+            "dr-ch22",
+            "dr-ch27"
+          ],
+          "locator": "Ch. 21; Ch. 22; Ch. 27"
+        }
+      ],
+      "refs": [
+        "dr-ch06",
+        "dr-ch17",
+        "dr-ch21",
+        "dr-ch22",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "cust-lucys-17-sept-garlic-wreath",
+      "item_name": "Lucy's 17 September garlic wreath",
+      "category": "artifact",
+      "origin_locator": "Ch. 11",
+      "final_state": "Torn from Lucy's neck and found lying on Mrs. Westenra's breast",
+      "transitions": [
+        {
+          "event": "torn from Lucy's neck in Mrs. Westenra's fatal panic",
+          "from": {
+            "id": "lucy-westenra",
+            "label": "Lucy Westenra"
+          },
+          "to": {
+            "id": "mrs-westenra",
+            "label": "Mrs. Westenra"
+          },
+          "note": "When the grey wolf smashes the bedroom window, the terrified Mrs. Westenra clutches blindly at Lucy's garlic wreath and rips it from her throat before collapsing dead.",
+          "refs": [
+            "dr-ch11"
+          ],
+          "locator": "Ch. 11"
+        },
+        {
+          "event": "laid on Mrs. Westenra's breast and discovered by Van Helsing",
+          "from": {
+            "id": "mrs-westenra",
+            "label": "Mrs. Westenra"
+          },
+          "to": {
+            "id": "van-helsing",
+            "label": "Abraham Van Helsing and Dr. Seward"
+          },
+          "note": "Lucy leaves the torn flowers resting on her dead mother's breast, where Van Helsing and Seward find them the next morning leaving Lucy's throat unprotected.",
+          "refs": [
+            "dr-ch11",
+            "dr-ch12"
+          ],
+          "locator": "Ch. 11; Ch. 12"
+        }
+      ],
+      "refs": [
+        "dr-ch11",
+        "dr-ch12"
       ]
     }
   ],
@@ -316,6 +1069,580 @@
         "dr-ch26"
       ],
       "certainty": "inferred"
+    },
+    {
+      "id": "rd-are-the-diaries-and-letters-free",
+      "title": "Chronological slips across the compiled diaries",
+      "kind": "riddle",
+      "planted_locator": "Ch. 2; Ch. 4; Ch. 6; Ch. 7; Ch. 8; Ch. 9; Ch. 10; Ch. 14; Ch. 17; Ch. 18; Ch. 20; Ch. 24; Ch. 25; Ch. 27",
+      "payoff_locator": "Ch. 27",
+      "surface_claim": "The prefatory note assures readers that every document stands strictly in date sequence without editorial tampering.",
+      "textual_evidence": "Multiple dates clash across the text: 6 May drops out between Jonathan's 5 May arrival and 7 May entry, Mina's 1 August entry precedes 26 July, Lucy sends a letter dated Whitby 30 August after already writing from Hillingham, Mitchell, Sons, & Candy reply on 1 October to Jonathan's 2 October visit, Mina's 5 October 5 p.m. heading clashes with the morning council, and Van Helsing's 5 November start slips against Mina's 6 November log.",
+      "certainty": "false-belief",
+      "refs": [
+        "dr-ch02",
+        "dr-ch04",
+        "dr-ch06",
+        "dr-ch07",
+        "dr-ch08",
+        "dr-ch09",
+        "dr-ch10",
+        "dr-ch14",
+        "dr-ch17",
+        "dr-ch18",
+        "dr-ch20",
+        "dr-ch24",
+        "dr-ch25",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "rd-why-do-castle-draculas-compass-bearings",
+      "title": "Shifting compass bearings inside Castle Dracula",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3; Ch. 4",
+      "payoff_locator": "Never settled",
+      "surface_claim": "On 15 May and 25 June Jonathan records his south-wing rooms facing west and south and climbs out a south window, yet on 30 June he writes east and south and looks from an east window.",
+      "textual_evidence": "Jonathan's own journal contradicts itself twice on Castle Dracula's orientation without editorial correction, leaving the castle's exact compass geometry internally inconsistent.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch03",
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "rd-why-did-transylvanian-locals-fear-dracula",
+      "title": "Why Transylvanian locals pressed charms on Jonathan and hurried past Borgo Pass",
+      "kind": "riddle",
+      "planted_locator": "Ch. 1",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Bistritz innkeepers feign ignorance, peasants whisper foreign curses and press a crucifix on Jonathan, and the diligence driver speeds an hour early into Borgo Pass.",
+      "textual_evidence": "The townsfolk knew Castle Dracula as a vampire's stronghold—calling out words for devil, witch, and vampire that Van Helsing later matches in Arminius's manuscripts—and tried either to shield Jonathan or whisk him past the Count's rendezvous.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch01"
+      ]
+    },
+    {
+      "id": "rd-who-drove-the-caleche-and-kept",
+      "title": "Who drove the black calèche and tended Castle Dracula?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 1; Ch. 2; Ch. 3",
+      "payoff_locator": "Ch. 3",
+      "surface_claim": "A silent, red-eyed coachman with iron strength sweeps Jonathan through Borgo Pass and parts a circle of wolves, yet Jonathan never spots a single servant inside the castle.",
+      "textual_evidence": "Catching Count Dracula making beds and laying the dining table himself, Jonathan realizes no servants exist and Dracula drove the calèche in disguise—an identity Van Helsing later states openly.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch01",
+        "dr-ch02",
+        "dr-ch03"
+      ]
+    },
+    {
+      "id": "rd-why-did-the-driver-stall-until",
+      "title": "Why the calèche driver stalled for midnight and marked blue flames",
+      "kind": "riddle",
+      "planted_locator": "Ch. 1; Ch. 2",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Jonathan realizes the calèche is looping over the same road until midnight and watches the driver stack stones around ghostly blue flames that seem to shine right through his body.",
+      "textual_evidence": "Count Dracula explains local St. George's Eve folklore that midnight blue flames reveal buried treasure, accounting for the stops and stone cairns, while the translucent flicker passing straight through the driver remains an eerie, unexplained hint of his spectral nature.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch01",
+        "dr-ch02"
+      ]
+    },
+    {
+      "id": "rd-what-is-count-draculas-true-nature",
+      "title": "What explains Dracula's strange habits at Castle Dracula?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 2; Ch. 3; Ch. 4",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Jonathan watches his host refuse food, cast no mirror reflection, recoil from a crucifix, crawl face-down along sheer castle walls, and lie gorged yet lifeless inside an earth box.",
+      "textual_evidence": "Van Helsing pieces Jonathan's journal together with folklore to prove Dracula is an Un-Dead vampire sustained by blood, repelled by sacred symbols, bound to native soil and fixed human shape by day, and endowed with unnatural strength and shapeshifting by night.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch02",
+        "dr-ch03",
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "rd-was-count-dracula-the-historical-voivode",
+      "title": "Was Count Dracula the fifteenth-century Voivode and Scholomance scholar?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3; Ch. 25",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Dracula speaks proudly of an earlier Voivode Dracula who fought the Turks across the Danube and of a later leader of his blood.",
+      "textual_evidence": "Citing Arminius of Buda-Pesth University, Van Helsing infers Count Dracula must be that very Voivode who learned dark arts at the devil's Scholomance near Lake Hermanstadt, and Mina treats the later commander's retreat as Dracula's own precedent, though Van Helsing explicitly flags the link as historical inference.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch03",
+        "dr-ch25"
+      ]
+    },
+    {
+      "id": "rd-were-the-three-castle-women-real",
+      "title": "Were the three castle women a dream, and what moved in the bag?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3; Ch. 4",
+      "payoff_locator": "Ch. 4",
+      "surface_claim": "Jonathan wonders whether the shadowless women in the ladies' wing were a feverish nightmare and only hears a stifled wail from the writhing bag Dracula tosses them.",
+      "textual_evidence": "Both horrors prove brutally real: the desperate peasant mother soon beats on the courtyard gate demanding her stolen child, and Van Helsing later confronts the same three vampire brides outside the Holy Circle before staking them in the castle chapel.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch03",
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "rd-why-did-the-fair-vampire-woman",
+      "title": "Why the fair vampire bride seemed familiar to Jonathan Harker",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Gazing at the golden-haired, sapphire-eyed vampire woman in Castle Dracula's ladies' wing, Jonathan feels he somehow recognizes her face alongside a dreamy sense of dread.",
+      "textual_evidence": "Jonathan never recovers the memory and the novel offers no backstory for the fair bride, leaving the uncanny flash of recognition permanently mysterious.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch03"
+      ]
+    },
+    {
+      "id": "rd-why-did-count-dracula-wear-harkers",
+      "title": "Why Dracula climbed the castle wall in Jonathan's travelling suit",
+      "kind": "riddle",
+      "planted_locator": "Ch. 4",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Jonathan watches Count Dracula emerge from a castle window wearing Jonathan's own travelling clothes with the writhing bag slung over his shoulder.",
+      "textual_evidence": "Jonathan deduces Dracula disguised himself as his guest to plant village witnesses of Jonathan posting his coerced letters and to pin child abductions on him, though Dracula himself never confirms the ruse.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "rd-how-did-the-szgany-and-slovaks",
+      "title": "How the Szgany unlocked Castle Dracula and mocked Jonathan",
+      "kind": "riddle",
+      "planted_locator": "Ch. 4",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Jonathan finds the great door locked with its key missing, yet hears a key grind in the lock when the Szgany and Slovaks arrive to haul out the earth boxes.",
+      "textual_evidence": "The text never reveals where the hall key was hidden, how the Szgany gained access through locked passages, or what the Szgany hetman said in Romany to make the Slovak teamsters laugh and ignore Jonathan's cries.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch04"
+      ]
+    },
+    {
+      "id": "rd-why-did-harkers-letter-sound-odd",
+      "title": "Jonathan's terse castle note and doubts about his own sanity",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6; Ch. 8; Ch. 9; Ch. 14",
+      "payoff_locator": "Ch. 14",
+      "surface_claim": "Mina receives an uncharacteristically brief note from Castle Dracula, Budapest nuns cannot read Jonathan's papers, and Jonathan fears his Transylvanian memories were brain-fever delusions.",
+      "textual_evidence": "The terse note was one of three post-dated letters Dracula forced Jonathan to write on 19 May, and his unreadable notebook was Pitman shorthand; Van Helsing's formal letter validating every word restores Jonathan's confidence.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch06",
+        "dr-ch08",
+        "dr-ch09",
+        "dr-ch14"
+      ]
+    },
+    {
+      "id": "rd-what-was-draculas-shipping-plan-and",
+      "title": "Dracula's fifty-box shipping scheme and the missing ninth Piccadilly chest",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3; Ch. 17; Ch. 22",
+      "payoff_locator": "Ch. 24",
+      "surface_claim": "Jonathan notices Dracula questioning English consignment law and mailing Whitby and Varna letters, and later the hunters find only eight of Bloxam's nine boxes at Piccadilly.",
+      "textual_evidence": "Dracula shipped fifty boxes of native chapel earth via Varna and Whitby to Carfax, dispersed twenty-one to Piccadilly, Mile End, and Bermondsey, and removed the ninth Piccadilly box ahead of the raid to stow aboard the Czarina Catherine for his flight home.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch03",
+        "dr-ch17",
+        "dr-ch22"
+      ]
+    },
+    {
+      "id": "rd-how-did-count-dracula-grow-younger",
+      "title": "How Dracula grew younger between Castle Dracula and Piccadilly",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13; Ch. 14",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Jonathan remembers an aged, white-moustached nobleman in Transylvania, yet freezes outside Guiliano's on seeing a dark-moustached younger man with the same cruel features.",
+      "textual_evidence": "Abundant fresh blood rejuvenates the Un-Dead: Jonathan first glimpsed Dracula half-renewed with iron-grey hair after gorging in his castle vault, and Van Helsing confirms that regular feeding restores a vampire's youth and vitality.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch13",
+        "dr-ch14"
+      ]
+    },
+    {
+      "id": "rd-did-george-canon-die-accidentally-and",
+      "title": "Whitby's empty graves and George Canon's death",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Whitby churchyard headstones proclaim pious burials and mourn George Canon's accidental fall from Kettleness rocks in 1873.",
+      "textual_evidence": "Old Mr. Swales scoffs that nearly half the cliffside graves hold no bodies because drowned sailors lie at sea, and hints darkly at the story behind George Canon's death, leaving the epitaphs and local scepticism unreconciled.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch06"
+      ]
+    },
+    {
+      "id": "rd-what-destroyed-the-demeters-crew-and",
+      "title": "What wiped out the Demeter's crew and steered her into Whitby?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6; Ch. 7",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Whitby witnesses marvel as a Russian schooner sails straight through a raging gale between the piers with only a lashed dead captain at the wheel and a huge dog leaping ashore.",
+      "textual_evidence": "The captain's log and Van Helsing's summary establish that Count Dracula preyed on the crew one by one from his earth boxes, summoned fog and fair wind to bring the ship safely into port, and sprang ashore transformed into an immense wolf-dog.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch06",
+        "dr-ch07"
+      ]
+    },
+    {
+      "id": "rd-what-killed-mr-swales-and-terrified",
+      "title": "What broke Mr. Swales's neck on the East Cliff bench?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6; Ch. 7",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Mr. Swales is found dead with a broken neck and a look of terror on the churchyard seat, where a calm dog later snarls in panic during the Demeter captain's burial.",
+      "textual_evidence": "Although a doctor blames a startled fall, Swales had smelled death on the sea wind and died atop the suicide's grave toward which Dracula's wolf-dog bounded from the wreck—strongly hinting at Dracula's first Whitby kill, though no narrator states it outright.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch06",
+        "dr-ch07"
+      ]
+    },
+    {
+      "id": "rd-what-drew-lucy-to-east-cliff",
+      "title": "What lured Lucy to East Cliff and left two red spots on her throat?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6; Ch. 8",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Mina attributes Lucy's midnight sleepwalk to longing for Arthur, blames her own safety-pin for the throat pinpricks, and dismisses the glowing red eyes as sunset on St. Mary's windows.",
+      "textual_evidence": "Count Dracula drew Lucy out in trance to feed on her at the cliff bench and later hovered at her bedroom window as a bat; her brief rally around 18 August coincided with Dracula departing Whitby after shipping his boxes south to Carfax.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch06",
+        "dr-ch08"
+      ]
+    },
+    {
+      "id": "rd-what-drained-four-mens-blood-from",
+      "title": "What drained four men's blood from Lucy at Hillingham?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9; Ch. 10; Ch. 11; Ch. 12; Ch. 14",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Dr. Seward finds Lucy's blood chemically healthy yet mysteriously depleted night after night without a stain on her sheets, even after four transfusions.",
+      "textual_evidence": "Count Dracula flew west from Carfax in giant bat form to drink Lucy's blood through two tiny jugular punctures while she slept, overturning Seward's guess of a nervous malady and confirming Quincey Morris's comparison to a vampire bat.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch09",
+        "dr-ch10",
+        "dr-ch11",
+        "dr-ch12",
+        "dr-ch14"
+      ]
+    },
+    {
+      "id": "rd-who-freed-the-zoo-wolf-bersicker",
+      "title": "Who freed the zoo wolf Bersicker to break Lucy's window?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 11",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Keeper Thomas Bilder assumes Bersicker scratched his head scrambling over a bottle-topped garden wall after slipping out of Regent's Park Zoo.",
+      "textual_evidence": "Bilder's description of a red-eyed, hook-nosed stranger calming Bersicker and an unseen caller in Park Road matches the grey wolf that smashed Lucy's Hillingham windowpanes just as elemental dust swirled inside, pointing strongly to Dracula's command without explicit confirmation from any narrator.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch11"
+      ]
+    },
+    {
+      "id": "rd-who-drugged-the-westenra-maids-sherry",
+      "title": "Who drugged the Hillingham maids' sherry with laudanum?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 11",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Minutes after the grey wolf smashes Lucy's window, her bedroom door swings open and shut unseen, and all four maids collapse in the dining-room from sherry laced with Mrs. Westenra's laudanum.",
+      "textual_evidence": "No witness ever explains who opened the door or poured the laudanum into the decanter—whether Count Dracula manipulated the household in mist or human form, or an unseen accomplice acted inside Hillingham.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch11"
+      ]
+    },
+    {
+      "id": "rd-why-did-lucy-tear-her-memorandum",
+      "title": "Why sleeping Lucy tore her farewell memorandum in two",
+      "kind": "riddle",
+      "planted_locator": "Ch. 12",
+      "payoff_locator": "Never settled",
+      "surface_claim": "After waking comforted to find her 17 September memorandum still tucked in her breast, Lucy pulls it out while dozing at dusk, rips it in half, and keeps miming scattering scraps even after Van Helsing takes the pieces.",
+      "textual_evidence": "Van Helsing frowns thoughtfully yet says nothing, leaving unresolved whether Dracula's emerging mental hold or Lucy's incipient Un-Dead impulse drove her to destroy evidence of the attack.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch12"
+      ]
+    },
+    {
+      "id": "rd-why-did-lucys-death-change-her",
+      "title": "Why dying Lucy's teeth sharpened and why Van Helsing sought to stake her",
+      "kind": "riddle",
+      "planted_locator": "Ch. 12; Ch. 13; Ch. 16",
+      "payoff_locator": "Ch. 15",
+      "surface_claim": "On her deathbed Lucy pulls off garlic in sleep, flashes sharpened canines, lures Arthur to kiss her, and grows even lovelier in her coffin while Van Helsing presses to cut off her head.",
+      "textual_evidence": "Van Helsing explains that dying after Dracula's bites placed Lucy in an Un-Dead dual life whose last kiss would have cursed Arthur and whose preserved corpse hid a nocturnal predator curable only by stake, decapitation, and garlic.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch12",
+        "dr-ch13",
+        "dr-ch16"
+      ]
+    },
+    {
+      "id": "rd-why-did-the-stolen-crucifix-make",
+      "title": "Why the stolen crucifix made Van Helsing cancel his operation",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Upon discovering a maid stole his little golden crucifix from dead Lucy's lips overnight, Van Helsing abruptly calls off his planned surgical intervention as 'too late--or too early'.",
+      "textual_evidence": "While Seward had mistaken the maid slipping into the death chamber for grief-stricken devotion, Van Helsing never explains the exact occult rule by which losing the crucifix overnight ruined the timing before burial.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch13"
+      ]
+    },
+    {
+      "id": "rd-who-was-the-bloofer-lady-and",
+      "title": "Identity of the 'bloofer lady' and her passage through the tomb crack",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13; Ch. 14; Ch. 15; Ch. 16",
+      "payoff_locator": "Ch. 16",
+      "surface_claim": "Hampstead children return pale with tiny throat bites speaking of a 'bloofer lady', while Seward refuses to believe dead Lucy could leave a locked lead coffin.",
+      "textual_evidence": "Catching crimson-lipped Un-Dead Lucy carrying a child down the yew avenue proves she is the Hampstead predator; once Van Helsing clears a hairbreadth gap in the sacred putty, all four men watch her solid body slip straight through the chink into the tomb.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch13",
+        "dr-ch14",
+        "dr-ch15",
+        "dr-ch16"
+      ]
+    },
+    {
+      "id": "rd-why-did-van-helsing-and-seward",
+      "title": "Why Van Helsing spoke in riddles and Seward bypassed inquests",
+      "kind": "riddle",
+      "planted_locator": "Ch. 10; Ch. 12; Ch. 13; Ch. 14; Ch. 16; Ch. 22",
+      "payoff_locator": "Ch. 15",
+      "surface_claim": "For weeks Van Helsing speaks cryptically to Seward about Lucy's plight, and Seward later signs quiet certificates for Mrs. Westenra and Renfield rather than calling a coroner.",
+      "textual_evidence": "Van Helsing withheld vampire lore until rationalists like Seward and Arthur witnessed undeniable proof with their own eyes, while Seward avoided public inquests whose officials would never credit supernatural causes and whose inquiries would expose their hunt.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch10",
+        "dr-ch12",
+        "dr-ch13",
+        "dr-ch14",
+        "dr-ch16",
+        "dr-ch22"
+      ]
+    },
+    {
+      "id": "rd-what-was-renfields-zoophagous-scheme-and",
+      "title": "Renfield's zoophagous tally and his bond with the Master",
+      "kind": "riddle",
+      "planted_locator": "Ch. 5; Ch. 6; Ch. 8; Ch. 9; Ch. 11; Ch. 12; Ch. 17",
+      "payoff_locator": "Ch. 21",
+      "surface_claim": "Seward puzzles over Renfield's notebook of multiplying figures, his vanished sparrows, his sudden calm after kneeling at Carfax chapel, and his assault on two passing carters.",
+      "textual_evidence": "Renfield ate his sparrows raw to absorb cumulative life-force in imitation of his Master, psychically sensed Count Dracula moving into neighbouring Carfax, grew calm when Dracula departed westward as a bat, and attacked Smollet and Snelling to stop them hauling away his Master's earth chests.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch05",
+        "dr-ch06",
+        "dr-ch08",
+        "dr-ch09",
+        "dr-ch11",
+        "dr-ch12",
+        "dr-ch17"
+      ]
+    },
+    {
+      "id": "rd-how-did-renfield-know-about-sewards",
+      "title": "How Renfield knew the woman Seward loved was dead",
+      "kind": "riddle",
+      "planted_locator": "Ch. 18",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Meeting Mina for the first time inside his locked asylum room, Renfield immediately remarks that she cannot be the girl Dr. Seward wanted to marry because that girl is dead.",
+      "textual_evidence": "Dr. Seward never explains how a secluded lunatic learned of his rejected proposal to Lucy Westenra or her recent death, leaving open whether Renfield overheard staff gossip or gained knowledge through Dracula.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch18"
+      ]
+    },
+    {
+      "id": "rd-how-did-renfield-die-and-what",
+      "title": "What killed Renfield and what Godalming held back",
+      "kind": "riddle",
+      "planted_locator": "Ch. 20; Ch. 21; Ch. 22",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Attendant Simmons assumes Renfield fell out of bed, while Godalming pauses mid-sentence when reporting Renfield's death from the room downstairs.",
+      "textual_evidence": "Renfield's dying confession proves Dracula snapped his spine and crushed his skull after Renfield tried to block him, and the corridor guard heard two voices; whether Dracula finished him during the final flight or Godalming simply spared Mina the grisly state of the room remains unsettled.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch20",
+        "dr-ch21",
+        "dr-ch22"
+      ]
+    },
+    {
+      "id": "rd-was-the-bat-at-sewards-window",
+      "title": "Was Dracula the study-window bat and the face in Carfax passage?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 18; Ch. 19",
+      "payoff_locator": "Never settled",
+      "surface_claim": "A big bat settles on Seward's sill during Van Helsing's briefing until Quincey fires at it, and hours later Jonathan and Godalming think they glimpse Dracula's glowing face in an empty Carfax corridor.",
+      "textual_evidence": "The timing strongly implies Dracula spied on the hunters' Carfax council and shadowed them in the chapel, yet Quincey misses the bat and Jonathan finds solid unbroken walls in the passage, keeping both sightings unconfirmed.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch18",
+        "dr-ch19"
+      ]
+    },
+    {
+      "id": "rd-did-excluding-mina-protect-her-from",
+      "title": "Did excluding Mina from councils keep her safe?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 18; Ch. 19; Ch. 20; Ch. 21",
+      "payoff_locator": "Ch. 21",
+      "surface_claim": "After the Carfax briefing the men resolve to keep Mina in the dark so worry will not break her nerve.",
+      "textual_evidence": "Secrecy backfired fatally: while the men left Mina alone in her room under a mild sleeping draught and the corridor guard nodded off, Dracula entered through Renfield's invitation, forced Mina to drink from his breast, and forged the blood link.",
+      "certainty": "false-belief",
+      "refs": [
+        "dr-ch18",
+        "dr-ch19",
+        "dr-ch20",
+        "dr-ch21"
+      ]
+    },
+    {
+      "id": "rd-why-did-the-sacred-wafer-burn",
+      "title": "Why the Sacred Wafer branded faithful Mina's forehead",
+      "kind": "riddle",
+      "planted_locator": "Ch. 22; Ch. 23; Ch. 26",
+      "payoff_locator": "Ch. 27",
+      "surface_claim": "When Van Helsing touches a consecrated Host to devout Mina Harker's brow to guard her against evil, it sears her skin like white-hot iron.",
+      "textual_evidence": "Dracula's forced baptism of blood left an Un-Dead contamination in Mina's flesh that made the Host burn her and barred her from handling sacred arms until Dracula's death cleansed the scar completely.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch22",
+        "dr-ch23",
+        "dr-ch26"
+      ]
+    },
+    {
+      "id": "rd-could-ordinary-blades-kill-count-dracula",
+      "title": "Can ordinary steel knives kill Count Dracula?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 23",
+      "payoff_locator": "Ch. 27",
+      "surface_claim": "The Demeter's mate drives a knife straight through Dracula's body like empty air, and Van Helsing prescribes wooden stakes or sacred bullets.",
+      "textual_evidence": "Ordinary steel fails against Dracula's mist-like night shape at sea, yet when Jonathan and Quincey catch him corporeal inside his earth box just before sunset, Jonathan's Kukri shears his throat and Quincey's bowie knife pierces his heart, reducing him instantly to dust.",
+      "certainty": "canonical",
+      "refs": [
+        "dr-ch23"
+      ]
+    },
+    {
+      "id": "rd-how-far-had-minas-vampiric-change",
+      "title": "How far Mina's vampiric change progressed near Castle Dracula",
+      "kind": "riddle",
+      "planted_locator": "Ch. 22; Ch. 25; Ch. 27",
+      "payoff_locator": "Never settled",
+      "surface_claim": "After Dracula's blood baptism Mina insists she remains herself, yet her teeth lengthen, she cannot cross Van Helsing's wafer circle, and she wakes alert after sunset.",
+      "textual_evidence": "Her aversion to garlic and food, growing daytime torpor, uncanny intuition of the converging pursuers, and remark that none is safer from the three brides than she strongly imply she was sliding steadily toward vampirism until Dracula's destruction erased her forehead scar.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch22",
+        "dr-ch25",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "rd-did-draculas-final-look-of-peace",
+      "title": "Did Dracula's dying look of peace signify salvation?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 27",
+      "payoff_locator": "Never settled",
+      "surface_claim": "At the instant Dracula's body crumbles to dust beneath Jonathan's and Quincey's knives, Mina rejoices to see an unimagined look of peace cross his face.",
+      "textual_evidence": "Mina had earlier pleaded for pity so Dracula's better spirit might win peace through destruction, echoing the calm Van Helsing saw on the three staked sisters, yet the text leaves open whether his soul was truly redeemed.",
+      "certainty": "inferred",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "rd-what-did-the-gypsy-leader-say",
+      "title": "Why the Szgany ignored pursuers and what their leader shouted",
+      "kind": "riddle",
+      "planted_locator": "Ch. 27",
+      "payoff_locator": "Never settled",
+      "surface_claim": "From the shelter rock Mina marvels that the Szgany seem indifferent to four armed horsemen closing in, and when halted their leader points to the sinking sun and the castle while shouting in an unknown tongue.",
+      "textual_evidence": "Mina does not understand Romany, so the novel never translates the leader's words—leaving readers to surmise he was rallying his riders to hold out until sunset freed Count Dracula.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "rd-were-all-vampires-at-castle-dracula",
+      "title": "Did other Un-Dead or unknown plans remain at Castle Dracula?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 26; Ch. 27",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Van Helsing only claims to have searched the chapel tombs 'so far as I could tell', and earlier Quincey mentions unintelligible precautions and requisitions Dracula made beyond Mina's trance.",
+      "textual_evidence": "The narrative never confirms whether hidden vaults elsewhere in Castle Dracula held other sleepers or reveals what secondary arrangements Dracula had put in motion before his final defeat.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch26",
+        "dr-ch27"
+      ]
+    },
+    {
+      "id": "rd-did-quincey-morriss-spirit-pass-into",
+      "title": "Did Quincey Morris's spirit pass into the Harkers' son?",
+      "kind": "riddle",
+      "planted_locator": "Closing Note",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Seven years later, Jonathan mentions that Mina privately believes some portion of brave Quincey Morris's spirit passed into their son born on the anniversary of his death.",
+      "textual_evidence": "Jonathan records Mina's tender conviction in the Closing Note without confirming or refuting it, leaving the connection purely as a mother's affectionate faith.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-note"
+      ]
+    },
+    {
+      "id": "rd-why-do-counts-rooms-places-and",
+      "title": "Contradictory headcounts, room names, and phonographs across diaries",
+      "kind": "riddle",
+      "planted_locator": "Ch. 12; Ch. 17; Ch. 18; Ch. 19; Ch. 22; Ch. 24; Ch. 26",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Close reading exposes concrete clashes: Arthur sleeps in the drawing-room yet wakes in the dining-room, four supply kits are laid out for five men at Carfax, and Van Helsing refers to Jonathan's phonograph.",
+      "textual_evidence": "These discrepancies—including Walworth written for Bermondsey, four horses versus six at Galatz, and 'all four' entering Renfield's room out of five—remain unresolved editorial inconsistencies within the compiled manuscript.",
+      "certainty": "disputed",
+      "refs": [
+        "dr-ch12",
+        "dr-ch17",
+        "dr-ch18",
+        "dr-ch19",
+        "dr-ch22",
+        "dr-ch24",
+        "dr-ch26"
+      ]
     }
   ],
   "hypotheses": [
@@ -447,6 +1774,359 @@
         "dr-ch25",
         "dr-ch27"
       ]
+    },
+    {
+      "id": "sys-earth-box-sterilisation",
+      "name": "Earth-box sterilisation with the Sacred Wafer",
+      "category": "vampire_rule",
+      "textual_mechanics": "Sanctifying each imported box of homeland earth with fragments of the Sacred Wafer strips Dracula of every London refuge so he can be forced into daylight vulnerability.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18",
+        "dr-ch20"
+      ],
+      "locator": "Ch. 18; Ch. 20"
+    },
+    {
+      "id": "sys-hypnotic-trance",
+      "name": "Sunrise and sunset hypnotic trance",
+      "category": "psychic_rule",
+      "textual_mechanics": "Hypnotising Mina before sunrise and sunset opens a fleeting window where her blood-bond lets her report the darkness, water, and ship sounds around Count Dracula.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch23",
+        "dr-ch27"
+      ],
+      "locator": "Ch. 23; Ch. 27"
+    },
+    {
+      "id": "sys-un-dead-rules",
+      "name": "Un-Dead nature and garlic or crucifix barriers",
+      "category": "vampire_rule",
+      "textual_mechanics": "Vampires live indefinitely on living blood, cast no shadow or reflection, shift shapes under time limits, and are barred or repelled by garlic and sacred crucifixes.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch15",
+        "dr-ch18"
+      ],
+      "locator": "Ch. 15; Ch. 18"
+    },
+    {
+      "id": "sys-threshold-invitation",
+      "name": "Threshold invitation requirement",
+      "category": "vampire_rule",
+      "textual_mechanics": "A vampire cannot first enter any house unless invited across the threshold by an inmate, after which he may come and go freely—as Dracula secures through Renfield.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch02",
+        "dr-ch18",
+        "dr-ch21"
+      ],
+      "locator": "Ch. 2; Ch. 18; Ch. 21"
+    },
+    {
+      "id": "sys-zoophagous-mania",
+      "name": "Renfield's zoöphagous mania",
+      "category": "clinical_rule",
+      "textual_mechanics": "Dr. Seward classifies Renfield as a life-eating maniac who feeds flies to spiders and spiders to sparrows in an escalating effort to absorb cumulative lives.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6"
+    },
+    {
+      "id": "sys-mrs-westenra-shock",
+      "name": "Mrs. Westenra's fatal shock vulnerability",
+      "category": "clinical_rule",
+      "textual_mechanics": "Heart disease makes any sudden shock fatal to Mrs. Westenra, forcing Seward and Van Helsing to conceal Lucy's danger until her unwitting removal of the garlic and sudden death.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch10",
+        "dr-ch11"
+      ],
+      "locator": "Ch. 10; Ch. 11"
+    },
+    {
+      "id": "sys-renfield-barometer",
+      "name": "Renfield as index of Dracula's proximity",
+      "category": "psychic_rule",
+      "textual_mechanics": "Renfield's alternating violence and eerie calm track Count Dracula's movements at neighboring Carfax closely enough for Jonathan and Seward to treat him as an index.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch17",
+        "dr-ch20"
+      ],
+      "locator": "Ch. 17; Ch. 20"
+    },
+    {
+      "id": "sys-wafer-crucifix-repulsion",
+      "name": "Sacred Wafer and crucifix repulsion",
+      "category": "vampire_rule",
+      "textual_mechanics": "Advancing with the Sacred Wafer envelope and raised crucifixes halts Count Dracula mid-spring and drives him cowering back both in the Harkers' bedroom and at Piccadilly.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch21",
+        "dr-ch23"
+      ],
+      "locator": "Ch. 21; Ch. 23"
+    },
+    {
+      "id": "sys-running-water-limit",
+      "name": "Tidal running-water limit",
+      "category": "vampire_rule",
+      "textual_mechanics": "Tradition holds that a vampire can cross running water on his own only at slack or flood tide, forcing Dracula to time his Thames crossing or be carried across.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18",
+        "dr-ch23"
+      ],
+      "locator": "Ch. 18; Ch. 23"
+    },
+    {
+      "id": "sys-st-georges-eve",
+      "name": "St. George's Eve folklore",
+      "category": "folklore",
+      "textual_mechanics": "Carpathian folk belief warns that at midnight on St. George's Eve (4 May), every evil power holds full sway and blue flames mark buried treasure.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1"
+    },
+    {
+      "id": "sys-evil-eye-ward",
+      "name": "Evil-eye protective gesture",
+      "category": "folklore",
+      "textual_mechanics": "Transylvanian inn-yard crowds, coach passengers, Roumanian sailors, and Moldavian locals cross themselves and point two fingers as a guard against the evil eye.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1"
+    },
+    {
+      "id": "sys-daytime-earth-rest",
+      "name": "Daytime immobility in homeland earth",
+      "category": "vampire_rule",
+      "textual_mechanics": "By day Count Dracula lies motionless in his box of native earth with open stony eyes and no pulse, unable to shift shape outside noon, sunrise, or sunset unless inside his lair.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch04",
+        "dr-ch18"
+      ],
+      "locator": "Ch. 4; Ch. 18"
+    },
+    {
+      "id": "sys-blood-rejuvenation",
+      "name": "Blood-gorging rejuvenation",
+      "category": "vampire_rule",
+      "textual_mechanics": "Fresh blood restores a vampire's youth and vitality—darkening Dracula's white hair to iron-grey and flushing his pale skin ruby-red while leaving him gorged like a leech.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch04",
+        "dr-ch18"
+      ],
+      "locator": "Ch. 4; Ch. 18"
+    },
+    {
+      "id": "sys-moonbeam-dust",
+      "name": "Moonbeam dust materialisation",
+      "category": "vampire_rule",
+      "textual_mechanics": "Castle Dracula's three women travel along moonbeams as whirling motes of elemental dust that coalesce into solid phantom forms and fade out through closed windows.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch03",
+        "dr-ch04",
+        "dr-ch18"
+      ],
+      "locator": "Ch. 3; Ch. 4; Ch. 18"
+    },
+    {
+      "id": "sys-vampire-weather",
+      "name": "Vampire weather and fog command",
+      "category": "vampire_rule",
+      "textual_mechanics": "Within his range Count Dracula directs storms, tailwinds, and dense localized fog banks—accelerating both the Demeter's wreck and the Czarina Catherine's Black Sea run.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18",
+        "dr-ch24"
+      ],
+      "locator": "Ch. 18; Ch. 24"
+    },
+    {
+      "id": "sys-reciprocal-mind-link",
+      "name": "Vampire mind-reading and severing hold",
+      "category": "psychic_rule",
+      "textual_mechanics": "Van Helsing infers that the blood-baptism bond runs two ways, letting Dracula send his spirit into Mina's trance to discover the hunters' Varna ambush.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "sys-staking-beheading",
+      "name": "Staking and beheading to grant true rest",
+      "category": "vampire_rule",
+      "textual_mechanics": "Driving a wooden stake through the heart and severing the head ends the Un-Dead curse, freeing the victim's soul to true death and peace.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18",
+        "dr-ch25"
+      ],
+      "locator": "Ch. 18; Ch. 25"
+    },
+    {
+      "id": "sys-holy-circle",
+      "name": "Sacred Wafer protective ring",
+      "category": "vampire_rule",
+      "textual_mechanics": "Crumbling the Sacred Wafer in a ring around Mina shields her overnight against the three castle women, though the scarred Mina cannot cross out of the ring herself.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "sys-sunset-blade-destruction",
+      "name": "Throat and heart blade strikes at sunset",
+      "category": "vampire_rule",
+      "textual_mechanics": "Jonathan's kukri shearing Count Dracula's throat and Quincey's bowie knife plunging into his heart just before sunset crumble his body to dust and end his curse.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "sys-criminal-child-brain",
+      "name": "Criminal child-brain theory",
+      "category": "clinical_rule",
+      "textual_mechanics": "Mina and Van Helsing apply Nordau and Lombroso's criminal-type theory to Dracula's growing child-brain, predicting he must fall back on his historical Danube retreat when cornered.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "sys-scholomance",
+      "name": "Scholomance devil-school compact",
+      "category": "folklore",
+      "textual_mechanics": "According to Arminius's researches, scions of the House of Dracula studied Nature's dark secrets at the Scholomance in the mountains above Lake Hermanstadt, where the devil claims the tenth scholar as his fee.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18"
+    },
+    {
+      "id": "sys-vampire-beast-command",
+      "name": "Vampire command over beasts and its limits",
+      "category": "vampire_rule",
+      "textual_mechanics": "Count Dracula summons and directs wolves, rats, bats, flies, and moths by voice or gesture, yet Van Helsing observes at Carfax that brute beasts obeying his call remain mortal creatures not governed by his spiritual power—scattering before Lord Godalming's three terriers.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch01",
+        "dr-ch04",
+        "dr-ch18",
+        "dr-ch19",
+        "dr-ch21"
+      ],
+      "locator": "Ch. 1; Ch. 4; Ch. 18; Ch. 19; Ch. 21"
+    },
+    {
+      "id": "sys-vampire-shapeshifting-optics",
+      "name": "Vampire shapeshifting, strength, and mirror absence",
+      "category": "vampire_rule",
+      "textual_mechanics": "The Un-Dead cast no shadow or mirror reflection, possess the strength of twenty men, scale sheer walls face-down, see in darkness, turn into wolf, bat, mist, or moonbeam dust, and pass through tiny crevices—yet remain finite and restricted to shifting only at noon, sunrise, or sunset when away from their earth-home.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch02",
+        "dr-ch03",
+        "dr-ch07",
+        "dr-ch18",
+        "dr-ch19"
+      ],
+      "locator": "Ch. 2; Ch. 3; Ch. 7; Ch. 18; Ch. 19"
+    },
+    {
+      "id": "sys-vampire-contagion-curse",
+      "name": "Vampire contagion, forced blood bond, and allure",
+      "category": "vampire_rule",
+      "textual_mechanics": "Vampiric predation and the Count's forced blood-baptism taint a living victim's soul and blood, manifesting in sharpening canine teeth, hypnotic paralysis, and sudden allegiance shifts; unless the vampire is destroyed before the victim's mortal death, the victim rises Un-Dead.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18",
+        "dr-ch21",
+        "dr-ch24",
+        "dr-ch27"
+      ],
+      "locator": "Ch. 18; Ch. 21; Ch. 24; Ch. 27"
+    },
+    {
+      "id": "sys-lucy-sleepwalking",
+      "name": "Lucy Westenra's inherited nocturnal sleepwalking",
+      "category": "clinical_rule",
+      "textual_mechanics": "Inherited from her father, Lucy rises and dresses in her sleep—yielding at once when physically thwarted by Mina at Whitby, yet later tearing away her protective garlic wreath whenever stertorous trance overtakes her at Hillingham.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch06",
+        "dr-ch07",
+        "dr-ch12"
+      ],
+      "locator": "Ch. 6; Ch. 7; Ch. 12"
     }
   ],
   "items": [
@@ -1351,6 +3031,1397 @@
         "dr-ch04",
         "dr-ch27"
       ]
+    },
+    {
+      "id": "item-lucys-garlic-chaplet",
+      "name": "Chaplet of garlic flowers",
+      "category": "ward",
+      "note": "Rough wreath of garlic blossoms placed around Lucy's neck over her silk handkerchief, torn away in her restless sleep and removed by Van Helsing at six.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-draculas-vault-earth-box",
+      "name": "Count Dracula's earth box in the castle vault",
+      "category": "cargo",
+      "note": "Earth-filled wooden chest in Castle Dracula's vault where Jonathan finds the gorged Count, strikes him with a shovel, and later hears Szgany nailing down the lid.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-draculas-moving-bag",
+      "name": "Count Dracula's moving bag",
+      "category": "artifact",
+      "note": "Writhing bag thrown by Count Dracula to the three castle women containing a muffled crying infant, later carried over his shoulder when wearing Jonathan's clothes.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "three-sisters",
+        "stolen-peasant-child"
+      ],
+      "refs": [
+        "dr-ch03",
+        "dr-ch04"
+      ],
+      "locator": "Ch. 3; Ch. 4"
+    },
+    {
+      "id": "item-wooden-stake",
+      "name": "Fire-hardened round wooden stake",
+      "category": "weapon",
+      "note": "Three-foot round wooden stake charred to a sharp point at one end, unpacked by Van Helsing for Arthur to drive through Un-Dead Lucy's heart.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "arthur-holmwood",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16"
+    },
+    {
+      "id": "item-tomb-door-garlic-crucifix",
+      "name": "Garlic and crucifix on the tomb door",
+      "category": "ward",
+      "note": "Garlic and crucifix fastened by Van Helsing over the Westenra tomb clamps on 27 September to keep Un-Dead Lucy inside, then removed before dusk the next evening.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch15",
+        "dr-ch16"
+      ],
+      "locator": "Ch. 15; Ch. 16"
+    },
+    {
+      "id": "item-harkers-formal-letters",
+      "name": "Harker's two formal letters",
+      "category": "document",
+      "note": "Two guarded business notes written by Jonathan on thin foreign-post sheets under Count Dracula's watch and placed with Dracula's own mail.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch03"
+      ],
+      "locator": "Ch. 3"
+    },
+    {
+      "id": "item-coal-cellar-hammer",
+      "name": "Heavy coal-cellar hammer",
+      "category": "tool",
+      "note": "Heavy household coal-cellar hammer unpacked from Van Helsing's bag for Arthur to drive the wooden stake through Lucy's heart.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16"
+    },
+    {
+      "id": "item-harkers-luggage",
+      "name": "Jonathan Harker's luggage",
+      "category": "gear",
+      "note": "Bags passed quickly from the Bukovina diligence into the black calèche, set down outside the castle door, and carried indoors by Count Dracula.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "caleche-driver"
+      ],
+      "refs": [
+        "dr-ch01",
+        "dr-ch02"
+      ],
+      "locator": "Ch. 1; Ch. 2"
+    },
+    {
+      "id": "item-harkers-letter-to-hawkins",
+      "name": "Jonathan's letter to Peter Hawkins",
+      "category": "document",
+      "note": "Plain note asking Peter Hawkins to contact Mina, dropped to the Szgany with a gold piece and handed back unsealed by Count Dracula.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "peter-hawkins",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-harkers-shorthand-letter-mina",
+      "name": "Jonathan's shorthand letter to Mina",
+      "category": "document",
+      "note": "Shorthand warning letter dropped through the castle bars to the Szgany, intercepted by Count Dracula and burned in his lamp flame because he cannot read its signs.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-harkers-travelling-suit",
+      "name": "Jonathan's travelling suit, overcoat, and rug",
+      "category": "clothing",
+      "note": "Travelling clothes stolen from Jonathan's room and worn by Count Dracula as he climbs out the castle window so locals will blame Jonathan for his deeds.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-westenra-tomb-key",
+      "name": "Key to the Westenra tomb",
+      "category": "tool",
+      "note": "Vault key given by the coffin-man to Van Helsing for Arthur, used to unlock Lucy's tomb across three nights in Kingstead churchyard.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15"
+    },
+    {
+      "id": "item-carfax-labelled-keys",
+      "name": "Labelled keys to Carfax",
+      "category": "tool",
+      "note": "Labelled house keys sent by Billington & Son to Carter Paterson, left in the main hall of Carfax, and later used by the hunters to unlock the chapel.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "samuel-f-billington",
+        "carter-paterson",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8"
+    },
+    {
+      "id": "item-laudanum-sherry-decanter",
+      "name": "Decanter of laudanum-laced sherry",
+      "category": "provision",
+      "note": "Half-full dining-room sherry decanter smelling strongly of Mrs. Westenra's laudanum, leaving Hillingham's four maids unconscious on the floor.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "hillingham-four-maids"
+      ],
+      "refs": [
+        "dr-ch11",
+        "dr-ch12"
+      ],
+      "locator": "Ch. 11; Ch. 12"
+    },
+    {
+      "id": "item-godalmings-silver-whistle",
+      "name": "Lord Godalming's little silver whistle",
+      "category": "tool",
+      "note": "Silver pocket whistle fetched by Lord Godalming before the Carfax raid and blown at the chapel door to call his three terriers against the rats.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "arthur-holmwood",
+        "godalmings-terriers"
+      ],
+      "refs": [
+        "dr-ch19"
+      ],
+      "locator": "Ch. 19"
+    },
+    {
+      "id": "item-lucys-diary",
+      "name": "Lucy Westenra's diary",
+      "category": "document",
+      "note": "Private journal begun by Lucy at Hillingham in imitation of Mina, later read by Van Helsing to trace her Whitby sleepwalking.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch09",
+        "dr-ch14"
+      ],
+      "locator": "Ch. 9; Ch. 14"
+    },
+    {
+      "id": "item-lucys-17-sept-garlic-wreath",
+      "name": "Garlic wreath placed on Mrs. Westenra's breast",
+      "category": "ward",
+      "note": "Neck wreath torn from Lucy by terrified Mrs. Westenra as the wolf breaks the window, which Lucy lays on her dead mother's breast rather than reclaiming.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-lucys-17-sept-memo",
+      "name": "Lucy Westenra's 17 September memorandum",
+      "category": "document",
+      "note": "Account hidden inside Lucy's breast during her final lonely night beside her dead mother, telling of the broken window, wolf, and drugged maids.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-lucys-body",
+      "name": "Lucy's body",
+      "category": "body",
+      "note": "Lucy Westenra's corpse, which recovers smooth lifelike beauty under the candles of the chapelle ardente instead of showing decay.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch12",
+        "dr-ch13"
+      ],
+      "locator": "Ch. 12; Ch. 13"
+    },
+    {
+      "id": "item-lucys-coffin",
+      "name": "Lucy's wooden and leaden coffin",
+      "category": "artifact",
+      "note": "Outer wooden and inner lead coffin screwed down at Hillingham and twice pried open by Van Helsing in Kingstead to expose its empty interior.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch13",
+        "dr-ch15",
+        "dr-ch16"
+      ],
+      "locator": "Ch. 13; Ch. 15; Ch. 16"
+    },
+    {
+      "id": "item-lucys-papers",
+      "name": "Lucy's letters, memoranda, and diary",
+      "category": "document",
+      "note": "Private papers gathered from Lucy's room by Van Helsing with Arthur Holmwood's permission so no stranger can read them.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13"
+    },
+    {
+      "id": "item-lucys-phonograph",
+      "name": "Lucy's phonograph",
+      "category": "tool",
+      "note": "Phonograph at Hillingham onto which Dr. Seward dictates his case cylinders while keeping watch over Lucy.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch11",
+        "dr-ch12"
+      ],
+      "locator": "Ch. 11; Ch. 12"
+    },
+    {
+      "id": "item-carpathian-furs",
+      "name": "Mina and Van Helsing's warm furs",
+      "category": "clothing",
+      "note": "Heavy furs keeping Mina and Van Helsing warm through freezing Carpathian nights beside the campfires and inside the rock hollow.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "item-minas-journal",
+      "name": "Mina Harker's journal",
+      "category": "document",
+      "note": "Shorthand diary kept by Mina Murray in Whitby and later compiled alongside Jonathan's and Seward's records.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6"
+    },
+    {
+      "id": "item-minas-30-sept-record",
+      "name": "Mina Harker's 30 September paper record",
+      "category": "document",
+      "note": "Personal diary sheet Mina offers to Van Helsing in Seward's study, which Van Helsing insists must enter the common record.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18"
+    },
+    {
+      "id": "item-minas-revolver",
+      "name": "Mina Harker's large-bore revolver",
+      "category": "weapon",
+      "note": "Large-bore revolver issued to Mina at Galatz at Jonathan's insistence and drawn ready against gathering wolves below Castle Dracula.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch26",
+        "dr-ch27"
+      ],
+      "locator": "Ch. 26; Ch. 27"
+    },
+    {
+      "id": "item-minas-sleeping-draught",
+      "name": "Mina's sleeping draught",
+      "category": "provision",
+      "note": "Mild opiate mixed by Dr. Seward for Mina on 2 October night that leaves her briefly wakeful before she falls asleep ahead of Dracula's entry.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch19",
+        "dr-ch21"
+      ],
+      "locator": "Ch. 19; Ch. 21"
+    },
+    {
+      "id": "item-hennesseys-report",
+      "name": "Dr. Hennessey's 20 September report",
+      "category": "document",
+      "note": "Written report from Dr. Patrick Hennessey informing Dr. Seward of Renfield's assault on Harris & Sons carriers and listing their addresses.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "patrick-hennessey",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch12",
+        "dr-ch18"
+      ],
+      "locator": "Ch. 12; Ch. 18"
+    },
+    {
+      "id": "item-renfields-notebook",
+      "name": "Renfield's spider note-book",
+      "category": "document",
+      "note": "Pocket notebook filled with summed columns of figures that Dr. Seward confiscates under opiate to confirm Renfield's zoöphagous mania.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "renfield",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6"
+    },
+    {
+      "id": "item-renfields-sparrows",
+      "name": "Renfield's sparrows",
+      "category": "animal",
+      "note": "Sparrows tamed on spiders in Renfield's asylum room until they vanish overnight, leaving feathers and a blood drop on his pillow.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6"
+    },
+    {
+      "id": "item-renfields-strait-waistcoat",
+      "name": "Renfield's strait-waistcoat",
+      "category": "clothing",
+      "note": "Restraint removed when Renfield calms at moonrise on 20 August and reapplied by attendants after his assault on the Carfax carters.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "renfield",
+        "asylum-attendants"
+      ],
+      "refs": [
+        "dr-ch09",
+        "dr-ch12"
+      ],
+      "locator": "Ch. 9; Ch. 12"
+    },
+    {
+      "id": "item-whitby-room-key",
+      "name": "Mina's room door key at Whitby",
+      "category": "tool",
+      "note": "Bedroom key Mina ties to her wrist each night after Lucy's 11 August cliff walk to stop further sleepwalking.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8"
+    },
+    {
+      "id": "item-lucys-silk-handkerchief",
+      "name": "Soft silk handkerchief on Lucy's throat",
+      "category": "clothing",
+      "note": "Handkerchief tied around unconscious Lucy's throat by Van Helsing and lifted at six o'clock to reveal the vanished puncture wounds.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-typed-harker-journal",
+      "name": "Typewritten copy of Jonathan's journal",
+      "category": "document",
+      "note": "Long typescript Mina hands Van Helsing in Exeter so he can read Jonathan's Transylvanian ordeal and judge its truth.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14"
+    },
+    {
+      "id": "item-van-helsings-bag",
+      "name": "Van Helsing's medical bag",
+      "category": "tool",
+      "note": "Black instrument bag containing drugs, transfusion kit, turnscrew, fret-saw, soldering iron, and knives carried throughout the campaign.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch10",
+        "dr-ch11",
+        "dr-ch16"
+      ],
+      "locator": "Ch. 10; Ch. 11; Ch. 16"
+    },
+    {
+      "id": "item-van-helsings-field-glasses",
+      "name": "Van Helsing's field-glasses",
+      "category": "tool",
+      "note": "Field-glasses shared by Van Helsing and Mina atop the rock shelter to watch the Szgany wagon, converging horsemen, and wolves across the snow.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "item-van-helsings-golden-crucifix",
+      "name": "Van Helsing's little golden crucifix",
+      "category": "relic",
+      "note": "Small gold crucifix the Professor lays over Lucy's mouth beneath the winding-sheet and recovers after its overnight theft.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13"
+    },
+    {
+      "id": "item-van-helsing-25-sept-letter",
+      "name": "Van Helsing's 25 September Exeter letter",
+      "category": "document",
+      "note": "Hand-delivered letter assuring Mina that Jonathan's Transylvanian diary is entirely true and restoring Jonathan's confidence in his own sanity.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14"
+    },
+    {
+      "id": "item-van-helsings-turnscrew",
+      "name": "Van Helsing's turnscrew",
+      "category": "tool",
+      "note": "Screwdriver drawn from Van Helsing's medical bag to remove the wooden lid of Lucy's coffin and pierce her lead casing.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch15",
+        "dr-ch16"
+      ],
+      "locator": "Ch. 15; Ch. 16"
+    },
+    {
+      "id": "item-draculas-english-atlas",
+      "name": "Count Dracula's atlas of England",
+      "category": "document",
+      "note": "Well-thumbed English atlas in Castle Dracula's library bearing three small rings near eastern London, at Exeter, and at Whitby.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch02"
+      ],
+      "locator": "Ch. 2"
+    },
+    {
+      "id": "item-harkers-kodak-photos",
+      "name": "Jonathan's Kodak views of Carfax",
+      "category": "media",
+      "note": "Kodak photographs of Carfax's stone keep and grounds taken by Jonathan from several points before traveling east.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch02"
+      ],
+      "locator": "Ch. 2"
+    },
+    {
+      "id": "item-piccadilly-title-deeds",
+      "name": "Piccadilly house title deeds",
+      "category": "document",
+      "note": "Great bundle of Piccadilly house title deeds wrapped against dust on Count Dracula's rear dining-room table.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch22"
+      ],
+      "locator": "Ch. 22"
+    },
+    {
+      "id": "item-mile-end-bermondsey-deeds",
+      "name": "Purchase deeds for Mile End and Bermondsey houses",
+      "category": "document",
+      "note": "Purchase deeds found on the Piccadilly dining-room table giving Lord Godalming and Quincey Morris exact eastern and southern depot addresses.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch22"
+      ],
+      "locator": "Ch. 22"
+    },
+    {
+      "id": "item-winchester-repeaters",
+      "name": "Winchester repeating rifles",
+      "category": "weapon",
+      "note": "Repeating rifles proposed by Quincey Morris against Carpathian wolves and later raised by the hunters to halt the Szgany escort.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch24",
+        "dr-ch27"
+      ],
+      "locator": "Ch. 24; Ch. 27"
+    },
+    {
+      "id": "item-launch-roumanian-flag",
+      "name": "Roumanian flag on the steam launch",
+      "category": "artifact",
+      "note": "Roumanian flag acquired at Fundu and flown from Lord Godalming's steam launch so passing river crews grant official deference.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "arthur-holmwood",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26"
+    },
+    {
+      "id": "item-piccadilly-cash-and-gold",
+      "name": "Dracula's bank-notes and gold sovereigns",
+      "category": "money",
+      "note": "Bundle of bank-notes and stream of gold coins slashed from Count Dracula's coat by Jonathan's kukri during the Piccadilly ambush.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "count-dracula",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch23"
+      ],
+      "locator": "Ch. 23"
+    },
+    {
+      "id": "item-minas-wedding-ring",
+      "name": "Mina's wedding ring",
+      "category": "artifact",
+      "note": "Wedding ring Mina presses into sealing-wax over the blue ribbon binding Jonathan's shorthand notebook after their Buda-Pesth bedside marriage.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9"
+    },
+    {
+      "id": "item-28-oct-galatz-telegram",
+      "name": "Rufus Smith's 28 October Galatz telegram",
+      "category": "document",
+      "note": "Telegram from Rufus Smith at Lloyd's reporting that the Czarina Catherine entered Galatz at one o'clock, shattering the Varna ambush.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "rufus-smith",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "item-hildesheim-receipt",
+      "name": "Receipt signed by Immanuel Hildesheim",
+      "category": "document",
+      "note": "Cargo receipt fetched from Captain Donelson's cabin bearing Immanuel Hildesheim's signature and Burgen-strasse 16 address.",
+      "work_ids": [
+        "dracula"
+      ],
+      "entity_ids": [
+        "immanuel-hildesheim",
+        "capt-donelson"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26"
+    },
+    {
+      "id": "item-dracula-welcome-letter",
+      "name": "Count Dracula's welcome letter to Jonathan Harker",
+      "category": "document",
+      "entity_ids": [
+        "count-dracula",
+        "jonathan-harker"
+      ],
+      "note": "Delivered by the Golden Krone landlord in Bistritz and signed 'DRACULA', this letter welcomes Jonathan Harker to the Carpathians and arranges his Bukovina diligence seat and Borgo Pass calèche.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1"
+    },
+    {
+      "id": "item-polyglot-dictionary",
+      "name": "Jonathan Harker's polyglot dictionary",
+      "category": "document",
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "note": "Drawn quietly from Harker's bag aboard the Bistritz coach to translate the onlookers' repeated multilingual warnings—'Ordog', 'pokol', 'stregoica', 'vrolok', and 'vlkoslak'.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1"
+    },
+    {
+      "id": "item-carfax-purchase-papers",
+      "name": "Carfax estate purchase papers, site notes, and plan",
+      "category": "document",
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula",
+        "van-helsing"
+      ],
+      "note": "Plans, deeds, site notes, and purchase correspondence prepared by Jonathan Harker for Carfax; reviewed with Dracula at the castle, handed to Van Helsing at Exeter, and later used by the hunters to locate Carfax chapel next to Seward's asylum.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch02",
+        "dr-ch14",
+        "dr-ch17",
+        "dr-ch19"
+      ],
+      "locator": "Ch. 2; Ch. 14; Ch. 17; Ch. 19"
+    },
+    {
+      "id": "item-castle-desk-letters",
+      "name": "Count Dracula's four castle desk letters",
+      "category": "document",
+      "entity_ids": [
+        "count-dracula",
+        "samuel-f-billington",
+        "herr-leutner",
+        "coutts-co",
+        "klopstock-billreuth"
+      ],
+      "note": "Letters glimpsed by Jonathan Harker on Count Dracula's table—addressed to Samuel F. Billington in Whitby, Herr Leutner in Varna, Coutts & Co. in London, and Klopstock & Billreuth in Buda-Pesth—before Dracula enters holding a fifth letter.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch03"
+      ],
+      "locator": "Ch. 3"
+    },
+    {
+      "id": "item-first-mates-knife",
+      "name": "The Demeter first mate's knife",
+      "category": "weapon",
+      "entity_ids": [
+        "demeter-mate",
+        "count-dracula"
+      ],
+      "note": "Knife driven by the Demeter's first mate straight through the tall, ghastly pale stowaway in the bows as though through empty air, shattering his sanity before he searches the hold.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7"
+    },
+    {
+      "id": "item-sister-agatha-letter",
+      "name": "Sister Agatha's Buda-Pesth letters on Jonathan",
+      "category": "document",
+      "entity_ids": [
+        "sister-agatha",
+        "mina-harker",
+        "peter-hawkins",
+        "jonathan-harker"
+      ],
+      "note": "Letters from Sister Agatha at St. Joseph and Ste. Mary Hospital in Buda-Pesth reporting Jonathan Harker's violent brain fever and summoning Mina Murray to nurse and marry him.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8"
+    },
+    {
+      "id": "item-lucys-black-velvet-band",
+      "name": "Lucy's black velvet neckband and diamond buckle",
+      "category": "clothing",
+      "entity_ids": [
+        "lucy-westenra",
+        "arthur-holmwood"
+      ],
+      "note": "Narrow black velvet band fastened with an old diamond buckle from Arthur that Lucy habitually wears round her throat; when it shifts after the first transfusion, Van Helsing sees the red puncture mark beneath.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch10"
+      ],
+      "locator": "Ch. 10"
+    },
+    {
+      "id": "item-renfield-dinner-knife",
+      "name": "Renfield's dinner-knife",
+      "category": "weapon",
+      "entity_ids": [
+        "renfield",
+        "dr-seward"
+      ],
+      "note": "Dinner-knife carried by Renfield when he bursts into Dr. Seward's study, slashes Seward's left wrist, and licks blood from the carpet chanting that the blood is the life.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-antwerp-misrouted-telegram",
+      "name": "Van Helsing's misrouted 17 September Antwerp telegram",
+      "category": "document",
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward"
+      ],
+      "note": "Urgent telegram dispatched from Antwerp warning Dr. Seward to watch Hillingham and guard the garlic flowers; sent to Carfax, Sussex for lack of a county, it arrives twenty-two hours late.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-mrs-westenra-laudanum-bottle",
+      "name": "Mrs. Westenra's empty laudanum bottle",
+      "category": "provision",
+      "entity_ids": [
+        "mrs-westenra",
+        "lucy-westenra"
+      ],
+      "note": "Empty medicine bottle found by Lucy on the dining-room sideboard beside the acrid sherry decanter after the four Hillingham maids collapse drugged on the night of the wolf attack.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-hawkins-will",
+      "name": "Mr. Hawkins's will",
+      "category": "document",
+      "entity_ids": [
+        "peter-hawkins",
+        "jonathan-harker",
+        "mina-harker"
+      ],
+      "note": "Peter Hawkins's will leaving his entire fortune and legal practice to Jonathan and Mina Harker and directing his burial in his father's London grave—bringing Jonathan to Piccadilly.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-mrs-westenra-will",
+      "name": "Mrs. Westenra's will",
+      "category": "document",
+      "entity_ids": [
+        "mrs-westenra",
+        "arthur-holmwood"
+      ],
+      "note": "Testament reported by solicitor Mr. Marquand leaving all of Mrs. Westenra's unentailed real and personal estate absolutely to Arthur Holmwood.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13"
+    },
+    {
+      "id": "item-van-helsing-undelivered-note",
+      "name": "Van Helsing's undelivered vigil note to John Seward",
+      "category": "document",
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward"
+      ],
+      "note": "Contingency testament left inside Van Helsing's Berkeley Hotel portmanteau before his lone Kingstead churchyard vigil, directing Seward to read Harker's diaries and destroy the great Un-Dead if Van Helsing falls.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15"
+    },
+    {
+      "id": "item-van-helsing-missal",
+      "name": "Van Helsing's missal",
+      "category": "document",
+      "entity_ids": [
+        "van-helsing"
+      ],
+      "note": "Prayer book from which Van Helsing reads the prayer for the dead inside Kingstead vault as Arthur prepares to drive the wooden stake through Un-Dead Lucy's heart.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16"
+    },
+    {
+      "id": "item-wampyr-manuscript",
+      "name": "Arminius's manuscript naming Voivode Dracula 'wampyr'",
+      "category": "document",
+      "entity_ids": [
+        "arminius",
+        "historical-voivode-dracula",
+        "van-helsing"
+      ],
+      "note": "Historical record cited via Arminius of Buda-Pesth University that links Voivode Dracula to the Scholomance and calls him 'wampyr'.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18"
+    },
+    {
+      "id": "item-quincey-pistol",
+      "name": "Quincey Morris's pistol and bullet",
+      "category": "weapon",
+      "entity_ids": [
+        "quincey-morris"
+      ],
+      "note": "Pistol fired by Quincey Morris outside Seward's asylum at a great bat on the study window-sill, sending a bullet crashing through the glass into the far wall.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18"
+    },
+    {
+      "id": "item-seward-skeleton-keys",
+      "name": "Dr. Seward's skeleton keys",
+      "category": "tool",
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing"
+      ],
+      "note": "Skeleton keys brought by Dr. Seward to Carfax porch so the hunters can unlock the door quietly instead of forcing a window.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch19"
+      ],
+      "locator": "Ch. 19"
+    },
+    {
+      "id": "item-mitchell-deville-letter",
+      "name": "Mitchell, Sons, & Candy's 1 October letter on Count de Ville",
+      "category": "document",
+      "entity_ids": [
+        "mitchell-sons-candy",
+        "arthur-holmwood",
+        "count-dracula"
+      ],
+      "note": "1 October reply to Lord Godalming disclosing that the executors of Archibald Winter-Suffield sold No. 347, Piccadilly to a foreign nobleman calling himself Count de Ville, who paid over the counter in bank-notes.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20"
+    },
+    {
+      "id": "item-piccadilly-assorted-keys",
+      "name": "Assorted bunch of keys from the Piccadilly table",
+      "category": "tool",
+      "entity_ids": [
+        "arthur-holmwood",
+        "quincey-morris",
+        "count-dracula"
+      ],
+      "note": "Heap of keys of all sorts and sizes discovered on Dracula's Piccadilly dining-room table and carried off by Lord Godalming and Quincey Morris to enter the Mile End and Bermondsey lairs.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch22"
+      ],
+      "locator": "Ch. 22"
+    },
+    {
+      "id": "item-mina-1245-telegram",
+      "name": "Mina's 12:45 warning telegram from Carfax",
+      "category": "document",
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing",
+        "count-dracula"
+      ],
+      "note": "Telegraph despatch delivered at 347 Piccadilly warning the waiting men that 'D.' hurried south from Carfax at 12:45—alerting them right before Dracula arrives.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch23"
+      ],
+      "locator": "Ch. 23"
+    },
+    {
+      "id": "item-lloyds-departure-records",
+      "name": "Lloyd's ship departure records",
+      "category": "document",
+      "entity_ids": [
+        "arthur-holmwood",
+        "van-helsing"
+      ],
+      "note": "Registers consulted at Lloyd's in London on Lord Godalming's suggestion, identifying the small sailing ship Czarina Catherine as the vessel carrying Dracula's box toward the Black Sea.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-czarina-shipping-papers",
+      "name": "Invoices and shipping papers of the Czarina Catherine",
+      "category": "document",
+      "entity_ids": [
+        "owner-of-the-czarina-catherine",
+        "ristics",
+        "van-helsing"
+      ],
+      "note": "Cargo invoices and papers shown to the hunters by the Czarina Catherine's owner, listing Dracula's chest for delivery at Varna to an agent named Ristics.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-jonathan-phonograph",
+      "name": "Jonathan Harker's phonograph",
+      "category": "tool",
+      "entity_ids": [
+        "jonathan-harker",
+        "van-helsing"
+      ],
+      "note": "Phonograph surprisingly attributed to Jonathan Harker by Van Helsing alongside Dr. Seward's when telling Mina where she will learn his briefing—a notable continuity slip in the text.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-jonathan-will",
+      "name": "Jonathan Harker's will",
+      "category": "document",
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker"
+      ],
+      "note": "Will executed by Jonathan Harker before leaving London for Varna, naming Mina his sole heir if she survives and leaving the remainder to their companions.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-burial-service-book",
+      "name": "Book containing the Burial Service",
+      "category": "document",
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "note": "Prayer book prepared by Mina Harker so Jonathan can read the Burial of the Dead aloud over her before the companions depart for Eastern Europe.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "item-24-oct-dardanelles-telegram",
+      "name": "Rufus Smith's 24 October Dardanelles telegram",
+      "category": "document",
+      "entity_ids": [
+        "rufus-smith",
+        "arthur-holmwood"
+      ],
+      "note": "Lloyd's telegram sent by Rufus Smith via the Varna Vice-Consul on 24 October reporting that the Czarina Catherine passed the Dardanelles that morning.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "item-minas-train-timetables",
+      "name": "European train time-tables studied by Mina",
+      "category": "document",
+      "entity_ids": [
+        "mina-harker"
+      ],
+      "note": "Continental railway time-tables studied beforehand by self-styled 'train fiend' Mina Harker, enabling the party to catch the sole train from Varna toward Galatz.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "item-deville-order-to-hildesheim",
+      "name": "Mr. de Ville's written order to Immanuel Hildesheim",
+      "category": "document",
+      "entity_ids": [
+        "count-dracula",
+        "immanuel-hildesheim",
+        "petrof-skinsky"
+      ],
+      "note": "Written order from Mr. de Ville in London instructing Immanuel Hildesheim to collect Count Dracula's box off the Czarina Catherine before sunrise and turn it over to Petrof Skinsky.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26"
+    },
+    {
+      "id": "item-mina-galatz-memorandum",
+      "name": "Mina Harker's Galatz memorandum",
+      "category": "document",
+      "entity_ids": [
+        "mina-harker"
+      ],
+      "note": "Structured written deduction entered in Mina Harker's journal at Galatz proving by elimination that Count Dracula's box is ascending the Sereth and Bistritza rivers by boat.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26"
+    },
+    {
+      "id": "item-veresti-blacksmith-hammer",
+      "name": "Blacksmith hammer from Veresti",
+      "category": "tool",
+      "entity_ids": [
+        "van-helsing"
+      ],
+      "note": "Heavy blacksmith hammer brought by Van Helsing in the carriage from Veresti and used to smash Castle Dracula's doors off their rusty hinges lest he be trapped inside.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "item-van-helsing-chapel-stake-knife",
+      "name": "Van Helsing's stake and knife at Castle Dracula",
+      "category": "weapon",
+      "entity_ids": [
+        "van-helsing",
+        "three-sisters"
+      ],
+      "note": "Wooden stake and knife with which Van Helsing stakes and beheads the three vampire sisters inside Castle Dracula's chapel so their bodies crumble to dust.",
+      "work_ids": [
+        "dracula"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27"
     }
   ],
   "links": [

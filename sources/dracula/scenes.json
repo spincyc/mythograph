@@ -5,11 +5,11 @@
       "id": "scn-ev-munich-depart",
       "work_id": "dracula",
       "unit": "u0002",
-      "order": 1,
-      "story_order": 1,
+      "story_order": 2,
       "title": "Leaves Munich eastbound",
       "place_ids": [
-        "munich"
+        "munich",
+        "buda-pesth"
       ],
       "entity_ids": [
         "jonathan-harker"
@@ -17,17 +17,19 @@
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "place_id": "munich",
+      "order": 2
     },
     {
       "id": "scn-ev-crucifix-bistritz",
       "work_id": "dracula",
       "unit": "u0002",
-      "order": 2,
-      "story_order": 2,
+      "story_order": 5,
       "title": "A crucifix on St. George’s Eve",
       "place_ids": [
-        "bistritz"
+        "bistritz",
+        "golden-krone-harker-room"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -36,14 +38,15 @@
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "place_id": "golden-krone-harker-room",
+      "order": 6
     },
     {
       "id": "scn-ev-borgo-caleche",
       "work_id": "dracula",
       "unit": "u0002",
-      "order": 3,
-      "story_order": 3,
+      "story_order": 7,
       "title": "A calèche at the Borgo Pass",
       "place_id": "borgo-pass",
       "place_ids": [
@@ -53,38 +56,46 @@
       ],
       "entity_ids": [
         "jonathan-harker",
-        "count-dracula"
+        "count-dracula",
+        "caleche-driver",
+        "bukovina-coach-driver",
+        "borgo-coach-passengers"
       ],
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "order": 9
     },
     {
       "id": "scn-ev-blue-flames",
       "work_id": "dracula",
       "unit": "u0002",
-      "order": 4,
-      "story_order": 4,
+      "story_order": 8,
       "title": "Wolves and blue flames",
       "place_ids": [
-        "borgo-by-road"
+        "borgo-by-road",
+        "black-caleche",
+        "castle-courtyard"
       ],
       "entity_ids": [
         "jonathan-harker",
-        "count-dracula"
+        "count-dracula",
+        "caleche-driver",
+        "borgo-pass-wolves"
       ],
       "locator": "Ch. 1",
       "refs": [
         "dr-ch01"
-      ]
+      ],
+      "place_id": "borgo-by-road",
+      "order": 10
     },
     {
       "id": "scn-ev-castle-door",
       "work_id": "dracula",
       "unit": "u0003",
-      "order": 5,
-      "story_order": 5,
+      "story_order": 9,
       "title": "The door opens",
       "place_ids": [
         "castle-great-door",
@@ -96,24 +107,26 @@
       ],
       "entity_ids": [
         "jonathan-harker",
-        "count-dracula"
+        "count-dracula",
+        "caleche-driver"
       ],
       "locator": "Ch. 2",
       "refs": [
         "dr-ch02"
       ],
-      "place_id": "castle-great-door"
+      "place_id": "castle-great-door",
+      "order": 11
     },
     {
       "id": "scn-ev-library-atlas",
       "work_id": "dracula",
       "unit": "u0003",
-      "order": 6,
-      "story_order": 6,
+      "story_order": 11,
       "title": "Three rings in the atlas",
       "place_ids": [
         "castle-library",
-        "castle-dracula"
+        "castle-dracula",
+        "castle-supper-room"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -123,14 +136,14 @@
       "refs": [
         "dr-ch02"
       ],
-      "place_id": "castle-library"
+      "place_id": "castle-library",
+      "order": 12
     },
     {
       "id": "scn-ev-shave-mirror",
       "work_id": "dracula",
       "unit": "u0003",
-      "order": 7,
-      "story_order": 7,
+      "story_order": 13,
       "title": "No reflection in mirror",
       "place_ids": [
         "castle-bedroom",
@@ -144,14 +157,14 @@
       "refs": [
         "dr-ch02"
       ],
-      "place_id": "castle-bedroom"
+      "place_id": "castle-bedroom",
+      "order": 14
     },
     {
       "id": "scn-ev-south-view",
       "work_id": "dracula",
       "unit": "u0003",
-      "order": 8,
-      "story_order": 8,
+      "story_order": 14,
       "title": "The castle is a prison",
       "place_ids": [
         "castle-south-window",
@@ -165,20 +178,21 @@
       "refs": [
         "dr-ch02"
       ],
-      "place_id": "castle-south-window"
+      "place_id": "castle-south-window",
+      "order": 15
     },
     {
       "id": "scn-ev-lizard",
       "work_id": "dracula",
       "unit": "u0004",
-      "order": 9,
-      "story_order": 9,
+      "story_order": 18,
       "title": "The Count goes down the wall",
       "place_ids": [
         "castle-south-window",
         "castle-south-wall",
         "castle-counts-room",
-        "castle-dracula"
+        "castle-dracula",
+        "castle-bedroom"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -188,14 +202,14 @@
       "refs": [
         "dr-ch03"
       ],
-      "place_id": "castle-south-window"
+      "place_id": "castle-south-window",
+      "order": 19
     },
     {
       "id": "scn-ev-three-sisters",
       "work_id": "dracula",
       "unit": "u0004",
-      "order": 10,
-      "story_order": 10,
+      "story_order": 19,
       "title": "Three sisters in south wing",
       "place_ids": [
         "castle-ladies-wing",
@@ -204,20 +218,24 @@
       "entity_ids": [
         "jonathan-harker",
         "three-sisters",
-        "count-dracula"
+        "count-dracula",
+        "fair-vampire-bride",
+        "first-dark-sister",
+        "second-dark-sister",
+        "stolen-peasant-child"
       ],
       "locator": "Ch. 3",
       "refs": [
         "dr-ch03"
       ],
-      "place_id": "castle-ladies-wing"
+      "place_id": "castle-ladies-wing",
+      "order": 20
     },
     {
       "id": "scn-ev-postdated-letters",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 11,
-      "story_order": 11,
+      "story_order": 21,
       "title": "Coerced June letters",
       "place_ids": [
         "castle-library",
@@ -231,14 +249,14 @@
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-library"
+      "place_id": "castle-library",
+      "order": 22
     },
     {
       "id": "scn-ev-boxes-arrive-castle",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 12,
-      "story_order": 14,
+      "story_order": 31,
       "title": "Empty boxes for the castle",
       "place_ids": [
         "castle-courtyard",
@@ -248,20 +266,21 @@
       "entity_ids": [
         "jonathan-harker",
         "slovak-boatmen",
-        "szgany"
+        "szgany",
+        "hetman-of-the-szgany"
       ],
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-courtyard"
+      "place_id": "castle-courtyard",
+      "order": 25
     },
     {
       "id": "scn-ev-mother-gate",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 13,
-      "story_order": 15,
+      "story_order": 33,
       "title": "The mother at the gate",
       "place_ids": [
         "castle-gateway",
@@ -272,20 +291,21 @@
       "entity_ids": [
         "jonathan-harker",
         "count-dracula",
-        "mother-at-the-gate"
+        "mother-at-the-gate",
+        "castle-wolves"
       ],
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-gateway"
+      "place_id": "castle-gateway",
+      "order": 27
     },
     {
       "id": "scn-ev-down-to-chapel",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 14,
-      "story_order": 16,
+      "story_order": 34,
       "title": "Jonathan climbs to the chapel",
       "place_ids": [
         "castle-south-wall",
@@ -293,7 +313,8 @@
         "castle-winding-stair",
         "castle-chapel",
         "castle-vaults",
-        "castle-dracula"
+        "castle-dracula",
+        "castle-bedroom"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -303,41 +324,44 @@
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-south-wall"
+      "place_id": "castle-south-wall",
+      "order": 28
     },
     {
       "id": "scn-ev-wolves-at-door",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 15,
-      "story_order": 17,
+      "story_order": 35,
       "title": "The door stands open",
       "place_ids": [
         "castle-great-door",
-        "castle-dracula"
+        "castle-dracula",
+        "castle-library"
       ],
       "entity_ids": [
         "jonathan-harker",
-        "count-dracula"
+        "count-dracula",
+        "castle-wolves"
       ],
       "locator": "Ch. 4",
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-great-door"
+      "place_id": "castle-great-door",
+      "order": 29
     },
     {
       "id": "scn-ev-shovel-escape",
       "work_id": "dracula",
       "unit": "u0005",
-      "order": 16,
-      "story_order": 18,
+      "story_order": 38,
       "title": "Shovel blow & departure",
       "place_ids": [
         "castle-chapel",
         "castle-counts-room",
         "castle-courtyard",
-        "castle-dracula"
+        "castle-dracula",
+        "castle-vaults"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -349,14 +373,14 @@
       "refs": [
         "dr-ch04"
       ],
-      "place_id": "castle-chapel"
+      "place_id": "castle-chapel",
+      "order": 32
     },
     {
       "id": "scn-ev-three-proposals",
       "work_id": "dracula",
       "unit": "u0006",
-      "order": 17,
-      "story_order": 12,
+      "story_order": 25,
       "title": "Three proposals to Lucy",
       "no_place": "Lucy writes from London but does not say in which house.",
       "entity_ids": [
@@ -368,14 +392,18 @@
       "locator": "Ch. 5",
       "refs": [
         "dr-ch05"
-      ]
+      ],
+      "place_id": "17-chatham-street",
+      "place_ids": [
+        "17-chatham-street"
+      ],
+      "order": 35
     },
     {
       "id": "scn-ev-seward-renfield",
       "work_id": "dracula",
       "unit": "u0006",
-      "order": 18,
-      "story_order": 13,
+      "story_order": 26,
       "title": "Phonograph starts on Renfield",
       "place_ids": [
         "asylum-renfield-room",
@@ -389,14 +417,14 @@
       "refs": [
         "dr-ch05"
       ],
-      "place_id": "asylum-renfield-room"
+      "place_id": "asylum-renfield-room",
+      "order": 36
     },
     {
       "id": "scn-ev-mina-whitby",
       "work_id": "dracula",
       "unit": "u0007",
-      "order": 19,
-      "story_order": 21,
+      "story_order": 42,
       "title": "Mina joins Lucy at Whitby",
       "place_ids": [
         "whitby-seat",
@@ -413,14 +441,14 @@
       "refs": [
         "dr-ch06"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 38
     },
     {
       "id": "scn-ev-lying-stones",
       "work_id": "dracula",
       "unit": "u0007",
-      "order": 20,
-      "story_order": 22,
+      "story_order": 44,
       "title": "Mr. Swales reads the gravestones",
       "place_ids": [
         "whitby-seat",
@@ -436,14 +464,14 @@
       "refs": [
         "dr-ch06"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 39
     },
     {
       "id": "scn-ev-two-bands",
       "work_id": "dracula",
       "unit": "u0007",
-      "order": 21,
-      "story_order": 23,
+      "story_order": 45,
       "title": "Evening on the East Cliff",
       "place_ids": [
         "whitby-seat",
@@ -458,77 +486,96 @@
       "refs": [
         "dr-ch06"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 40
     },
     {
       "id": "scn-ev-demeter-wreck",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 22,
-      "story_order": 26,
+      "story_order": 52,
       "title": "Storm wrecks Demeter",
       "place_ids": [
         "whitby-tate-hill",
         "whitby-piers",
         "whitby-st-marys",
-        "whitby"
+        "whitby",
+        "whitby-harbour-basin"
       ],
       "entity_ids": [
         "count-dracula",
-        "demeter-captain"
+        "demeter-captain",
+        "dailygraph-correspondent",
+        "whitby-coastguard-on-duty",
+        "surgeon-j-m-caffyn",
+        "whitby-immense-dog"
       ],
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
       ],
-      "place_id": "whitby-tate-hill"
+      "place_id": "whitby-tate-hill",
+      "order": 47
     },
     {
       "id": "scn-ev-demeter-sails",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 23,
-      "story_order": 19,
+      "story_order": 40,
       "title": "Demeter clears Varna",
       "place_ids": [
-        "varna"
+        "varna",
+        "demeter",
+        "bosphorus",
+        "dardanelles",
+        "cape-matapan"
       ],
       "entity_ids": [
         "count-dracula",
         "demeter-captain",
         "demeter-mate",
-        "olgaren"
+        "olgaren",
+        "demeter-second-mate",
+        "demeter-crew",
+        "turkish-customs-officers"
       ],
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "place_id": "varna",
+      "order": 49
     },
     {
       "id": "scn-ev-tall-man-aboard",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 24,
-      "story_order": 20,
+      "story_order": 41,
       "title": "A stranger aboard the Demeter",
       "no_place": "Aboard the Demeter at sea, somewhere between Cape Matapan and Gibraltar.",
       "entity_ids": [
         "olgaren",
         "demeter-captain",
         "demeter-mate",
-        "count-dracula"
+        "count-dracula",
+        "demeter-crew"
       ],
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "place_id": "demeter",
+      "place_ids": [
+        "demeter",
+        "demeter-captains-cabin"
+      ],
+      "order": 50
     },
     {
       "id": "scn-ev-mate-overboard",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 25,
-      "story_order": 24,
+      "story_order": 50,
       "title": "The mate leaps overboard",
       "no_place": "Aboard the Demeter in fog on the North Sea.",
       "entity_ids": [
@@ -539,14 +586,18 @@
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "place_id": "demeter-deck",
+      "place_ids": [
+        "demeter-deck"
+      ],
+      "order": 53
     },
     {
       "id": "scn-ev-captain-at-wheel",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 26,
-      "story_order": 25,
+      "story_order": 51,
       "title": "The captain ties his hands",
       "no_place": "Aboard the Demeter, alone in fog on the North Sea.",
       "entity_ids": [
@@ -556,38 +607,45 @@
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
-      ]
+      ],
+      "place_id": "demeter-deck",
+      "place_ids": [
+        "demeter-deck"
+      ],
+      "order": 54
     },
     {
       "id": "scn-ev-swales-dead",
       "work_id": "dracula",
       "unit": "u0008",
-      "order": 27,
-      "story_order": 27,
+      "story_order": 56,
       "title": "Swales found dead",
       "place_ids": [
         "whitby-seat",
         "whitby-church-steps",
         "whitby-tate-hill",
-        "whitby"
+        "whitby",
+        "whitby-st-marys"
       ],
       "entity_ids": [
         "mr-swales",
         "mina-harker",
-        "lucy-westenra"
+        "lucy-westenra",
+        "whitby-boat-owners-captains",
+        "whitby-churchyard-dog"
       ],
       "locator": "Ch. 7",
       "refs": [
         "dr-ch07"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 57
     },
     {
       "id": "scn-ev-mina-wakes",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 28,
-      "story_order": 28,
+      "story_order": 58,
       "title": "An empty bed",
       "place_ids": [
         "whitby-crescent",
@@ -601,14 +659,14 @@
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-crescent"
+      "place_id": "whitby-crescent",
+      "order": 59
     },
     {
       "id": "scn-ev-lucy-cliff",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 29,
-      "story_order": 29,
+      "story_order": 59,
       "title": "A white figure across the harbour",
       "place_ids": [
         "whitby-seat",
@@ -627,14 +685,14 @@
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 60
     },
     {
       "id": "scn-ev-mina-runs",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 30,
-      "story_order": 30,
+      "story_order": 60,
       "title": "Mina runs round the harbour",
       "place_ids": [
         "whitby-bridge",
@@ -649,19 +707,20 @@
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-bridge"
+      "place_id": "whitby-bridge",
+      "order": 61
     },
     {
       "id": "scn-ev-lucy-found",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 31,
-      "story_order": 31,
+      "story_order": 61,
       "title": "Red eyes over the seat",
       "place_ids": [
         "whitby-seat",
         "whitby-st-marys",
-        "whitby"
+        "whitby",
+        "whitby-east-cliff"
       ],
       "entity_ids": [
         "mina-harker",
@@ -672,14 +731,14 @@
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 62
     },
     {
       "id": "scn-ev-mud-shoes",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 32,
-      "story_order": 32,
+      "story_order": 62,
       "title": "Mud on her feet",
       "place_ids": [
         "whitby-church-steps",
@@ -694,14 +753,14 @@
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-church-steps"
+      "place_id": "whitby-church-steps",
+      "order": 63
     },
     {
       "id": "scn-ev-bat-crescent",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 33,
-      "story_order": 33,
+      "story_order": 65,
       "title": "The bat at the window",
       "place_ids": [
         "whitby-crescent",
@@ -710,44 +769,48 @@
       "entity_ids": [
         "mina-harker",
         "lucy-westenra",
-        "count-dracula"
+        "count-dracula",
+        "whitby-great-bat"
       ],
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-crescent"
+      "place_id": "whitby-crescent",
+      "order": 65
     },
     {
       "id": "scn-ev-red-eyes",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 34,
-      "story_order": 34,
+      "story_order": 66,
       "title": "“His red eyes again!”",
       "place_ids": [
         "whitby-west-cliff",
         "whitby-seat",
         "whitby-crescent",
-        "whitby"
+        "whitby",
+        "whitby-the-crescent"
       ],
       "entity_ids": [
         "mina-harker",
         "lucy-westenra",
-        "count-dracula"
+        "count-dracula",
+        "whitby-dark-figure",
+        "whitby-window-bird-shape"
       ],
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-west-cliff"
+      "place_id": "whitby-west-cliff",
+      "order": 66
     },
     {
       "id": "scn-ev-boxes-rail-london",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 35,
-      "story_order": 35,
+      "story_order": 69,
       "title": "Fifty boxes leave Whitby",
       "place_id": "whitby-tate-hill",
       "place_ids": [
@@ -759,36 +822,38 @@
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
-      ]
+      ],
+      "order": 69
     },
     {
       "id": "scn-ev-lucy-dream",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 36,
-      "story_order": 37,
+      "story_order": 72,
       "title": "The lighthouse under her",
       "place_ids": [
         "whitby-seat",
         "whitby-piers",
-        "whitby"
+        "whitby",
+        "whitby-st-marys"
       ],
       "entity_ids": [
         "lucy-westenra",
-        "mina-harker"
+        "mina-harker",
+        "mrs-westenra"
       ],
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "whitby-seat"
+      "place_id": "whitby-seat",
+      "order": 71
     },
     {
       "id": "scn-ev-renfield-carfax",
       "work_id": "dracula",
       "unit": "u0009",
-      "order": 37,
-      "story_order": 36,
+      "story_order": 71,
       "title": "Renfield cries Master is near",
       "place_ids": [
         "carfax-chapel",
@@ -799,40 +864,45 @@
       ],
       "entity_ids": [
         "renfield",
-        "dr-seward"
+        "dr-seward",
+        "carfax-pursuit-attendants"
       ],
       "locator": "Ch. 8",
       "refs": [
         "dr-ch08"
       ],
-      "place_id": "carfax-chapel"
+      "place_id": "carfax-chapel",
+      "order": 75
     },
     {
       "id": "scn-ev-harker-wedding",
       "work_id": "dracula",
       "unit": "u0010",
-      "order": 38,
-      "story_order": 38,
+      "story_order": 78,
       "title": "Buda-Pesth sickbed marriage",
       "place_ids": [
-        "buda-pesth"
+        "buda-pesth",
+        "buda-pesth-sickroom"
       ],
       "entity_ids": [
         "mina-harker",
         "jonathan-harker",
-        "sister-agatha"
+        "sister-agatha",
+        "english-mission-chaplain",
+        "buda-pesth-sisters"
       ],
       "locator": "Ch. 9",
       "refs": [
         "dr-ch09"
-      ]
+      ],
+      "place_id": "buda-pesth-sickroom",
+      "order": 77
     },
     {
       "id": "scn-ev-whitby-letter-seam",
       "work_id": "dracula",
       "unit": "u0010",
-      "order": 39,
-      "story_order": 39,
+      "story_order": 80,
       "title": "Lucy's Aug 30 Whitby clash",
       "place_id": "whitby",
       "place_ids": [
@@ -840,63 +910,74 @@
         "hillingham"
       ],
       "entity_ids": [
-        "lucy-westenra"
+        "lucy-westenra",
+        "arthur-holmwood"
       ],
       "locator": "Ch. 9",
       "refs": [
         "dr-ch09"
-      ]
+      ],
+      "order": 78
     },
     {
       "id": "scn-ev-transfusion-1",
       "work_id": "dracula",
       "unit": "u0011",
-      "order": 40,
-      "story_order": 40,
+      "story_order": 87,
       "title": "Arthur gives blood (#1)",
       "place_ids": [
-        "hillingham"
+        "hillingham",
+        "hillingham-lucy-room",
+        "hillingham-hall"
       ],
       "entity_ids": [
         "van-helsing",
         "dr-seward",
         "arthur-holmwood",
-        "lucy-westenra"
+        "lucy-westenra",
+        "mrs-westenra"
       ],
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
-      ]
+      ],
+      "place_id": "hillingham-lucy-room",
+      "order": 88
     },
     {
       "id": "scn-ev-transfusion-2",
       "work_id": "dracula",
       "unit": "u0011",
-      "order": 41,
-      "story_order": 41,
+      "story_order": 89,
       "title": "Seward gives blood (#2)",
       "place_ids": [
-        "hillingham"
+        "hillingham",
+        "hillingham-lucy-room",
+        "hillingham-room-next-lucys",
+        "hillingham-hall"
       ],
       "entity_ids": [
         "dr-seward",
         "van-helsing",
-        "lucy-westenra"
+        "lucy-westenra",
+        "mrs-westenra"
       ],
       "locator": "Ch. 10",
       "refs": [
         "dr-ch10"
-      ]
+      ],
+      "place_id": "hillingham-lucy-room",
+      "order": 90
     },
     {
       "id": "scn-ev-transfusion-3",
       "work_id": "dracula",
       "unit": "u0012",
-      "order": 42,
-      "story_order": 42,
+      "story_order": 93,
       "title": "Van Helsing gives blood (#3)",
       "place_ids": [
-        "hillingham"
+        "hillingham",
+        "hillingham-lucy-room"
       ],
       "entity_ids": [
         "van-helsing",
@@ -907,34 +988,39 @@
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
-      ]
+      ],
+      "place_id": "hillingham-lucy-room",
+      "order": 94
     },
     {
       "id": "scn-ev-wolf-mrs-westenra",
       "work_id": "dracula",
       "unit": "u0012",
-      "order": 43,
-      "story_order": 43,
+      "story_order": 98,
       "title": "The wolf breaks the window",
       "place_ids": [
-        "hillingham"
+        "hillingham",
+        "hillingham-lucy-room"
       ],
       "entity_ids": [
         "lucy-westenra",
         "mrs-westenra",
-        "count-dracula"
+        "count-dracula",
+        "bersicker",
+        "hillingham-four-maids"
       ],
       "locator": "Ch. 11",
       "refs": [
         "dr-ch11"
-      ]
+      ],
+      "place_id": "hillingham-lucy-room",
+      "order": 99
     },
     {
       "id": "scn-ev-transfusion-4",
       "work_id": "dracula",
       "unit": "u0013",
-      "order": 44,
-      "story_order": 44,
+      "story_order": 102,
       "title": "Quincey gives blood (#4)",
       "place_ids": [
         "hillingham"
@@ -943,24 +1029,27 @@
         "quincey-morris",
         "van-helsing",
         "dr-seward",
-        "lucy-westenra"
+        "lucy-westenra",
+        "hillingham-four-maids",
+        "urbane-undertaker"
       ],
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
-      ]
+      ],
+      "order": 101
     },
     {
       "id": "scn-ev-lucy-dies",
       "work_id": "dracula",
       "unit": "u0013",
-      "order": 45,
-      "story_order": 45,
+      "story_order": 106,
       "title": "Lucy dies; Hawkins dies",
       "place_id": "hillingham",
       "place_ids": [
         "hillingham",
-        "exeter"
+        "exeter",
+        "hillingham-lucy-death-chamber"
       ],
       "entity_ids": [
         "lucy-westenra",
@@ -972,34 +1061,37 @@
       "locator": "Ch. 12",
       "refs": [
         "dr-ch12"
-      ]
+      ],
+      "order": 107
     },
     {
       "id": "scn-ev-piccadilly-sighting",
       "work_id": "dracula",
       "unit": "u0014",
-      "order": 46,
-      "story_order": 46,
+      "story_order": 112,
       "title": "Piccadilly sighting",
       "place_ids": [
-        "london-piccadilly"
+        "london-piccadilly",
+        "london"
       ],
       "entity_ids": [
         "jonathan-harker",
         "mina-harker",
-        "count-dracula"
+        "count-dracula",
+        "lady-in-the-victoria"
       ],
       "locator": "Ch. 13",
       "refs": [
         "dr-ch13"
-      ]
+      ],
+      "place_id": "london-piccadilly",
+      "order": 114
     },
     {
       "id": "scn-ev-exeter-verify",
       "work_id": "dracula",
       "unit": "u0015",
-      "order": 47,
-      "story_order": 47,
+      "story_order": 117,
       "title": "Diary verified in Exeter",
       "place_ids": [
         "exeter"
@@ -1012,14 +1104,14 @@
       "locator": "Ch. 14",
       "refs": [
         "dr-ch14"
-      ]
+      ],
+      "order": 119
     },
     {
       "id": "scn-ev-lucy-walks",
       "work_id": "dracula",
       "unit": "u0017",
-      "order": 48,
-      "story_order": 48,
+      "story_order": 128,
       "title": "Lucy comes back to her tomb",
       "place_ids": [
         "kingstead"
@@ -1029,22 +1121,24 @@
         "van-helsing",
         "arthur-holmwood",
         "dr-seward",
-        "quincey-morris"
+        "quincey-morris",
+        "kingstead-fair-haired-child"
       ],
       "locator": "Ch. 16",
       "refs": [
         "dr-ch16"
-      ]
+      ],
+      "order": 129
     },
     {
       "id": "scn-ev-lucy-staked",
       "work_id": "dracula",
       "unit": "u0017",
-      "order": 49,
-      "story_order": 49,
+      "story_order": 130,
       "title": "Lucy staked in Kingstead",
       "place_ids": [
-        "kingstead"
+        "kingstead",
+        "westenra-tomb"
       ],
       "entity_ids": [
         "arthur-holmwood",
@@ -1056,18 +1150,20 @@
       "locator": "Ch. 16",
       "refs": [
         "dr-ch16"
-      ]
+      ],
+      "place_id": "westenra-tomb",
+      "order": 131
     },
     {
       "id": "scn-ev-manifold-reunion",
       "work_id": "dracula",
       "unit": "u0018",
-      "order": 50,
-      "story_order": 50,
+      "story_order": 136,
       "title": "Six unite; manifold copies",
       "place_ids": [
         "asylum-study",
-        "sewards-asylum"
+        "sewards-asylum",
+        "asylum-library"
       ],
       "entity_ids": [
         "mina-harker",
@@ -1082,14 +1178,14 @@
         "dr-ch17",
         "dr-ch18"
       ],
-      "place_id": "asylum-study"
+      "place_id": "asylum-study",
+      "order": 137
     },
     {
       "id": "scn-ev-bat-shot",
       "work_id": "dracula",
       "unit": "u0019",
-      "order": 51,
-      "story_order": 51,
+      "story_order": 140,
       "title": "Quincey shoots at a bat",
       "place_ids": [
         "asylum-study",
@@ -1103,20 +1199,21 @@
         "arthur-holmwood",
         "jonathan-harker",
         "mina-harker",
-        "count-dracula"
+        "count-dracula",
+        "asylum-study-bat"
       ],
       "locator": "Ch. 18",
       "refs": [
         "dr-ch18"
       ],
-      "place_id": "asylum-study"
+      "place_id": "asylum-study",
+      "order": 141
     },
     {
       "id": "scn-ev-renfield-pleads",
       "work_id": "dracula",
       "unit": "u0019",
-      "order": 52,
-      "story_order": 52,
+      "story_order": 141,
       "title": "Renfield begs to be sent away",
       "place_ids": [
         "asylum-renfield-room",
@@ -1134,14 +1231,14 @@
       "refs": [
         "dr-ch18"
       ],
-      "place_id": "asylum-renfield-room"
+      "place_id": "asylum-renfield-room",
+      "order": 142
     },
     {
       "id": "scn-ev-carfax-29",
       "work_id": "dracula",
       "unit": "u0020",
-      "order": 53,
-      "story_order": 53,
+      "story_order": 143,
       "title": "Carfax holds only 29 boxes",
       "place_ids": [
         "carfax-chapel",
@@ -1155,21 +1252,22 @@
         "dr-seward",
         "arthur-holmwood",
         "quincey-morris",
-        "count-dracula"
+        "count-dracula",
+        "godalmings-terriers"
       ],
       "locator": "Ch. 19-20",
       "refs": [
         "dr-ch19",
         "dr-ch20"
       ],
-      "place_id": "carfax-chapel"
+      "place_id": "carfax-chapel",
+      "order": 144
     },
     {
       "id": "scn-ev-mist-in-room",
       "work_id": "dracula",
       "unit": "u0020",
-      "order": 54,
-      "story_order": 55,
+      "story_order": 145,
       "title": "Mist in Mina’s room",
       "place_ids": [
         "asylum-harkers-room",
@@ -1184,14 +1282,15 @@
       "refs": [
         "dr-ch19"
       ],
-      "place_id": "asylum-harkers-room"
+      "place_id": "asylum-harkers-room",
+      "order": 146
     },
     {
       "id": "scn-ev-renfield-lets-him-in",
       "work_id": "dracula",
       "unit": "u0022",
-      "order": 55,
-      "story_order": 54,
+      "order": 154,
+      "story_order": 144,
       "title": "“Come in, Lord and Master!”",
       "place_ids": [
         "asylum-renfield-room",
@@ -1212,15 +1311,15 @@
       "id": "scn-ev-fire-and-blood",
       "work_id": "dracula",
       "unit": "u0022",
-      "order": 56,
-      "story_order": 56,
+      "story_order": 156,
       "title": "Mina attacked; archive burned",
       "place_ids": [
         "asylum-harkers-room",
         "asylum-renfield-room",
         "asylum-study",
         "asylum-lawn",
-        "sewards-asylum"
+        "sewards-asylum",
+        "asylum-renfield-corridor"
       ],
       "entity_ids": [
         "count-dracula",
@@ -1236,14 +1335,14 @@
       "refs": [
         "dr-ch21"
       ],
-      "place_id": "asylum-harkers-room"
+      "place_id": "asylum-harkers-room",
+      "order": 157
     },
     {
       "id": "scn-ev-wafer-scar",
       "work_id": "dracula",
       "unit": "u0023",
-      "order": 57,
-      "story_order": 57,
+      "story_order": 160,
       "title": "The Wafer burns Mina",
       "place_ids": [
         "sewards-asylum"
@@ -1259,14 +1358,14 @@
       "locator": "Ch. 22",
       "refs": [
         "dr-ch22"
-      ]
+      ],
+      "order": 161
     },
     {
       "id": "scn-ev-sweep-49",
       "work_id": "dracula",
       "unit": "u0023",
-      "order": 58,
-      "story_order": 58,
+      "story_order": 161,
       "title": "49 boxes cleansed; ambush fails",
       "place_id": "carfax-chapel",
       "place_ids": [
@@ -1289,19 +1388,20 @@
       "refs": [
         "dr-ch22",
         "dr-ch23"
-      ]
+      ],
+      "order": 162
     },
     {
       "id": "scn-ev-czarina-escape",
       "work_id": "dracula",
       "unit": "u0024",
-      "order": 59,
-      "story_order": 59,
+      "story_order": 165,
       "title": "The last box sails; Mina hears the water",
       "place_id": "sewards-asylum",
       "place_ids": [
         "sewards-asylum",
-        "doolittles-wharf"
+        "doolittles-wharf",
+        "asylum-harkers-room"
       ],
       "entity_ids": [
         "mina-harker",
@@ -1316,14 +1416,14 @@
       "refs": [
         "dr-ch23",
         "dr-ch24"
-      ]
+      ],
+      "order": 166
     },
     {
       "id": "scn-ev-gap-oct-6-11",
       "work_id": "dracula",
       "unit": "u0025",
-      "order": 60,
-      "story_order": 60,
+      "story_order": 172,
       "title": "Unrecorded 5-day gap",
       "place_ids": [
         "sewards-asylum"
@@ -1338,19 +1438,20 @@
       "refs": [
         "dr-ch24",
         "dr-ch25"
-      ]
+      ],
+      "order": 173
     },
     {
       "id": "scn-ev-orient-varna",
       "work_id": "dracula",
       "unit": "u0026",
-      "order": 61,
-      "story_order": 61,
+      "story_order": 174,
       "title": "Orient Express to Varna",
       "place_id": "paris",
       "place_ids": [
         "paris",
-        "varna"
+        "varna",
+        "hotel-odessus"
       ],
       "entity_ids": [
         "mina-harker",
@@ -1363,14 +1464,14 @@
       "locator": "Ch. 25",
       "refs": [
         "dr-ch25"
-      ]
+      ],
+      "order": 175
     },
     {
       "id": "scn-ev-galatz-bypass",
       "work_id": "dracula",
       "unit": "u0026",
-      "order": 62,
-      "story_order": 62,
+      "story_order": 178,
       "title": "Ship bypasses Varna to Galatz",
       "place_id": "varna",
       "place_ids": [
@@ -1390,17 +1491,18 @@
       "refs": [
         "dr-ch25",
         "dr-ch26"
-      ]
+      ],
+      "order": 179
     },
     {
       "id": "scn-ev-three-prongs",
       "work_id": "dracula",
       "unit": "u0027",
-      "order": 63,
-      "story_order": 63,
+      "story_order": 188,
       "title": "Three ways out of Galatz",
       "place_ids": [
-        "galatz"
+        "galatz",
+        "galatz-hotel"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -1415,17 +1517,19 @@
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "place_id": "galatz",
+      "order": 189
     },
     {
       "id": "scn-ev-fundu-flag",
       "work_id": "dracula",
       "unit": "u0027",
-      "order": 64,
-      "story_order": 65,
+      "story_order": 191,
       "title": "A Roumanian flag at Fundu",
       "place_ids": [
-        "fundu"
+        "fundu",
+        "steam-launch"
       ],
       "entity_ids": [
         "jonathan-harker",
@@ -1435,14 +1539,15 @@
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "place_id": "fundu",
+      "order": 191
     },
     {
       "id": "scn-ev-veresti-carriage",
       "work_id": "dracula",
       "unit": "u0027",
-      "order": 65,
-      "story_order": 64,
+      "story_order": 189,
       "title": "A carriage at Veresti",
       "place_ids": [
         "veresti"
@@ -1454,14 +1559,14 @@
       "locator": "Ch. 26",
       "refs": [
         "dr-ch26"
-      ]
+      ],
+      "order": 193
     },
     {
       "id": "scn-ev-pass-sunrise",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 66,
-      "story_order": 66,
+      "story_order": 194,
       "title": "Mina knows the way",
       "place_ids": [
         "borgo-pass",
@@ -1475,14 +1580,14 @@
       "refs": [
         "dr-ch27"
       ],
-      "place_id": "borgo-pass"
+      "place_id": "borgo-pass",
+      "order": 195
     },
     {
       "id": "scn-ev-ring-in-snow",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 67,
-      "story_order": 68,
+      "story_order": 197,
       "title": "The ring in the snow",
       "place_ids": [
         "holy-circle"
@@ -1495,14 +1600,14 @@
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
-      ]
+      ],
+      "order": 197
     },
     {
       "id": "scn-ev-rapids",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 68,
-      "story_order": 67,
+      "story_order": 195,
       "title": "The launch breaks in the rapids",
       "place_ids": [
         "sereth-bistritza"
@@ -1516,14 +1621,14 @@
       "refs": [
         "dr-ch26",
         "dr-ch27"
-      ]
+      ],
+      "order": 198
     },
     {
       "id": "scn-ev-szgany-dawn",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 69,
-      "story_order": 69,
+      "story_order": 198,
       "title": "The wagon leaves the river",
       "place_ids": [
         "strasba"
@@ -1531,19 +1636,20 @@
       "entity_ids": [
         "dr-seward",
         "quincey-morris",
-        "szgany"
+        "szgany",
+        "seward-morris-riders"
       ],
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
-      ]
+      ],
+      "order": 199
     },
     {
       "id": "scn-ev-chapel-tombs",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 70,
-      "story_order": 70,
+      "story_order": 199,
       "title": "Four tombs in the chapel",
       "place_ids": [
         "castle-chapel",
@@ -1553,20 +1659,23 @@
       ],
       "entity_ids": [
         "van-helsing",
-        "three-sisters"
+        "three-sisters",
+        "fair-vampire-bride",
+        "first-dark-sister",
+        "second-dark-sister"
       ],
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
       ],
-      "place_id": "castle-chapel"
+      "place_id": "castle-chapel",
+      "order": 200
     },
     {
       "id": "scn-ev-borgo-sunset",
       "work_id": "dracula",
       "unit": "u0028",
-      "order": 71,
-      "story_order": 71,
+      "story_order": 201,
       "title": "Sunset under the castle",
       "place_id": "sunset-hollow",
       "place_ids": [
@@ -1581,34 +1690,2901 @@
         "dr-seward",
         "arthur-holmwood",
         "count-dracula",
-        "szgany"
+        "szgany",
+        "szgany-wagon-leader",
+        "carpathian-pursuit-wolves"
       ],
       "locator": "Ch. 27",
       "refs": [
         "dr-ch27"
-      ]
+      ],
+      "order": 202
     },
     {
       "id": "scn-ev-closing-note",
       "work_id": "dracula",
       "unit": "u0029",
-      "order": 72,
-      "story_order": 72,
+      "story_order": 203,
       "title": "Seven years later: safe papers",
       "place_ids": [
-        "castle-dracula"
+        "castle-dracula",
+        "transylvania"
       ],
       "entity_ids": [
         "jonathan-harker",
         "mina-harker",
         "van-helsing",
         "dr-seward",
-        "arthur-holmwood"
+        "arthur-holmwood",
+        "quincey-harker"
       ],
       "locator": "Closing Note",
       "refs": [
         "dr-note"
-      ]
+      ],
+      "place_id": "castle-dracula",
+      "order": 204
+    },
+    {
+      "id": "scn-prefatory-note",
+      "work_id": "dracula",
+      "unit": "u0001",
+      "title": "Unsigned editorial preface to the dossier",
+      "no_place": "Editorial frame with no stated physical location.",
+      "entity_ids": [
+        "arranger-of-the-papers"
+      ],
+      "refs": [
+        "dr-pref"
+      ],
+      "locator": "Prefatory Note",
+      "order": 1,
+      "story_order": 204
+    },
+    {
+      "id": "scn-klausenburgh-hotel",
+      "work_id": "dracula",
+      "unit": "u0002",
+      "title": "Night at Klausenburgh and the train to Bistritz",
+      "place_id": "hotel-royale",
+      "place_ids": [
+        "hotel-royale",
+        "klausenburgh",
+        "bistritz"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1",
+      "order": 3,
+      "story_order": 3
+    },
+    {
+      "id": "scn-british-museum-research",
+      "work_id": "dracula",
+      "unit": "u0002",
+      "title": "British Museum research on Transylvania",
+      "place_id": "british-museum",
+      "place_ids": [
+        "british-museum"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1",
+      "order": 4,
+      "story_order": 1
+    },
+    {
+      "id": "scn-golden-krone-arrival",
+      "work_id": "dracula",
+      "unit": "u0002",
+      "title": "Dracula's welcome letter at the Golden Krone",
+      "place_id": "golden-krone-hotel",
+      "place_ids": [
+        "golden-krone-hotel"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "krone-landlady",
+        "krone-landlord"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1",
+      "order": 5,
+      "story_order": 4
+    },
+    {
+      "id": "scn-castle-morning-frame",
+      "work_id": "dracula",
+      "unit": "u0002",
+      "title": "Writing at the castle on the morning of 5 May",
+      "place_id": "castle-dracula",
+      "place_ids": [
+        "castle-dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1",
+      "order": 7,
+      "story_order": 10
+    },
+    {
+      "id": "scn-bistritz-coach-ride",
+      "work_id": "dracula",
+      "unit": "u0002",
+      "title": "The Bukovina diligence up to Borgo Pass",
+      "place_id": "borgo-pass",
+      "place_ids": [
+        "borgo-pass",
+        "mittel-land",
+        "bistritz"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "krone-landlady",
+        "bukovina-coach-driver",
+        "borgo-coach-passengers"
+      ],
+      "refs": [
+        "dr-ch01"
+      ],
+      "locator": "Ch. 1",
+      "order": 8,
+      "story_order": 6
+    },
+    {
+      "id": "scn-cockcrow-dismissal",
+      "work_id": "dracula",
+      "unit": "u0003",
+      "title": "All-night questioning cut short by cockcrow",
+      "place_id": "castle-supper-room",
+      "place_ids": [
+        "castle-supper-room",
+        "castle-bedroom"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch02"
+      ],
+      "locator": "Ch. 2",
+      "order": 13,
+      "story_order": 12
+    },
+    {
+      "id": "scn-dracula-no-servants",
+      "work_id": "dracula",
+      "unit": "u0004",
+      "title": "Deducing Dracula has no servants and drove the coach",
+      "place_id": "castle-dracula",
+      "place_ids": [
+        "castle-dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch03"
+      ],
+      "locator": "Ch. 3",
+      "order": 16,
+      "story_order": 15
+    },
+    {
+      "id": "scn-boyar-history-speech",
+      "work_id": "dracula",
+      "unit": "u0004",
+      "title": "Count Dracula recounts his Szekely bloodline",
+      "place_id": "castle-dracula",
+      "place_ids": [
+        "castle-dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch03"
+      ],
+      "locator": "Ch. 3",
+      "order": 17,
+      "story_order": 16
+    },
+    {
+      "id": "scn-one-month-stay-and-letters",
+      "work_id": "dracula",
+      "unit": "u0004",
+      "title": "Forced month's stay and four foreign letters",
+      "place_id": "castle-dracula",
+      "place_ids": [
+        "castle-dracula"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch03"
+      ],
+      "locator": "Ch. 3",
+      "order": 18,
+      "story_order": 17
+    },
+    {
+      "id": "scn-splintered-doorway",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Waking in bed and finding the splintered door",
+      "place_id": "castle-bedroom",
+      "place_ids": [
+        "castle-bedroom",
+        "castle-ladies-wing"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 21,
+      "story_order": 20
+    },
+    {
+      "id": "scn-szgany-letters-burned",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Szgany surrender Jonathan's letters to Dracula",
+      "place_id": "castle-library",
+      "place_ids": [
+        "castle-library",
+        "castle-bedroom",
+        "castle-courtyard"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula",
+        "szgany",
+        "szgany-letter-carrier"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 23,
+      "story_order": 22
+    },
+    {
+      "id": "scn-stolen-travel-clothes",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Travel papers and clothes vanish from Jonathan's room",
+      "place_id": "castle-bedroom",
+      "place_ids": [
+        "castle-bedroom"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 24,
+      "story_order": 23
+    },
+    {
+      "id": "scn-dracula-in-jonathans-clothes",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Dracula crawls out in Jonathan's clothes and moonbeam women gather",
+      "place_id": "castle-south-window",
+      "place_ids": [
+        "castle-south-window",
+        "castle-bedroom"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula",
+        "three-sisters"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 26,
+      "story_order": 32
+    },
+    {
+      "id": "scn-tomorrow-night-promise",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Dracula promises Jonathan to the sisters for tomorrow night",
+      "place_id": "castle-bedroom",
+      "place_ids": [
+        "castle-bedroom"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "count-dracula",
+        "three-sisters"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 30,
+      "story_order": 36
+    },
+    {
+      "id": "scn-dawn-door-locked",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Dawn escape blocked by the locked hall door",
+      "place_id": "castle-great-door",
+      "place_ids": [
+        "castle-great-door"
+      ],
+      "entity_ids": [
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 31,
+      "story_order": 37
+    },
+    {
+      "id": "scn-boxes-depart-final-climb",
+      "work_id": "dracula",
+      "unit": "u0005",
+      "title": "Boxes leave the castle; Jonathan resolves to scale the precipice",
+      "place_id": "castle-counts-room",
+      "place_ids": [
+        "castle-counts-room",
+        "castle-courtyard"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "szgany",
+        "slovak-boatmen"
+      ],
+      "refs": [
+        "dr-ch04"
+      ],
+      "locator": "Ch. 4",
+      "order": 33,
+      "story_order": 39
+    },
+    {
+      "id": "scn-mina-lucy-letters",
+      "work_id": "dracula",
+      "unit": "u0006",
+      "title": "Mina and Lucy exchange letters on shorthand and Arthur",
+      "place_id": "17-chatham-street",
+      "place_ids": [
+        "17-chatham-street"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch05"
+      ],
+      "locator": "Ch. 5",
+      "order": 34,
+      "story_order": 24
+    },
+    {
+      "id": "scn-suitors-dinner-invite",
+      "work_id": "dracula",
+      "unit": "u0006",
+      "title": "Quincey invites Arthur and Seward to toast Lucy's engagement",
+      "no_place": "Exchanged by letter and telegram with no sender address stated.",
+      "entity_ids": [
+        "quincey-morris",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch05"
+      ],
+      "locator": "Ch. 5",
+      "order": 37,
+      "story_order": 27
+    },
+    {
+      "id": "scn-renfield-fly-spider-sparrow",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Renfield progresses from flies and spiders to a sparrow",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 41,
+      "story_order": 28
+    },
+    {
+      "id": "scn-renfield-cat-and-sparrows",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Refused a cat, Renfield eats his sparrows raw",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 42,
+      "story_order": 29
+    },
+    {
+      "id": "scn-zoophagous-maniac-coined",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Seward coins 'zoöphagous maniac' from Renfield's ledger",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 43,
+      "story_order": 30
+    },
+    {
+      "id": "scn-lucy-sleepwalking-returns",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Jonathan's curt letter and Lucy's resumed sleepwalking",
+      "place_id": "whitby-mina-lucy-room",
+      "place_ids": [
+        "whitby-mina-lucy-room",
+        "whitby-crescent"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 44,
+      "story_order": 43
+    },
+    {
+      "id": "scn-lucy-hunts-key",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Jonathan's silence deepens as sleeping Lucy hunts the key",
+      "place_id": "whitby-mina-lucy-room",
+      "place_ids": [
+        "whitby-mina-lucy-room"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 45,
+      "story_order": 46
+    },
+    {
+      "id": "scn-swales-apology-and-ship",
+      "work_id": "dracula",
+      "unit": "u0007",
+      "title": "Swales senses death in the wind as a strange ship appears",
+      "place_id": "whitby",
+      "place_ids": [
+        "whitby"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "mr-swales"
+      ],
+      "refs": [
+        "dr-ch06"
+      ],
+      "locator": "Ch. 6",
+      "order": 46,
+      "story_order": 47
+    },
+    {
+      "id": "scn-dailygraph-demeter-inquest",
+      "work_id": "dracula",
+      "unit": "u0008",
+      "title": "Billington claims the earth-boxes and the Demeter log is translated",
+      "place_id": "whitby",
+      "place_ids": [
+        "whitby"
+      ],
+      "entity_ids": [
+        "dailygraph-correspondent",
+        "samuel-f-billington",
+        "whitby-russian-consul",
+        "russian-consuls-clerk"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7",
+      "order": 48,
+      "story_order": 54
+    },
+    {
+      "id": "scn-demeter-biscay-and-channel",
+      "work_id": "dracula",
+      "unit": "u0008",
+      "title": "The Demeter loses her crew across Biscay and the North Sea",
+      "place_id": "demeter",
+      "place_ids": [
+        "demeter",
+        "bay-of-biscay",
+        "english-channel",
+        "north-sea"
+      ],
+      "entity_ids": [
+        "demeter-captain",
+        "demeter-mate",
+        "demeter-second-mate",
+        "demeter-crew"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7",
+      "order": 51,
+      "story_order": 48
+    },
+    {
+      "id": "scn-mate-knife-and-hold",
+      "work_id": "dracula",
+      "unit": "u0008",
+      "title": "The mate reports his knife passed through empty air and opens the hold",
+      "place_id": "demeter-deck",
+      "place_ids": [
+        "demeter-deck"
+      ],
+      "entity_ids": [
+        "demeter-captain",
+        "demeter-mate"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7",
+      "order": 52,
+      "story_order": 49
+    },
+    {
+      "id": "scn-demeter-inquest-verdict",
+      "work_id": "dracula",
+      "unit": "u0008",
+      "title": "Open verdict at Whitby and plans for the captain's public funeral",
+      "place_id": "whitby",
+      "place_ids": [
+        "whitby"
+      ],
+      "entity_ids": [
+        "dailygraph-correspondent",
+        "whitby-boat-owners-captains"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7",
+      "order": 55,
+      "story_order": 55
+    },
+    {
+      "id": "scn-storm-night-sleepwalking",
+      "work_id": "dracula",
+      "unit": "u0008",
+      "title": "Lucy dresses twice in her sleep during the storm night",
+      "place_id": "whitby",
+      "place_ids": [
+        "whitby",
+        "whitby-harbour-basin"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch07"
+      ],
+      "locator": "Ch. 7",
+      "order": 56,
+      "story_order": 53
+    },
+    {
+      "id": "scn-robin-hoods-bay-walk",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Walk to Robin Hood's Bay and sleepy supper at the Crescent",
+      "place_id": "whitby-crescent",
+      "place_ids": [
+        "whitby-crescent"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 58,
+      "story_order": 57
+    },
+    {
+      "id": "scn-whitby-throat-pinpricks",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Two pin-pricks on Lucy's throat and restless nights at Whitby",
+      "place_id": "whitby-crescent",
+      "place_ids": [
+        "whitby-crescent",
+        "mulgrave-woods"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 64,
+      "story_order": 63
+    },
+    {
+      "id": "scn-mrs-westenra-heart-secret",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Mrs. Westenra confides her fatal heart weakness to Mina",
+      "place_id": "whitby-crescent",
+      "place_ids": [
+        "whitby-crescent"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 67,
+      "story_order": 67
+    },
+    {
+      "id": "scn-lucy-throat-wounds-widen",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Lucy faints by the open window; throat wounds widen",
+      "place_id": "whitby-crescent",
+      "place_ids": [
+        "whitby-crescent"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 68,
+      "story_order": 68
+    },
+    {
+      "id": "scn-carter-paterson-receipt",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Carter, Paterson & Co. confirm Carfax delivery and return balance",
+      "place_id": "london",
+      "place_ids": [
+        "london"
+      ],
+      "entity_ids": [
+        "carter-paterson"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 70,
+      "story_order": 74
+    },
+    {
+      "id": "scn-mina-receives-budapesth-news",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Mina receives word of Jonathan and prepares to leave for Buda-Pesth",
+      "place_id": "whitby-crescent",
+      "place_ids": [
+        "whitby-crescent"
+      ],
+      "entity_ids": [
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 72,
+      "story_order": 73
+    },
+    {
+      "id": "scn-sister-agatha-letter",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Sister Agatha writes from Buda-Pesth on Jonathan's brain fever",
+      "place_id": "buda-pesth-hospital",
+      "place_ids": [
+        "buda-pesth-hospital"
+      ],
+      "entity_ids": [
+        "sister-agatha"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 73,
+      "story_order": 64
+    },
+    {
+      "id": "scn-renfield-master-at-hand",
+      "work_id": "dracula",
+      "unit": "u0009",
+      "title": "Renfield announces the Master is at hand and scorns spiders",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch08"
+      ],
+      "locator": "Ch. 8",
+      "order": 74,
+      "story_order": 70
+    },
+    {
+      "id": "scn-budapesth-reunion",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Mina reaches Jonathan's sickroom and accepts his sealed diary",
+      "place_id": "buda-pesth-sickroom",
+      "place_ids": [
+        "buda-pesth-sickroom"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker",
+        "sister-agatha"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 76,
+      "story_order": 77
+    },
+    {
+      "id": "scn-renfield-waxing-waning",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Renfield cycles from daytime rage to moonrise calm and escapes again",
+      "place_id": "asylum-padded-room",
+      "place_ids": [
+        "asylum-padded-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "asylum-attendants"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 79,
+      "story_order": 75
+    },
+    {
+      "id": "scn-renfield-westward-bat",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Renfield calmed at Carfax chapel by a westward-flying bat",
+      "place_id": "carfax-chapel",
+      "place_ids": [
+        "carfax-chapel"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "asylum-attendants",
+        "carfax-westward-bat"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 80,
+      "story_order": 76
+    },
+    {
+      "id": "scn-hillingham-nightmares-begin",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Flapping at Lucy's Hillingham window and returning nightmares",
+      "place_id": "hillingham-lucy-room",
+      "place_ids": [
+        "hillingham-lucy-room",
+        "hillingham"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "arthur-holmwood",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 81,
+      "story_order": 79
+    },
+    {
+      "id": "scn-arthur-summons-seward",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Arthur begs Seward to examine Lucy and is called to Ring",
+      "place_id": "albemarle-hotel",
+      "place_ids": [
+        "albemarle-hotel"
+      ],
+      "entity_ids": [
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 82,
+      "story_order": 81
+    },
+    {
+      "id": "scn-seward-calls-van-helsing",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Seward finds normal blood and summons Van Helsing from Amsterdam",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "lucy-westenra",
+        "mrs-westenra",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 83,
+      "story_order": 82
+    },
+    {
+      "id": "scn-van-helsing-first-exam",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Van Helsing examines Lucy and diagnoses massive unexplained blood loss",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 84,
+      "story_order": 83
+    },
+    {
+      "id": "scn-renfield-noon-sunset-fits",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Renfield's noon and sunset paroxysms and discarded fly-box",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "asylum-attendants"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 85,
+      "story_order": 84
+    },
+    {
+      "id": "scn-seward-amsterdam-telegrams",
+      "work_id": "dracula",
+      "unit": "u0010",
+      "title": "Seward's Amsterdam telegrams report improvement then sudden relapse",
+      "place_id": "london",
+      "place_ids": [
+        "london"
+      ],
+      "entity_ids": [
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch09"
+      ],
+      "locator": "Ch. 9",
+      "order": 86,
+      "story_order": 85
+    },
+    {
+      "id": "scn-liverpool-street-meeting",
+      "work_id": "dracula",
+      "unit": "u0011",
+      "title": "Van Helsing's corn-growing parable at Liverpool Street",
+      "place_id": "liverpool-street-station",
+      "place_ids": [
+        "liverpool-street-station"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch10"
+      ],
+      "locator": "Ch. 10",
+      "order": 87,
+      "story_order": 86
+    },
+    {
+      "id": "scn-seward-watches-then-sleeps",
+      "work_id": "dracula",
+      "unit": "u0011",
+      "title": "Seward keeps one sleepless watch then yields to sleep in the next room",
+      "place_id": "hillingham-lucy-room",
+      "place_ids": [
+        "hillingham-lucy-room",
+        "sewards-asylum",
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "lucy-westenra",
+        "mrs-westenra",
+        "lucys-maid"
+      ],
+      "refs": [
+        "dr-ch10"
+      ],
+      "locator": "Ch. 10",
+      "order": 89,
+      "story_order": 88
+    },
+    {
+      "id": "scn-garlic-spell-hillingham",
+      "work_id": "dracula",
+      "unit": "u0011",
+      "title": "Van Helsing wards Lucy's bedroom with Haarlem garlic blossoms",
+      "place_id": "hillingham-lucy-room",
+      "place_ids": [
+        "hillingham-lucy-room",
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch10"
+      ],
+      "locator": "Ch. 10",
+      "order": 91,
+      "story_order": 90
+    },
+    {
+      "id": "scn-lucy-comforted-by-garlic",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Lucy welcomes sleep in garlic scent; Seward fetches Van Helsing",
+      "place_id": "berkeley-hotel",
+      "place_ids": [
+        "berkeley-hotel"
+      ],
+      "entity_ids": [
+        "lucy-westenra",
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 92,
+      "story_order": 91
+    },
+    {
+      "id": "scn-mrs-westenra-removes-garlic",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Mrs. Westenra confesses removing the garlic and opening the window",
+      "place_id": "hillingham-dining-room",
+      "place_ids": [
+        "hillingham-dining-room",
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "mrs-westenra"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 93,
+      "story_order": 92
+    },
+    {
+      "id": "scn-lucy-four-peaceful-days",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Lucy enjoys four peaceful nights with Haarlem garlic",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 95,
+      "story_order": 94
+    },
+    {
+      "id": "scn-bersicker-zoo-breakout",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Pall Mall Gazette reports grey wolf Bersicker's breakout and return",
+      "place_id": "thomas-bilders-cottage",
+      "place_ids": [
+        "thomas-bilders-cottage"
+      ],
+      "entity_ids": [
+        "pall-mall-interviewer",
+        "thomas-bilder",
+        "bersicker"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 96,
+      "story_order": 100
+    },
+    {
+      "id": "scn-renfield-knife-attack",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Renfield slashes Seward's wrist and licks blood from the carpet",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "asylum-attendants"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 97,
+      "story_order": 97
+    },
+    {
+      "id": "scn-misrouted-antwerp-telegram",
+      "work_id": "dracula",
+      "unit": "u0012",
+      "title": "Van Helsing's Antwerp warning is delayed 22 hours via Carfax, Sussex",
+      "place_id": "carfax",
+      "place_ids": [
+        "carfax"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch11"
+      ],
+      "locator": "Ch. 11",
+      "order": 98,
+      "story_order": 99
+    },
+    {
+      "id": "scn-hillingham-forced-entry",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Doctors saw into Hillingham; Quincey offers his blood",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham",
+        "hillingham-dining-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra",
+        "quincey-morris",
+        "hillingham-four-maids"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 100,
+      "story_order": 101
+    },
+    {
+      "id": "scn-lucy-tears-memo-and-arthur-arrives",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Lucy tears her memorandum asleep; sharpened teeth appear before Arthur arrives",
+      "place_id": "hillingham-lucy-death-chamber",
+      "place_ids": [
+        "hillingham-lucy-death-chamber",
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra",
+        "quincey-morris",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 102,
+      "story_order": 103
+    },
+    {
+      "id": "scn-hawkins-partnership-letter",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Mina writes to Lucy that Hawkins made Jonathan partner and heir",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker",
+        "peter-hawkins"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 103,
+      "story_order": 95
+    },
+    {
+      "id": "scn-renfield-attacks-carters",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Renfield attacks Harris & Sons carters hauling boxes from Carfax",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "patrick-hennessey",
+        "renfield",
+        "joseph-smollet",
+        "thomas-snelling",
+        "hardy",
+        "asylum-attendants"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 104,
+      "story_order": 104
+    },
+    {
+      "id": "scn-hawkins-death-letter",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Mina writes that Peter Hawkins died suddenly and will be buried in London",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 105,
+      "story_order": 96
+    },
+    {
+      "id": "scn-lucy-final-night-watch",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Bat buffets Lucy's window; throat wounds vanish at six o'clock",
+      "place_id": "hillingham-lucy-death-chamber",
+      "place_ids": [
+        "hillingham-lucy-death-chamber",
+        "hillingham-dining-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "arthur-holmwood",
+        "lucy-westenra"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 106,
+      "story_order": 105
+    },
+    {
+      "id": "scn-only-the-beginning",
+      "work_id": "dracula",
+      "unit": "u0013",
+      "title": "Van Helsing warns Lucy's death is only the beginning",
+      "place_id": "hillingham-lucy-death-chamber",
+      "place_ids": [
+        "hillingham-lucy-death-chamber",
+        "hillingham-drawing-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch12"
+      ],
+      "locator": "Ch. 12",
+      "order": 108,
+      "story_order": 107
+    },
+    {
+      "id": "scn-lucy-chapelle-ardente-and-knives",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Gold crucifix placed on Lucy; Van Helsing asks for post-mortem knives",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "urbane-undertaker",
+        "hillingham-passing-maid"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 109,
+      "story_order": 108
+    },
+    {
+      "id": "scn-gold-crucifix-stolen",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Van Helsing cancels the operation after the gold crucifix is stolen",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 110,
+      "story_order": 109
+    },
+    {
+      "id": "scn-westenra-will-and-arthur-farewell",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Arthur inherits the Westenra estate, bids Lucy farewell, and trusts Van Helsing with her papers",
+      "place_id": "hillingham",
+      "place_ids": [
+        "hillingham"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "mr-marquand",
+        "urbane-undertaker",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 111,
+      "story_order": 110
+    },
+    {
+      "id": "scn-exeter-train-frame",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Mina resumes her shorthand journal on the train back to Exeter",
+      "no_place": "Aboard the railway carriage from London to Exeter.",
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 112,
+      "story_order": 113
+    },
+    {
+      "id": "scn-hawkins-london-funeral",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Peter Hawkins's London funeral service",
+      "place_id": "london",
+      "place_ids": [
+        "london"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 113,
+      "story_order": 111
+    },
+    {
+      "id": "scn-van-helsing-burial-telegram",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Mina learns by telegram that Lucy and Mrs. Westenra are dead and buried",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 115,
+      "story_order": 114
+    },
+    {
+      "id": "scn-king-laugh-after-burial",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Lucy's Kingstead burial and Van Helsing's 'King Laugh' outburst",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum",
+        "westenra-tomb"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 116,
+      "story_order": 115
+    },
+    {
+      "id": "scn-bloofer-lady-gazette",
+      "work_id": "dracula",
+      "unit": "u0014",
+      "title": "Westminster Gazette reports Hampstead children lured by the 'bloofer lady'",
+      "place_id": "hampstead-heath",
+      "place_ids": [
+        "hampstead-heath",
+        "shooters-hill-hampstead"
+      ],
+      "entity_ids": [
+        "westminster-gazette"
+      ],
+      "refs": [
+        "dr-ch13"
+      ],
+      "locator": "Ch. 13",
+      "order": 117,
+      "story_order": 119
+    },
+    {
+      "id": "scn-mina-opens-sealed-diary",
+      "work_id": "dracula",
+      "unit": "u0015",
+      "title": "Mina unseals and transcribes Jonathan's journal and invites Van Helsing to Exeter",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14",
+      "order": 118,
+      "story_order": 116
+    },
+    {
+      "id": "scn-jonathan-journal-verified",
+      "work_id": "dracula",
+      "unit": "u0015",
+      "title": "Van Helsing verifies Jonathan's diary and Mina invites him to breakfast",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14",
+      "order": 120,
+      "story_order": 118
+    },
+    {
+      "id": "scn-jonathan-joins-van-helsing",
+      "work_id": "dracula",
+      "unit": "u0015",
+      "title": "Restored Jonathan joins Van Helsing, who turns white at the Westminster Gazette",
+      "place_id": "harker-house-exeter",
+      "place_ids": [
+        "harker-house-exeter",
+        "exeter"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14",
+      "order": 121,
+      "story_order": 120
+    },
+    {
+      "id": "scn-van-helsing-accuses-lucy",
+      "work_id": "dracula",
+      "unit": "u0015",
+      "title": "Van Helsing lectures Seward on open-mindedness and names Lucy as the attacker",
+      "place_id": "asylum-seward-room",
+      "place_ids": [
+        "asylum-seward-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch14"
+      ],
+      "locator": "Ch. 14",
+      "order": 122,
+      "story_order": 121
+    },
+    {
+      "id": "scn-north-hospital-child",
+      "work_id": "dracula",
+      "unit": "u0016",
+      "title": "Van Helsing and Seward inspect the Shooter's Hill child at North Hospital",
+      "place_id": "north-hospital",
+      "place_ids": [
+        "north-hospital"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "dr-vincent",
+        "shooters-hill-child"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15",
+      "order": 123,
+      "story_order": 122
+    },
+    {
+      "id": "scn-empty-lead-coffin",
+      "work_id": "dracula",
+      "unit": "u0016",
+      "title": "Lucy's lead coffin stands empty and a child is rescued in Kingstead churchyard",
+      "place_id": "westenra-tomb",
+      "place_ids": [
+        "westenra-tomb",
+        "kingstead",
+        "hampstead-heath"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra",
+        "churchyard-rescued-child"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15",
+      "order": 124,
+      "story_order": 123
+    },
+    {
+      "id": "scn-blooming-corpse-in-tomb",
+      "work_id": "dracula",
+      "unit": "u0016",
+      "title": "Lucy lies radiantly fresh in the sunlit coffin; Van Helsing defers staking for Arthur",
+      "place_id": "westenra-tomb",
+      "place_ids": [
+        "westenra-tomb"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "lucy-westenra",
+        "kingstead-sexton"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15",
+      "order": 125,
+      "story_order": 124
+    },
+    {
+      "id": "scn-van-helsing-vigil-note-and-doubts",
+      "work_id": "dracula",
+      "unit": "u0016",
+      "title": "Van Helsing's undelivered vigil testament and Seward's renewed doubts",
+      "place_id": "berkeley-hotel",
+      "place_ids": [
+        "berkeley-hotel",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15",
+      "order": 126,
+      "story_order": 125
+    },
+    {
+      "id": "scn-persuading-arthur-and-quincey",
+      "work_id": "dracula",
+      "unit": "u0016",
+      "title": "Van Helsing persuades outraged Arthur and trusting Quincey to visit Kingstead",
+      "place_id": "berkeley-hotel",
+      "place_ids": [
+        "berkeley-hotel"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch15"
+      ],
+      "locator": "Ch. 15",
+      "order": 127,
+      "story_order": 126
+    },
+    {
+      "id": "scn-host-seals-tomb",
+      "work_id": "dracula",
+      "unit": "u0017",
+      "title": "Four men find the coffin empty; Van Helsing seals the tomb with the Host",
+      "place_id": "westenra-tomb",
+      "place_ids": [
+        "westenra-tomb",
+        "kingstead"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16",
+      "order": 128,
+      "story_order": 127
+    },
+    {
+      "id": "scn-return-to-kingstead-noon",
+      "work_id": "dracula",
+      "unit": "u0017",
+      "title": "Dressed in black, the four men return to Kingstead with Van Helsing's bag",
+      "place_id": "kingstead",
+      "place_ids": [
+        "kingstead",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris",
+        "van-helsing",
+        "kingstead-sexton"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16",
+      "order": 130,
+      "story_order": 129
+    },
+    {
+      "id": "scn-kingstead-oath-of-four",
+      "work_id": "dracula",
+      "unit": "u0017",
+      "title": "The four men clasp hands at Kingstead pledging to hunt the author of Lucy's doom",
+      "place_id": "kingstead",
+      "place_ids": [
+        "kingstead"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch16"
+      ],
+      "locator": "Ch. 16",
+      "order": 132,
+      "story_order": 131
+    },
+    {
+      "id": "scn-seward-meets-mina-at-paddington",
+      "work_id": "dracula",
+      "unit": "u0018",
+      "title": "Van Helsing hands Seward the Harkers' diaries; Seward meets Mina at Paddington",
+      "place_id": "paddington-station",
+      "place_ids": [
+        "paddington-station",
+        "berkeley-hotel",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch17"
+      ],
+      "locator": "Ch. 17",
+      "order": 133,
+      "story_order": 133
+    },
+    {
+      "id": "scn-mina-transcribes-phonograph",
+      "work_id": "dracula",
+      "unit": "u0018",
+      "title": "Mina transcribes Seward's wax phonograph cylinders in three manifold copies",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch17"
+      ],
+      "locator": "Ch. 17",
+      "order": 134,
+      "story_order": 134
+    },
+    {
+      "id": "scn-jonathan-asylum-and-renfield-calm",
+      "work_id": "dracula",
+      "unit": "u0018",
+      "title": "Jonathan arrives at Purfleet; Carfax is identified next door and Renfield grows eerily calm",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum",
+        "asylum-renfield-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "jonathan-harker",
+        "mina-harker",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch17"
+      ],
+      "locator": "Ch. 17",
+      "order": 135,
+      "story_order": 135
+    },
+    {
+      "id": "scn-jonathan-whitby-and-carter-paterson",
+      "work_id": "dracula",
+      "unit": "u0018",
+      "title": "Jonathan traces all fifty earth-boxes from Whitby through King's Cross to Carfax",
+      "place_id": "carter-patersons-central-office",
+      "place_ids": [
+        "carter-patersons-central-office",
+        "whitby",
+        "kings-cross-station"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "samuel-f-billington",
+        "billington-junior",
+        "carter-paterson-teaming-men"
+      ],
+      "refs": [
+        "dr-ch17"
+      ],
+      "locator": "Ch. 17",
+      "order": 136,
+      "story_order": 132
+    },
+    {
+      "id": "scn-mina-visits-renfield",
+      "work_id": "dracula",
+      "unit": "u0019",
+      "title": "Mina visits Renfield, who speaks philosophically and urges her not to stay",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "mina-harker",
+        "arthur-holmwood",
+        "quincey-morris",
+        "renfield"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18",
+      "order": 138,
+      "story_order": 137
+    },
+    {
+      "id": "scn-van-helsing-arrives-purfleet",
+      "work_id": "dracula",
+      "unit": "u0019",
+      "title": "Van Helsing arrives at Purfleet, learns Carfax is next door, and resolves to exclude Mina",
+      "place_id": "purfleet-station",
+      "place_ids": [
+        "purfleet-station",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18",
+      "order": 139,
+      "story_order": 138
+    },
+    {
+      "id": "scn-council-of-six-vampire-lore",
+      "work_id": "dracula",
+      "unit": "u0019",
+      "title": "The Council of Six swear a compact as Van Helsing expounds vampire lore and Voivode Dracula",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "mina-harker",
+        "jonathan-harker",
+        "arthur-holmwood",
+        "dr-seward",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch18"
+      ],
+      "locator": "Ch. 18",
+      "order": 140,
+      "story_order": 139
+    },
+    {
+      "id": "scn-carfax-entry-and-equipment",
+      "work_id": "dracula",
+      "unit": "u0020",
+      "title": "Van Helsing arms the five men on Carfax porch and Seward picks the rusty lock",
+      "place_id": "carfax-hall",
+      "place_ids": [
+        "carfax-hall",
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "quincey-morris",
+        "dr-seward",
+        "arthur-holmwood",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch19"
+      ],
+      "locator": "Ch. 19",
+      "order": 143,
+      "story_order": 142
+    },
+    {
+      "id": "scn-mina-pale-and-van-helsing-renfield",
+      "work_id": "dracula",
+      "unit": "u0020",
+      "title": "Pale Mina wakes in terror; sullen Renfield curses Van Helsing at noon",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room",
+        "asylum-seward-bedroom",
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch19"
+      ],
+      "locator": "Ch. 19",
+      "order": 145,
+      "story_order": 146
+    },
+    {
+      "id": "scn-renfield-blesses-mina-and-opiate",
+      "work_id": "dracula",
+      "unit": "u0020",
+      "title": "Renfield gently blesses Mina before Seward gives her an opiate draught",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "renfield",
+        "jonathan-harker",
+        "dr-seward",
+        "van-helsing",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch19"
+      ],
+      "locator": "Ch. 19",
+      "order": 147,
+      "story_order": 151
+    },
+    {
+      "id": "scn-smollet-walworth-clues",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Jonathan tracks Joseph Smollet in Walworth and traces twelve boxes and Sam Bloxam",
+      "place_id": "joseph-smollets-home",
+      "place_ids": [
+        "joseph-smollets-home",
+        "thomas-snellings-house",
+        "asylum-harkers-room"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "thomas-snelling",
+        "thomas-snellings-wife",
+        "joseph-smollet",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 148,
+      "story_order": 148
+    },
+    {
+      "id": "scn-bloxam-and-piccadilly-house",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Sam Bloxam leads Jonathan to the empty Piccadilly mansion and Mitchell, Sons, & Candy",
+      "place_id": "cross-angel-street-warehouse",
+      "place_ids": [
+        "cross-angel-street-warehouse",
+        "mews-behind-piccadilly",
+        "mitchell-sons-candys-office",
+        "london-piccadilly"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "dr-seward",
+        "sam-bloxam",
+        "mitchell-sons-agent"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 149,
+      "story_order": 149
+    },
+    {
+      "id": "scn-study-burglary-council",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Men weigh the risk of Piccadilly burglary and await Mitchell's morning letter",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study",
+        "sewards-asylum",
+        "asylum-harkers-room"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 150,
+      "story_order": 150
+    },
+    {
+      "id": "scn-renfield-enoch-and-word-taboo",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Renfield likens himself to Enoch, avoids 'drink', and alerts Seward to Dracula's visit",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "asylum-attendants",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 151,
+      "story_order": 147
+    },
+    {
+      "id": "scn-count-de-ville-letter-and-watch",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Mitchell's letter names Count de Ville; Renfield's wild yell shatters the night",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "mitchell-sons-candy",
+        "dr-seward",
+        "renfield",
+        "jonathan-harker",
+        "van-helsing",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 152,
+      "story_order": 152
+    },
+    {
+      "id": "scn-simmons-reports-renfield-blood",
+      "work_id": "dracula",
+      "unit": "u0021",
+      "title": "Attendant Simmons reports Renfield lying face down in blood",
+      "place_id": "asylum-seward-room",
+      "place_ids": [
+        "asylum-seward-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "simmons"
+      ],
+      "refs": [
+        "dr-ch20"
+      ],
+      "locator": "Ch. 20",
+      "order": 153,
+      "story_order": 153
+    },
+    {
+      "id": "scn-renfield-trephining",
+      "work_id": "dracula",
+      "unit": "u0022",
+      "title": "Van Helsing trephines Renfield's fractured skull to restore speech",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "renfield",
+        "simmons",
+        "van-helsing",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch21"
+      ],
+      "locator": "Ch. 21",
+      "order": 155,
+      "story_order": 154
+    },
+    {
+      "id": "scn-renfield-confession",
+      "work_id": "dracula",
+      "unit": "u0022",
+      "title": "Dying Renfield confesses inviting Dracula in and fighting the mist for Mina",
+      "place_id": "asylum-renfield-room",
+      "place_ids": [
+        "asylum-renfield-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "renfield",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch21"
+      ],
+      "locator": "Ch. 21",
+      "order": 156,
+      "story_order": 155
+    },
+    {
+      "id": "scn-fire-and-renfield-dead",
+      "work_id": "dracula",
+      "unit": "u0022",
+      "title": "Dracula burns the study dossier, kills Renfield, and flies west as a bat",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room",
+        "asylum-study",
+        "asylum-renfield-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "mina-harker",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch21"
+      ],
+      "locator": "Ch. 21",
+      "order": 158,
+      "story_order": 157
+    },
+    {
+      "id": "scn-minas-blood-baptism-account",
+      "work_id": "dracula",
+      "unit": "u0022",
+      "title": "Mina recounts Dracula's forced blood exchange as Jonathan's hair turns white",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "mina-harker",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch21"
+      ],
+      "locator": "Ch. 21",
+      "order": 159,
+      "story_order": 158
+    },
+    {
+      "id": "scn-dawn-council-openness-with-mina",
+      "work_id": "dracula",
+      "unit": "u0023",
+      "title": "The six pledge full openness with Mina and plan the daytime box raid",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch22"
+      ],
+      "locator": "Ch. 22",
+      "order": 160,
+      "story_order": 159
+    },
+    {
+      "id": "scn-piccadilly-eight-boxes",
+      "work_id": "dracula",
+      "unit": "u0023",
+      "title": "Locksmith opens 347 Piccadilly; eight of nine boxes sterilised and one is missing",
+      "place_id": "london-piccadilly",
+      "place_ids": [
+        "london-piccadilly",
+        "purfleet-station",
+        "green-park"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood",
+        "quincey-morris",
+        "mina-harker",
+        "piccadilly-locksmith"
+      ],
+      "refs": [
+        "dr-ch22"
+      ],
+      "locator": "Ch. 22",
+      "order": 163,
+      "story_order": 162
+    },
+    {
+      "id": "scn-piccadilly-ambush-and-escape",
+      "work_id": "dracula",
+      "unit": "u0024",
+      "title": "Ambush at 347 Piccadilly: Dracula dodges Jonathan's Kukri, grabs gold, and escapes",
+      "place_id": "london-piccadilly",
+      "place_ids": [
+        "london-piccadilly"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "arthur-holmwood",
+        "quincey-morris",
+        "count-dracula"
+      ],
+      "refs": [
+        "dr-ch23"
+      ],
+      "locator": "Ch. 23",
+      "order": 164,
+      "story_order": 163
+    },
+    {
+      "id": "scn-mina-pity-and-corridor-watch",
+      "work_id": "dracula",
+      "unit": "u0024",
+      "title": "Mina pleads for pity on Dracula's soul; Quincey keeps corridor watch",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room",
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "mina-harker",
+        "arthur-holmwood",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch23"
+      ],
+      "locator": "Ch. 23",
+      "order": 165,
+      "story_order": 164
+    },
+    {
+      "id": "scn-mina-faints-at-mortality-warning",
+      "work_id": "dracula",
+      "unit": "u0024",
+      "title": "Van Helsing warns Mina that time favors the centuries-old Count; she faints",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch23"
+      ],
+      "locator": "Ch. 23",
+      "order": 167,
+      "story_order": 166
+    },
+    {
+      "id": "scn-doolittles-wharf-report",
+      "work_id": "dracula",
+      "unit": "u0025",
+      "title": "Hunters trace Dracula's box to the Czarina Catherine bound for Varna",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum",
+        "doolittles-wharf"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "arthur-holmwood",
+        "dr-seward",
+        "quincey-morris",
+        "jonathan-harker",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24",
+      "order": 168,
+      "story_order": 167
+    },
+    {
+      "id": "scn-seward-van-helsing-fear-link",
+      "work_id": "dracula",
+      "unit": "u0025",
+      "title": "Van Helsing and Seward fear Dracula can read Mina's mind and resolve to exclude her",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "dr-seward",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24",
+      "order": 169,
+      "story_order": 168
+    },
+    {
+      "id": "scn-varna-overland-plan",
+      "work_id": "dracula",
+      "unit": "u0025",
+      "title": "Mina excuses herself as the men plan the overland race to Varna with Winchesters",
+      "place_id": "asylum-study",
+      "place_ids": [
+        "asylum-study"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "quincey-morris",
+        "arthur-holmwood",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24",
+      "order": 170,
+      "story_order": 169
+    },
+    {
+      "id": "scn-mina-binds-jonathan-silence",
+      "work_id": "dracula",
+      "unit": "u0025",
+      "title": "Mina binds Jonathan by oath to tell her nothing of their plans",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24",
+      "order": 171,
+      "story_order": 170
+    },
+    {
+      "id": "scn-mina-insists-on-pursuit",
+      "work_id": "dracula",
+      "unit": "u0025",
+      "title": "Mina insists on joining the Varna expedition for mutual safety and hypnotic aid",
+      "place_id": "asylum-harkers-room",
+      "place_ids": [
+        "asylum-harkers-room",
+        "asylum-van-helsing-room"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "mina-harker",
+        "van-helsing",
+        "arthur-holmwood",
+        "dr-seward",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch24"
+      ],
+      "locator": "Ch. 24",
+      "order": 172,
+      "story_order": 171
+    },
+    {
+      "id": "scn-minas-burial-oath",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Mina binds all five men to kill her if she turns and has Jonathan read the Burial Service",
+      "place_id": "sewards-asylum",
+      "place_ids": [
+        "sewards-asylum"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "mina-harker",
+        "jonathan-harker",
+        "van-helsing",
+        "quincey-morris",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 174,
+      "story_order": 173
+    },
+    {
+      "id": "scn-varna-wait-and-dardanelles-wire",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Lloyd's wires that the Czarina Catherine cleared the Dardanelles",
+      "place_id": "varna",
+      "place_ids": [
+        "varna"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "rufus-smith",
+        "dr-seward"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 176,
+      "story_order": 175
+    },
+    {
+      "id": "scn-varna-noon-lethargy",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Jonathan whets his Kukri while Mina falls into an unwakable noon lethargy",
+      "place_id": "varna",
+      "place_ids": [
+        "varna"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 177,
+      "story_order": 176
+    },
+    {
+      "id": "scn-varna-overdue-ship-anxiety",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Ship overdue amid Black Sea fogs; Van Helsing fears Dracula is escaping",
+      "place_id": "varna",
+      "place_ids": [
+        "varna"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "van-helsing",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 178,
+      "story_order": 177
+    },
+    {
+      "id": "scn-dracula-probed-minas-mind",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Van Helsing deduces Dracula probed Mina's mind at noon and severed his link",
+      "place_id": "varna",
+      "place_ids": [
+        "varna"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 180,
+      "story_order": 179
+    },
+    {
+      "id": "scn-mina-deduces-danube-retreat",
+      "work_id": "dracula",
+      "unit": "u0026",
+      "title": "Mina classifies Dracula's criminal child-brain and deduces his Danube retreat",
+      "place_id": "varna",
+      "place_ids": [
+        "varna"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "dr-seward",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch25"
+      ],
+      "locator": "Ch. 25",
+      "order": 181,
+      "story_order": 180
+    },
+    {
+      "id": "scn-galatz-train-trances-oct28-29",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Mina's sunset and dawn trances track Dracula leaving his box near shore",
+      "no_place": "Begins at Varna before departure and continues aboard the delayed Galatz train.",
+      "entity_ids": [
+        "dr-seward",
+        "mina-harker",
+        "van-helsing",
+        "quincey-morris",
+        "jonathan-harker"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 182,
+      "story_order": 181
+    },
+    {
+      "id": "scn-galatz-train-trances-oct29-30",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Resisting hypnosis on the train, Mina hears wolves, swirling water, and cattle before Galatz",
+      "no_place": "Aboard the moving train from Bucharest to Galatz.",
+      "entity_ids": [
+        "dr-seward",
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 183,
+      "story_order": 182
+    },
+    {
+      "id": "scn-galatz-arrival-and-donelson",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Captain Donelson recounts the Czarina Catherine's fog-driven run and Hildesheim's receipt",
+      "place_id": "czarina-catherine",
+      "place_ids": [
+        "czarina-catherine",
+        "galatz-hotel"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "quincey-morris",
+        "arthur-holmwood",
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "mackenzie-steinkoff",
+        "capt-donelson"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 184,
+      "story_order": 183
+    },
+    {
+      "id": "scn-hildesheim-burgen-strasse",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Immanuel Hildesheim reveals Mr. de Ville's pre-dawn order and delivery to Skinsky",
+      "place_id": "burgen-strasse-16",
+      "place_ids": [
+        "burgen-strasse-16"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "immanuel-hildesheim"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 185,
+      "story_order": 184
+    },
+    {
+      "id": "scn-skinsky-found-murdered",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Petrof Skinsky is found murdered inside St. Peter's churchyard wall",
+      "place_id": "galatz",
+      "place_ids": [
+        "galatz",
+        "churchyard-of-st-peter"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "skinskys-landlord",
+        "galatz-local-women"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 186,
+      "story_order": 185
+    },
+    {
+      "id": "scn-galatz-hotel-reconfidence",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Hunters restore Mina to full confidence and she studies the Galatz papers and maps",
+      "place_id": "galatz-hotel",
+      "place_ids": [
+        "galatz-hotel"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 187,
+      "story_order": 186
+    },
+    {
+      "id": "scn-mina-river-memorandum",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Mina's memorandum proves Dracula is ascending the Sereth and Bistritza by boat",
+      "place_id": "galatz-hotel",
+      "place_ids": [
+        "galatz-hotel"
+      ],
+      "entity_ids": [
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 188,
+      "story_order": 187
+    },
+    {
+      "id": "scn-launch-ascends-sereth",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Jonathan and Arthur steam up the Sereth through freezing dark",
+      "place_id": "steam-launch",
+      "place_ids": [
+        "steam-launch",
+        "sereth-bistritza"
+      ],
+      "entity_ids": [
+        "jonathan-harker",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 190,
+      "story_order": 190
+    },
+    {
+      "id": "scn-riders-follow-bank-to-fundu",
+      "work_id": "dracula",
+      "unit": "u0027",
+      "title": "Seward and Morris reach Fundu and hear the launch struck trouble at the rapids",
+      "place_id": "fundu",
+      "place_ids": [
+        "fundu"
+      ],
+      "entity_ids": [
+        "dr-seward",
+        "quincey-morris"
+      ],
+      "refs": [
+        "dr-ch26"
+      ],
+      "locator": "Ch. 26",
+      "order": 192,
+      "story_order": 192
+    },
+    {
+      "id": "scn-moldavia-carriage-ascent",
+      "work_id": "dracula",
+      "unit": "u0028",
+      "title": "Mina and Van Helsing drive four-in-hand across Moldavia toward Borgo Pass",
+      "place_id": "moldavia",
+      "place_ids": [
+        "moldavia"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing",
+        "first-house-woman-moldavia"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27",
+      "order": 194,
+      "story_order": 193
+    },
+    {
+      "id": "scn-castle-crest-sighting",
+      "work_id": "dracula",
+      "unit": "u0028",
+      "title": "Van Helsing sights Castle Dracula atop the hill crest under a low sun",
+      "place_id": "borgo-by-road",
+      "place_ids": [
+        "borgo-by-road"
+      ],
+      "entity_ids": [
+        "van-helsing",
+        "mina-harker"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27",
+      "order": 196,
+      "story_order": 196
+    },
+    {
+      "id": "scn-descent-to-sunset-hollow",
+      "work_id": "dracula",
+      "unit": "u0028",
+      "title": "Mina and Van Helsing descend to a rock hollow and watch all three prongs converge on the Szgany wagon",
+      "place_id": "sunset-hollow",
+      "place_ids": [
+        "sunset-hollow",
+        "holy-circle"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "van-helsing"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27",
+      "order": 201,
+      "story_order": 200
+    },
+    {
+      "id": "scn-quincey-morris-dies",
+      "work_id": "dracula",
+      "unit": "u0028",
+      "title": "Mina's scar vanishes as Quincey Morris dies smiling",
+      "place_id": "sunset-hollow",
+      "place_ids": [
+        "sunset-hollow"
+      ],
+      "entity_ids": [
+        "mina-harker",
+        "quincey-morris",
+        "jonathan-harker",
+        "van-helsing",
+        "dr-seward",
+        "arthur-holmwood"
+      ],
+      "refs": [
+        "dr-ch27"
+      ],
+      "locator": "Ch. 27",
+      "order": 203,
+      "story_order": 202
     }
   ]
 }
