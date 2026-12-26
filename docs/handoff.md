@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
 3. Take the Coldfire books and Gene Wolfe through the new process. **Coldfire and four Wolfe books done. The Solar Cycle has begun.**
 4. A second review from cold, of the process and of what it made. **Not begun.**
-5. All of Malazan, 31 volumes. **Extracted, nothing read yet.**
+5. Malazan, updated 26 December 2026. **31 volumes extracted.** The [first reading](algorithm.md#1--read) of *Gardens of the Moon* is complete. Next comes *Deadhouse Gates*.
 
 ## What each book has
 
@@ -31,7 +31,7 @@ The best visual companions to these books that anybody has made: every fact read
 | Wuthering Heights | the same | 5 of 5 accepted | yes, new |
 | The War of the Worlds | the same | 5 drawn, none accepted in its present state | no |
 | The Solar Cycle, 12 volumes | 31 of 329 chapters read | 6 old sheets, none judged | no |
-| Malazan, 31 volumes | text extracted and proved | old sheets, none judged | no |
+| Malazan, 31 volumes available | *Gardens of the Moon* read in 38 jobs, including two parts of chapter 9. Name resolution and public sourcing still to come. | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`. By the owner’s decision the three older books join it as soon as their pictures are accepted, before their chapters are read again.
@@ -53,7 +53,7 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 | 5 | Resolve and source the Solar Cycle | careful | 12 volumes | no research job is open |
 | 6 | Choose, draw and judge the Solar Cycle | eyes | about 10 to 14 sheets | the group is on the site |
 | 7 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
-| 8 | Read Malazan, volume by volume in reading order | **any** | 910 jobs, 6.3 million words | |
+| 8 | Read the remaining Malazan volumes in reading order, starting with *Deadhouse Gates* | **any** | 872 reading jobs, 6.1 million words | all `read` and `join` jobs pass |
 | 9 | Resolve, source, choose, draw and judge Malazan, one arc at a time | careful, then eyes | 31 volumes | |
 
 **Steps 3, 4 and 8 need no eye for pictures and no knowledge of this repository.** They can run at any time, beside each other and beside the drawing, with as many hands as there are. Step 8 need not wait for step 7 if readers are free: a chapter that has been read well stays read.
