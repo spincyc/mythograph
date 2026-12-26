@@ -330,6 +330,241 @@
         "wh-ch30",
         "wh-res-sanger"
       ]
+    },
+    {
+      "id": "cust-nellys-note",
+      "item_name": "Nelly Dean's Note to Cathy",
+      "category": "letters",
+      "origin_locator": "Ch. 31, ¶2",
+      "final_state": "Read eagerly by Cathy beside the window once Hareton softens and tosses it back to her",
+      "transitions": [
+        {
+          "from": {
+            "id": "nelly-dean",
+            "label": "Nelly Dean"
+          },
+          "to": {
+            "id": "mr-lockwood",
+            "label": "Mr. Lockwood"
+          },
+          "event": "entrusted for delivery",
+          "scene_id": "scn-wh-note-and-burned-books",
+          "note": "Before Lockwood rides up to give notice, Nelly asks him to slip a small note into young Cathy's hand.",
+          "refs": [
+            "wh-ch31"
+          ],
+          "locator": "Ch. 31"
+        },
+        {
+          "from": {
+            "id": "mr-lockwood",
+            "label": "Mr. Lockwood"
+          },
+          "to": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "event": "dropped onto her lap",
+          "scene_id": "scn-wh-note-and-burned-books",
+          "note": "Lockwood drops the note discreetly onto Cathy's knee by the window, and she flings it away aloud.",
+          "refs": [
+            "wh-ch31"
+          ],
+          "locator": "Ch. 31"
+        },
+        {
+          "from": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "to": {
+            "id": "hareton-earnshaw",
+            "label": "Hareton"
+          },
+          "event": "seized for Heathcliff",
+          "scene_id": "scn-wh-note-and-burned-books",
+          "note": "Hareton snatches the note before Cathy can recover it and pockets it so Heathcliff will inspect it first.",
+          "refs": [
+            "wh-ch31"
+          ],
+          "locator": "Ch. 31"
+        },
+        {
+          "from": {
+            "id": "hareton-earnshaw",
+            "label": "Hareton"
+          },
+          "to": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "event": "returned in pity",
+          "scene_id": "scn-wh-note-and-burned-books",
+          "note": "Seeing Cathy turn away to wipe quiet tears, Hareton pulls the letter back out and flings it down beside her.",
+          "refs": [
+            "wh-ch31"
+          ],
+          "locator": "Ch. 31"
+        }
+      ],
+      "refs": [
+        "wh-ch31"
+      ]
+    },
+    {
+      "id": "cust-cathys-gold-locket",
+      "item_name": "Cathy's Hinged Gold Portrait Case",
+      "category": "keepsake",
+      "origin_locator": "Ch. 28, ¶19",
+      "final_state": "Broken apart: Heathcliff keeps her mother's portrait while Cathy gathers the crushed fragments of Edgar's",
+      "transitions": [
+        {
+          "from": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "to": {
+            "id": "linton-heathcliff",
+            "label": "Linton"
+          },
+          "event": "hinges snapped and divided",
+          "scene_id": "scn-wh-zillah-frees-nelly-locket",
+          "note": "Trying to bribe Linton for her prison key, Cathy snaps the gold case in two, yielding her mother's miniature while hiding Edgar's.",
+          "refs": [
+            "wh-ch28"
+          ],
+          "locator": "Ch. 28"
+        },
+        {
+          "from": {
+            "id": "linton-heathcliff",
+            "label": "Linton"
+          },
+          "to": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "event": "seized by Heathcliff",
+          "scene_id": "scn-wh-zillah-frees-nelly-locket",
+          "note": "Called in by Linton's shrieks, Heathcliff takes the half holding Catherine Earnshaw's young portrait for himself.",
+          "refs": [
+            "wh-ch28"
+          ],
+          "locator": "Ch. 28"
+        },
+        {
+          "from": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "to": {
+            "label": "Crushed beneath his heel",
+            "kind": "group"
+          },
+          "event": "Edgar's portrait stamped to pieces",
+          "scene_id": "scn-wh-zillah-frees-nelly-locket",
+          "note": "When Cathy refuses to yield Edgar's miniature, Heathcliff strikes her down, wrenches it from her chain, and crushes it underfoot.",
+          "refs": [
+            "wh-ch28"
+          ],
+          "locator": "Ch. 28"
+        }
+      ],
+      "refs": [
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "cust-hindleys-colt",
+      "item_name": "Hindley's Fair-Bought Colt",
+      "category": "animal",
+      "origin_locator": "Ch. 4, ¶43",
+      "final_state": "Claimed by Heathcliff and moved into his own stall after blackmailing Hindley",
+      "transitions": [
+        {
+          "from": {
+            "id": "old-mr-earnshaw",
+            "label": "Old Mr. Earnshaw"
+          },
+          "to": {
+            "id": "hindley-earnshaw",
+            "label": "Hindley"
+          },
+          "event": "bought at the parish fair",
+          "scene_id": "scn-ev-05",
+          "note": "Old Mr. Earnshaw buys two colts at the parish fair and gives the remaining one to Hindley after Heathcliff picks first.",
+          "refs": [
+            "wh-ch04"
+          ],
+          "locator": "Ch. 4"
+        },
+        {
+          "from": {
+            "id": "hindley-earnshaw",
+            "label": "Hindley"
+          },
+          "to": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "event": "surrendered under blackmail",
+          "scene_id": "scn-wh-colt-exchange",
+          "note": "When Heathcliff's colt goes lame, he threatens to report Hindley's beatings unless they swap horses, and shifts the sound colt to his stall.",
+          "refs": [
+            "wh-ch04"
+          ],
+          "locator": "Ch. 4"
+        }
+      ],
+      "refs": [
+        "wh-ch04"
+      ]
+    },
+    {
+      "id": "cust-cathys-pony-minny",
+      "item_name": "Catherine's Pony Minny",
+      "category": "animal",
+      "origin_locator": "Ch. 22, ¶35",
+      "final_state": "Ordered sent over to Wuthering Heights by Heathcliff while Cathy is compelled to walk there on foot",
+      "transitions": [
+        {
+          "from": {
+            "id": "cathy-linton",
+            "label": "Cathy"
+          },
+          "to": {
+            "id": "linton-heathcliff",
+            "label": "Linton"
+          },
+          "event": "claimed under coverture",
+          "scene_id": "scn-wh-zillah-frees-nelly-locket",
+          "note": "When captive Cathy offers her pony Minny alongside her books and birds for the chamber key, Linton declares the pony is already his.",
+          "refs": [
+            "wh-ch28"
+          ],
+          "locator": "Ch. 28"
+        },
+        {
+          "from": {
+            "id": "linton-heathcliff",
+            "label": "Linton"
+          },
+          "to": {
+            "id": "heathcliff",
+            "label": "Heathcliff"
+          },
+          "event": "ordered sent to the Heights",
+          "scene_id": "scn-ev-51",
+          "note": "Leading Cathy away from Thrushcross Grange on foot, Heathcliff tells Nelly to send the pony over the next day and denies Cathy its use at Wuthering Heights.",
+          "refs": [
+            "wh-ch29"
+          ],
+          "locator": "Ch. 29"
+        }
+      ],
+      "refs": [
+        "wh-ch29"
+      ]
     }
   ],
   "epistemic_threads": [
@@ -402,6 +637,664 @@
         "wh-ch34"
       ],
       "certainty": "disputed"
+    },
+    {
+      "id": "rd-heathcliffs-three-year-absence-and-fortune",
+      "title": "Where did Heathcliff go for three years, and how did he grow rich?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9; Ch. 10",
+      "payoff_locator": "Never settled",
+      "surface_claim": "After fleeing Wuthering Heights during the midnight thunderstorm, Heathcliff vanishes for three years and reappears polished, tall, and wealthy; Nelly guesses he went to Gimmerton, Joseph assumes a bog-hole, and Lockwood jokes about the Continent, America, or highway robbery.",
+      "textual_evidence": "The novel never fills in those three years. Heathcliff refuses to say where he lived or where his money came from, leaving both his gentlemanly poise and the funds that later buy out Hindley's mortgage completely unexplained.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch09",
+        "wh-ch10"
+      ]
+    },
+    {
+      "id": "rd-heathcliffs-unseen-vision-and-final-change",
+      "title": "What unseen presence transfixes Heathcliff in his final days?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 29; Ch. 31; Ch. 33; Ch. 34",
+      "payoff_locator": "Never settled",
+      "surface_claim": "At first Joseph mistakes Heathcliff's nightly groaning for pangs of conscience, while Nelly watches him stare past living faces at an empty spot two yards away with mingled longing and anguish.",
+      "textual_evidence": "Heathcliff insists an approaching change fills his whole mind and tracks an unseen figure so intensely that Nelly glances behind her in dread; yet she sees nothing at all, calling it a monomania of grief and leaving open whether Catherine's spirit appears to him or obsession has consumed his mind.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch29",
+        "wh-ch31",
+        "wh-ch33",
+        "wh-ch34"
+      ]
+    },
+    {
+      "id": "rd-what-killed-heathcliff",
+      "title": "Did Heathcliff starve himself on purpose, or did obsession kill him?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 32; Ch. 33; Ch. 34",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Nelly first withholds the manner of Heathcliff's strange end, and Dr. Kenneth stands baffled beside the corpse because Nelly conceals that Heathcliff took no food for four days.",
+      "textual_evidence": "Heathcliff explicitly denies trying to starve himself and Nelly believes his fasting came involuntarily from his strange preoccupation, yet he keeps pushing away meals, locks the doctor out of his room, and dies rain-drenched beside an open lattice.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch32",
+        "wh-ch33",
+        "wh-ch34"
+      ]
+    },
+    {
+      "id": "rd-was-catherines-corpse-really-preserved",
+      "title": "Was Catherine Earnshaw's face still preserved eighteen years after burial?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 3; Ch. 29",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Heathcliff tells Nelly that when he paid the sexton to uncover Catherine Earnshaw's coffin beside Edgar's new grave, her features remained intact until the outside air reached them.",
+      "textual_evidence": "Neither Nelly nor the silent sexton confirms Heathcliff's claim, yet Lockwood's remark back in Ch. 3 that the peaty swamp around Gimmerton Kirk is known to embalm buried bodies quietly offers a natural ground for preservation without proving it.",
+      "certainty": "inferred",
+      "refs": [
+        "wh-ch03",
+        "wh-ch29"
+      ]
+    },
+    {
+      "id": "rd-is-heathcliff-human-or-a-fiend",
+      "title": "Is Heathcliff a warped mortal man or something inhuman?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13; Ch. 17",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Isabella refuses to spell out every cruelty Heathcliff commits while asking whether he is a man, madman, or devil, and even Nelly briefly wonders late in the book if he is a ghoul or vampire.",
+      "textual_evidence": "Isabella insists Heathcliff is a lying fiend rather than a human being, and Nelly shudders at his unearthly gaze in his final days; yet Nelly reminds Isabella that he is mortal, recalls nursing him as a neglected boy, and rebukes her own superstitious fancy as nonsense.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch13",
+        "wh-ch17"
+      ]
+    },
+    {
+      "id": "rd-is-catherine-earnshaw-at-peace-after",
+      "title": "Does Catherine Earnshaw find peace after death?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 15; Ch. 16",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Beside her deathbed Heathcliff cries that she will rest while he suffers in hell, yet Catherine moans back that she will not be at peace; afterward Nelly looks at her calm corpse and asks Lockwood whether such people are happy in the other world.",
+      "textual_evidence": "Lockwood ducks Nelly's heterodox question and Nelly withdraws her hopeful feeling in cold reflection, leaving Catherine's state after death unresolved between the stillness of her dead face, her vow of restlessness, and the later moorland sightings.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch15",
+        "wh-ch16"
+      ]
+    },
+    {
+      "id": "rd-who-are-the-three-catherines-and",
+      "title": "Who is young Mrs. Heathcliff, and whose three names are scratched on the sill?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 2; Ch. 3; Ch. 4; Ch. 8; Ch. 14; Ch. 18",
+      "payoff_locator": "Ch. 4",
+      "surface_claim": "Lockwood mistakes the sharp young Mrs. Heathcliff at Wuthering Heights for Heathcliff's wife, then finds three Catherine surnames—Earnshaw, Heathcliff, and Linton—carved along the oak-bed window ledge.",
+      "textual_evidence": "The ledge carvings belong to elder Catherine Earnshaw, who married Edgar Linton and died in 1784; the young Mrs. Heathcliff Lockwood meets in 1801 is her daughter, Cathy Linton, forced by Heathcliff to marry his dying son Linton Heathcliff.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch02",
+        "wh-ch03",
+        "wh-ch04",
+        "wh-ch08",
+        "wh-ch14",
+        "wh-ch18"
+      ]
+    },
+    {
+      "id": "rd-who-is-hareton-earnshaw-and-why",
+      "title": "Who is the coarse young man at Wuthering Heights, and why cannot he read?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 2; Ch. 9; Ch. 11; Ch. 18",
+      "payoff_locator": "Ch. 4",
+      "surface_claim": "Lockwood cannot tell whether the rough, proud young man in rustic dress at Wuthering Heights is a servant or Heathcliff's son, and wonders why he bears the same name carved over the 1500 doorway.",
+      "textual_evidence": "Hareton Earnshaw is Hindley's son, elder Catherine's nephew, and the true heir to Wuthering Heights; after taking Hindley's land for mortgage debt, Heathcliff drove away the curate and raised Hareton in deliberate ignorance as an unpaid farm hand.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch02",
+        "wh-ch09",
+        "wh-ch11",
+        "wh-ch18"
+      ]
+    },
+    {
+      "id": "rd-why-catherines-eyes-disarm-heathcliff",
+      "title": "Why do Hareton's and young Cathy's eyes suddenly halt Heathcliff's revenge?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 27; Ch. 31; Ch. 33",
+      "payoff_locator": "Ch. 33",
+      "surface_claim": "Raising his hand to strike young Cathy or glaring across the hearth at Hareton, Heathcliff stops dead as if struck by an unseen memory and loses all appetite to carry through his vengeance.",
+      "textual_evidence": "Both cousins inherited elder Catherine Earnshaw's dark eyes, and Hareton's growing mind sharpens his resemblance both to her and to Heathcliff's own degraded youth, turning Heathcliff's household into a tormenting mirror that collapses his will to destroy them.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch27",
+        "wh-ch31",
+        "wh-ch33"
+      ]
+    },
+    {
+      "id": "rd-how-heathcliff-seized-wuthering-heights",
+      "title": "How did Heathcliff take Wuthering Heights from Hindley?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 10; Ch. 13; Ch. 33",
+      "payoff_locator": "Ch. 17",
+      "surface_claim": "Heathcliff claims he lodges at Wuthering Heights out of fondness for his old home and closeness to Thrushcross Grange, a mild excuse that clashes sharply with his earlier vows of payback against Hindley.",
+      "textual_evidence": "While professing friendly terms, Heathcliff sits up gambling and drinking with reckless Hindley night after night, lending him cash against parcel after parcel of land until Hindley dies mortgaged to the last yard and Heathcliff owns the estate.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch10",
+        "wh-ch13",
+        "wh-ch33"
+      ]
+    },
+    {
+      "id": "rd-why-did-mr-green-delay-edgars",
+      "title": "Did urgent village business really keep Mr. Green from changing Edgar's will?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 28",
+      "payoff_locator": "Ch. 28",
+      "surface_claim": "When dying Edgar sends urgently to Gimmerton so Mr. Green can put young Cathy's fortune safely in trust, word comes back that the lawyer is tied up with village business.",
+      "textual_evidence": "Mr. Green had already sold himself to Heathcliff, deliberately stalled Edgar's messenger, went up to Wuthering Heights for instructions, and arrived at Thrushcross Grange only after Edgar breathed his last, blocking the revised will.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "rd-how-did-heathcliff-acquire-thrushcross-grange",
+      "title": "How did Heathcliff obtain Thrushcross Grange, and would his claim hold up in law?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13; Ch. 20; Ch. 21; Ch. 29; Ch. 30",
+      "payoff_locator": "Never settled",
+      "surface_claim": "While Catherine Earnshaw is pregnant, Nelly hopes a son will keep Thrushcross Grange out of a stranger's grip; instead, after Edgar and minor Linton die in quick succession, Heathcliff walks in as landlord of the whole estate.",
+      "textual_evidence": "Old Mr. Linton's entail sends the land past young Cathy to Isabella's son Linton, who is coerced or coaxed into leaving all moveables to Heathcliff by will; because minor Linton cannot legally devise real estate, Heathcliff simply claims the land anyway in right of his dead wife and son while destitute Cathy lacks funds or counsel to test his title.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch13",
+        "wh-ch20",
+        "wh-ch21",
+        "wh-ch29",
+        "wh-ch30"
+      ]
+    },
+    {
+      "id": "rd-why-did-heathcliff-let-thrushcross-grange",
+      "title": "Why did Heathcliff rent Thrushcross Grange to Lockwood instead of living there?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 1; Ch. 13",
+      "payoff_locator": "Ch. 4",
+      "surface_claim": "Lockwood hears that Heathcliff once entertained unspecified plans for Thrushcross Grange, and Nelly had hoped her master would move down into the comfortable valley house.",
+      "textual_evidence": "Heathcliff had surveyed the estate carefully years before seizing it, yet his growing avarice makes him seize a reliable tenant to pocket a few extra hundred pounds of rent rather than occupy the Grange himself.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch01",
+        "wh-ch13"
+      ]
+    },
+    {
+      "id": "rd-did-catherine-truly-love-edgar-or",
+      "title": "Did Catherine Earnshaw truly love Edgar Linton, or only Heathcliff?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9; Ch. 14; Ch. 23",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Catherine insists she loves Edgar and tells Nelly that Heathcliff does not know what being in love means, while later Isabella defends Catherine and Edgar's warm affection.",
+      "textual_evidence": "Under Nelly's probing in Ch. 9 Catherine admits she loves Edgar for his youth, looks, and wealth, compares that feeling to passing woodland leaves beside Heathcliff's eternal rock beneath, and declares herself one being with Heathcliff—leaving readers divided over how deeply her love for Edgar ever ran.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch09",
+        "wh-ch14",
+        "wh-ch23"
+      ]
+    },
+    {
+      "id": "rd-what-was-catherines-unheard-dream",
+      "title": "What was the life-altering dream Catherine Earnshaw was stopped from telling?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9",
+      "payoff_locator": "Never settled",
+      "surface_claim": "In the Wuthering Heights kitchen Catherine begins to recount a dream that soaked through her mind like wine through water, only for superstitious Nelly to cut her off in terror of bad omens.",
+      "textual_evidence": "Because Nelly refuses to listen, Catherine never tells that first dream; instead she switches straight to her second vision of weeping to be flung out of heaven back onto the heath, leaving the original dream permanently unspoken.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "rd-was-catherines-breakdown-staged-or-fatal",
+      "title": "Was Catherine Earnshaw's collapse a staged fit or a fatal brain fever?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 11; Ch. 12; Ch. 13",
+      "payoff_locator": "Never settled",
+      "surface_claim": "After Edgar's ultimatum, Catherine vows to break his heart by breaking her own, and Nelly whispers that she is only acting even as Catherine turns ghastly pale with blood on her lips.",
+      "textual_evidence": "Catherine begins her fast in furious defiance, yet three locked days without food plunge her into unmistakable delirium—tearing her pillow, failing to know her own mirror image, and hallucinating lights—which Dr. Kenneth diagnoses as a perilous brain fever that wrecks her health.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch11",
+        "wh-ch12",
+        "wh-ch13"
+      ]
+    },
+    {
+      "id": "rd-who-was-to-blame-for-catherines",
+      "title": "Who was to blame for Catherine Earnshaw's death?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 11; Ch. 15; Ch. 21",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Each member of the triangle shifts guilt during Catherine's final decline: Catherine cries that both Edgar and Heathcliff have broken her heart before excusing Heathcliff moments later.",
+      "textual_evidence": "Edgar quietly blames Heathcliff as her destroyer, Nelly faults Catherine's own ungovernable pride alongside Heathcliff's intrusion, and Heathcliff counters that Catherine murdered her own heart by marrying Edgar—leaving culpability fiercely contested.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch11",
+        "wh-ch15",
+        "wh-ch21"
+      ]
+    },
+    {
+      "id": "rd-how-did-heathcliff-know-catherine-was",
+      "title": "How did Heathcliff already know Catherine had died before Nelly reached him?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 16",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Stealing out at dawn after Catherine Earnshaw dies at two in the morning, Nelly finds Heathcliff drenched in dew beside an ash-tree in Thrushcross Park, and he speaks first to say she is dead.",
+      "textual_evidence": "Nelly guesses he might have heard the messenger galloping to Gimmerton or watched bedroom lights moving and outer doors opening at the Grange, yet Heathcliff offers no explanation and the text leaves his eerie foreknowledge unsettled.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch16"
+      ]
+    },
+    {
+      "id": "rd-whose-light-hair-was-in-catherines",
+      "title": "Whose curl of light hair did Heathcliff throw out of Catherine's locket?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 16",
+      "payoff_locator": "Never settled",
+      "surface_claim": "When Heathcliff opens the gold locket round dead Catherine Earnshaw's neck, he flings out a curl of light hair tied with silver thread without the scene ever naming its owner.",
+      "textual_evidence": "Every detail points unmistakably to Catherine's fair-haired husband Edgar Linton, whom Heathcliff detests and whose lock Nelly quietly rescues from the floor to twist together with Heathcliff's dark curl before shutting the locket.",
+      "certainty": "inferred",
+      "refs": [
+        "wh-ch16"
+      ]
+    },
+    {
+      "id": "rd-why-did-heathcliff-marry-isabella-linton",
+      "title": "Did Heathcliff feel anything for Isabella, or marry her solely for revenge?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 10; Ch. 11; Ch. 14",
+      "payoff_locator": "Ch. 14",
+      "surface_claim": "Infatuated Isabella convinces herself that Heathcliff hides an honourable romantic heart beneath his grim exterior and dismisses Catherine's and Nelly's blunt warnings as spite.",
+      "textual_evidence": "Heathcliff quietly checks whether Isabella stands to inherit Thrushcross Grange, mocks her illusions to her face, and marries her purely to torment her as Edgar's proxy and capture leverage over the Linton estate.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch10",
+        "wh-ch11",
+        "wh-ch14"
+      ]
+    },
+    {
+      "id": "rd-what-abuse-and-escape-attempt-did",
+      "title": "What cruelties and thwarted escape did Isabella keep silent about?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 13; Ch. 14",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Isabella's brief wedding note pairs stiff formality with a desperate pencilled apology, and her Ch. 13 letter stops short of spelling out Heathcliff's language and habitual treatment.",
+      "textual_evidence": "In Ch. 14 Isabella tells Nelly she once tried to take Heathcliff at his word and leave him, yet dares not repeat the attempt or speak a word of what happened to Edgar; the novel never discloses the details of that failed escape or his private cruelties.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch13",
+        "wh-ch14"
+      ]
+    },
+    {
+      "id": "rd-was-isabella-free-to-leave-heathcliff",
+      "title": "Was Isabella truly free to leave Heathcliff whenever she pleased?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 14; Ch. 20; Ch. 23",
+      "payoff_locator": "Ch. 17",
+      "surface_claim": "Before Nelly in Ch. 14, Heathcliff airily claims he keeps strictly within the law and that Isabella may walk away whenever she wishes; years later young Linton wonders why his mother left his father at all.",
+      "textual_evidence": "The moment Isabella defies him, Heathcliff asserts a husband's legal custody and thrusts her out of the room; terrified by her failed first escape, she only gets free by running four miles through snow after he flings a dinner-knife at her head, and never even tells Linton he has a living father.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch14",
+        "wh-ch20",
+        "wh-ch23"
+      ]
+    },
+    {
+      "id": "rd-is-nelly-dean-an-impartial-narrator",
+      "title": "Is Nelly Dean the steady, impartial witness Lockwood assumes she is?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 4; Ch. 5; Ch. 8; Ch. 10; Ch. 15; Ch. 16; Ch. 18",
+      "payoff_locator": "Ch. 18",
+      "surface_claim": "Lockwood praises Mrs. Dean as a plain, sensible gossip telling an unvarnished tale from memory, yet her fierce hostility toward Heathcliff colours the story from its opening pages.",
+      "textual_evidence": "Nelly openly admits hating boy Heathcliff, disliking adolescent Catherine, favouring Edgar, feeling relief as Catherine nears death, and relying on village hearsay for long stretches at Wuthering Heights—showing how partisan a narrator she truly is.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch04",
+        "wh-ch05",
+        "wh-ch08",
+        "wh-ch10",
+        "wh-ch15",
+        "wh-ch16",
+        "wh-ch18"
+      ]
+    },
+    {
+      "id": "rd-did-nellys-lies-and-meddling-cause",
+      "title": "Did Nelly Dean's omissions and meddling help trigger Catherine's tragedy?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9; Ch. 10; Ch. 11; Ch. 12; Ch. 14; Ch. 15; Ch. 27",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Again and again Nelly withholds crucial facts—saying Heathcliff merely walked to the barn when he fled, alerting Edgar to the kitchen quarrel, telling fasting Catherine that Edgar sits calmly reading, and letting Heathcliff in on Sunday.",
+      "textual_evidence": "In one dark moment Nelly feels herself almost worse than Heathcliff for hiding what he overheard behind the settle, yet looking back she defends her evasions as duty, prudence, or coercion, leaving readers split on how far her meddling drove the catastrophe.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch09",
+        "wh-ch10",
+        "wh-ch11",
+        "wh-ch12",
+        "wh-ch14",
+        "wh-ch15",
+        "wh-ch27"
+      ]
+    },
+    {
+      "id": "rd-how-did-nellys-silence-leave-edgar",
+      "title": "How did Nelly's repeated silences leave Edgar blind to Heathcliff's marriage trap?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 18; Ch. 21; Ch. 23; Ch. 24; Ch. 25; Ch. 26; Ch. 27; Ch. 28",
+      "payoff_locator": "Ch. 28",
+      "surface_claim": "Fearing she might lose her housekeeper's place, Nelly persuades thirteen-year-old Cathy to hide her first ride to Wuthering Heights from Edgar, starting a chain of protective omissions.",
+      "textual_evidence": "Nelly burns Linton's secret letters without telling Edgar, edits out Linton's spite and Hareton's roughness when Cathy's rides are discovered, and hides dying Linton's terror to spare her frail master—leaving Edgar believing a match with Linton would safeguard Cathy right up to her capture.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch18",
+        "wh-ch21",
+        "wh-ch23",
+        "wh-ch24",
+        "wh-ch25",
+        "wh-ch26",
+        "wh-ch27",
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "rd-is-lockwood-a-reliable-observer-and",
+      "title": "Can Lockwood's judgment as observer and editor of Nelly's tale be trusted?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 1; Ch. 2; Ch. 4; Ch. 7; Ch. 15; Ch. 31; Ch. 32",
+      "payoff_locator": "Ch. 32",
+      "surface_claim": "Lockwood prides himself on keen psychological insight, mistaking Heathcliff's surly hostility for shy kinship and fancying himself a romantic recluse.",
+      "textual_evidence": "He blunders over every household relationship at Wuthering Heights, boasts of driving a coastal admirer away through icy vanity, excuses Hareton striking Cathy, hears Nelly puncture his notions of rural simplicity, and freely admits abridging parts of Nelly's history.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch01",
+        "wh-ch02",
+        "wh-ch04",
+        "wh-ch07",
+        "wh-ch15",
+        "wh-ch31",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "rd-how-do-frame-leaks-and-omitted",
+      "title": "How do the 1801–1802 frame and Nelly's skipped intervals leak ahead of the plot?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 4; Ch. 5; Ch. 7; Ch. 8; Ch. 9; Ch. 10; Ch. 16; Ch. 17; Ch. 18; Ch. 25",
+      "payoff_locator": "Ch. 25",
+      "surface_claim": "Lockwood's opening visits drop the reader straight into 1801, and Nelly's fireside telling pauses for midnight clocks, illness, and attempts to jump years at a single leap.",
+      "textual_evidence": "Because the thirty-year history is told orally inside 1801–1802, present-tense slips reveal Heathcliff still alive while casual asides disclose Edgar's and Isabella's deaths and stripped portraits long before Nelly's chronology catches up.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch04",
+        "wh-ch05",
+        "wh-ch07",
+        "wh-ch08",
+        "wh-ch09",
+        "wh-ch10",
+        "wh-ch16",
+        "wh-ch17",
+        "wh-ch18",
+        "wh-ch25"
+      ]
+    },
+    {
+      "id": "rd-timeline-discrepancies-in-isabellas-courtship-and",
+      "title": "Why do the day-by-day dates around Isabella's quarrel and elopement clash?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 10; Ch. 12",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Nelly dates the library exposure the day after Isabella's outburst, yet inside that very scene Catherine tells Heathcliff that Isabella raged at her 'this morning'.",
+      "textual_evidence": "A similar slip marks the elopement: Dr. Kenneth reports Isabella promised 'last night' to flee at her next meeting right before Nelly discovers her chamber already empty and pieces together a midnight forge sighting through fourth-hand gossip, leaving the exact day sequence tangled.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch10",
+        "wh-ch12"
+      ]
+    },
+    {
+      "id": "rd-was-lintons-courtship-genuine-or-coerced",
+      "title": "Was Linton Heathcliff's courtship genuine affection or scripted by Heathcliff?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 21; Ch. 22; Ch. 24; Ch. 25; Ch. 26; Ch. 27; Ch. 28; Ch. 29",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Heathcliff tells Nelly he wants Cathy and Linton married purely to prevent family quarrels, while Cathy treasures Linton's affectionate letters and weeping pleas.",
+      "textual_evidence": "Nelly detects older, sharper phrasing stitched into Linton's boyish notes and discovers Heathcliff terrorized his dying son into luring Cathy through the door; yet Cathy believes Linton's remorse, Nelly thinks he genuinely craved her company, and Heathcliff's boast that Linton despised her rests on Heathcliff's word alone.",
+      "certainty": "disputed",
+      "refs": [
+        "wh-ch21",
+        "wh-ch22",
+        "wh-ch24",
+        "wh-ch25",
+        "wh-ch26",
+        "wh-ch27",
+        "wh-ch28",
+        "wh-ch29"
+      ]
+    },
+    {
+      "id": "rd-was-linton-dying-all-along-and",
+      "title": "Was Linton fatally ill throughout the courtship, and how did Edgar miss it?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 19; Ch. 21; Ch. 22; Ch. 23; Ch. 25; Ch. 26; Ch. 27; Ch. 30",
+      "payoff_locator": "Ch. 25",
+      "surface_claim": "When Edgar fetches twelve-year-old Linton north, he hopes careful nursing will strengthen the pale boy, while Nelly fears he will never survive at Wuthering Heights.",
+      "textual_evidence": "Heathcliff privately doubts Linton will reach eighteen and bars every doctor from the farm; under his father's threats, dying Linton writes upbeat letters and insists he is mending even while gasping for breath, hiding how near death he is until weeks after the wedding.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch19",
+        "wh-ch21",
+        "wh-ch22",
+        "wh-ch23",
+        "wh-ch25",
+        "wh-ch26",
+        "wh-ch27",
+        "wh-ch30"
+      ]
+    },
+    {
+      "id": "rd-what-happened-during-catherines-imprisonment-and",
+      "title": "What happened to young Cathy during Nelly's four-day lockup, and how did she escape?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 27; Ch. 28",
+      "payoff_locator": "Ch. 28",
+      "surface_claim": "Once Heathcliff drags Cathy out of Zillah's locked room at seven in the morning, Nelly sees nothing of her for four days while Heathcliff spreads a rumour that both women drowned in Blackhorse Marsh.",
+      "textual_evidence": "Heathcliff forces Cathy to marry Linton, turns away armed Grange servants by claiming she is unwell, and locks her upstairs after crushing Edgar's portrait; desperate to reach her dying father, Cathy frightens Linton into fetching the key and slips out her mother's old oak-bed window down a fir-tree before dawn.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch27",
+        "wh-ch28"
+      ]
+    },
+    {
+      "id": "rd-why-did-hareton-teach-himself-to",
+      "title": "Did Hareton learn his letters and hide Cathy's books out of spite or wounded pride?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 24; Ch. 30; Ch. 31; Ch. 32",
+      "payoff_locator": "Ch. 31",
+      "surface_claim": "When Cathy catches Hareton struggling over the 1500 lintel and later discovers her missing volumes tucked in his room, she accuses him of hoarding them out of sullen malice.",
+      "textual_evidence": "Lockwood watches Hareton fling the books onto the fire in bitter mortification and sees that shame at Cathy's mockery—and a shy hope of earning her respect—drove his secret self-teaching, a rift healed once Cathy apologizes and wraps a book as her peace offering.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch24",
+        "wh-ch30",
+        "wh-ch31",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "rd-who-was-hindleys-secret-bride-frances",
+      "title": "Who was Hindley's secret bride Frances before their marriage?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Returning for old Mr. Earnshaw's funeral, Hindley astounds the parish by bringing home a wife nobody has ever heard of.",
+      "textual_evidence": "Nelly notes that Hindley never reveals where Frances was born or who her people were, guessing she had neither fortune nor family name to satisfy his father—and the novel keeps her origins wholly blank.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch06"
+      ]
+    },
+    {
+      "id": "rd-did-frances-earnshaw-only-have-a",
+      "title": "Was Frances Earnshaw merely recovering from a brief fever, as Hindley claimed?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 6; Ch. 8",
+      "payoff_locator": "Ch. 8",
+      "surface_claim": "Frances climbs stairs breathless, coughs troublesomely, and weeps in dread of death at the old master's funeral, yet young Nelly fails to recognize what the signs foretell and Hindley furiously calls it a passing fever.",
+      "textual_evidence": "Dr. Kenneth diagnoses fatal consumption after Hareton's birth, and Frances dies abruptly in Hindley's arms during a mild coughing fit, shattering Hindley's denial and triggering his lifelong descent into drink.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch06",
+        "wh-ch08"
+      ]
+    },
+    {
+      "id": "rd-what-illness-killed-isabella-and-edgar",
+      "title": "What slow illness carried off both Isabella and Edgar Linton?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 18; Ch. 22; Ch. 25",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Nelly admits she never learned the exact name of the malady that killed Isabella in the south, and later remarks that Edgar appears to fade from the same slow, incurable ailment.",
+      "textual_evidence": "Both siblings decline gradually after colds or lingering fevers—Isabella dying around age thirty-one and Edgar sinking steadily through his final autumn and summer—yet the book never assigns a medical name to their shared complaint.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch18",
+        "wh-ch22",
+        "wh-ch25"
+      ]
+    },
+    {
+      "id": "rd-how-did-heathcliff-always-get-intelligence",
+      "title": "How did Heathcliff always learn secret news from Thrushcross Grange?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 17; Ch. 19; Ch. 24",
+      "payoff_locator": "Never settled",
+      "surface_claim": "Even when Nelly flatly refuses to tell him where Isabella lives, Heathcliff quickly learns her southern address, the birth of Linton, the exact night Edgar brings the boy home, and private words spoken at the Grange.",
+      "textual_evidence": "Nelly can only suppose other Grange servants leaked Isabella's whereabouts and suspects hidden informers later, yet the novel never identifies who fed Heathcliff his steady intelligence.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch17",
+        "wh-ch19",
+        "wh-ch24"
+      ]
+    },
+    {
+      "id": "rd-why-did-heathcliff-suddenly-summon-nelly",
+      "title": "Why did Heathcliff abruptly summon Nelly Dean to Wuthering Heights?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 32",
+      "payoff_locator": "Never settled",
+      "surface_claim": "After refusing for months to let Nelly live with young Cathy, Heathcliff suddenly orders her up to Wuthering Heights once Zillah leaves, offering almost no reason beyond saying he is tired of seeing Cathy.",
+      "textual_evidence": "Though he gives no fuller explanation on the spot, his later confession that Cathy's and Hareton's eyes stab him with relentless reminders of dead Catherine implies he brought Nelly over mainly to keep young Cathy out of his daily sight.",
+      "certainty": "inferred",
+      "refs": [
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "rd-how-did-young-catherine-conduct-her",
+      "title": "How did young Cathy pull off secret nightly rides to Wuthering Heights?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 23; Ch. 24",
+      "payoff_locator": "Ch. 24",
+      "surface_claim": "During Nelly's three-week winter illness, Cathy comes upstairs every evening with wind-reddened cheeks and pink fingers that Nelly innocently blames on a hot library fire.",
+      "textual_evidence": "Once Edgar retires early and bedridden Nelly needs nothing after six, Cathy bribes the groom Michael with books to unlock the park gate and saddle Minny, riding to Wuthering Heights almost every evening until Nelly catches her slipping home by moonlight.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch23",
+        "wh-ch24"
+      ]
+    },
+    {
+      "id": "rd-did-young-catherine-bewitch-joseph-and",
+      "title": "Does young Cathy really practice the Black Art against Joseph and Hareton?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 2; Ch. 32",
+      "payoff_locator": "Ch. 2",
+      "surface_claim": "In Ch. 2 bitter young Mrs. Heathcliff brandishes a dark volume to threaten superstitious Joseph with wax effigies, and in Ch. 32 Joseph groans that she has bewitched Hareton.",
+      "textual_evidence": "Cathy is merely teasing Joseph out of bleak misery with an ordinary book, and the spell Joseph later denounces over his Bible is nothing more sinister than Cathy teaching Hareton to read while Nelly sings a dance tune.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch02",
+        "wh-ch32"
+      ]
+    },
+    {
+      "id": "rd-was-zillahs-account-of-catherine-at",
+      "title": "Is Zillah's account of young Cathy's cold pride at Wuthering Heights fair?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 30",
+      "payoff_locator": "Ch. 30",
+      "surface_claim": "Turned away from the door by Joseph's excuses, Nelly can only learn how widowed Cathy fared during Linton's death from Zillah out on the moor.",
+      "textual_evidence": "Nelly explicitly warns Lockwood that Zillah is narrow-minded, selfish, and actively hostile to Cathy ever since Zillah obeyed Heathcliff's ban on showing the desolate girl the slightest kindness—skewing Zillah's harsh portrait.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch30"
+      ]
+    },
+    {
+      "id": "rd-deception-and-spying-in-edgars-courtship",
+      "title": "How did mutual scheming by Catherine and Nelly paradoxically seal Edgar's proposal?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 8; Ch. 9",
+      "payoff_locator": "Ch. 8",
+      "surface_claim": "Catherine tells Heathcliff nobody is expected in the rain while secretly expecting Edgar, and Nelly pretends to be busy dusting in the room under Hindley's quiet instructions.",
+      "textual_evidence": "Catherine lies about pinching Nelly and strikes Edgar before storming in tears, while Nelly leaves the door ajar hoping Catherine's outburst will drive Edgar away—yet peeking back through the window makes Edgar hurry indoors and confess his love.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch08",
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "rd-did-heathcliff-regret-saving-toddler-hareton",
+      "title": "Did Heathcliff truly regret instinctively catching falling toddler Hareton?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 9",
+      "payoff_locator": "Never settled",
+      "surface_claim": "When drunken Hindley lets toddler Hareton slip over the stair rail, Heathcliff catches the child by sheer reflex below and stares up at Hindley with a blank, stricken look.",
+      "textual_evidence": "Nelly reads intense anguish into Heathcliff's silent face—believing he felt like a miser who threw away a winning lottery ticket and might have dashed Hareton's brains out in the dark—yet Heathcliff speaks no word, leaving his inner feeling purely Nelly's interpretation.",
+      "certainty": "canonical",
+      "refs": [
+        "wh-ch09"
+      ]
+    },
+    {
+      "id": "rd-was-childhood-heathcliff-really-unvindictive",
+      "title": "Was boy Heathcliff really as unvindictive as Nelly first thought?",
+      "kind": "riddle",
+      "planted_locator": "Ch. 4; Ch. 5",
+      "payoff_locator": "Ch. 4",
+      "surface_claim": "Young Heathcliff endures Hindley's beatings without crying out and even lets Nelly attribute his iron-weight bruises to Hindley's colt so he can claim the horse.",
+      "textual_evidence": "Nelly openly confesses she misread his silence completely: beneath that stoic front he was already nursing the cold, patient grudge that later ruins Hindley and captures both estates.",
+      "certainty": "false-belief",
+      "refs": [
+        "wh-ch04",
+        "wh-ch05"
+      ]
     }
   ],
   "hypotheses": [
@@ -513,6 +1406,161 @@
         "wh-ch34",
         "wh-res-sanger"
       ]
+    },
+    {
+      "id": "sys-burial-and-ghost-lore",
+      "name": "Burial Customs, Ghosts and Haunting Lore",
+      "category": "folklore",
+      "textual_mechanics": "Parish customs separate vault burials inside the chapel from moorland corner graves, cross-roads burial for suicides, and threatened kirk refusal for self-starvation. Alongside them run local beliefs in death-omens, pigeon feathers prolonging dying, elf-bolts, peat preservation, and unquiet ghosts walking the earth.",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "refs": [
+        "wh-ch12",
+        "wh-ch16",
+        "wh-ch17",
+        "wh-ch29",
+        "wh-ch34"
+      ],
+      "locator": "Ch. 12; Ch. 16; Ch. 17; Ch. 29; Ch. 34"
+    },
+    {
+      "id": "sys-marital-and-paternal-law",
+      "name": "Marital Custody, Paternal Claim, and Forced Marriage Law",
+      "category": "legal_system",
+      "textual_mechanics": "Heathcliff exploits English family law at every edge: keeping strictly within the law to deny Isabella legal separation, asserting a husband's legal custody and a father's overriding claim over minor Linton, while Nelly invokes the law declaring forced marriage a felony without benefit of clergy.",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "refs": [
+        "wh-ch14",
+        "wh-ch19",
+        "wh-ch27"
+      ],
+      "locator": "Ch. 14; Ch. 19; Ch. 27"
+    },
+    {
+      "id": "sys-confinement-and-boundaries",
+      "name": "Boundaries, Locks, and Household Confinement",
+      "category": "social_order",
+      "textual_mechanics": "Both estates run on locked gates, barred rooms, and spatial bans: Hindley confines servants to the back-kitchen, Edgar keeps Cathy behind Thrushcross Park's cemented wall and bans contact with the Heights, and Heathcliff locks Catherine's oak-bed chamber, forbids Cathy past the garden wall, and imprisons Cathy and Nelly to force a wedding.",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "refs": [
+        "wh-ch02",
+        "wh-ch03",
+        "wh-ch06",
+        "wh-ch14",
+        "wh-ch22",
+        "wh-ch27"
+      ],
+      "locator": "Ch. 2; Ch. 3; Ch. 6; Ch. 14; Ch. 22; Ch. 27"
+    },
+    {
+      "id": "sys-literacy-and-degradation",
+      "name": "Illiteracy, Dialect, and Class Degradation",
+      "category": "social_order",
+      "textual_mechanics": "Education and speech mark rank across both generations: Hindley turns Heathcliff into an illiterate farm-hand, Heathcliff deliberately raises Hareton without reading or instruction, Nelly educates herself in the Grange library, and Cathy's wrapped book pact restores Hareton's literacy.",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "refs": [
+        "wh-ch07",
+        "wh-ch18",
+        "wh-ch32"
+      ],
+      "locator": "Ch. 7; Ch. 18; Ch. 32"
+    },
+    {
+      "id": "sys-moor-parish-wayfinding",
+      "name": "Moorland Wayfinding, Parish Living, and Late Harvest",
+      "category": "geography",
+      "textual_mechanics": "Life on the high moor obeys harsh local conditions: upright lime-daubed stones mark the bog-flanked road in darkness and snow, the twenty-pound parish stipend leaves Gimmerton Kirk pastorless, and Gimmerton's oat harvest always arrives three weeks behind neighbouring valleys.",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "refs": [
+        "wh-ch03",
+        "wh-ch32"
+      ],
+      "locator": "Ch. 3; Ch. 32"
+    },
+    {
+      "id": "sys-gentry-class-hierarchy",
+      "name": "Gentry Rank, Parlour Etiquette, and Class Distinction",
+      "category": "social_order",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "textual_mechanics": "Both estates enforce social rank through dress, room access, and reception: once the Lintons recognize Catherine as Miss Earnshaw they remove her borrowed cloak and pamper her as a young lady while having Robert drag Heathcliff into the garden, and after Heathcliff's return Edgar resists receiving a former servant in the Grange parlour until Catherine mocks gentry privilege by demanding separate tables.",
+      "refs": [
+        "wh-ch06",
+        "wh-ch10"
+      ],
+      "locator": "Ch. 6; Ch. 10"
+    },
+    {
+      "id": "sys-local-magistracy-and-criminal-law",
+      "name": "Local Magistracy, Assizes, and Criminal Law",
+      "category": "legal_system",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "textual_mechanics": "Public justice looms behind both estates yet rarely intervenes: Edgar Linton attends town justice-meetings as a magistrate, Joseph fears a coroner's inquest and grand assizes over Hindley's drunken violence and threatens to summon Magistrate Linton after the pistol brawl, and Heathcliff threatens to commit Hindley to a madhouse.",
+      "refs": [
+        "wh-ch10",
+        "wh-ch17"
+      ],
+      "locator": "Ch. 10; Ch. 17"
+    },
+    {
+      "id": "sys-consumption-and-fever-medicine",
+      "name": "Consumption, Brain Fever, and Invalid Regimens",
+      "category": "medicine",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "textual_mechanics": "Illness shapes both generations under Dr. Kenneth's bleak remedies: Frances dies of consumption past cure, Kenneth treats Catherine's delirium with bleeding, whey, water-gruel, and an order never to cross her, the Lintons share a delicate constitution prone to slow incurable decline, and Heathcliff bars doctors from Wuthering Heights to hide dying Linton's state.",
+      "refs": [
+        "wh-ch08",
+        "wh-ch09",
+        "wh-ch12",
+        "wh-ch18",
+        "wh-ch25"
+      ],
+      "locator": "Ch. 8; Ch. 9; Ch. 12; Ch. 18; Ch. 25"
+    },
+    {
+      "id": "sys-master-authority-and-domestic-service",
+      "name": "Master Authority, Domestic Service, and Dismissals",
+      "category": "social_order",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "textual_mechanics": "Householders exercise sweeping control over servants' livelihoods and placement: Hindley dismisses Nelly once no mistress remains so Edgar can hire her to Thrushcross Grange, Wuthering Heights keeps no maid when Isabella arrives, and after Edgar's death lawyer Green serves notice to quit on every Grange servant except Nelly.",
+      "refs": [
+        "wh-ch09",
+        "wh-ch13",
+        "wh-ch28"
+      ],
+      "locator": "Ch. 9; Ch. 13; Ch. 28"
+    },
+    {
+      "id": "sys-sabbath-and-theological-judgment",
+      "name": "Sabbath Discipline, Election, and Vengeance",
+      "category": "religion",
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "textual_mechanics": "Strict Sabbath policing and competing moral codes pervade both houses: Joseph traps the children in three-hour garret sermons and consoles himself that Heathcliff will answer for Hareton's ruined soul, Zillah cautions Hareton to set aside guns on Sunday, and Nelly's Biblical counsel of forbearance collides with Isabella's demand for an eye for an eye.",
+      "refs": [
+        "wh-ch03",
+        "wh-ch17",
+        "wh-ch18",
+        "wh-ch30"
+      ],
+      "locator": "Ch. 3; Ch. 17; Ch. 18; Ch. 30"
     }
   ],
   "items": [
@@ -641,6 +1689,1134 @@
       "work_ids": [
         "wuthering-heights"
       ]
+    },
+    {
+      "id": "item-hindleys-pistol-knife",
+      "name": "Hindley's Pistol with Spring Knife",
+      "category": "weapon",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "heathcliff",
+        "isabella-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "A curious pistol fitted with a double-edged spring knife along its barrel. Hindley shows it to Isabella and later draws it against Heathcliff at the locked door, where Heathcliff wrenches it free and cuts Hindley's wrist.",
+      "refs": [
+        "wh-ch13",
+        "wh-ch17"
+      ],
+      "locator": "Ch. 13; Ch. 17"
+    },
+    {
+      "id": "item-hindleys-fiddle",
+      "name": "Hindley's Crushed Fiddle",
+      "category": "keepsake",
+      "entity_ids": [
+        "old-mr-earnshaw",
+        "hindley-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The promised fiddle Hindley pulls crushed to pieces from his father's great-coat on the night Mr. Earnshaw carries Heathcliff home from Liverpool.",
+      "refs": [
+        "wh-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-catherines-whip",
+      "name": "Catherine's Lost Whip",
+      "category": "keepsake",
+      "entity_ids": [
+        "old-mr-earnshaw",
+        "catherine-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The riding whip six-year-old Catherine asks her father to bring from Liverpool, lost on the road while Mr. Earnshaw attends to the starving foundling.",
+      "refs": [
+        "wh-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-hindleys-colt",
+      "name": "Hindley's Fair Colt",
+      "category": "animal",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "heathcliff",
+        "old-mr-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The sound colt bought by Mr. Earnshaw at the parish fair for Hindley. When Heathcliff's handsomer colt falls lame, Heathcliff forces an exchange by threatening to reveal Hindley's beatings.",
+      "refs": [
+        "wh-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-branderham-discourse",
+      "name": "Branderham's Seventy-First Discourse",
+      "category": "book",
+      "entity_ids": [
+        "jabez-branderham",
+        "mr-lockwood"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "A printed sermon by Reverend Jabez Branderham lying among Catherine's ledge books; its title inspires Lockwood's first nightmare of a 490-part sermon in Gimmerton chapel.",
+      "refs": [
+        "wh-ch03"
+      ],
+      "locator": "Ch. 3"
+    },
+    {
+      "id": "item-framed-almanack",
+      "name": "The Framed Almanack",
+      "category": "document",
+      "entity_ids": [
+        "heathcliff",
+        "catherine-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "A framed sheet hanging near the window at Wuthering Heights on which teenage Heathcliff marks crosses for evenings Catherine spends with the Lintons and dots for evenings spent with him.",
+      "refs": [
+        "wh-ch08"
+      ],
+      "locator": "Ch. 8"
+    },
+    {
+      "id": "item-edgars-portrait",
+      "name": "Edgar Linton's Portrait",
+      "category": "portrait",
+      "entity_ids": [
+        "edgar-linton",
+        "cathy-linton",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Edgar Linton's portrait hanging over the Grange fireplace, which Nelly lights with a candle for Lockwood and Isabella climbs on a chair to kiss before fleeing south.",
+      "refs": [
+        "wh-ch08",
+        "wh-ch17",
+        "wh-ch29"
+      ],
+      "locator": "Ch. 8; Ch. 17; Ch. 29"
+    },
+    {
+      "id": "item-catherines-portrait",
+      "name": "Catherine's Portrait",
+      "category": "portrait",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The portrait of elder Catherine that once hung opposite Edgar's over the fireplace at Thrushcross Grange; Heathcliff announces he will take it home to Wuthering Heights after Edgar's funeral.",
+      "refs": [
+        "wh-ch08",
+        "wh-ch29"
+      ],
+      "locator": "Ch. 8; Ch. 29"
+    },
+    {
+      "id": "item-kitchen-door-key",
+      "name": "The Grange Kitchen Key",
+      "category": "key",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "edgar-linton",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The key Catherine turns in the inner kitchen door to keep out the Grange servants during Edgar and Heathcliff's quarrel, forcing Heathcliff to smash the lock with a poker.",
+      "refs": [
+        "wh-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-catherines-pillow",
+      "name": "Catherine's Feather Pillow",
+      "category": "relic",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The pillow delirious Catherine rips open with her teeth in January 1784, sorting turkey, wild duck, pigeon, moor-cock, and lapwing feathers across her sheet.",
+      "refs": [
+        "wh-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-isabellas-letter",
+      "name": "Isabella's Letter from the Heights",
+      "category": "letters",
+      "entity_ids": [
+        "isabella-linton",
+        "nelly-dean",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The long epistle Isabella sends Nelly a fortnight after her marriage note, recounting her grim arrival at Wuthering Heights and kept by Nelly as a relic.",
+      "refs": [
+        "wh-ch13",
+        "wh-ch14"
+      ],
+      "locator": "Ch. 13; Ch. 14"
+    },
+    {
+      "id": "item-heathcliffs-letter",
+      "name": "Heathcliff's Letter to Catherine",
+      "category": "letters",
+      "entity_ids": [
+        "heathcliff",
+        "catherine-earnshaw",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The letter Heathcliff coerces Nelly into carrying to dying Catherine; Nelly holds it three days before delivering it on Sunday while Edgar is at church.",
+      "refs": [
+        "wh-ch14",
+        "wh-ch15"
+      ],
+      "locator": "Ch. 14; Ch. 15"
+    },
+    {
+      "id": "item-catherines-coffin",
+      "name": "Catherine's Coffin",
+      "category": "relic",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "heathcliff",
+        "gimmerton-sexton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Catherine's coffin, displayed uncovered with flowers in the drawing-room before burial and later opened by Heathcliff, who strikes one side loose so his own coffin may mingle with hers.",
+      "refs": [
+        "wh-ch16",
+        "wh-ch29",
+        "wh-ch34"
+      ],
+      "locator": "Ch. 16; Ch. 29; Ch. 34"
+    },
+    {
+      "id": "item-isabellas-wedding-ring",
+      "name": "Isabella's Wedding Ring",
+      "category": "keepsake",
+      "entity_ids": [
+        "isabella-linton",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The gold wedding ring Isabella slips from her finger at Thrushcross Grange during her flight, pounds with the parlour poker, and drops into the burning coals.",
+      "refs": [
+        "wh-ch17"
+      ],
+      "locator": "Ch. 17"
+    },
+    {
+      "id": "item-toy-balls-c-and-h",
+      "name": "Two Toy Balls Marked C. and H.",
+      "category": "keepsake",
+      "entity_ids": [
+        "cathy-linton",
+        "linton-heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Two old balls marked C. and H. found among toys in a Wuthering Heights cupboard by Cathy and Linton; bran leaks from the H. ball while they play.",
+      "refs": [
+        "wh-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-wh-front-door-key",
+      "name": "Wuthering Heights Front Door Key",
+      "category": "key",
+      "entity_ids": [
+        "heathcliff",
+        "cathy-linton",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The front door key Heathcliff locks and keeps after luring Cathy and Nelly inside Wuthering Heights in August 1801 to force Cathy's marriage to Linton.",
+      "refs": [
+        "wh-ch27"
+      ],
+      "locator": "Ch. 27"
+    },
+    {
+      "id": "item-cathys-prison-key",
+      "name": "Key to Cathy's Locked Chamber",
+      "category": "key",
+      "entity_ids": [
+        "linton-heathcliff",
+        "cathy-linton",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The key to the upstairs room where Heathcliff confines newly wed Cathy; Linton tells Nelly he can get it and later lets Cathy out so she can climb down the fir-tree to her dying father.",
+      "refs": [
+        "wh-ch28"
+      ],
+      "locator": "Ch. 28"
+    },
+    {
+      "id": "item-edgars-will",
+      "name": "Edgar Linton's Will",
+      "category": "will",
+      "entity_ids": [
+        "edgar-linton",
+        "cathy-linton",
+        "mr-green"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Edgar Linton's unamended will leaving Cathy's personal fortune at her own disposal—where it falls to Linton and Heathcliff because Mr. Green stalls Edgar's revision—yet binding Mr. Green to bury Edgar beside Catherine.",
+      "refs": [
+        "wh-ch28"
+      ],
+      "locator": "Ch. 28"
+    },
+    {
+      "id": "item-lintons-bell",
+      "name": "Linton's Bell",
+      "category": "keepsake",
+      "entity_ids": [
+        "linton-heathcliff",
+        "cathy-linton",
+        "zillah"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The only bell in Wuthering Heights, put up specially for Linton's sickroom; Cathy rings it sharply in the night when Linton is dying.",
+      "refs": [
+        "wh-ch30"
+      ],
+      "locator": "Ch. 30"
+    },
+    {
+      "id": "item-haretons-gun",
+      "name": "Hareton's Gun",
+      "category": "weapon",
+      "entity_ids": [
+        "hareton-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Hareton's hunting gun, which he unslings after Cathy scorns him on Sunday and which later bursts on the hills, confining him indoors where Cathy reconciles with him.",
+      "refs": [
+        "wh-ch30"
+      ],
+      "locator": "Ch. 30"
+    },
+    {
+      "id": "item-nellys-note-to-cathy",
+      "name": "Nelly Dean's Note to Cathy",
+      "category": "letters",
+      "entity_ids": [
+        "nelly-dean",
+        "mr-lockwood",
+        "hareton-earnshaw",
+        "cathy-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "A small note Nelly asks Lockwood to deliver to Cathy in January 1802. Hareton seizes it first so Heathcliff can inspect it, then relents and flings it down beside weeping Cathy.",
+      "refs": [
+        "wh-ch31"
+      ],
+      "locator": "Ch. 31"
+    },
+    {
+      "id": "item-haretons-books",
+      "name": "Hareton's Secret Stock of Books",
+      "category": "book",
+      "entity_ids": [
+        "hareton-earnshaw",
+        "cathy-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Latin, Greek, tales, and poetry Cathy brought to Wuthering Heights and found hidden in Hareton's room; shamed by her teasing, Hareton burned the books until she offered him a wrapped volume and taught him to read.",
+      "refs": [
+        "wh-ch31",
+        "wh-ch32",
+        "wh-ch33"
+      ],
+      "locator": "Ch. 31; Ch. 32; Ch. 33"
+    },
+    {
+      "id": "item-josephs-bible",
+      "name": "Joseph's Bible",
+      "category": "book",
+      "entity_ids": [
+        "joseph"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Joseph's large Bible, opened in the kitchen for curses and sermons and laid under his cattle-fair bank-notes.",
+      "refs": [
+        "wh-ch05",
+        "wh-ch32"
+      ],
+      "locator": "Ch. 5; Ch. 32"
+    },
+    {
+      "id": "item-josephs-currant-bushes",
+      "name": "Joseph's Currant and Gooseberry Bushes",
+      "category": "emblem",
+      "entity_ids": [
+        "joseph",
+        "cathy-linton",
+        "hareton-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Joseph's prized black-currant and gooseberry bushes cleared by Hareton at Cathy's urging to plant a flower-bed from Thrushcross Grange, provoking Joseph's complaint to Heathcliff.",
+      "refs": [
+        "wh-ch33"
+      ],
+      "locator": "Ch. 33"
+    },
+    {
+      "id": "item-heathcliffs-unwritten-will",
+      "name": "Heathcliff's Unwritten Will",
+      "category": "will",
+      "entity_ids": [
+        "heathcliff",
+        "mr-green"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The will Heathcliff plans to discuss with Mr. Green at daybreak yet never writes, leaving both estates to revert by law to Hareton and Cathy.",
+      "refs": [
+        "wh-ch34"
+      ],
+      "locator": "Ch. 34"
+    },
+    {
+      "id": "item-heathcliffs-headstone",
+      "name": "Heathcliff's Headstone",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "nelly-dean",
+        "gimmerton-sexton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The plain headstone on the kirkyard slope bearing only the single word Heathcliff and the date of his death, because Nelly knows neither surname nor age for him.",
+      "refs": [
+        "wh-ch34"
+      ],
+      "locator": "Ch. 34"
+    },
+    {
+      "id": "item-josephs-lantern",
+      "name": "Joseph's Milking Lantern",
+      "category": "tool",
+      "entity_ids": [
+        "joseph",
+        "mr-lockwood"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "The lantern Lockwood snatches while Joseph milks the cows in the snow, causing Joseph to unleash Gnasher and Wolf and leaving Lockwood stranded overnight.",
+      "refs": [
+        "wh-ch02"
+      ],
+      "locator": "Ch. 2"
+    },
+    {
+      "id": "item-heathcliffs-corpse",
+      "name": "Heathcliff's Corpse",
+      "category": "relic",
+      "scene_id": "scn-ev-37",
+      "entity_ids": [
+        "heathcliff",
+        "nelly-dean",
+        "hareton-earnshaw",
+        "joseph"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Found dead and stiff on his back inside the rain-drenched panelled oak bed with unshut exultant eyes and a lattice-grazed hand resting on the sill; Joseph refuses to meddle with his body, while Hareton weeps over him and kisses his face all night.",
+      "refs": [
+        "wh-ch34"
+      ],
+      "locator": "Ch. 34"
+    },
+    {
+      "id": "item-cathys-books-and-birds",
+      "name": "Cathy's Books and Pretty Birds",
+      "category": "keepsake",
+      "scene_id": "scn-wh-zillah-frees-nelly-locket",
+      "entity_ids": [
+        "cathy-linton",
+        "linton-heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Personal books and pet birds that captive Cathy offers Linton, along with her pony Minny, to ransom the key to her locked chamber; Linton refuses, boasting that marriage law has already transferred everything she owns to him.",
+      "refs": [
+        "wh-ch28"
+      ],
+      "locator": "Ch. 28"
+    },
+    {
+      "id": "item-catherines-corpse",
+      "name": "Catherine Linton's Corpse",
+      "category": "relic",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "edgar-linton",
+        "heathcliff",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Catherine's dead body lies peacefully smiling on the couch in the shaded room while exhausted Edgar rests beside her, and then in an uncovered flower-strewn coffin in the drawing-room where Heathcliff secretly disturbs her shroud to swap locket hair.",
+      "refs": [
+        "wh-ch16"
+      ],
+      "locator": "Ch. 16"
+    },
+    {
+      "id": "item-hindleys-corpse-and-coffin",
+      "name": "Hindley Earnshaw's Corpse and Coffin",
+      "category": "relic",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "heathcliff",
+        "nelly-dean",
+        "hareton-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Found dead, cold, and stiff over the settle before Dr. Kenneth arrives; Heathcliff sneers Hindley deserves a crossroads burial yet pays for a respectable funeral, exulting as bearers carry the coffin out of Wuthering Heights.",
+      "refs": [
+        "wh-ch17"
+      ],
+      "locator": "Ch. 17"
+    },
+    {
+      "id": "item-edgars-corpse",
+      "name": "Edgar Linton's Corpse",
+      "category": "relic",
+      "entity_ids": [
+        "edgar-linton",
+        "cathy-linton",
+        "mr-green",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Carried out of Thrushcross Grange in a hurried funeral; Nelly cites Edgar's written will to prevent lawyer Green from burying him in the family chapel instead of beside Catherine.",
+      "refs": [
+        "wh-ch28"
+      ],
+      "locator": "Ch. 28"
+    },
+    {
+      "id": "item-lintons-body",
+      "name": "Linton Heathcliff's Body",
+      "category": "relic",
+      "entity_ids": [
+        "linton-heathcliff",
+        "heathcliff",
+        "joseph",
+        "cathy-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "After young Linton dies in the night without a doctor, Heathcliff orders Joseph to remove his corpse to Joseph's chamber and leaves Cathy alone.",
+      "refs": [
+        "wh-ch30"
+      ],
+      "locator": "Ch. 30"
+    },
+    {
+      "id": "item-heathcliffs-coffin",
+      "name": "Heathcliff's Coffin",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "hareton-earnshaw",
+        "nelly-dean",
+        "gimmerton-sexton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Made with a loose side to mingle with Catherine's dust per Heathcliff's bribe to the sexton, borne to Gimmerton Kirkyard by six men, and covered with green sods dug by weeping Hareton.",
+      "refs": [
+        "wh-ch29",
+        "wh-ch34"
+      ],
+      "locator": "Ch. 29; Ch. 34"
+    },
+    {
+      "id": "item-oak-closet-windowpane",
+      "name": "The Oak-Closet Windowpane and Soldered Hook",
+      "category": "relic",
+      "entity_ids": [
+        "mr-lockwood",
+        "catherine-apparition",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Casement inside the oak bed-closet whose hook is soldered into the staple; in nightmare Lockwood knocks his knuckles through the glass and grates the phantom child's wrist across the broken pane.",
+      "refs": [
+        "wh-ch03"
+      ],
+      "locator": "Ch. 3"
+    },
+    {
+      "id": "item-catherines-chamber-mirror",
+      "name": "Catherine's Chamber Mirror",
+      "category": "relic",
+      "entity_ids": [
+        "catherine-earnshaw",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Wall mirror opposite Catherine's Grange sickbed in which delirious Catherine fails to recognize her own altered face; Nelly drapes a shawl over it, and Catherine shrieks when the shawl slips off.",
+      "refs": [
+        "wh-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-young-cathys-portrait",
+      "name": "Young Catherine Linton's Portrait",
+      "category": "portrait",
+      "entity_ids": [
+        "cathy-linton",
+        "mr-lockwood",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Portrait of young Catherine Linton that Lockwood asks Nelly to hang over his fireplace at Thrushcross Grange, prompting Nelly to tease him about falling in love with her.",
+      "refs": [
+        "wh-ch25"
+      ],
+      "locator": "Ch. 25"
+    },
+    {
+      "id": "item-dairywomans-grey-cloak",
+      "name": "The Dairywoman's Grey Cloak",
+      "category": "keepsake",
+      "entity_ids": [
+        "wh-dairywoman",
+        "catherine-earnshaw",
+        "heathcliff",
+        "old-mrs-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Grey cloak young Heathcliff suggests taking from the dairywoman so he and Catherine can scamper onto the rainy moors, later lifted off Catherine's shoulders by Mrs. Linton in the Grange drawing-room.",
+      "refs": [
+        "wh-ch03",
+        "wh-ch06"
+      ],
+      "locator": "Ch. 3; Ch. 6"
+    },
+    {
+      "id": "item-fannys-bridle-hook-handkerchief",
+      "name": "The Bridle-Hook Handkerchief",
+      "category": "relic",
+      "entity_ids": [
+        "fanny",
+        "isabella-linton",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Handkerchief knotted around a garden-wall bridle hook on the night of Isabella's elopement to hang her springer Fanny until Nelly discovers the gasping dog and unties her.",
+      "refs": [
+        "wh-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-heathcliffs-pistols",
+      "name": "Heathcliff's Pistols",
+      "category": "weapon",
+      "entity_ids": [
+        "heathcliff",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Pistols Heathcliff carries on his person in Ch. 14 while compelling Nelly to arrange his visit to dying Catherine, threatening to hold Edgar's servants off with them.",
+      "refs": [
+        "wh-ch14"
+      ],
+      "locator": "Ch. 14"
+    },
+    {
+      "id": "item-heathcliffs-thrown-dinner-knife",
+      "name": "Heathcliff's Thrown Dinner-Knife",
+      "category": "weapon",
+      "entity_ids": [
+        "heathcliff",
+        "isabella-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Table knife Heathcliff snatches up and hurls at taunting Isabella when Hindley blocks his way, cutting deeply beneath her ear just before she pulls it out and flees to Thrushcross Grange.",
+      "refs": [
+        "wh-ch17"
+      ],
+      "locator": "Ch. 17"
+    },
+    {
+      "id": "item-hindleys-iron-weight",
+      "name": "The Iron Potato-and-Hay Weight",
+      "category": "weapon",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Heavy iron weighing block Hindley hurls into young Heathcliff's chest in the stable during the colt dispute, prompting Heathcliff to blackmail Hindley into surrendering the sound colt.",
+      "refs": [
+        "wh-ch04"
+      ],
+      "locator": "Ch. 4"
+    },
+    {
+      "id": "item-hindleys-fowling-piece",
+      "name": "Hindley's Fowling-Piece",
+      "category": "weapon",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Gun Hindley habitually plays with during his drunken rages; Nelly makes a practice of pulling out its shot whenever he comes home drunk so he can do less harm.",
+      "refs": [
+        "wh-ch08"
+      ],
+      "locator": "Ch. 8"
+    },
+    {
+      "id": "item-hindleys-carving-knife",
+      "name": "Hindley's Carving-Knife",
+      "category": "weapon",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "nelly-dean"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Household carving-knife recently used on red herrings that drunken Hindley pushes between Nelly's teeth in Ch. 9 moments before dangling infant Hareton over the stairs.",
+      "refs": [
+        "wh-ch09"
+      ],
+      "locator": "Ch. 9"
+    },
+    {
+      "id": "item-cathys-riding-whip",
+      "name": "Young Cathy's Riding Whip",
+      "category": "weapon",
+      "entity_ids": [
+        "cathy-linton",
+        "hareton-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Riding whip with which frightened Cathy strikes Hareton when he steps from the dark roadside near Wuthering Heights and checks Minny after her outburst over his illiteracy.",
+      "refs": [
+        "wh-ch24"
+      ],
+      "locator": "Ch. 24"
+    },
+    {
+      "id": "item-kirkyard-spade",
+      "name": "The Kirkyard Tool-House Spade",
+      "category": "tool",
+      "entity_ids": [
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Spade Heathcliff fetches from the churchyard tool-house on the snowy evening of Catherine's burial to dig down to her coffin lid before sensing her presence above the grave.",
+      "refs": [
+        "wh-ch29"
+      ],
+      "locator": "Ch. 29"
+    },
+    {
+      "id": "item-sexton-coffin-bribe",
+      "name": "Heathcliff's Bribe to the Sexton",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "gimmerton-sexton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Bribe Heathcliff pays the Gimmerton sexton while digging Edgar's grave so the sexton will pull away the loosened side of Catherine's coffin and slide open Heathcliff's coffin beside hers.",
+      "refs": [
+        "wh-ch29"
+      ],
+      "locator": "Ch. 29"
+    },
+    {
+      "id": "item-josephs-devotional-tracts",
+      "name": "Joseph's Devotional Tracts",
+      "category": "book",
+      "entity_ids": [
+        "joseph",
+        "catherine-earnshaw",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Two dingy religious books—The Helmet of Salvation and The Broad Way to Destruction—forced upon Catherine and Heathcliff by Joseph on a rainy Sunday; Catherine rips the back off hers and Heathcliff kicks his into the dog-kennel.",
+      "refs": [
+        "wh-ch03"
+      ],
+      "locator": "Ch. 3"
+    },
+    {
+      "id": "item-black-art-book",
+      "name": "Young Cathy's Long Dark Book",
+      "category": "book",
+      "entity_ids": [
+        "cathy-linton",
+        "joseph",
+        "mr-lockwood"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Long dark volume young Cathy pulls from a shelf in Ch. 2 to frighten superstitious Joseph with mock threats of the Black Art, then reads by candlelight while advising Lockwood to go back.",
+      "refs": [
+        "wh-ch02"
+      ],
+      "locator": "Ch. 2"
+    },
+    {
+      "id": "item-isabellas-marriage-note",
+      "name": "Isabella's Marriage Note to Edgar",
+      "category": "letters",
+      "entity_ids": [
+        "isabella-linton",
+        "edgar-linton",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Short dry note Isabella sends Edgar six weeks after eloping to announce her marriage, with a pencilled plea for forgiveness at the foot; Heathcliff reads it and Edgar sends no reply.",
+      "refs": [
+        "wh-ch13",
+        "wh-ch14"
+      ],
+      "locator": "Ch. 13; Ch. 14"
+    },
+    {
+      "id": "item-isabellas-farewell-letter",
+      "name": "Isabella's Farewell Letter to Edgar",
+      "category": "letters",
+      "entity_ids": [
+        "isabella-linton",
+        "edgar-linton",
+        "linton-heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Final letter written during Isabella's four-month fatal decline summoning Edgar south to settle affairs, bid goodbye, and take charge of twelve-year-old Linton.",
+      "refs": [
+        "wh-ch18"
+      ],
+      "locator": "Ch. 18"
+    },
+    {
+      "id": "item-edgars-mourning-letter",
+      "name": "Edgar's Black-Edged Letter to Nelly",
+      "category": "letters",
+      "entity_ids": [
+        "edgar-linton",
+        "nelly-dean",
+        "cathy-linton",
+        "linton-heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Black-bordered letter from Edgar reporting Isabella's death, naming his return day, and instructing Nelly to obtain mourning for Cathy and prepare a room for young Linton.",
+      "refs": [
+        "wh-ch19"
+      ],
+      "locator": "Ch. 19"
+    },
+    {
+      "id": "item-policed-grange-heights-letters",
+      "name": "Policed Correspondence Between Edgar and Linton",
+      "category": "letters",
+      "entity_ids": [
+        "edgar-linton",
+        "linton-heathcliff",
+        "heathcliff"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Letters of counsel Edgar sends to Linton and replies written under Heathcliff's strict supervision; Heathcliff reads every line Edgar sends and steers Linton's answers to hide his malice and failing health.",
+      "refs": [
+        "wh-ch25",
+        "wh-ch27"
+      ],
+      "locator": "Ch. 25; Ch. 27"
+    },
+    {
+      "id": "item-lintons-flaxen-hair-lock",
+      "name": "Linton's Flaxen Lock in a Glass Box",
+      "category": "keepsake",
+      "entity_ids": [
+        "linton-heathcliff",
+        "cathy-linton",
+        "isabella-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Fine flaxen lock of Linton's hair sent north earlier by Isabella to Edgar, which young Cathy treasures inside a little glass box before meeting her cousin.",
+      "refs": [
+        "wh-ch19"
+      ],
+      "locator": "Ch. 19"
+    },
+    {
+      "id": "item-heathcliffs-hair-locks",
+      "name": "Locks of Heathcliff's Hair",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "catherine-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Strands of hair left clenched inside dying Catherine's closed fingers after Heathcliff pulls free during their fierce final embrace at Thrushcross Grange.",
+      "refs": [
+        "wh-ch15"
+      ],
+      "locator": "Ch. 15"
+    },
+    {
+      "id": "item-heathcliffs-lapwing-trap",
+      "name": "Heathcliff's Lapwing Trap",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "catherine-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Trap delirious Catherine recalls Heathcliff once setting over a moorland lapwing's nest, leaving the winter nest full of tiny skeletons because the parent birds dared not return.",
+      "refs": [
+        "wh-ch12"
+      ],
+      "locator": "Ch. 12"
+    },
+    {
+      "id": "item-hindleys-gambling-stakes",
+      "name": "Hindley's Card and Dice Stakes",
+      "category": "deed",
+      "entity_ids": [
+        "hindley-earnshaw",
+        "heathcliff",
+        "joseph"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Money and gold Hindley loses to Heathcliff over nocturnal cards, dice, and brandy behind closed shutters at Wuthering Heights, driving Hindley to borrow against his land.",
+      "refs": [
+        "wh-ch10"
+      ],
+      "locator": "Ch. 10"
+    },
+    {
+      "id": "item-hot-apple-sauce-tureen",
+      "name": "Tureen of Hot Apple Sauce",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "edgar-linton",
+        "hindley-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Dish of hot apple sauce Heathcliff seizes and flings into Edgar Linton's face on Christmas Eve 1777 after Edgar remarks on his long hair, provoking Hindley to thrash and lock Heathcliff in the garret.",
+      "refs": [
+        "wh-ch07"
+      ],
+      "locator": "Ch. 7"
+    },
+    {
+      "id": "item-dead-rabbits-cushion",
+      "name": "Heap of Dead Rabbits",
+      "category": "relic",
+      "entity_ids": [
+        "mr-lockwood",
+        "cathy-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Pile of dead rabbits resting on a dim cushion in Wuthering Heights' main room that Lockwood comically mistakes for young Cathy's favourite pet cats during his second call.",
+      "refs": [
+        "wh-ch02"
+      ],
+      "locator": "Ch. 2"
+    },
+    {
+      "id": "item-guidepost-shells-and-pebbles",
+      "name": "Snail-Shells and Pebbles in the Guide-Post",
+      "category": "keepsake",
+      "entity_ids": [
+        "nelly-dean",
+        "hindley-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Childhood hoard of snail-shells and pebbles Nelly and young Hindley hid twenty years earlier inside a hollow near the base of the sand-pillar guide-post, still lying there when Nelly passes in Ch. 11.",
+      "refs": [
+        "wh-ch11"
+      ],
+      "locator": "Ch. 11"
+    },
+    {
+      "id": "item-haretons-hanging-puppies",
+      "name": "Hareton's Hanging Litter of Puppies",
+      "category": "animal",
+      "entity_ids": [
+        "hareton-earnshaw",
+        "isabella-linton"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Litter of puppies young Hareton is suspending from a chair-back in the kitchen doorway when fleeing Isabella knocks him down on her escape from Wuthering Heights.",
+      "refs": [
+        "wh-ch17"
+      ],
+      "locator": "Ch. 17"
+    },
+    {
+      "id": "item-heathcliffs-untouched-meals",
+      "name": "Heathcliff's Untouched Final Meals",
+      "category": "relic",
+      "entity_ids": [
+        "heathcliff",
+        "nelly-dean",
+        "joseph"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Heaped noon dinner, eight-o'clock supper tray, and morning basin of coffee and bread that transfixed Heathcliff leaves untouched across four days of fasting preceding his death.",
+      "refs": [
+        "wh-ch34"
+      ],
+      "locator": "Ch. 34"
+    },
+    {
+      "id": "item-march-golden-crocuses",
+      "name": "Handful of Golden Crocuses",
+      "category": "emblem",
+      "entity_ids": [
+        "edgar-linton",
+        "catherine-earnshaw"
+      ],
+      "work_ids": [
+        "wuthering-heights"
+      ],
+      "note": "Early March golden crocuses laid by Edgar on convalescing Catherine's pillow; she gathers them with rare delight as the first flowers at Wuthering Heights and asks whether the snow has thawed.",
+      "refs": [
+        "wh-ch13"
+      ],
+      "locator": "Ch. 13"
     }
   ]
 }
