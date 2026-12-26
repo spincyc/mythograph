@@ -201,6 +201,577 @@
       "refs": [
         "ww-b2-ch10"
       ]
+    },
+    {
+      "id": "cust-cylinder-1",
+      "item_name": "First Martian Cylinder",
+      "category": "spacecraft",
+      "origin_locator": "Book I, Ch. 1",
+      "final_state": "Opened empty hull in Horsell pit after the Martians build their fighting-machines and move out.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Horsell Common sand-pits",
+            "kind": "place",
+            "place_id": "horsell-pit"
+          },
+          "event": "launched from Mars and strikes Horsell Common",
+          "scene_id": "scn-ev-cyl1-impact",
+          "note": "Fired from Mars, streaks eastward over Winchester, and buries itself thirty yards wide near the Horsell sand-pits.",
+          "refs": [
+            "ww-b1-ch01",
+            "ww-b1-ch02"
+          ],
+          "locator": "Book I, Ch. 1; Book I, Ch. 2"
+        },
+        {
+          "from": {
+            "label": "Horsell Common sand-pits",
+            "kind": "place",
+            "place_id": "horsell-pit"
+          },
+          "to": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "event": "unscrewed from within and unpacked",
+          "scene_id": "scn-ev-cylinder-opens",
+          "note": "Its screw lid drops onto the gravel at sunset and the Martians emerge to unpack fighting-machines inside the pit.",
+          "refs": [
+            "ww-b1-ch04"
+          ],
+          "locator": "Book I, Ch. 4"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch04"
+      ]
+    },
+    {
+      "id": "cust-cylinder-2",
+      "item_name": "Second Martian Cylinder",
+      "category": "spacecraft",
+      "origin_locator": "Book I, Ch. 1",
+      "final_state": "Emptied by the Martians into the Horsell Common camp after shelling fails to break it.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Byfleet and Addlestone Golf Links",
+            "kind": "place",
+            "place_id": "byfleet-golf-links"
+          },
+          "event": "falls after Friday midnight",
+          "scene_id": "scn-ev-cyl2-impact",
+          "note": "Launched nearly twenty-four hours after the first, falls in a silent green flash into the pine woods by Byfleet Golf Links.",
+          "refs": [
+            "ww-b1-ch01",
+            "ww-b1-ch08"
+          ],
+          "locator": "Book I, Ch. 1; Book I, Ch. 8"
+        },
+        {
+          "from": {
+            "label": "Byfleet and Addlestone Golf Links",
+            "kind": "place",
+            "place_id": "byfleet-golf-links"
+          },
+          "to": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "event": "reinforced and emptied into Horsell pit",
+          "scene_id": "scn-ww-horsell-regrouping",
+          "note": "First fighting-machine waddles to the smouldering pines, and its Martians later transfer their strength into Horsell Common.",
+          "refs": [
+            "ww-b1-ch11",
+            "ww-b1-ch13"
+          ],
+          "locator": "Book I, Ch. 11; Book I, Ch. 13"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch08",
+        "ww-b1-ch11"
+      ]
+    },
+    {
+      "id": "cust-cylinder-5",
+      "item_name": "Fifth Martian Cylinder",
+      "category": "spacecraft",
+      "origin_locator": "Book I, Ch. 17",
+      "final_state": "Left emptied inside the deserted Sheen pit surrounded by crows and skeletons by Day 15.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Sheen crater floor",
+            "kind": "place",
+            "place_id": "sheen-crater-floor"
+          },
+          "event": "obliterates the first Sheen villa",
+          "scene_id": "scn-ev-cyl5-sheen",
+          "note": "The fifth cylinder strikes the first house the narrator visited in Sheen, burying the neighbouring kitchen and excavating a vast circular pit.",
+          "refs": [
+            "ww-b2-ch01",
+            "ww-b2-ch02"
+          ],
+          "locator": "Book II, Ch. 1; Book II, Ch. 2"
+        },
+        {
+          "from": {
+            "label": "Sheen crater floor",
+            "kind": "place",
+            "place_id": "sheen-crater-floor"
+          },
+          "to": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "event": "unpacked by handling-machines and later abandoned",
+          "scene_id": "scn-ev-sheen-watch",
+          "note": "Crablike handling-machines unpack rods and bars from the fifth cylinder before the Martians abandon the Sheen pit.",
+          "refs": [
+            "ww-b2-ch02",
+            "ww-b2-ch05"
+          ],
+          "locator": "Book II, Ch. 2; Book II, Ch. 5"
+        }
+      ],
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch05"
+      ]
+    },
+    {
+      "id": "cust-cylinder-6",
+      "item_name": "Sixth Martian Cylinder",
+      "category": "spacecraft",
+      "origin_locator": "Book I, Ch. 17",
+      "final_state": "Excavated after the war by British sappers in the Wimbledon nursery grounds beneath a Union Jack.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Wimbledon nursery grounds",
+            "kind": "place",
+            "place_id": "nursery-grounds-wimbledon"
+          },
+          "event": "falls over Wimbledon",
+          "scene_id": "scn-ev-cyl6-wimbledon",
+          "note": "The sixth star falls at Wimbledon as the narrator's brother watches a green flash beyond the hills from a meadow.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17"
+        },
+        {
+          "from": {
+            "label": "Wimbledon nursery grounds",
+            "kind": "place",
+            "place_id": "nursery-grounds-wimbledon"
+          },
+          "to": {
+            "id": "british-forces",
+            "label": "British sappers and onlookers"
+          },
+          "event": "dug out under a Union Jack",
+          "scene_id": "scn-ww-daily-mail-free-train",
+          "note": "After the Martian collapse, sappers dig amid heaped earth around the sixth cylinder beneath a flapping Union Jack.",
+          "refs": [
+            "ww-b2-ch09"
+          ],
+          "locator": "Book II, Ch. 9"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "cust-sweet-stuff-barrow",
+      "item_name": "Sweet-Stuff Dealer's Barrow",
+      "category": "provision",
+      "origin_locator": "Book I, Ch. 3",
+      "final_state": "Trundled away off Horsell Common at dusk shortly before the Heat-Ray sweeps the sand-pits.",
+      "transitions": [
+        {
+          "from": {
+            "id": "sweet-stuff-dealer",
+            "label": "The Sweet-Stuff Dealer"
+          },
+          "to": {
+            "id": "sweet-stuff-dealers-son",
+            "label": "The Sweet-Stuff Dealer's Son"
+          },
+          "event": "sent up to Horsell Common",
+          "scene_id": "scn-ev-horsell-crowd",
+          "note": "Chobham Road shopkeeper sends his son up onto the hot common with green apples and ginger beer.",
+          "refs": [
+            "ww-b1-ch03"
+          ],
+          "locator": "Book I, Ch. 3"
+        },
+        {
+          "from": {
+            "id": "sweet-stuff-dealers-son",
+            "label": "The Sweet-Stuff Dealer's Son"
+          },
+          "to": {
+            "id": "lad-with-apple-barrow",
+            "label": "The Lad with the Apple Barrow"
+          },
+          "event": "trundled off the common at dusk",
+          "scene_id": "scn-ev-heat-ray-deputation",
+          "note": "A lad trundles the barrow of apples away from the Horsell sand-pits moments before the Deputation advances with its white flag.",
+          "refs": [
+            "ww-b1-ch05"
+          ],
+          "locator": "Book I, Ch. 5"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch03",
+        "ww-b1-ch05"
+      ]
+    },
+    {
+      "id": "cust-heat-ray",
+      "item_name": "Martian Heat-Ray Generators",
+      "category": "weapon",
+      "origin_locator": "Book I, Ch. 5",
+      "final_state": "Left unexamined after terrible laboratory disasters at Ealing and South Kensington.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Ealing and South Kensington laboratories",
+            "kind": "place",
+            "place_id": "ealing-laboratory"
+          },
+          "event": "captured after Martian collapse for analysis",
+          "scene_id": "scn-ev-epilogue",
+          "note": "After the Martians die, human scientists study Heat-Ray generators at Ealing and South Kensington until terrible disasters halt inquiry.",
+          "refs": [
+            "ww-b2-ch10"
+          ],
+          "locator": "Book II, Ch. 10"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch06",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "cust-black-smoke",
+      "item_name": "Black Smoke and Precipitated Powder",
+      "category": "weapon",
+      "origin_locator": "Book I, Ch. 14",
+      "final_state": "Precipitated black powder remains chemically unresolved after post-war spectroscopic testing.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Post-war spectrum analysts",
+            "kind": "group"
+          },
+          "event": "black powder sampled after the war",
+          "scene_id": "scn-ev-epilogue",
+          "note": "Martians fire Black Smoke canisters across Surrey and London; after the war analysts test the remaining black powder by spectrum analysis.",
+          "refs": [
+            "ww-b2-ch10"
+          ],
+          "locator": "Book II, Ch. 10"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "cust-fifth-martian-wreck",
+      "item_name": "Wrecked Fifth Martian Fighting-Machine",
+      "category": "artifact",
+      "origin_locator": "Book I, Ch. 12",
+      "final_state": "Carried back to Horsell Common between the four surviving Martians after the Shepperton fight.",
+      "transitions": [
+        {
+          "from": {
+            "id": "shepperton-martian",
+            "label": "The Fifth Martian at Shepperton"
+          },
+          "to": {
+            "label": "River Thames at Shepperton",
+            "kind": "place",
+            "place_id": "shepperton"
+          },
+          "event": "decapitated and crashes through church tower",
+          "scene_id": "scn-ev-shepperton-kill",
+          "note": "Shattered by Shepperton's fourth shell, the unmanned colossus smashes Shepperton Church tower and falls into the river.",
+          "refs": [
+            "ww-b1-ch12"
+          ],
+          "locator": "Book I, Ch. 12"
+        },
+        {
+          "from": {
+            "label": "River Thames at Shepperton",
+            "kind": "place",
+            "place_id": "shepperton"
+          },
+          "to": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "event": "borne away back to Horsell Common",
+          "scene_id": "scn-ev-shepperton-boil",
+          "note": "The four surviving Martians carry the debris of their destroyed comrade away across the meadows back to Horsell Common.",
+          "refs": [
+            "ww-b1-ch12",
+            "ww-b1-ch13"
+          ],
+          "locator": "Book I, Ch. 12; Book I, Ch. 13"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch13"
+      ]
+    },
+    {
+      "id": "cust-elphinstone-pony",
+      "item_name": "The Elphinstones' Pony",
+      "category": "vehicle",
+      "origin_locator": "Book I, Ch. 16",
+      "final_state": "Seized for food at Chelmsford by the Committee of Public Supply in exchange for a promised next-day share.",
+      "transitions": [
+        {
+          "from": {
+            "id": "stanmore-surgeon",
+            "label": "The Stanmore Surgeon"
+          },
+          "to": {
+            "id": "elphinstone-ladies",
+            "label": "The Elphinstone Ladies"
+          },
+          "event": "sent toward Edgware before dawn",
+          "scene_id": "scn-ww-high-barnet-robbers",
+          "note": "The surgeon sends his wife and sister off from Stanmore in their pony-chaise toward Edgware.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        },
+        {
+          "from": {
+            "id": "elphinstone-ladies",
+            "label": "The Elphinstone Ladies"
+          },
+          "to": {
+            "id": "committee-of-public-supply",
+            "label": "Committee of Public Supply"
+          },
+          "event": "confiscated for food at Chelmsford",
+          "scene_id": "scn-ww-chelmsford-tillingham",
+          "note": "In Chelmsford on Wednesday the Committee of Public Supply seizes the pony as provisions while the trio pushes on to the sea on foot.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch16",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "cust-stanmore-revolver",
+      "item_name": "The Stanmore Surgeon's Revolver",
+      "category": "weapon",
+      "origin_locator": "Book I, Ch. 16",
+      "final_state": "Carried back and forth between the brother and Miss Elphinstone to guard the pony-chaise across the Barnet crossing.",
+      "transitions": [
+        {
+          "from": {
+            "id": "stanmore-surgeon",
+            "label": "The Stanmore Surgeon"
+          },
+          "to": {
+            "id": "miss-elphinstone",
+            "label": "Miss Elphinstone"
+          },
+          "event": "packed beneath the chaise seat",
+          "scene_id": "scn-ww-high-barnet-robbers",
+          "note": "The surgeon places his revolver under the seat before sending his wife and sister off; Miss Elphinstone fires it at six yards to rescue the brother.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        },
+        {
+          "from": {
+            "id": "miss-elphinstone",
+            "label": "Miss Elphinstone"
+          },
+          "to": {
+            "id": "narrator-brother",
+            "label": "Narrator's Brother"
+          },
+          "event": "handed to the brother after the ambush",
+          "scene_id": "scn-ww-high-barnet-robbers",
+          "note": "Immediately after driving off the robbers, she gives the revolver to the brother.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        },
+        {
+          "from": {
+            "id": "narrator-brother",
+            "label": "Narrator's Brother"
+          },
+          "to": {
+            "id": "miss-elphinstone",
+            "label": "Miss Elphinstone"
+          },
+          "event": "passed back during the Barnet crossing",
+          "scene_id": "scn-ev-barnet-crossing",
+          "note": "Taking the reins during the Chipping Barnet crush, the narrator's brother gives the revolver back to Miss Elphinstone and tells her to aim at a pressing driver's horse.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "cust-sheen-hatchet",
+      "item_name": "The Sheen Villa Hatchet",
+      "category": "tool",
+      "origin_locator": "Book II, Ch. 1",
+      "final_state": "Abandoned in the Sheen scullery after loose earth collapses the narrator's two-foot tunnel attempt.",
+      "transitions": [
+        {
+          "from": {
+            "label": "First semi-detached Sheen villa",
+            "kind": "place",
+            "place_id": "sheen-first-villa"
+          },
+          "to": {
+            "id": "narrator",
+            "label": "The Narrator"
+          },
+          "event": "taken for housebreaking",
+          "scene_id": "scn-ww-kew-capture-sheen",
+          "note": "The narrator takes a hatchet from the first semi-detached villa in Sheen for entering the next house.",
+          "refs": [
+            "ww-b2-ch01"
+          ],
+          "locator": "Book II, Ch. 1"
+        },
+        {
+          "from": {
+            "id": "narrator",
+            "label": "The Narrator"
+          },
+          "to": {
+            "label": "Buried Sheen scullery",
+            "kind": "place",
+            "place_id": "sheen-scullery-pump"
+          },
+          "event": "used in failed two-foot dig",
+          "scene_id": "scn-ev-sheen-tunnel",
+          "note": "He spends hours digging silently with the hatchet behind the scullery door until collapsing earth forces him to give up.",
+          "refs": [
+            "ww-b2-ch03"
+          ],
+          "locator": "Book II, Ch. 3"
+        }
+      ],
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch03"
+      ]
+    },
+    {
+      "id": "cust-martian-flying-machine",
+      "item_name": "The Martian Flying-Machine",
+      "category": "aircraft",
+      "origin_locator": "Book II, Ch. 7",
+      "final_state": "Found abandoned on the lip of the Primrose Hill redoubt, then studied after the war to unlock the Secret of Flying.",
+      "transitions": [
+        {
+          "from": {
+            "id": "martians",
+            "label": "The Martians"
+          },
+          "to": {
+            "label": "Primrose Hill redoubt",
+            "kind": "place",
+            "place_id": "primrose-hill-redoubt"
+          },
+          "event": "left on the crater rim as Martians die",
+          "scene_id": "scn-ev-primrose-hill",
+          "note": "The Martians experiment with the vast flat flying-machine until bacteria strike them down, leaving it across the rim of the Primrose Hill pit.",
+          "refs": [
+            "ww-b2-ch07",
+            "ww-b2-ch08"
+          ],
+          "locator": "Book II, Ch. 7; Book II, Ch. 8"
+        },
+        {
+          "from": {
+            "label": "Primrose Hill redoubt",
+            "kind": "place",
+            "place_id": "primrose-hill-redoubt"
+          },
+          "to": {
+            "label": "Post-war human researchers",
+            "kind": "group"
+          },
+          "event": "studied within a week of the collapse",
+          "scene_id": "scn-ww-daily-mail-free-train",
+          "note": "The resumed Daily Mail reports that one week of inspecting Martian apparatus has unlocked the Secret of Flying.",
+          "refs": [
+            "ww-b2-ch09"
+          ],
+          "locator": "Book II, Ch. 9"
+        }
+      ],
+      "refs": [
+        "ww-b2-ch07",
+        "ww-b2-ch08",
+        "ww-b2-ch09"
+      ]
     }
   ],
   "epistemic_threads": [
@@ -285,6 +856,292 @@
         "ww-b2-ch10"
       ],
       "certainty": "inferred"
+    },
+    {
+      "id": "ep-riddle-century-date",
+      "title": "Did the Martian invasion occur in the late nineteenth or early twentieth century?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 1",
+      "payoff_locator": "Book I, Ch. 1",
+      "surface_claim": "The opening frames the crisis as an early twentieth-century disillusionment following late nineteenth-century complacency.",
+      "textual_evidence": "The first paragraph places the great disillusionment early in the twentieth century, yet later in the same chapter the narrator calls the newspapers reporting the Martian launches nineteenth-century papers, leaving the century ambiguous.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b1-ch01"
+      ]
+    },
+    {
+      "id": "ep-riddle-ten-cylinders",
+      "title": "Why did Martian launches stop after ten shots, and where did the last three land?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 1",
+      "payoff_locator": "Book II, Ch. 7",
+      "surface_claim": "Astronomers observe a nightly jet of flame from Mars for ten nights, expecting ten cylinders to reach earth.",
+      "textual_evidence": "No one explains why firing ceased after the tenth night, though the narrator guesses firing gases troubled the Martians; the narrative locates only cylinders one through seven and leaves the eighth, ninth, and tenth unaccounted for.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch17",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "ep-riddle-heat-ray-restraint",
+      "title": "Why did the Martians hold back the Heat-Ray at Horsell and on Sunday night?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 5",
+      "payoff_locator": "Book II, Ch. 6",
+      "surface_claim": "At Horsell Common the beam halts short of completing its circle, and on Sunday night the invaders prefer Black Smoke over the Heat-Ray.",
+      "textual_evidence": "The narrator never learns why the first sweep spared him; on Sunday night he speculates the Martians either faced a limited supply of generating material or wanted to crush military resistance without ruining the countryside, though blackened ruins later appear on the road to Putney.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b1-ch05",
+        "ww-b1-ch15",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "ep-riddle-sunday-press-alarm",
+      "title": "Was all London electrified by Woking news on Sunday morning, and were early reports accurate?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 9",
+      "payoff_locator": "Book I, Ch. 14",
+      "surface_claim": "Another published history claims all London was electrified on Sunday morning, while official press dispatches assure readers that authorities can cope with at most fifteen Martians.",
+      "textual_evidence": "The narrator rejects the rival history as extravagant because most Londoners ignored Sunday papers until Monday's panic; Saturday papers garbled the Deputation's deaths, and Sunday's upbeat proclamation reassured London hours before total rout.",
+      "certainty": "false-belief",
+      "refs": [
+        "ww-b1-ch09",
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "ep-riddle-martian-piloting-feeding",
+      "title": "How do sluggish Martians pilot their machines, what do they eat, and how do they view humans?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 11",
+      "payoff_locator": "Book II, Ch. 2",
+      "surface_claim": "Before the Sheen captivity, defenders wonder how the colossal tripods move, what nourishment the invaders seek, and whether they recognise human civilisation.",
+      "textual_evidence": "Watching the pit reveals that a Martian sits inside each fighting-machine's hood like a guiding brain and feeds by injecting fresh human blood directly into its veins; whether the invaders grasped human society or regarded mankind as a disturbed hive remains unanswered.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch11",
+        "ww-b1-ch12",
+        "ww-b1-ch15",
+        "ww-b2-ch02"
+      ]
+    },
+    {
+      "id": "ep-riddle-artilleryman-escape",
+      "title": "How did the artilleryman survive the rout at Shepperton Lock?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 12",
+      "payoff_locator": "Book II, Ch. 7",
+      "surface_claim": "Separated from the narrator in the panic beside Weybridge and Shepperton Lock, the artilleryman vanishes from the narrative for two weeks.",
+      "textual_evidence": "Reappearing alive on Putney Hill, he explains that he crawled up a drain during the Martian attack and slipped away across the fields toward Walton after the invaders withdrew.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "ep-riddle-thames-brown-scum",
+      "title": "What was the curious brown scum drifting past Waterloo Bridge on Sunday evening?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 14",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "Onlookers on Waterloo Bridge stare at strange drifting patches of brown scum hours after a smashed Martian machine jets ruddy-brown fluid into the Thames at Shepperton.",
+      "textual_evidence": "In the Epilogue the narrator links the drifting brown scum directly to the destruction at Shepperton, while noting that no specimen was examined at the time and none remains for analysis.",
+      "certainty": "inferred",
+      "refs": [
+        "ww-b1-ch12",
+        "ww-b1-ch14",
+        "ww-b2-ch10"
+      ]
+    },
+    {
+      "id": "ep-riddle-about-two-walk",
+      "title": "What does 'about two' mean in the brother's Sunday-night walk from Westminster to Regent's Park?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 14",
+      "payoff_locator": "Book I, Ch. 14",
+      "surface_claim": "The text places the brother's walk from Westminster to his Regent's Park apartments 'about two' between hearing heavy guns at eight and going to bed slightly past midnight.",
+      "textual_evidence": "Placed inside a Sunday-evening sequence that ends shortly after midnight, the terse phrase either drops a word of distance such as miles or introduces an unresolved clock-time inconsistency.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b1-ch14"
+      ]
+    },
+    {
+      "id": "ep-riddle-george-and-surgeon",
+      "title": "Is George the missing Stanmore surgeon, and what became of him?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 16",
+      "payoff_locator": "Book I, Ch. 17",
+      "surface_claim": "Sent off toward Edgware before dawn by her surgeon husband, Mrs. Elphinstone repeatedly calls for George and insists they will find him back at Stanmore.",
+      "textual_evidence": "Her cries strongly imply George is the missing Stanmore surgeon without ever stating his given name outright; he never overtakes his wife and sister, and the narrative never reveals his fate.",
+      "certainty": "inferred",
+      "refs": [
+        "ww-b1-ch16",
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "ep-riddle-thunder-child-third-martian",
+      "title": "What became of HMS Thunder Child and the third coastal Martian off Essex?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 17",
+      "payoff_locator": "Book I, Ch. 17",
+      "surface_claim": "After HMS Thunder Child cuts down one Martian and her exploding wreck crumples a second, steam and Black Smoke close over the third Martian and the ironclad.",
+      "textual_evidence": "As the paddle steamer draws away toward the Channel, neither the warship nor the third Martian reappears when the haze lifts; only distant gunfire and dark moving shadows are glimpsed against the sunset as the Channel Fleet ironclads close inshore.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "ep-riddle-twilight-flying-thing",
+      "title": "What was the vast flat shape seen sweeping across the western twilight sky from the steamer?",
+      "kind": "riddle",
+      "planted_locator": "Book I, Ch. 17",
+      "payoff_locator": "Book II, Ch. 9",
+      "surface_claim": "At deep twilight off the Essex coast, the steamer's captain and the brother watch a huge, broad, flat object sweep swiftly through the western sky and vanish.",
+      "textual_evidence": "Later the artilleryman reports a Martian flying-machine patrolling at night, the narrator finds a vast flat flying-machine abandoned on the rim of the Primrose Hill pit, and within a week the resumed Daily Mail announces that examining Martian gear has unlocked the secret of flying.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch07",
+        "ww-b2-ch08",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "ep-riddle-red-weed-origin",
+      "title": "What caused the sudden redness along the Thames, and how did its seeds reach earth?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 1",
+      "payoff_locator": "Book II, Ch. 6",
+      "surface_claim": "Crossing the Halliford meadows and watching floating crimson clumps pass Richmond Bridge, the narrator first sees an unexplained scarlet growth taking over the waterways.",
+      "textual_evidence": "It proves to be Martian red weed, which flourishes rapidly wherever water flows before rotting under terrestrial bacteria; although its seeds arrived with the cylinders, the narrator does not know whether the Martians brought them deliberately or by accident.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02",
+        "ww-b2-ch06"
+      ]
+    },
+    {
+      "id": "ep-riddle-telepathy-and-wheels",
+      "title": "Did Martians communicate by sound and gesture as pamphlets claimed, and why did they use no wheels?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 2",
+      "payoff_locator": "Book II, Ch. 2",
+      "surface_claim": "A widely read early war pamphlet asserts that the Martians coordinated by sound and tentacular gestures, while human engineers expect wheeled machinery.",
+      "textual_evidence": "From close eyewitness observation at Sheen, the narrator rejects the pamphlet and argues the Martians communicated silently by telepathy, treating their hooting purely as an exhalation before feeding; he also notes total absence of wheels without knowing whether they lacked the invention or deliberately avoided it.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch02"
+      ]
+    },
+    {
+      "id": "ep-riddle-distant-six-shot-volleys",
+      "title": "What fired the two distant six-shot volleys heard from the Sheen pit?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 3",
+      "payoff_locator": "Book II, Ch. 3",
+      "surface_claim": "Late on the fourth or fifth moonlit night in the ruined Sheen scullery, a howling dog draws the narrator's ear to six heavy booming reports followed after an interval by six more.",
+      "textual_evidence": "The narrator likens the booming to great guns and momentarily wonders at surviving human resistance, yet the narrative never identifies what battery, ship, or explosions produced the two six-shot volleys.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch03"
+      ]
+    },
+    {
+      "id": "ep-riddle-curate-death",
+      "title": "Did the narrator's blow kill the curate, or did the Martian kill him outside the house?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 3",
+      "payoff_locator": "Book II, Ch. 7",
+      "surface_claim": "Later calling the tragedy the killing of the curate, the narrator lays the episode before the reader's judgment.",
+      "textual_evidence": "In the kitchen struggle the narrator deliberately turns the meat chopper to strike with its blunt butt, knocking the curate motionless before a Martian handling-machine drags his body through the breach; the narrative never confirms whether the blow or the Martian ended his life.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch03",
+        "ww-b2-ch04",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "ep-riddle-sheen-timeline-water",
+      "title": "How reliable is the narrator's Sheen captivity chronology, and did he drink water on day twelve?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 1",
+      "payoff_locator": "Book II, Ch. 7",
+      "surface_claim": "Trapped inside the darkened Sheen ruins, the narrator offers day-by-day counts of his fifteen-day confinement and total fasting after the curate is taken.",
+      "textual_evidence": "Shock, darkness, and feverish dreams blur his count—he hedges the lad's death and distant gunfire, reckons thirteen or fourteen days against the artilleryman's sixteen, and contradicts himself within three paragraphs by saying he neither ate nor drank on the eleventh or twelfth day before recalling two glassfuls from the rain-water pump on the twelfth.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch03",
+        "ww-b2-ch04",
+        "ww-b2-ch05",
+        "ww-b2-ch07"
+      ]
+    },
+    {
+      "id": "ep-riddle-sheen-pit-abandoned",
+      "title": "Why had the Martians completely abandoned the Sheen pit and removed all machinery by day fifteen?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 5",
+      "payoff_locator": "Book II, Ch. 8",
+      "surface_claim": "Stepping into the empty Sheen crater and walking across silent Putney, the narrator imagines humankind exterminated and the Martians gone onward to Paris, Berlin, or the north.",
+      "textual_evidence": "Instead, the invaders had concentrated nearly fifty Martians and their giant machinery inside a final vast earthwork on Primrose Hill, where terrestrial putrefactive and disease bacteria killed them all.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch05",
+        "ww-b2-ch06",
+        "ww-b2-ch08"
+      ]
+    },
+    {
+      "id": "ep-riddle-wife-leatherhead-voice",
+      "title": "Did the narrator's wife perish at Leatherhead, and whose voice spoke in his empty house?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 8",
+      "payoff_locator": "Book II, Ch. 9",
+      "surface_claim": "His rescuers gently tell him a Martian destroyed Leatherhead with every soul inside, and in his decaying Woking dining room a despairing voice insists nobody else escaped.",
+      "textual_evidence": "Startled and wondering whether he spoke his own thought aloud, the narrator turns toward the open French window and finds his wife and cousin standing alive outside.",
+      "certainty": "false-belief",
+      "refs": [
+        "ww-b2-ch08",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "ep-riddle-st-johns-wood-hosts",
+      "title": "Who rescued the narrator during his three lost days after Primrose Hill, and why are they unnamed?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 9",
+      "payoff_locator": "Book II, Ch. 9",
+      "surface_claim": "After weeping and praising God on Primrose Hill, the narrator loses three full days to amnesia while wandering demented through St. John's Wood.",
+      "textual_evidence": "Kindly householders take him in, shelter him from himself, and host him for four days after recovery, yet he states he may not give their name despite his gratitude, leaving their identity undisclosed.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "ep-riddle-future-martian-attack",
+      "title": "Will the Martians attack earth again at a future opposition, or is humanity permanently safe?",
+      "kind": "riddle",
+      "planted_locator": "Book II, Ch. 10",
+      "payoff_locator": "Book II, Ch. 10",
+      "surface_claim": "With the invaders dead and Mars in conjunction, post-war readers might assume the peril has passed for good.",
+      "textual_evidence": "The narrator urges sustained telescopic watch on Mars to meet renewed shots at future oppositions, weighing the vision of human life spreading across space against the fear that Martian defeat is merely a temporary reprieve.",
+      "certainty": "disputed",
+      "refs": [
+        "ww-b2-ch10"
+      ]
     }
   ],
   "hypotheses": [
@@ -497,6 +1354,254 @@
       "refs": [
         "ww-b2-ch08"
       ]
+    },
+    {
+      "id": "sys-bacterial-immunity",
+      "name": "Terrestrial Bacterial Immunity",
+      "category": "ecology",
+      "textual_mechanics": "Earth life bought resistance to putrefactive and disease bacteria through countless past deaths, whereas Mars lacks micro-organisms so the invaders and red weed succumb swiftly.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch08"
+      ],
+      "locator": "Book II, Ch. 2; Book II, Ch. 8"
+    },
+    {
+      "id": "sys-planetary-cooling",
+      "name": "Nebular Cooling of Mars",
+      "category": "cosmology",
+      "textual_mechanics": "With scarcely one-seventh of Earth's volume and half the sunlight, Mars cooled earlier under the nebular hypothesis, breeding older intelligence on a dying world.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "sys-struggle-for-existence",
+      "name": "Evolutionary Struggle for Existence",
+      "category": "motif",
+      "textual_mechanics": "The Martians' descent on Earth mirrors ruthless terrestrial wars of extermination such as the fifty-year destruction of the Tasmanians.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "sys-planetary-gravity",
+      "name": "Earth Gravity vs. Martian Physiology",
+      "category": "biology",
+      "textual_mechanics": "Earth's threefold surface gravity weighs bare Martian bodies down like lead, yet higher terrestrial oxygen and agile powered machines overcome their physical sluggishness.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch07",
+        "ww-b2-ch03"
+      ],
+      "locator": "Book I, Ch. 7; Book II, Ch. 3"
+    },
+    {
+      "id": "sys-martian-anatomy",
+      "name": "Martian Anatomy and Senses",
+      "category": "biology",
+      "textual_mechanics": "Martians consist almost wholly of a four-foot brain-bearing head with heart, lungs, two dark eyes blind to blue and violet, a fleshy beak, sixteen tentacles, and one rear ear drum.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "sys-martian-blood-feeding",
+      "name": "Martian Blood-Injection Feeding",
+      "category": "biology",
+      "textual_mechanics": "Lacking digestive organs or entrails, Martians transfuse fresh living blood directly via pipette into their veins and catch live humans in rear tripod carriers.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch01",
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 1; Book II, Ch. 2"
+    },
+    {
+      "id": "sys-martian-sleepless-budding",
+      "name": "Martian Sleeplessness and Budding",
+      "category": "biology",
+      "textual_mechanics": "Without fatigue, sleep, or sex, Martians labour twenty-four hours daily and reproduce asexually by budding offspring off the parent body.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "sys-martian-telepathy",
+      "name": "Martian Telepathy and Signalling",
+      "category": "biology",
+      "textual_mechanics": "Martians coordinate intricate pit work silently by direct thought exchange, while unmodulated hoots precede feeding and long-range siren howls coordinate spaced tripods.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch02"
+      ],
+      "locator": "Book I, Ch. 15; Book II, Ch. 2"
+    },
+    {
+      "id": "sys-martian-engineering",
+      "name": "Wheel-Less Electrical Mechanics",
+      "category": "machinery",
+      "textual_mechanics": "Martian apparatus dispenses entirely with wheels, relying on sliding friction bearings, electrically polarised disk-muscles, glass viewing plates, field leg repairs, and dexterity with latches.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b2-ch02",
+        "ww-b2-ch04"
+      ],
+      "locator": "Book I, Ch. 15; Book II, Ch. 2; Book II, Ch. 4"
+    },
+    {
+      "id": "sys-martian-campaign-doctrine",
+      "name": "Martian Invasion and Conquest Doctrine",
+      "category": "tactics",
+      "textual_mechanics": "Ten cylinders arrive at twenty-four-hour intervals to deliver reinforcements; once mobile, Martians cut telegraphs, wreck rails, explode powder stores, and pursue demoralisation over sheer slaughter.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b1-ch13",
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 10; Book I, Ch. 13; Book I, Ch. 17"
+    },
+    {
+      "id": "sys-martian-battlefield-tactics",
+      "name": "Martian Night and Coastal Tactics",
+      "category": "tactics",
+      "textual_mechanics": "Martians guard pits with searchlights paired to the Heat-Ray, smother hidden batteries with Black Smoke canisters while reserving the ray for exposed guns, and wade deep offshore.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch15",
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 8; Book I, Ch. 15; Book I, Ch. 17"
+    },
+    {
+      "id": "sys-steam-smoke-clearing",
+      "name": "Steam-Jet Smoke Clearing",
+      "category": "weapon",
+      "textual_mechanics": "After Black Smoke smothers resistance, wading Martians direct jets of superheated steam into the cloud to precipitate it as harmless black powder.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 15; Book I, Ch. 17"
+    },
+    {
+      "id": "sys-human-cordon-and-signals",
+      "name": "Military Cordon and Heliograph Scouts",
+      "category": "tactics",
+      "textual_mechanics": "Soldiers form a cordon around Horsell Common, occupy Horsell and Chobham church towers, and send heliograph scouts crawling across charred Surrey to warn masked batteries.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch09",
+        "ww-b1-ch13"
+      ],
+      "locator": "Book I, Ch. 8; Book I, Ch. 9; Book I, Ch. 13"
+    },
+    {
+      "id": "sys-martian-human-farming",
+      "name": "Artilleryman's Cattle-Farming Forecast",
+      "category": "motif",
+      "textual_mechanics": "The artilleryman predicts Martians will cease casual hunting once defences fall and begin systematically caging, fattening, and domesticating captive humans.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch07"
+      ],
+      "locator": "Book II, Ch. 7"
+    },
+    {
+      "id": "sys-martian-aviation-study",
+      "name": "Post-War Martian Mechanism Study",
+      "category": "science",
+      "textual_mechanics": "Within a week of the collapse, human study of captured Martian apparatus reportedly yields major discoveries including the Secret of Flying.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "locator": "Book II, Ch. 9"
+    },
+    {
+      "id": "sys-interplanetary-oppositions",
+      "name": "Planetary Opposition Launch Windows",
+      "category": "cosmology",
+      "textual_mechanics": "Martian launches depend on planetary oppositions between Mars and Earth or Venus; as the sun cools over ages, humanity too may look toward Venus.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b2-ch10"
+      ],
+      "locator": "Book II, Ch. 10"
+    },
+    {
+      "id": "sys-chalk-farm-evacuation-trains",
+      "name": "Chalk Farm Evacuation Trains",
+      "category": "logistics",
+      "textual_mechanics": "Emergency North-Western Railway procedure loading northbound evacuation trains in Chalk Farm goods yard instead of bringing them down the gradient into Euston.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b1-ch16"
+      ],
+      "locator": "Book I, Ch. 14; Book I, Ch. 16"
+    },
+    {
+      "id": "sys-waterloo-interstation-link",
+      "name": "Waterloo South-Eastern Rail Link",
+      "category": "logistics",
+      "textual_mechanics": "Normally closed connecting railway line between the South-Eastern and South-Western Waterloo stations opened on Sunday afternoon to roll Woolwich and Chatham heavy guns toward Kingston.",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
     }
   ],
   "items": [
@@ -650,6 +1755,879 @@
       "work_ids": [
         "the-war-of-the-worlds"
       ]
+    },
+    {
+      "id": "itm-cylinder-1",
+      "name": "First Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "First missile fired from Mars, falling on Horsell Common and unscrewing from within to unleash the first Martians.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "ogilvy"
+      ],
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch02",
+        "ww-b1-ch04"
+      ],
+      "locator": "Book I, Ch. 1; Book I, Ch. 2; Book I, Ch. 4"
+    },
+    {
+      "id": "itm-cylinder-2",
+      "name": "Second Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Second cylinder launched nearly twenty-four hours after the first, landing after Friday midnight in the pine woods near Byfleet and Addlestone Golf Links.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch08"
+      ],
+      "locator": "Book I, Ch. 1; Book I, Ch. 8"
+    },
+    {
+      "id": "itm-cylinder-3",
+      "name": "Third Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Third cylinder piercing the Saturday midnight thunderstorm as a thread of green fire into a field beside the Pyrford road.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch10"
+      ],
+      "locator": "Book I, Ch. 10"
+    },
+    {
+      "id": "itm-cylinder-4",
+      "name": "Fourth Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Fourth cylinder descending as a brilliant green meteor into Bushey Park on Sunday night.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch15"
+      ],
+      "locator": "Book I, Ch. 15"
+    },
+    {
+      "id": "itm-cylinder-5",
+      "name": "Fifth Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Fifth cylinder obliterating the first Sheen villa on Monday night and trapping the narrator and curate beside its pit for fifteen days.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch02"
+      ],
+      "locator": "Book I, Ch. 17; Book II, Ch. 2"
+    },
+    {
+      "id": "itm-cylinder-6",
+      "name": "Sixth Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Sixth falling star seen flashing beyond the hills over Wimbledon on Monday night, later excavated by sappers beneath a Union Jack.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians",
+        "narrator-brother"
+      ],
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch09"
+      ],
+      "locator": "Book I, Ch. 17; Book II, Ch. 9"
+    },
+    {
+      "id": "itm-cylinder-7",
+      "name": "Seventh Martian Cylinder",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Seventh falling star spotted by Miss Elphinstone on night watch as it lands upon Primrose Hill.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "miss-elphinstone"
+      ],
+      "refs": [
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 17"
+    },
+    {
+      "id": "itm-sweet-stuff-barrow",
+      "name": "Sweet-Stuff Dealer's Barrow",
+      "category": "provision",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Barrow-load of green apples and ginger beer brought up onto Horsell Common from Chobham Road and trundled away at dusk before the Heat-Ray strikes.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "sweet-stuff-dealer",
+        "sweet-stuff-dealers-son"
+      ],
+      "refs": [
+        "ww-b1-ch03",
+        "ww-b1-ch05"
+      ],
+      "locator": "Book I, Ch. 3; Book I, Ch. 5"
+    },
+    {
+      "id": "itm-twilight-flying-shape",
+      "name": "Vast Flat Twilight Flying Shape",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Enormous broad flat form rushing swiftly upward in deep twilight off the Essex coast, curving across the sky and vanishing into night.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 17"
+    },
+    {
+      "id": "itm-martian-flying-machine",
+      "name": "Martian Flying-Machine",
+      "category": "vessel",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Aircraft the artilleryman believes the Martians are testing over London, later discovered on Primrose Hill.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch07"
+      ],
+      "locator": "Book II, Ch. 7"
+    },
+    {
+      "id": "itm-anatomy-of-melancholy",
+      "name": "The Anatomy of Melancholy",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Source cited in the epigraph for Kepler's question on whether humanity or alien dwellers are lords of the worlds.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-epigraph"
+      ],
+      "locator": "Epigraph"
+    },
+    {
+      "id": "itm-daily-telegraph",
+      "name": "Daily Telegraph",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "London paper printing a lone tiny notice of Lavelle's gas flare and later insisting Earth's gravity would pin the Martians.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch07"
+      ],
+      "locator": "Book I, Ch. 1; Book I, Ch. 7"
+    },
+    {
+      "id": "itm-daily-chronicle",
+      "name": "Daily Chronicle",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Morning paper fetched by the narrator from his newsboy on Friday when he first hears the rumour of men from Mars.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator",
+        "narrators-newsboy"
+      ],
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b2-ch09"
+      ],
+      "locator": "Book I, Ch. 2; Book II, Ch. 9"
+    },
+    {
+      "id": "itm-punch",
+      "name": "Punch",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Seriocomic periodical turning the supposed Martian volcanic eruptions into a political cartoon before the landing.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "itm-moral-ideas-paper",
+      "name": "Narrator's Paper on Moral Ideas",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Series of papers on the probable development of moral ideas abandoned mid-sentence on Friday morning and found still on his desk a month later.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b2-ch09"
+      ],
+      "locator": "Book I, Ch. 1; Book II, Ch. 9"
+    },
+    {
+      "id": "itm-selenite-paperweight",
+      "name": "Selenite Paper Weight",
+      "category": "artifact",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Paperweight holding down the narrator's abandoned Moral Ideas manuscript in his Maybury Hill study throughout the war.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "locator": "Book II, Ch. 9"
+    },
+    {
+      "id": "itm-ogilvy-telescope",
+      "name": "Ogilvy's Telescope",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Clockwork-driven telescope in Ogilvy's dark Ottershaw observatory through which the narrator views Mars firing.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "ogilvy",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "itm-observatory-lantern",
+      "name": "Observatory Lantern",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Shadowed lantern throwing a dim corner glow in Ogilvy's observatory and lighting the walk back to his house.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "ogilvy",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "itm-spinning-mirror",
+      "name": "Spinning Disk over Horsell Pit",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Thin jointed rod bearing a wobbling spinning circular disk rising above the Horsell sand-heaps before the Heat-Ray strikes.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch05"
+      ],
+      "locator": "Book I, Ch. 5"
+    },
+    {
+      "id": "itm-henderson-telegram",
+      "name": "Henderson's Special Wire",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Telegraph dispatch sent by Henderson via bicycle messenger to his London evening paper about the unscrewing cylinder.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "henderson"
+      ],
+      "refs": [
+        "ww-b1-ch06"
+      ],
+      "locator": "Book I, Ch. 6"
+    },
+    {
+      "id": "itm-landlord-corpse",
+      "name": "Spotted Dog Landlord's Body",
+      "category": "evidence",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Crumpled body of the Spotted Dog innkeeper found against the fence near the top of the lane during Saturday's storm.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "landlord-spotted-dog",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch10"
+      ],
+      "locator": "Book I, Ch. 10"
+    },
+    {
+      "id": "itm-maybury-mutton-bread",
+      "name": "Mutton and Bread from the Pantry",
+      "category": "provision",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Food fetched in the dark by the narrator for the starving artilleryman on Saturday night and found decayed weeks later.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b1-ch11"
+      ],
+      "locator": "Book I, Ch. 11"
+    },
+    {
+      "id": "itm-fifth-martian-wreck",
+      "name": "Wrecked Shepperton Fighting-Machine",
+      "category": "artifact",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Decapitated Martian tripod that crashes blindly through Shepperton Church tower and collapses into the Thames.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "shepperton-martian",
+        "shepperton-battery"
+      ],
+      "refs": [
+        "ww-b1-ch12"
+      ],
+      "locator": "Book I, Ch. 12"
+    },
+    {
+      "id": "itm-kingston-richmond-guns",
+      "name": "Kingston and Richmond Siege Guns",
+      "category": "weapon",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Heavy guns masked along the slopes and hills of Kingston and Richmond that duel invisible Martians on Sunday night until silenced.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "british-forces"
+      ],
+      "refs": [
+        "ww-b1-ch13",
+        "ww-b1-ch15"
+      ],
+      "locator": "Book I, Ch. 13; Book I, Ch. 15"
+    },
+    {
+      "id": "itm-commander-dispatch",
+      "name": "Commander-in-Chief's Dawn Dispatch",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Early Monday newspaper carrying the Commander-in-Chief's warning that Black Smoke has smothered the batteries and only instant flight saves Londoners.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "commander-in-chief",
+        "narrator-brother"
+      ],
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
+    },
+    {
+      "id": "itm-brothers-bicycle",
+      "name": "Brother's Looted Bicycle",
+      "category": "vehicle",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Bicycle dragged through a broken Chalk Farm shop window with a punctured front tyre and ridden until its rim breaks near Edgware.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch16"
+      ],
+      "locator": "Book I, Ch. 16"
+    },
+    {
+      "id": "itm-elphinstone-pony",
+      "name": "The Elphinstones' Pony",
+      "category": "vehicle",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Pony drawing the Stanmore ladies' chaise across Barnet and Essex until the Committee of Public Supply seizes it for food at Chelmsford.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "mrs-elphinstone",
+        "committee-of-public-supply"
+      ],
+      "refs": [
+        "ww-b1-ch16",
+        "ww-b1-ch17"
+      ],
+      "locator": "Book I, Ch. 16; Book I, Ch. 17"
+    },
+    {
+      "id": "itm-elphinstone-chaise",
+      "name": "The Elphinstones' Pony-Chaise",
+      "category": "vehicle",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Small pony-chaise carrying Mrs. Elphinstone and Miss Elphinstone from Stanmore, defended from robbers and driven across the Barnet torrent.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "mrs-elphinstone"
+      ],
+      "refs": [
+        "ww-b1-ch16"
+      ],
+      "locator": "Book I, Ch. 16"
+    },
+    {
+      "id": "itm-stanmore-revolver",
+      "name": "The Stanmore Surgeon's Revolver",
+      "category": "weapon",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Revolver placed under the pony-chaise seat by the Stanmore surgeon, fired by the slender lady to rescue the brother, and carried by him afterward.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "stanmore-surgeon"
+      ],
+      "refs": [
+        "ww-b1-ch16"
+      ],
+      "locator": "Book I, Ch. 16"
+    },
+    {
+      "id": "itm-martian-steam-jets",
+      "name": "Martian Superheated Steam Jets",
+      "category": "weapon",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Jets of superheated steam directed by wading Martians to lay Black Smoke, smashing the Halliford windows and scalding the curate's hand.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians"
+      ],
+      "refs": [
+        "ww-b1-ch15",
+        "ww-b1-ch17",
+        "ww-b2-ch01"
+      ],
+      "locator": "Book I, Ch. 15; Book I, Ch. 17; Book II, Ch. 1"
+    },
+    {
+      "id": "itm-sheen-hatchet",
+      "name": "The Sheen Villa Hatchet",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Hatchet taken from the first semi-detached villa in Sheen for housebreaking and later used in a failed attempt to dig through the scullery earth.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch01"
+      ],
+      "locator": "Book II, Ch. 1"
+    },
+    {
+      "id": "itm-second-handling-machine",
+      "name": "Second Sheen Handling-Machine",
+      "category": "artifact",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Second five-legged handling-machine assembled from fifth-cylinder parts and put to work smelting aluminium bars from clay.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians"
+      ],
+      "refs": [
+        "ww-b2-ch02",
+        "ww-b2-ch03"
+      ],
+      "locator": "Book II, Ch. 2; Book II, Ch. 3"
+    },
+    {
+      "id": "itm-early-war-pamphlet",
+      "name": "Early War Pamphlet",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Hastily produced non-eyewitness pamphlet whose stiff tripod drawings and claims of Martian sound-and-gesture speech the narrator corrects.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "early-war-pamphlet-author"
+      ],
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "itm-martian-blood-pipette",
+      "name": "Martian Blood Pipette",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Small pipette used by Martians to transfuse fresh blood directly from living victims into their own veins.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians"
+      ],
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "itm-rain-water-pump",
+      "name": "Sheen Scullery Rain-Water Pump",
+      "category": "tool",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Pump in the buried scullery from which the narrator draws water during imprisonment and later dark, tainted water.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch04"
+      ],
+      "locator": "Book II, Ch. 4"
+    },
+    {
+      "id": "itm-artilleryman-cutlass",
+      "name": "Artilleryman's Cutlass",
+      "category": "weapon",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Cutlass carried by the artilleryman when he rises from the bushes of Wimbledon Common.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "artilleryman"
+      ],
+      "refs": [
+        "ww-b2-ch07"
+      ],
+      "locator": "Book II, Ch. 7"
+    },
+    {
+      "id": "itm-dead-zoo-martian",
+      "name": "Silent Martian near the Zoological Gardens",
+      "category": "evidence",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Second erect, silent dead Martian glimpsed through the trees of Regent's Park toward the Zoological Gardens.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "locator": "Book II, Ch. 8"
+    },
+    {
+      "id": "itm-dead-primrose-martian",
+      "name": "Dead Martian on Primrose Hill",
+      "category": "evidence",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Third erect motionless Martian standing atop Primrose Hill at dawn with birds tearing at its hood.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians",
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "locator": "Book II, Ch. 8"
+    },
+    {
+      "id": "itm-daily-mail",
+      "name": "First Resumed Daily Mail",
+      "category": "document",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Mostly blank first post-war newspaper set by a lone compositor, bought by the narrator for a blackened shilling at Waterloo Bridge.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "narrator"
+      ],
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "locator": "Book II, Ch. 9"
+    },
+    {
+      "id": "itm-union-jack-cyl6",
+      "name": "Union Jack over the Sixth Cylinder",
+      "category": "artifact",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Flag flying over sappers digging into the earth heaped round the sixth cylinder in the nursery grounds beyond Wimbledon.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "locator": "Book II, Ch. 9"
+    },
+    {
+      "id": "itm-thames-brown-scum",
+      "name": "Brown Scum on the Thames",
+      "category": "evidence",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Curious brown scum seen drifting down the Thames past Waterloo Bridge after Shepperton's destruction, never examined scientifically.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch14",
+        "ww-b2-ch10"
+      ],
+      "locator": "Book I, Ch. 14; Book II, Ch. 10"
+    },
+    {
+      "id": "itm-martian-launching-gun",
+      "name": "Martian Launching Gun",
+      "category": "weapon",
+      "work_ids": [
+        "the-war-of-the-worlds"
+      ],
+      "note": "Great gun on Mars from which the ten cylinders were fired, whose position the narrator urges astronomers to locate before future oppositions.",
+      "certainty": "canonical",
+      "entity_ids": [
+        "martians"
+      ],
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b2-ch10"
+      ],
+      "locator": "Book I, Ch. 1; Book II, Ch. 10"
+    },
+    {
+      "id": "itm-nature-journal",
+      "name": "Nature (August 2, 1894)",
+      "category": "document",
+      "note": "Scientific journal whose August 2 issue first reports the 1894 luminous outbreak on Mars to English readers.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "itm-the-times",
+      "name": "The Times",
+      "category": "document",
+      "note": "Leading London daily that insists on Saturday morning that earth's triple gravity will immobilise the Martians.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch07"
+      ],
+      "locator": "Book I, Ch. 7"
+    },
+    {
+      "id": "itm-st-jamess-gazette",
+      "name": "St. James's Gazette",
+      "category": "document",
+      "note": "London afternoon paper whose extra-special Saturday evening edition reports the interruption of telegraph wires near Woking.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
+    },
+    {
+      "id": "itm-referee",
+      "name": "The Referee",
+      "category": "document",
+      "note": "London Sunday paper running a prompt 'handbook' piece comparing the Horsell landing to a menagerie let loose in a village.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
+    },
+    {
+      "id": "itm-sunday-sun",
+      "name": "Sunday Sun",
+      "category": "document",
+      "note": "London Sunday paper carrying the alarming report of Woking station's destruction and the massacre of a Cardigan battalion.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
+    },
+    {
+      "id": "itm-pall-mall-budget",
+      "name": "The Pall Mall Budget",
+      "category": "document",
+      "note": "Defunct magazine that in late 1893 printed the speculative essay forecasting giant-brained future humans.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "itm-aldershot-maxims",
+      "name": "Two Maxims from Aldershot",
+      "category": "weapon",
+      "note": "Pair of Maxim machine-guns dispatched from Aldershot on Friday night alongside hussars and Cardigan infantry.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch08"
+      ],
+      "locator": "Book I, Ch. 8"
+    },
+    {
+      "id": "itm-woolwich-wire-guns",
+      "name": "Ninety-Five-Ton Wire-Guns",
+      "category": "weapon",
+      "note": "Massive Woolwich artillery pieces and high explosives hurried into the 116-gun defensive belt covering London.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch14"
+      ],
+      "locator": "Book I, Ch. 14"
+    },
+    {
+      "id": "itm-lavelles-spectroscope",
+      "name": "Lavelle's Spectroscope",
+      "category": "tool",
+      "note": "Instrument turned immediately on Mars by Lavelle of Java, revealing flaming hydrogen rushing earthward.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    },
+    {
+      "id": "itm-lilienthal-soaring-machines",
+      "name": "Lilienthal Soaring-Machines",
+      "category": "vehicle",
+      "note": "Early human gliders cited by the narrator as primitive first steps compared with Martian artificial limbs and bodies.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch02"
+      ],
+      "locator": "Book II, Ch. 2"
+    },
+    {
+      "id": "itm-howling-regents-park-martian",
+      "name": "Dead Howling Martian in Regent's Park",
+      "category": "artifact",
+      "note": "Towering tripod giant visible above Regent's Park from Baker Street whose dying 'Ulla' cry persists until dawn leaves birds circling its gleaming hood.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch08"
+      ],
+      "locator": "Book II, Ch. 8"
+    },
+    {
+      "id": "itm-waterloo-free-train",
+      "name": "Waterloo Free Homeward Train",
+      "category": "vehicle",
+      "note": "Post-war free passenger train carrying the narrator out of Waterloo over relaid rails toward Woking and Byfleet.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b2-ch09"
+      ],
+      "locator": "Book II, Ch. 9"
+    },
+    {
+      "id": "itm-narrators-bicycle",
+      "name": "The Narrator's Bicycle",
+      "category": "vehicle",
+      "note": "Bicycle the narrator was preoccupied with learning to ride in the weeks while Martian cylinders were rushing through space.",
+      "certainty": "canonical",
+      "refs": [
+        "ww-b1-ch01"
+      ],
+      "locator": "Book I, Ch. 1"
+    }
+  ],
+  "links": [
+    {
+      "id": "slnk-twilight-flying-machine",
+      "from_id": "itm-twilight-flying-shape",
+      "to_id": "itm-martian-flying-machine",
+      "kind": "identity",
+      "label": "Likely Martian experimental flying-machine",
+      "note": "The vast, broad, flat shape the brother sees sweeping across the western twilight sky off Essex strongly hints at the great flat Martian flying-machine later inferred by the artilleryman and found on the lip of the Primrose Hill pit, without confirming it is the exact same craft.",
+      "certainty": "inferred",
+      "refs": [
+        "ww-b1-ch17",
+        "ww-b2-ch07",
+        "ww-b2-ch08"
+      ],
+      "locator": "Book I, Ch. 17; Book II, Ch. 7; Book II, Ch. 8"
     }
   ]
 }

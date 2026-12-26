@@ -669,7 +669,9 @@
             }
           ]
         }
-      ]
+      ],
+      "group_label": "Narrator & Surrey Companions",
+      "certainty": "canonical"
     },
     {
       "id": "the-war-of-the-worlds/narrator-brother",
@@ -852,7 +854,10 @@
             "ww-b1-ch17"
           ]
         }
-      ]
+      ],
+      "group_id": "elphinstone-ladies",
+      "group_label": "Narrator's Brother & Elphinstones",
+      "certainty": "canonical"
     },
     {
       "id": "the-war-of-the-worlds/artilleryman",
@@ -956,7 +961,9 @@
             "ww-b2-ch07"
           ]
         }
-      ]
+      ],
+      "group_label": "Narrator & Surrey Companions",
+      "certainty": "canonical"
     },
     {
       "id": "the-war-of-the-worlds/curate",
@@ -1144,7 +1151,9 @@
             "ww-b2-ch04"
           ]
         }
-      ]
+      ],
+      "group_label": "Narrator & Surrey Companions",
+      "certainty": "canonical"
     },
     {
       "id": "the-war-of-the-worlds/mrs-elphinstone",
@@ -1258,7 +1267,10 @@
             "ww-b1-ch17"
           ]
         }
-      ]
+      ],
+      "group_id": "elphinstone-ladies",
+      "group_label": "Narrator's Brother & Elphinstones",
+      "certainty": "canonical"
     },
     {
       "id": "the-war-of-the-worlds/martians",
@@ -1362,6 +1374,634 @@
             "ww-b2-ch05"
           ]
         }
+      ],
+      "group_id": "martians",
+      "group_label": "Martian Expeditionary Force",
+      "certainty": "canonical"
+    },
+    {
+      "id": "the-war-of-the-worlds/narrator-wife",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "narrator-wife"
+      ],
+      "name": "Narrator's Wife",
+      "role": "companion",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "narrator-wife/maybury-home",
+          "place_id": "narrators-house",
+          "scene_id": "scn-ev-home-dinner",
+          "label": "Cold dinner at Maybury Hill",
+          "note": "Listens pale and anxious on Friday evening as her husband describes the Heat-Ray on Horsell Common.",
+          "refs": [
+            "ww-b1-ch07"
+          ],
+          "locator": "Book I, Ch. 7",
+          "seq": 1
+        },
+        {
+          "id": "narrator-wife/maybury-flight",
+          "place_id": "old-woking-road",
+          "label": "Evacuation down Old Woking Road",
+          "note": "Leaves the Maybury Hill house by dog cart on Saturday evening past Maybury Inn toward Send after shelling strikes Oriental College.",
+          "refs": [
+            "ww-b1-ch09"
+          ],
+          "locator": "Book I, Ch. 9",
+          "seq": 2
+        },
+        {
+          "id": "narrator-wife/leatherhead",
+          "place_id": "cousins-house-leatherhead",
+          "scene_id": "scn-ev-leatherhead-drive",
+          "label": "Left at Leatherhead",
+          "note": "Driven twelve miles to her cousins' house in Leatherhead, watching her husband depart into the storm at eleven.",
+          "refs": [
+            "ww-b1-ch10"
+          ],
+          "locator": "Book I, Ch. 10",
+          "seq": 3
+        },
+        {
+          "id": "narrator-wife/maybury-return",
+          "place_id": "narrators-house",
+          "scene_id": "scn-ev-reunion",
+          "label": "Return to the French window",
+          "note": "Returns with the cousin nearly a month later to stand white and tearless at the open Maybury Hill French window.",
+          "break": true,
+          "refs": [
+            "ww-b2-ch09"
+          ],
+          "locator": "Book II, Ch. 9",
+          "seq": 4
+        }
+      ],
+      "group_label": "Narrator & Surrey Companions",
+      "major": true,
+      "time": "Day 1 to Day 29",
+      "note": "Evacuates Maybury Hill to Leatherhead on Saturday and returns after the Martian collapse.",
+      "refs": [
+        "ww-b1-ch09",
+        "ww-b1-ch10",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/narrator-cousin",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "narrator-cousin"
+      ],
+      "name": "Narrator's Cousin",
+      "role": "companion",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "narrator-cousin/leatherhead",
+          "place_id": "cousins-house-leatherhead",
+          "scene_id": "scn-ev-leatherhead-drive",
+          "label": "Shelters the wife at Leatherhead",
+          "note": "Takes in the narrator's wife at Leatherhead on Saturday night.",
+          "refs": [
+            "ww-b1-ch10"
+          ],
+          "locator": "Book I, Ch. 10",
+          "seq": 1
+        },
+        {
+          "id": "narrator-cousin/maybury-return",
+          "place_id": "narrators-house",
+          "scene_id": "scn-ev-reunion",
+          "label": "Returns to Maybury Hill",
+          "note": "Accompanies the narrator's wife back to the open French window at Maybury Hill.",
+          "break": true,
+          "refs": [
+            "ww-b2-ch09"
+          ],
+          "locator": "Book II, Ch. 9",
+          "seq": 2
+        }
+      ],
+      "group_label": "Narrator & Surrey Companions",
+      "time": "Day 2 to Day 29",
+      "note": "Shelters the narrator's wife at Leatherhead and accompanies her back to Maybury Hill.",
+      "refs": [
+        "ww-b1-ch10",
+        "ww-b2-ch09"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/ogilvy",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "ogilvy"
+      ],
+      "name": "Ogilvy",
+      "role": "witness",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "ogilvy/ottershaw-observatory",
+          "place_id": "ogilvys-observatory",
+          "scene_id": "scn-ev-ottershaw-vigil",
+          "label": "Midnight watch at Ottershaw",
+          "note": "Shows the narrator the second luminous launch on Mars through his Ottershaw telescope.",
+          "refs": [
+            "ww-b1-ch01"
+          ],
+          "locator": "Book I, Ch. 1",
+          "seq": 1
+        },
+        {
+          "id": "ogilvy/horsell-dawn",
+          "place_id": "horsell-pit",
+          "scene_id": "scn-ev-cyl1-impact",
+          "label": "Finds cylinder one at dawn",
+          "note": "Locates the hot thirty-yard cylinder near the Horsell sand-pits soon after dawn and hears its lid unscrew.",
+          "refs": [
+            "ww-b1-ch02"
+          ],
+          "locator": "Book I, Ch. 2",
+          "seq": 2
+        },
+        {
+          "id": "ogilvy/woking-henderson",
+          "place_id": "hendersons-garden",
+          "label": "Runs into Woking for Henderson",
+          "note": "Runs hatless into Woking, alerts Henderson over his garden palings, and brings him back to inspect the pit and wire London.",
+          "refs": [
+            "ww-b1-ch02"
+          ],
+          "locator": "Book I, Ch. 2",
+          "seq": 3
+        },
+        {
+          "id": "ogilvy/horsell-dig",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-horsell-crowd",
+          "label": "Directs crowd control at the pit",
+          "note": "Works beside Stent at the sand-pits and asks the narrator to seek a railing from Lord Hilton.",
+          "refs": [
+            "ww-b1-ch03"
+          ],
+          "locator": "Book I, Ch. 3",
+          "seq": 4
+        },
+        {
+          "id": "ogilvy/white-flag",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-heat-ray-deputation",
+          "label": "Perishes with the Deputation",
+          "note": "Advances toward Horsell pit behind the white flag at dusk and is killed by the Heat-Ray.",
+          "refs": [
+            "ww-b1-ch05"
+          ],
+          "locator": "Book I, Ch. 5",
+          "seq": 5
+        }
+      ],
+      "group_id": "deputation",
+      "group_label": "Woking Astronomers & Press",
+      "major": true,
+      "time": "Pre-landing vigil to Day 1 dusk",
+      "note": "From his Ottershaw observatory to the first pit and death under the white flag.",
+      "refs": [
+        "ww-b1-ch01",
+        "ww-b1-ch02",
+        "ww-b1-ch05"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/henderson",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "henderson"
+      ],
+      "name": "Henderson",
+      "role": "witness",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "henderson/garden-to-pit",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-cyl1-impact",
+          "label": "Inspects cylinder one with Ogilvy",
+          "note": "Drops his garden spade in Woking to hurry onto Horsell Common and inspect the silent unscrewing cylinder.",
+          "refs": [
+            "ww-b1-ch02"
+          ],
+          "locator": "Book I, Ch. 2",
+          "seq": 1
+        },
+        {
+          "id": "henderson/woking-station",
+          "place_id": "woking-station",
+          "label": "Telegraphs London from Woking station",
+          "note": "Enters Woking railway station to wire news of the cylinder to London and sends a bicycle messenger later that afternoon.",
+          "refs": [
+            "ww-b1-ch02",
+            "ww-b1-ch06"
+          ],
+          "locator": "Book I, Ch. 2; Book I, Ch. 6",
+          "seq": 2
+        },
+        {
+          "id": "henderson/white-flag",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-heat-ray-deputation",
+          "label": "Killed beside Ogilvy and Stent",
+          "note": "Joins Ogilvy and Stent in the white-flag Deputation and is burned down by the Heat-Ray at dusk.",
+          "refs": [
+            "ww-b1-ch05"
+          ],
+          "locator": "Book I, Ch. 5",
+          "seq": 3
+        }
+      ],
+      "group_id": "deputation",
+      "group_label": "Woking Astronomers & Press",
+      "time": "Day 1 morning to dusk",
+      "note": "From his Woking garden to Horsell Common, Woking station, and the white-flag Deputation.",
+      "refs": [
+        "ww-b1-ch02",
+        "ww-b1-ch05"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/stent",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "stent"
+      ],
+      "name": "Stent",
+      "role": "witness",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "stent/horsell-dig",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-horsell-crowd",
+          "label": "Directs excavation at Horsell pit",
+          "note": "Stands atop the cooled cylinder directing workmen with spades and pickaxes.",
+          "refs": [
+            "ww-b1-ch03"
+          ],
+          "locator": "Book I, Ch. 3",
+          "seq": 1
+        },
+        {
+          "id": "stent/cylinder-opens",
+          "place_id": "horsell-pit",
+          "scene_id": "scn-ev-cylinder-opens",
+          "label": "Wires barracks as Martians emerge",
+          "note": "Telegraphs the barracks from Horsell for soldiers once the Martians emerge from the cylinder.",
+          "refs": [
+            "ww-b1-ch04",
+            "ww-b1-ch06"
+          ],
+          "locator": "Book I, Ch. 4; Book I, Ch. 6",
+          "seq": 2
+        },
+        {
+          "id": "stent/white-flag",
+          "place_id": "horsell-common",
+          "scene_id": "scn-ev-heat-ray-deputation",
+          "label": "Leads the white-flag parley",
+          "note": "Returns to Horsell Common to advance with Ogilvy and Henderson behind the white flag and falls beneath the Heat-Ray.",
+          "refs": [
+            "ww-b1-ch05"
+          ],
+          "locator": "Book I, Ch. 5",
+          "seq": 3
+        }
+      ],
+      "group_id": "deputation",
+      "group_label": "Woking Astronomers & Press",
+      "time": "Day 1 afternoon to dusk",
+      "note": "Astronomer Royal overseeing the Horsell dig before dying with the Deputation.",
+      "refs": [
+        "ww-b1-ch03",
+        "ww-b1-ch05",
+        "ww-b1-ch06"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/cardigan-regiment",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "cardigan-regiment"
+      ],
+      "name": "The Cardigan Regiment",
+      "role": "military",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "cardigan/aldershot-march",
+          "place_id": "aldershot",
+          "label": "Dispatched from Aldershot",
+          "note": "About four hundred Cardigan infantry start from Aldershot around eleven on Friday night to cordon Horsell Common.",
+          "refs": [
+            "ww-b1-ch08"
+          ],
+          "locator": "Book I, Ch. 8",
+          "seq": 1
+        },
+        {
+          "id": "cardigan/horsell-rush",
+          "place_id": "horsell-sand-pits",
+          "label": "Wiped out rushing the sand-pits",
+          "note": "Attempt a skirmishing rush at the Horsell pit on Saturday evening and are swept out of existence by the first fighting-machine.",
+          "refs": [
+            "ww-b1-ch11"
+          ],
+          "locator": "Book I, Ch. 11",
+          "seq": 2
+        }
+      ],
+      "group_id": "british-forces",
+      "group_label": "British Military & Royal Navy",
+      "time": "Day 1 night to Day 2 evening",
+      "note": "Infantry force sent from Aldershot and annihilated rushing the first Martian tripod.",
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch11"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/hms-thunder-child-crew",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "hms-thunder-child-crew"
+      ],
+      "name": "HMS Thunder Child",
+      "role": "military",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "thunder-child/off-blackwater-watch",
+          "place_id": "off-blackwater",
+          "scene_id": "scn-ev-thunder-child",
+          "label": "On guard off the Blackwater",
+          "note": "Lies low in the water about two miles offshore until five, firing a signal gun and hoisting flags when distant gunfire starts.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17",
+          "seq": 1
+        },
+        {
+          "id": "thunder-child/charge-martians",
+          "place_id": "off-blackwater",
+          "scene_id": "scn-ev-thunder-child-wreck",
+          "label": "Charges and crushes two Martians",
+          "note": "Drives at full speed into three wading coastal Martians, cutting down the first and crushing a second with her burning wreckage.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17",
+          "seq": 2
+        }
+      ],
+      "group_id": "british-forces",
+      "group_label": "British Military & Royal Navy",
+      "major": true,
+      "time": "Day 6 (Wednesday) afternoon to dusk",
+      "note": "Royal Navy torpedo ram covering the Essex evacuation fleet off the Blackwater.",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/thames-destroyer-crews",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "thames-destroyer-crews"
+      ],
+      "name": "Thames Torpedo-Boat and Destroyer Crews",
+      "role": "military",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "destroyers/thames-advance",
+          "place_id": "thames",
+          "label": "Ascend the Thames",
+          "note": "Bring quick-firing torpedo-boats and destroyers up the Thames on Sunday night.",
+          "refs": [
+            "ww-b1-ch15"
+          ],
+          "locator": "Book I, Ch. 15",
+          "seq": 1
+        },
+        {
+          "id": "destroyers/thames-mutiny",
+          "place_id": "thames-valley",
+          "scene_id": "scn-ww-esher-smoke-sweep",
+          "label": "Mutiny and withdraw downstream",
+          "note": "Refuse to stand against the Martian Black Smoke advance and drop back downriver.",
+          "refs": [
+            "ww-b1-ch15"
+          ],
+          "locator": "Book I, Ch. 15",
+          "seq": 2
+        }
+      ],
+      "group_id": "british-forces",
+      "group_label": "British Military & Royal Navy",
+      "time": "Day 3 (Sunday) night",
+      "note": "Naval crews bringing quick-firers upriver before mutinying and retreating downstream.",
+      "refs": [
+        "ww-b1-ch15"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/shepperton-martian",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "shepperton-martian"
+      ],
+      "name": "The Fifth Martian at Shepperton",
+      "role": "antagonist",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "shepperton-martian/chertsey-advance",
+          "place_id": "chertsey",
+          "label": "Strides across Chertsey meadows",
+          "note": "Advances obliquely across the flat Chertsey meadows toward Shepperton Lock and wades halfway across the Thames.",
+          "refs": [
+            "ww-b1-ch12"
+          ],
+          "locator": "Book I, Ch. 12",
+          "seq": 1
+        },
+        {
+          "id": "shepperton-martian/shepperton-lock",
+          "place_id": "shepperton-lock",
+          "label": "Wades into the Thames",
+          "note": "Strides across the river toward the Shepperton bank while raising its Heat-Ray case.",
+          "refs": [
+            "ww-b1-ch12"
+          ],
+          "locator": "Book I, Ch. 12",
+          "seq": 2
+        },
+        {
+          "id": "shepperton-martian/shepperton-fall",
+          "place_id": "shepperton",
+          "label": "Shattered by six hidden guns",
+          "note": "Struck clean in the hood by the fourth shell from Shepperton's hidden battery, smashing Shepperton Church tower and crashing into the Thames.",
+          "refs": [
+            "ww-b1-ch12"
+          ],
+          "locator": "Book I, Ch. 12",
+          "seq": 3
+        }
+      ],
+      "group_id": "martians",
+      "group_label": "Martian Expeditionary Force",
+      "time": "Day 3 (Sunday) midday",
+      "note": "First Martian fighting-machine destroyed by human artillery.",
+      "refs": [
+        "ww-b1-ch12"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/coastal-evacuation-shipping",
+      "work_id": "the-war-of-the-worlds",
+      "traveler_ids": [
+        "coastal-evacuation-shipping",
+        "paddle-steamer-crew",
+        "paddle-steamer-captain"
+      ],
+      "name": "Essex Coastal Evacuation Shipping & Paddle Steamer",
+      "role": "fleet",
+      "certainty": "canonical",
+      "visits": [
+        {
+          "id": "shipping/thames-exit",
+          "place_id": "thames",
+          "label": "Driven out of the Thames",
+          "note": "Unable to ascend the Thames any longer, sailors bring smacks, launches, liners, and the Thames paddle steamer to the Essex coast.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17",
+          "seq": 1
+        },
+        {
+          "id": "shipping/blackwater-embark",
+          "place_id": "blackwater-estuary",
+          "label": "Crowds off Essex and Blackwater",
+          "note": "Forms a vast sickle-shaped fleet from Foulness to the Naze while the steamer lies off the Blackwater until five.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17",
+          "seq": 2
+        },
+        {
+          "id": "shipping/ostend-run",
+          "place_id": "paddle-steamer-deck",
+          "label": "Flaps seaward past Thunder Child",
+          "note": "Drives eastward out to sea while HMS Thunder Child intercepts the three wading Martians.",
+          "refs": [
+            "ww-b1-ch17"
+          ],
+          "locator": "Book I, Ch. 17",
+          "seq": 3
+        }
+      ],
+      "group_id": "elphinstone-ladies",
+      "group_label": "Narrator's Brother & Elphinstones",
+      "time": "Day 6 (Wednesday)",
+      "note": "Refugee shipping crescent and Thames paddle steamer carrying the brother and Elphinstones toward Ostend.",
+      "refs": [
+        "ww-b1-ch17"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/stanmore-surgeon",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Stanmore Surgeon's Unfinished Return",
+      "role": "evacuee",
+      "traveler_ids": [
+        "stanmore-surgeon"
+      ],
+      "lead_id": "stanmore-surgeon",
+      "group_id": "elphinstone-ladies",
+      "group_label": "Narrator's Brother & Elphinstones",
+      "certainty": "canonical",
+      "time": "Monday pre-dawn",
+      "note": "Returns from a night medical case at Pinner to rouse his wife and sister at Stanmore, staying behind to warn neighbours and never overtaking them.",
+      "visits": [
+        {
+          "id": "pinner-case",
+          "seq": 1,
+          "place_id": "pinner",
+          "label": "Night case at Pinner",
+          "note": "Attends a dangerous medical case at Pinner and hears at a railway station of the Martian advance.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        },
+        {
+          "id": "stanmore-warn",
+          "seq": 2,
+          "place_id": "stanmore",
+          "label": "Warns Stanmore neighbours",
+          "note": "Hurries home to Stanmore, packs provisions and his revolver into the pony-chaise for his wife and sister, and stays behind to warn neighbours.",
+          "refs": [
+            "ww-b1-ch16"
+          ],
+          "locator": "Book I, Ch. 16"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch16"
+      ]
+    },
+    {
+      "id": "the-war-of-the-worlds/narrators-servant",
+      "work_id": "the-war-of-the-worlds",
+      "name": "Maybury Hill Servant's Evacuation",
+      "role": "evacuee",
+      "traveler_ids": [
+        "narrators-servant"
+      ],
+      "lead_id": "narrators-servant",
+      "group_label": "Narrator & Surrey Companions",
+      "certainty": "canonical",
+      "time": "Saturday afternoon",
+      "note": "Brought out of the Maybury Hill house with her box and driven down toward Old Woking and Leatherhead in the hired dog cart.",
+      "visits": [
+        {
+          "id": "maybury-fetch",
+          "seq": 1,
+          "place_id": "narrators-house",
+          "label": "Fetched from Maybury Hill",
+          "note": "Narrator hurries the servant out into the road and retrieves her upstairs box.",
+          "refs": [
+            "ww-b1-ch09"
+          ],
+          "locator": "Book I, Ch. 9"
+        },
+        {
+          "id": "old-woking-flight",
+          "seq": 2,
+          "place_id": "old-woking",
+          "label": "Driven down toward Old Woking",
+          "note": "Rides on the tail of the hired dog cart beside her box as the narrator drives down Maybury Hill toward Old Woking.",
+          "refs": [
+            "ww-b1-ch09"
+          ],
+          "locator": "Book I, Ch. 9"
+        }
+      ],
+      "refs": [
+        "ww-b1-ch09"
       ]
     }
   ]
