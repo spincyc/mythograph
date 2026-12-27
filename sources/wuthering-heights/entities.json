@@ -34,22 +34,42 @@
     {
       "id": "gen-1",
       "label": "The Old People",
-      "dates": "1757–1780"
+      "dates": "1500–1780",
+      "refs": [
+        "wh-ch01",
+        "wh-ch04",
+        "wh-ch09"
+      ]
     },
     {
       "id": "gen-2",
       "label": "The Children of 1771",
-      "dates": "1757–1802"
+      "dates": "1757–1802",
+      "refs": [
+        "wh-ch04",
+        "wh-ch34"
+      ]
     },
     {
       "id": "frame",
       "label": "The Winter of 1801",
-      "dates": "1771–1802"
+      "dates": "1801–1802",
+      "refs": [
+        "wh-ch01",
+        "wh-ch03",
+        "wh-ch32"
+      ]
     },
     {
       "id": "gen-3",
       "label": "The Cousins",
-      "dates": "1778–1803"
+      "dates": "1778–1803",
+      "refs": [
+        "wh-ch04",
+        "wh-ch07",
+        "wh-ch18",
+        "wh-ch34"
+      ]
     }
   ],
   "houses": [
@@ -185,9 +205,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-2",
       "dates": "1757–Sept 1784",
-      "aliases": [
-        "Master Hindley"
-      ],
       "forms": [
         {
           "name": "Hindley Earnshaw",
@@ -238,9 +255,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-2",
       "dates": "d. late 1778",
-      "aliases": [
-        "Mrs. Hindley Earnshaw"
-      ],
       "forms": [
         {
           "name": "Frances Earnshaw",
@@ -322,7 +336,10 @@
         "wh-ch09",
         "wh-ch12",
         "wh-ch15",
-        "wh-ch16"
+        "wh-ch16",
+        "wh-ch03",
+        "wh-ch17",
+        "wh-ch18"
       ]
     },
     {
@@ -335,7 +352,6 @@
       "era_id": "gen-3",
       "dates": "b. June 1778",
       "aliases": [
-        "Master Hareton",
         "Mr. Earnshaw"
       ],
       "route_names": [
@@ -380,13 +396,14 @@
         "wh-ch24",
         "wh-ch31",
         "wh-ch32",
-        "wh-ch33"
+        "wh-ch33",
+        "wh-ch02"
       ]
     },
     {
       "id": "old-mr-linton",
       "name": "Old Mr. Linton",
-      "epithet": "Settled the Grange on the men",
+      "epithet": "Entailed the Grange past Edgar's daughter",
       "kind": "person",
       "house_id": "house-linton",
       "world": "west-yorkshire-moors",
@@ -431,7 +448,6 @@
       "era_id": "gen-1",
       "dates": "d. 1780",
       "aliases": [
-        "Mary Linton",
         "Mrs. Linton"
       ],
       "forms": [
@@ -485,7 +501,7 @@
           ]
         },
         {
-          "name": "Widowed Magistrate",
+          "name": "Widowed Recluse",
           "kind": "title",
           "context": "Devoted father sheltering Cathy",
           "certainty": "canonical",
@@ -576,7 +592,6 @@
       "era_id": "gen-3",
       "dates": "b. 20 Mar 1784",
       "aliases": [
-        "Young Catherine",
         "Mrs. Heathcliff"
       ],
       "route_names": [
@@ -604,7 +619,9 @@
           "refs": [
             "wh-ch02",
             "wh-ch27",
-            "wh-ch30"
+            "wh-ch30",
+            "wh-ch28",
+            "wh-ch31"
           ]
         },
         {
@@ -631,7 +648,9 @@
         "wh-ch27",
         "wh-ch30",
         "wh-ch32",
-        "wh-ch33"
+        "wh-ch33",
+        "wh-ch28",
+        "wh-ch31"
       ]
     },
     {
@@ -703,9 +722,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-3",
       "dates": "Sept 1784–autumn 1801",
-      "aliases": [
-        "Young Linton"
-      ],
       "forms": [
         {
           "name": "Linton Heathcliff",
@@ -746,10 +762,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "frame",
       "dates": "November 1801",
-      "aliases": [
-        "Window-child",
-        "Ghost of Catherine"
-      ],
       "forms": [
         {
           "name": "Catherine Linton",
@@ -783,9 +795,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "frame",
       "dates": "1801–1802",
-      "aliases": [
-        "Lockwood"
-      ],
       "route_names": [
         "Mr. Lockwood"
       ],
@@ -860,7 +869,7 @@
           ]
         }
       ],
-      "role_summary": "Her mother nursed Hindley, and she grows up with the Earnshaw children. She keeps house for them and then for the Lintons, and tells Lockwood the whole story in the winter of 1801.",
+      "role_summary": "Her mother nursed Hindley, and she grows up with the Earnshaw children. She keeps house for them and then for the Lintons, and tells Lockwood the story across 1801–1802.",
       "physical_and_visual_motifs": "A ruddy face, a stout figure, knitting or sewing in her hands, a bunch of keys, a cloak.",
       "certainty": "canonical",
       "major": true,
@@ -885,16 +894,13 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-1",
       "dates": "lived to eighty",
-      "aliases": [
-        "Hindley’s nurse"
-      ],
       "forms": [
         {
           "name": "Nelly’s Mother",
           "kind": "name",
           "context": "Wet-nurse to Hindley Earnshaw",
           "certainty": "canonical",
-          "period": "1757-1771",
+          "period": "active c. 1757; lived to eighty",
           "refs": [
             "wh-ch04",
             "wh-ch08"
@@ -928,13 +934,15 @@
         {
           "name": "Joseph",
           "kind": "name",
-          "context": "Sour Calvinist farmhand and steward",
+          "context": "Sour religious farmhand and old servant",
           "certainty": "canonical",
           "period": "1771-1802",
           "refs": [
             "wh-ch01",
             "wh-ch03",
-            "wh-ch32"
+            "wh-ch32",
+            "wh-ch04",
+            "wh-ch34"
           ]
         }
       ],
@@ -952,7 +960,10 @@
         "wh-ch23",
         "wh-ch32",
         "wh-ch33",
-        "wh-res-charlotte"
+        "wh-res-charlotte",
+        "wh-ch04",
+        "wh-ch31",
+        "wh-ch34"
       ]
     },
     {
@@ -962,18 +973,15 @@
       "kind": "person",
       "house_id": "house-observers",
       "world": "west-yorkshire-moors",
-      "era_id": "gen-2",
-      "dates": "1801–1802",
-      "aliases": [
-        "Housekeeper Zillah"
-      ],
+      "era_id": "frame",
+      "dates": "1800–1802",
       "forms": [
         {
           "name": "Zillah",
           "kind": "name",
           "context": "Heights housekeeper before Nelly’s return",
           "certainty": "canonical",
-          "period": "1797-1802",
+          "period": "1800-1802",
           "refs": [
             "wh-ch02",
             "wh-ch03",
@@ -981,7 +989,7 @@
           ]
         }
       ],
-      "role_summary": "She puts Lockwood into the forbidden room. Later she tells Nelly, without pity, how Cathy lived there as a widow.",
+      "role_summary": "She puts Lockwood into the forbidden room. Earlier she had told Nelly, without pity, how Cathy lived there as a widow.",
       "physical_and_visual_motifs": "A stout woman with bare arms and cheeks red from the fire. To go out she wears a scarlet shawl, a black silk bonnet and a willow basket.",
       "certainty": "canonical",
       "major": false,
@@ -1042,9 +1050,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-2",
       "dates": "1801–1802",
-      "aliases": [
-        "Lawyer Green"
-      ],
       "forms": [
         {
           "name": "Mr. Green",
@@ -1077,10 +1082,7 @@
       "house_id": "house-observers",
       "world": "west-yorkshire-moors",
       "era_id": "gen-1",
-      "dates": "1777",
-      "aliases": [
-        "Curate Shielders"
-      ],
+      "dates": "1774–1777",
       "forms": [
         {
           "name": "Curate Shielders",
@@ -1113,9 +1115,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-3",
       "dates": "1800",
-      "aliases": [
-        "Groom Michael"
-      ],
       "forms": [
         {
           "name": "Michael",
@@ -1147,9 +1146,6 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-1",
       "dates": "1777",
-      "aliases": [
-        "Grange servant Robert"
-      ],
       "forms": [
         {
           "name": "Robert",
@@ -1166,7 +1162,7 @@
       "physical_and_visual_motifs": "A lantern, and the dog hanging from Catherine’s foot.",
       "certainty": "canonical",
       "major": false,
-      "note": "He drags Heathcliff into the light of the hall as well.",
+      "note": "Robert clutches at Heathcliff at the entrance and later drags him out into the garden.",
       "locator": "Ch. 6, ¶7–11",
       "refs": [
         "wh-ch06"
@@ -1175,7 +1171,7 @@
     {
       "id": "gimmerton-sexton",
       "name": "Gimmerton Sexton",
-      "epithet": "Opened Catherine’s coffin",
+      "epithet": "Cleared Catherine’s coffin lid",
       "kind": "person",
       "house_id": "house-observers",
       "world": "west-yorkshire-moors",
@@ -1190,7 +1186,7 @@
           "kind": "name",
           "context": "Kirkyard gravedigger",
           "certainty": "canonical",
-          "period": "1784-1802",
+          "period": "1801–1802",
           "refs": [
             "wh-ch29",
             "wh-ch34"
@@ -1198,7 +1194,7 @@
         }
       ],
       "role_summary": "While he digs Edgar’s grave, Heathcliff pays him to clear Catherine’s coffin. He is to take away one side of it when Heathcliff is laid beside her.",
-      "physical_and_visual_motifs": "A spade and a heap of peat mould.",
+      "physical_and_visual_motifs": "Not physically described; seen digging Edgar Linton’s grave and clearing earth from Catherine’s coffin lid.",
       "certainty": "canonical",
       "major": false,
       "note": "He says that her face would change if the air blew on it.",
@@ -1716,7 +1712,7 @@
       "world": "west-yorkshire-moors",
       "era_id": "gen-2",
       "certainty": "canonical",
-      "role_summary": "Fifteen instrumentalists and singers from Gimmerton who tour respectable houses for Christmas contributions, filling Wuthering Heights with music on Christmas Eve 1777 while Joseph flees next door and Catherine slips to Heathcliff's garret.",
+      "role_summary": "Fifteen instrumentalists and singers from Gimmerton who tour respectable houses for Christmas contributions, filling Wuthering Heights with music on Christmas night 1777 while Joseph goes to a neighbour's and Catherine slips to Heathcliff's garret.",
       "refs": [
         "wh-ch07"
       ],
@@ -2195,7 +2191,7 @@
       "kind": "narration",
       "layer": "narrative",
       "label": "tells him the story",
-      "note": "She tells it by the fire at the Grange, over several evenings, while he is ill.",
+      "note": "She tells him the history at the Grange across several sittings while he is ill, and finishes the sequel at Wuthering Heights.",
       "locator": "Ch. 4, ¶17–35; Ch. 7, ¶47–61",
       "refs": [
         "wh-ch04",
@@ -2458,7 +2454,7 @@
       "kind": "sibling",
       "layer": "structural",
       "label": "brother and estranged sister",
-      "note": "Edgar refuses all reconciliation after Isabella elopes with Heathcliff, only resuming letters once she flees south and travelling to fetch her orphaned son Linton.",
+      "note": "Edgar refuses reconciliation after Isabella elopes with Heathcliff, resuming letters only after she flees south and travelling there as she dies to bring back her son Linton.",
       "certainty": "canonical",
       "refs": [
         "wh-ch06",
@@ -2602,7 +2598,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "sisters-in-law",
-      "note": "Hindley's bride Frances initially treats twelve-year-old Catherine affectionately like a sister and dresses her warmly upon her return from the Grange.",
+      "note": "Hindley's bride Frances initially treats twelve-year-old Catherine affectionately like a sister, provides fine clothes at the Grange, and greets her warmly upon her return.",
       "certainty": "canonical",
       "refs": [
         "wh-ch06",
@@ -2617,7 +2613,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "uncle by marriage",
-      "note": "As husband of Hareton's aunt Catherine, Edgar tries to secure guardianship of five-year-old Hareton after Hindley dies, only to be blocked by Heathcliff.",
+      "note": "As husband of Hareton's aunt Catherine, reluctant Edgar lets Nelly try to claim six-year-old Hareton after Hindley dies, until Heathcliff's threat over baby Linton ends any interference.",
       "certainty": "canonical",
       "refs": [
         "wh-ch13",
@@ -2632,7 +2628,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "brothers-in-law",
-      "note": "Edgar is Hindley's brother-in-law through Catherine, shrinks from Hindley's drunken violence, yet sends Nelly to oversee his funeral and claim little Hareton.",
+      "note": "Edgar is Hindley's brother-in-law through Catherine, shrinks from Hindley's drunken violence, and reluctantly lets Nelly go to oversee his funeral and inquire after little Hareton.",
       "certainty": "canonical",
       "refs": [
         "wh-ch08",
@@ -2647,7 +2643,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "aunt by marriage",
-      "note": "Arriving at Wuthering Heights as Heathcliff's bride, Isabella tries to greet Edgar's nephew Hareton warmly, only to be cursed and threatened with stones.",
+      "note": "Arriving at Wuthering Heights as Heathcliff's bride, Isabella tries to greet Edgar's nephew Hareton warmly, only to be cursed and threatened with the bulldog Throttler.",
       "certainty": "canonical",
       "refs": [
         "wh-ch13",
@@ -2662,7 +2658,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "uncle and nephew",
-      "note": "Edgar travels south after Isabella's death to bring home his sister's frail son Linton, grieves bitterly when Heathcliff claims the boy, and later hopes Linton will safeguard Cathy's home.",
+      "note": "Edgar travels south to his dying sister Isabella to bring home her frail son Linton, grieves when Heathcliff claims him, and later hopes Linton will preserve Cathy's home.",
       "certainty": "canonical",
       "refs": [
         "wh-ch19"
@@ -2691,7 +2687,7 @@
       "kind": "kin",
       "layer": "structural",
       "label": "aunt and niece",
-      "note": "Isabella is young Cathy's paternal aunt, sees her as a newborn during her Ch. 17 flight, and leaves Edgar to fetch Linton after her death in Ch. 18.",
+      "note": "Isabella is young Cathy's paternal aunt, sees her as a newborn during her Ch. 17 flight, and summons Edgar in Ch. 18 to fetch Linton upon her death, announced in Ch. 19.",
       "certainty": "canonical",
       "refs": [
         "wh-ch17",
@@ -2842,7 +2838,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "drunken violence toward his son",
-      "note": "After Frances dies, drunken Hindley terrifies toddler Hareton with wild affection and mad rage, dropping him over the banister and teaching him oaths.",
+      "note": "After Frances dies, drunken Hindley terrifies toddler Hareton with wild affection and mad rage, dropping him over the banister and teaching him only to stay out of his way.",
       "certainty": "canonical",
       "refs": [
         "wh-ch09",
@@ -2929,7 +2925,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "mocking housemates",
-      "note": "Peevish Linton scorns Hareton's illiteracy and orders him around the hearth while Hareton bristles at his frail cousin's arrogance until Cathy reconciles with Hareton.",
+      "note": "Peevish Linton scorns Hareton's illiteracy while Hareton bristles at his frail cousin's arrogance until Linton's death.",
       "certainty": "canonical",
       "refs": [
         "wh-ch20",
@@ -2964,7 +2960,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "cruel exposure over Heathcliff",
-      "note": "Warned that Isabella is infatuated with Heathcliff, Catherine brutally mocks her sister-in-law in the Grange library right in front of Heathcliff himself.",
+      "note": "After Isabella confesses her infatuation with Heathcliff and rejects her warnings, Catherine brutally mocks her sister-in-law in the Grange library right in front of Heathcliff himself.",
       "certainty": "canonical",
       "refs": [
         "wh-ch07",
@@ -2979,7 +2975,7 @@
       "kind": "mentor",
       "layer": "narrative",
       "label": "sheltered upbringing and tutoring",
-      "note": "Devoted exclusively to his daughter after Catherine's death, Edgar educates young Cathy himself and keeps her sheltered inside Thrushcross Park for thirteen years.",
+      "note": "Devoted to his daughter after Catherine's death, Edgar educates young Cathy himself and keeps her within Thrushcross Park except on rare outings with him until she is thirteen.",
       "certainty": "canonical",
       "refs": [
         "wh-ch04",
@@ -3031,7 +3027,7 @@
       "kind": "service",
       "layer": "narrative",
       "label": "housekeeper at Thrushcross Grange",
-      "note": "Following Catherine to Thrushcross Grange upon her marriage, Nelly serves Edgar Linton faithfully as housekeeper until his death in 1799.",
+      "note": "Following Catherine to Thrushcross Grange upon her marriage, Nelly serves Edgar Linton as housekeeper after Catherine's death until his death in 1801.",
       "certainty": "canonical",
       "refs": [
         "wh-ch04",
@@ -3065,7 +3061,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "wary nurse turned captive and housekeeper",
-      "note": "After nursing boy Heathcliff through measles and encouraging him at Christmas, Nelly comes to fear his ruthlessness, suffers five days locked in Zillah's room, and serves him again in 1802.",
+      "note": "After nursing boy Heathcliff through measles and encouraging him at Christmas, Nelly comes to fear his ruthlessness, suffers five nights and four days locked in Zillah's room, and serves him again in 1802.",
       "certainty": "canonical",
       "refs": [
         "wh-ch04",
@@ -3217,7 +3213,7 @@
       "kind": "service",
       "layer": "narrative",
       "label": "grudging attendant to sick Linton",
-      "note": "Joseph ignores peevish Linton's calls for the fire while puffing his pipe in the kitchen yet fetches him when Heathcliff commands.",
+      "note": "Joseph ignores peevish Linton's calls for the fire while smoking in the kitchen, though he goes to Thrushcross Grange to demand him at Heathcliff's command.",
       "certainty": "canonical",
       "refs": [
         "wh-ch19",
@@ -3233,7 +3229,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "unsympathetic housekeeper to captive Cathy",
-      "note": "Resenting Cathy's proud reserve after Linton's death, Zillah obeys Heathcliff's order to give the young widow no help or company.",
+      "note": "Obeying Heathcliff's order to give Cathy no help while nursing Linton, Zillah later resents the young widow's proud rebuffs of her friendliness and becomes equally stiff toward her.",
       "certainty": "canonical",
       "refs": [
         "wh-ch30"
@@ -3309,7 +3305,7 @@
       "kind": "mentor",
       "layer": "narrative",
       "label": "curate dismissed from teaching Heathcliff",
-      "note": "Shielders teaches young Heathcliff until Hindley abolishes his lessons and later advises old Mr. Earnshaw to send Hindley away.",
+      "note": "Shielders advises old Mr. Earnshaw to send Hindley to college and teaches young Heathcliff until Hindley returns and abolishes his lessons.",
       "certainty": "canonical",
       "refs": [
         "wh-ch05",
@@ -3339,7 +3335,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "magistrate despising the foundling",
-      "note": "Catching Heathcliff spying at the Grange window, old Mr. Linton calls him a foul-mouthed gipsy brat fit for the gallows and lectures Hindley for tolerating him.",
+      "note": "Catching Heathcliff spying at the Grange window, old Mr. Linton suggests hanging him, calls him a Lascar or castaway, and lectures Hindley on his family's upbringing.",
       "certainty": "canonical",
       "refs": [
         "wh-ch06"
@@ -3352,8 +3348,8 @@
       "to_id": "heathcliff",
       "kind": "enmity",
       "layer": "narrative",
-      "label": "fearing Heathcliff and spurring Hindley",
-      "note": "Frances swiftly turns against Heathcliff after arriving at Wuthering Heights and encourages Hindley to degrade him to the fields.",
+      "label": "disliking Heathcliff and spurring Hindley",
+      "note": "Soon after arriving at Wuthering Heights, Frances voices dislike of Heathcliff, rousing Hindley to banish him to farm labour.",
       "certainty": "canonical",
       "refs": [
         "wh-ch06"
@@ -3526,7 +3522,7 @@
       "kind": "bond",
       "layer": "narrative",
       "label": "inseparable childhood rebels",
-      "note": "Growing up side by side at Wuthering Heights, Catherine and Heathcliff vow to stay rude and free together across the moors.",
+      "note": "Growing up side by side at Wuthering Heights, Catherine and Heathcliff run wild and free together across the moors.",
       "certainty": "canonical",
       "refs": [
         "wh-ch04",
@@ -3579,7 +3575,7 @@
       "kind": "enmity",
       "layer": "narrative",
       "label": "harsh master punishing his rival's son",
-      "note": "Heathcliff deliberately degrades Hindley's son into rough servitude and snarls at him whenever Hareton steps out of line or reminds him of elder Catherine.",
+      "note": "Heathcliff deliberately degrades Hindley's son into rough servitude and threatens him when Hareton sides with Cathy, yet Hareton's likeness to elder Catherine disarms and torments him.",
       "certainty": "canonical",
       "refs": [
         "wh-ch17",
@@ -3612,7 +3608,7 @@
       "kind": "bond",
       "layer": "narrative",
       "label": "blind infatuation turned bitter horror",
-      "note": "Isabella falls blindly for the returned Heathcliff and vows herself to him despite warnings, only to recoil into formal horror once she discovers his contempt.",
+      "note": "Isabella falls blindly for the returned Heathcliff and vows herself to him despite warnings, only to recoil into bitter horror once she discovers his contempt.",
       "certainty": "canonical",
       "refs": [
         "wh-ch10",
@@ -3811,7 +3807,7 @@
       "kind": "member",
       "layer": "structural",
       "label": "former housekeeper on Heights staff",
-      "note": "The elderly housekeeper belonged to the Wuthering Heights domestic staff before Zillah replaced her.",
+      "note": "The former housekeeper belonged to the Wuthering Heights domestic staff before Zillah replaced her.",
       "certainty": "canonical",
       "refs": [
         "wh-ch18",
@@ -3855,7 +3851,7 @@
       "kind": "service",
       "layer": "narrative",
       "label": "staff of Thrushcross Grange",
-      "note": "The Grange servants attend Edgar Linton through Catherine's death, try to rescue captive Cathy in Ch. 28, and are dismissed by Heathcliff after Edgar dies.",
+      "note": "The Grange servants attend Edgar Linton through Catherine's death, try to rescue captive Cathy in Ch. 28, and are given notice to quit by Mr. Green for Heathcliff after Edgar dies.",
       "certainty": "canonical",
       "refs": [
         "wh-ch10",
@@ -3888,7 +3884,7 @@
       "kind": "member",
       "layer": "structural",
       "label": "master of Thrushcross Grange household",
-      "note": "Edgar Linton heads the quiet household of Thrushcross Grange from his father's death until his own in 1799.",
+      "note": "Edgar Linton heads the quiet household of Thrushcross Grange from his father's death until his own in 1801.",
       "certainty": "canonical",
       "refs": [
         "wh-ch10",
@@ -4205,7 +4201,7 @@
       "kind": "bond",
       "layer": "narrative",
       "label": "recognizes Isabella from his Grange puppyhood",
-      "note": "After Isabella smashes her supper tray in the dark, Throttler—born at Thrushcross Grange to Skulker—noses her gently in recognition and eats the spilled porridge.",
+      "note": "After Isabella smashes her supper tray and Joseph leaves her in the dark, Throttler—Skulker's son raised at Thrushcross Grange—salutes her with his nose and eats the spilled porridge.",
       "certainty": "canonical",
       "refs": [
         "wh-ch13"

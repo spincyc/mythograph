@@ -8,7 +8,10 @@
     "wh-ch07",
     "wh-ch32",
     "wh-res-sanger",
-    "wh-res-daley"
+    "wh-res-daley",
+    "wh-ch15",
+    "wh-ch16",
+    "wh-ch21"
   ],
   "calendar_seams": [
     {
@@ -78,7 +81,10 @@
       "dates": "1757–1777",
       "kind": "era",
       "t0": 1757,
-      "t1": 1777
+      "t1": 1777,
+      "refs": [
+        "wh-ch04"
+      ]
     },
     {
       "id": "era-fracture",
@@ -94,7 +100,11 @@
       "dates": "1783–1784",
       "kind": "era",
       "t0": 1783,
-      "t1": 1785
+      "t1": 1785,
+      "refs": [
+        "wh-ch10",
+        "wh-ch16"
+      ]
     },
     {
       "id": "era-second-gen",
@@ -102,7 +112,12 @@
       "dates": "1784–1801",
       "kind": "era",
       "t0": 1785,
-      "t1": 1801.8
+      "t1": 1801.8,
+      "refs": [
+        "wh-ch16",
+        "wh-ch17",
+        "wh-ch30"
+      ]
     },
     {
       "id": "era-frame-reckoning",
@@ -588,7 +603,7 @@
         }
       ],
       "major": true,
-      "note": "They stand on the ledge and look into a crimson room where Edgar and Isabella are crying over a little dog. The bulldog takes Catherine by the ankle. She is carried in, and he is sent away.",
+      "note": "They stand on the basement clinging to the ledge and look into a crimson room where Edgar and Isabella cry over a little dog. The bulldog seizes Catherine's ankle; she is carried in, and he is sent away.",
       "locator": "Ch. 6, ¶7–14",
       "refs": [
         "wh-ch06",
@@ -853,9 +868,6 @@
         },
         {
           "entity_id": "catherine-earnshaw"
-        },
-        {
-          "entity_id": "edgar-linton"
         }
       ],
       "major": false,
@@ -1234,7 +1246,7 @@
         }
       ],
       "major": true,
-      "note": "Edgar has watched by the coffin day and night and goes to lie down for two hours. Nelly opens one of the windows of the drawing-room. In the morning the hair in Catherine’s locket has been changed.",
+      "note": "Edgar has watched by the coffin day and night and goes to lie down for two hours. Nelly opens one of the drawing-room windows, and afterward discovers that the hair in Catherine’s locket has been changed.",
       "locator": "Ch. 16, ¶19",
       "refs": [
         "wh-ch16",
@@ -1619,7 +1631,7 @@
       "t": 1800.92,
       "era_id": "era-second-gen",
       "track_id": "embedded-letters",
-      "kind": "document",
+      "kind": "milestone",
       "certainty": "canonical",
       "work_ids": [
         "wuthering-heights"
@@ -1638,8 +1650,13 @@
           "entity_id": "nelly-dean"
         },
         {
-          "entity_id": "michael-groom",
-          "role": "mentioned"
+          "entity_id": "michael-groom"
+        },
+        {
+          "entity_id": "zillah"
+        },
+        {
+          "entity_id": "joseph"
         }
       ],
       "major": true,
@@ -1938,7 +1955,7 @@
       "t": 1801.78,
       "era_id": "era-second-gen",
       "track_id": "embedded-letters",
-      "kind": "document",
+      "kind": "milestone",
       "certainty": "canonical",
       "work_ids": [
         "wuthering-heights"
@@ -1958,10 +1975,13 @@
         },
         {
           "entity_id": "hareton-earnshaw"
+        },
+        {
+          "entity_id": "joseph"
         }
       ],
       "major": true,
-      "note": "Nobody will send for a doctor. When Linton is dead Heathcliff holds a candle to his face and asks her how she feels. Then he shows her the will that leaves him everything.",
+      "note": "Nobody will send for a doctor. When Linton dies, Heathcliff holds a candle to his face and asks Cathy how she feels. Later he shows her Linton's will leaving him all their moveable property, while he keeps the lands too.",
       "locator": "Ch. 30, ¶2–20",
       "refs": [
         "wh-ch30",
@@ -2060,7 +2080,7 @@
       "t": 1802.3,
       "era_id": "era-frame-reckoning",
       "track_id": "nelly-history",
-      "kind": "turning-point",
+      "kind": "milestone",
       "certainty": "canonical",
       "work_ids": [
         "wuthering-heights"
@@ -2074,6 +2094,9 @@
         },
         {
           "entity_id": "nelly-dean"
+        },
+        {
+          "entity_id": "joseph"
         }
       ],
       "major": true,
@@ -2136,7 +2159,7 @@
       "t": 1802.62,
       "era_id": "era-frame-reckoning",
       "track_id": "nelly-history",
-      "kind": "supernatural",
+      "kind": "vision",
       "certainty": "disputed",
       "work_ids": [
         "wuthering-heights"
@@ -2152,6 +2175,9 @@
         {
           "entity_id": "catherine-earnshaw",
           "role": "subject"
+        },
+        {
+          "entity_id": "shepherd-boy"
         }
       ],
       "major": true,
@@ -2497,7 +2523,7 @@
       "id": "ev-wh-almanack-and-outburst",
       "scene_id": "scn-wh-almanack-and-outburst",
       "name": "The marked almanack and Catherine's outburst before Edgar",
-      "calendar_date": "Summer 1779",
+      "calendar_date": "Summer 1780",
       "t": 1779.6,
       "era_id": "era-fracture",
       "track_id": "earnshaw-heights",
@@ -2535,7 +2561,7 @@
       "id": "ev-wh-edgar-confesses-love",
       "scene_id": "scn-wh-edgar-confesses-love",
       "name": "Edgar turns back to confess his love before Hindley arrives",
-      "calendar_date": "Summer 1779, after the quarrel",
+      "calendar_date": "Summer 1780, after the quarrel",
       "t": 1779.65,
       "era_id": "era-fracture",
       "track_id": "earnshaw-heights",
@@ -2626,7 +2652,7 @@
           "entity_id": "nelly-dean"
         }
       ],
-      "note": "After four weeks of sickness and a bedside visit from Heathcliff with grouse, Lockwood rings for Mrs. Dean to continue the history from Catherine's marriage onward.",
+      "note": "After four weeks of sickness, a gift of grouse, and a bedside visit from Heathcliff, Lockwood rings for Mrs. Dean to continue the history from Catherine's marriage onward.",
       "refs": [
         "wh-ch10"
       ],
@@ -3266,7 +3292,7 @@
           "entity_id": "minny"
         }
       ],
-      "note": "Recovered from her three-week illness, Nelly watches from a darkened window as groom Michael leads Minny across the snowy park and confronts Cathy climbing in through the drawing-room casement.",
+      "note": "Recovered from her three-week illness, Nelly watches from a darkened window as groom Michael leads Minny across the snowy park and confronts Cathy upstairs after she slips in through the drawing-room casement.",
       "refs": [
         "wh-ch24"
       ],
@@ -3503,7 +3529,7 @@
           "entity_id": "hareton-earnshaw"
         }
       ],
-      "note": "After Cathy stays upstairs a fortnight, Heathcliff shows her Linton's will leaving him all her moveable goods while keeping the lands; on Sunday she scorns Hareton's clumsy attempts at civility and Zillah's company.",
+      "note": "During Cathy's fortnight upstairs, Heathcliff goes up once to show her Linton's will leaving him all their moveable goods while keeping the lands; on Sunday she comes down and scorns Hareton's clumsy civility and Zillah's company.",
       "refs": [
         "wh-ch30"
       ],
@@ -3562,6 +3588,9 @@
       "people": [
         {
           "entity_id": "mr-lockwood"
+        },
+        {
+          "entity_id": "grange-interim-housekeeper"
         }
       ],
       "note": "En route to shoot on northern moors, Lockwood hears an ostler mention Gimmerton's late oats, rides impulsively past the lonely kirk to Thrushcross Grange, learns Nelly is at the Heights, and walks up in moonlight.",
@@ -3861,7 +3890,7 @@
       "unit": "u0005",
       "locator": "Ch. 4, ¶3–35",
       "writing_venue": "By the fire at the Grange",
-      "summary": "Lockwood asks Nelly whether she is a gossip, and she begins to tell.",
+      "summary": "Hoping Mrs. Dean will prove a gossip, Lockwood asks about Heathcliff's history and his neighbours, and she begins to tell.",
       "interrupts_event_id": "ev-35",
       "refs": [
         "wh-ch04"
@@ -3873,7 +3902,7 @@
       "unit": "u0008",
       "locator": "Ch. 7, ¶47–61",
       "writing_venue": "By the fire at the Grange",
-      "summary": "Nelly wants to stop and give him his gruel. He asks for every detail, and she goes on to the summer of 1778.",
+      "summary": "Nelly wants to stop for bed because his gruel has grown cold. He asks for every detail, and she goes on to the summer of 1778.",
       "interrupts_event_id": "ev-10",
       "refs": [
         "wh-ch07"
@@ -3897,7 +3926,7 @@
       "unit": "u0010",
       "locator": "Ch. 9, ¶128–129",
       "writing_venue": "By the fire at the Grange",
-      "summary": "The clock strikes, and she will not stay another second.",
+      "summary": "Nelly sees half-past one on the clock and will not stay another second.",
       "interrupts_event_id": "ev-14",
       "refs": [
         "wh-ch09"
@@ -3931,8 +3960,8 @@
   "links": [
     {
       "id": "cl-01",
-      "from_id": "ev-35",
-      "to_id": "ev-07",
+      "from_id": "ev-07",
+      "to_id": "ev-35",
       "kind": "triggers",
       "label": "the diary, then the dream",
       "note": "Lockwood reads the names on the window ledge and the diary before he falls asleep.",
@@ -3968,7 +3997,7 @@
       "to_id": "ev-08",
       "kind": "records",
       "label": "where they ran to",
-      "note": "The diary ends with two children under a dairywoman’s cloak, running out in the rain. That night they look in at the Grange.",
+      "note": "The Sunday diary entry breaks off as the two children plan to run out in the rain under a dairywoman’s cloak; that night they look in at the Grange.",
       "locator": "Ch. 3, ¶16; Ch. 6, ¶7",
       "refs": [
         "wh-ch03",
@@ -4171,7 +4200,7 @@
       "to_id": "ev-21",
       "kind": "reveal",
       "label": "Mrs. Heathcliff's doomed mother",
-      "note": "Joseph's grim curse in Ch. 2 that young Mrs. Heathcliff will follow her mother connects to elder Catherine Earnshaw's agonizing death in Ch. 16.",
+      "note": "Joseph's grim curse in Ch. 2 that young Mrs. Heathcliff will follow her mother connects to elder Catherine's death after childbirth in Ch. 16.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4222,7 +4251,7 @@
       "to_id": "ev-wh-nelly-returns-burst-gun",
       "kind": "payoff",
       "label": "Beyond the garden wall at last",
-      "note": "Young Cathy's Ch. 2 complaint that she is forbidden past the garden wall ends in Ch. 32 once Heathcliff's grip weakens and Cathy walks freely with Hareton.",
+      "note": "Young Cathy's Ch. 2 complaint that she is forbidden past the garden wall ends in Ch. 32 after Heathcliff's death, when Cathy walks freely on the moors with Hareton.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4238,8 +4267,8 @@
       "from_id": "ev-35",
       "to_id": "ev-21",
       "kind": "reveal",
-      "label": "Twenty years since Catherine died",
-      "note": "The sobbing child outside the Ch. 3 oak-bed pane connects back to elder Catherine Earnshaw's fevered death at Thrushcross Grange in Ch. 16.",
+      "label": "Twenty years a waif and Catherine's death",
+      "note": "The sobbing child outside the Ch. 3 oak-bed pane connects back to elder Catherine Earnshaw's death after childbirth at Thrushcross Grange in Ch. 16.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4545,7 +4574,7 @@
       "to_id": "ev-43",
       "kind": "payoff",
       "label": "Hindley's broken promise to school Hareton",
-      "note": "Hindley's Ch. 9 boast that the curate will teach little Hareton proves hollow in Ch. 11 when five-year-old Hareton curses Nelly at the cross-roads.",
+      "note": "Hindley's Ch. 9 boast that the curate will teach little Hareton proves hollow in Ch. 11 when five-year-old Hareton curses Nelly at the Wuthering Heights gate.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4711,20 +4740,21 @@
     },
     {
       "id": "cl-wh-forgotten-nurse-at-guidepost",
-      "from_id": "ev-04",
+      "from_id": "ev-10",
       "to_id": "ev-43",
       "kind": "echo",
       "label": "Little Hareton forgets his old nurse",
-      "note": "Five-year-old Hareton flinging a flint at Nelly in Ch. 11 painfully echoes her loving care for him as Hindley's child in Ch. 4–9.",
+      "note": "Five-year-old Hareton flinging a flint at Nelly in Ch. 11 painfully echoes her loving care for him from his birth in Ch. 8–9.",
       "work_ids": [
         "wuthering-heights"
       ],
       "certainty": "canonical",
       "refs": [
-        "wh-ch04",
+        "wh-ch08",
+        "wh-ch09",
         "wh-ch11"
       ],
-      "locator": "Ch. 4; Ch. 11"
+      "locator": "Ch. 8–9; Ch. 11"
     },
     {
       "id": "cl-wh-wild-child-in-isabellas-letter",
@@ -4800,7 +4830,7 @@
       "to_id": "ev-17",
       "kind": "echo",
       "label": "Fever erases seven years back to childhood",
-      "note": "In her Ch. 12 delirium Catherine loses seven years of marriage and believes she is twelve again, grieving in her oak bed right after her father's death.",
+      "note": "In her Ch. 12 delirium Catherine loses the last seven years of her life and believes she is twelve again, grieving in her oak bed right after her father's death.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4848,19 +4878,19 @@
     {
       "id": "cl-wh-edgar-talebearing-rebuke",
       "from_id": "ev-17",
-      "to_id": "ev-wh-edgar-winter-visiting-ban",
+      "to_id": "ev-19",
       "kind": "causal",
       "label": "Edgar's rebuke silences Nelly later",
-      "note": "Edgar's Ch. 12 warning that Nelly will lose her post for tale-bearing shapes her later secrecy over young Cathy's visits to Wuthering Heights in Ch. 24.",
+      "note": "Edgar's Ch. 12 warning that Nelly will lose her post for tale-bearing shapes her later secrecy when concealing Heathcliff's letter in Ch. 14.",
       "work_ids": [
         "wuthering-heights"
       ],
       "certainty": "canonical",
       "refs": [
         "wh-ch12",
-        "wh-ch24"
+        "wh-ch14"
       ],
-      "locator": "Ch. 12; Ch. 24"
+      "locator": "Ch. 12; Ch. 14"
     },
     {
       "id": "cl-wh-fanny-bridle-hook-solved",
@@ -4902,7 +4932,7 @@
       "to_id": "ev-48",
       "kind": "foreshadow",
       "label": "Up on the hills once more forever",
-      "note": "Catherine telling Nelly in Ch. 13 that she will climb the hills only once more to stay forever foreshadows her Ch. 16 burial overlooking the moor.",
+      "note": "Catherine telling Edgar in Ch. 13 that she will climb the hills only once more to stay forever foreshadows her Ch. 16 burial overlooking the moor.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4936,7 +4966,7 @@
       "to_id": "ev-23",
       "kind": "payoff",
       "label": "Hindley's pistol-knife revenge fails",
-      "note": "Hindley boasting to Isabella in Ch. 13 that his pistol-knife will win back his estate ends in his Ch. 17 beating, death, and total mortgage loss.",
+      "note": "Hindley vowing to Isabella in Ch. 13, after showing his pistol-knife, that he will win back his estate and have Heathcliff's blood ends in his Ch. 17 beating, death, and total mortgage loss.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -4953,7 +4983,7 @@
       "to_id": "ev-22",
       "kind": "foreshadow",
       "label": "Suffering as Edgar's proxy until flight",
-      "note": "Heathcliff's Ch. 13 promise to make Isabella Edgar's proxy in torment drives her straight to her barefoot Ch. 17 escape through the snow.",
+      "note": "Heathcliff's Ch. 13 promise to make Isabella Edgar's proxy in torment culminates in her Ch. 17 flight across the snow in thin slippers.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5123,7 +5153,7 @@
       "to_id": "ev-wh-cathys-widowhood-will",
       "kind": "causal",
       "label": "Old Mr. Linton's entail springs the trap",
-      "note": "Nelly cursing old Mr. Linton's male-line settlement upon Cathy's birth in Ch. 16 directly produces Heathcliff's Ch. 30 seizure of Thrushcross Grange.",
+      "note": "Old Mr. Linton's settlement passing the estate to his own daughter rather than Edgar's—which Nelly mentally abuses upon Cathy's birth in Ch. 16—enables Heathcliff's Ch. 30 seizure of Thrushcross Grange.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5259,7 +5289,7 @@
       "to_id": "ev-31",
       "kind": "foreshadow",
       "label": "Isabella's slow decline claims Edgar",
-      "note": "Nelly noting in Ch. 18 that Isabella and Edgar shared the same slow, incurable illness foreshadows Edgar's steady fading and Ch. 28 death.",
+      "note": "Nelly conjecturing in Ch. 18 that Isabella and Edgar died of the same slow, incurable fever foreshadows Edgar's decline and Ch. 28 death.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5272,20 +5302,19 @@
     },
     {
       "id": "cl-wh-secret-crags-trip-exposed",
-      "from_id": "ev-25",
+      "from_id": "ev-27",
       "to_id": "ev-wh-edgar-forbids-heights",
       "kind": "payoff",
-      "label": "Secret heights visit leads to Edgar's ban",
-      "note": "Cathy's concealed Ch. 18 excursion to Wuthering Heights finally breaks into the open in Ch. 21, forcing Edgar to explain Heathcliff's malice and ban visits.",
+      "label": "Birthday Heights visit leads to Edgar's ban",
+      "note": "Cathy's sixteenth-birthday visit to Wuthering Heights in Ch. 21 forces Edgar to explain Heathcliff's malice and ban further visits.",
       "work_ids": [
         "wuthering-heights"
       ],
       "certainty": "canonical",
       "refs": [
-        "wh-ch18",
         "wh-ch21"
       ],
-      "locator": "Ch. 18; Ch. 21"
+      "locator": "Ch. 21"
     },
     {
       "id": "cl-wh-frail-linton-at-heights",
@@ -5327,7 +5356,7 @@
       "to_id": "ev-wh-cathys-widowhood-will",
       "kind": "foreshadow",
       "label": "Prospective owner of Thrushcross Grange",
-      "note": "Heathcliff's Ch. 20 boast that pale Linton is prospective master of the Grange pays off in Ch. 30 when Linton's coerced will hands Heathcliff everything.",
+      "note": "Heathcliff's Ch. 20 boast that Linton is prospective owner of the Grange pays off in Ch. 30 when Linton's coerced will leaves Heathcliff the moveable property and Heathcliff claims the lands.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5548,7 +5577,7 @@
       "to_id": "ev-33",
       "kind": "foreshadow",
       "label": "Gushing blood seals Linton's doom",
-      "note": "Linton coughing up bright blood during Cathy's Ch. 24 visit confirms the fatal decline that kills him in Ch. 30.",
+      "note": "Linton coughing up blood during Cathy's Ch. 24 visit foreshadows the fatal decline that kills him in Ch. 30.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5565,7 +5594,7 @@
       "to_id": "ev-wh-edgar-june-concession",
       "kind": "echo",
       "label": "Dying Edgar recalls his wedding day",
-      "note": "Frail Edgar recalling riding down the glen as a bridegroom in Ch. 25 looks back sixteen years to his joyful Ch. 9 marriage to Catherine.",
+      "note": "Frail Edgar recalling coming down the glen as a bridegroom in Ch. 25 looks back nearly eighteen years to his joyful Ch. 9 marriage to Catherine.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5599,7 +5628,7 @@
       "to_id": "ev-30",
       "kind": "echo",
       "label": "Mother's dark eyes flash in young Cathy",
-      "note": "Young Cathy's defiant voice and dark glance halting Heathcliff's fist in Ch. 27 directly recall elder Catherine's fiery eyes in Ch. 15.",
+      "note": "Young Cathy's defiant voice and flashing black eyes startling Heathcliff and loosening his grip on the key in Ch. 27 directly recall elder Catherine's fiery eyes in Ch. 15.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5650,7 +5679,7 @@
       "to_id": "ev-wh-lockwood-wedding-news-three-graves",
       "kind": "payoff",
       "label": "Blocked will undone by Heathcliff's intestacy",
-      "note": "Mr. Green stalling Edgar's revised trust in Ch. 28 hands the Grange to Heathcliff, yet Heathcliff's own failure to write a will restores Cathy in Ch. 34.",
+      "note": "Mr. Green stalling Edgar's revised trust in Ch. 28 lets Cathy's personal fortune pass to Linton and Heathcliff, yet Heathcliff's intestacy restores Cathy and Hareton in Ch. 34.",
       "work_ids": [
         "wuthering-heights"
       ],
@@ -5786,7 +5815,7 @@
       "to_id": "ev-37",
       "kind": "foreshadow",
       "label": "January restlessness ends in May death",
-      "note": "Lockwood observing Heathcliff thinner and oddly anxious in January (Ch. 31) foreshadows his strange fasting and death three months later (Ch. 34).",
+      "note": "Lockwood observing Heathcliff thinner and oddly anxious in January (Ch. 31) foreshadows his strange fasting and death four months later in May (Ch. 34).",
       "work_ids": [
         "wuthering-heights"
       ],
