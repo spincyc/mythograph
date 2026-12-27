@@ -2,7 +2,7 @@
   "version": 2,
   "calendar_basis": "The days are counted from the Friday of the first landing, Day 1. Each number begins at midnight, so Day 2 is Saturday. The war ends at dawn on Day 22, three weeks to the day.",
   "uncertainty_note": "The book names no year. It names the month: “that June morning” and “that terrible June”. The weekdays and the count of days in the ruined house fix everything else, but the two chapters about the sixth and the seventh cylinder do not quite agree with one shot in every twenty-four hours.",
-  "travel_note": "Two chapters go back to Sunday when the brother’s story begins. What they tell happens in the same hours as the fight on the Thames.",
+  "travel_note": "When the brother's story begins in Book I, Ch. 14, it rewinds to Saturday morning through Monday dawn, overlapping Sunday's Thames battle; Ch. 15 rewinds to Sunday evening and night in Surrey.",
   "refs": [
     "ww-b1-ch01",
     "ww-b1-ch14",
@@ -10,7 +10,12 @@
     "ww-b2-ch05",
     "ww-b1-ch17",
     "ww-b2-ch03",
-    "ww-res-hughes"
+    "ww-res-hughes",
+    "ww-b1-ch08",
+    "ww-b1-ch09",
+    "ww-b2-ch06",
+    "ww-b2-ch07",
+    "ww-b2-ch08"
   ],
   "calendar_seams": [
     {
@@ -98,7 +103,12 @@
       "dates": "Days 1–3, Friday to Sunday",
       "kind": "invasion",
       "t0": 1,
-      "t1": 4
+      "t1": 4,
+      "refs": [
+        "ww-b1-ch08",
+        "ww-b1-ch09",
+        "ww-b1-ch12"
+      ]
     },
     {
       "id": "sheen-and-exodus",
@@ -285,7 +295,7 @@
       "id": "ev-epigraph",
       "name": "A question from Kepler",
       "reading_order": 1,
-      "story_order": 86,
+      "story_order": 1,
       "calendar_date": "Retrospective frame",
       "t": -10,
       "era_id": "astronomical-prelude",
@@ -307,16 +317,13 @@
       "refs": [
         "ww-epigraph"
       ],
-      "scene_id": "scn-ev-epigraph",
-      "allow": {
-        "order": "The narrator writes years later, but the page opens the book and the clock has it first."
-      }
+      "scene_id": "scn-ev-epigraph"
     },
     {
       "id": "ev-1894-flashes",
       "name": "A great light on Mars",
       "reading_order": 2,
-      "story_order": 1,
+      "story_order": 2,
       "calendar_date": "1894",
       "t": -9,
       "era_id": "astronomical-prelude",
@@ -344,7 +351,7 @@
       "id": "ev-first-flare",
       "name": "The first shot",
       "reading_order": 3,
-      "story_order": 2,
+      "story_order": 3,
       "calendar_date": "Midnight of “the twelfth”",
       "t": -6.5,
       "era_id": "astronomical-prelude",
@@ -371,7 +378,7 @@
       "id": "ev-ottershaw-vigil",
       "name": "The second shot, seen from Ottershaw",
       "reading_order": 4,
-      "story_order": 3,
+      "story_order": 4,
       "calendar_date": "The next night",
       "t": -6,
       "era_id": "astronomical-prelude",
@@ -401,7 +408,7 @@
       "id": "ev-press-complacency",
       "name": "Ten nights, ten flashes",
       "reading_order": 5,
-      "story_order": 4,
+      "story_order": 5,
       "calendar_date": "The nights after",
       "t": -3,
       "era_id": "astronomical-prelude",
@@ -435,7 +442,7 @@
       "id": "ev-cyl1-impact",
       "name": "The first cylinder",
       "reading_order": 6,
-      "story_order": 6,
+      "story_order": 7,
       "calendar_date": "Day 1, Friday, before dawn",
       "t": 1.1,
       "era_id": "surrey-outbreak",
@@ -468,7 +475,7 @@
       "id": "ev-horsell-crowd",
       "name": "A crowd round the pit",
       "reading_order": 9,
-      "story_order": 8,
+      "story_order": 9,
       "calendar_date": "Day 1, Friday, by day",
       "t": 1.5,
       "era_id": "surrey-outbreak",
@@ -504,7 +511,7 @@
       "id": "ev-cylinder-opens",
       "name": "The lid falls",
       "reading_order": 10,
-      "story_order": 9,
+      "story_order": 10,
       "calendar_date": "Day 1, Friday, at sunset",
       "t": 1.83,
       "era_id": "surrey-outbreak",
@@ -540,7 +547,7 @@
       "id": "ev-heat-ray-deputation",
       "name": "The white flag",
       "reading_order": 11,
-      "story_order": 10,
+      "story_order": 11,
       "calendar_date": "Day 1, Friday, dusk",
       "t": 1.845,
       "era_id": "surrey-outbreak",
@@ -579,7 +586,7 @@
       "id": "ev-chobham-stampede",
       "name": "The crowd breaks",
       "reading_order": 12,
-      "story_order": 11,
+      "story_order": 12,
       "calendar_date": "Day 1, Friday, half past eight",
       "t": 1.855,
       "era_id": "surrey-outbreak",
@@ -610,7 +617,7 @@
       "id": "ev-home-dinner",
       "name": "A cold dinner at home",
       "reading_order": 13,
-      "story_order": 13,
+      "story_order": 14,
       "calendar_date": "Day 1, Friday night",
       "t": 1.9,
       "era_id": "surrey-outbreak",
@@ -644,7 +651,7 @@
       "id": "ev-cyl2-impact",
       "name": "The second cylinder",
       "reading_order": 15,
-      "story_order": 15,
+      "story_order": 16,
       "calendar_date": "Day 2, seconds after midnight",
       "t": 2.0,
       "era_id": "surrey-outbreak",
@@ -672,7 +679,7 @@
       "id": "ev-oriental-college",
       "name": "The minaret falls",
       "reading_order": 17,
-      "story_order": 17,
+      "story_order": 18,
       "calendar_date": "Day 2, Saturday, about six",
       "t": 2.75,
       "era_id": "surrey-outbreak",
@@ -708,7 +715,7 @@
       "id": "ev-leatherhead-drive",
       "name": "The drive to Leatherhead",
       "reading_order": 19,
-      "story_order": 18,
+      "story_order": 19,
       "calendar_date": "Day 2, Saturday evening",
       "t": 2.85,
       "era_id": "surrey-outbreak",
@@ -741,7 +748,7 @@
       "id": "ev-cyl3-tripods",
       "name": "The third cylinder, and what walks in the storm",
       "reading_order": 20,
-      "story_order": 19,
+      "story_order": 20,
       "calendar_date": "Night from Day 2 to Day 3, midnight",
       "t": 3.0,
       "era_id": "surrey-outbreak",
@@ -771,7 +778,7 @@
       "id": "ev-artilleryman-window",
       "name": "The gunner at the window",
       "reading_order": 22,
-      "story_order": 22,
+      "story_order": 23,
       "calendar_date": "Day 3, Sunday, before dawn",
       "t": 3.1,
       "era_id": "surrey-outbreak",
@@ -801,7 +808,7 @@
       "id": "ev-shepperton-kill",
       "name": "One falls at Shepperton",
       "reading_order": 24,
-      "story_order": 28,
+      "story_order": 29,
       "calendar_date": "Day 3, Sunday, midday",
       "t": 3.5,
       "era_id": "surrey-outbreak",
@@ -834,7 +841,7 @@
       "id": "ev-shepperton-boil",
       "name": "The river boils",
       "reading_order": 25,
-      "story_order": 29,
+      "story_order": 30,
       "calendar_date": "Day 3, Sunday, after midday",
       "t": 3.51,
       "era_id": "surrey-outbreak",
@@ -867,7 +874,7 @@
       "id": "ev-walton-curate",
       "name": "The curate under the hedge",
       "reading_order": 28,
-      "story_order": 31,
+      "story_order": 32,
       "calendar_date": "Day 3, Sunday, towards sunset",
       "t": 3.8,
       "era_id": "surrey-outbreak",
@@ -897,7 +904,7 @@
       "id": "ev-london-sunday",
       "name": "A quiet Sunday in London",
       "reading_order": 30,
-      "story_order": 26,
+      "story_order": 27,
       "calendar_date": "Day 3, Sunday, by day",
       "t": 3.45,
       "era_id": "surrey-outbreak",
@@ -924,7 +931,7 @@
       "id": "ev-london-alarm",
       "name": "London is woken",
       "reading_order": 31,
-      "story_order": 36,
+      "story_order": 37,
       "calendar_date": "Day 4, Monday, before dawn",
       "t": 4.1,
       "era_id": "sheen-and-exodus",
@@ -952,7 +959,7 @@
       "id": "ev-st-georges-hill",
       "name": "One goes down, and gets up again",
       "reading_order": 34,
-      "story_order": 32,
+      "story_order": 33,
       "calendar_date": "Day 3, Sunday, soon after eight",
       "t": 3.84,
       "era_id": "surrey-outbreak",
@@ -979,7 +986,7 @@
       "id": "ev-halliford-smoke",
       "name": "The Black Smoke",
       "reading_order": 35,
-      "story_order": 33,
+      "story_order": 34,
       "calendar_date": "Day 3, Sunday, after nine",
       "t": 3.89,
       "era_id": "surrey-outbreak",
@@ -1012,7 +1019,7 @@
       "id": "ev-cyl4-bushey",
       "name": "The fourth cylinder",
       "reading_order": 36,
-      "story_order": 34,
+      "story_order": 35,
       "calendar_date": "Day 3, Sunday, before midnight",
       "t": 3.97,
       "era_id": "surrey-outbreak",
@@ -1042,7 +1049,7 @@
       "id": "ev-barnet-crossing",
       "name": "Across the road at Barnet",
       "reading_order": 38,
-      "story_order": 40,
+      "story_order": 41,
       "calendar_date": "Day 4, Monday, by day",
       "t": 4.5,
       "era_id": "sheen-and-exodus",
@@ -1078,7 +1085,7 @@
       "id": "ev-balloon-monday",
       "name": "London from a balloon",
       "reading_order": 42,
-      "story_order": 39,
+      "story_order": 40,
       "calendar_date": "Day 4, Monday morning",
       "t": 4.45,
       "era_id": "sheen-and-exodus",
@@ -1109,7 +1116,7 @@
       "id": "ev-cyl6-wimbledon",
       "name": "The sixth cylinder",
       "reading_order": 43,
-      "story_order": 42,
+      "story_order": 43,
       "calendar_date": "Day 4, Monday night",
       "t": 4.96,
       "era_id": "sheen-and-exodus",
@@ -1142,7 +1149,7 @@
       "id": "ev-cyl7-primrose",
       "name": "The seventh cylinder",
       "reading_order": 44,
-      "story_order": 49,
+      "story_order": 50,
       "calendar_date": "Day 5, Tuesday night",
       "t": 5.97,
       "era_id": "sheen-and-exodus",
@@ -1175,7 +1182,7 @@
       "id": "ev-steamer",
       "name": "A place on the steamer",
       "reading_order": 45,
-      "story_order": 51,
+      "story_order": 52,
       "calendar_date": "Day 6, Wednesday, from two to five",
       "t": 6.6,
       "era_id": "sheen-and-exodus",
@@ -1208,7 +1215,7 @@
       "id": "ev-thunder-child",
       "name": "The Thunder Child cuts one down",
       "reading_order": 46,
-      "story_order": 52,
+      "story_order": 53,
       "calendar_date": "Day 6, Wednesday, before six in the evening",
       "t": 6.74,
       "era_id": "sheen-and-exodus",
@@ -1247,7 +1254,7 @@
       "id": "ev-thunder-child-wreck",
       "name": "The burning wreck takes a second",
       "reading_order": 47,
-      "story_order": 53,
+      "story_order": 54,
       "calendar_date": "Day 6, Wednesday, before six in the evening",
       "t": 6.745,
       "era_id": "sheen-and-exodus",
@@ -1280,7 +1287,7 @@
       "id": "ev-flying-shape",
       "name": "Something flat in the sky",
       "reading_order": 48,
-      "story_order": 54,
+      "story_order": 55,
       "calendar_date": "Day 6, Wednesday, deep twilight",
       "t": 6.92,
       "era_id": "sheen-and-exodus",
@@ -1307,7 +1314,7 @@
       "id": "ev-cyl5-sheen",
       "name": "The fifth cylinder",
       "reading_order": 50,
-      "story_order": 45,
+      "story_order": 46,
       "calendar_date": "Day 4, Monday, near midnight",
       "t": 4.98,
       "era_id": "sheen-and-exodus",
@@ -1340,7 +1347,7 @@
       "id": "ev-sheen-watch",
       "name": "Through the slit",
       "reading_order": 53,
-      "story_order": 46,
+      "story_order": 47,
       "calendar_date": "Day 5, Tuesday",
       "t": 5.5,
       "era_id": "sheen-and-exodus",
@@ -1373,7 +1380,7 @@
       "id": "ev-sheen-first-man",
       "name": "What the cage is for",
       "reading_order": 54,
-      "story_order": 48,
+      "story_order": 49,
       "calendar_date": "Day 5, Tuesday, at nightfall",
       "t": 5.9,
       "era_id": "sheen-and-exodus",
@@ -1406,7 +1413,7 @@
       "id": "ev-sheen-tunnel",
       "name": "A hole two feet deep",
       "reading_order": 55,
-      "story_order": 56,
+      "story_order": 57,
       "calendar_date": "Day 7, Thursday, the third day in the house",
       "t": 7.6,
       "era_id": "sheen-and-exodus",
@@ -1433,7 +1440,7 @@
       "id": "ev-sheen-gunfire",
       "name": "Six guns, and six again",
       "reading_order": 56,
-      "story_order": 57,
+      "story_order": 58,
       "calendar_date": "Night from Day 8 to Day 9, or a night later",
       "t": 8.95,
       "era_id": "sheen-and-exodus",
@@ -1460,7 +1467,7 @@
       "id": "ev-curate-death",
       "name": "The curate cries aloud",
       "reading_order": 59,
-      "story_order": 59,
+      "story_order": 60,
       "calendar_date": "Day 13, Wednesday, the ninth day in the house",
       "t": 13.4,
       "era_id": "sheen-and-exodus",
@@ -1493,7 +1500,7 @@
       "id": "ev-coal-cellar",
       "name": "It understands doors",
       "reading_order": 60,
-      "story_order": 60,
+      "story_order": 61,
       "calendar_date": "Day 13, Wednesday",
       "t": 13.45,
       "era_id": "sheen-and-exodus",
@@ -1523,7 +1530,7 @@
       "id": "ev-sheen-stillness",
       "name": "No food, and a red light",
       "reading_order": 61,
-      "story_order": 61,
+      "story_order": 62,
       "calendar_date": "Days 15–18",
       "t": 16.5,
       "era_id": "sheen-and-exodus",
@@ -1550,7 +1557,7 @@
       "id": "ev-sheen-escape",
       "name": "Out of the house",
       "reading_order": 62,
-      "story_order": 62,
+      "story_order": 63,
       "calendar_date": "Day 19, Tuesday, the fifteenth day",
       "t": 19.4,
       "era_id": "dead-london-aftermath",
@@ -1578,7 +1585,7 @@
       "id": "ev-putney-hill",
       "name": "The man on Putney Hill",
       "reading_order": 68,
-      "story_order": 67,
+      "story_order": 68,
       "calendar_date": "Day 20, Wednesday",
       "t": 20.5,
       "era_id": "dead-london-aftermath",
@@ -1608,7 +1615,7 @@
       "id": "ev-late-moon",
       "name": "On the roof at Putney",
       "reading_order": 70,
-      "story_order": 69,
+      "story_order": 70,
       "calendar_date": "Night from Day 20 to Day 21",
       "t": 20.98,
       "era_id": "dead-london-aftermath",
@@ -1627,7 +1634,7 @@
         }
       ],
       "major": false,
-      "note": "The weed glows violet in the valley, there are green lights at Highgate, and Mars stands red in the west. He throws the cigar away. When the late moon rises he is still up there.",
+      "note": "He goes up looking for the green lights at Highgate, but the northern hills are dark. The red weed glows violet, Mars shines red in the west, he flings away his cigar, and he is still there when the late moon rises.",
       "locator": "Book II, Ch. 7",
       "refs": [
         "ww-b2-ch07"
@@ -1638,7 +1645,7 @@
       "id": "ev-fulham-walk",
       "name": "Across the bridge to Fulham",
       "reading_order": 71,
-      "story_order": 70,
+      "story_order": 71,
       "calendar_date": "Day 21, Thursday morning",
       "t": 21.35,
       "era_id": "dead-london-aftermath",
@@ -1665,7 +1672,7 @@
       "id": "ev-dead-london",
       "name": "A voice in South Kensington",
       "reading_order": 72,
-      "story_order": 71,
+      "story_order": 72,
       "calendar_date": "Day 21, Thursday, before noon",
       "t": 21.45,
       "era_id": "dead-london-aftermath",
@@ -1695,7 +1702,7 @@
       "id": "ev-marble-arch",
       "name": "Asleep behind the bar",
       "reading_order": 73,
-      "story_order": 72,
+      "story_order": 73,
       "calendar_date": "Day 21, Thursday afternoon",
       "t": 21.6,
       "era_id": "dead-london-aftermath",
@@ -1722,7 +1729,7 @@
       "id": "ev-howling-giant",
       "name": "The one that cries",
       "reading_order": 74,
-      "story_order": 73,
+      "story_order": 74,
       "calendar_date": "Day 21, Thursday, sunset",
       "t": 21.84,
       "era_id": "dead-london-aftermath",
@@ -1752,7 +1759,7 @@
       "id": "ev-handling-wreck",
       "name": "A machine in a fallen house",
       "reading_order": 75,
-      "story_order": 74,
+      "story_order": 75,
       "calendar_date": "Day 21, Thursday, dusk",
       "t": 21.86,
       "era_id": "dead-london-aftermath",
@@ -1779,7 +1786,7 @@
       "id": "ev-cry-stops",
       "name": "The cry is cut off",
       "reading_order": 76,
-      "story_order": 75,
+      "story_order": 76,
       "calendar_date": "Day 21, Thursday, nightfall",
       "t": 21.87,
       "era_id": "dead-london-aftermath",
@@ -1806,7 +1813,7 @@
       "id": "ev-cab-shelter",
       "name": "The cabmen’s shelter",
       "reading_order": 77,
-      "story_order": 76,
+      "story_order": 77,
       "calendar_date": "Night from Day 21 to Day 22",
       "t": 21.95,
       "era_id": "dead-london-aftermath",
@@ -1833,7 +1840,7 @@
       "id": "ev-primrose-hill",
       "name": "The redoubt on Primrose Hill",
       "reading_order": 78,
-      "story_order": 78,
+      "story_order": 79,
       "calendar_date": "Day 22, Friday, dawn",
       "t": 22.17,
       "era_id": "dead-london-aftermath",
@@ -1863,7 +1870,7 @@
       "id": "ev-city-sunrise",
       "name": "The city in the sunrise",
       "reading_order": 79,
-      "story_order": 79,
+      "story_order": 80,
       "calendar_date": "Day 22, Friday, sunrise",
       "t": 22.18,
       "era_id": "dead-london-aftermath",
@@ -1890,7 +1897,7 @@
       "id": "ev-leatherhead-falls",
       "name": "Leatherhead is destroyed",
       "reading_order": 82,
-      "story_order": 55,
+      "story_order": 56,
       "calendar_date": "Two days after he was buried",
       "t": 6.97,
       "era_id": "sheen-and-exodus",
@@ -1917,7 +1924,7 @@
       "id": "ev-telegraph",
       "name": "The first to know",
       "reading_order": 81,
-      "story_order": 77,
+      "story_order": 78,
       "calendar_date": "Night from Day 21 to Day 22",
       "t": 21.96,
       "era_id": "dead-london-aftermath",
@@ -1940,7 +1947,7 @@
       "id": "ev-reunion",
       "name": "The window at Maybury",
       "reading_order": 85,
-      "story_order": 83,
+      "story_order": 84,
       "calendar_date": "About Day 29",
       "t": 29,
       "era_id": "dead-london-aftermath",
@@ -1973,7 +1980,7 @@
       "id": "ev-epilogue",
       "name": "It may happen again",
       "reading_order": 86,
-      "story_order": 85,
+      "story_order": 86,
       "calendar_date": "Six years later",
       "t": 30,
       "era_id": "dead-london-aftermath",
@@ -2037,7 +2044,7 @@
       ],
       "locator": "Book I, Ch. 2",
       "reading_order": 7,
-      "story_order": 5
+      "story_order": 6
     },
     {
       "id": "ev-ww-newsboy-rumour",
@@ -2066,7 +2073,7 @@
       ],
       "locator": "Book I, Ch. 2",
       "reading_order": 8,
-      "story_order": 7
+      "story_order": 8
     },
     {
       "id": "ev-ww-flight-oriental-terrace",
@@ -2092,7 +2099,7 @@
       ],
       "locator": "Book I, Ch. 7",
       "reading_order": 14,
-      "story_order": 12
+      "story_order": 13
     },
     {
       "id": "ev-ww-friday-night-cordon",
@@ -2131,7 +2138,7 @@
       ],
       "locator": "Book I, Ch. 8",
       "reading_order": 16,
-      "story_order": 14
+      "story_order": 15
     },
     {
       "id": "ev-ww-saturday-morning-calm",
@@ -2167,7 +2174,7 @@
       ],
       "locator": "Book I, Ch. 9",
       "reading_order": 18,
-      "story_order": 16
+      "story_order": 17
     },
     {
       "id": "ev-ww-dead-landlord-home",
@@ -2197,7 +2204,7 @@
       ],
       "locator": "Book I, Ch. 10",
       "reading_order": 21,
-      "story_order": 20
+      "story_order": 21
     },
     {
       "id": "ev-ww-solitary-burning-vigil",
@@ -2217,13 +2224,13 @@
           "entity_id": "narrator"
         }
       ],
-      "note": "After drinking whisky and changing into dry clothes, the narrator watches from his open study window as three huge black shapes move busily across the burning valley and wrecked train.",
+      "note": "After drinking whisky and changing clothes, the narrator watches burning Woking, a wrecked train below the hill, and three huge black shapes moving busily about the distant sand-pits.",
       "refs": [
         "ww-b1-ch11"
       ],
       "locator": "Book I, Ch. 11",
       "reading_order": 23,
-      "story_order": 21
+      "story_order": 22
     },
     {
       "id": "ev-ww-hussars-patrol",
@@ -2262,7 +2269,7 @@
       ],
       "locator": "Book I, Ch. 12",
       "reading_order": 26,
-      "story_order": 23
+      "story_order": 24
     },
     {
       "id": "ev-ww-byfleet-weybridge-march",
@@ -2291,7 +2298,7 @@
       ],
       "locator": "Book I, Ch. 12",
       "reading_order": 27,
-      "story_order": 24
+      "story_order": 25
     },
     {
       "id": "ev-ww-horsell-regrouping",
@@ -2323,7 +2330,7 @@
       ],
       "locator": "Book I, Ch. 13",
       "reading_order": 29,
-      "story_order": 30
+      "story_order": 31
     },
     {
       "id": "ev-ww-brother-saturday-waterloo",
@@ -2349,7 +2356,7 @@
       ],
       "locator": "Book I, Ch. 14",
       "reading_order": 32,
-      "story_order": 25
+      "story_order": 26
     },
     {
       "id": "ev-ww-brother-sunday-refugees",
@@ -2375,7 +2382,7 @@
       ],
       "locator": "Book I, Ch. 14",
       "reading_order": 33,
-      "story_order": 27
+      "story_order": 28
     },
     {
       "id": "ev-ww-esher-smoke-sweep",
@@ -2412,7 +2419,7 @@
       ],
       "locator": "Book I, Ch. 15",
       "reading_order": 37,
-      "story_order": 35
+      "story_order": 36
     },
     {
       "id": "ev-ww-chalk-farm-edgware",
@@ -2441,7 +2448,7 @@
       ],
       "locator": "Book I, Ch. 16",
       "reading_order": 39,
-      "story_order": 37
+      "story_order": 38
     },
     {
       "id": "ev-ww-high-barnet-robbers",
@@ -2485,7 +2492,7 @@
       ],
       "locator": "Book I, Ch. 16",
       "reading_order": 40,
-      "story_order": 38
+      "story_order": 39
     },
     {
       "id": "ev-ww-east-barnet-halt",
@@ -2517,7 +2524,7 @@
       ],
       "locator": "Book I, Ch. 16",
       "reading_order": 41,
-      "story_order": 41
+      "story_order": 42
     },
     {
       "id": "ev-ww-chelmsford-tillingham",
@@ -2552,7 +2559,7 @@
       ],
       "locator": "Book I, Ch. 17",
       "reading_order": 49,
-      "story_order": 50
+      "story_order": 51
     },
     {
       "id": "ev-ww-halliford-steam-richmond",
@@ -2585,7 +2592,7 @@
       ],
       "locator": "Book II, Ch. 1",
       "reading_order": 51,
-      "story_order": 43
+      "story_order": 44
     },
     {
       "id": "ev-ww-kew-capture-sheen",
@@ -2612,13 +2619,13 @@
           "entity_id": "martians"
         }
       ],
-      "note": "After hiding in a Kew garden shed, the narrator and curate watch a tripod chase fugitives toward Kew Lodge and toss them alive into its rear metal carrier before creeping into silent Sheen for food and a hatchet.",
+      "note": "After hiding in a garden shed approaching Kew, the narrator and curate see a fighting-machine near Kew Lodge catch fugitives and apparently toss them into its rear carrier, then slip into silent Sheen and take mouldy cheese, water, and a hatchet.",
       "refs": [
         "ww-b2-ch01"
       ],
       "locator": "Book II, Ch. 1",
       "reading_order": 52,
-      "story_order": 44
+      "story_order": 45
     },
     {
       "id": "ev-ww-sheen-aluminium-smelter",
@@ -2650,7 +2657,7 @@
       ],
       "locator": "Book II, Ch. 3",
       "reading_order": 57,
-      "story_order": 47
+      "story_order": 48
     },
     {
       "id": "ev-ww-scullery-rationing-madness",
@@ -2679,7 +2686,7 @@
       ],
       "locator": "Book II, Ch. 4",
       "reading_order": 58,
-      "story_order": 58
+      "story_order": 59
     },
     {
       "id": "ev-ww-sheen-foraging",
@@ -2705,7 +2712,7 @@
       ],
       "locator": "Book II, Ch. 6",
       "reading_order": 63,
-      "story_order": 63
+      "story_order": 64
     },
     {
       "id": "ev-ww-red-weed-retrospective",
@@ -2735,7 +2742,7 @@
       ],
       "locator": "Book II, Ch. 6",
       "reading_order": 64,
-      "story_order": 84
+      "story_order": 85
     },
     {
       "id": "ev-ww-mortlake-putney-common",
@@ -2761,7 +2768,7 @@
       ],
       "locator": "Book II, Ch. 6",
       "reading_order": 65,
-      "story_order": 64
+      "story_order": 65
     },
     {
       "id": "ev-ww-roehampton-putney-hill",
@@ -2787,7 +2794,7 @@
       ],
       "locator": "Book II, Ch. 6",
       "reading_order": 66,
-      "story_order": 65
+      "story_order": 66
     },
     {
       "id": "ev-ww-putney-inn-walk",
@@ -2817,7 +2824,7 @@
       ],
       "locator": "Book II, Ch. 7",
       "reading_order": 67,
-      "story_order": 66
+      "story_order": 67
     },
     {
       "id": "ev-ww-putney-cellar-dig",
@@ -2846,7 +2853,7 @@
       ],
       "locator": "Book II, Ch. 7",
       "reading_order": 69,
-      "story_order": 68
+      "story_order": 69
     },
     {
       "id": "ev-ww-st-johns-wood-recovery",
@@ -2879,7 +2886,7 @@
       ],
       "locator": "Book II, Ch. 9",
       "reading_order": 80,
-      "story_order": 80
+      "story_order": 81
     },
     {
       "id": "ev-ww-daily-mail-free-train",
@@ -2909,7 +2916,7 @@
       ],
       "locator": "Book II, Ch. 9",
       "reading_order": 83,
-      "story_order": 81
+      "story_order": 82
     },
     {
       "id": "ev-ww-wrecked-cart-study",
@@ -2947,7 +2954,7 @@
       ],
       "locator": "Book II, Ch. 9",
       "reading_order": 84,
-      "story_order": 82
+      "story_order": 83
     }
   ],
   "frame_interruptions": [
@@ -2981,7 +2988,7 @@
       "unit": "u0004",
       "locator": "Book I, Ch. 3",
       "writing_venue": "Retrospective note",
-      "summary": "Flags that he learned Stent's title only after surviving the sand-pit morning.",
+      "summary": "Flags that the narrator learned only afterwards that the tall, fair-haired man seen at the pit that afternoon was Stent, the Astronomer Royal.",
       "interrupts_event_id": "ev-horsell-crowd",
       "refs": [
         "ww-b1-ch03"
@@ -3280,7 +3287,7 @@
       "to_id": "ev-cylinder-opens",
       "kind": "foreshadow",
       "label": "Unseen missiles approaching earth",
-      "note": "While the narrator watches Mars through Ogilvy's telescope and London papers joke about volcanoes, the Martians' unseen missiles are already rushing across space to open on Horsell Common.",
+      "note": "While the narrator watches Mars through Ogilvy's telescope and papers and Punch joke about Martian volcanoes, the unseen missiles are already rushing earthward, the first to open on Horsell Common.",
       "work_ids": [
         "the-war-of-the-worlds"
       ],
@@ -3746,7 +3753,7 @@
       "to_id": "ev-sheen-tunnel",
       "kind": "foreshadow",
       "label": "Blood-feeding horror sparks dig attempt",
-      "note": "Having deferred his eyewitness account of Martian feeding, the narrator watches them drain a stout lad on the third day and recoils into a desperate, failed attempt to tunnel out with his hatchet.",
+      "note": "Having deferred his eyewitness account of Martian feeding, the narrator sees them kill a lad on the third day and recoils into a failed attempt to dig out with his hatchet.",
       "work_ids": [
         "the-war-of-the-worlds"
       ],
