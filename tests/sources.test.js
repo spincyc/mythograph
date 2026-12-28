@@ -359,6 +359,21 @@ test("locators are read against the units and pages of their volume", () => {
   assert.match(look("Ch. 2–1", ["one"]).problems[0], /backwards/);
 });
 
+test("numbered sections and chapters within books resolve in their own volume", () => {
+  const g = tiny();
+  g.manifest.volumes[0].units[0].label = "Book I, Chapter 1";
+  g.manifest.volumes[0].units[1].label = "Book II, Chapter 1";
+  g.manifest.volumes[1].units[0].label = "Section 1";
+  const read = makeLocatorReader(g);
+  for (const [label, id] of [["B1 Book I, Chapter 1", "one-1"], ["B1 Book II, Ch. 1", "one-2"], ["B2 Section 1", "two-1"]]) {
+    const result = read(label, []);
+    assert.deepEqual(result.problems, []);
+    assert.deepEqual([...result.units], [id]);
+  }
+  assert.match(read("B1 Book II, Chapter 2", []).problems[0], /Ch\. 2 is not in one/);
+  assert.match(read("B2 Section 2", []).problems[0], /Section 2 is not in two/);
+});
+
 test("a name two places share throws unless it is declared, and then only ids work", (t) => {
   const c = copy(t);
   let ids;

@@ -310,7 +310,10 @@ function makeLocatorReader(g) {
       // A chapter often ends on a blank page that no unit claims.
       const next = v.units[i + 1]?.pages?.[0];
       const u = unit.pages && next ? { ...unit, pages: [unit.pages[0], Math.max(unit.pages[1], next - 1)] } : unit;
-      for (const label of [u.label, ...(u.also || [])].map(straight)) (/\d$/.test(label) ? numbered : named).set(label, u);
+      for (const label of [u.label, ...(u.also || [])].map(straight)) {
+        const key = label.replace(/\b[Cc]hapter (?=\d+$)/, "Ch. ");
+        (/\d$/.test(key) ? numbered : named).set(key, u);
+      }
     });
     return { id: v.work_id, names: [v.title, ...(v.short_names || [])].map(straight), units: v.units, numbered, named };
   });
@@ -320,7 +323,7 @@ function makeLocatorReader(g) {
   const word = new RegExp([
     `(?<volume>${names.map(([name]) => `(?<![\\w'])${escape(name)}(?![\\w'])`).join("|")})`,
     `(?<label>${[...labels.map((l) => `${escape(l)}(?!\\w)`), "App\\."].join("|")})`,
-    "(?<part>Book [IVX]+)", "(?<chapter>\\b[Cc]h(?:apters?\\b|s?\\.))", "(?<letter>\\bLetters?\\b)", "(?<page>\\bpp?\\.)", "(?<paragraph>¶)",
+    "(?<part>Book [IVX]+)", "(?<chapter>\\b[Cc]h(?:apters?\\b|s?\\.))", "(?<numbered>\\b(?:Letter|Section))s?\\b", "(?<page>\\bpp?\\.)", "(?<paragraph>¶)",
     "(?<from>\\d+)(?:\\s*[-–]\\s*(?<to>\\d+))?", "(?<stop>[;↔→(·])",
   ].join("|"), "gu");
 
@@ -349,7 +352,7 @@ function makeLocatorReader(g) {
         add(label, from.map((v) => v.named.get(label)).filter(Boolean));
         kind = "";
       } else if (t.part) part = `${t.part}, `;
-      else if (t.chapter || t.letter) { if (kind === "page") here = []; kind = t.letter ? "Letter" : "Ch."; }
+      else if (t.chapter || t.numbered) { if (kind === "page") here = []; kind = t.numbered || "Ch."; }
       else if (t.page) kind = "page";
       else if (t.paragraph) kind = "";
       else if (t.from && kind) {
@@ -357,7 +360,7 @@ function makeLocatorReader(g) {
         if (b < a) problems.push(`${t.from}–${t.to} runs backwards`);
         else if (kind === "page") [a, b].forEach(page);
         else for (let n = a; n <= Math.min(b, a + 200); n++) {
-          const label = kind === "Letter" ? `Letter ${n}` : `${part}Ch. ${n}`;
+          const label = kind === "Ch." ? `${part}Ch. ${n}` : `${kind} ${n}`;
           add(label, from.map((v) => v.numbered.get(label)).filter(Boolean));
         }
       }
