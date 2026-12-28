@@ -265,6 +265,9 @@ function compileMap(input, at, owner, engine, options = {}) {
   // A mark belongs to a journey, to one stop of it, or to the volume that first tells of it.
   const volumes = new Set(books.map((b) => b.title)), visits = new Set(books.flatMap((b) => b.routes.flatMap((r) => (r.visits || []).map((v) => v.id))));
   for (const n of shape.geography.owners || []) expect(travelers.has(n) || visits.has(n) || volumes.has(n), at + ".geography.structures", "a mark belongs to " + n + ", which is no journey, no stop and no volume of this sheet");
+  for (const [label, owners] of Object.entries(shape.places.titleOwners || {}))
+    for (const n of owners)
+      expect(travelers.has(n) || visits.has(n) || volumes.has(n), at + ".places.titles." + label, "a caption belongs to " + n + ", which is no journey, no stop and no volume of this sheet");
   for (const [i, p] of shape.passages.entries())
     for (const n of p.names || []) {
       expect(travelers.has(n), at + ".passages[" + i + "].names", "unknown traveler " + n);

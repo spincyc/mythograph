@@ -152,7 +152,7 @@ function cutawaySheet(groupOrId, sheetOrId, layout = {}) {
     const far = spots.length ? Math.min(...spots.map(([x, y, w, h]) => Math.hypot(Math.max(x - c.at[0], 0, c.at[0] - x - w), Math.max(y - c.at[1], 0, c.at[1] - y - h)))) : 0;
     if (far > NEAR) throw new Error(`${id}: ${what} stands ${Math.round(far)} units from ${group.byId.places.get(list(r.place_id)[0] || r.place_ids[0])?.name}, where ${proof.source} happens. Bring it within ${NEAR}`);
     if (proof.source) behind[c.text] = proof.source;
-    places.titles[c.text] = { at: c.at, size: c.size || 12.5, kind: "warning", ...(c.wrap ? { wrap: c.wrap } : {}), ...(c.along ? { along: c.along } : {}) };
+    places.titles[c.text] = { at: c.at, size: c.size || 12.5, kind: "warning", ...(c.wrap ? { wrap: c.wrap } : {}), ...(c.along ? { along: c.along } : {}), ...(c.of ? { of: c.of } : {}) };
     return proof;
   });
 

@@ -723,6 +723,8 @@
 
     const dynKey = MR.isDynamicChart() ? MR.dynamicViewKey() : "";
     const shown = MR.displayOpts.routes && MR.usesJourneyOverlay() ? visibleRoutes(Boolean(c.genealogy)) : [];
+    // On a painted plate with route-owned art or stop-owned captions, compute the active stop/journey owners.
+    const chosen = MR.data.geography?.standard === 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
     // The stop where a reader is has a ring round it, and the names give it room.
     const here = MR.data.geography?.standard === 3 && MR.current >= 0 && shown.find((r) => r._origIdx === MR.activeRoute)?.stops[MR.current];
     const anyLabels = MR.displayOpts.settlements || MR.displayOpts.titles || MR.displayOpts.zoomLandmarks;
@@ -736,6 +738,7 @@
       MR.displayOpts.zoomLandmarks ? 1 : 0,
       dynKey,
       here ? here + factor : "",
+      MR.data.places?.titleOwners ? chosen.join(",") : "",
     ].join("|");
     if (MR.lastLabelKey !== lblKey) {
       const chart = c.diagram
@@ -765,6 +768,7 @@
             trees: geom.trees,
             diagramStops: geom.diagramStops,
             survey: !!MR.data.geography?.survey,
+            chosen,
             ring: here ? { name: here, r: (12.3 * factor) / labelScale + 2, frame: frameAhead() } : undefined,
           })
         : null;
@@ -822,7 +826,6 @@
 
     // On a painted plate with route-owned art a chosen journey stands out, because everything else steps back.
     // On a reference base map (no route-owned art), keep the map at full crisp contrast under dynamic paths.
-    const chosen = MR.data.geography?.standard === 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
     const hasOwned = chosen.length > 0 && (MR.data.geography.owners || []).some((o) => chosen.includes(o));
     baseCanvas.classList.toggle("stands-back", hasOwned);
     if (hasOwned) {

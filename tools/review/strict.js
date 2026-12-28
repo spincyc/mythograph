@@ -622,9 +622,11 @@ function storyRule(ctx) {
     if (!row || books.has(name) || roadNames.has(name) || placeNames.has(name) || (block && inside(t.box, block, 4))) continue;
     if (row[4] === "warning" || event(name)) if (!bakedCaptions.includes(name)) bakedCaptions.push(name);
   }
-  // 2. Route-owned (K.belongs) geometry on a base reference map.
+  // 2. Route-owned (K.belongs) geometry or stop-owned captions on a base reference map.
   const routeKeys = new Set([...routes.map(r => r.name), ...routes.flatMap(r => (r.visits || []).map(v => v.id)), ...books]);
   const bakedOwners = (g.owners || []).filter(o => routeKeys.has(o));
+  for (const [name, own] of Object.entries(world.places.titleOwners || {}))
+    if (own.some(o => routeKeys.has(o)) && !bakedCaptions.includes(name)) bakedCaptions.push(name);
   // 3. Baked journey strokes along off-road/off-river stretches of a route on a land map.
   // Match only real segments (excluding P.joined zero-width bridges) running parallel to the leg.
   const bakedRoutes = [];

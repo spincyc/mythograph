@@ -592,7 +592,9 @@
   }
   #drawer.collapsed ~ #dock, #drawer.collapsed ~ #dynamicBar { bottom: calc(48px + env(safe-area-inset-bottom)); }
   #drawer.full ~ #dock, #drawer.full ~ #dynamicBar { visibility: hidden; }
-  .dyn-readout { max-width: 120px; }
+  .dyn-readout { max-width: none; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+  .scrub-meta { flex-wrap: wrap; row-gap: 2px; }
+  #place { flex: 1 1 100%; white-space: normal; overflow: visible; text-overflow: clip; text-align: left; line-height: 1.25; overflow-wrap: break-word; }
   .dock-top { margin-bottom: 6px; }
   .play-btn { width: 40px; height: 40px; }
   .step-btn { width: 38px; height: 38px; }

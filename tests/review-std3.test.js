@@ -346,3 +346,39 @@ test("--strict and an unknown sheet both exit with 1", () => {
   const run = (...args) => spawnSync(process.execPath, ["tools/review.js", ...args], { cwd: root, encoding: "utf8" });
   assert.equal(run("no-such-sheet", "--strict").status, 1);
 });
+
+test("single-stop caption ownership (of) validates, filters during stops, and is refused on base maps", () => {
+  const os = require("node:os");
+  const labels = require("../atlas/render/labels");
+  const { compile } = require("../engine/spec");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mytho-cap-"));
+  try {
+    const baseSpec = {
+      version: 1, standard: 3, id: "test-cap", name: "Test Cap", title: "Book", author: "Author",
+      geography: { chart: "elevation", horizon: 958, sources: [], structures: [{ kind: "facet", tint: "#ccbbaa", points: [[0, 0], [1400, 0], [1400, 960], [0, 960]] }] },
+      places: {
+        settlements: { A: [200, 500], B: [800, 500] },
+        titles: {
+          "Day caption": { at: [300, 300], size: 15, kind: "warning", of: "t/day" },
+          "Night caption": { at: [600, 300], size: 15, kind: "warning", of: ["t/night"] },
+          "Always here": { at: [900, 300], size: 15, kind: "plain" },
+        },
+      },
+      books: [{ title: "Book", unit: "book", series: "Book", sources: ["https://example.org/ch1"], routes: [{ name: "Tour", note: "A tour.", refs: [0], stops: ["A", "B"], visits: [{ id: "t/day", place: "A", label: "Day", locator: "Ch. 1", note: "Day scene.", refs: [0] }, { id: "t/night", place: "B", label: "Night", locator: "Ch. 2", note: "Night scene.", refs: [0] }] }] }],
+    };
+    const file = path.join(tmp, "map.json");
+    fs.writeFileSync(file, JSON.stringify(baseSpec));
+    const [compiled] = compile({ spec: file }).worlds;
+    assert.deepEqual(compiled.places.titleOwners, { "Day caption": ["t/day"], "Night caption": ["t/night"] });
+    const c = compiled.styles.parchment;
+    const namesOf = chosen => labels.layout(c, compiled.places, [0, 0, 1400, 960], 1, { chosen }).titles.map(t => t.name);
+    assert.deepEqual(namesOf([]).sort(), ["Always here", "Day caption", "Night caption"]);
+    assert.deepEqual(namesOf(["Tour", "t/day"]).sort(), ["Always here", "Day caption"]);
+    assert.deepEqual(namesOf(["Tour", "t/night"]).sort(), ["Always here", "Night caption"]);
+    assert.deepEqual(namesOf(["Tour", "t/day", "t/night"]).sort(), ["Always here", "Day caption", "Night caption"]);
+    fs.writeFileSync(file, JSON.stringify({ ...baseSpec, places: { ...baseSpec.places, titles: { Bad: { at: [300, 300], size: 15, kind: "warning", of: "t/missing" } } } }));
+    assert.throws(() => compile({ spec: file }), /no journey, no stop/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

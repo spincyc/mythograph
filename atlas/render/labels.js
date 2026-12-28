@@ -369,7 +369,10 @@ const AtlasLabels = ((base) => {
 
     if (c.layers.titles && showTitles) {
       const opens = (name) => (places.about?.[name] ? { opens: true } : {});
+      const chosenSet = opts.chosen?.length ? new Set(opts.chosen) : null;
       for (const [name, [x, y, angle, size, kind]] of Object.entries(places.titles || {})) {
+        const owners = chosenSet && places.titleOwners?.[name];
+        if (owners && !owners.some((o) => chosenSet.has(o))) continue;
         if (ground || places.titles[name].length > 5) { // a map, or any title that is wrapped or follows a line
           const entries = setTitle(c, name, places.titles[name], scale);
           if (entries.some(({ aabb: b }) => b[0] < left || b[2] > right || b[1] < top || b[3] > bottom)) continue;
