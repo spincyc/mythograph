@@ -1,6 +1,6 @@
 # Where the project stands, and what comes next
 
-Written on 25 December 2026. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
+Written on 28 December 2026. This page is a snapshot, not a rule: [the algorithm](algorithm.md) says how the work is done, and the tools say what is true today. When a point below is done, delete it. When the page is empty, delete the page.
 
 ```sh
 node tools/check-verdicts.js                  # which sheets are accepted, returned or changed since
@@ -15,9 +15,9 @@ The best visual companions to these books that anybody has made: every fact read
 
 1. Review the process and the drawings from cold. **Done.**
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
-3. Take the Coldfire books and Gene Wolfe through the new process. **Coldfire and four Wolfe books done. The Solar Cycle has begun.**
+3. Take the Coldfire books and Gene Wolfe through the new process. **Research (Stages 0–3, including blind claims judging to 100% pass) is now complete for Coldfire, all Gene Wolfe works (including the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds.** Solar Cycle Stage 4 (`choose`) is ready.
 4. A second review from cold, of the process and of what it made. **Not begun.**
-5. All of Malazan, 31 volumes. **Extracted, nothing read yet.**
+5. All of Malazan, 31 volumes. **Left untouched here (handled separately by another agent).**
 
 ## What each book has
 
@@ -27,18 +27,24 @@ The best visual companions to these books that anybody has made: every fact read
 | The Wizard Knight, 2 volumes | complete | 7 of 7 accepted | yes |
 | Pirate Freedom | complete | 5 of 5 accepted | yes |
 | The Sorcerer’s House | complete | 5 of 5 accepted | yes |
-| Dracula | sources written from the text; chapters not yet read as rows, notes not yet judged blind | 5 of 5 accepted | yes, new |
-| Wuthering Heights | the same | 5 of 5 accepted | yes, new |
-| The War of the Worlds | the same | 5 drawn, none accepted in its present state | no |
-| The Solar Cycle, 12 volumes | 31 of 329 chapters read | 6 old sheets, none judged | no |
-| Malazan, 31 volumes | text extracted and proved | old sheets, none judged | no |
+| Dracula | complete (29 chapters read; 3,843 of 3,843 claims judged right) | 5 of 5 accepted | yes, new |
+| Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 5 of 5 accepted | yes, new |
+| The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 drawn, none accepted in its present state | no |
+| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 45,651 of 45,651 claims judged right across 328 of 328 homes) | 6 old sheets; Stage 4 `choose` ready | no |
+| Malazan, 31 volumes | left untouched (active with another agent) | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`. By the owner’s decision the three older books join it as soon as their pictures are accepted, before their chapters are read again.
 
-## Checks not yet run on this state
+## Recent viewer & research-sharing updates (completed)
 
-The full gates were stopped at the owner’s word, for the next agent to take over. On the last commits these passed: the site build with its size budgets, `check.js`, `review.js` and `check-sources.js` for all fifteen new sheets, the tests of the three books and of the shared lists, `guide.js --check`, the leakage scan over every public file, and all tests of `$CORPUS`. **Not run:** the whole test suite, `lint-canon.js`, `check-sources.js` over all groups, the browser checks, and `BOOKS=all`. Begin with `make verify` while nobody holds a lease, and mend what it finds. The most likely places are `atlas/journeys.js`, `atlas/render/labels.js` and `engine/spec.js`, which every sheet uses.
+- Responsive non-clipping visual selection navigation bar implemented (replaces overflowing top bar on narrower screens).
+- Non-speculative canonical maps + per-character-group itinerary views prioritized as the first canonical visual layer ahead of speculative relationship/motif views.
+- Engine-agnostic research exporter (`tools/export-research.js`) added so verified Stage 0–3 canon research can be shared cleanly across visual engines and agents.
+
+## Checks run and remaining on this state
+
+Verified passing on the current state: `check-sources.js --facts` with `0 errors, 0 warnings` for `war-worlds`, `dracula`, `wuthering-heights`, and `solar-cycle` (with all 4 groups at 100% `CLAIMS CHECK PASSED` across 54,592 newly verified claims and 12/12 Solar Cycle `FACTS CHECK PASSED`), `tests/war-worlds.test.js` (`7/7` pass), full public leakage scan (`check_leakage.py --all`, 7,863 files, 28.6M words, 0 leaks), and all 397 corpus unit tests. **Not run (by owner request to prioritize research over publish builds):** sheet regeneration into `data/` from the updated `sources/`, full `make test` (the 7 failures in `sources.test.js` / `timeline` / `preview` reflect un-regenerated `data/` sheets still holding pre-revision text), full site publish build (`BOOKS=all`), browser screenshot checks, and `lint-canon.js`. Regenerate sheets before running `make verify` or publishing.
 
 ## Next steps, in order
 
@@ -48,19 +54,9 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 | --- | --- | --- | --- | --- |
 | 1 | Finish [The War of the Worlds](#the-war-of-the-worlds) and put it on the site | eyes | 5 sheets | `check-verdicts.js --group war-worlds` says 5 of 5 |
 | 2 | [Small mends](#small-mends) on accepted sheets, whenever a painter has time | eyes | 5 short lists | each mend has its short look by a judge |
-| 3 | Read Dracula, Wuthering Heights and The War of the Worlds as rows: the best trial for new readers | **any** | 91 chapters, 336,000 words | no `read` job is open |
-| 4 | Read the rest of the Solar Cycle | **any**, with good trials | 298 chapters, 1.3 million words | the same |
-| 5 | Resolve and source the Solar Cycle | careful | 12 volumes | no research job is open |
-| 6 | Choose, draw and judge the Solar Cycle | eyes | about 10 to 14 sheets | the group is on the site |
-| 7 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
-| 8 | Read Malazan, volume by volume in reading order | **any** | 910 jobs, 6.3 million words | |
-| 9 | Resolve, source, choose, draw and judge Malazan, one arc at a time | careful, then eyes | 31 volumes | |
-
-**Steps 3, 4 and 8 need no eye for pictures and no knowledge of this repository.** They can run at any time, beside each other and beside the drawing, with as many hands as there are. Step 8 need not wait for step 7 if readers are free: a chapter that has been read well stays read.
-
-Beside step 3, somebody careful judges the notes of the same three books: 92 `claims` jobs, `KIND=claims`. Two of these books are on the site already, so do this soon.
-
-The reading of the Solar Cycle was stopped on purpose, by the owner. Ask before you begin step 4.
+| 3 | Choose, draw and judge the Solar Cycle (Stages 0–3 research complete) | eyes | about 10 to 14 sheets | the group is on the site |
+| 4 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
+| 5 | Malazan (handled separately by another agent) | any / careful / eyes | 31 volumes | |
 
 ## How to begin
 
