@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
 3. Take the Coldfire books and Gene Wolfe through the new process. **Research (Stages 0–3, including blind claims judging to 100% pass) is now complete for Coldfire, all Gene Wolfe works (including the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds.** Solar Cycle Stage 4 (`choose`) is ready.
 4. A second review from cold, of the process and of what it made. **Not begun.**
-5. All of Malazan, 31 volumes. **Left untouched here (handled separately by another agent).**
+5. Malazan, updated 28 December 2026. The [first reading](algorithm.md#1--read) covers all 31 available volumes. Cross-volume name resolution is complete through volume 17 (*Blood Follows*), with 14 available volumes remaining (`v18`–`v22`, `v24`–`v32`). *Upon a Dark of Evil Overlords* remains unavailable.
 
 ## What each book has
 
@@ -31,7 +31,7 @@ The best visual companions to these books that anybody has made: every fact read
 | Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 5 of 5 accepted | yes, new |
 | The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 drawn, none accepted in its present state | no |
 | The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 45,651 of 45,651 claims judged right across 328 of 328 homes) | 6 old sheets; Stage 4 `choose` ready | no |
-| Malazan, 31 volumes | left untouched (active with another agent) | old sheets, none judged | no |
+| Malazan, 31 volumes available | 782 units read in 910 assignments, with independent samples on 393 assignments; 121 split units joined and checked; cross-volume resolution complete through volume 17 (*Blood Follows*), 14 available volumes remaining. Public sources await registry completion and verification. | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`. By the owner’s decision the three older books join it as soon as their pictures are accepted, before their chapters are read again.
@@ -56,7 +56,7 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 | 2 | [Small mends](#small-mends) on accepted sheets, whenever a painter has time | eyes | 5 short lists | each mend has its short look by a judge |
 | 3 | Choose, draw and judge the Solar Cycle (Stages 0–3 research complete) | eyes | about 10 to 14 sheets | the group is on the site |
 | 4 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
-| 5 | Malazan (handled separately by another agent) | any / careful / eyes | 31 volumes | |
+| 5 | Finish Malazan cross-volume resolution (`v18`–`v22`, `v24`–`v32`), remaining Stage 2 checks, Stage 3 sources/claims, and Stage 4–7 sheets | careful, then eyes | 14 volumes left to resolve; 31 available for sources/sheets | independently judged claims and accepted sheets |
 
 ## How to begin
 
