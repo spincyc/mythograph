@@ -37,14 +37,52 @@ function resolveSheetDir(sheetId, outBase) {
   return outBase ? path.join(path.resolve(outBase), sheetId) : path.join(DATA, sheetId);
 }
 
+const TEXT_KEYS = new Set([
+  "note", "label", "name", "title", "basis", "uncertainty", "travel",
+  "limits", "text", "break", "heading", "shortLabel", "sublabel", "date", "time", "subtitle",
+]);
+
+function curlyTree(v) {
+  if (Array.isArray(v)) return v.map(curlyTree);
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const [k, val] of Object.entries(v)) {
+      out[k] = typeof val === "string" && TEXT_KEYS.has(k) ? curly(val) : curlyTree(val);
+    }
+    return out;
+  }
+  return v;
+}
+
+function shortLabel(s, maxWords = 7) {
+  const words = String(s || "").trim().split(/\s+/);
+  if (words.length <= maxWords) return s;
+  return words.slice(0, maxWords).join(" ").replace(/[,;:\s]+$/, "");
+}
+
+function shortNote(s, maxWords = 44) {
+  const text = String(s || "").trim();
+  const words = text.split(/\s+/);
+  if (words.length <= maxWords) return text;
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  let out = "";
+  for (const sent of sentences) {
+    const cand = out ? `${out} ${sent}` : sent;
+    if (cand.split(/\s+/).length <= maxWords) out = cand;
+    else break;
+  }
+  if (out) return out;
+  return words.slice(0, maxWords).join(" ").replace(/[,;:\s]+$/, "") + ".";
+}
+
 function writeJSON(p, data) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, JSON.stringify(data, null, 2) + "\n", "utf8");
+  fs.writeFileSync(p, JSON.stringify(curlyTree(data), null, 2) + "\n", "utf8");
 }
 
 function writeCompactJSON(p, data) {
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  writeKitJSON(p, data);
+  writeKitJSON(p, curlyTree(data));
 }
 
 function writeStage(dir, stage = "live") {
@@ -83,4 +121,7 @@ module.exports = {
   writeCompactJSON,
   writeStage,
   curly,
+  curlyTree,
+  shortLabel,
+  shortNote,
 };

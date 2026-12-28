@@ -418,6 +418,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   // What is drawn on the ground, from the bottom up.
   const scene = [...list(layout.scene)], titles = {}, marks = [], solidBoxes = [], tell = (name, t) => { if (titles[name]) throw Error(`${id}: two titles read "${name}"`); titles[name] = t; };
   const story = layout.story || {}, march = layout.march;
+  if (layout.story) faults.push("Base maps are reference-only and may not bake layout.story paths or story captions onto the plate; supply character routes dynamically through books and passages.");
   // Every word on the plate that the sheet's own records do not carry has to say where it comes from.
   const proofs = [], behind = {}, prove = (what, a, place, loose) => {
     const { fault, note, ...proof } = evidence(what, a, group_, { place, loose });
@@ -537,7 +538,7 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
 
   // The towns take what is left. The solver runs once here, with all it needs to avoid, and its choice is kept.
   ink.marks = base.buildEdgeIndex(marks.map(there), 32);
-  const geography = clean({ chart: "land", allEstimated: sheet.all_estimated || undefined, climate: layout.climate || "north", symbolScale: layout.symbolScale, forestDensity: layout.forestDensity, boundaries: layout.boundaries, night: layout.night, polar: layout.polar, note: [sheet.note, ...list(layout.notes)].filter(Boolean).join(" "), sources: src.list });
+  const geography = clean({ chart: "land", allEstimated: sheet.all_estimated || undefined, climate: layout.climate || "north", symbolScale: layout.symbolScale, forestDensity: layout.forestDensity, boundaries: layout.boundaries, night: layout.night, polar: layout.polar, march: march ? true : undefined, note: [sheet.note, ...list(layout.notes)].filter(Boolean).join(" "), sources: src.list });
   const spec = { standard: 3, geography, land: { ...land, roads }, places: { settlements, estimates, details, titles: Object.fromEntries(Object.entries(titles).map(([k, t]) => [k, clean(t)])), regions: regionBoxes(geo, layout, byId, spot, away) } };
   ink.blocks = solidBoxes.map(([x, y, w, h]) => [x, y, x + w, y + h]);
   const laid = labels.layout(style, { ...geometry(spec, id).places }, undefined, 1, { roads: geom.roadGeoms, peaks: geom.peaks, trees: geom.trees, far: true, passes: 8 });

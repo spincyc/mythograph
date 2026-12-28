@@ -595,31 +595,86 @@ function captionRule(ctx) {
   }
 }
 
-// A map or a cutaway of a journey shows that journey before anyone clicks: the way
-// itself, or captions that say what happened where.
+// Base maps (land, city, stars) render only the reference map at rest so each character’s
+// path can be dynamically added in the reader. Cutaways (elevation) show their scene at rest.
 function storyRule(ctx) {
-  const { world, g, texts, add } = ctx, scene = g.chart === "elevation";
-  if (!scene && (g.chart || "land") !== "land") return;
-  const tours = world.books.flatMap(b => b.routes).filter(r => new Set(r.stops).size > 2);
-  if (!tours.length) return;
-  // A cutaway numbers its storeys, and a storey is no event.
+  const { world, g, texts, add, quote, list } = ctx, chart = g.chart || "land", scene = chart === "elevation";
   const event = t => /\b(?:Ch\.|Chapter|Book|Day|Night|Canto|Act) \d/.test(t) || /^(?:\d{1,2}|[IVX]{1,5})\s?[·.:)–]\s*\p{L}/u.test(t);
-  // A plan of a city has a street under every step, so there too only the captions tell.
-  const plan = g.survey, spoken = () => captionsOf(ctx).filter(c => event(c.name) || stems(c.name).size > 1).length;
-  const told = scene ? spoken() : Math.max(texts.filter(t => event(t.text)).length, g.standard === 3 ? spoken() : 0);
-  const marks = [...(g.structures || []), ...(g.lines || [])].map(s => ({ pts: s.points, box: grow(extent(s.points), 6) }));
-  const drawn = r => {
-    let all = 0, on = 0;
-    for (const leg of journeys.legs(world, r)) for (const [p, q] of runs([leg])) for (let s = 4, d = dist(p, q); s < d; s += 8) {
-      const at = [p[0] + (q[0] - p[0]) * s / d, p[1] + (q[1] - p[1]) * s / d];
-      all++;
-      if (marks.some(m => inside([...at, ...at], m.box) && away(at, m.pts) < 6)) on++;
+  if (scene) {
+    const tours = world.books.flatMap(b => b.routes).filter(r => new Set(r.stops).size > 2);
+    if (!tours.length) return;
+    const told = captionsOf(ctx).filter(c => event(c.name) || stems(c.name).size > 1).length;
+    if (told < 3) add("must", "Nothing happens in the scene", `${tours.length} journey${tours.length === 1 ? "" : "s"} can be opened, and ${told || "no"} caption${told === 1 ? "" : "s"} at rest say${told === 1 ? "s" : ""} what happens`,
+      "Set three to seven short captions where things happen.");
+    return;
+  }
+  if (chart !== "land" && chart !== "stars") return;
+  if (g.march) return;
+  const routes = world.books.flatMap(b => b.routes);
+  const block = titlePlaque(ctx), books = new Set(world.books.map(b => b.title));
+  const roadNames = new Set((world.land?.roads || []).map(r => r.name).filter(Boolean));
+  const placeNames = new Set([...Object.keys(world.places.settlements || {}), ...Object.keys(world.places.estimates || {}), ...Object.keys(world.places.regions || {})]);
+  // 1. Story captions or event callouts baked onto a base reference map.
+  const bakedCaptions = [];
+  for (const t of texts) {
+    if (t.of?.kind !== "title") continue;
+    const name = t.of.name, row = world.places.titles?.[name];
+    if (!row || books.has(name) || roadNames.has(name) || placeNames.has(name) || (block && inside(t.box, block, 4))) continue;
+    if (row[4] === "warning" || event(name)) if (!bakedCaptions.includes(name)) bakedCaptions.push(name);
+  }
+  // 2. Route-owned (K.belongs) geometry on a base reference map.
+  const routeKeys = new Set([...routes.map(r => r.name), ...routes.flatMap(r => (r.visits || []).map(v => v.id)), ...books]);
+  const bakedOwners = (g.owners || []).filter(o => routeKeys.has(o));
+  // 3. Baked journey strokes along off-road/off-river stretches of a route on a land map.
+  // Match only real segments (excluding P.joined zero-width bridges) running parallel to the leg.
+  const bakedRoutes = [];
+  if (chart === "land" && !g.survey) {
+    const polyArea = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; };
+    const polyPerim = pts => { let l = 0; for (let i = 0; i < pts.length; i++) l += dist(pts[i], pts[(i + 1) % pts.length]); return l; };
+    const thin = s => !s.points || s.points.length < 3 || ["pen", "thread"].includes(s.kind) || (2 * polyArea(s.points)) / (polyPerim(s.points) || 1) < 8;
+    const realEdges = (pts, closed) => {
+      const n = closed ? pts.length : pts.length - 1, key = (a, b) => `${Math.round(a[0] * 10)},${Math.round(a[1] * 10)}>${Math.round(b[0] * 10)},${Math.round(b[1] * 10)}`;
+      const seen = new Set(), out = [];
+      for (let i = 0; i < n; i++) seen.add(key(pts[i], pts[(i + 1) % pts.length]));
+      for (let i = 0; i < n; i++) {
+        const a = pts[i], b = pts[(i + 1) % pts.length], l = dist(a, b);
+        if (l < 3 || seen.has(key(b, a))) continue;
+        out.push({ a, b, ux: (b[0] - a[0]) / l, uy: (b[1] - a[1]) / l, box: [Math.min(a[0], b[0]) - 5, Math.min(a[1], b[1]) - 5, Math.max(a[0], b[0]) + 5, Math.max(a[1], b[1]) + 5] });
+      }
+      return out;
+    };
+    const segs = [
+      ...(g.structures || []).filter(thin).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, true)),
+      ...(g.lines || []).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, false)),
+    ];
+    const roads = [...(world.land?.roads || []).map(r => r.points), ...(world.land?.rivers || []).map(r => r.points || r)].filter(p => p?.length > 1);
+    const onPermanent = p => roads.some(l => near(p, l, 8));
+    const segDist = (px, py, a, b) => {
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy;
+      let t = l ? ((px - a[0]) * dx + (py - a[1]) * dy) / l : 0;
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      return Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+    };
+    for (const r of routes.filter(x => new Set(x.stops).size > 2)) {
+      let all = 0, on = 0;
+      for (const leg of journeys.legs(world, r)) for (const [p, q] of runs([leg])) {
+        const d = dist(p, q), ux = (q[0] - p[0]) / d, uy = (q[1] - p[1]) / d;
+        for (let s = 4; s < d; s += 8) {
+          const ax = p[0] + ux * s, ay = p[1] + uy * s;
+          if (onPermanent([ax, ay])) continue;
+          all++;
+          if (segs.some(e => ax >= e.box[0] && ax <= e.box[2] && ay >= e.box[1] && ay <= e.box[3] && Math.abs(ux * e.ux + uy * e.uy) > 0.90 && segDist(ax, ay, e.a, e.b) < 4.5)) on++;
+        }
+      }
+      if (all >= 12 && on / all > 0.55) bakedRoutes.push(r.name);
     }
-    return all > 8 && on / all > 0.3;
-  };
-  // In a cutaway the walls and floors lie along the way too, so only captions tell there.
-  if (told < 3 && (scene || plan && g.standard === 3 || !tours.some(drawn))) add("must", scene ? "Nothing happens in the scene" : "Nothing happens on the plate", `${tours.length} journey${tours.length === 1 ? "" : "s"} can be opened, and ${scene ? `${told || "no"} caption${told === 1 ? "" : "s"} at rest say${told === 1 ? "s" : ""} what happens` : "none of them, and no captioned event, is drawn at rest"}`,
-    scene || plan ? "Set three to seven short captions where things happen." : "Draw the lead journey on the plate, or set three to seven short captions where things happen.");
+  }
+  const reasons = [];
+  if (bakedCaptions.length) reasons.push(`${bakedCaptions.length} story caption${bakedCaptions.length === 1 ? "" : "s"} at rest (${list(bakedCaptions.map(quote), 4)})`);
+  if (bakedOwners.length) reasons.push(`route-owned art (${list(bakedOwners.map(quote), 4)})`);
+  if (bakedRoutes.length) reasons.push(`baked path${bakedRoutes.length === 1 ? "" : "s"} for ${list(bakedRoutes.map(quote), 4)}`);
+  if (reasons.length) add("must", "Baked story on base map", `base reference map holds ${reasons.join("; ")}`,
+    "Keep the base map strictly a geographic reference map (no baked paths, story-moment visuals, route owners, or story captions); let the reader add each character’s path dynamically from books[].routes.");
 }
 
 // ── Places on their own ground ─────────────────────────────────────────────

@@ -2,10 +2,10 @@
   "title": "The Shadow of the Torturer",
   "series": "The Book of the New Sun",
   "unit": "book",
-  "limits": "Covers Severian’s boyhood inside the Citadel of Nessus and his autumn-to-spring exile northward across Nessus to the Piteous Gate. Tracks every Citadel tower, the Botanic Gardens’ mirrored bioscapes, the Sanguinary Field duel, and Dr. Talos’s troupe marching to the City Wall.",
+  "limits": "Covers Severian’s boyhood inside the Citadel of Nessus and his late-winter exile northward across Nessus to the Piteous Gate. Tracks every Citadel tower, the Botanic Gardens’ mirrored bioscapes, the Sanguinary Field duel, and Dr. Talos’s troupe marching to the City Wall.",
   "sources": [
-    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 1: resurrection and death, pp. 5–12",
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 2: severian, pp. 13–19",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 1: resurrection and death, pp. 5–12",
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 3: the autarch’s face, pp. 20–27",
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 4: triskele, pp. 28–35",
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 5: the picture-cleaner and others, pp. 36–42",
@@ -49,12 +49,12 @@
       "time": "Autumn to spring",
       "note": "Grows from guild apprentice in Matachin Tower to exiled journeyman bearing Terminus Est across Nessus to the Piteous Gate.",
       "refs": [
-        35, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        35, 1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
         28, 29, 30, 31, 32, 33, 34
       ],
       "stops": [
-        "Citadel Necropolis",
         "Gyoll River",
+        "Citadel Necropolis",
         "Matachin Tower",
         "Bear Tower",
         "Atrium of Time",
@@ -79,29 +79,29 @@
       ],
       "visits": [
         {
+          "id": "ns1-sev/gyoll-swim",
+          "place": "Gyoll River",
+          "label": "Saved beneath Gyoll’s blue nenuphars",
+          "locator": "Ch. 2, pp. 13–19",
+          "note": "Tangled in black nenuphar roots during a swim in Gyoll, boy Severian envisions giant hands grasping him, pulling him up, and flinging him down before he bursts out of the water and Drotte hauls him onto the stone landing.",
+          "refs": [0],
+          "told": { "from": "shadow-of-the-torturer/ch02" }
+        },
+        {
           "id": "ns1-sev/necropolis-ambush",
           "place": "Citadel Necropolis",
           "label": "Graveyard ambush and Vodalus’s coin",
           "locator": "Ch. 1, pp. 5–12",
           "note": "Returning wet from Gyoll, Severian stumbles into foggy graves, slays a graveyard volunteer to save rebel Vodalus, and receives a gold chrisos.",
-          "refs": [0],
-          "told": { "from": "shadow-of-the-torturer/ch01" }
-        },
-        {
-          "id": "ns1-sev/gyoll-swim",
-          "place": "Gyoll River",
-          "label": "Saved beneath Gyoll’s blue nenuphars",
-          "locator": "Ch. 2, pp. 13–19",
-          "note": "Tangled in river roots during a forbidden swim, boy Severian feels giant underwater hands hurl him safely onto the stone landing.",
           "refs": [1],
-          "told": { "from": "shadow-of-the-torturer/ch02" }
+          "told": { "from": "shadow-of-the-torturer/ch01" }
         },
         {
           "id": "ns1-sev/matachin-chrisos",
           "place": "Matachin Tower",
           "label": "Oubliette lessons and hidden coin",
           "locator": "Ch. 3, pp. 20–27",
-          "note": "Severian attends Master Palaemon’s oubliette lecture, secretly scans prisoner files, and hides Vodalus’s crowned chrisos inside his secret mausoleum.",
+          "note": "Severian attends Master Palaemon’s oubliette lecture, hides Vodalus’s crowned chrisos inside his secret mausoleum, and later secretly scans prisoner files.",
           "refs": [2],
           "told": { "from": "shadow-of-the-torturer/ch03" }
         },
@@ -182,7 +182,7 @@
           "place": "Matachin Tower",
           "label": "Thecla’s death and exile to Thrax",
           "locator": "Ch. 12–14, pp. 91–111",
-          "note": "After smuggling a knife to tortured Thecla, Severian faces Master Palaemon’s mercy, receives Terminus Est and the brown book, and departs.",
+          "note": "After smuggling a knife to Thecla, Severian faces Master Palaemon’s mercy, takes the brown book, receives Terminus Est, and departs.",
           "refs": [11, 12, 13],
           "told": { "from": "shadow-of-the-torturer/ch12", "through": "shadow-of-the-torturer/ch14" }
         },
@@ -200,7 +200,7 @@
           "place": "Gyoll River",
           "label": "Detained at the western bridge bartizan",
           "locator": "Ch. 14, pp. 105–111",
-          "note": "Marching north along the shadowed Water Way, Severian crosses the torchlit bridge until pike sentries examine Master Palaemon’s seal.",
+          "note": "Marching north along the shadowed Water Way, Severian crosses the torchlit bridge until spear-bearing peltasts bring him to a lochage who tests his guild identity by smell and a nerve grip.",
           "refs": [13],
           "told": { "from": "shadow-of-the-torturer/ch14" }
         },
@@ -236,16 +236,16 @@
           "place": "Botanic Gardens",
           "label": "Mirrored bioscapes and Dorcas’s rising",
           "locator": "Ch. 19–24, pp. 142–184",
-          "note": "Descending the Adamnian Steps, Severian loses time in sand, visits a jungle hut, dives into brown waters, and pulls living Dorcas ashore.",
+          "note": "Descending the Adamnian Steps, Severian loses time in sand, visits a jungle hut, dives into brown waters for his sword, and is pulled onto the sedge by newly revived Dorcas.",
           "refs": [18, 19, 20, 21, 22, 23],
           "told": { "from": "shadow-of-the-torturer/ch19", "through": "shadow-of-the-torturer/ch24" }
         },
         {
           "id": "ns1-sev/inn-of-lost-loves",
           "place": "Inn of Lost Loves",
-          "label": "Vodalus’s note burned in treetops",
+          "label": "Ouen’s note discarded in treetops",
           "locator": "Ch. 25–26, pp. 185–198",
-          "note": "Climbing a roofless poplar tree-inn near the Wall, Severian watches Agia burn Vodalus’s letter and dictates a copy in Abban’s limb bower.",
+          "note": "Climbing a roofless tree-inn near the Wall, Severian watches Agia fling Ouen’s note over the platform and writes a copy in Abban’s limb bower.",
           "refs": [24, 25],
           "told": { "from": "shadow-of-the-torturer/ch25", "through": "shadow-of-the-torturer/ch26" }
         },
@@ -272,16 +272,16 @@
           "place": "Beech Copse Camp",
           "label": "Talos’s play and Hethor’s arrival",
           "locator": "Ch. 32–35, pp. 230–258",
-          "note": "Rejoining Dr. Talos’s portable theater beside young beeches, Severian acts onstage, sees Five Legs before dawn, and gains clinging follower Hethor.",
+          "note": "Rejoining Dr. Talos’s portable theater beside young beeches, Severian acts onstage, sees Master Malrubius and Triskele before dawn, and gains clinging follower Hethor.",
           "refs": [31, 32, 33, 34],
           "told": { "from": "shadow-of-the-torturer/ch32", "through": "shadow-of-the-torturer/ch35" }
         },
         {
           "id": "ns1-sev/piteous-gate",
           "place": "Piteous Gate",
-          "label": "Meeting Jonas inside the Wall tunnel",
+          "label": "Meeting Jonas at the northern Wall gate",
           "locator": "Ch. 35, pp. 249–258",
-          "note": "Marching beside Baldanders’s stage-barrow into the cavernous northern gate, Severian rides alongside metal-patched Jonas before panicked traffic blocks the exit.",
+          "note": "Marching beside Baldanders’s stage-barrow into the cavernous northern gate, Severian walks alongside mounted, metal-patched Jonas before panicked traffic blocks the exit.",
           "refs": [34],
           "told": { "from": "shadow-of-the-torturer/ch35" }
         }
@@ -302,7 +302,7 @@
           "place": "Rag Shop",
           "label": "Staging the hipparch’s quarrel",
           "locator": "Ch. 17, pp. 128–133",
-          "note": "Emerging from dark rear storerooms, Agia backs her disguised twin’s duel challenge and offers to guide Severian to cut an avern.",
+          "note": "Emerging from dark rear storerooms after impersonating the hipparch herself, Agia plays along as her brother offers her to guide Severian to cut an avern.",
           "refs": [16],
           "told": { "from": "shadow-of-the-torturer/ch17" }
         },
@@ -311,7 +311,7 @@
           "place": "Cathedral of the Pelerines",
           "label": "Fiacre wreck and hidden theft",
           "locator": "Ch. 18, pp. 134–141",
-          "note": "Daring a shortcut across the western common, limping Agia escapes the shattered silk tent after pocketing the Pelerines’ Claw.",
+          "note": "After their driver takes a shortcut across the common and wrecks the altar, limping Agia escapes the silk tent having hidden the Claw in Severian’s sabretache.",
           "refs": [17],
           "told": { "from": "shadow-of-the-torturer/ch18" }
         },
@@ -327,9 +327,9 @@
         {
           "id": "ns1-agia/lost-loves",
           "place": "Inn of Lost Loves",
-          "label": "Destroying Vodalus’s message",
+          "label": "Discarding Ouen’s warning note",
           "locator": "Ch. 25–26, pp. 185–198",
-          "note": "Atop the poplar dining platform, Agia slips the Claw into Severian’s sabretache, tears up Vodalus’s note, and descends barefoot carrying the avern.",
+          "note": "Atop the tree-inn dining platform, Agia urges Severian to burn Ouen’s note, flings it over the edge after he reads it, and descends barefoot carrying the avern.",
           "refs": [24, 25],
           "told": { "from": "shadow-of-the-torturer/ch25", "through": "shadow-of-the-torturer/ch26" }
         },
@@ -338,7 +338,7 @@
           "place": "Sanguinary Field",
           "label": "Duel riot and Cell Three parting",
           "locator": "Ch. 27, pp. 199–204; Ch. 29, pp. 212–217",
-          "note": "After Severian survives Agilus’s avern strike, Agia visits her condemned twin in Cell Three, reclaims his coins, and scratches a parting curse.",
+          "note": "After Severian survives Agilus’s avern strike, Agia visits her condemned twin in Cell Three, tries to rob Severian’s sabretache, and scratches a parting design.",
           "refs": [26, 28],
           "told": { "from": "shadow-of-the-torturer/ch27", "through": "shadow-of-the-torturer/ch29" }
         }
@@ -380,7 +380,7 @@
           "place": "Sanguinary Field",
           "label": "Leading dazed Severian to safety",
           "locator": "Ch. 27–31, pp. 199–229",
-          "note": "Seizing Severian’s hand amid the duel riot, Dorcas walks beside his Blue Dimarchi litter and waits through Agilus’s execution in a windowless room.",
+          "note": "Seizing Severian’s hand amid the duel riot, Dorcas walks beside his Blue Dimarchi litter, lodges with him in a windowless room, and watches Agilus’s execution from the Hall of Justice steps.",
           "refs": [26, 27, 28, 29, 30],
           "told": { "from": "shadow-of-the-torturer/ch27", "through": "shadow-of-the-torturer/ch31" }
         },
@@ -389,7 +389,7 @@
           "place": "Wall of Nessus",
           "label": "Night walk beneath the dark Wall",
           "locator": "Ch. 31, pp. 224–229",
-          "note": "Leaving the barracks compound at dusk, Dorcas walks beside Severian onto a moonlit hill confronting the massive city rampart.",
+          "note": "Leaving the barracks compound after dark, Dorcas walks beside Severian onto a moonlit hill confronting the massive city rampart.",
           "refs": [30],
           "told": { "from": "shadow-of-the-torturer/ch31" }
         },

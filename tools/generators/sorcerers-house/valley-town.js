@@ -7,8 +7,8 @@ const P = require("../../kit/paths");
 const { NIGHT, ICE } = require("./common");
 const { bars } = require("./house-walls");
 const { flat, box, band, INK, DULL } = require("./valley-ground");
-const { GLASS } = require("./valley-house");
-const { house, small, dim } = require("./valley-streets");
+const { GLASS, LAMP } = require("./valley-house");
+const { house, small, dim, TREE, tree } = require("./valley-streets");
 const { group, place, times, dice, smooth } = K;
 const { facet, pen, strokes } = P;
 
@@ -53,8 +53,16 @@ function roadside() {
     // The nearest neighbour, and grass that has not been cut for years.
     place(small(48, 22, 17, { tint: STONE, roof: SLATE }), 930, 654), flat(P.joined([[896, 658], [912, 661], [950, 661]].flatMap(([x, y]) => tuft(x, y, 13, 6, rnd))), ASH));
 }
-/** Martha's own house, which stands sound and whole beside the night on her neighbor's lawn. */
-const marthas = () => group(place(small(46, 22, 16, { roof: SLATE }), 1176, 758), flat(K.ring(1206, 753, 7, 6, 8), DUST));
+/** Martha's own house on her street, with a lit picture window and yard trees. */
+const marthas = () => {
+  const rnd = dice(29);
+  return group(
+    place(small(46, 22, 16, { roof: SLATE }), 1176, 758),
+    box(1157, 746, 13, 7, LAMP),
+    tree(rnd, 1141, 756, 8.5, TREE[0]),
+    tree(rnd, 1209, 757, 9.5, TREE[1]),
+  );
+};
 /** Two poor families live in it. */
 const downriver = () => place(dim(small(36, 16, 13, { tint: STONE, roof: ASH }), 0.35), 1040, 594);
 /** Port Saint Jude at the foot of the bridge. The road goes right through it, and over the water. */
@@ -68,7 +76,7 @@ function port() {
 }
 function willow() { // the hamlet at the end of the Strip
   const rnd = dice(3);
-  return group(place(small(28, 13, 10), 232, 214), box(196, 190, 5, 32, SLATE), flat(P.joined(times(15, (i) => { const a = Math.PI * (i / 14), x = 198 + Math.cos(a) * 22, y = 184 - Math.sin(a) * 14; return [[x - 2, y], [x + 2, y], [x + rnd(-2, 3), y + rnd(20, 34)]]; })), DUST), facet(K.ring(198, 182, 22, 13, 10), DUST));
+  return group(place(small(28, 13, 10), 214, 214), box(178, 190, 5, 32, SLATE), flat(P.joined(times(15, (i) => { const a = Math.PI * (i / 14), x = 180 + Math.cos(a) * 22, y = 184 - Math.sin(a) * 14; return [[x - 2, y], [x + 2, y], [x + rnd(-2, 3), y + rnd(20, 34)]]; })), DUST), facet(K.ring(180, 182, 22, 13, 10), DUST));
 }
 
 module.exports = { roads, ROADS, SPAN, carWay, bridge, bridgeFront, limousine, roadside, downriver, port, willow, marthas };

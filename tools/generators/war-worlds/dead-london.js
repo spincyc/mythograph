@@ -46,7 +46,7 @@ function buildDeadLondon(out) {
       caption("cry-1", "ev-dead-london", 894, 508, 27), caption("one-that-cried", "ev-howling-giant", 742, 524, 16.4), caption("silent", "regents-park", 652, 549, 16.4), caption("cut", "ev-cry-stops", 1044, 533, 16.4),
       caption("flying", "sys-flying-machine", 733, 699, 16.4), caption("dead", "martians", 700, 752, 17), caption("him", "narrator", 1088, 929, 19),
     ],
-    figures: [{ entity: "narrator", look: ["his hair turns grey"], at: [A.HIM[0], A.HIM[1]], height: 120, wide: 70 }],
+    figures: [{ entity: "narrator", look: ["his hair is grey"], at: [A.HIM[0], A.HIM[1]], height: 120, wide: 70 }],
     tours: A.TOURS, ways: A.WAYS,
   });
   writeCutaway(dir, built, { draft: Boolean(out) });

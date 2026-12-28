@@ -530,6 +530,28 @@
         "wuthering-heights-moors-reader-phone-journey-Heathcliff-3.png": "059b00846aacef42"
       },
       "changed": 0.00479
+    },
+    {
+      "round": 5,
+      "picture": "a1e2f75dfe8be4c2",
+      "words": "30a9cb6b7cf103fc",
+      "maker": "Owen",
+      "judge": "Thomas",
+      "read": "Read all four changed entries in data/wuthering-heights-moors/book-01.json and places.json: book-01.json limits, Lockwood's stops \"The tenant\" and \"The night of the snow\", and the card \"Gimmerton Kirk\", held against sources/wuthering-heights/sheets/wuthering-heights-moors.json, itineraries.json (mr-lockwood), geography.json (gimmerton-kirk, sand-pillar-guidepost, blackhorse-marsh), and primary text Ch. 1 (¶2), Ch. 2 (¶2), Ch. 3 (¶22, 26-57), Ch. 5 (¶3), Ch. 9 (¶3), Ch. 11 (¶3), Ch. 16 (¶21), Ch. 28 (¶3-5), and Ch. 30 (¶22).",
+      "faults": [
+        {
+          "what": "Narrowing limits to say \"the exact distances to the village and marsh must be guessed\" understates the uncertainty for Blackhorse Marsh, whose compass direction and site on the moor are also unstated (Ch. 9, ¶3; Ch. 28, ¶3-5), and sits slightly unevenly beside the sheet note in geography.json, which still says where the village and marsh lie is guessed. Mend: state that the marsh's position as well as both distances must be guessed.",
+          "where": "data/wuthering-heights-moors/book-01.json, limits (compared with geography.json, note)",
+          "misleads": false
+        },
+        {
+          "what": "The card \"Gimmerton Kirk\" notes that the moor climbs over the kirkyard wall, which rests on Ch. 16, ¶21, yet that paragraph is listed only on \"The Three Headstones\" and omitted from the kirk's own locator. Mend: include Ch. 16, ¶21 in the kirk locator.",
+          "where": "data/wuthering-heights-moors/places.json, card \"Gimmerton Kirk\"",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

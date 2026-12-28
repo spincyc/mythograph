@@ -37,7 +37,6 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 | --- | --- |
 | Name of a country or sea | 18 to 30 |
 | Region, range, river | 12 to 18, with `angle` following the thing |
-| Numbered caption (“3 · Babbie leaps aboard”) | 12, kind `plain` (topographic plain style: mixed-case italic trim; omit `kind` for upright uppercase headings) |
 | Main places | `major: true`, 3 to 8 of them |
 | Other places | 12 to 40 |
 | Small places for a closer look | in `details`, with `minZoom` 1.5 to 2.5 |
@@ -60,7 +59,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Journeys.** Lead every volume with **one continuous protagonist route** (`routes[0]`) tracing their complete arc across the sheet, followed by individual single-character routes for each major companion or antagonist whose path diverges. Never split a protagonist’s journey into partial chapter-chunk sub-routes (“Act I”, “Part II”, “Early travels”), and never bundle characters who travel separately into one grab-bag route. Name each route for the traveller (“Jim Hawkins”, “Sir Able of the High Heart”). Give every leg a bend in `passages`, so that ships go round capes and riders use roads. When the book loses sight of someone, use a `break` with a plain reason. Do not invent the missing leg.
 
-**The story at rest.** A map of a journey or an event should tell something before anyone clicks. At `"standard": 3`, choose one stretch of the main journey, draw it on the plate, and put 4 to 7 captions at its turning points. Each says what happened, not where. A map whose subject is the land itself needs none. For a siege or a battle, show the phases: number them, tint each side, and date each mark.
+**Reference base map, dynamic character paths.** A base map (`land`, `city`, or `stars`) renders **only the geographic reference layer** at rest: coastlines, terrain, elevation, water, biomes, permanent roads, rails, sea lanes, walls, streets, permanent geographic or world features, settlements, landmarks, estimated places, place names, reference insets, compass rose, scale bar, title block, and a reference-only key. **Never** bake a character’s path, custody track, story-moment vignette, coin, rider, character figure, or story-event caption (`kind: "warning"`, chapter callout, or numbered event caption) onto the resting base plate, and never tag base-map geometry with route `owners` (`K.belongs`). Every character’s path (`books[].routes` and `passages.json`, plus `character_groups` when present) is added dynamically on top of the reference map in the reader, one character at a time or several together. Dedicated campaign forms — [a march with a measured column](#a-march-with-a-measured-column) and [phases](#phases) — and narrative [cutaways](#cutaway) (`elevation`) are separate forms and never replace a work’s clean reference base map.
 
 **Other scales and other worlds.** Give a place of another world, or a street the map cannot show, a framed inset with its own ground and title. Never stand it in the sea of the map. A journey breaks at the frame.
 
@@ -104,7 +103,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 **Numbers.** 4 to 8 named streets, 4 to 8 quarters, 5 to 15 landmarks, 2 to 5 gates. Quarters differ in kind: tenements, workshops, estates, gardens, ruins. A name lies along its street or across its quarter. A plan of this kind may weigh 224 KiB in the library at `"standard": 3`.
 
-**The story.** The traveller goes through gates and over bridges, never through a house or a wall. When a journey is the subject, draw it at rest with 4 to 7 captions. For a siege, use [phases](#phases).
+**Journeys and layering.** A city base plan follows the same [reference-only base map rule](#map): the resting plate shows only streets, water, walls, gates, quarters, landmarks, and reference labels — never baked character paths, story-moment figures, or event captions. Dynamic character routes in `books[].routes` and `passages.json` go through gates and over bridges, never through a house or a wall. For a siege or battle that changes the town, make a separate [phases](#phases) sheet.
 
 **Night.** For a city known by its lights, set `night`. The field goes dark and the lamps are lit points along the streets. Draw flames as lit points too. Do not make a new style for it.
 

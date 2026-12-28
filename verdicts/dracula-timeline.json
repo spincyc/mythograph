@@ -354,6 +354,28 @@
         "dracula-timeline-reader-phone-journey-Jonathan-and-Mina-11.png": "f2c810f98b8ee2fb",
         "dracula-timeline-reader-phone-journey-Jonathan-and-Mina-12.png": "a57f2607ba93d9e2"
       }
+    },
+    {
+      "round": 3,
+      "picture": "4d9e684b7a831f94",
+      "words": "eb04a2e30fb5681a",
+      "maker": "Owen",
+      "judge": "Maren",
+      "read": "Read the single changed word string in data/dracula-timeline/geography.json (event “Seward gives blood (#2)” on 10 Sept, Ch. 10, updated from “Seward donates silently” to “Seward donates blood”) and audited the accompanying readingOrder and place_ids updates across the thirty-four modified event entries against sources/dracula/chronology.json, sources/dracula/sheets/dracula-timeline.json, and Bram Stoker’s Dracula Ch. 1, Ch. 4–5, Ch. 7, Ch. 10, Ch. 17, and Ch. 25. Removing “silently” matches Ch. 10, where Seward remonstrates aloud during the transfusion, Van Helsing warns him to tell Arthur nothing, and Van Helsing walks out to the telegraph office on 10 September to wire Haarlem for the garlic delivered the next afternoon.",
+      "faults": [
+        {
+          "what": "The revised note for “Seward gives blood (#2)” remains in terse semicolon-summary prose (“Seward donates blood; Van Helsing orders him never to tell Arthur and wires Haarlem for garlic.”) beside fuller narrative event cards on the same sheet, and omits why Van Helsing demands silence.",
+          "where": "Event ev-transfusion-2 (10 Sept, Ch. 10) in data/dracula-timeline/geography.json",
+          "misleads": false
+        },
+        {
+          "what": "The updated place_ids on the 6 July departure event attach Bosphorus, Dardanelles, and Cape Matapan—waypoints passed on 11–13 July in the captain’s log (Ch. 7)—to the single-day Varna departure record.",
+          "where": "Event ev-demeter-sails (6 July, Ch. 7) in data/dracula-timeline/geography.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

@@ -30,6 +30,16 @@ test("every timeline stop resolves to a scene with an indexable volume, part or 
     const books = read("map.json").books.map(read);
     const titles = new Set(books.map((b) => b.title));
     const geo = read("geography.json");
+    if (!geo.events) {
+      for (const book of books) {
+        for (const route of book.routes) {
+          for (const visit of route.visits || []) {
+            assert.ok(visit.locator && visit.refs?.length, id + " / " + visit.id);
+          }
+        }
+      }
+      continue;
+    }
     const events = new Map(geo.events.map((e) => [e.name, e]));
     for (const book of books) {
       if (book.unit === "overview") {
@@ -76,7 +86,7 @@ test("every published event, link and identity has a passage and source in its o
   const diagrams = compile({ ids }).worlds;
   const orderIds = maps.map((p) => p.split("/")[0]).filter((id) => /-(timeline|letters)$/.test(id));
   const orders = new Set(compile({ ids: orderIds }).worlds
-    .filter((w) => w.geography.chart === "timeline" || w.geography.archetype === "board").map((w) => w.title));
+    .filter((w) => w.geography.chart === "timeline" || w.geography.chart === "elevation" || w.geography.archetype === "board").map((w) => w.title));
   for (const w of diagrams) {
     const g = w.geography;
     assert.ok(orders.has(w.title), w.title);

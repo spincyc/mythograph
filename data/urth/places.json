@@ -52,7 +52,11 @@
     "Isle of Yesod": { "at": [110, 368], "offset": [14, 4], "major": true, "kind": "temple" },
     "Brook Madregot": { "at": [328, 504], "offset": [12, 4], "kind": "landmark" },
     "Flooded Waters of Ushas": { "at": [182, 646], "offset": [0, 4], "kind": "illustrated" },
-    "Ushas Coastal Village & Bowers": { "at": [134, 722], "offset": [14, -8], "kind": "city" }
+    "Ushas Coastal Village & Bowers": { "at": [134, 722], "offset": [14, -8], "kind": "city" },
+    "Antechamber of House Absolute": { "at": [876, 384], "offset": [8, 3], "minZoom": 2, "kind": "landmark" },
+    "Chamber of Mirrors": { "at": [888, 392], "offset": [8, 3], "minZoom": 2.2, "kind": "landmark" },
+    "Second House & Secret House": { "at": [858, 386], "offset": [8, 3], "minZoom": 2.2, "kind": "landmark" },
+    "Quiesco": { "at": [834, 456], "offset": [8, 3], "minZoom": 1.6, "kind": "port" }
   },
   "estimates": { "Western Ocean Beach": [466, 814] },
   "details": {
@@ -69,16 +73,12 @@
     "Jungle Garden": [694, 614, 2.4, "landmark"],
     "Garden of Endless Sleep & Lake of Birds": [676, 612, 2.4, "landmark"],
     "Blue Dimarchi Fortress & Hall of Justice": [654, 592, 2.2, "fort"],
-    "Antechamber of House Absolute": [876, 384, 2, "landmark"],
-    "Chamber of Mirrors": [888, 392, 2.2, "landmark"],
-    "Second House & Secret House": [858, 386, 2.2, "landmark"],
     "Hypogeum Amaranthine": [870, 398, 2.1, "ruin"],
     "Acies Castle": [854, 260, 2, "fort"],
     "Capulus": [848, 308, 2, "fort"],
     "Cranial Chamber of Mount Typhon": [1136, 200, 1.9, "ruin"],
     "Starship Vivarium & Cargo Holds": [276, 428, 1.9, "station"],
     "Examination Chamber & Apheta’s Coiled Room": [124, 354, 1.9, "landmark"],
-    "Quiesco": [834, 456, 1.6, "port"],
     "Liti": [574, 790, 1.5, "port"],
     "Algedonic Quarter": [742, 700, 2.2, "town"],
     "Cathedral of Nessus & Iubar Street": [712, 646, 2.1, "landmark"],
@@ -117,7 +117,10 @@
     "Vincula": "Thrax",
     "Archon’s Palace": "Thrax",
     "Duck’s Nest": "Thrax",
-    "Baldanders’s Castle": "Lake Diuturna"
+    "Baldanders’s Castle": "Lake Diuturna",
+    "Antechamber of House Absolute": "House Absolute",
+    "Chamber of Mirrors": "House Absolute",
+    "Second House & Secret House": "House Absolute"
   },
   "regions": {
     "Citadel of Nessus": [694, 648, 82, 60],
@@ -182,6 +185,10 @@
     "Brook Madregot": "brook-madregot",
     "Flooded Waters of Ushas": "flooded-ushas-sea",
     "Ushas Coastal Village & Bowers": "ushas-coastal-village",
+    "Antechamber of House Absolute": "antechamber-of-house-absolute",
+    "Chamber of Mirrors": "chamber-of-mirrors",
+    "Second House & Secret House": "secret-house",
+    "Quiesco": "quiesco",
     "Western Ocean Beach": "western-ocean-beach",
     "Great Keep": "great-keep",
     "Old Yard": "old-yard",
@@ -196,16 +203,12 @@
     "Jungle Garden": "jungle-garden",
     "Garden of Endless Sleep & Lake of Birds": "garden-of-endless-sleep",
     "Blue Dimarchi Fortress & Hall of Justice": "blue-dimarchi-fortress",
-    "Antechamber of House Absolute": "antechamber-of-house-absolute",
-    "Chamber of Mirrors": "chamber-of-mirrors",
-    "Second House & Secret House": "secret-house",
     "Hypogeum Amaranthine": "hypogeum-amaranthine",
     "Acies Castle": "acies-castle",
     "Capulus": "capulus",
     "Cranial Chamber of Mount Typhon": "cranial-chamber",
     "Starship Vivarium & Cargo Holds": "vivarium-and-cargo-holds",
     "Examination Chamber & Apheta’s Coiled Room": "examination-chamber",
-    "Quiesco": "quiesco",
     "Liti": "liti",
     "Algedonic Quarter": "algedonic-quarter",
     "Cathedral of Nessus & Iubar Street": "cathedral-of-nessus",
@@ -231,9 +234,9 @@
   },
   "about": {
     "Citadel of Nessus": {
-      "note": "Severian’s walled childhood stronghold overlooking Gyoll, later his imperial seat before departure for Yesod and drowning beneath Ushas.",
-      "locator": "NS1 Ch. 1–14; NS4 Ch. 33–38; NS5 Ch. 36–38, 48",
-      "told": { "from": "shadow-of-the-torturer/ch01", "through": "urth-of-the-new-sun/ch48" },
+      "note": "Severian’s walled childhood stronghold overlooking Gyoll, revisited as Autarch before his departure from House Absolute for Yesod and later submerged in Ushas.",
+      "locator": "NS1 Ch. 1–14; NS4 Ch. 33–38; NS5 Ch. 36–38, 48; Return, Ch. 19, pp. 388–389",
+      "told": { "from": "shadow-of-the-torturer/ch01", "through": "return-to-the-whorl/ch19" },
       "holds": [
         "Matachin Tower",
         "Bear Tower",
@@ -252,8 +255,8 @@
     },
     "Matachin Tower": {
       "note": "Seat of the Torturers’ Guild where Severian trains, loves Thecla, receives Terminus Est, and later faces imprisonment under Typhon’s era.",
-      "locator": "NS1 Ch. 2–14; NS4 Ch. 33–34; NS5 Ch. 36–38",
-      "told": { "from": "shadow-of-the-torturer/ch02", "through": "urth-of-the-new-sun/ch38" },
+      "locator": "NS1 Ch. 2–14; NS4 Ch. 33–34; NS5 Ch. 36–38; Return, Ch. 11, p. 227; Return, Ch. 20, p. 403",
+      "told": { "from": "shadow-of-the-torturer/ch02", "through": "return-to-the-whorl/ch20" },
       "holds": ["Matachin Oubliette"]
     },
     "Bear Tower": {
@@ -262,7 +265,7 @@
       "told": { "from": "shadow-of-the-torturer/ch02", "through": "citadel-of-the-autarch/ch18" }
     },
     "Witches’ Keep": {
-      "note": "Secluded keep of the Citadel witches visited by young Severian on a winter errand and tilted awry in a later earthquake.",
+      "note": "Secluded keep of the Citadel witches visited by young Severian on an errand, tilted awry by an earthquake during Typhon’s age.",
       "locator": "NS1 Ch. 2, 8; NS2 Ch. 30; NS5 Ch. 36",
       "told": { "from": "shadow-of-the-torturer/ch02", "through": "urth-of-the-new-sun/ch36" }
     },
@@ -272,7 +275,7 @@
       "told": { "from": "shadow-of-the-torturer/ch04", "through": "citadel-of-the-autarch/ch38" }
     },
     "Citadel Library & Pinakotheken": {
-      "note": "Archive where Rudesind cleans an ancient lunar portrait and blind Master Ultan selects Thecla’s books from total darkness.",
+      "note": "Gallery and library where Rudesind cleans an ancient lunar portrait and blind Master Ultan retrieves Thecla’s requested volume by memory in the dark stacks.",
       "locator": "NS1 Ch. 5–6; NS4 Ch. 38; NS5 Ch. 1",
       "told": { "from": "shadow-of-the-torturer/ch05", "through": "urth-of-the-new-sun/ch01" }
     },
@@ -283,8 +286,8 @@
     },
     "Nessus": {
       "note": "Ancient capital of the Commonwealth where Severian walks into exile, hunts Dorcas’s past as Autarch, and later returns in chains.",
-      "locator": "NS1 Ch. 2–35; NS4 Ch. 32–37; NS5 Ch. 35, 47",
-      "told": { "from": "shadow-of-the-torturer/ch02", "through": "urth-of-the-new-sun/ch47" },
+      "locator": "NS1 Ch. 2–35; NS4 Ch. 32–37; NS5 Ch. 35, 47; Return, Ch. 17, p. 351; Return, Ch. 19, p. 387; Shadow, Ch. 16, p. 124; Claw, Ch. 31, p. 505",
+      "told": { "from": "shadow-of-the-torturer/ch02", "through": "return-to-the-whorl/ch19" },
       "holds": [
         "Citadel of Nessus",
         "Matachin Tower",
@@ -329,12 +332,12 @@
       "holds": ["Illuminated Bridge of Gyoll"]
     },
     "House Azure": {
-      "note": "Pleasure house where Severian and Roche visit courtesans styled after court chatelaines and encounter a double of Thea.",
+      "note": "Pleasure house where Severian and Roche visit courtesans styled after court chatelaines and encounter a double of Thecla.",
       "locator": "NS1 Ch. 8–9",
       "told": { "from": "shadow-of-the-torturer/ch08", "through": "shadow-of-the-torturer/ch09" }
     },
     "Western Nessus Inn": {
-      "note": "Severian’s first lodging outside Matachin Tower, where he shares a bed with giant Baldanders and meets Dr. Talos and waitress Jolenta.",
+      "note": "Severian’s first lodging outside Matachin Tower, where he shares a bed with giant Baldanders and meets Dr. Talos before breakfasting at a street cafe.",
       "locator": "NS1 Ch. 15–16",
       "told": { "from": "shadow-of-the-torturer/ch15", "through": "shadow-of-the-torturer/ch16" }
     },
@@ -344,18 +347,18 @@
       "told": { "from": "shadow-of-the-torturer/ch16", "through": "shadow-of-the-torturer/ch18" }
     },
     "Cathedral of the Pelerines": {
-      "note": "Wandering shrine whose high altar Severian and Agia smash in a runaway fiacre race, unknowingly catching the lost Claw of the Conciliator.",
+      "note": "Wandering shrine whose high altar Severian and Agia smash in a runaway fiacre race, where Agia slips the lost Claw of the Conciliator into Severian’s sabretache.",
       "locator": "NS1 Ch. 18–19",
       "told": { "from": "shadow-of-the-torturer/ch18", "through": "shadow-of-the-torturer/ch19" }
     },
     "Botanic Gardens": {
-      "note": "Enigmatic mirrored gardens where Severian loses time in sand, visits a jungle hut, and watches Dorcas rise from brown waters.",
+      "note": "Enigmatic glass-domed gardens where Severian loses time in sand, visits a jungle hut, and is pulled from brown waters by Dorcas.",
       "locator": "NS1 Ch. 19–24",
       "told": { "from": "shadow-of-the-torturer/ch19", "through": "shadow-of-the-torturer/ch24" },
       "holds": ["Jungle Garden", "Garden of Endless Sleep & Lake of Birds"]
     },
     "Inn of Lost Loves": {
-      "note": "Open-air inn where Agia destroys Vodalus’s note, Abban dictates a copy, and Autarch Severian later questions waiter Ouen.",
+      "note": "Open-air inn where Agia discards Ouen’s note, Severian writes a copy from memory, and Autarch Severian later questions waiter Ouen.",
       "locator": "NS1 Ch. 25–26; NS4 Ch. 37",
       "told": { "from": "shadow-of-the-torturer/ch25", "through": "citadel-of-the-autarch/ch37" }
     },
@@ -372,7 +375,7 @@
       "holds": ["Piteous Gate", "Gates of Sorrowing & Praise"]
     },
     "Beech Copse Camp": {
-      "note": "Encampment where Severian and Dorcas act in Talos’s play, Five Legs visits before dawn, and stammering Hethor joins the troupe.",
+      "note": "Encampment where Severian and Dorcas act in Talos’s play, Master Malrubius and Triskele visit before dawn, and stammering Hethor joins the troupe.",
       "locator": "NS1 Ch. 32–35",
       "told": { "from": "shadow-of-the-torturer/ch32", "through": "shadow-of-the-torturer/ch35" }
     },
@@ -382,14 +385,14 @@
       "told": { "from": "shadow-of-the-torturer/ch35", "through": "claw-of-the-conciliator/ch05" }
     },
     "Southern Ruins of Nessus": {
-      "note": "Abandoned riverfront quarter where Autarch Severian leaves the Samru to watch silently over sleeping Dorcas before rejoining the galley past the bend.",
+      "note": "Abandoned riverfront quarter where Autarch Severian leaves the Samru to watch silently over kneeling Dorcas before rejoining the galley past the bend.",
       "locator": "NS4 Ch. 32",
       "told": { "from": "citadel-of-the-autarch/ch32" }
     },
     "Mouth of Gyoll": {
       "note": "Delta anchorage where Autarch Severian hails the passing galley Samru to begin a twenty-day voyage upriver toward Nessus.",
-      "locator": "NS2 Ch. 6; NS4 Ch. 32",
-      "told": { "from": "claw-of-the-conciliator/ch06", "through": "citadel-of-the-autarch/ch32" }
+      "locator": "NS2 Ch. 6; NS4 Ch. 32; Return, Ch. 17, p. 363",
+      "told": { "from": "claw-of-the-conciliator/ch06", "through": "return-to-the-whorl/ch17" }
     },
     "Saltus": {
       "note": "Northern river town where Severian meets the Green Man, executes Morwenna, and centuries earlier is arrested by fusiliers as the Conciliator.",
@@ -397,7 +400,7 @@
       "told": { "from": "claw-of-the-conciliator/ch01", "through": "urth-of-the-new-sun/ch35" }
     },
     "Mine of the Man-Apes": {
-      "note": "Cavern where Agia lures Severian with a forged letter, the Claw blazes azure against man-apes, and Jonas helps thwart her ambush.",
+      "note": "Cavern where Agia lures Severian with a forged letter, the Claw blazes azure against man-apes, and a man-ape helps Severian thwart her ambush outside before Jonas arrives.",
       "locator": "NS2 Ch. 5–7",
       "told": { "from": "claw-of-the-conciliator/ch05", "through": "claw-of-the-conciliator/ch07" }
     },
@@ -426,13 +429,13 @@
       "told": { "from": "claw-of-the-conciliator/ch26", "through": "claw-of-the-conciliator/ch28" }
     },
     "Pampa & Herdsman’s Sod House": {
-      "note": "Plains refuge where Severian tames a black herd bull, revives herdsman Manahen with the Claw, and obtains two destriers.",
+      "note": "Plains refuge where Severian tames a black herd bull, revives the herdsman’s son Manahen with the Claw, and obtains two destriers.",
       "locator": "NS2 Ch. 29",
       "told": { "from": "claw-of-the-conciliator/ch29" }
     },
     "Stone Town": {
       "note": "Visited first in ruins for the Cumaean’s séance and Jolenta’s death, then millennia earlier when Severian reigns and dies as Apu-Punchau.",
-      "locator": "NS2 Ch. 30–31; NS5 Ch. 49–51, Appendix",
+      "locator": "NS2 Ch. 30–31; NS5 Ch. 49–51, Appendix; Sword, Ch. 11, p. 64; Citadel, Ch. 4, p. 266",
       "told": { "from": "claw-of-the-conciliator/ch30", "through": "urth-of-the-new-sun/appendix" }
     },
     "Vici": {
@@ -441,7 +444,7 @@
       "told": { "from": "urth-of-the-new-sun/ch28", "through": "urth-of-the-new-sun/ch29" }
     },
     "Gurgustii": {
-      "note": "Hamlet where Severian cures dying riverman Declan inside his darkened hut and wins loyal disciples who follow him downriver.",
+      "note": "Hamlet where Severian cures dying villager Declan inside his darkened hut and wins loyal disciples who follow him downriver.",
       "locator": "NS5 Ch. 29–30",
       "told": { "from": "urth-of-the-new-sun/ch29", "through": "urth-of-the-new-sun/ch30" }
     },
@@ -467,17 +470,17 @@
       "told": { "from": "sword-of-the-lictor/ch01", "through": "sword-of-the-lictor/appendix" }
     },
     "Duck’s Nest": {
-      "note": "Inn where estranged Dorcas lodges, Agia and Hethor secretly share a garret, and Severian parts from Dorcas after battling the salamander.",
+      "note": "Inn where estranged Dorcas lodges in a garret room, Agia and Hethor also lodge, and Severian parts from Dorcas after escaping the salamander.",
       "locator": "NS3 Ch. 3, 8–11, 15",
       "told": { "from": "sword-of-the-lictor/ch03", "through": "sword-of-the-lictor/ch15" }
     },
     "Casdoe’s Cabin": {
-      "note": "Highland cottage where hiding Agia stabs Severian, the voice-mimicking alzabo attacks, and orphaned Little Severian joins his journey.",
+      "note": "Highland stone cabin where hiding Agia stabs at Severian and the voice-mimicking alzabo attacks; after Casdoe later dies on the trail, Little Severian joins him.",
       "locator": "NS3 Ch. 13–17",
       "told": { "from": "sword-of-the-lictor/ch13", "through": "sword-of-the-lictor/ch17" }
     },
     "Sorcerers’ Tree Village": {
-      "note": "Hidden cult village where Severian reads the tale of Frog nearby, escapes underground cells, and defeats Decuman in a duel of flame.",
+      "note": "Hidden cult village where Severian reads the tale of Frog nearby, escapes underground cells, and escapes Decuman in a burning hall.",
       "locator": "NS3 Ch. 18–22",
       "told": { "from": "sword-of-the-lictor/ch18", "through": "sword-of-the-lictor/ch22" }
     },
@@ -494,7 +497,7 @@
       "holds": ["Baldanders’s Castle"]
     },
     "Baldanders’s Castle": {
-      "note": "Stronghold where three Hierodules unmask, Terminus Est shatters in battle with Baldanders, and the Claw’s broken sapphire reveals a black thorn.",
+      "note": "Stronghold where Famulimus unmasks before Severian, Terminus Est shatters in battle with Baldanders, and the Claw’s broken sapphire reveals a black thorn.",
       "locator": "NS3 Ch. 32–38",
       "told": { "from": "sword-of-the-lictor/ch32", "through": "sword-of-the-lictor/ch38" }
     },
@@ -560,8 +563,28 @@
       "locator": "NS5 Ch. 1, 51",
       "told": { "from": "urth-of-the-new-sun/ch01", "through": "urth-of-the-new-sun/ch51" }
     },
+    "Antechamber of House Absolute": {
+      "note": "Subterranean detention hall where Severian reads Jonas the student’s tale and encounters Hethor, and outside which Severian later bluffs steward Odilo and recovers Terminus Est from a broken closet.",
+      "locator": "NS2 Ch. 14–20",
+      "told": { "from": "claw-of-the-conciliator/ch14", "through": "claw-of-the-conciliator/ch20" }
+    },
+    "Chamber of Mirrors": {
+      "note": "Hidden chamber where mechanical-limbed Jonas unfolds Father Inire’s mirrors and vanishes off Urth in metallic sparks.",
+      "locator": "NS2 Ch. 18–19",
+      "told": { "from": "claw-of-the-conciliator/ch18", "through": "claw-of-the-conciliator/ch19" }
+    },
+    "Second House & Secret House": {
+      "note": "Hidden surveillance palace where the Old Autarch first tests Severian and where Autarch Severian later steals behind the Phoenix Throne.",
+      "locator": "NS2 Ch. 20–22; NS5 Ch. 41–43",
+      "told": { "from": "claw-of-the-conciliator/ch20", "through": "urth-of-the-new-sun/ch43" }
+    },
+    "Quiesco": {
+      "note": "River port where mad thaumaturgist Hethor disembarks from a sailboat to chase Severian on foot up the old road.",
+      "locator": "NS2 Ch. 13",
+      "told": { "from": "claw-of-the-conciliator/ch13" }
+    },
     "Western Ocean Beach": {
-      "note": "Landing beach where Master Malrubius’s time-ship sets Severian down ahead of dawn and reveals the coming trial of the New Sun.",
+      "note": "Landing beach where Master Malrubius’s time-ship sets Severian down ahead of dawn, and where Malrubius recounts the secret history of Time before he and Triskele dissolve.",
       "locator": "NS4 Ch. 31–32",
       "told": { "from": "citadel-of-the-autarch/ch31", "through": "citadel-of-the-autarch/ch32" }
     },
@@ -572,8 +595,8 @@
     },
     "Old Yard": {
       "note": "Working courtyard of the Torturers’ Guild where prisoners arrive and Praetorians later board silver fliers for Mount Typhon.",
-      "locator": "NS1 Ch. 2–3, 10; NS5 Ch. 36, 38",
-      "told": { "from": "shadow-of-the-torturer/ch02", "through": "urth-of-the-new-sun/ch38" }
+      "locator": "NS1 Ch. 2–3, 10; NS5 Ch. 36, 38; Citadel, Ch. 4, p. 265; Green’s Jungles, Ch. 23",
+      "told": { "from": "shadow-of-the-torturer/ch02", "through": "in-greens-jungles/ch23" }
     },
     "Grand Court & Ruined Chapel": {
       "note": "Venue of Holy Katharine’s mock execution, Severian’s masking as journeyman, fireworks, and wine-soaked elevation banquet.",
@@ -581,7 +604,7 @@
       "told": { "from": "shadow-of-the-torturer/ch02", "through": "shadow-of-the-torturer/ch12" }
     },
     "Barbican": {
-      "note": "Main guarded Citadel gate where three-legged Triskele greets Severian and where returning Autarch Severian forces the castellan’s escort.",
+      "note": "Main guarded Citadel gate where three-legged Triskele greets Severian and where returning Autarch Severian forces the guard officer to take him to the castellan.",
       "locator": "NS1 Ch. 1, 3–4; NS4 Ch. 33",
       "told": { "from": "shadow-of-the-torturer/ch01", "through": "citadel-of-the-autarch/ch33" }
     },
@@ -606,7 +629,7 @@
       "told": { "from": "shadow-of-the-torturer/ch14" }
     },
     "Illuminated Bridge of Gyoll": {
-      "note": "River crossing where lochage sentries detain Severian in the western bartizan and inspect Palaemon’s seal.",
+      "note": "River crossing where peltast sentries detain Severian in the western bartizan until the lochage tests him.",
       "locator": "NS1 Ch. 14",
       "told": { "from": "shadow-of-the-torturer/ch14" }
     },
@@ -616,7 +639,7 @@
       "told": { "from": "shadow-of-the-torturer/ch19", "through": "shadow-of-the-torturer/ch20" }
     },
     "Jungle Garden": {
-      "note": "Botanical bioscape where Severian and Agia sight an impossible propeller mail plane and meet an isangoma inside the stilted hut.",
+      "note": "Botanical bioscape where Severian sights an impossible propeller mail plane and he and Agia observe Robert, Marie, and Isangoma inside the stilted hut.",
       "locator": "NS1 Ch. 19–21",
       "told": { "from": "shadow-of-the-torturer/ch19", "through": "shadow-of-the-torturer/ch21" }
     },
@@ -630,23 +653,8 @@
       "locator": "NS1 Ch. 28–31",
       "told": { "from": "shadow-of-the-torturer/ch28", "through": "shadow-of-the-torturer/ch31" }
     },
-    "Antechamber of House Absolute": {
-      "note": "Subterranean detention hall where Severian and Jonas hear the student’s tale, meet Hethor, and recover Terminus Est past steward Odilo.",
-      "locator": "NS2 Ch. 14–20",
-      "told": { "from": "claw-of-the-conciliator/ch14", "through": "claw-of-the-conciliator/ch20" }
-    },
-    "Chamber of Mirrors": {
-      "note": "Hidden chamber where mechanical-limbed Jonas unfolds Father Inire’s mirrors and vanishes off Urth in metallic sparks.",
-      "locator": "NS2 Ch. 18–19",
-      "told": { "from": "claw-of-the-conciliator/ch18", "through": "claw-of-the-conciliator/ch19" }
-    },
-    "Second House & Secret House": {
-      "note": "Hidden surveillance palace where the Old Autarch first tests Severian and where Autarch Severian later steals behind the Phoenix Throne.",
-      "locator": "NS2 Ch. 20–22; NS5 Ch. 41–43",
-      "told": { "from": "claw-of-the-conciliator/ch20", "through": "urth-of-the-new-sun/ch43" }
-    },
     "Hypogeum Amaranthine": {
-      "note": "Imperial throne chamber where Severian unmasks aging Valeria and Baldanders just as the ocean flood smashes through the lapis doors.",
+      "note": "Imperial throne chamber where Severian steps from behind the arras to reunite with aging Valeria and Baldanders shortly before the ocean flood bursts the lapis doors.",
       "locator": "NS5 Ch. 41–43",
       "told": { "from": "urth-of-the-new-sun/ch41", "through": "urth-of-the-new-sun/ch43" }
     },
@@ -661,12 +669,12 @@
       "told": { "from": "sword-of-the-lictor/ch01", "through": "sword-of-the-lictor/appendix" }
     },
     "Cranial Chamber of Mount Typhon": {
-      "note": "High sanctuary where two-headed Typhon dangles Severian over the world and falls to his death beneath Severian’s blows.",
+      "note": "High sanctuary where two-headed Typhon dangles Severian over the world before dying from Severian’s fatal strike to Piaton and being pushed over the drop.",
       "locator": "NS3 Ch. 24–26",
       "told": { "from": "sword-of-the-lictor/ch24", "through": "sword-of-the-lictor/ch26" }
     },
     "Starship Vivarium & Cargo Holds": {
-      "note": "Interior labyrinth where Severian hunts apports, kills traitor Idas, recovers with Gunnie and Zak, and bids Gunnie farewell.",
+      "note": "Interior labyrinth where Severian hunts apports, captures traitor Idas before she poisons herself, recovers with Gunnie and Zak, and bids Gunnie farewell.",
       "locator": "NS5 Ch. 2–13, 25–26",
       "told": { "from": "urth-of-the-new-sun/ch02", "through": "urth-of-the-new-sun/ch26" }
     },
@@ -674,11 +682,6 @@
       "note": "Tribunal hall where Zak stands revealed as winged Tzadkiel and spiral seafront dwelling where Severian and Apheta unite Yesod with Briah.",
       "locator": "NS5 Ch. 17–23",
       "told": { "from": "urth-of-the-new-sun/ch17", "through": "urth-of-the-new-sun/ch23" }
-    },
-    "Quiesco": {
-      "note": "River port where mad thaumaturgist Hethor disembarks from a sailboat to chase Severian on foot up the old road.",
-      "locator": "NS2 Ch. 13",
-      "told": { "from": "claw-of-the-conciliator/ch13" }
     },
     "Liti": {
       "note": "Burgundofara’s coastal home village where Captain Hadelin trades and where young Eata once smuggled river cargo.",
@@ -726,7 +729,7 @@
       "told": { "from": "shadow-of-the-torturer/ch05", "through": "urth-of-the-new-sun/ch31" }
     },
     "Verthandi": {
-      "note": "Outer solar worlds marking the threshold between Urth’s dying sun and the deep galactic lanes of Tzadkiel’s starship.",
+      "note": "Outer solar planet beyond Urth that, with Bethor, Aratron, and Dis, marks the threshold between Urth’s sun and interstellar space.",
       "locator": "NS1 Ch. 35; NS2 Ch. 10; NS3 Ch. 25; NS4 Ch. 31; NS5 Ch. 4",
       "told": { "from": "shadow-of-the-torturer/ch35", "through": "urth-of-the-new-sun/ch04" }
     },
@@ -742,7 +745,7 @@
     },
     "World-River Uroboros": {
       "note": "Great world-ocean of Abaia and his brides, glimpsed in Severian’s prophetic dream before swallowing Old Urth.",
-      "locator": "NS1 Ch. 15; NS2 Ch. 13; NS4 Ch. 31",
+      "locator": "NS1 Ch. 15; NS2 Ch. 13; NS4 Ch. 31; Claw, Ch. 8, pp. 321–322",
       "told": { "from": "shadow-of-the-torturer/ch15", "through": "citadel-of-the-autarch/ch31" }
     }
   }

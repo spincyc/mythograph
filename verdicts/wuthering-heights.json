@@ -611,6 +611,28 @@
         "wuthering-heights-reader-phone-journey-A-name-for-a-stranger-5.png": "903c9ae6cc1d99f0"
       },
       "changed": 0.00632
+    },
+    {
+      "round": 7,
+      "picture": "af8e938b70be9ad6",
+      "words": "05a520d17d7e5bf7",
+      "maker": "Owen",
+      "judge": "Thomas",
+      "read": "Read all changed entries in data/wuthering-heights/places.json: the note on \"The same dark eyes, four times\" and the first-mention ids and told spans for \"Catherine Earnshaw\" (u0004-u0019) and \"Hareton Earnshaw\" (u0003-u0034), held against sources/wuthering-heights/structures.json (motif-names-hair), entities.json, and primary text Ch. 2 (¶10-53), Ch. 3 (¶5-37), Ch. 13 (¶16), Ch. 17 (¶63), Ch. 18 (¶2), Ch. 31 (¶30), and Ch. 33 (¶44).",
+      "faults": [
+        {
+          "what": "Although told.from moved to Ch. 3 for Catherine Earnshaw and Ch. 2 for Hareton Earnshaw, neither card's printed locator string lists those opening chapters (and Catherine's omits Ch. 3, ¶31 despite mentioning the child at the window, while Hareton's omits Ch. 34, ¶68 for his weeping). Mend: align each card's locator with its full told span.",
+          "where": "data/wuthering-heights/places.json, cards \"Catherine Earnshaw\" and \"Hareton Earnshaw\"",
+          "misleads": false
+        },
+        {
+          "what": "The card \"The same dark eyes, four times\" inherits the broader motif-names-hair locator (Ch. 1, ¶12; Ch. 3, ¶5; Ch. 4, ¶40; Ch. 16, ¶19), whose first four references concern names and locks of hair rather than eyes, while omitting Ch. 18, ¶2 (the Earnshaws' dark eyes). Mend: add Ch. 18, ¶2 and Ch. 13, ¶16 to the locator.",
+          "where": "data/wuthering-heights/places.json, card \"The same dark eyes, four times\"",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

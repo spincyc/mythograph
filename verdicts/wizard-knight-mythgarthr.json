@@ -309,6 +309,400 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 9,
+      "picture": "7b415045ca1e73cd",
+      "words": "c8b7dd4f01e710b9",
+      "maker": "Eleanor",
+      "judge": "Julian",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "The resting reference base map bakes in temporary story-moment camps, a Book 2 event monument with an invented cross/sword, and a battle-event label: Garvaon's cairn (built in The Wizard Ch. 27, with no cross or upright sword in the text, where it is heaped with slain giants' heads) sits under the pass; temporary tent camps for Lord Beel's embassy (The Knight Ch. 47) and King Arnthor's army (The Wizard Ch. 37) sit on the War Way and by the Mountain of Fire; and 'the Forest Fight' (a battle event in The Wizard Ch. 38–39, not a geographic place name, and never visited by any route here) is labeled at zoom 1. Remove temporary camps, Garvaon's cairn/cross, and the battle label from the resting reference plate, keeping only permanent geographic features.",
+          "where": "NW quarter at 432,336 (Garvaon's cairn) and 610,342 (blue tents); SE quarter at 1034,586 (red tents); NE quarter at 1052,232 ('the Forest Fight')",
+          "misleads": true
+        },
+        {
+          "what": "Bright orange-yellow molten lava streams pour out of a glowing volcanic rim down the snowcap and slopes of the Mountain of Fire. This contradicts The Knight Ch. 29–30, where snow and ice cover stairs clear to a stone terrace at the top and only black smoke rises out of the snow above a deep rocky pit lit far below by Muspel's fire, with no lava on the outside slopes. Remove the lava streams and show snow-clad rock with black smoke rising from the crater.",
+          "where": "NE and SE quarters, Mountain of Fire rim and flanks (1110,330 to 1200,660)",
+          "misleads": true
+        },
+        {
+          "what": "Dynamic sea passages sail overland: because the coastal port below the Mountain of Fire is collapsed onto the crater summit pin (1112,330), 'Sir Able of the High Heart' and 'From the sea to the ice' draw mode:'sea' tracks sailing ~329 units overland straight up the volcano flank to its crater rim, then sailing ~330 units back down the mountain and overland past Forcetti to the inland castle of Sheerwall (and 87 units overland from Bold Berthold's Hut to the sea in 'From the sea to the ice'). Restore a coastal port pin at the foot of the mountain and keep sea legs on water between ports, switching to land legs for the mountain climb and Forcetti–Sheerwall road.",
+          "where": "Reader overlays for 'Sir Able of the High Heart' (stops K–L–M–N) and 'From the sea to the ice' (Bold Berthold's Hut, sea, Mountain of Fire, Sheerwall)",
+          "misleads": true
+        },
+        {
+          "what": "In 'The Wizard' overlays ('Sir Able of the High Heart'), Cloud's air passage between Utgard and Glennidam arcs up through 240,130 and cuts directly across the title block subtitle 'The coast of Mythgarthr, seen from the western sea'. Lower or reshape the northern air arc (or protect the title block inside a clear margin/cartouche) so dynamic routes never cross title typography.",
+          "where": "NW quarter title block (182,122) in 'The Wizard' reader overlays",
+          "misleads": false
+        },
+        {
+          "what": "The label 'the pass of the War Way' (486,294) stands 96 units right of the pass coordinate (390,311), sitting directly over 'the gorge where the Mice attack' (500,314) so stop marker U collides with 'the' while marker T sits under the pass name, misidentifying the gorge as the pass; at phone zoom the road label 'The War Way' also collides underneath it. Similarly, 'Bold Berthold's Hut' (598,590) sits ~85 units down-left of the brown hide hut icon (670,540), closer to Griffinsford and Irringsmouth; 'Bluestone Island' (704,750) and 'the desert' (1018,500) float ~100 units from their pins; at 413% phone zoom 'the ruined cottage' (which has no cottage drawn beneath it) stacks onto 'the winged man's pool' above 'Glennidam', 'Nukara's Farm' crowds directly onto 'Forcetti', and routes/markers cross 'Sheerwall' and 'Kingsdoom'. Anchor labels close to their marks and clear zoomed collisions.",
+          "where": "NW/center pass (390,311–500,314), central forest (592,538–724,399), Forcetti/Sheerwall/Kingsdoom (778,540–950,633), and Bluestone Island (606,742–704,750)",
+          "misleads": true
+        },
+        {
+          "what": "The fortress explicitly named Round Tower (The Knight Glossary & Ch. 29) is drawn as two square crenellated box towers with no round keep at all. Redraw it with a prominent cylindrical stone keep flanked by stepped mountain walls of red, black, and gray stone.",
+          "where": "SE quarter at 1066,556 (Round Tower on the western slope of the Mountain of Fire)",
+          "misleads": true
+        },
+        {
+          "what": "Several prominent motifs read as flat vector clipart compared with atlas models ('treasure-island', 'pirate-freedom'): the Isle of Glas is a flat brick-red dashed oval with four pale mint-green octagonal lollipop trees on sticks (instead of vivid green grass and tall dark-green/silver-underside trees above blood-colored sand, The Wizard Ch. 22); a concentric rainbow bullseye sunset sits at bottom center simultaneously with the eastern sunrise and degrades into a grey target in Ink; the carved stone Griffin reads like a wide-eyed yellow-beaked owl sticker rather than weathered cliff sculpture; volcano smoke is a chain of overlapping solid circles; and opaque vector polygons blanket the entire canvas so the Relief style shows no shaded relief and looks identical to Parchment. Refine these forms with engraved/shaded craft, drop the redundant bottom bullseye sun, and let Relief style show terrain shading.",
+          "where": "SE quarter Isle of Glas (868,880), bottom-center sea (735,950), NW/SW Griffin head (512,496), NE volcano smoke, and whole-plate Relief style",
+          "misleads": false
+        },
+        {
+          "what": "In 'The Wizard' ('Sir Able of the High Heart'), the Ch. 39 desert/elephant battle stops jump ~350 units falsely back north across the Greenflood and around the Mountain of Fire to Kingsdoom ('the desert' at 1014,608) before looping back south to the Greenflood camp, contradicting Ch. 39 (where Able is south of the Greenflood; note this also traces back to source itinerary place_id assignment). Separately, the Book 1 tour 'From the sea to the ice' starts at Irringsmouth instead of Bluestone Island despite stop id 'ice/island' and the sheet's opening question.",
+          "where": "Book 2 reader overlay ('Sir Able of the High Heart', stops P–Q–N–R between Greenflood and Kingsdoom) and Book 1 tour 'From the sea to the ice' (stop 1 at Irringsmouth)",
+          "misleads": true
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wizard-knight-mythgarthr-parchment.png": "c53d47c894342ef2",
+        "wizard-knight-mythgarthr-parchment-nw.png": "bd9c9f556decb323",
+        "wizard-knight-mythgarthr-parchment-ne.png": "de3be0ad141907e8",
+        "wizard-knight-mythgarthr-parchment-sw.png": "9b6488a0b9429b6e",
+        "wizard-knight-mythgarthr-parchment-se.png": "1675974ff444ce08",
+        "wizard-knight-mythgarthr-relief.png": "839dfde6af855f01",
+        "wizard-knight-mythgarthr-ink.png": "93ebeec058f75d45",
+        "wizard-knight-mythgarthr-reader-desktop.png": "983826f08cdcd20b",
+        "wizard-knight-mythgarthr-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "771f0b41eefe739d",
+        "wizard-knight-mythgarthr-reader-desktop-journey-Bold-Berthold.png": "85f4f090fe1f5b72",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "fb889aea52ddad41",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice.png": "93e0f6254b1c8b73",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-ice-to-the-fire.png": "e14d6800f1622157",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-knight-who-holds-the-pass.png": "0d069a8986fb7467",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-war-with-the-Black-Caan.png": "34a6c2b0732df584",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-able-of-the-high-heart-queen-.png": "250a76b2ca4aa741",
+        "wizard-knight-mythgarthr-reader-phone.png": "b61ff02696725a4d",
+        "wizard-knight-mythgarthr-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "a531217c801bb6d0",
+        "wizard-knight-mythgarthr-reader-phone-journey-Bold-Berthold.png": "58c2a22618be4b4a",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "8f941b174adbd17f",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice.png": "6cab476892117dcb",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-ice-to-the-fire.png": "62eb3376772e7ac0",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-knight-who-holds-the-pass.png": "03d81ae41ef0f834",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-war-with-the-Black-Caan.png": "44763d7735cc30c5",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart-queen-.png": "7734f15833721675"
+      }
+    },
+    {
+      "round": 10,
+      "picture": "d3d62390338883a2",
+      "words": "1fcd134befcb9f60",
+      "maker": "Eleanor",
+      "judge": "Klara",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 6
+      },
+      "answered": [
+        {
+          "fault": "The resting reference base map bakes in temporary story-moment camps, a Book 2 event monument with an invented cross/sword, and a battle-event label: Garvaon's cairn (built in The Wizard Ch. 27, with no cross or upright sword in the text, where it is heaped with slain giants' heads) sits under the pass; temporary tent camps for Lord Beel's embassy (The Knight Ch. 47) and King Arnthor's army (The Wizard Ch. 37) sit on the War Way and by the Mountain of Fire; and 'the Forest Fight' (a battle event in The Wizard Ch. 38–39, not a geographic place name, and never visited by any route here) is labeled at zoom 1. Remove temporary camps, Garvaon's cairn/cross, and the battle label from the resting reference plate, keeping only permanent geographic features.",
+          "now": "Mostly fixed: Garvaon's cairn/cross and both temporary tent camps are gone from the resting plate, and 'the Forest Fight' is hidden at zoom 1, but its isolated 5-pine rectangular grove stamp still sits on the resting plate in northeast Celidon below the Mountains of the Sun and still displays the zoomed label 'the Forest Fight' at 212–258% with no route visiting it."
+        },
+        {
+          "fault": "Bright orange-yellow molten lava streams pour out of a glowing volcanic rim down the snowcap and slopes of the Mountain of Fire. This contradicts The Knight Ch. 29–30, where snow and ice cover stairs clear to a stone terrace at the top and only black smoke rises out of the snow above a deep rocky pit lit far below by Muspel's fire, with no lava on the outside slopes. Remove the lava streams and show snow-clad rock with black smoke rising from the crater.",
+          "now": "Fixed: the exterior lava streams are gone; the volcano now shows a clean snowcap, dark rock slopes, black/charcoal smoke rising from the crater, and firelight confined inside the pit."
+        },
+        {
+          "fault": "Dynamic sea passages sail overland: because the coastal port below the Mountain of Fire is collapsed onto the crater summit pin (1112,330), 'Sir Able of the High Heart' and 'From the sea to the ice' draw mode:'sea' tracks sailing ~329 units overland straight up the volcano flank to its crater rim, then sailing ~330 units back down the mountain and overland past Forcetti to the inland castle of Sheerwall (and 87 units overland from Bold Berthold's Hut to the sea in 'From the sea to the ice'). Restore a coastal port pin at the foot of the mountain and keep sea legs on water between ports, switching to land legs for the mountain climb and Forcetti–Sheerwall road.",
+          "now": "Partially fixed with a regression: Bold Berthold's Hut now follows the River Road cleanly to the sea, and ships no longer sail up the volcano flank, but moving the single Mountain of Fire pin down to sea level at the coast causes summit stops ('The edge of the fire', 'Out again after a year', 'Thunrolf throws Pouk into the Mountain of Fire') to descend downhill from Round Tower to the shore, while the return sea track from the Mountain of Fire to Sheerwall still sails ~130 units overland past Forcetti in one sea-styled dashed line."
+        },
+        {
+          "fault": "In 'The Wizard' overlays ('Sir Able of the High Heart'), Cloud's air passage between Utgard and Glennidam arcs up through 240,130 and cuts directly across the title block subtitle 'The coast of Mythgarthr, seen from the western sea'. Lower or reshape the northern air arc (or protect the title block inside a clear margin/cartouche) so dynamic routes never cross title typography.",
+          "now": "Fixed: Cloud's air arcs between Utgard and Glennidam now stay cleanly below the title block and subtitle."
+        },
+        {
+          "fault": "The label 'the pass of the War Way' (486,294) stands 96 units right of the pass coordinate (390,311), sitting directly over 'the gorge where the Mice attack' (500,314) so stop marker U collides with 'the' while marker T sits under the pass name, misidentifying the gorge as the pass; at phone zoom the road label 'The War Way' also collides underneath it. Similarly, 'Bold Berthold's Hut' (598,590) sits ~85 units down-left of the brown hide hut icon (670,540), closer to Griffinsford and Irringsmouth; 'Bluestone Island' (704,750) and 'the desert' (1018,500) float ~100 units from their pins; at 413% phone zoom 'the ruined cottage' (which has no cottage drawn beneath it) stacks onto 'the winged man's pool' above 'Glennidam', 'Nukara's Farm' crowds directly onto 'Forcetti', and routes/markers cross 'Sheerwall' and 'Kingsdoom'. Anchor labels close to their marks and clear zoomed collisions.",
+          "now": "Partially fixed: resting anchors for 'the pass of the War Way', 'Bold Berthold's Hut', 'Bluestone Island', and 'the desert' are now close to their marks and a brown cottage stands under 'the ruined cottage', but at 368% phone zoom 'the winged man's pool' still sits far left of the blue pond and collides directly under 'the ruined cottage', 'Nukara's Farm' still crowds directly onto 'Forcetti' across Forcetti Road from its farmhouse icon, and routes/markers still plow through 'Bold Berthold's Hut', 'Sheerwall', 'Kingsdoom', 'JOTUNLAND', and 'the Greenflood'."
+        },
+        {
+          "fault": "The fortress explicitly named Round Tower (The Knight Glossary & Ch. 29) is drawn as two square crenellated box towers with no round keep at all. Redraw it with a prominent cylindrical stone keep flanked by stepped mountain walls of red, black, and gray stone.",
+          "now": "Fixed: Round Tower is now drawn with a prominent cylindrical stone keep with a red pennant flanked by a smaller round turret on the volcano flank."
+        },
+        {
+          "fault": "Several prominent motifs read as flat vector clipart compared with atlas models ('treasure-island', 'pirate-freedom'): the Isle of Glas is a flat brick-red dashed oval with four pale mint-green octagonal lollipop trees on sticks (instead of vivid green grass and tall dark-green/silver-underside trees above blood-colored sand, The Wizard Ch. 22); a concentric rainbow bullseye sunset sits at bottom center simultaneously with the eastern sunrise and degrades into a grey target in Ink; the carved stone Griffin reads like a wide-eyed yellow-beaked owl sticker rather than weathered cliff sculpture; volcano smoke is a chain of overlapping solid circles; and opaque vector polygons blanket the entire canvas so the Relief style shows no shaded relief and looks identical to Parchment. Refine these forms with engraved/shaded craft, drop the redundant bottom bullseye sun, and let Relief style show terrain shading.",
+          "now": "Partially fixed: the carved stone Griffin is now a strong weathered cliff sculpture, volcano smoke is a continuous plume, the four lollipop trees on the Isle of Glas are replaced by a faceted green ridge, and the bottom sunset no longer turns into a hard grey target in Ink; however, Relief style still shows zero terrain shading (94.7% of interior pixels identical to Parchment within 2/255), and the puffy pale-blue coastal scallop blobs, rectangular 5-pine grove, stiff trapezoidal volcano snowcap/collar, and flat dashed red Isle of Glas rim still read like vector clipart."
+        },
+        {
+          "fault": "In 'The Wizard' ('Sir Able of the High Heart'), the Ch. 39 desert/elephant battle stops jump ~350 units falsely back north across the Greenflood and around the Mountain of Fire to Kingsdoom ('the desert' at 1014,608) before looping back south to the Greenflood camp, contradicting Ch. 39 (where Able is south of the Greenflood; note this also traces back to source itinerary place_id assignment). Separately, the Book 1 tour 'From the sea to the ice' starts at Irringsmouth instead of Bluestone Island despite stop id 'ice/island' and the sheet's opening question.",
+          "now": "Only half fixed: 'From the sea to the ice' now starts at Bluestone Island (stop 1), but in 'The Wizard' ('Sir Able of the High Heart') stops 60–61 (the Ch. 39 desert/elephant battle) are still bundled into '54x3' on 'the desert' beside Kingsdoom, sending bidirectional route tracks ~350 units back north across the Greenflood and around the Mountain of Fire to Kingsdoom before looping back south to the Greenflood camp (stop 62)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Mountain of Fire summit stops are pinned at sea level on the coast below Round Tower, and the sea track to Sheerwall still sails overland: because 'Mountain of Fire' was moved to the shore pin ('31x3' / stop 4) instead of adding a distinct coastal port pin below a summit crater pin, Book 1 'Sir Able of the High Heart' climbs up to Round Tower (32) and then descends downhill back to sea level for Stop 33 ('The edge of the fire: They are taken up to the summit') and Stop 34 ('Out again after a year: At the top'), and 'From the sea to the ice' Stop 4 ('Thunrolf throws Pouk into the Mountain of Fire') also sits on the beach rather than the volcano crater. Meanwhile, the return sea passage from the Mountain of Fire port to Sheerwall (Book 1 'Sir Able' L->N, 'Pouk Badeye' D->F, 'From the sea to the ice' 4->5) still draws one unbroken sea-dashed track ~130 units overland past Forcetti into inland Sheerwall instead of landing at Forcetti harbor (The Knight Ch. 32) and switching to a land leg; and in Book 2 ('Sir Able' 51->52, 'Sir Toug' F->Forcetti) the Ch. 37 overland march from Irringsmouth to Forcetti (where Ch. 37 explicitly states no ship could be found) dips out across the pale-blue coastal bay water. Separate the coastal port pin from the Mountain of Fire summit crater pin, land the Book 1 voyage at Forcetti before taking Forcetti Road by land to Sheerwall, and keep the Book 2 coastal march on land.",
+          "where": "Mountain of Fire shoreline/crater (x=1030–1160, y=310–670), Forcetti–Sheerwall road (x=760–860, y=490–660), and Irringsmouth–Forcetti bay (x=630–780, y=640–710) in Book 1 & Book 2 reader overlays",
+          "misleads": true
+        },
+        {
+          "what": "In 'The Wizard' ('Sir Able of the High Heart'), the Ch. 39 desert/elephant battle stops (stops 60–61) still jump ~350 units falsely back north across the Greenflood and around the Mountain of Fire to 'the desert' beside Kingsdoom ('54x3', visible as overlapping bidirectional arrows along the coastal cliff road and confirmed in the reader's 'the desert' place panel listing Ch. 39 stops), then loop 350 units back south to the Greenflood camp (stop 62). This directly contradicts The Wizard Ch. 39, where the arid desert battle takes place south/east of the Greenflood before the army reaches the river at midmorning. Fix the Ch. 39 stops (including 'the-wizard/able_art' visits 81–82 in sources/wizard-knight/itineraries.json, which still assign desert-south-of-thortower) so stops 60–61 stay in the inland country south of the Greenflood.",
+          "where": "Coastal cliff road and 'the desert' between Kingsdoom and Mountain of Fire ('54x3') to the Greenflood ('59'->'62') in Book 2 'Sir Able of the High Heart' overlay",
+          "misleads": true
+        },
+        {
+          "what": "A battle event from the southern campaign ('the Forest Fight', The Wizard Ch. 38–39, which the tour 'The war with the Black Caan' stop 7 places inland south of the Greenflood) is still drawn on the resting reference base map as a stamped flat-bottomed rectangular grove of five identical pine trees in northeast Celidon below the Mountains of the Sun (north of the Mountain of Fire), with its zoomed label 'the Forest Fight' appearing at 212–258% and zero routes visiting it. This both leaves a story-event emblem on the resting base plate and falsely locates a southern-campaign battle in northeast Celidon. Remove the 5-tree battle stamp and misplaced northeast-Celidon pin.",
+          "where": "Northeast Celidon below 'MOUNTAINS OF THE SUN', north of Mountain of Fire (x=995–1110, y=185–250) on the resting plate and zoomed reader views",
+          "misleads": true
+        },
+        {
+          "what": "Zoomed-in phone and dynamic-overlay label collisions remain unresolved: at 368% phone zoom 'the winged man's pool' sits far left of its blue pond directly over the brown cottage and cave mouth so it collides directly beneath 'the ruined cottage', while 'Nukara's Farm' crowds directly on top of 'Forcetti' wedged under Sheerwall's moat and detached across Forcetti Road from the yellow farmhouse icon; at 413% phone zoom the route and vertical 'River Road' label slice through 'Bold Berthold's Hut', and dynamic Book 2 routes/stop pills still cut straight through 'Sheerwall', 'Kingsdoom', 'JOTUNLAND', 'the desert', 'the Greenflood', and 'the cliff road'. Anchor 'the winged man's pool' to the right/below its blue pond, anchor 'Nukara's Farm' beside the yellow farmhouse left of Forcetti Road, and nudge route control points and label offsets clear of major labels.",
+          "where": "Central forest around Glennidam/ruined cottage/pool (x=590–760, y=350–440), Forcetti/Nukara's Farm/Sheerwall (x=740–870, y=450–610), Bold Berthold's Hut, Kingsdoom, Jotunland, and Greenflood in zoomed reader views",
+          "misleads": false
+        },
+        {
+          "what": "The Relief style shows zero shaded terrain relief and looks virtually identical to Parchment (94.7% of interior pixels identical within 2/255, differing only in label ink color and frame tint) because opaque flat vector polygons blanket the entire 1400x960 canvas, unlike model land sheets ('treasure-island', 'pirate-freedom') where Relief reveals topographic elevation shading. Blend translucent fills or relief-aware styling so the Relief style actually renders terrain shading.",
+          "where": "Whole plate in Relief style (wizard-knight-mythgarthr-relief.png)",
+          "misleads": false
+        },
+        {
+          "what": "Several graphic elements still read as flat vector clipart beside model maps ('treasure-island', 'pirate-freedom'): the rounded pale-blue coastal scallop blobs look like cut-out clouds overlapping the shore, the Mountain of Fire smoke plume clips across the top-right decorative border corner flourish and rises from a stark hexagonal rim atop a flat trapezoidal snowcap, and the Isle of Glas retains a flat brick-red dashed oval shoreline beneath a simultaneous eastern sunrise and western sunset rainbow band. Soften the coastal surf into natural engraved shorelines, keep the smoke plume inside the frame with gentler cone/crater transition, and refine the Isle of Glas beach and foliage to match The Wizard Ch. 22.",
+          "where": "Coastline shallows across x=14–1290 y=640–720, Mountain of Fire peak/plume (x=1080–1390, y=14–480), and Isle of Glas/bottom sea (x=760–940, y=820–946)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wizard-knight-mythgarthr-parchment.png": "b4df56c7e671149b",
+        "wizard-knight-mythgarthr-parchment-nw.png": "06c69d59bdf8df72",
+        "wizard-knight-mythgarthr-parchment-ne.png": "6f021b6f9e3a5dc6",
+        "wizard-knight-mythgarthr-parchment-sw.png": "5f68ab18a4589b13",
+        "wizard-knight-mythgarthr-parchment-se.png": "8697ef21432da9c7",
+        "wizard-knight-mythgarthr-relief.png": "284a958472f08cc4",
+        "wizard-knight-mythgarthr-ink.png": "0c38f0fa6a45cf5a",
+        "wizard-knight-mythgarthr-reader-desktop.png": "34066518810dc918",
+        "wizard-knight-mythgarthr-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "8193cf5958e3d3fd",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "151b78ad79c98e18",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "6ec3bef7ae0e0a11",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice.png": "27ebf8f67d299ed0",
+        "wizard-knight-mythgarthr-reader-phone.png": "9291ec626bc887a8",
+        "wizard-knight-mythgarthr-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "3ac0656fb80f2853",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "2c7065a225c26b0f",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "a781aed48e7165d0",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice.png": "77cf7bde7d9a9cf4"
+      }
+    },
+    {
+      "round": 11,
+      "picture": "f8f7e4a7fe8b869a",
+      "words": "20f18856f631a7b3",
+      "maker": "Eleanor",
+      "judge": "Petra",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Mountain of Fire summit stops are pinned at sea level on the coast below Round Tower, and the sea track to Sheerwall still sails overland: because 'Mountain of Fire' was moved to the shore pin ('31x3' / stop 4) instead of adding a distinct coastal port pin below a summit crater pin, Book 1 'Sir Able of the High Heart' climbs up to Round Tower (32) and then descends downhill back to sea level for Stop 33 ('The edge of the fire: They are taken up to the summit') and Stop 34 ('Out again after a year: At the top'), and 'From the sea to the ice' Stop 4 ('Thunrolf throws Pouk into the Mountain of Fire') also sits on the beach rather than the volcano crater. Meanwhile, the return sea passage from the Mountain of Fire port to Sheerwall (Book 1 'Sir Able' L->N, 'Pouk Badeye' D->F, 'From the sea to the ice' 4->5) still draws one unbroken sea-dashed track ~130 units overland past Forcetti into inland Sheerwall instead of landing at Forcetti harbor (The Knight Ch. 32) and switching to a land leg; and in Book 2 ('Sir Able' 51->52, 'Sir Toug' F->Forcetti) the Ch. 37 overland march from Irringsmouth to Forcetti (where Ch. 37 explicitly states no ship could be found) dips out across the pale-blue coastal bay water. Separate the coastal port pin from the Mountain of Fire summit crater pin, land the Book 1 voyage at Forcetti before taking Forcetti Road by land to Sheerwall, and keep the Book 2 coastal march on land.",
+          "now": "Mostly fixed, with mode typing still broken: 'the port near the Mountain of Fire' (1054,668) is now separated from Round Tower (1066,556) and the Mountain of Fire summit crater (1112,330), the Book 1 return path now curves by sea to Forcetti bay and follows Forcetti Road to Sheerwall, and the Book 2 coastal march from Irringsmouth to Forcetti stays on dry land. However, the sea-crossing return passage 'the port near the Mountain of Fire -> Sheerwall' and all four ocean legs of 'From the sea to the ice' are still typed mode:'land' (rendering solid land roads across open sea), while Pouk Badeye's three-year voyage 'the sea three days out of Irringsmouth -> the open sea' is typed mode:'portal'."
+        },
+        {
+          "fault": "In 'The Wizard' ('Sir Able of the High Heart'), the Ch. 39 desert/elephant battle stops (stops 60–61) still jump ~350 units falsely back north across the Greenflood and around the Mountain of Fire to 'the desert' beside Kingsdoom ('54x3', visible as overlapping bidirectional arrows along the coastal cliff road and confirmed in the reader's 'the desert' place panel listing Ch. 39 stops), then loop 350 units back south to the Greenflood camp (stop 62). This directly contradicts The Wizard Ch. 39, where the arid desert battle takes place south/east of the Greenflood before the army reaches the river at midmorning. Fix the Ch. 39 stops (including 'the-wizard/able_art' visits 81–82 in sources/wizard-knight/itineraries.json, which still assign desert-south-of-thortower) so stops 60–61 stay in the inland country south of the Greenflood.",
+          "now": "Fixed: Book 2 'Sir Able of the High Heart' Ch. 39 visits (stops 60–61) now stay at 'the country inland of the coast road' south of the Greenflood, and the false 350-unit northward boomerang loop to 'the desert' beside Kingsdoom is gone."
+        },
+        {
+          "fault": "A battle event from the southern campaign ('the Forest Fight', The Wizard Ch. 38–39, which the tour 'The war with the Black Caan' stop 7 places inland south of the Greenflood) is still drawn on the resting reference base map as a stamped flat-bottomed rectangular grove of five identical pine trees in northeast Celidon below the Mountains of the Sun (north of the Mountain of Fire), with its zoomed label 'the Forest Fight' appearing at 212–258% and zero routes visiting it. This both leaves a story-event emblem on the resting base plate and falsely locates a southern-campaign battle in northeast Celidon. Remove the 5-tree battle stamp and misplaced northeast-Celidon pin.",
+          "now": "Fixed on the resting plate: the isolated 5-pine rectangular grove stamp north of Mountain of Fire has been removed, leaving a clean reference base map. Primary-text check (The Wizard Ch. 38–39, p. 894) confirms the Forest Fight occurred earlier in the wooded slopes of the Mountains of the Sun before Kingsdoom fell, so keeping only the minZoom:5 detail pin at 1048,224 with zero resting art is faithful to the sources."
+        },
+        {
+          "fault": "Zoomed-in phone and dynamic-overlay label collisions remain unresolved: at 368% phone zoom 'the winged man's pool' sits far left of its blue pond directly over the brown cottage and cave mouth so it collides directly beneath 'the ruined cottage', while 'Nukara's Farm' crowds directly on top of 'Forcetti' wedged under Sheerwall's moat and detached across Forcetti Road from the yellow farmhouse icon; at 413% phone zoom the route and vertical 'River Road' label slice through 'Bold Berthold's Hut', and dynamic Book 2 routes/stop pills still cut straight through 'Sheerwall', 'Kingsdoom', 'JOTUNLAND', 'the desert', 'the Greenflood', and 'the cliff road'. Anchor 'the winged man's pool' to the right/below its blue pond, anchor 'Nukara's Farm' beside the yellow farmhouse left of Forcetti Road, and nudge route control points and label offsets clear of major labels.",
+          "now": "Partially fixed: JOTUNLAND, the desert, and Sheerwall now clear dynamic routes, and Forcetti clears Nukara's Farm vertically, but at 370% phone zoom (cam=700,455,3.7) 'the winged man's pool' still shoots a dotted leader far left of its pond to stack directly under 'the ruined cottage', 'Nukara's Farm' still sits across Forcetti Road from its farmhouse icon, the new 'the port near the Mountain of Fire' label is sliced dead-center by Book 1 and Book 2 routes at 258–413% phone zoom, Cloud's Book 2 air arc cuts through 'the pass of the War Way', and Book 1 routes cut across 'Glennidam' and 'Forcetti'."
+        },
+        {
+          "fault": "The Relief style shows zero shaded terrain relief and looks virtually identical to Parchment (94.7% of interior pixels identical within 2/255, differing only in label ink color and frame tint) because opaque flat vector polygons blanket the entire 1400x960 canvas, unlike model land sheets ('treasure-island', 'pirate-freedom') where Relief reveals topographic elevation shading. Blend translucent fills or relief-aware styling so the Relief style actually renders terrain shading.",
+          "now": "Unfixed: 94.6% of interior pixels in Relief remain identical to Parchment within 2/255 (94.3% exact), showing zero terrain hillshading or ocean bathymetry because opaque facet polygons still cover the entire 1400x960 canvas above the 190 KiB relief bitmap."
+        },
+        {
+          "fault": "Several graphic elements still read as flat vector clipart beside model maps ('treasure-island', 'pirate-freedom'): the rounded pale-blue coastal scallop blobs look like cut-out clouds overlapping the shore, the Mountain of Fire smoke plume clips across the top-right decorative border corner flourish and rises from a stark hexagonal rim atop a flat trapezoidal snowcap, and the Isle of Glas retains a flat brick-red dashed oval shoreline beneath a simultaneous eastern sunrise and western sunset rainbow band. Soften the coastal surf into natural engraved shorelines, keep the smoke plume inside the frame with gentler cone/crater transition, and refine the Isle of Glas beach and foliage to match The Wizard Ch. 22.",
+          "now": "Partially fixed: the Mountain of Fire smoke plume now stays cleanly inside the top-right border frame and the Isle of Glas drops its harsh dashed red oval for a smooth gem-sand beach and faceted green crest, but the stiff flat-white trapezoidal volcano snowcap with sawtooth snowline and pasted hexagonal crater rim, billowing flat coastal shallow bands, and simultaneous bold sunrise plus pastel rainbow sunset bands remain."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In 'The Wizard' ('Sir Able of the High Heart'), the final leg from 'the camp behind the river' (stop 65 at 1356,318) to 'the Greenflood' (stop 66 at 1268,588) routes Able ~450 units south across 'the country inland of the coast road' (59–61), around the coastal cliff road (56–58), and back up to the river mouth, creating confusing bidirectional arrows over the Ch. 38–39 campaign track. This contradicts The Wizard Ch. 40 (pp. 908–909), where Able, weak from blood loss and leaning on Disiri, falls twice walking slowly from the camp to the nearby riverbank at dawn and casts his old helm into the water there. Mend: route stop 65 -> 66 directly west (~60 units) from the camp to the adjacent upper Greenflood bank (or move the Ch. 40 riverbank stop beside the camp/fords).",
+          "where": "Right edge of Book 2 'Sir Able of the High Heart' overlay from 'the camp behind the river' (1356,318) south through 1370,520 and 1306,648 to 'the Greenflood' (1268,588)",
+          "misleads": true
+        },
+        {
+          "what": "Book 1 ocean voyages are mis-typed in passages.json: Pouk Badeye's three-year voyage on the Western Trader ('the sea three days out of Irringsmouth' -> 'the open sea', stops 3–5 -> 6) is drawn as mode:'portal' (dotted otherworld travel), which contradicts The Knight Ch. 28 because Pouk never enters Aelfrice or any portal; meanwhile the return voyage 'the port near the Mountain of Fire -> Sheerwall' (Sir Able L->O, Pouk Badeye 7–11->12) and all four ocean-crossing legs of 'From the sea to the ice' (stops 1->2->3->4->5) are typed mode:'land', drawing solid land tracks across the open western sea right beside dash-dot sea tracks (and skipping a harbor stop at Forcetti before riding Forcetti Road to Sheerwall, The Knight Ch. 31–32). Mend: set Pouk's voyage and the open-water legs of Book 1 routes/tours to mode:'sea', and break the Forcetti harbor landing cleanly onto land for Sheerwall.",
+          "where": "Western sea in Book 1 overlays ('Sir Able of the High Heart' L->O, 'Pouk Badeye' 3–5->6 and 7–11->12, 'From the sea to the ice' stops 1–5)",
+          "misleads": true
+        },
+        {
+          "what": "The Relief style still shows zero topographic hillshading or ocean bathymetry and remains virtually identical to Parchment (94.6% of interior pixels identical within 2/255, differing only in label ink/halos, hairline structure outlines, and the border frame) because opaque kind:'facet' polygons blanket the entire 1400x960 canvas over the underlying 190 KiB relief bitmap, unlike model land sheets ('treasure-island', 'pirate-freedom') and even 'coldfire' (which leaves the sea open to bathymetry). Mend: let the terrain and ocean relief layer show through in Relief style (translucent land/sea tints or relief-aware rendering for landScene background facets).",
+          "where": "Whole plate in Relief style (wizard-knight-mythgarthr-relief.png)",
+          "misleads": false
+        },
+        {
+          "what": "Zoomed phone and dynamic-overlay label collisions persist: at 370% phone zoom (cam=700,455,3.7) 'the winged man's pool' projects a long dotted leader far left of its blue oval pond to stack directly underneath 'the ruined cottage' (almost touching its descenders and detached above Glennidam), while 'Nukara's Farm' sits across Forcetti Road under Sheerwall's moat instead of beside its yellow farmhouse on the left of the road; at 258–413% phone zoom the new 'the port near the Mountain of Fire' label is sliced dead-center by both the Book 1 volcano climb and Book 2 coastal road routes; and at overview zoom Cloud's Book 2 air arc cuts across 'the pass of the War Way', stop 66 cuts across 'the Greenflood', and Book 1 tracks slash through 'Glennidam' and 'Forcetti'. Mend: align 'the ruined cottage' pin onto its cottage icon and place its label above, anchor 'the winged man's pool' to the right or below-right of the blue pond, move 'Nukara's Farm' pin/label left of Forcetti Road beside the farmhouse, shift 'the port near the Mountain of Fire' label clear of both tracks (e.g. seaward/left into the bay), and nudge route control points clear of resting names.",
+          "where": "Central forest (654,386–734,412), Nukara's Farm/Forcetti (752,528–836,590), port near Mountain of Fire (1054,668), the pass of the War Way (398,287), Glennidam (614,466), and the Greenflood (1268,588)",
+          "misleads": false
+        },
+        {
+          "what": "Several prominent motifs still read as stiff paper-cutout vector art compared with 'treasure-island' and 'pirate-freedom': the Mountain of Fire snowcap is a stark flat-white trapezoid with sharp sawtooth bottom teeth and an abrupt flat hexagonal polygon pasted on top for the crater rim; the pale-blue coastal shallow contours billow around rounded U-shaped bays like cut-out wave bands; bright pastel rainbow sunset stripes at bottom center compete with the huge radiating golden sunrise directly opposite at top center; and the stone manticore at Goldenlawn reads like a cartoon circle-face at zoom. Mend: grade the volcano snowline and crater lip with engraved shading, refine coastal depth bands to follow engraved shoreline contour lines, soften the western sunset near the Isle of Glas into a quiet atmospheric dusk wash, and carve the manticore head in weathered relief matching the stone Griffin.",
+          "where": "Mountain of Fire cone/crater (1060–1180, 310–580), coastline shallows (14–1380, 620–780), bottom-center sea sunset (420–980, 840–946), and Goldenlawn manticore (852, 326)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wizard-knight-mythgarthr-parchment.png": "6be969b10e91e66f",
+        "wizard-knight-mythgarthr-parchment-nw.png": "44830dc7a139c124",
+        "wizard-knight-mythgarthr-parchment-ne.png": "8f70f9eb404ffed0",
+        "wizard-knight-mythgarthr-parchment-sw.png": "9461bfd78c8999b6",
+        "wizard-knight-mythgarthr-parchment-se.png": "d51bf020fa040a45",
+        "wizard-knight-mythgarthr-parchment-crop-520-200-520-420.png": "d5f4bf45e37eaab0",
+        "wizard-knight-mythgarthr-parchment-crop-0-120-560-480.png": "d2c56235e5ef6d86",
+        "wizard-knight-mythgarthr-parchment-crop-820-160-580-680.png": "30565bb3c59e820e",
+        "wizard-knight-mythgarthr-relief.png": "c3a63065623851b0",
+        "wizard-knight-mythgarthr-relief-crop-520-200-520-420.png": "b039446b51fa99db",
+        "wizard-knight-mythgarthr-relief-crop-0-120-560-480.png": "b0afb9fbdace1073",
+        "wizard-knight-mythgarthr-relief-crop-820-160-580-680.png": "b36bf3310d74ff48",
+        "wizard-knight-mythgarthr-ink.png": "9b6160c42b47119d",
+        "wizard-knight-mythgarthr-ink-crop-520-200-520-420.png": "2153efb8c5c67304",
+        "wizard-knight-mythgarthr-ink-crop-0-120-560-480.png": "96de5382168761eb",
+        "wizard-knight-mythgarthr-ink-crop-820-160-580-680.png": "3b27f0fe0effd098",
+        "wizard-knight-mythgarthr-reader-desktop.png": "6a3b1c9eb9ec2380",
+        "wizard-knight-mythgarthr-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "c6ddde51e7ad6c90",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "c98d0a6e93e61551",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-pouk-badeye.png": "edaa93ebb54a8d69",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "e712891a7ee9e43c",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-toug.png": "4665d8cda5c2a825",
+        "wizard-knight-mythgarthr-reader-desktop-cam-700-455-3-7.png": "8db45806c37dbce7",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice-1.png": "0aaf58630d2a5ed1",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice-4.png": "479776a16e77fab3",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-ice-to-the-fire.png": "ce1f51830c004bc4",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-knight-who-holds-the-pass.png": "52f72c57921241cd",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-war-with-the-Black-Caan.png": "0a5ebf2039749a6a",
+        "wizard-knight-mythgarthr-reader-phone.png": "a4e68420aad111de",
+        "wizard-knight-mythgarthr-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "33f78de55c5b6766",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "79bf4ac053652f02",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-pouk-badeye.png": "eacdf212d9288531",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "e2c9175af82c3ffa",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-toug.png": "715db4a102d8312a",
+        "wizard-knight-mythgarthr-reader-phone-cam-700-455-3-7.png": "3fb3608876359dde",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice-1.png": "09cd6bd2a28155b1",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice-4.png": "b41cd42eccd5888e",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-ice-to-the-fire.png": "6e73df2cf0acffe5",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-knight-who-holds-the-pass.png": "854caa5ff0ca5e78",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-war-with-the-Black-Caan.png": "ebc9adb9aafab96e"
+      }
+    },
+    {
+      "round": 12,
+      "picture": "edf6309716c461d7",
+      "words": "384a779213c34886",
+      "maker": "Eleanor",
+      "judge": "Rosa",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In 'The Wizard' ('Sir Able of the High Heart'), the final leg from 'the camp behind the river' (stop 65 at 1356,318) to 'the Greenflood' (stop 66 at 1268,588) routes Able ~450 units south across 'the country inland of the coast road' (59–61), around the coastal cliff road (56–58), and back up to the river mouth, creating confusing bidirectional arrows over the Ch. 38–39 campaign track. This contradicts The Wizard Ch. 40 (pp. 908–909), where Able, weak from blood loss and leaning on Disiri, falls twice walking slowly from the camp to the nearby riverbank at dawn and casts his old helm into the water there. Mend: route stop 65 -> 66 directly west (~60 units) from the camp to the adjacent upper Greenflood bank (or move the Ch. 40 riverbank stop beside the camp/fords).",
+          "now": "Mended cleanly: 'the camp behind the river' now sits at 1332,532 beside the west crossing, and stop 65 -> 66 walks directly west-southwest via 1296,558 to 'the Greenflood' bank at 1260,578 with zero southward detour or backtracking, matching The Wizard Ch. 40, p. 909."
+        },
+        {
+          "fault": "Book 1 ocean voyages are mis-typed in passages.json: Pouk Badeye's three-year voyage on the Western Trader ('the sea three days out of Irringsmouth' -> 'the open sea', stops 3–5 -> 6) is drawn as mode:'portal' (dotted otherworld travel), which contradicts The Knight Ch. 28 because Pouk never enters Aelfrice or any portal; meanwhile the return voyage 'the port near the Mountain of Fire -> Sheerwall' (Sir Able L->O, Pouk Badeye 7–11->12) and all four ocean-crossing legs of 'From the sea to the ice' (stops 1->2->3->4->5) are typed mode:'land', drawing solid land tracks across the open western sea right beside dash-dot sea tracks (and skipping a harbor stop at Forcetti before riding Forcetti Road to Sheerwall, The Knight Ch. 31–32). Mend: set Pouk's voyage and the open-water legs of Book 1 routes/tours to mode:'sea', and break the Forcetti harbor landing cleanly onto land for Sheerwall.",
+          "now": "Mended cleanly: Pouk Badeye's three-year voyage ('the sea three days out of Irringsmouth' -> 'the open sea') and the return sail ('the port near the Mountain of Fire' -> 'Forcetti') are now typed mode:'sea' and render as clean dash-dot ocean tracks, both Able and Pouk land at Forcetti harbor (with authored Ch. 31 visits) before riding mode:'land' up Forcetti Road to Sheerwall, and the four ocean/coastal jumps of 'From the sea to the ice' use clean narrative breaks with zero land tracks crossing open sea."
+        },
+        {
+          "fault": "The Relief style still shows zero topographic hillshading or ocean bathymetry and remains virtually identical to Parchment (94.6% of interior pixels identical within 2/255, differing only in label ink/halos, hairline structure outlines, and the border frame) because opaque kind:'facet' polygons blanket the entire 1400x960 canvas over the underlying 190 KiB relief bitmap, unlike model land sheets ('treasure-island', 'pirate-freedom') and even 'coldfire' (which leaves the sea open to bathymetry). Mend: let the terrain and ocean relief layer show through in Relief style (translucent land/sea tints or relief-aware rendering for landScene background facets).",
+          "now": "Mended cleanly: Relief style now reveals genuine shaded-relief topography across Jotunland, Celidon, the desert, and the southern borderlands plus blue coastal bathymetry and stepped shelf contours across the western sea (56.2% of interior pixels differ by >10 RGB levels from Parchment, down from 94.6% identical in Round 11)."
+        },
+        {
+          "fault": "Zoomed phone and dynamic-overlay label collisions persist: at 370% phone zoom (cam=700,455,3.7) 'the winged man's pool' projects a long dotted leader far left of its blue oval pond to stack directly underneath 'the ruined cottage' (almost touching its descenders and detached above Glennidam), while 'Nukara's Farm' sits across Forcetti Road under Sheerwall's moat instead of beside its yellow farmhouse on the left of the road; at 258–413% phone zoom the new 'the port near the Mountain of Fire' label is sliced dead-center by both the Book 1 volcano climb and Book 2 coastal road routes; and at overview zoom Cloud's Book 2 air arc cuts across 'the pass of the War Way', stop 66 cuts across 'the Greenflood', and Book 1 tracks slash through 'Glennidam' and 'Forcetti'. Mend: align 'the ruined cottage' pin onto its cottage icon and place its label above, anchor 'the winged man's pool' to the right or below-right of the blue pond, move 'Nukara's Farm' pin/label left of Forcetti Road beside the farmhouse, shift 'the port near the Mountain of Fire' label clear of both tracks (e.g. seaward/left into the bay), and nudge route control points clear of resting names.",
+          "now": "Mended cleanly across every key collision: at 370% zoom (cam=700,455,3.7), 'the winged man’s pool' anchors cleanly beside its blue pond and 'Nukara’s Farm' sits directly on its yellow farmhouse left of Forcetti Road; at 350–413% zoom, 'the port near the Mountain of Fire' sits seaward in the bay with a short dotted leader completely clear of both Book 1 and Book 2 tracks; 'Forcetti', 'Sheerwall', 'Kingsdoom', and 'the Greenflood' all clear dynamic routes. Only tiny non-obscuring overview grazes remain at 'Glennidam', 'Bold Berthold’s Hut', and the trailing 'y' of 'the pass of the War Way'."
+        },
+        {
+          "fault": "Several prominent motifs still read as stiff paper-cutout vector art compared with 'treasure-island' and 'pirate-freedom': the Mountain of Fire snowcap is a stark flat-white trapezoid with sharp sawtooth bottom teeth and an abrupt flat hexagonal polygon pasted on top for the crater rim; the pale-blue coastal shallow contours billow around rounded U-shaped bays like cut-out wave bands; bright pastel rainbow sunset stripes at bottom center compete with the huge radiating golden sunrise directly opposite at top center; and the stone manticore at Goldenlawn reads like a cartoon circle-face at zoom. Mend: grade the volcano snowline and crater lip with engraved shading, refine coastal depth bands to follow engraved shoreline contour lines, soften the western sunset near the Isle of Glas into a quiet atmospheric dusk wash, and carve the manticore head in weathered relief matching the stone Griffin.",
+          "now": "Substantially mended: the billowing coastal scallop blobs are replaced by refined engraved shoreline contours (Parchment/Ink) and stepped bathymetry (Relief); the bright rainbow sunset stripes are replaced by a quiet warm atmospheric dusk wash and subtle golden water shimmer left of the Isle of Glas; Goldenlawn’s stone manticore is recarved in faceted weathered stone matching the stone Griffin; and the Mountain of Fire cone and snowcap now carry multi-facet directional shading and a recessed fiery crater rim (only the four-tooth angular snowline remains slightly geometric at high zoom)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "At 250–350% zoom, the Mountain of Fire snowline still uses a sharp four-tooth angular zigzag atop a smooth geometric cone, and in Relief style faint straight edges of the translucent southern biome wash show near the top-right horizon behind the volcano; softer organic transitions would bring the volcanic south closer to the engraved delicacy of the coastline.",
+          "where": "Mountain of Fire upper cone (1060–1180, 310–520) and top-right horizon in Relief style (1080–1370, 212)",
+          "misleads": false
+        },
+        {
+          "what": "At overview zoom, dense Book 1 forest tracks lightly graze the trailing letters of 'Glennidam' and 'Bold Berthold’s Hut' and the Book 2 air arc brushes the final 'y' of 'the pass of the War Way'; at 370% phone zoom, 'the ruined cottage' shifts left over the dark mouth of the outlaws’ cave instead of sitting above its cottage icon as on desktop. All labels stay legible with strong halos, and small control-point or anchor nudges would clear them cleanly.",
+          "where": "Central forest at 'Glennidam' (624,466), 'Bold Berthold’s Hut' (712,564), 'the ruined cottage' (654,386), and 'the pass of the War Way' (372,287)",
+          "misleads": false
+        },
+        {
+          "what": "The lower-right sea quadrant south-west of the Mountain of Fire and Greenflood is broad quiet open water, which review.js notes as bare ground (4 of 35 cells); it preserves breathing room for the coast and sea voyages rather than crowding the plate.",
+          "where": "Lower-right western sea (1000,768–1400,960)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "wizard-knight-mythgarthr-parchment.png": "4488249cba5fb88e",
+        "wizard-knight-mythgarthr-parchment-nw.png": "55e32baeb0a10154",
+        "wizard-knight-mythgarthr-parchment-ne.png": "614f02f9d2e9d452",
+        "wizard-knight-mythgarthr-parchment-sw.png": "b39056978b0ef287",
+        "wizard-knight-mythgarthr-parchment-se.png": "9642e27c108610b7",
+        "wizard-knight-mythgarthr-parchment-crop-520-200-520-420.png": "e322a6ada372c411",
+        "wizard-knight-mythgarthr-parchment-crop-0-120-560-480.png": "6f21e3f4f7a9390f",
+        "wizard-knight-mythgarthr-parchment-crop-820-160-580-680.png": "1cea2a2f77903306",
+        "wizard-knight-mythgarthr-relief.png": "eaa2fee61edfc640",
+        "wizard-knight-mythgarthr-relief-crop-520-200-520-420.png": "5bf664f3fde62245",
+        "wizard-knight-mythgarthr-relief-crop-0-120-560-480.png": "f83ee908131fc6aa",
+        "wizard-knight-mythgarthr-relief-crop-820-160-580-680.png": "c19beec8aa841e73",
+        "wizard-knight-mythgarthr-ink.png": "c51f938b3ac3d4cd",
+        "wizard-knight-mythgarthr-ink-crop-520-200-520-420.png": "7f5294816ca364ad",
+        "wizard-knight-mythgarthr-ink-crop-0-120-560-480.png": "ae177e410c901f0b",
+        "wizard-knight-mythgarthr-ink-crop-820-160-580-680.png": "cac59c3c6db85e37",
+        "wizard-knight-mythgarthr-reader-desktop.png": "ff8a550dd49a9866",
+        "wizard-knight-mythgarthr-reader-desktop-journey-Sir-Able-of-the-High-Heart.png": "8cfb92f3e3c853bc",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "c599f20fb5d26990",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-pouk-badeye.png": "f2381d45ddead701",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "15166f4ea79d649c",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-toug.png": "9ace4f7215be6d1e",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice.png": "5e8e0d6771ba870b",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-sea-to-the-ice-4.png": "10decd6b2550301d",
+        "wizard-knight-mythgarthr-reader-desktop-journey-From-the-ice-to-the-fire.png": "f8588a137326729d",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-knight-who-holds-the-pass.png": "7cdab1f7f48dc050",
+        "wizard-knight-mythgarthr-reader-desktop-journey-The-war-with-the-Black-Caan.png": "c54f1c88a663e091",
+        "wizard-knight-mythgarthr-reader-desktop-cam-700-455-3-7.png": "16d79a3928f8b370",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Knight-journey-sir-able-of-the-high-heart-cam-10.png": "71214fb342b764a6",
+        "wizard-knight-mythgarthr-reader-desktop-volumes-The-Wizard-journey-sir-able-of-the-high-heart-cam-12.png": "f9406ec032c93a02",
+        "wizard-knight-mythgarthr-reader-phone.png": "c81b6f8ccaf6672a",
+        "wizard-knight-mythgarthr-reader-phone-journey-Sir-Able-of-the-High-Heart.png": "a0a4d5018290049a",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-bold-b.png": "18bee374325de8aa",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-pouk-badeye.png": "56b2c42bb00affde",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart.png": "fc5a6a01e9d96c73",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-toug.png": "3ceb746efc7ecaa7",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice.png": "89db31a43de486a3",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-sea-to-the-ice-4.png": "5ba7558c16b9ccd2",
+        "wizard-knight-mythgarthr-reader-phone-journey-From-the-ice-to-the-fire.png": "108c59a20551f02c",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-knight-who-holds-the-pass.png": "8ff187f71aac5ba5",
+        "wizard-knight-mythgarthr-reader-phone-journey-The-war-with-the-Black-Caan.png": "3d5f69ccf5f81c12",
+        "wizard-knight-mythgarthr-reader-phone-cam-700-455-3-7.png": "449386f37c1e3432",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-cam-10.png": "44fabf26fc796222",
+        "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart-cam-12.png": "c561fd101d850887"
+      }
     }
   ]
 }

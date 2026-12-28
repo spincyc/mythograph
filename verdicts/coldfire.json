@@ -226,6 +226,378 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 9,
+      "picture": "ecfe09adecaef148",
+      "words": "6d5bca812b275819",
+      "maker": "David",
+      "judge": "Henry",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 5,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Dynamic passages create severe false detours and send ships over land: routing through the central 'The Serpent Straits' point (648, 509) makes Damien Vryce and Gerald Tarrant (Black Sun Rising) shoot ~260 units east from Kale into mid-strait and hairpin 180 degrees back to Kale before sailing to Morgot, and makes Tarrant detour ~260 units west from the Canopy (908, 506) to (648, 509) and back before landing on the rakhland shore. In Crown of Shadows, Damien's Shaitan to Black Ridge to tunnel leg zig-zags east to (820, 96), hairpins southwest to (712, 120), and hairpins east again before heading west. In addition, 14 composite passages tagged mode 'sea' sail 100-776 units across solid land (for example The plains of the rakhlands to Faraday and Faraday to Jaggonath cross 398 units overland between Sattin and Faraday as sea). Route crossings along direct sea waypoints, remove the Black Ridge hairpin, and split sea vs. land modes cleanly (or use break where travel is unshown).",
+          "where": "passages.json and live reader overlays (Damien Vryce, Gerald Tarrant, Into the black and round to the east, Andrys Tarrant, and multi-character overlay across the Serpent Straits, northern continent, and Black Ridge)",
+          "misleads": true
+        },
+        {
+          "what": "The House of Storms is drawn as a bright pastel white-and-lavender faceted cut gemstone with a flat yellow cartoon lightning bolt and dark cloud blob. This contradicts Black Sun Rising Ch. 40 (para 57, 62) and Ch. 43 (para 78), which describe a windowless, ice-slick polished black six-sided basalt obelisk that widens as it rises ('a gleaming black chancre on the white landscape'). Redraw it as a dark six-sided widening basalt monolith beneath subtle storm weather matching the nocturnal engraved style (note: the commission brief also misled here by calling it 'a cut jewel').",
+          "where": "SE quarter (coldfire-parchment-se.png), The House of Storms (1190, 632)",
+          "misleads": true
+        },
+        {
+          "what": "The River Lethe begins abruptly in flat ground near the Black Ridge foothills (470, 108) and runs southeast to Sattin without ever touching or entering the Forbidden Forest or Hunter's mountain. This contradicts both Crown of Shadows Ch. 42 (para 11-14, where the Patriarch wades mountain drainage a stone's throw from the Hunter's mountain as the water flows into the Forest proper) and this sheet's own places.json note ('flows into the Forest... near the Hunter's mountain'), sending the Church's army 230 units northeast out of the Forest to the Black Ridge foothills. Moreover, The Lethe has no resting label (unlike The Stekkis and The Achron), hiding its name behind minZoom 2 at (506, 128). Connect the Lethe to the Forest and Hunter's mountain flank and label it along the Raksha Valley at rest.",
+          "where": "NW-NE quarters (coldfire-parchment-nw.png, coldfire-parchment-ne.png), land.json river Lethe (470, 108 to 907, 452) and places.json (506, 128)",
+          "misleads": true
+        },
+        {
+          "what": "The top-right key mismatches the Rakhlands and omits the three red fault lines: it depicts 'Broken inside the Canopy' as a dashed blue wavy stroke, yet inside the Canopy the broken Earth-fae threads are drawn as faint solid thin blue arcs (nearly invisible at 1x zoom), while three bright jagged crimson lines radiating from the House of Storms (the three tectonic plate boundaries of Black Sun Rising Ch. 30) have no legend entry at all, leading readers to misread them or find them unexplained. Add a key entry for the tectonic faults, match the broken currents inside the Canopy to the dashed key stroke at legible contrast, and move the key box clear of the NE corner border ornament.",
+          "where": "NE quarter key (1180-1360, 40-95) and SE quarter Rakhlands (800-1260, 560-900)",
+          "misleads": true
+        },
+        {
+          "what": "The Stekkis splits into three arms near the straits, sending a branch straight to Seth while its main stem reaches the sea east of Kale, contradicting Black Sun Rising Ch. 19 (para 8, where the Stekkis empties at Kale) and Crown of Shadows Ch. 29 (where Seth is a separate port east of the river). Meanwhile The city of Merentha sits right beside the coast instead of left inland ('high and dry' after the river shifted five centuries ago, Crown of Shadows Ch. 24 para 13), and the old riverbed linking it to the Stekkis reads as an unlabelled dark thorny/dotted band cutting across land and currents. Bring the Stekkis mouth cleanly to Kale, set Merentha inland, and render and label the dry bed plainly or remove the ambiguous stippled band.",
+          "where": "SW quarter (coldfire-parchment-sw.png), Stekkis mouth (386-505, 586-650) and Merentha-Stekkis band (145-475, 646-723)",
+          "misleads": true
+        },
+        {
+          "what": "Dynamic single- and multi-character route overlays blend into the glowing cyan Earth-fae currents and into each other: in the live reader Damien Vryce renders in muted sea-teal and Gerald Tarrant in pale ice-blue, making both hard to trace over the bright cyan currents and hard to distinguish when layered together (Damien's warm gold tint #ffc24d is overridden because atlas/journeys.js suppresses route.tint whenever c.dark is true). Ensure warm gold and distinct high-contrast route colors survive on nocturnal night maps so dynamic character paths stand out unmistakably over the cyan currents.",
+          "where": "Live reader desktop and phone with Damien Vryce, Gerald Tarrant, and damien-vryce,gerald-tarrant selected",
+          "misleads": false
+        },
+        {
+          "what": "Several labels and frame edges crowd or collide: at rest The Worldsend Mountains runs vertically directly over the icy Canopy curtain and mountain slopes, The Canopy label floats ~70 units inside the southern Rakhlands away from the shimmering curtain, the Canopy wall clips the bottom sheet border (y ~ 940), and THE NORTH / C. S. Friedman crowds the northwest coast edge. At zoomed reader views (2.8x-4x), The trade road to Kale cuts vertically through Jaggonath's spires and crosses The daes dotted leader, The north road cuts across the cyan vortex bands, and The farmhouse west of the Forest crosses an Earth-fae current.",
+          "where": "NW title (104-215, 60-190), SE Canopy (722, 764; 878, 862; bottom border y ~ 940), and zoomed SW/NW reader views",
+          "misleads": false
+        },
+        {
+          "what": "In monochrome Ink style, land and sea collapse into similar mid-greys, the three crimson fault lines turn into dark grey ribbons resembling rivers or roads, and the broken currents inside the Canopy nearly vanish. Across parchment and relief, the northeast plain between the Black Ridge and Faraday is a wide monotonous dark void crossed by abruptly terminating thin blue threads, and the southern ranges use repetitive uniform geometric triangle peaks that look mechanical beside the craggy Black Ridge.",
+          "where": "coldfire-ink.png whole plate; NE plain (850-1300, 150-360); SW/SE ranges (Divider Mountains, Worldsend Mountains, eastern rakhland peaks)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-parchment.png": "6976ba635726a55f",
+        "coldfire-parchment-nw.png": "1b1d3c6a03093b4b",
+        "coldfire-parchment-ne.png": "f0f65d30c0e4c89f",
+        "coldfire-parchment-sw.png": "0f4b84bb6bd0628a",
+        "coldfire-parchment-se.png": "72c31cb0c7787af9",
+        "coldfire-relief.png": "a7e93db3bb4bad46",
+        "coldfire-ink.png": "d28c387f8ede09f2",
+        "coldfire-reader-desktop.png": "013001e4fbfb075c",
+        "coldfire-reader-desktop-journey-Damien-Vryce.png": "43e9194dc4b07b66",
+        "coldfire-reader-desktop-journey-Gerald-Tarrant.png": "ef5e73ead9ec262c",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce-gerald-tarrant.png": "be3d3c73a68eeaa7",
+        "coldfire-reader-desktop-journey-Into-the-black-and-round-to-the-east.png": "20b63647e8d6d079",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire.png": "b0f01b50212725be",
+        "coldfire-reader-desktop-journey-The-first-night-in-the-wood.png": "77c53068d5ba1470",
+        "coldfire-reader-desktop-journey-Eighty-seven-against-the-Forest.png": "0194c8f0bfdd9fa3",
+        "coldfire-reader-phone.png": "4bc843729a832ae2",
+        "coldfire-reader-phone-journey-Damien-Vryce.png": "93723eb81cd7cb2c",
+        "coldfire-reader-phone-journey-Gerald-Tarrant.png": "a21b79224c76d41d",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce-gerald-tarrant.png": "65f2d48f0dca56be",
+        "coldfire-reader-phone-journey-Into-the-black-and-round-to-the-east.png": "7de44a6375febdc6",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire.png": "5b59131666245a36",
+        "coldfire-reader-phone-journey-The-first-night-in-the-wood.png": "c5ffbccf7f3db9b0",
+        "coldfire-reader-phone-journey-Eighty-seven-against-the-Forest.png": "372d65ec19ec8068"
+      }
+    },
+    {
+      "round": 10,
+      "picture": "11052080683fcd2f",
+      "words": "4fab95b5aa540323",
+      "maker": "David",
+      "judge": "Leo",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "Dynamic passages create severe false detours and send ships over land: routing through the central 'The Serpent Straits' point (648, 509) makes Damien Vryce and Gerald Tarrant (Black Sun Rising) shoot ~260 units east from Kale into mid-strait and hairpin 180 degrees back to Kale before sailing to Morgot, and makes Tarrant detour ~260 units west from the Canopy (908, 506) to (648, 509) and back before landing on the rakhland shore. In Crown of Shadows, Damien's Shaitan to Black Ridge to tunnel leg zig-zags east to (820, 96), hairpins southwest to (712, 120), and hairpins east again before heading west. In addition, 14 composite passages tagged mode 'sea' sail 100-776 units across solid land (for example The plains of the rakhlands to Faraday and Faraday to Jaggonath cross 398 units overland between Sattin and Faraday as sea). Route crossings along direct sea waypoints, remove the Black Ridge hairpin, and split sea vs. land modes cleanly (or use break where travel is unshown).",
+          "now": "Partially fixed: the 260-unit mid-strait detours and Damien's Black Ridge zig-zag are gone, and zero sea passages cross land. However, all 14 composite passages were simply flipped to mode 'land' so land routes now march 32-572 units across open sea (e.g. Tarrant's 572u crossing via Morgot and Damien's 428u crossing from Sattin to Seth), and The tunnel from the keep to Shaitan's valley -> Black Ridge Pass still creates a 176-degree hairpin overshoot at (634, 100)."
+        },
+        {
+          "fault": "The House of Storms is drawn as a bright pastel white-and-lavender faceted cut gemstone with a flat yellow cartoon lightning bolt and dark cloud blob. This contradicts Black Sun Rising Ch. 40 (para 57, 62) and Ch. 43 (para 78), which describe a windowless, ice-slick polished black six-sided basalt obelisk that widens as it rises ('a gleaming black chancre on the white landscape'). Redraw it as a dark six-sided widening basalt monolith beneath subtle storm weather matching the nocturnal engraved style (note: the commission brief also misled here by calling it 'a cut jewel').",
+          "now": "Fixed: redrawn as a dark, windowless, faceted widening basalt monolith under a subtle dark storm shadow over the three crimson tectonic faults, matching Black Sun Rising Ch. 40 and Ch. 43."
+        },
+        {
+          "fault": "The River Lethe begins abruptly in flat ground near the Black Ridge foothills (470, 108) and runs southeast to Sattin without ever touching or entering the Forbidden Forest or Hunter's mountain. This contradicts both Crown of Shadows Ch. 42 (para 11-14, where the Patriarch wades mountain drainage a stone's throw from the Hunter's mountain as the water flows into the Forest proper) and this sheet's own places.json note ('flows into the Forest... near the Hunter's mountain'), sending the Church's army 230 units northeast out of the Forest to the Black Ridge foothills. Moreover, The Lethe has no resting label (unlike The Stekkis and The Achron), hiding its name behind minZoom 2 at (506, 128). Connect the Lethe to the Forest and Hunter's mountain flank and label it along the Raksha Valley at rest.",
+          "now": "Partially fixed: The Lethe is now labelled at rest along the Raksha Valley and its polygon data extends to (421, 212), but geography.json draws the opaque dark Forest disc (struct 35, extending to x=508) on top of it, so the visible river still cuts off abruptly in flat ground at (508, 267) outside the Forest, leaving Stop 7 (476, 264) stranded in dry black ground ~110 units from the Hunter's mountain."
+        },
+        {
+          "fault": "The top-right key mismatches the Rakhlands and omits the three red fault lines: it depicts 'Broken inside the Canopy' as a dashed blue wavy stroke, yet inside the Canopy the broken Earth-fae threads are drawn as faint solid thin blue arcs (nearly invisible at 1x zoom), while three bright jagged crimson lines radiating from the House of Storms (the three tectonic plate boundaries of Black Sun Rising Ch. 30) have no legend entry at all, leading readers to misread them or find them unexplained. Add a key entry for the tectonic faults, match the broken currents inside the Canopy to the dashed key stroke at legible contrast, and move the key box clear of the NE corner border ornament.",
+          "now": "Fixed: the top-right key sits cleanly clear of the NE corner ornament with all three entries (Earth-fae, Broken inside the Canopy, Tectonic faults), and broken currents inside the Canopy now render as clear dashed cyan arcs matching the key."
+        },
+        {
+          "fault": "The Stekkis splits into three arms near the straits, sending a branch straight to Seth while its main stem reaches the sea east of Kale, contradicting Black Sun Rising Ch. 19 (para 8, where the Stekkis empties at Kale) and Crown of Shadows Ch. 29 (where Seth is a separate port east of the river). Meanwhile The city of Merentha sits right beside the coast instead of left inland ('high and dry' after the river shifted five centuries ago, Crown of Shadows Ch. 24 para 13), and the old riverbed linking it to the Stekkis reads as an unlabelled dark thorny/dotted band cutting across land and currents. Bring the Stekkis mouth cleanly to Kale, set Merentha inland, and render and label the dry bed plainly or remove the ambiguous stippled band.",
+          "now": "Not fixed: the Stekkis main stem still meets the straits east of Kale at (448, 586) with a forked northeast arm (struct 30) pointing toward Seth at (470, 586); The city of Merentha label floats out in the open sea at (118, 618) above a near-coastal town cluster (164, 682) joined to the sea and Stekkis by an unlabelled dark double-edged band."
+        },
+        {
+          "fault": "Dynamic single- and multi-character route overlays blend into the glowing cyan Earth-fae currents and into each other: in the live reader Damien Vryce renders in muted sea-teal and Gerald Tarrant in pale ice-blue, making both hard to trace over the bright cyan currents and hard to distinguish when layered together (Damien's warm gold tint #ffc24d is overridden because atlas/journeys.js suppresses route.tint whenever c.dark is true). Ensure warm gold and distinct high-contrast route colors survive on nocturnal night maps so dynamic character paths stand out unmistakably over the cyan currents.",
+          "now": "Partially fixed: Damien Vryce's warm gold (#ffc24d) and The road to the mountain of fire's coral-orange (#ff8a5c) now survive on the dark plate and separate clearly from each other and the cyan currents. However, Gerald Tarrant's tint remains #8fd6f7, the exact same cyan hue as the Earth-fae currents, so his solo path blends into the glowing currents, Canopy dashes, and teal straits."
+        },
+        {
+          "fault": "Several labels and frame edges crowd or collide: at rest The Worldsend Mountains runs vertically directly over the icy Canopy curtain and mountain slopes, The Canopy label floats ~70 units inside the southern Rakhlands away from the shimmering curtain, the Canopy wall clips the bottom sheet border (y ~ 940), and THE NORTH / C. S. Friedman crowds the northwest coast edge. At zoomed reader views (2.8x-4x), The trade road to Kale cuts vertically through Jaggonath's spires and crosses The daes dotted leader, The north road cuts across the cyan vortex bands, and The farmhouse west of the Forest crosses an Earth-fae current.",
+          "now": "Partially fixed: at rest The Worldsend Mountains, The Canopy, the bottom Canopy border margin, and the NW title coast clearance are all fixed. However, the zoomed reader collisions remain: The trade road to Kale still cuts through Briand and crosses The daes dotted leader, The north road still cuts vertically across four cyan vortex bands, and The farmhouse west of the Forest still crosses an Earth-fae current; in addition, the dark italic subtitle sits low-contrast on teal water, and zoomed labels Gastine Pass, Asmody, and Hade are barely legible."
+        },
+        {
+          "fault": "In monochrome Ink style, land and sea collapse into similar mid-greys, the three crimson fault lines turn into dark grey ribbons resembling rivers or roads, and the broken currents inside the Canopy nearly vanish. Across parchment and relief, the northeast plain between the Black Ridge and Faraday is a wide monotonous dark void crossed by abruptly terminating thin blue threads, and the southern ranges use repetitive uniform geometric triangle peaks that look mechanical beside the craggy Black Ridge.",
+          "now": "Partially fixed: broken Canopy currents are now clearly legible white dashes in Ink. However, Ink land and sea remain close mid-greys with white-cored faults resembling rivers/roads, the NE plain between Black Ridge and Faraday still ends blue fae threads abruptly in empty dark ground, and the southern ranges (Dividers, Worldsend, eastern Rakhlands) still use repetitive uniform geometric triangle cones."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The River Lethe is visually clipped off at (508, 267) by the opaque dark Forest underlay disc (struct 35 drawn after struct 31-32), so the river stops abruptly in open ground outside the Forbidden Forest rather than entering the Forest near the Hunter's mountain. In Crown of Shadows tours (Stop 7 of Eighty-seven against the Forest), the marker for The Lethe at (476, 264) sits in blank dark earth with no visible water, contradicting Crown of Shadows Ch. 42 (para 11-14) and the sheet's own places.json note. Draw the Lethe above the Forest underlay disc so it visibly reaches the Hunter's mountain flank past Stop 7.",
+          "where": "Northern continent, east edge of the Forbidden Forest vortex (x 420-515, y 210-280), all plate styles and Crown of Shadows reader tours",
+          "misleads": true
+        },
+        {
+          "what": "The Stekkis River still empties east of Kale at (448, 586) with a Y-fork (struct 30) sending a northeast branch toward Seth (470, 586), contradicting Black Sun Rising Ch. 19 (para 8, river empties at Kale) and Crown of Shadows Ch. 29 (Seth is a separate eastern port). Meanwhile, The city of Merentha label floats out in the open sea at (118, 618) above a near-coastal town cluster (164, 682) joined to both the coast and the Stekkis by an unlabelled dark double-lined channel, contradicting Crown of Shadows Ch. 24 (para 13, left inland 'high and dry' after the river shifted). Remove the Seth fork, bring the Stekkis mouth into Kale, place Merentha and its label clearly inland, and either label the dry riverbed at zoom or remove the ambiguous dark band.",
+          "where": "Southwest coast between Merentha, Kale, and Seth (x 100-510, y 570-730)",
+          "misleads": true
+        },
+        {
+          "what": "Fourteen composite passages tagged mode 'land' march 32-572 units across open water of the Serpent Straits (notably Gerald Tarrant's return from The plains of the rakhlands to The Hunter's keep crossing 572 units of open sea via Morgot Island, and Damien Vryce's Crown of Shadows Faraday -> Jaggonath leg cutting overland to Sattin and 428 units diagonally across open sea to Seth), contradicting the map's own coastlines and travel modes. In addition, The tunnel from the keep to Shaitan's valley -> Black Ridge Pass (mode 'portal' in The road to the mountain of fire) shoots east past Black Ridge Pass to (634, 100) and makes a 176-degree hairpin back to (600, 134), misrepresenting Damien's post-tunnel return via the keep and Lethe. Split sea vs. land passages at ports (or use break for unshown off-page jumps) and remove the Shaitan valley hairpin.",
+          "where": "Dynamic passages across the Serpent Straits and Black Ridge Pass / Shaitan's valley (desktop and phone reader tours)",
+          "misleads": true
+        },
+        {
+          "what": "Gerald Tarrant's dynamic route uses tint #8fd6f7, the exact same cyan hue as the glowing Earth-fae currents, so in single-character view (especially dimmed future legs) his route merges into the fae threads along Kale-Morgot-Mordreth-Sheva-Sattin, the dashed broken currents inside the Canopy, and the teal Serpent Straits. Change Gerald Tarrant's route tint to a distinct non-cyan high-contrast color (such as pale lavender or crimson-rose) that separates cleanly from both cyan Earth-fae and Damien's warm gold.",
+          "where": "Live reader desktop and phone when viewing Gerald Tarrant alone or layered with Damien Vryce",
+          "misleads": false
+        },
+        {
+          "what": "Zoomed reader labels and the resting subtitle have collisions and low contrast: at rest, the dark italic subtitle 'The Coldfire Trilogy, by C. S. Friedman' sits dimly against the dark teal sea compared with the crisp white title above it; at 2.5x-4x zoom on phone and desktop, 'The trade road to Kale' runs vertically over Briand and intersects The daes dotted leader, 'The north road' cuts vertically across four bright cyan vortex bands, 'The farmhouse west of the Forest' crosses a glowing cyan fae current, active route lines cut through 'Ganji-on-the-Cliffs', 'The Divider Mountains', 'Naigra Falls', and 'Black Ridge Pass', and tiny dark labels ('Gastine Pass', 'Asmody', 'Hade') nearly vanish against the dark ground.",
+          "where": "NW title bay at rest; zoomed reader views around Briand/daes, Mordreth vortex, Dominion farmhouse, Dividers, and Black Ridge / northern coast",
+          "misleads": false
+        },
+        {
+          "what": "Monochrome Ink style and secondary terrain remain unfinished compared with the Black Ridge and Forest vortex: in Ink, land and sea sit too close in mid-grey tone and the white-cored tectonic faults visually resemble pale roads or rivers; across parchment and relief, the southern ranges (Dividers, Worldsend, eastern Rakhlands) still stamp repetitive uniform geometric triangle peaks, and the broad northeast plain between Black Ridge and Faraday leaves thin blue fae branches terminating bluntly in flat dark void.",
+          "where": "coldfire-ink.png overall; SW/SE mountain ranges and NE plain (x 800-1260, y 140-360)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-parchment.png": "e0c52dd5f4dd188e",
+        "coldfire-parchment-nw.png": "f19c4b98c637312b",
+        "coldfire-parchment-ne.png": "64bf52e4415499ab",
+        "coldfire-parchment-sw.png": "eac59d42a1eb31b3",
+        "coldfire-parchment-se.png": "891503e34518d237",
+        "coldfire-relief.png": "3dbbeb885804cf40",
+        "coldfire-ink.png": "a40e9eacc8bd91d2",
+        "coldfire-reader-desktop.png": "4c96a559b447aed5",
+        "coldfire-reader-desktop-journey-Damien-Vryce.png": "41f4c1a5e46d8f65",
+        "coldfire-reader-desktop-journey-Gerald-Tarrant.png": "47f7faa81453e8cd",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce-gerald-tarrant.png": "34456f0b9d2276c8",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire.png": "5e3ad074b611132b",
+        "coldfire-reader-phone.png": "65d57b42813ea6aa",
+        "coldfire-reader-phone-journey-Damien-Vryce.png": "5d801392ad8975fc",
+        "coldfire-reader-phone-journey-Gerald-Tarrant.png": "1c28b059a1776966",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce-gerald-tarrant.png": "a2f4ea4b0e0d9fbb",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire.png": "04b2916c17ba2657"
+      }
+    },
+    {
+      "round": 11,
+      "picture": "f035a7670dbe1e9e",
+      "words": "4fab95b5aa540323",
+      "maker": "David",
+      "judge": "Oliver",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 6,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The River Lethe is visually clipped off at (508, 267) by the opaque dark Forest underlay disc (struct 35 drawn after struct 31-32), so the river stops abruptly in open ground outside the Forbidden Forest rather than entering the Forest near the Hunter's mountain. In Crown of Shadows tours (Stop 7 of Eighty-seven against the Forest), the marker for The Lethe at (476, 264) sits in blank dark earth with no visible water, contradicting Crown of Shadows Ch. 42 (para 11-14) and the sheet's own places.json note. Draw the Lethe above the Forest underlay disc so it visibly reaches the Hunter's mountain flank past Stop 7.",
+          "now": "Resolved. The River Lethe now renders visibly west of (508, 267), passes directly beneath Stop 7 (476, 264) of Eighty-seven against the Forest, and enters the outer rim of the Forbidden Forest vortex at (446, 256), matching Crown of Shadows Ch. 42."
+        },
+        {
+          "fault": "The Stekkis River still empties east of Kale at (448, 586) with a Y-fork (struct 30) sending a northeast branch toward Seth (470, 586), contradicting Black Sun Rising Ch. 19 (para 8, river empties at Kale) and Crown of Shadows Ch. 29 (Seth is a separate eastern port). Meanwhile, The city of Merentha label floats out in the open sea at (118, 618) above a near-coastal town cluster (164, 682) joined to both the coast and the Stekkis by an unlabelled dark double-lined channel, contradicting Crown of Shadows Ch. 24 (para 13, left inland 'high and dry' after the river shifted). Remove the Seth fork, bring the Stekkis mouth into Kale, place Merentha and its label clearly inland, and either label the dry riverbed at zoom or remove the ambiguous dark band.",
+          "now": "Resolved. The Seth Y-fork and ambiguous dark Merentha channel are removed; the Stekkis empties at Kale's eastern edge (434, 590) with only a minor stray dark hairline spike at the cove mouth, and The city of Merentha and its label now sit clearly inland northwest of Merentha Castle."
+        },
+        {
+          "fault": "Fourteen composite passages tagged mode 'land' march 32-572 units across open water of the Serpent Straits (notably Gerald Tarrant's return from The plains of the rakhlands to The Hunter's keep crossing 572 units of open sea via Morgot Island, and Damien Vryce's Crown of Shadows Faraday -> Jaggonath leg cutting overland to Sattin and 428 units diagonally across open sea to Seth), contradicting the map's own coastlines and travel modes. In addition, The tunnel from the keep to Shaitan's valley -> Black Ridge Pass (mode 'portal' in The road to the mountain of fire) shoots east past Black Ridge Pass to (634, 100) and makes a 176-degree hairpin back to (600, 134), misrepresenting Damien's post-tunnel return via the keep and Lethe. Split sea vs. land passages at ports (or use break for unshown off-page jumps) and remove the Shaitan valley hairpin.",
+          "now": "Partially resolved. All fourteen cross-strait land passages are now properly converted to break passages, but The tunnel from the keep to Shaitan's valley -> Black Ridge Pass in The road to the mountain of fire still uses mode 'portal' (via [538, 126]) with a 175.9-degree hairpin straight back east over the Black Ridge peaks instead of a break or keep/Lethe return, and Gerald Tarrant's multi-volume full route still lacks a break from Faraday to The farmhouse west of the Forest, slashing 1,160 units straight across the northern continent."
+        },
+        {
+          "fault": "Gerald Tarrant's dynamic route uses tint #8fd6f7, the exact same cyan hue as the glowing Earth-fae currents, so in single-character view (especially dimmed future legs) his route merges into the fae threads along Kale-Morgot-Mordreth-Sheva-Sattin, the dashed broken currents inside the Canopy, and the teal Serpent Straits. Change Gerald Tarrant's route tint to a distinct non-cyan high-contrast color (such as pale lavender or crimson-rose) that separates cleanly from both cyan Earth-fae and Damien's warm gold.",
+          "now": "Resolved. Gerald Tarrant now uses lavender-violet #e69df5, separating cleanly from both the cyan Earth-fae currents and Damien Vryce's warm gold #ffc24d in solo and simultaneous multi-character views."
+        },
+        {
+          "fault": "Zoomed reader labels and the resting subtitle have collisions and low contrast: at rest, the dark italic subtitle 'The Coldfire Trilogy, by C. S. Friedman' sits dimly against the dark teal sea compared with the crisp white title above it; at 2.5x-4x zoom on phone and desktop, 'The trade road to Kale' runs vertically over Briand and intersects The daes dotted leader, 'The north road' cuts vertically across four bright cyan vortex bands, 'The farmhouse west of the Forest' crosses a glowing cyan fae current, active route lines cut through 'Ganji-on-the-Cliffs', 'The Divider Mountains', 'Naigra Falls', and 'Black Ridge Pass', and tiny dark labels ('Gastine Pass', 'Asmody', 'Hade') nearly vanish against the dark ground.",
+          "now": "Partially resolved. Ganji-on-the-Cliffs, The Divider Mountains, Briand, and The daes leader are clearer, but Naigra Falls and Black Ridge Pass are still struck through by active routes, The trade road to Kale is overwritten by the active route on phone, The north road still cuts vertically across bright cyan vortex bands, The farmhouse west of the Forest still crosses a bright cyan fae current, Gastine Pass / Asmody / Hade remain tiny and dim against dark ground, and the resting parchment subtitle still sits in dark ink with a heavy halo on the teal sea."
+        },
+        {
+          "fault": "Monochrome Ink style and secondary terrain remain unfinished compared with the Black Ridge and Forest vortex: in Ink, land and sea sit too close in mid-grey tone and the white-cored tectonic faults visually resemble pale roads or rivers; across parchment and relief, the southern ranges (Dividers, Worldsend, eastern Rakhlands) still stamp repetitive uniform geometric triangle peaks, and the broad northeast plain between Black Ridge and Faraday leaves thin blue fae branches terminating bluntly in flat dark void.",
+          "now": "Partially resolved. Ink land-sea tonal separation and southern mountain silhouettes improved, and tiny ticks were added to the tectonic fault borders, but in Ink the wide white-cored tectonic faults still read close to pale fae currents and rivers at plate scale (with an unticked key glyph), the Black Ridge peaks still form a uniform arrow-tipped picket line, and thin NE plain fae branches still end abruptly in open dark ground."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Gerald Tarrant's multi-volume full route draws a glaring 1,160-unit laser-straight lavender arrowed line slashing straight west across the entire northern continent (over the Raksha Valley, Sheva, the Forbidden Forest vortex, and the Hunter's keep) from Stop 33 (Faraday, end of Black Sun Rising) directly to Stop 34 (The farmhouse west of the Forest, start of Dominion, set six centuries earlier in Year 613) because passages.json has no break entry between Faraday and The farmhouse west of the Forest. Add a break passage between Faraday and The farmhouse west of the Forest explaining the six-century jump to Dominion.",
+          "where": "Live reader desktop and phone under style=parchment&journey=gerald-tarrant (coldfire-reader-desktop-style-parchment-journey-gerald-tarrant.png, coldfire-reader-phone-style-parchment-journey-gerald-tarrant.png) and data/coldfire/passages.json",
+          "misleads": true
+        },
+        {
+          "what": "In The road to the mountain of fire (Stop 7 The tunnel from the keep to Shaitan's valley -> Stop 8 Black Ridge Pass), passages.json still encodes the final leg as mode 'portal' (via [538, 126]), creating a 175.9-degree hairpin shooting straight back east over the Black Ridge peaks on top of the incoming tunnel line. This contradicts Crown of Shadows Ch. 40-45, where Damien and Tarrant walk south through the tunnel to the Hunter's keep, Damien attends the Patriarch's ceremony on the Lethe (Ch. 42), and weeks later travels overland to Black Ridge Pass (Ch. 45). Replace this leg with a break passage (or route overland via the keep and Lethe) rather than a portal hairpin back over the ridge.",
+          "where": "data/coldfire/passages.json (The tunnel from the keep to Shaitan's valley -> Black Ridge Pass) and live reader stops 7-8 of The road to the mountain of fire (desktop and phone)",
+          "misleads": true
+        },
+        {
+          "what": "Zoomed reader labels still collide with active routes and bright Earth-fae threads, and detail labels plus the resting parchment subtitle lose clarity: the active Lasta-Seth route strikes right through Naigra Falls; the landing-pass route crosses through Black Ridge Pass; The farmhouse west of the Forest crosses a glowing cyan Earth-fae current; The north road cuts vertically across four bright cyan vortex bands and underneath the Church's route; The trade road to Kale is overwritten by the active Briand-Kale route on phone; Gastine Pass, Asmody, and Hade remain tiny dim grey text against near-black peaks and coast; and at rest in parchment the dark-ink italic subtitle 'The Coldfire Trilogy, by C. S. Friedman' with heavy halo looks muddy compared with the crisp white title above it. Offset colliding zoom labels, remove or reposition the vertical road labels, brighten northern detail labels on dark ground, and set the parchment subtitle in crisp pale lettering matching the title.",
+          "where": "NW title bay at rest (coldfire-parchment-nw.png); zoomed desktop and phone reader views (240%-413%) around Naigra Falls, Black Ridge Pass, Gastine Pass, Asmody, Hade, Mordreth vortex, Briand-Kale road, and Dominion farmhouse",
+          "misleads": false
+        },
+        {
+          "what": "Rakhlands anchor placement produces avoidable character-route backtracks, and Ink/secondary terrain craft has remaining rough spots: placing The plains of the rakhlands (970, 762) east of The rakhene camp (846, 704) forces Damien Vryce and Gerald Tarrant to overshoot 130 units east past the camp and reverse 180 degrees west, while placing The eastern mountains of the rakhlands (1140, 720) north of The low pass (1124, 798) and The camp by the thicket (1174, 786) creates a repeated four-pass north-south spur. In monochrome Ink (coldfire-ink.png), the wide white-cored tectonic faults still read close to pale Earth-fae currents and rivers at plate scale and the key glyph omits the border ticks; in parchment and relief, the Black Ridge peaks repeat a uniform picket line of tall arrow-tipped spikes, thin NE plain fae branches end abruptly in dark open ground, and a faint dark hairline spike projects into the cove at the Stekkis mouth beside Kale (434, 590).",
+          "where": "Rakhlands in Damien Vryce and Gerald Tarrant full-route views; coldfire-ink.png tectonic faults and key; coldfire-parchment-ne.png Black Ridge and NE plain; Stekkis mouth at Kale (434, 590)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-parchment.png": "6c2fef9bf53f92f9",
+        "coldfire-parchment-nw.png": "181f7403c80528c9",
+        "coldfire-parchment-ne.png": "e25dd777ef0e71ba",
+        "coldfire-parchment-sw.png": "4bad2b18b218e20e",
+        "coldfire-parchment-se.png": "05d71b291d515afc",
+        "coldfire-parchment-crop-300-150-360-260.png": "1a42d40c3eeb0f2e",
+        "coldfire-parchment-crop-60-520-480-360.png": "9834b62dbc99041d",
+        "coldfire-parchment-crop-720-460-560-420.png": "3faac4891d3b9339",
+        "coldfire-relief.png": "6ad38e1f90ff08ce",
+        "coldfire-relief-crop-300-150-360-260.png": "b26be7d06dd9853b",
+        "coldfire-relief-crop-60-520-480-360.png": "a2b556158ff82e0f",
+        "coldfire-relief-crop-720-460-560-420.png": "0491a0e5b683a203",
+        "coldfire-ink.png": "c317b490fbed616a",
+        "coldfire-ink-crop-300-150-360-260.png": "0e38689df94f5bfc",
+        "coldfire-ink-crop-60-520-480-360.png": "c091459f8de5e982",
+        "coldfire-ink-crop-720-460-560-420.png": "65cffaf68b274873",
+        "coldfire-reader-desktop.png": "fef7511b49213d4e",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce.png": "275aa5f2b2a044cd",
+        "coldfire-reader-desktop-style-parchment-journey-gerald-tarrant.png": "9a10dd5a6c278ecb",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce-gerald-tarrant.png": "e8de765ebc8f2034",
+        "coldfire-reader-desktop-journey-Into-the-black-and-round-to-the-east.png": "c0fde042aa98dad7",
+        "coldfire-reader-desktop-journey-The-first-night-in-the-wood.png": "a308b6849e700b60",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire.png": "462e460c1a66682b",
+        "coldfire-reader-desktop-journey-Eighty-seven-against-the-Forest.png": "2d26208fc7cc4175",
+        "coldfire-reader-phone.png": "77094d0758aa485c",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce.png": "792f742debd4a1c2",
+        "coldfire-reader-phone-style-parchment-journey-gerald-tarrant.png": "3f3384287d17f131",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce-gerald-tarrant.png": "3c7e34b70dbb418b",
+        "coldfire-reader-phone-journey-Into-the-black-and-round-to-the-east.png": "720410be75d37146",
+        "coldfire-reader-phone-journey-The-first-night-in-the-wood.png": "c5d310f9125664ed",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire.png": "68f66db62df879c5",
+        "coldfire-reader-phone-journey-Eighty-seven-against-the-Forest.png": "1577d3bbb14ac03c"
+      }
+    },
+    {
+      "round": 12,
+      "picture": "0d83963c1d9ac165",
+      "words": "9e35596021b47564",
+      "maker": "David",
+      "judge": "Quentin",
+      "scores": {
+        "composition": 8.5,
+        "craft": 8,
+        "legibility": 7.5,
+        "insight": 8.5
+      },
+      "answered": [
+        {
+          "fault": "Gerald Tarrant's multi-volume full route draws a glaring 1,160-unit laser-straight lavender arrowed line slashing straight west across the entire northern continent (over the Raksha Valley, Sheva, the Forbidden Forest vortex, and the Hunter's keep) from Stop 33 (Faraday, end of Black Sun Rising) directly to Stop 34 (The farmhouse west of the Forest, start of Dominion, set six centuries earlier in Year 613) because passages.json has no break entry between Faraday and The farmhouse west of the Forest. Add a break passage between Faraday and The farmhouse west of the Forest explaining the six-century jump to Dominion.",
+          "now": "Resolved. passages.json now inserts a break passage between Faraday and The farmhouse west of the Forest noting the six-century jump to Dominion. Verified in both desktop and phone overlays (style=parchment&journey=gerald-tarrant): crisp break badges sit at Stop 33 (Faraday) and Stop 34 (The farmhouse west of the Forest) with zero line crossing the northern continent."
+        },
+        {
+          "fault": "In The road to the mountain of fire (Stop 7 The tunnel from the keep to Shaitan's valley -> Stop 8 Black Ridge Pass), passages.json still encodes the final leg as mode 'portal' (via [538, 126]), creating a 175.9-degree hairpin shooting straight back east over the Black Ridge peaks on top of the incoming tunnel line. This contradicts Crown of Shadows Ch. 40-45, where Damien and Tarrant walk south through the tunnel to the Hunter's keep, Damien attends the Patriarch's ceremony on the Lethe (Ch. 42), and weeks later travels overland to Black Ridge Pass (Ch. 45). Replace this leg with a break passage (or route overland via the keep and Lethe) rather than a portal hairpin back over the ridge.",
+          "now": "Resolved. passages.json replaces the portal hairpin from The tunnel from the keep to Shaitan's valley to Black Ridge Pass with a clean break passage ('In the dry season he drinks among tourists and watches the fire.'). Verified on Stops 6, 7, and 8 of The road to the mountain of fire on desktop and phone: Stop 7 terminates cleanly west of the pass with zero return hairpin, and Stop 8 displays a clean break marker at Black Ridge Pass."
+        },
+        {
+          "fault": "Zoomed reader labels still collide with active routes and bright Earth-fae threads, and detail labels plus the resting parchment subtitle lose clarity: the active Lasta-Seth route strikes right through Naigra Falls; the landing-pass route crosses through Black Ridge Pass; The farmhouse west of the Forest crosses a glowing cyan Earth-fae current; The north road cuts vertically across four bright cyan vortex bands and underneath the Church's route; The trade road to Kale is overwritten by the active Briand-Kale route on phone; Gastine Pass, Asmody, and Hade remain tiny dim grey text against near-black peaks and coast; and at rest in parchment the dark-ink italic subtitle 'The Coldfire Trilogy, by C. S. Friedman' with heavy halo looks muddy compared with the crisp white title above it. Offset colliding zoom labels, remove or reposition the vertical road labels, brighten northern detail labels on dark ground, and set the parchment subtitle in crisp pale lettering matching the title.",
+          "now": "Resolved. Naigra Falls (offset [-12, 4]) and Black Ridge Pass (offset [18, 8]) stand completely clear of active routes on desktop and phone; The farmhouse west of the Forest (offset [-14, -4]) sits clear of the bright cyan vortex bands; the awkward vertical road labels on the Kale and north roads have been removed while subtle road lines remain; Gastine Pass, Asmody, and Hade are brightened to crisp pale lettering readable on dark ground; and the resting parchment subtitle is now crisp pale small-caps matching the main title."
+        },
+        {
+          "fault": "Rakhlands anchor placement produces avoidable character-route backtracks, and Ink/secondary terrain craft has remaining rough spots: placing The plains of the rakhlands (970, 762) east of The rakhene camp (846, 704) forces Damien Vryce and Gerald Tarrant to overshoot 130 units east past the camp and reverse 180 degrees west, while placing The eastern mountains of the rakhlands (1140, 720) north of The low pass (1124, 798) and The camp by the thicket (1174, 786) creates a repeated four-pass north-south spur. In monochrome Ink (coldfire-ink.png), the wide white-cored tectonic faults still read close to pale Earth-fae currents and rivers at plate scale and the key glyph omits the border ticks; in parchment and relief, the Black Ridge peaks repeat a uniform picket line of tall arrow-tipped spikes, thin NE plain fae branches end abruptly in dark open ground, and a faint dark hairline spike projects into the cove at the Stekkis mouth beside Kale (434, 590).",
+          "now": "Resolved. The plains of the rakhlands now sits at [852, 754] southwest of The rakhene camp [866, 692] and The eastern mountains of the rakhlands at [1142, 762] beside The camp by the thicket [1186, 786] and The low pass [1124, 804], eliminating both backtracks in solo and combined Damien/Tarrant views. In Ink, tectonic faults now render as bold dark double-walled ribbons with perpendicular ticks matching the newly ticked key glyph; the Black Ridge displays varied craggy peaks with irregular snow caps; subtle contour swells and smoothly tapering fae ends soften the NE plain; and the cove mouth of the Stekkis beside Kale is clean."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In Relief style, dark place-name ink wrapped in heavy cream halos sits more heavily on the midnight-dark land than the luminous pale lettering of Parchment, making the relief plate read slightly more sticker-like around clustered names and the top-right key.",
+          "where": "coldfire-relief.png and relief crops (especially Black Ridge, Yamas, Sheva, House of Storms, and top-right key)",
+          "misleads": false
+        },
+        {
+          "what": "Three minor label-spacing touches remain at zoomed scale: at rest the top ascenders of Sheva lightly graze the River Lethe stroke just above it; on phone at 253%-413% zoom the final letter of The farmhouse west of the Forest nearly touches the dark outer rim of the Forest vortex; and Gastine Pass remains compact at 212%-257% zoom compared with nearby peak silhouettes.",
+          "where": "coldfire-parchment-crop-300-150-360-260.png (Sheva at 566,278); zoomed phone views of The farmhouse west of the Forest (118,298) and Gastine Pass (796,134)",
+          "misleads": false
+        },
+        {
+          "what": "When Damien Vryce and Gerald Tarrant are overlaid simultaneously at 100% zoom, shared lettered stop badges and paired route lines sit partly over Sheva, The Lethe, and Merentha Castle until zoomed in; additionally, review.js lists 50 advisory length/capitalization hints on notes and tour headings, and The House of Storms locator repeats the book title once.",
+          "where": "Live reader desktop/phone under style=parchment&journey=damien-vryce,gerald-tarrant at 100% zoom; data/coldfire/places.json (The House of Storms locator) and tour notes",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "coldfire-parchment.png": "0bcdfa3f77827b06",
+        "coldfire-parchment-nw.png": "042bc24c653362e1",
+        "coldfire-parchment-ne.png": "898194db031e3d50",
+        "coldfire-parchment-sw.png": "b3a7cbd5eface698",
+        "coldfire-parchment-se.png": "d592ccba2282524f",
+        "coldfire-parchment-crop-460-40-460-220.png": "7ef4f5439b4b76c4",
+        "coldfire-parchment-crop-300-150-360-260.png": "fef123a092ee0b6e",
+        "coldfire-parchment-crop-60-520-480-360.png": "a68616a2d19f8196",
+        "coldfire-parchment-crop-720-460-560-420.png": "4e8902de3f59661e",
+        "coldfire-relief.png": "3a914dcd392eaced",
+        "coldfire-relief-crop-460-40-460-220.png": "d4f5236e34ee4ff6",
+        "coldfire-relief-crop-300-150-360-260.png": "85b75ece42a48bcd",
+        "coldfire-relief-crop-60-520-480-360.png": "b7e4bf37c3b444b0",
+        "coldfire-relief-crop-720-460-560-420.png": "706ddf6000e53258",
+        "coldfire-ink.png": "af2e04a86c147a29",
+        "coldfire-ink-crop-460-40-460-220.png": "7ae55e8fbcbc9b08",
+        "coldfire-ink-crop-300-150-360-260.png": "97d915ac771e8839",
+        "coldfire-ink-crop-60-520-480-360.png": "609faeeb1e46922c",
+        "coldfire-ink-crop-720-460-560-420.png": "b12f05a76742f3bb",
+        "coldfire-reader-desktop.png": "7e6bd3b345343d47",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce.png": "c69c55a59e6c9c54",
+        "coldfire-reader-desktop-style-parchment-journey-gerald-tarrant.png": "4fbaa5e60247bab3",
+        "coldfire-reader-desktop-style-parchment-journey-damien-vryce-gerald-tarrant.png": "521df2e47e9041d9",
+        "coldfire-reader-desktop-journey-Into-the-black-and-round-to-the-east.png": "b817571c855121ba",
+        "coldfire-reader-desktop-journey-The-first-night-in-the-wood.png": "74ce743d099dab35",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire.png": "0cea465d828c529e",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire-6.png": "34890128f07c3d89",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire-7.png": "df4d04c61c100073",
+        "coldfire-reader-desktop-journey-The-road-to-the-mountain-of-fire-8.png": "fc6011e5997ea89c",
+        "coldfire-reader-desktop-journey-Eighty-seven-against-the-Forest.png": "2ada2cfef46694b1",
+        "coldfire-reader-phone.png": "2565d3f86a0c82c8",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce.png": "9e63f92ba7d0913c",
+        "coldfire-reader-phone-style-parchment-journey-gerald-tarrant.png": "98a9dcf8ed6aff40",
+        "coldfire-reader-phone-style-parchment-journey-damien-vryce-gerald-tarrant.png": "8389cf7a9ff1c52c",
+        "coldfire-reader-phone-journey-Into-the-black-and-round-to-the-east.png": "f5055470f7e314af",
+        "coldfire-reader-phone-journey-The-first-night-in-the-wood.png": "8547b430c5930732",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire.png": "c5cacd8727533248",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire-6.png": "3c64aa5ae8c9b363",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire-7.png": "86083a516a92cefc",
+        "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire-8.png": "df8b7ecd968bf807",
+        "coldfire-reader-phone-journey-Eighty-seven-against-the-Forest.png": "488474f4f1eda8c9"
+      }
     }
   ]
 }

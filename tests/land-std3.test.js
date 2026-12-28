@@ -268,7 +268,7 @@ test("the scale, the insets, the keys and the columns say no more than the sourc
   const captions = Object.fromEntries(["Carrow", "the ford", "Ormsby", "Hask"].map((name, i) => [`host/stop-${i + 1}`, `The host is at ${name}`]));
   const key = (text) => faultsOf({ layout: { march: undefined, story: { from: "host/stop-1", to: "host/stop-6", key: text, captions } } });
   assert.match(key("Hesseth’s road, Crown of Shadows"), /names (?:Hesseth’s and )?Crown and Shadows, and the drawn journey is/);
-  assert.equal(key("The host on its way"), "");
+  assert.match(key("The host on its way"), /Base maps are reference-only/);
 });
 
 test("a column that is called what the other one does has the wrong name", () => {
@@ -308,14 +308,23 @@ test("a sheet with a fault is not written, and leaves nothing behind", () => {
   try { assert.throws(() => writeLand(path.join(dead.root, "out"), dead.built), /was not written/); } finally { dead.done(); }
 });
 
-test("the story at rest has 4 to 7 captions, and no panel lies on it", () => {
+test("base maps refuse baked layout.story and pass cleanly without it", () => {
+  const clean = campaign({
+    layout: {
+      march: undefined,
+      compass: { at: [1260, 120] },
+      ground: { coast: [south], ridges: [[[180, 740], [520, 720], [860, 760]]], forests: [[[240, 770], [420, 750], [470, 840], [360, 880], [210, 840]]] },
+    },
+  });
+  try {
+    assert.deepEqual(clean.built.report.faults, []);
+    const out = path.join(clean.root, "clean-ref");
+    assert.ok(fs.existsSync(writeLand(out, clean.built)));
+  } finally { clean.done(); }
   const captions = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`host/stop-${i + 1}`, `The host is at ${["Carrow", "the ford", "Ormsby", "Hask", "the Mill", "Vashenk"][i]}`]));
-  const story = (n, more) => { const c = campaign({ layout: { march: undefined, story: { from: "host/stop-1", to: "host/stop-6", key: "The host", captions: captions(n) }, ...more } }); c.done(); return c.built; };
-  const good = story(4);
-  assert.deepEqual(good.report.faults, []);
-  assert.equal(good.report.numbers.captions, 4);
-  assert.match(story(2).report.faults.join(), /has 2 captions. Give it 4 to 7/);
-  assert.match(story(4, { block: { at: [420, 540], width: 250 } }).report.faults.join(), /covers part of the story/);
+  const baked = campaign({ layout: { march: undefined, story: { from: "host/stop-1", to: "host/stop-6", key: "The host", captions: captions(4) } } });
+  baked.done();
+  assert.match(baked.built.report.faults.join("\n"), /Base maps are reference-only/);
 });
 
 test("a place of another world stands in its own inset, never in the sea", () => {

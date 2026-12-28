@@ -258,7 +258,6 @@ const built = landSheet("coldfire", "coldfire", {
   at: { jaggonath: [312, 692], kale: [304, 532] },
   roads: [{ id: "road-kale", through: ["jaggonath", "briand", "kale"] }],
   features: { "feat-divider-mtns": { along: beside(spine, { off: 12 }), size: 13 } },
-  story: { from: "bsr-damien/ganji", to: "bsr-damien/lema", key: "Damien’s road", captions: { "bsr-damien/briand": "Tarrant comes by night" } },
   block: { at: [664, 34], width: 214, kind: "scroll" },
 });
 writeLand("data/coldfire", built);
@@ -272,7 +271,7 @@ console.log(built.report);
 | `roads` | `{ id or name, kind, through }`. `through` mixes place ids and points |
 | `features` | A title for each named feature: `at`, or `along` a line, with `size` and `wrap`. `false` leaves it out |
 | `legs` | `{ connection_id: { via, mode, off } }`, for the few legs that need it |
-| `story` | One stretch of one journey, drawn on the plate, with 4 to 7 captions at its turning points |
+| `story` | **Disallowed on base reference maps** (produces a fault). Base maps render only the reference geography at rest; supply every character’s path dynamically via `books` and `passages.json` |
 | `march` | `{ unit, widest, columns: [{ from, to, tint, name }], counts: { visit_id: { value, said, why, source } } }`. All columns share one scale. The band is solid where the text gives a number and hatched between. Each column needs 5 counts. Columns of two colours need a `name` for the key |
 | `battles`, `arrows` | A mark with a date, and a sweep with words. Both need `source` |
 | `insets` | `{ title, box, ground, at }`: framed ground of its own for another scale or another world. `ground` is land, `"void"` or `"dream"`. A leg between it and the map becomes a break |

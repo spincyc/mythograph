@@ -36,15 +36,15 @@
     "Qarya (Sinew’s Village)": { "at": [1224, 764], "offset": [-12, 12], "major": true, "kind": "city" },
     "Stagnant Jungle Pool": { "at": [1284, 608], "offset": [-10, 8], "minZoom": 1.45 },
     "Cliff Tower on Green": { "at": [1286, 868], "offset": [-12, -8], "kind": "ruin" },
-    "Endroad (Long Sun Whorl)": { "at": [1298, 102], "offset": [-12, -8] },
-    "Blood’s Villa (Long Sun Whorl)": { "at": [1182, 106], "offset": [-10, -4], "minZoom": 1.5, "kind": "ruin" },
     "Old Viron (Long Sun Whorl)": { "at": [1182, 142], "offset": [14, 10], "major": true, "kind": "capital" },
-    "Ermine’s": { "at": [1198, 148], "offset": [10, 4], "minZoom": 1.8 },
-    "West Pole (Long Sun Whorl)": { "at": [996, 136], "offset": [10, -14] },
     "Red Sun Dream-Shore (Urth)": { "at": [1166, 272], "offset": [12, 16], "kind": "ruin" }
   },
   "estimates": { "Becalmed Sea off Main": [502, 418], "Open Sea off Blue": [408, 604] },
   "details": {
+    "Endroad (Long Sun Whorl)": [1298, 102, 1.6, "landmark"],
+    "Blood’s Villa (Long Sun Whorl)": [1182, 106, 1.5, "landmark"],
+    "Ermine’s": [1198, 148, 1.8, "landmark"],
+    "West Pole (Long Sun Whorl)": [996, 136, 1.6, "landmark"],
     "Tail Bay": [482, 370, 1.9, "landmark"],
     "The Tor": [494, 342, 2, "landmark"],
     "Marrow’s House": [574, 448, 1.9, "town"],
@@ -81,8 +81,8 @@
   "titles": {
     "Shadelow": [126, 232, 0, 18],
     "Main": [690, 94, 0, 22],
-    "Blue’s Sea": [370, 566, -16, 21, "sea"],
-    "Big River of Shadelow": [248, 326, -8, 10, "river"],
+    "Open Sea off Blue": [356, 588, -16, 21, "sea"],
+    "Great River of Shadelow": [248, 326, -8, 10, "river"],
     "High Hills": [858, 310, 3, 12, "range"],
     "Snowy Hills": [890, 444, 6, 11, "range"],
     "Cugino’s Forest": [676, 662, -8, 11, "forest"],
@@ -93,14 +93,13 @@
     "Urth": [1038, 282, 0, 15],
     "Green": [1038, 388, 0, 21],
     "Green’s Jungles": [1278, 668, -10, 14, "forest"],
-    "Tablelands of Green": [1172, 886, -8, 12, "range"]
+    "Cliff Tower on Green": [1172, 886, -8, 12, "range"]
   },
   "within": {
     "Horn’s Paper Mill": "Lizard Island",
     "The Pit on the Island": "The Island",
     "Mora’s Palaestra": "Blanko",
-    "Inhumi Prison Pit on Green": "City of the Inhumi",
-    "Ermine’s": "Old Viron (Long Sun Whorl)"
+    "Inhumi Prison Pit on Green": "City of the Inhumi"
   },
   "regions": {
     "Lizard Island & New Viron": [426, 240, 238, 360],
@@ -147,14 +146,14 @@
     "Qarya (Sinew’s Village)": "qarya-sinews-village",
     "Stagnant Jungle Pool": "stagnant-jungle-pool",
     "Cliff Tower on Green": "cliff-tower-green",
-    "Endroad (Long Sun Whorl)": "endroad-whorl",
-    "Blood’s Villa (Long Sun Whorl)": "bloods-villa-whorl",
     "Old Viron (Long Sun Whorl)": "old-viron-whorl",
-    "Ermine’s": "ermines-whorl",
-    "West Pole (Long Sun Whorl)": "west-pole-whorl",
     "Red Sun Dream-Shore (Urth)": "red-sun-dream-shore",
     "Becalmed Sea off Main": "becalmed-sea-off-main",
     "Open Sea off Blue": "open-sea-off-blue",
+    "Endroad (Long Sun Whorl)": "endroad-whorl",
+    "Blood’s Villa (Long Sun Whorl)": "bloods-villa-whorl",
+    "Ermine’s": "ermines-whorl",
+    "West Pole (Long Sun Whorl)": "west-pole-whorl",
     "Tail Bay": "tail-bay",
     "The Tor": "the-tor",
     "Marrow’s House": "marrows-house",
@@ -191,9 +190,15 @@
     "Undersea Realm of the Mother": "undersea-realm-mother"
   },
   "told": {
+    "Shadelow": "on-blues-waters/ch02",
+    "Main": "on-blues-waters/ch01",
+    "Open Sea off Blue": "on-blues-waters/ch06",
+    "Great River of Shadelow": "on-blues-waters/ch04",
     "Highlands of Han": "on-blues-waters/ch05",
     "Undersea Realm of the Mother": "on-blues-waters/ch06",
-    "Green": "exodus-from-the-long-sun/ch16"
+    "Green": "exodus-from-the-long-sun/ch16",
+    "Green’s Jungles": "in-greens-jungles/ch04",
+    "Cliff Tower on Green": "return-to-the-whorl/ch03"
   },
   "about": {
     "Lizard Island": {
@@ -204,11 +209,11 @@
     },
     "Horn’s Paper Mill": {
       "note": "Horn hides his needler here before sailing; trapped in the island pit, he briefly reaches Nettle’s kitchen by a Neighbor’s touch.",
-      "locator": "SS1 Ch. 1, 9; SS3 Ch. 15",
+      "locator": "SS1 Ch. 1, 9; SS3 Ch. 15; Return, Ch. 14, p. 302",
       "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/ch15" }
     },
     "New Viron": {
-      "note": "Vironese colony town divided among five wealthy rivals until Caldé Gyrfalcon takes rule; site of Hide’s wedding, Juganu’s ambush, and the Seanettle’s farewell.",
+      "note": "Vironese colony town steered at first by five leaders and later divided among eight or ten wealthy rival factions until Gyrfalcon declares himself caldé; site of Hide’s wedding, Juganu’s inhumi ambush, and the Seanettle’s farewell.",
       "locator": "SS1 Ch. 1, 3–5; SS3 Ch. 13, 17, 19–20, Afterword",
       "told": { "from": "on-blues-waters/ch03", "through": "return-to-the-whorl/afterword" },
       "holds": ["Marrow’s House", "New Viron Lander Site", "Gyrfalcon’s Estate"]
@@ -226,7 +231,7 @@
       "holds": ["Salt Tarn on the Green Plain"]
     },
     "The Island": {
-      "note": "Omitted from Wijzer’s charts, this wooded volcanic peak holds eroded Vanished People ruins, a fog-bound harbor, and the sea rock where Seawrack awaits Horn.",
+      "note": "Omitted from Wijzer’s charts, this wooded mountainous island holds eroded Vanished People ruins, a fog-bound harbor, and the sea rock where Seawrack awaits Horn.",
       "locator": "SS1 Ch. 5, 7–10; SS2 Ch. 22",
       "told": { "from": "on-blues-waters/ch05", "through": "in-greens-jungles/ch22" },
       "holds": ["The Pit on the Island", "Dry Cave on the Island"]
@@ -237,7 +242,7 @@
       "told": { "from": "on-blues-waters/ch08", "through": "in-greens-jungles/ch22" }
     },
     "The Land of Fires": {
-      "note": "Horn hauls his sloop up the dunes, trots beside a four-legged Neighbor to a vanished campfire, and hunts a breakbull with local trapper He-pen-sheep.",
+      "note": "Horn hauls his sloop up onto the beach, trots beside a four-legged Neighbor to a campfire, and hunts a breakbull with local trapper He-pen-sheep.",
       "locator": "SS1 Ch. 10–11",
       "told": { "from": "on-blues-waters/ch10", "through": "on-blues-waters/ch11" },
       "holds": ["He-pen-sheep’s Lean-to"]
@@ -254,13 +259,13 @@
       "told": { "from": "on-blues-waters/ch12", "through": "on-blues-waters/ch13" }
     },
     "Pajarocu": {
-      "note": "Source of the open invitation to every Blue town; Horn, Sinew, and Krait board Auk’s hijacked lander here expecting the Whorl but flying straight to Green.",
+      "note": "Source of the open invitation to every Blue town; Horn, Sinew, and Krait board Auk’s inhumi-controlled lander here, with Horn and Sinew already knowing it is bound for Green and hoping to seize it for the Whorl.",
       "locator": "SS1 To Every Town, Ch. 1, 4, 12–14, 16; SS3 Afterword",
       "told": { "from": "on-blues-waters/to-every-town", "through": "return-to-the-whorl/afterword" },
       "holds": ["The Bush"]
     },
     "Gaon": {
-      "note": "Hari Mau brings SilkHorn down from the Whorl to rule as Rajan; here he reforms courts, wages war on Han, writes his first book, and flees before dawn.",
+      "note": "Hari Mau brings SilkHorn down from the Whorl to rule as Rajan; here he formalizes the court, wages war on Han, writes his voyage chronicle, and slips away by night.",
       "locator": "SS1 Ch. 1–6, 9–15; SS2 Ch. 7, 23; SS3 Ch. 18",
       "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/ch18" },
       "holds": ["Palace of the Rajan", "Gaon Market Square"]
@@ -277,7 +282,7 @@
       "holds": ["Nadi Grassy River Isle"]
     },
     "Orphans’ Forest Hovel": {
-      "note": "Fasting on his northwest march with Oreb, SilkHorn shares berries, speared fish, and snared game with two unnamed orphans before leaving to keep inhumi away.",
+      "note": "Fasting on his northwest march with Oreb, SilkHorn shares food and speared fish with Brother and Sister and sets a snare before leaving to keep inhumi away.",
       "locator": "SS1 Ch. 16",
       "told": { "from": "on-blues-waters/ch16" }
     },
@@ -298,7 +303,7 @@
       "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch11" }
     },
     "Mora’s Palaestra": {
-      "note": "Mora and Fava study and race together here; Incanto walks over to leave a note for Inclito’s coachman and rides back with both girls in an open carriage.",
+      "note": "Mora and Fava study together here (Mora wins races while Fava is excused from running); Incanto walks over to leave a note for Inclito’s coachman and rides back with both girls in an open carriage.",
       "locator": "SS2 Ch. 2, 4–6, 9",
       "told": { "from": "in-greens-jungles/ch02", "through": "in-greens-jungles/ch09" }
     },
@@ -334,7 +339,7 @@
       "told": { "from": "in-greens-jungles/ch15", "through": "return-to-the-whorl/ch09" }
     },
     "Frozen Marsh & Cliffside Cave": {
-      "note": "Detouring north around thin marsh ice, SilkHorn and Hide meet returning Jahlee and two shadowy Neighbors, dream-travel to Sinew’s village, and wait out winter storms.",
+      "note": "Detouring around thin marsh ice, SilkHorn and Hide meet returning Jahlee and two shadowy Neighbors, dream-travel to Sinew’s village, and wait out winter storms.",
       "locator": "SS2 Ch. 22–25; SS3 Ch. 1",
       "told": { "from": "in-greens-jungles/ch22", "through": "return-to-the-whorl/ch01" }
     },
@@ -344,19 +349,19 @@
       "told": { "from": "in-greens-jungles/ch25", "through": "return-to-the-whorl/ch05" }
     },
     "Dorp": {
-      "note": "Maritime home of Strik and Wijzer; held under house arrest by Beroep and Aanvagen, SilkHorn wins acquittal before Judge Hamer, reunites with Hoof, and sails south with Vadsig.",
+      "note": "Maritime home of Strik and Wijzer; held under house arrest by Beroep and Aanvagen, SilkHorn overthrows Judge Hamer’s court, reunites with Hoof, and sails south with Vadsig.",
       "locator": "SS1 Ch. 4, 6; SS3 Ch. 1, 5, 7, 9, 11, To My Hosts",
       "told": { "from": "on-blues-waters/ch04", "through": "return-to-the-whorl/to-my-hosts" },
       "holds": ["Palace of Justice"]
     },
     "City of the Inhumi": {
-      "note": "Auk’s hijacked lander touches down among these towers; emptied at night while inhumi hunt, the city later suffers a dawn raid by SilkHorn and Kupus’s mercenaries.",
+      "note": "Auk’s hijacked lander touches down among these towers; emptied at night while inhumi hunt, the city is later cleared building by building by SilkHorn and Kupus’s mercenaries.",
       "locator": "SS1 Ch. 14, 16; SS2 Ch. 1, 4–6, 8, 16",
       "told": { "from": "on-blues-waters/ch14", "through": "in-greens-jungles/ch16" },
       "holds": ["Inhumi Prison Pit on Green", "Obsidian Sewer on Green"]
     },
     "Inhumi Prison Pit on Green": {
-      "note": "A Neighbor frees Horn from this prison cell after Auk’s lander arrives; years later SilkHorn, Fava, and Kupus’s sleeping mercenaries dream-travel straight onto its hot floor.",
+      "note": "A Neighbor frees Horn from this cell after Auk’s lander arrives; later SilkHorn, Fava, and Kupus’s sleeping mercenaries dream-travel onto its cool stone floor in sweltering air.",
       "locator": "SS2 Ch. 1, 13–14",
       "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch14" }
     },
@@ -388,8 +393,29 @@
     },
     "Cliff Tower on Green": {
       "note": "Jahlee’s childhood refuge reached twice in dream-travel from Dorp; SilkHorn softens its base wall to scale the red cliff, fight inhumi, and parley with a Neighbor.",
-      "locator": "SS3 Ch. 3, 9",
+      "locator": "SS3 Ch. 3, 9; Return, Ch. 7, p. 143",
       "told": { "from": "return-to-the-whorl/ch03", "through": "return-to-the-whorl/ch09" }
+    },
+    "Old Viron (Long Sun Whorl)": {
+      "note": "Depopulated ancestral city where SilkHorn meets Smoothbone and chem Olivine, petitions Caldé Bison and Mint for a lander, preaches at the Grand Manteion, and takes Mint’s azoth.",
+      "locator": "SS1 Ch. 1; SS3 Ch. 10, 12, 14, 16, Afterword",
+      "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/afterword" },
+      "holds": ["Ermine’s"]
+    },
+    "Red Sun Dream-Shore (Urth)": {
+      "note": "Dream-travelers from Blue walk Nessus’s ruins where Rigoglio loses his spirit, sail Gyoll with Scylla, meet young apprentice Severian and three-legged Triskele, and open Cilinia’s crypt.",
+      "locator": "SS2 Ch. 14, 21–23; SS3 Ch. 13, 17, 19; Return, Ch. 1, p. 23",
+      "told": { "from": "in-greens-jungles/ch14", "through": "return-to-the-whorl/ch19" }
+    },
+    "Becalmed Sea off Main": {
+      "note": "Becalmed on the day after sailing from Lizard, Horn harpoons a massive six-legged leatherskin at shadelow that drags his listing sloop across the quiet sea.",
+      "locator": "SS1 Ch. 1–2",
+      "told": { "from": "on-blues-waters/ch01", "through": "on-blues-waters/ch02" }
+    },
+    "Open Sea off Blue": {
+      "note": "Horn shares liquor with Captain Strik and confronts Krait’s first night raid here; years later SilkHorn rides a sea anchor to dream-sail the Samru.",
+      "locator": "SS1 Ch. 6–7; SS3 Ch. 17",
+      "told": { "from": "on-blues-waters/ch06", "through": "return-to-the-whorl/ch17" }
     },
     "Endroad (Long Sun Whorl)": {
       "note": "Awakening wounded beside an open coffin under darkdays, SilkHorn meets blind giant Pig, slips beneath Great Pas’s godling, and is unmasked as Silk by Hound of Endroad.",
@@ -398,39 +424,18 @@
     },
     "Blood’s Villa (Long Sun Whorl)": {
       "note": "Sheltering from darkday blackout, Pig sights Mucor without eyes, a giant godling lifts SilkHorn in the rain to forbid emigration, and Silk speaks through Pig in Hyacinth’s suite.",
-      "locator": "SS3 Ch. 6, 8",
-      "told": { "from": "return-to-the-whorl/ch06", "through": "return-to-the-whorl/ch08" }
-    },
-    "Old Viron (Long Sun Whorl)": {
-      "note": "Depopulated ancestral city where SilkHorn meets Smoothbone and chem Olivine, petitions Caldé Bison and Mint for a lander, preaches at the Grand Manteion, and takes Mint’s azoth.",
-      "locator": "SS1 Ch. 1; SS3 Ch. 10, 12, 14, 16, Afterword",
-      "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/afterword" },
-      "holds": ["Ermine’s"]
+      "locator": "SS3 Ch. 6, 8; Return, Ch. 2, p. 51",
+      "told": { "from": "return-to-the-whorl/ch02", "through": "return-to-the-whorl/ch08" }
     },
     "Ermine’s": {
       "note": "Recalled in Horn’s dark dream of slaying Silk; during the Whorl return Pig and Hound lodge here while SilkHorn sees Silk and Hyacinth beside the glasshouse pond.",
-      "locator": "SS1 Ch. 3; SS3 Ch. 10, 12, 14",
-      "told": { "from": "on-blues-waters/ch03", "through": "return-to-the-whorl/ch14" }
+      "locator": "SS1 Ch. 3; SS3 Ch. 10, 12, 14; Caldé, Ch. 7, p. 243",
+      "told": { "from": "calde-of-the-long-sun/ch07", "through": "return-to-the-whorl/ch14" }
     },
     "West Pole (Long Sun Whorl)": {
       "note": "Hari Mau flies SilkHorn and Pig here for surgeon M’to’s eye transplant; after Pig opens a new blue eye, Hari Mau launches SilkHorn down to Gaon on Blue.",
       "locator": "SS3 Ch. 16, 18, Afterword",
       "told": { "from": "return-to-the-whorl/ch16", "through": "return-to-the-whorl/afterword" }
-    },
-    "Red Sun Dream-Shore (Urth)": {
-      "note": "Dream-travelers from Blue walk Nessus’s ruins where Rigoglio loses his spirit, sail Gyoll with Scylla, meet young apprentice Severian and three-legged Triskele, and open Cilinia’s crypt.",
-      "locator": "SS2 Ch. 14, 21–23; SS3 Ch. 13, 17, 19",
-      "told": { "from": "in-greens-jungles/ch14", "through": "return-to-the-whorl/ch19" }
-    },
-    "Becalmed Sea off Main": {
-      "note": "Becalmed on his first night out from Lizard, Horn harpoons a massive six-legged leatherskin that drags his listing sloop across the quiet sea.",
-      "locator": "SS1 Ch. 1–2",
-      "told": { "from": "on-blues-waters/ch01", "through": "on-blues-waters/ch02" }
-    },
-    "Open Sea off Blue": {
-      "note": "Horn shares liquor with Captain Strik and fights off Krait’s first midnight raid here; years later SilkHorn rides a sea anchor to dream-sail the Samru.",
-      "locator": "SS1 Ch. 6–7; SS3 Ch. 17",
-      "told": { "from": "on-blues-waters/ch06", "through": "return-to-the-whorl/ch17" }
     },
     "Tail Bay": {
       "note": "Gyrfalcon’s twelve-sailed ship anchors here; at the spit’s bare tip Horn swears his oath on Remora’s book and passes his needler to Sinew.",
@@ -453,13 +458,13 @@
       "told": { "from": "on-blues-waters/ch01", "through": "on-blues-waters/ch05" }
     },
     "Gyrfalcon’s Estate": {
-      "note": "Brought here after a street skirmish, SilkHorn rips three pure strains of hybrid seed corn from his robe hem for New Viron’s fields.",
+      "note": "Brought here after a street skirmish, SilkHorn rips three pure strains of seed corn from his robe hem to be crossed for New Viron’s fields.",
       "locator": "SS3 Ch. 17",
       "told": { "from": "return-to-the-whorl/ch17" }
     },
     "Conical Driftwood Hut": {
-      "note": "Maytera Marble removes her metal faceplate here, confesses her love for Hammerstone, and later waits as Oreb guides her down to SilkHorn’s yawl.",
-      "locator": "SS1 Ch. 3–4; SS3 Ch. 15",
+      "note": "Maytera Marble removes her metal faceplate here, regrets tricking Hammerstone into marriage, and later descends as Oreb guides her down to SilkHorn’s yawl.",
+      "locator": "SS1 Ch. 3–4; SS3 Ch. 15; Return, Ch. 6, p. 127",
       "told": { "from": "on-blues-waters/ch03", "through": "return-to-the-whorl/ch15" }
     },
     "Salt Tarn on the Green Plain": {
@@ -473,7 +478,7 @@
       "told": { "from": "on-blues-waters/ch07", "through": "on-blues-waters/ch08" }
     },
     "He-pen-sheep’s Lean-to": {
-      "note": "He-pen-sheep feeds Horn’s crew, marks him as a Neighbor-man, and helps haul breakbull haunches back to the sloop before they round the northern spit.",
+      "note": "He-pen-sheep feeds Horn and Seawrack, recognizes Horn as a Neighbor-man, and helps haul breakbull meat to the sloop before they round the sandspit.",
       "locator": "SS1 Ch. 11",
       "told": { "from": "on-blues-waters/ch11" }
     },
@@ -488,12 +493,12 @@
       "told": { "from": "on-blues-waters/ch14" }
     },
     "Palace of the Rajan": {
-      "note": "SilkHorn drafts his first volume here by quill, hears court petitions, welcomes returning Oreb through its shutters, and slips out its window before dawn.",
+      "note": "SilkHorn drafts his first volume here by quill, hears court petitions, welcomes returning Oreb through open windows, and slips out of Gaon before dawn.",
       "locator": "SS1 Ch. 1, 3–4, 9–11, 14; SS3 Ch. 18",
       "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/ch18" }
     },
     "Gaon Market Square": {
-      "note": "After presiding over an inhuma’s burial here, the Rajan returns through midnight downpour leading an old cow to exhume, feed, and unchain Jahlee.",
+      "note": "After presiding over an inhuma’s burial here, the Rajan returns through a night downpour with an old cow to exhume, feed, and chain Jahlee.",
       "locator": "SS1 Ch. 4, 10, 13",
       "told": { "from": "on-blues-waters/ch04", "through": "on-blues-waters/ch13" }
     },
@@ -523,7 +528,7 @@
       "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch16" }
     },
     "Qarya Gate & Well-Square": {
-      "note": "Gate elders quiz SilkHorn, Hide, and Jahlee here before summoning Maliki, whose suspicion shifts to astonishment when Oreb speaks.",
+      "note": "Gate elders quiz SilkHorn, Hide, and Jahlee here before summoning Maliki, who interrogates them suspiciously as Oreb speaks overhead.",
       "locator": "SS2 Ch. 24–25",
       "told": { "from": "in-greens-jungles/ch24", "through": "in-greens-jungles/ch25" }
     },
@@ -543,12 +548,12 @@
       "told": { "from": "on-blues-waters/ch04" }
     },
     "Howling Mountain": {
-      "note": "Remembered by Horn as an upland mainland site bearing traces of Blue’s former inhabitants.",
+      "note": "Upland mainland mountain site discovered by Sinew and reported to Horn as bearing traces of Blue’s Vanished People.",
       "locator": "SS1 Ch. 1",
       "told": { "from": "on-blues-waters/ch01" }
     },
     "Han": {
-      "note": "Birthplace of Evensong and enemy polity against which SilkHorn leads Gaon’s army before Hari Mau’s victory forces his flight.",
+      "note": "Home town of Evensong and enemy polity against which SilkHorn fights for Gaon before fleeing ahead of Hari Mau’s expected victory.",
       "locator": "SS1 Ch. 1, 12–14; SS2 Ch. 25",
       "told": { "from": "on-blues-waters/ch01", "through": "in-greens-jungles/ch25" }
     },
@@ -558,7 +563,7 @@
       "told": { "from": "on-blues-waters/ch06", "through": "on-blues-waters/ch10" }
     },
     "Olmo": {
-      "note": "Duko Rigoglio’s forces seize Olmo during the twenty-seventh day of mobilization, freeing Soldo’s professional horde to march straight south on Blanko.",
+      "note": "Duko Rigoglio’s forces seize Olmo before the twenty-seventh day of mobilization, freeing Soldo’s professional horde to march south on Blanko.",
       "locator": "SS2 Proper Names, Ch. 1, 12, 15–16",
       "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch16" }
     },
@@ -583,14 +588,14 @@
       "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch20" }
     },
     "Mainframe": {
-      "note": "SilkHorn warns Patera Remora that Mainframe will link to Blue’s new Sacred Windows before the Whorl finally breaks orbit.",
+      "note": "SilkHorn warns Patera Remora that Mainframe will reach Blue’s future Sacred Window in his acolyte’s time and may reach Blue before the Whorl puts out again.",
       "locator": "SS1 Ch. 6, 14; SS2 Ch. 24; SS3 Ch. 16, 20",
       "told": { "from": "on-blues-waters/ch06", "through": "return-to-the-whorl/ch20" }
     },
     "Nabeanntan": {
-      "note": "Recorded among the Whorl’s highland places remembered by emigrating colonists and editors.",
-      "locator": "SS3 Proper Names",
-      "told": { "from": "return-to-the-whorl/proper-names-in-the-text" }
+      "note": "Named as Pig’s hometown when Hound registers their party in Viron, and listed as a Whorl mountain town in the Proper Names list.",
+      "locator": "SS3 Proper Names; Return, Ch. 12, p. 254",
+      "told": { "from": "return-to-the-whorl/ch12" }
     },
     "Highlands of Han": {
       "note": "Surveyed by the Rajan and Hari Mau before the war to confirm no canal could carry boats up to Han.",
@@ -598,14 +603,29 @@
       "told": { "from": "on-blues-waters/ch05", "through": "on-blues-waters/ch13" }
     },
     "Undersea Realm of the Mother": {
-      "note": "Former home of Seawrack, who dives back down to seek the sea-goddess only to be pushed gently upward onto Horn’s sloop.",
+      "note": "Former home of Seawrack, who dives back down to seek the sea-goddess only to be sent back to Horn’s sloop.",
       "locator": "SS1 Ch. 6, 13",
       "told": { "from": "on-blues-waters/ch06", "through": "on-blues-waters/ch13" }
     },
+    "Shadelow": {
+      "note": "Colder western continent of Blue named by Horn, holding the Land of Fires, the Great River, Wichote, and portable Pajarocu.",
+      "locator": "Blue’s Waters, Names list; Blue’s Waters, Ch. 2; Blue’s Waters, Ch. 11",
+      "told": { "from": "on-blues-waters/ch02", "through": "on-blues-waters/ch11" }
+    },
+    "Main": {
+      "note": "Eastern continent of Blue holding New Viron, Howling Mountain, Beled, Dorp, and the inland settlements of Gaon and Han.",
+      "locator": "Blue’s Waters, Names list; Blue’s Waters, Ch. 1; Blue’s Waters, Ch. 6",
+      "told": { "from": "on-blues-waters/ch01", "through": "on-blues-waters/ch06" }
+    },
     "Green": {
-      "note": "Predatory jungle world native to Quetzal’s kind, chosen by dying Quetzal before Horn and Remora override course to Blue.",
-      "locator": "LS4 Ch. 16, My Defense, Afterward; SS3 Ch. 2, 16, 18",
+      "note": "Predatory jungle world native to Quetzal’s kind, chosen by dying Quetzal before the lander monitor overrules Remora to steer for Blue.",
+      "locator": "LS4 Ch. 16, My Defense, Afterward; SS3 Ch. 2, 16, 18; Return, Ch. 9, pp. 185–190; Green’s Jungles, Ch. 13",
       "told": { "from": "exodus-from-the-long-sun/ch16", "through": "return-to-the-whorl/ch18" }
+    },
+    "Green’s Jungles": {
+      "note": "Vast, steaming predatory jungles and swamps blanketing the planet Green, teeming with inhumi, giant reptiles, and scattered human colonies.",
+      "locator": "Green’s Jungles, Ch. 4; Green’s Jungles, Ch. 5; Green’s Jungles, Ch. 10; Green’s Jungles, Ch. 11",
+      "told": { "from": "in-greens-jungles/ch04", "through": "in-greens-jungles/ch11" }
     }
   }
 }

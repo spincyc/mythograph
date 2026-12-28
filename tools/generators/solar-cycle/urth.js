@@ -18,6 +18,7 @@ const {
   writeCompactJSON,
   writeStage,
   sheetBooks,
+  shortLabel,
 } = require("./common");
 const { sheetWords, tagSheet } = require("../../kit/source");
 
@@ -561,7 +562,30 @@ function buildUrthSpec() {
   const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
   const placeById = new Map(scopedPlaces.map((p) => [p.id, p]));
 
-  const scopedBooks = sheetBooks(group, SHEET_ID);
+  const scopePlaceSet = new Set(sheet.scope.place_ids);
+  const projectPlace = (pid) => {
+    const seen = new Set();
+    let cur = pid;
+    while (cur && !seen.has(cur)) {
+      if (scopePlaceSet.has(cur) && (cur in SETTLEMENT_LAYOUT || cur in ESTIMATE_LAYOUT || cur in DETAIL_LAYOUT)) return cur;
+      seen.add(cur);
+      cur = group.byId.places.get(cur)?.within_id;
+    }
+    return null;
+  };
+  const scopedBooks = sheetBooks(group, SHEET_ID).map((bk) => ({
+    ...bk,
+    routes: bk.routes.map((r) => {
+      const visits = r.visits
+        .map((v) => {
+          const pid = projectPlace(v.place_id);
+          return pid ? { ...v, place_id: pid, place: placeById.get(pid).name } : null;
+        })
+        .filter(Boolean)
+        .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place);
+      return { ...r, visits };
+    }).filter((r) => r.visits.length >= 2),
+  }));
 
   const visitedNames = new Set();
   for (const bk of scopedBooks) {
@@ -584,14 +608,16 @@ function buildUrthSpec() {
         estimates[p.name] = at;
         coordByName.set(p.name, at);
       } else {
-        const lay = SETTLEMENT_LAYOUT[p.id];
-        if (!lay) throw new Error(`Missing SETTLEMENT_LAYOUT for visited place "${p.id}" (${p.name})`);
+        const raw = SETTLEMENT_LAYOUT[p.id] || DETAIL_LAYOUT[p.id];
+        if (!raw) throw new Error(`Missing SETTLEMENT_LAYOUT for visited place "${p.id}" (${p.name})`);
+        const kindMap = { station: "landmark", fort: "fortress", bridge: "landmark" };
+        const lay = Array.isArray(raw) ? { at: [raw[0], raw[1]], offset: [8, 3], minZoom: raw[2], kind: kindMap[raw[3]] || raw[3] } : raw;
         settlements[p.name] = {
           at: lay.at,
-          offset: lay.offset,
+          offset: lay.offset || [8, 3],
           ...(lay.minZoom !== undefined ? { minZoom: lay.minZoom } : {}),
           ...(lay.major || p.major ? { major: true } : {}),
-          kind: lay.kindOverride || p.kind,
+          kind: kindMap[lay.kindOverride || lay.kind || p.kind] || lay.kindOverride || lay.kind || p.kind,
         };
         coordByName.set(p.name, lay.at);
       }
@@ -625,9 +651,13 @@ function buildUrthSpec() {
       const visits = r.visits.map((v) => ({
         id: v.id,
         place: v.place,
-        label: v.label,
+        label: shortLabel(
+          String(v.label || "")
+            .replace(/^Antechamber of House Absolute$/, "The antechamber of House Absolute")
+            .replace(/^Autarch['’]s chamber in the Second House$/, "The Autarch’s chamber at House Absolute"),
+        ),
         locator: v.locator,
-        note: v.note,
+        note: String(v.note || "").replace(/\bdossiers\b/g, "files").replace(/\bdossier\b/g, "file"),
         refs: bSrc.refs(v.refs),
       }));
       const tint = ROUTE_TINT[r.key];

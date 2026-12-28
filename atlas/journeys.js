@@ -28,8 +28,14 @@ const Journeys = ((map, labelsMod) => {
   const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : "") + String.fromCharCode(65 + (i % 26));
   const estimated = (data, name) =>
     !!data.geography.allEstimated || Object.hasOwn(data.places.estimates, name);
-  const color = (i, c, route) =>
-    route?.tint && !c.ink && !c.dark ? route.tint : c.routes[i % c.routes.length];
+  const color = (i, c, route) => {
+    if (!route?.tint || c.ink) return c.routes[i % c.routes.length];
+    if (!c.dark) return route.tint;
+    // On dark/night maps, honor bright authored tints that clear the dark ground with strong contrast.
+    return isHex(route.tint) && contrast(route.tint, isHex(c.paper) ? c.paper : "#141c2b") >= 3.2
+      ? route.tint
+      : c.routes[i % c.routes.length];
+  };
 
   function position(data, name) {
     const p = Object.hasOwn(data.places.settlements, name)

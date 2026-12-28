@@ -79,6 +79,11 @@ const FORM_KIND_MAP = {
   identity: "identity",
 };
 
+const EDGE_KIND_MAP = {
+  service: "patronage",
+  enmity: "bond",
+};
+
 // Pure typographic heading formatter: keeps sentence case while preserving proper tokens
 // automatically extracted from the loaded source group (zero hardcoded literary strings).
 function collectProperTokens(group) {
@@ -387,7 +392,7 @@ function generate(outBase) {
   const scopedHouses = scopeFilter(group.entities.houses, sheet.scope.house_ids);
   const houses = scopedHouses.map((h) => ({
     id: h.id,
-    name: sentenceCaseHeading(h.name, properTokens),
+    name: sentenceCaseHeading(h.name, properTokens).replace(/\bMainframe Gods\b/g, "Mainframe gods"),
     color: HOUSE_COLOR[h.id],
     note: h.note,
   }));
@@ -396,7 +401,7 @@ function generate(outBase) {
     const h = group.byId.houses.get(hid);
     return {
       id: h.id,
-      label: sentenceCaseHeading(h.name, properTokens),
+      label: sentenceCaseHeading(h.name, properTokens).replace(/\bMainframe Gods\b/g, "Mainframe gods"),
       ...BAND_GEOM[hid],
     };
   });
@@ -509,7 +514,7 @@ function generate(outBase) {
     return {
       from: r.from_id,
       to: r.to_id,
-      kind: r.kind,
+      kind: EDGE_KIND_MAP[r.kind] || r.kind,
       certainty: r.certainty || "canonical",
       layer: r.layer === "structural" ? "structural" : "overlay",
       ...(minZoom ? { minZoom } : {}),

@@ -9,7 +9,7 @@ const FILE = path.join(__dirname, "baseline.json");
 const TOOL = path.join(__dirname, "..", "review.js");
 // Rules that are younger than the counts. An older sheet is told of these faults and not
 // failed for them, because a count that was never taken cannot be compared.
-const LATER = new Set(["Nothing happens in the scene", "Tree in pieces", "Links hidden at rest", "Caption far from its stop", "Place in the sea", "Place of another world",
+const LATER = new Set(["Nothing happens in the scene", "Baked story on base map", "Tree in pieces", "Links hidden at rest", "Caption far from its stop", "Place in the sea", "Place of another world",
   "Date against the axis", "Not as in the sources", "One note for several things", "Key in words of its own", "Ground drawn as a box", "Marker on a drawing", "Board misprint"]);
 const read = () => (fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {});
 

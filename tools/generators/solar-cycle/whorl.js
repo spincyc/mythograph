@@ -20,6 +20,8 @@ const {
   writeStage,
   legNames,
   sheetBooks,
+  shortLabel,
+  shortNote,
 } = require("./common");
 const { tagSheet } = require("../../kit/source");
 
@@ -1838,18 +1840,44 @@ function generate(outBase) {
   const dir = resolveSheetDir(SHEET_ID, outBase);
   const theater = groupData.byId.theaters.get(sheet.scope.theater_ids[0]);
 
+  const scopePlaceSet = new Set(sheet.scope.place_ids);
+  const projectPlace = (pid) => {
+    const seen = new Set();
+    let cur = pid;
+    while (cur && !seen.has(cur)) {
+      if (scopePlaceSet.has(cur) && (cur in SETTLEMENT_LAYOUT || cur in DETAIL_LAYOUT)) return cur;
+      seen.add(cur);
+      cur = groupData.byId.places.get(cur)?.within_id;
+    }
+    return null;
+  };
+
   // 1. Render all 5 books (LS1-LS4 + SS3 Whorl Arc) strictly from sources/solar-cycle/itineraries.json
-  const bookSpecs = sheetBooks(groupData, SHEET_ID);
+  const bookSpecs = sheetBooks(groupData, SHEET_ID).map((bookSpec) => ({
+    ...bookSpec,
+    routes: bookSpec.routes.map((r) => ({
+      ...r,
+      visits: (r.visits || [])
+        .map((v) => {
+          const pid = projectPlace(v.place_id);
+          return pid ? { ...v, place_id: pid, place: groupData.byId.places.get(pid).name } : null;
+        })
+        .filter(Boolean)
+        .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place),
+    })),
+  }));
   const books = bookSpecs.map((bookSpec) => {
     const src = buildSourceIndex(groupData);
     const activeRoutes = bookSpec.routes.filter((r) => Array.isArray(r.visits) && r.visits.length >= 2);
     const routes = activeRoutes.map((r) => {
+      const fixNames = (s) => String(s || "")
+        .replace(/\b(silk|mint|mucor|marble|blood|lion|quetzal|ermine|maytera|alambrera)\b/g, (m) => m[0].toUpperCase() + m.slice(1));
       const visits = r.visits.map((v) => ({
         id: v.id,
         place: v.place,
-        label: v.label,
+        label: shortLabel(String(v.label || "").replace(/^From Mountains That Look At Mountains$/, "From mountains that look at mountains")),
         locator: v.locator,
-        note: v.note,
+        note: shortNote(fixNames(v.note)),
         refs: src.refs(v.refs),
         ...(v.links ? { links: v.links } : {}),
       }));
@@ -1885,14 +1913,15 @@ function generate(outBase) {
     const p = groupData.byId.places.get(pid);
     if (!p) throw new Error(`Unknown place ID in sheet scope: ${pid}`);
     if (visitedNames.has(p.name)) {
-      const lay = SETTLEMENT_LAYOUT[pid];
+      const lay = SETTLEMENT_LAYOUT[pid] || DETAIL_LAYOUT[pid];
       if (!lay) throw new Error(`Missing SETTLEMENT_LAYOUT for visited place "${pid}" (${p.name})`);
+      const kindMap = { station: "landmark", fort: "fortress", bridge: "landmark" };
       settlements[p.name] = {
         at: lay.at,
-        offset: lay.offset,
+        offset: lay.offset || [8, 3],
         ...(p.major ? { major: true } : {}),
         ...(lay.minZoom ? { minZoom: lay.minZoom } : {}),
-        kind: lay.kind,
+        kind: kindMap[lay.kind] || lay.kind,
       };
       placeAt.set(p.name, lay.at);
     } else {

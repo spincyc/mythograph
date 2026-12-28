@@ -150,13 +150,13 @@ Write the public facts, in plain original prose, with no trace of how anything i
 
 Decide which pictures the work deserves. [The forms](briefs/forms.md) gives what each form is for.
 
-- **Canonical base product first:** For every work with travel or geography, Sheet #1 (`tier: "canonical"`) is the non-speculative canonical map (`land`, `city`, or `stars`) with continuous per-character routes and per-character-group maps/groupings (`character_groups`). Straightforward canon-tracking sheets (canonical regional/city maps, canonical chronology, canonical lineage/roster) come next in `tier: "canonical"`. Speculative relationship visuals, riddles, competing hypotheses, and thematic cutaways come after as `tier: "speculative"` and never replace the canonical base set.
+- **Canonical base product first:** For every work with travel or geography, Sheet #1 (`tier: "canonical"`) is the non-speculative **reference-only** canonical map (`land`, `city`, or `stars`) with continuous per-character routes and per-character-group maps/groupings (`character_groups`) added dynamically in the reader — never baked character paths, story-moment vignettes, or event captions on the resting base map. Straightforward canon-tracking sheets (canonical regional/city maps, canonical chronology, canonical lineage/roster) come next in `tier: "canonical"`. Speculative relationship visuals, riddles, competing hypotheses, and thematic cutaways come after as `tier: "speculative"` and never replace the canonical base set.
 - List the candidates for each volume, each arc and the whole. For each, write its `tier` (`"canonical"` or `"speculative"`), the question it answers and the ids that answer it. Drop any whose question another sheet already answers, and write down why.
 - Before you rank, look at what others have drawn, mapped and written about the book, so that these sheets show what nobody has shown, or show it better.
 - Rank what is left by asking of each pair which one a lover of the book would rather have. One person ranks. A second does it again from the list that `check-fitness.js --blind` prints, which has letters for ids and no word of the first ranking, and `fitness.json` names both when they admit the same set. Write every idea at the same length, the refused ones too: a list with ten short ideas and five long ones has told its reader everything. Admit from the top until a new sheet adds little.
 - Every volume must be answered by at least one admitted sheet, or by a named region, phase or layer on a shared one.
 - A family tree needs at least 60 in 100 of its links to be descent, marriage, adoption, succession or another passing on of life or self. A list of comrades is not a family.
-- A sheet about an event or a journey must show that event or journey at rest, before anyone clicks.
+- A base map (`land`, `city`, or `stars`) shows only the geographic reference layer at rest so any character’s path can be added dynamically in the reader. A cutaway (`elevation`), measured march (`march`), or siege (`phases`) shows its scene or phases at rest.
 - Each admitted sheet gets a view, `sheets/<sheet-id>.json`: its question, its form, its one idea in a sentence, and the ids it shows.
 - Ask now for what each picture needs and no source says, so that research can answer while the first sheets are drawn.
 
@@ -166,7 +166,7 @@ Write the drawing code. It reads the sources, holds only shapes and positions, a
 
 - Start from the shared builders in [the drawing kit](kit.md). Hand placement is for composition, not for repairing what the kit should do. If the kit cannot do it, improve the kit.
 - Work from large to small. Before any detail, the one idea must be visible in blocks.
-- A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, and journeys follow the roads that are drawn.
+- A sheet made to this standard says `"standard": 3` in its `map.json`. `review.js` then holds it to the full list: nothing visible at rest is set under 11, no link lies on another or runs through words, every sign is in the key, every label sits in its own era or beside its own mark, rivers reach water, land journeys stay on land, journeys follow the roads that are drawn, and base maps (`land`, `city`, `stars`) keep the resting plate strictly reference-only with no baked character paths, story-moment visuals, or story captions.
 - `compass.py` holds a map against every “north of”, “next to” and “inside” that the readers noted, and lists the places the story visits and no map shows. A map that contradicts the book is moved, or its note says why it stands.
 - `python3 tools/shots.py <sheet> --reader` makes the pictures. Look at all of them.
 

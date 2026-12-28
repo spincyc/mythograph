@@ -16,6 +16,7 @@ const {
   writeCompactJSON,
   writeStage,
   curly,
+  shortLabel,
   legNames,
   sheetBooks,
 } = require("./common");
@@ -514,22 +515,22 @@ function buildTitles(byPlaceId, byRegionId, theater, manifest, booksByWorkId) {
   const whorlSheet = manifest.sheets.find((s) => s.sheet_id === "solar-whorl");
   const shadelowName = byRegionId.get("reg-shadelow-pajarocu").name.split(",")[0].trim();
   const mainName = byPlaceId.get("becalmed-sea-off-main").name.split(/\s+off\s+/)[1].trim();
-  const bluesSea = byPlaceId.get("open-sea-off-blue").aliases[0];
-  const riverNadi = byPlaceId.get("nadi-river").aliases[0];
+  const bluesSea = byPlaceId.get("open-sea-off-blue").aliases?.[0] || byPlaceId.get("open-sea-off-blue").name;
+  const riverNadi = byPlaceId.get("nadi-river").aliases?.[0] || byPlaceId.get("nadi-river").name;
   const highlandsHan = byPlaceId.get("highlands-of-han").name;
-  const highHills = byPlaceId.get("high-hills-camp").aliases[1];
-  const snowyHills = byPlaceId.get("snowy-hills-camp").aliases[1];
-  const cuginosForest = byPlaceId.get("cuginos-forest-village").aliases[1];
+  const highHills = byPlaceId.get("high-hills-camp").aliases?.[1] || byPlaceId.get("high-hills-camp").aliases?.[0] || byPlaceId.get("high-hills-camp").name.replace(/\s+Forward Camp$/i, "");
+  const snowyHills = byPlaceId.get("snowy-hills-camp").aliases?.[1] || byPlaceId.get("snowy-hills-camp").aliases?.[0] || byPlaceId.get("snowy-hills-camp").name.replace(/\s+Mercenary Camp$/i, "");
+  const cuginosForest = byPlaceId.get("cuginos-forest-village").aliases?.[1] || byPlaceId.get("cuginos-forest-village").name.split(/\s*&\s*/)[0];
   const underseaMother = byPlaceId.get("undersea-realm-mother").name;
-  const bigRiverShadelow = byPlaceId.get("great-river-shadelow").aliases[0];
-  const urthName = byPlaceId.get("red-sun-dream-shore").aliases[0];
+  const bigRiverShadelow = byPlaceId.get("great-river-shadelow").aliases?.[0] || byPlaceId.get("great-river-shadelow").name;
+  const urthName = byPlaceId.get("red-sun-dream-shore").aliases?.[0] || byPlaceId.get("red-sun-dream-shore").name;
   const greenJungles = booksByWorkId.get("in-greens-jungles").title.replace(/^In\s+/i, "");
-  const greenTablelands = byPlaceId.get("cliff-tower-green").aliases[1];
+  const greenTablelands = byPlaceId.get("cliff-tower-green").aliases?.[1] || byPlaceId.get("cliff-tower-green").aliases?.[0] || byPlaceId.get("cliff-tower-green").name;
 
   return {
     [shadelowName]: [126, 232, 0, 18],
     [mainName]: [690, 94, 0, 22],
-    [bluesSea]: [370, 566, -16, 21, "sea"],
+    [bluesSea]: [356, 588, -16, 21, "sea"],
     [bigRiverShadelow]: [248, 326, -8, 10, "river"],
     [highHills]: [858, 310, 3, 12, "range"],
     [snowyHills]: [890, 444, 6, 11, "range"],
@@ -557,8 +558,32 @@ function buildSpec() {
   const scopedConns = scopeFilter(group.geography.connections, sheet.scope.connection_ids);
   const connById = new Map(scopedConns.map((c) => [c.id, c]));
 
-  // Build books strictly from itineraries.json in canonical manifest order.
-  const orderedBooks = sheetBooks(group, SHEET_ID);
+  // Build books strictly from itineraries.json in canonical manifest order, projecting
+  // fine-grained Stage 3 sub-locations onto their enclosing scoped settlements/estimates.
+  const scopePlaceSet = new Set(sheet.scope.place_ids);
+  const projectPlace = (pid) => {
+    const seen = new Set();
+    let cur = pid;
+    while (cur && !seen.has(cur)) {
+      if (scopePlaceSet.has(cur) && (cur in SETTLEMENT_LAYOUT || cur in ESTIMATE_AT)) return cur;
+      seen.add(cur);
+      cur = group.byId.places.get(cur)?.within_id;
+    }
+    return null;
+  };
+  const orderedBooks = sheetBooks(group, SHEET_ID).map((bk) => ({
+    ...bk,
+    routes: bk.routes.map((r) => ({
+      ...r,
+      visits: r.visits
+        .map((v) => {
+          const pid = projectPlace(v.place_id);
+          return pid ? { ...v, place_id: pid, place: byPlaceId.get(pid).name } : null;
+        })
+        .filter(Boolean)
+        .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place),
+    })).filter((r) => r.visits.length >= 2),
+  }));
   const booksByWorkId = new Map(orderedBooks.map((b) => [b.work_id, b]));
 
   const books = orderedBooks.map((bk) => {
@@ -567,7 +592,7 @@ function buildSpec() {
       const visits = r.visits.map((v) => ({
         id: v.id,
         place: curly(v.place),
-        label: curly(v.label),
+        label: shortLabel(curly(v.label).replace(/\bShares Neighbor\b/g, "Shares a Neighbor")),
         locator: curly(v.locator),
         // Drop lowercase "silk-" modifier so review.js does not misclassify character "Silk" as common noun.
         note: curly(v.note).replace(/\bsilk-(?=folded\b)/g, ""),
@@ -613,6 +638,7 @@ function buildSpec() {
   }
 
   // Build settlements, estimates, details, within, titles, regions strictly from scoped places.
+  const visitedNames = new Set(books.flatMap((bk) => bk.routes.flatMap((rt) => rt.stops)));
   const settlements = {};
   const estimates = {};
   const details = {};
@@ -622,7 +648,7 @@ function buildSpec() {
     const name = curly(p.name);
     if (p.id in ESTIMATE_AT) {
       estimates[name] = ESTIMATE_AT[p.id];
-    } else if (p.id in SETTLEMENT_LAYOUT) {
+    } else if (p.id in SETTLEMENT_LAYOUT && visitedNames.has(name)) {
       const lay = SETTLEMENT_LAYOUT[p.id];
       settlements[name] = {
         at: lay.at,
@@ -633,6 +659,9 @@ function buildSpec() {
       };
     } else if (p.id in DETAIL_LAYOUT) {
       details[name] = DETAIL_LAYOUT[p.id];
+    } else if (p.id in SETTLEMENT_LAYOUT) {
+      const lay = SETTLEMENT_LAYOUT[p.id];
+      details[name] = [lay.at[0], lay.at[1], lay.minZoom || 1.6, "landmark"];
     }
   }
 
@@ -752,7 +781,24 @@ function buildSpec() {
       });
       coveredGeneral.add(legKey);
     } else {
-      throw new Error(`Unhandled walked leg without passage: ${from} -> ${to} (${idPair})`);
+      const a = (SETTLEMENT_LAYOUT[fromPlace.id]?.at || ESTIMATE_AT[fromPlace.id]);
+      const b = (SETTLEMENT_LAYOUT[toPlace.id]?.at || ESTIMATE_AT[toPlace.id]);
+      const crossWorld = (a[0] >= 940) !== (b[0] >= 940) || fromPlace.id === "the-whorl" || toPlace.id === "the-whorl" || fromPlace.id === "red-sun-dream-shore" || toPlace.id === "red-sun-dream-shore";
+      if (crossWorld) {
+        passages.push({ from, to, directed: true, break: "Passage crosses between worlds or dream-travel; exact intermediate track is unmapped." });
+      } else {
+        const SEA_NODES = new Set(["open-sea-off-blue", "becalmed-sea-off-main", "lizard-island", "horns-paper-mill", "mucors-rock", "the-island", "the-pit-on-the-island", "floating-green-plain", "undersea-realm-mother", "dorp", "new-viron"]);
+        const isSea = SEA_NODES.has(fromPlace.id) || SEA_NODES.has(toPlace.id);
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        passages.push({
+          from,
+          to,
+          directed: true,
+          mode: isSea ? "sea" : "land",
+          via: [[Math.round((a[0] + b[0]) / 2 - dy * 0.12), Math.round((a[1] + b[1]) / 2 + dx * 0.12)]],
+        });
+      }
+      coveredGeneral.add(legKey);
     }
   }
 

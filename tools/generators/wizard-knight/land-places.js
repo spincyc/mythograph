@@ -47,17 +47,37 @@ const hill = (x, y) => on(y, mound(x, y, 46, 20, "#a98d55"), R.fir(x, y - 16, 34
 const cairn = (x, y) => on(y, [[-7, 0, 5], [0, 1, 5.6], [7, 0, 5], [-3.6, -6, 4.6], [4, -6, 4.6], [0, -12, 4.2]].map(([a, b, r]) => F(P.ellipse(x + a, y + b, r, r * 0.72, 7), "#c9cfd2")), l([[x, y - 12], [x, y - 30]], 1.8, STEEL.dark, [1, 1]), l([[x - 5, y - 25], [x + 5, y - 25]], 1.8, GOLD.dark, [1, 1]));
 
 // ---- the forest ----
-// The spring of the Griffin comes out of the mouth of a griffin cut in the cliff (I ch. 69).
+// The spring of the Griffin comes out of the mouth of a weathered stone griffin cut in the cliff (I ch. 69).
 function grotto(x, y) {
-  const C = "#c3b7a4", D = "#8b7e72", E = GOLD.leaf;
+  const S = "#c4baaa", M = "#a29889", D = "#746b63", K0 = "#524a45";
+  const pt = (pts) => pts.map(([a, b]) => [x + a, y + b]);
   return on(y,
-    bound([[x - 58, y + 6], [x - 52, y - 26], [x - 40, y - 46], [x - 36, y - 70], [x - 18, y - 88], [x + 4, y - 94], [x + 24, y - 84], [x + 36, y - 62], [x + 46, y - 40], [x + 52, y - 18], [x + 60, y + 6]], C), flat([[x + 14, y - 90], [x + 24, y - 84], [x + 36, y - 62], [x + 46, y - 40], [x + 52, y - 18], [x + 60, y + 6], [x + 30, y + 6], [x + 34, y - 30], [x + 24, y - 60]], D),
-    F([[x - 26, y - 70], [x - 40, y - 104], [x - 12, y - 84]], C), F([[x + 26, y - 70], [x + 40, y - 104], [x + 12, y - 84]], D),
-    strokes([[[x - 40, y - 34], [x - 49, y - 10]], [[x - 31, y - 28], [x - 37, y - 2]], [[x + 40, y - 34], [x + 48, y - 10]], [[x + 31, y - 28], [x + 37, y - 2]]], 2.4, "#6d6158"),
-    F([[x - 17, y + 5], [x - 19, y - 12], [x - 9, y - 24], [x + 9, y - 24], [x + 19, y - 12], [x + 17, y + 5]], "#2c2230"),
-    F([[x - 30, y - 56], [x - 18, y - 61], [x - 8, y - 49], [x - 16, y - 42], [x - 27, y - 46]], "#ffe9a0"), F([[x + 30, y - 56], [x + 18, y - 61], [x + 8, y - 49], [x + 16, y - 42], [x + 27, y - 46]], "#ffe9a0"), dot(x - 16, y - 50, 3, INK), dot(x + 16, y - 50, 3, INK), l([[x - 36, y - 60], [x - 18, y - 67], [x - 3, y - 51]], 4.6, D), l([[x + 36, y - 60], [x + 18, y - 67], [x + 3, y - 51]], 4.6, "#6d6158"),
-    F([[x - 9, y - 56], [x, y - 63], [x + 9, y - 56], [x + 17, y - 33], [x + 19, y - 16], [x + 9, y - 18], [x + 6, y - 4], [x, y + 5], [x - 6, y - 4], [x - 9, y - 18], [x - 19, y - 16], [x - 17, y - 33]], "#d8a93f"), f([[x + 9, y - 56], [x, y - 63], [x + 3, y - 28], [x + 6, y - 4], [x + 9, y - 18], [x + 19, y - 16], [x + 17, y - 33]], "#b0822c"),
-    soft([[x - 15, y + 4], [x - 6, y - 2], [x + 6, y - 2], [x + 14, y + 4], [x + 18, y + 14], [x + 4, y + 12], [x - 10, y + 12]], "#5f9bb8"));
+    // Craggy limestone cliff mass framing the relief carving
+    bound(pt([[-56, 6], [-52, -26], [-42, -52], [-28, -74], [-8, -88], [16, -86], [34, -70], [46, -44], [54, -18], [58, 6]]), M),
+    flat(pt([[12, -86], [34, -70], [46, -44], [54, -18], [58, 6], [28, 6], [30, -34], [20, -64]]), D),
+    // Swept carved stone griffin wings folded back along the cliff shoulders
+    bound(pt([[-46, -18], [-44, -44], [-34, -66], [-20, -56], [-26, -30], [-34, -14]]), S),
+    bound(pt([[46, -18], [44, -44], [34, -66], [20, -56], [26, -30], [34, -14]]), D),
+    strokes([
+      [[x - 40, -34 + y], [x - 28, -22 + y]], [[x - 36, -48 + y], [x - 24, -36 + y]],
+      [[x + 40, -34 + y], [x + 28, -22 + y]], [[x + 36, -48 + y], [x + 24, -36 + y]],
+    ], 1.8, K0),
+    // Weathered monolithic stone griffin head in proud high relief (eagles' brow, tufted stone ears, hooked stone beak)
+    bound(pt([[-24, -52], [-34, -78], [-14, -66], [0, -72], [14, -66], [34, -78], [24, -52], [20, -28], [0, -18], [-20, -28]]), S),
+    flat(pt([[0, -72], [14, -66], [34, -78], [24, -52], [20, -28], [0, -18], [2, -46]]), M),
+    // Recessed carved eye-sockets under fierce stone brows (stone shadow, never cartoon eyes)
+    flat(pt([[-20, -52], [-9, -56], [-6, -48], [-15, -45]]), K0),
+    flat(pt([[20, -52], [9, -56], [6, -48], [15, -45]]), K0),
+    strokes([[[x - 22, y - 55], [x - 7, y - 59], [x - 3, y - 49]], [[x + 22, y - 55], [x + 7, y - 59], [x + 3, y - 49]]], 2.4, D),
+    // Carved hooked eagle-beak of pale weathered stone overhanging the cavern mouth
+    bound(pt([[-8, -50], [0, -56], [8, -50], [11, -34], [5, -21], [0, -10], [-5, -21], [-11, -34]]), "#d3c9b7"),
+    flat(pt([[0, -56], [8, -50], [11, -34], [5, -21], [0, -10], [1.5, -31]]), M),
+    strokes([[[x - 7, y - 30], [x, y - 24], [x + 7, y - 30]]], 1.4, K0),
+    // Deep cavern mouth beneath the griffin, pouring out the spring of the Griffin
+    flat(pt([[-18, 5], [-19, -12], [-9, -22], [9, -22], [19, -12], [18, 5]]), "#251d2a"),
+    soft(pt([[-15, 4], [-6, -2], [6, -2], [15, 4], [18, 13], [4, 12], [-10, 12]]), "#5f9bb8"),
+    soft(pt([[-7, 4], [0, 1], [8, 4], [4, 8], [-4, 8]]), "#b7dce2"),
+  );
 }
 // Hearths and chimneys that stand among young trees (I ch. 5).
 const ruinedVillage = (x, y) => on(y, [[-16, 0, 14], [0, 5, 18], [15, 0, 12]].map(([a, b, h]) => group(bound([[x + a - 5, y + b], [x + a - 5, y + b - h * 0.5], [x + a - 2, y + b - h], [x + a + 3, y + b - h], [x + a + 3, y + b - h * 0.4], [x + a + 7, y + b - h * 0.3], [x + a + 7, y + b]], "#a79a8b"), flat(K.box(x + a - 2, y + b - 5, 4, 5), "#3a2a22"))), strokes([[[x - 7, y + 4], [x - 6, y - 10]], [[x + 9, y + 6], [x + 9, y - 8]], [[x - 24, y + 3], [x - 23, y - 9]]], 1.6, "#6f9f5b"));
@@ -95,17 +115,56 @@ function goldenlawn(x, y) {
     bound(at([[-37, 3], [-37, -7], [-32, -10], [-28, -5], [-23, -12], [-17, -9], [-14, -2], [-11, 3]]), G), bound(at([[-9, 3], [-9, -17], [-6, -21], [1, -23], [3, -19], [-3, -15], [-4, 3]]), G), bound(at([[9, 3], [9, -9], [12, -12], [15, -8], [15, 3]]), G),
     // fallen stones and weeds
     flat(P.joined([[-8, 7, 3], [4, 6, 2.4], [38, 6, 3]].map(([a, b, r]) => P.ellipse(x + a, y + b, r, r * 0.7, 5))), D), strokes([[[x - 33, y + 6], [x - 35, y - 4]], [[x - 30, y + 6], [x - 28, y - 3]], [[x + 6, y + 5], [x + 5, y - 5]], [[x - 13, y + 6], [x - 14, y - 6]]], 1.8, "#6f9f5b"),
-    bound(K.box(x + 13, y, 29, 6), G),
-    bound(at([[14, 0], [14, -9], [18, -15], [27, -15], [31, -11], [37, -11], [40, 0], [35, 0], [33, -6], [23, -7], [20, 0]]), S), l([[x + 16, y - 12], [x + 10, y - 20], [x + 13, y - 30], [x + 22, y - 32]], 3.4, S, [1, 0.8]), F(at([[20, -36], [29, -31], [21, -28]]), S), F(P.ellipse(x + 33, y - 17, 8.4, 9, 9), D), F(P.ellipse(x + 33, y - 16.4, 5, 6, 8), "#e4d8bf"), dot(x + 31, y - 18, 1.3), dot(x + 35, y - 18, 1.3), l([[x + 31, y - 13.6], [x + 35, y - 13.6]], 1, INK, [1, 1]));
+    // Carved stone plinth and weathered heraldic manticore (lion's body, sculpted mane & stern stone visage, scorpion tail)
+    bound(K.box(x + 12, y, 31, 6), G),
+    bound(at([[14, 0], [14, -9], [18, -16], [28, -16], [33, -11], [38, -10], [41, 0], [36, 0], [33, -6], [23, -7], [20, 0]]), S),
+    flat(at([[25, -16], [28, -16], [33, -11], [38, -10], [41, 0], [36, 0], [33, -6], [28, -7]]), D),
+    // Arched segmented scorpion tail curling over the beast's back to a carved stone sting
+    bound(at([[16, -12], [10, -18], [9, -27], [15, -34], [24, -35], [22, -30], [16, -29], [14, -23], [19, -15]]), S),
+    bound(at([[22, -37], [30, -33], [23, -29]]), "#bdb099"),
+    // Angular sculpted limestone mane & stern carved human-lion visage in relief (matching the stone Griffin)
+    bound(at([[25, -10], [23, -21], [27, -28], [34, -29], [41, -25], [43, -16], [39, -9], [32, -8]]), D),
+    bound(at([[28, -13], [27, -21], [31, -26], [37, -25], [39, -18], [36, -11], [31, -11]]), "#ddd2bc"),
+    flat(at([[34, -25], [37, -25], [39, -18], [36, -11], [33, -11], [34, -18]]), "#b8aa93"),
+    // Recessed carved stone brow-shadows and nose-ridge (no comic dots)
+    flat(at([[29, -21], [33, -22], [33, -19], [29, -19]]), "#635a52"),
+    flat(at([[35, -21], [38, -21], [38, -19], [35, -19]]), "#554c46"),
+    strokes([[[x + 33.5, y - 22], [x + 33.5, y - 16.5]], [[x + 31, y - 14], [x + 36, y - 14]]], 1.2, "#635a52"));
 }
 // The king's city, taken and empty: Thortower in the middle and strange flags on it (II ch. 36).
 const kingsdoom = (x, y) => on(y, mound(x, y - 6, 88, 18, "#b9b070"), [[-33, -12, 12, 0], [-40, 0, 14, 1], [32, -12, 12, 0], [42, 0, 13, 1]].map(([a, b, w, k]) => house(x + a, y + b, w, k ? "#7d5b56" : "#94726a", { tint: "#d9cdb4" })), place(R.thortower(0, 0), x, y - 9, { scale: 0.92 }), [[-22, 3, 14, 0], [24, 3, 14, 1]].map(([a, b, w, k]) => house(x + a, y + b, w, k ? "#94726a" : "#7d5b56", { tint: "#d9cdb4" })), F([[x - 46, y + 8], [x - 40, y - 1], [x - 24, y + 3], [x - 8, y + 3], [x - 6, y + 8]], "#b7a99a"), F([[x + 8, y + 8], [x + 9, y + 2], [x + 28, y + 3], [x + 44, y - 1], [x + 50, y + 8]], "#b7a99a"));
 const sevengates = (x, y) => on(y, wall(x - 21, x + 21, y, 11, "#cdbb92"), gate(x, y, 7, 8), tower(x - 14, y, 7, 17, "#cdbb92", { lights: 0 }), tower(x + 14, y, 7, 17, "#cdbb92", { lights: 0 }));
 
 // ---- the south ----
-// Walls and towers beside the one road up the mountain, of gray and black stone, and palms at its foot (I chs. 28-29).
+// Walls and cylindrical Round Tower beside the one road up the mountain, of gray and black stone, and palms at its foot (I chs. 28-29).
 const palm = (x, y, h) => group(l([[x, y], [x + 1.6, y - h * 0.5], [x + 4, y - h]], 2.4, "#6b4a30", [1, 0.8]), f(P.joined([[-13, -1], [-9, -8], [0, -12], [10, -8], [14, 0]].map(([a, b]) => { const X = x + 4, Y = y - h; return [[X, Y], [X + a * 0.55, Y + b * 0.9 - 3], [X + a, Y + b + 4], [X + a * 0.5, Y + b * 0.4]]; })), "#4f8a45"));
-const mountainWalls = (x, y) => on(y + 40, l([[x - 40, y + 46], [x - 26, y + 34], [x - 44, y + 6], [x - 14, y - 12], [x - 20, y - 44]], 5, "#c9a37c", [1, 0.7]), wall(x - 52, x - 28, y + 2, 11, "#9b9490"), tower(x - 36, y + 6, 19, 34, "#b8a79a", { lights: 2 }), flag(x - 36, y - 33, 14, OPAL.crimson), tower(x - 13, y - 20, 11, 22, "#6c5a5c"), flag(x - 13, y - 47, 9, GOLD.leaf, 0.7), palm(x - 66, y + 90, 22), palm(x - 54, y + 96, 26));
+function roundTower(x, y, r, h, tint, { cap = "#5b5156", lights = 2 } = {}) {
+  const ry = Math.max(2.6, r * 0.34);
+  const bot = K.arc(x, y, r, ry, 0, 180, 9), top = K.arc(x, y - h, r, ry, 180, 360, 9);
+  const drum = [...bot, ...top];
+  const shadow = [...K.arc(x, y, r, ry, 0, 82, 5), [x + r * 0.14, y - h + ry * 0.9], ...K.arc(x, y - h, r, ry, 278, 360, 5)];
+  const mid = [...K.arc(x, y, r, ry, 42, 110, 4), [x - r * 0.34, y - h + ry * 0.7], [x + r * 0.3, y - h + ry * 0.85]];
+  const corbel = [...K.arc(x, y - h + 2, r * 1.14, ry * 1.1, 0, 180, 9), ...K.arc(x, y - h - 4, r * 1.14, ry * 1.1, 180, 360, 9)];
+  const cone = cap ? [bound([[x - r * 1.16, y - h - 3], [x, y - h - r * 1.55], [x + r * 1.16, y - h - 3], ...K.arc(x, y - h - 3, r * 1.16, ry * 1.05, 0, 180, 7)], cap), flat([[x, y - h - r * 1.55], [x + r * 1.16, y - h - 3], ...K.arc(x, y - h - 3, r * 1.16, ry * 1.05, 0, 84, 4)], shade(cap, 0.74))] : [];
+  return group(
+    bound(drum, tint),
+    flat(mid, shade(tint, 0.9)),
+    flat(shadow, shade(tint, 0.72)),
+    bound(corbel, shade(tint, 0.95)),
+    flat(K.arc(x, y - h - 4, r * 1.14, ry * 1.05, 0, 360, 10), shade(tint, 0.78)),
+    cone,
+    times(lights, (i) => flat(K.box(x - r * 0.24, y - h * (0.76 - i * 0.34), Math.max(1.8, r * 0.2), 4.4), INK)),
+  );
+}
+const mountainWalls = (x, y) => on(y + 40,
+  l([[x - 40, y + 46], [x - 26, y + 34], [x - 44, y + 6], [x - 14, y - 12], [x - 20, y - 44]], 5, "#c9a37c", [1, 0.7]),
+  wall(x - 50, x - 24, y + 2, 10, "#9b9490"),
+  // Main cylindrical Round Tower of gray stone right at [1066, 556] (x - 14, y - 4)
+  roundTower(x - 14, y - 2, 11.5, 36, "#c2b6aa", { cap: "#64585c", lights: 2 }),
+  flag(x - 14, y - 54, 12, OPAL.crimson),
+  // Upper dark-stone round watch-turret guarding the stair up the volcano
+  roundTower(x - 36, y + 4, 7.8, 22, "#736468", { cap: "#473c42", lights: 1 }),
+  palm(x - 66, y + 90, 22), palm(x - 54, y + 96, 26));
 // Stones across the Greenflood: the Caan's black banners on the north bank, and those who come (II ch. 40).
 const ford = (x, y, tint) => on(y + 6, flat(P.joined(times(5, (i) => K.ring(x - 15 + i * 7.6, y + (i % 2) * 3, 4, 2.4, 6))), "#e6d9bd"), flag(x - 26, y + 5, 25, INK, 1.2), flag(x - 36, y - 3, 21, INK, 1.1), flag(x + 25, y + 6, 25, tint, 1.2));
 // The wood where nobody could swing a sword (II ch. 38, pp. 888-889).

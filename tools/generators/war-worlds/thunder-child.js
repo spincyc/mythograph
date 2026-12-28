@@ -48,14 +48,14 @@ function buildThunderChild(out) {
     },
     titles: { "Shepperton Church": [606, 436, 0, 18, "plain"], Weybridge: [70, 806, 0, 18, "plain"] },
     captions: [
-      caption("river", "ev-shepperton-boil", 106, 868, 20, { wrap: 14 }), caption("sea", "ev-thunder-child", 884, 836, 18.5, { wrap: 14 }),
+      caption("river", "ev-shepperton-kill", 106, 868, 20, { wrap: 14 }), caption("sea", "ev-thunder-child", 884, 836, 18.5, { wrap: 14 }),
       caption("height", "sys-tripod", 100, 197), caption("person", "sys-tripod", 58, 760, 15.4, { wrap: 14 }),
       caption("narrator", "shepperton-lock", 418, 812, 16.5, { wrap: 14 }), caption("guns", "sys-hidden-guns", 164, 662, 15.4), caption("no-head", "ev-shepperton-kill", 548, 386),
       caption("ram", "sys-thunder-child", 1086, 736, 17, { wrap: 31 }), caption("first", "hms-thunder-child-crew", 1322, 372), caption("second", "hms-thunder-child-crew", 740, 416), caption("third", "third-martian-at-sea", 906, 508),
       caption("brother", "narrator-brother", 886, 912, 16.5, { wrap: 12 }),
     ],
     figures: [
-      { entity: "narrator", look: ["his hat is gone", "his collar has burst"], at: [300, 958], height: 196, wide: 216 },
+      { entity: "narrator", look: ["loses his hat", "bursts his collar"], at: [300, 958], height: 196, wide: 216 },
       { entity: "narrator-brother", look: ["split lip", "mark of a whip"], at: [1040, 950], height: 142 },
       { entity: "miss-elphinstone", look: ["dark, slender"], at: [1086, 944], height: 142 },
       { entity: "mrs-elphinstone", look: ["short woman dressed in white"], at: [1128, 948], height: 126 },

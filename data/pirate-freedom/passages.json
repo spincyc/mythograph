@@ -31,7 +31,7 @@
       [982.9,352.1], [993.9,343.3], [1003.3,339.9]
     ]
   },
-  { "from": "Buccaneer coast of Hispaniola", "to": "Valentin’s cave", "mode": "land", "via": [[1051.1,371.5]] },
+  { "from": "Buccaneer coast of Hispaniola", "to": "Valentin’s cave", "mode": "land", "via": [[1055.9,363.1]] },
   { "from": "Tortuga", "to": "Buccaneer coast of Hispaniola", "mode": "sea", "via": [[1029.9,344.1]] },
   {
     "from": "Tortuga",
@@ -165,19 +165,13 @@
     "directed": true,
     "break": "Halfway across, a storm throws the brig about for three days and nights. One man goes overboard, and Chris nearly does."
   },
-  {
-    "from": "Tortuga",
-    "to": "Where Chris is marooned",
-    "mode": "sea",
-    "directed": true,
-    "via": [[1030.3,332.3], [1046.4,338.4]]
-  },
+  { "from": "Tortuga", "to": "Where Chris is marooned", "mode": "sea", "directed": true, "via": [[1027.4,347.5]] },
   {
     "from": "Where Chris is marooned",
     "to": "Valentin’s cave",
     "mode": "land",
     "directed": true,
-    "via": [[1073.7,366.9]]
+    "via": [[1050,360.4]]
   },
   {
     "from": "Fat Virgin Island",
@@ -341,7 +335,7 @@
     "mode": "sea",
     "directed": true,
     "names": ["Capt. Burt"],
-    "via": [[1093.7,338.4], [1130.2,344.1], [1183.1,384], [1184.9,437.2]]
+    "via": [[1064.6,340.3], [1112,340.3], [1174,376.4], [1184.9,437.2]]
   },
   {
     "from": "Waters where the Rosa is taken",
@@ -410,13 +404,9 @@
   {
     "from": "Santa Maria",
     "to": "Honduras coast",
-    "mode": "sea",
     "directed": true,
     "names": ["Azuka"],
-    "via": [
-      [836,776.4], [825.8,761.5], [803.9,752.4], [780.9,749], [765.6,735.7], [743.7,695.8], [678.1,634.9],
-      [645.3,543.7]
-    ]
+    "break": "Azuka walks back to Portobello with Burt’s party and sails on in the Sabina."
   },
   {
     "from": "Honduras coast",
@@ -436,6 +426,7 @@
   {
     "from": "Tortuga",
     "to": "Portobello",
+    "mode": "sea",
     "directed": true,
     "names": ["What really happened here"],
     "via": [
@@ -447,6 +438,7 @@
   {
     "from": "Portobello",
     "to": "Santa Maria",
+    "mode": "land",
     "directed": true,
     "names": ["What really happened here"],
     "via": [[780.9,749], [803.9,752.4], [825.8,761.5], [836,776.4]]
@@ -456,14 +448,12 @@
     "to": "Gulf of Venezuela",
     "directed": true,
     "names": ["What really happened here"],
-    "via": [
-      [836,776.4], [825.8,761.5], [803.9,752.4], [780.9,749], [765.6,735.7], [745.6,699.6], [760.2,672.9],
-      [802.1,665.3], [911.5,650.1], [999,617.8], [1051.8,621.6], [1073.7,648.2]
-    ]
+    "break": "Overland across Darien to the Caribbean coast, then east to Venezuela."
   },
   {
     "from": "Gulf of Venezuela",
     "to": "Pigeon Island and its fort",
+    "mode": "sea",
     "directed": true,
     "names": ["What really happened here"],
     "via": [[1069.2,679.6]]

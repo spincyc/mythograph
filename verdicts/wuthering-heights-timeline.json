@@ -302,6 +302,23 @@
         "wuthering-heights-timeline-reader-phone-journey-In-the-order-in-which-Lockwood-hears-it-6.png": "a8976f14f8a4af2e",
         "wuthering-heights-timeline-reader-phone-journey-In-the-order-in-which-Lockwood-hears-it-7.png": "cdcf87a2fda9eb93"
       }
+    },
+    {
+      "round": 3,
+      "picture": "6c05efb5e357674f",
+      "words": "eee6bce32b971d55",
+      "maker": "Owen",
+      "judge": "Thomas",
+      "read": "Read both changed entries in data/wuthering-heights-timeline/book-01.json: book-01.json limits (adding \"1500 over the door\" and trimming the March 1784 weekday clause) and the route note for \"In the order in which Lockwood hears it\" (\"dreams of putting his hand through a window\"), held against sources/wuthering-heights/sheets/wuthering-heights-timeline.json, chronology.json (seam-printed-years, ev-35), a full-text year scan of the novel, and primary text Ch. 1 (¶2, 12), Ch. 3 (¶26-57), Ch. 7 (¶61), Ch. 15 (¶4), Ch. 16 (¶2, 19), Ch. 21 (¶6), and Ch. 32 (¶2).",
+      "faults": [
+        {
+          "what": "The limits line lists the four printed years as \"1500 over the door, 1801, 1802 and the summer of 1778\", which follows neither chronological order nor reading order (1801, 1500, 1778, 1802), and dropping \"are the book's own\" makes the March 1784 weekday sentence slightly abrupt without hinting at the internal consistency noted in \"Three moons\". Mend: order the four years chronologically or by chapter appearance.",
+          "where": "data/wuthering-heights-timeline/book-01.json, limits",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

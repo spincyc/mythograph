@@ -193,7 +193,7 @@ function geometry(spec, file, origin = file, options = {}) {
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
-            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night"];
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march"];
   record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", "uniform", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -243,6 +243,7 @@ function geometry(spec, file, origin = file, options = {}) {
     geography.survey = boolean(g.survey, at + ".survey");
   }
   if (Object.hasOwn(g, "night")) geography.night = boolean(g.night, at + ".night");
+  if (Object.hasOwn(g, "march")) geography.march = boolean(g.march, at + ".march");
   if (Object.hasOwn(g, "polar")) {
     geography.polar = boolean(g.polar, at + ".polar");
   }

@@ -4,6 +4,7 @@
   "series": "The Book of the Long Sun",
   "limits": "All 10 chapters, Epilogue, and cast glossary from Silk’s return to Sun Street through his vestiture as Caldé.",
   "sources": [
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 1: THE SLAVES OF SCYLLA",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 2: SILK’S BACK!",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 3: A TESSERA FOR THE TUNNEL",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 4: THE PLAN OF PAS",
@@ -14,7 +15,6 @@
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 9: VICTORY",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 10: CALDÉ SILK",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), EPILOGUE",
-    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 1: THE SLAVES OF SCYLLA",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT"
   ],
   "routes": [
@@ -25,41 +25,69 @@
       "time": "Viron uprising through floater flight, tunnel rescue, and elevation as Caldé",
       "aliases": ["Caldé Silk", "Silk"],
       "note": "Unbroken revolutionary odyssey from Civil Guard custody to Basket Street recovery, Ermine’s glasshouse, weightless flight, Blood’s fall, and the Alameda.",
-      "refs": [10, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
       "stops": [
-        "The Rusty Lantern",
-        "Sun Street Manteion",
+        "Limna",
+        "Lake Limna",
+        "Sun Street",
+        "Manteion Garden & Grapevine Arbor",
         "Sun Street Manse",
+        "Sun Street Manteion",
         "Sun Street Cenoby",
-        "Cage Street",
+        "Manteion Garden & Grapevine Arbor",
+        "Sun Street Manse",
+        "Sun Street",
         "Viron",
         "Master Xiphias’s House",
+        "Viron",
         "Gold Street",
+        "The Palatine",
+        "Ermine’s Glasshouse & Mirror Pool",
         "Ermine’s",
         "Sky Above Viron",
         "The Alambrera",
+        "Mainframe Tunnels",
+        "The Aureate Path",
         "Mainframe Tunnels",
         "Blood’s Villa",
         "The Alameda"
       ],
       "visits": [
         {
-          "id": "silk/ls3-rusty-lantern-floater",
-          "place": "The Rusty Lantern",
-          "label": "Driven north from Limna storm",
-          "locator": "LS3 Ch. 2",
-          "note": "Hauling Crane’s body and a slain young trooper through driving rain, a green Civil Guard floater speeds Silk out of Limna.",
+          "id": "patera-silk/ch01-limna",
+          "place": "Limna",
+          "label": "To Limna",
+          "locator": "Ch. 1, p. 7",
+          "note": "Patera Silk (To Limna): Quetzal states that Patera Caldé Silk went to Limna (and Lake Limna) on Molpsday accompanied by a woman.",
           "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "patera-silk/ch01-lake-limna",
+          "place": "Lake Limna",
+          "label": "To Lake Limna",
+          "locator": "Ch. 1, p. 16",
+          "note": "Patera Silk (To Lake Limna): Incus tells Scylla that Remora’s information indicated Chenille (whom he took to be Kypris) had traveled alongside Patera Silk to the lake.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "patera-silk/ch02-sun-street",
+          "place": "Sun Street",
+          "label": "Sun Street",
+          "locator": "Ch. 2, p. 38",
+          "note": "Patera Silk at Sun Street during Marble’s black lamb, gunfire, and Silk’s return.",
+          "refs": [1],
           "told": { "from": "calde-of-the-long-sun/ch02" }
         },
         {
-          "id": "silk/ls3-manteion-return",
-          "place": "Sun Street Manteion",
-          "label": "Tosses azoth to mounted Mint",
-          "locator": "LS3 Ch. 2–3",
-          "note": "Stepping out onto crowded Sun Street beside the canted altar, Silk watches Echidna’s theophany and flings Crane’s azoth to departing Mint.",
-          "refs": [0, 1],
-          "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch03" }
+          "id": "patera-silk/ch02-manteion-garden-arbor",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "Maytera Marble’s garden",
+          "locator": "Ch. 2, p. 54",
+          "note": "Patera Silk at Manteion Garden & Grapevine Arbor during Silk crosses Marble’s garden under guard escort.",
+          "refs": [1],
+          "told": { "from": "calde-of-the-long-sun/ch02" }
         },
         {
           "id": "silk/ls3-manse-mirror",
@@ -67,8 +95,17 @@
           "label": "Sees Mucor in foggy mirror",
           "locator": "LS3 Ch. 2",
           "note": "Checking his locked street doors while troopers wait outside, Silk confronts Mucor’s unreflected face inside his upstairs shaving glass.",
-          "refs": [0],
+          "refs": [1],
           "told": { "from": "calde-of-the-long-sun/ch02" }
+        },
+        {
+          "id": "silk/ls3-manteion-return",
+          "place": "Sun Street Manteion",
+          "label": "Tosses azoth to mounted Mint",
+          "locator": "LS3 Ch. 3",
+          "note": "Stepping out onto crowded Sun Street beside the canted altar, Silk watches Echidna’s theophany and flings Crane’s azoth to departing Mint.",
+          "refs": [2],
+          "told": { "from": "calde-of-the-long-sun/ch03" }
         },
         {
           "id": "silk/ls3-cenoby-rose",
@@ -76,25 +113,43 @@
           "label": "Hears dying Rose’s confession",
           "locator": "LS3 Ch. 4",
           "note": "Hurrying across the garden into the cenoby, Silk inspects Rose’s working monitor glass, clothes Marble, and hears Rose’s parting truth.",
-          "refs": [2],
+          "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "patera-silk/ch04-manteion-garden-arbor",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "the arbor",
+          "locator": "Ch. 4, p. 118",
+          "note": "Patera Silk at Manteion Garden & Grapevine Arbor during altered voice confesses bearing Blood in arbor.",
+          "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "patera-silk/ch04-sun-street-manse",
+          "place": "Sun Street Manse",
+          "label": "To the manse kitchen",
+          "locator": "Ch. 4, p. 120",
+          "note": "Patera Silk (To the manse kitchen): Silk hurries from the arbor to the manse kitchen to fetch cool water for Maytera Marble",
+          "refs": [3],
           "told": { "from": "calde-of-the-long-sun/ch04" }
         },
         {
           "id": "silk/ls3-cage-street-shot",
-          "place": "Cage Street",
+          "place": "Sun Street",
           "label": "Shot through lung near battle",
           "locator": "LS3 Ch. 4–5",
-          "note": "Walking uphill beside stooped Quetzal toward Mint’s siege line, Silk catches a cavalry shot through his chest near Cage Street.",
-          "refs": [2, 3],
+          "note": "Walking uphill along Sun Street beside stooped Quetzal toward Mint’s siege line, Silk catches a cavalry needler shot through his chest from Lieutenant Tiger.",
+          "refs": [3, 4],
           "told": { "from": "calde-of-the-long-sun/ch04", "through": "calde-of-the-long-sun/ch05" }
         },
         {
-          "id": "silk/ls3-viron-basket-street",
+          "id": "patera-silk/ch05-house-on-basket-street",
           "place": "Viron",
-          "label": "Recovers in eastern Basket Street",
-          "locator": "LS3 Ch. 5",
-          "note": "Jolted away in a sawdust cart to a commandeered eastern townhouse, wounded Silk receives shriving from Patera Shell and slips out.",
-          "refs": [3],
+          "label": "Silk’s bedroom",
+          "locator": "Ch. 5, p. 152",
+          "note": "Patera Silk at The house on Basket Street during wounded Silk lies detached in captivity.",
+          "refs": [4],
           "told": { "from": "calde-of-the-long-sun/ch05" }
         },
         {
@@ -103,17 +158,44 @@
           "label": "Drills with bamboo foils at night",
           "locator": "LS3 Ch. 6",
           "note": "Reunited with Oreb after crossing contested East Edge streets, Silk fences bamboo foils upstairs with Xiphias before heading uphill.",
-          "refs": [4],
+          "refs": [5],
           "told": { "from": "calde-of-the-long-sun/ch06" }
         },
         {
-          "id": "silk/ls3-gold-street-truce",
-          "place": "Gold Street",
-          "label": "Crosses rebel and Guard lines",
-          "locator": "LS3 Ch. 6",
-          "note": "Helped over Liana’s furniture barricade under a white rag, Silk passes sleeping troopers into a jeweler’s dark back alley.",
-          "refs": [4],
+          "id": "patera-silk/ch06-street-outside-xiphias-house",
+          "place": "Viron",
+          "label": "To the street outside Master Xiphias’s house",
+          "locator": "Ch. 6, p. 225",
+          "note": "Patera Silk (To the street outside Master Xiphias’s house): While Xiphias is upstairs, Silk slips through the dark hallway, unbolts the front door, and limps out along the rutted street toward the Palatine.",
+          "refs": [5],
           "told": { "from": "calde-of-the-long-sun/ch06" }
+        },
+        {
+          "id": "patera-silk/ch06-lianas-barricade",
+          "place": "Gold Street",
+          "label": "To Liana’s barricade",
+          "locator": "Ch. 6, p. 225",
+          "note": "Patera Silk (To Liana’s barricade): Between limping away from Master Xiphias’s street and speaking with Liana, Silk and Oreb arrive at the rebel barricade on Gold Street off-page.",
+          "refs": [5],
+          "told": { "from": "calde-of-the-long-sun/ch06" }
+        },
+        {
+          "id": "patera-silk/ch07-street-outside-ermines",
+          "place": "The Palatine",
+          "label": "street outside Ermine’s Hôtel",
+          "locator": "Ch. 7, p. 243",
+          "note": "Patera Silk at Street outside Ermine’s Hôtel during Silk hesitates outside Ermine’s hôtel.",
+          "refs": [6],
+          "told": { "from": "calde-of-the-long-sun/ch07" }
+        },
+        {
+          "id": "patera-silk/ch07-ermines-glasshouse-pool",
+          "place": "Ermine’s Glasshouse & Mirror Pool",
+          "label": "To the Glasshouse",
+          "locator": "Ch. 7, p. 246",
+          "note": "Patera Silk (To the Glasshouse): Silk hurries through the sellaria, veers left twenty strides through a leaf-draped Marble arch into the Glasshouse, takes the right path fork, and halts at a carved myrtle seat.",
+          "refs": [6],
+          "told": { "from": "calde-of-the-long-sun/ch07" }
         },
         {
           "id": "silk/ls3-ermines-pool",
@@ -121,7 +203,7 @@
           "label": "Collapses beside Thelx’s mirror pool",
           "locator": "LS3 Ch. 7–9",
           "note": "Entering Ermine’s in a yellow lay tunic, Silk stumbles into the glasshouse to collapse into Hyacinth’s arms before boarding a parade floater.",
-          "refs": [5, 6, 7],
+          "refs": [6, 7, 8],
           "told": { "from": "calde-of-the-long-sun/ch07", "through": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -130,7 +212,7 @@
           "label": "Loses weight beneath enemy airship",
           "locator": "LS3 Ch. 9",
           "note": "Ambushed down Cage Street, Silk’s speeding armored floater cancels rotational gravity and rises weightless under the dark Trivigaunti dirigible.",
-          "refs": [7],
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -139,7 +221,7 @@
           "label": "Crashes into deep convict pit",
           "locator": "LS3 Ch. 8–9",
           "note": "Dropping spinning over the prison parapet into the open pit, Silk limps down the helical ramp with Hyacinth toward Auk’s wall breach.",
-          "refs": [6, 7],
+          "refs": [7, 8],
           "told": { "from": "calde-of-the-long-sun/ch08", "through": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -147,8 +229,26 @@
           "place": "Mainframe Tunnels",
           "label": "Suffocates and ascends Aureate Path",
           "locator": "LS3 Ch. 9",
-          "note": "Buried in a soil collapse while rescuing the dead surgeon, Silk’s spirit rises briefly onto the Aureate Path before companions dig him free.",
-          "refs": [7],
+          "note": "Buried when Auk pushes him into the lesser pit and a Trivigaunti bomb collapses it, Silk is dug out by companions and briefly ascends the Aureate Path during last rites before reviving.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "patera-silk/ch09-aureate-path",
+          "place": "The Aureate Path",
+          "label": "the Aureate Path",
+          "locator": "Ch. 9, p. 310",
+          "note": "Patera Silk at The Aureate Path during soaring to four parents on the aureate path.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "patera-silk/ch09-earth-cavity-tunnel-wall",
+          "place": "Mainframe Tunnels",
+          "label": "the earth cavity beyond the tunnel wall",
+          "locator": "Ch. 9, p. 318",
+          "note": "Patera Silk at Earth cavity beyond the tunnel wall during unearthing a corpse and Quetzal’s vanishing.",
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -156,8 +256,8 @@
           "place": "Blood’s Villa",
           "label": "Hauled from cellar as Blood falls",
           "locator": "LS3 Ch. 10",
-          "note": "Brought up from subterranean tunnels into Blood’s paneled parlor, Silk watches Blood die and accepts Marble’s call to rule Viron.",
-          "refs": [8],
+          "note": "Brought up from subterranean tunnels into Blood’s paneled parlor, Silk slays Blood and receives the troops’ salute as Caldé.",
+          "refs": [9],
           "told": { "from": "calde-of-the-long-sun/ch10" }
         },
         {
@@ -166,7 +266,7 @@
           "label": "Awaits Siyuf in caldé’s cloak",
           "locator": "LS3 Epilogue",
           "note": "Formally vested in the Cloak of Lawful Governance beside Saba and Oosik, Caldé Silk stands beneath the triumphal arch as daylight dims.",
-          "refs": [9],
+          "refs": [10],
           "told": { "from": "calde-of-the-long-sun/epilogue" }
         }
       ],
@@ -178,43 +278,82 @@
       "time": "Sun Street outdoor preaching through Alambrera siege and Fisc Street victory",
       "aliases": ["General Mint"],
       "note": "Transforms from timid sibyl into Viron’s revolutionary general after Echidna’s summons on Sun Street.",
-      "refs": [0, 1, 2, 3, 7],
-      "stops": ["Sun Street Manteion", "The Alambrera", "Cage Street", "Viron"],
+      "refs": [1, 2, 3, 4, 7, 8],
+      "stops": [
+        "Sun Street", "Sun Street Manteion", "The Alambrera", "Viron", "Cage Street", "Viron", "The Palatine",
+        "Viron"
+      ],
       "visits": [
+        {
+          "id": "maytera-mint/ch02-sun-street",
+          "place": "Sun Street",
+          "label": "To Sun Street",
+          "locator": "Ch. 2, p. 28",
+          "note": "Maytera Mint (To Sun Street): Volunteers carry the altar and hammered-free Sacred Window out the manteion door, and Marble follows Mint outside for a viaggiatory.",
+          "refs": [1],
+          "told": { "from": "calde-of-the-long-sun/ch02" }
+        },
         {
           "id": "mint/ls3-sun-street-preach",
           "place": "Sun Street Manteion",
           "label": "Moves altar outdoors and preaches",
           "locator": "LS3 Ch. 2–3",
           "note": "Borrowing a sword beside Rose’s casket, Mint sacrifices a goat outdoors, receives Echidna’s gaze, and vaults onto a white stallion.",
-          "refs": [0, 1],
+          "refs": [1, 2],
           "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch03" }
         },
         {
           "id": "mint/ls3-alambrera-assault",
           "place": "The Alambrera",
-          "label": "Shatters iron prison gate on horseback",
+          "label": "Besieges the Alambrera on horseback",
           "locator": "LS3 Ch. 3–4",
-          "note": "Leading Gulo’s hundred-strong column and mounted volunteers, Mint rides up to the fortress doors and breaks the municipal siege lock.",
-          "refs": [1, 2],
+          "note": "Riding the white stallion with Silk’s azoth, Maytera Mint leads insurgents to besiege the Alambrera, smashing a turret parapet though unable to breach its thick doors.",
+          "refs": [2, 3],
           "told": { "from": "calde-of-the-long-sun/ch03", "through": "calde-of-the-long-sun/ch04" }
         },
         {
-          "id": "mint/ls3-cage-street-charge",
-          "place": "Cage Street",
-          "label": "Scouts and charges armored floaters",
-          "locator": "LS3 Ch. 5",
-          "note": "Praying her beads in a black habit at the corner, Mint spots advancing Ayuntamiento floaters and leads her mounted squad into action.",
+          "id": "maytera-mint/ch04-fire-gutted-shop-cage-street",
+          "place": "Viron",
+          "label": "the fire-gutted shop",
+          "locator": "Ch. 4, p. 126",
+          "note": "Maytera Mint at Fire-gutted shop near the Alambrera during Maytera Mint plans Alambrera ambush behind shop.",
           "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "maytera-mint/ch05-side-street-off-cage-street",
+          "place": "Cage Street",
+          "label": "To side street off Cage Street",
+          "locator": "Ch. 5, p. 148",
+          "note": "Maytera Mint (To side street off Cage Street): Leaving her beads forgotten, Mint hurries back the way she came to Scleroderma and the white stallion.",
+          "refs": [4],
           "told": { "from": "calde-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-mint/ch05-mints-command-house",
+          "place": "Viron",
+          "label": "the house where Mint commands",
+          "locator": "Ch. 5, p. 179",
+          "note": "Maytera Mint at House where Mint commands during Mint orders anti-looting patrols and summons lime.",
+          "refs": [4],
+          "told": { "from": "calde-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-mint/ch08-the-palatine",
+          "place": "The Palatine",
+          "label": "To the Palatine",
+          "locator": "Ch. 8, p. 285",
+          "note": "Maytera Mint (To the Palatine): Silk states General Mint attacked the Palatine hoping to rescue him after receiving Mucor’s message.",
+          "refs": [7],
+          "told": { "from": "calde-of-the-long-sun/ch08" }
         },
         {
           "id": "mint/ls3-viron-fisc-victory",
           "place": "Viron",
           "label": "Lures troops into collapsing exchange",
           "locator": "LS3 Ch. 9",
-          "note": "Cantering down Fisc Street until her white stallion drops, Mint springs clear on foot as the Corn Exchange collapses upon enemies.",
-          "refs": [7],
+          "note": "Cantering along Fisc Street until her white stallion drops, Mint fights on foot and cuts the Corn Exchange pillars before Rook grabs her clear as the façade collapses.",
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         }
       ],
@@ -226,8 +365,11 @@
       "time": "Scylla’s cliff cavern through Tartaros’s dark altar and the Alambrera breach",
       "aliases": ["Auk the Prophet"],
       "note": "Survives the war-talus ambush underground, receives Tartaros’s dark guidance, and breaks through into the Alambrera pit.",
-      "refs": [10, 0, 1, 3, 4, 5, 6, 7, 8],
-      "stops": ["Lake Limna", "Mainframe Tunnels", "The Alambrera", "Blood’s Villa"],
+      "refs": [0, 1, 2, 4, 5, 6, 7, 8, 9],
+      "stops": [
+        "Lake Limna", "Limna", "Scylla’s Western Cliff Cavern", "Mainframe Tunnels",
+        "Tartaros’s Subterranean Shrine", "Mainframe Tunnels", "The Alambrera"
+      ],
       "visits": [
         {
           "id": "auk/ls3-lake-cavern",
@@ -235,8 +377,44 @@
           "label": "Sails Dace’s boat into cliff inlet",
           "locator": "LS3 Ch. 1",
           "note": "Beating all night against storm winds across Lake Limna, Auk moors inside Scylla’s black cliff cavern and mounts her bronze-faced talus.",
-          "refs": [10],
+          "refs": [0],
           "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "auk/ch01-limna",
+          "place": "Limna",
+          "label": "From Limna",
+          "locator": "Ch. 1, p. 12",
+          "note": "Auk left Limna on Molpsday night aboard Dace’s fishing boat before the storm approach into Scylla’s cliff cavern.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "auk/ch01-scyllas-cliff-cavern",
+          "place": "Scylla’s Western Cliff Cavern",
+          "label": "To Scylla’s western cliff cavern by boat",
+          "locator": "Ch. 1, p. 12",
+          "note": "Auk (To Scylla’s western cliff cavern by boat): Sailed aboard Dace’s boat from Limna on Molpsday night through a blistering calm day, a foul-wind night of tacking, and a southeast dawn storm through the narrow cliff inlet into Scylla’s cavern alongside the stone quay.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "auk/ch01-descending-tunnel-behind-scyllas-cavern",
+          "place": "Mainframe Tunnels",
+          "label": "To descending tunnel behind Scylla’s cavern by",
+          "locator": "Ch. 1, p. 21",
+          "note": "Auk (To descending tunnel behind Scylla’s cavern by vehicle): After plucking Chenille onto its back and having Auk, Oreb, Incus, and Dace climb aboard—and skidding one belt off the quay—the talus lunges forward out of the cavern and descends a gently sloping shiprock tunnel.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "auk/ch06-tartaros-dark-shrine",
+          "place": "Tartaros’s Subterranean Shrine",
+          "label": "To the oldest altar",
+          "locator": "Ch. 6, p. 226",
+          "note": "Auk (To the oldest altar): Waving his arms in total darkness, Auk walks in sodden boots until kicking the flat-topped stone altar facing luminous blackness.",
+          "refs": [5],
+          "told": { "from": "calde-of-the-long-sun/ch06" }
         },
         {
           "id": "auk/ls3-tunnels-tartaros",
@@ -244,26 +422,17 @@
           "label": "Meets blind Tartaros in dark shrine",
           "locator": "LS3 Ch. 2–3, 5–7",
           "note": "Fleeing the burning talus and dark tunnel ambushes, Auk wanders down a steep pitch-black branch to Tartaros’s oldest dripping altar.",
-          "refs": [0, 1, 3, 4, 5],
+          "refs": [1, 2, 4, 5, 6],
           "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch07" }
         },
         {
-          "id": "auk/ls3-alambrera-breach",
+          "id": "auk/ch08-alambrera-smaller-pit",
           "place": "The Alambrera",
-          "label": "Worms through wall into convict pit",
-          "locator": "LS3 Ch. 8–9",
-          "note": "Squeezing with Chenille through a tight shiprock break into the penal sub-pit, Auk climbs the spiral ramp just as Silk’s floater crashes.",
-          "refs": [6, 7],
-          "told": { "from": "calde-of-the-long-sun/ch08", "through": "calde-of-the-long-sun/ch09" }
-        },
-        {
-          "id": "auk/ls3-bloods-tunnel-exit",
-          "place": "Blood’s Villa",
-          "label": "Navigates underground water beneath villa",
-          "locator": "LS3 Ch. 10",
-          "note": "Following subterranean waterways past the collapsed breach, Auk steers his salvaged boat through deep passages running beneath Blood’s estate.",
-          "refs": [8],
-          "told": { "from": "calde-of-the-long-sun/ch10" }
+          "label": "the smaller pit",
+          "locator": "Ch. 8, p. 274",
+          "note": "Auk at The smaller pit during squeezing into the pit in the pit.",
+          "refs": [7],
+          "told": { "from": "calde-of-the-long-sun/ch08" }
         }
       ],
       "entity_id": "auk"
@@ -274,43 +443,82 @@
       "time": "Scylla’s cliff cavern through tunnel ambush, Alambrera rescue, and Blood’s cellar",
       "aliases": ["Chen"],
       "note": "Recovers a launcher gun underground, splits off to rejoin Auk, digs Silk out, and lands in Blood’s drawing room.",
-      "refs": [10, 0, 1, 4, 5, 6, 7, 8],
-      "stops": ["Lake Limna", "Mainframe Tunnels", "The Alambrera", "Blood’s Villa"],
+      "refs": [0, 1, 2, 5, 6, 7, 8, 9],
+      "stops": [
+        "Limna", "Lake Limna", "Scylla’s Western Cliff Cavern", "Lake Limna", "Mainframe Tunnels", "The Alambrera",
+        "Blood’s Villa", "Mainframe Tunnels"
+      ],
       "visits": [
+        {
+          "id": "chenille/ch01-limna",
+          "place": "Limna",
+          "label": "From Limna",
+          "locator": "Ch. 1, p. 12",
+          "note": "Leaves Limna on Molpsday night aboard Captain Dace’s fishing boat while possessed by Scylla, before sailing into Scylla’s western cliff cavern.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "chenille/ch01-captain-daces-fishing-boat",
+          "place": "Lake Limna",
+          "label": "Captain Dace’s fishing boat",
+          "locator": "Ch. 1, p. 12",
+          "note": "Directs Captain Dace’s fishing boat across Lake Limna through calm, foul wind, and dawn storm toward Scylla’s western cliff inlet.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "chenille/ch01-scyllas-cliff-cavern",
+          "place": "Scylla’s Western Cliff Cavern",
+          "label": "To Scylla’s western cliff cavern by boat",
+          "locator": "Ch. 1, p. 12",
+          "note": "Chenille (To Scylla’s western cliff cavern by boat): Sailed aboard Dace’s boat from Limna on Molpsday night through a blistering calm day, a foul-wind night of tacking, and a southeast dawn storm through the narrow cliff inlet into Scylla’s cavern alongside the stone quay.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
         {
           "id": "chenille/ls3-lake-cavern",
           "place": "Lake Limna",
           "label": "Rides talus from cliff boat dock",
           "locator": "LS3 Ch. 1",
           "note": "Stepping ashore inside Scylla’s fifty-cubit sea cave, Chenille is hoisted onto the giant war talus’s back as it enters the tunnels.",
-          "refs": [10],
+          "refs": [0],
           "told": { "from": "calde-of-the-long-sun/ch01" }
         },
         {
-          "id": "chenille/ls3-tunnels-fork",
+          "id": "chenille/ch01-descending-tunnel-behind-scyllas-cavern",
           "place": "Mainframe Tunnels",
-          "label": "Scavenges launcher and rejoins Auk",
-          "locator": "LS3 Ch. 2–3, 6–7",
-          "note": "Salvaging a working launcher gun beside the ruined talus, Chenille slips away from Hammerstone’s pursuit to reunite with Auk.",
-          "refs": [0, 1, 4, 5],
-          "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch07" }
+          "label": "To descending tunnel behind Scylla’s cavern by",
+          "locator": "Ch. 1, p. 21",
+          "note": "Chenille (To descending tunnel behind Scylla’s cavern by vehicle): After plucking Chenille onto its back and having Auk, Oreb, Incus, and Dace climb aboard—and skidding one belt off the quay—the talus lunges forward out of the cavern and descends a gently sloping shiprock tunnel.",
+          "refs": [0],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
         },
         {
-          "id": "chenille/ls3-alambrera-rescue",
+          "id": "chenille/ch08-alambrera-smaller-pit",
           "place": "The Alambrera",
-          "label": "Helps pull Silk from collapsed pit",
-          "locator": "LS3 Ch. 8–9",
-          "note": "Scraping into the penal pit behind Auk, Chenille retreats back through the wall breach with Xiphias to dig Silk from soil.",
-          "refs": [6, 7],
-          "told": { "from": "calde-of-the-long-sun/ch08", "through": "calde-of-the-long-sun/ch09" }
+          "label": "the smaller pit",
+          "locator": "Ch. 8, p. 274",
+          "note": "Chenille at The smaller pit during squeezing into the pit in the pit.",
+          "refs": [7],
+          "told": { "from": "calde-of-the-long-sun/ch08" }
         },
         {
           "id": "chenille/ls3-bloods-capture",
           "place": "Blood’s Villa",
           "label": "Captured by Sand in cellar tunnels",
           "locator": "LS3 Ch. 10",
-          "note": "Searching for water with Incus and Xiphias beneath Blood’s estate, Chenille is seized by Sergeant Sand and marched into the foyer.",
-          "refs": [8],
+          "note": "Searching for water with Incus and Xiphias in the tunnels, Chenille is captured by Sergeant Sand’s patrol and brought to Blood’s villa.",
+          "refs": [9],
+          "told": { "from": "calde-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "chenille/ch10-tunnels-beneath-bloods-villa",
+          "place": "Mainframe Tunnels",
+          "label": "From underground tunnels beneath Blood’s villa",
+          "locator": "Ch. 10, p. 339",
+          "note": "Chenille at Tunnels beneath Blood’s villa during tunnel disclosures and siege strength.",
+          "refs": [9],
           "told": { "from": "calde-of-the-long-sun/ch10" }
         }
       ],
@@ -322,9 +530,19 @@
       "time": "Morning mask powdering through alley vanishing and Alambrera tunnel disappearance",
       "aliases": ["His Cognizance", "Quetzal"],
       "note": "Disguised inhumu prelate guiding Silk’s rise while repeatedly slipping out of sight in Viron’s dark alleys and tunnels.",
-      "refs": [10, 2, 4, 6, 7],
+      "refs": [0, 2, 3, 5, 7, 8, 9],
       "stops": [
-        "Prolocutor’s Palace", "Sun Street Manteion", "Gold Street", "Ermine’s", "Sky Above Viron",
+        "Prolocutor’s Palace",
+        "Sun Street",
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "Manteion Garden & Grapevine Arbor",
+        "Gold Street",
+        "Ermine’s",
+        "Viron",
+        "Sky Above Viron",
+        "Cage Street",
+        "The Alambrera",
         "Mainframe Tunnels"
       ],
       "visits": [
@@ -333,9 +551,27 @@
           "place": "Prolocutor’s Palace",
           "label": "Powders chin and extends fangs",
           "locator": "LS3 Ch. 1",
-          "note": "Alone beside rain-wet milkstone sills above his huge tamarind tree, Quetzal repairs his malleable face mask before receiving Remora.",
-          "refs": [10],
+          "note": "Alone beside rain-wet milkstone sills above his huge tamarind tree, Quetzal repairs his malleable face mask while Remora fetches beef tea.",
+          "refs": [0],
           "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch03-sun-street",
+          "place": "Sun Street",
+          "label": "Sun Street",
+          "locator": "Ch. 3, p. 82",
+          "note": "Prolocutor Quetzal at Sun Street during bull augury, meat feast, and familiar youth.",
+          "refs": [2],
+          "told": { "from": "calde-of-the-long-sun/ch03" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch04-sun-street-manse",
+          "place": "Sun Street Manse",
+          "label": "To Silk’s manse",
+          "locator": "Ch. 4, p. 112",
+          "note": "Prolocutor Quetzal (To Silk’s manse): Quetzal takes Cassava’s arm and leads her from Sun Street into the manse",
+          "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
         },
         {
           "id": "quetzal/ls3-sun-street-villus",
@@ -343,16 +579,25 @@
           "label": "Carries poisoned Villus inside manse",
           "locator": "LS3 Ch. 4",
           "note": "Hoisting poisoned Villus into Silk’s upper bedroom, stooped Quetzal dons Gulo’s spare robe and walks uphill beside Silk discussing Pas’s Plan.",
-          "refs": [2],
+          "refs": [3],
           "told": { "from": "calde-of-the-long-sun/ch04" }
         },
         {
-          "id": "quetzal/ls3-gold-street-vanish",
+          "id": "prolocutor-quetzal/ch04-manteion-garden-arbor",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "the arbor",
+          "locator": "Ch. 4, p. 124",
+          "note": "Prolocutor Quetzal at Manteion Garden & Grapevine Arbor during Quetzal hails Silk caldé in the arbor.",
+          "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch06-alley-behind-gold-street-jeweler",
           "place": "Gold Street",
-          "label": "Vanishes beside dead Patera Moray",
-          "locator": "LS3 Ch. 6",
-          "note": "The instant the jeweler closes his iron rear door on the dark alley behind Gold Street, Quetzal disappears without sound.",
-          "refs": [4],
+          "label": "the alley behind the jeweler’s shop",
+          "locator": "Ch. 6, p. 242",
+          "note": "Kneels in the dark alley behind the Gold Street jeweler’s shop praying over slain Patera Moray before standing to warn Silk of danger.",
+          "refs": [5],
           "told": { "from": "calde-of-the-long-sun/ch06" }
         },
         {
@@ -361,8 +606,17 @@
           "label": "Paints face before parade departure",
           "locator": "LS3 Ch. 8–9",
           "note": "Tottering into Hyacinth’s balneum on his baculus to re-powder his cheeks, Quetzal escorts Silk down to the armed Civil Guard floater.",
-          "refs": [6, 7],
+          "refs": [7, 8],
           "told": { "from": "calde-of-the-long-sun/ch08", "through": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch09-viron",
+          "place": "Viron",
+          "label": "To Viron by vehicle",
+          "locator": "Ch. 9, p. 299",
+          "note": "Prolocutor Quetzal (To Viron by vehicle): Silk’s floater lifts and glides forward from Ermine’s into the city streets as Oosik broadcasts his progress.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
           "id": "quetzal/ls3-sky-alambrera",
@@ -370,7 +624,25 @@
           "label": "Rides runaway floater to Alambrera",
           "locator": "LS3 Ch. 9",
           "note": "Swept aloft beneath the Trivigaunti dirigible during the Cage Street ambush, Quetzal tumbles with Silk into the Alambrera convict pit.",
-          "refs": [7],
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch09-cage-street",
+          "place": "Cage Street",
+          "label": "To Cage Street by vehicle",
+          "locator": "Ch. 9, p. 300",
+          "note": "Prolocutor Quetzal (To Cage Street by vehicle): Silk’s floater parades slowly through cheering crowds and Liana’s barricade before racing along Lamp Street under bombardment to Cage Street before the Alambrera.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "prolocutor-quetzal/ch09-the-alambrera",
+          "place": "The Alambrera",
+          "label": "the Alambrera",
+          "locator": "Ch. 9, p. 307",
+          "note": "Prolocutor Quetzal at The Alambrera during tartaros guides auk in the Alambrera pit.",
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -379,7 +651,7 @@
           "label": "Disappears down ancient shiprock corridor",
           "locator": "LS3 Ch. 9",
           "note": "Ducking through the tunnel wall breach ahead of the collapse, Quetzal warns Silk of distant sounds and vanishes into darkness.",
-          "refs": [7],
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         }
       ],
@@ -390,35 +662,74 @@
       "tint": "#2d6f62",
       "time": "Sun Street outdoor rites through attic vigilance and Blood’s fatal parley",
       "aliases": ["Magnesia"],
-      "note": "Watches the dark airship from the cenoby roof, marches to Blood’s ruined gate, and confronts her biological son.",
-      "refs": [0, 2, 3, 6, 8],
-      "stops": ["Sun Street Manteion", "Sun Street Cenoby", "Blood’s Villa"],
+      "note": "Watches the dark airship from the cenoby roof, marches to Blood’s ruined gate, and confronts Blood as his mother.",
+      "refs": [1, 3, 4, 7, 9],
+      "stops": [
+        "Sun Street Manteion", "Sun Street", "Manteion Garden & Grapevine Arbor", "Sun Street Palaestra",
+        "Sun Street Cenoby", "Blood’s Villa", "Viron"
+      ],
       "visits": [
         {
           "id": "marble/ls3-manteion-casket",
           "place": "Sun Street Manteion",
           "label": "Helps move altar and Rose’s bier",
           "locator": "LS3 Ch. 2, 4",
-          "note": "Standing beside Silk’s outdoor altar in her black habit, Marble rests later in the grapevine arbor after receiving Rose’s shroud.",
-          "refs": [0, 2],
+          "note": "Standing beside Silk’s outdoor altar in her black habit, Marble rests later in the grapevine arbor after receiving a sibyl’s habit from Silk.",
+          "refs": [1, 3],
           "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch04" }
         },
         {
-          "id": "marble/ls3-cenoby-roof",
-          "place": "Sun Street Cenoby",
-          "label": "Climbs folding attic stair to roof",
-          "locator": "LS3 Ch. 5, 8",
-          "note": "Greasing century-stiff attic steps with a crochet hook, Marble climbs out the gable window to watch the dark airship overhead.",
-          "refs": [3, 6],
-          "told": { "from": "calde-of-the-long-sun/ch05", "through": "calde-of-the-long-sun/ch08" }
+          "id": "maytera-marble/ch02-sun-street",
+          "place": "Sun Street",
+          "label": "To Sun Street",
+          "locator": "Ch. 2, p. 28",
+          "note": "Maytera Marble (To Sun Street): Volunteers carry the altar and hammered-free Sacred Window out the manteion door, and Marble follows Mint outside for a viaggiatory.",
+          "refs": [1],
+          "told": { "from": "calde-of-the-long-sun/ch02" }
         },
         {
-          "id": "marble/ls3-bloods-parley",
+          "id": "maytera-marble/ch04-manteion-garden-arbor",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "the arbor",
+          "locator": "Ch. 4, p. 118",
+          "note": "Maytera Marble at Manteion Garden & Grapevine Arbor during altered voice confesses bearing Blood in arbor.",
+          "refs": [3],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "maytera-marble/ch05-sun-street-palaestra",
+          "place": "Sun Street Palaestra",
+          "label": "From Silk’s palaestra",
+          "locator": "Ch. 5, p. 175",
+          "note": "Cuts up the last of the sacrificial bull’s meat in the palaestra and carries it down to the root cellar before climbing up to the cenoby roof.",
+          "refs": [4],
+          "told": { "from": "calde-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-marble/ch05-cenoby-roof",
+          "place": "Sun Street Cenoby",
+          "label": "To roof of Maytera Marble’s house",
+          "locator": "Ch. 5, p. 174",
+          "note": "Forces open the heat-shrunk gable window, climbs to the peak of the cenoby roof, and spots the huge dark flying bulk creeping north over Lake Limna.",
+          "refs": [4],
+          "told": { "from": "calde-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-marble/ch10-bloods-front-gate",
           "place": "Blood’s Villa",
-          "label": "Crosses torn lawn to confront Blood",
-          "locator": "LS3 Ch. 10",
-          "note": "Marching out with armed students after Mucor’s warning, Marble picks past smoking war taluses to face dying Blood inside his parlor.",
-          "refs": [8],
+          "label": "outside the shattered gate",
+          "locator": "Ch. 10, p. 324",
+          "note": "Maytera Marble at Blood’s Front Gate during Marble volunteers to parley outside the gate.",
+          "refs": [9],
+          "told": { "from": "calde-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "maytera-marble/ch10-viron",
+          "place": "Viron",
+          "label": "From Viron",
+          "locator": "Ch. 10, p. 357",
+          "note": "Maytera Marble at Viron during Blood, Mucor, and Lion enter; manteion transferred.",
+          "refs": [9],
           "told": { "from": "calde-of-the-long-sun/ch10" }
         }
       ],
@@ -427,11 +738,14 @@
     {
       "name": "Hyacinth",
       "tint": "#87428a",
-      "time": "Escape from Blood’s villa through Ermine’s, Cage Street leap, and Alambrera crash",
+      "time": "Escape from Blood’s villa through Ermine’s, parade-floater leap, and Alambrera crash",
       "aliases": ["Hy", "Hymenocallis"],
-      "note": "Flees Blood’s estate by floater, leaps aboard Silk’s parade craft, and stays beside him down into the penal tunnels.",
-      "refs": [5, 6, 7],
-      "stops": ["Blood’s Villa", "Ermine’s", "Cage Street", "Sky Above Viron", "The Alambrera"],
+      "note": "Flees Blood’s estate by floater, leaps aboard Silk’s parade craft, and climbs out with him in the Alambrera pit before Auk seizes her and pushes Silk back as a bomb separates them.",
+      "refs": [6, 7, 8],
+      "stops": [
+        "Blood’s Villa", "Ermine’s Glasshouse & Mirror Pool", "Ermine’s", "Blood’s Villa", "Ermine’s", "Viron",
+        "Sky Above Viron", "The Alambrera"
+      ],
       "visits": [
         {
           "id": "hyacinth/ls3-bloods-flight",
@@ -439,25 +753,52 @@
           "label": "Takes Blood’s floater past sentries",
           "locator": "LS3 Ch. 7",
           "note": "Leaving Blood’s estate behind in a private hovercraft, Hyacinth threads Palatine checkpoints to book an upstairs suite at Ermine’s.",
-          "refs": [5],
+          "refs": [6],
+          "told": { "from": "calde-of-the-long-sun/ch07" }
+        },
+        {
+          "id": "hyacinth/ch07-ermines-glasshouse-pool",
+          "place": "Ermine’s Glasshouse & Mirror Pool",
+          "label": "Thelxiepeia’s pool",
+          "locator": "Ch. 7, p. 265",
+          "note": "Runs barefoot down from her suite into the Glasshouse to embrace Silk beside Thelxiepeia’s mirror pool, kneels beside him, and summons help when he collapses.",
+          "refs": [6],
           "told": { "from": "calde-of-the-long-sun/ch07" }
         },
         {
           "id": "hyacinth/ls3-ermines-reunion",
           "place": "Ermine’s",
-          "label": "Catches fainting Silk by mirror pool",
+          "label": "Helps carry Silk upstairs at Ermine’s",
           "locator": "LS3 Ch. 7–9",
-          "note": "Running into the glasshouse in a scarlet satin gown, Hyacinth helps carry Silk upstairs and consults her warning wall glass.",
-          "refs": [5, 6, 7],
+          "note": "Returns with Ermine’s staff to carry collapsed Silk upstairs to her suite, watches over him there, and consults her warning wall glass.",
+          "refs": [6, 7, 8],
           "told": { "from": "calde-of-the-long-sun/ch07", "through": "calde-of-the-long-sun/ch09" }
         },
         {
+          "id": "hyacinth/ch09-bloods-black-civilian-floater",
+          "place": "Blood’s Villa",
+          "label": "From the black civilian floater",
+          "locator": "Ch. 9, p. 299",
+          "note": "Sent away by Oosik outside Ermine’s, Hyacinth pays Willet to drive Blood’s black civilian floater through the mounted officers up to Silk’s departing parade floater.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
           "id": "hyacinth/ls3-cage-street-leap",
-          "place": "Cage Street",
-          "label": "Leaps onto Silk’s moving guard floater",
+          "place": "Ermine’s",
+          "label": "Leaps onto Silk’s floater outside Ermine’s",
           "locator": "LS3 Ch. 9",
-          "note": "Charging through mounted troopers in a hired black hovercraft, Hyacinth vaults onto the rear deck of Silk’s parade vehicle.",
-          "refs": [7],
+          "note": "Stepping onto the black civilian floater’s foredeck right outside Ermine’s, Hyacinth grasps Silk’s extended cane and vaults onto the rear deck of his moving parade vehicle.",
+          "refs": [8],
+          "told": { "from": "calde-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "hyacinth/ch09-viron",
+          "place": "Viron",
+          "label": "From Viron",
+          "locator": "Ch. 9, p. 300",
+          "note": "Hyacinth at Viron during parade crowds and Quetzal’s confession.",
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -466,7 +807,7 @@
           "label": "Spins weightless beneath enemy dirigible",
           "locator": "LS3 Ch. 9",
           "note": "Clinging beside Silk inside the overspeeding floater, Hyacinth floats aloft beneath Saba’s airship before dropping into the prison pit.",
-          "refs": [7],
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         },
         {
@@ -475,7 +816,7 @@
           "label": "Guides lame Silk down helical ramp",
           "locator": "LS3 Ch. 9",
           "note": "Stepping out of the overturned craft inside the Alambrera shaft, Hyacinth steadies hobbling Silk down toward Auk’s tunnel breach.",
-          "refs": [7],
+          "refs": [8],
           "told": { "from": "calde-of-the-long-sun/ch09" }
         }
       ],

@@ -370,6 +370,23 @@
         "wuthering-heights-house-reader-phone-journey-The-oak-bed-3.png": "8175a69687660b17"
       },
       "changed": 0.00617
+    },
+    {
+      "round": 5,
+      "picture": "ab2ae10eefd35e91",
+      "words": "179887ef9698b9f5",
+      "maker": "Owen",
+      "judge": "Thomas",
+      "read": "Read the changed route note for \"The oak bed\" in data/wuthering-heights-house/book-01.json (\"Heathcliff dies in it\" replacing \"beside it\"), held against sources/wuthering-heights/sheets/wuthering-heights-house.json (tour-oak-bed), chronology.json (ev-37), and primary text Ch. 3 (¶3-5, 27-32), Ch. 28 (¶38), and Ch. 34 (¶34, 64-66).",
+      "faults": [
+        {
+          "what": "In \"A ghost wants in at the window, her daughter climbs out of it, and Heathcliff dies in it\", the first \"it\" refers to the window and the second shifts back to the oak bed, creating a momentary pronoun ambiguity before stop 3 clarifies that he dies inside the panelled bed. Mend: \"and Heathcliff dies inside the bed\".",
+          "where": "data/wuthering-heights-house/book-01.json, route \"The oak bed\", note",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

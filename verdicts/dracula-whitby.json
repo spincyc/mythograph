@@ -323,6 +323,50 @@
         "dracula-whitby-reader-phone-journey-The-ship-with-the-dead-man-1.png": "b591832a2fda764c"
       },
       "changed": 0.00019
+    },
+    {
+      "round": 4,
+      "picture": "626ae6b4a87f75dc",
+      "words": "72cd72abcc05877e",
+      "maker": "Owen",
+      "judge": "Maren",
+      "read": "Read all four changed notes in data/dracula-whitby/book-01.json (route note and stop 4 “By the train at half past nine” in “The ship with the dead man”, plus route note and stop 6 “White, across the water” in “Lucy’s summer”) and all four plate captions against sources/dracula/chronology.json, sources/dracula/sheets/dracula-whitby.json, and Bram Stoker’s Dracula Ch. 6–8. Each change matches the novel: the Demeter runs aground in the early-morning storm of 8 August (Ch. 7) and Billington dispatches the fifty boxes on the 9:30 p.m. Great Northern train on 17 August, nine days later (Ch. 8); Mina’s Whitby stay runs nearly four weeks from 24 July to 20 August while Lucy stays even longer, so “Summer weeks” removes the tight three-week count (Ch. 6–8); and Lucy’s sleepwalk to the churchyard seat occurs overnight on 10–11 August, shortly before the clock strikes one (Ch. 8).",
+      "captions": [
+        {
+          "text": "A band of light as sharp as a sword-cut",
+          "source": "ev-lucy-cliff",
+          "true": true
+        },
+        {
+          "text": "Lucy, and something dark behind her",
+          "source": "ev-lucy-cliff",
+          "true": true
+        },
+        {
+          "text": "Mina, 11 August, one in the morning",
+          "source": "ev-mina-wakes",
+          "true": true
+        },
+        {
+          "text": "The Demeter, steered in by a dead man",
+          "source": "ev-demeter-wreck",
+          "true": true
+        }
+      ],
+      "faults": [
+        {
+          "what": "Replacing “Three weeks” with “Summer weeks” repeats the word “summer” immediately under the route title “Lucy’s summer”, making the opening line flatter than the concrete openings of the other two tours.",
+          "where": "Route note for “Lucy’s summer” in data/dracula-whitby/book-01.json",
+          "misleads": false
+        },
+        {
+          "what": "Stop 4 gives the interval (“Nine days after the storm”) without naming 17 August; naming the invoice date directly would spare a reader from counting across Ch. 7’s 8 August and 9 August newspaper entries.",
+          "where": "Tour “The ship with the dead man”, stop 4 (“By the train at half past nine”) in data/dracula-whitby/book-01.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

@@ -1,7 +1,7 @@
-// The River and the Far Bank: a map on letter paper. The town lies on the paper by day. One
-// great night comes from the far bank over the river and stops at the porch of the Black House,
-// and two small pools of it lie farther off. Two ways join the banks. One is short, and a leg
-// takes it. The other is long and round, and the car takes it.
+// The River and the Far Bank: a geographic reference map on letter paper. The town lies on the
+// paper by day, with its roads, bridge, and landmarks. One great night comes from the far bank
+// over the river and stops at the porch of the Black House, and another pool of it lies along the
+// road to Brompton Lake. Character journeys and tours are added dynamically on top of this plate.
 // Facts and words come from sources/sorcerers-house by id. This file says where things stand;
 // what is drawn there is in the files beside it that begin with valley-.
 "use strict";
@@ -17,7 +17,6 @@ const { NIGHT, ICE, getSourceGroup, buildSourceIndex, scopeFilter, resolveSheetD
 const G = require("./valley-ground");
 const W = require("./valley-woods");
 const H = require("./valley-house");
-const F = require("./valley-far");
 const S = require("./valley-streets");
 const T = require("./valley-town");
 const L = require("./valley-lake");
@@ -29,23 +28,28 @@ const ID = "sorcerers-house-medicine-man";
 // ---- where everything stands: the spot, and its name beside it ----
 const BANK = [774, round(G.water(774, 1))];
 const SPOT = {
-  "mm-black-house": [614, 744, 0, 17], "mm-mrs-nabers": [930, 660, 0, -46], "mm-martha-star": [1104, 758, 0, 14], "mm-two-miles-downriver": [1040, 598, 0, 14],
-  "mm-hospital": [318, 526, 0, 12], "mm-finn-house": [342, 588, 0, 12], "mm-hilton": [168, 616, 0, -11], "mm-police-hq": [224, 648, 0, -13], "mm-library-courthouse": [130, 801, 0, 14], "mm-riverman-inn": [350, 714, 0, 14],
-  "mm-broad-street": [98, 562, 0, 14], "mm-country-hill": [278, 680, 0, -15], "mm-garden-happiness": [282, 784, 0, 14], "mm-doris-apartment": [262, 876, 0, 14], "mm-trelawny-office": [216, 790, 0, 14],
+  "mm-black-house": [614, 744, 0, 17], "mm-mrs-nabers": [930, 660, 0, 11], "mm-martha-star": [1104, 758, 0, 14], "mm-two-miles-downriver": [1040, 598, 0, 14],
+  "mm-hospital": [308, 524, -10, 8], "mm-finn-house": [342, 588, -6, 10], "mm-hilton": [168, 616, 0, -11], "mm-police-hq": [224, 648, -4, 13], "mm-library-courthouse": [130, 801, 0, 14], "mm-riverman-inn": [350, 714, 0, 14],
+  "mm-broad-street": [98, 562, 0, 14], "mm-country-hill": [290, 684, -2, 16], "mm-garden-happiness": [282, 784, 0, 14], "mm-doris-apartment": [262, 876, -8, 12], "mm-trelawny-office": [216, 790, -8, -14],
   "mm-port-saint-jude": [1290, 648, 0, 15], "mm-det-psj-bridge": [1308, 480, 14, 4], "mm-lakeshore-inn": [1236, 926, 0, 15], "mm-skotos-strip": [858, 334, -322, -172],
   "mm-kiki-woods": [770, 893, 0, 16], "mm-ruined-church": [1000, 893, 0, 16], "mm-wolf-pack-road": [1130, 906, 0, 16],
   "mm-det-greenwood-road": [1174, 230, 0, 0], "mm-det-old-willow": [268, 226, 0, 0], "mm-det-little-wood": [572, 474, 0, 0], "bh-river": [...BANK, 14, 3], "bh-front-porch": [...H.DECK, -37, 31],
 };
 const UNVISITED = ["mm-det-psj-bridge", "mm-det-little-wood"];
+// Zoomed-in labels for lake-road estimates placed clear of the road ribbon and route badges.
+const LAKE_LABELS = {
+  "mm-ruined-church": { at: [1000, 822], minZoom: 2.15, kind: "ruin", offset: [0, -10] },
+  "mm-wolf-pack-road": { at: [1114, 916], minZoom: 2.15, kind: "landmark", offset: [-10, 4] },
+};
 // The names that are read at rest, where something happens or the wood begins and ends: at, size.
 const NAMES = {
   "mm-black-house": [512, 781, 18.5, "polity"], "mm-martha-star": [1140, 778], "mm-port-saint-jude": [1290, 717, 17.5, "polity"], "mm-lakeshore-inn": [1240, 945],
-  "mm-det-greenwood-road": [1254, 226, 18.5, "plain", 9], "mm-det-old-willow": [186, 248],
+  "mm-det-greenwood-road": [1216, 252, 17.5, "plain", undefined, -89], "mm-det-old-willow": [174, 248],
 };
 // Footpaths, which join the roads: from the porch round the house and through the wood, and from
 // Route 37 down among the oaks to the clearing. The car stops in front of a house.
 const LEG = [H.DECK, [561, 712], [606, 718], [690, 718], [768, 710], [810, 674], [819, 612], [802, 538], BANK, [778, 400], [778, 362], [784, 344]], SHORE = LEG.indexOf(BANK);
-const LANES = [[[930, 660], [930, 688]], [[1040, 598], [1040, 668]], [[318, 526], [312, 544]], [[342, 588], [308, 578], [288, 566]], [...M.simplify(L.WAY, 1), [1236, 926]]];
+const LANES = [[[930, 660], [930, 688]], [[1040, 598], [1040, 668]], [[308, 524], [312, 544]], [[342, 588], [308, 578], [288, 566]], [...M.simplify(L.WAY, 1), [1236, 926]]];
 const PATHS = [...LANES, LEG, [[614, 744], [586, 728], [561, 712]], [[784, 344], [858, 334]], [[744, 29], [740, 140], [752, 230], [784, 304], [858, 334]], [[226, 226], [268, 226]]];
 
 // ---- the roads as a net, so that every journey keeps to what is drawn ----
@@ -91,31 +95,29 @@ const TINT = { bax_dunn: "#8a2f1d", lupine: "#6b3a78", doris_griffin: "#1f6660",
 // ---- words on the plate ----
 // In the night a name stands on a slip of letter paper.
 const slip = (text, x, y, size) => { const w = labels.typeWidth(text, size) + 13, h = size + 6; return group(flat([[x - w / 2, y - h + 4.6], [x + w / 2 - 2, y - h + 3.6], [x + w / 2, y + 4.4], [x - w / 2 + 2, y + 5.4]], ICE.white)); };
-// What happens in the night is told on a strip of it, in the colour of the page, so that no edge shows round the letters.
-const note = (lines, x, y, size) => { const lead = size * 1.14, w = Math.max(...lines.map((l) => labels.typeWidth(l, size, true, size * 0.04))) + 16, top = y - ((lines.length - 1) * lead) / 2 - size * 0.92, h = (lines.length - 1) * lead + size * 1.36; return flat([[x - w / 2, top + 1], [x + w / 2 - 2, top], [x + w / 2, top + h - 1], [x - w / 2 + 2, top + h]], "#f7e9c4"); };
 // Where the letters do not say where a thing stands, its edge is broken.
 const broken = (points, { open = false, on = 8, off = 6, w = 1.8, tint = NIGHT.ash } = {}) => { const loop = open ? points : [...points, points[0]], l = loop.slice(1).reduce((s, p, i) => s + dist(loop[i], p), 0), n = Math.round(l / (on + off)); return flat(P.joined(times(n, (i) => K.ribbon([P.along(loop, i / n).at, P.along(loop, (i + on / (on + off)) / n).at], w))), tint); };
 const about = (x, y, rx, ry) => { const full = (v) => Math.sign(v) * Math.abs(v) ** 0.62; return broken(times(36, (i) => [x + rx * full(Math.cos((i * Math.PI) / 18)), y + ry * full(Math.sin((i * Math.PI) / 18))])); };
-const BLOCK = [[24, 464], [200, 470], [366, 480], [372, 560], [374, 660], [388, 700], [410, 734], [412, 800], [410, 926], [56, 930], [24, 900]];
-const NEXT_DOOR = K.smooth([[804, 772], [814, 742], [854, 720], [930, 699], [1010, 687], [1120, 682], [1180, 686], [1191, 712], [1194, 742], [1228, 758], [1231, 782], [1170, 790], [1060, 789], [1012, 803], [920, 809], [832, 806], [808, 792], [804, 772]], 7);
-const ACROSS = K.smooth([[244, 306], [240, 180], [250, 90], [330, 48], [700, 46], [1090, 47], [1184, 66], [1196, 180], [1188, 380]], 7);
+const BLOCK = [[24, 464], [200, 468], [374, 476], [376, 560], [376, 660], [388, 700], [410, 734], [412, 800], [410, 926], [56, 930], [24, 900]];
+const NEXT_DOOR = K.smooth([[1038, 768], [1048, 720], [1100, 692], [1180, 690], [1196, 718], [1204, 742], [1234, 760], [1236, 784], [1174, 794], [1082, 796], [1044, 786], [1038, 768]], 7);
+const ACROSS = K.smooth([[248, 306], [248, 180], [256, 90], [330, 48], [700, 46], [1090, 47], [1184, 66], [1196, 180], [1188, 380]], 7);
 const KEY = [36, 58];
+const noOwn = (_, part) => part;
 
-function plate({ say, tell, own }) {
-  const [kx, ky] = KEY, rows = [], leg = K.smooth(LEG, 6);
-  // The leg's own steps, red on white. thin leaves out every other one.
-  const steps = (line, { thin = 1, w = 12, long = 21 } = {}) => { const l = line.slice(1).reduce((s, p, i) => s + dist(line[i], p), 0), n = Math.round(l / long), dash = (k, a, b, tint) => flat(P.joined(times(n, (i) => i).filter((i) => i % thin === 0).map((i) => K.ribbon([P.along(line, (i + a) / n).at, P.along(line, (i + (a + b) / 2) / n).at, P.along(line, (i + b) / n).at], k))), tint); return group(dash(w, 0.02, 0.78, ICE.white), dash(w - 4.4, 0.12, 0.68, H.BLOOD)); };
-  rows.push(["key-leg", (y) => steps([[kx, y], [kx + 21, y], [kx + 42, y]], { w: 10 })], ["key-car", (y) => T.carWay([[kx, y], [kx + 34, y]], [0.96])], ["key-night", (y) => place(G.pool([[-17, -7], [0, -9], [17, -6], [18, 5], [2, 8], [-18, 6]]), kx + 19, y)], ["key-guess", (y) => about(kx + 19, y, 17, 8)]);
+function plate({ say, tell }) {
+  const [kx, ky] = KEY, leg = K.smooth(LEG, 6);
+  const rows = [
+    ["key-night", (y) => place(G.pool([[-17, -7], [0, -9], [17, -6], [18, 5], [2, 8], [-18, 6]]), kx + 19, y)],
+    ["key-guess", (y) => about(kx + 19, y, 17, 8)],
+  ];
   const key = group(rows.map(([word, draw], i) => { const y = ky + i * 26, text = say(word); tell(text, { at: [round(kx + 52 + labels.typeWidth(text, 16.5, true, 0.66) / 2), y + 5], size: 16.5, kind: "plain" }); return draw(y); }));
-  const bank = leg.findIndex(([, y], i) => i > 20 && y <= BANK[1] + 8), round_ = leg.slice(leg.findIndex(([, y]) => y > 711), bank), over = leg.slice(bank - 1, leg.findIndex(([, y]) => y < 374));
-  const fighters = ["river-fight", "rivermen", "bax_dunn", "martha_murrey", "lupine", "zwart_black"];
+  const bank = leg.findIndex(([, y], i) => i > 20 && y <= BANK[1] + 8);
   return group(
-    G.paper(), G.block(BLOCK), broken(BLOCK), S.streets(), T.roads(), G.river(), broken(ACROSS, { open: true }), broken(NEXT_DOOR, { open: true }), G.night("great"), G.darkRiver(), G.night("lawn"), G.night("lake"),
-    T.bridge(), T.carWay(), T.bridgeFront(), T.willow(), T.roadside(), own(["nicholas_butler"], T.downriver()), own(["bax_dunn", "doris_griffin"], T.port()), own(["martha_murrey"], place(T.marthas(), -27, -5)), own(["nicholas_butler", "river-back"], F.drowned(1176, 418)), S.town(own), own(["river-fight", "bax_dunn", "doris_griffin"], place(T.limousine(), 1056, 678, { scale: 0.72 })),
-    W.oaks(), own(["rivermen"], F.watcher(548, 330, 0.74)), W.brush([[690, 1050]]), own([...fighters, "river-back"], group(place(F.fight(), -178, -26, { scale: 1.16 }), F.lupineOnHerLog(728, 338))), own(["river-fight", "river-back"], F.called(884, 366)),
-    W.littleWood(), H.trail(leg.slice(leg.findIndex(([, y], i) => i > 20 && y < 640), bank)), own(["bax_dunn", "nicholas_butler", "cathy_ruth", "george_dunn", "zwart_black"], H.blackHouse()),
-    own(["river-back", "lupine", "bax_dunn"], group(steps(K.smooth([[826, 762], [770, 766], [690, 765], [610, 757], [552, 744], [530, 716]], 8), { thin: 2, w: 9, long: 17 }), steps(round_), flat([[749, BANK[1] - 42], [752, 393], [806, 397]], "#5f6a60"), H.splash(778, 396), steps(over), F.thrower(738, BANK[1] + 5), H.strayLeg(H.DECK[0] - 22, H.DECK[1] + 1, 1.4), H.strayLeg(764, 360, 1.5, -38))),
-    L.lakeNight(own), own(["river-back", "lupine", "martha_murrey", "bax_dunn"], place(L.lawn(), -80, 26)), key);
+    G.paper(), G.block(BLOCK), broken(BLOCK), S.streets(), T.roads(), G.river(), broken(ACROSS, { open: true }), broken(NEXT_DOOR, { open: true }), G.night("great"), G.darkRiver(), G.night("lake"),
+    T.bridge(), T.bridgeFront(), T.willow(), T.roadside(), T.downriver(), T.port(), place(T.marthas(), -27, -5), S.town(noOwn),
+    W.oaks(), W.brush(),
+    W.littleWood(), H.trail(leg.slice(leg.findIndex(([, y], i) => i > 20 && y < 640), bank)), H.blackHouse(),
+    L.lakeNight(), key);
 }
 
 function buildValley(out) {
@@ -123,11 +125,12 @@ function buildValley(out) {
   const scoped = scopeFilter(g.geography.places, sheet.scope.place_ids), nameOf = new Map(scoped.map((p) => [p.id, p.name])), strayed = [...scoped.filter((p) => !SPOT[p.id]).map((p) => p.id), ...Object.keys(SPOT).filter((id) => !nameOf.has(id))];
   if (strayed.length) throw Error(`${ID}: the view and the plate differ on ${strayed.join(", ")}`);
   const settlements = {}, estimates = {}, details = {}, titles = {}, tell = (text, spec) => { if (titles[text]) throw Error(`${ID}: "${text}" would stand twice`); titles[text] = spec; };
-  const night = []; // the words that stand in the night, each on its own slip
   for (const { id, name } of scoped) {
     const [x, y, dx, dy] = SPOT[id];
-    if (tier(id) === "estimate") estimates[name] = [x, y];
-    else if (UNVISITED.includes(id)) details[name] = { at: [x, y], minZoom: 1.7, kind: "landmark", offset: [dx || 9, dy || 4] };
+    if (tier(id) === "estimate") {
+      estimates[name] = [x, y];
+      if (LAKE_LABELS[id]) details[name] = LAKE_LABELS[id];
+    } else if (UNVISITED.includes(id)) details[name] = { at: [x, y], minZoom: 1.7, kind: "landmark", offset: [dx || 9, dy || 4] };
     else settlements[name] = { at: [x, y], offset: [dx, dy], kind: "illustrated", ...(id === HOUSE && { major: true }), ...(NAMES[id] || ["mm-riverman-inn", "mm-library-courthouse"].includes(id) ? { minZoom: 16 } : { minZoom: 1.7 }) };
   }
 
@@ -152,25 +155,18 @@ function buildValley(out) {
   const passages = [...legs.values()].map(({ names, ...p }) => ({ ...p, ...(p.break || p.mode === "river" ? { names: [...names] } : {}) }));
   const idle = ways.filter((c) => !used.has(c.id)).map((c) => c.id);
 
-  // Whose a part is: it keeps its colour when a reader chooses that journey or that tour.
-  const called = new Map([...volume.routes.map((r) => [r.key, r.name]), ...sheetTours(g, ID).map((t) => [t.id, t.name])]), own = (keys, part) => K.belongs(keys.map((k) => { if (!called.has(k)) throw Error(`${ID}: no journey ${k}`); return called.get(k); }), part);
   // The words of the plate.
   const estimate = (id, text = nameOf.get(id), size = 13.5) => { const [x, y, dx, dy] = SPOT[id]; tell(text, { at: [x + dx, y + dy], size, kind: "plain" }); return slip(text, x + dx, y + dy, size); };
   tell(sheet.name, { at: [182, 378], size: 31, kind: "polity", wrap: 13 });
   tell(`${sheet.title}, by ${sheet.author}`, { at: [182, 420], size: 16, kind: "plain" });
-  const scene = group(plate({ say, tell, own })), strip = estimate(STRIP, undefined, 26);
-  for (const [id, [x, y, size = 18.5, kind = "plain", wrap]] of Object.entries(NAMES)) tell(nameOf.get(id), { at: [x, y], size, kind, ...(wrap && { wrap }) });
-  tell(say("town"), { at: [128, 914], size: 18.5, kind: "polity" }); tell(nameOf.get("mm-riverman-inn"), { at: [347, 634], size: 18.5, kind: "plain", wrap: 9 }); tell(say("town-library"), { at: [122, 824], size: 18.5, kind: "plain" }); tell(say("town-courthouse"), { at: [108, 748], size: 18.5, kind: "plain" });
-  tell(say("paxton"), { at: [1066, 720], size: 18.5, kind: "warning", wrap: 13 }); tell(road("road-state-route-37"), { at: [1254, 104], size: 18.5, kind: "plain", wrap: 9 });
-  for (const [word, x, y, wrap] of [["porch", 723, 677, 13], ["river", 590, 428], ["strip", 584, 366], ["fight", 944, 408, 23]]) {
-    const text = say(word), lines = wrap ? labels.wrapped(text, wrap) : [text];
-    tell(text, { at: [x, y], size: 18.5, kind: "warning", ...(wrap && { wrap }) }); night.push(note(lines, x, y, 18.5));
-  }
-  const slips = group(strip, night);
+  const scene = group(plate({ say, tell })), strip = estimate(STRIP, undefined, 26);
+  for (const [id, [x, y, size = 18.5, kind = "plain", wrap, angle]] of Object.entries(NAMES)) tell(nameOf.get(id), { at: [x, y], size, kind, ...(wrap && { wrap }), ...(angle !== undefined && { angle }) });
+  tell(say("town"), { at: [128, 914], size: 18.5, kind: "polity" }); tell(nameOf.get("mm-riverman-inn"), { at: [334, 632], size: 18.5, kind: "plain", wrap: 9 }); tell(say("town-library"), { at: [122, 824], size: 18.5, kind: "plain" }); tell(say("town-courthouse"), { at: [108, 748], size: 18.5, kind: "plain" });
+  tell(road("road-state-route-37"), { at: [1274, 112], size: 18.5, kind: "plain", wrap: 9 });
   const named = { riverpath: "road-riverpath", broad: "road-broad", wilson: "road-wilson", railway: "road-railway", walnut: "road-walnut" };
   const land = { coast: [], roads: [...Object.entries({ ...T.ROADS, ...S.LINES }).map(([key, points]) => ({ ...(named[key] && { name: road(named[key]) }), kind: "road", points: M.simplify(K.smooth(points, 12), 0.8).map((p) => p.map(round)) })), { kind: "road", points: T.SPAN }, ...PATHS.map((points) => ({ kind: "road", points: points.map((p) => p.map(round)), minZoom: 2.4 }))] };
 
-  const drawn = group(scene, slips), geoSrc = buildSourceIndex(g, sheet.sources);
+  const drawn = group(scene, strip), geoSrc = buildSourceIndex(g, sheet.sources);
   const box = (r) => { const pts = r.place_ids.filter((id) => SPOT[id]).map((id) => SPOT[id]), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), x0 = Math.max(16, Math.min(...xs) - 70), y0 = Math.max(16, Math.min(...ys) - 80); return [round(x0), round(y0), round(Math.min(1384, Math.max(...xs) + 70) - x0), round(Math.min(944, Math.max(...ys) + 40) - y0)]; };
   const geography = { chart: "land", climate: "none", symbolScale: 0.5, note: sheet.note, sources: geoSrc.list, structures: drawn.structures.map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) })).filter((s) => s.points.length > 2), ...(drawn.lines.length && { lines: drawn.lines }) };
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };

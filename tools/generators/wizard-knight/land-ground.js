@@ -51,32 +51,63 @@ const COAST = (() => { const n = LAND.length, far = (p, q) => dist(p, q), i = LA
 const ISLE = [[576, 742], [580, 722], [594, 712], [618, 714], [634, 726], [638, 742], [620, 750], [592, 750]]; // Bluestone Island
 
 // How far down the water reaches that lies within d of the shore.
-const reach = (d, step = 26) => { const edge = (x) => Math.max(...COAST.filter((p) => Math.abs(p[0] - x) < d).map((p) => p[1] + Math.sqrt(d * d - (p[0] - x) ** 2))); return times(Math.ceil(1480 / step) + 1, (i) => { const x = -40 + i * step; return [x, times(7, (k) => edge(Math.max(-55, Math.min(1455, x + (k - 3) * step * 0.4)))).reduce((a, b) => a + b, 0) / 7]; }); };
+const reach = (d, step = 26, span = 3) => { const edge = (x) => { const near = COAST.filter((p) => Math.abs(p[0] - x) < d); return near.length ? Math.max(...near.map((p) => p[1] + Math.sqrt(d * d - (p[0] - x) ** 2))) : at(COAST, x) + d; }; const n = span * 2 + 1; return times(Math.ceil(1480 / step) + 1, (i) => { const x = -40 + i * step; return [x, times(n, (k) => edge(Math.max(-55, Math.min(1455, x + (k - span) * step * 0.4)))).reduce((a, b) => a + b, 0) / n]; }); };
 
 // ---- the lie of the land ----
 // The colour of the ground from north to south: snow, dry grass, downs, meadow, sand, ash.
 const TINTS = [[-20, "#f1f6f5"], [120, "#e6efef"], [186, "#d3dfdd"], [236, "#cfc79c"], [300, "#bda269"], [372, "#a78a57"], [440, "#a8a27a"], [520, "#93a65c"], [610, "#7fa24f"], [760, "#8fb159"], [880, "#a3bd63"], [964, "#c3c06c"], [1022, "#e4c17a"], [1078, "#d79f58"], [1118, "#b0653d"], [1160, "#743429"], [1206, "#5f2c2a"], [1262, "#8a4a37"], [1330, "#a9694a"], [1420, "#b67a55"]];
 const tintAt = (x) => { const i = Math.max(1, TINTS.findIndex(([u]) => u >= x)), [a, b] = x >= TINTS.at(-1)[0] ? [TINTS.at(-1), TINTS.at(-1)] : [TINTS[i - 1], TINTS[i]]; return mix(a[1], b[1], Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0] || 1)))); };
-// Low hills, one row before the other, so that the land rolls from the mountains to the sea. The
-// plain of the giants and the sands lie flatter.
-const FLAT = (x) => (x < 330 ? 0.5 + 0.3 * (Math.max(0, x) / 330) : 1);
+// Translucent biome washes over the engine's parchment/relief ground using organic, undulating
+// boundaries (never straight vertical stripes). Using kind:"glow" (20% tint wash) lets the 190 KiB
+// Swiss shaded relief shine cleanly through in Relief style while tinting Parchment like watercolor
+// over vellum and keeping Ink crisp monochrome woodcut.
+const wash = (pts, tint) => P.glow(pts, tint);
+const curvedSide = (xBase, y0, y1, sway, seed) => {
+  const rnd = dice(seed), n = 7;
+  return times(n, (i) => {
+    const t = i / (n - 1), y = y0 + (y1 - y0) * t;
+    return [xBase + Math.sin(t * Math.PI * 1.4 + seed) * sway + rnd(-8, 8), y];
+  });
+};
+const biomePoly = (leftPts, rightPts) => {
+  const lx = leftPts.at(-1)[0], rx = rightPts.at(-1)[0];
+  const seg = M.simplify(COAST.filter(([x]) => x >= lx - 14 && x <= rx + 14), 5);
+  const shore = seg.map(([x, y]) => [Math.max(lx, Math.min(rx, x)), y]).reverse();
+  return [...leftPts, ...shore.slice().reverse().slice(0, 0), ...rightPts.slice().reverse(), ...leftPts.slice(0, 0)];
+};
+const coastStrip = (x0, x1, sway0, sway1, seed, topY = 212) => {
+  const y0 = at(COAST, Math.max(-55, Math.min(1455, x0)));
+  const y1 = at(COAST, Math.max(-55, Math.min(1455, x1)));
+  const L = x0 <= -10 ? [[x0, topY], [x0, y0]] : curvedSide(x0, topY, y0, sway0, seed);
+  const R = x1 >= 1410 ? [[x1, topY], [x1, y1]] : curvedSide(x1, topY, y1, sway1, seed + 17);
+  const lx = L.at(-1)[0], rx = R.at(-1)[0];
+  const seg = M.simplify(COAST.filter(([x]) => x >= lx - 10 && x <= rx + 10), 5).map(([x, y]) => [Math.max(lx, Math.min(rx, x)), y]);
+  return [...L, ...seg, ...R.slice().reverse()];
+};
 function land() {
-  const rnd = dice(5), rows = [], ROWS = 8;
-  for (let r = 0; r < ROWS; r++) {
-    const y = 208 + r * 64, h = 22 + r * 1.8, row = [];
-    for (let x = -110 + rnd(-60, 0); x < 1420;) { const w = rnd(230, 380); row.push([x, w, y + rnd(-9, 9)]); x += w * rnd(0.6, 0.72); }
-    // Every second hill lies behind its neighbours.
-    for (const [k, w, y] of [...row.filter((_, i) => i % 2), ...row.filter((_, i) => !(i % 2))]) {
-      const m = k + w / 2, far = Math.max(0, 0.2 - r * 0.05), tint = mix(shade(tintAt(m + rnd(-22, 22)), rnd(0.93, 1.04)), "#dfe3d2", far), top = y - h * rnd(0.8, 1.3) * FLAT(m), c = rnd(-0.12, 0.12) * w, at = (t, u) => [k + w * t + c * (1 - Math.abs(2 * t - 1)), top + (y + 22 - top) * u];
-      rows.push(soft([[k - 26, y + 84], at(0, 0.86), at(0.17, 0.32), at(0.44, 0), at(0.72, 0.16), at(1, 0.86), [k + w + 26, y + 84]], tint));
-    }
-  }
-  return group([[-10, 330], [330, 560], [560, 960], [960, 1090], [1090, 1410]].map(([a, b]) => flat([[a, 204], [b, 204], [b, 790], [a, 790]], tintAt((a + b) / 2))), rows);
+  const washes = [
+    // Glacial snow & frost of northern Jotunland tapering organically into brown downs
+    wash(coastStrip(-20, 268, 0, 26, 3, 210), "#f3f9fc"),
+    wash(coastStrip(-20, 212, 0, 22, 7, 210), "#eef6fb"),
+    wash(coastStrip(-20, 156, 0, 18, 11, 210), "#f7fbfd"),
+    // Dry ochre-brown downs of southern Jotunland up to the Mice divide
+    wash(coastStrip(215, 438, 22, 24, 13, 214), "#b58d4e"),
+    // Verdant meadow & forest greens of Celidon
+    wash(coastStrip(432, 956, 24, 28, 19, 214), "#6ea242"),
+    wash(coastStrip(495, 912, 22, 24, 23, 224), "#7eb24e"),
+    // Golden desert south of Kingsdoom curving smoothly into volcanic foothills
+    wash(coastStrip(918, 1088, 26, 22, 29, 216), "#e2b558"),
+    // Scorched russet & dark volcanic ash apron radiating around the Mountain of Fire and Greenflood
+    wash(coastStrip(1062, 1420, 24, 0, 31, 212), "#8c442d"),
+    wash(coastStrip(1090, 1348, 20, 26, 37, 218), "#6e2e24"),
+    wash(coastStrip(1105, 1246, 18, 22, 41, 226), "#4e2320"),
+  ];
+  return group(washes);
 }
 
 // ---- rivers ----
 const RIVERS = {
-  irring: { points: [[752, 200], [772, 246], [748, 300], [766, 356], [738, 412], [752, 468], [722, 520], [724, 566], [690, 600], [664, 648], [660, 668]], w: [2, 10] },
+  irring: { points: [[752, 200], [772, 246], [758, 300], [774, 356], [776, 412], [766, 468], [732, 520], [724, 566], [690, 600], [664, 648], [660, 668]], w: [2, 10] },
   griffin: { points: [[506, 484], [528, 516], [560, 522], [588, 548], [630, 548], [660, 578], [692, 598]], w: [3, 6] },
   wulfkil: { points: [[566, 372], [586, 402], [628, 418], [640, 452], [622, 492], [634, 524], [630, 548]], w: [1.6, 4] },
   small: { points: [[356, 392], [322, 420], [286, 482], [240, 520], [214, 574], [176, 600], [158, 640]], w: [1.6, 6] },
@@ -85,31 +116,60 @@ const RIVERS = {
 const river = (id) => { const { points, w } = RIVERS[id], line = points, green = id === "greenflood", cold = id === "small", tint = green ? "#2f8f6b" : cold ? "#9fc3cf" : "#5f9bb8"; return group(soft(K.ribbon(line, w[0] + 2.4, w[1] + 3), green ? "#143f35" : cold ? "#6a8790" : "#2c5468"), soft(K.ribbon(line, w[0], w[1]), tint), soft(K.ribbon(line.map(([x, y]) => [x - 0.8, y - 0.4]), w[0] * 0.2, w[1] * 0.26), green ? "#8fd6a8" : "#cfe6ea")); };
 
 // ---- the sea ----
-const SEA = ["#a9cfd0", "#7fb0c4", "#5f93b8", "#4b7dab"];
+// Leaves the ocean open so the engine's native sea, coastal bathymetry shelves (Relief), and
+// engraved shoreline ripples (Parchment/Ink) shine through cleanly; adds only the southern red
+// coastal cliffs east of the Greenflood mouth (II ch. 38) and northern pack-ice floes off Jotunland.
 function sea() {
-  const rnd = dice(21), waves = [], shore = reach(14, 30);
-  const deep = [[15, SEA[1]], [54, SEA[2]], [120, SEA[3]]].map(([d, tint]) => soft([...reach(d, 58), [1460, 1010], [-60, 1010]], tint));
-  for (let y = 704; y < 950; y += 21) for (let x = 6 + rnd(0, 60); x < 1396; x += rnd(130, 270)) if (y > at(shore, x) + 12) waves.push([x, y + rnd(-6, 6)]);
-  const crest = ([x, y]) => [[x - 10, y], [x, y - 3], [x + 10, y]];
-  // Red cliffs under the road in the south (II ch. 38), and loose ice off the shelf in the north.
-  const edge = M.simplify(COAST.filter(([x]) => x > 1252), 1.6), foot = edge.map(([x, y], i) => [x + (i % 3) - 1, y + (x < 1262 ? 3 : 24 + (i % 2) * 5)]), cracks = edge.filter((_, i) => i % 2 && i < edge.length - 1).map(([x, y]) => [[x - 2, y], [x + 5, y], [x + 3, y + 26], [x, y + 20]]);
+  const edge = M.simplify(COAST.filter(([x]) => x >= 1260), 1.6), foot = edge.map(([x, y], i) => [x + (i % 3) - 1, y + (x < 1268 ? 5 : 22 + (i % 2) * 5)]), cracks = edge.filter((_, i) => i % 2 && i < edge.length - 1).map(([x, y]) => [[x - 2, y], [x + 5, y], [x + 3, y + 24], [x, y + 18]]);
   const ice = [[26, 716, 17], [70, 742, 12], [122, 712, 20], [172, 738, 13], [206, 706, 11], [38, 764, 9]], floe = (h) => ([x, y, w]) => [[x - w, y + h], [x - w * 0.6, y - w * 0.34 + h], [x + w * 0.3, y - w * 0.4 + h], [x + w, y - w * 0.1 + h], [x + w * 0.7, y + w * 0.3 + h], [x - w * 0.3, y + w * 0.36 + h]];
-  return group(bound([...M.simplify(COAST, 1.5), [1460, 1000], [-60, 1000]], SEA[0]), deep, bound(between(edge, foot), "#b34a30"), many(cracks, "#7a2a22"), many(ice.map(floe(4)), "#8fb4c4"), many(ice.map(floe(0)), "#f1f6f5"), many(waves.map(crest), "#d7e8ea"));
+  return group(bound(between(edge, foot), "#b34a30"), many(cracks, "#7a2a22"), many(ice.map(floe(4)), "#8fb4c4"), many(ice.map(floe(0)), "#f1f6f5"));
 }
 
-// The sun goes down at the foot of the sheet, where the west is, and lays its road on the water.
-const DUSK = ["#5b7bb0", "#8480ab", "#c98a94"];
-function sunset(x = 744, y = 956) {
-  const rnd = dice(8), half = (w, h, n = 13) => times(n, (i) => { const a = Math.PI * (1 + i / (n - 1)); return [x + w * Math.cos(a), y + h * Math.sin(a)]; });
-  const road = times(17, (i) => { const up = 46 + i * 6.4, w = 46 - i * 1.7 + rnd(-6, 6), m = x + rnd(-1, 1) * (18 + i * 1.5); return [[m - w, y - up], [m, y - up - 2.2], [m + w, y - up], [m, y - up + 2.2]]; });
-  return group(DUSK.map((t, i) => soft(half(330 - i * 88, 118 - i * 26), t)), soft(half(46, 46), OPAL.crimson), soft(half(36, 36), OPAL.orange), soft(half(24, 24), OPAL.gold), many(road, "#ffd08a"));
+// A quiet atmospheric dusk wash along the western (bottom) horizon near the Isle of Glas, rendered
+// via translucent glow polygons so it never competes with the eastern sunrise or obscures bathymetry.
+const DUSK = [
+  [300, 44, "#c9967a"],
+  [210, 28, "#e6b87c"],
+  [120, 16, "#f7dca0"],
+];
+function sunset(x = 760, y = 958) {
+  const rnd = dice(8);
+  const swell = (w, h, n = 13) => [
+    [x - w, y + 6],
+    ...times(n, (i) => {
+      const t = i / (n - 1), u = 2 * t - 1;
+      return [x + u * w, y - h * (1 - u * u) ** 1.4];
+    }),
+    [x + w, y + 6],
+  ];
+  const road = times(8, (i) => {
+    const up = 16 + i * 8.4, w = 28 - i * 1.9 + rnd(-3, 3), m = x + 12 + rnd(-1, 1) * (10 + i * 1.4);
+    return [[m - w, y - up], [m, y - up - 1.3], [m + w, y - up], [m, y - up + 1.3]];
+  });
+  return group(DUSK.map(([w, h, tint]) => P.glow(swell(w, h), tint)), road.map((r) => P.glow(r, "#fbe4aa")));
 }
-// Between the sun and the shore lies the Isle of Glas: tall trees over sand as red as blood, and
-// a line that is not closed, for nobody finds it twice in one place (I ch. 31).
+// Between the sun and the shore lies the Isle of Glas: a sculpted rocky-green islet with a soft
+// rose-sand cove and pale coastal shoal, wind-swept trees, and no bright dashed oval (I ch. 31).
 function glas(x, y) {
-  const trunks = [[-22, 30], [-9, 42], [5, 36], [19, 46], [31, 28]], shore = [[-50, 2], [-36, -7], [-10, -11], [20, -10], [40, -5], [54, 2], [30, 7], [-24, 7]].map(([a, b]) => [x + a, y + b]);
-  const line = K.smooth([...shore, shore[0]], 6), n = 15;
-  return group(soft(shore, "#c4545a"), many(trunks.flatMap(([a, h]) => [[[x + a - 1.6, y - 5], [x + a - 0.8, y - h], [x + a + 0.8, y - h], [x + a + 1.6, y - 5]]]), "#6d5a78"), many(trunks.map(([a, h]) => P.ellipse(x + a, y - h, 9, 11, 7)), "#8fc3ae"), many(times(n, (i) => { const p = P.along(line, (i + 0.1) / n).at, q = P.along(line, (i + 0.65) / n).at, [u, v] = [q[0] - p[0], q[1] - p[1]], d = Math.hypot(u, v) || 1, s = [(-v / d) * 0.9, (u / d) * 0.9]; return [[p[0] + s[0], p[1] + s[1]], [q[0] + s[0], q[1] + s[1]], [q[0] - s[0], q[1] - s[1]], [p[0] - s[0], p[1] - s[1]]]; }), VELLUM.white));
+  const shoal = [[-56, 4], [-46, -6], [-24, -12], [4, -13], [30, -10], [50, -3], [58, 4], [38, 11], [6, 12], [-30, 11]].map(([a, b]) => [x + a, y + b]);
+  const shore = [[-48, 3], [-38, -4], [-18, -9], [6, -10], [26, -7], [43, -2], [49, 3], [32, 7], [4, 8], [-26, 7]].map(([a, b]) => [x + a, y + b]);
+  const beach = [[-40, 2], [-26, -3], [-6, -5], [14, -4], [30, -1], [20, 4], [-10, 5], [-32, 4]].map(([a, b]) => [x + a, y + b]);
+  const rock = [[-34, 1], [-28, -11], [-13, -18], [8, -20], [27, -14], [38, -5], [40, 2], [18, 4], [-18, 4]].map(([a, b]) => [x + a, y + b]);
+  const rockDark = [[4, -20], [27, -14], [38, -5], [40, 2], [18, 4], [9, 2], [11, -9]].map(([a, b]) => [x + a, y + b]);
+  // Layered wind-swept tree canopy clusters with feathered boughs.
+  const backWood = [[-32, -8], [-35, -20], [-25, -31], [-13, -29], [-4, -39], [10, -41], [22, -34], [33, -36], [38, -23], [33, -9], [8, -7], [-18, -7]].map(([a, b]) => [x + a, y + b]);
+  const midWood = [[-26, -7], [-28, -18], [-18, -27], [-6, -24], [4, -34], [18, -32], [28, -22], [30, -10], [10, -8], [-14, -8]].map(([a, b]) => [x + a, y + b]);
+  const litCrown = [[-28, -19], [-20, -30], [-10, -28], [-3, -37], [9, -39], [15, -30], [4, -25], [-8, -21], [-20, -17]].map(([a, b]) => [x + a, y + b]);
+  return group(
+    soft(shoal, "#7fa4ba"),
+    soft(shore, "#b5746b"),
+    soft(beach, "#cfa28c"),
+    bound(rock, "#9a7464"),
+    flat(rockDark, "#6f4e4c"),
+    flat(backWood, "#356a56"),
+    flat(midWood, "#4e8a6d"),
+    flat(litCrown, "#86b893"),
+  );
 }
 
 module.exports = { mix, whole, many, lighter, flat, soft, bound, between, at, SHORE, LAND, COAST, ISLE, RIVERS, tintAt, reach, land, river, sea, sunset, glas };

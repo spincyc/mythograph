@@ -15,7 +15,7 @@ const stated = require("../atlas/reader/volumes.json");
 const { worlds } = library({
   ids: ["coldfire", "coldfire-genealogy", "coldfire-timeline", "coldfire-phase", "coldfire-east", "coldfire-camp", "coldfire-bond", "coldfire-forest", "coldfire-longmonth",
     "urth", "solar-blue-green", "solar-whorl", "solar-cycle-genealogy", "solar-cycle-timeline", "solar-cycle-epistemic",
-    "wizard-knight-mythgarthr", "wizard-knight-worlds", "wizard-knight-genealogy", "wizard-knight-timeline", "wizard-knight-oaths",
+    "wizard-knight-mythgarthr", "wizard-knight-utgard", "wizard-knight-worlds", "wizard-knight-genealogy", "wizard-knight-timeline", "wizard-knight-oaths",
     "dune-genealogy", "dune-timeline", "malazan-timeline", "monte-cristo", "monte-cristo-timeline"],
   vectorOnly: true, reliefTier: "none",
 });
@@ -88,7 +88,7 @@ test("a person is followed only to events where they are present", () => {
   assert.ok(his.length > 5);
   assert.deepEqual([...his].sort(), events.filter(e => e.actors?.includes(severian)).map(e => e.id).sort());
   // To be told about, or only named, is not to be there.
-  for (const [id, volume, name, person, timeline] of [["urth", "The Urth of the New Sun", "Odilo", "odilo", "solar-cycle-timeline"],
+  for (const [id, volume, name, person, timeline] of [["urth", "The Urth of the New Sun", "Valeria", "valeria", "solar-cycle-timeline"],
     ["coldfire", "Black Sun Rising", "Gerald Tarrant", "gerald-tarrant", "coldfire-timeline"]]) {
     const absent = world(timeline).geography.events.filter(e => e.roles?.[person]).map(e => e.id), found = follow(id, volume, name, timeline);
     assert.ok(absent.length, `${name} is spoken of somewhere`);
@@ -298,14 +298,16 @@ test("a volume title that differs on one sheet is refused", () => {
 });
 
 test("a printed name tells its stop, its place or its note", () => {
-  const { books, places } = world("wizard-knight-mythgarthr"), stops = new Set(books.flatMap(b => b.routes.flatMap(r => (r.visits || []).map(v => v.id))));
-  const drawn = new Set(["settlements", "estimates", "details", "titles"].flatMap(kind => Object.keys(places[kind] || {})));
-  for (const [name, to] of Object.entries(places.about)) {
-    assert.ok(drawn.has(name), `${name} is told and not drawn`);
-    if (to.stop) assert.ok(stops.has(to.stop), `${name} opens ${to.stop}, which is on no journey`);
-    for (const other of [to.place, ...(to.holds || [])].filter(Boolean)) assert.ok(drawn.has(other), `${name} leads to ${other}, which is not drawn`);
+  for (const id of ["wizard-knight-mythgarthr", "wizard-knight-utgard"]) {
+    const { books, places } = world(id), stops = new Set(books.flatMap(b => b.routes.flatMap(r => (r.visits || []).map(v => v.id))));
+    const drawn = new Set(["settlements", "estimates", "details", "titles"].flatMap(kind => Object.keys(places[kind] || {})));
+    for (const [name, to] of Object.entries(places.about)) {
+      assert.ok(drawn.has(name), `${id}: ${name} is told and not drawn`);
+      if (to.stop) assert.ok(stops.has(to.stop), `${id}: ${name} opens ${to.stop}, which is on no journey`);
+      for (const other of [to.place, ...(to.holds || [])].filter(Boolean)) assert.ok(drawn.has(other), `${id}: ${name} leads to ${other}, which is not drawn`);
+    }
   }
-  assert.ok(places.about["A man in one night"].stop);
+  assert.ok(world("wizard-knight-utgard").places.about["Gifts for King Gilling"].stop);
 });
 
 test("a choice that an older edition saved in the browser is never read", () => {

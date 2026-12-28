@@ -820,10 +820,12 @@
       clamp((MR.viewH + MR.overMargin - MR.y) / MR.scale, 0, world[3]),
     ];
 
-    // On a painted plate a chosen journey stands out, because everything else steps back.
+    // On a painted plate with route-owned art a chosen journey stands out, because everything else steps back.
+    // On a reference base map (no route-owned art), keep the map at full crisp contrast under dynamic paths.
     const chosen = MR.data.geography?.standard === 3 ? trips.lit(shown, MR.activeRoute, MR.current) : [];
-    baseCanvas.classList.toggle("stands-back", chosen.length > 0);
-    if (chosen.length) {
+    const hasOwned = chosen.length > 0 && (MR.data.geography.owners || []).some((o) => chosen.includes(o));
+    baseCanvas.classList.toggle("stands-back", hasOwned);
+    if (hasOwned) {
       renderer.drawChosenLayer(octx, c, getCurrentGeom(), MR.data.geography.owners, chosen, viewBox, { zoomRatio, strokeScale: 1 / Math.pow(Math.max(1, zoomRatio), 0.56), pxPerWorld: MR.scale });
     }
 

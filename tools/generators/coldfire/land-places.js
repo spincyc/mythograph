@@ -79,12 +79,28 @@ const dae = (x, y, k = 1) => place(group(flat([[-9, 0], [-9, -7], [-4, -10], [5,
 function keep(x, y) {
   return group(flat([[x - 62, y + 26], [x - 40, y + 8], [x - 26, y + 4], [x - 14, y - 6], [x + 14, y - 6], [x + 30, y + 6], [x + 46, y + 12], [x + 64, y + 28], [x + 20, y + 34], [x - 24, y + 34]], "#141622"), flat([[x - 62, y + 26], [x - 40, y + 8], [x - 26, y + 4], [x - 14, y - 6], [x - 18, y + 10], [x - 30, y + 20], [x - 34, y + 31]], "#262b3d"), flat([...K.arc(x - 2, y - 30, 33, 33, 200, 340, 12), ...K.arc(x - 2, y - 26, 32, 32, 340, 200, 12)], "#cfe2ee"), castle(x, y - 5, 1.12, { lit: "#5f7f9e", wall: "#0a0c13", pane: "#8fd6f7" }));
 }
-// The House of Storms: a jewel cut in more faces than one can follow, under the weather it draws (Ch. 33 and 44).
+// The House of Storms: a windowless, six-sided obelisk of ice-slick black basalt that widens as
+// it rises above the converging crustal faults, brooding under dark cloud (Ch. 40 ¶57, 62; Ch. 43 ¶78).
 function storms(x, y) {
-  const j = (pts, tint) => flat(pts.map(([a, b]) => [x + a, y + b]), tint), C = ["#fbf7ff", "#d9c8f2", "#a78fd6", "#6f5aa8", "#e6a9c9", "#a9d8df", "#43356e"];
+  const j = (pts, tint) => flat(pts.map(([a, b]) => [x + a, y + b]), tint);
+  const k = (pts) => jet(pts.map(([a, b]) => [x + a, y + b]));
   return group(
-    many([[[-52, -62], [-38, -76], [-14, -78], [4, -86], [30, -80], [50, -70], [58, -58], [30, -52], [0, -55], [-30, -51]]].map((r) => r.map(([a, b]) => [x + a, y + b])), "#15131f"), j([[-44, -64], [-30, -73], [-10, -74], [4, -81], [24, -76], [4, -72], [-18, -66]], "#4a4562"), j([[20, -54], [12, -38], [17, -38], [9, -20], [26, -42], [20, -42], [27, -54]], "#fff3c4"),
-    j([[-22, 0], [-26, -16], [-15, -34], [-4, -50], [8, -40], [20, -30], [25, -12], [20, 2], [0, 7]], C[3]), j([[-22, 0], [-26, -16], [-15, -34], [-10, -14]], C[1]), j([[-15, -34], [-4, -50], [-3, -22], [-10, -14]], C[0]), j([[-4, -50], [8, -40], [6, -20], [-3, -22]], C[2]), j([[8, -40], [20, -30], [14, -12], [6, -20]], C[4]), j([[20, -30], [25, -12], [14, -12]], C[6]), j([[-10, -14], [-3, -22], [6, -20], [3, -2]], C[5]), j([[-22, 0], [-10, -14], [3, -2], [0, 7]], C[2]), j([[6, -20], [14, -12], [20, 2], [3, -2]], C[0]),
+    // Subtle dark storm-rack brooding behind the obelisk's crown (no cartoon lightning bolt).
+    flat([[-54, -56], [-36, -69], [-10, -72], [12, -78], [36, -71], [54, -60], [34, -50], [-2, -52], [-34, -49]].map(([a, b]) => [x + a, y + b]), "#14121e"),
+    j([[-44, -58], [-28, -66], [-6, -68], [12, -73], [30, -67], [8, -64], [-18, -59]], "#36334c"),
+    // Stark black silhouette of the six-sided widening basalt obelisk + rock plinth at its foot.
+    k([[-16, 6], [-11, 2], [-19, -42], [-11, -50], [11, -50], [19, -42], [11, 2], [16, 6], [0, 9]]),
+    // Three visible outward-flaring faces of the hexagonal basalt shaft (left moon-lit, center dark, right obsidian).
+    j([[-11, 2], [-19, -42], [-7, -38], [-4, 5]], "#2d384f"),
+    j([[-4, 5], [-7, -38], [7, -38], [4, 5]], "#171b29"),
+    j([[4, 5], [7, -38], [19, -42], [11, 2]], "#090b12"),
+    // Steeply angled hexagonal crown at the widened top.
+    j([[-19, -42], [-11, -50], [11, -50], [19, -42], [7, -38], [-7, -38]], "#22293c"),
+    // Cold moon-rim specular glints along the polished western edge, front bevel, and upper hex rim.
+    j([[-11, 2], [-19, -42], [-17, -41.4], [-9.4, 2.4]], "#9db7d4"),
+    j([[-4.5, 4.8], [-7.5, -38], [-6.1, -38], [-3.2, 4.9]], "#6c84a3"),
+    j([[-19, -42], [-11, -50], [11, -50], [8, -48.2], [-10.2, -48.2], [-16.6, -41.5]], "#cfe2ee"),
+    j([[-7, -38], [7, -38], [6.2, -36.8], [-6.2, -36.8]], "#87a0bf"),
   );
 }
 // People on horseback, far off: a dark shape and one plane in the moon. The last of them may carry a lamp.

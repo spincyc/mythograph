@@ -18,6 +18,7 @@ const {
   writeJSON,
   writeStage,
   sheetTours,
+  shortNote,
 } = require("./common");
 const { sheetWords, tagSheet } = require("../../kit/source");
 
@@ -1003,7 +1004,7 @@ function buildSpec(group, sheet, src) {
       lens: item.lens_ids,
       ...(st.when ? { when: st.when } : {}),
       locator: item.locator,
-      note: item.note,
+      note: shortNote(item.note),
       refs: src.refs(item.refs),
     });
   }

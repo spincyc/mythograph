@@ -142,7 +142,7 @@ function group(t) {
   return { root, source: loadSourceGroup("vale", { sourcesDir: root }) };
 }
 const story = { from: "ada/v0", to: "ada/v4", key: "Ada walks", captions: { "ada/v0": "Ada comes in", "ada/v1": "She buys corn", "ada/v2": "The keep is shut", "ada/v4": "She leaves on foot" } };
-const layout = (more) => ({ city: spec(), block: { at: [40, 60], width: 230 }, compass: { at: [1300, 120] }, story, ...more });
+const layout = (more) => ({ city: spec(), block: { at: [40, 60], width: 230 }, compass: { at: [1300, 120] }, ...more });
 
 test("citySheet builds a sheet that compiles, within the weight of a plate, by day and by night", (t) => {
   const { root, source } = group(t);
@@ -161,10 +161,9 @@ test("citySheet builds a sheet that compiles, within the weight of a plate, by d
   }
 });
 
-test("a city shows its journey at rest, for its streets are not one", (t) => {
-  // The skeptic wrote a city with no story, because a street lay under every step of it.
+test("a city base plan stays reference-only and refuses baked journeys", (t) => {
   const { root, source } = group(t);
-  assert.throws(() => writeCity(path.join(root, "mute"), citySheet(source, "vale-city", layout({ story: undefined }))), /Nothing happens on the plate/);
+  assert.throws(() => writeCity(path.join(root, "baked"), citySheet(source, "vale-city", layout({ story }))), /Base maps are reference-only|Baked story on base map/);
 });
 
 test("a landmark stands on dry ground and a pier at the bank", (t) => {

@@ -86,7 +86,7 @@ const LINK_VISUAL = {
   "lnk-stonetown-apu-loop": { channel: "top" },
   "lnk-typhon-whorl-launch": { channel: "inline", curve: -24 },
   "lnk-dis-conciliator-retro": { channel: "top" },
-  "lnk-claw-bootstrap": { channel: "top" },
+  "lnk-claw-bootstrap": { channel: "inline", curve: 26 },
   "lnk-ymar-autarchy": { channel: "inline", curve: -18 },
   "lnk-madregot-forward": { channel: "top" },
   "lnk-juturna-bootstrap": { channel: "top" },
@@ -106,8 +106,9 @@ const LINK_VISUAL = {
 // Precision local offsets keep callouts anchored beside their own dots, clear of
 // vertical highway risers and // scale-break corridors across all projections.
 const EVENT_OFFSET = {
-  "sc-tzadkiel-ship": [0, 24],
-  "sc-ushas-flood": [18, -28],
+  "sc-apu-punchau-reign": [-18, -22],
+  "sc-tzadkiel-ship": [8, -28],
+  "sc-ushas-flood": [24, 30],
   "sc-silk-enlightenment": [62, -26],
   "sc-exodus-landing": [0, 26],
 };
@@ -116,7 +117,8 @@ const EVENT_OFFSET = {
 // zoom-1 plate and all 5 presets keep zero label spillover across epoch breaks
 // and zero link-riser collisions, while all 58 events remain on-spine and routable.
 const EVENT_MIN_ZOOM = new Set([
-  // Epoch 1 (keep 3 Urth + 1 Whorl pillars at z1)
+  // Epoch 1 (keep 2 Urth + 1 Whorl pillars at z1)
+  "sc-apu-punchau-reign",
   "sc-starfaring-age",
   "sc-conciliator-gyoll",
   "sc-ymar-commonwealth",
@@ -125,6 +127,7 @@ const EVENT_MIN_ZOOM = new Set([
   "sc-thecla-exile",
   "sc-botanic-dorcas",
   "sc-agilus-wall",
+  "sc-saltus-alzabo",
   "sc-house-absolute",
   "sc-thrax-flight",
   "sc-alzabo-cabin",
@@ -147,11 +150,13 @@ const EVENT_MIN_ZOOM = new Set([
   "sc-viron-revolt",
   "sc-calde-silk",
   "sc-siyuf-fliers",
+  "sc-airship-mainframe",
   // Epoch 5 (keep 3 cleanly spaced Blue + 1 Whorl + 1 Urth pillars at z1 so zero labels slide across // breaks)
   "sc-lizard-departure",
   "sc-new-viron-mucor",
   "sc-seawrack-pit",
   "sc-shadelow-pajarocu",
+  "sc-green-pit-silkhorn",
   "sc-quadrifons-viron",
   "sc-west-pole-gaon",
   "sc-blanko-battle",
@@ -361,6 +366,12 @@ function generate(outBase) {
     };
   });
 
+  const rankByEventId = new Map(
+    [...scopedEvents]
+      .sort((a, b) => (a.reading_order - b.reading_order) || a.id.localeCompare(b.id))
+      .map((ev, idx) => [ev.id, idx + 1]),
+  );
+
   const events = scopedEvents.map((ev) => {
     const cert = CERTAINTY_MAP[ev.certainty];
     const offset = EVENT_OFFSET[ev.id];
@@ -369,7 +380,7 @@ function generate(outBase) {
       id: ev.id,
       name: ev.name,
       t: ev.t,
-      readingOrder: ev.reading_order,
+      readingOrder: rankByEventId.get(ev.id),
       segment: ev.era_id,
       track: ev.track_id,
       date: ev.calendar_date,
@@ -481,12 +492,16 @@ function generate(outBase) {
   };
 
   // Build all 12 per-volume chronology books strictly from chronology.json tours[]
+  // Map fine-grained scene event_ids referenced by legacy timeline tours to their enclosing macro sc-* event.
+  const SCENE_TO_MACRO_EVENT = {
+    "nls-blood-tells-marble-he-bought-the": "sc-silk-enlightenment",
+  };
   const volumeFiles = sheetBooks(group, SHEET_ID).map((vol, idx) => {
     const volNum = idx + 1;
     const bSrc = buildSourceIndex(group);
     const routes = sheetTours(group, SHEET_ID, vol.work_id).map((r, rIdx) => {
       const visits = r.stops.map((v) => {
-        const target = eventMap.get(v.event_id);
+        const target = eventMap.get(v.event_id) || eventMap.get(SCENE_TO_MACRO_EVENT[v.event_id]);
         mustHold(Boolean(target), `unknown event_id "${v.event_id}" in visit "${v.id}"`);
         return {
           id: v.id,

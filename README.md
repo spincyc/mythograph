@@ -12,7 +12,7 @@ Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph,
 
 - **The Coldfire Trilogy**, C. S. Friedman. [The Black Sun in the North](https://spincyc.github.io/mythograph/#coldfire) · [One Carries the Other](https://spincyc.github.io/mythograph/#coldfire-bond) · [One Longmonth from Today](https://spincyc.github.io/mythograph/#coldfire-longmonth) · [Under the Roof of the Forest](https://spincyc.github.io/mythograph/#coldfire-forest) · [One Is Always Left](https://spincyc.github.io/mythograph/#coldfire-genealogy) · [What the Water Shows](https://spincyc.github.io/mythograph/#coldfire-east) · [What Was Given to the Fire](https://spincyc.github.io/mythograph/#coldfire-timeline) · [One Street, from Noon to True Night](https://spincyc.github.io/mythograph/#coldfire-phase) · [A Ring of Lamps](https://spincyc.github.io/mythograph/#coldfire-camp)
 - **The Wizard Knight**, Gene Wolfe. [One World Is Another’s Sky](https://spincyc.github.io/mythograph/#wizard-knight-worlds) · [Through the Old Helm](https://spincyc.github.io/mythograph/#wizard-knight-helm) · [The Boy in the Water](https://spincyc.github.io/mythograph/#wizard-knight-timeline) · [Small People in the House of the Giants](https://spincyc.github.io/mythograph/#wizard-knight-utgard) · [The Black Sword and the Gray](https://spincyc.github.io/mythograph/#wizard-knight-oaths) · [From the Ice to the Fire](https://spincyc.github.io/mythograph/#wizard-knight-mythgarthr) · [Children of Two Worlds](https://spincyc.github.io/mythograph/#wizard-knight-genealogy)
-- **Pirate Freedom**, Gene Wolfe. [From the Gate to the Altar](https://spincyc.github.io/mythograph/#pirate-freedom) · [The White Ship](https://spincyc.github.io/mythograph/#pirate-freedom-castillo-blanco) · [The Ship’s Company](https://spincyc.github.io/mythograph/#pirate-freedom-genealogy) · [The Brother at the Gate](https://spincyc.github.io/mythograph/#pirate-freedom-timeline) · [Loose Ends](https://spincyc.github.io/mythograph/#pirate-freedom-board)
+- **Pirate Freedom**, Gene Wolfe. [The Caribbean & Spanish Main](https://spincyc.github.io/mythograph/#pirate-freedom) · [The White Ship](https://spincyc.github.io/mythograph/#pirate-freedom-castillo-blanco) · [The Ship’s Company](https://spincyc.github.io/mythograph/#pirate-freedom-genealogy) · [The Brother at the Gate](https://spincyc.github.io/mythograph/#pirate-freedom-timeline) · [Loose Ends](https://spincyc.github.io/mythograph/#pirate-freedom-board)
 - **The Sorcerer’s House**, Gene Wolfe. [The Black House](https://spincyc.github.io/mythograph/#sorcerers-house) · [Who Comes Home?](https://spincyc.github.io/mythograph/#sorcerers-house-letters) · [Strangers and Kin](https://spincyc.github.io/mythograph/#sorcerers-house-genealogy) · [The Past Comes Last](https://spincyc.github.io/mythograph/#sorcerers-house-timeline) · [The River and the Far Bank](https://spincyc.github.io/mythograph/#sorcerers-house-medicine-man)
 - **Dracula**, Bram Stoker. [The Castle Cut Open](https://spincyc.github.io/mythograph/#dracula-castle) · [The Night on the Cliff](https://spincyc.github.io/mythograph/#dracula-whitby) · [There and Back](https://spincyc.github.io/mythograph/#dracula-timeline) · [The House Next Door](https://spincyc.github.io/mythograph/#dracula-dossier) · [The Race for the Sunset](https://spincyc.github.io/mythograph/#dracula)
 - **Wuthering Heights**, Emily Brontë. [Two Families and a Stranger](https://spincyc.github.io/mythograph/#wuthering-heights) · [Four Miles of Moor](https://spincyc.github.io/mythograph/#wuthering-heights-moors) · [The House on the Hill Top](https://spincyc.github.io/mythograph/#wuthering-heights-house) · [Let Me In](https://spincyc.github.io/mythograph/#wuthering-heights-window) · [Three Harvest Moons](https://spincyc.github.io/mythograph/#wuthering-heights-timeline)
@@ -153,8 +153,8 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Rifters Trilogy · Beebe Station & Juan de Fuca Abyss](data/rifters-abyss/map.json) | Elevation (Subsea) | 3 | 8 | 12 | 3 | 2 | 63 |
 | [The Rifters Trilogy · Pacific Northwest & The Maelstrom](data/rifters/map.json) | Land | 3 | 8 | 36 | 21 | 7 | 135 |
 | [The Second Apocalypse](data/second-apocalypse/map.json) | Land | 7 | 18 | 188 | 31 | 11 | 621 |
-| [The Solar Cycle · Urth](data/urth/map.json) | Land | 5 | 7 | 33 | 0 | 0 | 123 |
-| [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 6 | 21 | 0 | 0 | 84 |
+| [The Solar Cycle · Urth](data/urth/map.json) | Land | 5 | 7 | 32 | 0 | 0 | 120 |
+| [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 6 | 20 | 0 | 0 | 81 |
 | [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 6 | 34 | 0 | 0 | 123 |
 | [The Sun Eater · The Settled Galaxy](data/sun-eater/map.json) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
@@ -353,7 +353,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Wuthering Heights · Three Harvest Moons](data/wuthering-heights-timeline/map.json) | Elevation | 1 | 0 | 5 | 0 | 0 | 18 |
 | [Wuthering Heights · Let Me In](data/wuthering-heights-window/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **711** | **1,641** | **9,566** | **1,346** | **1,095** | **34,476** |
+| **Total** |  | **711** | **1,641** | **9,564** | **1,346** | **1,095** | **34,470** |
 
 <!-- /guide -->
 

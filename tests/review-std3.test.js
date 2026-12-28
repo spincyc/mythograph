@@ -83,7 +83,7 @@ fs.mkdirSync(path.join(root, ".scratch"), { recursive: true });
 const full = world => review(world, { full: true });
 const has = (findings, kind, says) => assert.ok(findings.some(f => f.kind === kind && says.test(f.what)), `${kind}: ${findings.filter(f => f.kind === kind).map(f => f.what).join(" / ") || "not found among " + [...new Set(findings.map(f => f.kind))].join(", ")}`);
 
-test("a map is held to its rivers, its roads and its story", () => {
+test("a map is held to its rivers, its roads and clean reference layering", () => {
   const [world] = drawn(coast), found = full(world);
   has(found, "River with no mouth", /960,330 to 1060,420/);
   assert.equal(found.filter(f => f.kind === "River with no mouth").length, 1, "a river that reaches the sea is whole");
@@ -91,16 +91,27 @@ test("a map is held to its rivers, its roads and its story", () => {
   has(found, "Land journey over water", /“Ford” to “Over”/);
   has(found, "Name far from its mark", /“Barrow”/);
   has(found, "Name over a ship", /GREY SOUND/);
-  has(found, "Nothing happens on the plate", /1 journey/);
+  assert.ok(!found.some(f => f.kind === "Baked story on base map"), "a clean reference base map passes with dynamic routes");
   has(found, "Title box in the frame", /title box/);
   has(found, "Type under 11", /ESTIMATED|under 11/);
 });
 
-test("three captions with a chapter each are a story at rest", () => {
-  const told = structuredClone(coast);
-  told.places.titles = { "1 · Ada leaves the mill": [330, 260], "2 · The ford is up": [420, 500], "3 · She crosses": [1000, 560] };
-  const [world] = drawn(told);
-  assert.ok(!full(world).some(f => f.kind === "Nothing happens on the plate"));
+test("a base map fails when story captions, route owners, or baked journey paths sit on the plate", () => {
+  const withCaptions = structuredClone(coast);
+  withCaptions.places.titles = { "1 · Ada leaves the mill": [330, 260], "2 · The ford is up": [420, 500], "3 · She crosses": [1000, 560] };
+  has(full(drawn(withCaptions)[0]), "Baked story on base map", /3 story captions at rest/);
+
+  const withWarning = structuredClone(coast);
+  withWarning.places.titles = { "Ada burns the mill": { at: [330, 260], size: 13, kind: "warning" } };
+  has(full(drawn(withWarning)[0]), "Baked story on base map", /1 story caption at rest/);
+
+  const withOwner = structuredClone(coast);
+  withOwner.geography.lines = [{ kind: "thread", of: ["Ada"], points: [[150, 300], [400, 300], [440, 540]] }];
+  has(full(drawn(withOwner)[0]), "Baked story on base map", /route-owned art.*“Ada”/);
+
+  const withBakedPath = structuredClone(coast);
+  withBakedPath.geography.lines = [{ kind: "thread", points: [[150, 300], [400, 300], [440, 540], [640, 480], [900, 400]] }];
+  has(full(drawn(withBakedPath)[0]), "Baked story on base map", /baked path for “Ada”/);
 });
 
 test("a tree is held to its key, its titles and its blood", () => {

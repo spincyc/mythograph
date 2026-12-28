@@ -373,6 +373,50 @@
         "dracula-dossier-reader-phone-journey-The-boxes-in-the-chapel-4.png": "57e2b875fdc579a9"
       },
       "changed": 0.00488
+    },
+    {
+      "round": 4,
+      "picture": "0fd1372c4c358a21",
+      "words": "27b59f9a9f721278",
+      "maker": "Owen",
+      "judge": "Maren",
+      "read": "Read all five changed notes in data/dracula-dossier/book-01.json (“Quincey shoots at a bat” and “Fifty boxes come to Carfax”) and data/dracula-dossier/places.json (“Dr. Seward’s study”, “The lawn”, and “The old part”) plus all four plate captions against sources/dracula/chronology.json, sources/dracula/geography.json, sources/dracula/sheets/dracula-dossier.json, and Bram Stoker’s Dracula Ch. 2, Ch. 8, Ch. 17–19, and Ch. 21. Each change matches the novel: the bat sits on the study sill without claiming it listens before Quincey’s shot breaks the pane (Ch. 18), the chapel dust is disturbed where boxes were carried out (Ch. 8, Ch. 19), Mina transcribes Seward’s wax cylinders in the study where the Count later burns the manuscript leaving one copy in the safe (Ch. 17, Ch. 21), Renfield thinks the Count promises him the rats’ lives on the night of 30 September–1 October before Quincey hides under the yew two nights later (Ch. 19, Ch. 21), and Jonathan takes Kodak views of the locked chapel and old stone part from outside during his inspection of Carfax (Ch. 2).",
+      "captions": [
+        {
+          "text": "Twenty-nine boxes, and there should be fifty",
+          "source": "ev-carfax-29",
+          "true": true
+        },
+        {
+          "text": "“A dark mass spread over the grass, coming on like the shape of a flame of fire”",
+          "source": "ev-renfield-lets-him-in",
+          "true": true
+        },
+        {
+          "text": "“Come in, Lord and Master!”",
+          "source": "ev-renfield-lets-him-in",
+          "true": true
+        },
+        {
+          "text": "Mina thinks that she is dreaming",
+          "source": "ev-mist-in-room",
+          "true": true
+        }
+      ],
+      "faults": [
+        {
+          "what": "The stop’s locator cites only Ch. 8, though its revised second sentence describing the twenty-one missing boxes and disturbed dust in October draws on Ch. 19.",
+          "where": "Tour “The boxes in the chapel”, stop 1 (“Fifty boxes come to Carfax”) in data/dracula-dossier/book-01.json",
+          "misleads": false
+        },
+        {
+          "what": "The place card for Dr. Seward’s study compresses Mina’s transcription work into a single clause without noting that she typed the first six cylinders in her own sitting-room before finishing from the seventh onward in the study (Ch. 17).",
+          "where": "Place note “Dr. Seward’s study” in data/dracula-dossier/places.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

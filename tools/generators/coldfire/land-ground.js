@@ -10,8 +10,8 @@ const M = require("../../kit/map");
 const { group, times, dice, dist } = K;
 
 // ---- colours: slate by moonlight. Cold blue is kept for the fae, gold for people ----
-const LAND = { gloom: "#13111c", deep: "#1c1a28", dark: "#272536", mid: "#2f2c40", lit: "#434159" };
-const SEA = { deep: "#173640", mid: "#2a5966", shoal: "#417a86" };
+const LAND = { gloom: "#0d0b14", deep: "#12101c", dark: "#171524", mid: "#211f31", lit: "#38364e" };
+const SEA = { deep: "#204c59", mid: "#428391", shoal: "#63a3b0" };
 const ROCK = { mid: "#3a4559", lit: "#8596aa", snow: "#dbe6ee" };
 
 const flat = (pts, tint) => P.facet(pts, tint, false);
@@ -31,9 +31,9 @@ function band(line, w) {
 // The north: a cape in the west, Mordreth's harbor, the empty shore between Asmody and Hade, Sattin
 // where the water is narrow, and at the far end Faraday, whose bluffs stand west of the harbor.
 const NORTH = T.coastline([[238, -60], [236, 20], [228, 96], [198, 160], [146, 192], [104, 206], [90, 240], [106, 280], [84, 322], [112, 378], [166, 398], [204, 436], [256, 440], [308, 454], [356, 438], [398, 450], [442, 436], [494, 452], [540, 470], [584, 456], [626, 462], [664, 474], [704, 468], [752, 446], [806, 458], [850, 444], [896, 432], [920, 446], [968, 436], [1024, 458], [1080, 428], [1136, 440], [1194, 404], [1240, 412], [1280, 380], [1292, 344], [1316, 316], [1344, 272], [1322, 214], [1350, 150], [1330, 84], [1354, 16], [1350, -60]], { seed: 4, rough: 0.95, torn: 0 });
-// The south: Ganji on its cliffs, the delta of the Stekkis between Kale and Seth, and the torn north
+// The south: Ganji on its cliffs, the Stekkis mouth between Kale and Seth, and the torn north
 // coast of the rakhlands, which only the Achron opens.
-const SOUTH = T.coastline([[66, 1020], [44, 944], [62, 884], [38, 822], [58, 760], [42, 704], [82, 664], [124, 636], [160, 648], [196, 618], [236, 602], [268, 616], [306, 594], [350, 580], [392, 582], [424, 604], [448, 610], [470, 590], [500, 576], [544, 590], [588, 568], [636, 562], [690, 566], [736, 540], [780, 548], [806, 572], [836, 546], [884, 548], [934, 526], [986, 540], [1036, 518], [1090, 532], [1136, 508], [1196, 524], [1240, 556], [1268, 606], [1258, 660], [1284, 712], [1264, 772], [1286, 832], [1256, 890], [1236, 940], [1250, 1020]], { seed: 9, rough: 0.95, torn: 0 });
+const SOUTH = T.coastline([[66, 1020], [44, 944], [62, 884], [38, 822], [58, 760], [42, 704], [82, 664], [124, 634], [160, 620], [196, 612], [236, 602], [268, 616], [306, 594], [350, 580], [392, 582], [424, 604], [448, 610], [470, 590], [500, 576], [544, 590], [588, 568], [636, 562], [690, 566], [736, 540], [780, 548], [806, 572], [836, 546], [884, 548], [934, 526], [986, 540], [1036, 518], [1090, 532], [1136, 508], [1196, 524], [1240, 556], [1268, 606], [1258, 660], [1284, 712], [1264, 772], [1286, 832], [1256, 890], [1236, 940], [1250, 1020]], { seed: 9, rough: 0.95, torn: 0 });
 // Morgot: the crater of an old volcano, open to the sea on one side (Black Sun Rising, Ch. 21).
 const MORGOT = [348, 512];
 
@@ -68,23 +68,32 @@ const swells = (list, tint) => group(list.map(([x, y, w, h, lean = 0]) => soft(t
 
 // ---- rivers: water of the common kind, dull beside the fae ----
 const RIVERS = {
-  stekkis: [[536, 980], [512, 916], [494, 862], [480, 806], [492, 752], [474, 700], [464, 654], [446, 606]],
-  lethe: [[470, 108], [506, 128], [560, 236], [622, 262], [676, 330], [742, 344], [806, 396], [862, 402], [902, 428], [907, 452]],
-  achron: [[776, 836], [800, 790], [786, 736], [812, 690], [798, 640], [812, 600], [806, 574], [804, 556]],
+  stekkis: [[536, 980], [512, 916], [494, 862], [480, 806], [490, 752], [474, 700], [458, 654], [444, 616], [436, 605]],
+  lethe: [[418, 240], [446, 256], [476, 264], [520, 266], [566, 268], [622, 286], [676, 330], [742, 346], [806, 394], [862, 402], [902, 428], [906, 444]],
+  achron: [[776, 836], [800, 790], [786, 736], [812, 690], [798, 640], [812, 600], [806, 574], [804, 558]],
 };
-const river = (id, a = 1.6, b = 5) => { const line = M.simplify(K.smooth(RIVERS[id], 9), 0.5); return group(flat(band(line, (t) => a + (b - a) * t + 2), LAND.gloom), flat(band(line, (t) => a + (b - a) * t), SEA.shoal)); };
+const river = (id, a = 1.6, b = 5) => {
+  const line = M.simplify(K.smooth(RIVERS[id], 9), 0.5), bank = line.filter(([x, y]) => dry(x, y));
+  return group(bank.length > 1 ? flat(band(bank, (t) => a + (b - a) * t + 2), LAND.gloom) : null, flat(band(line, (t) => a + (b - a) * t), SEA.shoal));
+};
 
-// The delta, with its arms among the mud (I ch. 19).
-const DELTA = [[[462, 646], [436, 626], [424, 602]], [[466, 640], [480, 612], [476, 588]]];
-const delta = () => many(DELTA.map((l) => band(K.smooth(l, 9), (t) => 2.4 + 2.6 * t)), SEA.shoal);
+// The delta, with its arms among the mud between Kale and Seth (I ch. 19).
+const DELTA = [[[458, 638], [444, 616], [435, 594]], [[458, 634], [466, 608], [468, 586]]];
+const delta = () => many(DELTA.map((l) => band(K.smooth(l, 9), (t) => 1.8 + 2.2 * t)), SEA.shoal);
 
 // The old bed of the Stekkis. On the survey map from before the Landing it runs west and meets the sea at
-// Merentha; five centuries ago the river turned north and left the port on dry land (I chs. 19 and 30, II ch. 24).
-// It is a shallow trough with loose stones along both banks, and no water.
-const OLD_BED = [[474, 702], [440, 717], [404, 707], [364, 719], [326, 706], [290, 716], [252, 692], [216, 690], [190, 676], [166, 664], [148, 650]];
+// Merentha; five centuries ago the river turned north and left the port inland on dry ground (I chs. 19 and 30, II ch. 24).
+// Drawn as a shallow silted trough with pale dry-channel braids, without water.
+const OLD_BED = [[474, 702], [440, 717], [404, 707], [364, 719], [326, 706], [290, 716], [252, 696], [216, 694], [186, 686], [162, 674], [134, 646]];
 function dryBed() {
-  const rnd = dice(27), line = M.simplify(K.smooth(OLD_BED, 9), 0.8), stones = times(70, (i) => { const { at: [x, y], dir: [u, v] } = P.along(line, (i + rnd(0.2, 0.8)) / 70), s = i % 2 ? 1 : -1, o = s * (2.6 + 1.4 * (i / 70) + rnd(-0.7, 0.7)), r = rnd(1.1, 1.7), a = x - v * o, b = y + u * o; return [[a - r, b + r * 0.7], [a, b - r], [a + r, b + r * 0.7]]; });
-  return group(flat(band(line, (t) => 5.4 + 3.4 * t), LAND.deep), many(stones, "#918798"));
+  const line = M.simplify(K.smooth(OLD_BED, 9), 0.8), rnd = dice(27), silts = [];
+  let i = 1;
+  while (i < line.length - 3) {
+    const n = Math.round(rnd(3, 6)), piece = line.slice(i, i + n);
+    if (piece.length > 2) silts.push(band(piece, (t) => (1.1 + 1.4 * (i / line.length)) * Math.sin(Math.PI * t)));
+    i += n + Math.round(rnd(2, 4));
+  }
+  return group(flat(band(line, (t) => 6.4 + 3.6 * t), "#2b283b"), flat(band(line, (t) => 3.4 + 2.4 * t), LAND.deep), many(silts, "#5d5872"));
 }
 
 // ---- what grows and what is tilled ----
