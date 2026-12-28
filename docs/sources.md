@@ -2,7 +2,7 @@
 
 `sources/<group>/` holds the facts a group of sheets is made from: who, where, when, what, and where the book says so. It holds nothing about drawing. The code in `tools/generators/<group>/` reads these files and adds shapes and positions. It holds no facts.
 
-This is stage 3 of [the algorithm](algorithm.md). Eight groups are written this way. They are listed in [`sources/registry.json`](../sources/registry.json).
+The [source register](../sources/registry.json) lists the groups that have reached stage 3 of [the algorithm](algorithm.md), including those whose records are still in progress.
 
 ```sh
 node tools/check-sources.js                  # every group
