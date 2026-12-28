@@ -117,7 +117,53 @@
       "locator": "Assail, Ch. 1"
     }
   ],
-  "places": [],
+  "places": [
+    {
+      "id": "malaz",
+      "name": "Malaz Island",
+      "estimated": true,
+      "visited_in_text": true,
+      "major": true,
+      "kind": "island",
+      "theater_id": "th-quon-tali",
+      "note": "The Malazan Empire began on Malaz Island off Quon Tali. The wars in Korel make its port especially important.",
+      "refs": [
+        "gm-prologue",
+        "gm-glossary"
+      ],
+      "locator": "Gardens of the Moon, Prologue; Gardens of the Moon, Glossary"
+    },
+    {
+      "id": "malaz-city",
+      "name": "Malaz City",
+      "estimated": true,
+      "visited_in_text": true,
+      "major": true,
+      "kind": "city",
+      "theater_id": "th-quon-tali",
+      "note": "Smoke from the Mouse Quarter of Malaz City reaches the promontory where Mock’s Hold stands.",
+      "within_id": "malaz",
+      "refs": [
+        "gm-prologue"
+      ],
+      "locator": "Gardens of the Moon, Prologue"
+    },
+    {
+      "id": "mocks-hold",
+      "name": "Mock’s Hold",
+      "estimated": true,
+      "visited_in_text": true,
+      "major": true,
+      "kind": "fortress",
+      "theater_id": "th-quon-tali",
+      "note": "Mock’s Hold once served as the imperial capital. A Fist holds it after the conquest of the mainland.",
+      "within_id": "malaz-city",
+      "refs": [
+        "gm-prologue"
+      ],
+      "locator": "Gardens of the Moon, Prologue"
+    }
+  ],
   "connections": [],
   "regions": []
 }
