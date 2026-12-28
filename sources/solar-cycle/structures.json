@@ -638,7 +638,7 @@
           },
           "event": "used_as_tool",
           "locator": "LS1 Ch. 2, Ch. 4, Ch. 9; LS4 Ch. 6, Ch. 14",
-          "note": "Pas’s detachable-arm voided cross tests Sacred Window circuits, etches bricks, signals through cell doors, and aids airship escapes.",
+          "note": "Pas’s detachable-arm voided cross tests Sacred Window circuits, scratches signs on bricks, signals beneath cell doors, and is tried unsuccessfully against an airship canvas tube.",
           "refs": [
             "ls1-ch02",
             "ls1-ch04",
@@ -1240,7 +1240,7 @@
             "label": "Musk"
           },
           "event": "taken_for_inspection",
-          "note": "Musk takes Cat's bloodied dagger from Orchid in the yellow-house courtyard after Doctor Crane examines the body.",
+          "note": "Musk takes the bone-hilted dagger Orchid attributes to Cat from her in the yellow-house courtyard after Doctor Crane examines Orpine's body.",
           "refs": [
             "ls1-ch10"
           ],
@@ -2268,7 +2268,7 @@
       "item_name": "Musk's knife",
       "category": "weapon",
       "origin_locator": "Ch. 4",
-      "final_state": "Returned to Chenille by Patera Remora with a deep bow after she drives its blade halfway into the oak wainscoting at the Sun Street manteion.",
+      "final_state": "Returned to Chenille by Patera Remora with a deep bow after she drives its blade halfway into the oak wainscoting at the Sun Street manse.",
       "refs": [
         "ls2-ch04",
         "ls2-ch05"
@@ -2367,7 +2367,7 @@
           "event": "returned on submarine, Ch. 12",
           "scene_id": "scn-lls-lemurs-entrance-and-history-of",
           "locator": "Ch. 12",
-          "note": "In the darkened submarine cabin, Lemur hands back the large needler barrel-first as a mocking advance medical fee; Crane later offers it back if Lemur will return Silk's weapon, which Lemur refuses.",
+          "note": "In the darkened cabin, Lemur returns Crane's needler barrel-first as an advance medical fee; Crane asks Lemur to return Silk's needler instead, which Lemur initially teases before granting.",
           "refs": [
             "ls2-ch12"
           ]
@@ -2480,21 +2480,28 @@
         },
         {
           "from": {
-            "id": "private-gevaar",
-            "label": "Private Gevaar"
+            "label": "Left behind on Blue",
+            "place_id": "blue",
+            "kind": "place"
           },
           "to": {
             "id": "silkhorn",
             "label": "SilkHorn"
           },
           "event": "back in Blanko by Ch. 14, seen Ch. 16",
-          "scene_id": "scn-igj-ch16-hostess-cider-cugino-arrival",
-          "note": "Back on Blue at Blanko's defensive line, woodcutter Cugino is pleased to see Incanto still carrying the liana staff; Incanto later uses it as a truce-flag pole and club in battle and carries it to the marsh.",
+          "scene_id": "scn-igj-ch14-ugolo-corpo-auxiliaries",
+          "note": "Back on Blue in Blanko, Incanto already carries the liana staff when he slams the table before the leading townsmen at Ugolo's house; at Blanko's defensive line Cugino is glad to see he still has it, and Incanto later uses it as a truce-flag pole and club in battle before carrying it to the marsh.",
           "refs": [
+            "ss2-ch14",
             "ss2-ch16",
+            "ss2-ch17",
+            "ss2-ch18",
             "ss2-ch23"
           ],
-          "locator": "Green’s Jungles, Ch. 16; Green’s Jungles, Ch. 23"
+          "locator": "Green’s Jungles, Ch. 14; Green’s Jungles, Ch. 16; Green’s Jungles, Ch. 17; Green’s Jungles, Ch. 18; Green’s Jungles, Ch. 23",
+          "allow": {
+            "join": "Private Gevaar left the staff behind on Blue before the dream-crossing, and SilkHorn already has it back in Ch. 14 with no recovery scene shown."
+          }
         }
       ],
       "refs": [
@@ -2639,7 +2646,7 @@
           },
           "event": "confiscated at Soldo's palace bedroom, Ch. 14",
           "scene_id": "scn-igj-ch14-soldo-palace-rigoglio-snapback",
-          "note": "Inside Duko Rigoglio's Soldo bedroom, guard Marzo disarms Incanto of his black curved sword before Incanto conjures a gold-chased blade from air.",
+          "note": "Inside Duko Rigoglio's Soldo bedroom, Incanto hands guard Marzo his black curved sword before conjuring a straight gold-chased blade once Marzo turns away.",
           "refs": [
             "ss2-ch14"
           ],
@@ -2858,7 +2865,7 @@
           },
           "event": "Olmo dispatch entrusted at dinner, Ch. 10",
           "scene_id": "scn-igj-ch10-breakfast-and-courier-briefing",
-          "note": "Inclito entrusts his second alliance letter to mercenary Eco for Olmo, whose acceptance courier later reaches Blanko.",
+          "note": "Inclito entrusts his second alliance letter to mercenary Eco for Olmo; later a besieged Olmo sends Blanko an alliance courier.",
           "allow": {
             "join": "Second of Inclito's two parallel diplomatic letters issued at the same dinner."
           },
@@ -3299,7 +3306,7 @@
             "id": "jonas",
             "label": "Jonas (sold at Saltus Fair)"
           },
-          "event": "discovered as solid gold and sold at fair, Ch. 8",
+          "event": "head revealed as pounded gold and sold at fair, Ch. 8",
           "scene_id": "scn-cc-ch08-dawn-return-gold-mace",
           "locator": "Ch. 8, p. 317",
           "note": "Swinging the mace at dawn reveals pounded gold, which Jonas sells at the fair for coin.",
@@ -4724,7 +4731,7 @@
             "label": "Generalissimo Siyuf"
           },
           "event": "Yielded by Silk to Weary Generalissimo Siyuf",
-          "note": "Calde Silk offers his canvas folding stool to Generalissimo Siyuf when she dismounts to review Viron's troops beside him.",
+          "note": "Generalissimo Siyuf claims Silk's empty canvas folding stool when she joins the platform to review the parade beside him.",
           "refs": [
             "ls4-ch04"
           ],
@@ -5575,7 +5582,7 @@
             "label": "Patera Silk"
           },
           "event": "used by Silk on white bull and viper bite, Ch. 3",
-          "note": "Silk uses the sacrificial knife to slay Pas's white bull, slash Musk's weapon hand, carve feast meat, and lance Villus's snakebite.",
+          "note": "Silk uses the sacrificial knife to slay Pas's white bull, carve feast meat, slash Musk's weapon hand, and lance Villus's snakebite.",
           "refs": [
             "ls3-ch03"
           ],
@@ -6059,7 +6066,7 @@
           "event": "left behind in Viron’s palace, Ch. 12",
           "scene_id": "scn-rw-recovering-the-knobbed-staff-amid",
           "locator": "Return to the Whorl, Ch. 12",
-          "note": "After fleeing Olivine's storeroom in shock, Horn wakes at Ermine's realizing he left the knobbed staff behind inside the Caldé's Palace.",
+          "note": "After Olivine drops her eye and flees the storeroom, Horn wakes at Ermine's realizing he left the knobbed staff inside the Caldé's Palace.",
           "refs": [
             "ss3-ch12"
           ]
@@ -6622,7 +6629,7 @@
       "planted_locator": "LS1 Ch. 1",
       "payoff_locator": "LS2 Ch. 11; LS3 Ch. 4, Ch. 10; LS4 Ch. 11, My Defense; SS1 Ch. 3–4",
       "surface_claim": "Opening narration casually glosses mechanical sibyl Marble as “also Maytera Rose.”",
-      "textual_evidence": "After salvaging dead Rose’s mechanical hand, ears, and memory-cards, Marble slips into Rose’s voice—calling Blood her boy, recalling events “after I died,” and scolding Marble over Rose’s eyes.",
+      "textual_evidence": "After salvaging dead Rose’s hands, ears, and processor, Marble slips into Rose’s voice—calling Blood her boy, recalling events “after I died,” and scolding Marble over Rose’s eyes.",
       "refs": [
         "ls1-ch01",
         "ls2-ch11",
@@ -6659,7 +6666,7 @@
       "planted_locator": "LS3 Ch. 1, Ch. 6, Ch. 8–9",
       "payoff_locator": "LS4 Glossary, Ch. 13, My Defense; SS1 Ch. 10",
       "surface_claim": "Viron’s Chapter reveres frail, powdered Prolocutor Quetzal as an aging human prelate.",
-      "textual_evidence": "He molds his face daily, drains Cornet Mattak bloodless, vanishes silently in corridors, and dies aboard the exodus lander picking Green—prompting the sickbay monitor to divert colonists to Blue.",
+      "textual_evidence": "He shapes and colors his face daily, feeds on Cornet Mattak, vanishes in a dark alley, and dies aboard the exodus lander picking Green, after which the lander monitor views his corpse through the sickbay glass and diverts them to Blue.",
       "refs": [
         "ls3-ch01",
         "ls3-ch06",
@@ -7100,7 +7107,7 @@
       "kind": "hidden_identity",
       "planted_locator": "NS1 Ch. 11",
       "payoff_locator": "NS1 Ch. 33",
-      "surface_claim": "On his elevation night Severian hears unfamiliar soft scraping footsteps outside his cabin just before dead Master Malrubius peeks in.",
+      "surface_claim": "On his elevation night Severian hears familiar soft scraping footsteps outside his cabin just before dead Master Malrubius peeks in.",
       "textual_evidence": "The non-human soft padding and faint scrape mirror three-legged Triskele's gait and foreshadow the beech copse visitation where both Triskele and dusty Master Malrubius appear together and vanish.",
       "certainty": "inferred",
       "refs": [
@@ -7388,7 +7395,7 @@
       "planted_locator": "NS1 Ch. 31",
       "payoff_locator": "NS1 Ch. 32–33 (unresolved in Vol. 1)",
       "surface_claim": "Moments after Severian uncovers the flashing blue gem on the hill, he and Dorcas watch a colossal crimson-lit towered building float over Nessus and burst like a bubble.",
-      "textual_evidence": "Walking downhill they realize they remember the apparition's motion differently, and the next night peering at campfires through the blazing Claw dissolves sleepers and grass into sparks sliced by a scimitar—linking the relic to the vision without explaining its mechanism.",
+      "textual_evidence": "Walking downhill they realize they remember the apparition's motion differently, and later that night peering at the campfire through the blazing Claw dissolves sleepers and grass into sparks sliced by a scimitar—linking the relic to the vision without explaining its mechanism.",
       "certainty": "inferred",
       "refs": [
         "ns1-ch31",
@@ -7572,7 +7579,7 @@
       "kind": "riddle",
       "planted_locator": "SS1 Ch. 4–5, Ch. 7",
       "payoff_locator": "SS1 Ch. 4, Ch. 14; SS2 Ch. 10, Ch. 23",
-      "surface_claim": "Colonists across Blue fear that a beheaded inhumu can continue living, and Horn early wonders whether inhumi are unnatural beings fashioned rather than born.",
+      "surface_claim": "Colonists across Blue fear that a beheaded inhumu can live on, while Horn dismisses that superstition, notes their boneless bodies and Geier's comparison to slugs and leeches, and admits Blue colonists know next to nothing of their nature.",
       "textual_evidence": "Both notions are false: a decapitated inhumu dies like any creature, though its counterfeit human form lingers briefly before fading in death, and inhumi evolved as native blood-feeding animals of Green that acquired speech and cunning by preying first on visiting Neighbors and later on humanity.",
       "certainty": "canonical",
       "refs": [
@@ -8093,7 +8100,7 @@
       "kind": "riddle",
       "planted_locator": "LS2 Ch. 13; LS3 Ch. 5",
       "payoff_locator": "LS2 Ch. 2, Ch. 12–13; LS3 Ch. 1–2, Ch. 5",
-      "surface_claim": "After Silk is arrested at Limna by a Civil Guard captain and ambushed mid-flight by another Guard floater during a storm—killing Doctor Crane—Silk cannot fathom which goddess intervened or why troops fired on their own comrades, and assumes the Limna captain died before the Alambrera.",
+      "surface_claim": "After Silk is stage-arrested at Limna by a Civil Guard captain and ambushed on the road by a Guard floater during a storm—killing Doctor Crane—Major Civet hails Silk thinking he rescued him, and Silk later assumes the Limna captain died before the Alambrera.",
       "textual_evidence": "Maytera Mint later confirms that Kind Kypris appeared a second time at Sun Street without sacrifice, fulfilling her Scylsday promise—and Silk suspects she overheard Councillor Lemur deriding her and sarcastically styling Silk caldé aboard the submarine. Because Kypris named Silk sacred and chosen as caldé, the Limna captain staged a mock arrest to escort him safely to Viron, tragically prompting a pro-Silk Guard floater to mistake the escort for Ayuntamiento kidnappers and open fire; contrary to Silk's gloomy guess, the Limna captain survives to serve General Mint and testify to Kypris's charge.",
       "certainty": "canonical",
       "refs": [
@@ -8183,7 +8190,7 @@
       "kind": "riddle",
       "planted_locator": "LS2 Ch. 4, Ch. 7; LS3 Ch. 2, Ch. 7; LS4 Ch. 6",
       "payoff_locator": "LS2 Ch. 7, Ch. 10; LS3 Ch. 1–2, Ch. 7, Ch. 9–10; LS4 Ch. 6",
-      "surface_claim": "Remora presents himself as Silk's admiring patron and portrays Incus's influence over Corporal Hammerstone as mere friendship, while later boasting of conferring respectfully with Brigadier Erne.",
+      "surface_claim": "Remora presents himself as Silk's admiring patron and later tells Maytera Mint he had conferred with Brigadier Erne, while Incus portrays his hold over Corporal Hammerstone as mere friendship.",
       "textual_evidence": "Rattled by Kypris's theophany and suspecting Silk's connection to Caldé Tussah's missing embryo, Remora fabricated his tale that Musk's purchase was Quetzal's ruse, stationed Patera Gulo on Sun Street as a spy, dispatched prothonotary Incus (who reprogrammed Hammerstone through black-mechanic tampering) to Limna, and turned up at Ermine's after Councillor Loris sent Mucor to summon him—citing an unexplained letter suggesting Silk might arrive. Inside the tunnels Remora also admits he lied about Brigadier Erne: Guardsmen dragged him from dinner, beat him, and held a needler to his skull until he soiled himself, freeing him only once he agreed to negotiate a truce approved by Loris over glass.",
       "certainty": "canonical",
       "refs": [
@@ -8239,7 +8246,7 @@
       "kind": "question",
       "planted_locator": "LS2 Ch. 2",
       "payoff_locator": "LS4 Ch. 16, My Defense (open at end of Lake)",
-      "surface_claim": "During Orpine's funeral sacrifices, Silk reads in Tartaros's entrails that many present will enter a dark domain under Tartaros before emerging again into the light.",
+      "surface_claim": "During Orpine's funeral sacrifices, Silk reads in the black lamb's entrails offered to Tartaros that many present will enter a dark domain under Tartaros before emerging again into the light.",
       "textual_evidence": "In Lake Ch. 2 Silk reads this somber omen for the Sun Street mourners after invoking Tartaros; the novel leaves open whether the prophecy points to subterranean tunnels, captivity, or a wider exodus beyond Viron.",
       "certainty": "canonical",
       "refs": [
@@ -8343,11 +8350,13 @@
       "kind": "question",
       "planted_locator": "LS2 Ch. 10",
       "payoff_locator": "LS3 Ch. 3, Ch. 10; LS4 (open at end of Lake)",
-      "surface_claim": "Gazing down from the buried lander's monitor at the sunlit curve of the Whorl, Silk renews his resolve to save the Sun Street manteion and vows to offer the Outsider a white bull.",
-      "textual_evidence": "Because Silk is captured by Ayuntamiento soldiers upon re-entering the tunnels and ends Lake aboard a Guard floater heading back to Viron, both his vow and the manteion's fate remain pending.",
+      "surface_claim": "Gazing down from the buried lander's crystal nose bubble at the dark rock plain and stars, Silk asks to save his manteion and vows the Outsider a white bull.",
+      "textual_evidence": "Because Ayuntamiento soldiers capture Silk in the tunnels and Lake ends with a Guard floater officer saluting him as Caldé on the muddy road, both remain pending.",
       "certainty": "canonical",
       "refs": [
-        "ls2-ch10"
+        "ls2-ch10",
+        "ls2-ch11",
+        "ls2-ch13"
       ]
     },
     {
@@ -8422,7 +8431,7 @@
       "kind": "question",
       "planted_locator": "LS2 Ch. 13",
       "payoff_locator": "LS4 (open at end of Lake)",
-      "surface_claim": "Forging an uneasy truce aboard the Trivigaunti spy boat, Silk pledges to protect Hyacinth, Crane's second-in-command Willet, and the three boatmen if he gains authority in Viron.",
+      "surface_claim": "Forging a pact in their Rusty Lantern room, Silk pledges to protect Hyacinth, Crane's second-in-command Willet, and the three boatmen if he gains power in Viron.",
       "textual_evidence": "Doctor Crane dies hours later in the Limna road ambush before reaching Viron, leaving Silk's promise to shield Crane's remaining agents unfulfilled as Lake concludes.",
       "certainty": "canonical",
       "refs": [
@@ -8435,7 +8444,7 @@
       "kind": "question",
       "planted_locator": "LS2 Ch. 13",
       "payoff_locator": "LS3; LS4 (open at end of Lake)",
-      "surface_claim": "Before leaving the spy boat, Doctor Crane sends Willet a detailed dispatch for Trivigaunte's Rani covering Lemur's death, the submarine base, and Silk's rise—yet omits the teardrop airfoil wing cross-section Lemur had sketched.",
+      "surface_claim": "From the Rusty Lantern in Limna, Doctor Crane goes out to send Trivigaunte's Rani a short report on Lemur's death, the submarine base, and Silk's rise—yet omits the teardrop wing shape Lemur showed them.",
       "textual_evidence": "Lake ends with Crane dead on the Limna road and his final report still en route to Trivigaunte, leaving both the Rani's reaction and Crane's selective omission unresolved.",
       "certainty": "canonical",
       "refs": [
@@ -8601,7 +8610,7 @@
       "planted_locator": "LS2 Ch. 5",
       "payoff_locator": "LS2 Ch. 6",
       "surface_claim": "Silk recalls his plan to help Auk rob Chenille's commissioner tonight.",
-      "textual_evidence": "Sleepless Auk joins Silk and Chenille—his regular client since spring—in the arbor, tossing Silk a diamond anklet for Kypris's sacrifices, gifting Chenille a blood-ruby ring, and pressing Silk on Kypris's promise to return. Discussing Crane's suspected azoth gift, Chenille recounts Hyacinth's rise from a Juzgado clerk's household to Blood's direct service while Auk warns she likely spies for Crane. Deducing Crane is foreign from his blue-eyes remark and learning no Ayuntamiento councillors live on the Palatine, the trio plan a Limna inquiry today, a Guard handoff after extorting Crane, and a night break-in at Commissioner Simuliid's house.",
+      "textual_evidence": "Sleepless Auk joins Silk and Chenille (whom he has visited since spring) in the arbor, tossing Silk a diamond anklet for Kypris's sacrifices, gifting Chenille a blood-ruby ring, and pressing Silk on Kypris's return. Discussing Crane's suspected azoth gift, Chenille recounts Hyacinth's rise from a Juzgado clerk's household to Blood's direct service while Auk warns she likely spies for Crane. Deducing Crane is foreign from his blue-eyes remark and learning no Ayuntamiento councillors live on the Palatine, the trio plan a Limna inquiry, a Guard handoff after extorting Crane, and a night break-in at Commissioner Simuliid's house.",
       "refs": [
         "ls2-ch06",
         "ls2-ch05"
@@ -9002,7 +9011,7 @@
     },
     {
       "id": "th-doctor-crane-explains-that-blood-his",
-      "title": "Doctor Crane explains that Blood, his thugs",
+      "title": "Doctor Crane explains that Blood, his thugs, and servants left",
       "kind": "callback",
       "planted_locator": "LS2 Ch. 6",
       "payoff_locator": "LS2 Ch. 12",
@@ -9078,7 +9087,7 @@
       "planted_locator": "Ch. 1; Ch. 4; Ch. 7; Ch. 10; Ch. 11",
       "payoff_locator": "Ch. 7; Ch. 23",
       "surface_claim": "Inclito relays a mercenary's tale of a tall, one-eyed southern wise man who won a war for a town with a working lander and vanished downriver leaving his wife to sell their boat, while Incanto stays guarded.",
-      "textual_evidence": "Incanto privately reveals his former title Rajan at dinner, is recognized as their former Rajan by Gaon veterans Gorak, Chaku, and Thody, and later explains to Hide that he freed Gaon's inhumi and abdicated to keep humanity from hardening future inhumi—while Eco's tale of the wise man's wife sailing upriver after he slipped away at night closely mirrors Incanto leaving Evensong on the Nadi.",
+      "textual_evidence": "Incanto openly reveals his former title Rajan at dinner, is recognized as Rajan by Gaon veterans Chaku, Thody, and mercenary Gorak, and explains to Hide why he freed Gaon's inhumi and abdicated—while Inclito's mercenary tale of the wife sailing upriver mirrors Incanto leaving Evensong.",
       "certainty": "canonical",
       "refs": [
         "ss2-ch01",
@@ -9160,7 +9169,7 @@
       "kind": "riddle",
       "planted_locator": "Ch. 1; Ch. 4; Ch. 5; Ch. 8; Ch. 25",
       "payoff_locator": "Ch. 8",
-      "surface_claim": "At Inclito's table, Incanto tells third-person stories of a frightened man armed with a black blade clearing a corpse-plugged sewer and fighting beside an unnamed warrior on Green.",
+      "surface_claim": "At Inclito's table, Incanto tells third-person stories of a frightened man with a black blade clearing a corpse-plugged sewer and a Green leader whose dying comrade names himself Krait.",
       "textual_evidence": "Cross-cutting between flashbacks and dinner tales confirms Incanto himself was the man guided by the Neighbor to unclog the inhumi city's sewer of drained slave bodies—where he met an unnamed blind lander survivor who did not recognize Auk's or Chenille's names—and that the dying fighter beneath giant roots who bound him to the Great Secret was his adopted inhumu son Krait.",
       "certainty": "canonical",
       "refs": [
@@ -9600,7 +9609,7 @@
       "planted_locator": "NS2 Ch. 3",
       "payoff_locator": "NS2 Ch. 3–4 (partially unresolved in Vol. 2)",
       "surface_claim": "Displayed by a Saltus drummer as a fortune-teller who never eats, the hairless emerald-skinned captive lives solely on sunlight and clear water while bound by an iron ankle shackle.",
-      "textual_evidence": "The green man tells Severian he traveled back from a future sunlit Urth where human blood shares symbiotic plant life under the New Sun; entering a pale-eyed trance, he warns that Barnoch's allies will raid Saltus and foretells immediate peril from the person Severian seeks (fulfilled by Agia's mine trap), while leaving his own escape with Severian's half-whetstone unresolved in Vol. 2.",
+      "textual_evidence": "The green man tells Severian he came from a brighter-sun future where human blood hosts symbiotic algae; in a pale-eyed trance he says Agia will be found 'Above ground' (fulfilled above the mine), warns armed men seek to free Barnoch, and receives half Severian's whetstone.",
       "certainty": "inferred",
       "refs": [
         "ns2-ch03",
@@ -9659,7 +9668,7 @@
       "planted_locator": "NS2 Ch. 14–15",
       "payoff_locator": "NS2 Ch. 16, Ch. 18",
       "surface_claim": "Thrown into a vast low-ceilinged dark room crowded with forgotten captives—including families claiming seven generations inside—Severian is lashed in the dark by unseen attackers wielding blue-fire whips.",
-      "textual_evidence": "Nicarete explains the room predates Autarch Ymar as a waiting hall for minor palace offenders awaiting royal hearing, Jonas deduces a drop ceiling hides vaulted chambers above, and Thecla's absorbed memories reveal the night raiders are bored young exultants (like Guibert and Lollian) slipping through a secret rear door opened by a word of power.",
+      "textual_evidence": "Nicarete believes the hall predates Ymar as a waiting room for minor palace offenders, Jonas deduces a drop ceiling hides former suites' original structure above, and Thecla's memories reveal the night raiders are young exultants (including Guibert and Lollian) using a secret rear door opened by a word of power.",
       "certainty": "canonical",
       "refs": [
         "ns2-ch14",
@@ -9707,7 +9716,7 @@
       "planted_locator": "NS2 Ch. 20",
       "payoff_locator": "NS2 Ch. 21–22 (partially unresolved in Vol. 2)",
       "surface_claim": "Frail curator Rudesind tells a doubtful boyhood tale of painter Fechin before leading Severian into a dim corridor where a painted garden canvas traps him behind a rising barrier wall.",
-      "textual_evidence": "Behind the trap waits the disguised Autarch, who tests Severian with Vodalus's passphrase, reads the fire-steel, and opens a mottled blue-green book of beaten silver mirrors that shows first Severian's own dead body and then vast winged Tzadkiel striding among stars—leaving Rudesind's exact role and Tzadkiel's nature unexplained in Vol. 2.",
+      "textual_evidence": "Behind the trap waits the disguised Autarch, who tests Severian with Vodalus's passphrase, reads the fire-steel, and opens a mottled blue-green book—whose leather cover showed Severian's corpse—with beaten silver mirror pages revealing eye-winged Tzadkiel in space, leaving Rudesind's role and Tzadkiel's nature unexplained in Vol. 2.",
       "certainty": "inferred",
       "refs": [
         "ns2-ch20",
@@ -9910,7 +9919,7 @@
       "planted_locator": "NS5 Ch. 9",
       "payoff_locator": "NS5 Ch. 40",
       "surface_claim": "Shaggy mute Zak appears to be an off-world starship apport who gradually learns human form and speech.",
-      "textual_evidence": "On Yesod's Seat of Justice Zak reveals himself as winged Hierogrammate Tzadkiel—a being of many bodies in one person spanning colossal starship captain, finger-sized atomy, and small Brook Madregot angel.",
+      "textual_evidence": "On Yesod's Seat of Justice Zak reveals himself as winged Hierogrammate Tzadkiel—a being of many bodies in one person spanning colossal starship captain, finger-formed human-scale atomy, and small Brook Madregot angel.",
       "certainty": "canonical",
       "refs": [
         "ns5-ch11",
@@ -9988,7 +9997,7 @@
       "planted_locator": "NS5 Ch. 18",
       "payoff_locator": "NS5 Ch. 43",
       "surface_claim": "Dead friends and foes from Urth appear bodily inside Yesod's Examination Chamber, rout the mutinous sailors, and shatter into silver shards.",
-      "textual_evidence": "Apheta explains they are aquastors summoned freely from Severian's memory who dissolve the moment he recognizes their nature—called 'unborn' because swift backward ship flight placed Yesod before their births on Urth.",
+      "textual_evidence": "Apheta explains they are aquastors drawn from Severian's mind—seeking those with reason to hate him—and calls them 'unborn' because fast backward ship flight placed Yesod before their births; they dissolve when he recognizes them.",
       "certainty": "canonical",
       "refs": [
         "ns5-ch18",
@@ -10036,7 +10045,7 @@
       "planted_locator": "NS5 Ch. 30",
       "payoff_locator": "NS5 Ch. 32",
       "surface_claim": "Os necromancer Ceryx immediately recognizes Severian's power, shatters his staff, drives drowned Zama's body, and carries a living-eyed head atop an iron-shod staff.",
-      "textual_evidence": "Ceryx preaches bending the will like iron to seize the Increate's scepter, yet his true past and the exact art animating his wand-head remain deliberately unresolved after Severian defeats him on the quay.",
+      "textual_evidence": "Ceryx preaches bending the will like iron to seize the Increate's scepter, yet his past and the art animating his staff-head remain unresolved after Zama breaks his neck on the quay.",
       "certainty": "inferred",
       "refs": [
         "ns5-ch30",
@@ -10174,7 +10183,7 @@
       "planted_locator": "NS2 Ch. 6",
       "payoff_locator": "NS2 Ch. 6 (unresolved in Vol. 2)",
       "surface_claim": "Recalling the glowing man-apes beneath Saltus, Severian jumps ahead to a night aboard the Samru near the mouth of Gyoll when phosphorescent oar dips reminded him of them.",
-      "textual_evidence": "This casual memoir flash-forward signals that Severian will survive his northern exile and later take to sea on the Samru—an event lying beyond the span of Vol. 2.",
+      "textual_evidence": "This casual memoir flash-forward signals that Severian will survive his northern exile and later voyage aboard the Samru on Gyoll—an event lying beyond the span of Vol. 2.",
       "certainty": "canonical",
       "refs": [
         "ns2-ch06"
@@ -10873,7 +10882,7 @@
       "kind": "callback",
       "planted_locator": "Ch. 4, pp. 27–28",
       "payoff_locator": "Ch. 7, p. 53",
-      "surface_claim": "Severian recalls Idas previously misdirecting him when he asked the way to the galley, realizing it was a trap leading to his stateroom.",
+      "surface_claim": "Severian recalls Idas misdirecting him when he asked the way to the galley, meaning to follow and kill him before Severian happened to find his own stateroom.",
       "textual_evidence": "Idas joins them, remarks 'It must be wonderful', whispers that Purn fears being reported, asks if Severian knows Sidero, and offers to introduce him to Sidero and visit his stateroom to hear about worlds.",
       "refs": [
         "ns5-ch04",
@@ -11830,7 +11839,7 @@
       "planted_locator": "Ch. 16, p. 114",
       "payoff_locator": "Ch. 16, pp. 113–114",
       "surface_claim": "What is the 'something more' Severian felt during the plunge that he promises to describe later?",
-      "textual_evidence": "Yesod's gravity tumbles the crew as the bulkheads vanish behind an unseen barrier, and the flier dives, rockets upward, and darts among the ship's masts while the three from Yesod stay amused and the prisoner looks steadfast.",
+      "textual_evidence": "In the very next paragraph Severian explains the 'something more' he felt during the plunge: shame at revealing his terror to Purn and Gunnie, forcing his features into feigned resolution while realizing Gunnie felt the same.",
       "refs": [
         "ns5-ch16"
       ]
@@ -12207,7 +12216,7 @@
       "planted_locator": "Ch. 20, p. 146",
       "payoff_locator": "Ch. 22, pp. 160–162",
       "surface_claim": "How did the pictures in the circular hall around the Examination Chamber come to be there?",
-      "textual_evidence": "Questioning Apheta, Severian learns the aquastors did not die because they live in him, that Tzadkiel passed him after examining the future, and that real judgment cannot satisfy all sides—so Tzadkiel summoned the shipmen for Urth's doomed poor while giving Severian resentful defenders and staging corridor scenes of.",
+      "textual_evidence": "Questioning Apheta, Severian learns the aquastors live in him, Tzadkiel passed him by examining the future, and Tzadkiel balanced his trial by summoning shipmen for Urth's doomed poor, giving Severian resentful defenders, and staging corridor scenes of his duty and harsh justice.",
       "refs": [
         "ns5-ch20",
         "ns5-ch22"
@@ -12491,7 +12500,7 @@
       "planted_locator": "Ch. 15, pp. 105–107",
       "payoff_locator": "Ch. 24, p. 170",
       "surface_claim": "Severian recalls growing accustomed to the pure air of Yesod during a day spent there",
-      "textual_evidence": "Climbing up to a tilted yard on the detached mast, the narrator plunges through the cloud-streaked azure disk—ringed briefly by the ebony Diadem of Briah—into Yesod's sky as Briah shrinks to a black mote and vanishes.",
+      "textual_evidence": "Severian first drinks in Yesod's icy, golden, life-filled air aloft, and upon returning to the starship feels a sad shock as Yesod's air—to which he grew accustomed in a day—gives way to inferior ship air.",
       "refs": [
         "ns5-ch15",
         "ns5-ch17",
@@ -12705,7 +12714,7 @@
       "planted_locator": "Ch. 21, pp. 154–155",
       "payoff_locator": "Ch. 25, p. 177",
       "surface_claim": "Severian recalls Tzadkiel's infants on her world in Yesod bringing Thecla and others back to fight the sailors",
-      "textual_evidence": "Hobbling behind the throne to find the rear stair sealed beneath smooth stone slabs, Severian watches the Seat of Justice sink into the floor to expose a fierce fight: Tzadkiel's son lies sprawled in the aisle under knife-wielding sailors resisted by roughly twenty defenders from Severian's past, including the roaring.",
+      "textual_evidence": "When the Seat of Justice sinks into the chamber floor, Severian sees Tzadkiel's son down in the aisle as about twenty defenders from his past—including Thecla and the roaring alzabo—battle the knife-wielding sailors.",
       "refs": [
         "ns5-ch21",
         "ns5-ch22",
@@ -13000,7 +13009,7 @@
       "planted_locator": "Ch. 16, pp. 113–114",
       "payoff_locator": "Ch. 27, p. 193",
       "surface_claim": "The narrator recalls their much gentler arrival on Yesod compared with entering Urth's atmosphere",
-      "textual_evidence": "Yesod's gravity tumbles the crew as the bulkheads vanish behind an unseen barrier, and the flier dives, rockets upward, and darts among the ship's masts while the three from Yesod stay amused and the prisoner looks steadfast.",
+      "textual_evidence": "As the tender pitches violently entering Urth's atmosphere, Severian remarks that their arrival on Yesod—where the flier leveled out and settled gently onto the sea like a waterbird—had not been so violent.",
       "refs": [
         "ns5-ch16",
         "ns5-ch17",
@@ -13537,7 +13546,7 @@
       "kind": "callback",
       "planted_locator": "Ch. 28, p. 196",
       "payoff_locator": "Ch. 33, p. 236",
-      "surface_claim": "The narrator previously shaped Herena's hand, and Declan and Herena had earlier run ahead after seeing the narrator's party land from the flying ship.",
+      "surface_claim": "The narrator previously shaped Herena's hand, and Herena had earlier run ahead after seeing the narrator's party land from the flying ship.",
       "textual_evidence": "At earliest morning, the pinnace-like tender settles silently onto fields of tangled stalks while Severian assumes no one watches.",
       "refs": [
         "ns5-ch28",
@@ -13642,7 +13651,7 @@
     },
     {
       "id": "th-ns5-at-the-inn-in-os-the",
-      "title": "At the inn in Os the night before, the narrator brought back a dead",
+      "title": "At the inn in Os the night before, the narrator brought back a dead man",
       "kind": "callback",
       "planted_locator": "Ch. 31, pp. 218–219",
       "payoff_locator": "Ch. 33, p. 237",
@@ -14447,7 +14456,7 @@
       "planted_locator": "Ch. 45, p. 319",
       "payoff_locator": "Ch. 51, pp. 367–368; Ch. 51, pp. 368–370; Ch. 51, p. 370",
       "surface_claim": "Will those aboard the boat find floating provisions, locate an island, or survive the journey when supplies cannot reach the Xanthic Lands?",
-      "textual_evidence": "In teaching singsong, the priest recites the four lesser gods—the Sleeper (lord of fish, storms, and land-devouring waters), Odilo (former cupbearer of the Increate, judge, and teacher of speech and writing, offered red wine), Pega (day goddess of fire, baking, weaving, childbirth, and death, offered brown bread), and.",
+      "textual_evidence": "The priest recites the four gods: the Sleeper (offered fish), Odilo (judge and teacher of speech and writing, offered red wine), Pega (day goddess of fire, baking, weaving, childbirth, and death, offered brown bread), and Thais (night goddess of lovers, offered honey).",
       "refs": [
         "ns5-ch45",
         "ns5-ch51"
@@ -14722,7 +14731,7 @@
     },
     {
       "id": "th-ns5-recalls-master-palaemons-teaching-on-how",
-      "title": "Recalls Master Palaemon's teaching on how long a client in a cell",
+      "title": "Recalls Master Palaemon's teaching on how long a client in a cell endures without water",
       "kind": "callback",
       "planted_locator": "Ch. 40, pp. 282–283",
       "payoff_locator": "Ch. 49, p. 344",
@@ -14835,7 +14844,7 @@
       "kind": "callback",
       "planted_locator": "Ch. 40, p. 283",
       "payoff_locator": "Ch. 51, p. 365",
-      "surface_claim": "Recalls the green man arriving at the exact moment needed in the jungles of the north as both bright-winged small Tzadkiel and the green man appear beside brooks of Time.",
+      "surface_claim": "Bright-winged small Tzadkiel and the green man appear beside brooks of Time, and Severian later recalls the green man arriving at the exact moment needed in the northern jungles.",
       "textual_evidence": "Lifting his head from the stream, Severian spots a tiny brightly winged woman wading upstream, calls her Tzadkiel, recognizes the place at last, and kneels as she flies to the bank; she explains that gravity keeps her small here and bids him sit and tell about the other self he has met since she parted from her.",
       "refs": [
         "ns5-ch40",
@@ -15035,7 +15044,7 @@
       "planted_locator": "NS5 Ch. 9",
       "payoff_locator": "NS5 Ch. 39",
       "surface_claim": "Confronting living Typhon and dreaming aloft connect to Severian's Sword-of-the-Lictor mountain journey.",
-      "textual_evidence": "Severian remembers waking on the icy mountain slope beyond Thrax, dreaming of orphan Little Severian fleeing down glass corridors, sighting the future sorcerers' village below Mount Typhon, honoring Piaton, and foreseeing Typhon drying on his red couch.",
+      "textual_evidence": "Severian remembers waking on the icy mountain slope beyond Thrax, dreaming of orphan Little Severian fleeing down glass corridors, sighting the jungle of the future sorcerers' village below Mount Typhon, honoring Piaton, and foreseeing Typhon dying on his red couch.",
       "certainty": "canonical",
       "refs": [
         "ns5-ch09",
@@ -15922,7 +15931,7 @@
       "planted_locator": "Shadow, Ch. 1, Ch. 3; Claw, Ch. 4; Sword, Ch. 1, Ch. 2, Ch. 10, Ch. 12, Ch. 17, Ch. 38",
       "payoff_locator": "Citadel, Ch. 33, Ch. 38; Urth, Ch. 22, Ch. 40, Ch. 50",
       "surface_claim": "Severian presents his chronicle as an unvarnished, faithful record guided by duty and flawless recall, rationalizing his treatment of Dorcas, Morwenna, Thecla, Casdoe, and the Thrax prisoners.",
-      "textual_evidence": "No. Across all five New Sun volumes Severian undermines his own candor and mental stability: he admits frequent needless lying and partial madness, rationalizes cruelty toward Thecla, Morwenna, Jolenta, Casdoe, Thrax's chained prisoners, and Daria, hides selfish motives behind Guild duty, omits the battle at Castle Baldanders from his first draft, shifts broken vows onto readers, and in Urth concedes he withheld spoken facts from his written memoir.",
+      "textual_evidence": "No. Across all five New Sun volumes Severian undermines his own candor and stability: he admits frequent needless lying and partial madness, rationalizes cruelty toward Thecla, Morwenna, Jolenta, Casdoe, Thrax's prisoners, and Daria, hides selfish motives behind Guild duty, admits blurry combat recall at Castle Baldanders, deflects broken promises onto readers, and in Urth concedes withholding spoken facts from his written memoir.",
       "certainty": "false-belief",
       "refs": [
         "ns1-ch01",
@@ -16222,7 +16231,7 @@
       "kind": "riddle",
       "planted_locator": "Sword, Ch. 2, Ch. 13, Ch. 14; Citadel, Ch. 17",
       "payoff_locator": "Sword, Ch. 14; Citadel, Ch. 17 (inferred from accumulated lore)",
-      "surface_claim": "Severian casually mentions human-planted forests covering a green moon, a cleft mountainside exposing alien-wrought metallic ruins below fossilized beasts, and sorcerers speaking of imaginary numbers rotating gravity, while Master Ash later notes that inland Nessus once sat on the sea.",
+      "surface_claim": "Severian mentions human-planted forests covering a green moon, a cleft mountainside exposing worked metallic ruins of humanity—and possibly cacogens—below fossils, and a metaphor of imaginary numbers twisting gravity, while Master Ash notes inland Nessus once sat on the sea.",
       "textual_evidence": "Although never lectured as a formal history lesson, these casual details jointly reveal immense epochs of planetary engineering, tectonic upheaval, and forgotten technological civilizations predating the Commonwealth. Human settlers once terraformed the moon into green woodland; whole mountain ranges rose and folded over worked metallic remnants lying deeper than later fossil beds; and retreating oceans shifted Nessus far inland from its ancient seacoast.",
       "certainty": "inferred",
       "refs": [
@@ -16234,11 +16243,11 @@
     },
     {
       "id": "rd-sl-agia-tracking-and-thecla-secret",
-      "title": "How did Agia intercept Severian at Casdoe's remote mountain cabin ahead of Hethor, and how did she know he had tasted the alzabo and carried Thecla inside him?",
+      "title": "How did Agia intercept Severian at Casdoe's remote mountain cabin ahead of him, and how did she know he had tasted the alzabo and carried Thecla inside him?",
       "kind": "riddle",
       "planted_locator": "Sword, Ch. 15, Ch. 16",
       "payoff_locator": "Sword, Ch. 15, Ch. 16 (unresolved in text)",
-      "surface_claim": "Fleeing Thrax into trackless mountain woods, Severian discovers Agia already concealed in Casdoe's loft waiting ahead of Hethor, and during the alzabo siege she taunts him accurately about having drunk the analept and carrying Thecla's mind within himself.",
+      "surface_claim": "Fleeing Thrax into mountain woods, Severian discovers Agia already concealed in Casdoe's loft while Hethor waits farther ahead, and during the alzabo siege she taunts him accurately about having drunk the analept and carrying Thecla's mind within himself.",
       "textual_evidence": "The novel never states explicitly how Agia learned of Severian's mountain path or his alzabo communion with Thecla. In Ch. 15 she tells Severian only that she guessed his route north after mastering Hethor—who waits farther ahead for her signal—and that both had lodged at Thrax's Duck's Nest alongside Dorcas; yet her taunt in Ch. 16 about hearing Severian and Thecla whisper together at night points to intelligence beyond Dorcas's garret gossip (potentially from Vodalus's circle, who administered the alzabo feast, or from spying on Severian in sleep), leaving the exact source unresolved.",
       "certainty": "inferred",
       "refs": [
@@ -16266,7 +16275,7 @@
       "planted_locator": "Ch. 1, p. 248; Ch. 2, pp. 255–256; Ch. 3, p. 262; Ch. 6, p. 278; Ch. 8, p. 291; Ch. 10, pp. 304–305; Ch. 14, p. 330; Ch. 18, p. 351; Ch. 19, p. 358; Ch. 21, p. 374; Ch. 22, p. 383; Ch. 23, p. 392; Ch. 24, p. 399; Ch. 25, p. 404; Ch. 26, pp. 411–415; Ch. 34, p. 461; Ch. 35, p. 470",
       "payoff_locator": "Ch. 10, p. 304; Ch. 24, p. 399; Ch. 27, p. 420; Ch. 29, p. 429; Ch. 35, p. 470",
       "surface_claim": "Throughout Vol. 4 Severian slips into first-person memories of Thecla's girlhood, her prison doom, and her courtship while the Pelerine Ava sees a tall pale woman using his face and the old Autarch sees her face and hears her voice through him.",
-      "textual_evidence": "Having drunk the analeptic alzabo draught and eaten Thecla's flesh at Vodalus's banquet—and later absorbing his predecessor's forebrain through the Autarch's succession rite—Severian carries genuinely living memories and temperament rather than simple recollection. In exhaustion or delirium Thecla's persona rises visibly into his features and speech, yet Severian notes in Ch. 35 that inherited minds remain distinct from physical glands, leaving him genuinely composite rather than merely possessed.",
+      "textual_evidence": "Having drunk the alzabo draught and eaten Thecla's flesh at Vodalus's banquet—and later absorbing his predecessor's forebrain through the Autarch's succession rite—Severian carries genuinely living memories and temperament rather than mere recollection. In exhaustion or delirium Thecla's persona rises into his features and speech, yet the mandragora observes in Ch. 35 that he did not inherit her glands with her memories, leaving him composite rather than merely possessed.",
       "certainty": "canonical",
       "refs": [
         "ns4-ch01",
@@ -16294,7 +16303,7 @@
       "kind": "riddle",
       "planted_locator": "Ch. 18, p. 352; Ch. 31, p. 439; Ch. 38, p. 494",
       "payoff_locator": "Ch. 38, pp. 493–494 (reunion begins off-page)",
-      "surface_claim": "Recalling his boyhood parting from Valeria beside Triskele, Severian wonders at her quiet remark about loving another and at the sundial-covered obelisk erected inside the heavily shaded Atrium of Time, then stops writing just as wall voices summon her.",
+      "surface_claim": "At their boyhood parting over missing Triskele, Valeria tells Severian he may love another; later he asks Master Ash why a sundial-covered obelisk stands inside the shaded Atrium of Time, then stops writing just as wall voices summon Valeria.",
       "textual_evidence": "Valeria's motto ('Aspice ut aspiciar') and hint about another love quietly point to herself rather than a replacement dog, and Severian later recognizes how deeply finding Triskele reshaped his destiny. Retracing Triskele's subterranean path to the Atrium of Time before leaving Urth, he ends his manuscript at the exact instant disembodied voices in the ancient walls summon Valeria to an antiquely titled dignitary—leaving their reunion and marriage to occur off-page after Vol. 4.",
       "certainty": "inferred",
       "refs": [
@@ -16325,7 +16334,7 @@
       "kind": "riddle",
       "planted_locator": "Ch. 5, pp. 270–273; Ch. 9, p. 298; Ch. 10, p. 302; Ch. 11, pp. 309–311",
       "payoff_locator": "Never settled (Ch. 5, pp. 270–273; Ch. 11, pp. 309–311)",
-      "surface_claim": "Though Ascian indoctrination forbids original remarks and treats foreign words as meaningless noise, the scarred captive understands spontaneous Commonwealth speech and weaves memorized state maxims into a moving narrative.",
+      "surface_claim": "Though Ascian indoctrination forbids original remarks and treats foreign words as meaningless noise, the Ascian captive understands spontaneous Commonwealth speech and weaves memorized state maxims into a moving narrative.",
       "textual_evidence": "Commonwealth officers speculate he was a disgraced interpreter taught southern speech, while Severian wonders whether his tale quietly indicts an indifferent Group of Seventeen or expresses his own dogged resolve—noting that ordinary southern talk also relies heavily on stock phrasing. Against that subversive reading, the same sentences can be heard as orthodox praise for the Group of Seventeen's power, while Ava denies Ascians retain humanity at all, leaving both the captive's past and Foila's reason for backing him unresolved.",
       "certainty": "disputed",
       "refs": [
@@ -16363,7 +16372,7 @@
       "planted_locator": "Ch. 14, p. 329; Ch. 16, p. 339; Ch. 31, p. 441; Ch. 34, p. 465",
       "payoff_locator": "Ch. 31, pp. 440–441; Ch. 34, pp. 465–467",
       "surface_claim": "Master Malrubius tells Severian that 'Hierodule' means holy slave—implying unseen higher masters—and offers an interstellar trial whose failure costs the Autarch his manhood while success brings a White Fountain.",
-      "textual_evidence": "Through Master Malrubius's history, Severian explains that in an earlier cosmic cycle a far-evolved race birthed higher beings who left the dying physical universe via the corridors of time to create Yesod. Those masters now wield time-corridors and Urth's necessity like hammer and anvil to forge humanity through ordeal until mankind matures enough to reenter the stars and receive a White Fountain, though Severian's own chapel vision of his prayer entering an immense ear remains enigmatic.",
+      "textual_evidence": "Through Master Malrubius's history, Severian explains that in an earlier cosmic cycle a human-like race shaped alien beings who escaped the dying universe to open a passage to higher Yesod and make worlds there. Those masters now wield time-corridors and Urth's necessity as hammer and anvil to forge humanity through ordeal until mankind can reenter space and win a White Fountain, while Severian's chapel vision of whispering into an immense ear remains enigmatic.",
       "certainty": "canonical",
       "refs": [
         "ns4-ch14",
@@ -16460,7 +16469,7 @@
       "kind": "riddle",
       "planted_locator": "Ch. 37, p. 485",
       "payoff_locator": "Hinted in Ch. 35, p. 474; Ch. 37, pp. 484–485, 488",
-      "surface_claim": "Sailing upriver at dawn, the old lugger steersman tells of mist-shrouded sights before daybreak: a massive unlit galleass gliding silently, giant women swimming beside a deeper river voice, and mist-pale helmeted men crowding Trason's craft—and Severian deliberately hides his reaction.",
+      "surface_claim": "Sailing upriver after sunrise, the lugger steersman tells of mist-shrouded sights before first light: an unlit galleass heard rowing upriver, pale river shapes, big women's voices, a deeper voice, and mist-pale helmeted men crowding Trason's craft; Drotte reads Severian's recognition.",
       "textual_evidence": "Severian conceals his realization so completely that only sharp-eyed Drotte notices he understood. Taken alongside Father Inire's warning two chapters earlier about Abaia's river incursions and the later rumor of Erebus's pale northern warriors allying with Abaia, the sightings strongly indicate that giant undines, their undersea master, and Erebus's pale troops are already penetrating the Gyoll into Nessus.",
       "certainty": "inferred",
       "refs": [
@@ -16487,7 +16496,7 @@
       "planted_locator": "Ch. 1, pp. 247–249; Ch. 22, p. 384; Ch. 25, pp. 405–408",
       "payoff_locator": "Never settled (Ch. 1, pp. 247–249; Ch. 22, p. 384; Ch. 25, pp. 405, 408)",
       "surface_claim": "Across the Orithyia campaign Severian glimpses unexplained wartime anomalies: violet-magenta horizon flashes he first blames on drugs, score upon score of trees raggedly snapped at eye height, Commonwealth units of identical-faced soldiers, an unseen bolt that downs the Autarch's flier, and a broken, wholly bloodless human body falling from winged raiders.",
-      "textual_evidence": "Vol. 4 presents these details without technical explanation: the horizon flares and waist-or-eye-high snapped trunks testify to energy or shock weaponry beyond smith craft, the identical-faced Commonwealth ranks hint at cloning akin to khaibit arts, the invisible projectile that rocks and drops the antimatter flier leaves only sparks on the screen, and the bloodless corpse dropped onto the hull suggests Hethor's nocturnal summons drained their victims dry.",
+      "textual_evidence": "Vol. 4 leaves these anomalies technically unexplained: horizon flares are linked only to great energy weapons, trees are raggedly snapped at eye height, identical-faced Commonwealth ranks recall khaibit cloning, an unseen Ascian bolt downs the anti-iron flier amid screen sparks and a fiery hull-tearing blast, and winged raiders tied to Hethor drop a broken, bloodless human body.",
       "certainty": "disputed",
       "refs": [
         "ns4-ch01",
@@ -16898,7 +16907,7 @@
       "planted_locator": "Return to the Whorl, Ch. 7, Ch. 9",
       "payoff_locator": "Return to the Whorl, Ch. 11, Ch. 13",
       "surface_claim": "Horn’s trial chronicle cuts off right after Windcloud’s courtroom testimony rattles Judge Hamer, leaving unspoken how Hamer fell, why Hamer ruled Hide had escaped, and who the unnamed New Viron dram-shop visitor and red-faced courtroom man were.",
-      "textual_evidence": "Hamer fabricated Hide’s escape to confiscate Captain Strik’s wealth, and Horn later admits to Capsicum that he and a young friend forced the frightened judge to convict him so popular fury would ignite the pre-planned revolt and install him as High Judge. The previous night’s unnamed New Viron seeker at Wapen’s dram shop strongly points to Hoof, who walks into that same shop minutes later, whereas the familiar red-faced spectator beside Cijfer remains unidentified.",
+      "textual_evidence": "Wapen warns the judges will take everything from Captain Strik, suggesting why Hamer fabricated Hide’s escape, and Horn later tells Capsicum he and a young friend ordered the frightened judge to convict him so his planned uprising would proceed; Horn later serves as High Judge. The unnamed New Viron seeker at Wapen’s dram shop points to Hoof, who enters minutes later, while Cijfer’s red-faced companion goes unnamed in court but matches her husband Wijzer.",
       "certainty": "canonical",
       "refs": [
         "ss3-ch07",
@@ -17216,7 +17225,7 @@
       "planted_locator": "LS4 Ch. 14",
       "payoff_locator": "LS4 Ch. 15",
       "surface_claim": "After climbing out of the prisoners' gondola along a suspension cable, Silk disables three of the airship's eight engines and later stands perilously at the prow.",
-      "textual_evidence": "Using a written pass from Mucor-possessed General Saba to get past sentry Matar and climbing a cable into the hull, Silk tightened a carpenter's clamp onto what he thought was a fuel line—actually a lubrication hose that overheated and seized the engines—so he could deceive Major Hadale without literally lying by saying he could not repair unbroken engines, while westerly winds bore them toward Mainframe anyway despite Hadale's accusation of magic and Silk's guilt over betraying the Outsider for Hyacinth. After the mutiny, Silk stands over the prow idealizing falling to his death and immediately wonders whether he lied in denying suicidal intent to Horn—later confessing that seeing only evil in the Whorl had tempted him to end his life.",
+      "textual_evidence": "After climbing a cable into the hull, Silk tightened a carpenter's clamp onto what he thought was a fuel line—actually a lubrication hose that overheated and seized the engines—and returned past sentry Matar with a written pass from Mucor-possessed General Saba, letting him deceive Major Hadale without literally lying while westerly winds bore them toward Mainframe. Later Silk stands over the prow idealizing falling to his death and wonders whether he lied in denying suicidal intent to Horn, confessing seeing only evil had tempted him to end his life.",
       "certainty": "canonical",
       "refs": [
         "ls4-ch14",
@@ -17401,7 +17410,7 @@
       "planted_locator": "Ch. 5, p. 175; Ch. 7, p. 266; Ch. 8, pp. 291–294; Ch. 9, p. 320",
       "payoff_locator": "Ch. 8, p. 278",
       "surface_claim": "Unidentified monstrous dark flying bulk creeping back toward Viron.",
-      "textual_evidence": "The huge dark object—mistaken for a storm cloud by Maytera Marble and Chenille and blotting out the skylands over Ermine's glass roof—was the Trivigaunti military airship carrying General Saba's winged pterotroopers and bombs to intervene in Viron's civil war. Shut inside Ermine's bedroom, Silk mistook the eerie hush over the Palatine for lasting peace even as the airship bombed his floater at the Alambrera and Trivigaunte began occupying the city.",
+      "textual_evidence": "The huge dark object—mistaken for a storm cloud by Maytera Marble and Chenille and blotting out the skylands over Ermine's glass roof—was the Trivigaunti military airship carrying General Saba's winged pterotroopers and bombs to intervene in Viron's civil war. Shut inside Ermine's bedroom, Silk mistook the eerie hush over the Palatine for peace before the airship later bombed the Alambrera as Trivigaunte entered the city.",
       "certainty": "canonical",
       "refs": [
         "ls3-ch05",
@@ -18028,7 +18037,7 @@
     },
     {
       "id": "th-els-young-villus-insists-to-maytera-mint-that",
-      "title": "Young Villus insists to Maytera Mint that he was bitten by a big snake and was",
+      "title": "Young Villus insists to Maytera Mint that he was bitten by a big snake and was sick",
       "kind": "callback",
       "planted_locator": "LS3 Ch. 3, Ch. 4",
       "payoff_locator": "LS4 Ch. 16",
@@ -18255,7 +18264,7 @@
       "planted_locator": "Lake, Ch. 2",
       "payoff_locator": "Caldé, Ch. 2",
       "surface_claim": "Silk burned a black rooster whole during Orpine's last sacrifice.",
-      "textual_evidence": "In Caldé, Ch. 2, silk burned a black rooster whole during Orpine's last sacrifice. This recalls Lake, Ch. 2 (Sacrifices to Hierax, Tartaros, and the Black Cock): Maytera Marble brings in Orchid's black ewe, which Silk slaughters for High Hierax, reading omens of plague, war, or famine and sharing large cuts while rotating hundreds waiting outside. He then offers his own vowed black lamb to Tenebrous Tartaros—foretelling descent into darkness before returning to light—and burns an ill-omened struggling black cock whole.",
+      "textual_evidence": "In Calde, Ch. 2, Maytera Mint recalls Silk burning a black cock whole at Orpine's last sacrifice, echoing Lake, Ch. 2: Maytera Marble leads in Orchid's black ewe, which Silk offers to High Hierax—reading omens of plague, war, or famine and sharing large cuts while rotating hundreds outside—then offers his vowed black lamb to Tartaros, foretelling darkness before light, and burns a struggling black cock whole.",
       "refs": [
         "ls2-ch02",
         "ls3-ch02"
@@ -18671,7 +18680,7 @@
     },
     {
       "id": "th-villuss-poisoning-and-maytera-marble-lying",
-      "title": "Villus's poisoning and Maytera Marble lying unconscious and needing a habit outside the manse before the",
+      "title": "Villus's poisoning and Maytera Marble lying unconscious and needing a habit outside the manse",
       "kind": "callback",
       "planted_locator": "Ch. 3, pp. 86–90",
       "payoff_locator": "Ch. 4, p. 111",
@@ -18755,7 +18764,7 @@
       "planted_locator": "Ch. 3, pp. 63–68",
       "payoff_locator": "Ch. 4, p. 139",
       "surface_claim": "Dace's killing linked with Gelada and Dace diagnosing Auk's cracked skull bone",
-      "textual_evidence": "For 'Dace's killing linked with Gelada and Dace diagnosing Auk's cracked skull bone' (Caldé, Ch. 4): After the Talus falls silent following a second explosion, Hammerstone grabs an unfired sleeper's slug gun and walks behind Incus and Chenille with weakened Auk, Dace, and Oreb. He recounts lost housemaid Moly, chem hardships, the brigade's loss of authority without a caldé, Chenille weeping and reloading her launcher, and ugly doglike tunnel predators called gods, while Dace warns Auk has broken his skull. After a warning arrow whizzes between Auk and Chenille, Auk disarms visibly by dropping his tunic and hanger and approaches Gelada's bufe-fat dark lantern. Finding Dace strangled with a spare bow string and partly eaten to bare arm bones, Auk questions Gelada about Mandrill and Elodia, then drives his concealed boot knife upward into Gelada's heart despite Chenille's protest.",
+      "textual_evidence": "For 'Dace's killing linked with Gelada and Dace diagnosing Auk's cracked skull bone' (Caldé, Ch. 4): After the Talus falls silent following a second explosion, Hammerstone grabs an unfired sleeper's slug gun and walks behind Incus and Chenille with weakened Auk, Dace, and Oreb. He recounts lost housemaid Moly, chem hardships, the brigade's loss of authority without a caldé, Chenille weeping and reloading her launcher, and ugly doglike tunnel predators called gods, while Dace warns Auk has broken his skull. After a warning arrow whizzes between Auk and Chenille, Auk visibly disarms by dropping his tunic and hanger and approaches Gelada's bufe-fat dark lantern. Finding Dace strangled with a spare bowstring and partly eaten to bare arm bones, Auk answers Gelada's questions about Mandrill and Elodia, then drives his concealed boot knife upward into Gelada's heart despite Chenille's protest.",
       "refs": [
         "ls3-ch03",
         "ls3-ch04"
@@ -18851,7 +18860,7 @@
       "planted_locator": "Ch. 4, pp. 113–117",
       "payoff_locator": "Ch. 5, p. 155",
       "surface_claim": "The monitor in Maytera Rose's glass previously described the approaching relief column of three soldier companies and the Second Brigade to Silk.",
-      "textual_evidence": "For 'The monitor in Maytera Rose's glass previously described the approaching relief column of three soldier companies and the Second Brigade to Silk' (Caldé, Ch. 5): Through a smashed door at the hall's end Silk finds Maytera Rose's room and summons a bloodless monitor in her working glass. The monitor displays Maytera Mint shattering an Alambrera parapet with the azoth, reports a relief force last seen marching on Ale Street, informs Silk that Rose died and lies beside Musk's charred corpse on Sun Street, and replays Rose's final view of a near-naked tall woman and black bird on a fishing boat.",
+      "textual_evidence": "For 'The monitor in Maytera Rose's glass previously described the approaching relief column of three soldier companies and the Second Brigade to Silk' (Caldé, Ch. 5): In Maytera Rose's room Silk summons a monitor in her glass, who shows Mint blasting an Alambrera parapet, reports a relief force last seen on Ale Street, states Rose died with scattered remains while displaying Musk's corpse on the altar and Marble near Rose's coffin, and replays Rose's last view of a woman and black bird on a fishing boat.",
       "refs": [
         "ls3-ch04",
         "ls3-ch05"
@@ -19258,7 +19267,7 @@
     },
     {
       "id": "th-what-connection-existed-between-silks-mother",
-      "title": "What connection existed between Silk's mother and the old caldé Tussah, whose bust she stored at the",
+      "title": "What connected Silk's mother and old Caldé Tussah, whose bust she kept?",
       "kind": "question",
       "planted_locator": "Ch. 7, p. 244",
       "payoff_locator": "Ch. 9, pp. 310–311",
@@ -19392,7 +19401,7 @@
     },
     {
       "id": "th-who-was-the-tall-steel-soldier",
-      "title": "Who was the tall steel soldier in Maytera Marble's memory, and whose memories are emerging through her",
+      "title": "Who was the tall steel soldier in Maytera Marble's memory, and whose memories are emerging through her new parts?",
       "kind": "question",
       "planted_locator": "Ch. 8, p. 272",
       "payoff_locator": "Ch. 10, pp. 328–334; Ch. 10, pp. 347–354",
@@ -19751,7 +19760,7 @@
       "planted_locator": "Ch. 1, pp. 12–14",
       "payoff_locator": "Ch. 10, p. 340",
       "surface_claim": "Chenille went naked aboard Auk's boat with Oreb, became sunburned, and wore Incus's robe before Marble forced the captors to provide a gown.",
-      "textual_evidence": "For 'Chenille went naked aboard Auk's boat with Oreb, became sunburned, and wore Incus's robe before Marble forced the captors to provide a gown' (Caldé, Ch. 10): Following a grueling sail from Limna begun on Molpsday night—through a blistering calm day, a rough night when Auk threw the augur overboard and the old fisherman hooked him back, and a southeast dawn storm—Scylla inside naked Chenille directs the boat under towering black cliffs. Gliding through a narrow inlet where the mast-cap scrapes stone, they pass white metal tanks to lay alongside a natural stone quay bearing a Sacred Window and altar. After loosing blue flame down the tunnel, the talus retrieves Incus only after hoisting the motionless chem soldier onto its back as Incus demands. Using his unlatched gammadion and drawing an opticsynapter, schola-trained Incus opens the soldier's chest and skull plates, triggers a diagnostic scan, and explains how to reconnect severed optical fibers while intending illegal compliance wiring, as Chenille introduces herself to Dace and Auk as a girl from Orchid's.",
+      "textual_evidence": "For 'Chenille went naked aboard Dace's boat with Oreb, became sunburned, and wore Incus's robe before Marble forced captors to provide a gown' (Caldé, Ch. 10): Following a grueling sail from Limna begun on Molpsday night—through a blistering calm day, a rough night when Auk threw the augur overboard and the old fisherman hooked him back, and a southeast dawn storm—Scylla inside naked Chenille directs the boat under towering black cliffs. Gliding through a narrow inlet where the mast-cap scrapes stone, they pass white metal tanks to lay alongside a natural stone quay bearing a Sacred Window and altar. After loosing blue flame down the tunnel, the talus retrieves Incus only after hoisting the motionless chem soldier onto its back as Incus demands. Using his unlatched gammadion and drawing an opticsynapter, schola-trained Incus opens the soldier's chest and skull plates, triggers a diagnostic scan, and explains how to reconnect severed optical fibers while intending illegal compliance wiring, as Chenille introduces herself to Dace and Auk as a girl from Orchid's.",
       "refs": [
         "ls3-ch01",
         "ls3-ch02",
@@ -20001,7 +20010,7 @@
       "planted_locator": "Lake, Ch. 6; Lake, Ch. 10",
       "payoff_locator": "Caldé, Ch. 1",
       "surface_claim": "On Molpsday, Patera Silk went to Limna and Lake Limna with a woman, and Remora sent Patera Incus to Limna to locate an acquaintance of Silk.",
-      "textual_evidence": "In Caldé, Ch. 1, on Molpsday, Patera Silk went to Limna and Lake Limna with a woman, and Remora sent Patera Incus to Limna to locate an acquaintance of Silk. This recalls Lake, Ch. 6 (Lakeshore Arrival and Vulpes's Legal Warning): Chenille mistakes Iolar's splash for a monster fish, recalls picking watercress as a child, and invents a cover story about Doctor Crane to question fellow passengers while Silk prays to Sphigx over planning to rob Chenille's commissioner. Entering Limna's timber streets, advocate Vulpes hands Silk his Shore Street card and warns that anyone arrested in Limna must name local counsel before the wagon halts.",
+      "textual_evidence": "In Calde, Ch. 1, Quetzal and Remora recall Silk going to Limna with a woman on Molpsday and Remora sending Incus after her, echoing Lake, Ch. 6: Chenille mistakes Iolar's splash for a monster fish, recalls picking watercress, and invents a cover story about Crane while Silk prays to Sphigx over robbing Simuliid. Entering Limna's timber streets, advocate Vulpes hands Silk his Shore Street card and warns arrested visitors must name local counsel before the wagon halts.",
       "refs": [
         "ls2-ch06",
         "ls2-ch10",
@@ -20195,7 +20204,7 @@
     },
     {
       "id": "th-cls-silk-passes-the-dying-fig-where-orpine-s-sacrifi",
-      "title": "Silk passes the dying fig where Orpine's sacrificial beasts rested and the arbor where he spoke with",
+      "title": "Silk passes the dying fig where Orpine's sacrificial beasts rested and the arbor where he spoke with Kypris and Marble",
       "kind": "callback",
       "planted_locator": "Nightside, Ch. 3; Lake, Ch. 2; Lake, Ch. 5",
       "payoff_locator": "Caldé, Ch. 2",
@@ -20228,7 +20237,7 @@
       "planted_locator": "Lake, Ch. 11",
       "payoff_locator": "Caldé, Ch. 3",
       "surface_claim": "Chenille recalls Scylla tearing off and discarding her best winter gown because they got hot while running, leaving her exposed to sunburn later.",
-      "textual_evidence": "In Caldé, Ch. 3, chenille recalls Scylla tearing off and discarding her best winter gown while running in the sun. This recalls Lake, Ch. 11 (Possessed Chenille Dives Over the Cliff): Trudging back alone nightside along the Pilgrims' Way toward Limna, Auk is overtaken by Chenille sprinting at accelerating speed with bulging eyes, who strips naked beside a white stone, dives more than a hundred cubits off the cliff into the lake, and surfaces pointing toward Limna's lights with seemingly multiple arms. Oreb speaks from nearby bushes, reports the shrine 'ate' Silk and that this figure is not Chenille, and rides Auk's shoulder over an hour of hills toward Limna.",
+      "textual_evidence": "In Caldé, Ch. 3, Chenille recalls Scylla tearing off and discarding her best winter gown because they grew hot running, leaving her sunburned later. This recalls Lake, Ch. 11 (Possessed Chenille Dives Over the Cliff): walking nightside along the Pilgrims' Way toward Limna, Auk sees possessed Chenille sprint past, strip naked by a white stone, dive over a hundred cubits off the cliff, and surface with seemingly multiple arms pointing toward Limna's lights; Oreb emerges from nearby bushes, says the shrine ate Silk and this is not Chenille, and rides Auk's shoulder over an hour of hills.",
       "refs": [
         "ls2-ch11",
         "ls3-ch03"
@@ -20376,7 +20385,7 @@
       "planted_locator": "Lake, Ch. 4",
       "payoff_locator": "Caldé, Ch. 4",
       "surface_claim": "Chenille spending Scylsday night in a room in the cenoby.",
-      "textual_evidence": "In Caldé, Ch. 4, chenille spending Scylsday night in a room in the cenoby. This recalls Lake, Ch. 4 (Maytera Marble escorts Chenille toward the cenoby): Maytera Marble knocks with steel knuckles at the garden door to return Silk's plate while Chenille gropes for archaic names like Robota or Robotniks before Silk whispers 'chems.' Surprised by tall, fiery-haired Chenille, Marble meekly agrees to ask Maytera Rose for a vacant room in the cenoby; watching them walk slowly along the little path, Silk glimpses a momentary, breathtakingly lovely face unlike Chenille's when she turns to wave.",
+      "textual_evidence": "In Calde, Ch. 4, Silk wonders if a smashed cenoby room is where Chenille spent Scylsday night, recalling Lake, Ch. 4: Maytera Marble knocks with steel knuckles to return Silk's plate while Chenille gropes for 'Robota' or 'Robotniks' before Silk whispers 'chems.' Surprised, Marble meekly agrees to ask for a room; watching them walk down the path, Silk glimpses a breathtakingly lovely face unlike Chenille's when she waves.",
       "refs": [
         "ls2-ch04",
         "ls3-ch04"
@@ -20550,7 +20559,7 @@
       "planted_locator": "Caldé, Ch. 5",
       "payoff_locator": "Exodus, Ch. 1; Exodus, My Defense",
       "surface_claim": "Will the fires burning a few streets away (probably on Saddle Street) and toward the market spread further across the city?",
-      "textual_evidence": "Raised in Caldé, Ch. 5 (Will the fires burning a few streets away (probably on Saddle Street) and toward the market spread further across the city), this thread resolves in Exodus, Ch. 1 (Silk's Litter Ride Through Viron): Sprinting through cheering crowds without his old glasses, Caldé Silk briefly mistakes a passerby for Hyacinth and tells Oreb about dreaming his dead mother still lived. With twenty Guardsmen unable to locate Hyacinth while the Fourth Brigade holds the north side and the Ayuntamiento hides in the tunnels, Silk plans to visit four leads today, unaware as his bearers swing onto a narrow lane past a shop showing a zither and dusty bassoon.",
+      "textual_evidence": "Raised in Caldé, Ch. 5 (Will the fires burning a few streets away (probably on Saddle Street) and toward the market spread further across the city), this thread resolves in Exodus, Ch. 1 (Silk's Litter Ride Through Viron): Carried at a run through cheering crowds without glasses, Silk briefly mistakes a passerby for Hyacinth and tells Oreb about dreaming his dead mother still lived. With twenty Guardsmen unable to locate Hyacinth while the Fourth Brigade holds the north side and the Ayuntamiento hides in the tunnels, Silk plans to visit four leads today, unaware as bearers swing past a shop showing a zither and dusty bassoon.",
       "refs": [
         "ls3-ch05",
         "ls4-ch01",
@@ -20878,7 +20887,7 @@
     },
     {
       "id": "th-cls-silk-remembers-enduring-hunger-at-the-manse-and",
-      "title": "Silk remembers enduring hunger at the manse and even graver starvation underground until Mamelta",
+      "title": "Silk remembers enduring hunger at the manse and underground until Mamelta finds lander meals",
       "kind": "callback",
       "planted_locator": "Lake, Ch. 10",
       "payoff_locator": "Caldé, Ch. 8",
@@ -21552,7 +21561,7 @@
       "name": "Alzabo Goblet & Neck-Chain Phial",
       "category": "consciousness_emblem",
       "textual_mechanics": "Holographic biological memory compounds transfer whole dead lives into a living host’s brain without copying the donor’s flesh or glands.",
-      "material_and_emblem_description": "A ten-dose crystal goblet of bitter cranial-gland extract paired with a small neck-chained glass phial holding suspended living-cell fluid, recalling both Vodalus’s midnight feast and the dying Autarch’s roadside transfer.",
+      "material_and_emblem_description": "A ten-dose crystal goblet of bitter gland extract paired with a neck-chained phial of suspended alzabo, recalling Vodalus's feast and the dying Autarch's transfer.",
       "locator": "NS1 Ch. 6; NS2 Ch. 10–11; NS4 Ch. 25, Ch. 29, Ch. 34–35",
       "refs": [
         "ns1-ch06",
@@ -22078,7 +22087,7 @@
       "id": "sys-viron-governance-law",
       "name": "Vironese Governance, Ayuntamiento, and Civic Law",
       "category": "institution",
-      "textual_mechanics": "Viron is ruled by the oligarchic Ayuntamiento in the absence of a caldé, backed by the expanding Civil Guard, Juzgado lot registries, Alambrera prison pits, subterranean engineering tunnels, and a nascent lower-order movement demanding the Charter's restoration.",
+      "textual_mechanics": "Viron is ruled by the oligarchic Ayuntamiento in the absence of a caldé, backed by the expanding Civil Guard, Juzgado lot registries, Alambrera prison pits, and subterranean tunnels, while facing a nascent lower-order movement to restore the Charter.",
       "work_ids": [
         "nightside-the-long-sun"
       ],
@@ -22482,7 +22491,7 @@
       "work_ids": [
         "on-blues-waters"
       ],
-      "textual_mechanics": "Drawing on General Mint's lesson that swift action governs war though not peace, Gaon's border conflict against cataract-hindered Han relies on rainy-season troop rotations, tactical use of gunfire-shy war elephants to spook enemy cavalry horses, disciplined pickets (contrasted with lax lander watches), and brutal stakes for Han-born wife Chota, whom sister-wives or Han kin would slay or mutilate if her protector fell.",
+      "textual_mechanics": "Drawing on General Mint's lesson that swift action governs war though not peace, Gaon's border conflict against cataract-hindered Han features rainy-season troop rotations, gunfire-shy elephants that spook Gaon's own horses (though one runaway elephant panics Hannese ponies), and Chota's fear that sister-wives or Han kin would kill or mutilate her if the Rajan died.",
       "refs": [
         "ss1-ch07",
         "ss1-ch12",
@@ -22553,7 +22562,7 @@
       "work_ids": [
         "on-blues-waters"
       ],
-      "textual_mechanics": "Nocturnal, strong-swimming, thick-hided hus charge when wounded (requiring packs of dogs or tame decoys) and outrank dogs and cattle in intelligence—harder to tame yet capable of person-like companionship that Seawrack warns would erode in the wild; western peoples and Shadelow hunters count shearbears and animals as listening, blood-brothered persons, sparking a night debate aboard Horn's sloop over whether speech, humanity, or moral regard makes chems, sea goddesses, hus, and inhumi persons—while inland Gaon hunters stalk fleeing wallowers inside hide-covered wickerwork decoys and note thick-skinned beasts crashing through undergrowth.",
+      "textual_mechanics": "Nocturnal, strong-swimming, thick-hided hus charge when wounded (hunted with dogs or tame hus) and outrank dogs and cattle in intelligence, showing person-like companionship that Seawrack warns will fade in the wild; western and Shadelow hunters treat shearbears and animals as listening, blood-brothered persons, prompting a night debate on Horn's sloop over what makes chems, sea goddesses, hus, and inhumi persons—while Gaon hunters approach hidden wallowers behind two men inside a hide-covered wickerwork decoy and note huge thick-skinned beasts crashing through dense growth.",
       "refs": [
         "ss1-ch03",
         "ss1-ch04",
@@ -22957,7 +22966,7 @@
       "id": "sys-cc-man-ape-ecology-and-origins",
       "name": "Man-Ape Subterranean Ecology and Deep-Time Relics",
       "category": "ecology",
-      "textual_mechanics": "Noctilucent man-apes beneath Saltus shun flowing water and seal severed blood vessels like thylacodons; Jonas and Severian debate whether they reflect ancient engineered inhuman guards, evolutionary reversion, or metamorphosis beside buried relics and crystal-preserved corpses.",
+      "textual_mechanics": "Noctilucent man-apes beneath Saltus shun flowing water and pinch shut severed vessels like thylacodons; Severian ponders evolutionary reversion while he and Jonas debate engineered inhuman guards versus metamorphosis beside buried city relics.",
       "work_ids": [
         "claw-of-the-conciliator"
       ],
@@ -23405,7 +23414,7 @@
       "id": "sys-igj-blanko-household-customs",
       "name": "Inclito Household Dining, Storytelling & Gender Norms",
       "category": "custom",
-      "textual_mechanics": "At General Inclito's farmhouse, dinner guests play a structured storytelling game—voting on tales without voting for their own while the proposer speaks last—and Mora challenges Incanto to a point-scoring guessing game. Hired laborers dine apart save in wartime emergencies, Blanko women traditionally did not fight before Incanto's levy, and Grandecitta proverbs wryly mock idle wealth while Incanto reflects on preserving one's interior person across age.",
+      "textual_mechanics": "At General Inclito's farmhouse, dinner guests play a storytelling game—voting without choosing their own while the proposer goes last—and Fava challenges Incanto to a point-scoring guessing game. Hired hands dine apart save in emergencies, women did not fight before Incanto's levy, Grandecitta proverbs mock idle wealth, and Incanto reflects on the interior person.",
       "work_ids": [
         "in-greens-jungles"
       ],
@@ -23529,7 +23538,7 @@
       "id": "sys-ns5-yesod-realm-and-society",
       "name": "Yesod Higher Universe, Isles of Judgment & Silent Speech",
       "category": "cosmology",
-      "textual_mechanics": "Plunging through the Diadem of Briah brings ships to Yesod, a higher universe whose tideless freshwater sea surrounds Isles of Judgment for every galaxy; its fast-spinning world runs time at will, ranks inhabitants by nearness to Hierogrammates, and uses silent speech against noisy water-filled rooms.",
+      "textual_mechanics": "Plunging through the Diadem of Briah brings ships to Yesod, whose tideless freshwater sea surrounds isles judging each galaxy; its fast-spinning world runs time at will, ranks residents by closeness to Hierogrammates, and communicates by silence amid water and wind sounds.",
       "work_ids": [
         "urth-of-the-new-sun"
       ],
@@ -23687,7 +23696,7 @@
       "id": "sys-ns5-typhon-era-prisons-and-law",
       "name": "Matachin Prison Custody, Military Restraint & Guild Discipline",
       "category": "law",
-      "textual_mechanics": "In Typhon's Matachin Tower, captives are numbered clients inspected by Madame Prefect, fed watery atole while guards sell extra paper or favors, and restrained under strict iron-accounting regulations; later Torturers' Guild discipline forbids weeping or speaking to clients and trains unsparing blows.",
+      "textual_mechanics": "In Typhon's Matachin Tower, captives are numbered clients inspected by Madame Prefect, fed scanty atole while guards grant extra paper or favors for pay, and restrained under strict iron-accounting; later Torturers' Guild discipline forbids speaking to or understanding clients and trains unsparing blows.",
       "work_ids": [
         "urth-of-the-new-sun"
       ],
@@ -23718,7 +23727,7 @@
       "id": "sys-ns5-commonwealth-court-and-secret-house",
       "name": "Commonwealth Court Protocol, Secret House Doors & Stewardship",
       "category": "politics",
-      "textual_mechanics": "The Autarch commands Praetorian ranks in the royal plural, grants honorary military commissions, unseals voice-locked Secret House doors with spoken command words, navigates nightly House Absolute masques and covert patrols, and relies on exhausting hereditary hypogeum stewardship.",
+      "textual_mechanics": "The Autarch uses the royal plural with Praetorians, holds honorary military commissions, opens word-sealed Secret House doors by voice, and maintains a court of nightly masques, Secret House intrigues, stewards' rounds, and conditionally hereditary hypogeum stewardship.",
       "work_ids": [
         "urth-of-the-new-sun"
       ],
@@ -23915,7 +23924,7 @@
       "id": "sys-sl-jungle-magicians-and-dark-arts",
       "name": "Jungle Magicians' Assay, Mental Snare, and Secrecy of Dark Arts",
       "category": "ritual",
-      "textual_mechanics": "The mountain-saddle cult assays claimants to magus rank by locking challenger and candidate inside a windowless log hall until dawn while pike-armed watchers prevent physical contact; hurting a magus invokes a curse, blades steeped in much blood threaten the enclave, and sympathetic charms like a blinded cock's head with shed snakeskin oppose renewal. Adepts weave hypnotic chanting and Decuman's dual-sun brain snare to crush a victim with self-contempt, yet Severian observes that because dark practitioners hoard secrets and reject open transmission—unlike cumulative applied science—they never master the world; he likewise contrasts village knot-and-platter superstitions with rational explanations of neglected water clocks.",
+      "textual_mechanics": "The mountain-saddle cult assays claimants to magus rank in a windowless log hall until dawn while pike-armed watchers outside prevent physical contact; Severian cites a curse for harming a magus, guards warn that blood-steeped blades can do harm, and a blinded cock's head with snakeskin opposes renewal. Decuman chants and weaves a dual-sun mental snare inducing self-contempt, yet Severian observes that hoarding dark secrets—unlike cumulative science—prevents magicians from ruling the world; he also recalls Thecla's nursemaid's knot-and-platter charms and Thecla's rational explanation of neglected water clocks stopping.",
       "refs": [
         "ns3-ch20",
         "ns3-ch21",
@@ -23927,7 +23936,7 @@
       "id": "sys-sl-typhon-head-graft-and-revival",
       "name": "Typhon's Two-Headed Graft Surgery, Rehydration, and Far-Sight",
       "category": "medicine",
-      "textual_mechanics": "Unlike natural two-headed births that perish promptly, Typhon survived mortal decay by having his head grafted onto host serf Piaton's shoulders—first connecting voluntary nerves for speech, breath, and vision while awaiting involuntary functions to migrate before removing Piaton's head, leaving Piaton able only to mouth silent words without air. Guided by the Law of Existence that all life resists bodily death, Typhon's desiccated frame revives through drinking and bathing in water and exercises far-sight projecting distant vistas directly through his eyes.",
+      "textual_mechanics": "Unlike natural two-headed births that usually perish at birth, Typhon survived bodily decay by having his entire head grafted onto his slave Piaton's body—leaving speech and vision intact while transferring voluntary functions by surgery until involuntary ones migrated, leaving Piaton unable to draw breath to speak. Guided by the Law of Existence, Typhon's desiccated frame revives through drinking and bathing in water and projects distant vistas directly through his eyes.",
       "refs": [
         "ns3-ch24",
         "ns3-ch25",
@@ -24038,7 +24047,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "textual_mechanics": "Citizens of Ascia are forbidden to compose original remarks and must assemble every utterance from tens of thousands of memorized texts known as Correct Thought, designed to banish lies, folly, boasting, and quarrels so the state remains free of dissent. Superior pupils distinguish themselves solely through intelligent intonation that conveys comprehension to listeners. Most Ascians treat unapproved words as meaningless noise to avoid admitting disloyal thoughts; overseers direct labor by physical gesture and quote state texts before witnesses to justify summary execution, officers conduct battlefield parleys and interrogations solely in Group of Seventeen formulas while speaking privately in their native tongue, starving soldiers or beggars recite mercy maxims once convinced their listener holds no authority, and everything spoken inside the black headquarters dome is relayed northward.",
+      "textual_mechanics": "Ascians do not compose original remarks, speaking instead from tens or hundreds of thousands of memorized Correct Thought texts meant to banish lies, foolish talk, boasting, and quarrels so the state avoids conflict. Intelligent students show comprehension through intonation. Most Ascians treat unapproved speech as meaningless to avoid disloyalty; overseers direct workers by gesture and cite texts before witnesses to justify executions, officers parley and interrogate using approved maxims while conferring among themselves in their own tongue, starving stragglers recite beggars' kindness-and-justice maxims once assured they will not be killed, and everything said in the black headquarters dome is transmitted north.",
       "refs": [
         "ns4-ch05",
         "ns4-ch09",
@@ -24106,7 +24115,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "textual_mechanics": "Most Commonwealth soldiers enlist or are impressed in the south, though volunteers seek promotion or travel north for particular units while torturers face neither obligation nor conscription; survivors of shattered legions are reassigned, and recovered men lacking their unit risk arrest as deserters if drifting southward without a safe-conduct. On northern military roads—where wartime traffic overrides the peacetime uhlan ban provided travelers identify themselves—columns march in twin files along the verges so wounded-mule trains keep the center, genuinely ill troops stay behind while suspected malingerers march disarmed with double packs, and camp medics dress fresh bleeding without admitting chronic fever cases. Command periodically rounds up sutlers, camp followers, and deserters for forced labor, dispatches winged anpiel elites to recover stolen payroll coaches, and pays troopers extra for action while scrutineers check contracts that specify male recruits; Pelerines refuse to condemn common soldiers' improvised domestic bonds.",
+      "textual_mechanics": "Most Commonwealth soldiers enlist or are impressed in the south, though volunteers seek promotion or travel north for particular units while torturers face neither obligation nor conscription; survivors of shattered legions are reassigned, and recovered men lacking their unit risk arrest as deserters heading south without safe-conduct. On northern military roads—where wartime traffic overrides the peacetime uhlan ban provided travelers identify themselves—columns march along both verges while mules carry wounded men down the center, genuinely ill troops stay behind while suspected malingerers march disarmed with double packs under guard, and camp medics dress bleeding wounds without admitting unwounded, mute stragglers. Command periodically rounds up camp followers and deserters for work, dispatches winged anpiel elites after stolen payroll coaches, and pays troopers extra for action while scrutineers check contracts specifying men; Pelerines refuse to condemn common soldiers' improvised domestic bonds.",
       "refs": [
         "ns4-ch01",
         "ns4-ch03",
@@ -24164,7 +24173,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "textual_mechanics": "To end bickering between her recovering suitors Hallvard and Melito, Foila stages a storytelling contest—with Severian as judge and herself as prize, though she also claims the right to compete to keep her own hand—requiring original tales of each teller's homeland rather than Brown Book stories. Hallvard's southern Glacies tale records island customs: a landowner speaks his oral testament before a priest and kinsmen invoking the Omnipotent, a deceased wife's natal kin forfeit all property claims, and unmarried daughters receive marriage portions before sons divide the remainder. Sealers dress in tight-sewn sealskin tethered to boats by braided walrus hide, stranded seals belong to whoever first strikes them, men lost at sea are commemorated by painted hides hung in the meeting house until living memory fades, big-isle men shun unwed mothers, and mainland statutes now punish bloodguilt in place of kin vengeance.",
+      "textual_mechanics": "To end bickering between her recovering suitors Hallvard and Melito, Foila stages a storytelling contest—with Severian as judge and herself as prize, though she later claims the right to compete to keep her own hand—requiring original tales not out of books. Hallvard's southern Glacies tale records island customs: a landowner speaks his oral testament before a priest and kinsmen invoking the Omnipotent, a deceased wife's natal kin forfeit all property claims, and unmarried daughters receive marriage portions before sons divide the remainder. Sealers dress in tight-sewn sealskin tethered to boats by braided walrus hide, stranded seals belong to whoever first strikes them, men lost at sea are commemorated by painted hides hung in the meeting house until living memory fades, big-isle men shun unwed mothers, and mainland statutes now punish bloodguilt in place of kin vengeance.",
       "refs": [
         "ns4-ch06",
         "ns4-ch07",
@@ -24193,7 +24202,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "textual_mechanics": "Foila's tale depicts remote pampas armigers holding earthen-walled estates as feudatories under regional lieges such as the Liege of Pascua, keeping their choicest destriers while trading lesser stock at distant ports, binding condemned wrongdoers in rawhide at desert stakes, and preparing grand weddings over days of pit-digging, cattle slaughter, and long rides. An armiger's daughter may wear a fine gold brow circlet, risks remaining unwed past her twentieth year, and carries her father's estate to her husband; pampas warriors duel with sword in the right hand and long knife in the left. In mountain passes, sensible riders dismount to cross narrow rope-and-bamboo bridges where a four-legged mount cannot turn around mid-span, trace an aerial Sign against spirits that have forgotten their creator, distrust empyrean powers that rebuke human haste, and know that shape-changers—like thoughts—hold form only when named truly or watched closely, yet bind themselves to fulfill a true namer's wish.",
+      "textual_mechanics": "Foila's tale depicts remote pampas armigers holding earthen-walled estates as feudatories under regional lieges such as the Liege of Pascua, keeping their choicest destriers while selling the best of their surplus at distant ports, binding condemned wrongdoers in rawhide at remote stakes, and preparing grand weddings over days of pit-digging, cattle slaughter, and long rides. An armiger's daughter may wear a fine gold brow circlet, risks remaining unwed past her twentieth year, and carries her father's estate to her husband; pampas warriors duel with sword in the right hand and long knife in the left. In mountain passes, sensible riders dismount to cross narrow rope-and-bamboo bridges where a four-legged mount cannot turn around mid-span, trace an aerial Sign against spirits that have forgotten their creator, distrust empyrean powers that rebuke human haste, and hold that shape-changers—like thoughts—will not change once made prisoner, while spirits named truly grant their namer's wish.",
       "refs": [
         "ns4-ch13"
       ],
@@ -24615,7 +24624,7 @@
       "id": "sys-ls4-talus-manufacture-and-law",
       "name": "Talus Foundry Metallurgy, Welding, Debt Law, and Legal Status",
       "category": "economy",
-      "textual_mechanics": "Viron's talus works casts heavy parts in starch-bound sand cores, hammers steel plate where cast iron proves brittle, joins large frames with blinding blue welding arcs, and trains apprentices for years; legally a talus is a bonded debtor owing cost plus fifteen percent rather than owned chattel, works naturally as a fighter and guard with individual spirit, and carries a loyalty refund guarantee.",
+      "textual_mechanics": "Viron's talus works casts heavy parts in sand with starch-bound cores, uses steel plate where cast iron proves brittle, joins large plates with blinding blue welding fire, and trains workers for years; legally a talus owes manufacture cost plus fifteen percent rather than being owned, naturally guards and fights with individual spirit, and carries a loyalty refund guarantee.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -24630,7 +24639,7 @@
       "id": "sys-ls4-theology-enlightenment-and-devils",
       "name": "Whorl Theology, Multiple Enlightenments, and Sacred Windows",
       "category": "theology",
-      "textual_mechanics": "Vironese theology teaches that the true manteion is the worshipping congregation, permits repeated divine enlightenments, distinguishes humble prayer from warlockery, links Kypris's pure love toward unity with the Outsider, requires a Sacred Window and gammadion tool to define a manteion, binds solemn oaths upon Pas's cross, warns that carnal knowledge clouds vision of the gods, and holds that devils' malice ruins even the wicked.",
+      "textual_mechanics": "Silk learns that the true manteion is the worshipping congregation, multiple enlightenments occur though untaught at the schola, Kypris's love tends toward unity with the Outsider, a manteion requires a Sacred Window, oaths bind on Pas's cross, carnal knowledge clouds divine vision, and devils ruin even the wicked.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -24732,7 +24741,7 @@
       "id": "sys-ls4-whorl-solar-climate-and-physics",
       "name": "Long Sun Shade, Whorl Cooling Failure, and Short Sun Cosmology",
       "category": "cosmology",
-      "textual_mechanics": "The Long Sun runs between East Pole Pylon and West Pole under rotating shade measured against Shadeup; seepage and collapsed shiprock block cooling airflow so heat builds, forcing Mainframe to manage rain and risk full solar shutdown whose high-energy restart ignites trees, while outside the Whorl stars serve as short suns of other worlds and rising Green drives tides and storms on Blue.",
+      "textual_mechanics": "The Long Sun runs between East Pole Pylon and West Pole under rotating shade measured against Shadeup; seepage and collapsed shiprock block cooling airflow so heat builds, forcing Mainframe to make winter and risk full solar shutdown whose high-energy restart ignites trees, while outside the Whorl stars serve as short suns of other worlds and rising Green drives tides and storms on Blue.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -24774,7 +24783,7 @@
       "work_ids": [
         "calde-of-the-long-sun"
       ],
-      "textual_mechanics": "Vironese liturgy honors Pas, Echidna, and their seven offspring—Scylla, Molpe, Thelxiepeia, Phaea, Sphigx, Tartaros, and Hierax—alongside Kypris and minor deities such as Thetis, crediting Scylla with founding Viron and its Chapter as a parody of an older state religion. Prolocutor Quetzal discloses that these gods are finite ghosts who entailed power in life and can be destroyed like an unaging antique vase, with Pas slain by his family and no god able to reverse death. In Silk's reflections, Pas's voided cross differs from the arithmetic addition cross traced by augurs, mortals count as adopted children of the gods, theodaimony denies that devils impersonate gods without risking absorption, magic belongs to Thelxiepeia—whom the Outsider says would succeed a slain Kypris as love goddess—and Silk infers higher outer whorls beyond schola denial.",
+      "textual_mechanics": "Vironese liturgy honors Pas, Echidna, and their seven offspring—Scylla, Molpe, Thelxiepeia, Phaea, Sphigx, Tartaros, and Hierax—alongside Kypris and minor deities such as Thetis, crediting Scylla with founding Viron and its Chapter as a parody of an older state religion. Prolocutor Quetzal discloses that these gods are finite ghosts who entailed power in life and can be destroyed like an unaging antique vase, with Pas slain by his family and no god able to reverse death. In Silk's reflections, Pas's voided cross differs from the arithmetic addition cross traced by augurs, mortals count as adopted children of the gods, theodaimony denies that devils impersonate gods without risking absorption, magic belongs to Thelxiepeia—whom Silk muses would succeed a slain Kypris as love goddess—and Silk infers higher outer whorls beyond schola denial.",
       "refs": [
         "ls3-ch02",
         "ls3-ch03",
@@ -24849,7 +24858,7 @@
       "work_ids": [
         "calde-of-the-long-sun"
       ],
-      "textual_mechanics": "Every Viron quarter holds an anointed augur trained at the schola to tend Sacred Windows—skills also applied to repairing chems—drawn in part from Palace message pages or from families fulfilling wedding vows to Echidna, while chems are barred from becoming augurs. The Writings depict Thetis steering yearly day-boats of youths past Scylla to choose augurs, who wear black robes that conceal bloodstains, remain bound by vows until released by the Prolocutor, are barred from boxing or wearing swords (though a walking cane is proper), and owe a sacred obligation to aid the wounded and dying during civil strife. Palace prothonotaries file records, sacrifice one daily squab, and shrive one another; clergy count as sacred persons traditionally spared execution, yet wartime shootings drive fearful augurs into lay clothing.",
+      "textual_mechanics": "Every Viron quarter holds an anointed augur trained at the schola to tend Sacred Windows—skills also applied to repairing chems—drawn in part from Palace message pages or from families fulfilling wedding vows to Echidna, while chems cannot become augurs. The Writings depict Thetis steering yearly day-boats of youths past Scylla to choose augurs, who wear black robes that conceal bloodstains, remain bound by vows until released by the Prolocutor, are barred from fighting or wearing swords (though a walking cane is proper), and owe a sacred obligation to aid the wounded and dying during civil strife. Palace prothonotaries file records, sacrifice one daily squab, and shrive one another; clergy count as sacred persons traditionally spared execution, yet wartime shootings drive fearful augurs into lay clothing.",
       "refs": [
         "ls3-ch01",
         "ls3-ch02",
@@ -25337,6 +25346,20 @@
         "ss3-ch13"
       ],
       "locator": "Return, Ch. 1, p. 20; Return, Ch. 2, p. 41; Return, Ch. 6, pp. 110–128; Return, Ch. 13, p. 262"
+    },
+    {
+      "id": "sys-viron-burse",
+      "name": "The Burse",
+      "category": "economy",
+      "work_ids": [
+        "exodus-from-the-long-sun"
+      ],
+      "textual_mechanics": "The Chapter's treasury funds, separate from the fisc; Quetzal empties the burse and takes hundreds of cards out of it, entrusting them to Remora before they pass to the sleepers at the landers.",
+      "refs": [
+        "ls4-ch16",
+        "ls4-my-defense"
+      ],
+      "locator": "Exodus, Ch. 16; Exodus, My Defense"
     }
   ],
   "lenses": [
@@ -25805,7 +25828,7 @@
       "thread_ids": [
         "ep-thecla-autarch-bleed"
       ],
-      "note": "Swallowing suspended living-cell fluid beside the crashed flier implants prior Autarchs, leaking kitchen-boy memories into Severian’s narration.",
+      "note": "Swallowing the Autarch's suspended pharmacon with his living forebrain cells inside the Ascian prison tent implants prior Autarchs, leaking kitchen-boy memories into Severian's narration.",
       "locator": "NS4 Ch. 25, Ch. 29–31, Ch. 34",
       "refs": [
         "ns4-ch25",
@@ -25963,7 +25986,7 @@
       "thread_ids": [
         "ep-rose-inside-marble"
       ],
-      "note": "Installing dead Rose’s hand, ears, and memory-cards makes Rose speak through Marble, calling Blood her son on Blue and Viron.",
+      "note": "Installing dead Rose’s hands, ears, and processor causes Rose to speak through Marble, calling Blood her son in Viron and speaking again on Blue.",
       "locator": "LS1 Ch. 1; LS2 Ch. 11; LS3 Ch. 4, Ch. 10; SS1 Ch. 3",
       "refs": [
         "ls1-ch01",
@@ -26082,7 +26105,7 @@
       "thread_ids": [
         "ep-inhumi-blood-imprint"
       ],
-      "note": "Krait’s secret proves inhumi spawn gain intellect solely from human blood, absorbing memories like Salica’s while mirroring human ethics.",
+      "note": "Krait’s secret reveals that inhumi spawn gain intellect by drinking sapient blood, taking minds like Sinew’s while reflecting the nature of their prey.",
       "locator": "SS1 Ch. 9; SS2 Ch. 9, Ch. 20, Ch. 23; SS3 Ch. 15",
       "refs": [
         "ss1-ch09",
@@ -26349,7 +26372,7 @@
       "thread_ids": [
         "ep-starship-archaic-veil"
       ],
-      "note": "Hyacinth’s crimson-gemmed azoth travels across three worlds to SilkHorn, while Pas’s detachable voided cross tests failing temple cables. In Return to the Whorl Horn recalls Blood's azoth notching the hidden blade of the ruined sword-stick at the Caldé's Palace.",
+      "note": "Hyacinth's crimson-gemmed azoth passes via Silk and Mint to SilkHorn and travels from the Whorl to Blue, while Pas's detachable voided cross tests failing temple cables. In Return to the Whorl Horn recalls Blood's azoth notching the sword-stick's hidden blade at the Caldé's Palace.",
       "locator": "LS1 Ch. 4, Ch. 8; LS3 Ch. 3; SS3 Ch. 16, Ch. 20; Return, Ch. 8, p. 160",
       "refs": [
         "ls1-ch04",
@@ -27266,7 +27289,7 @@
         "shadow-of-the-torturer"
       ],
       "certainty": "canonical",
-      "note": "Anachronistic twin-engined winged aircraft glimpsed humming above the Jungle Garden canopy instead of the glass conservatory roof.",
+      "note": "Anachronistic three-engined winged aircraft glimpsed humming above the Jungle Garden canopy instead of the glass conservatory roof.",
       "refs": [
         "ns1-ch21"
       ],
@@ -28281,7 +28304,7 @@
         "nightside-the-long-sun"
       ],
       "certainty": "canonical",
-      "note": "Cheap colored pictures of smiling eight-armed Scylla kept by Auk in his boarded-up Orilla shop and barren room, alongside the sculpted effigy of Scylla standing before Blood's villa.",
+      "note": "Cheap colored picture of smiling eight-armed Scylla kept by Auk in his boarded-up Orilla shop, alongside the sculpted effigy of Scylla standing before Blood's villa.",
       "entity_ids": [
         "scylla",
         "auk",
@@ -28681,7 +28704,7 @@
         "on-blues-waters",
         "return-to-the-whorl"
       ],
-      "note": "Sword whose faint tapping Horn hears as blind Pig walks away through ruined Sun Street in his Ch. 9 dream. In Return to the Whorl blind Pig taps his way through Endroad, Viron, Blood's villa, and the sacristy with this heavy sword in a brass-tipped leather scabbard taken from a dead attacker.",
+      "note": "Sword whose faint tapping Horn hears as blind Pig leaves ruined Sun Street in his Ch. 9 dream. In Return to the Whorl blind Pig taps through Endroad, Viron, Blood's villa, and the sacristy with this heavy sword in a brass-tipped leather scabbard taken from a dead man.",
       "entity_ids": [
         "pig",
         "silkhorn"
@@ -29335,7 +29358,7 @@
       "work_ids": [
         "lake-of-the-long-sun"
       ],
-      "note": "Personal keepsakes, manuscripts, and story-linked objects across the volume: Silk's wind-up dancing-couple music box, Horn's grandfather's blue-coated wooden marionette, Mamelta's remembered patio ball, the elderly man's salvaged artificial leg, Maytera Rose's unused flute, Mint's chipped bowl, Marble's Scylla pamphlet, Mucor's Palustrian surgical report, Incus's torn and disguised letters to Fulmar, Chenille's torn black dress discarded at Scylla's shrine, Oreb's shed feather and burnt cage wood, and the smashed sellaria table.",
+      "note": "Personal keepsakes, manuscripts, and story-linked objects across the volume: Silk's wind-up dancing-couple music box, Horn's blue-coated wooden marionette, Mamelta's remembered patio ball, the elderly man's salvaged artificial leg, Maytera Rose's unused flute, Mint's chipped bowl, Marble's Scylla pamphlet, Mucor's Palustrian surgical report, Incus's torn and disguised letters to Fulmar, Chenille's torn black dress discarded on the Pilgrims' Way, Oreb's shed feather and burnt cage wood, and the smashed sellaria table.",
       "entity_ids": [
         "patera-silk",
         "horn",
@@ -29854,7 +29877,7 @@
       "work_ids": [
         "claw-of-the-conciliator"
       ],
-      "note": "Towering unspotted black warhorse Vodalus rode secretly into Saltus; Severian cuts it loose from the inn stable to ride to the mine, loses it there, and receives it back after the alzabo feast until House Absolute praetorians seize it.",
+      "note": "Towering black warhorse Vodalus rode into Saltus; Severian cuts it loose from the inn stable to ride to the mine, where it breaks loose, before Vodalus supplies an unspotted black destrier in Ch. 12.",
       "entity_ids": [
         "vodalus",
         "severian"
@@ -31123,7 +31146,7 @@
       "work_ids": [
         "claw-of-the-conciliator"
       ],
-      "note": "Mirror-vanishing fish recalled from Domnina's experiment and Chatelaine Lelia's frantic hairless gray rats, both remembered by Severian when Hethor's apparition strikes the antechamber.",
+      "note": "Mirror-vanishing fish recalled from Domnina's experiment and Chatelaine Lelia's frantic hairless gray rats, both remembered by Severian when Hethor is thrust into the antechamber.",
       "entity_ids": [
         "domnina",
         "chatelaine-lelia",
@@ -31192,7 +31215,7 @@
       "work_ids": [
         "claw-of-the-conciliator"
       ],
-      "note": "Three thick sticks charred at one end to defend against blood-bats by night, kindled with the flint, steel, and tinder from Dorcas's baggage beside River Cephissus.",
+      "note": "Three thick sticks charred at one end to threaten wild beasts for Jolenta, kindled with the flint, steel, and tinder from Dorcas's baggage beside River Cephissus.",
       "entity_ids": [
         "severian",
         "dorcas"
@@ -31245,7 +31268,7 @@
       "work_ids": [
         "urth-of-the-new-sun"
       ],
-      "note": "Energy pistol adjusted to lowest power to weld the lead coffer and sear Gunnie in darkness, later fired at high power against mutinous jibers until emptied and cast away in space.",
+      "note": "Energy pistol set to lowest power to weld the lead coffer and sear Idas's hired hand in darkness, later fired at high power against a mutinous jiber, found empty, and cast away in space.",
       "entity_ids": [
         "severian"
       ],
@@ -31917,7 +31940,7 @@
       "work_ids": [
         "urth-of-the-new-sun"
       ],
-      "note": "Corroded poisoned blade left beside the revived Secret House assassin and driven through Empress Valeria into Severian during the Flood.",
+      "note": "Venom-daubed batardeau with a corroded steel hilt found across the dead Secret House assassin's palm, gripped upon his revival, and later driven through Autarch Valeria into Severian during the Flood.",
       "entity_ids": [
         "secret-house-assassin",
         "valeria",
@@ -32114,7 +32137,7 @@
       "work_ids": [
         "lake-of-the-long-sun"
       ],
-      "note": "Prancing Civil Guard mount ridden by Captain Serval out of Limna; during the storm-swept floater ambush, the terrified horse screams, rears, and knocks Silk and wounded Doctor Crane to the road.",
+      "note": "Prancing Civil Guard mount ridden by Captain Serval out of Limna; during the storm-swept floater ambush, the terrified horse screams, rears, and knocks Silk and wounded Doctor Crane into the ditch.",
       "entity_ids": [
         "captain-serval",
         "patera-silk",
@@ -32206,7 +32229,7 @@
       "id": "item-sl-natrium-bullets",
       "name": "Natrium Explosive Bullets ('Bullets of Power')",
       "category": "weapon",
-      "note": "Oily silver-gray metallic slugs wrapped in a soaked cloth inside a sealed canister supplied by Baldanders to Lake Diuturna's shore folk; launched over water they skip in fiery blasts of steam, and Severian's diving splash detonates the open stock, wrecking Zambdas's reed boat.",
+      "note": "Oily silver-gray metallic slugs wrapped in an oiled rag inside a metal canister supplied by Baldanders to Lake Diuturna's shore folk; launched over water they skip in fiery blasts of steam, and Severian's diving splash detonates the open stock, wrecking Zambdas's reed boat.",
       "entity_ids": [
         "baldanders",
         "zambdas",
@@ -32962,7 +32985,7 @@
       "id": "item-sl-typhon-food-cupboard",
       "name": "Mount Typhon Smoky-Glass Food Cupboard",
       "category": "device",
-      "note": "Thick smoky crystal wall cabinet inside the right-eye chamber preserving motionless loaves and exotic dishes across ages, from which Typhon withholds bread to extort Severian's kneeling oath.",
+      "note": "Thick smoky crystal wall cabinet inside the cranial chamber preserving motionless loaves and exotic dishes across ages, from which Typhon withholds food to extort Severian's kneeling oath.",
       "entity_ids": [
         "typhon",
         "severian"
@@ -33059,7 +33082,7 @@
       "id": "item-sl-ducks-nest-wine-glass",
       "name": "Duck's Nest Wine Bottle and Shattered Glass",
       "category": "provision",
-      "note": "Bottle of strong free red wine carried upstairs from the Duck's Nest common room; after drinking a quarter-glass, fevered Dorcas hurls the glass out the window so Severian will not drink after her.",
+      "note": "Bottle of strong free red wine carried upstairs from the Duck's Nest common room; after drinking a quarter-glass, ill Dorcas hurls the glass out the window so Severian will not drink after her.",
       "entity_ids": [
         "dorcas",
         "severian"
@@ -33158,7 +33181,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "note": "Lanyard-strapped falchion lying beside the dead soldier Miles in the northern woods; Severian claims it for defense while keeping watch over the body, hesitates to keep it after Miles wakes, and finally sheaths it back on Miles before reaching the military camps.",
+      "note": "Lanyard-strapped falchion beside the dead soldier Miles in the northern woods; Severian claims it for defense by the body, starts to return it then keeps it just before Miles wakes, and later sheaths it back in Miles's scabbard.",
       "entity_ids": [
         "miles",
         "severian"
@@ -33326,7 +33349,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "note": "Slender ceremonial ebony rod too light for combat carried at the hilltop bivouac, pain and infection medicines administered to wounded Severian overnight, and the sidearm the Autarch lays across his thighs beneath the flier's control panel before their aerial duel.",
+      "note": "Slender ceremonial ebony rod too light for combat carried at the hilltop bivouac, pain and infection medicines given wounded Severian overnight, and the pistol the Autarch draws from beneath the flier's control panel and lays across his thighs during their tense flight.",
       "entity_ids": [
         "old-autarch",
         "severian"
@@ -33527,7 +33550,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "note": "Large, heavily cracked antique map dug out by the old castellan showing the Citadel's curtain wall intact alongside unfamiliar tower names and vanished towers, guiding Severian's subterranean descent toward the Atrium of Time.",
+      "note": "Large, heavily cracked antique map dug out by the castellan showing the Citadel's curtain wall intact alongside unfamiliar tower names and vanished towers, failing to help Severian locate the Atrium of Time.",
       "entity_ids": [
         "severian",
         "citadel-castellan"
@@ -33649,7 +33672,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "note": "Mind-reading thinking engine aboard the vessel summoned by Father Inire—comparable to the ancient machines Cyriaca described—which reads Severian's memories to generate and sustain the aquastors of Master Malrubius and Triskele.",
+      "note": "Mind-reading thinking engine aboard the Hierodule vessel—comparable to the ancient machines Cyriaca described—which reads Severian's memories to generate and sustain the aquastors of Master Malrubius and Triskele.",
       "entity_ids": [
         "master-malrubius-aquastor",
         "severian"
@@ -33792,7 +33815,7 @@
       "work_ids": [
         "citadel-of-the-autarch"
       ],
-      "note": "Candle Severian lights inside his boyhood mausoleum before Dr. Talos enters, together with the firebox he accidentally leaves behind in the necropolis, triggering the Flag Tower drawer search that uncovers the silver pistol.",
+      "note": "Candle Severian lights inside his boyhood mausoleum while retrieving Vodalus's coin, together with the firebox he leaves behind in the mausoleum, triggering the Flag Tower drawer search that uncovers the silver pistol.",
       "entity_ids": [
         "severian",
         "dr-talos"
@@ -34413,7 +34436,7 @@
       "id": "item-ls4-remoras-gammadion",
       "name": "Patera Remora's Amethyst Gold Gammadion",
       "category": "relic",
-      "note": "Gold voided cross of Pas set with amethysts worn by Patera Remora that disassembles as a Sacred Window tool and anchors Spider's solemn oath.",
+      "note": "Gold voided cross of Pas set with amethysts worn by Patera Remora that disassembles as a Sacred Window tool and anchors Maytera Mint's solemn oath.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -34496,7 +34519,7 @@
       "id": "item-ls4-sabas-airship-command-gear",
       "name": "General Saba's Navigation, Command, and Personal Gear",
       "category": "tool",
-      "note": "Speaking tube, tether rope, navigation charts, Saba's protractor, written gondola order, riding crop, footlocker, coffee cup, military cap, and gem-hilted sword of honor aboard General Saba's airship.",
+      "note": "General Saba's airship gear and personal items, including the speaking tube, tether rope, navigation charts, protractor, written gondola order, riding crop, footlocker, Caldé's Palace coffee cup, military cap, and gem-hilted sword of honor.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -34531,7 +34554,7 @@
       "id": "item-ls4-chem-proxies-bodies-and-burials",
       "name": "Chem Proxies, Slain Bodies, and Tunnel Burial Gear",
       "category": "body",
-      "note": "Councillor Loris's black-velvet chem proxy and Potto's felled chem body at Blood's villa, Patera Incus's chem repair gadget, inoperable Sergeant Sand's body, slain Blood, Patera Jerboa, Guan, and Sewellel, plus Spider's polymer burial sheeting rolls, long-handled spade, burial paper slips, and Guan's and Hyrax's clasp knives.",
+      "note": "Councillor Loris's black-velvet chem proxy and Potto's felled chem body at Blood's villa, Patera Incus's chem repair gadget, inoperable Sergeant Sand's body, deceased Patera Jerboa, slain Blood, Guan, and Sewellel, plus Spider's polymer sheeting rolls, long-handled spade, burial slips, and Guan's and Hyrax's clasp knives.",
       "work_ids": [
         "exodus-from-the-long-sun"
       ],
@@ -35188,7 +35211,7 @@
       "work_ids": [
         "return-to-the-whorl"
       ],
-      "note": "Heavy knobbed wooden staff given to Horn by the Endroad farmer to fend off night creatures—which he carries through Old Viron and remembers as his staff—paired with the stout fallen branch he uses as a walking stick upon waking wounded on Lizard and the stick Onorifica claimed he could make speak.",
+      "note": "Heavy knobbed wooden staff taken from the attacking Endroad farmer—which Horn carries through Old Viron—paired with the fallen branch he uses as a walking stick near Endroad in the Whorl and the stick Hide says Onorifica thought he could make speak.",
       "certainty": "canonical",
       "refs": [
         "ss3-ch01",
@@ -35289,7 +35312,7 @@
       "work_ids": [
         "return-to-the-whorl"
       ],
-      "note": "Two genuine Viron currency cards unlocked by Capsicum from her cabinet as payment, Marrow's affectionate letter kept from their youth, Calf's sealed message delivered via Weasel, and Capsicum's heavy black walking stick and lace-trimmed handkerchief.",
+      "note": "Two genuine Viron currency cards unlocked by Capsicum from her cabinet as a gift, Marrow's affectionate bequest letter, Calf's sealed note delivered via Weasel, and Capsicum's heavy black walking stick and lace-trimmed handkerchief.",
       "certainty": "canonical",
       "refs": [
         "ss3-ch13"
@@ -35932,7 +35955,7 @@
       "work_ids": [
         "urth-of-the-new-sun"
       ],
-      "note": "Yellow burn salve and spare tube dispensed to Gunnie by the ship's infirmary after her powerhouse electrical burn, which she applies to Severian's seared right arm—explaining why Zak sought her out to nurse him.",
+      "note": "Yellow burn salve and spare tube dispensed to Gunnie by the ship's infirmary after the pistol burn she blamed on a powerhouse arc, which she applies to Severian's seared arm.",
       "entity_ids": [
         "burgundofara",
         "severian",
