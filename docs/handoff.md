@@ -36,6 +36,14 @@ The best visual companions to these books that anybody has made: every fact read
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`. By the owner’s decision the three older books join it as soon as their pictures are accepted, before their chapters are read again.
 
+## Takeover summary for the next agent
+
+- **All non-Malazan Stage 0–3 research is 100% complete** (`coldfire`, `wizard-knight`, `pirate-freedom`, `sorcerers-house`, `dracula`, `wuthering-heights`, `war-worlds`, and all 12 volumes of `solar-cycle`). Zero Stage 0–3 research jobs remain open outside `malazan`, and `0` active leases exist on any non-Malazan group.
+- **Do not touch `malazan` without owner confirmation:** another agent is actively working on the 31-volume Malazan corpus in parallel. Leave `sources/malazan*`, `data/malazan*`, and all `malazan` DAG jobs untouched until the owner directs otherwise.
+- **Why `data/` sheets are currently behind `sources/`:** by owner instruction, full site publish builds and sheet regeneration were skipped so tokens stayed focused on research, cold review, and revisions. Consequently, `sources/{war-worlds,dracula,wuthering-heights,solar-cycle}/*.json` hold 3,000+ blind-verified prose/fact revisions that have not yet been regenerated into `data/`. **Regenerate sheets from `sources/` before running `make test`, `make verify`, or publishing.**
+- **Solar Cycle track structure (`sources/solar-cycle/chronology.json`):** the 58 multi-chapter macro `sc-*` arc-summary events remain on the 4 canonical timeline tracks (`urth-commonwealth`, `tzadkiel-ushas`, `whorl`, `blue-green`) required by `sheets/solar-cycle-timeline.json` and `tools/generators/solar-cycle/timeline.js`, while the 1,662 fine-grained single-scene events live on 4 matching `*-scenes` tracks (`urth-commonwealth-scenes`, `tzadkiel-ushas-scenes`, `whorl-scenes`, `blue-green-scenes`). Keep this separation when designing Stage 4–5 Solar Cycle sheets so macro arcs and scene-level chronologies stay monotonic and collision-free.
+- **Push policy:** all work is committed locally on `main` in both repositories. Do **not** push without explicit owner authorization (`wt push mythograph/main`).
+
 ## Recent viewer & research-sharing updates (completed)
 
 - Responsive non-clipping visual selection navigation bar implemented (replaces overflowing top bar on narrower screens).
@@ -44,7 +52,16 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 
 ## Checks run and remaining on this state
 
-Verified passing on the current state: `check-sources.js --facts` with `0 errors, 0 warnings` for `war-worlds`, `dracula`, `wuthering-heights`, and `solar-cycle` (with all 4 groups at 100% `CLAIMS CHECK PASSED` across 54,592 newly verified claims and 12/12 Solar Cycle `FACTS CHECK PASSED`), `tests/war-worlds.test.js` (`7/7` pass), full public leakage scan (`check_leakage.py --all`, 7,863 files, 28.6M words, 0 leaks), and all 397 corpus unit tests. **Not run (by owner request to prioritize research over publish builds):** sheet regeneration into `data/` from the updated `sources/`, full `make test` (the 7 failures in `sources.test.js` / `timeline` / `preview` reflect un-regenerated `data/` sheets still holding pre-revision text), full site publish build (`BOOKS=all`), browser screenshot checks, and `lint-canon.js`. Regenerate sheets before running `make verify` or publishing.
+Verified passing on the current state:
+- `node tools/check-sources.js --facts --group <g>` -> **`0 errors, 0 warnings`** for `war-worlds`, `dracula`, `wuthering-heights`, and `solar-cycle` (`17,039` records, `320/320` units cited).
+- Stage 3 blind claims & facts gates (100% pass across **54,592** newly verified claims): `war-worlds` (`2,318/2,318`, `2/2` `look`), `dracula` (`3,843/3,843`), `wuthering-heights` (`2,780/2,780`), and `solar-cycle` (`45,651/45,651` across `328/328` homes, `12/12` `FACTS CHECK PASSED`).
+- `node --test tests/war-worlds.test.js` -> **`7/7` pass** (`sources/war-worlds/chronology.json` events sorted by `story_order` with `ev-epilogue` last).
+- Full public leakage scan across all files (`7,863` files, `28.6M` words, `0` leaks) and all `397/397` corpus unit tests.
+
+**Not run (intentionally skipped per owner instruction to skip publish builds):**
+- Sheet regeneration into `data/` (`node tools/generators/war-worlds.js`, `dracula.js`, `wuthering-heights.js`, `solar-cycle.js`).
+- Full `make test` (currently reports 7 failures across `sources.test.js`, `timeline`, `review`, and `preview.py` strictly because `data/` still contains pre-revision sheet text).
+- Full site build (`BOOKS=all`), browser screenshot checks (`make browser-checks`), and `lint-canon.js`.
 
 ## Next steps, in order
 
@@ -52,11 +69,12 @@ Each step names the hands it needs. `any`, `careful` and `eyes` are explained in
 
 | | Step | For | Size | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Finish [The War of the Worlds](#the-war-of-the-worlds) and put it on the site | eyes | 5 sheets | `check-verdicts.js --group war-worlds` says 5 of 5 |
-| 2 | [Small mends](#small-mends) on accepted sheets, whenever a painter has time | eyes | 5 short lists | each mend has its short look by a judge |
-| 3 | Choose, draw and judge the Solar Cycle (Stages 0–3 research complete) | eyes | about 10 to 14 sheets | the group is on the site |
-| 4 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
-| 5 | Finish Malazan cross-volume resolution (`v18`–`v22`, `v24`–`v32`), remaining Stage 2 checks, Stage 3 sources/claims, and Stage 4–7 sheets | careful, then eyes | 14 volumes left to resolve; 31 available for sources/sheets | independently judged claims and accepted sheets |
+| 1 | Regenerate `data/` sheets for `war-worlds`, `dracula`, `wuthering-heights`, and `solar-cycle` from updated `sources/`, then run `make test` and `node tools/check-verdicts.js` (accepted sheets whose visible text changed need a short `--mend` judge look) | careful / eyes | 4 groups | `make test` green and updated `data/` matches `sources/` |
+| 2 | Finish [The War of the Worlds](#the-war-of-the-worlds) and put it on the site | eyes | 5 sheets | `check-verdicts.js --group war-worlds` says 5 of 5 and `data/site.json` includes `war-worlds` |
+| 3 | [Small mends](#small-mends) on accepted `dracula` and `wuthering-heights` sheets | eyes | 5 short lists | each mend has its short look by a judge |
+| 4 | Choose, draw and judge the Solar Cycle (Stages 0–3 research 100% complete; Stage 4 `choose` is `1 ready`); keep canonical non-speculative maps + per-character-group itineraries as the first visual layer ahead of speculative sheets | eyes | about 10 to 14 sheets | `solar-cycle` sheets accepted and on the site |
+| 5 | Second review from cold: process, tools, and every book on the site | careful and eyes, none of whom made them | | its findings are repaired or listed here |
+| 6 | Finish Malazan cross-volume resolution (`v18`–`v22`, `v24`–`v32`), remaining Stage 2 checks, Stage 3 sources/claims, and Stage 4–7 sheets (handled separately by another agent — check with owner before touching) | careful, then eyes | 14 volumes left to resolve; 31 available for sources/sheets | independently judged claims and accepted sheets |
 
 ## How to begin
 
