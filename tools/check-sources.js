@@ -494,6 +494,7 @@ function checkWords(g, report) {
 
 function checkOrder(g, report) {
   const volumes = g.manifest.volumes;
+  if (volumes.length && volumes.every((v) => v.locator_mode === "unavailable")) report.fail("manifest: no available volume");
   for (const key of ["order", "story_order"]) {
     if (volumes.map((v) => v[key]).sort((a, b) => a - b).some((n, i) => n !== i + 1)) report.fail(`manifest: ${key} of the volumes must count 1 to ${volumes.length}`);
   }
@@ -595,7 +596,13 @@ function checkEvidence(g, opts, report) {
 
   for (const v of unitCoverage(g)) {
     if (opts.work && !namesVolume(opts.work, v.work_id)) continue;
-    const kinds = new Map(g.byId.volumes.get(v.work_id).units.map((u) => [u.unit, u.kind]));
+    const volume = g.byId.volumes.get(v.work_id);
+    if (volume.locator_mode === "unavailable") {
+      if (v.units.length) report.fail(`manifest ${v.work_id}: an unavailable volume cannot list units`);
+      if (opts.work) report.fail(`manifest ${v.work_id}: this volume is unavailable`);
+      continue;
+    }
+    const kinds = new Map(volume.units.map((u) => [u.unit, u.kind]));
     const story = v.units.filter((u) => kinds.get(u.unit) !== "paratext");
     const open = story.filter((u) => !u.cited_in.length);
     report.counts.units += story.length;

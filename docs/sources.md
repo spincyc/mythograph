@@ -45,6 +45,8 @@ Use `--facts` while a group has no sheets yet, or while they are being drawn.
 
 A road on a map has a `basis`. `text` means the book uses the name. `real` means the road is real and the book does not name it. `editor` means the label was made for the map.
 
+When the primary text of a volume is missing, keep its place in both orders. Give it `locator_mode` of `unavailable` and an empty `units` list. It supplies no citations and contributes nothing to chapter coverage. A check of that volume alone reports the gap.
+
 Nothing here may hold a coordinate, a colour, a path or a size, also not in `ext`. Real places may have `real_geo`, a latitude and longitude.
 
 A heading or legend that is printed on a map and is no name of a place stands in `wording.captions` of its sheet, such as `title-far-shore`. `wording.volumes` says which volume first tells each caption, and `wording.tells` which record it speaks of, so that a click opens the stop, the place or the note: `{ "one-night": "wk-k-disiri-manhood" }`.

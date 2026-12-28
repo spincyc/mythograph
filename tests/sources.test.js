@@ -218,6 +218,22 @@ test("a step back in time, a full citation list and a few such reasons are hones
   for (const group of groups) assert.deepEqual(checkSources({ group, generate: false }).errors.filter((e) => /allow|break the rule|share the/.test(e)), [], group);
 });
 
+test("a missing book keeps its number and supplies no chapters", (t) => {
+  const c = copy(t);
+  c.source("manifest", (d) => {
+    const n = d.volumes.length + 1;
+    d.volumes.push({ work_id: "absent", title: "Absent", author: "A. Author", edition: "First", order: n, story_order: n, locator_mode: "unavailable", units: [] });
+  });
+  assert.deepEqual(c.check({ facts: true }).errors, []);
+  assert.match(c.check({ facts: true, work: "absent" }).errors.join("\n"), /this volume is unavailable/);
+  c.source("manifest", (d) => (d.volumes.at(-1).locator_mode = "chapter"));
+  assert.match(c.check({ facts: true }).errors.join("\n"), /absent: records cite 0 of 0 units/);
+  c.source("manifest", (d) => (d.volumes[0].locator_mode = "unavailable"));
+  assert.match(c.check({ facts: true }).errors.join("\n"), /an unavailable volume cannot list units/);
+  c.source("manifest", (d) => d.volumes.forEach((v) => (v.locator_mode = "unavailable")));
+  assert.match(c.check({ facts: true }).errors.join("\n"), /no available volume/);
+});
+
 test("before there are sheets the facts are checked alone, and one volume at a time", (t) => {
   const c = copy(t);
   fs.rmSync(c.dataDir, { recursive: true });
