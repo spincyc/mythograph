@@ -1,90 +1,206 @@
 [
-  { "from": "Horsell Common", "to": "Maybury Hill", "via": [[120,736]], "mode": "land" },
-  { "from": "Weybridge", "to": "Walton", "via": [[206,658]], "mode": "land" },
-  { "from": "Shepperton Lock", "to": "Wimbledon Common", "via": [[236,690], [322,674], [396,608]], "mode": "land" },
-  { "from": "Ottershaw", "to": "Horsell Common", "via": [[139,701], [136,715]], "mode": "land" },
-  { "from": "Horsell Common", "to": "Woking", "via": [[107,737]], "mode": "land" },
-  { "from": "Woking", "to": "Maybury Hill", "via": [[119,752]], "mode": "land" },
+  { "from": "Ottershaw", "to": "Horsell Common", "mode": "land", "via": [[141.5,672.6]] },
+  { "from": "Horsell Common", "to": "Woking", "mode": "land", "via": [[133.8,697.2]] },
+  { "from": "Woking", "to": "Maybury Hill", "mode": "land", "via": [[139.6,704.9]] },
   {
     "from": "Maybury Hill",
     "to": "Leatherhead",
-    "via": [[157,767], [172,778], [228,784], [277,794]],
-    "mode": "land"
+    "mode": "land",
+    "directed": true,
+    "via": [[172,714.4], [209,722], [247,722.9]]
   },
-  { "from": "Leatherhead", "to": "Pyrford", "via": [[289,813], [227,800], [172,765]], "mode": "land" },
-  { "from": "Pyrford", "to": "Maybury Hill", "via": [[138,743]], "mode": "land" },
-  { "from": "Maybury Hill", "to": "Byfleet", "via": [[155,743]], "mode": "land" },
-  { "from": "Byfleet", "to": "Weybridge", "via": [[186,700]], "mode": "land" },
-  { "from": "Weybridge", "to": "Shepperton Lock", "via": [[184,663]], "mode": "land" },
-  { "from": "Shepperton Lock", "to": "Walton", "via": [[204,664]], "mode": "river" },
-  { "from": "Walton", "to": "Halliford", "via": [[219,638]], "mode": "land" },
-  { "from": "Halliford", "to": "Sunbury", "via": [[213,626]], "mode": "land" },
-  { "from": "Sunbury", "to": "Hampton Court", "via": [[262,624]], "mode": "land" },
-  { "from": "Hampton Court", "to": "Richmond", "via": [[304,596], [316,552]], "mode": "land" },
-  { "from": "Richmond", "to": "Kew", "via": [[350,498]], "mode": "land" },
-  { "from": "Kew", "to": "East Sheen", "via": [[366,496]], "mode": "land" },
-  { "from": "East Sheen", "to": "Wimbledon Common", "via": [[402,540]], "mode": "land" },
-  { "from": "Wimbledon Common", "to": "Putney Hill", "via": [[431,566]], "mode": "land" },
-  { "from": "Putney Hill", "to": "Fulham", "via": [[452,516]], "mode": "land" },
-  { "from": "Fulham", "to": "South Kensington", "via": [[486,462]], "mode": "land" },
-  { "from": "South Kensington", "to": "Hyde Park", "via": [[512,431]], "mode": "land" },
-  { "from": "Hyde Park", "to": "Regent’s Park", "via": [[520,392]], "mode": "land" },
-  { "from": "Regent’s Park", "to": "Primrose Hill", "via": [[522,359]], "mode": "land" },
-  { "from": "Primrose Hill", "to": "St. John’s Wood", "via": [[509,355]], "mode": "land" },
-  { "from": "St. John’s Wood", "to": "Waterloo Station", "via": [[536,396]], "mode": "land" },
+  {
+    "from": "Leatherhead",
+    "to": "Pyrford",
+    "mode": "land",
+    "directed": true,
+    "via": [[240.4,724.9], [196.7,718.2], [179.5,710.6]]
+  },
+  { "from": "Pyrford", "to": "Maybury Hill", "mode": "land", "directed": true, "via": [[156.7,697.4]] },
+  { "from": "Maybury Hill", "to": "Byfleet", "mode": "land", "via": [[166.8,689.3]] },
+  { "from": "Byfleet", "to": "Weybridge", "mode": "land", "via": [[192.9,661.2]] },
+  { "from": "Weybridge", "to": "Shepperton Lock", "mode": "land", "via": [[199.5,639.1]] },
+  {
+    "from": "Shepperton Lock",
+    "to": "Walton",
+    "mode": "river",
+    "directed": true,
+    "via": [[211.9,627.9], [222.3,628.9]]
+  },
+  { "from": "Walton", "to": "Halliford", "mode": "land", "directed": true, "via": [[223.3,622.7]] },
+  { "from": "Halliford", "to": "Sunbury", "mode": "land", "directed": true, "via": [[221.1,613.7]] },
+  { "from": "Sunbury", "to": "Hampton Court", "mode": "land", "directed": true, "via": [[249.9,611.8]] },
+  {
+    "from": "Hampton Court",
+    "to": "Richmond",
+    "mode": "land",
+    "directed": true,
+    "via": [[285,584.3], [291.7,564.3]]
+  },
+  { "from": "Richmond", "to": "Kew", "mode": "land", "directed": true, "via": [[302.1,541.5]] },
+  { "from": "Kew", "to": "East Sheen", "mode": "land", "via": [[313.5,540.6]] },
+  { "from": "East Sheen", "to": "Wimbledon Common", "mode": "land", "directed": true, "via": [[329.7,565.3]] },
+  { "from": "Wimbledon Common", "to": "Putney Hill", "mode": "land", "via": [[344.9,578]] },
+  { "from": "Putney Hill", "to": "Fulham", "mode": "land", "directed": true, "via": [[357.2,551]] },
+  { "from": "Fulham", "to": "South Kensington", "mode": "land", "directed": true, "via": [[374.3,525.4]] },
+  { "from": "South Kensington", "to": "Hyde Park", "mode": "land", "directed": true, "via": [[385.2,507.4]] },
+  { "from": "Hyde Park", "to": "Regent’s Park", "mode": "land", "directed": true, "via": [[391.4,487.4]] },
+  { "from": "Regent’s Park", "to": "Primrose Hill", "mode": "land", "directed": true, "via": [[392.7,470.6]] },
+  { "from": "Primrose Hill", "to": "St. John’s Wood", "mode": "land", "directed": true, "via": [[386.9,469.5]] },
+  {
+    "from": "St. John’s Wood",
+    "to": "Waterloo Station",
+    "mode": "land",
+    "directed": true,
+    "via": [[398.1,486.4], [415.2,496.9]]
+  },
   {
     "from": "Waterloo Station",
     "to": "Byfleet",
-    "via": [[522,494], [440,590], [300,680], [214,716]],
-    "mode": "land"
+    "mode": "land",
+    "directed": true,
+    "via": [
+      [416.2,525.1], [386.9,546.3], [366.3,589.9], [353.8,602.8], [305.1,620.7], [278.8,636.3], [252.7,639.4],
+      [204.8,655]
+    ]
   },
-  { "from": "Waterloo Station", "to": "Fleet Street", "via": [[585,414]], "mode": "land" },
-  { "from": "Fleet Street", "to": "Regent’s Park", "via": [[556,382]], "mode": "land" },
-  { "from": "Regent’s Park", "to": "Chalk Farm", "via": [[527,356]], "mode": "land" },
+  { "from": "Waterloo Station", "to": "Fleet Street", "mode": "land", "via": [[424.7,498.8]] },
+  { "from": "Fleet Street", "to": "Regent’s Park", "mode": "land", "via": [[414.2,482.6]] },
+  { "from": "Regent’s Park", "to": "Chalk Farm", "mode": "land", "directed": true, "via": [[395.3,468.5]] },
   {
     "from": "Chalk Farm",
     "to": "Edgware",
-    "via": [[505,341], [485,350], [464,331], [435,293], [404,253]],
-    "mode": "land"
+    "mode": "land",
+    "directed": true,
+    "via": [[376.2,444.6], [348.7,421.8], [329.7,404.7]]
   },
-  { "from": "Edgware", "to": "High Barnet", "via": [[399,206], [430,186]], "mode": "land" },
-  { "from": "High Barnet", "to": "Chipping Barnet", "via": [[460,160]], "mode": "land" },
-  { "from": "Chipping Barnet", "to": "East Barnet", "via": [[483,167]], "mode": "land" },
+  { "from": "Edgware", "to": "High Barnet", "mode": "land", "directed": true, "via": [[331.6,372.4], [344.8,358.2]] },
+  { "from": "High Barnet", "to": "Chipping Barnet", "mode": "land", "directed": true, "via": [[359.8,345.9]] },
+  { "from": "Chipping Barnet", "to": "East Barnet", "mode": "land", "directed": true, "via": [[374.1,347]] },
   {
     "from": "East Barnet",
     "to": "Chipping Ongar",
+    "mode": "land",
+    "directed": true,
     "via": [
-      [498,166], [502,171], [509,173], [535,171], [548,163], [573,159], [618,170], [619,155], [641,157], [631,156],
-      [639,127], [643,124], [679,126], [706,141], [732,149], [770,121], [786,116], [801,119], [811,110], [824,112],
-      [859,135]
-    ],
-    "mode": "land"
+      [388,356.1], [403.2,353.6], [422.9,343.4], [453.7,348.5], [455.1,337.4], [462.7,337.1], [473.7,309.8],
+      [498.7,307.4], [515.8,316.8], [533.8,319.3], [570.1,286.6], [585.5,278.4], [598.5,277.4], [610.6,265.4],
+      [622.7,263.6], [636.1,268.1], [644,275.5]
+    ]
   },
   {
     "from": "Chipping Ongar",
     "to": "Chelmsford",
-    "via": [[859,135], [895,150], [941,148], [947,153], [947,150], [953,150], [967,160], [968,150]],
-    "mode": "land"
+    "mode": "land",
+    "directed": true,
+    "via": [[688.8,278.9], [753.2,256.6], [760,259.1], [760.6,255.9], [770.1,252.3], [788,257.2], [794.7,244.5]]
   },
   {
     "from": "Chelmsford",
     "to": "Tillingham",
+    "mode": "land",
+    "directed": true,
     "via": [
-      [997,186], [998,183], [1006,187], [1007,184], [1029,195], [1058,235], [1073,247], [1083,265], [1096,264],
-      [1111,270], [1109,259]
-    ],
-    "mode": "land"
+      [806.7,247.3], [804.3,253.7], [825.5,271.4], [828.9,270.8], [829.3,267.8], [843.2,267.5], [847,262.6],
+      [866.1,262.4], [872.8,265], [884.3,263.2], [904.4,272.7], [912.6,281.8], [919.9,285.1], [925.1,293.8],
+      [937.8,292.8], [937.9,296.4], [943.6,295.5], [950.2,300], [955.3,298.7], [962.9,309.7], [969.8,308.8],
+      [971.4,314], [1007,304.7], [1050.9,301.2], [1054.6,297.9], [1053.5,287.9]
+    ]
   },
-  { "from": "Tillingham", "to": "Blackwater Estuary", "via": [[1117,243]], "mode": "land" },
-  { "from": "Blackwater Estuary", "to": "Ostend", "via": [[1180,330], [1250,470]], "mode": "sea" },
-  { "from": "Halliford", "to": "Regent’s Park", "via": [[300,500], [430,420]], "mode": "land" },
-  { "from": "Regent’s Park", "to": "High Barnet", "via": [[500,280], [470,210]], "mode": "land" },
-  { "from": "High Barnet", "to": "Wimbledon", "via": [[420,280], [420,450]], "mode": "land" },
-  { "from": "Wimbledon", "to": "The balloon", "via": [[680,706], [900,776]], "mode": "land" },
-  { "from": "Horsell Common", "to": "Golf Links by Byfleet", "via": [[124,722]], "mode": "land" },
-  { "from": "Golf Links by Byfleet", "to": "Pyrford", "via": [[141,731]], "mode": "land" },
-  { "from": "Pyrford", "to": "Bushey Park", "via": [[220,690]], "mode": "land" },
-  { "from": "Bushey Park", "to": "East Sheen", "via": [[355,566]], "mode": "land" },
-  { "from": "East Sheen", "to": "Wimbledon", "via": [[417,558]], "mode": "land" },
-  { "from": "Wimbledon", "to": "Primrose Hill", "via": [[500,470]], "mode": "land" }
+  { "from": "Tillingham", "to": "Blackwater Estuary", "mode": "land", "directed": true, "via": [[1085.9,257.5]] },
+  {
+    "from": "Blackwater Estuary",
+    "to": "Ostend",
+    "mode": "sea",
+    "directed": true,
+    "via": [[1142.9,239.4], [1175.2,275.5], [1277.8,296.4]]
+  },
+  { "from": "Horsell Common", "to": "Maybury Hill", "mode": "land", "directed": true, "via": [[143.4,694.4]] },
+  { "from": "Weybridge", "to": "Walton", "mode": "land", "directed": true, "via": [[212.8,638.4]] },
+  {
+    "from": "Shepperton Lock",
+    "to": "Wimbledon Common",
+    "directed": true,
+    "break": "Lost in the steam at Shepperton Lock, he slips south past Walton across the fields before turning back north; the narrator meets him over two weeks later on Wimbledon Common."
+  },
+  {
+    "from": "Halliford",
+    "to": "Regent’s Park",
+    "mode": "land",
+    "directed": true,
+    "names": ["The ink"],
+    "via": [[275.5,551], [342,508.3]]
+  },
+  {
+    "from": "Regent’s Park",
+    "to": "High Barnet",
+    "mode": "land",
+    "directed": true,
+    "names": ["The ink"],
+    "via": [[373.3,410.4]]
+  },
+  {
+    "from": "High Barnet",
+    "to": "Wimbledon",
+    "mode": "land",
+    "directed": true,
+    "names": ["The ink"],
+    "via": [[369.6,454.1], [371.5,527.3], [363.8,558.6]]
+  },
+  {
+    "from": "Wimbledon",
+    "to": "Halliford",
+    "mode": "land",
+    "directed": true,
+    "names": ["The ink"],
+    "via": [[294.5,606.1]]
+  },
+  {
+    "from": "Horsell Common",
+    "to": "Golf Links by Byfleet",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[147.9,681.3]]
+  },
+  {
+    "from": "Golf Links by Byfleet",
+    "to": "Pyrford",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[162.4,687.2]]
+  },
+  {
+    "from": "Pyrford",
+    "to": "Bushey Park",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[218.5,650.8]]
+  },
+  {
+    "from": "Bushey Park",
+    "to": "East Sheen",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[301.2,571.9]]
+  },
+  {
+    "from": "East Sheen",
+    "to": "Wimbledon",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[344.8,570]]
+  },
+  {
+    "from": "Wimbledon",
+    "to": "Primrose Hill",
+    "mode": "land",
+    "directed": true,
+    "names": ["Seven stars"],
+    "via": [[377.2,528.2]]
+  }
 ]

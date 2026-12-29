@@ -57,7 +57,10 @@ function river() {
 // ---- his way ----
 // Every street of it is a real street. 
 // Over the bridge of the Serpentine and through Hyde Park to the Marble Arch he goes by the paths.
-const WAY = { park: [[1018, 359], [1005, 361.5], [997, 364], [989, 372.5], [930, 378], [868, 382], [809, 384]], south: outline(G.south).slice(0, -3), north: outline(G.north), back: outline(G.back).slice(1) };
+// Round the sharp perspective hairpin at St. Edmund's Terrace (~1118, 584) so the way sweeps smoothly into the climb.
+const backRaw = outline(G.back).slice(1);
+const backSmooth = [...backRaw.slice(0, -3), ...K.smooth([backRaw[backRaw.length - 3], [1156, 568], [1142, 579], [1156, 588], [1202, 594], backRaw[backRaw.length - 1]], 10, false)];
+const WAY = { park: [[1018, 359], [1005, 361.5], [997, 364], [989, 372.5], [930, 378], [868, 382], [809, 384]], south: outline(G.south).slice(0, -3), north: outline(G.north), back: backSmooth };
 const samples = [WAY.north, WAY.back].flatMap((p) => p.slice(1).flatMap(([x, y], i) => { const [a, b] = p[i], n = Math.max(1, Math.round(Math.hypot(x - a, y - b) / 2.5)); return times(n, (k) => [a + ((x - a) * k) / n, b + ((y - b) * k) / n]); }));
 const hides = (pts) => samples.some(([x, y]) => inside(pts, x, y));
 

@@ -48,8 +48,8 @@ function week() {
   const sunday = group(f(box(458, 794, 76, 90), "#8397a5"), f(box(464, 800, 64, 84), "#2f2622"), f([[464, 800], [472, 800], [470, 884], [464, 884]], "#7d3a35"), f([[528, 800], [520, 800], [522, 884], [528, 884]], "#7d3a35"), f(box(454, 790, 84, 6), "#c6d3d9"), small("catherine-earnshaw", { state: "last", x: 486, y: 886, high: 66 }), small("heathcliff", { state: "returned", x: 508, y: 886, high: 74, flip: true }), f(P.circle(497, 850, 3.6, 7), "#e8cdb4"), S.larks([[448, 776, 0.8], [546, 780, 0.7]]));
   // Monday, soon after sunrise: he leans against an old ash-tree, his hair soaked with dew (Ch. 16, ¶7).
   const monday = group(f(P.circle(566, 842, 13, 12), "#f0d0a8", true), l([[640, 890], [638, 850], [644, 812], [638, 770]], 15, "#2c2a2c", [1, 0.6]), l([[641, 826], [622, 800], [600, 790], [584, 772]], 6, "#2c2a2c", [1, 0.3]), l([[642, 812], [656, 790], [664, 768]], 5, "#2c2a2c", [1, 0.3]), P.strokes([[[610, 794], [602, 774]], [[622, 802], [618, 776]], [[594, 782], [578, 784]], [[654, 792], [670, 784]], [[640, 786], [626, 766]]], 3, "#2c2a2c"), stand("heathcliff", 614, 66, { state: "returned", pose: "bowed" }));
-  // Friday: tenants and servants, and her husband behind them (Ch. 16, ¶20).
-  const friday = group(f([[752, at(760)], [756, 872], [784, 872], [790, at(784)]], "#5b4331", true), [702, 734].map((x, i) => stand("joseph", x, 56, { pose: "bear", hat: null, change: { hair: i ? "chestnut" : "grey", style: "short", wear: { coat: { tint: i ? "#3b3a40" : "#4a4238" } } } })), f([[686, 832], [692, 826], [744, 825], [752, 830], [744, 838], [692, 839]], "#4a3020"), f([[688, 831], [693, 826], [744, 825], [750, 829]], "#7a5638"), stand("edgar-linton", 676, 58, { pose: "bowed", change: { wear: { coat: { tint: "#23262c", vest: "#3a3f47" } } } }));
+  // Friday: tenants and servants, and her husband behind them (Ch. 16, ¶20). The coffin rests on their shoulders, with their heads seen in front of it.
+  const friday = group(f([[752, at(760)], [756, 872], [784, 872], [790, at(784)]], "#5b4331", true), f([[688, 840], [694, 834], [746, 833], [754, 838], [746, 846], [694, 847]], "#4a3020"), f([[690, 839], [695, 834], [746, 833], [752, 837]], "#7a5638"), [702, 734].map((x, i) => stand("joseph", x, 56, { pose: "bear", hat: null, change: { hair: i ? "chestnut" : "grey", style: "short", wear: { coat: { tint: i ? "#3b3a40" : "#4a4238" } } } })), stand("edgar-linton", 676, 58, { pose: "bowed", change: { wear: { coat: { tint: "#23262c", vest: "#3a3f47" } } } }));
   // The same evening, alone, in the snow (Ch. 29, ¶18).
   const evening = group(f([[806, at(806)], [812, 868], [822, 862], [834, 866], [842, at(838)]], "#4b372a", true), f([[858, at(860)], [866, 877], [892, 877], [900, at(896)], [890, 890], [866, 890]], "#0d0b0e", true), stand("heathcliff", 856, 62, { state: "snow", pose: "dig" }), W.spade(878, 860, 34, -50));
   // The same night. The house is cut open: he stands in the snow before the window, and inside are Hindley with his pistol and
@@ -67,20 +67,25 @@ function week() {
 }
 
 // ---- how he takes both houses ----
-// The lands lie as at rest, with the shadow on them, and at each step stands the paper or the person that gives him the next one.
+// Each step reveals only its own scene: the shadow lies on the Heights from 1784, reaches down onto the Grange only from
+// September 1801, and lifts in spring 1802 when Hareton and Cathy walk into 1803.
+const P_TOUR = "tour-property-capture";
+const P_HE = ["ev-23", "ev-24", "ev-30", "ev-31", "ev-33"].map((e) => `${P_TOUR}/${e}`);
+const P_GRANGE = ["ev-31", "ev-33"].map((e) => `${P_TOUR}/${e}`);
 function deeds() {
   // A mortgage on every yard, and a child lifted on to the table (Ch. 17, ¶88, 93).
   const debt = group(paper(850, 812, 27, 36, -8), f(box(908, 780, 28, 4), "#7a5638"), f(box(911, 784, 3, 20), "#5a3d27"), f(box(930, 784, 3, 20), "#5a3d27"), small("hareton-earnshaw", { state: "child", x: 921, y: 781, high: 38, flip: true, change: { age: 1 } }));
   // A son for Isabella, and so an heir for the Grange (Ch. 16, ¶2; Ch. 17, ¶67).
   const heir = group(small("isabella-linton", { x: 968, y: 890, high: 48, flip: true }), f([[950, 866], [956, 861], [964, 863], [964, 869], [956, 872]], "#e9e4d6", true), f(P.circle(953, 864, 3.2, 7), "#e8c9ae"));
-  // He turns the key and puts it in his pocket. In a few days she is married (Ch. 27, ¶36; Ch. 28, ¶8).
+  // He turns the key and puts it in his pocket. In a few days she is married (Ch. 27, ¶36; Ch. 28, ¶8). The key stands in a lock beside them.
   const key = (x, y, s, turn) => K.place(group(f(P.joined([P.circle(0, 0, 7, 10), P.circle(0, 0, 3.4, 8)]), "#d5dbdf"), f(box(6, -1.6, 24, 3.2), "#d5dbdf"), f(box(22, 1, 3, 6), "#d5dbdf"), f(box(27, 1, 3, 7), "#d5dbdf")), x, y, { scale: s, turn });
-  const wedding = group(small("linton-heathcliff", { state: "cousin", x: 1052, y: 890, high: 46 }), small("cathy-linton", { state: "rose", x: 1070, y: 890, high: 48, flip: true, hat: null }), key(1046, 836, 0.95, 8));
+  const lock = group(f(box(1018, 850, 18, 34), "#3a281d"), f(box(1020, 852, 14, 30), "#523a29"), f(P.circle(1027, 864, 3.4, 9), "#120d0b"), f([[1025.4, 865], [1028.6, 865], [1030, 875], [1024, 875]], "#120d0b"), key(1027, 847, 0.78, 90));
+  const wedding = group(lock, small("linton-heathcliff", { state: "cousin", x: 1054, y: 890, high: 46 }), small("cathy-linton", { state: "rose", x: 1072, y: 890, high: 48, flip: true, hat: null }));
   // The lawyer has sold himself (Ch. 28, ¶36).
   const late = group(small("kenneth", { x: 1156, y: 890, high: 50, pose: "walk", change: { hat: "round", hatTint: { mid: "#2b2a30", dark: "#17161a" }, wear: { coat: { tint: "#34363d", vest: "#7d7a6a" } } } }), f([[1167, 868], [1181, 868], [1181, 879], [1167, 879]], "#6b4327"), paper(1136, 862, 15, 19, 10));
   // A boy who can hardly hold the pen (Ch. 30, ¶20).
   const will = group(f(box(1246, 868, 34, 4), "#7a5638"), f(box(1249, 872, 3, 20), "#5a3d27"), f(box(1274, 872, 3, 20), "#5a3d27"), small("linton-heathcliff", { state: "cousin", x: 1236, y: 890, high: 46, pose: "ride" }), paper(1262, 868, 13, 17, 14), f(P.circle(1275, 854, 9, 9), "#6b3a22", true), f(P.flame(1275, 858, 4, 10), "#fbd68a", true), f(box(1273.6, 858, 2.8, 10), "#e6dcc8"));
-  return group(G.land(), debt, heir, wedding, late, will, W.pair());
+  return group(belongs(HOUSES, G.plots()), belongs(P_HE, G.shadowBody(), G.owner()), belongs(P_GRANGE, G.shadowArm()), at(P_TOUR, "ev-23", debt), at(P_TOUR, "ev-24", heir), at(P_TOUR, "ev-30", wedding), at(P_TOUR, "ev-31", late), at(P_TOUR, "ev-33", will), at(P_TOUR, "ev-37", W.pair()));
 }
 
 // ---- in the order in which Lockwood hears it, and by the weather ----
@@ -89,10 +94,10 @@ const hand = () => { const panel = (x, y, w, h) => group(f(box(x, y, w, h), "#12
   small("lockwood", { pose: "point", x: 1196, y: 655, high: 92, flip: true, hat: null, change: { wear: { shirt: { vest: "#e6dfcf", w: 1 } } } }), l([[1172, 526], [1173.6, 550], [1171, 577]], 6.4, "#b9c9d2", [0.9, 0.7]), [[[1168, 581], [1165.4, 587], [1166, 593]], [[1170, 583], [1168.4, 590], [1169, 596]], [[1172, 583], [1171.6, 590], [1172, 596]], [[1174, 582], [1174.6, 588], [1174, 593.4]], [[1174.4, 577], [1178, 581], [1178.4, 586]]].map((p) => l(p, 2.2, "#eef5f7", [1, 0.8])), f(P.circle(1171, 580, 4.8, 9), "#eef5f7", true)); };
 // They take the dairywoman's cloak and scamper on the moor under it (Ch. 3, ¶15).
 const cloak = () => group(stage(120, 246, 462, ["#28313a", "#3d4a54", "#5b6972", "#7c8a90"], "#54503c", 7), who("heathcliff", 172, 50, { state: "boy", pose: "run" }), who("catherine-earnshaw", 196, 48, { state: "grey", pose: "run" }), S.slant(128, 238, 480, 622, 34, 1.7, "#dbe4e9", 27, -8, 22));
-// "I went, through wind and rain", for the doctor and the parson (Ch. 5, ¶9).
-const errand = () => group(stage(120, 246, 462, ["#1f2833", "#313d49", "#4a5863", "#6d7b85"], "#54503c", 5), S.streak(160, 498, 30, 5, "#55636f"), S.streak(214, 520, 26, 4, "#66747f"), who("nelly-dean", 176, 58, { pose: "run", change: { wear: { cloak: { tint: "#8a4a3a" } } } }), S.slant(130, 238, 484, 626, 38, 1.8, "#dbe4e9", 28, -20, 12));
-// A bright, frosty day; he has given notice and rides away (Ch. 31, ¶2-41).
-const leaving = () => group(stage(1204, 1290, 476, ["#6f97b3", "#97b8c9", "#bdd2da", "#e3ebea"], "#eef3f4", 9), pony(1250, on(1250), 54, { tint: "bay", rider: small("lockwood", { pose: "ride", high: 92, y: -32 }) }));
+// "I went, through wind and rain", for the doctor and the parson (Ch. 5, ¶9). Nelly is twenty here.
+const errand = () => group(stage(120, 246, 462, ["#1f2833", "#313d49", "#4a5863", "#6d7b85"], "#54503c", 5), S.streak(160, 498, 30, 5, "#55636f"), S.streak(214, 520, 26, 4, "#66747f"), who("nelly-dean", 176, 58, { state: "young", pose: "run", change: { wear: { cloak: { tint: "#8a4a3a" } } } }), S.slant(130, 238, 484, 626, 38, 1.8, "#dbe4e9", 28, -20, 12));
+// A bright, frosty day in January 1802; he has given notice and rides away between November 1801 and Spring 1802 (Ch. 31, ¶2-41).
+const leaving = () => group(stage(1158, 1244, 476, ["#6f97b3", "#97b8c9", "#bdd2da", "#e3ebea"], "#eef3f4", 9), pony(1202, on(1202), 54, { tint: "bay", rider: small("lockwood", { pose: "ride", high: 92, y: -32 }) }));
 // "threw it back, and bent out, careless of the frosty air" (Ch. 12, ¶41).
 const bent = () => K.place(group(f(box(712, 566, 40, 76), "#5c7080"), f(box(708, 562, 48, 5), "#a2b4bf"), f(box(717, 572, 30, 62), "#6b3a22"), f(box(717, 572, 30, 24), "#8c4d2a"), small("catherine-earnshaw", { state: "last", x: 732, y: 648, high: 66, pose: "bowed", flip: true, change: { wear: { gown: { tint: "#ddd6c8" } } } }), f(box(712, 620, 40, 26), "#5c7080"), f(box(708, 617, 48, 5), "#a2b4bf")), -54, 0);
 // Sixteen, out for the nests of the moor-game, and there stands Heathcliff (Ch. 21, ¶7-14).
@@ -104,4 +109,4 @@ const lost = () => group(stage(1284, 1392, 446, ["#12161d", "#212833", "#363f4a"
 const at = (tour, event, ...parts) => belongs(`${tour}/${event}`, ...parts);
 const hidden = () => group(at("tour-three-moons", "ev-51", master()), belongs(WEEK, week()), at("tour-frame-vs-history", "ev-35", hand()), at("tour-frame-vs-history", "ev-07", cloak()), at("tour-frame-vs-history", "ev-36", leaving()),
   at("tour-weather", "ev-06", errand()), at("tour-weather", "ev-17", bent()), at("tour-weather", "ev-27", birthday()), at("tour-weather", "ev-45", lost()));
-module.exports = { MOONS, WEEK, HOUSES, HEARD, WEATHER, hidden, deeds: () => belongs(HOUSES, deeds()) };
+module.exports = { MOONS, WEEK, HOUSES, HEARD, WEATHER, hidden, deeds };

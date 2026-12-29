@@ -31,45 +31,50 @@ const EVENTS = {
   "ev-shovel-escape": day(181, 1204, 632, 20, { size: LARGE }),
   "ev-demeter-sails": day(187, 1212, 860, 14),
   "ev-tall-man-aboard": day(198, 936, 902, 14),
-  "ev-mate-overboard": day(215.97, 622, 904, 14),
-  "ev-captain-at-wheel": day(216.8, 520, 904, 14),
-  "ev-demeter-wreck": day(219, 430, 904, 12),
-  "ev-lucy-cliff": day(223.06, 322, 904, 18),
-  "ev-boxes-rail-london": day(229, 218, 904, 13),
-  "ev-harker-wedding": day(236, 142, 890, 10),
+  "ev-mate-overboard": day(215.97, 706, 904, 14),
+  "ev-captain-at-wheel": day(216.8, 598, 904, 14),
+  "ev-demeter-wreck": day(219, 502, 904, 12),
+  "ev-lucy-cliff": day(223.06, 386, 904, 18),
+  "ev-boxes-rail-london": day(229, 256, 904, 13),
+  "ev-harker-wedding": day(236, 146, 890, 10),
   "ev-transfusion-1": day(250, 120, 632, 9),
   "ev-transfusion-2": day(253, 178, 632, 9),
   "ev-transfusion-3": day(256, 248, 632, 12),
   "ev-wolf-mrs-westenra": day(260, 324, 632, 11),
   "ev-transfusion-4": day(261, 388, 632, 9),
   "ev-lucy-dies": day(263, 374, 504, 12),
-  "ev-piccadilly-sighting": day(265, 482, 585, 11),
-  "ev-lucy-walks": day(271.9, 524, 364, 18),
+  "ev-piccadilly-sighting": day(265, 458, 574, 11),
+  "ev-lucy-walks": day(271.9, 490, 360, 16),
   "ev-lucy-staked": day(272.5, 502, 496, 14),
   "ev-manifold-reunion": day(273, 402, 336, 14),
   "ev-fire-and-blood": day(276, 336, 321, 9),
-  "ev-carfax-29": day(274, 98, 470, 30),
-  "ev-sweep-49": day(276.4, 100, 328, 24, { size: LARGE }),
-  "ev-czarina-escape": day(277, 292, 254, 12),
-  "ev-orient-varna": day(285, 398, 234, 14),
+  "ev-carfax-29": day(274, 168, 474, 18),
+  "ev-sweep-49": day(276.4, 190, 304, 24, { size: 18 }),
+  "ev-czarina-escape": day(277, 140, 334, 10),
+  "ev-orient-varna": day(285, 408, 234, 14),
   "ev-galatz-bypass": day(301, 706, 200, 14),
   "ev-szgany-dawn": day(308.95, 812, 216, 16),
-  "ev-ring-in-snow": day(308.9, 886, 370, 24),
+  "ev-ring-in-snow": day(308.2, 886, 370, 24),
   "ev-borgo-sunset": day(310, 866, 118, 12, { size: LARGE }),
-  "ev-closing-note": { on: [908, 338], x: 864, y: 308, wrap: 20, size: SIZE },
+  "ev-closing-note": { on: [908, 338], x: 884, y: 306, wrap: 12, size: SIZE },
 };
 // A thin line leads from a day to its scene where the two stand apart.
 const STEMS = {
-  "ev-lucy-walks": [[368, 442], [442, 430], [452, 404], [472, 390]], "ev-lucy-staked": [[355, 441], [452, 496]],
+  "ev-lucy-walks": [[368, 442], [428, 434], [442, 404], [452, 390]], "ev-lucy-staked": [[355, 441], [452, 496]],
   "ev-manifold-reunion": [[344, 440], [360, 430], [360, 366], [361, 355]],
-  "ev-carfax-29": [[323, 436], [298, 450], [276, 471], [172, 480]], "ev-sweep-49": [[277, 414], [262, 370], [238, 362], [182, 361], [160, 344]],
-  "ev-czarina-escape": [[273, 401], [261, 352], [261, 312], [274, 289]],
+  "ev-carfax-29": [[323, 436], [294, 440], [268, 456], [250, 476], [228, 476]], "ev-sweep-49": [[277, 414], [266, 368], [266, 308], [258, 304]],
+  "ev-czarina-escape": [[273, 401], [260, 360], [252, 344]],
   "ev-borgo-sunset": [[887, 281], [887, 230], [872, 166]],
-  "ev-lucy-cliff": [[402, 877], [396, 745], [340, 702], [298, 700]],
+  "ev-lucy-cliff": [[390, 902], [402, 877], [396, 745], [340, 702], [298, 700]],
+  "ev-harker-wedding": [[123, 856], [136, 886]],
+  "ev-boxes-rail-london": [[272, 882], [264, 902]],
+  "ev-demeter-wreck": [[490, 885], [498, 902]],
+  "ev-captain-at-wheel": [[538, 886], [548, 898], [588, 904]],
+  "ev-mate-overboard": [[556, 886], [568, 894], [696, 902]],
 };
 // Names with words left out.
 const NAMES = {
-  "ev-munich-depart": "Leaves Munich", "ev-three-sisters": "Three sisters", "ev-shovel-escape": "Shovel blow", "ev-tall-man-aboard": "A stranger aboard", "ev-carfax-29": "Carfax holds 29 boxes", "ev-sweep-49": "49 boxes cleansed", "ev-czarina-escape": "The last box sails", "ev-galatz-bypass": "Ship bypasses Varna",
+  "ev-munich-depart": "Leaves Munich", "ev-three-sisters": "Three sisters", "ev-shovel-escape": "Shovel blow", "ev-tall-man-aboard": "A stranger aboard", "ev-sweep-49": "49 boxes cleansed", "ev-czarina-escape": "The last box sails", "ev-galatz-bypass": "Ship bypasses Varna",
   "ev-transfusion-1": "Arthur", "ev-transfusion-2": "Seward", "ev-transfusion-3": "Van Helsing", "ev-transfusion-4": "Quincey", "ev-wolf-mrs-westenra": "The wolf", "ev-lucy-dies": "Lucy dies", "ev-lucy-staked": "Lucy staked", "ev-manifold-reunion": "Six unite", "ev-fire-and-blood": "Mina attacked", "ev-closing-note": "Seven years later",
 };
 // The way goes on for a few steps, to the summer seven years later.
@@ -79,9 +84,9 @@ function titles(sheet) {
   const say = sheet.wording.captions, out = {}, put = (text, x, y, size, wrap, more = {}) => { out[text] = { at: [x, y], size, kind: "plain", wrap, ...more }; };
   out[sheet.name] = { at: [424, 90], size: 50, kind: "polity" };
   put(sheet.title, 384, 128, 25, 20); put(sheet.author, 474, 128, 19, 20);
-  put(say.out, 1318, 836, 18, 12); put(say.nine, 1068, 912, 18, 14); put(say.blood, 266, 494, 18, 40); put(say.one, 584, 166, 18, 20);
-  put(say.piccadilly, 211, 224, 17, 20); put(say["mile-end"], 129, 226, 17, 20); put(say.bermondsey, 55, 226, 17, 20);
-  for (const [m, x, y] of [["may", 1300, 184], ["june", 1346, 453], ["july", 1330, 792], ["august", 672, 865], ["september", 104, 690], ["october", 352, 470], ["november", 742, 318]]) out[say[m]] = { at: [x, y], size: 17.4, kind: "tier", wrap: 12 };
+  put(say.out, 1318, 836, 18, 12); put(say.nine, 1068, 912, 18, 14); put(say.blood, 296, 496, 18, 40); put(say.one, 584, 166, 18, 20);
+  put(say.piccadilly, 311, 239, 17, 20); put(say["mile-end"], 225, 242, 17, 20); put(say.bermondsey, 149, 242, 17, 20);
+  for (const [m, x, y] of [["may", 1300, 184], ["june", 1336, 462], ["july", 1296, 804], ["august", 621, 865], ["september", 132, 706], ["october", 323, 465], ["november", 778, 314]]) out[say[m]] = { at: [x, y], size: 17.4, kind: "tier", wrap: 12 };
   return out;
 }
 

@@ -16,6 +16,7 @@ Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph,
 - **The Sorcerer’s House**, Gene Wolfe. [The Black House](https://spincyc.github.io/mythograph/#sorcerers-house) · [Who Comes Home?](https://spincyc.github.io/mythograph/#sorcerers-house-letters) · [Strangers and Kin](https://spincyc.github.io/mythograph/#sorcerers-house-genealogy) · [The Past Comes Last](https://spincyc.github.io/mythograph/#sorcerers-house-timeline) · [The River and the Far Bank](https://spincyc.github.io/mythograph/#sorcerers-house-medicine-man)
 - **Dracula**, Bram Stoker. [The Castle Cut Open](https://spincyc.github.io/mythograph/#dracula-castle) · [The Night on the Cliff](https://spincyc.github.io/mythograph/#dracula-whitby) · [There and Back](https://spincyc.github.io/mythograph/#dracula-timeline) · [The House Next Door](https://spincyc.github.io/mythograph/#dracula-dossier) · [The Race for the Sunset](https://spincyc.github.io/mythograph/#dracula)
 - **Wuthering Heights**, Emily Brontë. [Two Families and a Stranger](https://spincyc.github.io/mythograph/#wuthering-heights) · [Four Miles of Moor](https://spincyc.github.io/mythograph/#wuthering-heights-moors) · [The House on the Hill Top](https://spincyc.github.io/mythograph/#wuthering-heights-house) · [Let Me In](https://spincyc.github.io/mythograph/#wuthering-heights-window) · [Three Harvest Moons](https://spincyc.github.io/mythograph/#wuthering-heights-timeline)
+- **The War of the Worlds**, H. G. Wells. [Surrey, London, and the Coast](https://spincyc.github.io/mythograph/#war-worlds) · [One in the River, Two at Sea](https://spincyc.github.io/mythograph/#war-worlds-thunder-child) · [The House on the Edge of the Pit](https://spincyc.github.io/mythograph/#war-worlds-sheen) · [The Voice in the Empty City](https://spincyc.github.io/mythograph/#war-worlds-dead-london) · [Three Weeks under One Moon](https://spincyc.github.io/mythograph/#war-worlds-timeline)
 
 <!-- /guide -->
 
@@ -62,7 +63,7 @@ This section counts all sheets, on the site or not.
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **787 sheets** with 2,423 named regions and zones. Explore the 285 geographical sheets below, the [162 timelines](docs/chronology.md), or the [77 genealogies and 263 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **787 sheets** with 2,429 named regions and zones. Explore the 285 geographical sheets below, the [162 timelines](docs/chronology.md), or the [77 genealogies and 263 analytical diagrams](docs/representations.md).
 
 The atlas sheets contain **673 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1559 local records, including 711 geographical selections, 457 timeline selections, 117 genealogy guides and 274 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
@@ -339,7 +340,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Mysteries of Udolpho · Veil and curtains](data/udolpho/map.json) | Elevation | 1 | 3 | 2 | 0 | 0 | 18 |
 | [Under Heaven · Two forts, one cabin](data/under-heaven/map.json) | Land | 1 | 6 | 12 | 0 | 0 | 57 |
 | [War and Peace · The roads of 1812](data/war-and-peace-roads/map.json) | Land | 1 | 5 | 12 | 3 | 0 | 54 |
-| [The War of the Worlds · One Sunday apart](data/war-worlds/map.json) | Land | 1 | 0 | 7 | 0 | 0 | 24 |
+| [The War of the Worlds · One Sunday apart](data/war-worlds/map.json) | Land | 1 | 6 | 7 | 0 | 0 | 42 |
 | [The War of the Worlds · The Voice in the Empty City](data/war-worlds-dead-london/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [The War of the Worlds · Ruined House at Sheen](data/war-worlds-sheen/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [The War of the Worlds · One in the River, Two at Sea](data/war-worlds-thunder-child/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
@@ -353,7 +354,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Wuthering Heights · Three Harvest Moons](data/wuthering-heights-timeline/map.json) | Elevation | 1 | 0 | 5 | 0 | 0 | 18 |
 | [Wuthering Heights · Let Me In](data/wuthering-heights-window/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **711** | **1,641** | **9,564** | **1,346** | **1,095** | **34,470** |
+| **Total** |  | **711** | **1,647** | **9,564** | **1,346** | **1,095** | **34,488** |
 
 <!-- /guide -->
 

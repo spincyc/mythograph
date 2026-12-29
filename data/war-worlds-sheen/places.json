@@ -20,17 +20,148 @@
     "Coal cellar": { "at": [1300, 846], "size": 19.6, "kind": "warning" },
     "Pantry": { "at": [983, 536], "size": 16, "kind": "warning" },
     "All the light there is": { "at": [500, 566], "size": 17, "kind": "warning", "wrap": 10 },
-    "It touches the heel of his boot": { "at": [1172, 850], "size": 17, "kind": "warning", "wrap": 17 },
-    "Along this track the curate was dragged to the hole": { "at": [690, 850], "size": 17, "kind": "warning", "wrap": 26 },
-    "Two feet, and no farther": { "at": [905, 830], "size": 15.8, "kind": "warning", "wrap": 9 },
-    "The meat chopper hung here": { "at": [900, 388], "size": 15.6, "kind": "warning" },
-    "The pump that creaks": { "at": [1062, 556], "size": 15.8, "kind": "warning", "wrap": 10 },
-    "The fifth cylinder, thirty yards across": { "at": [112, 810], "size": 16, "kind": "warning", "wrap": 20 },
-    "Deserted, on the far edge": { "at": [300, 420], "size": 16, "kind": "warning", "wrap": 12 },
-    "Handling-machine": { "at": [238, 640], "size": 16, "kind": "warning" },
-    "Aluminium out of clay": { "at": [226, 774], "size": 15.4, "kind": "warning" },
-    "Onions, bulbs and carrots": { "at": [1306, 184], "size": 15.6, "kind": "warning" },
-    "On the fourteenth day the red weed shuts the hole": { "at": [664, 336], "size": 15.6, "kind": "warning", "wrap": 24 },
+    "It touches the heel of his boot": {
+      "at": [1172, 850],
+      "size": 17,
+      "kind": "warning",
+      "wrap": 17,
+      "of": ["sh-fifteen-days/coal-cellar", "sh-ninth-day/coal-cellar"]
+    },
+    "Along this track the curate was dragged to the hole": {
+      "at": [690, 850],
+      "size": 17,
+      "kind": "warning",
+      "wrap": 26,
+      "of": [
+        "sh-fifteen-days/curate-death", "sh-fifteen-days/coal-cellar", "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "Two feet, and no farther": {
+      "at": [905, 830],
+      "size": 15.8,
+      "kind": "warning",
+      "wrap": 9,
+      "of": [
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-fifteen-days/sheen-escape",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "The meat chopper hung here": {
+      "at": [900, 388],
+      "size": 15.6,
+      "kind": "warning",
+      "of": [
+        "sh-fifteen-days/sheen-tunnel", "sh-fifteen-days/curate-death", "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged", "sh-fifteen-days/coal-cellar", "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "The pump that creaks": {
+      "at": [1062, 556],
+      "size": 15.8,
+      "kind": "warning",
+      "wrap": 10,
+      "of": [
+        "sh-fifteen-days/sheen-watch",
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-fifteen-days/sheen-escape",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "The fifth cylinder, thirty yards across": {
+      "at": [112, 810],
+      "size": 16,
+      "kind": "warning",
+      "wrap": 20,
+      "of": [
+        "sh-fifteen-days/sheen-watch",
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "Deserted, on the far edge": {
+      "at": [300, 420],
+      "size": 16,
+      "kind": "warning",
+      "wrap": 12,
+      "of": [
+        "sh-fifteen-days/sheen-watch",
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "Handling-machine": {
+      "at": [238, 640],
+      "size": 16,
+      "kind": "warning",
+      "of": [
+        "sh-fifteen-days/sheen-watch",
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "Aluminium out of clay": {
+      "at": [226, 774],
+      "size": 15.4,
+      "kind": "warning",
+      "of": [
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
+    "Onions, bulbs and carrots": {
+      "at": [1306, 184],
+      "size": 15.6,
+      "kind": "warning",
+      "of": ["sh-fifteen-days/sheen-escape", "sh-fifteen-days/coal-cellar", "sh-ninth-day/coal-cellar"]
+    },
+    "On the fourteenth day the red weed shuts the hole": {
+      "at": [664, 336],
+      "size": 15.6,
+      "kind": "warning",
+      "wrap": 24,
+      "of": [
+        "sh-fifteen-days/sheen-tunnel",
+        "sh-fifteen-days/curate-death",
+        "sh-fifteen-days/coal-cellar",
+        "sh-fifteen-days/sheen-stillness",
+        "sh-fifteen-days/sheen-escape",
+        "sh-ninth-day/curate-death",
+        "sh-ninth-day/curate-dragged",
+        "sh-ninth-day/coal-cellar"
+      ]
+    },
     "The House on the": { "at": [1156, 227.8], "size": 29.6875, "kind": "polity" },
     "Edge of the Pit": { "at": [1156, 261], "size": 29.6875, "kind": "polity" },
     "The War of the Worlds": { "at": [1156, 283.6], "size": 14, "kind": "plain" },

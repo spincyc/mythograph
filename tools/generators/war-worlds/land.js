@@ -1,104 +1,516 @@
-// Ink on the Chart: London and the country round it from a balloon, on Monday morning, the fourth day of the war (Book I, chapter 17).
-// Names, notes, tours and citations come from sources/war-worlds through the cutaway builder. The parts of the picture are in
-//   land-eye.js      the eye in the balloon, and the real ground from land-ground.json
-//   land-country.js  sky, sea, hills, woods and rivers       land-town.js   London, the towns, the roads and the people on them
-//   land-ink.js      the Black Smoke, poured over the heights   land-acts.js   machines, stars, the ways of the brothers, ships and fires
-//   land-glass.js    the car of the balloon and the field-glass that finds the two brothers
+// Reference base map of The War of the Worlds: Victorian Surrey, London, the Thames valley,
+// and the Essex coast to the North Sea steamer crossing toward Ostend.
+// All names, notes, journeys, tours, and citations come from sources/war-worlds/ by id.
+// The resting plate renders strictly the timeless geographic reference layer (real Ordnance
+// Survey coast, rivers, rolling downs, pine woods, London's organic Victorian extent, parks,
+// railways, and roads); every character journey and guided tour layers dynamically in the reader.
 "use strict";
 
 const path = require("node:path");
-const { cutawaySheet, writeCutaway } = require("../../kit/sheets/cutaway");
-const { sheetWords } = require("../../kit/source");
-const { weigh } = require("../../kit/write");
 const K = require("../../kit/shapes");
 const P = require("../../kit/paths");
 const M = require("../../kit/map");
-const { getGroup, resolveSheetDir, writeStage } = require("./common");
-const E = require("./land-eye");
-const G = require("./land-country");
-const T = require("./land-town");
-const I = require("./land-ink");
-const A = require("./land-acts");
-const F = require("./land-glass");
+const { weigh, writeJSON: writeText } = require("../../kit/write");
+const { sheetWords, tagSheet } = require("../../kit/source");
+const {
+  getGroup, scopeFilter, resolveSheetDir, writeStage, buildSourceIndex, sheetBooks, sheetTours,
+} = require("./common");
+const G = require("./land-geo");
 
+const { group, round, dist } = K;
+const { facet, pen } = P;
 const SHEET = "war-worlds";
-const RING = { narrator: "#ffffff", brother: "#ffb52e" };
+const PAPER = "#f6ebd0", INK = "#2e241b", SEA_MARK = "#214b5c";
 
-// From the ground up. When a tour is chosen the plate steps back, and what it tells of keeps its colour.
-// A person owns nothing here: the reader draws no line for a journey that owns a part, and the painted ways end on Monday.
-function scene({ ink, stars, spot }) {
-  const shores = G.shore(), water = G.sea(shores), town = T.london(), machines = A.machines(), ways = A.ways(spot), car = F.car(), glass = F.fieldGlass();
-  const found = (at, tint) => K.group(P.facet(A.annulus(...at, 10.4, 5.4), "#1d1712"), P.facet(A.annulus(...at, 9.4, 6.4), tint));
-  return K.group(
-    G.land(), G.woods(), T.towns(), town.body, town.roofs, town.green, G.sky(), water.ground, water.light, water.isles, G.rivers(F.clear), town.water, town.streets,
-    K.belongs(ink, T.roads(), T.crowds().part), A.traffic(), A.fires(),
-    K.belongs(ink, I.ink().part, A.steam(machines.spots)),
-    K.belongs(ink, ways.narrator), K.belongs(ink, ways.brother),
-    K.belongs(ink, machines.part, machines.glints), K.belongs(stars, A.stars()),
-    K.belongs(ink, found(spot("halliford"), RING.narrator)), K.belongs(ink, found(spot("high-barnet"), RING.brother)),
-    car.body, glass.under, K.belongs(ink, F.halliford()), K.belongs(ink, F.barnet()), glass.over,
+// Off-sheet eastern sea edge marker for Ostend, on the exact ESE steamer bearing (109.5 deg) from Off the Blackwater.
+const OSTEND_AT = [1344, 335];
+
+// Title plaque in the open SE Kent margin (zero coasts, zero zoom-1 roads, zero story stops).
+const TITLE_BOX = [948, 754, 336, 166];
+const COMPASS_AT = [1282, 496];
+
+// Rich, distinct dynamic route tints for single-character journeys and guided tours.
+const TINT = {
+  narrator: "#a82424",
+  "narrator-brother": "#1c5496",
+  artilleryman: "#a85512",
+  curate: "#6a327c",
+  "mrs-elphinstone": "#0e6c75",
+};
+const TOUR_TINT = {
+  "ww-ink": "#3b3248",
+  "ww-stars": "#1f7a3e",
+};
+
+// Resting vs zoomed settlement hierarchy.
+// Resting places (minZoom omitted) carry major: true (14.8u crisp typography) and well-spaced labels.
+// Horsell Common fits cleanly to the left of its pin (clear of L&SWR and Golf Links by Byfleet at all zooms).
+const REST = {
+  "horsell-common": { offset: [-11, 3], kind: "city" },
+  leatherhead: { offset: [11, 5], kind: "city" },
+  halliford: { offset: [-11, -6], kind: "city" },
+  "east-sheen": { offset: [-11, 5], kind: "city" },
+  wimbledon: { offset: [11, 8], kind: "city" },
+  "primrose-hill": { offset: [-11, -8], kind: "city" },
+  "waterloo-station": { offset: [12, 6], kind: "city" },
+  edgware: { offset: [-11, 4], kind: "city" },
+  "high-barnet": { offset: [11, -6], kind: "city" },
+  "chipping-ongar": { offset: [0, -11], kind: "city" },
+  chelmsford: { offset: [0, -11], kind: "city" },
+  tillingham: { offset: [0, 15], kind: "city" },
+  "blackwater-estuary": { offset: [10, -4], kind: "port" },
+  ostend: { offset: [-12, -8], kind: "illustrated" },
+};
+
+// Zoomed settlements visited by journeys (revealed progressively without resting clutter).
+const ZOOMED = {
+  ottershaw: { offset: [-9, -4], minZoom: 2.2, kind: "town" },
+  woking: { offset: [-9, 5], minZoom: 1.8, kind: "town" },
+  "maybury-hill": { offset: [9, 6], minZoom: 2.2, kind: "town" },
+  pyrford: { offset: [9, 4], minZoom: 2.2, kind: "town" },
+  byfleet: { offset: [9, 4], minZoom: 2.2, kind: "town" },
+  "byfleet-golf-links": { offset: [11, 1], minZoom: 3.2, kind: "landmark" },
+  weybridge: { offset: [-9, 6], minZoom: 1.7, kind: "town" },
+  "shepperton-lock": { offset: [9, -4], minZoom: 3.0, kind: "landmark" },
+  walton: { offset: [9, 6], minZoom: 2.2, kind: "town" },
+  sunbury: { offset: [9, -4], minZoom: 2.4, kind: "town" },
+  "hampton-court": { offset: [9, 5], minZoom: 2.0, kind: "landmark" },
+  "bushey-park": { offset: [-9, -5], minZoom: 2.4, kind: "landmark" },
+  richmond: { offset: [-9, -5], minZoom: 1.7, kind: "town" },
+  kew: { offset: [-9, -5], minZoom: 2.2, kind: "town" },
+  "wimbledon-common": { offset: [-9, 4], minZoom: 2.4, kind: "landmark" },
+  "putney-hill": { offset: [9, 4], minZoom: 2.4, kind: "town" },
+  fulham: { offset: [-9, 4], minZoom: 2.2, kind: "town" },
+  "south-kensington": { offset: [-9, 4], minZoom: 2.2, kind: "town" },
+  "hyde-park": { offset: [-9, -4], minZoom: 1.8, kind: "landmark" },
+  "fleet-street": { offset: [9, -5], minZoom: 2.0, kind: "town" },
+  "regents-park": { offset: [9, 4], minZoom: 1.8, kind: "landmark" },
+  "st-johns-wood": { offset: [-9, 4], minZoom: 2.6, kind: "town" },
+  "chalk-farm": { offset: [9, -5], minZoom: 2.6, kind: "town" },
+  "chipping-barnet": { offset: [9, -6], minZoom: 2.8, kind: "town" },
+  "east-barnet": { offset: [9, 5], minZoom: 2.0, kind: "town" },
+};
+
+// Geographic landmarks mentioned in the book but not direct journey stops: shown on zoom as details.
+const DETAILS = {
+  chobham: [2.4, "village"],
+  ripley: [2.4, "village"],
+  addlestone: [2.8, "town"],
+  chertsey: [2.2, "town"],
+  "st-georges-hill": [4.5, "landmark"],
+  shepperton: [2.6, "village"],
+  esher: [2.2, "town"],
+  barnes: [2.6, "town"],
+  foulness: [1.5, "landmark"],
+  "off-blackwater": [1.6, "port"],
+};
+
+// Map each tour stop to a real geographic place (zero "balloon" stop).
+const TOUR_STOPS = {
+  "ww-ink": [
+    ["ww-ink/halliford-smoke", "halliford"],
+    ["ww-ink/london-alarm", "regents-park"],
+    ["ww-ink/barnet-crossing", "high-barnet"],
+    ["ww-ink/balloon-monday", "wimbledon"],
+    ["ww-ink/two-brothers", "halliford"],
+  ],
+  "ww-stars": [
+    ["ww-stars/cyl1-impact", "horsell-common"],
+    ["ww-stars/cyl2-impact", "byfleet-golf-links"],
+    ["ww-stars/cyl3-tripods", "pyrford"],
+    ["ww-stars/cyl4-bushey", "bushey-park"],
+    ["ww-stars/cyl5-sheen", "east-sheen"],
+    ["ww-stars/cyl6-wimbledon", "wimbledon"],
+    ["ww-stars/cyl7-primrose", "primrose-hill"],
+  ],
+};
+
+// Engraved off-edge directional pointer for Ostend (small double circle + ESE arrow).
+function ostendMarker([x, y]) {
+  const ang = (19.5 * Math.PI) / 180;
+  const u = [Math.cos(ang), Math.sin(ang)], v = [-u[1], u[0]];
+  const pt = (d, s) => [round(x + u[0] * d + v[0] * s), round(y + u[1] * d + v[1] * s)];
+  return group(
+    facet(K.ring(x, y, 5.2, 5.2, 14), PAPER),
+    facet(K.ring(x, y, 3.8, 3.8, 14), SEA_MARK),
+    facet(K.ring(x, y, 1.8, 1.8, 10), PAPER),
+    pen([pt(6, 0), pt(22, 0)], 1.6, { tint: SEA_MARK, press: [1, 1], curved: false }),
+    facet([pt(25, 0), pt(16, -4.5), pt(18.5, 0), pt(16, 4.5)], SEA_MARK, false),
   );
 }
 
-const bends = (...points) => points.map((p) => p.map(Math.round));
-// Along a real road from one place to another, as bends for a journey.
-function follow(name, from, to) {
-  const l = E.pairs(E.D.roads[name]), near = (p) => l.reduce((m, q, i) => (K.dist(q, p) < K.dist(l[m], p) ? i : m), 0), i = near(from), j = near(to), part = i <= j ? l.slice(i, j + 1) : l.slice(j, i + 1).reverse();
-  return bends(...M.simplify(part.map(E.to), 2.2).slice(1, -1));
+// Small crisp vector "N" above the compass rose (avoids non-geographic single-letter title entries).
+function northGlyph([cx, cy], r) {
+  const y = cy - r - 11, h = 9, w = 6.5;
+  return group(
+    pen([[cx - w / 2, y + h / 2], [cx - w / 2, y - h / 2]], 1.4, { tint: INK, press: [1, 1], curved: false }),
+    pen([[cx - w / 2, y - h / 2], [cx + w / 2, y + h / 2]], 1.5, { tint: INK, press: [1, 1], curved: false }),
+    pen([[cx + w / 2, y + h / 2], [cx + w / 2, y - h / 2]], 1.4, { tint: INK, press: [1, 1], curved: false }),
+  );
+}
+
+function stopOf(g, stops, visit) {
+  const up = (id) => {
+    for (let p = g.byId.places.get(id); p; p = g.byId.places.get(p.within_id)) {
+      if (stops.has(p.id)) return p;
+    }
+  };
+  const scene = g.byId.scenes.get(visit.scene_id);
+  return [visit.place_id, scene?.place_id, ...(scene?.place_ids || [])].reduce(
+    (found, id) => found || (id && up(id)),
+    undefined,
+  );
 }
 
 function buildLand(out) {
-  const group = getGroup(), { say } = sheetWords(group, SHEET), dir = resolveSheetDir(SHEET, out), view = group.sheets[SHEET];
-  const tour = Object.fromEntries(view.tours.map((t) => [t.id, t.name])), way = Object.fromEntries(group.itineraries.itineraries.map((i) => [i.id.split("/").at(-1), i.name]));
-  const caption = (key, source, x, y, size = 16, more) => ({ text: say(key), source, at: [x, y], size, ...more });
-  // Every place stands where the camera sees it. [side of the name, whether it is there at rest, how near one must come]
-  const GLASS = [1132, 818]; // between the two eyepieces
-  const spot = (id) => { if (id === "balloon") return GLASS; const g = group.byId.places.get(id).real_geo; return E.place(g.lon, g.lat).map(Math.round); };
-  const E_ = [10, 4], W_ = [-10, 4], N_ = [0, -10], S_ = [0, 18];
-  const NAMES = {
-    ottershaw: [W_, 3], "horsell-common": [[0, -60], 0], chobham: [W_, 3], woking: [W_, 2.4], "maybury-hill": [S_, 3], pyrford: [[18, 9], 2.4], ripley: [E_, 3], leatherhead: [E_, 0], addlestone: [E_, 3], chertsey: [W_, 2.4], byfleet: [E_, 4], "byfleet-golf-links": [E_, 4.6], "st-georges-hill": [E_, 2.4], weybridge: [W_, 1.7], "shepperton-lock": [E_, 4], shepperton: [W_, 2.4], walton: [E_, 2.4], halliford: [[0, -16], 0], sunbury: [[10, 15], 2.4], esher: [E_, 2.4], "hampton-court": [E_, 2.4], "bushey-park": [E_, 1.7], richmond: [W_, 1.7], kew: [N_, 1.7], "east-sheen": [E_, 1.7], barnes: [E_, 2.4], wimbledon: [E_, 1.7], "wimbledon-common": [S_, 3], "putney-hill": [E_, 3], fulham: [E_, 2.4], "south-kensington": [S_, 2.4], "hyde-park": [E_, 1.7], "waterloo-station": [E_, 2.4], "fleet-street": [E_, 1.7], "regents-park": [E_, 1.7], "primrose-hill": [E_, 1.7], "st-johns-wood": [W_, 2.4], "chalk-farm": [N_, 2.4], edgware: [W_, 0], "high-barnet": [[-15, 4], 0], "chipping-barnet": [N_, 2.4], "east-barnet": [[8, -9], 1.7], "chipping-ongar": [N_, 1.7], chelmsford: [N_, 0], tillingham: [[-10, -4], 1.7], "blackwater-estuary": [N_, 1.7], "off-blackwater": [E_, 1.7], foulness: [E_, 1.7], ostend: [W_, 1.7], balloon: [[0, -14], 4],
+  const groupData = getGroup();
+  const sheet = groupData.sheets[SHEET];
+  const { say, road } = sheetWords(groupData, SHEET);
+  const dir = resolveSheetDir(SHEET, out);
+
+  const scoped = scopeFilter(groupData.geography.places, sheet.scope.place_ids);
+  const byId = new Map(scoped.map((p) => [p.id, p]));
+
+  // Project every scoped place from real OSGB36 coordinates (Ostend on the eastern North Sea bearing).
+  const spot = {};
+  const gridAt = {};
+  for (const p of scoped) {
+    if (p.id === "ostend") {
+      spot[p.id] = OSTEND_AT;
+      gridAt[p.id] = G.back(OSTEND_AT);
+    } else if (p.real_geo) {
+      gridAt[p.id] = G.grid(p.real_geo.lon, p.real_geo.lat);
+      spot[p.id] = G.to(gridAt[p.id]);
+    } else {
+      throw Error(`${SHEET}: place ${p.id} lacks real_geo`);
+    }
+  }
+
+  // Build clean settlements and details.
+  const settlements = {}, estimates = {}, details = {}, titles = {};
+  const tell = (text, spec) => {
+    if (titles[text]) throw Error(`${SHEET}: duplicate title "${text}"`);
+    titles[text] = spec;
   };
-  // Where two places are neighbours, the way between them needs no more than a slight bend.
-  const middle = (a, b) => { const [p, q] = [spot(a), spot(b)]; return bends([(p[0] + q[0]) / 2 - (q[1] - p[1]) / 9, (p[1] + q[1]) / 2 + (q[0] - p[0]) / 9]); };
-  // What is painted at rest and what is chosen run over the same bends.
-  const drawn = (a, b) => bends(...[...A.legs("narrator"), ...A.legs("brother")].find((l) => l.from === a && l.to === b).via);
-  const via = (ways) => Object.fromEntries(Object.entries(ways).map(([id, w]) => { const c = group.byId.connections.get(id); return [id, w.length ? w : middle(c.from_id, c.to_id)]; }));
-  const ASIDE = ["chobham", "ripley", "addlestone", "chertsey", "st-georges-hill", "shepperton", "esher", "barnes", "foulness", "off-blackwater"]; // on nobody’s way
-  const built = cutawaySheet(group, SHEET, {
-    scene: scene({ ink: tour["ww-ink"], stars: tour["ww-stars"], spot }),
-    cartouche: [156, 74], block: { kind: "open", width: 262, size: 25, small: 16 }, allEstimated: false, horizon: 958, buildings: [[0, 0, 1400, 960]],
-    places: Object.fromEntries(Object.entries(NAMES).map(([id, [offset, near]]) => [id, { at: spot(id), offset, tier: ASIDE.includes(id) ? "detail" : "settlement", major: near ? undefined : true, minZoom: ASIDE.includes(id) ? 4.5 : near || undefined }])),
-    titles: { London: [612, 486, 0, 30, "polity"], Thames: [1000, 462, 0, 18, "river"], "The Sea": [1262, 330, 78, 28, "sea"], Essex: [868, 232, 0, 22, "region"], Surrey: [236, 880, 0, 22, "region"] },
-    captions: [
-      caption("crowd", "ev-balloon-monday", 562, 80, 18, { wrap: 18 }), caption("smoke", "ev-halliford-smoke", 165, 556, 31, { wrap: 14 }), caption("hills", "ev-balloon-monday", 510, 798, 16, { wrap: 20 }), caption("tonight", "ev-cyl6-wimbledon", 566, 622, 16, { wrap: 20 }),
-      caption("in-halliford", "narrator", ...F.LEFT, 16, { along: F.lettering(F.LEFT) }), caption("at-barnet", "narrator-brother", ...F.RIGHT, 16, { along: F.lettering(F.RIGHT) }),
+  for (const p of scoped) {
+    if (DETAILS[p.id]) {
+      const [minZoom, kind] = DETAILS[p.id];
+      details[p.name] = [...spot[p.id], minZoom, kind];
+    } else if (REST[p.id]) {
+      const { offset, kind } = REST[p.id];
+      settlements[p.name] = { at: spot[p.id], offset, major: true, kind };
+    } else if (ZOOMED[p.id]) {
+      const { offset, minZoom, kind } = ZOOMED[p.id];
+      settlements[p.name] = { at: spot[p.id], offset, minZoom, kind };
+    } else {
+      throw Error(`${SHEET}: place ${p.id} missing from REST/ZOOMED/DETAILS`);
+    }
+  }
+
+  // Helper to produce subtle natural bends between adjacent places when no road slice is needed.
+  const midBend = (a, b, k = 0.08) => {
+    const p = spot[a], q = spot[b];
+    return [[round((p[0] + q[0]) / 2 - (q[1] - p[1]) * k), round((p[1] + q[1]) / 2 + (q[0] - p[0]) * k)]];
+  };
+  const roadSlice = (key, a, b) => G.sliceLine(G.D.roads[key], gridAt[a], gridAt[b], 1.8);
+  const railSlice = (key, a, b) => G.sliceLine(G.D.rails[key], gridAt[a], gridAt[b], 1.8);
+  const gPts = (...pts) => pts.map((p) => G.to(p));
+
+  // Road-, rail-, river-, and sea-faithful bends for every scoped connection.
+  const VIA = {
+    "conn-ottershaw-horsell": gPts([-28.6, -17.8]),
+    "conn-horsell-woking": midBend("horsell-common", "woking", 0.06),
+    "conn-woking-maybury": midBend("woking", "maybury-hill", -0.06),
+    "conn-horsell-maybury": midBend("horsell-common", "maybury-hill", -0.06),
+    "conn-maybury-leatherhead": gPts([-25.4, -22.2], [-21.5, -23.0], [-17.5, -23.1]),
+    "conn-leatherhead-pyrford": gPts([-18.2, -23.3], [-22.8, -22.6], [-24.6, -21.8]),
+    "conn-pyrford-maybury": midBend("pyrford", "maybury-hill", 0.08),
+    "conn-maybury-byfleet": midBend("maybury-hill", "byfleet", -0.06),
+    "conn-byfleet-weybridge": gPts([-23.2, -16.6]),
+    "conn-weybridge-shepperton": midBend("weybridge", "shepperton-lock", 0.04),
+    "conn-weybridge-walton": gPts([-21.1, -14.2]),
+    // River drift along the Thames from Shepperton Lock to Walton (mode: river)
+    "conn-shepperton-walton": gPts([-21.2, -13.1], [-20.1, -13.2]),
+    "conn-walton-halliford": midBend("walton", "halliford", 0.08),
+    "conn-halliford-sunbury": midBend("halliford", "sunbury", -0.06),
+    "conn-sunbury-hampton": gPts([-17.2, -11.4]),
+    "conn-hampton-richmond": gPts([-13.5, -8.5], [-12.8, -6.4]),
+    "conn-richmond-kew": gPts([-11.7, -4.0]),
+    "conn-kew-sheen": gPts([-10.5, -3.9]),
+    "conn-sheen-wimbledon-common": gPts([-8.8, -6.5]),
+    "conn-wimbledon-common-putney": midBend("wimbledon-common", "putney-hill", 0.06),
+    "conn-putney-fulham": gPts([-5.9, -5.0]),
+    "conn-fulham-kensington": gPts([-4.1, -2.3]),
+    "conn-kensington-hyde": midBend("south-kensington", "hyde-park", -0.06),
+    "conn-hyde-regents": gPts([-2.3, 1.7]),
+    "conn-regents-primrose": midBend("regents-park", "primrose-hill", 0.05),
+    "conn-primrose-stjohns": midBend("primrose-hill", "st-johns-wood", -0.05),
+    "conn-stjohns-waterloo": gPts([-1.6, 1.8], [0.2, 0.7]),
+    "conn-waterloo-byfleet-rail": railSlice("lswr", "waterloo-station", "byfleet"),
+    "conn-waterloo-fleet": gPts([1.2, 0.5]),
+    "conn-fleet-regents": gPts([0.1, 2.2]),
+    "conn-regents-chalkfarm": midBend("regents-park", "chalk-farm", 0.06),
+    "conn-chalkfarm-edgware": gPts([-3.9, 6.2], [-6.8, 8.6], [-8.8, 10.4]),
+    "conn-edgware-highbarnet": gPts([-8.6, 13.8], [-7.2, 15.3]),
+    "conn-highbarnet-chippingbarnet": midBend("high-barnet", "chipping-barnet", 0.05),
+    "conn-chippingbarnet-eastbarnet": midBend("chipping-barnet", "east-barnet", -0.05),
+    "conn-eastbarnet-ongar": [
+      ...G.sliceLine(G.D.roads.barnetcross, gridAt["east-barnet"], [15.96, 22.06], 2.0),
+      ...G.sliceLine(G.D.roads.eastingold, [15.96, 22.06], gridAt["chipping-ongar"], 2.0),
     ],
-    passages: via({
-      "conn-horsell-maybury": bends([120, 736]), "conn-weybridge-walton": bends([206, 658]), "conn-shepperton-putney": bends([236, 690], [322, 674], [396, 608]), "conn-ottershaw-horsell": bends([139, 701], [136, 715]), "conn-horsell-woking": [], "conn-woking-maybury": [], "conn-maybury-leatherhead": drawn("maybury-hill", "leatherhead"), "conn-leatherhead-pyrford": drawn("leatherhead", "pyrford"), "conn-pyrford-maybury": [], "conn-maybury-byfleet": [], "conn-byfleet-weybridge": bends([186, 700]), "conn-weybridge-shepperton": [], "conn-shepperton-walton": bends([204, 664]), "conn-walton-halliford": [],
-      "conn-halliford-sunbury": [], "conn-sunbury-hampton": bends([262, 624]), "conn-hampton-richmond": bends([304, 596], [316, 552]), "conn-richmond-kew": [], "conn-kew-sheen": bends([366, 496]), "conn-sheen-wimbledon-common": bends([402, 540]), "conn-wimbledon-common-putney": [], "conn-putney-fulham": bends([452, 516]), "conn-fulham-kensington": bends([486, 462]), "conn-kensington-hyde": [], "conn-hyde-regents": bends([520, 392]), "conn-regents-primrose": [], "conn-primrose-stjohns": [], "conn-stjohns-waterloo": bends([536, 396]), "conn-waterloo-byfleet-rail": bends([522, 494], [440, 590], [300, 680], [214, 716]),
-      "conn-waterloo-fleet": [], "conn-fleet-regents": bends([556, 382]), "conn-regents-chalkfarm": [], "conn-chalkfarm-edgware": drawn("chalk-farm", "edgware"), "conn-edgware-highbarnet": drawn("edgware", "high-barnet"), "conn-highbarnet-chippingbarnet": [], "conn-chippingbarnet-eastbarnet": [],
-      "conn-eastbarnet-ongar": follow("barnetcross", [-2.8, 16], [15.96, 22.06]).concat(follow("eastingold", [15.96, 22.06], [25, 22.8])), "conn-ongar-chelmsford": follow("eastingold", [25.3, 23], [40.9, 27.1]), "conn-chelmsford-tillingham": follow("tillingham", [40.9, 27.1], [69.2, 23.6]), "conn-tillingham-blackwater": [], "conn-blackwater-off": [], "conn-blackwater-ostend": bends([1180, 330], [1250, 470]),
-    }),
-    tours: {
-      "ww-ink/halliford-smoke": "halliford", "ww-ink/london-alarm": "regents-park", "ww-ink/barnet-crossing": "high-barnet", "ww-ink/balloon-monday": "wimbledon", "ww-ink/two-brothers": "balloon",
-      "ww-stars/cyl1-impact": "horsell-common", "ww-stars/cyl2-impact": "byfleet-golf-links", "ww-stars/cyl3-tripods": "pyrford", "ww-stars/cyl4-bushey": "bushey-park", "ww-stars/cyl5-sheen": "east-sheen", "ww-stars/cyl6-wimbledon": "wimbledon", "ww-stars/cyl7-primrose": "primrose-hill",
-    },
-    ways: [
-      ["halliford", "regents-park", bends([300, 500], [430, 420])], ["regents-park", "high-barnet", bends([500, 280], [470, 210])], ["high-barnet", "wimbledon", bends([420, 280], [420, 450])], ["wimbledon", "balloon", bends([680, 706], [900, 776])],
-      ["horsell-common", "byfleet-golf-links", []], ["byfleet-golf-links", "pyrford", []], ["pyrford", "bushey-park", bends([220, 690])], ["bushey-park", "east-sheen", []], ["east-sheen", "wimbledon", []], ["wimbledon", "primrose-hill", bends([500, 470])],
-    ].map(([a, b, w]) => [a, b, w.length ? w : middle(a, b)]),
-    tints: { "ww-ink": "#2b2227", "ww-stars": "#1f8f45" },
+    "conn-ongar-chelmsford": roadSlice("eastingold", "chipping-ongar", "chelmsford"),
+    "conn-chelmsford-tillingham": roadSlice("tillingham", "chelmsford", "tillingham"),
+    "conn-tillingham-blackwater": gPts([70.8, 25.9]),
+    // Sea crossing strictly over open North Sea water from Blackwater Estuary to Ostend bearing
+    "conn-blackwater-ostend": [G.to([76.8, 27.8]), G.to([80.2, 24.0]), G.to([91.0, 21.8])],
+    "conn-blackwater-off": [G.to([76.8, 26.8])],
+  };
+
+  // Build character routes from books[].routes (preserving all cross-sheet timeline links).
+  const stops = new Set(scoped.filter((p) => !DETAILS[p.id]).map((p) => p.id));
+  const books = sheetBooks(groupData, SHEET);
+  const ways = scopeFilter(groupData.geography.connections, sheet.scope.connection_ids);
+  const bookSrc = buildSourceIndex(groupData, [], { autoAdd: true });
+  const usedWays = new Set();
+  const missing = [];
+
+  const routes = books[0].routes.map((rt) => {
+    const visits = rt.visits.flatMap((v) => {
+      const at = stopOf(groupData, stops, v);
+      if (!at) return [];
+      const links = (v.links || []).filter((l) => /\?(visit|event|item)=/.test(l.hash));
+      return [{
+        at: at.id,
+        id: v.id,
+        place: at.name,
+        label: v.label,
+        locator: v.locator,
+        note: v.note,
+        refs: bookSrc.refs(v.refs),
+        ...(links.length ? { links } : {}),
+      }];
+    });
+    // Collapse consecutive duplicate visits to the same mapped stop if any
+    const dedup = [];
+    for (const v of visits) {
+      if (dedup.length && dedup.at(-1).at === v.at) {
+        if (v.links) dedup.at(-1).links = [...(dedup.at(-1).links || []), ...v.links];
+        continue;
+      }
+      dedup.push(v);
+    }
+    dedup.slice(1).forEach((v, i) => {
+      const a = dedup[i].at, b = v.at;
+      const fit = ways.filter((c) => (c.from_id === a && c.to_id === b) || (!c.directed && c.from_id === b && c.to_id === a));
+      const own = fit.filter((c) => c.traveler_ids?.some((id) => rt.traveler_ids.includes(id)));
+      const way = own[0] || fit.find((c) => !c.traveler_ids) || fit[0];
+      if (!way) missing.push(`${rt.name}: ${a} -> ${b}`);
+      else usedWays.add(way.id);
+    });
+    return {
+      name: rt.name,
+      ...(rt.major && { major: true }),
+      tint: TINT[rt.traveler_ids[0]] || "#2b5a86",
+      ...(rt.time && { time: rt.time }),
+      note: rt.note,
+      stops: dedup.map((v) => v.place),
+      refs: [...new Set(dedup.flatMap((v) => v.refs))],
+      visits: dedup.map(({ at, ...v }) => v),
+    };
   });
-  // The lines under the name in type that can be read at rest.
-  for (const [text, size, down] of [[view.title, 17, 3], [view.author, 15.6, 6]]) { const t = built.places.titles[text]; t.size = size; t.at = [t.at[0], t.at[1] + down]; }
-  // The engine knows rivers and the sea, and a railway is a way over land.
-  for (const p of built.passages) p.mode = { water: [p.from, p.to].includes(group.byId.places.get("walton").name) ? "river" : "sea", rail: "land" }[p.mode] || p.mode;
-  // A stop can lead on to another stop, an event or a thing, not to a whole sheet.
-  for (const b of Object.values(built.books)) for (const r of b.routes) for (const v of r.visits || []) if (v.links) { v.links = v.links.filter((l) => /\?(visit|event|item)=/.test(l.hash)); if (!v.links.length) delete v.links; }
-  writeCutaway(dir, built, { draft: Boolean(out) });
+  if (missing.length) throw Error(`${SHEET}: missing connections for ${missing.join("; ")}`);
+
+  const breaks = sheet.wording?.breaks || {};
+  const passages = ways.filter((c) => usedWays.has(c.id)).map((c) => {
+    if (breaks[c.id]) {
+      return {
+        from: byId.get(c.from_id).name,
+        to: byId.get(c.to_id).name,
+        ...(c.directed && { directed: true }),
+        break: breaks[c.id],
+      };
+    }
+    const mode = c.mode === "rail" ? "land" : c.mode === "water" ? (c.to_id === "walton" ? "river" : "sea") : c.mode;
+    const rawBends = VIA[c.id]?.length ? VIA[c.id] : midBend(c.from_id, c.to_id);
+    const full = G.cleanPolyline([spot[c.from_id], ...rawBends, spot[c.to_id]], { maxTurn: 128, minStep: 0.8, loopTol: 1.5 });
+    G.assertCleanPolyline(`passage ${c.id}`, full, 136);
+    const bends = full.slice(1, -1);
+    return {
+      from: byId.get(c.from_id).name,
+      to: byId.get(c.to_id).name,
+      ...(mode && { mode }),
+      ...(c.directed && { directed: true }),
+      ...(bends.length ? { via: bends } : {}),
+    };
+  });
+
+  // Guided tours ("The ink" and "Seven stars") — all on real geographic places, zero "balloon".
+  const tours = sheetTours(groupData, SHEET);
+  const TOUR_VIA = {
+    "ww-ink": [
+      gPts([-14.5, -5.0], [-7.5, -0.5]),
+      gPts([-4.2, 9.8]),
+      gPts([-4.6, 5.2], [-4.4, -2.5], [-5.2, -5.8]),
+      gPts([-12.5, -10.8]),
+    ],
+    "ww-stars": [
+      midBend("horsell-common", "byfleet-golf-links", -0.06),
+      midBend("byfleet-golf-links", "pyrford", 0.06),
+      gPts([-20.5, -15.5]),
+      gPts([-11.8, -7.2]),
+      gPts([-7.2, -7.0]),
+      gPts([-3.8, -2.6]),
+    ],
+  };
+  for (const tour of tours) {
+    const mapping = TOUR_STOPS[tour.id];
+    if (!mapping) continue;
+    const told = tour.stops.map((s) => {
+      const pair = mapping.find(([sid]) => sid === s.id);
+      if (!pair) throw Error(`${SHEET}: tour stop ${s.id} has no mapped place`);
+      const place = byId.get(pair[1]);
+      const ev = s.event_id ? groupData.byId.events.get(s.event_id) : null;
+      return {
+        id: s.id,
+        place: place.name,
+        label: s.heading || s.label || ev?.name || place.name,
+        locator: s.locator || ev?.locator,
+        note: s.note || ev?.note,
+        refs: bookSrc.refs(s.refs || ev?.refs || []),
+      };
+    });
+    routes.push({
+      name: tour.name,
+      ...(tour.major && { major: true }),
+      tint: TOUR_TINT[tour.id] || "#2b2227",
+      note: tour.note,
+      stops: told.map((s) => s.place),
+      refs: [...new Set(told.flatMap((s) => s.refs))],
+      visits: told,
+    });
+    for (let i = 0; i < told.length - 1; i++) {
+      passages.push({
+        from: told[i].place,
+        to: told[i + 1].place,
+        mode: "land",
+        directed: true,
+        names: [tour.name],
+        via: TOUR_VIA[tour.id][i],
+      });
+    }
+  }
+
+  // Reference-only geographic titles (every name verified in sources/war-worlds/, placed in clear parchment).
+  const geoName = (id) => groupData.byId.places.get(id).name;
+  tell(geoName("london"), { at: G.to([8.5, 9.0]), angle: 0, size: 22, kind: "polity" });
+  tell(geoName("surrey"), { at: G.to([-20.5, -36.5]), angle: 0, size: 21, kind: "region" });
+  tell(geoName("essex"), { at: G.to([43.8, 38.2]), angle: 0, size: 21, kind: "region" });
+  tell(geoName("middlesex"), { at: G.to([-21.5, 5.2]), angle: 0, size: 16, kind: "region" });
+  tell(geoName("surrey-hills"), { at: G.to([4.5, -28.0]), angle: -10, size: 15.5, kind: "range" });
+  tell(geoName("thames"), { at: G.to([32.6, -1.3]), angle: -1, size: 14.5, kind: "river" });
+  tell(geoName("wey"), { at: G.to([-28.8, -34.5]), angle: -62, size: 15, kind: "river" });
+  tell(geoName("thames-estuary"), { at: G.to([74.0, 1.5]), angle: -7, size: 17, kind: "sea" });
+  tell(say("sea"), { at: G.to([88.5, 29.5]), angle: 0, size: 20, kind: "sea" });
+
+  // Reference furniture ONLY: title plaque + true 10-mile scale bar, wind compass rose, and Ostend directional pointer.
+  const [tx, ty, tw, th] = TITLE_BOX, tm = round(tx + tw / 2);
+  const scaleWidth = Math.round(10 * G.unit("mi"));
+  const barX = round(tm - scaleWidth / 2), barY = ty + 128;
+  const scene = [
+    M.plaque(tx, ty, tw, th, { kind: "plate" }),
+    M.bar(barX, barY, scaleWidth, 4),
+    M.rose(COMPASS_AT[0], COMPASS_AT[1], 42, { kind: "wind" }),
+    northGlyph(COMPASS_AT, 42),
+    ostendMarker(OSTEND_AT),
+  ];
+  tell(say("name"), { at: [tm, ty + 34], size: 22, kind: "polity" });
+  tell(say("name-end"), { at: [tm, ty + 61], size: 22, kind: "polity" });
+  tell(say("book"), { at: [tm, ty + 88], size: 15.5, kind: "plain" });
+  tell(say("by"), { at: [tm, ty + 109], size: 14.8, kind: "plain" });
+  tell(sheet.scale_label, { at: [tm, barY + 23], size: 15, kind: "plain" });
+
+  // Build real Ordnance Survey terrain layers (rendered natively in Parchment, Relief, and Ink).
+  const { coast, lakes } = G.buildCoast();
+  const land = {
+    coast,
+    lakes,
+    rivers: G.buildRivers(),
+    hills: G.buildHills(),
+    forests: G.buildForests(TITLE_BOX),
+    marshes: G.buildMarshes(),
+    blocks: G.buildBlocks(),
+    roads: G.buildRoads(road, OSTEND_AT),
+  };
+
+  const drawn = group(scene);
+  const geoSrc = buildSourceIndex(groupData, sheet.sources);
+  const regionBox = (r) => {
+    const pts = r.place_ids.filter((id) => spot[id]).map((id) => spot[id]);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const x0 = Math.max(16, Math.min(...xs) - 56), y0 = Math.max(16, Math.min(...ys) - 56);
+    const x1 = Math.min(1384, Math.max(...xs) + 56), y1 = Math.min(944, Math.max(...ys) + 56);
+    return [round(x0), round(y0), round(x1 - x0), round(y1 - y0)];
+  };
+
+  const geography = {
+    chart: "land",
+    climate: "none",
+    symbolScale: 0.62,
+    forestDensity: 0.72,
+    note: sheet.note,
+    sources: geoSrc.list,
+    structures: drawn.structures
+      .map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) }))
+      .filter((s) => s.points.length > 2),
+    ...(drawn.lines.length ? { lines: drawn.lines } : {}),
+  };
+
+  const places = {
+    settlements,
+    estimates,
+    details,
+    titles,
+    regions: Object.fromEntries(
+      scopeFilter(groupData.geography.regions, sheet.scope.region_ids).map((r) => [r.name, regionBox(r)]),
+    ),
+  };
+  const book = {
+    title: books[0].title,
+    unit: books[0].unit,
+    series: books[0].series,
+    limits: books[0].limits,
+    sources: bookSrc.list,
+    routes,
+  };
+
+  tagSheet(groupData, SHEET, { geography, places, books: [book] });
+
+  const map = {
+    version: 1,
+    standard: 3,
+    id: SHEET,
+    name: sheet.name,
+    title: sheet.title,
+    author: sheet.author,
+    category: sheet.category,
+    layout: "dense",
+    companion: sheet.companion,
+    preview: [0, 0, 1400, 960],
+    geography: "geography.json",
+    land: "land.json",
+    places: "places.json",
+    passages: "passages.json",
+    books: ["book-01.json"],
+  };
+
+  for (const [file, doc] of Object.entries({ map, geography, land, places, passages, "book-01": book })) {
+    writeText(path.join(dir, `${file}.json`), doc);
+  }
   writeStage(dir, "live");
-  return { ...weigh(path.join(dir, "map.json")), report: built.report };
+  return weigh(path.join(dir, "map.json"));
 }
 
 module.exports = { generate: buildLand };
-if (require.main === module) { const { report, ...weight } = buildLand(process.argv[2]); console.log(weight, report.unwalked, report.elsewhere, report.told?.length); }
+if (require.main === module) {
+  console.log(buildLand(process.argv[2]));
+}

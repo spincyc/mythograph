@@ -97,15 +97,15 @@ function table() {
 const yew = (x, y, h, w) => { const n = 7; return group(f([[x - w * 0.12, y], ...times(n, (i) => [x - w * (0.5 - 0.42 * (i / n)) * (i % 2 ? 0.8 : 1.05), y - h * (0.1 + 0.8 * (i / n))]), [x, y - h], ...times(n, (i) => { const k = n - 1 - i; return [x + w * (0.5 - 0.42 * (k / n)) * (k % 2 ? 1.05 : 0.82), y - h * (0.13 + 0.8 * (k / n))]; }), [x + w * 0.12, y]], "#0c141e"), many(times(4, (i) => { const v = y - h * (0.2 + i * 0.18), r = w * (0.44 - i * 0.09); return [[x + r, v], [x + r * 0.5, v - h * 0.1], [x + r * 0.34, v + 2]]; }), "#4d6c76")); };
 function churchyard() {
   const y = 483;
-  return group(yew(462, y + 2, 86, 32), yew(488, y, 66, 24),
+  return group(yew(446, y + 2, 68, 22), yew(462, y, 54, 18),
     // The tomb of the Westenras, with its door open.
-    f([[543, y], [543, y - 66], [564, y - 80], [586, y - 66], [586, y - 2]], "#3b4d64"), flat([[538, y - 64], [564, y - 82], [591, y - 64], [591, y - 60], [538, y - 60]], "#6d8299"), flat([[564, y - 82], [591, y - 64], [591, y - 60], [564, y - 77]], "#dbe5ee"), flat([[580, y - 60], [586, y - 60], [586, y - 2], [580, y - 1]], "#c3d0dd"), flat(arch(552, y, 19, 44, 7), "#07080c"));
+    f([[495, y], [495, y - 62], [514, y - 75], [534, y - 62], [534, y - 2]], "#3b4d64"), flat([[491, y - 60], [514, y - 77], [537, y - 60], [537, y - 56], [491, y - 56]], "#6d8299"), flat([[514, y - 77], [537, y - 60], [537, y - 56], [514, y - 72]], "#dbe5ee"), flat([[528, y - 56], [534, y - 56], [534, y - 2], [528, y - 1]], "#c3d0dd"), flat(arch(503, y, 17, 42, 7), "#07080c"));
 }
 const tombMen = (show) => { const y = 484, moon = { light: "moon", from: [1, -0.5] }; return show(["ev-lucy-walks", "ev-lucy-staked"],
-  who("seward", 566, y, 0.5, { ...moon, flip: true, over: { hold: undefined } }), who("quincey", 552, y + 1, 0.52, { ...moon, flip: true, state: "bowie", hold: [null, null] }), who("arthur", 536, y + 1, 0.52, { ...moon, flip: true, state: "mourning", pose: "reach" }), who("vanhelsing", 516, y + 2, 0.5, { ...moon, flip: true, state: "crucifix", pose: "reach", hold: ["crucifix", null] })); };
-const undead = (show) => show(["ev-lucy-walks", "ev-lucy-staked"], who("lucy", 486, 486, 0.52, { state: "grave", pose: "greet", light: "moon", from: [1, -0.6], fine: true }),
+  who("seward", 518, y, 0.46, { ...moon, flip: true, over: { hold: undefined } }), who("quincey", 506, y + 1, 0.48, { ...moon, flip: true, state: "bowie", hold: [null, null] }), who("arthur", 492, y + 1, 0.48, { ...moon, flip: true, state: "mourning", pose: "reach" }), who("vanhelsing", 476, y + 2, 0.46, { ...moon, flip: true, state: "crucifix", pose: "reach", hold: ["crucifix", null] })); };
+const undead = (show) => show(["ev-lucy-walks", "ev-lucy-staked"], who("lucy", 450, 486, 0.48, { state: "grave", pose: "greet", light: "moon", from: [1, -0.6], fine: true }),
   // The fair-haired child that she has flung to the ground.
-  f([[494, 487], [497, 482], [504, 481], [510, 483], [514, 487], [510, 489.6], [500, 490]], "#c9b9a0"), f(P.circle(495, 485, 3.2, 8), "#f0d3b8"), f([[491.4, 485], [492, 481.6], [495.6, 480.6], [498, 482.6], [494.6, 483]], "#e2b95c"));
+  f([[458, 487], [461, 482], [467, 481], [472, 483], [475, 487], [472, 489.6], [463, 490]], "#c9b9a0"), f(P.circle(459, 485, 3, 8), "#f0d3b8"), f([[455.6, 485], [456.2, 481.6], [459.4, 480.6], [461.6, 482.6], [458.6, 483]], "#e2b95c"));
 
 // ---- under the churchyard ----
 // The next day, by candles, in the tomb: Lucy lies in the open coffin, Arthur holds the stake and lifts

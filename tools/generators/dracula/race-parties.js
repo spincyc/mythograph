@@ -21,7 +21,7 @@ const shade = (x, y, w, l, tint) => { const u = x - 432, v = y - 296, d = Math.h
 // What the riders and the wagon throw on the snow: warm in the light, cold beside it.
 const shades = () => {
   const W = "#cc7657", C = "#435b77", S = "#3c536d";
-  return group(shade(676, 700, 26, 40, W), shade(640, 664, 22, 34, W), shade(790, 720, 46, 34, C), shade(690, 750, 26, 30, W), shade(884, 694, 24, 28, C), shade(888, 742, 26, 28, C), shade(764, 640, 22, 26, C), shade(840, 646, 22, 26, C), shade(276, 638, 20, 24, S), shade(326, 664, 22, 24, S));
+  return group(shade(676, 700, 26, 40, W), shade(640, 664, 22, 34, W), shade(790, 720, 46, 34, C), shade(690, 750, 26, 30, W), shade(884, 694, 24, 28, C), shade(888, 742, 26, 28, C), shade(764, 640, 22, 26, C), shade(840, 646, 22, 26, C), shade(316, 638, 20, 24, S), shade(356, 664, 22, 24, S));
 };
 function race() {
   const H = [["#241d22", "#5c4844"], ["#4d3429", "#93684c"], ["#1b1a21", "#4a4453"], ["#5f4b3e", "#a48872"], ["#38281f", "#785641"], ["#2b2a33", "#626070"]], R = (who, x, y, s, gait, i, o = {}) => rider(who, { x, y, scale: s, flip: true, gait, tint: H[i][0], glint: H[i][1], rim: x < 730 ? SUNNY : "#a9bed2", ...o });
@@ -34,10 +34,10 @@ function race() {
 }
 // Seward and Morris come up from the south, Harker and Lord Godalming from the north.
 const fromSouth = () => group(
-  rider("seward", { x: 282, y: 636, scale: 0.4, gait: "long", tint: "#2a2a33", glint: "#5f5f70", rim: SUNNY }), rider("quincey", { x: 336, y: 662, scale: 0.43, gait: "short", tint: "#7a6350", glint: "#b89c82", hands: [[34, -26], [24, -34]], hold: GUN(24, -34, -58), rim: SUNNY }),
+  rider("seward", { x: 322, y: 636, scale: 0.4, gait: "long", tint: "#2a2a33", glint: "#5f5f70", rim: SUNNY }), rider("quincey", { x: 364, y: 660, scale: 0.43, gait: "short", tint: "#7a6350", glint: "#b89c82", hands: [[34, -26], [24, -34]], hold: GUN(24, -34, -58), rim: SUNNY }),
 );
 const fromNorth = () => group(
-  rider("arthur", { x: 944, y: 574, scale: 0.38, flip: true, gait: "land", tint: "#4d2f22", glint: "#8a5a3e", rim: "#b9cbdc" }), rider("jonathan", { x: 888, y: 600, scale: 0.41, flip: true, gait: "long", tint: "#55565f", glint: "#8f929e", rim: "#b9cbdc" }),
+  rider("arthur", { x: 778, y: 568, scale: 0.38, flip: true, gait: "land", tint: "#4d2f22", glint: "#8a5a3e", rim: "#b9cbdc" }), rider("jonathan", { x: 742, y: 588, scale: 0.41, flip: true, gait: "long", tint: "#55565f", glint: "#8f929e", rim: "#b9cbdc" }),
 );
 // ---- the pack ----
 const wolf = (x, y, scale, pose, flip, light = "dim") => beast("wolf", { x, y, scale, pose, flip, light });

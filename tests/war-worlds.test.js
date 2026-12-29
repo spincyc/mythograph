@@ -23,13 +23,13 @@ test("the two brothers live through the same days in different places", () => {
   inOrder("ev-cyl5-sheen", "ev-thunder-child");
   // The steamer is bound for Ostend, and the book does not tell of the landing.
   assert.equal(facts.byId.places.get("ostend").note.includes("does not tell"), true);
-  assert.equal(stops("war-worlds", "The ink").at(-1).place, "The balloon");
+  assert.equal(stops("war-worlds", "The ink").at(-1).place, "Halliford");
 });
 
 test("one Martian dies in the river and two at sea", () => {
   inOrder("ev-shepperton-kill", "ev-thunder-child");
   const words = printed("war-worlds-thunder-child");
-  for (const caption of ["It runs on without a head", "The first, cut down", "The second"]) assert.ok(words.includes(caption), caption);
+  for (const caption of ["It runs on without a head", "The first, cut down", "The second, at sea"]) assert.ok(words.includes(caption), caption);
 });
 
 test("he is fifteen days in the house, and the curate dies on the ninth", () => {

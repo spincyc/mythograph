@@ -2,12 +2,9 @@
   "title": "The War of the Worlds",
   "unit": "book",
   "series": "The War of the Worlds",
-  "limits": "The crowds, the smoke and the machines are shown as on Monday morning. How far the smoke reached the book says in a few names. Here it is poured over the real heights from there, and it spares Halliford, Hampton Court and Bushey Park, as it does in the book. The ways of the two brothers are painted as far as they have come. Where the last three cylinders fell the book does not say.",
+  "limits": "Towns, rivers, railways, and roads stand where they really lie across Surrey, London, and Essex; Ostend lies farther east across the North Sea and is marked along the steamer bearing. The book leaves the exact landing places of the last three cylinders unstated, and does not narrate the paddle steamer’s arrival at Ostend.",
   "sources": [
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 1",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1",
-    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 3",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 4",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 5",
@@ -15,11 +12,14 @@
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 9",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 10",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 11",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 12",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 13",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 15",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 1",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 5",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 7",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 8",
+    "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 9",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 14",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 16",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 17",
@@ -28,16 +28,16 @@
     "H. W. Brewer and W. L. Wyllie, Bird’s-eye View of London as Seen from a Balloon (The Graphic, 1884). Osher Map Library, https://oshermaps.org/browse-maps?id=115220",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 2",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book I, Ch. 8",
+    "Ordnance Survey, six-inch maps of England and Wales, second edition, surveyed again in the 1890s. National Library of Scotland, https://maps.nls.uk/os/6inch-england-and-wales/",
     "H. G. Wells, The War of the Worlds (Heinemann, 1898), Book II, Ch. 2"
   ],
   "routes": [
     {
       "name": "Narrator",
       "major": true,
-      "tint": "#2b5a86",
+      "tint": "#a82424",
       "time": "The nights before the landing to about Day 29",
       "note": "From Ottershaw through Surrey and Sheen into the empty city, and home to Maybury.",
-      "refs": [0, 1, 2, 3],
       "stops": [
         "Ottershaw",
         "Horsell Common",
@@ -68,6 +68,7 @@
         "Byfleet",
         "Maybury Hill"
       ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
       "visits": [
         {
           "id": "narrator/ottershaw-vigil",
@@ -87,7 +88,7 @@
           "label": "At the edge of the pit",
           "locator": "Book I, Ch. 3–5",
           "note": "He sees the lid fall and the first of them topple into the pit. At dusk the men with the white flag turn to fire, and the ray passes him by.",
-          "refs": [4, 5, 6],
+          "refs": [1, 2, 3],
           "links": [
             { "label": "The white flag", "hash": "#war-worlds-timeline?visit=tl-nights%2Fheat-ray-deputation" }
           ],
@@ -99,7 +100,7 @@
           "label": "To the station for Lord Hilton",
           "locator": "Book I, Ch. 3",
           "note": "Earlier that afternoon the men at the pit need leave for a fence to keep the crowd back. He has some tea at home and walks up to Woking station, to catch Lord Hilton off the six o’clock train.",
-          "refs": [4],
+          "refs": [1],
           "told": { "from": "the-war-of-the-worlds/u0004" }
         },
         {
@@ -108,7 +109,7 @@
           "label": "Friday night and Saturday",
           "locator": "Book I, Ch. 7, 9",
           "note": "He comes home shaking on Friday night. On Saturday at tea the trees by the college burst into flame, and he fetches the landlord’s cart.",
-          "refs": [7, 8],
+          "refs": [4, 5],
           "told": { "from": "the-war-of-the-worlds/u0008", "through": "the-war-of-the-worlds/u0010" }
         },
         {
@@ -117,7 +118,7 @@
           "label": "He leaves his wife at Leatherhead",
           "locator": "Book I, Ch. 10",
           "note": "He takes his wife to his cousins and drives back alone towards eleven, to return the cart.",
-          "refs": [9],
+          "refs": [6],
           "told": { "from": "the-war-of-the-worlds/u0011" }
         },
         {
@@ -126,7 +127,7 @@
           "label": "The third star",
           "locator": "Book I, Ch. 10",
           "note": "The church strikes midnight, a green thread pierces the clouds, and in the lightning a thing on three legs comes over the pines.",
-          "refs": [9],
+          "refs": [6],
           "told": { "from": "the-war-of-the-worlds/u0011" }
         },
         {
@@ -135,7 +136,7 @@
           "label": "A soldier climbs in over the fence",
           "locator": "Book I, Ch. 11",
           "note": "He stumbles over the dead landlord, gets to his house and sees the valley burning. Then a gunner comes over the fence, and he lets him in.",
-          "refs": [10],
+          "refs": [7],
           "told": { "from": "the-war-of-the-worlds/u0012" }
         },
         {
@@ -144,7 +145,7 @@
           "label": "Six guns in a meadow",
           "locator": "Book I, Ch. 12",
           "note": "Near Byfleet station six twelve-pounders stand in a flat meadow and point towards Woking, with the gunners waiting beside them. In the village hussars are telling people to pack and leave.",
-          "refs": [1],
+          "refs": [8],
           "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
@@ -153,7 +154,7 @@
           "label": "Weybridge packs",
           "locator": "Book I, Ch. 12",
           "note": "There are carts and carriages everywhere, and nobody can say where the headquarters are. The two of them eat what they have brought, on the step of the drinking fountain.",
-          "refs": [1],
+          "refs": [8],
           "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
@@ -162,7 +163,7 @@
           "label": "To the neck in the Thames",
           "locator": "Book I, Ch. 12",
           "note": "He dives, comes up and sees the shell burst in the hood. Then the water comes at him boiling, and he falls on the gravel spit.",
-          "refs": [1],
+          "refs": [8],
           "links": [
             { "label": "The fight at Shepperton", "hash": "#war-worlds-timeline?visit=tl-nights%2Fshepperton-kill" }
           ],
@@ -174,7 +175,7 @@
           "label": "He wakes beside the curate",
           "locator": "Book I, Ch. 13",
           "note": "He drifts down in an empty boat with Halliford burning on the bank, and wakes under a hedge beside the curate.",
-          "refs": [11],
+          "refs": [9],
           "told": { "from": "the-war-of-the-worlds/u0014" }
         },
         {
@@ -183,7 +184,7 @@
           "label": "Black hills in the dusk",
           "locator": "Book I, Ch. 15; Book II, Ch. 1",
           "note": "From a ditch full of nettles they see black hills rise where no hills are. They hide in a house until the afternoon of the next day.",
-          "refs": [12, 2],
+          "refs": [10, 11],
           "links": [
             { "label": "How the smoke came", "hash": "#war-worlds-timeline?visit=tl-nights%2Fhalliford-smoke" }
           ],
@@ -195,7 +196,7 @@
           "label": "Black dust at Sunbury",
           "locator": "Book II, Ch. 1",
           "note": "Men and horses lie dead along the road among overturned carts, and black dust covers them all. It makes him think of Pompeii.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -204,7 +205,7 @@
           "label": "A patch of green",
           "locator": "Book II, Ch. 1",
           "note": "The black drift has missed Hampton Court. In Bushey Park the deer go to and fro under the chestnuts.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -213,7 +214,7 @@
           "label": "Richmond Bridge, half past eight",
           "locator": "Book II, Ch. 1",
           "note": "Red masses float down under the bridge, some of them many feet across. He does not know what they are, and there is no time to look.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -222,7 +223,7 @@
           "label": "Picked up one by one",
           "locator": "Book II, Ch. 1",
           "note": "He sees a machine pick up people one by one and put them into a great metal carrier behind it, like a workman’s basket.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -231,7 +232,7 @@
           "label": "Fifteen-day siege ends",
           "locator": "Book II, Ch. 1–5",
           "note": "After fifteen days buried in the white house beside the first searched house—alone since the ninth day—the siege ends.",
-          "refs": [2, 13],
+          "refs": [11, 12],
           "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0023" }
         },
         {
@@ -240,7 +241,7 @@
           "label": "The man with the cutlass",
           "locator": "Book II, Ch. 7",
           "note": "He comes through Roehampton to the common, and a filthy man with a cutlass tells him that this is his country.",
-          "refs": [14],
+          "refs": [13],
           "told": { "from": "the-war-of-the-worlds/u0025" }
         },
         {
@@ -249,16 +250,16 @@
           "label": "A hole ten yards long",
           "locator": "Book II, Ch. 7",
           "note": "The great plan is a hole ten yards long. They play cards until late, and on the roof he throws his cigar away and decides to go on.",
-          "refs": [14],
+          "refs": [13],
           "told": { "from": "the-war-of-the-worlds/u0025" }
         },
         {
-          "id": "narrator/fulham-corpses",
+          "id": "narrator/putney-bridge",
           "place": "Fulham",
-          "label": "Mouldy bread at Fulham",
+          "label": "Over a red bridge",
           "locator": "Book II, Ch. 8",
-          "note": "Bread from a baker’s shop, black dust, and a white terrace that burns with nobody to see it.",
-          "refs": [15],
+          "note": "The weed nearly chokes the roadway, and its fronds are whitening in patches.",
+          "refs": [14],
           "told": { "from": "the-war-of-the-worlds/u0026" }
         },
         {
@@ -267,7 +268,7 @@
           "label": "A sobbing far away",
           "locator": "Book II, Ch. 8",
           "note": "He hears it first as a sobbing at the edge of hearing, two notes over and over.",
-          "refs": [15],
+          "refs": [14],
           "told": { "from": "the-war-of-the-worlds/u0026" }
         },
         {
@@ -276,25 +277,25 @@
           "label": "Over the Serpentine",
           "locator": "Book II, Ch. 8",
           "note": "He crosses the bridge over the Serpentine at noon, and feels that he is alone in a city of the dead.",
-          "refs": [15],
+          "refs": [14],
           "told": { "from": "the-war-of-the-worlds/u0026" }
         },
         {
-          "id": "narrator/regents-park-cry",
+          "id": "narrator/baker-street",
           "place": "Regent’s Park",
-          "label": "The one that cries",
+          "label": "The hood over the trees",
           "locator": "Book II, Ch. 8",
-          "note": "The one that cries does not move. He watches it for some time and then goes round the park.",
-          "refs": [15],
+          "note": "He sees it in the clearness of the sunset and is not terrified.",
+          "refs": [14],
           "told": { "from": "the-war-of-the-worlds/u0026" }
         },
         {
-          "id": "narrator/primrose-hill-victory",
+          "id": "narrator/st-edmunds-terrace",
           "place": "Primrose Hill",
-          "label": "Nearly fifty, all dead",
+          "label": "Breast-high through a torrent",
           "locator": "Book II, Ch. 8",
-          "note": "He runs up the grass before sunrise, climbs the rampart and looks down on them.",
-          "refs": [15],
+          "note": "Water rushes down from the waterworks, and beyond it are the hill and the third machine.",
+          "refs": [14],
           "links": [
             { "label": "The end of the Martians", "hash": "#war-worlds-timeline?visit=tl-nights%2Fprimrose-hill" }
           ],
@@ -306,7 +307,7 @@
           "label": "Three lost days",
           "locator": "Book II, Ch. 9",
           "note": "Kind people have found him wandering and singing. Gently they tell him what happened to Leatherhead.",
-          "refs": [3],
+          "refs": [15],
           "told": { "from": "the-war-of-the-worlds/u0027" }
         },
         {
@@ -315,7 +316,7 @@
           "label": "A free train home",
           "locator": "Book II, Ch. 9",
           "note": "For a blackened shilling he buys the first newspaper that has come out again, most of it blank. At Waterloo the trains that take people home are free.",
-          "refs": [3],
+          "refs": [15],
           "told": { "from": "the-war-of-the-worlds/u0027" }
         },
         {
@@ -324,7 +325,7 @@
           "label": "The dog cart among the red fronds",
           "locator": "Book II, Ch. 9",
           "note": "The line is still broken at Woking, so he gets out at Byfleet and walks. Where the machine met him in the storm lie the broken dog cart and the gnawed white bones of the horse.",
-          "refs": [3],
+          "refs": [15],
           "told": { "from": "the-war-of-the-worlds/u0027" }
         },
         {
@@ -333,7 +334,7 @@
           "label": "A voice at the French window",
           "locator": "Book II, Ch. 9",
           "note": "On his writing-table lies the sentence that he broke off a month ago. A voice says that nobody has escaped. He turns, and outside the French window stand his cousin and his wife.",
-          "refs": [3],
+          "refs": [15],
           "links": [
             { "label": "The house at Maybury", "hash": "#war-worlds-timeline?visit=tl-nights%2Freunion" }
           ],
@@ -345,15 +346,15 @@
     {
       "name": "Narrator’s Brother",
       "major": true,
-      "tint": "#1f6f6a",
+      "tint": "#1c5496",
       "time": "Saturday to Wednesday, Days 2 to 6",
       "note": "From lodgings near Regent’s Park by Barnet and Essex to the sea.",
-      "refs": [16, 17, 18],
       "stops": [
         "Waterloo Station", "Fleet Street", "Regent’s Park", "Chalk Farm", "Edgware", "High Barnet",
         "Chipping Barnet", "East Barnet", "Chipping Ongar", "Chelmsford", "Tillingham", "Blackwater Estuary",
         "Ostend"
       ],
+      "refs": [16, 17, 18],
       "visits": [
         {
           "id": "brother/waterloo-rumors",
@@ -484,14 +485,14 @@
     {
       "name": "Artilleryman",
       "major": true,
-      "tint": "#8f4f1d",
+      "tint": "#a85512",
       "time": "Night of Day 2 to Day 20",
       "note": "From the guns on the common to a cellar on Putney Hill.",
-      "refs": [10, 1, 14],
       "stops": [
         "Horsell Common", "Maybury Hill", "Byfleet", "Weybridge", "Shepperton Lock", "Wimbledon Common",
         "Putney Hill"
       ],
+      "refs": [7, 8, 13],
       "visits": [
         {
           "id": "artilleryman/horsell-wipeout",
@@ -499,7 +500,7 @@
           "label": "Under the dead horse",
           "locator": "Book I, Ch. 11",
           "note": "His horse treads in a rabbit hole and throws him. At the same moment the gun blows up behind him, and he comes to himself under a heap of burnt men and horses.",
-          "refs": [10],
+          "refs": [7],
           "told": { "from": "the-war-of-the-worlds/u0012" }
         },
         {
@@ -508,7 +509,7 @@
           "label": "Whisky, mutton and bread",
           "locator": "Book I, Ch. 11",
           "note": "He drinks the whisky, puts his head on his arms and weeps like a little boy. They eat without a lamp, and at dawn they look out on a valley of ashes.",
-          "refs": [10],
+          "refs": [7],
           "told": { "from": "the-war-of-the-worlds/u0012" }
         },
         {
@@ -517,7 +518,7 @@
           "label": "He reports to a lieutenant",
           "locator": "Book I, Ch. 12",
           "note": "He salutes a lieutenant of hussars on the road and tries to say what the Martians are like: “Giants in armour, sir.”",
-          "refs": [1],
+          "refs": [8],
           "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
@@ -526,7 +527,7 @@
           "label": "Bows and arrows",
           "locator": "Book I, Ch. 12",
           "note": "On the way to Weybridge they pass men who are throwing up a rampart, with guns behind it. Bows and arrows against the lightning, he says.",
-          "refs": [1],
+          "refs": [8],
           "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
@@ -535,7 +536,7 @@
           "label": "Lost in the steam",
           "locator": "Book I, Ch. 12",
           "note": "He is lost in the steam. The narrator does not see him again for more than two weeks.",
-          "refs": [1],
+          "refs": [8],
           "told": { "from": "the-war-of-the-worlds/u0013" }
         },
         {
@@ -544,7 +545,7 @@
           "label": "A new life in the drains",
           "locator": "Book II, Ch. 7",
           "note": "The tame people will be kept like cattle, he says. The strong ones will live under London, in the drains and the railway tunnels, and learn until they can take a machine.",
-          "refs": [14],
+          "refs": [13],
           "told": { "from": "the-war-of-the-worlds/u0025" }
         },
         {
@@ -553,7 +554,7 @@
           "label": "Champagne and cards",
           "locator": "Book II, Ch. 7",
           "note": "He has dug for a week and has blisters on his hands to show for it. Then he fetches cigars and champagne, teaches his guest euchre, and they play for the parishes of London.",
-          "refs": [14],
+          "refs": [13],
           "told": { "from": "the-war-of-the-worlds/u0025" }
         }
       ],
@@ -562,11 +563,11 @@
     {
       "name": "The Curate",
       "major": true,
-      "tint": "#59504a",
+      "tint": "#6a327c",
       "time": "Day 3 to Day 13",
       "note": "The curate’s flight from his burnt church at Weybridge to the ruined house at Sheen.",
-      "refs": [11, 12, 2, 19],
       "stops": ["Weybridge", "Walton", "Halliford", "Sunbury", "Hampton Court", "Richmond", "Kew", "East Sheen"],
+      "refs": [9, 10, 11, 19],
       "visits": [
         {
           "id": "curate/weybridge-ruin",
@@ -574,7 +575,7 @@
           "label": "His church is gone",
           "locator": "Book I, Ch. 13",
           "note": "He laments that all the work of the Sunday schools and his church, rebuilt only three years earlier, have been suddenly swept out of existence.",
-          "refs": [11],
+          "refs": [9],
           "told": { "from": "the-war-of-the-worlds/u0014" }
         },
         {
@@ -583,7 +584,7 @@
           "label": "The great and terrible day",
           "locator": "Book I, Ch. 13",
           "note": "He sits by the narrator with his chin on his knees and asks what sins they have done. This must be the end, he says, and the narrator tells him that God is not an insurance agent.",
-          "refs": [11],
+          "refs": [9],
           "told": { "from": "the-war-of-the-worlds/u0014" }
         },
         {
@@ -592,7 +593,7 @@
           "label": "In the house at Halliford",
           "locator": "Book I, Ch. 15; Book II, Ch. 1",
           "note": "He starts to run from the Martians and turns back to the ditch. In the house a jet of steam breaks the windows and scalds his hand, and he says again and again that they are safe there.",
-          "refs": [12, 2],
+          "refs": [10, 11],
           "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -601,7 +602,7 @@
           "label": "He comes after all",
           "locator": "Book II, Ch. 1",
           "note": "Only when he sees that the narrator will go without him does he get up. About five in the afternoon they start along the black road to Sunbury.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -610,7 +611,7 @@
           "label": "Through Bushey Park",
           "locator": "Book II, Ch. 1",
           "note": "At Hampton Court there is a patch of green again; through Bushey Park they see distant people hurrying toward Hampton, and find more at Twickenham.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -619,7 +620,7 @@
           "label": "Over Richmond Bridge",
           "locator": "Book II, Ch. 1",
           "note": "They hurry over the open bridge at half past eight. On the other side lie black dust and more dead, and up the hill the town is burning.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -628,7 +629,7 @@
           "label": "In a garden shed",
           "locator": "Book II, Ch. 1",
           "note": "A machine looms over the housetops, not a hundred yards off. He crouches in a shed, weeps without a sound and will not stir, and then comes hurrying after the narrator.",
-          "refs": [2],
+          "refs": [11],
           "told": { "from": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -645,15 +646,14 @@
     },
     {
       "name": "Mrs. & Miss Elphinstone",
-      "major": false,
-      "tint": "#1f6f6a",
+      "tint": "#0e6c75",
       "time": "Monday High Barnet rescue through Blackwater escape",
       "note": "Cross Barnet and rural Essex in a pony-chaise and on foot to the Ostend steamer.",
-      "refs": [17, 18],
       "stops": [
         "High Barnet", "Chipping Barnet", "East Barnet", "Chipping Ongar", "Chelmsford", "Tillingham",
         "Blackwater Estuary", "Ostend"
       ],
+      "refs": [17, 18],
       "visits": [
         {
           "id": "elphinstone/high-barnet",
@@ -733,18 +733,18 @@
     {
       "name": "The ink",
       "major": true,
-      "tint": "#2b2227",
-      "note": "How the smoke comes down in the dusk of Sunday, how London wakes and leaves, and what all this looks like from above.",
-      "refs": [2, 12, 16, 17, 18, 20, 21],
-      "stops": ["Halliford", "Regent’s Park", "High Barnet", "Wimbledon", "The balloon"],
+      "tint": "#3b3248",
+      "note": "How the Black Smoke settles over the Thames valleys on Sunday dusk, how London wakes and empties on Monday morning, and where the two brothers stand.",
+      "stops": ["Halliford", "Regent’s Park", "High Barnet", "Wimbledon", "Halliford"],
+      "refs": [10, 11, 20, 16, 17, 18, 21],
       "visits": [
         {
           "id": "ww-ink/halliford-smoke",
           "place": "Halliford",
           "label": "The Black Smoke",
           "locator": "Book I, Ch. 15; Book II, Ch. 1",
-          "note": "Black hills rise in the dusk over Sunbury and Walton. They sink and run down into the valleys, poured here over the real ground. The white ring is the empty house where the narrator and the curate are shut in, on an island of daylight.",
-          "refs": [12, 2, 20],
+          "note": "Black clouds rise in the dusk over Sunbury and Walton, then sink into the Thames valley. The narrator and the curate shelter inside an empty house at Halliford, surrounded yet spared.",
+          "refs": [10, 11, 20],
           "told": { "from": "the-war-of-the-worlds/u0016", "through": "the-war-of-the-worlds/u0019" }
         },
         {
@@ -752,7 +752,7 @@
           "place": "Regent’s Park",
           "label": "London is woken",
           "locator": "Book I, Ch. 14, 16",
-          "note": "Newsboys cry that London is in danger of suffocation, and at dawn the streets fill. The brother leaves his lodgings near Regent’s Park. At Chalk Farm he struggles in vain for a train. He takes a bicycle and follows the gold line.",
+          "note": "Newsboys cry that London faces suffocation, and by dawn the streets fill. The brother leaves his lodgings near Regent’s Park, tries in vain for a train at Chalk Farm, and escapes north by bicycle.",
           "refs": [16, 17],
           "told": { "from": "the-war-of-the-worlds/u0015", "through": "the-war-of-the-worlds/u0017" }
         },
@@ -761,7 +761,7 @@
           "place": "High Barnet",
           "label": "Across the road at Barnet",
           "locator": "Book I, Ch. 16",
-          "note": "The gold line ends where a lane comes out upon the Great North Road. The brother leads the pony, and at the corner he stops. The black road is a stream of people, all rushing northward, and beside it a villa burns.",
+          "note": "At High Barnet the lane meets the Great North Road, choked with a dense stream fleeing northward past a burning villa. Leading the pony-chaise, the brother and the Elphinstones force a crossing east.",
           "refs": [17],
           "told": { "from": "the-war-of-the-worlds/u0017" }
         },
@@ -770,30 +770,30 @@
           "place": "Wimbledon",
           "label": "London from a balloon",
           "locator": "Book I, Ch. 17",
-          "note": "Each dot is one of six million people, without order and without a goal. Over Richmond and Wimbledon it is as if a monstrous pen had flung ink upon the chart. Readers knew such views. The Graphic had printed London from a balloon in 1884.",
+          "note": "Wells imagines looking down from a balloon over Monday morning’s exodus: six million people pouring north and east while Black Smoke spreads over Richmond and Wimbledon like ink flung across a chart.",
           "refs": [18, 21],
           "told": { "from": "the-war-of-the-worlds/u0018" }
         },
         {
           "id": "ww-ink/two-brothers",
-          "place": "The balloon",
-          "label": "Two brothers in a field-glass",
+          "place": "Halliford",
+          "label": "Two brothers on Monday morning",
           "locator": "Book I, Ch. 16; Book II, Ch. 1",
-          "note": "The same morning, close up. In the empty house at Halliford the smoke keeps the narrator in. He has gone to the schoolroom with its globes to be alone, and the curate comes after him. On the lane to Barnet his brother leads the pony. Neither has news of the other.",
-          "refs": [17, 2],
+          "note": "On the same morning, miles apart. At Halliford the smoke keeps the narrator indoors in the schoolroom with its globes while the curate follows him; near Barnet his brother leads the pony east. Neither has news of the other.",
+          "refs": [17, 11],
           "told": { "from": "the-war-of-the-worlds/u0017", "through": "the-war-of-the-worlds/u0019" }
         }
       ]
     },
     {
       "name": "Seven stars",
-      "tint": "#1f8f45",
-      "note": "They fall night after night, and most of them a little nearer to London. A star is a cylinder that has come down by Monday morning, and a ring is one that has yet to fall.",
-      "refs": [2, 9, 12, 18, 22, 23, 24],
+      "tint": "#1f7a3e",
+      "note": "The seven cylinders named in the book fall night after night, most of them a little nearer to London.",
       "stops": [
         "Horsell Common", "Golf Links by Byfleet", "Pyrford", "Bushey Park", "East Sheen", "Wimbledon",
         "Primrose Hill"
       ],
+      "refs": [22, 23, 5, 8, 24, 6, 10, 11, 25, 18],
       "visits": [
         {
           "id": "ww-stars/cyl1-impact",
@@ -808,10 +808,10 @@
           "id": "ww-stars/cyl2-impact",
           "place": "Golf Links by Byfleet",
           "label": "The second cylinder",
-          "locator": "Book I, Ch. 8",
-          "note": "Seconds after midnight the crowd on the Chertsey road sees a greenish star fall into the pine woods to the northwest. It flashes silently, like summer lightning.",
-          "refs": [23],
-          "told": { "from": "the-war-of-the-worlds/u0009" }
+          "locator": "Book I, Ch. 8, 9, 12",
+          "note": "Seconds after midnight the Chertsey road crowd sees a greenish star fall into the pine woods to the northwest. The book later places it at the golf links between Byfleet and Addlestone, which actually lie northeast of Woking.",
+          "refs": [23, 5, 8, 24],
+          "told": { "from": "the-war-of-the-worlds/u0009", "through": "the-war-of-the-worlds/u0013" }
         },
         {
           "id": "ww-stars/cyl3-tripods",
@@ -819,7 +819,7 @@
           "label": "The third cylinder",
           "locator": "Book I, Ch. 10",
           "note": "Pyrford Church strikes midnight behind him, and a thread of green fire falls into the field on his left. Then the lightning shows a thing on three legs, higher than many houses, that strides over the young pines.",
-          "refs": [9],
+          "refs": [6],
           "told": { "from": "the-war-of-the-worlds/u0011" }
         },
         {
@@ -828,7 +828,7 @@
           "label": "The fourth cylinder",
           "locator": "Book I, Ch. 15",
           "note": "The fourth falls while the two hide in a house at Upper Halliford and the guns are still heard. Where it fell, in Bushey Park, he learns only later.",
-          "refs": [12],
+          "refs": [10],
           "told": { "from": "the-war-of-the-worlds/u0016" }
         },
         {
@@ -836,8 +836,8 @@
           "place": "East Sheen",
           "label": "The fifth cylinder",
           "locator": "Book II, Ch. 1, 2",
-          "note": "On the morning of this sheet the ring is still empty. That night the fifth cylinder falls right into the first house that the narrator and the curate have searched at Sheen, and buries them in the ruins of the next.",
-          "refs": [2, 24],
+          "note": "On Monday night the fifth cylinder strikes the first house that the narrator and the curate have searched at Sheen, and buries them in the ruins of the next.",
+          "refs": [11, 25],
           "told": { "from": "the-war-of-the-worlds/u0019", "through": "the-war-of-the-worlds/u0020" }
         },
         {

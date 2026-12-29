@@ -68,7 +68,7 @@ function words(sheet, byId, say) {
 // Where each stop stands, beside its people and never on them.
 const STOPS = {
   "tour-crossings/ev-08": [204, 650], "tour-crossings/ev-22": [360, 562], "tour-crossings/ev-35": [684, 590], "tour-crossings/ev-38": [1002, 594],
-  "tour-kirkyard/ev-48": [1012, 676], "tour-kirkyard/ev-46": [868, 532], "tour-kirkyard/ev-32": [1100, 580], "tour-kirkyard/ev-38": [1027, 598],
+  "tour-kirkyard/ev-48": [1012, 676], "tour-kirkyard/ev-46": [868, 532], "tour-kirkyard/ev-32": [988, 574], "tour-kirkyard/ev-38": [1027, 598],
   "tour-crags-road/ev-25": [894, 410], "tour-crags-road/ev-27": [238, 406], "tour-crags-road/ev-29": [660, 400], "tour-crags-road/ev-45": [448, 522],
 };
 
@@ -95,7 +95,7 @@ function generate(out) {
       return { id: stop.id, place: stop.place, label: stop.place, locator: stop.locator || event.locator, note: stop.note || event.note, refs: src.refs(stop.refs || event.refs) };
     });
     // Between two stops lie years or a night, and nobody goes from one to the next. So the line breaks, and the reader comes close to every scene.
-    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place; passages.set(`${from}>${to}`, { from, to, break: `${byId.events.get(tour.stops[n + 1].event_id).calendar_date.replace(/^A night in /, "")}.` }); });
+    visits.slice(1).forEach((v, n) => { const from = visits[n].place, to = v.place, toId = tour.stops[n + 1].event_id; passages.set(`${from}>${to}`, { from, to, break: sheet.wording?.breaks?.[toId] || byId.events.get(toId).calendar_date }); });
     return { name: tour.name, tint: TINT[tour.name], major: Boolean(tour.major), note: tour.note, refs: [...new Set(visits.flatMap((v) => v.refs))], stops: visits.map((v) => v.place), visits };
   });
   const art = tidy(slim(scene())), places = { settlements, titles: words(sheet, byId, say) };

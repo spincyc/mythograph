@@ -530,6 +530,278 @@
         "war-worlds-reader-phone-journey-Seven-stars-6.png": "67f0115a5d31e364",
         "war-worlds-reader-phone-journey-Seven-stars-7.png": "810b22fc0f8f7cd1"
       }
+    },
+    {
+      "round": 3,
+      "picture": "e500ee87fb476c0f",
+      "words": "2fdd289e6c990811",
+      "maker": "Amara",
+      "judge": "Hector",
+      "scores": {
+        "composition": 8,
+        "craft": 6,
+        "legibility": 7,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "“Horsell Common” stands sixty units above its star and names other places. In the narrator’s tour the first ring, Ottershaw, lies right under it, and in the first view on the phone it stands beside the mark of Weybridge just as “Woking” stands beside its own. At rest it seems to name the machine above it, and half of it lies on the ink. Set it in two lines on the left of the star, ending at about x 97, y 719 and 733.",
+          "now": "Fixed: Horsell Common now sits directly beside its own marker at [88, 708.3], cleanly separated from Ottershaw, Woking, and Weybridge with no baked ink behind it, though its trailing “n” still touches the dead-end Woking rail line at 100% and overlaps Golf Links by Byfleet at 413% phone zoom."
+        },
+        {
+          "fault": "The card says “In the white house at Halliford”. The book calls that house only empty and deserted. The white house is the one at Sheen, where the two are buried that night (II, ch. 1), so the card runs two houses together. Say: In the empty house at Halliford.",
+          "now": "Fixed: Halliford notes now say “an empty house at Halliford” (ww-ink/halliford-smoke) and “In the house at Halliford” (curate/halliford-ditch), reserving “the white house” for East Sheen."
+        },
+        {
+          "fault": "The errand for Lord Hilton comes after the stop in which the men with the flag have already burnt. In the book he goes to the station before the lid falls, and comes back at sunset. Let the note begin: Earlier that afternoon the men at the pit need leave for a fence.",
+          "now": "Fixed: narrator/woking-errand now opens with “Earlier that afternoon the men at the pit need leave for a fence to keep the crowd back.”"
+        },
+        {
+          "fault": "“Where the rings are, stars will fall”: there are five rings on the plate, and two of them, the white one at Halliford and the gold one at High Barnet, wait for no star. Say: Where the green rings are, stars will fall.",
+          "now": "Resolved by the reference-only base map rebuild: all baked event rings and story captions were removed from the resting plate; the seven cylinder falls now live cleanly in the dynamic Seven stars tour."
+        },
+        {
+          "fault": "The pony has two forelegs and one hoof. The lifted leg and the standing one run into each other above the ground, and the collar hangs in loose pieces round the neck. It is the largest animal of the plate, in the brightest place. Draw the standing leg down to the ground and close the collar.",
+          "now": "Resolved by the reference-only base map rebuild: the baked pony-chaise vignette was removed from the resting plate in line with the reference-only base map standard."
+        },
+        {
+          "fault": "London is cut off with a ruler in the south and east, at about y 600 from x 565 to 672 and at x 800 from y 445 to 465. In the north and west the houses run out raggedly, as they should. Let them do so here too. The coast has such a cut in the north-east corner, from 1140, 8 to 1101, 35.",
+          "now": "Fixed: the northeast coast now follows an indented Ordnance Survey shore to the frame border, and London’s shaded urban fabric radiates outward naturally rather than ending along straight ruler cuts."
+        },
+        {
+          "fault": "Close to, the people on the roads are small arrowheads and bars, and where they are thickest a solid black strip with straight ends. The note promises that every speck is somebody. Round specks of uneven size, crowding until they close, would keep that promise at the closest view.",
+          "now": "Resolved by the reference-only base map rebuild: baked crowds and black smoke blots were removed from the resting base map, leaving only permanent Victorian railways, high roads, and lanes."
+        },
+        {
+          "fault": "The second star falls “to the northwest” on its card, and on the map it lies to the northeast of Woking. Both come from the book, which names the Byfleet golf links later. One more sentence would help: By the golf links at Byfleet, the book says later, and those lie to the northeast.",
+          "now": "Still open: ww-stars/cyl2-impact (Seven stars, Stop 2) still says only that the crowd on the Chertsey road sees the star fall to the northwest without explaining that the golf links between Byfleet and Addlestone lie northeast of Woking."
+        },
+        {
+          "fault": "The sand-coloured band behind the sea looks like another beach and not like the haze at the edge of the world. A softer, paler band that melts into the sky would tell it.",
+          "now": "Resolved by the reference-only base map rebuild: the sand-coloured horizon band was removed, and the North Sea and Thames Estuary now render cleanly to the frame border across parchment, relief, and ink."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Draws an unbroken arrowed land line straight northeast across Walton and Hampton Court from Shepperton Lock to Wimbledon Common, contradicting both Stop 5 (“lost in the steam... more than two weeks”) and Book II, Ch. 7, where the artilleryman explicitly says he went south after Weybridge before turning back north. Use a break with a plain reason instead of inventing the missing leg.",
+          "where": "Artilleryman journey, Shepperton Lock to Wimbledon Common (passages.json; desktop and phone reader overlays)",
+          "misleads": true
+        },
+        {
+          "what": "Several river polylines cross themselves into visible knots and doubled ribbons—most prominently a sharp figure-8 loop on the River Lea directly below the “L” of LONDON ([427.5, 455.1]) and a second knot NE of High Barnet ([448.4, 258.1]), plus an 8-crossing tangle on the River Wey below Maybury Hill ([92.6, 751.9]) and smaller self-crossings on the Thames, Colne, and Chelmer/Blackwater—while the River Mole ends in a blunt cap 3.1 units short of the Thames instead of joining it. Clean each river into a single continuous channel reaching its confluence.",
+          "where": "River Lea below LONDON and NE of High Barnet, River Wey south of Maybury Hill, and River Mole mouth SW of Hampton Court (land.json rivers[0,2,3,6,7,11])",
+          "misleads": false
+        },
+        {
+          "what": "Major roads and railways carry exact 180-degree hairpin reversal spikes—most visibly a fishhook east of East Barnet ([429.9, 347.9]) copied into the Brother and Elphinstone routes, and a spike south of Hampton Court ([277.6, 630.2]) copied into the Narrator’s return train—while trunk railways (L&SWR at Woking [85.9, 727.5], GWR, LNWR, and the Chiltern/Windsor lines) terminate abruptly in open countryside instead of continuing to the sheet edge. Strip reversal spikes and run trunk railways to the border.",
+          "where": "Essex Escape Road east of East Barnet, L&SWR Main Line south of Hampton Court and at Woking, and NW/W railway stubs (land.json roads[0,1,3,5..8,11,12] and passages.json)",
+          "misleads": false
+        },
+        {
+          "what": "On the resting 100% plate, the “T” of Tillingham sits across the dark Blackwater creek bank, the blue Chelmer bisects “ESSEX”, a green woodland sits behind the “R” of River Thames, a railway cuts through the “S” of Surrey Hills, and the “n” of Horsell Common touches the terminated Woking rail stub; at 413% phone zoom, Horsell Common overlaps Golf Links by Byfleet. Nudge these resting labels into clear parchment (for example placing Tillingham east/south of its mark).",
+          "where": "Resting plate at Tillingham ([1049.4, 288.8]), ESSEX ([754, 152]), River Thames ([692, 524]), Surrey Hills ([388, 796]), Horsell Common ([88, 708.3]), and phone 413% zoom near Horsell Common",
+          "misleads": false
+        },
+        {
+          "what": "Carry-over from round 2: the stop card quotes the Woking crowd seeing the second star fall “to the northwest” while the marker sits northeast of Woking at Golf Links by Byfleet, without the clarifying sentence already documented in sources/war-worlds/research.json (res-golf-links). Add a short sentence noting that the book later places it at the golf links between Byfleet and Addlestone, northeast of Woking.",
+          "where": "Seven stars tour, Stop 2 (Golf Links by Byfleet, ww-stars/cyl2-impact)",
+          "misleads": false
+        },
+        {
+          "what": "At zoomed views (Sheen, Richmond & Putney), a lone unlabeled beige hexagon sits isolated on the Brighton railway southeast of Wimbledon like a stray drafting mark, alongside a few tiny outlying hexagons in Surrey and Kent. Remove isolated unlabeled outer polygons outside continuous urban fabric.",
+          "where": "Southeast of Wimbledon on the Brighton railway ([394.4, 660.1], land.json blocks[19]) and outlying single hexagons",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "war-worlds-parchment.png": "a66b87efe1afd801",
+        "war-worlds-parchment-nw.png": "c8c7baaea05863a6",
+        "war-worlds-parchment-ne.png": "641d20c918d48a49",
+        "war-worlds-parchment-sw.png": "597cd739a358cb04",
+        "war-worlds-parchment-se.png": "e87df86fd5591376",
+        "war-worlds-relief.png": "4203f9be57fa7239",
+        "war-worlds-ink.png": "4afd752732508487",
+        "war-worlds-reader-desktop.png": "0d71d4386761d6db",
+        "war-worlds-reader-desktop-journey-Narrator.png": "940716e29dbb0c99",
+        "war-worlds-reader-desktop-journey-Narrator-s-Brother.png": "ea134f3b3893872b",
+        "war-worlds-reader-desktop-journey-Artilleryman.png": "f4d6112ea0dc0a2b",
+        "war-worlds-reader-desktop-journey-The-Curate.png": "2d1e77b4eb5c416c",
+        "war-worlds-reader-desktop-journey-Mrs----Miss-Elphinstone.png": "f7645985b9d36fb7",
+        "war-worlds-reader-desktop-journey-The-ink-1.png": "70a4684274248ea2",
+        "war-worlds-reader-desktop-journey-The-ink-2.png": "067b91af7bb0ff2e",
+        "war-worlds-reader-desktop-journey-The-ink-3.png": "77858f4c0363210e",
+        "war-worlds-reader-desktop-journey-The-ink-4.png": "2270e567981f663e",
+        "war-worlds-reader-desktop-journey-The-ink-5.png": "d56d5324cb7f9c63",
+        "war-worlds-reader-desktop-journey-Seven-stars-1.png": "e5e808f4fbd5f1be",
+        "war-worlds-reader-desktop-journey-Seven-stars-2.png": "7e5c24ef9155346e",
+        "war-worlds-reader-desktop-journey-Seven-stars-3.png": "3c2e279e589c2ac7",
+        "war-worlds-reader-desktop-journey-Seven-stars-4.png": "2f155471a3c2593b",
+        "war-worlds-reader-desktop-journey-Seven-stars-5.png": "25c5f6fd5100abe9",
+        "war-worlds-reader-desktop-journey-Seven-stars-6.png": "15ce7729451982aa",
+        "war-worlds-reader-desktop-journey-Seven-stars-7.png": "52e1d280815f92fb",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrator-narrators-brother.png": "ac18530fff2785b6",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrator.png": "e57b0848da8b8401",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrators-brother.png": "ff9ed9023e14e214",
+        "war-worlds-reader-desktop-booksIdx-0-journey-artilleryman.png": "ccbf7f257632a23f",
+        "war-worlds-reader-desktop-booksIdx-0-journey-the-curate.png": "68ae3508ad73cc5d",
+        "war-worlds-reader-desktop-booksIdx-0-journey-mrs-miss-elphinstone.png": "4a5243f776bb485c",
+        "war-worlds-reader-phone.png": "caad7e2814dec9ff",
+        "war-worlds-reader-phone-journey-Narrator.png": "c24f3ac5208e03ee",
+        "war-worlds-reader-phone-journey-Narrator-s-Brother.png": "d5ad5c5335b4d70d",
+        "war-worlds-reader-phone-journey-Artilleryman.png": "a245bbca4f69a097",
+        "war-worlds-reader-phone-journey-The-Curate.png": "2bbffb344ba6c464",
+        "war-worlds-reader-phone-journey-Mrs----Miss-Elphinstone.png": "921b6e4dc90fbb2f",
+        "war-worlds-reader-phone-journey-The-ink-1.png": "dfe3b278a6aa5b6d",
+        "war-worlds-reader-phone-journey-The-ink-2.png": "fe0ca54919ef6784",
+        "war-worlds-reader-phone-journey-The-ink-3.png": "ed425a4af152c62b",
+        "war-worlds-reader-phone-journey-The-ink-4.png": "e910c4956c9adae8",
+        "war-worlds-reader-phone-journey-The-ink-5.png": "2c72b14aa20ce559",
+        "war-worlds-reader-phone-journey-Seven-stars-1.png": "8f51ec4a1bbc6eed",
+        "war-worlds-reader-phone-journey-Seven-stars-2.png": "69f1d83598d99a35",
+        "war-worlds-reader-phone-journey-Seven-stars-3.png": "2270b42b40fdf8ca",
+        "war-worlds-reader-phone-journey-Seven-stars-4.png": "003ee0253b75396c",
+        "war-worlds-reader-phone-journey-Seven-stars-5.png": "35d76234a313b34c",
+        "war-worlds-reader-phone-journey-Seven-stars-6.png": "40bd7e140bbf8446",
+        "war-worlds-reader-phone-journey-Seven-stars-7.png": "9c4f822e935dc6ee",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrator-narrators-brother.png": "204f61a76a03edc2",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrator.png": "bd3b478cba7018cb",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrators-brother.png": "3875174e43805963",
+        "war-worlds-reader-phone-booksIdx-0-journey-artilleryman.png": "b7c829ca5129cf10",
+        "war-worlds-reader-phone-booksIdx-0-journey-the-curate.png": "939f368acafa934c",
+        "war-worlds-reader-phone-booksIdx-0-journey-mrs-miss-elphinstone.png": "d9b676b6539a3bb7"
+      }
+    },
+    {
+      "round": 4,
+      "picture": "a9a4ab1b880d82fc",
+      "words": "18e1225f6ae3908b",
+      "maker": "Amara",
+      "judge": "Paloma",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Draws an unbroken arrowed land line straight northeast across Walton and Hampton Court from Shepperton Lock to Wimbledon Common, contradicting both Stop 5 (“lost in the steam... more than two weeks”) and Book II, Ch. 7, where the artilleryman explicitly says he went south after Weybridge before turning back north. Use a break with a plain reason instead of inventing the missing leg.",
+          "now": "Fixed: passages.json replaces the Shepperton Lock to Wimbledon Common leg with a break citing his slip south past Walton across the fields before turning back north; both desktop and phone Artilleryman overlays now show a clean gap between Stop 5 and Stop 6."
+        },
+        {
+          "fault": "Several river polylines cross themselves into visible knots and doubled ribbons—most prominently a sharp figure-8 loop on the River Lea directly below the “L” of LONDON ([427.5, 455.1]) and a second knot NE of High Barnet ([448.4, 258.1]), plus an 8-crossing tangle on the River Wey below Maybury Hill ([92.6, 751.9]) and smaller self-crossings on the Thames, Colne, and Chelmer/Blackwater—while the River Mole ends in a blunt cap 3.1 units short of the Thames instead of joining it. Clean each river into a single continuous channel reaching its confluence.",
+          "now": "Fixed: all 15 river polylines in land.json now have zero self-intersections and zero hairpin knots (verified visually in close-up crops of the River Lea under LONDON and NE of High Barnet and the River Wey below Maybury Hill), and both the River Wey and River Mole meet the Thames cleanly at distance 0.00."
+        },
+        {
+          "fault": "Major roads and railways carry exact 180-degree hairpin reversal spikes—most visibly a fishhook east of East Barnet ([429.9, 347.9]) copied into the Brother and Elphinstone routes, and a spike south of Hampton Court ([277.6, 630.2]) copied into the Narrator’s return train—while trunk railways (L&SWR at Woking [85.9, 727.5], GWR, LNWR, and the Chiltern/Windsor lines) terminate abruptly in open countryside instead of continuing to the sheet edge. Strip reversal spikes and run trunk railways to the border.",
+          "now": "Fixed: all 180-degree reversal spikes are gone across every road, railway, and passage (including east of East Barnet and south of Hampton Court), and all trunk railways (L&SWR Main Line past Woking, GWR, LNWR, Great Northern, Great Eastern, Chiltern/Windsor, Brighton, and South Eastern) run cleanly to the frame border."
+        },
+        {
+          "fault": "On the resting 100% plate, the “T” of Tillingham sits across the dark Blackwater creek bank, the blue Chelmer bisects “ESSEX”, a green woodland sits behind the “R” of River Thames, a railway cuts through the “S” of Surrey Hills, and the “n” of Horsell Common touches the terminated Woking rail stub; at 413% phone zoom, Horsell Common overlaps Golf Links by Byfleet. Nudge these resting labels into clear parchment (for example placing Tillingham east/south of its mark).",
+          "now": "Fixed: Tillingham sits cleanly below its marker clear of the Blackwater bank, ESSEX sits east of the Chelmer, River Thames sits in open parchment north of the river loop, Surrey Hills sits below the ridge clear of the Brighton railway, Horsell Common sits left of its marker clear of the L&SWR rail, and at 413% phone zoom (Seven stars Stop 1 and The ink Stop 1) Horsell Common and Golf Links by Byfleet are well separated."
+        },
+        {
+          "fault": "Carry-over from round 2: the stop card quotes the Woking crowd seeing the second star fall “to the northwest” while the marker sits northeast of Woking at Golf Links by Byfleet, without the clarifying sentence already documented in sources/war-worlds/research.json (res-golf-links). Add a short sentence noting that the book later places it at the golf links between Byfleet and Addlestone, northeast of Woking.",
+          "now": "Fixed: Seven stars Stop 2 (ww-stars/cyl2-impact) now explains that the book later places the second cylinder at the golf links between Byfleet and Addlestone, which actually lie northeast of Woking, verified in both desktop and phone stop cards."
+        },
+        {
+          "fault": "At zoomed views (Sheen, Richmond & Putney), a lone unlabeled beige hexagon sits isolated on the Brighton railway southeast of Wimbledon like a stray drafting mark, alongside a few tiny outlying hexagons in Surrey and Kent. Remove isolated unlabeled outer polygons outside continuous urban fabric.",
+          "now": "Fixed: all 14 urban polygons in land.json now form London’s continuous urban fabric (x 357–538, y 428–573), and the isolated hexagon southeast of Wimbledon and outlying Surrey/Kent hexagons are removed."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The River Roding polyline jumps straight across the tidal Thames channel on its final segment ([557.7, 476.1] to [567.2, 504.5]) and pokes about 10 units into dry land on the south bank like a tiny dangling spike. Trim the polyline at the north bank of the Thames estuary.",
+          "where": "East of London on the south bank of the Thames ([567.2, 504.5], land.json rivers[8], visible across parchment, relief, and ink close-ups)",
+          "misleads": false
+        },
+        {
+          "what": "The unlabeled Crouch-valley branch railway floats disconnected in open countryside at both ends rather than joining the Great Eastern network on the west. Either connect its western end to the main line or omit the isolated branch.",
+          "where": "South-central Essex along the north side of the River Crouch ([842.5, 378.3] to [1042.3, 317], land.json roads[13], NE quarter)",
+          "misleads": false
+        },
+        {
+          "what": "At zoomed reader views (281% phone resting view and overlays), the highway between Chipping Ongar and Chelmsford displays the story-inflected road label “Essex Escape Road” on the geographic reference layer, and on the resting plate the “M” of MIDDLESEX grazes the edge of the Colne-valley woodland. Rename the road to a period geographic name (such as Ongar–Chelmsford Road) and nudge MIDDLESEX slightly east.",
+          "where": "Between Chipping Ongar and Chelmsford (land.json roads[3], phone resting view) and MIDDLESEX ([209, 454.1], NW quarter)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "war-worlds-parchment.png": "8aa5ad0e9d0faa96",
+        "war-worlds-parchment-nw.png": "573c6c954fcfa81c",
+        "war-worlds-parchment-ne.png": "ac12e14146caf9f0",
+        "war-worlds-parchment-sw.png": "ac1677bc9e384f8e",
+        "war-worlds-parchment-se.png": "6051e3b43b84d39b",
+        "war-worlds-parchment-crop-360-220-240-290.png": "fa7b26889e0b5b8c",
+        "war-worlds-parchment-crop-30-610-230-200.png": "99d2a0d892c12554",
+        "war-worlds-parchment-crop-180-530-200-190.png": "aed493f207f53a3f",
+        "war-worlds-parchment-crop-330-300-200-140.png": "36c7cff62a6791dd",
+        "war-worlds-parchment-crop-740-220-380-260.png": "6692f6789d2400ed",
+        "war-worlds-relief.png": "db1259d524e3c80d",
+        "war-worlds-relief-crop-360-220-240-290.png": "d863217782020639",
+        "war-worlds-relief-crop-30-610-230-200.png": "ca6be0cb208e1f34",
+        "war-worlds-relief-crop-180-530-200-190.png": "8726b053d6136218",
+        "war-worlds-relief-crop-330-300-200-140.png": "9ebc9597f3e62e2a",
+        "war-worlds-relief-crop-740-220-380-260.png": "6b97092bcca479fd",
+        "war-worlds-ink.png": "c6bfb8cf4bd88e8b",
+        "war-worlds-ink-crop-360-220-240-290.png": "7db3d578e183257f",
+        "war-worlds-ink-crop-30-610-230-200.png": "27e744aebf862fc5",
+        "war-worlds-ink-crop-180-530-200-190.png": "7020f2220874fa7b",
+        "war-worlds-ink-crop-330-300-200-140.png": "ca5c1304dca30eb5",
+        "war-worlds-ink-crop-740-220-380-260.png": "8bf215c137c46805",
+        "war-worlds-reader-desktop.png": "81e65280411d5ff4",
+        "war-worlds-reader-desktop-journey-Narrator.png": "8dc35431877dcd4c",
+        "war-worlds-reader-desktop-journey-Narrator-s-Brother.png": "19f0065a882fe5ff",
+        "war-worlds-reader-desktop-journey-Artilleryman.png": "bdff5070f3fcee1e",
+        "war-worlds-reader-desktop-journey-The-Curate.png": "93ef74d85f02aab6",
+        "war-worlds-reader-desktop-journey-Mrs----Miss-Elphinstone.png": "1a7651e9e6211d2e",
+        "war-worlds-reader-desktop-journey-The-ink-1.png": "46518c3d0cc9234c",
+        "war-worlds-reader-desktop-journey-The-ink-2.png": "f93be78578017308",
+        "war-worlds-reader-desktop-journey-The-ink-3.png": "c1e7f3fb0a00aff0",
+        "war-worlds-reader-desktop-journey-The-ink-4.png": "04e12f2fd99fc4e0",
+        "war-worlds-reader-desktop-journey-The-ink-5.png": "fd297204c8e6c223",
+        "war-worlds-reader-desktop-journey-Seven-stars-1.png": "933b8607daa0529b",
+        "war-worlds-reader-desktop-journey-Seven-stars-2.png": "acede8c3a24c6e24",
+        "war-worlds-reader-desktop-journey-Seven-stars-3.png": "247bcd6ec58620f4",
+        "war-worlds-reader-desktop-journey-Seven-stars-4.png": "5a10677ce992fa2a",
+        "war-worlds-reader-desktop-journey-Seven-stars-5.png": "3038b1bdf5b8e4a1",
+        "war-worlds-reader-desktop-journey-Seven-stars-6.png": "a95c381b45bfb86e",
+        "war-worlds-reader-desktop-journey-Seven-stars-7.png": "ca376e5383919260",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrator.png": "3de087b74c2c7b30",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrators-brother.png": "e74e46f84cbacbe8",
+        "war-worlds-reader-desktop-booksIdx-0-journey-narrator-narrators-brother.png": "7b8ddf2402830236",
+        "war-worlds-reader-desktop-booksIdx-0-journey-artilleryman.png": "228c370c6cb92624",
+        "war-worlds-reader-desktop-booksIdx-0-journey-the-curate.png": "327effb785aa22fc",
+        "war-worlds-reader-desktop-booksIdx-0-journey-mrs-miss-elphinstone.png": "aca43325d1ae5e18",
+        "war-worlds-reader-phone.png": "2dfa3f6fd3256b43",
+        "war-worlds-reader-phone-journey-Narrator.png": "a65042ed5f7a79a7",
+        "war-worlds-reader-phone-journey-Narrator-s-Brother.png": "eee731267e67d642",
+        "war-worlds-reader-phone-journey-Artilleryman.png": "0b437a33e181501c",
+        "war-worlds-reader-phone-journey-The-Curate.png": "072be4e617843a36",
+        "war-worlds-reader-phone-journey-Mrs----Miss-Elphinstone.png": "7878911af7c24270",
+        "war-worlds-reader-phone-journey-The-ink-1.png": "bd4079fd2bbb67b8",
+        "war-worlds-reader-phone-journey-The-ink-2.png": "1007db15baf5b629",
+        "war-worlds-reader-phone-journey-The-ink-3.png": "ea18537d2c43de93",
+        "war-worlds-reader-phone-journey-The-ink-4.png": "3079b008437724bb",
+        "war-worlds-reader-phone-journey-The-ink-5.png": "b7cb736f0e033a99",
+        "war-worlds-reader-phone-journey-Seven-stars-1.png": "c5a2b59b3c1fd93f",
+        "war-worlds-reader-phone-journey-Seven-stars-2.png": "cb630e2f51347d4d",
+        "war-worlds-reader-phone-journey-Seven-stars-3.png": "6b1f92c14b1627dc",
+        "war-worlds-reader-phone-journey-Seven-stars-4.png": "70e4a42a8210746c",
+        "war-worlds-reader-phone-journey-Seven-stars-5.png": "bb02f6901d7628cf",
+        "war-worlds-reader-phone-journey-Seven-stars-6.png": "9083784a2fccaa8f",
+        "war-worlds-reader-phone-journey-Seven-stars-7.png": "9cc9fb326ec907a3",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrator.png": "1c2f55c21bdbe67b",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrators-brother.png": "fe1df106ff8ad4b4",
+        "war-worlds-reader-phone-booksIdx-0-journey-narrator-narrators-brother.png": "e27f34e935249afe",
+        "war-worlds-reader-phone-booksIdx-0-journey-artilleryman.png": "ac6866d7256834d9",
+        "war-worlds-reader-phone-booksIdx-0-journey-the-curate.png": "41fcc7e1ce34fe64",
+        "war-worlds-reader-phone-booksIdx-0-journey-mrs-miss-elphinstone.png": "dd735493fe48dfa1"
+      }
     }
   ]
 }

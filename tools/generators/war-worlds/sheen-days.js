@@ -44,6 +44,16 @@ const stunned = () => people([
 ], "green").print();
 // He at the slit: on the rubbish under the hole, his hands on the beam (u0020 ¶4, u0021 ¶10–11, ¶16).
 const watching = (air) => people([["narrator", { ...HERO, pose: { pose: "crouch", hip: [-7, 36, 0], neck: [10, 63, 0], feet: [[6, 0, 8], [-16, -8, -8]], hands: [[27, 66, 10], [25, 58, -10]], grip: ["grip", "grip"], face: { yaw: 0, pitch: 4 } } }, [-8.55, 0.55, -4.1], 172]], air).print();
+// Stop 4: kneeling in the scullery beside the floor hole, trying to dig out ("Two feet, and no farther", u0021 ¶14).
+function digging() {
+  const g = people([["narrator", { ...HERO, pose: { pose: "kneel", hip: [0, 22, 0], neck: [28, 44, 0], hands: [[44, 16, 8], [34, 28, -8]], grip: ["grip", "grip"], face: { yaw: 0, pitch: -32 } } }, [-0.55, 0, -1.5], 176]], "day", { fine: 1.4, off: 0.9, least: 12 });
+  const me = g.made[0], h1 = me.on([34, 28, -4]), h2 = me.on([44, 16, 6]), tip = S.add(h2, S.unit(S.sub(h2, h1)), 0.85);
+  g.all.tube([h1, tip], 0.06, "wood", { round: 6 });
+  g.all.block(tip, [0.42, 0.06, 0.34], "blade", { turn: { roll: -46 } });
+  return g.print();
+}
+// Stop 8: alone at the scullery pump in the red light, listening for the Martians (u0023 ¶6-8).
+const pumping = () => people([["narrator", { ...HERO, pose: { pose: "crouch", hip: [-2, 44, 0], neck: [16, 70, 0], feet: [[8, 0, 7], [-8, 0, -7]], hands: [[30, 64, 10], [26, 54, -10]], grip: ["grip", "flat"], face: { yaw: 0, pitch: -10 } } }, [0.3, 0, -4.1], 16]], "red", { fine: 1.4, off: 0.9, least: 12 }).print();
 // "With one last touch of humanity I turned the blade back and struck him with the butt. He went headlong forward" (u0022 ¶17).
 function blow() {
   const g = people([
@@ -92,7 +102,7 @@ function firstMan() {
   const back = S.turning({ yaw: -CROUCH.turn }), k = CROUCH.depth / (CROUCH.depth - near), end = back([(mx - CROUCH.at[0]) / CROUCH.scale / k, ((CROUCH.at[1] - my) / CROUCH.scale - CROUCH.eye) / k + CROUCH.eye, near]), s = solid(), up = (p, d) => S.add(p, back(d));
   s.tube(S.curve([[-8, 34, 6], [-20, 48, 10], [-22, 66, 12], S.lerp([-22, 78, 14], end, 0.5), up(end, [-5, 7, 0]), up(end, [0.4, 6, 0]), up(end, [2, 1, 1]), up(end, [0, -0.6, 2.2]), up(end, [-2, 0.4, 0])], 8), [1.6, 1.4, 1.1, 0.8, 0.6, 0.5], "steel", { round: 8 });
   const rope = S.print(s, { ...CROUCH, light: { from: [-0.9, 0.2, 0.4], fill: 0.2, rim: 0.6 }, stuff: { steel: matte(["#0b1312", "#8fc79a"], { cuts: [0.55] }) }, fine: 1.6, off: 0.5, least: 5 });
-  const man = C.person("anyone", { seed: 5, kind: "man", at: [mx - 3, my + 20], scale: 0.38, turn: 28, air: ["#0a1512", "#d4ffbe", 0.75, 0.55], pose: { pose: "run", hip: [0, 50, 0], neck: [-6, 80, 0], feet: [[-24, 20, 9], [22, 12, -9]], hands: [[27, 104, 16], [-25, 100, -16]] }, own: { build: [1.24, 1.5], tall: 1, jacket: true, open: 0.6, top: "black", legs: "black", shirt: "white", collar: "white", hat: null, hair: "greyhair", skin: "skin", moustache: true, beard: false }, fine: 3, off: 0.3, least: 1.4 });
+  const man = C.person("anyone", { seed: 5, kind: "man", at: [mx - 3, my + 16], scale: 0.3, turn: 28, air: ["#0a1512", "#d4ffbe", 0.75, 0.55], pose: { pose: "run", hip: [0, 50, 0], neck: [-6, 80, 0], feet: [[-24, 20, 9], [22, 12, -9]], hands: [[27, 104, 16], [-25, 100, -16]] }, own: { build: [1.24, 1.5], tall: 1, jacket: true, open: 0.6, top: "black", legs: "black", shirt: "white", collar: "white", hat: null, hair: "greyhair", skin: "skin", moustache: true, beard: false }, fine: 3, off: 0.3, least: 1.4 });
   // In the hood: the eyes, that shine, and the wet gleam over them.
   const [hx, hy] = on([17, 49, 5]), eye = (x, y, q, lean) => P.facet(K.turned(K.ring(x, y, q, q * 0.62, 12), lean, x, y), "#e4ffc0", false);
   return group(it, P.pen([[hx - 13, hy - 5], [hx - 4, hy - 14], [hx + 9, hy - 13]], 2.6, { tint: "#5d8a60" }), eye(hx - 6.5, hy + 1, 5.4, 24), eye(hx + 7, hy - 1, 4.8, -20), wash(K.ring(mx, my - 2, 54, 50, 30), "#e2ffc8", 2), wash(K.ring(mx, my - 2, 37, 35, 26), "#e2ffc8", 3), rope, man);
@@ -131,4 +141,4 @@ function crows() {
   return group(P.facet(K.rough(K.ring(168, 888, 96, 20, 16), { amp: 3, seed: 4 }), "#a08d66", false), K.shape(P.joined([...rib, ...scattered, K.ring(200, 872, 8, 7, 8), K.ring(100, 884, 7.6, 6.6, 8)]), "facet", "#f1ead2"), K.shape(P.joined([crow(132, 858, 1.7, 1), crow(214, 860, 1.9, -1), crow(84, 878, 1.6, 1), crow(172, 892, 2, 1), crow(250, 896, 1.7, -1)]), "facet", "#14161a"));
 }
 
-module.exports = { HOUSE, BEAM, CORE, night, wash, rooms, hole, stunned, watching, blow, dragged, swept, before, nightSky, nightPit, farTower, firstMan, fire, guns, shut, blue, free, crows };
+module.exports = { HOUSE, BEAM, CORE, night, wash, rooms, hole, stunned, watching, digging, pumping, blow, dragged, swept, before, nightSky, nightPit, farTower, firstMan, fire, guns, shut, blue, free, crows };

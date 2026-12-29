@@ -72,7 +72,7 @@ function generate(out) {
       ["carfax", "asylum-window", go("-door", "-chapel", "-over", "-lawn")],
       ["asylum-window", "asylum-harkers-room", go([880, 790], "in", "up")],
       ["asylum-window", "asylum-renfield-room", go([890, 780], [976, 800])],
-      ["asylum-renfield-room", "carfax", go("lawn", "round")],
+      ["asylum-renfield-room", "carfax", go("escape", "round")],
       ["asylum-study", "asylum-papers", [[1334, 618]]],
       ["asylum-study", "asylum-hearth", [[1300, 616]]],
       ["asylum-hearth", "asylum-safe", [[1258, 624]]],

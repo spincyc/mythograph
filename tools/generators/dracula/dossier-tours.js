@@ -19,6 +19,7 @@ const WAY = {
   cell: [[1040, 806], [976, 806]],
   up: [[1112, 796], [1150, 754], [1188, 704], [1150, 634], [1112, 566], [1040, 560], [976, 556]],
   lawn: [[866, 780], [800, 780], [700, 740], [600, 690], [540, 640]],
+  escape: [[856, 734], [854, 684], [824, 656], [776, 654], [714, 676], [648, 680], [590, 662], [552, 628], [538, 588]],
   over: [[520, 590], [512, 520], [516, 480]],
   chapel: [[470, 478], [420, 480], [330, 484], [240, 482]],
   door: [[140, 482], [70, 474]],
@@ -108,7 +109,7 @@ function toursOnly() {
   return group(
     // The men leave the house by its door, which is not on this side: their road begins again on the grass.
     belongs(NIGHT, road(go("down", "cell"), "#ffd98a"), road(go([730, 754], [700, 740], [600, 690], [540, 640], "over", "chapel", "door"), "#ffd98a"), road(go("in", "up"), "#ffd98a")),
-    belongs(RENFIELD, road(go([976, 806], "lawn", "round", [22, 492]), "#f0b48c")),
+    belongs(RENFIELD, road(go("escape", "round", [22, 492]), "#f0b48c")),
     // Each of these scenes comes and goes with its stop, so that nobody stands three times in one room.
     belongs("dr-house-one-night/ev-bat-shot", council()), belongs(["dr-house-one-night/ev-renfield-pleads", "dr-house-renfield/ev-renfield-pleads"], pleading()),
     belongs("dr-house-renfield/ev-renfield-carfax", climbing()), belongs("dr-house-renfield/ev-fire-and-blood", holding()),

@@ -18,7 +18,7 @@ const xy = (points) => points.map(([x, y]) => [x, y]), back = (points) => [...po
 const LEG = {
   coach: WAYS.coach.slice(1, 2), prund: [[190, 442], [208, 420]], pass: [[310, 398], [380, 388], [470, 376], [560, 366], [700, 340], [850, 334], [930, 312]],
   byRoad: WAYS.byRoad.slice(1, 4), ring: [[904, 384], [886, 412]], gate: WAYS.byRoad.slice(5, 13),
-  down: [[872, 470], [846, 500], [790, 540], [716, 566], [660, 584]],
+  down: [[872, 470], [820, 468], [720, 470], [600, 476], [490, 514], [420, 566]],
   rail: WAYS.rail.slice(1, -1), carriage: WAYS.carriage.slice(1, 7),
   sereth: back(xy(SERETH).slice(11, 14)), rapids: [[1212, 756]], strasba: [[1128, 716], [1084, 722], [1044, 706]], hollow: [[980, 702], [900, 722], [850, 716]],
 };
@@ -42,7 +42,7 @@ function generate(out) {
   great("klausenburgh", [58, 424], [72, 350], "Klausenburgh");
   great("bistritz", [140, 464], [100, 494], "Bistritz");
   great("borgo-prund", [226, 412], [226, 356], "Borgo Prund");
-  great("borgo-pass", [1012, 292], [1014, 206], "Borgo Pass");
+  great("borgo-pass", [1012, 292], [1014, 195], "Borgo Pass");
   great("veresti", [1362, 452], [1334, 418], "Veresti");
   great("fundu", [1276, 770], [1336, 746], "Fundu");
   great("strasba", [1098, 676], [1208, 634], "Strasba");
@@ -51,7 +51,7 @@ function generate(out) {
   near("holy-circle", [946, 482], "The ring in the snow");
   near("sereth-bistritza", [1236, 726], "Bistritza");
   // The hollow is the ground from the one party of riders to the other, not a spot.
-  places["sunset-hollow"] = { thing: [300, 600, 620, 144], side: "below", gap: 16, slide: -0.045, name: "The hollow", tier: "settlement", kind: "illustrated", minZoom: 3 };
+  places["sunset-hollow"] = { thing: [300, 590, 620, 154], side: "above", gap: 14, slide: -0.71, name: "The hollow", tier: "settlement", kind: "illustrated", minZoom: 3 };
   const built = cutawaySheet(group, SHEET, {
     // The name of the sheet stands on the rock, because a phone opens where the name is.
     scene: scene(), cartouche: [614, 912], block: { kind: "open", width: 470, size: 32, small: 15.2 },
@@ -62,13 +62,13 @@ function generate(out) {
     captions: [
       says("west", "first-ride/prund", [440, 366], { size: 19 }), says("crucifix", "ev-crucifix-bistritz", [84, 524], { wrap: 20 }),
       says("castle-doubt", "first-ride/castle", [918, 120], { wrap: 17 }),
-      says("caleche", "ev-borgo-caleche", [1014, 238], { wrap: 19 }),
+      says("caleche", "ev-borgo-caleche", [1014, 245], { wrap: 19 }),
       says("veresti", "the-carriage/veresti", [1248, 476], {}),
       says("east", "the-launch/fundu", [1238, 566], { size: 19, wrap: 24 }),
       says("dawn", "the-riders/dawn", [1208, 662], { wrap: 22 }), says("boat", "the-box/landing", [1080, 757]),
       says("launch", "the-launch/fundu", [1332, 811], { wrap: 13 }), says("riders", "the-riders/galatz", [1094, 902], {}),
-      says("south", "the-riders/hollow", [274, 720], { wrap: 20 }), says("north", "the-launch/hollow", [736, 540]),
-      says("race", "ev-borgo-sunset", [712, 494]), says("rock", "the-carriage/hollow", [462, 864]), says("wolves", "ev-borgo-sunset", [270, 780]),
+      says("south", "the-riders/hollow", [274, 720], { wrap: 20 }), says("north", "the-launch/hollow", [772, 486], { wrap: 20 }),
+      says("race", "ev-borgo-sunset", [568, 498]), says("rock", "the-carriage/hollow", [462, 864]), says("wolves", "ev-borgo-sunset", [270, 780]),
     ],
     figures: [],
     tours: {
@@ -92,13 +92,15 @@ function generate(out) {
   // and can go down to where the rock is dark and even.
   for (const [text, y] of [["The Race for the Sunset", 895], ["Dracula", 916], ["Bram Stoker", 935]]) Object.assign(built.places.titles[text], { at: [built.places.titles[text].at[0], y] }, y > 900 && { size: 16 });
   // The hollow is wide ground, and no hair line need lead from it to its marker.
-  const hair = built.geography.structures.findLastIndex((t) => t.kind === "pen" && !t.tint && t.points.every(([x, y]) => x > 590 && x < 602 && y > 740 && y < 764));
+  const hair = built.geography.structures.findLastIndex((t) => t.kind === "pen" && !t.tint && t.points.every(([x, y]) => x > 382 && x < 398 && y > 568 && y < 596));
   if (hair < 0) throw new Error(`${SHEET}: the line from the hollow to its marker was not found`);
   built.geography.structures.splice(hair, 1);
   unstack(built.geography.structures);
   // A tour and a route that go the same way share one passage.
   const pair = (p) => [p.from, p.to].sort().join(">");
   built.passages = built.passages.filter((p, i, all) => all.findIndex((q) => pair(q) === pair(p)) === i);
+  // The riders come round the front of the wagon along the hoof prints from the south.
+  built.passages.push({ from: "Strasba", to: "The hollow", names: ["The riders"], via: WAYS.south, mode: "land" });
   // The sources say how each leg was travelled; the atlas knows only land and water.
   for (const p of built.passages) if (p.mode) p.mode = p.mode === "river" ? "river" : "land";
   writeCutaway(dir, built, { draft: Boolean(out) });

@@ -64,26 +64,32 @@ function fields(over, below, tints, seed, stone) {
   return group(f([...over, [1412, 930], [-12, 930]], tints[0]), xs.slice(1).map((b, i) => { const a = xs[i], m = (a + b) / 2, d = slope[i], e = slope[i + 1]; return f([[a, T(a)], [m, T(m)], [b, T(b)], [b + e, F(b + e)], [m, F(m)], [a + d, F(a + d)]], tints[1 + (i % (tints.length - 1))]); }),
     xs.slice(1, -1).map((x, i) => l([[x, T(x)], [x + slope[i + 1] * 0.7, (T(x) + F(x)) / 2 - 3], [x + slope[i + 1], F(x) - 4]], 2.4, stone, [1, 1])), xs.slice(1).map((b, i) => { const a = xs[i], t = rnd(0.35, 0.7); return rnd() > 0.45 ? l([[a + slope[i] * t, T(a) + (F(a) - T(a)) * t], [(a + b) / 2, T(b) + (F(b) - T(b)) * t + rnd(-3, 3)], [b + slope[i + 1] * t, T(b) + (F(b) - T(b)) * t]], 2, stone, [1, 1]) : null; }), l(over, 3.2, stone, [1, 1]));
 }
-// His shadow. From September 1784 it lies along the land of the Heights (Ch. 17, ¶93), and in the autumn of 1801 it puts a hand
-// on the Grange (Ch. 29, ¶4). It ends with him, in the spring of 1802. MAN is a man seen from the side, [height, forward], 100 high:
-// long hair, a high collar, both shoulders, a coat with tails, boots, one arm at his side and one stretched out before him.
-const MAN = [
+// His shadow. From September 1784 it lies along the land of the Heights (Ch. 17, ¶93), staying clear of the Grange border,
+// and in the autumn of 1801 an arm reaches down onto the Grange (Ch. 29, ¶4). It ends with him, in the spring of 1802.
+// Split into body (Heights alone, 1784–1801) and reaching arm/hand (Grange, 1801) so the property tour reveals them in turn.
+const BODY = [
   [-0.6, -3.4], [0.2, -5.4], [2.4, -5.2], [4, -4.2], [12, -5], [20, -5.4], [26, -5.6], [25.2, -8.6], [26.4, -12.4], [32, -11.6], [38, -10.2], [44, -9.2], [50, -8.6], [56.6, -8.8], [59, -11.2], [61.6, -13], [65, -13.2], [70, -12.8], [75, -12], [78.6, -10.6], [81, -8], [82.6, -5],
   [83.6, -5.4], [84.4, -7.6], [86.6, -9], [90, -9.2], [93.6, -8.6], [96.8, -7], [99.2, -4.4], [100.4, -1.2], [100.4, 1.8], [99.2, 4.2], [97.2, 5.2], [95.4, 6.4], [94.4, 6.6], [93.4, 5.7], [92, 7.6], [90.6, 9.9], [89.8, 9.3], [89.6, 6.9], [88.3, 7.3], [87.3, 5.9], [86.2, 7.4], [84.8, 7.4], [83.8, 5.2], [83.2, 2.8], [82.4, 3], [81.8, 5.4], [81, 8], [79.6, 10.6],
-  [78.2, 14], [79, 16.8], [82.4, 17.8], [87, 18.4], [89.4, 17.2], [92.6, 16.8], [93, 18], [90.8, 18.9], [95.6, 18.5], [99.6, 18.9], [99.4, 20], [95, 20.3], [100.2, 21.2], [99.8, 22.4], [94.4, 22.1], [98.4, 23.8], [97.6, 24.8], [92.4, 23.6], [94.8, 25.4], [93.6, 26], [88.6, 23.6], [85, 22.8], [79.6, 22.4], [75, 21.2], [72.6, 18], [71.8, 13], [70.6, 9.4],
-  [65, 7.6], [58, 6.6], [51, 7], [44, 8], [36, 9.8], [30, 11.4], [26.4, 12.4], [26.8, 6.4], [20, 6], [12, 5], [4, 4.4], [2.4, 6.6], [0.4, 8.6], [-0.8, 8.2], [-0.8, 1.8], [2, 1.2], [12, 1.1], [26, 0.4], [26, -0.8], [12, -1.4], [3, -1.2], [1.2, 0.2], [-0.7, 0],
+  [70.6, 9.4], [65, 7.6], [58, 6.6], [51, 7], [44, 8], [36, 9.8], [30, 11.4], [26.4, 12.4], [26.8, 6.4], [20, 6], [12, 5], [4, 4.4], [2.4, 6.6], [0.4, 8.6], [-0.8, 8.2], [-0.8, 1.8], [2, 1.2], [12, 1.1], [26, 0.4], [26, -0.8], [12, -1.4], [3, -1.2], [1.2, 0.2], [-0.7, 0],
 ];
-function shadow() {
-  // The head is held a little back, so that the face stands clear of the wall between the two lands.
-  const axis = (x, h, v) => L.at(UP, x) + 48 - (v < 11 ? 13 * Math.min(1, Math.max(0, (h - 80) / 5)) : 0);
-  return f(MAN.map(([h, v]) => { const x = 884 + h * 4.06; return [x, axis(x, h, v) + v * 3.72]; }), "#08070a");
-}
+const ARM = [
+  [80.2, 7.6], [79.6, 10.6], [78.2, 14], [79, 16.8], [82.4, 17.8], [87, 18.4], [89.4, 17.2], [92.6, 16.8], [93, 18], [90.8, 18.9], [95.6, 18.5], [99.6, 18.9], [99.4, 20], [95, 20.3], [100.2, 21.2], [99.8, 22.4], [94.4, 22.1], [98.4, 23.8], [97.6, 24.8], [92.4, 23.6], [94.8, 25.4], [93.6, 26], [88.6, 23.6], [85, 22.8], [79.6, 22.4], [75, 21.2], [72.6, 18], [71.8, 13], [70.6, 9.4], [72.4, 6.4],
+];
+const shadowPt = ([h, v], body = false) => {
+  const x = 884 + h * 4.06, top = L.at(UP, x), bot = L.at(MID, x), mid = (top + bot) / 2 - (v < 11 ? 5 * Math.min(1, Math.max(0, (h - 80) / 5)) : 0);
+  const y = body || v <= 10.6 ? Math.min(bot - 3.2, mid + v * 2.55) : mid + 10.6 * 2.55 + (v - 10.6) * 4.55;
+  return [x, y];
+};
+const shadowBody = () => f(BODY.map((p) => shadowPt(p, true)), "#08070a");
+const shadowArm = () => f(ARM.map((p) => shadowPt(p, false)), "#08070a");
+const shadow = () => group(shadowBody(), shadowArm());
 const growth = () => {
   const rnd = dice(12), heath = times(46, () => { const x = rnd(470, 1380), y = L.at(UP, x) + rnd(14, 62); return [[x, y], [x + rnd(-2, 2), y - rnd(4, 7)]]; }).filter(([[x]]) => x < 880 || x > 1316);
   const trees = [[486, 0.5], [508, 0.3], [548, 0.6], [716, 0.25], [738, 0.45], [866, 0.6], [1000, 0.3], [1024, 0.5], [1150, 0.2], [1356, 0.62], [1380, 0.4]];
   return group(P.strokes(heath, 2, "#a77f9c"), trees.map(([x, k]) => { const y = L.at(MID, x) + 14 + 46 * k; return group(l([[x, y], [x, y - 9]], 2.6, "#1e2b2a", [1, 0.7]), f([[x - 7, y - 7], [x - 6, y - 14], [x, y - 18], [x + 6, y - 14], [x + 7, y - 7], [x, y - 5]], "#2c463f", true)); }));
 };
 const owner = () => small("heathcliff", { pose: "stand", x: 880, y: 788, high: 56 });
-const land = () => group(fields(UP, MID, ["#54414b", "#6b5460", "#5a4651", "#775f6b", "#634d58"], 3, "#a3939a"), fields(MID, LOW, ["#3d5b54", "#4d6f65", "#41615a", "#5b7f72", "#486a61"], 5, "#a2b8ae"), f([...LOW, [1412, 970], [-12, 970]], "#151110"), growth(), shadow(), owner());
+const plots = () => group(fields(UP, MID, ["#54414b", "#6b5460", "#5a4651", "#775f6b", "#634d58"], 3, "#a3939a"), fields(MID, LOW, ["#3d5b54", "#4d6f65", "#41615a", "#5b7f72", "#486a61"], 5, "#a2b8ae"), f([...LOW, [1412, 970], [-12, 970]], "#151110"), growth());
+const land = () => group(plots(), shadow(), owner());
 
-module.exports = { RIDGE, UP, MID, LOW, PEAT, top, turf, blades, ridge, heights, bough, grange, crags, tree, wall, stones, lattice, chamber, harvest, hay, flowers, land };
+module.exports = { RIDGE, UP, MID, LOW, PEAT, top, turf, blades, ridge, heights, bough, grange, crags, tree, wall, stones, lattice, chamber, harvest, hay, flowers, plots, shadowBody, shadowArm, owner, land };

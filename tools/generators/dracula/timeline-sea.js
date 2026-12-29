@@ -55,7 +55,7 @@ function rig() {
     line([[fore + 4, -288], [fore + 84, -322]], 3, SPAR, [1, 0.7]), line([[main + 5, -298], [main + 102, -338]], 3.2, SPAR, [1, 0.7]), line([[fore, -84], [fore + 130, -90]], 3.2, SPAR, [1, 0.8]), line([[main, -82], [main + 156, -90]], 3.4, SPAR, [1, 0.8]),
   );
 }
-const SHIP = { x: 617, y: 827 };
-const demeter = () => place(group(rig(), hull()), SHIP.x, SHIP.y, { scale: 0.92 });
+const SHIP = { x: 585, y: 830, scale: 0.8 };
+const demeter = () => place(group(rig(), hull()), SHIP.x, SHIP.y, { scale: SHIP.scale });
 
 module.exports = { SHIP, demeter, deck, hull, rig };

@@ -39,21 +39,46 @@ function westminster() {
     poly([[-22, 0], [-22, 14], [-20, 26], [-17, 21], [-14, 30], [-12, 18], [-9, 0]], H), poly([[-22, 0], [-22, 14], [-20, 26], [-19.4, 14], [-19.6, 0]], G),
     rows([[-6, -3.6, 3, 9], [0, 2.4, 3, 9], [6, 8.4, 3, 8], [12, 14.4, 3, 10], [18, 20.4, 3, 9]], H));
 }
-// The Langham Hotel: a great pale block with a tower at the corner.
+// The Langham Hotel (1C Portland Place, 1865): six main storeys of yellow Suffolk White brick and Portland stone towering above
+// its neighbours, crowned by French mansard & pavilion roofs, with an asymmetrical east (left) massing of a pointily domed tower and two-storey bow.
 function langham() {
-  const { poly, box, rows } = place(497, 394, 0.92, 1), L = "#fbe6b4", M = "#d9b98d", D = "#a78e80", R = "#7d7479";
-  return group(poly([[-30, 0], [-30, 33], [-9, 34], [-9, 0]], L), box(-9, 28, 0, 33, M), poly([[-31, 33], [-28, 41], [-10, 42], [-9, 34]], "#c3a07c"), poly([[-9, 33], [-9, 42], [25, 41], [29, 33]], R),
-    rows([4, 12, 20, 27].flatMap((y) => times(4, (i) => [-27 + i * 4.6, -25 + i * 4.6, y, y + 4])), D), rows([4, 12, 20, 27].flatMap((y) => times(7, (i) => [-1 + i * 4.1, 1 + i * 4.1, y, y + 4])), D),
-    box(-13, -2, 0, 45, M), box(-13, -9.6, 0, 45, L), poly([[-13.6, 45], [-11.4, 53], [-7.6, 57], [-3.6, 53], [-1.4, 45]], R), poly([[-13.6, 45], [-11.4, 53], [-7.6, 57], [-10, 50], [-10.6, 45]], "#e8c795"));
+  const { poly, box, rows } = place(502, 394, 0.92, 1), L = "#fbe6b4", M = "#dfc094", D = "#9d8578", R = "#756d76", S = "#fff1cc";
+  return group(
+    // East (left, sunlit) flank with two-storey bow, and long six-storey Portland Place front.
+    poly([[-31, 4], [-34.2, 6], [-34.6, 15], [-31, 17]], L), box(-33.6, -32.2, 6, 15, D),
+    poly([[-31, 0], [-31, 38], [-15, 38.5], [-15, 0]], L), box(-15, 30, 0, 38, M),
+    // Portland stone main cornice and mid-storey stringcourse.
+    box(-31.6, -15, 37.5, 39.2, S), box(-15, 30.8, 37.5, 39.2, "#ecd4a4"), box(-31, 30, 17.5, 18.6, S),
+    // French mansard roof with central and west corner pavilion roofs.
+    poly([[-31.4, 39.2], [-29, 45.4], [-15, 45.8], [-15, 39.2]], "#c3a27e"),
+    poly([[-15, 39.2], [-14, 45.8], [28, 45.4], [30.6, 39.2]], R),
+    poly([[-8, 39.2], [-6.5, 49.5], [8.5, 49.5], [10, 39.2]], R), poly([[-8, 39.2], [-6.5, 49.5], [-4.5, 49.5], [-5.2, 39.2]], "#baa083"),
+    box(19, 30, 0, 42, "#d2b187"), box(19, 21.2, 0, 42, L), poly([[18.4, 42], [20.6, 51.4], [28.4, 51.4], [30.6, 42]], R), poly([[18.4, 42], [20.6, 51.4], [22.4, 51.4], [21.2, 42]], "#c7a985"),
+    // Six main storeys of Italianate windows across both fronts.
+    rows([3.6, 9.4, 15, 21, 26.8, 32.4].flatMap((y) => times(3, (i) => [-28.5 + i * 4.4, -26.7 + i * 4.4, y, y + 3.4])), D),
+    rows([3.6, 9.4, 15, 21, 26.8, 32.4].flatMap((y) => times(9, (i) => [-12.2 + i * 4.4, -10.4 + i * 4.4, y, y + 3.4])), D),
+    // Asymmetrical east tower with its pointed dome.
+    box(-25, -14, 0, 48, M), box(-25, -21, 0, 48, L), box(-25.8, -13.2, 47.4, 49.4, S),
+    poly([[-25, 49.4], [-24, 54.6], [-21.6, 58.6], [-19.5, 62.6], [-17.4, 58.6], [-15, 54.6], [-14, 49.4]], R),
+    poly([[-25, 49.4], [-24, 54.6], [-21.6, 58.6], [-19.5, 62.6], [-20.4, 57], [-21.4, 53], [-21.6, 49.4]], "#e8c896"));
 }
-// The dome of the Albert Hall, the Imperial Institute with its tower, and the tall white houses of the Brompton Road.
+// The dome of the Albert Hall, the Imperial Institute with its ~287 ft main tower (copper-covered dome) and the tall white houses of the Brompton Road.
 function kensington() {
-  const a = place(1068, 361, 0.9, 1), b = place(1027, 354, 0.76, 1), c = place(888, 352, 0.95, 1);
+  const a = place(1062, 361, 0.84, 1), b = place(1020, 354, 0.74, 1), c = place(888, 352, 0.95, 1);
   const dome = (x, y, r, k) => times(11, (i) => { const t = Math.PI - (Math.PI * i) / 10; return [x + Math.cos(t) * r, y + Math.sin(t) * k]; });
   return group(
     ...[[-34, 11, 17, 0], [-22, 10, 21, 1], [-11, 12, 18, 0], [2, 11, 23, 1], [14, 12, 19, 0], [27, 9, 16, 1]].map(([x, w, h, k]) => group(c.box(x, x + w, 0, h, k ? "#fff1cd" : "#ffe6b4"), c.box(x + w * 0.62, x + w, 0, h, "#cdb596"), c.poly([[x, h], [x + 1.6, h + 3.6], [x + w - 1.6, h + 3.6], [x + w, h]], "#9b8d88"))),
-    b.box(-27, 27, 0, 13, "#e2c496"), b.box(-27, -19, 0, 18, "#fdeabd"), b.box(19, 27, 0, 18, "#d3b48c"), b.poly([[-28, 18], [-23, 25], [-18, 18]], "#8b8386"), b.poly([[18, 18], [23, 25], [28, 18]], "#8b8386"), b.poly([[-19, 13], [-17, 17], [17, 17], [19, 13]], "#8f8587"), b.box(-4.6, 4.6, 0, 42, "#d3b48c"), b.box(-4.6, -1.4, 0, 42, "#fff1cd"), b.box(-5.4, 5.4, 41, 44, "#ecd3a4"), b.poly([[-4.6, 44], [-3.8, 50], [0, 57], [3.8, 50], [4.6, 44]], "#8f9d97"), b.poly([[-4.6, 44], [-3.8, 50], [0, 57], [-1.4, 50], [-1.6, 44]], "#dfe3cd"),
-    a.poly([[-23, 0], [-23, 16], [23, 16], [23, 0]], "#c98d6c"), a.poly([[-23, 0], [-23, 16], [-11, 16.6], [-11, 0]], "#f0c08c"), a.poly([[-24, 16], [-24, 18.4], [24, 18.4], [24, 16]], "#f8dcaa"), a.poly(dome(0, 18.4, 20, 11), "#93a0a2"), a.poly([[-20, 18.4], [-18.6, 22.6], [-14, 26.4], [-6, 29], [0, 29.4], [-7, 25.6], [-10, 18.4]], "#f3efdc"));
+    // Imperial Institute range with restrained flanking pavilions and tall main tower (~2.1x Albert Hall height) under a rounded copper dome.
+    b.box(-26, 26, 0, 13, "#e2c496"), b.box(-26, -18, 0, 17.5, "#fdeabd"), b.box(18, 26, 0, 17.5, "#d3b48c"),
+    b.poly([[-26.6, 17.5], [-24.5, 21.5], [-19.5, 21.5], [-17.4, 17.5]], "#8b8386"), b.poly([[17.4, 17.5], [19.5, 21.5], [24.5, 21.5], [26.6, 17.5]], "#8b8386"),
+    b.poly([[-18, 13], [-16.5, 16.5], [16.5, 16.5], [18, 13]], "#8f8587"),
+    b.box(-4.8, 4.8, 0, 38.5, "#d3b48c"), b.box(-4.8, -1.4, 0, 38.5, "#fff1cd"), b.box(-5.5, 5.5, 38, 40.2, "#ecd3a4"),
+    b.box(-4.2, 4.2, 40.2, 47, "#d3b48c"), b.box(-4.2, -1.2, 40.2, 47, "#fff1cd"), b.rows([[-2.8, -1.4, 41.2, 45.6], [-0.7, 0.7, 41.2, 45.6], [1.4, 2.8, 41.2, 45.6]], "#6b6166"),
+    b.box(-5, 5, 46.8, 48.8, "#ecd3a4"),
+    b.poly(dome(0, 48.8, 4.5, 7.8), "#7f968e"), b.poly([[-4.5, 48.8], [-4, 52.2], [-2.6, 55.2], [0, 56.6], [-1.2, 54.4], [-1.7, 51.6], [-1.9, 48.8]], "#d2e0cf"),
+    b.box(-0.7, 0.7, 56.2, 59.5, "#8f9d97"),
+    // Royal Albert Hall: warm brick drum, pale cornice, and low oval dome.
+    a.poly([[-23, 0], [-23, 16], [23, 16], [23, 0]], "#c98d6c"), a.poly([[-23, 0], [-23, 16], [-11, 16.6], [-11, 0]], "#f0c08c"), a.poly([[-24, 16], [-24, 18.4], [24, 18.4], [24, 16]], "#f8dcaa"), a.poly(dome(0, 18.4, 20, 10.6), "#93a0a2"), a.poly([[-20, 18.4], [-18.6, 22.4], [-14, 26.2], [-6, 28.6], [0, 29], [-7, 25.4], [-10, 18.4]], "#f3efdc"));
 }
 // Church towers and spires over the roofs. Which churches they are the book does not say.
 function spires(from, to) {

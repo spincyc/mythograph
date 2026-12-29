@@ -109,6 +109,129 @@
         "war-worlds-sheen-reader-phone-journey-The-ninth-day-2.png": "630457f1c21dc153",
         "war-worlds-sheen-reader-phone-journey-The-ninth-day-3.png": "180183f06e16c6f8"
       }
+    },
+    {
+      "round": 2,
+      "picture": "6c135efe383495ce",
+      "words": "8849d58b9cb6b27d",
+      "maker": "Ursula",
+      "judge": "Fabian",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "The deserted machine on the far edge does the deed. In the tour a tentacle with a man grows out of the tripod whose hood is drawn empty, beside the caption “It stands empty for days”. In the book it is another machine: it stands with folded legs across the corner of the pit, and the narrator sees for the first time that there is a Martian in the hood (Book II, Ch. 3, ¶10–11). The man is also so small that hardly anybody will find him. Mend: a second machine, crouching in the pit, with eyes in its hood and a man against the sky who can be seen. The caption claims more than Ch. 2 says, too: “Deserted, on the far edge” is enough.",
+          "now": "Fixed. The caption now reads “Deserted, on the far edge” on the empty-hooded rim tripod, which stands dark and undisturbed on Stop 3 while a second crouched fighting-machine in the pit with glowing eyes in its hood lifts a clearly visible, naturally scaled man from its rear cage into a green halo against the dark sky; desktop Stops 3, 5, and 6 keep the far tripod cleanly in frame."
+        },
+        {
+          "fault": "The hour is not right. When it is nearly eleven the two only leave their ditch near Kew; they come to Sheen after that, and at table he says that it cannot be midnight yet (Book II, Ch. 1, ¶17–22). Mend: “They come along here between eleven and midnight, and the curate is faint and thirsty.”",
+          "now": "Fixed. Both sources/war-worlds/geography.json and data/war-worlds-sheen/places.json now read “They come along here between eleven and midnight, and the curate is faint and thirsty.”"
+        },
+        {
+          "fault": "The onions and carrots grow on the wrong side of the wall, on the heap that buries the house, straight above the coal cellar. In the book the unburied garden lies beyond a wall of six feet covered with red weed, and he is too weak to climb it and has to find a corner with a rockwork (Book II, Ch. 6, ¶5). Mend: move the wall to the left of the plants and hang weed on it.",
+          "now": "Fixed. A vertical brick garden wall draped with red weed now stands to the left of the onions, bulbs, and carrots in the upper right, separating the unburied garden patch from the rubble mound over the house."
+        },
+        {
+          "fault": "The long tour has one picture for nine stops. The arm lies through the rooms and the man in the coal while the two still eat ham on the first night. At stop 8 the card says that no tentacle comes and that weed fills the hole, and the picture shows the tentacle and an open hole. At stop 9 the pit is said to be empty and is full of machines. Mend: take the arm away at the stops before the ninth day and after it, close the hole with weed at stop 8, and put him on top of the ruin at stop 9 with crows in the pit.",
+          "now": "Fixed. All nine stops of “Fifteen days” now render distinct scenes: green flash in the kitchen (1), peering through the slit without tentacle or weed (2), crouched tripod lifting a man by green smelting light (3), narrator kneeling and digging at the scullery floor hole (4), moonlit pit with gunfire strokes (5), narrator overtaking the curate with the meat chopper (6), tentacle reaching the boot heel in the coal cellar (7), crimson weed-choked hole with narrator at the scullery pump (8), and narrator atop the rubble mound under a blue sky overlooking an empty pit with crows, skeletons, powder mound, and aluminium bars (9)."
+        },
+        {
+          "fault": "The tour of the ninth day does not keep to its day. Its note promises that it ends with the hand of steel on the latch, and then a third stop follows about the twelfth to the fourteenth day. Mend: drop that stop, and make two of the first one: the blow, and the arm that draws the curate out through the hole.",
+          "now": "Fixed. “The ninth day” now has three stops strictly on Day 9: The blow (Stop 1), What is dragged to the hole (Stop 2, showing the Martian face at the glass and the tentacle looping the curate across the plaster dust), and It understands doors (Stop 3, ending in the coal cellar)."
+        },
+        {
+          "fault": "Six orange bursts hang over the neighbouring roofs in broad day, from the first stop to the last. The narrator only hears the guns, at night and from somewhere. Mend: show them at stop 5 alone, as sound: six short strokes and six more at the edge of the sky, under a moon.",
+          "now": "Fixed. The daytime orange bursts are completely removed at rest and on all other stops; Stop 5 alone shows two sets of six vertical pale strokes along the horizon edge under a white moon and moonlit pit."
+        },
+        {
+          "fault": "The caption speaks of a track, and the floor shows pale patches that look like sunlight. The worst thing on the sheet is not seen. Mend: one clean strip through the plaster dust from the middle of the kitchen to the hole, with a ridge of swept crumbs on both sides.",
+          "now": "Fixed. At rest, on Stop 7, and on “The ninth day” Stops 2–3, a clearly swept dark track cuts through the pale plaster dust from the middle of the kitchen to the hole, bordered by jagged ridges of pushed crumbs on both sides, while earlier stops show unbroken plaster."
+        },
+        {
+          "fault": "A flat grey half disc stands behind the hole at its left and means nothing. It weakens the edge of the light, the best thing on the plate.",
+          "now": "Fixed. The area left of the triangular aperture is now clean dark interior shadow in parchment, relief, and ink, restoring a sharp luminous edge to the hole."
+        }
+      ],
+      "captions": [
+        {
+          "text": "It touches the heel of his boot",
+          "source": "ev-coal-cellar",
+          "true": true
+        },
+        {
+          "text": "Along this track the curate was dragged to the hole",
+          "source": "ev-curate-death",
+          "true": true
+        },
+        {
+          "text": "Two feet, and no farther",
+          "source": "ev-sheen-tunnel",
+          "true": true
+        }
+      ],
+      "faults": [
+        {
+          "what": "Several legs of the “Fifteen days” tour loop high into the sky over the pit (around y 330) and cut repeatedly across “All the light there is”, “Deserted, on the far edge”, “Handling-machine”, “Aluminium out of clay”, and the first group of six gunfire strokes on Stop 5, while the Coal Cellar stop marker hugs the right frame and loops across the narrator. (The Kitchen-to-Hole leg itself stays cleanly inside the kitchen.) Mend: lower and separate the pit-side waypoints in passages.json so legs clear captions and gunfire marks, and bring the Coal Cellar stop marker slightly inward from the right border.",
+          "where": "Tour “Fifteen days”, stops 1–9 (especially stop 5 at x 260–540, y 330–640, and stop 7 at x 1190–1376)",
+          "misleads": false
+        },
+        {
+          "what": "Two captions remain visible on stops where their visual subject is absent or not yet drawn: “Handling-machine” stays on the bare clay bank on “Fifteen days” Stop 6 and “The ninth day” Stop 1 while the handling-machine legs are hidden, and “Along this track the curate was dragged to the hole” already shows on “Fifteen days” Stop 6 while the curate is still upright on unbroken plaster (unlike “The ninth day” Stop 1, where it hides cleanly). Mend: drop curate-death from both captions’ stop lists so each appears only when its drawn subject is present.",
+          "where": "Tour “Fifteen days” Stop 6 (x 238, 640 and x 690, 850) and “The ninth day” Stop 1 (x 238, 640)",
+          "misleads": false
+        },
+        {
+          "what": "“On the fourteenth day the red weed shuts the hole” floats high in the earth mound far above the aperture with no leader line, remains visible on Day 3 and Day 9 stops when the hole is wide open, and falls outside the zoomed viewport on Stop 8 where the weed actually closes the hole. Mend: shorten it, place it closer to the upper edge of the hole (or add a quiet hair-line), and limit its tour visibility to Stops 8 and 9.",
+          "where": "Earth mound above the kitchen, x 664, y 336, at rest and on “Fifteen days” Stops 4, 6, 7, 8 and “The ninth day” Stops 2–3",
+          "misleads": false
+        },
+        {
+          "what": "Minor continuity and overlap details on Stop 8 and the scullery wall: “The pump that creaks” touches the narrator’s brow while he works the pump on Stop 8; faint tins and bottles remain on the dark pantry shelves on Stop 8 though the card states the pantry is empty; and the meat chopper silhouette reappears on its wall peg on Stops 7–9 and at rest beneath “The meat chopper hung here”. Mend: nudge the Stop 8 figure a few units left or down, clear the pantry shelves on Stops 8–9, and leave the peg empty after Stop 6.",
+          "where": "Scullery and pantry, x 895–1095, y 540–720, on “Fifteen days” Stops 7–9 and resting plate",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "war-worlds-sheen-parchment.png": "b1671cb5f9bcd7c6",
+        "war-worlds-sheen-parchment-nw.png": "3ca82d0767f496dc",
+        "war-worlds-sheen-parchment-ne.png": "c593af35c86b3203",
+        "war-worlds-sheen-parchment-sw.png": "175179c23b4e0760",
+        "war-worlds-sheen-parchment-se.png": "37fb53d5dba4474d",
+        "war-worlds-sheen-relief.png": "764bf18c4f23d756",
+        "war-worlds-sheen-ink.png": "20909005d8212f2a",
+        "war-worlds-sheen-reader-desktop.png": "723e5c434f4e3e41",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-1.png": "1e9ca5ded73a312f",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-2.png": "0075eef097b17acf",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-3.png": "1d43813ddfb208a7",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-4.png": "f4ee1030e16e7684",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-5.png": "ef402948597b3f8a",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-6.png": "ef500ddf040cfafd",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-7.png": "a656b9ad7bd96eb7",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-8.png": "cb09493adb97c0b3",
+        "war-worlds-sheen-reader-desktop-journey-Fifteen-days-9.png": "8bcd018dbdd10cb6",
+        "war-worlds-sheen-reader-desktop-journey-The-ninth-day-1.png": "66a2008522771149",
+        "war-worlds-sheen-reader-desktop-journey-The-ninth-day-2.png": "d3a21d95f357506c",
+        "war-worlds-sheen-reader-desktop-journey-The-ninth-day-3.png": "8558212e23823bdc",
+        "war-worlds-sheen-reader-phone.png": "a70d0fcbcee5d1c3",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-1.png": "280fa69d1a89b80f",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-2.png": "a3bc22b544abcd52",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-3.png": "290faf1601748e72",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-4.png": "bc31e2a84132e4c2",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-5.png": "9554cddae98131ec",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-6.png": "c1fc22f19c3b9f2b",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-7.png": "4fb97d7daf615cdd",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-8.png": "d65f8203023d0f0d",
+        "war-worlds-sheen-reader-phone-journey-Fifteen-days-9.png": "7998660a569ea22d",
+        "war-worlds-sheen-reader-phone-journey-The-ninth-day-1.png": "ce6c8ec1525b9c17",
+        "war-worlds-sheen-reader-phone-journey-The-ninth-day-2.png": "c73bedd5ace63d8b",
+        "war-worlds-sheen-reader-phone-journey-The-ninth-day-3.png": "2cf36cb50a426ba8"
+      }
     }
   ]
 }

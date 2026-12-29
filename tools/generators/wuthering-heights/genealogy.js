@@ -89,7 +89,7 @@ function key() {
 const years = (dates) => dates.replace(/\b(?:\d{1,2} )?(?:Jan|Feb|Mar|Apr|May|June|July|Aug|Sept|Oct|Nov|Dec|late|spring|summer|autumn|winter) (?=\d)/g, "").replace(/^d\. c\. /, "died about ").replace(/^d\. /, "died ").replace(/^b\. /, "born ").replace(/^c\. /, "about ");
 function words(sheet, byId, say) {
   const out = {}, put = (text, x, y, size, kind = "plain", more = {}) => { if (out[text]) throw Error(`${SHEET}: "${text}" stands on the sheet twice`); out[text] = { at: [K.round(x), K.round(y)], size, ...(kind && { kind }), ...more }; };
-  const who = (id) => byId.entities.get(id), named = (id, x, y, size = 17.6) => { put(who(id).name, x, y, size); put(years(who(id).dates), x, y + 16.6, 16); };
+  const who = (id) => byId.entities.get(id), dateOf = (id) => sheet.wording?.dates?.[id] || years(who(id).dates), named = (id, x, y, size = 17.6) => { put(who(id).name, x, y, size); put(dateOf(id), x, y + 16.6, 16); };
   const mid = (key, flip) => { const [x, y, w, h] = ROOM[key], m = x + w / 2; return [flip ? mirror(m) : m, y + h + 17]; };
   put(sheet.name, 700, 931, 31, "");
   put(`${sheet.title} · ${sheet.author}`, 1122, 928, 17.4);
@@ -98,7 +98,7 @@ function words(sheet, byId, say) {
   put(who("old-mrs-linton").name, mirror(114), 235.6, 16.6); put(who("old-mr-linton").name, mirror(249), 235.6, 16.6); put(say("lintons"), mirror(181), 252.4, 16);
   named("hindley-earnshaw", ...mid("elder")); named("isabella-linton", ...mid("elder", true)); named("catherine-earnshaw", ...mid("inner")); named("edgar-linton", ...mid("inner", true)); named("frances-earnshaw", ...mid("guest"));
   put(say("dead-boy"), 393, 239, 16, "plain", { wrap: 10 }); put(who("first-heathcliff").dates, 393, 263.8, 16);
-  put(who("heathcliff").name, 700, 520, 27, ""); put(years(who("heathcliff").dates), 700, 537, 16.4);
+  put(who("heathcliff").name, 700, 520, 27, ""); put(dateOf("heathcliff"), 700, 537, 16.4);
   for (const [id, x] of [["wuthering-heights", 212], ["thrushcross-grange", mirror(212)]]) put(byId.places.get(id).name, x, 838, 17.4, "polity");
   for (const [id, x] of [["hareton-earnshaw", 477], ["cathy-linton", 700], ["linton-heathcliff", 920]]) named(id, x, 829, 18);
   put(say("love"), 536, 256, 17.4, "plain", { wrap: 12 }); put(say("stranger"), 874, 254, 17.4, "plain", { wrap: 11 });

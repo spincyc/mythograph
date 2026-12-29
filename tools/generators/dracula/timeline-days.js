@@ -58,9 +58,10 @@ const wagons = () => group(team(1220, 516, -13, false), team(1312, 623, 14, true
 // Nine men sail. The ship is painted as she comes in at Whitby, and on her deck stand those of whom
 // the log tells: the tall thin man, the mate as he leaps, and the captain at the wheel (Ch. 7).
 function deckhands(show, ship) {
-  const s = 0.92, at = (x, y) => [ship.x + x * s, ship.y + y * s], [cx, cy] = at(84, -60), [tx, ty] = at(-150, -69), [mx, my] = at(-62, -58), [ax, ay] = at(184, -66);
+  const s = ship.scale || 0.8, at = (x, y) => [ship.x + x * s, ship.y + y * s], [cx, cy] = at(78, -60), [tx, ty] = at(-150, -69), [mx, my] = at(-62, -58), [ax, ay] = at(184, -66);
   // Olgaren sees him come up at the stern, and the mate sees him in the bows, looking out.
-  const tall = (x, y) => group(man("count", { state: "castle", x, y, h: 27, flip: true }), many([P.diamond(x - 2.6, y - 24.4, 0.8)], "#ff5a4a"));
+  // He is already iron-grey in his box on 30 June (Ch. 4).
+  const tall = (x, y) => group(man("count", { state: "box", x, y, h: 25, flip: true }), many([P.diamond(x - 2.4, y - 22.6, 0.8)], "#ff5a4a"));
   return group(
     show("ev-tall-man-aboard", tall(ax, ay), tall(tx, ty)),
     show("ev-mate-overboard", place(man("mate", { state: "flannels", h: 34, pose: "leap", flip: true }), mx, my, { turn: -34 })),
@@ -69,7 +70,7 @@ function deckhands(show, ship) {
   );
 }
 // "an immense dog sprang up on deck from below" and jumps from the bow on to the sand (Ch. 7).
-const hound = () => place(f([[-22, -8], [-34, -12], [-30, -7], [-24, -3], [-32, 6], [-38, 12], [-32, 11], [-22, 4], [-10, 2], [2, 3], [10, 8], [20, 14], [26, 13], [16, 6], [14, 2], [28, 8], [35, 6], [22, -2], [20, -7], [28, -9], [36, -6], [37, -10], [31, -15], [25, -19], [24, -24], [20, -18], [12, -14], [-6, -11]], "#07080c"), 432, 818, { scale: 0.62, flip: true, turn: 22 });
+const hound = () => place(f([[-22, -8], [-34, -12], [-30, -7], [-24, -3], [-32, 6], [-38, 12], [-32, 11], [-22, 4], [-10, 2], [2, 3], [10, 8], [20, 14], [26, 13], [16, 6], [14, 2], [28, 8], [35, 6], [22, -2], [20, -7], [28, -9], [36, -6], [37, -10], [31, -15], [25, -19], [24, -24], [20, -18], [12, -14], [-6, -11]], "#07080c"), 416, 822, { scale: 0.58, flip: true, turn: 22 });
 
 // ---- England ----
 // 17 August: by goods train from Whitby to King’s Cross (Ch. 8).
@@ -105,8 +106,8 @@ function carfax([x, y]) {
 // 3 October, about five in the afternoon: he drives the last box to the wharf himself, tall and thin, in
 // black, with a hat of straw "which suit not him or the time". A mist lies round the ship (Ch. 24).
 function wharf() {
-  const y = 351;
-  return group(f([[172, y + 5], [170, 334], [180, 320], [202, 314], [232, 318], [250, 328], [257, 344], [256, y + 5]], "#40536b"), f([[172, y + 5], [174, 344], [196, 338], [226, 341], [254, 346], [256, y + 5]], "#7286a0"), flat(box(171, y, 86, 3), "#2b3a4e"), many([box(174, y - 7, 4, 8), box(250, y - 7, 4, 8)], "#0f1825"),
+  const y = 356;
+  return group(f([[174, y + 4], [173, 338], [182, 326], [204, 320], [232, 324], [250, 334], [257, 348], [256, y + 4]], "#40536b"), f([[174, y + 4], [176, 348], [198, 342], [226, 345], [254, 350], [256, y + 4]], "#7286a0"), flat(box(173, y, 84, 3), "#2b3a4e"), many([box(176, y - 7, 4, 8), box(250, y - 7, 4, 8)], "#0f1825"),
     flat(nag(237, y, 17), "#1a1512"), flat(spine(237, y, 17), "#8a7464"), line([[212, y - 6.4], [240, y - 9]], 1.4, "#4a392d", [1, 1]), flat(box(181, y - 6.6, 32, 1.8), "#4a392d"), boxes([[183, y - 6.6]], "black"),
     man("count", { state: "docks", x: 209, y: y - 6, h: 30, pose: "sit", hat: "#d9c27a" }), line([[217, y - 17.6], [238, y - 15.6]], 0.8, "#c9a779", [1, 1]), wheel(197, y - 4.4, 4.6));
 }

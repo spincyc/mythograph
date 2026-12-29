@@ -44,26 +44,29 @@ function whitby() {
 // "a bright full moon, with heavy black, driving clouds" (Ch. 8): a torn strip of light behind the
 // church and the seat.
 const gap = () => group(f([[142, 716], [140, 690], [158, 682], [166, 664], [196, 662], [206, 652], [250, 650], [262, 656], [300, 656], [310, 666], [328, 672], [336, 692], [336, 722]], "#46607c", false), f([[166, 714], [176, 686], [204, 678], [214, 662], [252, 658], [284, 668], [300, 680], [318, 690], [324, 714]], "#7f9bb6", false), line([[142, 700], [140, 690], [158, 682], [166, 664], [196, 662], [206, 652], [250, 650], [262, 656], [300, 656], [310, 666], [328, 672], [336, 692]], 1.6, "#dbe8f2", [0.3, 0.3]));
-const seat = () => N.atTheSeat({ x: 276, y: 697, scale: 0.62, eyes: true });
+const seat = () => {
+  const g = N.atTheSeat({ x: 276, y: 697, scale: 0.62, eyes: true });
+  return { ...g, structures: g.structures.map((s) => (s.tint === "#8b6f55" ? { ...s, tint: "#d6a854" } : s)) };
+};
 // The searchlight on the East Cliff follows her in (Ch. 7).
 const beam = () => group(times(2, (i) => glow([[346, 711], [540, 716 + i * 8], [520, 864 - i * 12], [376, 852 - i * 30], [346, 716]], "#eaf4ff")), f([[341, 716], [343, 708], [349, 707], [351, 716]], "#0f1825"));
 
 // ---- London ----
 // Twenty-nine boxes at Carfax, nine at Piccadilly, six at Mile End and six at Bermondsey (Ch. 20, 22).
 // In each lies a piece of the Wafer. Where the ninth stood at Piccadilly there is a gap.
-const CARFAX = [16, 462], STORES = 302;
+const CARFAX = [16, 462], STORES = 295;
 function london() {
   const wall = "#0f1825", warm = "#2a3850", rim = "#5c7088", [cx, cy] = CARFAX;
-  const town = [[0, 330], [0, 250], [22, 250], [22, 236], [40, 236], [46, 214], [52, 236], [70, 240], [70, 222], [84, 222], [92, 206], [104, 197], [106, 184], [109, 176], [112, 184], [114, 197], [126, 206], [134, 222], [150, 222], [150, 240], [176, 240], [180, 210], [184, 240], [210, 244], [210, 230], [226, 230], [226, 250], [246, 254], [250, 330]].map(([x, y]) => [x, y - 40]);
-  const house = (x, w, top, peak) => { const c = x + w / 2; return group(flat([[x - 5, STORES + 3], [x - 5, top], peak === "gable" ? [c, top - 20] : [x - 5, top - 8], peak === "gable" ? null : [x + w + 5, top - 8], [x + w + 5, top], [x + w + 5, STORES + 3]].filter(Boolean), wall), peak === "gable" ? line([[c, top - 20], [x + w + 5, top]], 1.8, rim, [0.6, 0.6]) : line([[x - 5, top - 8], [x + w + 5, top - 8]], 1.8, rim, [0.8, 0.8]), line([[x + w + 4.4, top], [x + w + 4.4, STORES + 2]], 1.6, rim, [0.6, 0.6]), flat(box(x, STORES - 37, w, 37), warm)); };
-  const panes = (x, y, n, gap) => many(times(n, (i) => box(x + i * gap, y, 7, 10)), "#465972");
-  const pic = heap(172, STORES, [3, 3, 2]), [gx, gy] = [172 + 2 * (W + 0.6) + 0.6, STORES - 3 * H + 0.6], [gw, gh] = [W - 1.2, H - 1.2];
+  const town = [[0, 330], [0, 250], [22, 250], [22, 236], [40, 236], [46, 214], [52, 236], [70, 240], [70, 222], [84, 222], [92, 206], [104, 197], [106, 184], [109, 176], [112, 184], [114, 197], [126, 206], [134, 222], [150, 222], [150, 240], [176, 240], [180, 210], [184, 240], [210, 244], [210, 230], [226, 230], [226, 250], [246, 254], [250, 330]].map(([x, y]) => [x + 98, y - 35]);
+  const house = (x, w, top, peak) => { const c = x + w / 2; return group(flat([[x - 5, STORES + 3], [x - 5, top], peak === "gable" ? [c, top - 11] : [x - 5, top - 6], peak === "gable" ? null : [x + w + 5, top - 6], [x + w + 5, top], [x + w + 5, STORES + 3]].filter(Boolean), wall), peak === "gable" ? line([[c, top - 11], [x + w + 5, top]], 1.8, rim, [0.6, 0.6]) : line([[x - 5, top - 6], [x + w + 5, top - 6]], 1.8, rim, [0.8, 0.8]), line([[x + w + 4.4, top], [x + w + 4.4, STORES + 2]], 1.6, rim, [0.6, 0.6]), flat(box(x, STORES - 33, w, 33), warm)); };
+  const panes = (x, y, n, gap) => many(times(n, (i) => box(x + i * gap, y, 7, 6)), "#465972");
+  const pic = heap(272, STORES, [3, 3, 2]), [gx, gy] = [272 + 2 * (W + 0.6) + 0.6, STORES - 3 * H + 0.6], [gw, gh] = [W - 1.2, H - 1.2];
   return group(
-    flat(town, "#1c2a3e"), many([box(113, 144, 1.6, 14), box(125, 167, 1.4, 15), box(224, 190, 2, 20), box(82, 182, 2, 18)], "#5c7088"),
+    flat(town, "#1c2a3e"), many([box(211, 149, 1.6, 14), box(223, 172, 1.4, 15), box(322, 195, 2, 20), box(180, 187, 2, 18)], "#5c7088"),
     // Bermondsey, Mile End, Piccadilly.
-    house(170, 82, 238, "flat"), panes(178, 244, 5, 15), house(28, 54, 256, "gable"), house(99, 54, 256, "gable"), panes(52, 247, 1, 14), panes(123, 247, 1, 14),
+    house(270, 82, 254, "flat"), panes(278, 256, 5, 15), house(122, 54, 260, "gable"), house(198, 54, 260, "gable"), panes(146, 255, 1, 14), panes(222, 255, 1, 14),
     boxes(pic.map(([x, y]) => (y < STORES - H * 1.5 ? [x - (W + 0.6) / 2, y] : [x, y])), "pale"), many([box(gx, gy, gw, 1.4), box(gx, gy + gh - 1.4, gw, 1.4), box(gx, gy, 1.4, gh), box(gx + gw - 1.4, gy, 1.4, gh)], "#e0303a"),
-    boxes(heap(28.6, STORES, [2, 2, 2]), "pale"), boxes(heap(99.6, STORES, [2, 2, 2]), "pale"),
+    boxes(heap(122.6, STORES, [2, 2, 2]), "pale"), boxes(heap(198.6, STORES, [2, 2, 2]), "pale"),
     // The old chapel at Carfax: thick walls, a broken roof, narrow windows, cobwebs, and bare ground
     // where twenty-one boxes stood.
     flat([[cx + 12, cy + 4], [cx + 12, cy - 72], [cx + 22, cy - 88], [cx + 62, cy - 95], [cx + 96, cy - 88], [cx + 108, cy - 82], [cx + 122, cy - 94], [cx + 206, cy - 95], [cx + 232, cy - 88], [cx + 242, cy - 72], [cx + 242, cy + 4]], wall), line([[cx + 122, cy - 94], [cx + 206, cy - 95], [cx + 232, cy - 88], [cx + 241, cy - 72], [cx + 241, cy + 3]], 2, rim, [0.4, 0.5]),

@@ -15,7 +15,7 @@ const A = require("./timeline-air");
 
 const SHEET = "war-worlds-timeline";
 
-const slim = (part) => merge(lean(part, { off: 0.26, under: 420 }), { crisp: 0, reach: 0.2, tiny: 1, back: 1500 });
+const slim = (part) => merge(lean(part, { off: 0.29, under: 420 }), { crisp: 0, reach: 0.23, tiny: 1, back: 1500 });
 
 // ---- the words ----
 function words(sheet, say) {
@@ -24,12 +24,12 @@ function words(sheet, say) {
   const [first, second] = say("name").split(" / ");
   put(first, 932, 58, 37, { kind: undefined }); put(second, 932, 98, 37.2, { kind: undefined }); /* the wider line is the larger, so a phone opens on all of it */ put(`${sheet.title} · ${sheet.author}`, 932, 126, 17.6);
   // The weekdays hang under the moons of their nights.
-  for (const [key, x, y] of [["friday", 42, 280], ["saturday", 246, 226], ["sunday", 466, 284], ["monday", 604, 200], ["tuesday", 662, 176], ["wednesday", 732, 164], ["thursday", 800, 178]]) put(say(key), x, y, 15.4);
-  put(say("moon-thin"), 466, 304, 16.4); put(say("moon-bright"), 1096, 334, 17.6, { wrap: 17 }); put(say("moon-late"), 1168, 398, 16.4);
+  for (const [key, x, y] of [["friday", 42, 280], ["saturday", 246, 226], ["sunday", 466, 284], ["monday", 604, 200], ["tuesday", 662, 176], ["wednesday", 732, 164], ["thursday", 800, 178], ["ten-nights", 1096, 214], ["third-wednesday", 1152, 398], ["fourth-friday", 1314, 282]]) put(say(key), x, y, 15.4);
+  put(say("moon-thin"), 466, 304, 16.4); put(say("moon-bright"), 764, 255, 17.6, { wrap: 17 }); put(say("moon-late"), 1152, 418, 16.4);
   put(say("mars"), 196, 60, 16.4);
   // Each star carries the name of the place where it falls.
   for (const [key, t] of [["horsell", 0.5], ["pines", 0.5], ["pyrford", 0.8], ["bushey", 0.5], ["sheen", 0.42], ["wimbledon", 0.55], ["primrose", 0.5]]) { const [x, y, angle] = A.along(A.FALLS[key], t, 13); put(say(key), x, y, 17, { angle }); }
-  put(say("flag"), 70, 846, 16.4, told); put(say("engine"), 328, 690, 17, { ...told, wrap: 20 }); put(say("church"), 546, 836, 16.4, told); put(say("smoke"), 552, 668, 19, told);
+  put(say("flag"), 70, 846, 16.4, told); put(say("engine"), 328, 690, 17, { ...told, wrap: 20 }); put(say("church"), 546, 836, 16.4, told); put(say("smoke"), 568, 646, 19, told);
   put(say("brother"), 738, 634, 17, { ...told, wrap: 16 });
   put(say("under"), 868, 764, 22); put(say("one-day-coal"), 1022, 862, 15.4, { ...told, wrap: 12 }); put(say("weed-red"), 1012, 710, 16.4, told); put(say("weed-white"), 1216, 730, 16.4, told);
   put(say("slain"), 1300, 680, 17, { ...told, wrap: 24 }); put(say("lost"), 1228, 802, 17, { ...told, wrap: 11 });
@@ -39,8 +39,8 @@ function words(sheet, say) {
 // ---- the tours ----
 // Where each stop stands: beside what it tells of, and never on a face.
 const STOPS = {
-  "ev-first-flare": [88, 66], "ev-ottershaw-vigil": [70, 92], "ev-cyl1-impact": [142, 800], "ev-heat-ray-deputation": [104, 742], "ev-cyl2-impact": [246, 650], "ev-cyl3-tripods": [388, 868], "ev-shepperton-kill": [592, 742], "ev-halliford-smoke": [560, 636], "ev-cyl4-bushey": [588, 622], "ev-cyl5-sheen": [652, 696], "ev-cyl7-primrose": [722, 534], "ev-thunder-child": [836, 575], "ev-sheen-gunfire": [802, 868], "ev-late-moon": [1062, 616], "ev-cry-stops": [1142, 566], "ev-primrose-hill": [1232, 622], "ev-reunion": [1264, 874],
-  "ev-london-sunday": [690, 503], "ev-london-alarm": [640, 568], "ev-barnet-crossing": [657, 622], "ev-cyl6-wimbledon": [668, 540], "ev-steamer": [862, 522], "ev-flying-shape": [764, 450],
+  "ev-first-flare": [88, 66], "ev-ottershaw-vigil": [70, 92], "ev-cyl1-impact": [142, 800], "ev-heat-ray-deputation": [104, 742], "ev-cyl2-impact": [246, 650], "ev-cyl3-tripods": [388, 868], "ev-shepperton-kill": [592, 742], "ev-halliford-smoke": [548, 626], "ev-cyl4-bushey": [588, 622], "ev-cyl5-sheen": [652, 696], "ev-cyl7-primrose": [722, 534], "ev-thunder-child": [768, 548], "ev-sheen-gunfire": [802, 868], "ev-late-moon": [1062, 616], "ev-cry-stops": [1142, 566], "ev-primrose-hill": [1232, 622], "ev-reunion": [1264, 874],
+  "ev-london-sunday": [690, 503], "ev-london-alarm": [640, 568], "ev-barnet-crossing": [715, 585], "ev-cyl6-wimbledon": [668, 540], "ev-steamer": [862, 522], "ev-flying-shape": [764, 450],
   "ev-sheen-first-man": [684, 810], "ev-curate-death": [936, 814], "ev-coal-cellar": [1046, 886], "ev-sheen-stillness": [1092, 850], "ev-sheen-escape": [1104, 712],
 };
 const bend = ([a, b], [c, d]) => [K.round((a + c) / 2 - (d - b) * 0.08), K.round((b + d) / 2 + Math.abs(c - a) * 0.06)];

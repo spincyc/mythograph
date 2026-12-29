@@ -22,7 +22,10 @@ const DATA_DIR = path.join(ROOT, "data");
 // timeline, tree or board.
 const sheets = discoverMaps().map(ref => require("../data/" + ref));
 const core = sheets.filter(m => !m.companion).map(m => m.id);
-const TIMELINE_IDS = sheets.map(m => m.id).filter(id => id.endsWith("-timeline")).sort();
+const TIMELINE_IDS = sheets
+  .filter((m) => m.id.endsWith("-timeline") && require(`../data/${m.id}/${m.geography}`).chart === "timeline")
+  .map((m) => m.id)
+  .sort();
 const drawn = sheets.filter(m => !m.companion && m.standard !== 3).map(m => m.id);
 const GENEALOGY_IDS = drawn.filter(id => id.endsWith("-genealogy")).sort();
 const DIAGRAM_IDS = drawn

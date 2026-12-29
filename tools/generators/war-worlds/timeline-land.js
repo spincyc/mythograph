@@ -37,17 +37,33 @@ const black = (rings, tint) => K.shape(P.joined(rings), "facet", tint);
 // London from the hills to the north and west: the dome, spires, chimneys. London again in the last dawn, from Primrose Hill.
 const dome = (x, f, k) => [[x - 13 * k, f], [x - 13 * k, f - 10 * k], [x - 8 * k, f - 10 * k], [x - 7.4 * k, f - 17 * k], [x - 7.6 * k, f - 20 * k], [x - 6.6 * k, f - 25 * k], [x - 4 * k, f - 29.4 * k], [x - 1.5 * k, f - 31.4 * k], [x - 1.3 * k, f - 36 * k], [x, f - 41 * k], [x + 1.3 * k, f - 36 * k], [x + 1.5 * k, f - 31.4 * k], [x + 4 * k, f - 29.4 * k], [x + 6.6 * k, f - 25 * k], [x + 7.6 * k, f - 20 * k], [x + 7.4 * k, f - 17 * k], [x + 8 * k, f - 10 * k], [x + 24 * k, f - 10 * k], [x + 24 * k, f]];
 const tower = (x, f, w, h, spike = 0) => [[x - w, f], [x - w, f - h], [x - w * 0.6, f - h], [x, f - h - spike], [x + w * 0.6, f - h], [x + w, f - h], [x + w, f]];
-const roofs = (x0, x1, f, seed, h = 8) => { const r = dice(seed), out = [[x0, f + 4]]; let x = x0; while (x < x1) { const w = r(4, 11), t = f - r(0.3, 1) * h; out.push([x, t], [x + w, t + r(-1, 1)]); if (r() < 0.4) out.push([x + w, t - 4], [x + w + 1.4, t - 4]), x += 1.4; x += w; } out.push([x1, f + 4]); return out; };
+const roofs = (x0, x1, f, seed, h = 8, foot = f + 4) => { const r = dice(seed), out = [[x0, foot]]; let x = x0; while (x < x1) { const w = Math.min(r(4, 11), x1 - x), edge = Math.min(1, (x - x0 + 6) / 22, (x1 - x + 6) / 22), t = f - r(0.3, 1) * h * edge; out.push([x, t], [x + w, t + r(-0.8, 0.8)]); if (r() < 0.4 && x + w + 1.4 < x1) out.push([x + w, t - 3.6], [x + w + 1.4, t - 3.6]), x += 1.4; x += w; } out.push([x1, foot]); return out; };
+const HAZE = K.rough([[1090, 640], [1140, 592], [1220, 578], [1310, 580], [1400, 572]], { amp: 2, seed: 15, closed: false });
 function far() {
   const land = group(mass(EDGE.filter(([u]) => u <= 900), 640, "#5c3c4c"), field([0, 536, 900, 70], (u, v) => 0.62 - (v - 545) / 90 + (nz.many(u / 70, v / 5, 3) - 0.5) * 1.1 + 0.2 * bell(u, 520, 160) - step(640, 860, u) * 0.36, [0.34, 0.56], ["#7a4a4e", "#a1614e"], { cell: 3, off: 0.7, soft: 1, least: 60 }));
   // Under the moon the hills go cold; in the east they lie in the haze of the morning.
-  const cold = group(mass(K.rough([[770, 640], [800, 596], [840, 562], [884, 546], [940, 538], [1010, 532], [1090, 540], [1170, 556], [1250, 580], [1330, 640]], { amp: 2, seed: 9, closed: false }), 640, "#1f3049"), mass(K.rough([[1010, 640], [1060, 590], [1110, 566], [1170, 558], [1240, 556], [1320, 560], [1400, 554]], { amp: 2, seed: 5, closed: false }), 640, "#5b566c"), mass(K.rough([[1090, 640], [1140, 592], [1220, 578], [1310, 580], [1400, 572]], { amp: 2, seed: 15, closed: false }), 640, "#87727a"));
+  const cold = group(mass(K.rough([[770, 640], [800, 596], [840, 562], [884, 546], [940, 538], [1010, 532], [1090, 540], [1170, 556], [1250, 580], [1330, 640]], { amp: 2, seed: 9, closed: false }), 640, "#1f3049"), mass(K.rough([[1010, 640], [1060, 590], [1110, 566], [1170, 558], [1240, 556], [1320, 560], [1400, 554]], { amp: 2, seed: 5, closed: false }), 640, "#5b566c"));
+  const haze = mass(HAZE, 640, "#87727a");
   const city = black([roofs(668, 712, 546, 4), dome(692, 543, 0.72), tower(676, 542, 1.6, 14, 8), tower(705, 542, 1.4, 13, 8), tower(682, 543, 1.2, 10, 7)], "#33202e");
-  return { land, cold, city };
+  return { land, cold, haze, city };
 }
 // The city again, from the hill: the dome dark against the sunrise with a gaping cavity on its western side, the ragged ruins of
-// Westminster, and the two towers of the Crystal Palace like silver rods (u0026 ¶29).
-const ruins = () => group(black([roofs(1206, 1330, 566, 12, 9), dome(1289, 560, 1), tower(1224, 562, 1.8, 13, 7), tower(1236, 562, 2.8, 10), tower(1318, 562, 1.6, 15, 8)], "#544758"), P.facet([[1280.6, 531], [1285, 528], [1287, 536], [1283.4, 543], [1280, 541]], "#fbe3a9", false), black([tower(1124, 556, 1, 20), tower(1134, 556, 1, 19)], "#e9e4e0"));
+// Westminster, and the two towers of the Crystal Palace with the arched glass roof between them (u0026 ¶29).
+function ruins() {
+  const foot = (x) => K.heightAt(HAZE, x) + 1.5;
+  const line = roofs(1172, 1400, 566, 12, 9, 580).slice(1, -1);
+  const base = times(12, (i) => { const x = 1400 - (i * 228) / 11; return [x, foot(x)]; });
+  const palace = (x, f) => {
+    const hall = [[x - 14, f], [x - 14, f - 4.5], [x - 9, f - 4.5], [x - 9, f - 6.8], [x - 5.5, f - 7], [x - 3.6, f - 10.2], [x - 1.5, f - 11.4], [x + 1.5, f - 11.4], [x + 3.6, f - 10.2], [x + 5.5, f - 7], [x + 9, f - 6.8], [x + 9, f - 4.5], [x + 14, f - 4.5], [x + 14, f]];
+    const arch = [[x - 5.5, f - 7], [x - 3.6, f - 10.2], [x - 1.5, f - 11.4], [x + 1.5, f - 11.4], [x + 3.6, f - 10.2], [x + 5.5, f - 7], [x + 3.5, f - 8.4], [x, f - 9.4], [x - 3.5, f - 8.4]];
+    return group(black([hall, tower(x - 14, f, 1.1, 19, 1.8), tower(x + 14, f, 1.1, 18.5, 1.8)], "#cfc8cc"), black([arch, tower(x - 13.4, f, 0.55, 19, 1.6), tower(x + 14.5, f, 0.55, 18.5, 1.6)], "#f4efe8"));
+  };
+  return group(
+    black([[[1172, foot(1172)], ...line, ...base], dome(1289, 562, 1), tower(1224, 564, 1.8, 13, 7), tower(1236, 564, 2.8, 10), tower(1318, 564, 1.6, 15, 8), tower(1352, 565, 1.2, 11, 6)], "#544758"),
+    P.facet([[1280.6, 533], [1285, 530], [1287, 538], [1283.4, 545], [1280, 543]], "#fbe3a9", false),
+    palace(1128, 557),
+  );
+}
 // Sea, with the last gold of Wednesday on it.
 const sea = () => field([722, 541, 116, 24], (u, v) => 0.62 + (nq.many(u / 16, v / 1.6, 3) - 0.5) * 1.1 + 0.4 * bell(u, 768, 30) - (v - 541) / 60, [-9, 0.45, 0.68, 0.9], ["#8a5a44", "#c98a4e", "#f0bd6a", "#ffe9ae"], { cell: 1.6, off: 0.35, least: 5, soft: 1 });
 

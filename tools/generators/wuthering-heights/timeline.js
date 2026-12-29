@@ -36,7 +36,7 @@ const STOPS = {
   "tour-three-moons/ev-15": [540, 452], "tour-three-moons/ev-31": [1160, 520], "tour-three-moons/ev-51": [1168, 560], "tour-three-moons/ev-38": [1296, 470],
   "tour-march-1784/ev-20": [450, 818], "tour-march-1784/ev-21": [586, 820], "tour-march-1784/ev-48": [688, 790], "tour-march-1784/ev-46": [820, 800], "tour-march-1784/ev-40": [926, 776], "tour-march-1784/ev-22": [1166, 800],
   "tour-property-capture/ev-23": [796, 784], "tour-property-capture/ev-24": [906, 868], "tour-property-capture/ev-30": [1090, 862], "tour-property-capture/ev-31": [1184, 836], "tour-property-capture/ev-33": [1292, 844], "tour-property-capture/ev-37": [1346, 812],
-  "tour-frame-vs-history/ev-35": [1098, 520], "tour-frame-vs-history/ev-07": [142, 556], "tour-frame-vs-history/ev-04": [206, 772], "tour-frame-vs-history/ev-12": [512, 560], "tour-frame-vs-history/ev-20": [716, 566], "tour-frame-vs-history/ev-36": [1222, 540], "tour-frame-vs-history/ev-38": [1290, 552],
+  "tour-frame-vs-history/ev-35": [1098, 520], "tour-frame-vs-history/ev-07": [142, 556], "tour-frame-vs-history/ev-04": [206, 772], "tour-frame-vs-history/ev-12": [512, 560], "tour-frame-vs-history/ev-20": [716, 566], "tour-frame-vs-history/ev-36": [1174, 540], "tour-frame-vs-history/ev-38": [1290, 552],
   "tour-weather/ev-06": [142, 560], "tour-weather/ev-10": [286, 548], "tour-weather/ev-47": [352, 526], "tour-weather/ev-17": [690, 530], "tour-weather/ev-41": [882, 556], "tour-weather/ev-27": [1062, 566], "tour-weather/ev-37": [1200, 566], "tour-weather/ev-45": [1296, 552],
 };
 // Between two moons the way goes over the top of the next one and down to the ridge, so that the reader's view takes in both.

@@ -27,7 +27,9 @@ function road(points, tint, { step = 9, r = 1.9 } = {}) {
 }
 
 const LEG = {
-  down: [[872, 470], [846, 500], [790, 540], [716, 566], [690, 588]], north: [[1210, 756], [1126, 714], [1098, 684], [1092, 640], ...WAYS.north, [888, 604]], behind: [[984, 742], [980, 702], [930, 716], [850, 722]],
+  down: [[872, 470], [834, 466], [760, 466], [686, 468], [608, 468], [528, 472], [458, 506], [426, 550], [410, 578]],
+  north: [[1210, 756], [1126, 714], [1098, 684], [1092, 640], ...WAYS.north, [772, 566]],
+  behind: [[984, 742], [940, 752], [860, 752], [740, 750], [620, 752], [480, 752], [350, 750], [290, 752], [222, 744], [192, 710], [218, 668], [308, 646]],
 };
 // ---- the first ride ----
 // The landlady of the Golden Krone hangs her own crucifix round his neck (Ch. 1).
@@ -84,10 +86,18 @@ const rail = () => group(train({ x: 1350, y: 694, scale: 0.24, flip: true }));
 function tours() {
   const pale = "#ffe2a8", up = [...WAYS.sereth, ...WAYS.bistritza.slice(1)], toBox = [...WAYS.wagon], round = [...WAYS.carriage, ...WAYS.byRoad.slice(1, 8)];
   return group(
-    belongs([RIDE, FIRST], road(WAYS.coach, pale, { step: 8, r: 1.7 }), road([...WAYS.over, ...WAYS.byRoad.slice(1)], pale, { step: 8, r: 1.7 }), crucifix(), door()), belongs([RIDE, FIRST], wolves()),
-    belongs([WEEK, CARRIAGE], road(WAYS.rail, pale), road(round, pale, { step: 8, r: 1.7 })), belongs(CARRIAGE, road(LEG.down, pale, { step: 8, r: 1.7 })),
-    belongs([WEEK, BOX, LAUNCH], road(up, pale, { step: 8, r: 1.7 })), belongs([WEEK, BOX], road(toBox, pale, { step: 8, r: 1.7 })), belongs(LAUNCH, road(LEG.north, pale, { step: 8, r: 1.7 })), belongs([WEEK, RIDERS], road(WAYS.bank, pale, { step: 8, r: 1.7 })), belongs(RIDERS, road(LEG.behind, pale, { step: 8, r: 1.7 })),
-    belongs([WEEK, LAUNCH], rapids()), belongs([WEEK, CARRIAGE], night(), carriage({ x: 1096, y: 334, scale: 0.22, flip: true }), rail()), belongs([WEEK, BOX, RIDERS], dawn()), belongs(WEEK, chapel()),
+    belongs([RIDE, FIRST], road(WAYS.coach, pale, { step: 11, r: 1.7 }), road([...WAYS.over, ...WAYS.byRoad.slice(1)], pale, { step: 11, r: 1.7 })),
+    belongs(["dr-map-first-ride/ev-crucifix-bistritz", "first-ride/bistritz"], crucifix()),
+    belongs(["dr-map-first-ride/ev-blue-flames", "first-ride/by-road"], wolves()),
+    belongs(["dr-map-first-ride/ev-castle-door", "first-ride/castle"], door()),
+    belongs([WEEK, CARRIAGE], road(WAYS.rail, pale, { step: 12 }), road(round, pale, { step: 11, r: 1.7 })), belongs(CARRIAGE, road(LEG.down, pale, { step: 11, r: 1.7 })),
+    belongs([WEEK, BOX, LAUNCH], road(up, pale, { step: 11, r: 1.7 })), belongs([WEEK, BOX], road(toBox, pale, { step: 11, r: 1.7 })), belongs(LAUNCH, road(LEG.north, pale, { step: 11, r: 1.7 })), belongs([WEEK, RIDERS], road(WAYS.bank, pale, { step: 11, r: 1.7 })), belongs(RIDERS, road(LEG.behind, pale, { step: 12, r: 1.7 })),
+    belongs(["dr-map-last-week/ev-rapids", "the-launch/rapids", "the-box/rapids"], rapids()),
+    belongs(["dr-map-last-week/ev-ring-in-snow", "the-carriage/ring"], night()),
+    belongs(["dr-map-last-week/ev-pass-sunrise", "the-carriage/pass"], carriage({ x: 1096, y: 334, scale: 0.22, flip: true })),
+    belongs(["dr-map-last-week/ev-three-prongs", "dr-map-last-week/ev-veresti-carriage", "the-carriage/galatz", "the-carriage/veresti"], rail()),
+    belongs(["dr-map-last-week/ev-szgany-dawn", "the-box/landing", "the-riders/dawn"], dawn()),
+    belongs("dr-map-last-week/ev-chapel-tombs", chapel()),
   );
 }
 

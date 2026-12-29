@@ -67,10 +67,41 @@ function engines() {
     crab(880, 738, 4.4, 20), crab(610, 806, 5, -30),
     fight(752, 780, 2.3, { yaw: 24, roll: 4, pitch: -78 }, { arm: false, ropes: { swing: [0, 0], n: 5 } }));
 }
-// "A dozen of them, stark and silent and laid in a row."
+// "A dozen of them, stark and silent and laid in a row": collapsed, oily dark-brown leathery Martian bodies with slack sprawling tentacles.
+function deadMartian(seed) {
+  const s = solid(), r = dice(seed);
+  // Slumped, deflated leathery mantle resting flat on the pit floor (never upright skull-like spheres).
+  s.ball([0, 0.78, 0], [2.45, 1.05, 1.98], "hide", { n: 12, m: 20, shape: ([a, b, c]) => {
+    const fold = 0.09 * Math.sin(a * 6 + seed) * Math.cos(c * 5) + 0.06 * Math.sin(b * 9 + c * 4);
+    const skirt = b < -0.15 ? 1 + 0.24 * (-b - 0.15) : 1 - 0.08 * Math.max(0, b);
+    return [a * skirt * (1 + fold), Math.max(-0.56, b * (1 + fold * 0.5)), c * skirt * (1 + fold)];
+  } });
+  // Subtle dark tympanic ear fold at the rear crown — no front-facing empty skull eye sockets.
+  s.ball([-1.9, 1.02, 0.2], [0.22, 0.44, 0.56], "lid", { n: 6, m: 10 });
+  // Eight long, limp, curling leathery tentacles splayed out across the dark pit floor in two bunches.
+  for (const z of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const ang = z * (0.28 + i * 0.34) + r(-0.14, 0.14), reach = 2.6 + r(0.7, 2.0), bend = z * r(0.4, 1.4);
+    const root = [1.55 + r(-0.2, 0.25), 0.45 - i * 0.04, z * (0.45 + i * 0.32)];
+    const mid = [root[0] + Math.cos(ang) * reach * 0.52, 0.28 + r(-0.06, 0.12), root[2] + Math.sin(ang) * reach * 0.52 + bend * 0.35];
+    const far = [root[0] + Math.cos(ang) * reach, 0.12, root[2] + Math.sin(ang) * reach + bend];
+    const tip = [far[0] + Math.cos(ang + z * 0.6) * 0.85, 0.08, far[2] + Math.sin(ang + z * 0.6) * 0.85];
+    s.tube(curve([root, mid, far, tip], 6), M.between([0.23, 0.18, 0.12, 0.05]), "arm", { round: 5 });
+  }
+  return s;
+}
 function row() {
-  const s = solid(); times(12, (i) => { const at = floorAt(716 + i * 21.4, 812 + i * 1.1 + (i % 3)); s.put(M.martian({ seed: 3 + i, reach: 0.25 }), { at, scale: 5.2, turn: { yaw: [70, 118, 40, 150, 84, 20, 128, 60, 200, 100, 48, 136][i], roll: ((i * 29) % 17) - 8 } }); });
-  return S.print(s, { ...LAND, light: S.light("dawn", SUNRISE), stuff: DEEP(), fine: 2, off: 0.6, least: 5, cast: false });
+  const s = solid(), yaws = [62, 112, 34, 146, 86, 18, 126, 58, 168, 96, 44, 134];
+  times(12, (i) => {
+    const at = floorAt(714 + i * 21.8, 804 + i * 1.0 + (i % 3) * 1.4);
+    s.put(deadMartian(3 + i), { at, scale: 5.0, turn: { yaw: yaws[i], pitch: ((i * 19) % 15) - 7, roll: ((i * 23) % 17) - 8 } });
+  });
+  const deadStuff = {
+    ...DEEP(),
+    hide: matte(["#1a1418", "#36241f", "#593b2d", "#865c42"], { cuts: [0.34, 0.58, 0.86] }),
+    arm: matte(["#1e1619", "#3f2a22", "#674432", "#906648"], { cuts: [0.32, 0.58, 0.86] }),
+    lid: matte(["#140f13", "#271b19", "#442e25"], { cuts: [0.42, 0.78] }),
+  };
+  return S.print(s, { ...LAND, light: S.light("dawn", SUNRISE), stuff: deadStuff, fine: 2.1, off: 0.65, least: 5, cast: false });
 }
 // The flying-machine lies on the farther lip: "flat and vast and strange" (¶26). How it is made the book does not say, only that it is flat and broad.
 function flyer() {
