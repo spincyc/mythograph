@@ -396,7 +396,7 @@
             "place_id": "great-hall-of-andarists-house",
             "label": "Great Hall of Andarist’s house"
           },
-          "note": "Anomander cuts his palm for the vow binding the gift to his brother and Enesdia. The stone settles into place.",
+          "note": "Anomander cuts his palm and binds himself to the hearthstone with a vow to uphold the union of his brother Andarist and Enesdia. The stone settles into place.",
           "from": {
             "id": "caladan-brood",
             "label": "Caladan Brood"
@@ -510,7 +510,7 @@
           "locator": "Forge of Darkness, Ch. 8"
         },
         {
-          "event": "Beside the belt",
+          "event": "The dagger follows the discarded belt",
           "to": {
             "kind": "place",
             "place_id": "low-mound-below-the-houses",
@@ -797,12 +797,12 @@
             "kind": "lost",
             "label": "Set alight"
           },
-          "note": "Orfantal sees smoke and doubts bandits would burn such valuable cargo.",
+          "note": "Orfantal sees smoke beyond the bend and doubts bandits would burn the valuable skins. Risp finds both wagons burned at the bend.",
           "from": {
             "kind": "place",
-            "label": "Two escort wagons"
+            "label": "Two wagons at the bend",
+            "place_id": "bend-among-the-cliffs"
           },
-          "scene_id": "scn-v28-ch09-53-from-the-old-shore",
           "refs": [
             "fd-ch09",
             "fd-ch10"
@@ -2015,7 +2015,7 @@
             "id": "urusanders-legion",
             "label": "Urusander’s Legion"
           },
-          "scene_id": "scn-v28-ch12-10-haradegar-directs-osserc-to",
+          "scene_id": "scn-v28-ch12-9-only-the-vatha-flag",
           "refs": [
             "fd-ch12"
           ],
@@ -3443,7 +3443,7 @@
             "id": "icarium",
             "label": "Icarium"
           },
-          "note": "Who retrieved the weapon is unclear. Icarium straps on his sword as he listens to his companion.",
+          "note": "Who retrieved Icarium’s sword from the rockfall remains unclear. At a later camp Veed says he recovered the weapon. Icarium straps it on as they discuss their journey.",
           "from": {
             "kind": "place",
             "label": "Slope of the rockfall"
@@ -13145,13 +13145,12 @@
             "id": "pures",
             "label": "Pures"
           },
-          "note": "The Pures draw power from the recovered heart and Reverence puts its defence first.",
+          "note": "Equity recalls the Heart being dredged from the bay. The Pures draw on it at the Spire, and Reverence makes its defence their first priority.",
           "from": {
             "kind": "place",
             "place_id": "kolanse-bay",
             "label": "Kolanse Bay"
           },
-          "scene_id": "scn-v13-ch09-38-equity-traces-the-elders",
           "refs": [
             "cg-ch09",
             "cg-ch21"
@@ -13220,7 +13219,8 @@
         "cg-ch09",
         "cg-ch21",
         "cg-ch23",
-        "cg-ch24"
+        "cg-ch24",
+        "cg-ch07"
       ]
     },
     {
@@ -30164,7 +30164,7 @@
             "id": "storo",
             "label": "Storo"
           },
-          "note": "Harmin leaves the paper on the table for Storo, who crumples it after reading.",
+          "note": "In the common room Harmin leaves the folded slip on Storo’s table before walking to the door. Storo reads and crumples it.",
           "from": {
             "id": "captain-harmin-els-dshil",
             "label": "Harmin Els D’Shil"
@@ -30181,7 +30181,7 @@
             "id": "engineer-toc-blames",
             "label": "Shaky"
           },
-          "note": "Storo passes the notice to Shaky. The squad learns the Graven Heart sank in a storm.",
+          "note": "Storo hands the notice to Shaky, who reads aloud that the Graven Heart sank in a storm. Storo explains that the message is a coded invitation to a meeting.",
           "from": {
             "id": "storo",
             "label": "Storo"
@@ -34061,7 +34061,7 @@
             "id": "karsa-orlong",
             "label": "Karsa Orlong"
           },
-          "note": "Karsa shapes the flint he catches and names his sword Bairoth Delum.",
+          "note": "Karsa shapes the flint shard he catches into a sword and later names it Bairoth Delum on the Jhag Odhan.",
           "from": {
             "kind": "place",
             "label": "Flint pillar"
@@ -35036,12 +35036,12 @@
             "id": "lostara-yil",
             "label": "Lostara Yil"
           },
-          "note": "Pearl sees Lostara pick something up and challenges her claim that she discarded it.",
+          "note": "Lostara picks up the object among the cobbles on the first ridge. At the last crest Pearl questions her claim that she has thrown it away.",
           "from": {
             "kind": "place",
             "label": "Cobbles on the ridge"
           },
-          "scene_id": "scn-v4-ch23-18-lostara-uses-her-pouch",
+          "scene_id": "scn-v4-ch23-15-pearl-intends-to-enter",
           "refs": [
             "hc-ch23"
           ],
@@ -41843,16 +41843,16 @@
             "kind": "unknown",
             "label": "An unnamed wraith"
           },
-          "note": "Sandalath wore the ring in life. A wraith recovered it after she died on the shore.",
+          "note": "Sandalath says she wore the ring when she died on the shore. A wraith later recovered it.",
           "from": {
             "id": "sandalath-drukorlat",
             "label": "Sandalath Drukorlat"
           },
-          "scene_id": "scn-v5-ch16-22-sandalath-offers-guidance-in",
           "refs": [
             "mt-ch16"
           ],
-          "locator": "Midnight Tides, Ch. 16"
+          "locator": "Midnight Tides, Ch. 16",
+          "witness": "sandalath-drukorlat"
         },
         {
           "event": "A request for oblivion",
@@ -42111,12 +42111,12 @@
             "kind": "place",
             "label": "Beside the fallen slaves"
           },
-          "note": "Four slaves drag the sacks behind Hannan Mosag. The Ceda’s attack leaves them dead beside their burdens.",
+          "note": "Four slaves drag the sacks behind Hannan Mosag. When the Ceda strikes in the Royal Colonnade, the slaves die beside the sacks.",
           "from": {
             "id": "four-slaves-with-the-sacks",
             "label": "Four slaves with the sacks"
           },
-          "scene_id": "scn-v5-ch25-51-hannan-mosag-leads-the",
+          "scene_id": "scn-v5-ch25-56-fear-pulls-binadas-out",
           "refs": [
             "mt-ch25"
           ],
@@ -44797,12 +44797,11 @@
             "id": "high-priestess-4",
             "label": "High Priestess of Bluerose"
           },
-          "note": "Henar tells of the acolyte bringing the light to the priestess by the surf.",
+          "note": "Henar describes an acolyte handing a lantern to the High Priestess on the strand at Bluerose.",
           "from": {
             "kind": "unknown",
             "label": "Lantern acolyte"
           },
-          "scene_id": "scn-v13-ch14-59-tavores-hood-reminds-henar",
           "refs": [
             "cg-ch14"
           ],
@@ -44814,12 +44813,11 @@
             "kind": "place",
             "label": "Sea off Bluerose"
           },
-          "note": "As dawn breaks she throws the lantern into the water.",
+          "note": "In Henar’s account the High Priestess throws the lantern into the sea at Bluerose as dawn breaks.",
           "from": {
             "id": "high-priestess-4",
             "label": "High Priestess of Bluerose"
           },
-          "scene_id": "scn-v13-ch14-59-tavores-hood-reminds-henar",
           "refs": [
             "cg-ch14"
           ],
@@ -45253,7 +45251,7 @@
             "kind": "place",
             "label": "Mappo’s satchel"
           },
-          "note": "Mappo carefully puts the pale blue pieces away. Their later fate is uncertain.",
+          "note": "Mappo carefully returns the pale blue fragments to his satchel. Broken pottery spills from that bag when Calm blocks his way. Whether the blue shard Ublala later picks up is one of those pieces remains unclear.",
           "from": {
             "id": "mappo",
             "label": "Mappo"
@@ -45964,7 +45962,7 @@
             "kind": "group",
             "label": "Murk and Sour"
           },
-          "note": "The bearers signal the mages to take the litter into Shadow. Its pack is still strapped down when the priest reaches it.",
+          "note": "The bearers wave the mages to the litter. Urged on by Sour, Murk takes them into Shadow with it. The pack is still strapped down when the priest reaches it and starts undoing the straps.",
           "from": {
             "kind": "group",
             "label": "Dee and Ostler"
@@ -46021,7 +46019,7 @@
       "id": "cust-v15-4-blacks-bastard-sword",
       "item_name": "Black’s bastard sword",
       "category": "weapon",
-      "final_state": "Skinner breaks the sword and throws down what remains. No one will lend him another.",
+      "final_state": "Skinner throws down the remains of the sword Mara says he broke. At first no one will lend him another blade. Later Shijel hands him a longsword.",
       "transitions": [
         {
           "event": "A loan against Rutana",
@@ -46062,7 +46060,8 @@
       "origin_locator": "Blood and Bone, Ch. 13",
       "refs": [
         "bb-ch13",
-        "bb-ch14"
+        "bb-ch14",
+        "bb-ch15"
       ]
     },
     {
@@ -46296,7 +46295,7 @@
             "id": "cole",
             "label": "Cole"
           },
-          "scene_id": "scn-v15-ch12-5-shimmer-slips-across-the",
+          "scene_id": "scn-v15-ch12-4-kazz-orders-the-avowed",
           "refs": [
             "bb-ch12"
           ],
@@ -46362,7 +46361,7 @@
             "id": "priest-of-the-crippled-god",
             "label": "The priest of the Crippled God"
           },
-          "scene_id": "scn-v15-ch10-24-skinner-brings-back-only",
+          "scene_id": "scn-v15-ch10-23-edgewalker-demands-to-know",
           "refs": [
             "bb-ch10"
           ],
@@ -47194,7 +47193,6 @@
             "id": "andanii",
             "label": "Andanii"
           },
-          "scene_id": "scn-v15-ch11-31-warleader-gives-jatal-a",
           "certainty": "inferred",
           "witness": "kallor",
           "refs": [
@@ -47208,7 +47206,7 @@
             "id": "jatal",
             "label": "Jatal"
           },
-          "note": "The Warleader pulls the remains of the shaft from his side with a tool and closes Jatal’s hands over it.",
+          "note": "The Warleader uses a tool to extract the broken shaft from his side. Jatal takes it in both hands, and the Warleader closes his hand over Jatal’s.",
           "from": {
             "id": "kallor",
             "label": "Kallor"
@@ -47222,7 +47220,8 @@
       ],
       "origin_locator": "Blood and Bone, Ch. 11",
       "refs": [
-        "bb-ch11"
+        "bb-ch11",
+        "bb-epilogue"
       ]
     },
     {
@@ -47479,7 +47478,7 @@
           "locator": "Blood and Bone, Ch. 2"
         },
         {
-          "event": "Proof of employment",
+          "event": "Expired papers offered as proof of employment",
           "to": {
             "id": "pon-lor",
             "label": "Pon-lor"
@@ -47598,7 +47597,6 @@
             "id": "scarza",
             "label": "Scarza"
           },
-          "scene_id": "scn-v15-ch14-5-jatal-loses-his-last",
           "refs": [
             "bb-ch14"
           ],
@@ -47667,8 +47665,8 @@
           "event": "Tools prepared at dusk",
           "to": {
             "kind": "place",
-            "place_id": "moons-hut",
-            "label": "Moon’s hut"
+            "place_id": "clearing-with-the-raised-hut",
+            "label": "Clearing below Moon’s hut"
           },
           "note": "Moon sets out pointed sticks on a slab beside the pots of pigment.",
           "from": {
@@ -47690,8 +47688,8 @@
           "note": "Saeng picks up one long stick and dips its point in the liquid silver.",
           "from": {
             "kind": "place",
-            "place_id": "moons-hut",
-            "label": "Moon’s hut"
+            "place_id": "clearing-with-the-raised-hut",
+            "label": "Clearing below Moon’s hut"
           },
           "scene_id": "scn-v15-ch06-6-moonlight-falls-on-the",
           "refs": [
@@ -47896,7 +47894,7 @@
             "kind": "place",
             "label": "Mouth of the shaduwam"
           },
-          "note": "The priest takes a bite and swallows while explaining where his order locates life.",
+          "note": "The priest bites into the heart and swallows. He then explains that his order locates the end of life in the heart.",
           "from": {
             "id": "shaduwam-holding-the-heart",
             "label": "The shaduwam holding the heart"
@@ -54131,17 +54129,17 @@
             "id": "skinner",
             "label": "Skinner"
           },
-          "note": "Blues sees Skinner in dark mail in a glimpse of the jungle. Ardata later identifies it as her gift.",
+          "note": "Ardata calls Skinner’s mail her gift. When Blues glimpses Skinner in the jungle, he may already be wearing it. Blues sees a fine coat of dark mail.",
           "from": {
             "id": "ardata",
             "label": "Ardata"
           },
-          "scene_id": "scn-v27-ch03-15-skinner-cannot-send-reinforcements",
           "refs": [
             "bb-ch15",
             "fhm-ch03"
           ],
-          "locator": "Blood and Bone, Ch. 15; Forge of the High Mage, Ch. 3"
+          "locator": "Blood and Bone, Ch. 15; Forge of the High Mage, Ch. 3",
+          "certainty": "inferred"
         },
         {
           "event": "Confidence in the scales",
@@ -54839,12 +54837,12 @@
             "id": "rollos-crew",
             "label": "Rollo’s crew"
           },
-          "note": "Imanaj sees raiders loading the planks he wants for his hull. They claim the wood for their own repairs.",
+          "note": "From his lookout Imanaj sees raiders taking the planks he wants for his hull. He wades into the surf by their launch and demands the wood back. A crewwoman claims they need it for repairs.",
           "from": {
             "kind": "place",
             "label": "Boat repair site"
           },
-          "scene_id": "scn-v27-ch17-9-imanaj-sees-timber-among",
+          "scene_id": "scn-v27-ch17-10-imanaj-demands-the-return",
           "refs": [
             "fhm-ch15",
             "fhm-ch17"
@@ -55291,7 +55289,7 @@
             "kind": "lost",
             "label": "Drunk by Tayschrenn"
           },
-          "note": "Tayschrenn empties the glass while mulling over Hairlock’s warnings.",
+          "note": "Tayschrenn finishes his medicinal tea and recalls Hairlock’s warnings and suspicions about Nightchill.",
           "from": {
             "id": "tayschrenn",
             "label": "Tayschrenn"
@@ -55710,7 +55708,7 @@
       "id": "cust-v27-68-hakals-curved-knife",
       "item_name": "Hakal’s curved knife",
       "category": "weapon",
-      "final_state": "Hakal drops the knife on recognizing Imanaj.",
+      "final_state": "Hakal drops his knife when he recognizes Imanaj, then kisses the blade and sheathes it.",
       "transitions": [
         {
           "event": "A claim for Aren",
@@ -56034,12 +56032,11 @@
             "id": "kellanved",
             "label": "Kellanved"
           },
-          "note": "Kellanved says someone brought him the report. He tells Dancer whom Surly intends to kill.",
+          "note": "Kellanved already holds the report when he comes on deck. He tells Dancer that someone brought it to him and that Surly plans to kill the leader of the Jhek.",
           "from": {
             "kind": "unknown",
             "label": "Unnamed messenger"
           },
-          "scene_id": "scn-v27-ch18-25-kellanved-brings-news-of",
           "witness": "kellanved",
           "refs": [
             "fhm-ch18"
@@ -59412,7 +59409,7 @@
       "planted_locator": "The Crippled God, Epilogue I",
       "payoff_locator": "Never settled",
       "surface_claim": "Korlat notices a girl smoking rustleaf beside her mother near the marines. Is this the Bolkando royal family?",
-      "textual_evidence": "Abrastal tells her daughter to smoke more beside Brys and Aranict. The girl who agrees appears to be Felash, still coughing after addressing the prince.",
+      "textual_evidence": "Felash addresses Brys, then coughs as she questions him about Tehol. In the company of Brys and Aranict, Abrastal tells her daughter to smoke more. The girl who agrees seems to be Felash.",
       "certainty": "inferred",
       "refs": [
         "cg-epilogue-i"
@@ -59484,7 +59481,7 @@
       "planted_locator": "The Crippled God, Ch. 2",
       "payoff_locator": "Never settled",
       "surface_claim": "Setoc has spoken of a child in a city that Mappo describes as crystal. Is this the girl waiting for Grub and Sinn?",
-      "textual_evidence": "Grub and Sinn have both sensed the girl’s power, but the city shelters many children. The earlier report gives too little detail to choose among them.",
+      "textual_evidence": "Grub and Sinn sense a powerful girl. Setoc warns about a boy opening his eyes. With so many children in the city and no name in the warning, the child’s identity remains uncertain.",
       "certainty": "inferred",
       "refs": [
         "cg-ch02",
@@ -60065,7 +60062,7 @@
       "title": "The power Setoc doubts",
       "planted_locator": "Dust of Dreams, Ch. 8",
       "payoff_locator": "The Crippled God, Ch. 23",
-      "surface_claim": "Beside the great wolf Setoc remembers weeping for the dead beasts who crowded around her. She doubts she could level a city.",
+      "surface_claim": "Beside the great wolf Setoc remembers weeping for the ghostly wolves that kept their distance. She doubts she could level a city, then questions that doubt.",
       "textual_evidence": "When Diligence raises his voice, Setoc answers with the howls of thousands of dead wolves. She throws him down without touching a city.",
       "certainty": "canonical",
       "refs": [
@@ -60879,7 +60876,7 @@
       "planted_locator": "Dust of Dreams, Ch. 2",
       "payoff_locator": "The Crippled God, Ch. 14",
       "surface_claim": "Rud’s defiance of his mother gives Silchas hope. Rud fears Silchas is betraying his father’s trust.",
-      "textual_evidence": "Silchas promised Udinaas to save Rud. In a Storm of the Eleint an Ancient could enslave the boy through his blood, and Silchas could not defend both of them. He leaves Rud his other swords and a message for his father.",
+      "textual_evidence": "Silchas promised Udinaas to save Rud. He fears he cannot defend them both in the Storm of the Eleint and an Ancient will enslave the boy, who lacks control. He leaves Rud his other swords and a message for his father.",
       "certainty": "canonical",
       "refs": [
         "dd-ch02",
@@ -61068,7 +61065,7 @@
       "planted_locator": "Dust of Dreams, Ch. 3",
       "payoff_locator": "Never settled",
       "surface_claim": "Sandalath rejects the reading on the grounds that Quick Ben is no Tiste Andii.",
-      "textual_evidence": "The title stirs a memory of a throne and makes him want to avoid Sandalath. At the Spar he claims ancient blood, speaks of two selves and challenges anyone seeking the Sceptre to take it from him. His precise claim remains obscure.",
+      "textual_evidence": "The title makes Quick Ben think of a throne and avoiding Sandalath. At the Spar he mentions old blood, speaks of two and challenges Mother’s grandson to take the Sceptre from him. His precise claim remains obscure.",
       "certainty": "inferred",
       "refs": [
         "dd-ch03",
@@ -61081,7 +61078,7 @@
       "title": "Whose chains does Fiddler see reaching into the heart of the Bonehunters?",
       "planted_locator": "Dust of Dreams, Ch. 3",
       "payoff_locator": "Never settled",
-      "surface_claim": "After the Toblakai card Fiddler studies Chain, addressing a strong woman whose bonds could pull the army either way.",
+      "surface_claim": "After the Toblakai card Fiddler studies Chain. He addresses someone strong whose bonds reach deep into the Bonehunters and wonders who is dragging whom.",
       "textual_evidence": "Quick Ben has just singled out Ublala and a Dal Honese woman, suggesting Sinter as the second figure. Yet Tavore received no card in public, and Sinter herself wonders about the chains inside the Adjunct.",
       "certainty": "disputed",
       "refs": [
@@ -61509,8 +61506,8 @@
       "title": "Did the Shake first become a people when humans took in survivors of the Edur betrayal?",
       "planted_locator": "Dust of Dreams, Ch. 7",
       "payoff_locator": "Dust of Dreams, Ch. 18",
-      "surface_claim": "Sandalath tells Withal how she thinks the Shake came into being. Yedan questions what his people could have ruled in Kharkanas.",
-      "textual_evidence": "Sandalath once thought so and Yedan doubts his ancestors ruled anything in Kharkanas. Yet he recalls the assault on the Shake at the First Shore, and when Sandalath herself acknowledges their royal blood, Twilight distinguishes her people’s old realm on the Shore from the city.",
+      "surface_claim": "Sandalath offers Withal her account of the Shake’s origins. Yedan wonders whether his ancestors were slaves in Kharkanas. Twilight points out that none of their stories says they ruled the city.",
+      "textual_evidence": "Sandalath once thought so. Yedan wonders whether his ancestors were servants, yet recalls the assault on the Shake at the First Shore. When Sandalath acknowledges their royal blood, Twilight distinguishes the Shake realm on the Shore from Kharkanas.",
       "certainty": "false-belief",
       "refs": [
         "dd-ch07",
@@ -61965,7 +61962,7 @@
       "title": "Does Hetan sense Tool’s death before the news reaches camp?",
       "planted_locator": "Dust of Dreams, Ch. 12",
       "payoff_locator": "Never settled",
-      "surface_claim": "Hetan wakes from a dream of losing her husband with the taste of dust on her lips.",
+      "surface_claim": "Hetan dreams of losing her husband and wakes to the smell of dust and a gritty feeling on her lips.",
       "textual_evidence": "She dreams of his departing soul, wakes with grit on her lips and takes her son’s cry as confirmation. Cafal also dreams of the stabbing, though Bakal questions how much he saw.",
       "certainty": "inferred",
       "refs": [
@@ -62033,7 +62030,7 @@
     {
       "id": "rd-v12-126-were-withals-three-companions-nachts-or-venath-b",
       "kind": "riddle",
-      "title": "Were Withal’s three companions Nachts or Venath before the magic that bound their shapes?",
+      "title": "Were Withal’s three companions originally Nachts or Venath before the binding Sandalath suspects?",
       "planted_locator": "Dust of Dreams, Ch. 13",
       "payoff_locator": "Never settled",
       "surface_claim": "Withal recognizes familiar behaviour in three much larger demons. Sandalath suspects a magical constraint but questions which shape came first.",
@@ -62066,7 +62063,7 @@
       "planted_locator": "The Crippled God, Ch. 14",
       "payoff_locator": "The Crippled God, Ch. 21",
       "surface_claim": "Mappo senses an absence where he expects the god of death and dreads the thought of finding nobody beyond the gate.",
-      "textual_evidence": "Quick Ben says the ascended Bridgeburners hold the gates. Kalyth heard them accept that last posting in a dream that ran ahead of time, so far ahead that Mallet was still asking when they had agreed.",
+      "textual_evidence": "Quick Ben says the ascended Bridgeburners hold the gates. In Kalyth’s dream the world has yet to catch up. Their spokesman announces their final posting while Mallet asks when they agreed to it.",
       "certainty": "canonical",
       "refs": [
         "dd-ch13",
@@ -62137,7 +62134,7 @@
       "title": "Will the memory of the K’Chain Che’Malle die with Gunth Mach?",
       "planted_locator": "Dust of Dreams, Ch. 15",
       "payoff_locator": "Dust of Dreams, Ch. 24",
-      "surface_claim": "Gunth Mach believes she alone remains to carry the sacred oil and the memory of her people.",
+      "surface_claim": "Gunth Mach believes she will be the last Matron. When she dies, she expects the sacred oil to drain away and all memory of her people to vanish.",
       "textual_evidence": "Reverence shares the belief that there is only one Matron left. Yet Sulkit has already become a Matron in Kalse and carries the seeds of another generation.",
       "certainty": "false-belief",
       "refs": [
@@ -62166,7 +62163,7 @@
       "planted_locator": "Dust of Dreams, Ch. 14",
       "payoff_locator": "Never settled",
       "surface_claim": "Gall declares Bolkando beaten and claims the riders could starve the capital into submission.",
-      "textual_evidence": "Gall claims his riders could starve the capital and that reinforcements will overwhelm the royal army. Abrastal backs her undefeated legion, then grants even more water and forage than he asked as the Khundryl agree to leave her kingdom.",
+      "textual_evidence": "Gall hints at starving the capital and predicts his allies will crush Abrastal’s army. She backs her undefeated legion, then doubles the water and forage he requested as the Khundryl agree to leave Bolkando.",
       "certainty": "disputed",
       "refs": [
         "dd-ch14"
@@ -62194,7 +62191,7 @@
       "planted_locator": "Dust of Dreams, Ch. 15",
       "payoff_locator": "Never settled",
       "surface_claim": "Tool sees a past without the Ritual in which his people come to a violent end.",
-      "textual_evidence": "Tool sees another past in which the Ritual never happened, and Toc names humans as the inheritors with Imass blood on their hands. Olar Ethil claims humans slaughtered even the thousands who refused the Ritual in this world, but Torrent dismisses her story while admitting he knows nothing of the Imass.",
+      "textual_evidence": "Tool sees another past without the Ritual. Toc tastes Imass blood and implicates humanity. Olar Ethil says thousands refused the Ritual and encounters with humans usually ended in slaughter. Torrent dismisses her story, admitting he knows nothing of the Imass.",
       "certainty": "disputed",
       "refs": [
         "dd-ch15"
@@ -62277,7 +62274,7 @@
       "title": "Had the Akrynnai been using merchants to prepare a war against the Barghast?",
       "planted_locator": "Dust of Dreams, Ch. 4",
       "payoff_locator": "Never settled",
-      "surface_claim": "The traders’ proximity to the camp and the speed of the muster look like evidence of spying to the warriors around Bakal.",
+      "surface_claim": "Torrent notices traders camped against the picket lines. Warriors around Bakal cite the speed of the Akrynnai muster as evidence that the merchants were spies.",
       "textual_evidence": "Traders camp beside the pickets and the warriors around Bakal take the speed of the Akrynnai muster as proof of spying. Bakal hears an excuse to shift blame, and Irkullas himself wants to avenge the slaughter of poorly guarded merchants.",
       "certainty": "disputed",
       "refs": [
@@ -62744,7 +62741,7 @@
       "title": "Who returns to Kharkanas as the temple stirs and a voice answers Withal’s plea?",
       "planted_locator": "Dust of Dreams, Ch. 18",
       "payoff_locator": "Dust of Dreams, Ch. 21",
-      "surface_claim": "A sob breaks the temple’s silence. Withal hears an answer when he begs for an end to his wife’s suffering.",
+      "surface_claim": "A sound like a sob breaks the temple’s silence. Withal asks Mother Dark whether his wife has suffered enough and hears a voice agree.",
       "textual_evidence": "Sandalath names Mother Dark and still feels her grief in the city, a possible source of the sobbing in the temple. Withal admits the goddess has spoken to him, and she later asks him in a dream to warn his wife.",
       "certainty": "canonical",
       "refs": [
@@ -68443,7 +68440,7 @@
       "title": "Is the supposed spy who rides through the Malazan lines L’oric?",
       "planted_locator": "The Bonehunters, Ch. 7",
       "payoff_locator": "Never settled",
-      "surface_claim": "A rider breaks through the army and makes for the city gate. Tene Baralta assumes an enemy spy has got past him.",
+      "surface_claim": "A rider breaks through the army and races for the city gate. Tene Baralta suspects a messenger for Leoman. Word spreads among the soldiers that a spy rode into Y’Ghatan.",
       "textual_evidence": "A tall hooded rider takes a glancing bolt in the back, and L’oric arrives cloaked and rubbing his shoulder, complaining that the mages kept him from arriving inside the walls. He once called on the Queen of Dreams about his father, and now she summons him through Leoman to protect her choice for Sha’ik.",
       "certainty": "inferred",
       "refs": [
@@ -71561,7 +71558,7 @@
       "planted_locator": "Forge of Darkness, Ch. 3",
       "payoff_locator": "Fall of Light, Ch. 26",
       "surface_claim": "Galar imagines Draconus retiring quietly to his Hold should Mother Dark marry Urusander.",
-      "textual_evidence": "Kellaras tells Anomander that Draconus accepted exile for love and wanted his Houseblades to come with him. Kellaras has seen the cost of their choice to fight. The report leaves Draconus’s destination open.",
+      "textual_evidence": "Kellaras tells Anomander that love moved Draconus to accept exile and that he wanted to take his Houseblades. He names no destination. After the battle Kellaras sees none of those Houseblades still standing.",
       "certainty": "canonical",
       "refs": [
         "fd-ch03",
@@ -71910,7 +71907,7 @@
       "planted_locator": "Forge of Darkness, Ch. 9",
       "payoff_locator": "Forge of Darkness, Ch. 10",
       "surface_claim": "Syntara tells Hunn Raal to hold his forces back. Raal still pushes for Urusander’s rise as Renth sets out to reach Silann’s group and then the northern units.",
-      "textual_evidence": "Renth carries Raal’s order to avoid contact and suspend all violence. Gripp kills him in Haral’s name before he can deliver it. Risp later wonders who is even giving their orders.",
+      "textual_evidence": "Renth carries Hunn Raal’s orders to avoid contact and initiate no violence. Gripp kills him in Haral’s name before delivery. Risp later wonders who is issuing orders.",
       "certainty": "canonical",
       "refs": [
         "fd-ch09",
@@ -72239,7 +72236,7 @@
       "planted_locator": "Forge of Darkness, Ch. 15",
       "payoff_locator": "Never settled",
       "surface_claim": "The dead lie heaped at the door. Radas tells Scara that Infayen took command with orders from Hunn Raal. Scara demands proof.",
-      "textual_evidence": "Infayen remembers leading the attack. The officer Narad takes for her discouraged confirmation of orders, and Raal sent Renth to stop the fighting. No seal settles whether Raal ordered the slaughter.",
+      "textual_evidence": "Infayen claims the first highborn bloodshed and recalls her soldiers losing discipline. The officer Narad takes for her intercepted Bursa’s request for confirmation. Raal sent Renth to forbid contact and initiating violence. Whether Raal ordered the slaughter remains unclear.",
       "certainty": "disputed",
       "refs": [
         "fd-ch10",
@@ -72612,7 +72609,7 @@
       "planted_locator": "Forge of Darkness, Ch. 20",
       "payoff_locator": "Forge of Darkness, Ch. 20",
       "surface_claim": "Anomander orders Gripp to prepare their horses. Hearing they will ride out together, Hish decides to go to the gate herself.",
-      "textual_evidence": "Hish appeals to Anomander and discovers Gripp never asked to leave. Anomander releases him and rides on to the hearthstone. Gripp reaches for Hish’s hand.",
+      "textual_evidence": "Hish appeals to Anomander and learns Gripp never asked to leave. Anomander releases him and rides away as Gripp reaches for Hish’s hand. Anomander walks with Endest to the house, where a stranger awaits at the hearthstone.",
       "certainty": "canonical",
       "refs": [
         "fd-ch20"
@@ -72828,7 +72825,7 @@
       "title": "Whose stones fill Sandalath’s strongbox?",
       "planted_locator": "Forge of Darkness, Ch. 3",
       "payoff_locator": "Forge of Darkness, Ch. 3",
-      "surface_claim": "Sillen finds polished stones. Ivis recognizes love tokens but pretends to know nothing, spinning a story of toiletries and a daughter that Yalad treats with derision.",
+      "surface_claim": "Sillen finds polished stones. Ivis recognizes love tokens but feigns ignorance and jokes about toiletries. Yalad scoffs at Sillen for believing Ivis has a daughter.",
       "textual_evidence": "Galdan supposes Sandalath threw his river stones away. She remembers the gifts left in secret by Orfantal’s father. Some stones in the box may be his, though their origin is never traced individually.",
       "certainty": "inferred",
       "refs": [
@@ -72944,7 +72941,7 @@
       "title": "Did Calat actually order Faror to surrender her escort duty to the Shake?",
       "planted_locator": "Forge of Darkness, Ch. 7",
       "payoff_locator": "Forge of Darkness, Ch. 7",
-      "surface_claim": "Caplo tells Faror that Calat requires her immediate return and claims the right to escort T’riss to Kharkanas.",
+      "surface_claim": "Caplo tells Faror that Calat requires her immediate return. Resh claims T’riss for Yan Shake protection, and Caplo later sees an advantage in escorting her to Kharkanas.",
       "textual_evidence": "Caplo claims to relay a recall, but when Resh challenges him he offers only his opinion of Calat’s wishes. He admits wanting the Shake to deliver T’riss themselves.",
       "certainty": "inferred",
       "refs": [
@@ -72986,7 +72983,7 @@
       "title": "Who is the last boy in Arathan’s nightmare?",
       "planted_locator": "Forge of Darkness, Ch. 1",
       "payoff_locator": "Never settled",
-      "surface_claim": "Arathan recognizes the road to the quarry where he once fell through the ice.",
+      "surface_claim": "A vaguely familiar track prompts Arathan to ask about the quarries where he fell through the ice and nearly drowned.",
       "textual_evidence": "The boy in Arathan’s nightmare surfaces among shards of ice just as a grieving woman leaves. His struggle echoes Arathan’s near drowning and longing for his mother. The dream names neither figure.",
       "certainty": "inferred",
       "refs": [
@@ -73162,7 +73159,7 @@
       "planted_locator": "Forge of Darkness, Ch. 10",
       "payoff_locator": "Never settled",
       "surface_claim": "Risp knows strong demand at the Hust Forge has drawn bandits into mining. Raal’s spies cannot explain it.",
-      "textual_evidence": "Galar sees crates of new Hust armour break open in the stricken camp. The size of that consignment offers a reason for the demand, though nobody gives the smiths’ figures.",
+      "textual_evidence": "Galar sees crates of new Hust armour break open on the descent above the stricken camp. The size of that consignment could explain the demand for ore, though nobody gives the smiths’ figures.",
       "certainty": "inferred",
       "refs": [
         "fd-ch10",
@@ -73176,7 +73173,7 @@
       "title": "Is Grizzin Farl’s remarkably helpful dog the one Sukul suspects of being Soletaken?",
       "planted_locator": "Forge of Darkness, Ch. 10",
       "payoff_locator": "Forge of Darkness, Ch. 15",
-      "surface_claim": "Rancept claims to read news of riders in the dog’s movements. Grizzin Farl is astonished when a dog he calls Providence finds a campsite.",
+      "surface_claim": "Rancept claims to read news of riders in the dog’s movements. Grizzin Farl wonders whether the dog he calls Providence understood his wish for a place to sleep when it leads him to an old campsite.",
       "textual_evidence": "Gripp recognizes Ribs beside Grizzin, who has been calling his dog Providence, and Orfantal later calls the two friends. Rancept jokes about a forgotten second body, but neither the dog’s signals nor his knack for finding a campsite proves he ever had one.",
       "certainty": "inferred",
       "refs": [
@@ -73218,7 +73215,7 @@
       "planted_locator": "Forge of Darkness, Ch. 11",
       "payoff_locator": "Forge of Darkness, Ch. 16",
       "surface_claim": "Arathan wonders why his father waited so long to claim him and whether he might one day fear his own son.",
-      "textual_evidence": "Draconus fears enemies might use Arathan against him. He offers Gothos a translator, promising the boy safety and time to mature. Though he lets Arathan choose, his son suspects Draconus simply wants him out of sight.",
+      "textual_evidence": "Draconus fears enemies could use Arathan against him. He offers Gothos a translator, thinking his son could grow up there in relative safety. Given the choice, Arathan suspects his father simply wants him out of sight.",
       "certainty": "inferred",
       "refs": [
         "fd-ch05",
@@ -73277,7 +73274,7 @@
       "planted_locator": "Forge of Darkness, Ch. 12",
       "payoff_locator": "Never settled",
       "surface_claim": "Osserc is unsure whether he meant to kill the man he blames for beating Renarr. He tells himself it was a fight.",
-      "textual_evidence": "Osserc uses both hands but later remembers one and admits the sight of Millick’s distress made him squeeze harder. While choking Malice, Spite recalls a distant murder the night before and claims she made the killer enjoy it.",
+      "textual_evidence": "Osserc strangles Millick with both hands but recalls one. He remembers squeezing harder at Millick’s distress. Choking Malice, Spite recalls dreaming of a distant murder the previous night. She later claims she made the killer enjoy it.",
       "certainty": "inferred",
       "refs": [
         "fd-ch12",
@@ -73290,7 +73287,7 @@
       "title": "Does Narad believe Bursa’s claim that the Deniers are strangers to the Tiste?",
       "planted_locator": "Forge of Darkness, Ch. 13",
       "payoff_locator": "Forge of Darkness, Ch. 13",
-      "surface_claim": "Narad tries to think of his first killings in the forest as a soldier’s duty. Bursa offers a reason to regard the victims as enemies.",
+      "surface_claim": "Narad tries to justify killing a burned girl in the forest as an act of mercy under orders. Bursa argues that the Deniers are not even Tiste.",
       "textual_evidence": "Narad knows Bursa is wrong. One of the men could have been his own relative. He tries to call the girl’s death mercy. Wreneck is called a Denier before anyone asks him about his faith.",
       "certainty": "false-belief",
       "refs": [
@@ -73511,7 +73508,7 @@
       "planted_locator": "Forge of Darkness, Ch. 17",
       "payoff_locator": "Never settled",
       "surface_claim": "Silann recognizes the dead scholar at the foot of the stairs. A soldier says she may have fallen.",
-      "textual_evidence": "Silann finds her neck broken and ink or dust on her hands. A soldier sheathing his sword suggests an accident, but the soldiers report nothing upstairs despite the scrolls Krissen had been reading before the raid.",
+      "textual_evidence": "Silann sees Krissen’s head at an impossible angle and dust or ink on her hands. A soldier sheathing his sword suggests an accident. The soldiers report nothing atop the tower despite the scrolls Krissen had been reading.",
       "certainty": "inferred",
       "refs": [
         "fd-ch17"
@@ -79568,7 +79565,7 @@
       "title": "The excavation below the Pit",
       "planted_locator": "Return of the Crimson Guard, Book II, Chapter 1",
       "payoff_locator": "Return of the Crimson Guard, Book II, Chapter 4",
-      "surface_claim": "Ho wants to keep the newcomers away from a discovery buried deep in the Otataral formations.",
+      "surface_claim": "Ho wants to keep Yath and Sessin from realizing how closely the newcomers’ guesses approach the truth about the discovery buried deep in the Otataral formations.",
       "textual_evidence": "Grief identifies a jade giant. The open cave and bulge of green stone resolve into a mouth and chin, barely a fraction of the figure the mages have studied for decades.",
       "certainty": "canonical",
       "refs": [
@@ -79760,7 +79757,7 @@
       "title": "Did Cowl really kill the Wind King at the Spur?",
       "planted_locator": "Return of the Crimson Guard, Book I, Chapter 1",
       "payoff_locator": "Return of the Crimson Guard, Book II, Chapter 5",
-      "surface_claim": "Cowl is certain his blow finished the Magus. Kyle cannot imagine a mortal killing a spirit so dear to his people.",
+      "surface_claim": "After Cowl strikes, Kyle hears a man say he connected and is sure the magus is gone for good. Kyle doubts a mortal could kill one of his people’s Wind Spirits.",
       "textual_evidence": "Kyle thinks the Magus dead even when Liossercal appears in his dream. When his sword melts, he recognizes both figures in the living Osserc, who denies fathering Kyle’s people.",
       "certainty": "false-belief",
       "refs": [
@@ -80055,7 +80052,7 @@
       "planted_locator": "Return of the Crimson Guard, Book I, Chapter 3",
       "payoff_locator": "Never settled",
       "surface_claim": "Silk knows the city well and sensed something coming. Hurl begins to wonder how her squad came to be posted there.",
-      "textual_evidence": "Silk admits sensing a change, and Hurl remembers his hand in both transfers. Shalmanat once counted him among her city mages, which helps explain his knowledge of the temple and his determination to defend it.",
+      "textual_evidence": "Silk admits he sensed a change. Hurl remembers his part in her transfer and Rell’s recruitment. Shalmanat once counted him among her city mages, which helps explain his knowledge of the temple and commitment to the city’s defence.",
       "certainty": "inferred",
       "refs": [
         "rcg-part01-ch03",
@@ -80070,11 +80067,12 @@
       "planted_locator": "Return of the Crimson Guard, Book I, Chapter 3",
       "payoff_locator": "Never settled",
       "surface_claim": "Hurl thinks she understands the old woman’s name for her but cannot make sense of her greeting to Rell.",
-      "textual_evidence": "Hurl first takes the name to refer to engineering. When Heng calls her back to rebuild and Rell dies saving the city that hailed him as its Protector, she wonders whether Liss saw their fates.",
+      "textual_evidence": "Hurl first thinks Builder means engineer. Called back to rebuild Heng, she wonders if Liss foresaw their fates. Later Rell dies fighting Ryllandaras for the city that hailed him as Protector.",
       "certainty": "inferred",
       "refs": [
         "rcg-part01-ch03",
-        "rcg-part03-ch05"
+        "rcg-part03-ch05",
+        "rcg-part02-ch05"
       ]
     },
     {
@@ -80200,7 +80198,7 @@
       "title": "How much of Urko’s safe passage can Bala claim?",
       "planted_locator": "Return of the Crimson Guard, Book I, Chapter 4",
       "payoff_locator": "Never settled",
-      "surface_claim": "Bala insists that only her protection has kept Nok from sinking Urko’s fleet. Her listeners question whether Nok would have attacked.",
+      "surface_claim": "Bala insists only her shielding kept Nok from sinking Urko’s fleet. Ullen doubts Nok would open a second front while occupied in Seven Cities.",
       "textual_evidence": "Bala credits her shielding and keeps her fan moving even in sleep, but Ullen also suspects help from a sea priest. Laseen confirms that Nok already has his hands full supplying the overseas forces.",
       "certainty": "disputed",
       "refs": [
@@ -80247,7 +80245,7 @@
       "title": "Whose fighting style does Ragman recognize in the veiled girl who says her father taught her?",
       "planted_locator": "Return of the Crimson Guard, Book I, Chapter 5",
       "payoff_locator": "Never settled",
-      "surface_claim": "When the girl evades his sweep, Ragman marvels at a technique he remembers from years ago.",
+      "surface_claim": "When the girl evades his sweep, Ragman marvels at a fighting style he has not seen in a long time.",
       "textual_evidence": "She credits her father. Ragman wounds her badly and lets her sink into darkness while she still lives. Neither names the man whose style Ragman recognizes.",
       "certainty": "canonical",
       "refs": [
@@ -80574,7 +80572,7 @@
       "planted_locator": "Return of the Crimson Guard, Book II, Chapter 3",
       "payoff_locator": "Return of the Crimson Guard, Book II, Chapter 3",
       "surface_claim": "In Kyle’s dream the newcomer compares the subject of Liossercal’s experiment to a child in danger.",
-      "textual_evidence": "Liossercal sees an alien threat that he must investigate even if he destroys it. Anomandaris sees the House as part of Emurlahn, the very proof of peace between their realms, and that argument wins it a reprieve.",
+      "textual_evidence": "Liossercal wants to investigate a possible alien threat even at the risk of destroying the House. Anomandaris argues that the House belongs to Emurlahn, itself proof of peace between their realms, and wins a reprieve.",
       "certainty": "canonical",
       "refs": [
         "rcg-part02-ch03"
@@ -80691,7 +80689,7 @@
       "title": "Who is the apparent Imass who throws Possum out of Shadow?",
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 2",
       "payoff_locator": "Never settled",
-      "surface_claim": "Possum takes his captor for an Imass until the withered figure orders him to keep his quarrels out of Shadow.",
+      "surface_claim": "Possum wonders whether the withered figure that seizes him and orders him to keep his quarrels out of Shadow is an Imass.",
       "textual_evidence": "The desiccated guardian closely resembles Edgewalker, who sends Kyle’s party back as well. Kyle has glimpsed a ragged swordsman beside the young Shadow House in a dream.",
       "certainty": "inferred",
       "refs": [
@@ -80705,8 +80703,8 @@
       "title": "How does a sailing ship come to crash in the middle of the battlefield?",
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 3",
       "payoff_locator": "Return of the Crimson Guard, Book III, Chapter 3",
-      "surface_claim": "When the dust clears Nait follows a furrow through the lines to smashed timbers far inland. Someone staggers out of the wreck.",
-      "textual_evidence": "The Forlorn rides a current through Chaos until a rift opens on the night sky. Ho feels the ship shatter, and Nait finds him and the broad, close-cropped Devaleth among the survivors.",
+      "surface_claim": "As the dust clears, Nait sees a furrow through the lines ending in smashed timbers far inland. Someone staggers out of what looks like the wreck of a ship.",
+      "textual_evidence": "The Forlorn rides a current at the edge of Chaos and plunges through a rift where Ho glimpses stars. Ho feels the ship shatter. Nait finds Ho and the broad, close-cropped Devaleth among the survivors.",
       "certainty": "canonical",
       "refs": [
         "rcg-part02-ch05",
@@ -80733,13 +80731,14 @@
       "title": "Who is the fallen defender of Tayschrenn whom Ho remembers at the last moment?",
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 3",
       "payoff_locator": "Stonewielder, Ch. 1",
-      "surface_claim": "After the attack on the High Mage, Ho suddenly remembers his bodyguard and begs for help for her.",
+      "surface_claim": "After the attack on Tayschrenn, Ho suddenly remembers the High Mage’s fallen bodyguard and gets to his feet. He later finds her on the field.",
       "textual_evidence": "Kiska remembers surviving the loss of the man she was guarding and still dreams of failing him on the plains. Agayla reminds her how few could even have stood against those Avowed.",
       "certainty": "canonical",
       "refs": [
         "rcg-part03-ch03",
         "stonewielder-ch01",
-        "stonewielder-ch06"
+        "stonewielder-ch06",
+        "rcg-part03-ch04"
       ]
     },
     {
@@ -80806,7 +80805,7 @@
       "planted_locator": "Return of the Crimson Guard, Book II, Chapter 6",
       "payoff_locator": "Return of the Crimson Guard, Book II, Chapter 6",
       "surface_claim": "Ghelel hesitates to admit she wants out. Molk demonstrates how little effort it would take him to kill her.",
-      "textual_evidence": "Whatever his orders, he helps her escape and tells the Kanese where to find the Sentries so they cannot follow her. Ghelel last sees him bleeding and struggling for breath.",
+      "textual_evidence": "Molk helps Ghelel escape. When she fears the Sentries will pursue her, he says he told the Kanese where to find them. She leaves him coughing blood, his breathing increasingly laboured.",
       "certainty": "canonical",
       "refs": [
         "rcg-part02-ch06"
@@ -80830,7 +80829,7 @@
     {
       "id": "rd-v9-78-how-does-a-boatman-who-has-never-heard-of-mael-h",
       "kind": "riddle",
-      "title": "How does a boatman who has never heard of Mael help explain Mallick’s loss of power over him?",
+      "title": "How does the boatman Olo’s puzzlement at Mael’s name help explain Mallick’s loss of power over the god?",
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 1",
       "payoff_locator": "Return of the Crimson Guard, Book III, Chapter 1",
       "surface_claim": "Olo explains the flowers on the water to his passenger. The name the man shouts means nothing to him.",
@@ -80877,7 +80876,7 @@
       "planted_locator": "Return of the Crimson Guard, Epilogue",
       "payoff_locator": "Never settled",
       "surface_claim": "A stranger quizzes Aron about a dark-haired woman who might have paid for a boat about a month earlier.",
-      "textual_evidence": "Ghelel abandons her armour and names and seeks passage on a cargo boat worked by a man and his sons. Aron points Moss to just such a boatman, and Moss has already questioned Toc about the Sentries who guarded her.",
+      "textual_evidence": "Ghelel abandons her armour and identities and asks about passage on a cargo boat. One youth identifies himself as the owner’s son. Aron suggests Tullen, who boats with his boys. Moss has already questioned Toc about the Sentries guarding Ghelel.",
       "certainty": "inferred",
       "refs": [
         "rcg-part02-ch06",
@@ -80890,7 +80889,7 @@
       "title": "Why does Yath’s power pass harmlessly through Blues after burning Reed alive?",
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 1",
       "payoff_locator": "Never settled",
-      "surface_claim": "Reed dies under Yath’s attack. The next blast catches Blues by surprise, yet leaves him standing.",
+      "surface_claim": "Yath burns Reed alive. Blues deflects the next blast. Another catches him unprepared but passes through him, leaving him standing unharmed.",
       "textual_evidence": "Devaleth feels a second influence on the crossing. Su identifies Yath and Blues as the two chief carriers of the same contagion, though even Blues seems astonished by his escape.",
       "certainty": "inferred",
       "refs": [
@@ -80934,7 +80933,7 @@
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 2",
       "payoff_locator": "Return of the Crimson Guard, Book III, Chapter 2",
       "surface_claim": "Crossbows swing towards Possum and a voice orders him to lower his Warren. He cannot understand how anyone saw him.",
-      "textual_evidence": "Heuk tests Nait’s sight on Bala and explains that the blood has given everyone in the trenches the ability to see active magic. Possum discovers it when he has to lower his Warren under their crossbows.",
+      "textual_evidence": "Heuk checks that Nait saw Bala and explains that the blood lets everyone in the trenches see active magic. To Possum’s astonishment, soldiers train their crossbows on him before he lowers his Warren.",
       "certainty": "canonical",
       "refs": [
         "rcg-part03-ch02"
@@ -82039,7 +82038,7 @@
       "title": "What made the offspring of Karsa’s hound so uncannily good at finding his children?",
       "planted_locator": "The God Is Not Willing, Ch. 13",
       "payoff_locator": "Never settled",
-      "surface_claim": "Delas notices what Muck and Cromb can pick up from a scent and wonders how they came by the gift.",
+      "surface_claim": "Delas wonders how Sculp, Muck and Cromb managed to find her so far from the nearest Uryd village.",
       "textual_evidence": "Delas suspects a legacy of Karsa’s ascendancy. Karsa asked Urugal to heal Gnaw and send him home, and years later recognized the limping hound with his daughters, though his eventual fate is unknown.",
       "certainty": "inferred",
       "refs": [
@@ -82634,7 +82633,7 @@
       "planted_locator": "No Life Forsaken, Ch. 1",
       "payoff_locator": "Never settled",
       "surface_claim": "Satala tells the High Fist that she has clear orders from a woman she leaves unnamed and offers the help of the Talon.",
-      "textual_evidence": "Satala speaks for the Talon in G’danisban, making Lathora, whom Hasten names as its Mistress, a likely source of her orders. Tavore wore a talon herself, but Inkaras lost track of her, Vest admits he cannot confirm her death and Lathora questions the report about the Master’s sister without naming her.",
+      "textual_evidence": "Satala speaks for the Talon in G’danisban. Hasten calls Lathora its Mistress, making her a possible source of Satala’s orders. Tavore wore a talon. Inkaras considers her fate unknown, Vest cannot confirm her death and Lathora questions reports of the Master’s sister’s death without naming her.",
       "certainty": "inferred",
       "refs": [
         "cg-ch24",
@@ -82642,7 +82641,8 @@
         "nlf-ch08",
         "nlf-ch14",
         "lb-ch03",
-        "lb-ch08"
+        "lb-ch08",
+        "lb-dramatis-personae"
       ]
     },
     {
@@ -83805,7 +83805,7 @@
       "planted_locator": "House of Chains, Ch. 5",
       "payoff_locator": "Never settled",
       "surface_claim": "Does Fiddler mean the city where Ranal bought his commission when he tells of a death outside Quon?",
-      "textual_evidence": "Fiddler recalls his youth on Quon Tali. His account of Dunsparrow’s father does not say whether Quon means the city or a wider district.",
+      "textual_evidence": "Third says she was born on Quon Tali. Fiddler recalls that Dunsparrow’s father died outside Quon without saying whether he means a city or a wider district.",
       "certainty": "inferred",
       "refs": [
         "hc-ch05",
@@ -87521,7 +87521,7 @@
       "title": "What did Paran and Shadowthrone each want from their wager over the siege?",
       "planted_locator": "The Crippled God, Ch. 1",
       "payoff_locator": "The Crippled God, Ch. 21",
-      "surface_claim": "Paran bets Shadowthrone that the assault will fail. The terms of payment are left unsaid when they agree.",
+      "surface_claim": "Paran bets Shadowthrone the assault will fail. Victory earns Paran an undisclosed request. If Shadowthrone wins and Paran survives, Paran will grant whatever Shadowthrone asks within his power.",
       "textual_evidence": "Despite the god’s protest that Cotillion has a say, Paran later tells Quick Ben he asked for Kalam. Shadowthrone admits he wants to know why Paran trusts that his sister will meet him with the same purpose.",
       "certainty": "canonical",
       "refs": [
@@ -87793,7 +87793,7 @@
       "title": "What frightens Badalle about the things Saddic refuses to leave in Icarias?",
       "planted_locator": "The Crippled God, Ch. 3",
       "payoff_locator": "Never settled",
-      "surface_claim": "Badalle watches Saddic search for patterns in the objects he collects. She wants him to leave his treasures behind.",
+      "surface_claim": "Badalle watches Saddic lay out his treasures, unsure whether they form patterns. She wants him to leave them behind.",
       "textual_evidence": "She thinks Saddic is trying to remember something they must forget to survive and fears the weight of the bag will kill him. When Ruthan Gudd calls the objects toys, the children discover they have forgotten how to play.",
       "certainty": "inferred",
       "refs": [
@@ -88069,7 +88069,7 @@
       "planted_locator": "The Crippled God, Ch. 6",
       "payoff_locator": "Never settled",
       "surface_claim": "Ublala wakes from another vision of a dwindling army and grips the mace whose name he has forgotten.",
-      "textual_evidence": "His dream puts him in the armour of a Thel Akai dragon-killer with a four-faced mace, much like the hero whose gear he took from a tomb. Harlest says the mace Rilk killed a dragon he calls Dralk, and Ublala almost claims the kill himself under the name Dalk before dreaming of a warrior asking to be buried with his weapons.",
+      "textual_evidence": "Ublala dreams he is a Thel Akai dragon-killer whose armour and four-faced mace resemble his tomb finds. Harlest says the hero used Rilk to kill Dralk. Ublala claims he killed Dalk and later dreams of a warrior requesting burial with his weapon and armour.",
       "certainty": "inferred",
       "refs": [
         "dd-ch11",
@@ -88628,7 +88628,7 @@
       "planted_locator": "The Crippled God, Book Four: The Fists of The World",
       "payoff_locator": "Never settled",
       "surface_claim": "Hethra’s speaker longs for peace and describes the stone seizing flesh in the act of reaching.",
-      "textual_evidence": "The open hand and the coins at the speaker’s feet suggest a statue like the bronze woman in the earlier tablets. The silt and the longing for sleep also recall Brys’s death beneath the sea, but the poem gives no name.",
+      "textual_evidence": "The outstretched hand and coins at the speaker’s feet suggest a statue like the bronze woman in the earlier tablets. The silt and yearning for peace like sleep recall Brys’s time beneath the sea after death. The poem names no speaker.",
       "certainty": "inferred",
       "refs": [
         "cg-ch10",
@@ -88795,7 +88795,7 @@
       "planted_locator": "The Crippled God, Ch. 12",
       "payoff_locator": "The Crippled God, Ch. 12",
       "surface_claim": "A report spreads that Pithy killed a man on her way to take command of the flank.",
-      "textual_evidence": "She drags him up by the hair and sees him fighting as the boy who led her there lies dead underfoot. Bedac traces the counterattack to the flank she took over from Nithe, who returns one hand short and armed with a woodcutter’s axe.",
+      "textual_evidence": "Pithy sees the man she dragged up by the hair fighting, then finds her young guide dead underfoot. Bedac credits the counterattack to the flank Pithy took over from Nithe. He returns missing a hand and picks up a woodcutter’s axe.",
       "certainty": "false-belief",
       "refs": [
         "cg-ch12"
@@ -88924,7 +88924,7 @@
       "planted_locator": "The Crippled God, Ch. 14",
       "payoff_locator": "The Crippled God, Ch. 24",
       "surface_claim": "Buried under insects, Mappo feels the fury of something ancient. A girl’s voice sounds in his head.",
-      "textual_evidence": "Mappo hears a girl singing and repeats her words to drive off the insects that Kalyth says are all that remain of the Assail god. Badalle remembers banishing them when she sings the same names to call them down on Aloft.",
+      "textual_evidence": "Mappo hears a girl singing, repeats her banishment and calls the swarm a shattered god. Kalyth places the Assail god’s remnants in the Glass Desert. Badalle remembers banishing the insects as she sings the same names to summon them against Aloft.",
       "certainty": "canonical",
       "refs": [
         "cg-ch14",
@@ -89056,7 +89056,7 @@
       "planted_locator": "The Crippled God, Ch. 16",
       "payoff_locator": "Never settled",
       "surface_claim": "Tulas cannot remember how he died. Silchas raises the lengths to which his brother would go to protect a secret.",
-      "textual_evidence": "Tulas thinks Anomander may have killed him to protect a secret and then helped Silchas look for him. Hearing who gave Silchas the sword convinces Tulas that Anomander kept his word, but he refuses to tell Silchas the secret.",
+      "textual_evidence": "Hearing that Silchas received the sword from Shadow convinces Tulas that Anomander kept their secret. He suspects Anomander killed him to guard it and helped Silchas search for him. Tulas still refuses to tell Silchas the secret.",
       "certainty": "inferred",
       "refs": [
         "cg-ch16",
@@ -89085,7 +89085,7 @@
       "planted_locator": "The Crippled God, Ch. 16",
       "payoff_locator": "The Crippled God, Ch. 16",
       "surface_claim": "A few steps take Torrent far from the children. He wonders whether the new fire belongs to a dream.",
-      "textual_evidence": "Kruppe expects to wake in his own city, but the Rhivi bow and arrows he gives Torrent remain when the fire vanishes. Torrent tests the bow beside the children and later kills Olar Ethil with a single shot.",
+      "textual_evidence": "Kruppe expects to wake in his own city. The Rhivi bow and arrows he gives Torrent remain when his fire vanishes. Torrent tests the bow twenty paces from the children and later kills Olar Ethil with one shot.",
       "certainty": "canonical",
       "refs": [
         "cg-ch16",
@@ -89229,7 +89229,7 @@
       "planted_locator": "The Crippled God, Ch. 16",
       "payoff_locator": "The Crippled God, Ch. 22",
       "surface_claim": "Sechul sees himself as a mad wanderer, then admits the future has passed beyond anyone’s control.",
-      "textual_evidence": "Draconus kills Sechul when he stands by his mother. As the Hounds circle their bodies, the twins of Oponn meet their father at the gates of death, where he hears them plan a welcome for the Errant.",
+      "textual_evidence": "Draconus kills Sechul as he defends his mother. Hounds circle their bodies. Before passing on, Sechul hears his children, the twins of Oponn, planning a welcome for the Errant at the gates of death.",
       "certainty": "canonical",
       "refs": [
         "cg-ch05",
@@ -89517,7 +89517,7 @@
       "planted_locator": "The Crippled God, Ch. 18",
       "payoff_locator": "The Crippled God, Ch. 23",
       "surface_claim": "The Wolves promise wrath if Reverence tries to claim their soldiers. An officer asks whether Krughava was right about their enemy.",
-      "textual_evidence": "Through Setoc they promise vengeance on every army for the slaughter of beasts. Setoc drives Diligence back but declines to name an enemy, then tells Krughava the Grey Helms will wait for the armies to exhaust one another and prey on whoever wins.",
+      "textual_evidence": "Through Setoc the Wolves threaten every army in answer to millennia of slaughter. Setoc repels Diligence and declines to name an enemy. She tells Krughava they will wait until the victor is exhausted. Tanakalian says the Grey Helms will then strike.",
       "certainty": "canonical",
       "refs": [
         "cg-ch18",
@@ -89743,7 +89743,7 @@
       "title": "Does Fiddler imagine the dead Bridgeburners riding with him before dawn?",
       "planted_locator": "The Crippled God, Ch. 20",
       "payoff_locator": "Never settled",
-      "surface_claim": "A mounted Barghast keeps pace with Fiddler. The sergeant hears old friends’ voices but blames his fever.",
+      "surface_claim": "Feverish, Fiddler sees old comrades on horseback and hears their voices, including that of Trotts the Barghast. He dismisses the encounter as a hallucination.",
       "textual_evidence": "Fiddler blames his fever when the riders fade, but Whiskeyjack says they sent Hedge back and Quick Ben independently credits him with it. When Whiskeyjack, Trotts and Mallet return before another sunrise, Kalam and Hedge see them too.",
       "certainty": "inferred",
       "refs": [
@@ -90188,7 +90188,7 @@
       "planted_locator": "The Crippled God, Ch. 23",
       "payoff_locator": "The Crippled God, Ch. 23",
       "surface_claim": "Tool says the Ritual has brought him under the Emperor’s shadow again. Stormy wants to know which side he will fight on.",
-      "textual_evidence": "Stormy hears an order where Tool describes an invitation to his death. When Gesler speaks of sending the god home, Tool hears the pain of a lost people and a broken god in what he took for his own rage, and he asks his warriors to choose for themselves.",
+      "textual_evidence": "Stormy hears an order where Tool describes an invitation to die. When Gesler mentions sending the god home, Tool hears the suffering of the land, its lost life and the broken god in his rage. He asks his warriors to choose.",
       "certainty": "canonical",
       "refs": [
         "cg-ch23"
@@ -90295,7 +90295,7 @@
       "planted_locator": "The Crippled God, Ch. 23",
       "payoff_locator": "Never settled",
       "surface_claim": "Sinn’s fury at being touched becomes an accusation about an old promise. She turns her fire on Stormy.",
-      "textual_evidence": "Stormy has just thrown her from the stairs, but her fury at being touched recalls the stable boy who raped her in G’danisban. It is a voice she hears in the fire afterwards that speaks to her of a kiss and the love she has lost.",
+      "textual_evidence": "Stormy has just flung Sinn from the stairs. Her fury at being touched recalls the stable boy who raped her in G’danisban. After that attack she heard a voice in the fire speak of a kiss and love she would never know.",
       "certainty": "inferred",
       "refs": [
         "cg-ch06",
@@ -90658,7 +90658,7 @@
       "planted_locator": "The Crippled God, Epilogue I",
       "payoff_locator": "Never settled",
       "surface_claim": "Behind Whiskeyjack’s old squad Korlat sees two people standing by a priest in gold silk patterned with serpents.",
-      "textual_evidence": "The woman behind the squad steps forward as Adjunct Tavore, and Aranict sees Ganoes keeping close to his sister. Banaschar, the priest Tavore has just accorded the rank of Demidrek, walks beside her as they leave.",
+      "textual_evidence": "The woman behind the squad steps forward and Fiddler addresses her as Adjunct. Aranict sees Ganoes close to his sister Tavore. Banaschar, the priest Tavore called Demidrek before the battle, walks beside her as they leave.",
       "certainty": "inferred",
       "refs": [
         "cg-ch24",
@@ -90742,7 +90742,7 @@
       "title": "A succession of borrowed swords",
       "planted_locator": "Blood and Bone, Ch. 5",
       "payoff_locator": "Blood and Bone, Ch. 13; Blood and Bone, Ch. 14; Blood and Bone, Ch. 15",
-      "surface_claim": "Mara notices Skinner’s empty sheath when he returns from the water.",
+      "surface_claim": "Back at the fire Mara notices Skinner’s empty sheath and remembers him emerging from the water without a sword.",
       "textual_evidence": "Skinner borrows Black’s sword and breaks it. The others grow wary of lending to him, but Shijel finally hands over his own blade and darts back for it when danger threatens.",
       "certainty": "canonical",
       "refs": [
@@ -90817,7 +90817,7 @@
       "planted_locator": "Blood and Bone, Ch. 8",
       "payoff_locator": "Blood and Bone, Ch. 15",
       "surface_claim": "Jatal wonders if the sign foretells destruction for the Thaumaturgs. Sour fears a direct hit. Saeng thinks the safest place might be near the Masters.",
-      "textual_evidence": "The Visitor still hangs above the temple when the blast arrives from the west. Jatal uses the fallen trees to locate the impact and Murk finds trees still standing at Jakal Viharn. Neither vantage settles exactly what struck.",
+      "textual_evidence": "The Visitor hangs low in the west shortly before a blast from that direction hits the temple. Jatal traces the impact by the fallen trees. Murk finds some trees still standing at Jakal Viharn. Neither view identifies what struck.",
       "certainty": "canonical",
       "refs": [
         "bb-ch08",
@@ -91099,7 +91099,7 @@
       "planted_locator": "Midnight Tides, Ch. 24",
       "payoff_locator": "Midnight Tides, Ch. 25",
       "surface_claim": "Mayen flees down an alley. Fear finds Udinaas’s knife in her chest and suspects the slave killed her.",
-      "textual_evidence": "Gerun sees Mayen drive the blade into her own chest as he reaches for her. Wither is right to reject the accusation against Udinaas.",
+      "textual_evidence": "Mayen drives the knife into her chest as Gerun reaches for her. Chalas saw her do it. Wither rightly rejects Fear’s accusation that Udinaas killed her.",
       "certainty": "false-belief",
       "refs": [
         "mt-ch24",
@@ -91330,7 +91330,7 @@
       "planted_locator": "Midnight Tides, Ch. 2",
       "payoff_locator": "Never settled",
       "surface_claim": "Seren cannot make out the moving figures. The Hiroth say their ancestors walk behind the shrine walls.",
-      "textual_evidence": "The Hiroth call the shapes Edur ancestors, while Seren sees people repeating their own mistakes. Inside a similar obsidian tunnel Corlo identifies Kurald Galain and its Andii spirits, and Seren speaks to one who died before the Edur turned on her people.",
+      "textual_evidence": "The Hiroth call the shapes Edur ancestors. Seren imagines reflections of themselves trapped in aimless repetition. In a similar obsidian tunnel Corlo identifies Kurald Galain and its Andii spirits. Seren speaks to one who died before the Edur betrayal.",
       "certainty": "inferred",
       "refs": [
         "mt-ch02",
@@ -91637,7 +91637,7 @@
       "planted_locator": "Midnight Tides, Ch. 4",
       "payoff_locator": "Never settled",
       "surface_claim": "Hull disputes the value Buruk puts on gold. Seren questions his compassion and fears what he might do with the Edur as his weapon.",
-      "textual_evidence": "Hull offers himself as a weapon and his warning saves the Edur villages. Seren thinks he wants to wield the Edur for himself, and the Nerek finally judge that he has lost the capacity to forgive.",
+      "textual_evidence": "Seren thinks Hull wants to wield the Edur as a weapon. Hull says he intends to be the weapon himself. A K’risnan credits Hull with saving the Edur when their villages are destroyed. The Nerek judge him incapable of forgiveness.",
       "certainty": "disputed",
       "refs": [
         "mt-ch04",
@@ -91762,7 +91762,7 @@
       "planted_locator": "Midnight Tides, Ch. 5",
       "payoff_locator": "Midnight Tides, Ch. 8",
       "surface_claim": "Rhulad expects the Warlock King to choose him for a sacrifice. Trull has heard nothing of the kind.",
-      "textual_evidence": "Rhulad fears an old sacrifice and names the three divine Daughters as his brides, to his family’s bewilderment. He dies defending the sword against the Jheck and returns to lead the Edur himself.",
+      "textual_evidence": "Rhulad fears the ancient sacrifice and says he will bed the three Daughters. Trull has heard nothing of the kind and Tomad cannot understand Rhulad’s fear. Rhulad dies defending the sword against the Jheck and returns to lead the Edur.",
       "certainty": "false-belief",
       "refs": [
         "mt-ch05",
@@ -91845,7 +91845,7 @@
       "title": "What killed Sherp in the lane?",
       "planted_locator": "Midnight Tides, Ch. 6",
       "payoff_locator": "Never answered",
-      "surface_claim": "Sherp spoke of a cracked altar buried beneath the street. Someone found his body inside a scratched circle ringed with dead rats.",
+      "surface_claim": "Sherp spoke of a cracked altar buried beneath the lane. His body was found inside a scratched circle amid rubbish and six dead rats.",
       "textual_evidence": "Bugg remembers the rats’ broken necks and how little interest the discovery aroused. His recollection leaves Sherp’s death unexplained.",
       "certainty": "inferred",
       "refs": [
@@ -92438,7 +92438,7 @@
       "title": "Why does Buruk keep Seren asleep on the road?",
       "planted_locator": "Midnight Tides, Ch. 15",
       "payoff_locator": "Midnight Tides, Ch. 15",
-      "surface_claim": "Buruk gives Seren tea to ease her shock. Back in Trate she learns he has left oddly precise instructions for her.",
+      "surface_claim": "Buruk gives Seren tea, saying she is in shock. He admits he meant to cloud her thoughts. In Trate she learns he left unusually precise instructions for her.",
       "textual_evidence": "He tells her he does not want her help, pays a dockhand to watch her and directs her away from the house where she finds him hanged. Seren later recognizes how long he had planned his death.",
       "certainty": "canonical",
       "refs": [
@@ -92569,7 +92569,7 @@
       "planted_locator": "Midnight Tides, Ch. 16",
       "payoff_locator": "Never answered",
       "surface_claim": "Nekal Bara expects to strike a heart and finds a shell of memories instead. She calls to the Ceda as something rises to meet her.",
-      "textual_evidence": "The layers of sacrificial remains account for the shell. Kuru Qan speaks of several dangers and admits his knowledge is incomplete. Neither account names what rose inside.",
+      "textual_evidence": "Layers of sacrificial remains form the shell. Kuru Qan speaks of several dangers and says the Cedance is incomplete. Neither account names what rose inside.",
       "certainty": "inferred",
       "refs": [
         "mt-ch16",
@@ -92953,7 +92953,7 @@
       "planted_locator": "Midnight Tides, Ch. 21",
       "payoff_locator": "Never settled",
       "surface_claim": "Lilac says Uruth will use his blood to open a passage to his world. Trull reaches for his knife to help him.",
-      "textual_evidence": "Lilac tells Trull that Uruth needs his blood to open a path home, but Uruth says killing him would break the link. Trull’s cut palm bears out the bargain to bind Lilac to himself alone, and even believing he was tricked he leaves the demon free at home.",
+      "textual_evidence": "Lilac says Uruth needs his blood to open a path to his realm. Uruth says killing him would sever the link. Trull’s cut palm supports the bargain binding Lilac to him alone. Convinced of the trick, Trull still leaves Lilac at home.",
       "certainty": "disputed",
       "refs": [
         "mt-ch21"
@@ -93163,7 +93163,7 @@
       "planted_locator": "Midnight Tides, Ch. 24",
       "payoff_locator": "Never settled",
       "surface_claim": "In his fights with Moroch and Brys the emperor’s mottled sword makes startling changes of direction.",
-      "textual_evidence": "Rhulad tells the Crippled God he can barely hold on and the skill belongs to someone else. The sword itself seems to reverse his grip against Moroch, slip past two parries by Brys and pull Rhulad into a lunge at Karsa.",
+      "textual_evidence": "Rhulad tells the Crippled God he can barely hold on and the skill is not his. The sword seems to reverse his grip against Moroch, evade two parries by Brys and pull him into a lunge at Karsa.",
       "certainty": "inferred",
       "refs": [
         "mt-ch16",
@@ -93222,7 +93222,7 @@
       "planted_locator": "Midnight Tides, Ch. 25",
       "payoff_locator": "Reaper’s Gale, Ch. 11",
       "surface_claim": "Turudal tells Brys that the Ceda has already annihilated the god bound by Hannan Mosag.",
-      "textual_evidence": "The spirit that carried the fleet survives in ice under Letheras, where Kuru Qan, Mael and a Jaghut sorceress trapped it. Feather Witch boasts she can bind it but dies before it escapes, and it is Brys who gives Ursto and Pinosel the name they need to send it away, Ay’edenan of the Spring.",
+      "textual_evidence": "Kuru Qan, Mael and a Jaghut sorceress trap the fleet’s spirit in ice under Letheras. Feather Witch boasts she can bind it but dies. As the ice fails, Brys gives Ursto and Pinosel the name they need to send it away, Ay’edenan of the Spring.",
       "certainty": "false-belief",
       "refs": [
         "mt-ch24",
@@ -93239,7 +93239,7 @@
       "planted_locator": "Midnight Tides, Ch. 25",
       "payoff_locator": "Never settled",
       "surface_claim": "An unlikely reinforcement offers to attack. As Iron Bars falls he catches a glimpse of someone clinging to a god’s leg.",
-      "textual_evidence": "Ublala has already felled one with a branch and crushed a second when Silchas Ruin emerges with Kettle’s swords, and the man hanging by his teeth from a god’s leg fits Harlest. Shurq credits the Andii with finishing the fight and counts five bodies, but Iron Bars hears the last blows without seeing who strikes them.",
+      "textual_evidence": "Ublala fells one god with a branch and his knee and crushes a second before Silchas Ruin appears with Kettle’s swords. The man hanging by his teeth from a god’s calf fits Harlest. Shurq counts five bodies and credits the Andii. Iron Bars hears a fall and a dying groan.",
       "certainty": "inferred",
       "refs": [
         "mt-ch25"
@@ -93307,7 +93307,7 @@
       "title": "What role did the old man beside Nifadas play?",
       "planted_locator": "Midnight Tides, Ch. 25",
       "payoff_locator": "Reaper’s Gale, Ch. 15",
-      "surface_claim": "An elderly man stands near the First Eunuch as the king drinks his wine. Trull loses sight of him amid the confusion.",
+      "surface_claim": "After the king drinks and Brys duels Rhulad, Trull notices an old man standing near the First Eunuch. Amid the confusion he loses sight of him.",
       "textual_evidence": "Chancellor Triban Gnol slips from Trull’s notice and returns to swear allegiance to Rhulad. Nisall thinks Diskanar and Nifadas chose death, but Gnol remembers poisoning their wine and regrets that Brys drank in Nisall’s place.",
       "certainty": "canonical",
       "refs": [
@@ -93470,7 +93470,7 @@
       "planted_locator": "Midnight Tides, Ch. 25",
       "payoff_locator": "Reaper’s Gale, Epilogue",
       "surface_claim": "At the very birth of the new empire, Feather Witch senses that the conquered kingdom has already begun to destroy its conquerors.",
-      "textual_evidence": "Rhulad takes Lether’s throne, but Bruthen Trana soon finds himself preparing for a hidden war against the Letherii officials who wield power behind it. The Edur leave for home and the empire survives under Tehol Beddict.",
+      "textual_evidence": "Rhulad takes Lether’s throne. Bruthen Trana later proposes a covert war against the Letherii officials wielding power behind it. The Edur return north to their homeland and the empire survives under Tehol Beddict.",
       "certainty": "canonical",
       "refs": [
         "mt-ch25",
@@ -93822,7 +93822,7 @@
       "planted_locator": "Reaper’s Gale, Ch. 1",
       "payoff_locator": "Reaper’s Gale, Ch. 1",
       "surface_claim": "A report places two Edur west of Bluerose. One is a white stranger nicknamed the White Crow.",
-      "textual_evidence": "Seren recognizes the singing blades of Silchas Ruin, the Tiste Andii she calls the White Crow. The mage has heard he died in the betrayal, but Scabandari admitted he could only imprison Ruin and Wither greeted him by name when he emerged.",
+      "textual_evidence": "Seren calls Silchas Ruin, the Tiste Andii with singing swords, the White Crow. Scabandari admitted he could only imprison Ruin, and Wither greeted him by name when he emerged. Feather Witch has heard a bandit claims the title.",
       "certainty": "canonical",
       "refs": [
         "mt-prologue",
@@ -94976,7 +94976,7 @@
       "planted_locator": "Forge of Darkness, Ch. 14",
       "payoff_locator": "Fall of Light, Ch. 16",
       "surface_claim": "Wreneck looks down from Sandalath’s shuttered window for a way to save Jinia from the fire.",
-      "textual_evidence": "That room is the highest he has climbed in a house. In the tower he wants a view that will transform familiar things, to the unease of his gods.",
+      "textual_evidence": "Wreneck remembers the upstairs room in the burning house as the highest he has been in any house. In the tower he hopes for a view that will transform familiar things, apparently unsettling his gods.",
       "certainty": "canonical",
       "refs": [
         "fd-ch14",
@@ -95488,7 +95488,7 @@
       "planted_locator": "Forge of Darkness, Ch. 14",
       "payoff_locator": "Fall of Light, Ch. 25",
       "surface_claim": "Wreneck rushes to defend Jinia. Wounded, he gets her out through a window of the burning house.",
-      "textual_evidence": "Telling Orfantal why he wants vengeance, Wreneck remembers being unable to prevent the attack. Even the sight of survivors after battle brings back his sense of failure.",
+      "textual_evidence": "Explaining his desire for vengeance to Orfantal, Wreneck remembers his failure to stop the attack. Looking at toy soldiers, he imagines survivors of a battle and feels that failure again.",
       "certainty": "canonical",
       "refs": [
         "fd-ch14",
@@ -95761,7 +95761,7 @@
       "planted_locator": "Forge of Darkness, Ch. 5",
       "payoff_locator": "Fall of Light, Ch. 10",
       "surface_claim": "Rint recognizes the Protector by reputation but cannot name his enemies. Grizzin Farl remembers his youthful anger at injustice.",
-      "textual_evidence": "Grizzin remembers drawing his axe in the Great Court before its magistrates, governors and assembled authorities. He dates the birth of the Protector to the moment he stepped out after the slaughter.",
+      "textual_evidence": "Grizzin remembers drawing his axe before magistrates, governors and other authorities in the Great Court. He sees the man who emerged from the slaughter as newly born. Only years later would he become the Protector.",
       "certainty": "canonical",
       "refs": [
         "fd-ch05",
@@ -96058,7 +96058,7 @@
       "planted_locator": "Forge of Darkness, Ch. 18",
       "payoff_locator": "Fall of Light, Ch. 11",
       "surface_claim": "With no assurance that either party has been consulted, Emral sees a wedding as the only way to make peace.",
-      "textual_evidence": "Emral opens secret correspondence with Syntara to settle matters before approaching Mother Dark. The goddess calls the union a bargain paid for in blood and orders the priestesses and Rise to invent a fitting celebration, ignoring his question about a ceremony.",
+      "textual_evidence": "Emral secretly writes to Syntara to settle matters before approaching Mother Dark. Calling the union a bargain paid for in blood, the goddess orders the priestesses and Rise to invent a celebratory account. She ignores his question about a ceremony.",
       "certainty": "canonical",
       "refs": [
         "fd-ch18",
@@ -96265,7 +96265,7 @@
       "planted_locator": "The Crippled God, Ch. 5",
       "payoff_locator": "Never settled",
       "surface_claim": "As enemies approach through Lightfall, Yedan Derryg tries to recall memories he knows are not his own.",
-      "textual_evidence": "Yedan recalls the old attack on the Shake differently from his sister, as befits the Watch. In Gallan’s telling an earlier Watch, Narad, dreams of being another man at the Shore, even recalling a sister kneeling beside his body as Yan Tovis does beside the dying Yedan.",
+      "textual_evidence": "Yedan remembers the assault differently from his sister. In Gallan’s account Narad dreams of being another Watch and recalls dying in his sister’s arms. A voice describes a sister kneeling by his body, as Yan kneels beside the dying Yedan.",
       "certainty": "inferred",
       "refs": [
         "dd-ch18",
@@ -100528,7 +100528,7 @@
       "title": "Command of the Crow",
       "planted_locator": "House of Chains, Ch. 11",
       "payoff_locator": "House of Chains, Ch. 11; The Bonehunters, Ch. 13",
-      "surface_claim": "The elders reject Temul. Fiddler proposes depriving them of their horses for the march.",
+      "surface_claim": "The elders reject Temul. Fiddler proposes making them march without their horses for a day, possibly three or four.",
       "textual_evidence": "Temul goes to Tavore after Fiddler reminds him of Duiker’s trust. Keneb later sees him commanding the resentful elders.",
       "certainty": "canonical",
       "refs": [
@@ -101001,7 +101001,7 @@
       "planted_locator": "House of Chains, Ch. 21",
       "payoff_locator": "House of Chains, Ch. 21",
       "surface_claim": "’Siballe claims a common master for herself and Karsa. He rejects the House.",
-      "textual_evidence": "Karsa Orlong is the Toblakai whom Silgar names as Knight, and ’Siballe says the god never expected obedience. Urugal confirms the Unbound chose a Knight the Fallen One could not command, as Silgar learns when he orders Karsa to kill the enemy.",
+      "textual_evidence": "Silgar calls Karsa the Knight of Chains and orders him to kill the enemy. Karsa kills Silgar and disclaims any patron. ’Siballe says the god expects no submission. Urugal says the Fallen One does not command the Unbound’s chosen Knight.",
       "certainty": "canonical",
       "refs": [
         "hc-ch07",
@@ -101332,7 +101332,7 @@
       "planted_locator": "House of Chains, Ch. 3",
       "payoff_locator": "House of Chains, Ch. 10",
       "surface_claim": "Chains vanish into mist and Karsa fears what might await him in death.",
-      "textual_evidence": "Karsa recognizes the souls of his victims, including the children who will never be born because he cut off their family lines. Delum says Hood cannot reach the spirits travelling with Karsa, and Karsa vows to release them.",
+      "textual_evidence": "Karsa recognizes his victims’ souls and the children who will never be born to severed bloodlines. Delum says Hood cannot find him or Bairoth. Karsa vows to release the souls hounding him and plans another fate for his friends.",
       "certainty": "canonical",
       "refs": [
         "hc-ch03",
@@ -101462,7 +101462,7 @@
       "planted_locator": "House of Chains, Ch. 5",
       "payoff_locator": "Never settled",
       "surface_claim": "The former garrison commander still speaks bitterly of the killings. Tavore asks Gamet what troubles him most.",
-      "textual_evidence": "Gamet thinks it is the sight of the slaughter, which Blistig himself recalls in anger. Tavore believes he expects to be sent home because disobeying Pormqual has cost him her trust, and gives him the officer whose warning saved the Guard.",
+      "textual_evidence": "Gamet blames the slaughter Blistig recalls in anger. Tavore thinks Blistig believes his disobedience to Pormqual cost him her trust and he should face the Empress. She offers him Keneb, whose warning saved the Guard.",
       "certainty": "disputed",
       "refs": [
         "hc-ch05"
@@ -101657,7 +101657,7 @@
       "planted_locator": "House of Chains, Ch. 7",
       "payoff_locator": "House of Chains, Ch. 7",
       "surface_claim": "Leoman indicates Sha’ik knows of the danger Bidithal poses to girls. Heboric wants to know how much she has been told.",
-      "textual_evidence": "Leoman admits he warned her only about children in general for fear she would act too soon against Bidithal. Felisin Younger remembers Leoman among her protectors and blames her mother’s neglect, but outside Heboric’s wards Sha’ik even forgets asking where her daughter is.",
+      "textual_evidence": "Leoman says Sha’ik was warned about Bidithal hunting children in general lest she act too soon. Felisin Younger remembers Leoman’s protection and blames her mother’s neglect. Beyond Heboric’s wards Sha’ik forgets asking where her daughter is.",
       "certainty": "false-belief",
       "refs": [
         "hc-ch07",
@@ -101671,7 +101671,7 @@
       "title": "Was Sha’ik striking at Korbolo Dom by banishing Mallick Rel and Pullyk Alar?",
       "planted_locator": "House of Chains, Ch. 7",
       "payoff_locator": "Never settled",
-      "surface_claim": "Felisin tells Heboric how badly Korbolo has taken the banishment of two allies.",
+      "surface_claim": "Felisin tells Heboric that Korbolo takes Sha’ik’s banishment of two of his allies as a move against him.",
       "textual_evidence": "Felisin Younger sees her mother stripping a rival of allies, while Heboric says treachery alone explains the expulsions. Korbolo really is plotting against Sha’ik and still counts on Mallick despite distrusting him, but that tells us little about Sha’ik’s motives.",
       "certainty": "disputed",
       "refs": [
@@ -101763,7 +101763,7 @@
       "planted_locator": "House of Chains, Ch. 8",
       "payoff_locator": "House of Chains, Ch. 8",
       "surface_claim": "A late arrival from Aren gaol seems to recognize the sergeant at muster.",
-      "textual_evidence": "The sapper from the gaol recognizes the sergeant’s signs and nearly gives away his name. In private he calls him Fiddler, the name the sergeant later gives Temul himself.",
+      "textual_evidence": "Cuttle, the sapper from the gaol, understands the sergeant’s signs and nearly gives away his name. In front of other veterans he calls him Fiddler, the name the sergeant later gives Temul.",
       "certainty": "false-belief",
       "refs": [
         "hc-ch08",
@@ -102069,7 +102069,7 @@
       "planted_locator": "House of Chains, Ch. 10",
       "payoff_locator": "Never settled",
       "surface_claim": "Miners disappear near a buried figure. The metal around it appears to counter a threat.",
-      "textual_evidence": "Miners vanished near the first find, and L’oric thinks someone anticipated the danger and imprisoned the giants. Heboric suspects that opening the way for them exhausted the power sustaining magic, a process Tryrssan also proposes for the origin of Otataral.",
+      "textual_evidence": "L’oric reports miners vanishing near the first giant. He suspects someone or something anticipated the giants and neutralized the threat. Heboric thinks their passage created otataral, possibly by exhausting the energy needed for sorcery, as Tryrssan also proposes.",
       "certainty": "disputed",
       "refs": [
         "hc-ch10",
@@ -102097,7 +102097,7 @@
       "planted_locator": "House of Chains, Ch. 11",
       "payoff_locator": "House of Chains, Ch. 24",
       "surface_claim": "Two veterans hear music for which they can find no ordinary source as they near their company’s birthplace.",
-      "textual_evidence": "Pust claims he hears nothing but identifies Kimloc’s Tanno song, which needed a Bridgeburner to return to the company’s birthplace. Fiddler recognizes it at last, and Quick Ben says the Bridgeburners have ascended and the ghosts of Raraku have risen to their song.",
+      "textual_evidence": "Pust denies hearing anything yet identifies a Tanno song. Fiddler recognizes Kimloc’s song, which required a Bridgeburner’s return to Raraku, the company’s birthplace. Quick Ben says the Bridgeburners have ascended and Raraku’s ghosts have risen to their song.",
       "certainty": "canonical",
       "refs": [
         "hc-ch10",
@@ -102428,7 +102428,7 @@
       "title": "What brings thousands of Jhag horses when Phyrlis expects only one small herd?",
       "planted_locator": "House of Chains, Ch. 17",
       "payoff_locator": "Never settled",
-      "surface_claim": "The response to the Jaghut’s call overwhelms expectations as horses stream in by the hundred.",
+      "surface_claim": "Phyrlis calls the nearest herd. Cynnigig expects perhaps a dozen horses. When thousands arrive, he tells Karsa they answered Karsa’s own summons.",
       "textual_evidence": "Cynnigig thinks the herds answered Karsa. Phyrlis suggests they recognize the scent of blood-oil in his veins, though both Jaghut admit that leaves much unexplained.",
       "certainty": "inferred",
       "refs": [
@@ -102512,7 +102512,7 @@
       "title": "Who slips past Sha’ik and her goddess but fails to escape the notice of a girl hunting rhizan?",
       "planted_locator": "House of Chains, Ch. 18",
       "payoff_locator": "House of Chains, Ch. 18",
-      "surface_claim": "A shadow slips out unnoticed and follows a scent. Later a girl with dead rhizan at her belt watches a furtive passerby go.",
+      "surface_claim": "A shadow slips out unnoticed and follows a scent. Later a girl with dead rhizan hanging from her belt waits until the furtive passerby is gone before turning to look.",
       "textual_evidence": "Heboric has become Treach’s Destriant and now bears a tiger’s markings. He follows the trail to Karsa’s glade, learns what Bidithal did to Felisin Younger and tries in vain to keep his new allegiance from the priest.",
       "certainty": "canonical",
       "refs": [
@@ -103353,7 +103353,7 @@
       "planted_locator": "Return of the Crimson Guard, Book III, Chapter 1",
       "payoff_locator": "Assail, Ch. 15",
       "surface_claim": "Shimmer remembers that the Vow binds even the dead. Corlo trusts the Vow that sustained the original Guard to prevent Bars from giving up.",
-      "textual_evidence": "Kilava recalls witnessing the Vow touch Tellann. Silverfox welcomes the Guard as a clan of T’lan Imass.",
+      "textual_evidence": "Kilava recalls coming to witness the Vow when it touched Tellann. Silverfox welcomes K’azz and Tolb Bell’al greets the Guard as the new Red Clan of T’lan Imass.",
       "certainty": "canonical",
       "refs": [
         "rcg-part03-ch01",
@@ -105157,7 +105157,7 @@
       "planted_locator": "Forge of the High Mage, Ch. 23",
       "payoff_locator": "Never settled",
       "surface_claim": "The Celebrant has withdrawn from public duties. A later accusation treats the withdrawal as an imprisonment.",
-      "textual_evidence": "The Faith announces a prayer vigil, then the occupying authorities claim witnesses implicate Glinith. She did agree to threaten Jook, but her own informants say Mallick paid the Celebrant’s keepers.",
+      "textual_evidence": "The Faith reports a prayer vigil. The authorities cite sworn testimony accusing Glinith of imprisoning Rentil. She agreed to threaten Jook, but her informants say Mallick paid or otherwise suborned the Celebrant’s keepers.",
       "certainty": "disputed",
       "refs": [
         "fhm-ch23",
@@ -105289,7 +105289,7 @@
       "planted_locator": "Forge of the High Mage, Ch. 15",
       "payoff_locator": "Forge of the High Mage, Ch. 28",
       "surface_claim": "The council hears reports of an imperial commander but even its envoy doubts the raiders answer to him.",
-      "textual_evidence": "Mallick’s reports correctly identify Kellanved, though the pirates act independently once loose. Kellanved admits using them to scatter the defenders’ attention while Nok brings up the southern fleet, then proposes to hang them as proof of imperial protection.",
+      "textual_evidence": "Mallick suspects the Emperor. Kellanved denies commanding the pirates he recruited but admits using them to distract the defenders. He summoned Nok’s southern fleet at the outset and now proposes hanging the raiders as proof of imperial protection.",
       "certainty": "canonical",
       "refs": [
         "fhm-ch03",
@@ -105306,7 +105306,7 @@
       "planted_locator": "Forge of the High Mage, Ch. 20",
       "payoff_locator": "Forge of the High Mage, Ch. 23",
       "surface_claim": "After the great wave witnesses cannot find the flagship. The loss of contact also worries agents ashore.",
-      "textual_evidence": "Kellanved puts the crew ashore before he greets the wave. Janelle finds the Emperor on his battered ship in Shadow and he later brings the crew back aboard.",
+      "textual_evidence": "Kellanved sends the crew ashore before greeting the wave. Janelle follows his presence through Shadow and finds him aboard the battered Twisted at sea. Later he brings the crew back aboard.",
       "certainty": "false-belief",
       "refs": [
         "fhm-ch20",
@@ -105354,7 +105354,7 @@
       "planted_locator": "Forge of the High Mage, Ch. 23",
       "payoff_locator": "Never settled",
       "surface_claim": "A burnt settlement contains far fewer bodies than the searchers expect.",
-      "textual_evidence": "Ten died staked out at low tide. The Nose reads the tracks as evidence most were taken away, and Cartheron suspects forced service or a sale into slavery.",
+      "textual_evidence": "Ten bodies lie staked at the low-water mark. From tracks on the strand the Nose concludes most villagers were taken away. Cartheron suspects forced service or sale into slavery.",
       "certainty": "inferred",
       "refs": [
         "fhm-ch23"
@@ -105445,7 +105445,7 @@
       "title": "Has Ullara found her successor in Sialle?",
       "planted_locator": "Forge of the High Mage, Ch. 24",
       "payoff_locator": "Forge of the High Mage, Ch. 28",
-      "surface_claim": "A recovered mage remains on guard while the Priestess visits the Malazans.",
+      "surface_claim": "Visiting the Malazans, Ullara reports that the girl has recovered and remains on guard. She tells Dancer she thought it wise to keep the girl away given her past.",
       "textual_evidence": "The Seti mage breaks with Hairlock to save displaced families and defies Topper to defend Ullara. Sialle takes Ullara’s hand as the older woman thanks the Malazans for bringing the Jhek a new priestess.",
       "certainty": "inferred",
       "refs": [
@@ -105850,7 +105850,7 @@
       "planted_locator": "Forge of the High Mage, Ch. 19",
       "payoff_locator": "Never settled",
       "surface_claim": "Two parties who came prepared to fight find a common aim and decide to travel together.",
-      "textual_evidence": "Dassem thinks so and the Guard’s mages tend Tayschrenn after his duel. Blues initially offers a truce, while Tayschrenn wonders if they missed their best chance to kill each other.",
+      "textual_evidence": "Blues offers a truce. Dassem calls it an alliance. Tayschrenn disagrees and wonders if they missed their best chance to kill the Guard. After Tayschrenn’s duel with the Andii, Blues and Gwynn examine him with Denul.",
       "certainty": "disputed",
       "refs": [
         "fhm-ch19",
@@ -111692,7 +111692,7 @@
       "planted_locator": "Blood and Bone, Ch. 2",
       "payoff_locator": "Never settled",
       "surface_claim": "Bakar’s account places tall buildings above the trees and thousands of warriors in canoes. Golan doubts the jungle could feed so many.",
-      "textual_evidence": "Bakar reports crowds and tall buildings, but Golan doubts both the numbers and the tale of a city. Shimmer walks open ground where Ardata still sees a market, and Rissan describes an ancient ceremonial centre that served millions, easily mistaken for a city.",
+      "textual_evidence": "Golan doubts Bakar’s numbers and the story of a city with tall buildings. Ardata sees market crowds where Shimmer sees only jungle. Rissan describes an ancient ceremonial centre serving millions that visitors could easily have mistaken for a city.",
       "certainty": "disputed",
       "refs": [
         "bb-ch02",
@@ -112130,7 +112130,7 @@
       "title": "Why does Cryseth hold Murk to a soldier’s bargain if the two mages came from prison?",
       "planted_locator": "Blood and Bone, Ch. 8",
       "payoff_locator": "Blood and Bone, Ch. 12",
-      "surface_claim": "As Murk sees to the wounded Cryseth she reminds him of their bargain. Burastan objects to treating two former prisoners as cadre.",
+      "surface_claim": "While Sour tends Cryseth’s wound she reminds Murk of their bargain. Burastan disputes Sour’s standing as cadre, saying Spite told them she had taken the two mages out of prison.",
       "textual_evidence": "Murk remembers their imperial service and the obligation to defend the troops who protect the mages. Sour confirms service under Dujek and Yusen accepts him as cadre over Burastan’s objections.",
       "certainty": "canonical",
       "refs": [
@@ -112224,7 +112224,7 @@
     {
       "id": "rd-v15-60-who-is-the-woman-who-both-creates-and-destroys-i",
       "kind": "riddle",
-      "title": "Who is the woman who both creates and destroys in the dead mage’s warning about fire?",
+      "title": "Who is the dancer the dead mage calls Destroyer and Creator in his warning about fire?",
       "planted_locator": "Blood and Bone, Ch. 8",
       "payoff_locator": "Never settled",
       "surface_claim": "Saeng asks how to avert disaster. The dead mage speaks of fire and a mysterious dancer.",
@@ -112278,10 +112278,11 @@
       "planted_locator": "Blood and Bone, Ch. 12",
       "payoff_locator": "Blood and Bone, Ch. 12",
       "surface_claim": "Ina reacts by reflex when someone grabs her arm and is appalled to find the Enchantress senseless at her feet.",
-      "textual_evidence": "T’riss says she has lowered her powers so Ardata will receive her, and Ina’s mask helps her pass for an ordinary sorceress. Spite says she mistook them for her quarry, and T’riss admits cause for resentment without declaring them enemies.",
+      "textual_evidence": "T’riss says she lowered her defences so Ardata would receive her. Ina’s mask helps her pass for an ordinary sorceress. Spite admits a mistake while hunting something stolen. Asked about enmity, T’riss allows that Spite has reason to resent her.",
       "certainty": "canonical",
       "refs": [
-        "bb-ch12"
+        "bb-ch12",
+        "bb-dramatis-personae"
       ]
     },
     {
@@ -112711,7 +112712,7 @@
       "planted_locator": "Blood and Bone, Ch. 14",
       "payoff_locator": "Never settled",
       "surface_claim": "Shimmer sees Cowl bow twice to K’azz. He claims the commander knows a truth he is withholding from his followers.",
-      "textual_evidence": "His captivity seems to have shown him what K’azz already knew about the Vow, that it made the Guard a clan of T’lan Imass. The bows ring hollow when he later saves Shimmer so she can confront K’azz, who thinks Cowl would still destroy him if he could.",
+      "textual_evidence": "Cowl’s two bows follow a captivity that seems to have taught him what K’azz knew. The Vow made the Avowed a clan of T’lan Imass. Cowl later saves Shimmer so she can confront K’azz, who thinks Cowl would destroy him if he could.",
       "certainty": "inferred",
       "refs": [
         "bb-ch12",
@@ -112739,7 +112740,7 @@
     {
       "id": "rd-v15-93-which-woman-remains-at-the-ruined-altar-after-th",
       "kind": "riddle",
-      "title": "Which woman remains at the ruined altar after the two Azathanai clash?",
+      "title": "Which woman remains beside a possible ruined altar by the river after the clash of the two Azathanai?",
       "planted_locator": "Blood and Bone, Ch. 15",
       "payoff_locator": "Never settled",
       "surface_claim": "Murk finds a woman in white by the river. Her voice sounds unlike either of the combatants.",
@@ -116226,7 +116227,7 @@
       "id": "buggs-proposed-foundations",
       "name": "Bugg’s proposed foundations",
       "category": "engineering",
-      "textual_mechanics": "Bugg proposes drilling into clay and packing the holes with gravel to support capped foundations and pillars.",
+      "textual_mechanics": "Bugg proposes drilling through the clay to bedrock, packing the shafts with gravel and capping them to carry the foundation pillars.",
       "refs": [
         "mt-ch02",
         "mt-ch12"
@@ -116936,7 +116937,7 @@
       "id": "stone-sorcery",
       "name": "Stone sorcery",
       "category": "magic",
-      "textual_mechanics": "The High Mason chooses basalt of exceptional ability to hold the sorcery he works into the hearthstone.",
+      "textual_mechanics": "The High Mason says no stone can sustain his sorcery better than the basalt he chose for the hearthstone.",
       "refs": [
         "fd-ch02"
       ],
@@ -117496,7 +117497,7 @@
       "id": "loss-of-iron",
       "name": "Loss of Iron",
       "category": "illness",
-      "textual_mechanics": "Henarald reports losing recent memories. Kellaras hears that smiths blame the Loss of Iron on forge fumes, quenching steam or burns.",
+      "textual_mechanics": "Henarald reports losing recent memories. Galar tells Kellaras that some blame the Loss of Iron on forge fumes, steam from quenching or burns.",
       "refs": [
         "fd-ch06"
       ],
@@ -117976,7 +117977,7 @@
       "id": "withers-arrowhead-2",
       "name": "Survival of Wither’s arrowhead",
       "category": "magic",
-      "textual_mechanics": "Wither tells Udinaas he credits sorcery with preserving the iron arrowhead under its crust of mineral deposits.",
+      "textual_mechanics": "Wither tells Udinaas that plain iron would have vanished, implying sorcery preserved the arrowhead beneath its crust of mineral deposits.",
       "refs": [
         "mt-ch05"
       ],
@@ -118136,7 +118137,7 @@
       "id": "embalmers",
       "name": "Practices of Letherii embalmers",
       "category": "craft",
-      "textual_mechanics": "The embalmers associated with Bugg trade body parts and techniques for reading a life from its marks on the corpse.",
+      "textual_mechanics": "Tehol identifies Selush as a former associate of Bugg’s. He says embalmers and others who handle the dead exchange techniques and body parts, and can read a person’s life from the marks on a corpse.",
       "refs": [
         "mt-ch06"
       ],
@@ -118274,7 +118275,7 @@
     },
     {
       "id": "blessing-2",
-      "name": "Ghosts drawn by a Nerek blessing",
+      "name": "Ghosts drawn by Mayen’s blessing of the Nerek",
       "category": "belief",
       "textual_mechanics": "Feather Witch tells Udinaas that Mayen’s blessing of the Nerek might attract ghosts to newly sanctified ground.",
       "refs": [
@@ -118346,7 +118347,7 @@
       "id": "village-slavery",
       "name": "Slavery in the Edur village",
       "category": "custom",
-      "textual_mechanics": "The Letherii slaves here receive food and shelter for fixed hours of work. They may marry without passing debt on to their children.",
+      "textual_mechanics": "Seren believes Letherii slaves receive food and shelter for fixed hours of work and may marry without passing debts to their children. A slave says the debt endures and cannot be repaid. Seren realizes the stigma extends to his children.",
       "refs": [
         "mt-ch07"
       ],
@@ -118656,7 +118657,7 @@
       "id": "shurqs-wound-care",
       "name": "Shurq’s wound care",
       "category": "remedy",
-      "textual_mechanics": "After climbing the wall Shurq plans to stitch her hands so that debris and insects cannot settle in the cuts.",
+      "textual_mechanics": "As the spikes atop the wall pierce her palms, Shurq plans to have the wounds stitched later to keep out lint and insects.",
       "refs": [
         "mt-ch10"
       ],
@@ -119286,7 +119287,7 @@
       "id": "obligation-of-impaled-woman",
       "name": "Obligation of impaled woman",
       "category": "obligation",
-      "textual_mechanics": "The impaled woman tells Ivis that his intrusion obliges her to answer his questions despite his unwelcome presence.",
+      "textual_mechanics": "The impaled woman tells Ivis that he intrudes but her own presence obliges her to answer his questions.",
       "refs": [
         "fd-ch13"
       ],
@@ -119776,7 +119777,7 @@
       "id": "old-jaghut",
       "name": "Old Jaghut",
       "category": "language",
-      "textual_mechanics": "Gothos mocks Old Jaghut as fit for accountants and list makers, then admits he used it for his own work.",
+      "textual_mechanics": "Gothos derides Old Jaghut as a language for tax collectors and list makers, then admits writing his own work in it.",
       "refs": [
         "fd-ch16"
       ],
@@ -119906,7 +119907,7 @@
       "id": "legion-camp-2",
       "name": "Legion camp",
       "category": "military-law",
-      "textual_mechanics": "A corporal turns women away near Neret Sorr, citing the commander’s ban on prostitution in camp.",
+      "textual_mechanics": "Citing the commander’s ban on prostitution in camp, a corporal tries to turn the women back near Neret Sorr before escorting them to the keep.",
       "refs": [
         "fd-ch18"
       ],
@@ -121642,9 +121643,9 @@
     },
     {
       "id": "penalty-for-the-proposed-burglary",
-      "name": "Penalty for burglary of the royal vaults",
+      "name": "Danger of dismemberment at the Tolls Repository",
       "category": "law",
-      "textual_mechanics": "Tehol Beddict warns that breaking into the royal vaults risks dismemberment.",
+      "textual_mechanics": "Tehol Beddict warns Shurq that breaking into the Tolls Repository will get her dismembered before she even reaches the royal vaults.",
       "refs": [
         "mt-ch14"
       ],
@@ -122424,7 +122425,7 @@
       "id": "pillars",
       "name": "Pillars at Brans Lake",
       "category": "magic",
-      "textual_mechanics": "The pillars raised by Hannan Mosag spawn smaller ones and tear up the earth. When their bases break free they shoot skyward and disperse.",
+      "textual_mechanics": "The pillars of Hannan Mosag’s sorcery spawn smaller columns and tear up the earth. Many break free at the base, shoot skyward and disperse.",
       "refs": [
         "mt-ch23"
       ],
@@ -123995,7 +123996,7 @@
       "id": "battle-bonuses",
       "name": "Battle bonuses",
       "category": "supply",
-      "textual_mechanics": "A company scribe divides captured gear and horses among the soldiers after a victory.",
+      "textual_mechanics": "Cuttle recalls a scribe for every company and the division of captured weapons, armour and horses as bonuses after victory.",
       "refs": [
         "cg-ch11"
       ],
@@ -124205,7 +124206,7 @@
       "id": "holds-5",
       "name": "Dangers of the Holds",
       "category": "magic",
-      "textual_mechanics": "Aranict warns of madness when drawing on Holds, hidden passages into strange realms and blood costs for powerful rituals.",
+      "textual_mechanics": "Aranict says drawing on the Holds risks madness. She warns of deadly traps, pits leading to unknown realms and the blood demanded by powerful rituals.",
       "refs": [
         "cg-ch13"
       ],
@@ -124425,7 +124426,7 @@
       "id": "making-curse-elixirs",
       "name": "Making curse elixirs",
       "category": "alchemy",
-      "textual_mechanics": "Bavedict says harvesting ootooloo spawn for a single curse takes months of dangerous work.",
+      "textual_mechanics": "Bavedict says preparing a single curse vial takes months. Harvesting its main ingredient, ootooloo spawn, is dangerous work.",
       "refs": [
         "cg-ch14"
       ],
@@ -124905,7 +124906,7 @@
       "id": "heart-of-chaos-2",
       "name": "The heart of chaos",
       "category": "magic",
-      "textual_mechanics": "Kalyth believes chaos reached every realm after the war and opened paths for invaders.",
+      "textual_mechanics": "In Kalyth’s account of the war, chaos could reach every realm and other peoples invaded through its cracks. She admits she may have misunderstood parts of the story.",
       "refs": [
         "cg-ch18"
       ],
@@ -127348,7 +127349,7 @@
       "id": "deadhouse-2",
       "name": "Gifts and defences of the Deadhouse",
       "category": "magic",
-      "textual_mechanics": "Life in the Deadhouse prolongs the lives of Kellanved’s companions and protects them from disease. Those who try to conquer the House can become part of its defences.",
+      "textual_mechanics": "Nok credits residence in the Deadhouse with extending the lives of Kellanved’s companions and protecting them from most diseases. Pralt says those who fail to master the House become its defenders.",
       "refs": [
         "hc-ch05",
         "nk-ch05",
@@ -127491,7 +127492,7 @@
       "id": "whirlwind-wall",
       "name": "Heat and protection of the Whirlwind Wall",
       "category": "magic",
-      "textual_mechanics": "Sha’ik says the Whirlwind Wall traps the sun’s heat until a crossing at dusk can be fatal. Breaching it would open the enclosed warren and expose the goddess.",
+      "textual_mechanics": "Sha’ik says the Whirlwind Wall traps the sun’s heat and can kill those crossing at dusk. Nil says a breach would open the warren inside and leave the goddess vulnerable.",
       "refs": [
         "hc-ch18",
         "hc-ch22"
@@ -127513,7 +127514,7 @@
       "id": "deragoth-3",
       "name": "Sorcery and the Deragoth",
       "category": "magic",
-      "textual_mechanics": "L’oric struggles to sense the Hounds of Darkness through otataral and the darkness around them. One account says the First Emperor used the last seven Deragoth to hold his divided soul.",
+      "textual_mechanics": "L’oric struggles to sense the Hounds of Darkness through otataral and their shroud of darkness. Cotillion says the First Emperor chose the last seven Deragoth to hold his divided soul.",
       "refs": [
         "hc-ch25",
         "th-ch18"
@@ -127604,7 +127605,7 @@
       "id": "hospitality",
       "name": "Hospitality in Synyg’s home",
       "category": "custom",
-      "textual_mechanics": "Synyg treats his father’s refusal to eat as a slight to both host and household.",
+      "textual_mechanics": "Synyg warns his father Pahlk that refusing to eat would insult both host and household.",
       "refs": [
         "hc-ch01"
       ],
@@ -127985,7 +127986,7 @@
       "id": "silgar-2",
       "name": "How Silgar uses a recent gate",
       "category": "magic",
-      "textual_mechanics": "Silgar can follow a path through a recent breach in the fabric between realms even where he lacks the skill to make a gate himself.",
+      "textual_mechanics": "Silgar says he lacks the skill to make a gate himself but can follow where someone else’s gate has weakened the fabric between realms.",
       "refs": [
         "hc-ch03"
       ],
@@ -128365,7 +128366,7 @@
       "id": "cuttles-blast",
       "name": "Cuttle’s blast",
       "category": "munitions",
-      "textual_mechanics": "The absence of fatal injuries suggests that Cuttle directed the blast into the ground and out beneath the paving.",
+      "textual_mechanics": "No one appears fatally hurt, as though Cuttle had directed the blast down into the ground and out beneath the paving.",
       "refs": [
         "hc-ch08"
       ],
@@ -129839,7 +129840,7 @@
       "id": "febryls-sorcery",
       "name": "Febryl’s sorcery",
       "category": "magic",
-      "textual_mechanics": "The uncontrolled surge that kills the guards leaves Febryl prematurely aged and frail.",
+      "textual_mechanics": "Febryl loses his senses and unleashes sorcery that flays the guards and leaves him prematurely aged and frail.",
       "refs": [
         "hc-ch21"
       ],
@@ -129950,7 +129951,7 @@
       "id": "divine-champions",
       "name": "Divine champions",
       "category": "religion",
-      "textual_mechanics": "A new god of war needs mortal champions. Treach can invest power in a Mortal Sword, a Shield Anvil and a Destriant.",
+      "textual_mechanics": "Bidithal says Treach, the new god of war, needs mortal champions and can invest power in a Mortal Sword, a Shield Anvil and a Destriant.",
       "refs": [
         "hc-ch21"
       ],
@@ -134698,7 +134699,7 @@
       "id": "birth-vessel",
       "name": "Elan birth vessel",
       "category": "ritual",
-      "textual_mechanics": "An Elan mother’s sister or nearest female kin shapes a clay figure from spheres. Blood and fluids of birth bind it to the child for life.",
+      "textual_mechanics": "Among the Elan, a pregnant woman’s sister or nearest female kin shapes clay spheres into a figure. After a bath in the blood and fluids of birth, the figure is ritually bound to the child for life.",
       "refs": [
         "dd-ch10"
       ],
@@ -134838,7 +134839,7 @@
       "id": "repatriation-proclamation-2",
       "name": "Tehol’s repatriation proclamation",
       "category": "law",
-      "textual_mechanics": "Tehol’s repatriation proclamation takes land from wealthy families. He welcomes the protest that Bugg fears could become revolt.",
+      "textual_mechanics": "Tehol welcomes the protests he expects when his repatriation proclamation strips wealthy families of land. Bugg suggests it could provoke an insurrection.",
       "refs": [
         "dd-ch11"
       ],
@@ -135258,7 +135259,7 @@
       "id": "evertine-legion-2",
       "name": "The Evertine Legion’s two duties",
       "category": "politics",
-      "textual_mechanics": "Abrastal says her Evertine Legion decides who holds power at home as well as defending the kingdom abroad.",
+      "textual_mechanics": "Abrastal says the Evertine Legion arbitrates who holds power at home and confronts external threats.",
       "refs": [
         "dd-ch14"
       ],
@@ -137415,7 +137416,7 @@
       "id": "forest-promise",
       "name": "Forest promise",
       "category": "legend",
-      "textual_mechanics": "A bandit chief tells of a promise that the dead Guardsmen buried in the northern forests will rise against any returning Malazans.",
+      "textual_mechanics": "A bandit chief says Guardsmen’s bones litter the northern forests and tells of a promise that the dead will rise against returning Malazans.",
       "refs": [
         "rcg-part01-ch02"
       ],
@@ -137455,7 +137456,7 @@
       "id": "guard-recruitment",
       "name": "Guard recruitment",
       "category": "military",
-      "textual_mechanics": "The Guard rejects slavery. Those who decline to join and those rejected in screening wait for release.",
+      "textual_mechanics": "Shimmer declares that the Guard rejects slavery and promises release. Those who decline to join or fail screening wait to go free, only to be chained again and led away.",
       "refs": [
         "rcg-part01-ch02"
       ],
@@ -137535,7 +137536,7 @@
       "id": "wandwielders-2",
       "name": "Wandwielders",
       "category": "magic",
-      "textual_mechanics": "Ereko sees Stormrider Wandwielders use rods of crystal and precious stone to direct intense cold against the wall.",
+      "textual_mechanics": "Ereko sees the Stormrider Wandwielders lower their staves. He recalls how they use rods of crystal and precious stone to direct intense cold against the wall during fierce assaults.",
       "refs": [
         "rcg-part01-ch02"
       ],
@@ -138180,7 +138181,7 @@
       "id": "pasture-rights",
       "name": "Pasture rights",
       "category": "custom",
-      "textual_mechanics": "Ghelel learns that apparently empty grazing land is marked and carefully divided among users. Her party is trespassing on Prairie Lion pasture.",
+      "textual_mechanics": "Ghelel sees an empty wasteland. Molk tells her grazing rights are carefully divided and markers show they are trespassing on prairie lion pasture.",
       "refs": [
         "rcg-part02-ch01"
       ],
@@ -138360,7 +138361,7 @@
       "id": "wards-at-the-edge-of-thyr",
       "name": "Wards at the edge of Thyr",
       "category": "magic",
-      "textual_mechanics": "At the far edge of Thyr near the effects of Elder Light, Cowl’s wards erode so rapidly that he fears instant death for himself and Skinner if they fail.",
+      "textual_mechanics": "At the far edge of Thyr, within sight of the effects of Elder Light, Cowl feels the energies eating at his wards. He believes he and Skinner would die instantly if the protections failed.",
       "refs": [
         "rcg-part02-ch03"
       ],
@@ -138651,7 +138652,7 @@
       "id": "travellers-oath",
       "name": "Traveller’s oath",
       "category": "pledge",
-      "textual_mechanics": "Traveller tells Kallor that Ereko made him swear to forgo vengeance and lets him leave.",
+      "textual_mechanics": "Traveller tells Kallor that Ereko made him swear to forgo vengeance in Ereko’s name. He warns Kallor to leave and fights him when he refuses.",
       "refs": [
         "rcg-part02-ch05"
       ],
@@ -140301,7 +140302,7 @@
       "id": "thaumaturg",
       "name": "Purification after insect bites",
       "category": "magic",
-      "textual_mechanics": "Pon-lor trusts his Thaumaturg arts to clear the effects of bites that endanger his soldiers.",
+      "textual_mechanics": "Pon-lor trusts his Thaumaturg arts to purify him after insect bites. He knows insects can carry fevers and cannot cure his guard’s fever.",
       "refs": [
         "bb-ch07"
       ],
@@ -140763,7 +140764,7 @@
       "id": "plazas-binding",
       "name": "The plaza’s binding",
       "category": "magic",
-      "textual_mechanics": "Once Spite is caught the mages fear that releasing the last two bonds would drop her into the Abyss.",
+      "textual_mechanics": "With Spite caught in the chains, Sour warns Murk that releasing the last two bonds would drop her into the Abyss.",
       "refs": [
         "bb-ch03"
       ],
@@ -142216,7 +142217,7 @@
       "id": "surins-order",
       "name": "Surin’s order",
       "category": "doctrine",
-      "textual_mechanics": "Surin claims his order has a sacred duty to destroy approaching threats at any cost.",
+      "textual_mechanics": "Surin calls it his order’s sacred duty to destroy the approaching foe at any cost. He says the order guards against all such threats.",
       "refs": [
         "bb-ch15"
       ],
@@ -171398,7 +171399,7 @@
       "id": "jhistal-invocation",
       "name": "Jhistal invocation in the scrolls",
       "category": "ritual",
-      "textual_mechanics": "Glinith and Mallick agree that willingness matters more than wording. Gianna finds no blood requirement in the old texts. She calls on the water and raises Ruse before the sea lifts the Glimmer.",
+      "textual_mechanics": "Mallick and Glinith agree that will matters more than wording. The scrolls Gianna deciphers mention descent from the ancient people but say nothing about blood sacrifice. She calls to the waters and raises Ruse before the sea lifts the Glimmer.",
       "refs": [
         "fhm-ch24",
         "fhm-ch26",
@@ -175222,7 +175223,7 @@
       "id": "plain-sword",
       "name": "The plain sword",
       "category": "weapon",
-      "note": "Even the plain sword at his hip weighs on Arathan as he sets out.",
+      "note": "Crossing the Bareth Solitude, Arathan feels even his plain sword dragging at his hip.",
       "refs": [
         "fd-ch05"
       ],
@@ -175705,7 +175706,7 @@
       "id": "rhulads-sword-2",
       "name": "Rhulad’s practice-ground sword",
       "category": "weapon",
-      "note": "Rhulad waves his sword to challenge Trull after winning a practice bout and puts it away when Trull declines.",
+      "note": "Rhulad wins a practice bout and waves his sword in challenge to Trull. Trull declines, then invites him along to see their father. Rhulad sheathes his sword as he accepts.",
       "refs": [
         "mt-ch01"
       ],
@@ -175738,7 +175739,7 @@
       "id": "serens-pack",
       "name": "Seren’s pack",
       "category": "equipment",
-      "note": "Seren carries spare armour on the pack. At the pier the dockhand directs her to the shed behind Buruk’s house to retrieve it.",
+      "note": "Seren carries over half her kit strapped to her pack. At the pier the dockhand directs her to the shed behind Buruk’s house to collect it.",
       "refs": [
         "mt-ch15"
       ],
@@ -175928,7 +175929,7 @@
       "id": "trulls-blackwood-spear",
       "name": "Trull’s Blackwood spear",
       "category": "weapon",
-      "note": "Trull strikes the sleeping Rhulad with the butt of his spear. The Blackwood shaft shatters when he braces it against a charging wolf.",
+      "note": "Convinced Rhulad fell asleep on watch, Trull strikes him with the butt of his spear. Rhulad denies it. Trull later braces the spear against a charging wolf and the Blackwood shaft shatters.",
       "refs": [
         "mt-ch08"
       ],
@@ -175941,7 +175942,7 @@
       "id": "bryss-longsword-2",
       "name": "Brys’s longsword in the duel with Rhulad",
       "category": "weapon",
-      "note": "Brys takes his usual longsword in place of a practice blade and cuts a tendon near Rhulad’s elbow. Bruthen finds a silver cup at Brys’s grave but no sword. On his return Brys recognizes his scabbard. The oiled sword he draws and later turns on Karos may be the one he carried in the duel.",
+      "note": "Brys replaces his practice sword with his usual longsword. Later he cuts a tendon near Rhulad’s elbow. Bruthen finds a silver cup at Brys’s grave but no sword. On returning, Brys recognizes his scabbard. The oiled blade he draws and later turns on Karos may be his duelling sword.",
       "refs": [
         "mt-ch10",
         "mt-ch25",
@@ -176047,7 +176048,7 @@
       "id": "silchass-original-pair-of-weapons",
       "name": "Pair of Letherii swords for Silchas",
       "category": "weapon",
-      "note": "Kettle asks for two narrow, double-edged swords and pushes the pair Brys brings into the barrow. The blades sing as Silchas parries Trull’s spear. Silchas later offers the Letherii swords to Ryadd Eleis.",
+      "note": "Kettle requests two thin, double-edged swords with narrow hilts and pushes the pair Brys brings into the barrow. The blades sing as Silchas parries Trull’s spear. Silchas later offers the Letherii swords to Ryadd Eleis.",
       "refs": [
         "mt-ch12",
         "mt-ch14",
@@ -176299,7 +176300,7 @@
       "id": "withals-driftwood-club",
       "name": "Withal’s driftwood club",
       "category": "weapon",
-      "note": "The castaway arms himself with a piece of driftwood as the bhoka’ral approach.",
+      "note": "As three creatures he takes for bhoka’ral approach, Withal hefts a piece of driftwood to use as a club.",
       "refs": [
         "mt-prologue"
       ],
@@ -176484,11 +176485,12 @@
       "id": "funeral-copper-coins",
       "name": "Funeral copper coins",
       "category": "money",
-      "note": "At a burial Udinaas tends copper coins over coals. The widows press them into the flesh beginning at the eye sockets.",
+      "note": "Before the burial Udinaas tends copper coins heating over coals. The widows press the coins into the corpse’s flesh, starting at the eye sockets.",
       "refs": [
-        "mt-ch03"
+        "mt-ch03",
+        "mt-ch05"
       ],
-      "locator": "Midnight Tides, Ch. 3"
+      "locator": "Midnight Tides, Ch. 3; Midnight Tides, Ch. 5"
     },
     {
       "id": "menandores-flashing-sword",
@@ -176737,7 +176739,7 @@
       "id": "ootooloo",
       "name": "Ootooloo",
       "category": "animal",
-      "note": "The ootooloo comes from hot springs in the Bluerose Mountains. Its cilia can root in living tissue and relay sensation. Banaschar sees living roots filling Shurq Elalle’s blood vessels. Shurq says she can more or less control the creature’s appetite.",
+      "note": "Selush says the ootooloo lives in hot springs in the Bluerose Mountains. Its cilia can root in membranes and transmit sensation. Banaschar sees living roots throughout Shurq Elalle’s blood vessels. Shurq says she can more or less control its appetites.",
       "refs": [
         "mt-ch06",
         "rg-ch20"
@@ -178641,11 +178643,12 @@
       "id": "knife-before-galls-eyes",
       "name": "The knife before Gall’s eyes",
       "category": "weapon",
-      "note": "A Gilk holds a knife before Gall’s eyes but withdraws it and tells him to lead his people.",
+      "note": "Jastara holds a knife before Gall’s eyes, withdraws it and tells him to rally his people. She calls herself Gilk here and Semk on the night of the birth.",
       "refs": [
-        "cg-ch03"
+        "cg-ch03",
+        "cg-ch20"
       ],
-      "locator": "The Crippled God, Ch. 3"
+      "locator": "The Crippled God, Ch. 3; The Crippled God, Ch. 20"
     },
     {
       "id": "sabres-of-the-five-volunteers",
@@ -178945,7 +178948,7 @@
       "id": "blade-for-the-woman-cotillion-invited",
       "name": "The blade for the woman Cotillion invited",
       "category": "weapon",
-      "note": "Cotillion confirms sending a woman back along her own trail with a blade and orders to kill.",
+      "note": "Cotillion says the woman needed only an invitation. He confirms sending her back along her trail with a blade to kill what he and Shadowthrone describe as the fiercest wolf of regret.",
       "refs": [
         "cg-ch08"
       ],
@@ -179765,7 +179768,7 @@
       "id": "bereds-sword",
       "name": "Bered’s sword",
       "category": "weapon",
-      "note": "Bered takes hold of his sword when giving orders to advance. He has sheathed it before he unsaddles the dead horse.",
+      "note": "Bered grips his sword as he orders his companions to walk their horses with him, lances out. The sword is sheathed when he unsaddles the dead horse.",
       "refs": [
         "fd-ch07"
       ],
@@ -180435,7 +180438,7 @@
       "id": "saganders-private-writings",
       "name": "Sagander’s private writings",
       "category": "manuscripts",
-      "note": "Sagander regards these scrolls and manuscripts as the work of a lifetime and shares them with no one.",
+      "note": "Arathan remembers Sagander keeping his scrolls and manuscripts, the work of a lifetime, locked in a chest for no one else to read.",
       "refs": [
         "fd-ch11"
       ],
@@ -180971,7 +180974,7 @@
       "id": "clay-cup-of-alcohol-and-neth",
       "name": "The clay cup of alcohol and neth",
       "category": "drink",
-      "note": "Atran drinks half a cup of diluted alcohol mixed with powdered neth.",
+      "note": "Atran drinks half the mixture of alcohol, water and powdered neth in her clay cup.",
       "refs": [
         "fd-ch13"
       ],
@@ -183586,7 +183589,7 @@
       "id": "menhirs-around-brys",
       "name": "The menhirs around Brys",
       "category": "magic",
-      "note": "Witnesses see dark, dripping standing stones thrust through the embankment around Brys.",
+      "note": "Witnesses see standing stones dark with slime and filth thrust through the embankment around Brys.",
       "refs": [
         "cg-ch23"
       ],
@@ -184777,7 +184780,7 @@
       "id": "lord-jaens-sword",
       "name": "Lord Jaen’s sword",
       "category": "weapon",
-      "note": "Jaen pounds the carriage door with the pommel of his sword to rouse his daughter’s attendants.",
+      "note": "Jaen pounds the carriage door with his sword pommel, shouting for someone to get out. He tells the maid to get his daughter away.",
       "refs": [
         "fd-ch14"
       ],
@@ -185310,7 +185313,7 @@
       "id": "arathans-lantern",
       "name": "Arathan’s lantern",
       "category": "lamp",
-      "note": "Arathan lights a lantern but cannot see the ceiling even when he lifts it overhead.",
+      "note": "Arathan lights his lantern and raises it, but its light fails to reach the ceiling.",
       "refs": [
         "fd-ch16"
       ],
@@ -185572,7 +185575,7 @@
       "id": "krissens-scrolls",
       "name": "Krissen’s scrolls",
       "category": "documents",
-      "note": "Krissen drops another scroll to the floor as she recalls her years of research.",
+      "note": "Krissen drops another scroll to the floor as she remembers her travels and research.",
       "refs": [
         "fd-ch17"
       ],
@@ -186301,7 +186304,7 @@
       "id": "food-for-the-priest",
       "name": "The food for the priest",
       "category": "provision",
-      "note": "Anomander offers Endest breakfast he can eat without stopping his journey.",
+      "note": "Anomander gives Endest bread, cheese and dried meat so he can break his fast as he walks.",
       "refs": [
         "fd-ch20"
       ],
@@ -186351,7 +186354,7 @@
       "id": "improvised-lances",
       "name": "Improvised lances of the Crimson Guard",
       "category": "weapon",
-      "note": "Two women of Halfpeck’s squad fashion six barbed lances from a hide rack. They smear the points with blood from the murdered family.",
+      "note": "Two women in Iron Bars’s squad make six barbed lances from a hide rack. They coat the tips with blood from the murdered family. Halfpeck rides to Iron Bars’s left and the women to his right.",
       "refs": [
         "mt-ch19"
       ],
@@ -186598,7 +186601,7 @@
       "id": "recovered-necklace",
       "name": "The recovered necklace",
       "category": "jewel",
-      "note": "Tehol and his Nerek workers return a valuable necklace recovered while sifting sewage.",
+      "note": "Hull says Tehol and his two Nerek workers earned a handsome reward for returning a necklace recovered while sifting sewage.",
       "refs": [
         "mt-ch21"
       ],
@@ -186747,7 +186750,7 @@
       "id": "lether-crown",
       "name": "Lether crown",
       "category": "regalia",
-      "note": "Nifadas holds the Lether crown for the investiture. It falls while Ezgara sleeps and is back on his head when he drinks the wine.",
+      "note": "Nifadas holds the Lether crown for the investiture. It falls during the night and is back on Ezgara’s head by the time he drinks the wine.",
       "refs": [
         "mt-ch22",
         "mt-ch24",
@@ -186854,7 +186857,7 @@
       "id": "morochs-sword-2",
       "name": "Moroch’s sword on the bridge",
       "category": "weapon",
-      "note": "Moroch raises his sword to challenge Rhulad and drives the point through a coin under the emperor’s arm.",
+      "note": "Moroch raises his sword to challenge Rhulad. He drives the point into the emperor’s left armpit and feels it bite into a gold coin.",
       "refs": [
         "mt-ch24"
       ],
@@ -191868,7 +191871,7 @@
       "id": "longhouse-trophies",
       "name": "Longhouse trophies",
       "category": "trophies",
-      "note": "Skulls, jaws and scraps of unfamiliar cloth hang in the longhouse where Karsa hears tales of past raids.",
+      "note": "Skull caps, jaws and scraps of unfamiliar clothing line the walls of Karsa’s grandfather’s longhouse, trophies of the raid Karsa knows from his tales.",
       "refs": [
         "hc-ch01"
       ],
@@ -193685,7 +193688,7 @@
       "id": "malaz-harbour-sharks",
       "name": "Malaz Harbour sharks",
       "category": "animal",
-      "note": "Nok mentions the sharks of Malaz Harbour when Gamet asks about the lost crew.",
+      "note": "When Gamet asks about the sinking, Nok says no crew reached shore and mentions the sharks in Malaz Harbour.",
       "refs": [
         "hc-ch05"
       ],
@@ -193748,7 +193751,7 @@
       "id": "pillar-chain",
       "name": "The pillar chain",
       "category": "restraint",
-      "note": "Kalam tugs the rusted chain and draws a desiccated arm with a clawed hand out of the grass.",
+      "note": "Kalam tugs the chain hanging from a rusted ring and lifts a desiccated forearm and taloned hand out of the grass.",
       "refs": [
         "hc-ch06"
       ],
@@ -193967,7 +193970,7 @@
       "id": "illusions-of-victory",
       "name": "The Sha’ik Rebellion, Illusions of Victory",
       "category": "book",
-      "note": "Imrygyn Tallobant describes the young recruits of the Fourteenth returning to battlefields where earlier generations died.",
+      "note": "Imrygyn Tallobant describes young recruits of the Fourteenth arriving on bloodied ground after the sacrifices of earlier generations.",
       "refs": [
         "hc-ch08"
       ],
@@ -195483,15 +195486,16 @@
       "id": "rilk",
       "name": "Rilk",
       "category": "weapon",
-      "note": "Harlest names the mace that killed Dralk and says it knows how to wield Ublala. Ublala later calls Rilk a battleaxe and recalls its name means something like smash.",
+      "note": "Harlest names the mace that killed Dralk as Rilk and says it can wield Ublala. The narrative later calls it a battleaxe as Ublala recalls the meaning of its name, smash or crush.",
       "entity_ids": [
         "ublala-pung"
       ],
       "refs": [
         "dd-ch11",
-        "dd-ch19"
+        "dd-ch19",
+        "dd-ch21"
       ],
-      "locator": "Dust of Dreams, Ch. 11; Dust of Dreams, Ch. 19",
+      "locator": "Dust of Dreams, Ch. 11; Dust of Dreams, Ch. 19; Dust of Dreams, Ch. 21",
       "custody_chain_ids": [
         "cust-v12-8-rilk"
       ]
@@ -196075,7 +196079,7 @@
       "id": "deadsmells-knife",
       "name": "Deadsmell’s knife",
       "category": "tool",
-      "note": "Deadsmell cuts through the hinges of an iguana’s jaws with a knife when prising them apart fails.",
+      "note": "When he cannot prise the iguana’s jaws apart, Deadsmell uses his knife to cut muscle and tendons at the hinges.",
       "refs": [
         "dd-ch03"
       ],
@@ -197796,7 +197800,7 @@
       "id": "chest-stone",
       "name": "The chest stone",
       "category": "ritual",
-      "note": "Heat rises from the stone on a trapped Jaghut woman’s chest. She says the Tellann Ritual will destroy the heart of Omtose Phellack.",
+      "note": "Heat rises from the stone on the trapped Jaghut woman’s chest. She says the Tellann Ritual will destroy the local core of Omtose Phellack.",
       "refs": [
         "hc-ch14"
       ],
@@ -199727,7 +199731,7 @@
       "id": "growing-vats",
       "name": "The growing vats",
       "category": "equipment",
-      "note": "Fungi and unfamiliar plants grow in great vats in chambers that appear to need no light.",
+      "note": "Vast chambers are crowded with vats of fungi and unfamiliar plants that seem to grow without light.",
       "refs": [
         "dd-ch08"
       ],
@@ -199969,7 +199973,7 @@
       "id": "letherii-onagers",
       "name": "Letherii onagers available to Tavore",
       "category": "weapon",
-      "note": "Fiddler rates the Letherii onagers highly and believes Tavore has the means to buy them despite the cost.",
+      "note": "Fiddler thinks the Letherii onagers are decent and believes Tavore can afford them despite the expense.",
       "entity_ids": [
         "fiddler"
       ],
@@ -201322,7 +201326,7 @@
       "id": "suspect-punch",
       "name": "The suspect punch",
       "category": "drink",
-      "note": "Rava suspects Felash doctored the punch that left the slaves drunk and him trapped in the chamber.",
+      "note": "Rava suspects Felash spiked the punch that got the slaves drunk. A jammed lock traps him in the chamber with the mess.",
       "certainty": "inferred",
       "refs": [
         "dd-ch14"
@@ -203495,7 +203499,7 @@
       "id": "geslers-savings",
       "name": "Gesler’s savings",
       "category": "money",
-      "note": "Gesler suspects foul play even as he certifies the scorpion on which he fears losing his savings.",
+      "note": "Gesler swears Joyful Union is an unaltered scorpion despite fearing he has missed something that will cost him his savings.",
       "refs": [
         "hc-ch19"
       ],
@@ -203525,7 +203529,7 @@
       "id": "replaceable-stops-and-plugs",
       "name": "The replaceable stops and plugs",
       "category": "weapon-fittings",
-      "note": "Fiddler explains that a carver has to replace the crossbow fittings after about twenty shots.",
+      "note": "Fiddler explains that the wooden stops and plugs a carver made for the crossbow need replacing after about twenty shots.",
       "refs": [
         "hc-ch19"
       ],
@@ -205478,7 +205482,7 @@
       "id": "bones-cast-for-kilmandaros",
       "name": "The bones cast for Kilmandaros",
       "category": "game",
-      "note": "Errastas suspects that Sechul and Kilmandaros spent their nights casting bones together to conceal a plan.",
+      "note": "Errastas suspects Sechul and Kilmandaros plotted together on the nights Sechul cast bones for her.",
       "refs": [
         "dd-ch16"
       ],
@@ -206928,7 +206932,7 @@
       "id": "farmers-regular-cart",
       "name": "The farmer’s regular cart",
       "category": "vehicle",
-      "note": "For three decades Abrastal’s farmer pulls a two-wheeled cart to market himself. When his legs fail, the mule is too long for its harness.",
+      "note": "For some thirty years the farmer pulls a two-wheeled cart of produce to the village. When his legs fail him, the only fit mule is too long for the cart’s yoke and spar.",
       "refs": [
         "dd-ch23"
       ],
@@ -207582,7 +207586,7 @@
       "id": "shimmers-whipsword",
       "name": "Shimmer’s whipsword",
       "category": "weapon",
-      "note": "Shimmer spins her flexible whipsword to turn thrown blades and cut down attacking Claws. She oils it carefully before an ocean crossing.",
+      "note": "Shimmer spins her flexible whipsword to deflect thrown weapons and cut down attacking Claws. She oils it thoroughly before an ocean crossing.",
       "refs": [
         "rcg-part01-ch05",
         "rcg-part03-ch02",
@@ -207896,7 +207900,7 @@
       "id": "ghelels-helmet",
       "name": "Ghelel’s helmet",
       "category": "armour",
-      "note": "Ghelel follows Molk’s advice to keep her helmet on until she abandons the disguise and buries it.",
+      "note": "Remembering Molk’s advice, Ghelel keeps her helmet on aboard the raft. Later she buries it with the rest of her disguise.",
       "entity_ids": [
         "ghelel-rhik-tayliin"
       ],
@@ -208016,7 +208020,7 @@
       "id": "naits-helmet",
       "name": "Nait’s helmet",
       "category": "armour",
-      "note": "A bolt knocks Nait’s helmet askew. He uses it to strike Brill and later loses it while fleeing a lit fuse.",
+      "note": "A bolt knocks Nait’s helmet askew. He strikes Brill with it. Later, after dripping acid from a fuse into a hole and throwing the fuse away, he loses the helmet as he runs.",
       "entity_ids": [
         "nait"
       ],
@@ -212537,7 +212541,7 @@
       "id": "lift-cord",
       "name": "The lift cord",
       "category": "equipment",
-      "note": "Grief pulls a cord among the larger ropes to signal for the lift to rise.",
+      "note": "Grief pulls a cord running through the thick hemp rope suspending the platform. The lift starts to rise.",
       "refs": [
         "rcg-part02-ch04"
       ],
@@ -213027,7 +213031,7 @@
       "id": "fingers-stretcher",
       "name": "Fingers’ stretcher",
       "category": "equipment",
-      "note": "Treat and Reed secure Fingers to a slatted seat with ropes. Treat and Dim haul him back aboard the Forlorn soaking wet.",
+      "note": "Treat and Reed attach ropes to Fingers and the slatted seat he is strapped into. Treat and Dim haul him back aboard the Forlorn soaking wet.",
       "refs": [
         "rcg-part02-ch05"
       ],
@@ -215322,7 +215326,7 @@
       "id": "skinners-tall-helm",
       "name": "Skinner’s tall helm",
       "category": "armour",
-      "note": "Skinner throws his tall helm down in the wet sand when he discovers he is healed.",
+      "note": "Skinner pulls off his tall helm and lets it fall into the wet sand. He clutches his neck before learning he is healed.",
       "refs": [
         "rcg-epilogue"
       ],
@@ -216999,7 +217003,7 @@
       "id": "vengs-recovered-torso",
       "name": "Veng’s recovered torso",
       "category": "body",
-      "note": "Petal drags the remains of Veng ashore. The body goes still when the bronze parts and the object falls out.",
+      "note": "Skinner brings Veng’s remains ashore and Petal drags them farther up the beach. As the bronze splits and the object falls free, the body goes still.",
       "refs": [
         "bb-ch05"
       ],
@@ -217352,7 +217356,7 @@
       "id": "oroth-ens-spear",
       "name": "Oroth-en’s spear",
       "category": "weapon",
-      "note": "The older spearman hands his weapon to his companion before approaching Murk and Sour.",
+      "note": "Oroth-en, whom Murk thinks might be the eldest of the group, hands his spear to his companion and approaches Murk and Sour.",
       "refs": [
         "bb-ch07"
       ],
@@ -217607,7 +217611,7 @@
       "id": "ursas-spear",
       "name": "Ursa’s spear",
       "category": "weapon",
-      "note": "Ursa stamps the butt of her spear down as she objects to admitting the strangers.",
+      "note": "Ursa plants the butt of her spear and warns against admitting the strangers.",
       "refs": [
         "bb-ch08"
       ],
@@ -217757,7 +217761,7 @@
       "id": "lance-beside-the-fallen-knight",
       "name": "The lance beside the fallen knight",
       "category": "weapon",
-      "note": "Jatal takes a fresh lance from beside a fallen knight without slowing his horse.",
+      "note": "Riding past a fallen knight, Jatal snatches up a fresh lance standing beside the body.",
       "refs": [
         "bb-ch09"
       ],
@@ -285425,7 +285429,7 @@
       "id": "glimmers-sea-anchors",
       "name": "Glimmer’s sea-anchors",
       "category": "equipment",
-      "note": "The Glimmer drops sea-anchors for fishing and again beside the rocks where the crew works on salvage.",
+      "note": "The Glimmer drops sea-anchors for the night off Flood and the children begin fishing. The crew later use sea-anchors beside the rocks at the salvage site.",
       "refs": [
         "fhm-ch13",
         "fhm-ch15"
@@ -286256,7 +286260,7 @@
       "id": "corbins-broadsword",
       "name": "Corbin’s broadsword",
       "category": "weapon",
-      "note": "Corbin reaches for the heavy broadsword at his waist when shapes loom in the ash.",
+      "note": "Corbin reaches for the heavy broadsword at his waist as the ground shakes. Tall shapes loom out of the ash moments later.",
       "refs": [
         "fhm-ch05"
       ],
@@ -288164,7 +288168,7 @@
       "id": "giannas-bits-of-jewellery",
       "name": "Gianna’s bits of jewellery",
       "category": "jewellery",
-      "note": "Gianna carries small pieces of jewellery under her street clothes as she waits for Jan.",
+      "note": "Dressed in street clothes, Gianna hides pouches of jewellery on her person and waits until midnight to slip out and meet Jan.",
       "refs": [
         "fhm-ch10"
       ],
