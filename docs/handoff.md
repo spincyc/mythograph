@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
 3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done**: all 8 books (53 sheets) are at `standard: 3`, independently accepted (`53 of 53`), and published in [data/site.json](../data/site.json).
 4. Second review from cold, of the process, tools, base-map layering, and all 8 published books. **Done** (29 December 2026, by three independent reviewers: `Agnes`, `Balthazar`, `Camille`). Blocking reader, CSS, engine, linter, weak-citation, route-order, and DAG findings repaired; remaining design/polish items are listed below.
-5. Malazan, updated 29 December 2026. The [first reading](algorithm.md#1--read) and registry checks cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. The public records cite all 782 available units. All 31 volumes passed independent sampling. At the start of the fourth review, readers had confirmed 321,515 of 331,442 claims.
+5. Malazan, paused on 29 December 2026 after the fourth independent review. The [first reading](algorithm.md#1--read), registry checks and independent sampling cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. All 782 available units have citations. Readers confirmed 329,676 of 331,442 claims. The remaining 1,766 include proposed corrections that have yet to reach these sources. The coordinator can resume from the private handoff with no outstanding leases.
 
 ## What each book has
 
@@ -42,7 +42,7 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 | --- | --- | --- | --- | --- |
 | 1 | Add dedicated reference-only `chart: "land"` base maps for `dracula` and `wuthering-heights` (see Cold Review #2 below) | eyes | 2 maps | both books have reference-only `land` base maps with solo character paths accepted by judges |
 | 2 | Re-verify Solar Cycle `claims` jobs reopened in `$CORPUS` after Stage 6 itinerary wording/chronology repairs (`dag.py status --group solar-cycle`) | careful | ~140 reopened homes | `dag.py status --group solar-cycle` reaches `0 ready` on `3 claims` and `publish/solar-cycle` stamps cleanly |
-| 3 | Finish checking the Malazan sources, then choose, draw and judge the sheets | careful, then eyes | 31 available volumes | independently judged claims and accepted sheets |
+| 3 | Resume the Malazan research. Review the pending changes, then assign fresh readers to the affected chapters. Leave sheets for a later phase. | careful | 554 of 780 chapter groups still open | All claims pass independent review, with facts and citations checked again. |
 
 ## Open findings from Cold Review #2 (29 December 2026)
 
