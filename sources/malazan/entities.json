@@ -6298,9 +6298,32 @@
       "world": "Malazan",
       "role_summary": "Nightchill is the Empress’s High Sorceress.",
       "refs": [
-        "gm-dramatis-personae"
+        "gm-dramatis-personae",
+        "dancers-lament-ch08",
+        "dancers-lament-ch18"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae"
+      "locator": "Gardens of the Moon, Dramatis Personae; Dancer’s Lament, Ch. 8; Dancer’s Lament, Ch. 18",
+      "forms": [
+        {
+          "name": "Sister Night",
+          "kind": "title",
+          "context": "Juage recognizes his rescuer as Sister Night. She has just given Dorin the name Nightchill.",
+          "certainty": "canonical",
+          "refs": [
+            "dancers-lament-ch18"
+          ]
+        },
+        {
+          "name": "Sister of Cold Nights",
+          "kind": "title",
+          "context": "The Sister of Cold Nights studies the unnatural frost over Quon Tali. Juage knows her by the shorter name Sister Night.",
+          "certainty": "canonical",
+          "refs": [
+            "dancers-lament-ch08",
+            "dancers-lament-ch18"
+          ]
+        }
+      ]
     },
     {
       "id": "lorn",
@@ -6456,9 +6479,10 @@
         "dg-ch05",
         "dancers-lament-dramatis-personae",
         "dancers-lament-ch03",
-        "dancers-lament-ch22"
+        "dancers-lament-ch22",
+        "dancers-lament-ch07"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary; Deadhouse Gates, Ch. 5; Dancer’s Lament, DRAMATIS PERSONAE; Dancer’s Lament, Ch. 3; Dancer’s Lament, Ch. 22",
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary; Deadhouse Gates, Ch. 5; Dancer’s Lament, DRAMATIS PERSONAE; Dancer’s Lament, Ch. 3; Dancer’s Lament, Ch. 22; Dancer’s Lament, Ch. 7",
       "forms": [
         {
           "name": "Dorin Rav",
@@ -6501,6 +6525,24 @@
             "gm-dramatis-personae",
             "dg-ch05"
           ]
+        },
+        {
+          "name": "Toben",
+          "kind": "alias",
+          "context": "Dorin gives the name Toben to a guard when he slips into Pung’s compound.",
+          "certainty": "canonical",
+          "refs": [
+            "dancers-lament-ch07"
+          ]
+        },
+        {
+          "name": "Danar",
+          "kind": "alias",
+          "context": "Dorin takes the name Danar when Greneth is to introduce him as an enforcer.",
+          "certainty": "canonical",
+          "refs": [
+            "dancers-lament-ch07"
+          ]
         }
       ]
     },
@@ -6512,9 +6554,29 @@
       "world": "Malazan",
       "role_summary": "The imperial roster lists Dassem Ultor, First Sword of the Empire, among the dead outside Y’ghatan in Seven Cities.",
       "refs": [
-        "gm-dramatis-personae"
+        "gm-dramatis-personae",
+        "th-ch06",
+        "th-ch22"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae"
+      "locator": "Gardens of the Moon, Dramatis Personae; Toll the Hounds, Ch. 6; Toll the Hounds, Ch. 22",
+      "forms": [
+        {
+          "name": "Traveller",
+          "kind": "alias",
+          "context": "When Traveller asks who wrecked his ship, Cotillion addresses the former First Sword as Dassem.",
+          "certainty": "canonical",
+          "told": {
+            "from": "toll-the-hounds/ch06"
+          },
+          "allow": {
+            "told": "Cotillion calls Traveller Dassem here."
+          },
+          "refs": [
+            "th-ch06",
+            "th-ch22"
+          ]
+        }
+      ]
     },
     {
       "id": "toc-the-elder",
@@ -7183,9 +7245,21 @@
       "role_summary": "Febryl advises Sha’ik as a High Mage. Through Sha’ik Elder’s memories Felisin sees him as the focus of dissent and forces him to his knees.",
       "refs": [
         "dg-dramatis-personae",
-        "dg-ch18"
+        "dg-ch18",
+        "hc-ch21"
       ],
-      "locator": "Deadhouse Gates, Dramatis Personae; Deadhouse Gates, Ch. 18"
+      "locator": "Deadhouse Gates, Dramatis Personae; Deadhouse Gates, Ch. 18; House of Chains, Ch. 21",
+      "forms": [
+        {
+          "name": "Iltara",
+          "kind": "name",
+          "context": "Febryl remembers serving Enqura in Ugarat as High Mage Iltara. Even a change of name has failed to keep that past from Sha’ik.",
+          "certainty": "canonical",
+          "refs": [
+            "hc-ch21"
+          ]
+        }
+      ]
     },
     {
       "id": "mebra",
@@ -7231,9 +7305,21 @@
       "refs": [
         "dg-dramatis-personae",
         "dg-ch05",
-        "hc-dramatis-personae"
+        "hc-dramatis-personae",
+        "stonewielder-ch10"
       ],
-      "locator": "Deadhouse Gates, Dramatis Personae; Deadhouse Gates, Ch. 5; House of Chains, Dramatis Personae"
+      "locator": "Deadhouse Gates, Dramatis Personae; Deadhouse Gates, Ch. 5; House of Chains, Dramatis Personae; Stonewielder, Ch. 10",
+      "forms": [
+        {
+          "name": "Jheval",
+          "kind": "name",
+          "context": "The man accompanying Kiska calls himself Jheval. L’oric recognizes him as Leoman of the Flails.",
+          "certainty": "canonical",
+          "refs": [
+            "stonewielder-ch10"
+          ]
+        }
+      ]
     },
     {
       "id": "karsa-orlong",
@@ -10287,9 +10373,21 @@
       "refs": [
         "mt-ch16",
         "rcg-dramatis-personae",
-        "assail-ch02"
+        "assail-ch02",
+        "dancers-lament-epilogue"
       ],
-      "locator": "Midnight Tides, Ch. 16; Return of the Crimson Guard, Dramatis Personae; Assail, Ch. 2"
+      "locator": "Midnight Tides, Ch. 16; Return of the Crimson Guard, Dramatis Personae; Assail, Ch. 2; Dancer’s Lament, Epilogue",
+      "forms": [
+        {
+          "name": "Iko",
+          "kind": "name",
+          "context": "The young king tells Iko that the palace guards call her Shimmer because she always wears her mail.",
+          "certainty": "canonical",
+          "refs": [
+            "dancers-lament-epilogue"
+          ]
+        }
+      ]
     },
     {
       "id": "skinner",
@@ -18187,9 +18285,23 @@
       ],
       "refs": [
         "gm-dramatis-personae",
-        "gm-ch16"
+        "gm-ch16",
+        "hc-dramatis-personae",
+        "hc-ch06"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 16"
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 16; House of Chains, Dramatis Personae; House of Chains, Ch. 6",
+      "forms": [
+        {
+          "name": "Cutter",
+          "kind": "name",
+          "context": "When Cotillion calls him Crokus, the young assassin tells his new patron that he now goes by Cutter.",
+          "certainty": "canonical",
+          "refs": [
+            "hc-dramatis-personae",
+            "hc-ch06"
+          ]
+        }
+      ]
     },
     {
       "id": "rallick-nom",
@@ -151772,13 +151884,23 @@
           "refs": [
             "deadhouse-landing-ch09"
           ]
+        },
+        {
+          "name": "Opal",
+          "kind": "alias",
+          "context": "Surly asks Lee to take a new name for a mission as a courier. Lee chooses Opal and gives up her distinctive earrings.",
+          "certainty": "canonical",
+          "refs": [
+            "deadhouse-landing-epilogue"
+          ]
         }
       ],
       "refs": [
         "deadhouse-landing-ch09",
-        "deadhouse-landing-ch16"
+        "deadhouse-landing-ch16",
+        "deadhouse-landing-epilogue"
       ],
-      "locator": "Deadhouse Landing, Ch. 9; Deadhouse Landing, Ch. 16"
+      "locator": "Deadhouse Landing, Ch. 9; Deadhouse Landing, Ch. 16; Deadhouse Landing, Epilogue"
     },
     {
       "id": "sevall",
