@@ -3980,18 +3980,6 @@
       "locator": "House of Chains, Ch. 13"
     },
     {
-      "id": "unknown-lover-in-the-cave",
-      "name": "The unknown lover in the cave",
-      "kind": "person",
-      "world": "Malazan",
-      "role_summary": "Onrack says an unknown woman visited him in the cave after his wife and people shunned him.",
-      "certainty": "inferred",
-      "refs": [
-        "hc-ch16"
-      ],
-      "locator": "House of Chains, Ch. 16"
-    },
-    {
       "id": "havok",
       "name": "Havok of the Jhag herd",
       "major": true,
@@ -37572,9 +37560,27 @@
         "Kilava"
       ],
       "refs": [
-        "gm-ch09"
+        "gm-ch09",
+        "hc-ch16",
+        "rg-ch23"
       ],
-      "locator": "Gardens of the Moon, Ch. 9"
+      "locator": "Gardens of the Moon, Ch. 9; House of Chains, Ch. 16; Reaper’s Gale, Ch. 23",
+      "volume_states": [
+        {
+          "work_id": "house-of-chains",
+          "note": "Onrack wonders whether Kilava came to him in the cave after he painted her. He could not see the woman’s face in the dark.",
+          "refs": [
+            "hc-ch16"
+          ]
+        },
+        {
+          "work_id": "reapers-gale",
+          "note": "Kilava confirms to Onrack that the painting moved her to visit him that night. She names Ulshun Pral as their son.",
+          "refs": [
+            "rg-ch23"
+          ]
+        }
+      ]
     },
     {
       "id": "olar-ethil",
@@ -338608,20 +338614,6 @@
         "rcg-part02-ch05"
       ],
       "locator": "House of Chains, Ch. 26; Return of the Crimson Guard, Book II, Chapter 5"
-    },
-    {
-      "id": "rel-v4-81-unknown-lover-in-the-cave-onrack-liaison",
-      "kind": "liaison",
-      "label": "A night in the cave",
-      "note": "Onrack tells Trull of a woman who came to him in the dark. He could not identify her.",
-      "from_id": "unknown-lover-in-the-cave",
-      "to_id": "onrack",
-      "layer": "structural",
-      "witness": "onrack",
-      "refs": [
-        "hc-ch16"
-      ],
-      "locator": "House of Chains, Ch. 16"
     },
     {
       "id": "rel-v4-82-onrack-children-3-ancestor",
