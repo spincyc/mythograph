@@ -1,13 +1,19 @@
-// Pure visual cartographic renderer for Sheet 3: solar-blue-green (Blue & Green, land chart).
-// Holds ONLY twin-world coastline/terrain geometry, organic biome polygons, canvas coordinates,
-// label offsets, zoom tiers, passage via curves, route tints, region boxes, and plate chrome.
-// All literary prose, places, connections, breaks, itineraries, visits, and Track B citations
-// load exclusively from sources/solar-cycle/ via ./common (tools/kit/source.js).
+// Pure visual cartographic renderer for Sheet 3: solar-blue-green (Blue & Green, standard: 3).
+// Renders strictly the timeless geographic reference base map at rest: Blue's archipelago and
+// Main coastline (Shadelow, Lizard Island, New Viron, Mucor's Rock, Floating Green Plain,
+// The Island, Dorp, Blanko, Soldo, Gaon, Nadi River), paired on the right with Green's jungle
+// continent and compact bordered threshold insets for the orbital Whorl and Red Sun Dream-Shore.
+// All solo character routes, character_groups, and guided tours layer dynamically in the reader
+// from books/*.json and passages.json; every fact, name, note, and citation loads strictly from
+// sources/solar-cycle/ via ./common and tools/kit/source.js.
 "use strict";
 
 const fs = require("node:fs");
 const path = require("node:path");
+const K = require("../../kit/shapes");
+const T = require("../../kit/terrain");
 const { faults, weigh } = require("../../kit/write");
+const { sheetWords, tagSheet, outBase: parseOutBase } = require("../../kit/source");
 const {
   getSheet,
   resolveSheetDir,
@@ -19,601 +25,511 @@ const {
   shortLabel,
   legNames,
   sheetBooks,
+  sheetTours,
 } = require("./common");
-const { tagSheet } = require("../../kit/source");
+const G = require("./blue-green-geo");
 
 const SHEET_ID = "solar-blue-green";
-const PANEL_X = 960;
+const { round, dist, group } = K;
 
-// ── 1. Twin-World Coastlines, Islands, Relief, Rivers & Organic Biomes ───────
-// Left Panel (Blue, x: 0..960): western continent Shadelow running off the left margin,
-// open central-southern ocean with sculpted islands (The Island, Floating Green Plain,
-// Lizard Island, Mucor's Rock), and eastern continent Main running off top, bottom, and panel edge.
-// Right Panel (x: 960..1400): upper orbital Whorl band & astral Red Sun Dream-Shore (Urth),
-// divided by celestial horizon arcs from Green's sprawling liana-jungle continent below.
-
-const SHADELOW_COAST = [
-  [-24, 198], [46, 196], [96, 202], [142, 194], [182, 206], [216, 218], [234, 242],
-  [214, 264], [236, 286], [268, 296], [298, 314], [284, 330], [260, 338], [288, 346],
-  [308, 362], [292, 388], [262, 406], [244, 426], [274, 446], [308, 464], [322, 488],
-  [302, 514], [270, 532], [238, 522], [216, 544], [184, 560], [150, 562], [134, 588],
-  [104, 608], [68, 602], [44, 626], [12, 636], [-24, 642],
-];
-
-const THE_ISLAND_COAST = [
-  [234, 642], [246, 654], [258, 644], [274, 652], [284, 668], [274, 686],
-  [280, 698], [262, 706], [244, 698], [228, 708], [212, 694], [204, 676],
-  [216, 662], [208, 648], [222, 640],
-];
-
-const ISLAND_STACK_WEST = [
-  [190, 654], [198, 648], [201, 656], [195, 662], [188, 659],
-];
-
-const ISLAND_STACK_EAST = [
-  [290, 650], [298, 646], [300, 654], [293, 658], [288, 655],
-];
-
-// Twin drifting marine-herb mats of the Floating Green Plain (scalloped concave margins).
-const FLOATING_PLAIN_WEST = [
-  [412, 742], [428, 728], [448, 736], [462, 728], [472, 742], [460, 756],
-  [468, 772], [452, 788], [434, 780], [420, 796], [404, 782], [412, 766], [400, 754],
-];
-
-const FLOATING_PLAIN_EAST = [
-  [478, 758], [496, 746], [516, 754], [526, 772], [512, 786], [520, 804],
-  [502, 816], [482, 808], [468, 816], [458, 802], [472, 788], [468, 772],
-];
-
-// Lizard Island: lizard-shaped profile off Main with curved Tail sandspit sheltering Tail Bay.
-const LIZARD_ISLAND_COAST = [
-  [476, 318], [490, 322], [500, 336], [514, 344], [508, 356], [494, 354],
-  [496, 368], [506, 376], [492, 382], [474, 378], [464, 368], [476, 368],
-  [486, 362], [472, 354], [460, 342], [468, 330], [466, 320],
-];
-
-// Mucor's Rock: sheer black sea crag with a narrow southeast mooring cleft.
-const MUCORS_ROCK_COAST = [
-  [496, 548], [508, 544], [518, 552], [514, 560], [508, 558],
-  [514, 566], [504, 572], [494, 566], [492, 556],
-];
-
-// Main: eastern continent of Blue, sweeping from Dorp's northern coast past New Viron
-// down to the Nadi estuary, running off the north, bottom, and panel borders.
-const MAIN_COAST = [
-  [468, -24], [964, -24], [964, 984], [690, 984], [686, 944], [704, 922],
-  [688, 892], [666, 858], [678, 822], [656, 784], [642, 742], [660, 704],
-  [634, 668], [602, 646], [588, 608], [568, 582], [584, 562], [566, 544],
-  [552, 514], [574, 488], [566, 464], [548, 452], [558, 434], [542, 408],
-  [534, 376], [542, 344], [526, 314], [514, 284], [506, 254], [524, 232],
-  [504, 206], [486, 184], [468, 166], [484, 148], [462, 126], [480, 94],
-  [464, 58], [482, 22],
-];
-
-// Panel 1 (Right): The Whorl orbital interior band (elongated curved strip with tapered poles).
-const WHORL_BAND_COAST = [
-  [978, 134], [1004, 114], [1046, 98], [1096, 94], [1152, 82], [1208, 88],
-  [1264, 82], [1318, 92], [1356, 112], [1376, 136], [1354, 158], [1312, 174],
-  [1258, 188], [1206, 198], [1152, 196], [1098, 184], [1046, 174], [1002, 156],
-];
-
-// Panel 1 (Right): Red Sun Dream-Shore (Urth), bleeding off right frame with River Gyoll mouth.
-const URTH_SHORE_COAST = [
-  [1424, 238], [1356, 236], [1292, 246], [1228, 240], [1174, 252], [1124, 248],
-  [1098, 266], [1126, 274], [1102, 288], [1132, 308], [1192, 304], [1248, 314],
-  [1318, 306], [1376, 316], [1424, 312],
-];
-
-// Panel 1 (Right): Green's vast steaming jungle continent & red cliff tablelands.
-const GREEN_CONTINENT_COAST = [
-  [1424, 360], [1354, 368], [1286, 362], [1224, 376], [1162, 368], [1114, 386],
-  [1078, 412], [1096, 438], [1064, 464], [1038, 496], [1054, 526], [1024, 558],
-  [1002, 594], [1028, 616], [1004, 646], [1028, 682], [1014, 724], [1046, 756],
-  [1028, 794], [1058, 828], [1046, 872], [1078, 908], [1066, 948], [1082, 984],
-  [1424, 984],
-];
-
-const TERRAIN_GEOMETRY = {
-  coast: [
-    SHADELOW_COAST,
-    THE_ISLAND_COAST,
-    ISLAND_STACK_WEST,
-    ISLAND_STACK_EAST,
-    FLOATING_PLAIN_WEST,
-    FLOATING_PLAIN_EAST,
-    LIZARD_ISLAND_COAST,
-    MUCORS_ROCK_COAST,
-    MAIN_COAST,
-    WHORL_BAND_COAST,
-    URTH_SHORE_COAST,
-    GREEN_CONTINENT_COAST,
-  ],
-  lakes: [
-    // Lake Limna inside the Long Sun Whorl south of Old Viron toward Trivigaunte
-    [[1160, 168], [1178, 162], [1202, 164], [1214, 172], [1200, 180], [1174, 180], [1158, 174]],
-    // Salt Tarn cupped in the eastern Floating Green Plain weed mat
-    [[486, 770], [496, 766], [504, 772], [502, 782], [492, 784], [484, 778]],
-  ],
-  ridges: [
-    // Shadelow's notched western mountains backing Great River & Land of Fires
-    [[34, 248], [62, 294], [48, 348], [76, 396]],
-    [[54, 416], [88, 456], [74, 504], [104, 544]],
-    [[122, 418], [156, 444], [142, 488]],
-    // The Island's central sunlit ridge
-    [[224, 668], [246, 662], [268, 672]],
-    // Lizard Island granite dorsal spine (The Tor)
-    [[478, 328], [488, 344], [484, 360]],
-    // Main's frozen northern uplands framing the MAIN continent title cleanly
-    [[546, 56], [608, 46], [672, 58], [738, 48]],
-    [[774, 68], [834, 56], [892, 72], [942, 62]],
-    [[792, 128], [848, 118], [906, 134]],
-    // Silver-bearing mountains & Howling Mountain inland of New Viron
-    [[624, 434], [640, 466], [634, 504], [648, 536]],
-    // High Hills twin-peak ridge between Blanko and Soldo
-    [[776, 336], [820, 328], [866, 338], [912, 330]],
-    [[804, 368], [848, 362], [892, 374]],
-    // Snowy Hills winter escarpment east of Blanko Battlefield
-    [[744, 314], [786, 306], [824, 318]],
-    [[848, 418], [892, 410], [936, 424]],
-    // Highlands of Han ringing Gaon & feeding the Nadi cataracts
-    [[806, 580], [860, 570], [908, 586], [946, 578]],
-    [[898, 618], [928, 664], [914, 718], [938, 766]],
-    [[866, 782], [904, 796], [940, 786]],
-    // Whorl highlands toward Nabeanntan & East Pole
-    [[1288, 140], [1322, 132], [1348, 142]],
-    // Ancient Necropolis hills behind Urth's River Gyoll
-    [[1268, 254], [1314, 248], [1358, 258]],
-    // Green's dark-red cliff tablelands high above the cloud sea
-    [[1136, 858], [1192, 844], [1248, 858], [1306, 846], [1362, 862]],
-    [[1184, 908], [1246, 896], [1312, 912], [1366, 902]],
-    [[1324, 724], [1348, 774], [1338, 826]],
-  ],
-  hills: [
-    // Shadelow wooded river hills
-    [[136, 260], [178, 252], [212, 266]],
-    [[158, 384], [202, 374], [240, 390]],
-    // Main northern coastal bluffs & central-north uplands
-    [[542, 114], [596, 106], [642, 122]],
-    [[678, 174], [728, 164], [776, 180]],
-    [[788, 202], [844, 192], [896, 208]],
-    [[566, 258], [602, 248], [634, 260]],
-    // Rolling hills around Blanko, Inclito's farm & Soldo
-    [[668, 456], [708, 448], [744, 462]],
-    [[784, 514], [826, 504], [866, 520]],
-    [[662, 576], [702, 566], [746, 582]],
-    // Southern Nadi hills & Skany uplands
-    [[814, 864], [862, 854], [912, 870]],
-    [[856, 914], [902, 904], [942, 918]],
-    // Green northern jungle rises
-    [[1268, 434], [1318, 424], [1362, 440]],
-    [[1314, 562], [1352, 552], [1380, 568]],
-  ],
-  rivers: [
-    // Great River of Shadelow: main stem through Wichote to estuary
-    [[44, 314], [78, 320], [108, 326], [142, 336], [176, 344], [216, 352], [256, 344], [292, 336]],
-    // Great River of Shadelow: northern first & second upstream forks
-    [[56, 254], [104, 272], [146, 298], [176, 344]],
-    [[74, 290], [112, 308], [142, 336]],
-    // Cold mountain creek reaching The Land of Fires
-    [[146, 466], [194, 474], [238, 480], [282, 484]],
-    // Northern thaw stream feeding Frozen Marsh from Main's northern uplands
-    [[716, 178], [686, 214], [662, 252], [654, 282]],
-    // Coastal stream past Three Rivers into New Viron bay
-    [[654, 382], [618, 410], [590, 432], [564, 452]],
-    // Fast, dark, silent river cutting straight through Blanko Battlefield and Blanko to sea
-    [[752, 358], [726, 388], [712, 418], [708, 462], [710, 498], [674, 532], [628, 552], [584, 564]],
-    // Nadi River flowing south from Highlands of Han past Han, Gaon Front Line, Gaon, and estuary
-    [[918, 602], [886, 654], [862, 684], [846, 706], [834, 738], [822, 766], [794, 806], [766, 844], [734, 886], [704, 922]],
-    // Black River Gyoll cutting across the Red Sun Dream-Shore on Urth
-    [[1366, 270], [1302, 278], [1238, 272], [1178, 278], [1114, 274]],
-    // Green's Jungle River emerging from the obsidian sewer below City of the Inhumi
-    [[1144, 462], [1118, 494], [1088, 536], [1066, 574], [1038, 602], [1014, 616]],
-  ],
-  forests: [
-    // Shadelow northern flintwood forests (leaving a clear glade above for SHADELOW title)
-    [[54, 242], [108, 236], [164, 244], [198, 264], [176, 286], [192, 312], [152, 320], [116, 298], [76, 304], [44, 278]],
-    // Shadelow southern woods behind Land of Fires
-    [[96, 396], [148, 378], [204, 396], [234, 428], [202, 458], [164, 444], [132, 466], [92, 448], [106, 420]],
-    // Main northern pine woods inland of Dorp
-    [[544, 146], [588, 128], [634, 142], [648, 174], [618, 198], [584, 186], [552, 204], [528, 178]],
-    // Main coastal alpine timberland around Howling Mountain behind New Viron
-    [[602, 434], [644, 420], [672, 452], [658, 492], [674, 526], [638, 544], [608, 520], [592, 478]],
-    // Cugino's Forest stretching south of Blanko past Orphans' Forest Hovel
-    [[662, 594], [708, 574], [758, 588], [788, 624], [768, 666], [792, 706], [752, 736], [706, 718], [682, 740], [648, 702], [670, 658], [646, 626]],
-    // Lower Nadi forested river bluffs
-    [[716, 788], [762, 772], [798, 796], [774, 836], [796, 876], [760, 906], [724, 886], [734, 844], [704, 818]],
-    // Green's continuous sprawling equatorial liana-jungle canopy carved by river valley & clearings
-    [
-      [1082, 414], [1138, 390], [1204, 404], [1266, 392], [1316, 422], [1292, 466],
-      [1336, 514], [1296, 558], [1338, 612], [1312, 668], [1328, 718], [1274, 746],
-      [1304, 788], [1266, 826], [1198, 816], [1136, 834], [1078, 810], [1096, 764],
-      [1054, 728], [1082, 678], [1052, 636], [1098, 596], [1148, 566], [1198, 584],
-      [1218, 554], [1162, 538], [1114, 558], [1062, 524], [1088, 472],
-    ],
-    // Green's isolated southwestern river-bend rainforest grove
-    [[1036, 656], [1066, 646], [1082, 678], [1064, 712], [1032, 696]],
-  ],
-  marshes: [
-    // Frozen Marsh northwest of Blanko along the overland route to Dorp
-    [[602, 266], [638, 250], [678, 262], [696, 286], [676, 314], [636, 306], [604, 316], [588, 290]],
-    // Impassable marshy forest on Gaon Front Line's left flank
-    [[784, 694], [814, 682], [836, 698], [828, 724], [798, 728], [776, 712]],
-    // Green's mangrove estuary & flooded Qarya rice paddies
-    [[1014, 614], [1048, 602], [1072, 624], [1058, 650], [1024, 646]],
-    [[1184, 742], [1226, 728], [1262, 746], [1248, 774], [1204, 778], [1174, 762]],
-  ],
-};
-
-// Resting-plate roads & sea lanes so the static atlas plate communicates Blue's oceanic
-// voyages and Main's overland campaigns before any traveler is selected.
-const ROAD_GEOM = [
-  // Main's northern posting road: Dorp -> Roadside Inn -> Frozen Marsh -> Blanko
-  { kind: "road", points: [[484, 156], [518, 194], [552, 224], [602, 258], [654, 286], [684, 348], [712, 418], [710, 498]] },
-  // Grandecitta colonial campaign road: Blanko -> Battlefield -> High Hills -> Soldo -> Novella Citta / Olmo
-  { kind: "road", points: [[710, 498], [738, 464], [778, 396], [846, 356], [838, 258], [896, 214]] },
-  { kind: "road", points: [[838, 258], [876, 276], [906, 294]] },
-  // Inland trail from Gaon north through Orphans' woods & Cugino's Forest to Blanko
-  { kind: "road", points: [[822, 766], [786, 732], [748, 692], [734, 648], [728, 608], [744, 566], [766, 542], [710, 498]] },
-  // New Viron overland trade road to Three Rivers
-  { kind: "road", points: [[564, 456], [592, 434], [618, 410]] },
-  // Whorl approach road: Endroad -> Blood's Villa -> Old Viron
-  { kind: "road", points: [[1298, 102], [1238, 100], [1182, 106], [1182, 124], [1182, 142]] },
-  // Green's jungle causeway: Ruined Lander -> Qarya
-  { kind: "road", points: [[1124, 692], [1168, 728], [1224, 764]] },
-  // Coastal sea lane off Main: Dorp -> Beled -> Lizard Island -> New Viron -> Mucor's Rock
-  { kind: "sealane", points: [[484, 156], [448, 214], [462, 282], [484, 346], [502, 418], [564, 456], [526, 512], [504, 558]] },
-  // Great Ocean crossing (southern arc): New Viron -> Floating Green Plain -> Open Sea -> The Island -> Land of Fires -> Great River
-  { kind: "sealane", points: [[564, 456], [534, 588], [496, 694], [462, 766], [418, 692], [408, 604], [326, 644], [246, 672], [296, 578], [274, 482], [326, 412], [292, 336]] },
-  // Northern sea crossing: Dorp -> Great River of Shadelow
-  { kind: "sealane", points: [[484, 156], [412, 206], [358, 266], [292, 336]] },
-];
-
-// Engraved celestial horizon arcs inside Panel 1 dividing Orbital Whorl, Astral Urth, and Green.
-const CELESTIAL_BOUNDARIES = [
-  [[974, 218], [1175, 212], [1378, 218]],
-  [[972, 334], [1175, 328], [1380, 334]],
-];
-
-// ── 2. Visual Coordinates, Label Offsets & Zoom Tiers (Keyed by Semantic ID) ─
-// Open sea stretches render as dashed estimate anchors on active routes (no resting dot).
+// ── 1. Canonical Semantic Place Coordinates, Offsets & Zoom Tiers ────────────
+// River and sea-zone route anchors whose names already appear in places.titles sit in
+// ESTIMATE_AT so routes connect accurately while atlas/render/labels.js never draws a
+// duplicate zoomed label beside the italic water/river title.
 const ESTIMATE_AT = {
-  "becalmed-sea-off-main": [502, 418],
-  "open-sea-off-blue": [408, 604],
+  "becalmed-sea-off-main": [520, 396],
+  "open-sea-off-blue": [370, 536],
+  // Upstream above Wichote past the first river fork (On Blue's Waters Ch. 12–13).
+  "great-river-shadelow": [160, 408],
+  "nadi-river": [756, 774],
 };
 
-// All 42 named terrestrial, island, jungle, orbital, and astral stops.
-// Reserve major: true strictly for the 9 anchor capitals, ports, cities, and strongholds
-// so natural landmarks and farms keep authentic non-fortified emblems.
+// All visited stops. Resting anchors carry major: true (>= 14.8u crisp typography at rest);
+// natural/estimated landmarks use kind: "illustrated" with broken rings (no castles on weed mats!).
 const SETTLEMENT_LAYOUT = {
-  // Shadelow & Western Ocean
-  "pajarocu": { at: [108, 324], offset: [0, -14], kind: "city", major: true },
-  "wichote": { at: [216, 356], offset: [-10, 12] },
-  "great-river-shadelow": { at: [292, 336], offset: [10, -8], minZoom: 1.45 },
-  "land-of-fires": { at: [274, 482], offset: [-12, 12] },
-  "the-island": { at: [246, 672], offset: [24, 6], kind: "ruin" },
-  "the-pit-on-the-island": { at: [232, 682], offset: [-10, 10], minZoom: 1.5, kind: "ruin" },
-  "floating-green-plain": { at: [462, 766], offset: [14, -10] },
+  // Shadelow & Western Ocean (Blue)
+  "pajarocu": { at: [106, 398], offset: [0, -14], kind: "city", major: true },
+  "wichote": { at: [216, 420], offset: [0, 16], kind: "city", major: true },
+  "land-of-fires": { at: [264, 538], offset: [-12, 12], kind: "illustrated", major: true, estimatedRing: true, ringDot: true },
+  "the-island": { at: [262, 698], offset: [14, 14], kind: "ruin", major: true, estimatedRing: true, ringRadius: 9.2 },
+  "the-pit-on-the-island": { at: [230, 712], offset: [-10, 10], minZoom: 1.55, kind: "ruin" },
+  "floating-green-plain": { at: [456, 750], offset: [-14, 4], kind: "illustrated", major: true, estimatedRing: true, ringDot: true },
 
-  // Main's Seafront
-  "dorp": { at: [484, 156], offset: [-12, -4], kind: "port", major: true },
-  "roadside-inn-dorp": { at: [552, 224], offset: [10, -4], minZoom: 1.4 },
-  "lizard-island": { at: [484, 346], offset: [-18, -6], kind: "port", major: true },
-  "horns-paper-mill": { at: [472, 358], offset: [-10, 10], minZoom: 1.45 },
-  "new-viron": { at: [564, 456], offset: [12, -4], kind: "port", major: true },
-  "mucors-rock": { at: [504, 558], offset: [-10, 20] },
+  // Main's Seafront (Blue)
+  "dorp": { at: [494, 146], offset: [-12, -4], kind: "port", major: true },
+  "roadside-inn-dorp": { at: [570, 206], offset: [10, -4], minZoom: 1.5, kind: "town" },
+  "lizard-island": { at: [504, 326], offset: [-18, -8], kind: "port", major: true },
+  "horns-paper-mill": { at: [492, 342], offset: [-10, 10], minZoom: 1.55, kind: "town" },
+  "new-viron": { at: [564, 446], offset: [-12, 8], kind: "port", major: true },
+  "grand-manteion-new-viron": { at: [586, 444], offset: [10, 4], minZoom: 1.95, kind: "temple" },
+  "mucors-rock": { at: [498, 566], offset: [-14, -12], kind: "illustrated", major: true, estimatedRing: true, ringDot: true },
 
-  // Main's Interior: Blanko, Soldo, Frozen Marsh & Gaon
-  "frozen-marsh-cave": { at: [654, 286], offset: [10, -10] },
-  "soldo": { at: [838, 258], offset: [12, 4], kind: "fortress", major: true },
-  "neighbors-hilltop-altar": { at: [758, 336], offset: [-10, -8], minZoom: 1.4, kind: "temple" },
-  "high-hills-camp": { at: [846, 356], offset: [10, 4], minZoom: 1.4, kind: "camp" },
-  "favas-grave": { at: [778, 396], offset: [10, -4], minZoom: 1.45, kind: "cross" },
-  "blanko-battlefield": { at: [712, 418], offset: [-12, -6], kind: "battlefield" },
-  "snowy-hills-camp": { at: [848, 444], offset: [10, 4], minZoom: 1.4, kind: "camp" },
-  "blanko": { at: [710, 498], offset: [-12, 4], kind: "city", major: true },
-  "moras-palaestra": { at: [722, 492], offset: [10, -6], minZoom: 1.75, kind: "temple" },
-  "inclitos-farmhouse": { at: [766, 542], offset: [10, 6] },
-  "cuginos-forest-village": { at: [728, 608], offset: [-10, 6] },
-  "orphans-forest-hovel": { at: [748, 692], offset: [-10, 8], minZoom: 1.4, kind: "camp" },
-  "gaon-front-line": { at: [846, 706], offset: [10, -4], minZoom: 1.4, kind: "camp" },
-  "gaon": { at: [822, 766], offset: [12, 4], kind: "capital", major: true },
-  "nadi-river": { at: [766, 844], offset: [-12, 6], minZoom: 1.45 },
+  // Main's Interior: Frozen Marsh, Blanko, Soldo, High & Snowy Hills, Gaon & Nadi (Blue)
+  "frozen-marsh-cave": { at: [648, 266], offset: [10, -10], minZoom: 1.5, kind: "landmark" },
+  "soldo": { at: [842, 232], offset: [12, 4], kind: "fortress", major: true },
+  "high-hills-camp": { at: [746, 326], offset: [-10, -6], minZoom: 1.5, kind: "camp" },
+  "neighbors-hilltop-altar": { at: [778, 366], offset: [10, -6], minZoom: 1.6, kind: "temple" },
+  "blanko-battlefield": { at: [732, 408], offset: [-12, -4], kind: "battlefield", major: true },
+  "snowy-hills-camp": { at: [846, 422], offset: [10, 6], minZoom: 1.5, kind: "camp" },
+  "favas-grave": { at: [790, 424], offset: [10, 4], minZoom: 1.6, kind: "cross" },
+  "blanko": { at: [724, 502], offset: [12, 4], kind: "city", major: true },
+  "moras-palaestra": { at: [712, 514], offset: [-10, 8], minZoom: 1.8, kind: "temple" },
+  "inclitos-farmhouse": { at: [792, 538], offset: [10, 6], minZoom: 1.5, kind: "town" },
+  "cuginos-forest-village": { at: [738, 606], offset: [12, 4], minZoom: 1.5, kind: "town" },
+  "orphans-forest-hovel": { at: [768, 674], offset: [-10, 8], minZoom: 1.5, kind: "camp" },
+  "gaon": { at: [826, 738], offset: [12, 4], kind: "capital", major: true },
+  "gaon-front-line": { at: [834, 804], offset: [10, -4], minZoom: 1.5, kind: "camp" },
 
-  // Panel 1: Orbital Whorl & Astral Urth
-  "west-pole-whorl": { at: [996, 136], offset: [10, -14] },
-  "bloods-villa-whorl": { at: [1182, 106], offset: [-10, -4], minZoom: 1.5, kind: "ruin" },
-  "old-viron-whorl": { at: [1182, 142], offset: [14, 10], kind: "capital", major: true },
-  "ermines-whorl": { at: [1198, 148], offset: [10, 4], minZoom: 1.8 },
-  "endroad-whorl": { at: [1298, 102], offset: [-12, -8] },
-  "red-sun-dream-shore": { at: [1166, 272], offset: [12, 16], kind: "ruin" },
+  // Compact Bordered Inset 1: The Whorl (x: 978..1342, y: 34..186; cylinder y: 89..119)
+  "west-pole-whorl": { at: [1014, 104], offset: [8, -22], minZoom: 1.5, kind: "illustrated" },
+  "bloods-villa-whorl": { at: [1148, 86], offset: [-12, -10], minZoom: 1.6, kind: "ruin" },
+  "old-viron-whorl": { at: [1160, 117], offset: [0, 19], kind: "illustrated", major: true },
+  "ermines-whorl": { at: [1226, 112], offset: [10, 14], minZoom: 1.9, kind: "town" },
+  "endroad-whorl": { at: [1284, 96], offset: [-8, -24], minZoom: 1.5, kind: "town" },
 
-  // Panel 1: Green's Jungles & Tablelands
-  "city-of-the-inhumi": { at: [1144, 456], offset: [12, -6], kind: "ruin", major: true },
-  "inhumi-prison-pit": { at: [1130, 474], offset: [-10, 8], minZoom: 1.6, kind: "ruin" },
-  "greens-jungle-river": { at: [1088, 536], offset: [-10, -6], minZoom: 1.45 },
-  "inhumi-clearing": { at: [1236, 534], offset: [10, 4] },
-  "stagnant-jungle-pool": { at: [1284, 608], offset: [-10, 8], minZoom: 1.45 },
-  "ruined-lander-green": { at: [1124, 692], offset: [-12, -4], kind: "ruin" },
+  // Compact Bordered Inset 2: Urth — Red Sun Dream-Shore (x: 978..1342, y: 204..322)
+  "red-sun-dream-shore": { at: [1160, 286], offset: [0, 19], kind: "ruin", major: true },
+
+  // Sister World Green (x: 956..1400, y: 344..960)
+  "city-of-the-inhumi": { at: [1148, 466], offset: [12, -4], kind: "ruin", major: true },
+  "inhumi-prison-pit": { at: [1132, 488], offset: [-10, 8], minZoom: 1.6, kind: "ruin" },
+  "greens-jungle-river": { at: [1082, 548], offset: [-10, -6], minZoom: 1.5, kind: "landmark" },
+  "inhumi-clearing": { at: [1256, 548], offset: [10, 4], minZoom: 1.5, kind: "landmark" },
+  "stagnant-jungle-pool": { at: [1284, 646], offset: [-10, 8], minZoom: 1.6, kind: "landmark" },
+  "ruined-lander-green": { at: [1124, 692], offset: [12, 4], kind: "ruin", major: true, estimatedRing: true, ringRadius: 9.2 },
   "qarya-sinews-village": { at: [1224, 764], offset: [-12, 12], kind: "city", major: true },
-  "cliff-tower-green": { at: [1286, 868], offset: [-12, -8], kind: "ruin" },
+  "cliff-tower-green": { at: [1248, 864], offset: [-12, -4], kind: "ruin", major: true, estimatedRing: true, ringRadius: 9.2 },
 };
 
-// Zoom-gated local sub-sites (role === "detail") and mentioned colonial/Whorl places.
+// Zoom-gated local detail sub-sites & mentioned regional towns (explicit [x, y, minZoom, kind, ox?, oy?]).
 const DETAIL_LAYOUT = {
-  "tail-bay": [482, 370, 1.9, "landmark"],
-  "the-tor": [494, 342, 2.0, "landmark"],
-  "marrows-house": [574, 448, 1.9, "town"],
-  "new-viron-lander-site": [580, 470, 1.8, "ruin"],
-  "gyrfalcons-estate": [568, 490, 1.9, "fort"],
-  "conical-driftwood-hut": [508, 552, 1.9, "landmark"],
-  "salt-tarn-green-plain": [494, 774, 1.8, "landmark"],
-  "dry-cave-island": [246, 658, 1.9, "landmark"],
-  "he-pen-sheeps-camp": [214, 476, 1.8, "village"],
-  "the-bush-tavern": [116, 334, 2.0, "town"],
-  "downriver-berry-bank": [168, 342, 1.8, "landmark"],
-  "palace-of-the-rajan": [832, 756, 1.9, "fort"],
-  "gaon-market-square": [812, 776, 2.0, "town"],
-  "nadi-river-isle": [756, 858, 1.9, "landmark"],
-  "attenos-stationery-shop": [702, 506, 2.0, "town"],
-  "blanko-earthworks": [722, 424, 1.9, "battlefield"],
-  "palace-of-justice-dorp": [494, 162, 1.9, "fort"],
-  "obsidian-sewer-green": [1152, 478, 2.0, "ruin"],
-  "qarya-gate-well": [1212, 754, 1.9, "fort"],
-  // Mentioned regional towns & orbital landmarks
-  "three-rivers": [618, 410, 1.6, "town"],
-  "urbasecundus": [624, 520, 1.7, "town"],
-  "beled": [508, 256, 1.5, "port"],
-  "howling-mountain": [636, 466, 1.6, "landmark"],
-  "han": [886, 654, 1.55, "town"],
-  "skany": [898, 844, 1.6, "town"],
-  "olmo": [896, 214, 1.6, "town"],
-  "novella-citta": [906, 294, 1.6, "town"],
-  "poliso": [854, 514, 1.6, "town"],
-  "mura": [166, 212, 1.7, "port"],
-  "grandecitta": [1082, 114, 1.75, "town"],
-  "trivigaunte": [1174, 190, 1.75, "town"],
-  "mainframe": [1358, 136, 1.75, "station"],
-  "nabeanntan": [1264, 168, 1.85, "village"],
+  "tail-bay": [504, 370, 2.0, "landmark"],
+  "the-tor": [498, 326, 2.0, "landmark"],
+  "marrows-house": [580, 428, 2.0, "town"],
+  "new-viron-lander-site": [594, 466, 1.9, "ruin"],
+  "gyrfalcons-estate": [574, 480, 1.9, "fort"],
+  "conical-driftwood-hut": [504, 558, 2.0, "landmark"],
+  "salt-tarn-green-plain": [500, 758, 1.9, "landmark", 8, 3],
+  "dry-cave-island": [248, 686, 2.0, "landmark"],
+  "he-pen-sheeps-camp": [182, 514, 1.9, "village", -7, -4],
+  "the-bush-tavern": [92, 426, 2.0, "town", -8, 6],
+  "downriver-berry-bank": [176, 434, 1.95, "landmark", 0, 10],
+  "palace-of-the-rajan": [836, 728, 2.0, "fort"],
+  "gaon-market-square": [816, 748, 2.0, "town"],
+  "nadi-river-isle": [738, 804, 1.9, "landmark", 8, 6],
+  "attenos-stationery-shop": [716, 510, 2.0, "town"],
+  "blanko-earthworks": [728, 442, 1.9, "battlefield"],
+  "palace-of-justice-dorp": [506, 152, 2.0, "fort"],
+  "obsidian-sewer-green": [1158, 492, 2.0, "ruin"],
+  "qarya-gate-well": [1214, 748, 2.0, "fort"],
+  // Mentioned regional towns & orbital landmarks (all Whorl labels strictly inside x: 984..1336)
+  "three-rivers": [624, 398, 1.65, "town"],
+  "urbasecundus": [636, 524, 1.7, "town"],
+  "beled": [520, 248, 1.55, "port"],
+  "howling-mountain": [638, 474, 1.65, "landmark"],
+  "han": [842, 862, 1.55, "town"],
+  "skany": [896, 814, 1.65, "town"],
+  "olmo": [896, 192, 1.6, "town"],
+  "novella-citta": [906, 268, 1.6, "town"],
+  "poliso": [864, 520, 1.65, "town"],
+  "mura": [168, 224, 1.7, "port"],
+  "grandecitta": [1052, 162, 1.85, "town", 7, 3],
+  "blue-green-trivigaunte": [1142, 164, 1.85, "town", 7, 3],
+  "mainframe": [1284, 138, 1.85, "station", 7, 3],
+  "nabeanntan": [1234, 162, 1.9, "village", 7, 3],
 };
 
-// Region zoom frames keyed by canonical region_id (strictly respecting PANEL_X = 960).
-const REGION_BOX = {
-  "reg-lizard-new-viron": [426, 240, 238, 360],
-  "reg-shadelow-pajarocu": [16, 180, 344, 560],
-  "reg-blanko-soldo-hills": [620, 196, 332, 444],
-  "reg-dorp-gaon-nadi": [438, 114, 514, 826],
-  "reg-southern-sea-mother": [204, 434, 388, 466],
-  "reg-green-jungles-crossings": [964, 16, 422, 928],
-};
-
-// Cohesive cartographic route tint palette keyed by canonical traveler_id.
-const ROUTE_TINT = {
-  "horn-silkhorn": "#25557c",
-  "silkhorn": "#25557c",
-  "sinew": "#9c432e",
-  "seawrack": "#2c7b68",
-  "krait": "#5c2838",
-  "babbie": "#8b5e34",
-  "nettle": "#6c5385",
-  "oreb": "#3d4a54",
-  "fava": "#a64a6a",
-  "general-inclito": "#4e6e48",
-  "mora": "#b37e2c",
-  "duko-rigoglio": "#7c2946",
-  "hide": "#347888",
-  "jahlee": "#723254",
-  "pig": "#8c6b3f",
-  "hoof": "#426f8e",
-  "daisy": "#8a7048",
-};
-
-// Pure visual polyline bend waypoints for canonical connections in sources/solar-cycle/geography.json.
-const PASSAGE_VIA = {
-  "conn-lizard-becalmed": [[494, 386]],
-  "conn-becalmed-new-viron": [[534, 442]],
-  "conn-lizard-new-viron": [[514, 396], [538, 432]],
-  "conn-new-viron-mucor": [[528, 506]],
-  "conn-mucor-lizard": [[472, 474], [468, 404]],
-  "conn-new-viron-green-plain": [[532, 578], [494, 688]],
-  "conn-green-plain-open-sea": [[426, 688]],
-  "conn-lizard-open-sea-sinew": [[444, 468]],
-  "conn-open-sea-the-island": [[332, 646]],
-  "conn-the-island-land-of-fires": [[292, 576]],
-  "conn-land-of-fires-great-river": [[324, 412]],
-  "conn-dorp-new-viron": [[444, 232], [452, 344], [504, 424]],
-  "conn-new-viron-open-sea-yawl": [[488, 528]],
-  "conn-new-viron-pajarocu-seanettle": [[446, 424], [326, 362], [214, 346]],
-  "conn-great-river-wichote": [[256, 344]],
-  "conn-wichote-pajarocu": [[166, 342]],
-  "conn-open-sea-wichote-sinew": [[358, 468], [308, 354]],
-  "conn-gaon-nadi-escape": [[794, 806]],
-  "conn-lizard-mill": [[478, 352]],
-  "conn-island-pit": [[238, 678]],
-  "conn-gaon-front-line": [[834, 738]],
-  "conn-nadi-orphans": [[748, 768]],
-  "conn-orphans-cugino": [[728, 648]],
-  "conn-cugino-blanko": [[708, 554]],
-  "conn-blanko-inclito": [[740, 522]],
-  "conn-blanko-palaestra": [[716, 495]],
-  "conn-inclito-high-hills": [[814, 456]],
-  "conn-high-hills-snowy-camp": [[852, 402]],
-  "conn-high-hills-soldo": [[844, 306]],
-  "conn-snowy-camp-blanko": [[782, 474]],
-  "conn-blanko-battlefield-road": [[712, 458]],
-  "conn-battlefield-hilltop-altar": [[734, 374]],
-  "conn-hilltop-altar-favas-grave": [[772, 368]],
-  "conn-favas-grave-battlefield": [[746, 412]],
-  "conn-frozen-marsh-roadside-inn": [[604, 256]],
-  "conn-roadside-inn-dorp": [[518, 192]],
-  "conn-inhumi-city-clearing": [[1192, 494]],
-  "conn-clearing-ruined-lander": [[1184, 616]],
-  "conn-ruined-lander-qarya": [[1172, 728]],
-  "conn-bg-endroad-bloods-villa": [[1246, 98]],
-  "conn-bloods-villa-old-viron": [[1170, 124]],
-  "conn-old-viron-ermines": [[1174, 145]],
-  "conn-krait-open-sea-new-viron": [[478, 514]],
-  "conn-krait-new-viron-lizard-pit": [[524, 398]],
-  "conn-krait-lizard-pit": [[374, 502]],
-  "conn-krait-wichote-pajarocu": [[162, 330]],
-  "conn-fava-inclito-soldo": [[822, 404]],
-  "conn-oreb-dorp-lizard": [[474, 252]],
-  "conn-green-blue-conjunction": [[986, 612]],
-  "conn-whorl-new-viron-exodus": [[884, 294]],
-  "conn-pajarocu-inhumi-city-lander": [[628, 344]],
-};
-
-// Connections whose break_reason also governs adjacent walked cross-world dream/lander hops
-// where itineraries.json omits an intermediate stop (reuses canonical source text verbatim).
-const SUPPLEMENTAL_BREAK_ALIAS = {
-  "ruined-lander-green||cuginos-forest-village": "conn-ruined-lander-to-endroad-transfer",
-  "moras-palaestra||stagnant-jungle-pool": "conn-inclito-to-jungle-pool-dream",
-  "stagnant-jungle-pool||high-hills-camp": "conn-inclito-to-jungle-pool-dream",
-  "red-sun-dream-shore||frozen-marsh-cave": "conn-battlefield-to-urth-dream",
-  "qarya-sinews-village||roadside-inn-dorp": "conn-marsh-to-qarya-dream",
-  "soldo||stagnant-jungle-pool": "conn-inclito-to-jungle-pool-dream",
-  "stagnant-jungle-pool||snowy-hills-camp": "conn-snowy-camp-to-green-pit-dream",
-  "city-of-the-inhumi||favas-grave": "conn-snowy-camp-to-green-pit-dream",
-  "stagnant-jungle-pool||soldo": "conn-green-pit-to-soldo-dream",
-  "red-sun-dream-shore||soldo": "conn-battlefield-to-urth-dream",
-  "favas-grave||red-sun-dream-shore": "conn-battlefield-to-urth-dream",
-  "red-sun-dream-shore||mucors-rock": "conn-new-viron-to-urth-dream",
-  "west-pole-whorl||roadside-inn-dorp": "conn-west-pole-gaon-lander",
-  "mucors-rock||red-sun-dream-shore": "conn-open-sea-to-urth-dream",
-  "greens-jungle-river||moras-palaestra": "conn-inclito-to-jungle-pool-dream",
-};
-
-// Pure visual via curves for walked same-world legs missing explicit entries in geography.json.
-const SUPPLEMENTAL_VIA = {
-  "horns-paper-mill||becalmed-sea-off-main": { mode: "sea", via: [[484, 392]] },
-  "land-of-fires||wichote": { mode: "sea", via: [[322, 412], [274, 348]] },
-  "great-river-shadelow||pajarocu": { mode: "river", via: [[216, 350], [156, 338]] },
-  "gaon-front-line||nadi-river": { mode: "river", via: [[824, 766], [794, 808]] },
-  "open-sea-off-blue||the-pit-on-the-island": { mode: "sea", via: [[322, 648]] },
-  "the-pit-on-the-island||land-of-fires": { mode: "sea", via: [[284, 578]] },
-  "land-of-fires||pajarocu": { mode: "river", via: [[318, 412], [236, 350], [164, 338]] },
-  "inhumi-prison-pit||city-of-the-inhumi": { mode: "land", via: [[1138, 464]] },
-  "city-of-the-inhumi||greens-jungle-river": { mode: "river", via: [[1116, 496]] },
-  "greens-jungle-river||inhumi-clearing": { mode: "land", via: [[1162, 542]] },
-  "inclitos-farmhouse||moras-palaestra": { mode: "land", via: [[744, 518]] },
-  "moras-palaestra||inclitos-farmhouse": { mode: "land", via: [[744, 518]] },
-  "soldo||blanko": { mode: "land", via: [[806, 366], [752, 444]] },
-  "inclitos-farmhouse||snowy-hills-camp": { mode: "land", via: [[814, 494]] },
-  "high-hills-camp||blanko-battlefield": { mode: "land", via: [[778, 390]] },
-  "soldo||blanko-battlefield": { mode: "land", via: [[796, 338], [754, 384]] },
-  "blanko-battlefield||favas-grave": { mode: "land", via: [[746, 404]] },
-  "lizard-island||blanko": { mode: "land", via: [[574, 418], [648, 468]] },
-  "nadi-river||blanko-battlefield": { mode: "air", via: [[742, 632]] },
-  "gaon||frozen-marsh-cave": { mode: "land", via: [[732, 616], [684, 448]] },
-  "horns-paper-mill||new-viron": { mode: "sea", via: [[506, 416]] },
-  "new-viron||horns-paper-mill": { mode: "sea", via: [[512, 412]] },
-  "lizard-island||mucors-rock": { mode: "air", via: [[490, 456]] },
-};
-
-// Pure visual title placements referencing semantic names/aliases from sources/solar-cycle/.
-function buildTitles(byPlaceId, byRegionId, theater, manifest, booksByWorkId) {
-  const [, greenName] = theater.name.split(/\s*&\s*/);
-  const whorlSheet = manifest.sheets.find((s) => s.sheet_id === "solar-whorl");
-  const shadelowName = byRegionId.get("reg-shadelow-pajarocu").name.split(",")[0].trim();
-  const mainName = byPlaceId.get("becalmed-sea-off-main").name.split(/\s+off\s+/)[1].trim();
-  const bluesSea = byPlaceId.get("open-sea-off-blue").aliases?.[0] || byPlaceId.get("open-sea-off-blue").name;
-  const riverNadi = byPlaceId.get("nadi-river").aliases?.[0] || byPlaceId.get("nadi-river").name;
-  const highlandsHan = byPlaceId.get("highlands-of-han").name;
-  const highHills = byPlaceId.get("high-hills-camp").aliases?.[1] || byPlaceId.get("high-hills-camp").aliases?.[0] || byPlaceId.get("high-hills-camp").name.replace(/\s+Forward Camp$/i, "");
-  const snowyHills = byPlaceId.get("snowy-hills-camp").aliases?.[1] || byPlaceId.get("snowy-hills-camp").aliases?.[0] || byPlaceId.get("snowy-hills-camp").name.replace(/\s+Mercenary Camp$/i, "");
-  const cuginosForest = byPlaceId.get("cuginos-forest-village").aliases?.[1] || byPlaceId.get("cuginos-forest-village").name.split(/\s*&\s*/)[0];
-  const underseaMother = byPlaceId.get("undersea-realm-mother").name;
-  const bigRiverShadelow = byPlaceId.get("great-river-shadelow").aliases?.[0] || byPlaceId.get("great-river-shadelow").name;
-  const urthName = byPlaceId.get("red-sun-dream-shore").aliases?.[0] || byPlaceId.get("red-sun-dream-shore").name;
-  const greenJungles = booksByWorkId.get("in-greens-jungles").title.replace(/^In\s+/i, "");
-  const greenTablelands = byPlaceId.get("cliff-tower-green").aliases?.[1] || byPlaceId.get("cliff-tower-green").aliases?.[0] || byPlaceId.get("cliff-tower-green").name;
-
-  return {
-    [shadelowName]: [126, 232, 0, 18],
-    [mainName]: [690, 94, 0, 22],
-    [bluesSea]: [356, 588, -16, 21, "sea"],
-    [bigRiverShadelow]: [248, 326, -8, 10, "river"],
-    [highHills]: [858, 310, 3, 12, "range"],
-    [snowyHills]: [890, 444, 6, 11, "range"],
-    [cuginosForest]: [676, 662, -8, 11, "forest"],
-    [highlandsHan]: [874, 550, 4, 12, "range"],
-    [riverNadi]: [786, 818, -50, 11, "river"],
-    [underseaMother]: [478, 848, -2, 11, "sea"],
-    [whorlSheet.name]: [1174, 48, 0, 16],
-    [urthName]: [1038, 282, 0, 15],
-    [greenName]: [1038, 388, 0, 21],
-    [greenJungles]: [1278, 668, -10, 14, "forest"],
-    [greenTablelands]: [1172, 886, -8, 12, "range"],
-  };
+function allPlaceCoords() {
+  const out = {};
+  for (const [id, at] of Object.entries(ESTIMATE_AT)) out[id] = at;
+  for (const [id, cfg] of Object.entries(SETTLEMENT_LAYOUT)) out[id] = cfg.at;
+  for (const [id, tup] of Object.entries(DETAIL_LAYOUT)) out[id] = [tup[0], tup[1]];
+  return out;
 }
 
-function buildSpec() {
-  const { group, sheet } = getSheet(SHEET_ID);
-  const theater = group.byId.theaters.get("blue-green");
-  const scopedPlaces = scopeFilter(group.geography.places, sheet.scope.place_ids);
-  const byPlaceId = new Map(scopedPlaces.map((p) => [p.id, p]));
-  const byPlaceName = new Map(scopedPlaces.map((p) => [p.name, p]));
-  const scopedRegions = scopeFilter(group.geography.regions, sheet.scope.region_ids);
-  const byRegionId = new Map(scopedRegions.map((r) => [r.id, r]));
+const WHORL_IDS = new Set(["west-pole-whorl", "bloods-villa-whorl", "old-viron-whorl", "ermines-whorl", "endroad-whorl", "grandecitta", "blue-green-trivigaunte", "mainframe", "nabeanntan"]);
+const URTH_IDS = new Set(["red-sun-dream-shore"]);
+const GREEN_IDS = new Set(["city-of-the-inhumi", "inhumi-prison-pit", "greens-jungle-river", "inhumi-clearing", "stagnant-jungle-pool", "ruined-lander-green", "qarya-sinews-village", "cliff-tower-green", "obsidian-sewer-green", "qarya-gate-well"]);
+function realmOf(id) {
+  if (WHORL_IDS.has(id)) return "whorl";
+  if (URTH_IDS.has(id)) return "urth";
+  if (GREEN_IDS.has(id)) return "green";
+  return "blue";
+}
 
-  const scopedConns = scopeFilter(group.geography.connections, sheet.scope.connection_ids);
+const REGION_BOX = {
+  "reg-lizard-new-viron": [430, 250, 240, 356],
+  "reg-shadelow-pajarocu": [16, 200, 340, 560],
+  "reg-blanko-soldo-hills": [624, 184, 324, 444],
+  "reg-dorp-gaon-nadi": [442, 114, 506, 826],
+  "reg-southern-sea-mother": [186, 480, 396, 434],
+  "reg-green-jungles-crossings": [960, 18, 424, 924],
+};
+
+const ROUTE_TINT = {
+  "horn-silkhorn": "#204e78",
+  "silkhorn": "#204e78",
+  "sinew": "#a0422b",
+  "seawrack": "#247362",
+  "krait": "#5f2639",
+  "babbie": "#8b5d32",
+  "nettle": "#684d85",
+  "oreb": "#3b4954",
+  "fava": "#a64566",
+  "general-inclito": "#466942",
+  "mora": "#b07b28",
+  "duko-rigoglio": "#7c2644",
+  "hide": "#2c7484",
+  "jahlee": "#732e54",
+  "pig": "#8a6738",
+  "hoof": "#3a698a",
+  "daisy": "#8c6e42",
+  "bg-blues-waters": "#1a4a72",
+  "bg-greens-jungles": "#266844",
+  "bg-return-home": "#7a3048",
+  "horns-voyage": "#204e78",
+  "lizard-household": "#5a4b7d",
+  "mothers-waters": "#1e6e5e",
+  "inhumi-of-green": "#6d2948",
+  "blanko-and-soldo": "#4b693d",
+};
+
+function sliceAlongRoads(roads, a, b) {
+  const landRoads = roads.filter((r) => r.kind !== "sealane");
+  for (const r of landRoads) {
+    const pts = r.points;
+    let ia = -1, ib = -1, da = Infinity, db = Infinity;
+    for (let i = 0; i < pts.length; i++) {
+      const d1 = dist(pts[i], a), d2 = dist(pts[i], b);
+      if (d1 < da) { da = d1; ia = i; }
+      if (d2 < db) { db = d2; ib = i; }
+    }
+    if (da <= 8 && db <= 8 && ia !== ib) {
+      const step = ia < ib ? 1 : -1;
+      const mid = [];
+      for (let i = ia + step; i !== ib; i += step) mid.push(pts[i]);
+      return mid;
+    }
+  }
+  return null;
+}
+
+// Explicit coast-rounding sea, river, air, and overland bends (zero ship-over-land, zero land-over-water!).
+const EXPLICIT_VIA = {
+  // Blue coastal & open-sea passages (strictly clearing Lizard Island's Tail peninsula!)
+  "lizard-island||becalmed-sea-off-main": { mode: "sea", via: [[538, 340], [538, 378]] },
+  "horns-paper-mill||becalmed-sea-off-main": { mode: "sea", via: [[470, 368], [486, 396]] },
+  "becalmed-sea-off-main||new-viron": { mode: "sea", via: [[542, 424]] },
+  "lizard-island||new-viron": { mode: "sea", via: [[538, 340], [540, 384], [546, 424]] },
+  "new-viron||lizard-island": { mode: "sea", via: [[546, 424], [540, 384], [538, 340]] },
+  "lizard-island||grand-manteion-new-viron": { mode: "sea", via: [[538, 340], [540, 384], [548, 428], [564, 446]] },
+  "new-viron||grand-manteion-new-viron": { mode: "land", via: [[575, 445]] },
+  "grand-manteion-new-viron||new-viron": { mode: "land", via: [[575, 445]] },
+  "grand-manteion-new-viron||new-viron#tour": { mode: "land", via: [[575, 445]] },
+  "horns-paper-mill||new-viron": { mode: "sea", via: [[472, 376], [516, 412]] },
+  "new-viron||horns-paper-mill": { mode: "sea", via: [[516, 412], [472, 376]] },
+  "new-viron||mucors-rock": { mode: "sea", via: [[528, 504]] },
+  "mucors-rock||lizard-island": { mode: "sea", via: [[466, 458], [464, 384]] },
+  "lizard-island||mucors-rock": { mode: "air", via: [[488, 446]] },
+  "new-viron||floating-green-plain": { mode: "sea", via: [[534, 578], [496, 676]] },
+  "floating-green-plain||open-sea-off-blue": { mode: "sea", via: [[442, 652], [414, 562]] },
+  "lizard-island||open-sea-off-blue": { mode: "sea", via: [[428, 466]] },
+  "open-sea-off-blue||the-island": { mode: "sea", via: [[328, 562], [320, 648], [304, 702]] },
+  "open-sea-off-blue||the-pit-on-the-island": { mode: "sea", via: [[328, 566], [318, 668], [286, 744], [234, 742]] },
+  "the-island||land-of-fires": { mode: "sea", via: [[302, 690], [332, 620], [314, 554]] },
+  "the-pit-on-the-island||land-of-fires": { mode: "sea", via: [[228, 744], [298, 742], [326, 646], [312, 558]] },
+  "land-of-fires||great-river-shadelow": { mode: "river", via: [[332, 476], [292, 410], [254, 416], [192, 414]] },
+  // Legs entering Shadelow's Great River upriver to Wichote & Pajarocu use mode: "river".
+  "land-of-fires||wichote": { mode: "river", via: [[332, 476], [294, 412], [256, 418]] },
+  "land-of-fires||pajarocu": { mode: "river", via: [[332, 476], [294, 412], [216, 420], [160, 408]] },
+  "open-sea-off-blue||wichote": { mode: "river", via: [[342, 488], [296, 412], [256, 418]] },
+  "dorp||new-viron": { mode: "sea", via: [[448, 212], [456, 326], [506, 412]] },
+  "new-viron||open-sea-off-blue": { mode: "sea", via: [[456, 526]] },
+  "new-viron||pajarocu": { mode: "river", via: [[454, 436], [358, 418], [292, 410], [216, 420], [160, 408]] },
+  "dorp||lizard-island": { mode: "sea", via: [[456, 232]] },
+  "lizard-island||dorp": { mode: "sea", via: [[456, 232]] },
+  // Shadelow river legs (monotonically upstream: Wichote -> Great River of Shadelow -> Pajarocu)
+  "wichote||great-river-shadelow": { mode: "river", via: [[188, 412]] },
+  "great-river-shadelow||wichote": { mode: "river", via: [[188, 412]] },
+  "great-river-shadelow||pajarocu": { mode: "river", via: [[134, 404]] },
+  "wichote||pajarocu": { mode: "river", via: [[160, 408]] },
+  // Tour coastal/river legs on Blue
+  "lizard-island||mucors-rock#tour": { mode: "sea", via: [[462, 376], [462, 468]] },
+  "mucors-rock||the-island#tour": { mode: "sea", via: [[402, 646], [326, 682]] },
+  "the-island||pajarocu#tour": { mode: "river", via: [[322, 616], [334, 474], [292, 410], [216, 420]] },
+  // Main river & overland legs not on a single road segment
+  "gaon||gaon-front-line": { mode: "land", via: [[832, 772]] },
+  "gaon-front-line||nadi-river": { mode: "river", via: [[826, 738], [790, 750]] },
+  "gaon||nadi-river": { mode: "river", via: [[790, 750]] },
+  "nadi-river||orphans-forest-hovel": { mode: "land", via: [[760, 722]] },
+  "lizard-island||horns-paper-mill": { mode: "land", via: [[498, 334]] },
+  "the-island||the-pit-on-the-island": { mode: "land", via: [[236, 706]] },
+  "blanko||moras-palaestra": { mode: "land", via: [[718, 508]] },
+  "inclitos-farmhouse||moras-palaestra": { mode: "land", via: [[752, 528]] },
+  "moras-palaestra||inclitos-farmhouse": { mode: "land", via: [[752, 528]] },
+  "inclitos-farmhouse||high-hills-camp": { mode: "land", via: [[778, 434]] },
+  "inclitos-farmhouse||snowy-hills-camp": { mode: "land", via: [[826, 474]] },
+  "high-hills-camp||snowy-hills-camp": { mode: "land", via: [[802, 366]] },
+  "snowy-hills-camp||blanko": { mode: "land", via: [[788, 462]] },
+  "snowy-hills-camp||high-hills-camp": { mode: "land", via: [[802, 366]] },
+  "blanko-battlefield||neighbors-hilltop-altar": { mode: "land", via: [[756, 386]] },
+  "neighbors-hilltop-altar||favas-grave": { mode: "land", via: [[786, 396]] },
+  "favas-grave||blanko-battlefield": { mode: "land", via: [[760, 418]] },
+  "blanko-battlefield||favas-grave": { mode: "land", via: [[760, 418]] },
+  "soldo||blanko": { mode: "land", via: [[808, 260], [774, 294], [746, 326], [740, 366], [732, 408], [728, 442]] },
+  "soldo||blanko-battlefield": { mode: "land", via: [[808, 260], [774, 294], [746, 326], [740, 366]] },
+  "nadi-river||blanko-battlefield": { mode: "air", via: [[746, 594]] },
+  "frozen-marsh-cave||blanko-battlefield": { mode: "land", via: [[682, 316], [712, 364]] },
+  // Krait, Fava, Oreb air legs
+  "open-sea-off-blue||new-viron#air": { mode: "air", via: [[476, 488]] },
+  "new-viron||lizard-island#air": { mode: "air", via: [[534, 386]] },
+  "lizard-island||the-pit-on-the-island#air": { mode: "air", via: [[376, 514]] },
+  "wichote||pajarocu#air": { mode: "air", via: [[162, 396]] },
+  "inclitos-farmhouse||soldo#air": { mode: "air", via: [[828, 384]] },
+  "dorp||lizard-island#air": { mode: "air", via: [[496, 236]] },
+  "lizard-island||dorp#air": { mode: "air", via: [[496, 236]] },
+  // Green local legs
+  "inhumi-prison-pit||city-of-the-inhumi": { mode: "land", via: [[1140, 476]] },
+  "city-of-the-inhumi||greens-jungle-river": { mode: "river", via: [[1116, 506]] },
+  "greens-jungle-river||inhumi-clearing": { mode: "land", via: [[1168, 554]] },
+  // Whorl framed-inset internal legs (mode: "air" inside framed orbital inset, arched off hull lines!)
+  "endroad-whorl||bloods-villa-whorl": { mode: "air", via: [[1216, 73]] },
+  "bloods-villa-whorl||old-viron-whorl": { mode: "air", via: [[1142, 104]] },
+  "old-viron-whorl||ermines-whorl": { mode: "air", via: [[1192, 106]] },
+  "ermines-whorl||old-viron-whorl": { mode: "air", via: [[1192, 106]] },
+};
+
+const BREAK_MAP = {
+  "lizard-island||blanko": { capKey: "break-hide-lizard-blanko" },
+  "gaon||frozen-marsh-cave": { capKey: "break-gaon-frozen-marsh" },
+  "open-sea-off-blue||roadside-inn-dorp": { capKey: "break-oreb-sea-inn" },
+  "ruined-lander-green||cuginos-forest-village": { capKey: "break-silkhorn-lander-cugino" },
+  "moras-palaestra||stagnant-jungle-pool": { capKey: "break-palaestra-pool" },
+  "stagnant-jungle-pool||high-hills-camp": { capKey: "break-pool-high-hills" },
+  "stagnant-jungle-pool||inclitos-farmhouse": { conn: "conn-inclito-to-jungle-pool-dream" },
+  "stagnant-jungle-pool||soldo": { capKey: "break-fava-pool-soldo" },
+  "soldo||stagnant-jungle-pool": { capKey: "break-fava-pool-soldo" },
+  "stagnant-jungle-pool||snowy-hills-camp": { conn: "conn-snowy-camp-to-green-pit-dream" },
+  "city-of-the-inhumi||favas-grave": { capKey: "break-fava-city-grave" },
+  "red-sun-dream-shore||frozen-marsh-cave": { capKey: "break-urth-frozen-marsh" },
+  "red-sun-dream-shore||soldo": { capKey: "break-rigoglio-urth-soldo" },
+  "favas-grave||red-sun-dream-shore": { conn: "conn-battlefield-to-urth-dream" },
+  "red-sun-dream-shore||mucors-rock": { conn: "conn-new-viron-to-urth-dream" },
+  "mucors-rock||red-sun-dream-shore": { conn: "conn-open-sea-to-urth-dream" },
+  "qarya-sinews-village||roadside-inn-dorp": { capKey: "break-qarya-roadside-inn" },
+  "greens-jungle-river||moras-palaestra": { capKey: "break-fava-green-palaestra" },
+  "west-pole-whorl||open-sea-off-blue": { capKey: "break-oreb-west-pole-sea" },
+  "west-pole-whorl||roadside-inn-dorp": { capKey: "break-oreb-west-pole-sea" },
+  "dorp||red-sun-dream-shore": { capKey: "break-jahlee-dorp-urth" },
+  "red-sun-dream-shore||new-viron": { conn: "conn-new-viron-to-urth-dream" },
+};
+
+const TOUR_STOP_PLACE = {
+  "bg-ss1/lizard": "lizard-island",
+  "bg-ss1/mucor": "mucors-rock",
+  "bg-ss1/pit": "the-island",
+  "bg-ss1/pajarocu": "pajarocu",
+  "bg-ss1/gaon": "gaon",
+  "bg-ss2/green": "city-of-the-inhumi",
+  "bg-ss2/blanko": "blanko",
+  "bg-ss2/dream": "red-sun-dream-shore",
+  "bg-ss3/dorp": "dorp",
+  "bg-ss3/lizard": "lizard-island",
+  "bg-ss3/urth": "red-sun-dream-shore",
+  "bg-ss3/wedding": "grand-manteion-new-viron",
+  "bg-ss3/afterword": "new-viron",
+};
+
+// Source-backed label & narrative-note polish keys (in sheets/solar-blue-green.json wording.captions)
+// replacing mid-phrase truncations and raw Return-to-the-Whorl itinerary stub lines.
+const VISIT_LABEL_KEYS = {
+  "horn-ss1/land-of-fires": "visit-land-of-fires",
+  "jahlee-ss2/nadi-airspace": "visit-jahlee-nadi",
+  "silkhorn/ch05-roadside-inn-dorp": "vl-sh-inn",
+  "silkhorn/ch05-beroep-and-aanvagens-house-dorp": "vl-sh-aanvagen",
+  "silkhorn/ch09-beroep-and-aanvagens-house-dorp": "vl-sh-aanvagen2",
+  "silkhorn/ch11-open-sea-off-blue": "vl-sh-sea1",
+  "silkhorn/ch13-new-viron-sandy-field": "vl-sh-sandy",
+  "silkhorn/ch13-marrows-house": "vl-sh-marrow",
+  "silkhorn/ch13-open-sea-off-blue": "vl-sh-sea2",
+  "silkhorn/ch15-mucors-rock-tiny-harbor": "vl-sh-mucor",
+  "silkhorn/ch15-horns-log-house": "vl-sh-loghouse",
+  "silkhorn/ch17-uncle-calfs-house-new-viron": "vl-sh-calf",
+  "silkhorn/ch19-capsicums-house-new-viron": "vl-sh-capsicum",
+  "silkhorn/ch20-grand-manteion-new-viron": "vl-sh-manteion",
+  "hoof/ch13-new-viron-sandy-field": "vl-hoof-sandy",
+  "hoof/ch17-uncle-calfs-house-new-viron": "vl-hoof-calf",
+  "hoof/ch19-capsicums-house-new-viron": "vl-hoof-capsicum",
+  "hoof/afterword-lizard-island": "vl-hoof-after",
+  "hide/ch15-mucors-rock-tiny-harbor": "vl-hide-mucor",
+  "hide/ch19-new-viron": "vl-hide-nv",
+  "hide/afterword-lizard-island": "vl-hide-after",
+  "jahlee/ch13-new-viron-sandy-field": "vl-jahlee-sandy",
+  "jahlee/ch15-mucors-rock-tiny-harbor": "vl-jahlee-mucor",
+  "oreb/ch01-open-sea-off-blue": "vl-oreb-sea",
+  "oreb/ch05-beroep-and-aanvagens-house-dorp": "vl-oreb-aanvagen",
+  "oreb/ch13-new-viron": "vl-oreb-nv1",
+  "oreb/ch15-horns-paper-mill": "vl-oreb-mill",
+  "oreb/ch17-new-viron": "vl-oreb-nv2",
+  "oreb/ch19-capsicums-house-new-viron": "vl-oreb-capsicum",
+  "oreb/ch20-grand-manteion-new-viron": "vl-oreb-manteion",
+  "hoof/ch20-grand-manteion-new-viron": "vl-hoof-manteion",
+  "hide/ch20-grand-manteion-new-viron": "vl-hide-manteion",
+  "daisy/ch20-grand-manteion-new-viron": "vl-daisy-manteion",
+};
+
+const VISIT_NOTE_KEYS = {
+  "silkhorn/ch05-roadside-inn-dorp": "vn-sh-inn",
+  "silkhorn/ch05-beroep-and-aanvagens-house-dorp": "vn-sh-aanvagen",
+  "silkhorn/ch13-new-viron-sandy-field": "vn-sh-sandy",
+  "silkhorn/ch13-open-sea-off-blue": "vn-sh-sea2",
+  "silkhorn/ch15-mucors-rock-tiny-harbor": "vn-sh-mucor",
+  "silkhorn/ch17-uncle-calfs-house-new-viron": "vn-sh-calf",
+  "silkhorn/ch19-capsicums-house-new-viron": "vn-sh-capsicum",
+  "silkhorn/ch20-grand-manteion-new-viron": "vn-sh-manteion",
+  "hoof/ch13-new-viron-sandy-field": "vn-hoof-sandy",
+  "hoof/ch17-uncle-calfs-house-new-viron": "vn-hoof-calf",
+  "hoof/ch19-capsicums-house-new-viron": "vn-hoof-capsicum",
+  "hoof/ch20-grand-manteion-new-viron": "vn-hoof-manteion",
+  "hoof/afterword-lizard-island": "vn-hoof-after",
+  "hide/ch20-grand-manteion-new-viron": "vn-hide-manteion",
+  "hide/afterword-lizard-island": "vn-hide-after",
+  "jahlee/ch15-mucors-rock-tiny-harbor": "vn-jahlee-mucor",
+  "oreb/ch05-beroep-and-aanvagens-house-dorp": "vn-oreb-aanvagen",
+  "oreb/ch15-horns-paper-mill": "vn-oreb-mill",
+  "oreb/ch17-new-viron": "vn-oreb-nv2",
+  "oreb/ch19-capsicums-house-new-viron": "vn-oreb-capsicum",
+  "oreb/ch20-grand-manteion-new-viron": "vn-oreb-manteion",
+  "daisy/ch20-grand-manteion-new-viron": "vn-daisy-manteion",
+};
+
+function cleanShortLabel(s, maxWords = 7) {
+  let out = shortLabel(s, maxWords);
+  while (/\s+\b(?:the|a|an|of|to|in|at|by|for|on|with|and|or)$/i.test(out)) {
+    out = out.replace(/\s+\S+$/, "").replace(/[,;:\s]+$/, "");
+  }
+  return out;
+}
+
+const TOUR_BREAK_CAPTIONS = {
+  "pajarocu||gaon": "break-tour-pajarocu-gaon",
+  "city-of-the-inhumi||blanko": "break-tour-green-blanko",
+  "blanko||red-sun-dream-shore": "break-tour-blanko-urth",
+  "lizard-island||red-sun-dream-shore": "break-tour-lizard-urth",
+  "red-sun-dream-shore||grand-manteion-new-viron": "break-tour-urth-new-viron",
+  "red-sun-dream-shore||new-viron": "break-tour-urth-new-viron",
+};
+
+function buildSpec() {
+  const { group: g, sheet } = getSheet(SHEET_ID);
+  const { say } = sheetWords(g, SHEET_ID);
+  const AT = allPlaceCoords();
+
+  const scopedPlaces = scopeFilter(g.geography.places, sheet.scope.place_ids);
+  const byPlaceId = new Map(scopedPlaces.map((p) => [p.id, p]));
+  const byPlaceName = new Map(scopedPlaces.map((p) => [curly(p.name), p]));
+  const scopedRegions = scopeFilter(g.geography.regions, sheet.scope.region_ids);
+  const scopedConns = scopeFilter(g.geography.connections, sheet.scope.connection_ids);
   const connById = new Map(scopedConns.map((c) => [c.id, c]));
 
-  // Build books strictly from itineraries.json in canonical manifest order, projecting
-  // fine-grained Stage 3 sub-locations onto their enclosing scoped settlements/estimates.
-  const scopePlaceSet = new Set(sheet.scope.place_ids);
+  const terrainData = G.buildTerrain();
+  const roads = G.buildRoads(AT);
+
+  const stopPlaceSet = new Set([...Object.keys(SETTLEMENT_LAYOUT), ...Object.keys(ESTIMATE_AT)]);
   const projectPlace = (pid) => {
     const seen = new Set();
     let cur = pid;
     while (cur && !seen.has(cur)) {
-      if (scopePlaceSet.has(cur) && (cur in SETTLEMENT_LAYOUT || cur in ESTIMATE_AT)) return cur;
+      if (stopPlaceSet.has(cur)) return cur;
       seen.add(cur);
-      cur = group.byId.places.get(cur)?.within_id;
+      cur = g.byId.places.get(cur)?.within_id;
     }
     return null;
   };
-  const orderedBooks = sheetBooks(group, SHEET_ID).map((bk) => ({
-    ...bk,
-    routes: bk.routes.map((r) => ({
-      ...r,
-      visits: r.visits
+
+  const rawBooks = sheetBooks(g, SHEET_ID);
+  const orderedBooks = rawBooks.map((bk, bIdx) => {
+    const sheetBook = sheet.books[bIdx];
+    const routes = sheetBook.routes.map((rSpec, rIdx) => {
+      const baseRoute = bk.routes[rIdx];
+      const fullIt = g.byId.itineraries.get(rSpec.itinerary_id);
+      const visits = fullIt.visits
         .map((v) => {
           const pid = projectPlace(v.place_id);
           return pid ? { ...v, place_id: pid, place: byPlaceId.get(pid).name } : null;
         })
         .filter(Boolean)
-        .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place),
-    })).filter((r) => r.visits.length >= 2),
-  }));
-  const booksByWorkId = new Map(orderedBooks.map((b) => [b.work_id, b]));
+        .filter((v, i, all) => i === 0 || all[i - 1].place_id !== v.place_id);
+      return { ...baseRoute, itinerary_id: rSpec.itinerary_id, visits };
+    }).filter((r) => r.visits.length >= 2);
+    return { ...bk, routes };
+  });
 
-  const books = orderedBooks.map((bk) => {
-    const bSrc = buildSourceIndex(group);
+  const routeByBookAndItId = orderedBooks.map(() => new Map());
+  const books = orderedBooks.map((bk, bIdx) => {
+    const bSrc = buildSourceIndex(g);
     const routes = bk.routes.map((r) => {
       const visits = r.visits.map((v) => ({
         id: v.id,
         place: curly(v.place),
-        label: shortLabel(curly(v.label).replace(/\bShares Neighbor\b/g, "Shares a Neighbor")),
+        label: cleanShortLabel(
+          VISIT_LABEL_KEYS[v.id]
+            ? curly(say(VISIT_LABEL_KEYS[v.id]))
+            : curly(v.label).replace(/^Strikes (?=West Pole\b)/, ""),
+        ),
         locator: curly(v.locator),
-        // Drop lowercase "silk-" modifier so review.js does not misclassify character "Silk" as common noun.
-        note: curly(v.note).replace(/\bsilk-(?=folded\b)/g, ""),
+        note: VISIT_NOTE_KEYS[v.id]
+          ? curly(say(VISIT_NOTE_KEYS[v.id]))
+          : curly(v.note).replace(/\bsilk-(?=folded\b)/g, ""),
         refs: bSrc.refs(v.refs),
       }));
       const routeRefs = bSrc.refs(r.refs || []);
       const tint = ROUTE_TINT[r.key];
-      return {
+      const outRoute = {
         name: curly(r.name),
         ...(r.major ? { major: true } : {}),
         ...(tint ? { tint } : {}),
+        ...(r.aliases?.length ? { aliases: r.aliases.map(curly) } : {}),
         time: curly(r.time),
         note: curly(r.note),
         refs: routeRefs.length ? routeRefs : [...new Set(visits.flatMap((v) => v.refs))],
         stops: visits.map((v) => v.place),
         visits,
       };
+      routeByBookAndItId[bIdx].set(r.itinerary_id, { route: outRoute, rawVisits: r.visits });
+      return outRoute;
     });
-    // Strip the single editorial jargon word "Apparatus" if present in upstream book limits.
+
+    const volTours = sheetTours(g, SHEET_ID, bk.work_id);
+    for (const tour of volTours) {
+      const visits = tour.stops.map((s) => {
+        const pid = TOUR_STOP_PLACE[s.id];
+        if (!pid) throw new Error(`Missing TOUR_STOP_PLACE for tour stop "${s.id}"`);
+        const placeName = curly(byPlaceId.get(pid).name);
+        const ev = s.event_id ? g.byId.events.get(s.event_id) : null;
+        return {
+          id: s.id,
+          place: placeName,
+          label: shortLabel(curly(s.label || ev?.name || placeName)),
+          locator: curly(s.locator || ev?.locator || ""),
+          note: curly(s.note || ev?.note || ""),
+          refs: bSrc.refs(s.refs || ev?.refs || []),
+        };
+      });
+      routes.push({
+        name: curly(tour.name),
+        ...(tour.major ? { major: true } : {}),
+        tint: ROUTE_TINT[tour.id] || "#2a4e6e",
+        note: curly(tour.note),
+        refs: [...new Set(visits.flatMap((v) => v.refs))],
+        stops: visits.map((v) => v.place),
+        visits,
+      });
+    }
+
     const cleanLimits = curly(bk.limits).replace(/,\s*Apparatus\b/g, "");
     return {
+      work_id: bk.work_id,
       title: curly(bk.title),
       unit: bk.unit || "book",
       series: curly(bk.series || sheet.title),
@@ -623,10 +539,11 @@ function buildSpec() {
     };
   });
 
-  // Collect every walked leg (from -> to, plus travelers walking it).
+  const tourNames = new Set(sheetTours(g, SHEET_ID).map((t) => curly(t.name)));
   const walkedByLeg = new Map();
   for (const bk of books) {
     for (const rt of bk.routes) {
+      if (tourNames.has(rt.name)) continue;
       for (let i = 1; i < rt.stops.length; i++) {
         const a = rt.stops[i - 1], b = rt.stops[i];
         if (a === b) continue;
@@ -637,12 +554,12 @@ function buildSpec() {
     }
   }
 
-  // Build settlements, estimates, details, within, titles, regions strictly from scoped places.
   const visitedNames = new Set(books.flatMap((bk) => bk.routes.flatMap((rt) => rt.stops)));
   const settlements = {};
   const estimates = {};
   const details = {};
   const within = {};
+  const estimatedRings = [];
 
   for (const p of scopedPlaces) {
     const name = curly(p.name);
@@ -657,15 +574,20 @@ function buildSpec() {
         ...(lay.minZoom !== undefined ? { minZoom: lay.minZoom } : {}),
         ...(lay.kind ? { kind: lay.kind } : {}),
       };
+      if (lay.estimatedRing && !lay.minZoom) {
+        estimatedRings.push({ at: lay.at, r: lay.ringRadius || 7.2, dot: !!lay.ringDot });
+      }
     } else if (p.id in DETAIL_LAYOUT) {
-      details[name] = DETAIL_LAYOUT[p.id];
+      const tup = DETAIL_LAYOUT[p.id];
+      details[name] = tup.length >= 6
+        ? { at: [tup[0], tup[1]], minZoom: tup[2], kind: tup[3], offset: [tup[4], tup[5]] }
+        : tup;
     } else if (p.id in SETTLEMENT_LAYOUT) {
       const lay = SETTLEMENT_LAYOUT[p.id];
       details[name] = [lay.at[0], lay.at[1], lay.minZoom || 1.6, "landmark"];
     }
   }
 
-  // Containment dictionary for visited stop pairs (places.within).
   const allStops = new Set([...Object.keys(settlements), ...Object.keys(estimates)]);
   for (const p of scopedPlaces) {
     if (!p.within_id) continue;
@@ -678,30 +600,57 @@ function buildSpec() {
     }
   }
 
-  const titles = buildTitles(byPlaceId, byRegionId, theater, group.manifest, booksByWorkId);
-
-  const regions = {};
-  for (const reg of scopedRegions) {
-    const box = REGION_BOX[reg.id];
-    if (!box) throw new Error(`Missing REGION_BOX for region "${reg.id}"`);
-    regions[curly(reg.name)] = box;
-  }
-
-  // Build active passages strictly for walked legs with zero ambiguous duplicate definitions.
   const passages = [];
   const coveredGeneral = new Set();
   const coveredNamed = new Set();
+
+  const resolveBreakText = (fromId, toId, conn) => {
+    if (conn?.break) return curly(conn.break);
+    const bSpec = BREAK_MAP[`${fromId}||${toId}`] || BREAK_MAP[`${toId}||${fromId}`];
+    if (bSpec?.conn) {
+      const rc = connById.get(bSpec.conn);
+      if (rc?.break) return curly(rc.break);
+    }
+    if (bSpec?.capKey) return curly(say(bSpec.capKey));
+    if (conn?.note) return curly(conn.note);
+    return curly(say("break-cross-world"));
+  };
+
+  const makeVia = (fromId, toId, mode, explicitKey) => {
+    const a = AT[fromId], b = AT[toId];
+    const exp = EXPLICIT_VIA[explicitKey] || EXPLICIT_VIA[`${fromId}||${toId}`] ||
+      (EXPLICIT_VIA[`${toId}||${fromId}`]
+        ? { mode: EXPLICIT_VIA[`${toId}||${fromId}`].mode, via: [...EXPLICIT_VIA[`${toId}||${fromId}`].via].reverse() }
+        : null);
+    let viaPts = null;
+    let outMode = mode;
+    if (exp) {
+      viaPts = exp.via;
+      outMode = exp.mode || mode;
+    } else if (mode === "land") {
+      const roadMid = sliceAlongRoads(roads, a, b);
+      if (roadMid?.length) viaPts = roadMid;
+    }
+    if (!viaPts || !viaPts.length) {
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      viaPts = [[round((a[0] + b[0]) / 2 - dy * 0.08), round((a[1] + b[1]) / 2 + dx * 0.08)]];
+    }
+    const clean = G.cleanPolyline([a, ...viaPts, b], { minStep: 1.5, maxTurn: 128 }).slice(1, -1);
+    return { mode: outMode, via: clean.length ? clean : [viaPts[0]] };
+  };
+
   const AIR_OVERRIDE_IDS = new Set([
     "conn-krait-open-sea-new-viron",
     "conn-krait-new-viron-lizard-pit",
     "conn-krait-wichote-pajarocu",
+    "conn-fava-inclito-soldo",
+    "conn-oreb-dorp-lizard",
   ]);
   const SKIP_DUPLICATE_IDS = new Set(["conn-blanko-battlefield-river"]);
 
   for (const c of scopedConns) {
     if (SKIP_DUPLICATE_IDS.has(c.id)) continue;
-    const from = curly(c.from);
-    const to = curly(c.to);
+    const from = curly(c.from), to = curly(c.to);
     if (!allStops.has(from) || !allStops.has(to)) continue;
     const isAirOverride = AIR_OVERRIDE_IDS.has(c.id);
     const names = isAirOverride ? legNames(orderedBooks, c).map(curly) : null;
@@ -714,23 +663,26 @@ function buildSpec() {
       : Boolean(walkedFwd || walkedRev);
     if (!used) continue;
 
-    if (c.break) {
+    const crossRealm = realmOf(c.from_id) !== realmOf(c.to_id);
+    if (c.break || crossRealm || `${c.from_id}||${c.to_id}` in BREAK_MAP) {
+      // Preserve undirected symmetry on cross-realm breaks so return hops also break cleanly!
       passages.push({
         from,
         to,
         ...(c.directed ? { directed: true } : {}),
         ...(names ? { names } : {}),
-        break: curly(c.break),
+        break: resolveBreakText(c.from_id, c.to_id, c),
       });
     } else {
-      const via = PASSAGE_VIA[c.id];
-      if (!via) throw new Error(`Missing PASSAGE_VIA for walked connection "${c.id}"`);
+      const expKey = isAirOverride ? `${c.from_id}||${c.to_id}#air` : `${c.from_id}||${c.to_id}`;
+      const baseMode = realmOf(c.from_id) === "whorl" ? "air" : (c.mode || "land");
+      const { mode, via } = makeVia(c.from_id, c.to_id, baseMode, expKey);
       passages.push({
         from,
         to,
         ...(c.directed ? { directed: true } : {}),
         ...(names ? { names } : {}),
-        mode: c.mode,
+        mode,
         via,
       });
     }
@@ -746,85 +698,130 @@ function buildSpec() {
     }
   }
 
-  // Cover walked legs lacking an exact source connection using either a canonical alias break
-  // or a pure visual same-world via curve so routes never slice across planets or headlands.
   for (const [legKey, travelers] of walkedByLeg.entries()) {
     const [from, to] = legKey.split("||");
     if (coveredGeneral.has(legKey)) continue;
-    const allCoveredByNamed = [...travelers].every((t) => coveredNamed.has(`${legKey}||${t}`));
-    if (allCoveredByNamed) continue;
+    if ([...travelers].every((t) => coveredNamed.has(`${legKey}||${t}`))) continue;
 
-    const fromPlace = byPlaceName.get(from);
-    const toPlace = byPlaceName.get(to);
-    const idPair = `${fromPlace.id}||${toPlace.id}`;
-
-    if (idPair in SUPPLEMENTAL_BREAK_ALIAS) {
-      const refConn = connById.get(SUPPLEMENTAL_BREAK_ALIAS[idPair]);
-      if (!refConn || !refConn.break) {
-        throw new Error(`Invalid break alias "${SUPPLEMENTAL_BREAK_ALIAS[idPair]}" for ${idPair}`);
-      }
+    const fp = byPlaceName.get(from), tp = byPlaceName.get(to);
+    const idPair = `${fp.id}||${tp.id}`;
+    const crossRealm = realmOf(fp.id) !== realmOf(tp.id);
+    if (crossRealm || idPair in BREAK_MAP) {
       passages.push({
         from,
         to,
         directed: true,
-        break: curly(refConn.break),
+        break: resolveBreakText(fp.id, tp.id, null),
       });
-      coveredGeneral.add(legKey);
-    } else if (idPair in SUPPLEMENTAL_VIA) {
-      const spec = SUPPLEMENTAL_VIA[idPair];
-      passages.push({
-        from,
-        to,
-        directed: true,
-        mode: spec.mode,
-        via: spec.via,
-      });
-      coveredGeneral.add(legKey);
     } else {
-      const a = (SETTLEMENT_LAYOUT[fromPlace.id]?.at || ESTIMATE_AT[fromPlace.id]);
-      const b = (SETTLEMENT_LAYOUT[toPlace.id]?.at || ESTIMATE_AT[toPlace.id]);
-      const crossWorld = (a[0] >= 940) !== (b[0] >= 940) || fromPlace.id === "the-whorl" || toPlace.id === "the-whorl" || fromPlace.id === "red-sun-dream-shore" || toPlace.id === "red-sun-dream-shore";
-      if (crossWorld) {
-        passages.push({ from, to, directed: true, break: "Passage crosses between worlds or dream-travel; exact intermediate track is unmapped." });
-      } else {
-        const SEA_NODES = new Set(["open-sea-off-blue", "becalmed-sea-off-main", "lizard-island", "horns-paper-mill", "mucors-rock", "the-island", "the-pit-on-the-island", "floating-green-plain", "undersea-realm-mother", "dorp", "new-viron"]);
-        const isSea = SEA_NODES.has(fromPlace.id) || SEA_NODES.has(toPlace.id);
-        const dx = b[0] - a[0], dy = b[1] - a[1];
+      const SEA_NODES = new Set(["open-sea-off-blue", "becalmed-sea-off-main", "lizard-island", "horns-paper-mill", "mucors-rock", "the-island", "the-pit-on-the-island", "floating-green-plain", "dorp", "new-viron"]);
+      const defaultMode = realmOf(fp.id) === "whorl"
+        ? "air"
+        : (SEA_NODES.has(fp.id) || SEA_NODES.has(tp.id)) ? "sea" : "land";
+      const { mode, via } = makeVia(fp.id, tp.id, defaultMode, idPair);
+      passages.push({ from, to, directed: true, mode, via });
+    }
+    coveredGeneral.add(legKey);
+  }
+
+  for (const tour of sheetTours(g, SHEET_ID)) {
+    const tName = curly(tour.name);
+    const pids = tour.stops.map((s) => TOUR_STOP_PLACE[s.id]);
+    for (let i = 1; i < pids.length; i++) {
+      const aId = pids[i - 1], bId = pids[i];
+      if (aId === bId) continue;
+      const from = curly(byPlaceId.get(aId).name), to = curly(byPlaceId.get(bId).name);
+      const idPair = `${aId}||${bId}`;
+      const breakCap = TOUR_BREAK_CAPTIONS[idPair];
+      if (breakCap || realmOf(aId) !== realmOf(bId)) {
         passages.push({
           from,
           to,
           directed: true,
-          mode: isSea ? "sea" : "land",
-          via: [[Math.round((a[0] + b[0]) / 2 - dy * 0.12), Math.round((a[1] + b[1]) / 2 + dx * 0.12)]],
+          names: [tName],
+          break: curly(say(breakCap || "break-cross-world")),
+        });
+      } else {
+        const expKey = `${idPair}#tour`;
+        const { mode, via } = makeVia(aId, bId, "sea", expKey);
+        passages.push({
+          from,
+          to,
+          directed: true,
+          names: [tName],
+          mode,
+          via,
         });
       }
-      coveredGeneral.add(legKey);
     }
   }
 
-  const geoSrc = buildSourceIndex(group, sheet.sources);
+  // ── 2. Reference-Only Geographic Titles & Engraved Chrome ───────────────────
+  const titles = {};
+  const tell = (text, spec) => {
+    const k = curly(text);
+    if (titles[k]) throw new Error(`${SHEET_ID}: duplicate title "${k}"`);
+    titles[k] = spec;
+  };
+
+  const bluesSea = curly(byPlaceId.get("open-sea-off-blue").name);
+  const bigRiverShadelow = curly(byPlaceId.get("great-river-shadelow").name);
+  const riverNadi = curly(byPlaceId.get("nadi-river").name);
+  const highlandsHan = curly(byPlaceId.get("highlands-of-han").name);
+  const underseaMother = curly(byPlaceId.get("undersea-realm-mother").name);
+
+  const nadiCurve = T.beside(terrainData.nadiRiver, { off: -13, from: 0.56, to: 0.96 });
+  tell(say("title-shadelow"), { at: [122, 248], size: 20, kind: "polity" });
+  tell(say("title-main"), { at: [684, 90], size: 23, kind: "polity" });
+  tell(bluesSea, { at: [378, 594], angle: -18, size: 19, kind: "sea" });
+  tell(underseaMother, { at: [526, 868], angle: 0, size: 15, kind: "sea" });
+  // Crisp unclipped river title in the open glade north of Wichote & Great River fork.
+  tell(bigRiverShadelow, { at: [212, 378], angle: -5, size: 15, kind: "river" });
+  tell(say("title-high-hills"), { at: [834, 282], angle: 0, size: 15, kind: "range" });
+  tell(say("title-snowy-hills"), { at: [884, 456], angle: 8, size: 15, kind: "range" });
+  tell(say("title-cuginos-forest"), { at: [682, 668], angle: -10, size: 15, kind: "forest" });
+  tell(highlandsHan, { at: [866, 886], angle: 0, size: 15, kind: "range" });
+  tell(riverNadi, { at: nadiCurve[Math.floor(nadiCurve.length / 2)], along: nadiCurve, size: 15, kind: "river" });
+  tell(say("title-green"), { at: [1032, 376], size: 22, kind: "polity" });
+  tell(say("title-green-s-jungles"), { at: [1234, 586], angle: -7, size: 15.5, kind: "forest" });
+
+  const refScene = group(
+    G.buildReferenceScene({ say, tell, sheet }),
+    ...estimatedRings.map(({ at, r, dot }) => G.vagueRing(at, r, dot)),
+  );
+
+  const regions = {};
+  for (const reg of scopedRegions) {
+    const box = REGION_BOX[reg.id];
+    if (!box) throw new Error(`Missing REGION_BOX for region "${reg.id}"`);
+    regions[curly(reg.name)] = box;
+  }
+
+  const geoSrc = buildSourceIndex(g, sheet.sources);
   const geography = {
     chart: "land",
     allEstimated: true,
     climate: "north",
-    symbolScale: 0.86,
-    panels: { x: [PANEL_X] },
-    cartouche: [195, 58],
-    compass: [115, 852],
-    ships: [
-      [392, 268, 0.72],
-      [382, 526, 0.78],
-      [318, 862, 0.72],
-      [138, 722, 0.66],
-    ],
-    boundaries: CELESTIAL_BOUNDARIES,
+    symbolScale: 0.82,
+    forestDensity: 0.78,
+    panels: { x: [G.PANEL_X] },
     note: curly(sheet.note),
     sources: geoSrc.list,
+    structures: refScene.structures
+      .map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) }))
+      .filter((s) => s.points.length > 2),
+    ...(refScene.lines.length ? { lines: refScene.lines } : {}),
   };
 
   const land = {
-    ...TERRAIN_GEOMETRY,
-    roads: ROAD_GEOM,
+    coast: terrainData.coast,
+    lakes: terrainData.lakes,
+    rivers: terrainData.rivers,
+    ridges: terrainData.ridges,
+    hills: terrainData.hills,
+    forests: terrainData.forests,
+    marshes: terrainData.marshes,
+    roads,
   };
 
   const places = {
@@ -836,6 +833,29 @@ function buildSpec() {
     regions,
   };
 
+  const cleanBooks = books.map(({ work_id, ...bk }) => bk);
+  tagSheet(g, SHEET_ID, { geography, places, books: cleanBooks });
+
+  for (const cg of sheet.character_groups || []) {
+    for (let bIdx = 0; bIdx < cleanBooks.length; bIdx++) {
+      const bookMap = routeByBookAndItId[bIdx];
+      const active = cg.itinerary_ids.map((id) => bookMap.get(id)).filter(Boolean);
+      if (!active.length) continue;
+      const memberNames = [...new Set(active.map((a) => a.route.name))];
+      const leadRoute = active[0].route;
+      const refs = [...new Set(active.flatMap((a) => a.route.refs))];
+      cleanBooks[bIdx].routes.push({
+        name: curly(cg.label),
+        tint: ROUTE_TINT[cg.id] || leadRoute.tint || "#2b5a80",
+        note: curly(cg.note),
+        refs,
+        stops: [...leadRoute.stops],
+        members: memberNames,
+        ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+      });
+    }
+  }
+
   return {
     id: sheet.sheet_id,
     name: curly(sheet.name),
@@ -843,14 +863,14 @@ function buildSpec() {
     author: curly(sheet.author),
     category: sheet.category,
     layout: "dense",
-    preview: [16, 16, 1368, 928],
+    preview: [0, 0, 1400, 960],
     note: geography.note,
     sources: geography.sources,
     geography,
     land,
     places,
     passages,
-    books,
+    books: cleanBooks,
   };
 }
 
@@ -870,6 +890,7 @@ function generate(outBase) {
   const bookFiles = ["books/short-01.json", "books/short-02.json", "books/short-03.json"];
   const mapDoc = {
     version: 1,
+    standard: 3,
     id: spec.id,
     name: spec.name,
     title: spec.title,
@@ -884,7 +905,6 @@ function generate(outBase) {
     books: bookFiles,
   };
 
-  tagSheet(getSheet(SHEET_ID).group, SHEET_ID, spec);
   writeCompactJSON(path.join(dir, "map.json"), mapDoc);
   writeCompactJSON(path.join(dir, "geography.json"), spec.geography);
   writeCompactJSON(path.join(dir, "land.json"), spec.land);
@@ -898,8 +918,8 @@ function generate(outBase) {
 }
 
 if (require.main === module) {
-  const outBase = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
-  const res = generate(outBase);
+  const outDir = parseOutBase() || (process.argv[2] && !process.argv[2].startsWith("-") ? path.resolve(process.argv[2]) : undefined);
+  const res = generate(outDir);
   console.log(
     `${SHEET_ID} built -> ${res.dir} (${(res.bytes / 1024).toFixed(1)} KiB / ${(res.limit / 1024).toFixed(0)} KiB)`,
   );

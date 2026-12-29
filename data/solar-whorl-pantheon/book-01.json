@@ -1,0 +1,234 @@
+{
+  "title": "The Solar Cycle",
+  "series": "The Solar Cycle",
+  "unit": "book",
+  "sources": [
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 3: TWILIGHT",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 2: SILK’S BACK!",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 3: A TESSERA FOR THE TUNNEL",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 5: MAIL",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 4: THE PLAN OF PAS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 10: A LIFE FOR PAS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 5: THE SLAVE OF SPHIGX",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 1: THE SLAVES OF SCYLLA",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 9: A PIECE OF PAS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
+    "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 6: THE BLIND GOD",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 3: THE FIRST THEOPHANY ON THELXDAY",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 6: DARK EMPTY ROOMS",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 8: SAD EXPERIENCE TEACHER ME",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 2: BECALMED",
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 6: SEAWRACK",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 10: THROUGH QUADRIFONS’ DOOR",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 12: PALACES",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 14: LUNCHEON AT THE CALDÉ’S PALACE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 13: THE YAWL",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 17: HE TOOK ME WITH HIM",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 19: THE LAST TIME"
+  ],
+  "routes": [
+    {
+      "name": "The Erasure & Return of Great Pas",
+      "tint": "#e2b13a",
+      "major": true,
+      "note": "Follows the family coup inside Mainframe from Silk’s Outsider vision through Echidna’s announcement to Pas’s violent resurrection.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": [
+        "The Outsider breaks beyond the Nine", "Echidna proclaims Great Pas dead",
+        "Quetzal uncovers the family plot", "Two-headed Pas reclaims the Sacred Window"
+      ],
+      "visits": [
+        {
+          "id": "pan-pas/outsider",
+          "place": "The Outsider breaks beyond the Nine",
+          "label": "The Outsider breaks beyond the Nine",
+          "locator": "LS1 Ch. 1–3",
+          "note": "Standing outside Mainframe’s family of nine scans, the Outsider enlightens young Silk on Sun Street.",
+          "refs": [0, 1, 2],
+          "told": { "from": "nightside-the-long-sun/ch01", "through": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "pan-pas/echidna",
+          "place": "Echidna proclaims Great Pas dead",
+          "label": "Echidna proclaims Great Pas dead",
+          "locator": "Caldé, Ch. 3, pp. 78–82; Caldé, Ch. 2, p. 31; Caldé, Ch. 5, p. 160",
+          "note": "Filling Sun Street’s Sacred Window during Silk’s white-bull sacrifice, Echidna declares Pas dead and names Mint war-sword—before later riding chem Maytera Marble at the outdoor altar.",
+          "refs": [3, 4, 5],
+          "told": { "from": "calde-of-the-long-sun/ch02", "through": "calde-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "pan-pas/quetzal",
+          "place": "Quetzal uncovers the family plot",
+          "label": "Quetzal uncovers the family plot",
+          "locator": "Caldé, Ch. 4, pp. 141–146",
+          "note": "Prolocutor Quetzal tells Silk how Echidna, Scylla, Molpe, and Hierax tore apart Pas’s program.",
+          "refs": [6],
+          "told": { "from": "calde-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "pan-pas/resurrect",
+          "place": "Two-headed Pas reclaims the Sacred Window",
+          "label": "Two-headed Pas reclaims the Sacred Window",
+          "locator": "Exodus, Ch. 10",
+          "note": "As chem Sergeant Sand spills black fluid before the Sacred Window, reassembled Pas breaks back onto the screen beside Piaton’s face.",
+          "refs": [7],
+          "told": { "from": "exodus-from-the-long-sun/ch10" }
+        }
+      ]
+    },
+    {
+      "name": "Kypris, Echidna & Scylla in Mortal Flesh",
+      "tint": "#d66452",
+      "major": false,
+      "note": "Separates each goddess’s true mortal vessel without collapsing Kypris’s militant fragment in Mint into Echidna’s possession of Marble.",
+      "refs": [8, 9, 10, 11],
+      "stops": [
+        "Kypris speaks through Orchid’s glass", "Kypris’s militant fragment in Maytera Mint",
+        "Scylla rides Chenille and flees into Oreb", "Kypris answers Jerboa’s sacrifice"
+      ],
+      "visits": [
+        {
+          "id": "pan-ves/kypris-glass",
+          "place": "Kypris speaks through Orchid’s glass",
+          "label": "Kypris speaks through Orchid’s glass",
+          "locator": "Nightside, Ch. 12",
+          "note": "Hunted in Mainframe for thirty years, Pas’s mistress reaches out to Silk through a brothel viewing glass.",
+          "refs": [8],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        },
+        {
+          "id": "pan-ves/mint-fragment",
+          "place": "Kypris’s militant fragment in Maytera Mint",
+          "label": "Kypris’s militant fragment in Maytera Mint",
+          "locator": "Lake, Ch. 5",
+          "note": "In the manteion arbor, Silk weighs optical scans and the fiery warrior fragment left inside shy Mint.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "pan-ves/scylla",
+          "place": "Scylla rides Chenille and flees into Oreb",
+          "label": "Scylla rides Chenille and flees into Oreb",
+          "locator": "Caldé, Ch. 1, pp. 14–19",
+          "note": "Viron’s patron goddess violently rides Chenille before retreating out of Mainframe.",
+          "refs": [10],
+          "told": { "from": "calde-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "pan-ves/jerboa",
+          "place": "Kypris answers Jerboa’s sacrifice",
+          "label": "Kypris answers Jerboa’s sacrifice",
+          "locator": "LS4 Ch. 9",
+          "note": "Through the Sacred Window, Kypris rallies Silk’s faction while whether she truly rode Hyacinth stays open.",
+          "refs": [11],
+          "told": { "from": "exodus-from-the-long-sun/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Blind Tartaros, Sphigx & the Seven Children",
+      "tint": "#5cb8d8",
+      "major": false,
+      "note": "Tracks Pas’s blind elder son Tartaros in the tunnels alongside Sphigx, Hierax, Molpe, Thelxiepeia, and Phaea.",
+      "refs": [12, 13, 14, 15, 16, 17, 18],
+      "stops": ["Altars to Hierax and Tartaros", "Blind Tartaros heals and rides Auk", "Pas’s godling in darkday Endroad"],
+      "visits": [
+        {
+          "id": "pan-sev/sacrifices",
+          "place": "Altars to Hierax and Tartaros",
+          "label": "Altars to Hierax and Tartaros",
+          "locator": "Lake, Ch. 2",
+          "note": "On Sun Street, Silk offers blood to Hierax and Tartaros while Auk vows a ram to the Outsider.",
+          "refs": [12],
+          "told": { "from": "lake-of-the-long-sun/ch02" }
+        },
+        {
+          "id": "pan-sev/tartaros",
+          "place": "Blind Tartaros heals and rides Auk",
+          "label": "Blind Tartaros heals and rides Auk",
+          "locator": "Caldé, Ch. 6, pp. 227–232; Exodus, Ch. 3",
+          "note": "Deep inside the sub-hull tunnels, Pas’s blind, unwilling son mends Auk’s head injury, guiding him beneath the Alambrera.",
+          "refs": [13, 14],
+          "told": { "from": "calde-of-the-long-sun/ch06", "through": "exodus-from-the-long-sun/ch03" }
+        },
+        {
+          "id": "pan-sev/godling",
+          "place": "Pas’s godling in darkday Endroad",
+          "label": "Pas’s godling in darkday Endroad",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "note": "Years later on the cooling Whorl, SilkHorn faces an immense clawed godling wielding Mainframe’s fading authority while blind Pig tries to charge it.",
+          "refs": [15, 16, 17, 18],
+          "told": { "from": "return-to-the-whorl/ch02", "through": "return-to-the-whorl/ch08" }
+        }
+      ]
+    },
+    {
+      "name": "Echoes on Blue, Green & Ancestral Urth",
+      "tint": "#68c49a",
+      "major": false,
+      "note": "Follows the Whorl’s pantheon off-ship into Gaon’s Echidna rites, Quadrifons’ Door, Blue’s Mother, and Greater Scylla on Urth.",
+      "refs": [19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "stops": [
+        "Gaon’s Echidna sacrifice on Blue",
+        "The Mother rises from Blue’s sea",
+        "Neighbors confirm the Mother’s sea-kinship",
+        "Quadrifons’ Door in depopulated Viron",
+        "Cilinia’s crypt and Urth’s Greater Scylla"
+      ],
+      "visits": [
+        {
+          "id": "pan-bg/gaon",
+          "place": "Gaon’s Echidna sacrifice on Blue",
+          "label": "Gaon’s Echidna sacrifice on Blue",
+          "locator": "Blue’s Waters, Ch. 2",
+          "note": "Settlers on Blue still keep Mainframe liturgies to Echidna and Sphigx without Sacred Windows.",
+          "refs": [19],
+          "told": { "from": "on-blues-waters/ch02" }
+        },
+        {
+          "id": "pan-bg/mother",
+          "place": "The Mother rises from Blue’s sea",
+          "label": "The Mother rises from Blue’s sea",
+          "locator": "Blue’s Waters, Ch. 6",
+          "note": "Blue’s vast sea-goddess reveals herself at sunset as an alien power echoing Scylla’s myth.",
+          "refs": [20],
+          "told": { "from": "on-blues-waters/ch06" }
+        },
+        {
+          "id": "pan-bg/confirm",
+          "place": "Neighbors confirm the Mother’s sea-kinship",
+          "label": "Neighbors confirm the Mother’s sea-kinship",
+          "locator": "Green’s Jungles, Ch. 25",
+          "note": "Two Neighbors at midnight clarify Seawrack’s upbringing beneath Blue’s sea-goddess.",
+          "refs": [21],
+          "told": { "from": "in-greens-jungles/ch25" }
+        },
+        {
+          "id": "pan-bg/quadrifons",
+          "place": "Quadrifons’ Door in depopulated Viron",
+          "label": "Quadrifons’ Door in depopulated Viron",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "note": "SilkHorn steps through four-faced Quadrifons’ iron door where old Vironese worship lingers.",
+          "refs": [22, 23, 24, 25],
+          "told": { "from": "return-to-the-whorl/ch10", "through": "return-to-the-whorl/ch16" }
+        },
+        {
+          "id": "pan-bg/cilinia",
+          "place": "Cilinia’s crypt and Urth’s Greater Scylla",
+          "label": "Cilinia’s crypt and Urth’s Greater Scylla",
+          "locator": "SS3 Ch. 13, Ch. 17, Ch. 19",
+          "note": "Oreb carries Mainframe Scylla back to Urth where mortal Cilinia swore herself to Greater Scylla.",
+          "refs": [26, 27, 28],
+          "told": { "from": "return-to-the-whorl/ch13", "through": "return-to-the-whorl/ch19" }
+        }
+      ]
+    }
+  ]
+}

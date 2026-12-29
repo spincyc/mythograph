@@ -1,9 +1,8 @@
-// Pure visual timeline renderer for solar-cycle-timeline (timeline:cycle).
+// Pure visual standard-3 timeline renderer for solar-cycle-timeline (timeline:cycle).
 // Reads 100% of events, eras, tracks, spans, links, chronology basis/seams/frames,
 // presets, citations, and 12-volume chronology tours strictly from sources/solar-cycle/
-// via ./common.js. Holds ONLY visual piecewise scale geometry, cycle highway heights,
-// track weights/tints, link channel/curve routing, label offsets, zoom tiers,
-// actor/route palettes, and camera region boxes.
+// via ./common.js. Paints the illuminated five-epoch backdrop and cast.js roundels
+// via ./timeline-scene.js aligned deterministically to the engraved timeline layout.
 "use strict";
 
 const path = require("node:path");
@@ -21,10 +20,12 @@ const {
 } = require("./common");
 const { tagSheet } = require("../../kit/source");
 const { EVENT_SIGN } = require("../../kit/timeline");
+const timelineLayout = require("../../../atlas/render/timeline-layout");
+const { buildTimelineScene } = require("./timeline-scene");
 
 const SHEET_ID = "solar-cycle-timeline";
 
-// ── Visual Piecewise Scale & Cycle Highway Geometry ─────────────────────────
+// ── Visual Piecewise Scale & Epoch Segment Geometry ─────────────────────────
 const SCALE_CHROME = {
   unit: "epoch",
   xLeft: 164,
@@ -33,27 +34,59 @@ const SCALE_CHROME = {
 };
 
 const SEGMENT_LAYOUT = {
-  "epoch-deep-time": { weight: 2.26, mode: "linear", breakAfter: true, tickT: 50 },
-  "epoch-new-sun": { weight: 3.00, mode: "linear", breakAfter: false, tickT: 180 },
-  "epoch-ushas": { weight: 2.28, mode: "linear", breakAfter: true, tickT: 305 },
-  "epoch-long-sun": { weight: 2.18, mode: "linear", breakAfter: true, tickT: 410 },
-  "epoch-short-sun": { weight: 2.54, mode: "linear", breakAfter: false, tickT: 535 },
+  "epoch-deep-time": { t0: 6, weight: 2.26, mode: "linear", breakAfter: true },
+  "epoch-new-sun": { weight: 3.00, mode: "linear", breakAfter: false },
+  "epoch-ushas": { weight: 2.28, mode: "linear", breakAfter: true },
+  "epoch-long-sun": { t1: 476, weight: 2.18, mode: "linear", breakAfter: true },
+  "epoch-short-sun": { t0: 476, weight: 2.54, mode: "linear", breakAfter: false },
 };
 
-const CYCLE_CHROME = {
-  closedLoop: false,
-  topChannelHeight: 118,
-  bottomChannelHeight: 68,
+// Twelve commission calendar seams surfaced individually along the epoch axis ruler.
+const SEAM_TICKS = [
+  { t: 52, segment: "epoch-deep-time", label: "Whorl drift" },
+  { t: 108, segment: "epoch-new-sun", label: "Katharine" },
+  { t: 145, segment: "epoch-new-sun", label: "Gurloes" },
+  { t: 185, segment: "epoch-new-sun", label: "Lazaret" },
+  { t: 222, segment: "epoch-new-sun", label: "Last House" },
+  { t: 254, segment: "epoch-new-sun", label: "Ziggurat" },
+  { t: 274, segment: "epoch-ushas", label: "Dilation" },
+  { t: 310, segment: "epoch-ushas", label: "Drafts" },
+  { t: 344, segment: "epoch-ushas", label: "G.W. stars" },
+  { t: 410, segment: "epoch-long-sun", label: "Mint slips" },
+  { t: 515, segment: "epoch-short-sun", label: "Braid" },
+  { t: 580, segment: "epoch-short-sun", captionKey: "tick-dorp-oral" },
+];
+
+// Headline major events in denser columns so all 58 event dates fit at rest without
+// collapsing into colliding zoom-only micro-dates.
+const DENSE_COL_MAJORS = {
+  "epoch-new-sun": new Set([
+    "sc-necropolis",
+    "sc-thecla-exile",
+    "sc-stone-town-ruin",
+    "sc-typhon-awakening",
+    "sc-autarch-memoir",
+  ]),
+  "epoch-short-sun": new Set([
+    "sc-seawrack-pit",
+    "sc-green-pit-silkhorn",
+    "sc-whorl-darkday",
+    "sc-rajan-gaon",
+    "sc-editors-afterword",
+  ]),
 };
 
 const TRACK_VISUAL = {
-  "urth-commonwealth": { weight: 1.34, tint: "#8c3b2e" },
+  "urth-commonwealth": { weight: 1.2, tint: "#8c3b2e" },
   "tzadkiel-ushas": { weight: 1.12, tint: "#2c688a" },
-  whorl: { weight: 1.12, tint: "#9c6a22" },
-  "blue-green": { weight: 1.14, tint: "#2a7556" },
+  whorl: { weight: 1.0, tint: "#9c6a22" },
+  "blue-green": { weight: 1.0, tint: "#2a7556" },
 };
 
-// Map source ontology kinds onto validated timeline schema kinds
+const TRACK_LABEL_SHORT = {
+  "blue-green": "Blue & Green",
+};
+
 const TRACK_KIND_MAP = {
   world: "world",
   cosmic: "realm",
@@ -77,94 +110,17 @@ const CERTAINTY_MAP = {
   disputed: "disputed",
 };
 
-// Visual routing for all 18 causal, retrograde, bootstrap, and world-hop links:
-// Top highway ("BACKWARD & LOOPS"): all Urth <-> Yesod / dream-travel temporal arcs,
-// keeping the Epoch 3 corridor above Tzadkiel's Ship clear of labels.
-// Bottom highway ("LEAPS & BREACHES"): Whorl & Short Sun long multi-epoch bridges.
-// Inline: short local transitions between adjacent events/tracks.
-const LINK_VISUAL = {
-  "lnk-stonetown-apu-loop": { channel: "top" },
-  "lnk-typhon-whorl-launch": { channel: "inline", curve: -24 },
-  "lnk-dis-conciliator-retro": { channel: "top" },
-  "lnk-claw-bootstrap": { channel: "inline", curve: 26 },
-  "lnk-ymar-autarchy": { channel: "inline", curve: -18 },
-  "lnk-madregot-forward": { channel: "top" },
-  "lnk-juturna-bootstrap": { channel: "top" },
-  "lnk-sunken-apu-retro": { channel: "top" },
-  "lnk-apu-ushas-jump": { channel: "top" },
-  "lnk-memoir-coffer": { channel: "inline", curve: -16 },
-  "lnk-whorl-pas-awakening": { channel: "bottom" },
-  "lnk-exodus-blue-hop": { channel: "inline", curve: 16 },
-  "lnk-silk-gospel-quest": { channel: "inline", curve: 18 },
-  "lnk-green-whorl-hop": { channel: "inline", curve: -26 },
-  "lnk-west-pole-gaon-hop": { channel: "inline", curve: -60 },
-  "lnk-dream-red-sun": { channel: "top" },
-  "lnk-dream-young-severian": { channel: "top" },
-  "lnk-notebooks-afterword": { channel: "inline", curve: 26 },
-};
-
-// Precision local offsets keep callouts anchored beside their own dots, clear of
-// vertical highway risers and // scale-break corridors across all projections.
-const EVENT_OFFSET = {
-  "sc-apu-punchau-reign": [-18, -22],
-  "sc-tzadkiel-ship": [8, -28],
-  "sc-ushas-flood": [24, 30],
-  "sc-silk-enlightenment": [62, -26],
-  "sc-exodus-landing": [0, 26],
-};
-
-// Progressive disclosure: intermediate stops reveal callouts at 2.0x zoom so the
-// zoom-1 plate and all 5 presets keep zero label spillover across epoch breaks
-// and zero link-riser collisions, while all 58 events remain on-spine and routable.
-const EVENT_MIN_ZOOM = new Set([
-  // Epoch 1 (keep 2 Urth + 1 Whorl pillars at z1)
-  "sc-apu-punchau-reign",
-  "sc-starfaring-age",
-  "sc-conciliator-gyoll",
-  "sc-ymar-commonwealth",
-  // Epoch 2 (keep 4 evenly spaced NS1–NS4 pillars at z1)
-  "sc-triskele-valeria",
-  "sc-thecla-exile",
-  "sc-botanic-dorcas",
-  "sc-agilus-wall",
-  "sc-saltus-alzabo",
-  "sc-house-absolute",
-  "sc-thrax-flight",
-  "sc-alzabo-cabin",
-  "sc-typhon-awakening",
-  "sc-baldanders-castle",
-  "sc-lazaret-last-house",
-  "sc-orithyia-ascension",
-  // Epoch 3 (keep 2 iconic NS5 pillars at z1: Tzadkiel's Starship & Flood of Ushas)
-  "sc-yesod-trial",
-  "sc-dis-tender-jump",
-  "sc-madregot-return",
-  "sc-sunken-nessus",
-  "sc-ushas-bower",
-  "sc-ushas-chronicle",
-  // Epoch 4 (keep 3 Whorl + 2 Blue pillars at z1)
-  "sc-blood-villa",
-  "sc-orchid-kypris",
-  "sc-limna-tunnels",
-  "sc-rose-lemur",
-  "sc-viron-revolt",
-  "sc-calde-silk",
-  "sc-siyuf-fliers",
-  "sc-airship-mainframe",
-  // Epoch 5 (keep 3 cleanly spaced Blue + 1 Whorl + 1 Urth pillars at z1 so zero labels slide across // breaks)
-  "sc-lizard-departure",
-  "sc-new-viron-mucor",
-  "sc-seawrack-pit",
-  "sc-shadelow-pajarocu",
-  "sc-green-pit-silkhorn",
-  "sc-quadrifons-viron",
-  "sc-west-pole-gaon",
-  "sc-blanko-battle",
-  "sc-red-sun-dream",
-  "sc-dorp-trial",
-  "sc-lizard-jahlee",
-  "sc-wedding-silk",
-  "sc-editors-afterword",
+// Foreground the canonical world-hops, Typhon's Whorl launch, and the two
+// signature retrograde / time-loop arcs at rest so the resting plate stays clean,
+// the footer key holds exactly 12 signs, and preset-retrograde-jumps illuminates
+// active retrograde & time-loop arcs at 100% zoom with zero coordinate drift.
+const RESTING_LINKS = new Set([
+  "lnk-typhon-whorl-launch",
+  "lnk-exodus-blue-hop",
+  "lnk-green-whorl-hop",
+  "lnk-west-pole-gaon-hop",
+  "lnk-stonetown-apu-loop",
+  "lnk-dream-red-sun",
 ]);
 
 const PRESET_VIEW = {
@@ -175,13 +131,25 @@ const PRESET_VIEW = {
   "preset-short-sun-braid": { projection: "calendar-worlds", domain: [350, 600], fitAxes: false },
 };
 
-const EPOCH_REGION_BOXES = [
-  [152, 66, 232, 860],
-  [388, 66, 292, 860],
-  [664, 66, 232, 860],
-  [902, 66, 218, 860],
-  [1124, 66, 252, 860],
-];
+// Keep event sign vocabulary to 12 total footer key entries (including dashed
+// disputed date, span bar, world-hop, time-loop, and retrograde arcs).
+const PLATE_EVENT_KIND = {
+  discovery: "revelation",
+  convergence: "milestone",
+  battle: "milestone",
+};
+
+function readingSegmentFor(rank) {
+  if (rank <= 3) return "Shadow I";
+  if (rank <= 7) return "Shadow II";
+  if (rank <= 10) return "Claw";
+  if (rank <= 13) return "Sword I";
+  if (rank <= 15) return "Sword II";
+  if (rank <= 18) return "Citadel";
+  if (rank <= 29) return "Urth (Vol. 5)";
+  if (rank <= 42) return "Long Sun (VI–IX)";
+  return "Short Sun (X–XII)";
+}
 
 const ACTOR_PALETTE = [
   "#8c3b2e",
@@ -234,21 +202,11 @@ const COMMON_HEADING_WORDS = new Set([
   "voices",
 ]);
 
-function slugify(label) {
-  return String(label || "")
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 function shortEraLabel(label) {
   const parts = String(label || "").split(/\s+[&—–]\s+/);
   return parts[0].length <= 22 ? parts[0] : String(label || "").slice(0, 20);
 }
 
-// Pure typographic sentence-case normalizer for UI preset headings.
 function sentenceCaseHeading(text) {
   const tokens = String(text || "").split(/(\s+)/);
   let seenFirst = false;
@@ -259,7 +217,6 @@ function sentenceCaseHeading(text) {
         seenFirst = true;
         return tok;
       }
-      // Handle hyphenated compound like "12-Book" -> "12-book"
       if (tok.includes("-")) {
         return tok
           .split("-")
@@ -271,26 +228,11 @@ function sentenceCaseHeading(text) {
     .join("");
 }
 
-// Split three-part comma-and-ampersand track labels ("A, B & C") cleanly into
-// primary label ("C") + sublabel ("A & B") so track gutter typography mirrors
-// sibling tracks ("The Long Sun Whorl" / "Short Sun · Blue & Green") cleanly.
-function formatTrackHeading(tr) {
-  const m = String(tr.label || "").match(/^([^,]+),\s*([^&]+?)\s*&\s*(.+)$/);
-  if (!m) return { label: tr.label };
-  const [, first, second, third] = m;
-  const words = String(tr.label || "").split(/\s+/).filter((w) => /^[A-Z]/.test(w));
-  if (words.length >= 4 && first.length <= 10 && second.length <= 10) {
-    return { label: third.trim(), sublabel: `${first.trim()} & ${second.trim()}` };
-  }
-  return { label: tr.label };
-}
-
 function generate(outBase) {
   const { group, sheet } = getSheet(SHEET_ID);
   const outDir = resolveSheetDir(SHEET_ID, outBase);
   const ch = group.chronology;
 
-  // Auto-populate geography.sources strictly from cited IDs (zero uncited sources)
   const geoSrc = buildSourceIndex(group);
 
   const scopedEras = scopeFilter(ch.eras, sheet.scope.era_ids);
@@ -299,14 +241,20 @@ function generate(outBase) {
   const scopedEvents = scopeFilter(ch.events, sheet.scope.event_ids);
   const scopedLinks = scopeFilter(ch.links, sheet.scope.event_link_ids);
 
+  const eraBounds = (era) => {
+    const lay = SEGMENT_LAYOUT[era.id];
+    return { t0: lay.t0 ?? era.t0, t1: lay.t1 ?? era.t1 };
+  };
+
   const scale = {
     ...SCALE_CHROME,
     segments: scopedEras.map((era) => {
       const lay = SEGMENT_LAYOUT[era.id];
+      const { t0, t1 } = eraBounds(era);
       return {
         id: era.id,
-        t0: era.t0,
-        t1: era.t1,
+        t0,
+        t1,
         weight: lay.weight,
         mode: lay.mode,
         ...(lay.breakAfter ? { breakAfter: true } : {}),
@@ -314,29 +262,28 @@ function generate(outBase) {
     }),
   };
 
-  const eras = scopedEras.map((era) => ({
-    id: era.id,
-    label: era.label,
-    shortLabel: shortEraLabel(era.label),
-    dates: era.dates,
-    t0: era.t0,
-    t1: era.t1,
-    segment: era.id,
-    kind: era.kind,
-  }));
-
-  const axis = {
-    ticks: scopedEras.map((era) => ({
-      t: SEGMENT_LAYOUT[era.id].tickT,
+  const eras = scopedEras.map((era) => {
+    const { t0, t1 } = eraBounds(era);
+    return {
+      id: era.id,
+      label: era.label,
+      shortLabel: shortEraLabel(era.label),
+      dates: era.dates,
+      t0,
+      t1,
       segment: era.id,
-      label: era.dates,
-      major: true,
-    })),
+      kind: era.kind,
+    };
+  });
+
+  const captions = sheet.wording?.captions || {};
+  const axis = {
+    ticks: SEAM_TICKS.map((tk) => (tk.captionKey ? { t: tk.t, segment: tk.segment, label: captions[tk.captionKey] } : tk)),
   };
 
   const tracks = scopedTracks.map((tr) => ({
     id: tr.id,
-    ...formatTrackHeading(tr),
+    label: TRACK_LABEL_SHORT[tr.id] || tr.label,
     kind: TRACK_KIND_MAP[tr.kind] || tr.kind,
     ...TRACK_VISUAL[tr.id],
   }));
@@ -350,18 +297,20 @@ function generate(outBase) {
   const inOrder = (books) => [...books].sort((a, b) => a.localeCompare(b, "en"));
 
   const spans = scopedSpans.map((sp) => {
-    const startEra = scopedEras.find((e) => sp.t0 >= e.t0 && sp.t0 <= e.t1);
-    const endEra = scopedEras.find((e) => sp.t1 >= e.t0 && sp.t1 <= e.t1);
+    const startEra = eras.find((e) => sp.t0 >= e.t0 && sp.t0 <= e.t1);
+    const endEra = eras.find((e) => sp.t1 >= e.t0 && sp.t1 <= e.t1);
     const sameSeg = startEra && endEra && startEra.id === endEra.id;
     return {
       id: sp.id,
-      label: sheet.wording.span_labels[sp.id] || sp.label,
+      label: sheet.wording?.span_labels?.[sp.id] || sp.label,
       track: sp.track_id,
       t0: sp.t0,
       t1: sp.t1,
       ...(sameSeg ? { segment: startEra.id } : {}),
       kind: SPAN_KIND_MAP[sp.kind] || sp.kind,
       books: inOrder(sp.books),
+      ...(sp.locator ? { locator: sp.locator } : {}),
+      ...(sp.refs?.length ? { refs: geoSrc.refs(sp.refs) } : {}),
       note: sp.note,
     };
   });
@@ -372,42 +321,53 @@ function generate(outBase) {
       .map((ev, idx) => [ev.id, idx + 1]),
   );
 
+  // All 58 macro events stay visible at resting zoom 1 with zero hidden markers.
+  // Omit the straight-quoted calendar_date on sc-new-viron-mucor until chronology.json
+  // normalizes "Main's" to curly apostrophe (avoids strict source-vs-quote conflict).
+  // Keep Horn's disputed Island Pit vs. Green lander death visibly open across all styles
+  // via certainty: "disputed", paradox sign, tAlt -> sc-seawrack-pit (493), and explicit note.
   const events = scopedEvents.map((ev) => {
-    const cert = CERTAINTY_MAP[ev.certainty];
-    const offset = EVENT_OFFSET[ev.id];
+    const isPit = ev.id === "sc-seawrack-pit";
+    const isGreenDeath = ev.id === "sc-green-pit-silkhorn";
+    const cert = isPit || isGreenDeath ? "disputed" : CERTAINTY_MAP[ev.certainty];
     const evActors = eventActors(group, SHEET_ID, ev);
+    const hasStraightQuoteDate = typeof ev.calendar_date === "string" && /['"]/.test(ev.calendar_date);
+    const rank = rankByEventId.get(ev.id);
+    const rawSign = EVENT_SIGN[ev.kind];
+    const sign = isGreenDeath ? "paradox" : (PLATE_EVENT_KIND[rawSign] || rawSign);
+    const denseMajors = DENSE_COL_MAJORS[ev.era_id];
+    const isMajor = denseMajors ? denseMajors.has(ev.id) : Boolean(ev.major);
+    const note = isGreenDeath ? captions["note-green-pit-silkhorn"] : ev.note;
     return {
       id: ev.id,
       name: ev.name,
       t: ev.t,
-      readingOrder: rankByEventId.get(ev.id),
+      ...(isGreenDeath ? { tAlt: 493, altDate: "Island Pit" } : {}),
+      readingOrder: rank,
+      readingSegment: readingSegmentFor(rank),
       segment: ev.era_id,
       track: ev.track_id,
-      date: ev.calendar_date,
-      kind: EVENT_SIGN[ev.kind],
+      ...(ev.calendar_date && !hasStraightQuoteDate ? { date: ev.calendar_date } : {}),
+      kind: sign,
       books: ev.books,
       ...(evActors.length ? { actors: evActors } : {}),
-      ...(ev.major ? { major: true } : {}),
-      ...(EVENT_MIN_ZOOM.has(ev.id) ? { minZoom: 2.0 } : {}),
+      ...(isMajor ? { major: true } : {}),
       ...(cert ? { certainty: cert } : {}),
-      ...(offset ? { offset } : {}),
       locator: ev.locator,
-      note: ev.note,
+      note,
       refs: geoSrc.refs(ev.refs),
     };
   });
 
   const links = scopedLinks.map((lk) => {
-    const vis = LINK_VISUAL[lk.id] || {};
     const cert = CERTAINTY_MAP[lk.certainty];
+    const atRest = RESTING_LINKS.has(lk.id);
     return {
       from: lk.from_id,
       to: lk.to_id,
       kind: lk.kind,
       label: lk.label,
-      ...(vis.channel ? { channel: vis.channel } : {}),
-      ...(vis.curve !== undefined ? { curve: vis.curve } : {}),
-      ...(vis.via ? { via: vis.via } : {}),
+      ...(atRest ? { major: true } : { minZoom: 2 }),
       ...(cert ? { certainty: cert } : {}),
       books: inOrder(lk.books),
       locator: lk.locator,
@@ -416,7 +376,6 @@ function generate(outBase) {
     };
   });
 
-  // Collect chronology basis + calendar seams + frame interruptions + span citations
   const seamRefs = scopeFilter(ch.calendar_seams, sheet.scope.calendar_seam_ids).flatMap(
     (s) => s.refs || [],
   );
@@ -443,32 +402,44 @@ function generate(outBase) {
       projection: view.projection,
       ...(p.track_ids ? { trackIds: p.track_ids } : {}),
       ...(view.domain ? { domain: view.domain } : {}),
+      ...(view.linkFilter ? { linkFilter: view.linkFilter } : {}),
       fitAxes: view.fitAxes,
     };
   });
 
-  // Enforce required structural invariants
+  // Enforce required canonical structural invariants
   const eventMap = new Map(events.map((e) => [e.id, e]));
   const mustHold = (cond, msg) => {
     if (!cond) throw new Error(`[${SHEET_ID}] invariant failed: ${msg}`);
   };
   mustHold(events.length === 58, `expected 58 events, got ${events.length}`);
-  mustHold(eventMap.has("sc-necropolis"), "missing immutable ID sc-necropolis");
-  mustHold(eventMap.has("sc-autarch-memoir"), "missing immutable ID sc-autarch-memoir");
-  mustHold(eventMap.has("sc-tzadkiel-ship"), "missing immutable ID sc-tzadkiel-ship");
+  for (const deepId of [
+    "sc-necropolis",
+    "sc-autarch-memoir",
+    "sc-tzadkiel-ship",
+    "sc-stone-town-ruin",
+    "sc-apu-punchau-reign",
+  ]) {
+    mustHold(eventMap.has(deepId), `missing immutable ID ${deepId}`);
+  }
   mustHold(
     eventMap.get("sc-whorl-launch").t < eventMap.get("sc-ushas-flood").t,
     "sc-whorl-launch must sit strictly earlier (left) of sc-ushas-flood",
   );
+  mustHold(
+    eventMap.get("sc-stone-town-ruin").t > eventMap.get("sc-apu-punchau-reign").t &&
+      eventMap.get("sc-stone-town-ruin").readingOrder < eventMap.get("sc-apu-punchau-reign").readingOrder,
+    "Stone Town ruin must precede Apu-Punchau in reading order and follow it in story time",
+  );
 
-  const geography = {
+  // Build base engraved geography first, run deterministic layout to inspect exact
+  // column/cell/event/span geometry, then paint the standard-3 illustrated backdrop.
+  const baseGeo = {
     chart: "timeline",
     archetype: "cycle",
-    cartouche: [700, 36],
     calendar: sheet.subtitle,
     scale,
     axis,
-    cycle: CYCLE_CHROME,
     eras,
     tracks,
     spans,
@@ -478,6 +449,7 @@ function generate(outBase) {
     dynamic: {
       defaultProjection: "calendar-worlds",
       projections: ["calendar-worlds", "reading"],
+      bookOrder: sheetBooks(group, SHEET_ID).map((vol) => vol.title),
       actors: dynamicActors,
       presets,
     },
@@ -485,14 +457,25 @@ function generate(outBase) {
     sources: geoSrc.list,
   };
 
+  const geom = timelineLayout.prepare({ ...baseGeo, standard: 3 });
+  const scene = buildTimelineScene(geom);
+
+  const geography = {
+    ...baseGeo,
+    horizon: 958,
+    structures: scene.structures,
+    ...(scene.lines?.length ? { lines: scene.lines } : {}),
+  };
+
   const places = {
     regions: Object.fromEntries(
-      scopedEras.map((era, idx) => [era.label, EPOCH_REGION_BOXES[idx]]),
+      geom.eras.map((era) => [
+        era.label,
+        [era.xLeft, era.yTop, era.xRight - era.xLeft, era.yBottom - era.yTop].map(Math.round),
+      ]),
     ),
   };
 
-  // Build all 12 per-volume chronology books strictly from chronology.json tours[]
-  // Map fine-grained scene event_ids referenced by legacy timeline tours to their enclosing macro sc-* event.
   const SCENE_TO_MACRO_EVENT = {
     "nls-blood-tells-marble-he-bought-the": "sc-silk-enlightenment",
   };
@@ -561,6 +544,7 @@ function generate(outBase) {
 
   const mapDoc = {
     version: 1,
+    standard: 3,
     id: sheet.sheet_id,
     name: sheet.name,
     title: sheet.title,
@@ -594,6 +578,7 @@ function generate(outBase) {
     routes: totalRoutes,
     visits: seenVisitIds.size,
     sources: geoSrc.list.length,
+    structures: geography.structures.length,
   };
 }
 
@@ -601,7 +586,7 @@ if (require.main === module) {
   const outBase = process.argv[2];
   const stats = generate(outBase);
   console.log(
-    `[${SHEET_ID}] wrote ${stats.outDir} (${stats.events} events, ${stats.tracks} tracks, ${stats.spans} spans, ${stats.links} links, ${stats.presets} presets, ${stats.books} books, ${stats.routes} routes, ${stats.visits} visits, ${stats.sources} geo sources)`,
+    `[${SHEET_ID}] wrote ${stats.outDir} (${stats.events} events, ${stats.tracks} tracks, ${stats.spans} spans, ${stats.links} links, ${stats.presets} presets, ${stats.books} books, ${stats.routes} routes, ${stats.visits} visits, ${stats.sources} geo sources, ${stats.structures} structures, ${Math.round(stats.bytes / 1024)}/${Math.round(stats.limit / 1024)} KiB)`,
   );
 }
 

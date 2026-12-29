@@ -2,7 +2,7 @@
 
 <!-- guide summary -->
 
-The [chronology guide](chronology.md) explains the choices behind all 162 timelines. Their 9,611 events and 1625 links each have a locator and at least one source. The 77 genealogies have 2750 cards and 646 named forms with context. Each card identifies a scene or passage and cites its evidence. The 263 analytical diagrams use 15 forms with 284 zoomable zones and 5479 indexed stops.
+The [chronology guide](chronology.md) explains the choices behind all 163 timelines. Their 9,638 events and 1634 links each have a locator and at least one source. The 77 genealogies have 2749 cards and 639 named forms with context. Each card identifies a scene or passage and cites its evidence. The 263 analytical diagrams use 15 forms with 284 zoomable zones and 5481 indexed stops.
 
 <!-- /guide -->
 
@@ -80,7 +80,7 @@ The last column preserves additional visual questions for each work. Empty cells
 | Between Two Fires | [chronicle · 35](../data/between-two-fires-timeline/geography.json) | — | [itinerary · 1348 Plague Road Marey Itinerary](../data/between-two-fires-itinerary/map.json) | **Theological & Infernal Cosmology Hierarchy (Second War in Heaven)** · **1348 Historical Fact vs Apocalyptic Horror Parallel Ledger** |
 | The Coldfire Trilogy | [chronicle · 11](../data/coldfire-timeline/geography.json) | — | — | **Psychoreactive Fae Ecology & Resonance Layer Diagram** · **Moral Bargain & Pact Cost Ledger** · **Colonial-to-Medieval Technological Devolution Chart** |
 | The Dying Earth | [chronicle · 37](../data/dying-earth-timeline/geography.json) | — | [ledger · Cugel's Bargains, Curses & Unpaid Debts](../data/dying-earth-ledger/map.json) | **Vancian Magic, Spell-Slot & Artifact Compendium** · **Conclave of the 21st Aeon Factional Intrigue Graph** |
-| The Solar Cycle | [cycle · 58](../data/solar-cycle-timeline/geography.json) | [58 / 9 / 80](../data/solar-cycle-genealogy/geography.json) | [board · Scribes, Masks & Minds](../data/solar-cycle-epistemic/map.json) | **Briah, Yesod, Urth/Ushas, The Whorl & Twin Worlds Cosmology** · **Whorl & Short Sun Ontological Naming Taxonomy** |
+| The Solar Cycle | [cycle · 27](../data/solar-new-sun-loops/geography.json) | [57 / 14 / 39](../data/solar-cycle-genealogy/geography.json) | [board · Scribes, Masks & Minds](../data/solar-cycle-epistemic/map.json) | — |
 | The Sun Eater | [warp · dilation · 50](../data/sun-eater-timeline/geography.json) | [31 / 3 / 19](../data/sun-eater-genealogy/geography.json) | [faction-board · Reception at Jadd & Imperial Houses](../data/sun-eater-board/map.json) | **Dual-Clock Fugue Compression Timeline (ISD vs Subjective Age)** · **Sollan Imperial Caste & Genetic Stratification Pyramid** · **Cosmic Polarity: The Quiet vs The Watchers** |
 | The Broken Earth | [warp · narrative · 40](../data/broken-earth-timeline/geography.json) | [46 / 5 / 40](../data/broken-earth-genealogy/geography.json) | — | **Orogene, Guardian, Stone Eater & Obelisk Gate Power Architecture** · **Deep-Time Strata & Stonelore Canon Chart** |
 | Dune | [chronicle · 52](../data/dune-timeline/geography.json) | [52 / 16 / 27](../data/dune-genealogy/geography.json) | [faction-board · Two Ways to Hold Arrakis](../data/dune-board/map.json) | **Bene Gesserit Breeding Program Matrix** · **Arrakis Melange & Ecological Cycle Diagram** · **CHOAM, Landsraad & Tripod of Power Balance Chart** |

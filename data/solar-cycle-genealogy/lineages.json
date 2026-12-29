@@ -1,7 +1,7 @@
 {
   "title": "The Solar Cycle",
   "series": "The Solar Cycle",
-  "limits": "Fifty-eight core figures weave four worlds into one connected web, keeping hosts, divine riders, clones, and temporal selves strictly apart.",
+  "limits": "Fifty-seven linked figures trace blood descent, marriage, adoption, fostering, frozen embryos, Mainframe scanning, alzabo memory inheritance, and civic succession across Urth, the Whorl, Blue, and Green, apart from divine possessions and time-loop paradoxes.",
   "sources": [
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 23: hildegrin, pp. 171–177",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 37: across the river again, pp. 481–490",
@@ -12,15 +12,13 @@
     "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 11: thecla, pp. 337–344",
     "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 18: mirrors, pp. 392–399",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 25: the mercy of agia, pp. 402–410",
-    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the cleansing, pp. 497–505",
-    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 50: Darkness in the House of Day",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
-    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
-    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 42: Ding, Dong, Ding!",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
+    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 15: TO MAINFRAME!",
     "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT",
     "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 13: MAKING PEACE",
     "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
-    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 4: THE PLAN OF PAS",
     "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 2: HIS NAME IS HOSSAAN",
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
@@ -36,7 +34,6 @@
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
     "Gene Wolfe, Caldé of the Long Sun (Tor Books, 1994), Chapter 10: CALDÉ SILK",
-    "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 15: TO MAINFRAME!",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 3: THE SIBYL AND THE SORCERESS",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 15: HOME",
@@ -49,9 +46,7 @@
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 20: THE WEDDING",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 10: SEAWRACK’S RING",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 21: THE RED SUN",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 8: SAD EXPERIENCE TEACHER ME",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 18: HOW HE CAME TO BLUE",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
     "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 25: typhon and piaton, pp. 161–166",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), PROPER NAMES IN THE TEXT",
     "Gene Wolfe, The Sword of the Lictor (Tor Books, 2017 omnibus; orig. 1981), Chapter 26: the eyes of the world, pp. 167–172",
@@ -63,11 +58,11 @@
   ],
   "routes": [
     {
-      "name": "Arc I: Blood, Alzabo & Time Loops",
+      "name": "Arc I: Blood, Alzabo & Succession",
       "major": true,
       "tint": "#4b3e72",
-      "note": "Follow Severian’s hidden bloodline from Dorcas through his alzabo hosts into his time-looped incarnations.",
-      "stops": ["Dorcas", "Ouen", "Catherine", "Severian", "Thecla", "Old Autarch", "Apu-Punchau", "First Severian"],
+      "note": "Follow Severian’s hidden bloodline from Dorcas and Ouen through his alzabo hosts into imperial succession.",
+      "stops": ["Dorcas", "Ouen", "Catherine", "Severian", "Thecla", "Old Autarch", "Valeria"],
       "visits": [
         {
           "id": "tour-arc1-severian/t1-01-dorcas",
@@ -124,41 +119,32 @@
           "told": { "from": "citadel-of-the-autarch/ch25", "through": "citadel-of-the-autarch/ch29" }
         },
         {
-          "id": "tour-arc1-severian/t1-07-apu-punchau",
-          "place": "Apu-Punchau",
-          "label": "Tzadkiel shapes Severian’s eidolon",
-          "locator": "Claw Ch. 31; Urth Ch. 50",
-          "note": "From Severian’s dead mind aboard ship, Tzadkiel makes his eidolon tangible; Severian later walks into Stone Town’s past.",
+          "id": "tour-arc1-severian/t1-07-valeria",
+          "place": "Valeria",
+          "label": "Valeria succeeds to the throne",
+          "locator": "Citadel Ch. 38; Urth Ch. 42",
+          "note": "Wedded to Autarch Severian in the Citadel, Empress Valeria rules House Absolute during his long voyage to Yesod.",
           "refs": [9, 10],
-          "told": { "from": "claw-of-the-conciliator/ch31", "through": "urth-of-the-new-sun/ch50" }
-        },
-        {
-          "id": "tour-arc1-severian/t1-08-first-severian",
-          "place": "First Severian",
-          "label": "The clawless First Severian",
-          "locator": "Citadel Ch. 38",
-          "note": "Severian deduces an earlier clawless self rose to the throne, entered Time’s corridors, and bent fate toward the Claw.",
-          "refs": [11],
-          "told": { "from": "citadel-of-the-autarch/ch38" }
+          "told": { "from": "citadel-of-the-autarch/ch38", "through": "urth-of-the-new-sun/ch42" }
         }
       ],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     },
     {
       "name": "Arc II: Mainframe Gods & Viron’s Heirs",
       "major": false,
       "tint": "#9c6816",
       "note": "Trace Viron’s hidden parentage, frozen embryos, divine riders, and the chem-cyborg bond from Sun Street to Mainframe.",
-      "stops": ["The Outsider", "Caldé Tussah", "Chenille", "Kypris", "Hyacinth", "Maytera Rose", "Maytera Marble", "Mucor"],
+      "stops": ["Pas", "Caldé Tussah", "Chenille", "Kypris", "Hyacinth", "Maytera Rose", "Maytera Marble", "Mucor"],
       "visits": [
         {
-          "id": "tour-arc2-whorl/t2-01-outsider",
-          "place": "The Outsider",
-          "label": "The Outsider breaks into Viron",
-          "locator": "Nightside Ch. 1–2",
-          "note": "Standing beyond Mainframe’s nine digitized gods, the Outsider answers Pike’s prayer by enlightening young Silk on the ball court.",
-          "refs": [12, 13],
-          "told": { "from": "nightside-the-long-sun/ch01", "through": "nightside-the-long-sun/ch02" }
+          "id": "tour-arc2-whorl/t2-00-pas",
+          "place": "Pas",
+          "label": "Pas scans Typhon’s dynasty into Mainframe",
+          "locator": "Lake Ch. 11; Exodus Ch. 15",
+          "note": "Scanned from Typhon, Great Pas fathers seven Mainframe gods with Echidna and engineers frozen leadership embryos.",
+          "refs": [11, 12],
+          "told": { "from": "lake-of-the-long-sun/ch11", "through": "exodus-from-the-long-sun/ch15" }
         },
         {
           "id": "tour-arc2-whorl/t2-02-tussah",
@@ -166,7 +152,7 @@
           "label": "Caldé Tussah’s two heirs",
           "locator": "Exodus Glossary, Ch. 13",
           "note": "Murdered by the councillors, male Caldé Tussah leaves behind natural daughter Chenille and a purchased frozen embryo grown into Silk.",
-          "refs": [14, 15],
+          "refs": [13, 14],
           "told": { "from": "exodus-from-the-long-sun/ch13" }
         },
         {
@@ -175,7 +161,7 @@
           "label": "Chenille ridden by two goddesses",
           "locator": "Lake Ch. 2, Ch. 11; Exodus Ch. 13; Caldé, Ch. 4, p. 140; Exodus, Ch. 2",
           "note": "Tussah’s biological daughter endures gentle riding by Kypris and brutal possession by Scylla before departing in Auk’s lander toward Blue or Green.",
-          "refs": [16, 17, 18, 19, 15],
+          "refs": [15, 11, 16, 17, 14],
           "told": { "from": "lake-of-the-long-sun/ch02", "through": "exodus-from-the-long-sun/ch13" }
         },
         {
@@ -184,7 +170,7 @@
           "label": "Kypris wages love from exile",
           "locator": "Nightside Ch. 12; Lake Ch. 5; Caldé, Ch. 4, p. 145; Caldé, Ch. 5, p. 168",
           "note": "Hunted by Echidna’s family for thirty years, Pas’s lover Kypris rides Hyacinth, Chenille, and partially Maytera Mint to champion Silk.",
-          "refs": [20, 21, 18, 22],
+          "refs": [18, 19, 16, 20],
           "told": { "from": "nightside-the-long-sun/ch12", "through": "calde-of-the-long-sun/ch05" }
         },
         {
@@ -193,7 +179,7 @@
           "label": "Hyacinth binds Silk to the Whorl",
           "locator": "Exodus Ch. 12, Ch. 14; Return Ch. 4; Green’s Jungles, Ch. 10; Return, Ch. 1, p. 19; Exodus, Ch. 11; Blue’s Waters, Ch. 1; Blue’s Waters, Ch. 16; Return, Ch. 16, p. 320",
           "note": "Courtesan Hyacinth passes her azoth to Silk, marries him on Exodus eve, and keeps him aboard the Whorl until her death.",
-          "refs": [23, 24, 25, 26, 27, 28, 29, 30, 31],
+          "refs": [21, 22, 23, 24, 25, 26, 27, 28, 29],
           "told": { "from": "exodus-from-the-long-sun/ch11", "through": "return-to-the-whorl/ch16" }
         },
         {
@@ -202,7 +188,7 @@
           "label": "Maytera Rose hides Blood’s birth",
           "locator": "Caldé Ch. 4, Ch. 10",
           "note": "Elderly cyborg sibyl Maytera Rose secretly bears Blood at forty by an unnamed lover before dying as her prosthetics fail.",
-          "refs": [18, 32],
+          "refs": [16, 30],
           "told": { "from": "calde-of-the-long-sun/ch04", "through": "calde-of-the-long-sun/ch10" }
         },
         {
@@ -211,7 +197,7 @@
           "label": "Marble salvages Rose’s hands",
           "locator": "Caldé Ch. 10; Exodus Ch. 11",
           "note": "Chem Maytera Marble integrates Maytera Rose’s software while wearing her salvaged limbs, wedding Hammerstone, and sheltering Mucor.",
-          "refs": [32, 23],
+          "refs": [30, 21],
           "told": { "from": "calde-of-the-long-sun/ch10", "through": "exodus-from-the-long-sun/ch11" }
         },
         {
@@ -220,18 +206,18 @@
           "label": "Mucor rides minds across worlds",
           "locator": "Lake Ch. 11; Exodus Ch. 15; Blue Ch. 3",
           "note": "Bought as a frozen psychic embryo and adopted by Blood, emaciated Mucor rides distant hosts and gifts Babbie to Horn.",
-          "refs": [17, 33, 34],
+          "refs": [11, 12, 31],
           "told": { "from": "lake-of-the-long-sun/ch11", "through": "on-blues-waters/ch03" }
         }
       ],
-      "refs": [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+      "refs": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
     },
     {
       "name": "Arc III: Blue, Green & SilkHorn",
       "major": false,
       "tint": "#246e68",
-      "note": "Chart Horn’s family, Blue’s sea-goddess, blood-imprinted inhumi, and blind Pig across Blue, Green, and the dying Whorl.",
-      "stops": ["Horn", "Nettle", "Sinew", "Krait", "The Mother", "Seawrack", "Jahlee", "Pig"],
+      "note": "Chart Horn’s family, Blue’s sea-goddess, blood-imprinted inhumi, and SilkHorn’s heirs across Blue, Green, and the dying Whorl.",
+      "stops": ["Horn", "Nettle", "Sinew", "Krait", "The Mother", "Seawrack", "Jahlee", "Hoof"],
       "visits": [
         {
           "id": "tour-arc3-short-sun/t3-01-horn",
@@ -239,7 +225,7 @@
           "label": "Horn sails to fetch Silk",
           "locator": "Blue Ch. 1; Green Ch. 8",
           "note": "Sworn by Remora to bring Silk home to New Viron, papermaker Horn sails Blue’s waters and dies in a ruined lander on Green.",
-          "refs": [26, 35],
+          "refs": [24, 32],
           "told": { "from": "on-blues-waters/ch01", "through": "in-greens-jungles/ch08" }
         },
         {
@@ -248,7 +234,7 @@
           "label": "Nettle holds Lizard Island",
           "locator": "Blue Ch. 1; Return Ch. 15",
           "note": "Horn’s wife and co-author raises three sons, teaches Daisy, and hears the inhumi’s secret from dying Jahlee on her bed.",
-          "refs": [26, 36],
+          "refs": [24, 33],
           "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/ch15" }
         },
         {
@@ -257,7 +243,7 @@
           "label": "Sinew carries the first bite",
           "locator": "Blue Ch. 13; Green Ch. 10, Ch. 24",
           "note": "Bitten as an infant by Krait’s mother on Lizard, bitter eldest son Sinew turns against Horn on Green to side with settlers and becomes Qarya’s war-band leader.",
-          "refs": [37, 28, 38],
+          "refs": [34, 26, 35],
           "told": { "from": "on-blues-waters/ch13", "through": "in-greens-jungles/ch24" }
         },
         {
@@ -266,7 +252,7 @@
           "label": "Krait mirrors Sinew in blood",
           "locator": "Blue Ch. 9–11; Green Ch. 8",
           "note": "Blood-imprinted from Lizard Island, inhumu Krait rescues Horn from the pit, calls him Father, and dies imparting his kind’s secret.",
-          "refs": [39, 40, 35],
+          "refs": [36, 37, 32],
           "told": { "from": "on-blues-waters/ch09", "through": "in-greens-jungles/ch08" }
         },
         {
@@ -275,7 +261,7 @@
           "label": "The Mother rules Blue’s deeps",
           "locator": "Blue Ch. 6; Green Ch. 25; Return Ch. 20",
           "note": "Former sea-goddess of the Vanished People and sister to Urth’s Greater Scylla, the Mother rears Seawrack beneath crushing tides.",
-          "refs": [41, 42, 43],
+          "refs": [38, 39, 40],
           "told": { "from": "on-blues-waters/ch06", "through": "return-to-the-whorl/ch20" }
         },
         {
@@ -284,7 +270,7 @@
           "label": "Seawrack gives the Neighbors’ ring",
           "locator": "Blue Ch. 6, Ch. 10; Green Ch. 8",
           "note": "One-armed siren Seawrack slips a white-stone ring onto Horn’s hand—the very token that summons a Neighbor when Horn dies.",
-          "refs": [41, 44, 35],
+          "refs": [38, 41, 32],
           "told": { "from": "on-blues-waters/ch06", "through": "in-greens-jungles/ch08" }
         },
         {
@@ -293,27 +279,27 @@
           "label": "Jahlee bridges dream-travel to Urth",
           "locator": "Blue Ch. 13; Green Ch. 21; Return Ch. 15",
           "note": "Exhumed from a living grave beneath Gaon’s market square and posed as SilkHorn’s daughter, inhuma Jahlee carries travelers into Urth’s night until attacking Nettle.",
-          "refs": [37, 45, 36],
+          "refs": [34, 42, 33],
           "told": { "from": "on-blues-waters/ch13", "through": "return-to-the-whorl/ch15" }
         },
         {
-          "id": "tour-arc3-short-sun/t3-08-pig",
-          "place": "Pig",
-          "label": "Blind Pig speaks with Silk’s voice",
-          "locator": "Return Ch. 2, Ch. 8, Ch. 18",
-          "note": "Sworn partner of SilkHorn across the dark Whorl, giant Pig regains sight with a transplanted eye at the West Pole while silent Silk briefly speaks through him.",
-          "refs": [46, 47, 48],
-          "told": { "from": "return-to-the-whorl/ch02", "through": "return-to-the-whorl/ch18" }
+          "id": "tour-arc3-short-sun/t3-08-hide-hoof",
+          "place": "Hoof",
+          "label": "Hoof and Hide found new households",
+          "locator": "Return Ch. 20, Afterword",
+          "note": "Horn’s twin sons wed Daisy and Vadsig on Blue and co-edit the Short Sun notebooks on Lizard Island.",
+          "refs": [40, 43],
+          "told": { "from": "return-to-the-whorl/ch20", "through": "return-to-the-whorl/afterword" }
         }
       ],
-      "refs": [26, 35, 36, 37, 28, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+      "refs": [24, 32, 33, 34, 26, 35, 36, 37, 38, 39, 40, 41, 42, 43]
     },
     {
       "name": "Cross-Cycle Thread: Typhon to SilkHorn",
       "major": true,
       "tint": "#8f352e",
       "note": "Walk the twelve-book spine linking ancient Urth’s two-headed tyrant through Mainframe uploads directly into SilkHorn.",
-      "stops": ["Typhon", "Piaton", "Pas", "Cilinia", "Scylla", "Oreb", "Patera Silk", "SilkHorn"],
+      "stops": ["Typhon", "Piaton", "Pas", "Cilinia", "Scylla", "Patera Silk", "SilkHorn"],
       "visits": [
         {
           "id": "tour-cross-cycle-bridge/t4-01-typhon",
@@ -321,7 +307,7 @@
           "label": "Typhon launches the Whorl",
           "locator": "Sword Ch. 25; Return Proper Names",
           "note": "Ancient tyrant of Urth who launches the generation starship and scans his family’s minds into Mainframe before entering stasis.",
-          "refs": [49, 50],
+          "refs": [44, 45],
           "told": { "from": "sword-of-the-lictor/ch25", "through": "return-to-the-whorl/proper-names-in-the-text" }
         },
         {
@@ -330,7 +316,7 @@
           "label": "Piaton endures beside Typhon",
           "locator": "Sword Ch. 25–26; Urth Ch. 39",
           "note": "With Typhon’s head grafted onto his body on Mount Typhon, mute slave Piaton silently mouths to Severian to strike and end their shared heartbeat.",
-          "refs": [49, 51, 52],
+          "refs": [44, 46, 47],
           "told": { "from": "sword-of-the-lictor/ch25", "through": "urth-of-the-new-sun/ch39" }
         },
         {
@@ -339,7 +325,7 @@
           "label": "Typhon’s scan reigns as Pas",
           "locator": "Lake Ch. 11; Exodus Ch. 15; Return Ch. 5",
           "note": "Inside the Whorl’s Mainframe, Typhon’s digitized double rules as two-headed Great Pas and engineers frozen human embryos for leadership.",
-          "refs": [17, 33, 53],
+          "refs": [11, 12, 48],
           "told": { "from": "lake-of-the-long-sun/ch11", "through": "return-to-the-whorl/ch05" }
         },
         {
@@ -348,7 +334,7 @@
           "label": "Cilinia lies in Nessus’s Necropolis",
           "locator": "Return Ch. 17, Ch. 19",
           "note": "Typhon’s mortal eldest daughter secretly swore herself to Greater Scylla and rests inside a lead casket beneath Urth’s Necropolis.",
-          "refs": [54, 55],
+          "refs": [49, 50],
           "told": { "from": "return-to-the-whorl/ch17", "through": "return-to-the-whorl/ch19" }
         },
         {
@@ -357,17 +343,8 @@
           "label": "Cilinia’s upload rules as Scylla",
           "locator": "Lake Ch. 11; Return Ch. 17",
           "note": "Digitized from Cilinia’s mind, Mainframe Scylla patronizes Viron, helps erase Pas, and flees Mainframe to seek Urth’s sea-god.",
-          "refs": [17, 54],
+          "refs": [11, 49],
           "told": { "from": "lake-of-the-long-sun/ch11", "through": "return-to-the-whorl/ch17" }
-        },
-        {
-          "id": "tour-cross-cycle-bridge/t4-06-oreb",
-          "place": "Oreb",
-          "label": "Oreb carries Scylla back to Urth",
-          "locator": "Return Ch. 17, Ch. 19",
-          "note": "Silk’s talking night chough carries Scylla inside his mind across Blue and into the young torturer apprentice’s Necropolis on Urth.",
-          "refs": [54, 55],
-          "told": { "from": "return-to-the-whorl/ch17", "through": "return-to-the-whorl/ch19" }
         },
         {
           "id": "tour-cross-cycle-bridge/t4-07-silk",
@@ -375,7 +352,7 @@
           "label": "Silk bears Pas’s engineered gift",
           "locator": "Exodus Ch. 15; Return Ch. 4–5",
           "note": "Grown from a Pas-engineered embryo bought by Tussah, Patera Silk saves Viron’s people yet stays behind until Hyacinth’s death.",
-          "refs": [33, 30, 53],
+          "refs": [12, 28, 48],
           "told": { "from": "exodus-from-the-long-sun/ch15", "through": "return-to-the-whorl/ch05" }
         },
         {
@@ -384,11 +361,11 @@
           "label": "SilkHorn closes the Solar Cycle",
           "locator": "Green Ch. 8; Return Ch. 13, Ch. 19–20",
           "note": "Fusing Horn’s spirit into Silk’s body, SilkHorn dream-visits young Severian in Matachin Tower and finally nods to Remora as Silk.",
-          "refs": [35, 56, 55, 43],
+          "refs": [32, 51, 50, 40],
           "told": { "from": "in-greens-jungles/ch08", "through": "return-to-the-whorl/ch20" }
         }
       ],
-      "refs": [49, 50, 51, 52, 17, 33, 53, 54, 55, 30, 35, 56, 43]
+      "refs": [44, 45, 46, 47, 11, 12, 48, 49, 50, 28, 32, 51, 40]
     }
   ]
 }

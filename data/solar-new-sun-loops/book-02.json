@@ -1,0 +1,62 @@
+{
+  "title": "The Claw of the Conciliator",
+  "unit": "book",
+  "series": "The Book of the New Sun",
+  "limits": "The Green Man at Saltus, Juturna’s parley, and the Cumaean’s Stone Town séance.",
+  "sources": [
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 31: the cleansing, pp. 497–505",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 49: Apu-Punchau",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 50: Darkness in the House of Day",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 51: The Urth of the New Sun"
+  ],
+  "routes": [
+    {
+      "name": "Stone Town & Three-Body Apu-Punchau",
+      "tint": "#b84528",
+      "note": "Links the Cumaean’s rooftop séance in Claw to Severian’s retrograde arrival in primeval Stone Town and Ushas’s Sleeper.",
+      "refs": [0, 1, 2, 3],
+      "stops": [
+        "Rebuilt Stone Town and Apu-Punchau", "Apu-Punchau in Stone Town", "Apu-Punchau’s Corpse",
+        "Corridors Return to Ushas"
+      ],
+      "visits": [
+        {
+          "id": "lp-stone/seance",
+          "place": "Rebuilt Stone Town and Apu-Punchau",
+          "label": "Cumaean’s séance unfolds Stone Town",
+          "locator": "Claw, Ch. 31, pp. 502–504",
+          "note": "Swallowing the glowing rod, the Cumaean rebuilds Stone Town and calls Apu-Punchau.",
+          "refs": [0],
+          "told": { "from": "claw-of-the-conciliator/ch31" }
+        },
+        {
+          "id": "lp-stone/reign",
+          "place": "Apu-Punchau in Stone Town",
+          "label": "Severian rules primeval Stone Town",
+          "locator": "NS5 Ch. 49–50",
+          "note": "Cast backward from drowned Nessus, Severian becomes the Head of Day worshipped by the herdsmen.",
+          "refs": [1, 2],
+          "told": { "from": "urth-of-the-new-sun/ch49", "through": "urth-of-the-new-sun/ch50" }
+        },
+        {
+          "id": "lp-stone/corpse",
+          "place": "Apu-Punchau’s Corpse",
+          "label": "Slain body stirs under White Fountain",
+          "locator": "Urth, Ch. 50, pp. 354–356",
+          "note": "Reconstituted after strangling, the third Severian hears his corpse stir and flees.",
+          "refs": [2],
+          "told": { "from": "urth-of-the-new-sun/ch50" }
+        },
+        {
+          "id": "lp-stone/bower",
+          "place": "Corridors Return to Ushas",
+          "label": "Corridors of Time to Ushas’s Sleeper",
+          "locator": "NS5 Ch. 51",
+          "note": "Stepping forward out of antiquity lands Severian beside Ushas’s coastal fisherfolk.",
+          "refs": [3],
+          "told": { "from": "urth-of-the-new-sun/ch51" }
+        }
+      ]
+    }
+  ]
+}

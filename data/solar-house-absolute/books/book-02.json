@@ -1,0 +1,101 @@
+{
+  "title": "The Urth of the New Sun",
+  "unit": "book",
+  "series": "The Book of the New Sun · Coda",
+  "limits": "Traces Autarch Severian returning through the Secret House, Path of Air, and Hypogeum Amaranthine as Juturna crawls inland and the Flood pours underground.",
+  "sources": [
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 43: The Evening Tide",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 48: Old Lands and New",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 41: Severian from His Cenotaph",
+    "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 42: Ding, Dong, Ding!"
+  ],
+  "routes": [
+    {
+      "name": "Juturna",
+      "tint": "#3eb2a4",
+      "time": "Hypogeum Amaranthine & sunken Citadel",
+      "note": "Colossal undine who crawls into the throne hall completing her loop and later shows hidden directions in the drowned Citadel.",
+      "refs": [0, 1],
+      "stops": ["House Absolute", "Hypogeum Amaranthine"],
+      "visits": [
+        {
+          "id": "juturna/ch43-house-absolute",
+          "place": "House Absolute",
+          "label": "To House Absolute",
+          "locator": "Urth, Ch. 43, pp. 304–306",
+          "note": "Severian deduces she followed Gyoll inland from the sea and traced its tributary winding through the palace gardens.",
+          "refs": [0],
+          "told": { "from": "urth-of-the-new-sun/ch43" }
+        },
+        {
+          "id": "juturna/ch43-hypogeum-amaranthine",
+          "place": "Hypogeum Amaranthine",
+          "label": "Hypogeum Amaranthine",
+          "locator": "Urth, Ch. 43, pp. 304–306",
+          "note": "Two score armed troopers burst backward through the lapis-and-silver doors ahead of a colossal, burn-scarred, bleeding undine crawling in under crushing weight after ascending Gyoll and its garden stream.",
+          "refs": [0],
+          "told": { "from": "urth-of-the-new-sun/ch43" }
+        }
+      ],
+      "entity_id": "juturna"
+    },
+    {
+      "name": "The Secret House & the Flooded Hypogeum",
+      "major": true,
+      "tint": "#48b8b4",
+      "note": "Follows Severian’s return after Brook Madregot through the Secret House and Path of Air down into the drowning Hypogeum Amaranthine.",
+      "refs": [2, 3, 0],
+      "stops": [
+        "Second House & Secret House", "Hypogeum Amaranthine", "Hypogeum Amaranthine", "Hypogeum Amaranthine",
+        "Hypogeum Amaranthine"
+      ],
+      "visits": [
+        {
+          "id": "ha-ns5/assassin",
+          "place": "Second House & Secret House",
+          "label": "Secret House and the revived assassin",
+          "locator": "Urth, Ch. 41, pp. 291–293",
+          "note": "Deep in the narrow Secret House passages, Severian confronts the mute killer revived by his touch before slipping toward the loggia.",
+          "refs": [2],
+          "told": { "from": "urth-of-the-new-sun/ch41" }
+        },
+        {
+          "id": "ha-ns5/valeria",
+          "place": "Hypogeum Amaranthine",
+          "label": "Throne court of Empress Valeria",
+          "locator": "Urth, Ch. 42, pp. 295–301",
+          "note": "Stepping from behind the arras into the Hypogeum Amaranthine, Severian finds aged Empress Valeria holding court while Baldanders warns of the sea.",
+          "refs": [3],
+          "told": { "from": "urth-of-the-new-sun/ch42" }
+        },
+        {
+          "id": "ha-ns5/juturna",
+          "place": "Hypogeum Amaranthine",
+          "label": "Juturna enters the Hypogeum Amaranthine",
+          "locator": "Urth, Ch. 43, pp. 304–306",
+          "note": "Colossal undine Juturna drags herself through the lapis doors into the lower gallery.",
+          "refs": [0],
+          "told": { "from": "urth-of-the-new-sun/ch43" }
+        },
+        {
+          "id": "ha-ns5/flood",
+          "place": "Hypogeum Amaranthine",
+          "label": "The ocean bursts into House Absolute",
+          "locator": "Urth, Ch. 43, pp. 306–307",
+          "note": "Salt water surges through the underground courts as the New Sun lifts the seas.",
+          "refs": [0],
+          "told": { "from": "urth-of-the-new-sun/ch43" }
+        },
+        {
+          "id": "ha-ns5/strike",
+          "place": "Hypogeum Amaranthine",
+          "label": "Last strike beside the rising water",
+          "locator": "Urth, Ch. 43, pp. 307–308",
+          "note": "Bursting through the sealed arras door onto the flooded dais, the mute assassin strikes down Valeria and Severian.",
+          "refs": [0],
+          "told": { "from": "urth-of-the-new-sun/ch43" }
+        }
+      ]
+    }
+  ]
+}

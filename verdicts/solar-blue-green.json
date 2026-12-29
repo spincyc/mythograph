@@ -1,0 +1,313 @@
+{
+  "sheet": "solar-blue-green",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "c8b6a9ebe52b5816",
+      "words": "f2132415ae39f162",
+      "maker": "Willa",
+      "judge": "Gideon",
+      "scores": {
+        "composition": 8,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Great River of Shadelow is placed as a routable landmark in the sea at the river mouth (east/downstream of Wichote at [292, 410]), whereas Horn and Sinew meet upriver above Wichote past the first fork (On Blue’s Waters, Ch. 12–13). Both Horn / SilkHorn and Sinew therefore sail past the mouth to Wichote, double back downstream to the sea mouth, and sail upstream past Wichote again to Pajarocu; zooming also shows a duplicate “Great River of Shadelow” label sitting in the water beside the river title. Move the stop upstream between Wichote and Pajarocu past the first fork and avoid duplicating the river title.",
+          "where": "Great River of Shadelow [292, 410] and Horn / SilkHorn & Sinew routes (SS1)",
+          "misleads": true
+        },
+        {
+          "what": "Five cross-world break entries in passages.json attach unrelated event notes to the wrong character legs: Fava’s Green’s Jungle River -> Mora’s Palaestra conjunction flight claims the later involuntary dream projection from Inclito’s house; Fava’s City of the Inhumi -> Fava’s Grave claims SilkHorn drawing mercenaries into Green’s prison pit; SilkHorn’s Ruined Lander on Green -> Cugino’s Forest & Village attributes the skip to Horn’s spirit transfer beside an open coffin (which lands in Endroad on the Whorl, omitting the Whorl and Gaon); Oreb’s West Pole -> Open Sea off Blue claims SilkHorn’s tonga arrival in Gaon; and Jahlee’s Dorp -> Red Sun Dream-Shore (Urth) describes SilkHorn lying in Capsicum’s New Viron guest room (Ch. 19). Give each break an accurate leg-specific explanation.",
+          "where": "passages.json cross-world breaks (SS2–SS3: Fava, SilkHorn, Oreb, Jahlee)",
+          "misleads": true
+        },
+        {
+          "what": "Two flagship tour cards in Horn’s Sea Quest Across Blue (inherited from sources/solar-cycle/sheets/solar-blue-green.json into books/short-01.json) contradict On Blue’s Waters: Stop 1 (bg-ss1/lizard) states “Horn leaves Nettle and sails out with Sinew,” whereas Horn sails away alone at night while Sinew stays on Lizard’s wharf and follows weeks later (Ch. 1 ¶251–259); Stop 3 (bg-ss1/pit) states “Seawrack gives Horn a Neighbor’s ring before Krait pulls him out of the ruin pit,” whereas Seawrack gives Horn the ring at the end of Ch. 10 after Krait frees him in Ch. 9 (“because you might fall in the pit again,” Ch. 10 ¶304–306). Also note Tour 3 Stop 5 pins Daisy meeting Silk provisioning Seanettle to Lizard Island, though that meeting happens in New Viron (SS3 Afterword ¶4, 8). Correct these tour stop notes in the sheet view and book JSON.",
+          "where": "Tour 1 Stops 1 & 3 (books/short-01.json & sources/solar-cycle/sheets/solar-blue-green.json)",
+          "misleads": true
+        },
+        {
+          "what": "A permanent dashed road in land.json runs through Green’s untamed jungles linking City of the Inhumi, Inhumi Clearing, Ruined Lander on Green, and Qarya (highly visible in Relief), implying an overland road network that In Green’s Jungles (Ch. 4, 8) denies. Meanwhile the reference key labels dashed lines only as “Sea lane,” omitting Main’s overland roads (which look identical to sea lanes in Ink), and four road stubs radiating from Soldo, Blanko, and New Viron terminate in blank plains at 1× zoom because their destination villages are gated behind minZoom. Remove the invented jungle road on Green, add overland roads to the key, and clean up the dangling 1× stubs.",
+          "where": "Green panel road (land.json), Main road stubs, and reference key box [160, 822]",
+          "misleads": true
+        },
+        {
+          "what": "Both top-right threshold insets build their sky gradients from stacked kind: \"interior\" rectangles whose dark outlines slice horizontally across the panels—running a hard black line straight through the text “Old Viron (Long Sun Whorl)” in all three styles and banding Urth’s sky and concentric sun. Replace those sky rectangles with stroke-free facet fills (soft: true).",
+          "where": "THE WHORL inset [978, 34] and URTH inset [978, 204] across parchment, relief, and ink",
+          "misleads": false
+        },
+        {
+          "what": "At reader zoom (198–413% on desktop and phone), Trivigaunte ([1152, 134]) collides directly behind Old Viron (Long Sun Whorl), Mainframe overflows past the right frame of THE WHORL inset, Blood’s Villa / West Pole / Endroad crowd the cylinder rim under route arrows, Stagnant Jungle Pool touches the bottom of Green’s Jungles, Nadi River duplicates River Nadi beside Nadi Grassy River Isle, He-pen-sheep’s Lean-to grazes The Land of Fires, and The Bush / Downriver Berry Bank collide with Pajarocu’s stop badge and river track. Adjust these zoomed offsets and keep all Whorl labels inside the inset frame.",
+          "where": "Zoomed reader details in THE WHORL, GREEN, Shadelow, and Nadi River",
+          "misleads": false
+        },
+        {
+          "what": "The Lizard Island <-> New Viron sea passage (via [[524, 388], [540, 426]]) cuts overland across Lizard Island’s southern Tail peninsula (visible on Daisy, Hoof, and Tour 3 Stop 5); curve it cleanly around the coast like New Viron -> Horn’s Paper Mill. Also, Floating Green Plain and Salt Tarn on the Green Plain are split across two separate islands divided by open water (On Blue’s Waters Ch. 5 ¶96–101 describes one continuous floating green plain holding the tarn), and the western green weed arc slices behind the word “Plain” and across the NW islet.",
+          "where": "Lizard Island <-> New Viron passage (passages.json) and Floating Green Plain [462, 748]",
+          "misleads": false
+        },
+        {
+          "what": "jahlee-ss2/nadi-airspace truncates its visit label mid-phrase to “Possibly hailed among twenty inhumi circling the” (dropping “river isle” present in sources/solar-cycle/itineraries.json), and books/short-03.json carries ~17 raw stub visit notes inherited from sources/solar-cycle/itineraries.json (such as “SilkHorn at From the inn (Ch. 5, p. 92): Waking Locked in a Cold Bedroom.” and “Hoof at Lizard (Afterword, p. 409): Editorial Colophon and Authorship Disclosures.”). Restore the full label and replace stub notes with plain narrative prose.",
+          "where": "Visit labels and notes in books/short-02.json and books/short-03.json (plus sources/solar-cycle/itineraries.json)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-blue-green-parchment.png": "c2fff5081eaa057e",
+        "solar-blue-green-parchment-nw.png": "b46cf0ca939eb639",
+        "solar-blue-green-parchment-ne.png": "d61b7c0cde61cdd4",
+        "solar-blue-green-parchment-sw.png": "5033ab704a7c164d",
+        "solar-blue-green-parchment-se.png": "c801bc410bc473ef",
+        "solar-blue-green-parchment-crop-0-190-360-570.png": "12178de70a27ba57",
+        "solar-blue-green-parchment-crop-450-110-500-470.png": "75e3d320d8a3f970",
+        "solar-blue-green-parchment-crop-540-420-415-530.png": "93de6a95abe22338",
+        "solar-blue-green-parchment-crop-960-340-430-610.png": "31ce8c29edf0aca4",
+        "solar-blue-green-parchment-crop-960-20-420-320.png": "d2876d3247b77dec",
+        "solar-blue-green-parchment-crop-175-650-390-200.png": "fdd67eacec3d3dbb",
+        "solar-blue-green-relief.png": "56202b592110b1f3",
+        "solar-blue-green-relief-crop-0-190-360-570.png": "45f607e512975210",
+        "solar-blue-green-relief-crop-450-110-500-470.png": "61f07a5adc3cd1c8",
+        "solar-blue-green-relief-crop-540-420-415-530.png": "455dba042aac20fb",
+        "solar-blue-green-relief-crop-960-340-430-610.png": "0d30d73b8cbcec85",
+        "solar-blue-green-relief-crop-960-20-420-320.png": "311b00b31a378d78",
+        "solar-blue-green-relief-crop-175-650-390-200.png": "8b41fe1aa2e647fc",
+        "solar-blue-green-ink.png": "c2e335277a07bdbc",
+        "solar-blue-green-ink-crop-0-190-360-570.png": "3d72d4855428f327",
+        "solar-blue-green-ink-crop-450-110-500-470.png": "e1dd0d922bf77d77",
+        "solar-blue-green-ink-crop-540-420-415-530.png": "344e1d5c4a20a46f",
+        "solar-blue-green-ink-crop-960-340-430-610.png": "603954d117805130",
+        "solar-blue-green-ink-crop-960-20-420-320.png": "731fdbed1f9fee42",
+        "solar-blue-green-ink-crop-175-650-390-200.png": "2a368c95286819a8",
+        "solar-blue-green-reader-desktop.png": "c04704098727d26c",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-1.png": "e88cde5831217c2f",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-2.png": "50b8d8f62ab057e5",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-3.png": "574bf30263284234",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-4.png": "4aff88a0e543873a",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-5.png": "0dd6a33e8546680e",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-1.png": "6d652300b6349ad0",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-2.png": "5aaa39715dd27cc8",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-3.png": "f7528ee9e45fec31",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-1.png": "15373c67106d2366",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-2.png": "d3fe3bb0880ee3d4",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-3.png": "be78429ae83c1215",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-4.png": "5aebd759953641e7",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-5.png": "8b6d50434559a415",
+        "solar-blue-green-reader-desktop-journey-Horn---SilkHorn.png": "77be0f442b203ae1",
+        "solar-blue-green-reader-desktop-journey-Krait.png": "4fa9468d5b1b6e80",
+        "solar-blue-green-reader-desktop-journey-Seawrack.png": "5a1c9623a82f3e5d",
+        "solar-blue-green-reader-desktop-journey-SilkHorn.png": "09befa0a3a98b7b0",
+        "solar-blue-green-reader-desktop-journey-Fava.png": "2a1994872d899993",
+        "solar-blue-green-reader-desktop-journey-Pig.png": "674ae9a3ee810df4",
+        "solar-blue-green-reader-desktop-journey-Hoof.png": "fbb8163a7a4655b5",
+        "solar-blue-green-reader-desktop-journey-Daisy.png": "97a5c59568e1c9d9",
+        "solar-blue-green-reader-desktop-visit-silkhorn-ss3-west-pole-surgery.png": "323bc8539a8afe0b",
+        "solar-blue-green-reader-desktop-journey-Horn--SilkHorn---Road-Companions.png": "1ec07f117a07dd89",
+        "solar-blue-green-reader-desktop-journey-Nettle---Lizard-Island-Household.png": "4628d87a68534027",
+        "solar-blue-green-reader-desktop-journey-Seawrack---the-Southern-Sea.png": "6d205b31dba8aef1",
+        "solar-blue-green-reader-desktop-journey-Krait--Fava---Jahlee--Inhumi-.png": "355b88bb40d9ebe2",
+        "solar-blue-green-reader-desktop-journey-Blanko-s-Garrison---Soldo-s-Horde.png": "d77327fdc301133a",
+        "solar-blue-green-reader-phone.png": "da1907e1e02fc4e6",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-1.png": "bdfae3d391f2e78d",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-2.png": "22d1c81feb0c3f94",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-3.png": "7e637bc7718d886d",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-4.png": "5202a73594143e3e",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-5.png": "ad618440ab58c584",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-1.png": "e2864a862cbbd00b",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-2.png": "a1d56d6447f2043a",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-3.png": "5b5e61c30dad3178",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-1.png": "186b380533486ce6",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-2.png": "401588cb33d5f7c1",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-3.png": "59207599e37fda9d",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-4.png": "18711e6b5227d9a5",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-5.png": "fef702bf8465cc7a",
+        "solar-blue-green-reader-phone-journey-Horn---SilkHorn.png": "fa0711b5413f4573",
+        "solar-blue-green-reader-phone-journey-Krait.png": "505695827299aa21",
+        "solar-blue-green-reader-phone-journey-Seawrack.png": "bdf44d7203b96ee6",
+        "solar-blue-green-reader-phone-journey-SilkHorn.png": "125091112c727884",
+        "solar-blue-green-reader-phone-journey-Fava.png": "e6368416b857f89f",
+        "solar-blue-green-reader-phone-journey-Pig.png": "5c915d78418f498f",
+        "solar-blue-green-reader-phone-journey-Hoof.png": "0cf7f27146a9ba11",
+        "solar-blue-green-reader-phone-journey-Daisy.png": "e3899857b971add3",
+        "solar-blue-green-reader-phone-visit-silkhorn-ss3-west-pole-surgery.png": "8463fc9502ba02f1",
+        "solar-blue-green-reader-phone-journey-Horn--SilkHorn---Road-Companions.png": "0ad93f0a10cd6ac1",
+        "solar-blue-green-reader-phone-journey-Nettle---Lizard-Island-Household.png": "a97dc96093b38ea9",
+        "solar-blue-green-reader-phone-journey-Seawrack---the-Southern-Sea.png": "1474a8773028e4cf",
+        "solar-blue-green-reader-phone-journey-Krait--Fava---Jahlee--Inhumi-.png": "512bf2979fdcf567",
+        "solar-blue-green-reader-phone-journey-Blanko-s-Garrison---Soldo-s-Horde.png": "d49fa7596e65d783"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "844c7250b571f0ea",
+      "words": "78db09c18b887bce",
+      "maker": "Willa",
+      "judge": "Cyrus",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Great River of Shadelow is placed as a routable landmark in the sea at the river mouth (east/downstream of Wichote at [292, 410]), whereas Horn and Sinew meet upriver above Wichote past the first fork (On Blue’s Waters, Ch. 12–13). Both Horn / SilkHorn and Sinew therefore sail past the mouth to Wichote, double back downstream to the sea mouth, and sail upstream past Wichote again to Pajarocu; zooming also shows a duplicate “Great River of Shadelow” label sitting in the water beside the river title. Move the stop upstream between Wichote and Pajarocu past the first fork and avoid duplicating the river title.",
+          "now": "Mended. Great River of Shadelow now sits upstream between Wichote and Pajarocu at [160, 408]; both Horn / SilkHorn and Sinew sail monotonically upstream past Wichote to the fork and on to Pajarocu with no duplicate zoomed label."
+        },
+        {
+          "fault": "Five cross-world break entries in passages.json attach unrelated event notes to the wrong character legs: Fava’s Green’s Jungle River -> Mora’s Palaestra conjunction flight claims the later involuntary dream projection from Inclito’s house; Fava’s City of the Inhumi -> Fava’s Grave claims SilkHorn drawing mercenaries into Green’s prison pit; SilkHorn’s Ruined Lander on Green -> Cugino’s Forest & Village attributes the skip to Horn’s spirit transfer beside an open coffin (which lands in Endroad on the Whorl, omitting the Whorl and Gaon); Oreb’s West Pole -> Open Sea off Blue claims SilkHorn’s tonga arrival in Gaon; and Jahlee’s Dorp -> Red Sun Dream-Shore (Urth) describes SilkHorn lying in Capsicum’s New Viron guest room (Ch. 19). Give each break an accurate leg-specific explanation.",
+          "now": "Mended. All five cross-world breaks in passages.json now carry accurate leg-specific explanations matching Fava’s conjunction flight and death, SilkHorn’s flashback leap from Green to Cugino’s Forest, Oreb’s West Pole descent and open-sea scouting, and Jahlee’s Dorp-to-Matachin projection."
+        },
+        {
+          "fault": "Two flagship tour cards in Horn’s Sea Quest Across Blue (inherited from sources/solar-cycle/sheets/solar-blue-green.json into books/short-01.json) contradict On Blue’s Waters: Stop 1 (bg-ss1/lizard) states “Horn leaves Nettle and sails out with Sinew,” whereas Horn sails away alone at night while Sinew stays on Lizard’s wharf and follows weeks later (Ch. 1 ¶251–259); Stop 3 (bg-ss1/pit) states “Seawrack gives Horn a Neighbor’s ring before Krait pulls him out of the ruin pit,” whereas Seawrack gives Horn the ring at the end of Ch. 10 after Krait frees him in Ch. 9 (“because you might fall in the pit again,” Ch. 10 ¶304–306). Also note Tour 3 Stop 5 pins Daisy meeting Silk provisioning Seanettle to Lizard Island, though that meeting happens in New Viron (SS3 Afterword ¶4, 8). Correct these tour stop notes in the sheet view and book JSON.",
+          "now": "Mended. Tour 1 Stop 1 now states Horn sails away alone at night while Sinew stays ashore, Tour 1 Stop 3 puts Krait hauling Horn from the pit before Seawrack gives him the Neighbor’s silver ring, and Tour 3 Stop 5 pins Daisy’s Seanettle meeting to New Viron."
+        },
+        {
+          "fault": "A permanent dashed road in land.json runs through Green’s untamed jungles linking City of the Inhumi, Inhumi Clearing, Ruined Lander on Green, and Qarya (highly visible in Relief), implying an overland road network that In Green’s Jungles (Ch. 4, 8) denies. Meanwhile the reference key labels dashed lines only as “Sea lane,” omitting Main’s overland roads (which look identical to sea lanes in Ink), and four road stubs radiating from Soldo, Blanko, and New Viron terminate in blank plains at 1× zoom because their destination villages are gated behind minZoom. Remove the invented jungle road on Green, add overland roads to the key, and clean up the dangling 1× stubs.",
+          "now": "Mended. Green’s invented jungle road is removed across parchment, relief, and ink; the reference key distinguishes High road (dashes) from Sea lane (dots) cleanly in all three styles; and Main’s roads now terminate cleanly at 1× visible landmarks with zero dangling stubs."
+        },
+        {
+          "fault": "Both top-right threshold insets build their sky gradients from stacked kind: \"interior\" rectangles whose dark outlines slice horizontally across the panels—running a hard black line straight through the text “Old Viron (Long Sun Whorl)” in all three styles and banding Urth’s sky and concentric sun. Replace those sky rectangles with stroke-free facet fills (soft: true).",
+          "now": "Mended. Both THE WHORL and URTH insets now render stroke-free facet sky bands with zero dark lines crossing Old Viron (Long Sun Whorl) or striping Urth’s sky and red sun in parchment, relief, or ink."
+        },
+        {
+          "fault": "At reader zoom (198–413% on desktop and phone), Trivigaunte ([1152, 134]) collides directly behind Old Viron (Long Sun Whorl), Mainframe overflows past the right frame of THE WHORL inset, Blood’s Villa / West Pole / Endroad crowd the cylinder rim under route arrows, Stagnant Jungle Pool touches the bottom of Green’s Jungles, Nadi River duplicates River Nadi beside Nadi Grassy River Isle, He-pen-sheep’s Lean-to grazes The Land of Fires, and The Bush / Downriver Berry Bank collide with Pajarocu’s stop badge and river track. Adjust these zoomed offsets and keep all Whorl labels inside the inset frame.",
+          "now": "Mostly mended. Trivigaunte, Mainframe, Old Viron, Stagnant Jungle Pool/Green’s Jungles, Nadi River, He-pen-sheep’s Lean-to, The Bush, and Downriver Berry Bank are all clean and collision-free. One minor Whorl overhang remains: West Pole (Long Sun Whorl) extends ~2 letters past the left inset frame at 198–257% desktop and 413% route-active phone zoom, and the Endroad -> Blood’s Villa arc passes across Endroad (Long Sun Whorl)."
+        },
+        {
+          "fault": "The Lizard Island <-> New Viron sea passage (via [[524, 388], [540, 426]]) cuts overland across Lizard Island’s southern Tail peninsula (visible on Daisy, Hoof, and Tour 3 Stop 5); curve it cleanly around the coast like New Viron -> Horn’s Paper Mill. Also, Floating Green Plain and Salt Tarn on the Green Plain are split across two separate islands divided by open water (On Blue’s Waters Ch. 5 ¶96–101 describes one continuous floating green plain holding the tarn), and the western green weed arc slices behind the word “Plain” and across the NW islet.",
+          "now": "Mended. Lizard Island <-> New Viron and Grand Manteion passages now curve through the eastern coastal channel clear of the Tail peninsula (verified on Daisy and Hoof), and Floating Green Plain is one unified scalloped weed mat enclosing the blue Salt Tarn with the western weed arc removed so both labels read cleanly."
+        },
+        {
+          "fault": "jahlee-ss2/nadi-airspace truncates its visit label mid-phrase to “Possibly hailed among twenty inhumi circling the” (dropping “river isle” present in sources/solar-cycle/itineraries.json), and books/short-03.json carries ~17 raw stub visit notes inherited from sources/solar-cycle/itineraries.json (such as “SilkHorn at From the inn (Ch. 5, p. 92): Waking Locked in a Cold Bedroom.” and “Hoof at Lizard (Afterword, p. 409): Editorial Colophon and Authorship Disclosures.”). Restore the full label and replace stub notes with plain narrative prose.",
+          "now": "Mostly mended. jahlee-ss2/nadi-airspace now reads cleanly (“Possibly hailed among twenty inhumi over isle”) and ~15 short-03.json stubs are rewritten into plain prose. Two heading-style stubs remain in books/short-03.json: silkhorn/ch20-new-viron-manse-garden and oreb/ch09-judge-hamers-house-dorp."
+        }
+      ],
+      "faults": [
+        {
+          "what": "At zoomed reader views (desktop 198–270%, phone 281–413%), the port dot for Beled ([520, 248], minZoom 1.55) sits ~11 units west of Main’s shoreline in open water with no islet beneath it while its label bridges across the coast, whereas On Blue’s Waters (Proper Names) describes Beled as a coastal town on Blue. Snap Beled’s coordinates east onto Main’s coastline near [532, 248].",
+          "where": "Beled [520, 248] on Main’s northern coast (places.json, zoomed reader)",
+          "misleads": false
+        },
+        {
+          "what": "At 198–257% desktop zoom and 413% route-active phone zoom (visit=silkhorn-ss3/west-pole-surgery), “West Pole (Long Sun Whorl)” overhangs the left border of THE WHORL inset by ~2 letters, and the Endroad -> Blood’s Villa route arc crosses through “Endroad (Long Sun Whorl)”; on Main at 257% desktop zoom, “Becalmed Sea off Main” straddles the eastern shore. Nudge West Pole’s offset inward, tuck Endroad clear of the upper arc, and shift Becalmed Sea off Main slightly west into open water.",
+          "where": "THE WHORL inset [978, 34] and Becalmed Sea off Main [520, 396] (zoomed reader)",
+          "misleads": false
+        },
+        {
+          "what": "Two residual heading-style visit stubs remain in books/short-03.json — silkhorn/ch20-new-viron-manse-garden (“the little garden” / “Garden Counsel on Windows and Mainframe.”) and oreb/ch09-judge-hamers-house-dorp (“Judge Hamer’s house” / “Cold, Hungry Oreb Returns from Lizard.”) — and SilkHorn’s solo SS3 break Red Sun Dream-Shore (Urth) -> Grand Manteion of New Viron in passages.json still carries the generic fallback break text rather than the specific Necropolis wake-up wording used by Tour 3. Replace both stubs with narrative sentences and give that solo break the specific wake-up text.",
+          "where": "books/short-03.json (SilkHorn & Oreb visits) and passages.json",
+          "misleads": false
+        },
+        {
+          "what": "Two minor tour-card details can be tightened against the primary text: Tour 2 Stop 1 (bg-ss2/green) writes “buries Krait” where In Green’s Jungles (Ch. 5, Ch. 8) describes Horn blessing dying Krait beneath arching roots without recording a burial; Tour 3 Stop 4 (bg-ss3/wedding) appends “; To My Hosts” to its locator although To My Hosts is Jahlee’s Dorp letter rather than Remora’s garden. Change “buries Krait” to “blesses dying Krait” and trim “; To My Hosts” from Stop 4’s locator.",
+          "where": "Tour 2 Stop 1 (books/short-02.json) and Tour 3 Stop 4 (books/short-03.json) & sheet view",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-blue-green-parchment.png": "ea0239f21a0df0ad",
+        "solar-blue-green-parchment-nw.png": "73934967d07e7135",
+        "solar-blue-green-parchment-ne.png": "003a20de05b9d3af",
+        "solar-blue-green-parchment-sw.png": "6eb6a80ce5dd2375",
+        "solar-blue-green-parchment-se.png": "862bc5900a5fa95b",
+        "solar-blue-green-parchment-crop-960-20-420-320.png": "93fdf2f48203f017",
+        "solar-blue-green-parchment-crop-0-190-360-570.png": "99d2e8ec6194ff4b",
+        "solar-blue-green-parchment-crop-450-110-500-470.png": "fd163a0435338ad9",
+        "solar-blue-green-parchment-crop-540-420-415-530.png": "3049026fe09a8fa8",
+        "solar-blue-green-parchment-crop-960-340-430-610.png": "364aee775895854c",
+        "solar-blue-green-parchment-crop-175-650-390-200.png": "0e76b8e6df4704cc",
+        "solar-blue-green-relief.png": "845485c91cf1642f",
+        "solar-blue-green-relief-crop-960-20-420-320.png": "baa48e6c824b24e4",
+        "solar-blue-green-relief-crop-0-190-360-570.png": "8e61376b350bf9f7",
+        "solar-blue-green-relief-crop-450-110-500-470.png": "e2423bc75f668876",
+        "solar-blue-green-relief-crop-540-420-415-530.png": "94a6e2dd664a901c",
+        "solar-blue-green-relief-crop-960-340-430-610.png": "8fbe5113996990c9",
+        "solar-blue-green-relief-crop-175-650-390-200.png": "0d45c7ccdce8fab4",
+        "solar-blue-green-ink.png": "b2a90147935f71dc",
+        "solar-blue-green-ink-crop-960-20-420-320.png": "9005c7eccffc4da4",
+        "solar-blue-green-ink-crop-0-190-360-570.png": "9a5a23698c1f3dbb",
+        "solar-blue-green-ink-crop-450-110-500-470.png": "c4ec17e315a76cc1",
+        "solar-blue-green-ink-crop-540-420-415-530.png": "bff721cd53bcf1a2",
+        "solar-blue-green-ink-crop-960-340-430-610.png": "ad12af16d8272029",
+        "solar-blue-green-ink-crop-175-650-390-200.png": "785cba01a30f1d84",
+        "solar-blue-green-reader-desktop.png": "4a7a6894faba500d",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-1.png": "da482ee2af612102",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-2.png": "5d3751de2c983d8a",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-3.png": "8110ca99a151ee63",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-4.png": "0f52519875b04f8d",
+        "solar-blue-green-reader-desktop-journey-Horn-s-Sea-Quest-Across-Blue-5.png": "3343f5c29deb23cf",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-1.png": "9ab67c933a0a7ba2",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-2.png": "d5b055b63f43cb59",
+        "solar-blue-green-reader-desktop-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-3.png": "5b0d1f94190ee172",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-1.png": "920e80df5f44f6b8",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-2.png": "6ef656362a11fcc7",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-3.png": "ccae439c65e69adb",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-4.png": "6aeed6b3ca1cf34e",
+        "solar-blue-green-reader-desktop-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-5.png": "8292a86c33019901",
+        "solar-blue-green-reader-desktop-journey-Horn---SilkHorn.png": "97f6ac469a051b92",
+        "solar-blue-green-reader-desktop-journey-Sinew.png": "a31431c392fd1516",
+        "solar-blue-green-reader-desktop-journey-Seawrack.png": "da9dcec7b457c8f8",
+        "solar-blue-green-reader-desktop-journey-Krait.png": "0ef80f384c52df56",
+        "solar-blue-green-reader-desktop-journey-SilkHorn.png": "16010e3a8df21a14",
+        "solar-blue-green-reader-desktop-journey-Fava.png": "ad7bc95d54cd33af",
+        "solar-blue-green-reader-desktop-journey-Pig.png": "f42ff0434f501b41",
+        "solar-blue-green-reader-desktop-journey-Hoof.png": "7ff28bffbc13acab",
+        "solar-blue-green-reader-desktop-journey-Daisy.png": "e07ca5017a63c51f",
+        "solar-blue-green-reader-desktop-journey-Jahlee.png": "26010138162b822d",
+        "solar-blue-green-reader-desktop-journey-Oreb.png": "f5d931995e7c19b7",
+        "solar-blue-green-reader-desktop-visit-silkhorn-ss3-west-pole-surgery.png": "6df037ab9cabe067",
+        "solar-blue-green-reader-desktop-visit-horn-ss1-great-river-sinew.png": "fcb98f58fd134612",
+        "solar-blue-green-reader-desktop-visit-silkhorn-ss2-stagnant-pool-dream.png": "fda5dd6346ed190d",
+        "solar-blue-green-reader-desktop-visit-horn-ss1-nadi-flight.png": "d9bdbc54cb6ce395",
+        "solar-blue-green-reader-desktop-visit-horn-ss1-floating-green-plain.png": "76b43adc95a84e34",
+        "solar-blue-green-reader-desktop-journey-Horn--SilkHorn---Road-Companions.png": "b4562289f2a9528e",
+        "solar-blue-green-reader-desktop-journey-Nettle---Lizard-Island-Household.png": "4fc1d5d108facdcc",
+        "solar-blue-green-reader-desktop-journey-Seawrack---the-Southern-Sea.png": "f3e50b4995428159",
+        "solar-blue-green-reader-desktop-journey-Krait--Fava---Jahlee--Inhumi-.png": "c82dbfd77f523ddd",
+        "solar-blue-green-reader-desktop-journey-Blanko-s-Garrison---Soldo-s-Horde.png": "c912479341ee4ba4",
+        "solar-blue-green-reader-phone.png": "3f80847cddf22e55",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-1.png": "35e9dd6512ebc455",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-2.png": "f1ef3e9cf4f9ce3e",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-3.png": "b38d01ce8ad83980",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-4.png": "a942c3efb054264c",
+        "solar-blue-green-reader-phone-journey-Horn-s-Sea-Quest-Across-Blue-5.png": "438aa20ccaa3b9ec",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-1.png": "83f40f24eab6026e",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-2.png": "00ce6319c220f77b",
+        "solar-blue-green-reader-phone-journey-Green-s-Jungles--Blanko-s-War---Dream-Shores-3.png": "d7483df3da9659df",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-1.png": "d7c9fac69de679ed",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-2.png": "f10f722238cfca43",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-3.png": "407b0f98eb1cd8b9",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-4.png": "b271c6a216b6205e",
+        "solar-blue-green-reader-phone-journey-Dorp-s-Court-to-Lizard-Island---Seanettle-5.png": "830198d350571c49",
+        "solar-blue-green-reader-phone-journey-Horn---SilkHorn.png": "dfdd31092299fb5e",
+        "solar-blue-green-reader-phone-journey-Sinew.png": "61f102bdc59d5e2e",
+        "solar-blue-green-reader-phone-journey-Seawrack.png": "f79b60bd102749fe",
+        "solar-blue-green-reader-phone-journey-Krait.png": "c616b49479ed4575",
+        "solar-blue-green-reader-phone-journey-SilkHorn.png": "6b2a3905fdb24afe",
+        "solar-blue-green-reader-phone-journey-Fava.png": "066a0c9953236bfb",
+        "solar-blue-green-reader-phone-journey-Pig.png": "71ed8d60cbeefd18",
+        "solar-blue-green-reader-phone-journey-Hoof.png": "ab1d44e30c62743d",
+        "solar-blue-green-reader-phone-journey-Daisy.png": "333d305b6c208b09",
+        "solar-blue-green-reader-phone-journey-Jahlee.png": "e29bc9733425acc1",
+        "solar-blue-green-reader-phone-journey-Oreb.png": "d2449f5aad9cd28e",
+        "solar-blue-green-reader-phone-visit-silkhorn-ss3-west-pole-surgery.png": "525850d2ad3abac5",
+        "solar-blue-green-reader-phone-visit-horn-ss1-great-river-sinew.png": "5b0ded11fe95fe6b",
+        "solar-blue-green-reader-phone-visit-silkhorn-ss2-stagnant-pool-dream.png": "9b3d8eb88095c4aa",
+        "solar-blue-green-reader-phone-visit-horn-ss1-nadi-flight.png": "014ca9ce956a803e",
+        "solar-blue-green-reader-phone-visit-horn-ss1-floating-green-plain.png": "bd1823dc551ed4f4",
+        "solar-blue-green-reader-phone-journey-Horn--SilkHorn---Road-Companions.png": "0561abfdbc7544e9",
+        "solar-blue-green-reader-phone-journey-Nettle---Lizard-Island-Household.png": "cbf8a4fa0841c2e7",
+        "solar-blue-green-reader-phone-journey-Seawrack---the-Southern-Sea.png": "4d72e718ce319928",
+        "solar-blue-green-reader-phone-journey-Krait--Fava---Jahlee--Inhumi-.png": "99a14d6925bc19f7",
+        "solar-blue-green-reader-phone-journey-Blanko-s-Garrison---Soldo-s-Horde.png": "adea8801ec634cc1"
+      }
+    }
+  ]
+}

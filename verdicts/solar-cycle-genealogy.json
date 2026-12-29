@@ -1,0 +1,298 @@
+{
+  "sheet": "solar-cycle-genealogy",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "f1c66d5ead8d4cbd",
+      "words": "72188030620e43ec",
+      "maker": "Beatrix",
+      "judge": "Tamsin",
+      "scores": {
+        "composition": 7,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 8
+      },
+      "faults": [
+        {
+          "what": "The plaque on the plate states that whoever 'carries a god ... or comes back through time keeps a place of their own here,' but no time-loop incarnations (Apu-Punchau, the Conciliator, First Severian) or divine-possession links appear on this plate—Severian has one card, and the sheet's own note excludes divine possessions and time-loop paradoxes. Update the annotation in sources/solar-cycle/sheets/solar-cycle-genealogy.json and geography.json to describe only the shared-flesh ties drawn here (alzabo memory hosts, surgical graft, salvaged chem parts, and Horn-in-Silk).",
+          "where": "Band 2, upper-left annotation 'Separate minds, shared flesh' at 148,164",
+          "misleads": true
+        },
+        {
+          "what": "Dr. Talos's card carries the blue concentric-circle badge (◎), which the bottom key defines as 'copy / scan' (used for Typhon→Pas and Cilinia→Scylla uploads), because his node is set to kind 'clone'. In Citadel Ch. 36 and entities.json (kind 'construct'), Dr. Talos is an artificial homunculus built by Baldanders, not a copy or scan. Remove the 'clone' kind from Dr. Talos and make in-card composite badges consistent with the key (Maytera Rose and Jonas show ⊕ while composite Old Autarch and Rose-bearing Marble do not).",
+          "where": "Band 1, upper-left card 'Dr. Talos' at 294,112",
+          "misleads": true
+        },
+        {
+          "what": "At rest without clicking, the blue arrow from Severian through the 'reborn' symbol into Miles reads as Severian being reborn as Miles, whereas in Citadel Ch. 1–2 Severian merely revives the slain soldier Miles with the Claw (just as he revives Dorcas, who has no such edge) while Jonas's echoes surface in Miles. Relabel the key entry in keyLabels (e.g. 'revived') or omit the reincarnation edge so the resting plate cannot imply Severian reincarnates into Miles.",
+          "where": "Band 2, lower-left blue edge from Severian to Miles along y=382 and bottom key 'reborn'",
+          "misleads": true
+        },
+        {
+          "what": "The Arc III tour summary promises 'blind Pig across Blue, Green, and the dying Whorl,' but Pig is neither one of the 57 figures on the plate nor one of Arc III's 8 stops (Horn, Nettle, Sinew, Krait, The Mother, Seawrack, Jahlee, Hoof). Remove the leftover reference to blind Pig from the tour note in sources/solar-cycle/sheets/solar-cycle-genealogy.json and lineages.json.",
+          "where": "Reader Contents / Tours menu, 'Arc III: Blue, Green & SilkHorn' tour note (lineages.json)",
+          "misleads": true
+        },
+        {
+          "what": "Both SilkHorn—≈—Seawrack and Horn—≈—Seawrack run along y=712 and drop only 8 units into Seawrack's top border (y=720), so at 1x desktop and resting phone zoom those turns nearly read as one uninterrupted horizontal line passing straight across Seawrack from SilkHorn to Horn. Add ~8–12 units of vertical headroom above Band 4's top row so both drops into Seawrack read cleanly at rest.",
+          "where": "Band 4, top edge of 'Seawrack' card at x=477..579, y=712..720",
+          "misleads": false
+        },
+        {
+          "what": "The bottom key carries 16 entries (12 tie/marker signs plus 4 house shields, flagged by review.js as a long key), while Band 1 leaves a ~520-unit blank gap between Dr. Talos and Typhon's portrait and Band 3's seven god cards form a rigid flat horizontal shelf. Consolidate overlapping key signs toward ~8–10 clear entries and tighten Band 1's horizontal balance.",
+          "where": "Bottom legend bar (y=882..938), Band 1 center (x=370..890, y=66..140), and Band 3 god row (y=510)",
+          "misleads": false
+        },
+        {
+          "what": "Selecting Dorcas or Ouen in the reader (Arc I Stops 1–2) reveals a hidden minZoom 16 curved black arrow ('mother of Ouen') beside the orthogonal Dorcas+Old Boatman union stem, and that union stem has a 1-unit kink (x=823 to 824) at y=228. Drop the redundant dorcas→ouen edge and align the union midpoint to x=824.",
+          "where": "Band 2, between Dorcas, Old Boatman, and Ouen at x=736..894, y=192..266",
+          "misleads": false
+        },
+        {
+          "what": "In the dynamic panel preset 'Typhon, Pas & Viron’s Heirs' (preset=typhon-pas-mainframe), the auto-routed dashed Pas→Patera Silk line crosses the vertical child stems of Tartaros, Sphigx, and Hierax, and Rose↔Marble lines graze Scylla's lower border.",
+          "where": "Reader preset 'typhon-pas-mainframe', center of Band 3",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-cycle-genealogy-parchment.png": "dae08b969d8a9b02",
+        "solar-cycle-genealogy-parchment-nw.png": "ba5c849b42757465",
+        "solar-cycle-genealogy-parchment-ne.png": "3022218bddf16722",
+        "solar-cycle-genealogy-parchment-sw.png": "c32cd3512e640d9a",
+        "solar-cycle-genealogy-parchment-se.png": "70d7cdbbdfb5f587",
+        "solar-cycle-genealogy-relief.png": "03a9bda2bf781d45",
+        "solar-cycle-genealogy-ink.png": "617868debdff8f0e",
+        "solar-cycle-genealogy-reader-desktop.png": "6bd87efad896c426",
+        "solar-cycle-genealogy-reader-desktop-preset-blue-green-silkhorn-panel.png": "b20660ba09b94538",
+        "solar-cycle-genealogy-reader-desktop-preset-severian-identity-web.png": "86288d70abcfed88",
+        "solar-cycle-genealogy-reader-desktop-preset-typhon-pas-mainframe.png": "6a3ebd7261517945",
+        "solar-cycle-genealogy-reader-desktop-node-severian.png": "9aee4873d8dbc6e5",
+        "solar-cycle-genealogy-reader-desktop-node-patera-silk.png": "7c0fa9e07f7f3ed0",
+        "solar-cycle-genealogy-reader-desktop-node-silkhorn.png": "fcdebd9789431086",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-1.png": "471a77d3491edfd4",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-2.png": "fc95c59b9fcac266",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-3.png": "47c016992c27526c",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-4.png": "445fb14f942bbd64",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-5.png": "ee6534cc7b19acda",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-6.png": "5cf2a7d2688f9d88",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-7.png": "d38b5ed0f22aae15",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-1.png": "5be888d6a127392e",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-2.png": "2840882b777cf34d",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-3.png": "d9acf1357b51d04e",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-4.png": "373a8117abdae310",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-5.png": "c3c3b74895fed214",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-6.png": "66d864583a87ebae",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-7.png": "16e9ed57c347e428",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-8.png": "6985baddbbf8c9ed",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-1.png": "2534db0345838a8d",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-2.png": "8c09e11727acff4e",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-3.png": "0582aef25f805d93",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-4.png": "0674be8fd972a4ab",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-5.png": "b5d9b7bc275afaa7",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-6.png": "14fb980340631245",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-7.png": "9f4bb6ad4037e373",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-8.png": "90bd11435dd5f545",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-1.png": "f03103d46ba101eb",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-2.png": "aac57fbdc7989f52",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-3.png": "da763ae8a85ceae1",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-4.png": "420cd12631b3bf24",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-5.png": "5c49d58bce54d607",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-6.png": "89e6a50f9384fce0",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-7.png": "59bebb34fe799d00",
+        "solar-cycle-genealogy-reader-phone.png": "170c97ab41afbad7",
+        "solar-cycle-genealogy-reader-phone-preset-blue-green-silkhorn-panel.png": "23530cc29db6c34b",
+        "solar-cycle-genealogy-reader-phone-preset-severian-identity-web.png": "eccdc764714f78a2",
+        "solar-cycle-genealogy-reader-phone-preset-typhon-pas-mainframe.png": "fe1367f2c368aa27",
+        "solar-cycle-genealogy-reader-phone-node-severian.png": "b94b5dfc78a6b893",
+        "solar-cycle-genealogy-reader-phone-node-patera-silk.png": "8e483e04c84596a8",
+        "solar-cycle-genealogy-reader-phone-node-silkhorn.png": "0085881e3044dc29",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-1.png": "97c401a98e9ebb71",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-2.png": "6c88c1ca6bdd1355",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-3.png": "fc868ca5ca707eeb",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-4.png": "abbcd4feda52f085",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-5.png": "e621887d735b2dcd",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-6.png": "08b009d3280f3b5d",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-7.png": "5694982393c21853",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-1.png": "17d6c352f0f7fbfe",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-2.png": "689cbfe8206c4b8c",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-3.png": "8200e8d267ad1b77",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-4.png": "d1461ef7667c90b4",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-5.png": "077cccbb9b80b51f",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-6.png": "4fd3be69e5565021",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-7.png": "15e1a22f5b9414c0",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-8.png": "4e71d948caaf5a33",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-1.png": "95818caf0932331d",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-2.png": "35034d6f8a755752",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-3.png": "3f835c376049919a",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-4.png": "07c93fa0a1161ba0",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-5.png": "3ce09f36e392c9fd",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-6.png": "bb7327241262e86b",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-7.png": "d5dd8846a3ea0fcf",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-8.png": "8d494955f4669cec",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-1.png": "b25d2ee8d3f23c9b",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-2.png": "50695b3406616b95",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-3.png": "730ae88064e27784",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-4.png": "21ca489e4e70e6db",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-5.png": "b457802bcd150cff",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-6.png": "c4dd9b6742e803e6",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-7.png": "8309ccc22967def8"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "593d32e191f882dc",
+      "words": "eb3ecdd43b6fcbac",
+      "maker": "Beatrix",
+      "judge": "Hugo",
+      "scores": {
+        "composition": 7,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The plaque on the plate states that whoever 'carries a god ... or comes back through time keeps a place of their own here,' but no time-loop incarnations (Apu-Punchau, the Conciliator, First Severian) or divine-possession links appear on this plate—Severian has one card, and the sheet's own note excludes divine possessions and time-loop paradoxes. Update the annotation in sources/solar-cycle/sheets/solar-cycle-genealogy.json and geography.json to describe only the shared-flesh ties drawn here (alzabo memory hosts, surgical graft, salvaged chem parts, and Horn-in-Silk).",
+          "now": "Fixed. The Band 2 plaque at 148,164 in both geography.json and sources/solar-cycle/sheets/solar-cycle-genealogy.json now reads: 'Whoever eats of the alzabo, grafts a second head, inherits a chem’s salvaged parts, or wakes in another man’s flesh keeps a card of their own here, so no two lives collapse into one.' Every clause matches what is drawn on this plate, with no divine possessions or time-loop incarnations claimed."
+        },
+        {
+          "fault": "Dr. Talos's card carries the blue concentric-circle badge (◎), which the bottom key defines as 'copy / scan' (used for Typhon→Pas and Cilinia→Scylla uploads), because his node is set to kind 'clone'. In Citadel Ch. 36 and entities.json (kind 'construct'), Dr. Talos is an artificial homunculus built by Baldanders, not a copy or scan. Remove the 'clone' kind from Dr. Talos and make in-card composite badges consistent with the key (Maytera Rose and Jonas show ⊕ while composite Old Autarch and Rose-bearing Marble do not).",
+          "now": "Fixed. Dr. Talos is now kind 'ai' with no ◎ badge on the plate, and in-card ⊕ composite badges appear consistently on Typhon, Jonas, Old Autarch, Maytera Rose, Maytera Marble, and SilkHorn."
+        },
+        {
+          "fault": "At rest without clicking, the blue arrow from Severian through the 'reborn' symbol into Miles reads as Severian being reborn as Miles, whereas in Citadel Ch. 1–2 Severian merely revives the slain soldier Miles with the Claw (just as he revives Dorcas, who has no such edge) while Jonas's echoes surface in Miles. Relabel the key entry in keyLabels (e.g. 'revived') or omit the reincarnation edge so the resting plate cannot imply Severian reincarnates into Miles.",
+          "now": "Fixed. The misleading Severian→Miles reincarnation edge and the 'reborn' key entry have been removed cleanly; Miles now connects solely via the inferred dashed composite edge from Jonas, and review.js confirms 0 disconnected components ('0 things to fix')."
+        },
+        {
+          "fault": "The Arc III tour summary promises 'blind Pig across Blue, Green, and the dying Whorl,' but Pig is neither one of the 57 figures on the plate nor one of Arc III's 8 stops (Horn, Nettle, Sinew, Krait, The Mother, Seawrack, Jahlee, Hoof). Remove the leftover reference to blind Pig from the tour note in sources/solar-cycle/sheets/solar-cycle-genealogy.json and lineages.json.",
+          "now": "Fixed. Both lineages.json and sources/solar-cycle/sheets/solar-cycle-genealogy.json now describe Arc III strictly around the drawn figures and stops ('Horn’s family, Blue’s sea-goddess, blood-imprinted inhumi, and SilkHorn’s heirs across Blue, Green, and the dying Whorl'), with all mention of blind Pig removed."
+        },
+        {
+          "fault": "Both SilkHorn—≈—Seawrack and Horn—≈—Seawrack run along y=712 and drop only 8 units into Seawrack's top border (y=720), so at 1x desktop and resting phone zoom those turns nearly read as one uninterrupted horizontal line passing straight across Seawrack from SilkHorn to Horn. Add ~8–12 units of vertical headroom above Band 4's top row so both drops into Seawrack read cleanly at rest.",
+          "now": "Fixed. Band 4's top row now sits at y=744 (Seawrack top edge y=726), giving SilkHorn—≈—Seawrack (y=708, 18-unit drop) and Horn—≈—Seawrack (y=700, 26-unit drop) generous, distinct vertical channels that read unmistakably at 1x desktop, resting phone zoom, and in blue-green-silkhorn-panel."
+        },
+        {
+          "fault": "The bottom key carries 16 entries (12 tie/marker signs plus 4 house shields, flagged by review.js as a long key), while Band 1 leaves a ~520-unit blank gap between Dr. Talos and Typhon's portrait and Band 3's seven god cards form a rigid flat horizontal shelf. Consolidate overlapping key signs toward ~8–10 clear entries and tighten Band 1's horizontal balance.",
+          "now": "Substantially improved. Band 3's seven god cards are now crisply staggered (y=498/506/494) instead of a flat shelf, Band 1's center gap was tightened from ~520 to ~360 units by shifting Baldanders and Dr. Talos rightward, and the bottom key dropped to 15 evenly spaced entries across three clean rows (though still flagged as a soft 'LOOK AT · Long key' in review.js and retained below as a minor non-misleading polish item)."
+        },
+        {
+          "fault": "Selecting Dorcas or Ouen in the reader (Arc I Stops 1–2) reveals a hidden minZoom 16 curved black arrow ('mother of Ouen') beside the orthogonal Dorcas+Old Boatman union stem, and that union stem has a 1-unit kink (x=823 to 824) at y=228. Drop the redundant dorcas→ouen edge and align the union midpoint to x=824.",
+          "now": "Fixed. Verified in node=dorcas, node=ouen, and Arc I Stops 1–2 on desktop and phone: the redundant dorcas→ouen pop-out arrow is gone and union-dorcas-boatman drops in a straight vertical stem at x=824 into Ouen."
+        },
+        {
+          "fault": "In the dynamic panel preset 'Typhon, Pas & Viron’s Heirs' (preset=typhon-pas-mainframe), the auto-routed dashed Pas→Patera Silk line crosses the vertical child stems of Tartaros, Sphigx, and Hierax, and Rose↔Marble lines graze Scylla's lower border.",
+          "now": "Fixed. Verified in desktop preset=typhon-pas-mainframe: the dashed Pas→Patera Silk line now runs cleanly above the god child bus and descends through the open channel between Caldé Tussah and Tartaros with 0 crossings, 0 piercings, and 0 overlaps, while Maytera Rose↔Maytera Marble routes well clear of Scylla's lower border."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The bottom key still holds 15 entries across three rows (flagged by review.js as a soft 'Long key' warning), and Band 1 retains an open ~360-unit parchment gap between Dr. Talos (x=483) and Typhon’s portrait (x=853), making the top tier sparser than the densely woven lower three bands.",
+          "where": "Bottom legend bar (y=882..938) and Band 1 center (x=483..853, y=66..140)",
+          "misleads": false
+        },
+        {
+          "what": "While in-card composite badges (⊕) now align across Typhon, Jonas, Old Autarch, Maytera Rose, Maytera Marble, and SilkHorn, Severian remains without ⊕ despite absorbing Thecla and the Autarchs’ Legion (both memory arrows visibly end on his card). Also, Old Autarch’s node note says 'thousand Autarchic lives' whereas Arc I Stop 6 says 'a hundred royal lives' (Citadel Ch. 29 speaks of 'hundreds of personalities'); aligning both to 'hundreds' would tighten editorial consistency.",
+          "where": "Band 2 card 'Severian' (762,342), node note 'old-autarch' (geography.json), and Arc I Stop 6 (lineages.json)",
+          "misleads": false
+        },
+        {
+          "what": "On dense reader hubs, two auto-placed edge callouts shift to the far side of their cards ('succeeds as Autarch' for Valeria→Severian sits below Valeria when Severian is selected; 'grandmother by adoption' for Marble→Mucor sits above Marble when Marble is selected), and the three panel presets open letterboxed at 100% landscape fit on phone viewports until pinch-zoomed.",
+          "where": "Reader spotlights node=severian (Arc I Stop 4) and Arc II Stop 7 (Maytera Marble); phone views of preset=typhon-pas-mainframe, blue-green-silkhorn-panel, and severian-identity-web",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-cycle-genealogy-parchment.png": "2fd438775662e051",
+        "solar-cycle-genealogy-parchment-nw.png": "786d7d991eb5a90f",
+        "solar-cycle-genealogy-parchment-ne.png": "b39e194bc1d370f2",
+        "solar-cycle-genealogy-parchment-sw.png": "708184d71945958a",
+        "solar-cycle-genealogy-parchment-se.png": "bcc0e26fe16da07f",
+        "solar-cycle-genealogy-relief.png": "70f82450f25ca1ea",
+        "solar-cycle-genealogy-ink.png": "42c1cadf2f682d16",
+        "solar-cycle-genealogy-reader-desktop.png": "5f722686dcc4e3b0",
+        "solar-cycle-genealogy-reader-desktop-preset-blue-green-silkhorn-panel.png": "9f388b4379226c04",
+        "solar-cycle-genealogy-reader-desktop-preset-severian-identity-web.png": "e10966525fcfc328",
+        "solar-cycle-genealogy-reader-desktop-preset-typhon-pas-mainframe.png": "0e17b73c01f15c1b",
+        "solar-cycle-genealogy-reader-desktop-node-dorcas.png": "178b2c519f6a46f7",
+        "solar-cycle-genealogy-reader-desktop-node-ouen.png": "5798bf7a87e35b03",
+        "solar-cycle-genealogy-reader-desktop-node-severian.png": "39796c09a48c6c02",
+        "solar-cycle-genealogy-reader-desktop-node-patera-silk.png": "82730b0823af447a",
+        "solar-cycle-genealogy-reader-desktop-node-silkhorn.png": "ec2a8d28435fa260",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-1.png": "94ee1887641c2427",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-2.png": "de913d8129d7d279",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-3.png": "4863dda353528a39",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-4.png": "e0e51ffaa27e958b",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-5.png": "bef1be74d3c0a023",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-6.png": "27d2aca2fa8f714c",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-I--Blood--Alzabo---Succession-7.png": "1cb38936f4f8eab4",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-1.png": "22bd46cf3331c394",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-2.png": "dde32344838dd88b",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-3.png": "09814f913525bb70",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-4.png": "addf8a7af5460d99",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-5.png": "dd3472c7dded2a55",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-6.png": "ce4e7842b55bda18",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-7.png": "a2b982ef5c82d771",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-8.png": "cc00c6784d47b452",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-1.png": "3bfecc0c14d027f8",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-2.png": "aec387b2da361ec8",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-3.png": "d9f8cc07b53807ff",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-4.png": "3e5fe9cf6bf16beb",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-5.png": "a77a1cd34ee17d0f",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-6.png": "c74d321b6c9854e4",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-7.png": "a6e0ff71b653d426",
+        "solar-cycle-genealogy-reader-desktop-journey-Arc-III--Blue--Green---SilkHorn-8.png": "9a2c580e7fce9e08",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-1.png": "11ed2d4448b58f0a",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-2.png": "45b428228e2b480f",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-3.png": "6b413f1745be23cc",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-4.png": "a7479c603cece095",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-5.png": "50762f6f41dfd4de",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-6.png": "921ebe7f07f2d3bf",
+        "solar-cycle-genealogy-reader-desktop-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-7.png": "2b8bfebfc84a04d4",
+        "solar-cycle-genealogy-reader-phone.png": "230603b72b4e0d09",
+        "solar-cycle-genealogy-reader-phone-preset-blue-green-silkhorn-panel.png": "3928c10044636328",
+        "solar-cycle-genealogy-reader-phone-preset-severian-identity-web.png": "6cac2f39fc46667f",
+        "solar-cycle-genealogy-reader-phone-preset-typhon-pas-mainframe.png": "82a6dde2e3b54fec",
+        "solar-cycle-genealogy-reader-phone-node-dorcas.png": "07439efc23995d6d",
+        "solar-cycle-genealogy-reader-phone-node-ouen.png": "ab35d6b926d48ffc",
+        "solar-cycle-genealogy-reader-phone-node-severian.png": "23e73a88931082f7",
+        "solar-cycle-genealogy-reader-phone-node-patera-silk.png": "fd1cb469a5351740",
+        "solar-cycle-genealogy-reader-phone-node-silkhorn.png": "1152dfb1ed72483c",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-1.png": "65054a2757848d6a",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-2.png": "2a7ee797c50341b7",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-3.png": "7fa8e413d2b2f95d",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-4.png": "8b47cf781f85301d",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-5.png": "a3f539b22f543e99",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-6.png": "b70f693c0b8614e2",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-I--Blood--Alzabo---Succession-7.png": "a89fa2a55f8b541d",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-1.png": "ff13de970e1f51ed",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-2.png": "8bcd2a3300d3dbfe",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-3.png": "81392be27a4a4aa3",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-4.png": "e48560f93d7c4666",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-5.png": "2aa9e09aef49f2ff",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-6.png": "b860784b011deb87",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-7.png": "8339d3bc386c4fde",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-II--Mainframe-Gods---Viron-s-Heirs-8.png": "e6461234e5a454d1",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-1.png": "e43e7fddf0ca7a0c",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-2.png": "9585ac9a65178ba3",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-3.png": "2f87cdaf1cc23622",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-4.png": "2e7b53b38984ff58",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-5.png": "afb704305eab7dec",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-6.png": "20f1c69ab9da2734",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-7.png": "88d9555a00d48437",
+        "solar-cycle-genealogy-reader-phone-journey-Arc-III--Blue--Green---SilkHorn-8.png": "0164be309705c5be",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-1.png": "51c340339a2e12ab",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-2.png": "38098276bab402bd",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-3.png": "0bba66c4af213f92",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-4.png": "935227985e6874cf",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-5.png": "fe993863101ad4d9",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-6.png": "ea5ff4df86cbe2d2",
+        "solar-cycle-genealogy-reader-phone-journey-Cross-Cycle-Thread--Typhon-to-SilkHorn-7.png": "6a1a826014823082"
+      }
+    }
+  ]
+}

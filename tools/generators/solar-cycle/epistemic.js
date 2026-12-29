@@ -1,10 +1,16 @@
-// Pure visual open-parchment board renderer for `solar-cycle-epistemic`
-// (diagram:board v2 — *Scribes, Masks & Minds*).
-// Holds ONLY sculpted Wolfean SVG emblem paths (uppercase M/L/H/V/Q/C/Z),
-// card boxes, zero-crossing orthogonal link routes, hairline section rules,
-// named tints, key swatch styles, and region camera boxes.
-// 100% of literary prose, cards, links, hypotheses, lenses, presets, motifs,
-// citations, and curated tours load strictly from `sources/solar-cycle/` via common.js.
+// Illuminated evidence-board generator for `solar-cycle-epistemic`
+// (*Scribes, Masks & Minds* · diagram:board · standard: 3).
+//
+// Two-axis architecture:
+//   LEFT  -> Three nested illuminated manuscript codices (gold · page cards)
+//   MID   -> Five sculpted arched mind-transfer bridges across the center (teal · round spans)
+//   RIGHT -> Physical relics, proofs & narrator slips (red · box plates)
+//   TOP -> MIDDLE -> BOTTOM = New Sun -> Long Sun -> Short Sun
+//
+// Color carries ONE distinction only (manuscript chain vs. mind transfer vs. proof/slip);
+// stroke solidity separates documented chains (solid) from open riddles & mask slips (dashed).
+// 100% of prose, cards, links, hypotheses, lenses, presets, motifs, citations, and tours
+// load strictly from `sources/solar-cycle/` via common.js and tools/kit/source.js.
 "use strict";
 
 const path = require("node:path");
@@ -21,859 +27,147 @@ const {
   shortNote,
 } = require("./common");
 const { sheetWords, tagSheet } = require("../../kit/source");
+const A = require("./epistemic-art");
 
 const SHEET_ID = "solar-cycle-epistemic";
 const { say } = sheetWords(getGroup(), SHEET_ID);
-const r1 = (n) => Math.round(n * 10) / 10;
 
 // =============================================================================
-// GEOMETRIC PRIMITIVES (pure uppercase M, L, H, V, Q, C, Z — zero SVG 'A')
+// CARD LAYOUT — 27 CLICKABLE CARDS (fitted heights: 34u 1-line, 50u 2-line; ALL >= 15u!)
 // =============================================================================
-
-function circlePath(cx, cy, r) {
-  const k = r * 0.55228475;
-  return [
-    `M${r1(cx)} ${r1(cy - r)}`,
-    `C${r1(cx + k)} ${r1(cy - r)} ${r1(cx + r)} ${r1(cy - k)} ${r1(cx + r)} ${r1(cy)}`,
-    `C${r1(cx + r)} ${r1(cy + k)} ${r1(cx + k)} ${r1(cy + r)} ${r1(cx)} ${r1(cy + r)}`,
-    `C${r1(cx - k)} ${r1(cy + r)} ${r1(cx - r)} ${r1(cy + k)} ${r1(cx - r)} ${r1(cy)}`,
-    `C${r1(cx - r)} ${r1(cy - k)} ${r1(cx - k)} ${r1(cy - r)} ${r1(cx)} ${r1(cy - r)}Z`,
-  ].join("");
-}
-
-function ellipsePath(cx, cy, rx, ry) {
-  const kx = rx * 0.55228475;
-  const ky = ry * 0.55228475;
-  return [
-    `M${r1(cx)} ${r1(cy - ry)}`,
-    `C${r1(cx + kx)} ${r1(cy - ry)} ${r1(cx + rx)} ${r1(cy - ky)} ${r1(cx + rx)} ${r1(cy)}`,
-    `C${r1(cx + rx)} ${r1(cy + ky)} ${r1(cx + kx)} ${r1(cy + ry)} ${r1(cx)} ${r1(cy + ry)}`,
-    `C${r1(cx - kx)} ${r1(cy + ry)} ${r1(cx - rx)} ${r1(cy + ky)} ${r1(cx - rx)} ${r1(cy)}`,
-    `C${r1(cx - rx)} ${r1(cy - ky)} ${r1(cx - kx)} ${r1(cy - ry)} ${r1(cx)} ${r1(cy - ry)}Z`,
-  ].join("");
-}
-
-function polar(cx, cy, r, deg) {
-  const rad = (deg * Math.PI) / 180;
-  return [r1(cx + Math.cos(rad) * r), r1(cy + Math.sin(rad) * r)];
-}
-
-function arcPts(cx, cy, rx, ry, deg0, deg1, steps = 18) {
-  const pts = [];
-  for (let i = 0; i <= steps; i++) {
-    const rad = ((deg0 + ((deg1 - deg0) * i) / steps) * Math.PI) / 180;
-    pts.push([r1(cx + Math.cos(rad) * rx), r1(cy + Math.sin(rad) * ry)]);
-  }
-  return pts;
-}
-
-function polyPath(pts, closed = false) {
-  return (
-    `M${pts[0][0]} ${pts[0][1]} ` +
-    pts.slice(1).map((p) => `L${p[0]} ${p[1]}`).join(" ") +
-    (closed ? " Z" : "")
-  );
-}
-
-function starPath(cx, cy, rOut, rIn, spikes = 4, offsetDeg = -90) {
-  const pts = [];
-  for (let i = 0; i < spikes * 2; i++) {
-    const r = i % 2 === 0 ? rOut : rIn;
-    pts.push(polar(cx, cy, r, offsetDeg + (i * 180) / spikes));
-  }
-  return polyPath(pts, true);
-}
-
-function diamondPath(cx, cy, rx, ry = rx) {
-  return `M${r1(cx)} ${r1(cy - ry)} L${r1(cx + rx)} ${r1(cy)} L${r1(cx)} ${r1(cy + ry)} L${r1(cx - rx)} ${r1(cy)} Z`;
-}
-
-// =============================================================================
-// SCULPTED WOLFEAN COPPERPLATE SVG EMBLEMS (pure M/L/H/V/Q/C/Z vector paths)
-// =============================================================================
-
-function clickableMotifMeta(motif, src) {
-  if (!motif) return {};
-  return {
-    id: motif.id,
-    name: motif.name,
-    locator: motif.locator,
-    note: motif.textual_mechanics,
-    refs: src.refs(motif.refs),
-  };
-}
-
-// 1. Left Masthead Emblem: Welded Lead Coffer & Shattered Sapphire Thorn (New Sun)
-function leadCofferThornEmblem(cx, cy, motif, src) {
-  const vx = cx - 4;
-  const vy = cy - 4;
-  const rigging = [
-    `M${r1(cx - 68)} ${r1(cy - 44)} L${r1(cx + 62)} ${r1(cy + 36)}`,
-    `M${r1(cx - 70)} ${r1(cy - 26)} L${r1(cx + 46)} ${r1(cy + 46)}`,
-    `M${r1(cx - 50)} ${r1(cy - 50)} L${r1(cx + 68)} ${r1(cy + 18)}`,
-  ].join(" ");
-  const vortexOuter = ellipsePath(vx, vy, 62, 38);
-  const vortexArms = [
-    polyPath(arcPts(vx, vy, 49, 29, -158, -18, 14), false),
-    polyPath(arcPts(vx, vy, 49, 29, 22, 162, 14), false),
-    polyPath(arcPts(vx, vy, 35, 20, -135, -35, 10), false),
-  ].join(" ");
-  const stars = [
-    starPath(cx - 58, cy - 34, 5.4, 1.8, 4),
-    starPath(cx + 52, cy - 38, 5.0, 1.7, 4),
-    starPath(cx - 56, cy + 34, 4.4, 1.5, 4),
-    starPath(cx + 60, cy + 6, 4.2, 1.4, 4),
-    starPath(cx - 8, cy - 46, 3.8, 1.3, 4),
-  ].join(" ");
-
-  // Welded isometric lead coffer (left-center) with engraved iron hatching & wool cord
-  const bx = cx - 22;
-  const by = cy + 6;
-  const cofferTop = `M${r1(bx - 32)} ${r1(by - 12)} L${r1(bx - 16)} ${r1(by - 26)} L${r1(bx + 34)} ${r1(by - 26)} L${r1(bx + 18)} ${r1(by - 12)} Z`;
-  const cofferFront = `M${r1(bx - 32)} ${r1(by - 12)} H${r1(bx + 18)} V${r1(by + 18)} H${r1(bx - 32)} Z`;
-  const cofferSide = `M${r1(bx + 18)} ${r1(by - 12)} L${r1(bx + 34)} ${r1(by - 26)} V${r1(by + 4)} L${r1(bx + 18)} ${r1(by + 18)} Z`;
-  const cofferHatch = [
-    // Side-face iron shading hatch
-    `M${r1(bx + 21)} ${r1(by - 9)} V${r1(by + 15)}`,
-    `M${r1(bx + 25)} ${r1(by - 13)} V${r1(by + 11)}`,
-    `M${r1(bx + 29)} ${r1(by - 17)} V${r1(by + 7)}`,
-    // Melted seamless weld seam + lockplate + forged iron bands
-    `M${r1(bx - 32)} ${r1(by - 5)} Q${r1(bx - 20)} ${r1(by - 7.5)} ${r1(bx - 7)} ${r1(by - 4.5)} Q${r1(bx + 6)} ${r1(by - 2.5)} ${r1(bx + 18)} ${r1(by - 5)}`,
-    `M${r1(bx + 18)} ${r1(by - 5)} L${r1(bx + 34)} ${r1(by - 19)}`,
-    `M${r1(bx - 14)} ${r1(by - 26)} L${r1(bx - 22)} ${r1(by - 12)} V${r1(by + 18)}`,
-    `M${r1(bx + 16)} ${r1(by - 26)} L${r1(bx + 8)} ${r1(by - 12)} V${r1(by + 18)}`,
-    `M${r1(bx - 11)} ${r1(by - 12)} H${r1(bx - 3)} V${r1(by + 1)} H${r1(bx - 11)} Z`,
-    `M${r1(bx - 7)} ${r1(by - 8)} V${r1(by - 2)}`,
-    // Corner rivets
-    `M${r1(bx - 28)} ${r1(by + 13)} H${r1(bx - 26)} M${r1(bx + 12)} ${r1(by + 13)} H${r1(bx + 14)}`,
-  ].join(" ");
-  // Knotted wool cloak cord wrapping the chest
-  const cloakKnot = [
-    `M${r1(bx - 34)} ${r1(by + 4)} Q${r1(bx - 12)} ${r1(by + 8)} ${r1(bx + 18)} ${r1(by + 4)}`,
-    `M${r1(bx - 7)} ${r1(by + 7)} L${r1(bx - 13)} ${r1(by + 22)} M${r1(bx - 7)} ${r1(by + 7)} L${r1(bx)} ${r1(by + 21)}`,
-  ].join(" ");
-
-  // Shattered faceted blue sapphire + cruelly hooked black rose thorn (right-foreground)
-  const tx = cx + 40;
-  const ty = cy + 8;
-  const sapphireLeft = `M${r1(tx - 18)} ${r1(ty - 12)} L${r1(tx - 7)} ${r1(ty - 26)} L${r1(tx - 1)} ${r1(ty - 6)} L${r1(tx - 13)} ${r1(ty + 12)} Z`;
-  const sapphireRight = `M${r1(tx + 9)} ${r1(ty - 20)} L${r1(tx + 22)} ${r1(ty - 6)} L${r1(tx + 17)} ${r1(ty + 15)} L${r1(tx + 5)} ${r1(ty + 4)} Z`;
-  const sapphireFacets = [
-    `M${r1(tx - 13)} ${r1(ty - 10)} L${r1(tx - 7)} ${r1(ty - 26)} L${r1(tx - 7)} ${r1(ty + 1)}`,
-    `M${r1(tx + 15)} ${r1(ty - 8)} L${r1(tx + 9)} ${r1(ty - 20)} M${r1(tx + 15)} ${r1(ty - 8)} L${r1(tx + 17)} ${r1(ty + 15)}`,
-    `M${r1(tx - 20)} ${r1(ty + 18)} L${r1(tx - 12)} ${r1(ty + 14)} L${r1(tx - 14)} ${r1(ty + 23)} Z`,
-    `M${r1(tx + 12)} ${r1(ty + 19)} L${r1(tx + 20)} ${r1(ty + 16)} L${r1(tx + 16)} ${r1(ty + 25)} Z`,
-  ].join(" ");
-  const hookedThorn = [
-    `M${r1(tx - 10)} ${r1(ty + 24)}`,
-    `Q${r1(tx - 8)} ${r1(ty + 4)} ${r1(tx + 2)} ${r1(ty - 17)}`,
-    `Q${r1(tx + 9)} ${r1(ty - 29)} ${r1(tx + 14)} ${r1(ty - 34)}`,
-    `Q${r1(tx + 10)} ${r1(ty - 14)} ${r1(tx + 6)} ${r1(ty + 6)}`,
-    `Q${r1(tx + 4)} ${r1(ty + 19)} ${r1(tx + 9)} ${r1(ty + 25)}`,
-    `Q${r1(tx)} ${r1(ty + 27)} ${r1(tx - 10)} ${r1(ty + 24)}Z`,
-  ].join(" ");
-  // Dense dark engraving ridges inside the hooked black thorn
-  const thornRidges = [
-    `M${r1(tx - 5)} ${r1(ty + 22)} Q${r1(tx - 3)} ${r1(ty + 3)} ${r1(tx + 7)} ${r1(ty - 22)}`,
-    `M${r1(tx - 1)} ${r1(ty + 23)} Q${r1(tx + 1)} ${r1(ty + 6)} ${r1(tx + 8)} ${r1(ty - 14)}`,
-    `M${r1(tx + 3)} ${r1(ty + 23)} Q${r1(tx + 3)} ${r1(ty + 11)} ${r1(tx + 7)} ${r1(ty - 4)}`,
-  ].join(" ");
-  const thornSpark = starPath(tx + 12, ty - 31, 8.2, 2.6, 6);
-
-  return [
-    { mark: "shape", path: vortexOuter, tint: "violet", line: "dotted", weight: 0.9, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: vortexArms, tint: "violet", line: "dashed", weight: 0.9, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: rigging, tint: "gold", line: "solid", weight: 0.75, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: stars, fill: "gold", tint: "gold", line: "solid", weight: 0.75, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: cofferSide, fill: "orange", tint: "gold", line: "solid", weight: 1.25, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: cofferTop, fill: "paper", tint: "gold", line: "solid", weight: 1.2, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: cofferFront,
-      fill: "gold",
-      tint: "gold",
-      line: "solid",
-      weight: 1.5,
-      lens: ["lens-scribe-chains", "lens-relic-mechanics"],
-    },
-    { mark: "shape", path: cofferHatch, tint: "orange", line: "solid", weight: 1.0, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: cloakKnot, tint: "red", line: "solid", weight: 1.05, lens: ["lens-scribe-chains", "lens-relic-mechanics"] },
-    { mark: "shape", path: `${sapphireLeft} ${sapphireRight}`, fill: "blue", tint: "blue", line: "solid", weight: 1.15, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: sapphireFacets, tint: "blue", line: "solid", weight: 0.85, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: hookedThorn, fill: "violet", tint: "violet", line: "solid", weight: 1.5, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: thornRidges, tint: "red", line: "solid", weight: 0.95, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: thornSpark, fill: "red", tint: "orange", line: "solid", weight: 0.95, lens: ["lens-relic-mechanics"] },
-  ];
-}
-
-// 2. Right Masthead Emblem: Night Chough (Oreb) perched over Twin Orbs of Blue & Green (Short Sun)
-function choughTwinOrbsEmblem(cx, cy, motif, src) {
-  const blueX = cx - 34;
-  const blueY = cy + 25;
-  const greenX = cx + 34;
-  const greenY = cy + 25;
-  const orbR = 24;
-
-  // Conjunction arc + miniature spool-shaped Whorl starcrosser
-  const conjArc = polyPath(arcPts(cx, cy + 19, 60, 38, -158, -22, 16), false);
-  const wx = cx + 48;
-  const wy = cy - 32;
-  const whorlSpool = [
-    `M${r1(wx - 16)} ${r1(wy - 6)} H${r1(wx + 16)} L${r1(wx + 12)} ${r1(wy - 2.5)} H${r1(wx - 12)} Z`,
-    `M${r1(wx - 12)} ${r1(wy - 2.5)} H${r1(wx + 12)} V${r1(wy + 3.5)} H${r1(wx - 12)} Z`,
-    `M${r1(wx - 16)} ${r1(wy + 7)} H${r1(wx + 16)} L${r1(wx + 12)} ${r1(wy + 3.5)} H${r1(wx - 12)} Z`,
-  ].join(" ");
-  const whorlLongSun = `M${r1(wx - 9)} ${r1(wy + 0.5)} H${r1(wx + 9)} M${r1(wx - 21)} ${r1(wy + 0.5)} H${r1(wx - 15)} M${r1(wx + 15)} ${r1(wy + 0.5)} H${r1(wx + 21)}`;
-
-  // Blue planet: ocean meridian bands, coastal cliffs, island archipelago
-  const blueWaves = [
-    `M${r1(blueX - 20)} ${r1(blueY - 8)} Q${r1(blueX - 8)} ${r1(blueY - 12)} ${r1(blueX + 2)} ${r1(blueY - 8)} Q${r1(blueX + 12)} ${r1(blueY - 4)} ${r1(blueX + 20)} ${r1(blueY - 8)}`,
-    `M${r1(blueX - 22)} ${r1(blueY + 1)} Q${r1(blueX - 10)} ${r1(blueY - 3)} ${r1(blueX + 2)} ${r1(blueY + 1)} Q${r1(blueX + 12)} ${r1(blueY + 5)} ${r1(blueX + 22)} ${r1(blueY + 1)}`,
-    `M${r1(blueX - 18)} ${r1(blueY + 10)} Q${r1(blueX - 6)} ${r1(blueY + 7)} ${r1(blueX + 6)} ${r1(blueY + 10)} Q${r1(blueX + 14)} ${r1(blueY + 13)} ${r1(blueX + 18)} ${r1(blueY + 10)}`,
-    `M${r1(blueX - 9)} ${r1(blueY + 17)} Q${r1(blueX)} ${r1(blueY + 15)} ${r1(blueX + 9)} ${r1(blueY + 17)}`,
-  ].join(" ");
-  const blueArchipelago = [
-    `M${r1(blueX - 13)} ${r1(blueY - 12)} L${r1(blueX - 5)} ${r1(blueY - 17)} L${r1(blueX + 4)} ${r1(blueY - 13)} L${r1(blueX - 4)} ${r1(blueY - 10)} Z`,
-    `M${r1(blueX + 4)} ${r1(blueY + 4)} L${r1(blueX + 13)} ${r1(blueY + 2)} L${r1(blueX + 10)} ${r1(blueY + 8)} Z`,
-    `M${r1(blueX - 15)} ${r1(blueY + 4)} L${r1(blueX - 7)} ${r1(blueY + 3)} L${r1(blueX - 9)} ${r1(blueY + 8)} Z`,
-  ].join(" ");
-
-  // Green planet: layered dense jungle canopy terraces & vine meridians
-  const greenCanopy = [
-    `M${r1(greenX - 21)} ${r1(greenY + 4)} Q${r1(greenX - 16)} ${r1(greenY - 10)} ${r1(greenX - 6)} ${r1(greenY - 6)} Q${r1(greenX)} ${r1(greenY - 17)} ${r1(greenX + 9)} ${r1(greenY - 9)} Q${r1(greenX + 18)} ${r1(greenY - 11)} ${r1(greenX + 21)} ${r1(greenY + 3)} Q${r1(greenX + 17)} ${r1(greenY + 15)} ${r1(greenX)} ${r1(greenY + 18)} Q${r1(greenX - 17)} ${r1(greenY + 15)} ${r1(greenX - 21)} ${r1(greenY + 4)} Z`,
-  ].join(" ");
-  const greenStrata = [
-    `M${r1(greenX - 17)} ${r1(greenY + 2)} Q${r1(greenX - 7)} ${r1(greenY - 4)} ${r1(greenX + 2)} ${r1(greenY + 2)} Q${r1(greenX + 11)} ${r1(greenY + 7)} ${r1(greenX + 17)} ${r1(greenY + 1)}`,
-    `M${r1(greenX - 13)} ${r1(greenY + 10)} Q${r1(greenX)} ${r1(greenY + 5)} ${r1(greenX + 13)} ${r1(greenY + 10)}`,
-    `M${r1(greenX - 5)} ${r1(greenY - 12)} Q${r1(greenX - 2)} ${r1(greenY + 2)} ${r1(greenX - 6)} ${r1(greenY + 15)}`,
-    `M${r1(greenX + 6)} ${r1(greenY - 10)} Q${r1(greenX + 9)} ${r1(greenY + 2)} ${r1(greenX + 5)} ${r1(greenY + 15)}`,
-  ].join(" ");
-
-  const perch = `M${r1(cx - 26)} ${r1(cy - 2)} Q${r1(cx)} ${r1(cy - 6)} ${r1(cx + 26)} ${r1(cy - 2)}`;
-
-  // Night Chough (Oreb): bold engraved dark plumage with layered feather hatching, crimson beak, red throat tuft, scarlet feet
-  const ox = cx - 4;
-  const oy = cy - 18;
-  const choughBody = [
-    `M${r1(ox - 16)} ${r1(oy - 14)}`,
-    `C${r1(ox - 12)} ${r1(oy - 25)} ${r1(ox + 3)} ${r1(oy - 24)} ${r1(ox + 7)} ${r1(oy - 14)}`,
-    `C${r1(ox + 17)} ${r1(oy - 11)} ${r1(ox + 31)} ${r1(oy - 2)} ${r1(ox + 42)} ${r1(oy + 11)}`,
-    `L${r1(ox + 28)} ${r1(oy + 10)}`,
-    `L${r1(ox + 34)} ${r1(oy + 16)}`,
-    `L${r1(ox + 15)} ${r1(oy + 11)}`,
-    `C${r1(ox + 2)} ${r1(oy + 13)} ${r1(ox - 13)} ${r1(oy + 10)} ${r1(ox - 17)} ${r1(oy - 2)}`,
-    `C${r1(ox - 19)} ${r1(oy - 7)} ${r1(ox - 19)} ${r1(oy - 11)} ${r1(ox - 16)} ${r1(oy - 14)}Z`,
-  ].join(" ");
-  const choughPlumageHatch = [
-    // Bold copperplate dark feather contours across wing & tail so Oreb reads glossy black
-    `M${r1(ox - 11)} ${r1(oy - 16)} Q${r1(ox - 2)} ${r1(oy - 18)} ${r1(ox + 4)} ${r1(oy - 11)}`,
-    `M${r1(ox - 9)} ${r1(oy - 9)} Q${r1(ox + 6)} ${r1(oy - 8)} ${r1(ox + 24)} ${r1(oy + 3)}`,
-    `M${r1(ox - 6)} ${r1(oy - 4)} Q${r1(ox + 10)} ${r1(oy - 2)} ${r1(ox + 31)} ${r1(oy + 8)}`,
-    `M${r1(ox - 4)} ${r1(oy + 1)} Q${r1(ox + 12)} ${r1(oy + 2)} ${r1(ox + 27)} ${r1(oy + 10)}`,
-    `M${r1(ox - 9)} ${r1(oy + 4)} Q${r1(ox + 5)} ${r1(oy + 6)} ${r1(ox + 21)} ${r1(oy + 11)}`,
-    `M${r1(ox + 16)} ${r1(oy + 6)} L${r1(ox + 37)} ${r1(oy + 10)}`,
-    `M${r1(ox + 15)} ${r1(oy + 9)} L${r1(ox + 31)} ${r1(oy + 14)}`,
-  ].join(" ");
-  const choughBeak = `M${r1(ox - 16)} ${r1(oy - 16)} Q${r1(ox - 28)} ${r1(oy - 16)} ${r1(ox - 36)} ${r1(oy - 9)} Q${r1(ox - 25)} ${r1(oy - 10)} ${r1(ox - 16)} ${r1(oy - 10)} Z`;
-  const choughThroatTuft = `M${r1(ox - 16)} ${r1(oy - 8)} L${r1(ox - 22)} ${r1(oy - 4)} L${r1(ox - 15)} ${r1(oy - 2)} L${r1(ox - 20)} ${r1(oy + 2)} L${r1(ox - 11)} ${r1(oy + 3)} Z`;
-  const choughLegs = [
-    `M${r1(ox - 2)} ${r1(oy + 10)} L${r1(ox - 5)} ${r1(cy - 3)} M${r1(ox - 10)} ${r1(cy - 2)} L${r1(ox - 5)} ${r1(cy - 3)} L${r1(ox)} ${r1(cy - 2)}`,
-    `M${r1(ox + 7)} ${r1(oy + 10)} L${r1(ox + 9)} ${r1(cy - 3)} M${r1(ox + 4)} ${r1(cy - 2)} L${r1(ox + 9)} ${r1(cy - 3)} L${r1(ox + 14)} ${r1(cy - 2)}`,
-  ].join(" ");
-  const choughEye = circlePath(ox - 10, oy - 16, 2.3);
-
-  return [
-    { mark: "shape", path: conjArc, tint: "teal", line: "dotted", weight: 0.95, lens: ["lens-memory-traps", "lens-scribe-chains"] },
-    { mark: "shape", path: whorlSpool, fill: "gold", tint: "gold", line: "solid", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: whorlLongSun, tint: "orange", line: "solid", weight: 1.05, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: circlePath(blueX, blueY, orbR), fill: "blue", tint: "teal", line: "solid", weight: 1.4, lens: ["lens-memory-traps", "lens-mind-transfers"] },
-    { mark: "shape", path: blueWaves, tint: "teal", line: "solid", weight: 0.9, lens: ["lens-memory-traps", "lens-mind-transfers"] },
-    { mark: "shape", path: blueArchipelago, fill: "gold", tint: "teal", line: "solid", weight: 0.85, lens: ["lens-memory-traps", "lens-mind-transfers"] },
-    { mark: "shape", path: circlePath(greenX, greenY, orbR), fill: "paper", tint: "green", line: "solid", weight: 1.4, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: greenCanopy, fill: "green", tint: "green", line: "solid", weight: 0.95, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: greenStrata, tint: "teal", line: "solid", weight: 0.85, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: perch, tint: "gold", line: "solid", weight: 1.35, lens: ["lens-memory-traps"] },
-    { mark: "shape", path: choughLegs, tint: "red", line: "solid", weight: 1.5, lens: ["lens-memory-traps"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: choughBody,
-      fill: "violet",
-      tint: "violet",
-      line: "solid",
-      weight: 1.65,
-      lens: ["lens-memory-traps"],
-    },
-    { mark: "shape", path: choughPlumageHatch, tint: "blue", line: "solid", weight: 1.05, lens: ["lens-memory-traps"] },
-    { mark: "shape", path: choughBeak, fill: "red", tint: "red", line: "solid", weight: 1.1, lens: ["lens-memory-traps"] },
-    { mark: "shape", path: choughThroatTuft, fill: "red", tint: "red", line: "solid", weight: 0.95, lens: ["lens-memory-traps"] },
-    { mark: "shape", path: choughEye, fill: "paper", tint: "red", line: "solid", weight: 0.9, lens: ["lens-memory-traps"] },
-  ];
-}
-
-// 3. Register I Open Bay (Col 4, Row I-A): Tall Arched Sacred Window & Four-Gammadion Voided Cross (Long Sun)
-function sacredWindowCrossEmblem(cx, cy, motif, src) {
-  // Tall gothic sanctuary arched screen (portrait 40x58, NEVER laptop!) + stepped altar + smoking censers
-  const sx = cx - 44;
-  const archOuter = [
-    `M${r1(sx - 20)} ${r1(cy + 20)}`,
-    `V${r1(cy - 10)}`,
-    `Q${r1(sx - 20)} ${r1(cy - 27)} ${r1(sx)} ${r1(cy - 32)}`,
-    `Q${r1(sx + 20)} ${r1(cy - 27)} ${r1(sx + 20)} ${r1(cy - 10)}`,
-    `V${r1(cy + 20)}`,
-    "Z",
-  ].join(" ");
-  const archGlass = [
-    `M${r1(sx - 14)} ${r1(cy + 16)}`,
-    `V${r1(cy - 8)}`,
-    `Q${r1(sx - 14)} ${r1(cy - 21)} ${r1(sx)} ${r1(cy - 25)}`,
-    `Q${r1(sx + 14)} ${r1(cy - 21)} ${r1(sx + 14)} ${r1(cy - 8)}`,
-    `V${r1(cy + 16)}`,
-    "Z",
-  ].join(" ");
-  const pilasters = [
-    `M${r1(sx - 24)} ${r1(cy + 20)} V${r1(cy - 12)} M${r1(sx + 24)} ${r1(cy + 20)} V${r1(cy - 12)}`,
-    `M${r1(sx - 27)} ${r1(cy + 20)} H${r1(sx + 27)} M${r1(sx - 31)} ${r1(cy + 26)} H${r1(sx + 31)}`,
-    `M${r1(sx - 27)} ${r1(cy + 20)} L${r1(sx - 31)} ${r1(cy + 26)} M${r1(sx + 27)} ${r1(cy + 20)} L${r1(sx + 31)} ${r1(cy + 26)}`,
-  ].join(" ");
-  // Radiant theophany rays & pastel curtains glowing inside the tall sanctuary screen
-  const theophany = [
-    `M${r1(sx - 12)} ${r1(cy - 4)} Q${r1(sx)} ${r1(cy - 13)} ${r1(sx + 12)} ${r1(cy - 4)}`,
-    `M${r1(sx - 12)} ${r1(cy + 5)} Q${r1(sx)} ${r1(cy - 2)} ${r1(sx + 12)} ${r1(cy + 5)}`,
-    `M${r1(sx)} ${r1(cy - 22)} V${r1(cy + 14)}`,
-    `M${r1(sx - 9)} ${r1(cy - 14)} L${r1(sx + 9)} ${r1(cy + 10)}`,
-    `M${r1(sx + 9)} ${r1(cy - 14)} L${r1(sx - 9)} ${r1(cy + 10)}`,
-  ].join(" ");
-  // Twin cedar-incense smoke curls rising beside pilasters
-  const censers = [
-    `M${r1(sx - 29)} ${r1(cy + 19)} Q${r1(sx - 34)} ${r1(cy + 8)} ${r1(sx - 28)} ${r1(cy - 2)} Q${r1(sx - 33)} ${r1(cy - 11)} ${r1(sx - 27)} ${r1(cy - 19)}`,
-    `M${r1(sx + 29)} ${r1(cy + 19)} Q${r1(sx + 34)} ${r1(cy + 8)} ${r1(sx + 28)} ${r1(cy - 2)} Q${r1(sx + 33)} ${r1(cy - 11)} ${r1(sx + 27)} ${r1(cy - 19)}`,
-  ].join(" ");
-
-  // Symmetric open-centered heraldic Voided Cross (steel cross with hollow core & detachable caliper-wrench tips) + ten-decade rosary arc
-  const kx = cx + 48;
-  const ky = cy + 1;
-  const crossOuter = [
-    `M${r1(kx - 8)} ${r1(ky - 24)} L${r1(kx - 4)} ${r1(ky - 24)} V${r1(ky - 19)} H${r1(kx + 4)} V${r1(ky - 24)} L${r1(kx + 8)} ${r1(ky - 24)}`,
-    `V${r1(ky - 8)} H${r1(kx + 24)} L${r1(kx + 24)} ${r1(ky - 4)} H${r1(kx + 19)} V${r1(ky + 4)} H${r1(kx + 24)} L${r1(kx + 24)} ${r1(ky + 8)}`,
-    `H${r1(kx + 8)} V${r1(ky + 24)} L${r1(kx + 4)} ${r1(ky + 24)} V${r1(ky + 19)} H${r1(kx - 4)} V${r1(ky + 24)} L${r1(kx - 8)} ${r1(ky + 24)}`,
-    `V${r1(ky + 8)} H${r1(kx - 24)} L${r1(kx - 24)} ${r1(ky + 4)} H${r1(kx - 19)} V${r1(ky - 4)} H${r1(kx - 24)} L${r1(kx - 24)} ${r1(ky - 8)}`,
-    `H${r1(kx - 8)} Z`,
-  ].join(" ");
-  const crossInnerVoid = [
-    `M${r1(kx - 3.5)} ${r1(ky - 14)} H${r1(kx + 3.5)} V${r1(ky - 3.5)} H${r1(kx + 14)} V${r1(ky + 3.5)} H${r1(kx + 3.5)} V${r1(ky + 14)} H${r1(kx - 3.5)} V${r1(ky + 3.5)} H${r1(kx - 14)} V${r1(ky - 3.5)} H${r1(kx - 3.5)} Z`,
-  ].join(" ");
-  const jointPins = [
-    circlePath(kx, ky - 11, 1.5),
-    circlePath(kx + 11, ky, 1.5),
-    circlePath(kx, ky + 11, 1.5),
-    circlePath(kx - 11, ky, 1.5),
-  ].join(" ");
-  const rosaryCord = `M${r1(sx + 24)} ${r1(cy - 14)} Q${r1(cx + 2)} ${r1(cy - 29)} ${r1(kx - 10)} ${r1(ky - 20)}`;
-  const rosaryBeads = [
-    circlePath(cx - 10, cy - 21, 2.2),
-    circlePath(cx - 1, cy - 22.5, 2.4),
-    circlePath(cx + 8, cy - 22.5, 2.2),
-    circlePath(cx + 17, cy - 21.5, 2.2),
-    circlePath(cx + 26, cy - 20, 2.0),
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: rosaryCord, tint: "gold", line: "dotted", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: rosaryBeads, fill: "gold", tint: "gold", line: "solid", weight: 0.85, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: censers, tint: "violet", line: "dotted", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: archOuter,
-      fill: "blue",
-      tint: "blue",
-      line: "solid",
-      weight: 1.45,
-      lens: ["lens-relic-mechanics"],
-    },
-    { mark: "shape", path: archGlass, fill: "paper", tint: "blue", line: "solid", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: theophany, tint: "rose", line: "solid", weight: 1.05, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: circlePath(sx, cy - 7, 4.2), fill: "gold", tint: "orange", line: "solid", weight: 0.9, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: pilasters, tint: "gold", line: "solid", weight: 1.2, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: crossOuter, fill: "blue", tint: "blue", line: "solid", weight: 1.35, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: crossInnerVoid, fill: "paper", tint: "gold", line: "solid", weight: 1.05, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: jointPins, fill: "gold", tint: "gold", line: "solid", weight: 0.85, lens: ["lens-relic-mechanics"] },
-  ];
-}
-
-// 4. Corridor I/II Left Emblem: Astral Mirror Prism & Tzadkiel's Silver Sails (New Sun)
-function astralMirrorPrismEmblem(cx, cy, motif, src) {
-  const mx = cx - 48;
-  const octOuter = polyPath(Array.from({ length: 8 }, (_, i) => polar(mx, cy, 29, i * 45 + 22.5)), true);
-  const octMid = polyPath(Array.from({ length: 8 }, (_, i) => polar(mx, cy, 20, i * 45 + 22.5)), true);
-  const octCore = polyPath(Array.from({ length: 8 }, (_, i) => polar(mx, cy, 10, i * 45 + 22.5)), true);
-  const speculumRays = [];
-  for (let i = 0; i < 8; i++) {
-    const p0 = polar(mx, cy, 10, i * 45 + 22.5);
-    const p1 = polar(mx, cy, 29, i * 45 + 22.5);
-    speculumRays.push(`M${p0[0]} ${p0[1]} L${p1[0]} ${p1[1]}`);
-  }
-  const lampStar = starPath(mx, cy, 7.5, 2.6, 8);
-
-  // Coherent light beam + Tzadkiel's seven-sided silver-sail interstellar hull on right
-  const px = cx + 44;
-  const beam = [
-    `M${r1(mx + 29)} ${r1(cy)} H${r1(px - 30)}`,
-    `M${r1(mx + 27)} ${r1(cy - 8)} L${r1(px - 26)} ${r1(cy - 18)}`,
-    `M${r1(mx + 27)} ${r1(cy + 8)} L${r1(px - 26)} ${r1(cy + 18)}`,
-  ].join(" ");
-  const sail1 = `M${r1(px - 22)} ${r1(cy - 30)} Q${r1(px - 6)} ${r1(cy)} ${r1(px - 22)} ${r1(cy + 30)} Q${r1(px - 32)} ${r1(cy)} ${r1(px - 22)} ${r1(cy - 30)} Z`;
-  const sail2 = `M${r1(px - 1)} ${r1(cy - 26)} Q${r1(px + 15)} ${r1(cy)} ${r1(px - 1)} ${r1(cy + 26)} Q${r1(px - 10)} ${r1(cy)} ${r1(px - 1)} ${r1(cy - 26)} Z`;
-  const sail3 = `M${r1(px + 19)} ${r1(cy - 20)} Q${r1(px + 33)} ${r1(cy)} ${r1(px + 19)} ${r1(cy + 20)} Q${r1(px + 12)} ${r1(cy)} ${r1(px + 19)} ${r1(cy - 20)} Z`;
-  const shipHull = `M${r1(px - 34)} ${r1(cy - 3)} L${r1(px + 32)} ${r1(cy - 2)} L${r1(px + 42)} ${r1(cy)} L${r1(px + 32)} ${r1(cy + 2)} L${r1(px - 34)} ${r1(cy + 3)} Z`;
-  const sailRibs = [
-    `M${r1(px - 22)} ${r1(cy - 30)} L${r1(px + 38)} ${r1(cy)} L${r1(px - 22)} ${r1(cy + 30)}`,
-    `M${r1(px - 1)} ${r1(cy - 26)} V${r1(cy + 26)} M${r1(px + 19)} ${r1(cy - 20)} V${r1(cy + 20)}`,
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: beam, tint: "blue", line: "dashed", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: octOuter,
-      fill: "paper",
-      tint: "blue",
-      line: "solid",
-      weight: 1.45,
-      lens: ["lens-relic-mechanics"],
-    },
-    { mark: "shape", path: octMid, fill: "blue", tint: "blue", line: "solid", weight: 0.95, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: octCore, fill: "paper", tint: "gold", line: "solid", weight: 0.9, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: speculumRays.join(" "), tint: "blue", line: "solid", weight: 0.85, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: lampStar, fill: "gold", tint: "orange", line: "solid", weight: 0.85, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: `${sail1} ${sail2} ${sail3}`, fill: "paper", tint: "blue", line: "solid", weight: 1.2, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: sailRibs, tint: "gold", line: "dotted", weight: 0.9, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: shipHull, fill: "gold", tint: "gold", line: "solid", weight: 1.2, lens: ["lens-relic-mechanics"] },
-  ];
-}
-
-// 5. Corridor I/II Center Emblem: Alzabo Goblet & Neck-Chain Succession Phial (New Sun)
-function alzaboVialEmblem(cx, cy, motif, src) {
-  const gx = cx - 42;
-  const gobletBowl = [
-    `M${r1(gx - 19)} ${r1(cy - 24)} H${r1(gx + 19)}`,
-    `C${r1(gx + 18)} ${r1(cy - 5)} ${r1(gx + 11)} ${r1(cy + 6)} ${r1(gx)} ${r1(cy + 7)}`,
-    `C${r1(gx - 11)} ${r1(cy + 6)} ${r1(gx - 18)} ${r1(cy - 5)} ${r1(gx - 19)} ${r1(cy - 24)}Z`,
-  ].join(" ");
-  const gobletFluid = `M${r1(gx - 15)} ${r1(cy - 12)} Q${r1(gx)} ${r1(cy - 16)} ${r1(gx + 15)} ${r1(cy - 12)} C${r1(gx + 12)} ${r1(cy - 1)} ${r1(gx + 7)} ${r1(cy + 4)} ${r1(gx)} ${r1(cy + 5)} C${r1(gx - 7)} ${r1(cy + 4)} ${r1(gx - 12)} ${r1(cy - 1)} ${r1(gx - 15)} ${r1(cy - 12)} Z`;
-  const gobletStem = [
-    `M${r1(gx)} ${r1(cy + 7)} V${r1(cy + 27)}`,
-    `M${r1(gx - 15)} ${r1(cy + 28)} Q${r1(gx)} ${r1(cy + 24)} ${r1(gx + 15)} ${r1(cy + 28)} Z`,
-    `M${r1(gx - 5)} ${r1(cy + 15)} L${r1(gx)} ${r1(cy + 12)} L${r1(gx + 5)} ${r1(cy + 15)} L${r1(gx)} ${r1(cy + 18)} Z`,
-    // Rising memory-echo smoke wisps above banquet goblet
-    `M${r1(gx - 6)} ${r1(cy - 26)} Q${r1(gx - 10)} ${r1(cy - 33)} ${r1(gx - 4)} ${r1(cy - 37)}`,
-    `M${r1(gx + 6)} ${r1(cy - 26)} Q${r1(gx + 10)} ${r1(cy - 33)} ${r1(gx + 4)} ${r1(cy - 37)}`,
-  ].join(" ");
-
-  const px = cx + 42;
-  const chainArc = `M${r1(px - 28)} ${r1(cy - 31)} Q${r1(px)} ${r1(cy - 8)} ${r1(px + 28)} ${r1(cy - 31)}`;
-  const phialBody = [
-    `M${r1(px - 5)} ${r1(cy - 16)} H${r1(px + 5)} V${r1(cy - 7)}`,
-    `C${r1(px + 15)} ${r1(cy - 2)} ${r1(px + 17)} ${r1(cy + 14)} ${r1(px + 10)} ${r1(cy + 23)}`,
-    `Q${r1(px)} ${r1(cy + 30)} ${r1(px - 10)} ${r1(cy + 23)}`,
-    `C${r1(px - 17)} ${r1(cy + 14)} ${r1(px - 15)} ${r1(cy - 2)} ${r1(px - 5)} ${r1(cy - 7)}Z`,
-  ].join(" ");
-  const phialDrop = `M${r1(px)} ${r1(cy - 2)} C${r1(px + 7)} ${r1(cy + 6)} ${r1(px + 8)} ${r1(cy + 15)} ${r1(px)} ${r1(cy + 21)} C${r1(px - 8)} ${r1(cy + 15)} ${r1(px - 7)} ${r1(cy + 6)} ${r1(px)} ${r1(cy - 2)} Z`;
-  const phialCollar = `M${r1(px - 8)} ${r1(cy - 16)} H${r1(px + 8)} M${r1(px - 4)} ${r1(cy - 21)} H${r1(px + 4)} V${r1(cy - 16)} H${r1(px - 4)} Z M${r1(px - 9)} ${r1(cy + 5)} Q${r1(px)} ${r1(cy + 2)} ${r1(px + 9)} ${r1(cy + 5)}`;
-  const transferWave = `M${r1(gx + 22)} ${r1(cy - 2)} Q${r1(cx)} ${r1(cy - 10)} ${r1(px - 19)} ${r1(cy - 2)}`;
-  const transferBeads = [
-    circlePath(cx - 10, cy - 5, 2.3),
-    circlePath(cx, cy - 6, 2.7),
-    circlePath(cx + 10, cy - 5, 2.3),
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: transferWave, tint: "orange", line: "dotted", weight: 1.05, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: transferBeads, fill: "orange", tint: "red", line: "solid", weight: 0.85, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: gobletStem, fill: "gold", tint: "gold", line: "solid", weight: 1.3, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: gobletBowl, fill: "paper", tint: "gold", line: "solid", weight: 1.4, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: gobletFluid, fill: "red", tint: "red", line: "solid", weight: 0.95, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: chainArc, tint: "gold", line: "dotted", weight: 1.25, lens: ["lens-mind-transfers"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: phialBody,
-      fill: "paper",
-      tint: "orange",
-      line: "solid",
-      weight: 1.45,
-      lens: ["lens-mind-transfers"],
-    },
-    { mark: "shape", path: phialDrop, fill: "orange", tint: "red", line: "solid", weight: 0.95, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: phialCollar, tint: "gold", line: "solid", weight: 1.1, lens: ["lens-mind-transfers"] },
-  ];
-}
-
-// 6. Corridor I/II Right Emblem: Three Nested Codices, Three-Whorl Break & Chough Quill (Short Sun)
-function nestedCodicesQuillEmblem(cx, cy, motif, src) {
-  // Open sewn notebook on left-center with three-whorl chapter break
-  const bx = cx - 22;
-  const openBook = [
-    `M${r1(bx - 36)} ${r1(cy - 18)} L${r1(bx)} ${r1(cy - 13)} L${r1(bx + 36)} ${r1(cy - 18)} V${r1(cy + 18)} L${r1(bx)} ${r1(cy + 23)} L${r1(bx - 36)} ${r1(cy + 18)} Z`,
-  ].join(" ");
-  const bookBackCover = `M${r1(bx - 40)} ${r1(cy - 15)} L${r1(bx - 36)} ${r1(cy - 18)} V${r1(cy + 18)} L${r1(bx)} ${r1(cy + 23)} L${r1(bx + 36)} ${r1(cy + 18)} V${r1(cy - 18)} L${r1(bx + 40)} ${r1(cy - 15)} V${r1(cy + 22)} L${r1(bx)} ${r1(cy + 27)} L${r1(bx - 40)} ${r1(cy + 22)} Z`;
-  const pageRules = [
-    `M${r1(bx)} ${r1(cy - 13)} V${r1(cy + 23)}`,
-    `M${r1(bx - 29)} ${r1(cy - 9)} L${r1(bx - 7)} ${r1(cy - 6)}`,
-    `M${r1(bx - 29)} ${r1(cy - 1)} L${r1(bx - 7)} ${r1(cy + 2)}`,
-    `M${r1(bx - 29)} ${r1(cy + 7)} L${r1(bx - 7)} ${r1(cy + 10)}`,
-    `M${r1(bx + 7)} ${r1(cy - 6)} L${r1(bx + 29)} ${r1(cy - 9)}`,
-    `M${r1(bx + 7)} ${r1(cy + 10)} L${r1(bx + 29)} ${r1(cy + 7)}`,
-  ].join(" ");
-  // Three-whorl divider symbol on right page
-  const threeWhorls = [
-    circlePath(bx + 12, cy + 1, 2.4),
-    circlePath(bx + 19, cy, 2.4),
-    circlePath(bx + 26, cy - 1, 2.4),
-  ].join(" ");
-
-  // Oreb's black wingfeather quill + square inkwell on right
-  const qx = cx + 44;
-  const inkwell = `M${r1(qx - 11)} ${r1(cy + 8)} H${r1(qx + 11)} L${r1(qx + 14)} ${r1(cy + 24)} H${r1(qx - 14)} Z`;
-  const quillPlume = [
-    `M${r1(qx - 2)} ${r1(cy + 10)}`,
-    `Q${r1(qx + 4)} ${r1(cy - 10)} ${r1(qx + 22)} ${r1(cy - 28)}`,
-    `Q${r1(qx + 24)} ${r1(cy - 14)} ${r1(qx + 15)} ${r1(cy - 2)}`,
-    `L${r1(qx + 9)} ${r1(cy - 4)}`,
-    `L${r1(qx + 13)} ${r1(cy + 2)}`,
-    `Q${r1(qx + 6)} ${r1(cy + 9)} ${r1(qx - 2)} ${r1(cy + 10)}Z`,
-  ].join(" ");
-  const quillShaft = `M${r1(qx - 4)} ${r1(cy + 14)} Q${r1(qx + 6)} ${r1(cy - 7)} ${r1(qx + 21)} ${r1(cy - 27)}`;
-
-  return [
-    { mark: "shape", path: bookBackCover, fill: "teal", tint: "teal", line: "solid", weight: 1.0, lens: ["lens-scribe-chains"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: openBook,
-      fill: "paper",
-      tint: "teal",
-      line: "solid",
-      weight: 1.35,
-      lens: ["lens-scribe-chains"],
-    },
-    { mark: "shape", path: pageRules, tint: "teal", line: "solid", weight: 0.85, lens: ["lens-scribe-chains"] },
-    { mark: "shape", path: threeWhorls, fill: "gold", tint: "gold", line: "solid", weight: 0.9, lens: ["lens-scribe-chains"] },
-    { mark: "shape", path: inkwell, fill: "gold", tint: "gold", line: "solid", weight: 1.2, lens: ["lens-scribe-chains"] },
-    { mark: "shape", path: quillPlume, fill: "violet", tint: "violet", line: "solid", weight: 1.35, lens: ["lens-scribe-chains"] },
-    { mark: "shape", path: quillShaft, tint: "blue", line: "solid", weight: 1.15, lens: ["lens-scribe-chains"] },
-  ];
-}
-
-// 7. Register II Open Bay (Col 5, Row II-A): White-Gold Neighbor Ring & Brook Madregot
-function neighborRingBrookEmblem(cx, cy, motif, src) {
-  const rx = cx - 48;
-  const ringOuter = circlePath(rx, cy + 2, 23);
-  const ringInner = circlePath(rx, cy + 2, 14.5);
-  const stoneBezel = `M${r1(rx - 9)} ${r1(cy - 26)} H${r1(rx + 9)} L${r1(rx + 6.5)} ${r1(cy - 15)} H${r1(rx - 6.5)} Z`;
-  const stoneFacet = `M${r1(rx - 5)} ${r1(cy - 23)} H${r1(rx + 5)} L${r1(rx + 3.5)} ${r1(cy - 17)} H${r1(rx - 3.5)} Z`;
-  const neighborFigure = [
-    `M${r1(rx)} ${r1(cy - 9)}`,
-    `C${r1(rx + 3.5)} ${r1(cy - 9)} ${r1(rx + 4.5)} ${r1(cy - 3)} ${r1(rx + 2.5)} ${r1(cy + 1)}`,
-    `L${r1(rx + 7)} ${r1(cy + 12)} H${r1(rx - 7)} L${r1(rx - 2.5)} ${r1(cy + 1)}`,
-    `C${r1(rx - 4.5)} ${r1(cy - 3)} ${r1(rx - 3.5)} ${r1(cy - 9)} ${r1(rx)} ${r1(cy - 9)}Z`,
-  ].join(" ");
-
-  // Rushing Brook Madregot waves + tilted stone threshold door on right
-  const dx = cx + 48;
-  const tiltedDoor = `M${r1(dx - 18)} ${r1(cy + 22)} L${r1(dx - 9)} ${r1(cy - 23)} L${r1(dx + 23)} ${r1(cy - 18)} L${r1(dx + 14)} ${r1(cy + 24)} Z`;
-  const doorArch = `M${r1(dx - 8)} ${r1(cy + 20)} L${r1(dx - 2)} ${r1(cy - 10)} Q${r1(dx + 6)} ${r1(cy - 18)} ${r1(dx + 13)} ${r1(cy - 8)} L${r1(dx + 7)} ${r1(cy + 21)}`;
-  const doorSteps = `M${r1(dx - 10)} ${r1(cy + 13)} L${r1(dx + 8)} ${r1(cy + 15)} M${r1(dx - 11)} ${r1(cy + 19)} L${r1(dx + 8)} ${r1(cy + 21)}`;
-  const brook = [
-    `M${r1(rx + 26)} ${r1(cy + 5)} Q${r1(cx - 6)} ${r1(cy - 4)} ${r1(cx + 10)} ${r1(cy + 5)} Q${r1(cx + 24)} ${r1(cy + 13)} ${r1(dx - 17)} ${r1(cy + 7)}`,
-    `M${r1(rx + 28)} ${r1(cy + 13)} Q${r1(cx - 4)} ${r1(cy + 5)} ${r1(cx + 12)} ${r1(cy + 13)} Q${r1(cx + 26)} ${r1(cy + 21)} ${r1(dx - 18)} ${r1(cy + 16)}`,
-  ].join(" ");
-  const blossoms = [
-    circlePath(cx - 10, cy - 3, 2.0),
-    circlePath(cx + 8, cy + 19, 2.0),
-    circlePath(cx + 20, cy + 1, 1.8),
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: brook, tint: "teal", line: "solid", weight: 1.25, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: blossoms, fill: "rose", tint: "rose", line: "solid", weight: 0.8, lens: ["lens-mind-transfers"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: ringOuter,
-      fill: "gold",
-      tint: "gold",
-      line: "solid",
-      weight: 1.45,
-      lens: ["lens-mind-transfers", "lens-memory-traps"],
-    },
-    { mark: "shape", path: ringInner, fill: "paper", tint: "teal", line: "solid", weight: 1.15, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: neighborFigure, fill: "teal", tint: "teal", line: "dotted", weight: 0.95, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: stoneBezel, fill: "paper", tint: "gold", line: "solid", weight: 1.15, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: stoneFacet, fill: "teal", tint: "gold", line: "solid", weight: 0.8, lens: ["lens-mind-transfers", "lens-memory-traps"] },
-    { mark: "shape", path: tiltedDoor, fill: "paper", tint: "violet", line: "solid", weight: 1.35, lens: ["lens-mind-transfers", "lens-relic-mechanics"] },
-    { mark: "shape", path: doorArch, tint: "violet", line: "dashed", weight: 1.05, lens: ["lens-mind-transfers", "lens-relic-mechanics"] },
-    { mark: "shape", path: doorSteps, tint: "violet", line: "solid", weight: 0.9, lens: ["lens-mind-transfers", "lens-relic-mechanics"] },
-  ];
-}
-
-// 8. Corridor II/III Left Emblem: Monumental Two-Headed Typhon/Piaton Relief & Mainframe Core
-function typhonMainframeEmblem(cx, cy, motif, src) {
-  const hx = cx - 48;
-  // Terraced Mount Typhon plinth
-  const mountainPlinth = `M${r1(hx - 36)} ${r1(cy + 27)} L${r1(hx - 25)} ${r1(cy + 11)} H${r1(hx + 25)} L${r1(hx + 36)} ${r1(cy + 27)} Z`;
-  const plinthTerrace = `M${r1(hx - 29)} ${r1(cy + 19)} H${r1(hx + 29)} M${r1(hx - 14)} ${r1(cy + 11)} L${r1(hx - 18)} ${r1(cy + 27)} M${r1(hx + 14)} ${r1(cy + 11)} L${r1(hx + 18)} ${r1(cy + 27)}`;
-  // Sculpted sovereign crowned profile (left-facing) fused with smaller gasping Piaton profile (right-facing)
-  const regalProfile = [
-    `M${r1(hx - 18)} ${r1(cy + 11)}`,
-    `L${r1(hx - 17)} ${r1(cy + 2)}`,
-    `L${r1(hx - 22)} ${r1(cy - 1)}`,
-    `L${r1(hx - 18)} ${r1(cy - 5)}`,
-    `L${r1(hx - 22)} ${r1(cy - 10)}`,
-    `L${r1(hx - 17)} ${r1(cy - 14)}`,
-    `Q${r1(hx - 15)} ${r1(cy - 22)} ${r1(hx - 5)} ${r1(cy - 22)}`,
-    `C${r1(hx + 3)} ${r1(cy - 22)} ${r1(hx + 5)} ${r1(cy - 10)} ${r1(hx + 3)} ${r1(cy + 11)}Z`,
-  ].join(" ");
-  const piatonProfile = [
-    `M${r1(hx + 4)} ${r1(cy + 11)}`,
-    `C${r1(hx + 4)} ${r1(cy - 4)} ${r1(hx + 8)} ${r1(cy - 15)} ${r1(hx + 15)} ${r1(cy - 15)}`,
-    `L${r1(hx + 21)} ${r1(cy - 10)}`,
-    `L${r1(hx + 18)} ${r1(cy - 6)}`,
-    `L${r1(hx + 22)} ${r1(cy - 2)}`,
-    `L${r1(hx + 17)} ${r1(cy + 2)}`,
-    `L${r1(hx + 18)} ${r1(cy + 11)}Z`,
-  ].join(" ");
-  const diadem = `M${r1(hx - 18)} ${r1(cy - 19)} L${r1(hx - 14)} ${r1(cy - 28)} L${r1(hx - 9)} ${r1(cy - 22)} L${r1(hx - 4)} ${r1(cy - 29)} L${r1(hx + 2)} ${r1(cy - 20)} Z`;
-
-  // Towering Mainframe circuit slabs on right
-  const sx = cx + 44;
-  const slabs = [
-    `M${r1(sx - 28)} ${r1(cy - 21)} H${r1(sx - 12)} V${r1(cy + 27)} H${r1(sx - 28)} Z`,
-    `M${r1(sx - 7)} ${r1(cy - 27)} H${r1(sx + 9)} V${r1(cy + 27)} H${r1(sx - 7)} Z`,
-    `M${r1(sx + 14)} ${r1(cy - 19)} H${r1(sx + 30)} V${r1(cy + 27)} H${r1(sx + 14)} Z`,
-  ].join(" ");
-  const busTraces = [
-    `M${r1(sx - 24)} ${r1(cy - 12)} H${r1(sx - 16)} M${r1(sx - 24)} ${r1(cy - 2)} H${r1(sx - 16)} M${r1(sx - 24)} ${r1(cy + 8)} H${r1(sx - 16)} M${r1(sx - 24)} ${r1(cy + 18)} H${r1(sx - 16)}`,
-    `M${r1(sx - 3)} ${r1(cy - 18)} H${r1(sx + 5)} M${r1(sx - 3)} ${r1(cy - 8)} H${r1(sx + 5)} M${r1(sx - 3)} ${r1(cy + 2)} H${r1(sx + 5)} M${r1(sx - 3)} ${r1(cy + 12)} H${r1(sx + 5)} M${r1(sx + 1)} ${r1(cy - 22)} V${r1(cy + 22)}`,
-    `M${r1(sx + 18)} ${r1(cy - 10)} H${r1(sx + 26)} M${r1(sx + 18)} ${r1(cy)} H${r1(sx + 26)} M${r1(sx + 18)} ${r1(cy + 10)} H${r1(sx + 26)} M${r1(sx + 18)} ${r1(cy + 20)} H${r1(sx + 26)}`,
-  ].join(" ");
-  const scanWaves = [
-    `M${r1(hx + 25)} ${r1(cy - 4)} H${r1(sx - 31)}`,
-    `M${r1(hx + 27)} ${r1(cy + 4)} H${r1(sx - 31)}`,
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: scanWaves, tint: "blue", line: "dashed", weight: 1.05, lens: ["lens-mind-transfers", "lens-relic-mechanics"] },
-    { mark: "shape", path: mountainPlinth, fill: "gold", tint: "gold", line: "solid", weight: 1.25, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: plinthTerrace, tint: "orange", line: "solid", weight: 0.85, lens: ["lens-mind-transfers"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: regalProfile,
-      fill: "paper",
-      tint: "gold",
-      line: "solid",
-      weight: 1.35,
-      lens: ["lens-mind-transfers", "lens-relic-mechanics"],
-    },
-    { mark: "shape", path: piatonProfile, fill: "paper", tint: "rose", line: "dashed", weight: 1.1, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: diadem, fill: "gold", tint: "orange", line: "solid", weight: 1.0, lens: ["lens-mind-transfers"] },
-    { mark: "shape", path: slabs, fill: "paper", tint: "blue", line: "solid", weight: 1.3, lens: ["lens-relic-mechanics", "lens-mind-transfers"] },
-    { mark: "shape", path: busTraces, tint: "blue", line: "solid", weight: 0.95, lens: ["lens-relic-mechanics", "lens-mind-transfers"] },
-  ];
-}
-
-// 9. Register III Open Bay (Col 4, Row III-B): Heroic Terminus Est Square-Tipped Blade & Onyx Hilt
-function terminusEstHiltEmblem(cx, cy, motif, src) {
-  const by = cy - 4;
-  // Glowing opal pommel + radiating star glint
-  const pommel = circlePath(cx - 94, by, 7.6);
-  const opalGlint = starPath(cx - 94, by, 4.4, 1.6, 4);
-  // Two-span silver-banded onyx grip with helical wire wraps
-  const grip = `M${r1(cx - 86)} ${r1(by - 4.8)} H${r1(cx - 42)} V${r1(by + 4.8)} H${r1(cx - 86)} Z`;
-  const gripWraps = [
-    `M${r1(cx - 78)} ${r1(by - 4.8)} L${r1(cx - 73)} ${r1(by + 4.8)}`,
-    `M${r1(cx - 69)} ${r1(by - 4.8)} L${r1(cx - 64)} ${r1(by + 4.8)}`,
-    `M${r1(cx - 60)} ${r1(by - 4.8)} L${r1(cx - 55)} ${r1(by + 4.8)}`,
-    `M${r1(cx - 51)} ${r1(by - 4.8)} L${r1(cx - 46)} ${r1(by + 4.8)}`,
-  ].join(" ");
-  // Sculpted double-headed silver crossguard with flared quillon terminals
-  const crossguard = [
-    `M${r1(cx - 46)} ${r1(by - 23)} Q${r1(cx - 40)} ${r1(by - 20)} ${r1(cx - 35)} ${r1(by - 23)}`,
-    `L${r1(cx - 37)} ${r1(by - 9)} V${r1(by + 9)} L${r1(cx - 35)} ${r1(by + 23)}`,
-    `Q${r1(cx - 40)} ${r1(by + 20)} ${r1(cx - 46)} ${r1(by + 23)}`,
-    `L${r1(cx - 44)} ${r1(by + 9)} V${r1(by - 9)} Z`,
-  ].join(" ");
-  // Broad double-edged intact blade stub with bevel & liquid mercury channel
-  const intactBlade = `M${r1(cx - 37)} ${r1(by - 9)} H${r1(cx + 18)} L${r1(cx + 9)} ${r1(by - 1)} L${r1(cx + 20)} ${r1(by + 9)} H${r1(cx - 37)} Z`;
-  const bladeBevel = `M${r1(cx - 35)} ${r1(by - 5.5)} H${r1(cx + 12)} M${r1(cx - 35)} ${r1(by + 5.5)} H${r1(cx + 14)}`;
-  const mercurySpine = `M${r1(cx - 34)} ${r1(by)} H${r1(cx + 8)}`;
-  // Shattered square-tipped sunken half + Lake Diuturna water ripples & dripping mercury pearls
-  const brokenHalf = `M${r1(cx + 32)} ${r1(by - 9)} H${r1(cx + 100)} V${r1(by + 9)} H${r1(cx + 34)} L${r1(cx + 23)} ${r1(by - 1)} Z`;
-  const shatterSparks = [
-    `M${r1(cx + 17)} ${r1(by - 19)} L${r1(cx + 22)} ${r1(by - 11)}`,
-    `M${r1(cx + 29)} ${r1(by - 19)} L${r1(cx + 25)} ${r1(by - 11)}`,
-    `M${r1(cx + 23)} ${r1(by - 21)} V${r1(by - 13)}`,
-    `M${r1(cx + 36)} ${r1(by)} H${r1(cx + 95)}`,
-  ].join(" ");
-  const mercuryDrops = [
-    circlePath(cx + 18, by + 16, 2.4),
-    circlePath(cx + 25, by + 22, 1.9),
-    circlePath(cx + 11, by + 21, 1.7),
-  ].join(" ");
-  const lakeWaves = [
-    `M${r1(cx + 22)} ${r1(by + 20)} Q${r1(cx + 42)} ${r1(by + 16)} ${r1(cx + 62)} ${r1(by + 20)} Q${r1(cx + 82)} ${r1(by + 24)} ${r1(cx + 102)} ${r1(by + 20)}`,
-    `M${r1(cx + 32)} ${r1(by + 26)} Q${r1(cx + 62)} ${r1(by + 22)} ${r1(cx + 94)} ${r1(by + 26)}`,
-  ].join(" ");
-
-  return [
-    { mark: "shape", path: lakeWaves, tint: "teal", line: "dotted", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: pommel, fill: "orange", tint: "gold", line: "solid", weight: 1.35, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: opalGlint, fill: "paper", tint: "orange", line: "solid", weight: 0.8, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: grip, fill: "violet", tint: "violet", line: "solid", weight: 1.4, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: gripWraps, tint: "gold", line: "solid", weight: 1.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: crossguard, fill: "gold", tint: "gold", line: "solid", weight: 1.35, lens: ["lens-relic-mechanics"] },
-    {
-      mark: "shape",
-      ...clickableMotifMeta(motif, src),
-      path: intactBlade,
-      fill: "paper",
-      tint: "gold",
-      line: "solid",
-      weight: 1.45,
-      lens: ["lens-relic-mechanics"],
-    },
-    { mark: "shape", path: bladeBevel, tint: "gold", line: "solid", weight: 0.75, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: brokenHalf, fill: "blue", tint: "blue", line: "dashed", weight: 1.25, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: mercurySpine, tint: "blue", line: "solid", weight: 2.0, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: mercuryDrops, fill: "blue", tint: "blue", line: "solid", weight: 0.9, lens: ["lens-relic-mechanics"] },
-    { mark: "shape", path: shatterSparks, tint: "red", line: "solid", weight: 1.05, lens: ["lens-relic-mechanics"] },
-  ];
-}
-
-// =============================================================================
-// PURE VISUAL LAYOUT TABLES (5 columns x 6 rows = 30 slots, 27 cards + 3 bays)
-// =============================================================================
-
-const COL_X = [78, 332, 594, 848, 1110];
-const COL_W = 230;
-const ROW_Y = [204, 290, 492, 578, 770, 866];
-const CARD_H = 50;
-
-function slotBox(col, row) {
-  return [COL_X[col], ROW_Y[row], COL_W, CARD_H];
-}
+// Strict ONE-color distinction at rest:
+//   LEFT   = `gold` (`page` folios)       — Manuscript chains
+//   CENTER = `teal` (`round` spans)       — Five mind-transfer bridges
+//   RIGHT  = `red`  (`box` plates)        — Physical relics, proofs & narrator slips
+// Open/disputed riddles stay visibly `dashed` at rest (never overwritten by default hypothesis!).
+// `round` cards stay `line: "solid"` (hero/open pill borders are drawn via A.pillHalo in Layer 1
+// so no rectangular stroke ever clashes with a rounded pill!).
 
 const CARD_STYLE = {
-  // Register I — Three Nested Manuscripts (all crisp `page` folios)
-  "ms-brown-book":        { box: slotBox(0, 0), shape: "page", align: "left", tint: "gold",   line: "solid",  weight: 1.25, size: 11 },
-  "ms-house-absolute":    { box: slotBox(1, 0), shape: "page", align: "left", tint: "gold",   line: "solid",  weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", weight: 2.0 } },
-  "ms-gw-translator":     { box: slotBox(0, 1), shape: "page", align: "left", tint: "gold",   line: "dashed", weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", tint: "red", weight: 2.1 } },
-  "ms-lead-coffer":       { box: slotBox(1, 1), shape: "page", align: "left", tint: "gold",   line: "double", weight: 1.55, size: 11, when: { hypothesis: "first-severian-loop", tint: "orange", weight: 2.2 } },
-  "ms-book-of-silk":      { box: slotBox(2, 0), shape: "page", align: "left", tint: "blue",   line: "solid",  weight: 1.3,  size: 11, when: { hypothesis: "silkhorn-convergence", weight: 2.0 } },
-  "ms-my-defense":        { box: slotBox(2, 1), shape: "page", align: "left", tint: "blue",   line: "dashed", weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", tint: "red", weight: 2.1 } },
-  "ms-gaonese-notebooks": { box: slotBox(3, 1), shape: "page", align: "left", tint: "teal",   line: "solid",  weight: 1.35, size: 11, when: { hypothesis: "silkhorn-convergence", weight: 2.1 } },
-  "ms-lizard-coeditors":  { box: slotBox(4, 0), shape: "page", align: "left", tint: "teal",   line: "dashed", weight: 1.3,  size: 11, when: { hypothesis: "silkhorn-convergence", weight: 2.0 } },
-  "ms-remora-afterword":  { box: slotBox(4, 1), shape: "page", align: "left", tint: "teal",   line: "double", weight: 1.5,  size: 11, when: { hypothesis: "silkhorn-convergence", tint: "red", weight: 2.1 } },
+  // ── LEFT: THREE NESTED ILLUMINATED MANUSCRIPT CODICES (`gold` · `page`) ──
+  // Codex I — The New Sun (open two-page spread: Brown Book -> Memoir -> Lead Coffer -> G.W.)
+  "ms-gw-translator":     { box: [64, 272, 192, 50], shape: "page", align: "left", tint: "gold", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "ms-lead-coffer":       { box: [274, 279, 190, 36], shape: "page", align: "left", tint: "gold", line: "solid",  weight: 1.45, size: 15, when: { hypothesis: "first-severian-loop", weight: 2.3 } },
+  "ms-brown-book":        { box: [64, 365, 194, 36], shape: "page", align: "left", tint: "gold", line: "solid",  weight: 1.35, size: 15 },
+  "ms-house-absolute":    { box: [274, 358, 190, 50], shape: "page", align: "left", tint: "gold", line: "double", weight: 1.55, size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
 
-  // Register II — Five Transfers of Mind (all crisp `box` chambers — zero dashed rounds)
-  "cm-alzabo-thecla":     { box: slotBox(0, 2), shape: "box",  align: "left", tint: "orange", line: "solid",  weight: 1.3,  size: 11 },
-  "cm-autarch-phial":     { box: slotBox(0, 3), shape: "box",  align: "left", tint: "orange", line: "solid",  weight: 1.35, size: 11 },
-  "cm-jonas-in-miles":    { box: slotBox(1, 2), shape: "box",  align: "left", tint: "violet", line: "solid",  weight: 1.3,  size: 11 },
-  "cm-three-severians":   { box: slotBox(1, 3), shape: "box",  align: "left", tint: "orange", line: "double", weight: 1.55, size: 11, when: { hypothesis: "first-severian-loop", tint: "red", weight: 2.2 } },
-  "cm-rose-in-marble":    { box: slotBox(2, 2), shape: "box",  align: "left", tint: "violet", line: "solid",  weight: 1.3,  size: 11 },
-  "cm-typhon-to-pas":     { box: slotBox(2, 3), shape: "box",  align: "left", tint: "blue",   line: "solid",  weight: 1.4,  size: 11, when: { hypothesis: "first-severian-loop", tint: "gold", weight: 2.1 } },
-  "cm-inhumi-imprint":    { box: slotBox(3, 2), shape: "box",  align: "left", tint: "violet", line: "solid",  weight: 1.35, size: 11, when: { hypothesis: "silkhorn-convergence", tint: "rose", weight: 2.1 } },
-  "cm-chem-proxies":      { box: slotBox(3, 3), shape: "box",  align: "left", tint: "blue",   line: "solid",  weight: 1.3,  size: 11 },
-  "cm-silkhorn-bargain":  { box: slotBox(4, 3), shape: "box",  align: "left", tint: "teal",   line: "double", weight: 1.55, size: 11, when: { hypothesis: "silkhorn-convergence", tint: "red", weight: 2.3 } },
+  // Codex II — The Long Sun (nested +12u inward; Nettle roundel at left clasp)
+  "ms-book-of-silk":      { box: [184, 528, 226, 36], shape: "page", align: "left", tint: "gold", line: "double", weight: 1.55, size: 15 },
+  "ms-my-defense":        { box: [224, 593, 238, 36], shape: "page", align: "left", tint: "gold", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
 
-  // Register III — Relics, Proofs & Contradictions (crisp `box` cards; dashed ONLY on square `box`)
-  "rp-inire-mirrors":       { box: slotBox(0, 4), shape: "box", align: "left", tint: "blue", line: "solid",  weight: 1.3,  size: 11, when: { hypothesis: "first-severian-loop", weight: 2.1 } },
-  "rp-memory-slips":        { box: slotBox(0, 5), shape: "box", align: "left", tint: "red",  line: "dashed", weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", tint: "red", line: "solid", weight: 2.1 } },
-  "rp-claw-bootstrap":      { box: slotBox(1, 4), shape: "box", align: "left", tint: "gold", line: "double", weight: 1.55, size: 11, when: { hypothesis: "first-severian-loop", tint: "red", weight: 2.3 } },
-  "rp-dorcas-ouen":         { box: slotBox(1, 5), shape: "box", align: "left", tint: "rose", line: "dashed", weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", tint: "red", line: "solid", weight: 2.1 } },
-  "rp-exodus-hardware":     { box: slotBox(2, 4), shape: "box", align: "left", tint: "blue", line: "solid",  weight: 1.35, size: 11, when: { hypothesis: "first-severian-loop", weight: 2.0 } },
-  "rp-terminus-est":        { box: slotBox(2, 5), shape: "box", align: "left", tint: "gold", line: "solid",  weight: 1.3,  size: 11, when: { hypothesis: "first-severian-loop", weight: 2.0 } },
-  "rp-quetzal-mask":        { box: slotBox(3, 4), shape: "box", align: "left", tint: "red",  line: "dashed", weight: 1.35, size: 11, when: { hypothesis: "narrator-veil", tint: "red", line: "solid", weight: 2.1 } },
-  "rp-azoth-voided-cross":  { box: slotBox(4, 4), shape: "box", align: "left", tint: "teal", line: "solid",  weight: 1.35, size: 11, when: { hypothesis: "silkhorn-convergence", weight: 2.1 } },
-  "rp-oreb-hyacinth-proof": { box: slotBox(4, 5), shape: "box", align: "left", tint: "rose", line: "dashed", weight: 1.4,  size: 11, when: { hypothesis: "silkhorn-convergence", tint: "red", line: "solid", weight: 2.2 } },
+  // Codex III — The Short Sun (nested +24u inward; strictly aligned x=224, w=238 for plumb vertical links)
+  "ms-gaonese-notebooks": { box: [224, 739, 238, 50], shape: "page", align: "left", tint: "gold", line: "double", weight: 1.55, size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
+  "ms-lizard-coeditors":  { box: [224, 808, 238, 36], shape: "page", align: "left", tint: "gold", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "ms-remora-afterword":  { box: [224, 864, 238, 36], shape: "page", align: "left", tint: "gold", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
+
+  // ── CENTER: FIVE SCULPTED ARCHED MIND-TRANSFER BRIDGES (`teal` · `round`) ──
+  // Bridge 1 — Alzabo & anima
+  "cm-alzabo-thecla":     { box: [506, 240, 238, 48], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.45, size: 15 },
+  "cm-autarch-phial":     { box: [584, 304, 250, 48], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.45, size: 15 },
+  "cm-three-severians":   { box: [648, 370, 238, 48], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.85, size: 15, when: { hypothesis: "first-severian-loop", weight: 2.5 } },
+
+  // Bridge 2 — Mirror & cyborg
+  "cm-jonas-in-miles":    { box: [656, 441, 228, 38], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.4,  size: 15 },
+
+  // Bridge 3 — Mainframe scan (central Urth-to-Whorl keystone)
+  "cm-typhon-to-pas":     { box: [648, 513, 240, 50], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.85, size: 15, when: { hypothesis: "first-severian-loop", weight: 2.5 } },
+
+  // Bridge 4 — Chem graft & proxy
+  "cm-rose-in-marble":    { box: [508, 588, 238, 46], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.45, size: 15 },
+  "cm-chem-proxies":      { box: [618, 654, 260, 48], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.45, size: 15 },
+
+  // Bridge 5 — Blood-imprint (solid span) & Neighbor SilkHorn transfer (dashed span)
+  "cm-inhumi-imprint":    { box: [514, 740, 266, 48], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.45, size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.2 } },
+  "cm-silkhorn-bargain":  { box: [624, 850, 264, 52], shape: "round", align: "middle", tint: "teal", line: "solid", weight: 1.75, size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.5 } },
+
+  // ── RIGHT: PHYSICAL RELICS, PROOFS & NARRATOR SLIPS (`red` · `box`) ──
+  // New Sun Relics & Slips
+  "rp-inire-mirrors":       { box: [936, 238, 198, 36], shape: "box", align: "left", tint: "red", line: "solid",  weight: 1.4,  size: 15, when: { hypothesis: "first-severian-loop", weight: 2.2 } },
+  "rp-memory-slips":        { box: [1152, 236, 200, 50], shape: "box", align: "left", tint: "red", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "rp-dorcas-ouen":         { box: [1152, 304, 200, 36], shape: "box", align: "left", tint: "red", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "rp-claw-bootstrap":      { box: [936, 368, 210, 52], shape: "box", align: "left", tint: "red", line: "double", weight: 1.65, size: 15, when: { hypothesis: "first-severian-loop", weight: 2.4 } },
+  "rp-terminus-est":        { box: [1166, 370, 186, 48], shape: "box", align: "left", tint: "red", line: "solid",  weight: 1.4,  size: 15, when: { hypothesis: "first-severian-loop", weight: 2.2 } },
+
+  // Long Sun Proofs & Unmaskings
+  "rp-exodus-hardware":     { box: [936, 513, 238, 50], shape: "box", align: "left", tint: "red", line: "solid",  weight: 1.45, size: 15, when: { hypothesis: "first-severian-loop", weight: 2.2 } },
+  "rp-quetzal-mask":        { box: [936, 660, 224, 36], shape: "box", align: "left", tint: "red", line: "dashed", weight: 1.5,  size: 15, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+
+  // Short Sun Identity Proofs
+  "rp-azoth-voided-cross":  { box: [936, 770, 216, 36], shape: "box", align: "left", tint: "red", line: "solid",  weight: 1.45, size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.2 } },
+  "rp-oreb-hyacinth-proof": { box: [936, 858, 216, 36], shape: "box", align: "left", tint: "red", line: "dashed", weight: 1.55, size: 15, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
 };
 
-// All 22 semantic links routed orthogonally with ZERO crossings and ZERO card collisions
+// =============================================================================
+// ALL 22 SEMANTIC LINKS — 100% PLANAR, ZERO CROSSINGS, HONEST PROVEN VS OPEN
+// =============================================================================
+// Proven / documented chains use `solid` arrows (matching endpoint hue);
+// Disputed / open riddles & narrator slips stay visibly `dashed` in `red` at rest!
+
 const LINK_STYLE = {
-  // Register I chains
-  "lnk-brown-memoir":        { bend: "straight", arrow: "end", tint: "gold",   line: "solid",  weight: 1.45 },
-  "lnk-memoir-coffer":       { bend: "straight", arrow: "end", tint: "gold",   line: "solid",  weight: 1.45 },
-  "lnk-coffer-gw":           { bend: "straight", arrow: "end", tint: "gold",   line: "solid",  weight: 1.45 },
-  "lnk-book-silk-defense":   { bend: "straight", arrow: "end", tint: "blue",   line: "solid",  weight: 1.45 },
-  "lnk-notebooks-coeditors": { via: [[1094, 315], [1094, 229]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.45 },
-  "lnk-coeditors-remora":    { bend: "straight", arrow: "end", tint: "teal",   line: "solid",  weight: 1.45 },
+  // Codex I — New Sun manuscript chain
+  "lnk-brown-memoir":        { bend: "straight", arrow: "end", tint: "gold", line: "solid",  weight: 1.5 },
+  "lnk-memoir-coffer":       { bend: "straight", arrow: "end", tint: "gold", line: "solid",  weight: 1.5 },
+  "lnk-coffer-gw":           { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "narrator-veil", weight: 2.0 } },
 
-  // Cross-Register I <-> III outer/inner left conduits (concentric nested brackets: x=32 and x=56)
-  "lnk-gw-slips":            { via: [[32, 315], [32, 891]], bend: "elbow", arrow: "end", tint: "red",  line: "dashed", weight: 1.5, when: { hypothesis: "narrator-veil", tint: "red", line: "solid", weight: 2.1 } },
-  "lnk-mirrors-coffer":      { via: [[56, 795], [56, 358], [447, 358]], bend: "elbow", arrow: "end", tint: "blue", line: "solid", weight: 1.45, when: { hypothesis: "first-severian-loop", tint: "gold", weight: 2.1 } },
+  // Concentric upper New Sun corridors (y = 198 outer dashed, y = 211 inner solid — 17u clear of y = 228 frames!)
+  "lnk-gw-slips":            { via: [[228, 198], [1252, 198]], bend: "elbow", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "lnk-mirrors-coffer":      { via: [[1035, 211], [369, 211]], bend: "elbow", arrow: "end", tint: "gold", line: "solid",  weight: 1.45, when: { hypothesis: "first-severian-loop", weight: 2.2 } },
 
-  // Cross-Register I <-> II straight verticals
-  "lnk-rose-defense":        { bend: "straight", arrow: "end", tint: "violet", line: "dashed", weight: 1.45, when: { hypothesis: "narrator-veil", tint: "red", weight: 2.0 } },
-  "lnk-inhumi-notebooks":    { bend: "straight", arrow: "end", tint: "violet", line: "dashed", weight: 1.45, when: { hypothesis: "silkhorn-convergence", tint: "rose", line: "solid", weight: 2.0 } },
+  // Bridge 1 — Alzabo & anima diagonal chain -> Claw
+  "lnk-thecla-autarch":      { via: [[762, 264], [762, 304]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.5 },
+  "lnk-autarch-severians":   { via: [[852, 328], [852, 370]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.5 },
+  "lnk-severians-claw":      { bend: "straight", arrow: "end", tint: "teal", line: "solid",  weight: 1.55, when: { hypothesis: "first-severian-loop", tint: "red", weight: 2.3 } },
 
-  // Register II chain
-  "lnk-thecla-autarch":      { bend: "straight", arrow: "end", tint: "orange", line: "solid",  weight: 1.5 },
-  "lnk-autarch-severians":   { bend: "straight", arrow: "end", tint: "orange", line: "solid",  weight: 1.5 },
+  // New Sun Relics local links + Bridge 2 & Bridge 3 feeds
+  "lnk-slips-dorcas":        { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "lnk-terminus-claw":       { bend: "straight", arrow: "end", tint: "red",  line: "solid",  weight: 1.5,  when: { hypothesis: "first-severian-loop", weight: 2.2 } },
+  "lnk-claw-miles":          { via: [[976, 460]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.45 },
+  "lnk-claw-typhon":         { via: [[1041, 492], [772, 492]], bend: "elbow", arrow: "end", tint: "red", line: "dashed", weight: 1.55, when: { hypothesis: "first-severian-loop", weight: 2.3 } },
 
-  // Cross-Register II <-> III zero-crossing ladder
-  "lnk-severians-claw":      { bend: "straight", arrow: "end", tint: "gold",   line: "solid",  weight: 1.55, when: { hypothesis: "first-severian-loop", tint: "red", weight: 2.2 } },
-  "lnk-claw-miles":          { via: [[516, 676], [578, 676], [578, 517]], bend: "elbow", arrow: "end", tint: "violet", line: "solid", weight: 1.45 },
-  "lnk-claw-typhon":         { via: [[540, 706], [640, 706]], bend: "elbow", arrow: "end", tint: "gold", line: "dashed", weight: 1.5, when: { hypothesis: "first-severian-loop", tint: "red", line: "solid", weight: 2.1 } },
-  "lnk-typhon-hardware":     { bend: "straight", arrow: "end", tint: "blue",   line: "solid",  weight: 1.45 },
-  "lnk-proxies-quetzal":     { bend: "straight", arrow: "end", tint: "red",    line: "dashed", weight: 1.45, when: { hypothesis: "narrator-veil", line: "solid", weight: 2.0 } },
-  "lnk-quetzal-inhumi":      { via: [[1044, 688], [1094, 688], [1094, 517]], bend: "elbow", arrow: "end", tint: "rose", line: "solid", weight: 1.45 },
-  "lnk-azoth-silkhorn":      { bend: "straight", arrow: "end", tint: "teal",   line: "solid",  weight: 1.5, when: { hypothesis: "silkhorn-convergence", weight: 2.2 } },
-  "lnk-silkhorn-proof":      { via: [[1360, 603], [1360, 891]], bend: "elbow", arrow: "end", tint: "rose", line: "dashed", weight: 1.5, when: { hypothesis: "silkhorn-convergence", tint: "red", line: "solid", weight: 2.2 } },
+  // Long Sun — Codex II, Bridge 3, Bridge 4
+  "lnk-book-silk-defense":   { via: [[196, 611]], bend: "elbow", arrow: "end", tint: "gold", line: "solid", weight: 1.5 },
+  "lnk-rose-defense":        { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "narrator-veil", weight: 2.0 } },
+  "lnk-typhon-hardware":     { bend: "straight", arrow: "end", tint: "teal", line: "solid",  weight: 1.5 },
+  "lnk-proxies-quetzal":     { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "narrator-veil", weight: 2.0 } },
 
-  // Register III chains
-  "lnk-slips-dorcas":        { bend: "straight", arrow: "end", tint: "rose",   line: "dashed", weight: 1.45, when: { hypothesis: "narrator-veil", tint: "red", line: "solid", weight: 2.0 } },
-  "lnk-terminus-claw":       { via: [[709, 843], [447, 843]], bend: "elbow", arrow: "end", tint: "gold", line: "solid", weight: 1.45, when: { hypothesis: "first-severian-loop", tint: "orange", weight: 2.1 } },
+  // Long Sun -> Short Sun seam & Codex III / Bridge 5 (routed cleanly above & below Patera Silk!)
+  "lnk-quetzal-inhumi":      { via: [[982, 722], [736, 722]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.5 },
+  "lnk-inhumi-notebooks":    { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
+  "lnk-notebooks-coeditors": { bend: "straight", arrow: "end", tint: "gold", line: "solid",  weight: 1.5 },
+  "lnk-coeditors-remora":    { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.55, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
+  "lnk-azoth-silkhorn":      { via: [[964, 826], [790, 826]], bend: "elbow", arrow: "end", tint: "teal", line: "solid", weight: 1.5, when: { hypothesis: "silkhorn-convergence", weight: 2.3 } },
+  "lnk-silkhorn-proof":      { bend: "straight", arrow: "end", tint: "red",  line: "dashed", weight: 1.6,  when: { hypothesis: "silkhorn-convergence", weight: 2.4 } },
 };
 
-const HYPOTHESIS_STRIP_STYLE = {
-  "narrator-veil":        { box: [904, 58,  284, 30], tint: "red",    line: "solid",  weight: 1.5,  when: { hypothesis: "narrator-veil", weight: 2.2 } },
-  "silkhorn-convergence": { box: [904, 94,  284, 30], tint: "teal",   line: "dashed", weight: 1.25, when: { hypothesis: "silkhorn-convergence", line: "solid", weight: 2.2 } },
-  "first-severian-loop":  { box: [904, 130, 284, 30], tint: "gold",   line: "dashed", weight: 1.25, when: { hypothesis: "first-severian-loop", line: "solid", weight: 2.2 } },
-};
+const SILKHORN_LENS = "lens-silkhorn-riddle";
 
+// Clean 5-item visual legend (ONE color distinction + Proven vs Open links)
 const KEY_ITEMS = [
-  { text: "New Sun",        tint: "gold" },
-  { text: "Long Sun",       tint: "blue" },
-  { text: "Short Sun",      tint: "teal" },
-  { text: "Mind transfer",  tint: "orange" },
-  { text: say("hybrid-host"),  tint: "violet" },
-  { text: say("slip-mask"),    tint: "red" },
-  { text: say("chain-link"),     line: "solid",  arrow: true, tint: "gold" },
-  { text: say("veil-test"),    line: "dashed", arrow: true, tint: "rose" },
+  { text: say("key-manuscript"), tint: "gold" },
+  { text: say("key-transfer"),   tint: "teal" },
+  { text: say("key-proof"),      tint: "red" },
+  { text: say("key-proven"),     line: "solid",  arrow: true, tint: "ink" },
+  { text: say("key-open"),       line: "dashed", arrow: true, tint: "red" },
 ];
 
 const TOUR_TINT = {
   "tour-traps-of-memory":     "#9a2d22",
-  "tour-five-mind-transfers": "#623878",
-  "tour-nested-manuscripts":  "#8b6514",
-  "tour-loops-and-hardware":  "#1f5a78",
+  "tour-five-mind-transfers": "#1b5f5c",
+  "tour-nested-manuscripts":  "#6a4e08",
+  "tour-loops-and-hardware":  "#235480",
 };
 
 const REGIONS = {
-  "Three nested manuscripts":        [24, 178, 1352, 178],
-  "Five transfers of mind":          [24, 464, 1352, 182],
-  "Relics, proofs & contradictions": [24, 742, 1352, 186],
-  "New Sun archive":                 [24, 178, 560,  750],
-  "Long Sun Whorl":                  [578, 178, 526, 750],
-  "Short Sun journals":              [836, 178, 540, 750],
+  "Nested manuscripts":              [26, 174, 462, 754],
+  "Five mind-transfer bridges":      [492, 174, 420, 754],
+  "Relics, proofs & slips":          [920, 174, 454, 754],
+  "New Sun chronicle & relics":      [26, 198, 1348, 290],
+  "Long Sun Whorl & Mainframe":      [26, 492, 1348, 224],
+  "Short Sun notebooks & SilkHorn":  [26, 718, 1348, 210],
 };
 
 // =============================================================================
-// LOCATOR DERIVATION (100% from sources/solar-cycle/citations.json — zero prose)
+// LOCATOR DERIVATION (100% from sources/solar-cycle/citations.json)
 // =============================================================================
 
 function deriveLinkLocator(refIds, group) {
@@ -908,100 +202,97 @@ function buildSpec(group, sheet, src) {
   const scopedItems = scopeFilter(struct.items, sheet.scope.item_ids);
   const itemById = new Map(scopedItems.map((it) => [it.id, it]));
   const motifById = new Map(struct.systems_and_motifs.map((m) => [m.id, m]));
-  const scopedHyps = scopeFilter(struct.hypotheses, sheet.scope.hypothesis_ids);
+  const silkPreset = (sheet.presets || []).find((p) => p.id === "silkhorn-identity-test");
+  const silkItemIds = new Set(silkPreset?.item_ids || []);
 
   const spec = [];
 
-  // Layer 1: Engraved hairline divider rules (wide, graceful spans — zero tiny slivers) + filigree finials
-  const finial = (x, y, tint) => ({
-    mark: "shape",
-    path: diamondPath(x, y, 3.6, 3.6),
-    fill: tint,
-    tint,
-    line: "solid",
-    weight: 0.85,
-  });
-
+  // ── LAYER 1: Architectural folio frames, nested codices, arched bridges & specimen trays ──
   spec.push(
-    // Masthead framing hairlines
-    { mark: "rule", points: [[204, 52], [496, 52]], tint: "gold", line: "dotted", weight: 1.05 },
-    { mark: "rule", points: [[904, 52], [1188, 52]], tint: "rose", line: "solid", weight: 1.05 },
-    finial(204, 52, "gold"),
-    finial(496, 52, "gold"),
-    finial(904, 52, "rose"),
-    finial(1188, 52, "rose"),
+    // Masthead key tray (left of cartouche, chamfered manuscript card)
+    { mark: "shape", path: A.rectPath(192, 30, 286, 122), fill: "paper", tint: "gold", line: "solid", weight: 1.05 },
 
-    // Register I full-width hairline divider (y=193)
-    { mark: "rule", points: [[78, 193], [1340, 193]], tint: "gold", line: "solid", weight: 1.05 },
-    finial(78, 193, "gold"),
-    finial(578, 193, "blue"),
-    finial(1094, 193, "teal"),
-    finial(1340, 193, "teal"),
+    // Masthead divider hairlines under top banner (y = 166)
+    { mark: "rule", points: [[38, 166], [478, 166]], tint: "gold", line: "solid", weight: 1.15 },
+    { mark: "rule", points: [[504, 166], [896, 166]], tint: "teal", line: "solid", weight: 1.15 },
+    { mark: "rule", points: [[922, 166], [1358, 166]], tint: "red",  line: "solid", weight: 1.15 },
+    A.finial(38, 166, "gold"),
+    A.finial(478, 166, "gold"),
+    A.finial(504, 166, "teal"),
+    A.finial(896, 166, "teal"),
+    A.finial(922, 166, "red"),
+    A.finial(1358, 166, "red"),
 
-    // Register II hairline divider (y=481, three wide spans around x=709 and x=963)
-    { mark: "rule", points: [[78, 481], [690, 481]], tint: "orange", line: "solid", weight: 1.05 },
-    { mark: "rule", points: [[728, 481], [944, 481]], tint: "blue", line: "solid", weight: 1.05 },
-    { mark: "rule", points: [[982, 481], [1340, 481]], tint: "teal", line: "solid", weight: 1.05 },
-    finial(78, 481, "orange"),
-    finial(690, 481, "orange"),
-    finial(728, 481, "blue"),
-    finial(944, 481, "blue"),
-    finial(982, 481, "teal"),
-    finial(1340, 481, "teal"),
+    // Outer archival nesting spine rail + Three Tightened Nested Illuminated Codices (LEFT)
+    ...A.nestingSpineRail(),
+    ...A.codexFrame([48, 228, 428, 202], { tint: "gold", lens: ["lens-scribe-chains", "lens-memory-traps"] }),
+    ...A.codexFrame([60, 490, 416, 162], { tint: "gold", lens: ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS] }),
+    ...A.codexFrame([72, 690, 404, 226], { tint: "gold", open: true, lens: ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS] }),
 
-    // Register III hairline divider (y=759, crisp authoritative heading underline — zero floating fragments!)
-    { mark: "rule", points: [[78, 759], [426, 759]], tint: "red", line: "solid", weight: 1.1 },
-    finial(78, 759, "red"),
-    finial(426, 759, "gold"),
+    // Sculpted Arched Mind-Transfer Bridges anchored flush between Codices (x=486) and Trays (x=918)
+    // Every bridge plank carries ONLY the exact lenses of the cards resting on it (zero dim bleed!)
+    ...A.archedBridge([486, 264], [918, 394], { half: 31, bow: 15, tint: "teal", lens: ["lens-mind-transfers"] }),
+    ...A.archedBridge([486, 460], [918, 458], { half: 20, bow: 9,  tint: "teal", lens: ["lens-mind-transfers"] }),
+    ...A.archedBridge([486, 538], [918, 538], { half: 25, bow: 11, tint: "teal", lens: ["lens-mind-transfers", "lens-relic-mechanics"] }),
+    ...A.archedBridge([486, 611], [918, 682], { half: 26, bow: 12, tint: "teal", lens: ["lens-mind-transfers"] }),
+    // Bridge 5 split cleanly: solid upper arch (documented blood-imprint) + dashed lower arch (disputed SilkHorn)
+    ...A.archedBridge([486, 764], [918, 764], { half: 23, bow: 9,  tint: "teal", lens: ["lens-mind-transfers", SILKHORN_LENS] }),
+    ...A.archedBridge([486, 876], [918, 876], { half: 24, bow: 10, tint: "teal", dashed: true, lens: ["lens-mind-transfers", "lens-memory-traps", SILKHORN_LENS] }),
 
-    // 9 Sculpted Wolfean copperplate SVG emblems (pure M/L/H/V/Q/C/Z paths)
-    ...leadCofferThornEmblem(112, 94, motifById.get("motif-lead-coffer"), src),
-    ...choughTwinOrbsEmblem(1288, 94, motifById.get("motif-chough-thorn"), src),
-    ...sacredWindowCrossEmblem(963, 234, motifById.get("motif-sacred-window"), src),
-    ...astralMirrorPrismEmblem(193, 414, motifById.get("motif-astral-mirror-prism"), src),
-    ...alzaboVialEmblem(447, 414, motifById.get("motif-alzabo-phial"), src),
-    ...nestedCodicesQuillEmblem(1225, 414, motifById.get("motif-nested-codices"), src),
-    ...neighborRingBrookEmblem(1225, 517, motifById.get("motif-neighbor-ring-corridors"), src),
-    ...typhonMainframeEmblem(193, 682, motifById.get("motif-two-headed-typhon-pas"), src),
-    ...terminusEstHiltEmblem(963, 891, motifById.get("motif-terminus-est-hilt"), src),
+    // Custom sculpted outer pill halos for hero & open-riddle rounded mind-transfer cards
+    A.pillHalo(CARD_STYLE["cm-three-severians"].box, { tint: "teal", line: "solid",  pad: 3.4, weight: 1.05, lens: ["lens-mind-transfers", "lens-relic-mechanics"] }),
+    A.pillHalo(CARD_STYLE["cm-typhon-to-pas"].box,   { tint: "teal", line: "solid",  pad: 3.4, weight: 1.05, lens: ["lens-mind-transfers", "lens-relic-mechanics"] }),
+    A.pillHalo(CARD_STYLE["cm-silkhorn-bargain"].box, { tint: "red", line: "dashed", pad: 4.0, weight: 1.45, lens: ["lens-mind-transfers", "lens-memory-traps", SILKHORN_LENS] }),
+
+    // Three Specimen Evidence Trays (RIGHT — pulled clear of SE corner filigree!)
+    ...A.specimenTray([924, 228, 436, 214], { tint: "red", lens: ["lens-memory-traps", "lens-relic-mechanics"] }),
+    ...A.specimenTray([924, 500, 436, 210], { tint: "red", lens: ["lens-relic-mechanics", "lens-memory-traps"] }),
+    ...A.specimenTray([924, 748, 436, 168], { tint: "red", dashed: true, lens: ["lens-memory-traps", "lens-relic-mechanics", SILKHORN_LENS] }),
+
+    // ── LAYER 2: Masked Scribes Masthead Gallery + Contextual cast.js Portrait Roundels ──
+    ...A.scribeFrieze([912, 30, 298, 122]),
+    ...A.portraitRoundel("thecla",             { state: "court",   x: 544,  y: 362, r: 24,   bgTint: "teal", bgWeight: 0.4, rimTint: "teal", lens: ["lens-mind-transfers"] }),
+    ...A.portraitRoundel("nettle",             {                   x: 116,  y: 568, r: 24,   bgTint: "gold", bgWeight: 1,   rimTint: "gold", lens: ["lens-scribe-chains", SILKHORN_LENS] }),
+    ...A.hoofHideRoundels(148, 856, 19, ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS]),
+    ...A.portraitRoundel("patera-silk",        { state: "augur",   x: 854,  y: 764, r: 19.5, bgTint: "teal", bgWeight: 1,   rimTint: "teal", lens: ["lens-mind-transfers", "lens-memory-traps", SILKHORN_LENS] }),
+    ...A.portraitRoundel("prolocutor-quetzal", {                   x: 1268, y: 646, r: 24,   bgTint: "red",  bgWeight: 0.4, rimTint: "red",  lens: ["lens-memory-traps"] }),
+    ...A.portraitRoundel("oreb",               { state: "perched", x: 1296, y: 826, r: 27,   bgTint: "gold", bgWeight: 0.4, rimTint: "red",  lens: ["lens-memory-traps", SILKHORN_LENS] }),
+
+    // ── LAYER 3: 11 Sculpted Wolfean Copperplate Emblems + Azoth & Wild-Hyacinth Vignette ──
+    ...A.leadCofferThornEmblem(106, 92, motifById.get("motif-lead-coffer"), src),
+    ...A.choughTwinOrbsEmblem(1292, 92, motifById.get("motif-chough-thorn"), src),
+    ...A.alzaboVialEmblem(834, 264, motifById.get("motif-alzabo-phial"), src),
+    ...A.terminusEstHiltEmblem(1042, 320, motifById.get("motif-terminus-est-hilt"), src),
+    ...A.astralMirrorPrismEmblem(572, 459, motifById.get("motif-astral-mirror-prism"), src),
+    ...A.typhonMainframeEmblem(568, 538, motifById.get("motif-two-headed-typhon-pas"), src),
+    ...A.chemFaceplateEmblem(556, 682, motifById.get("motif-chem-faceplate-eye"), src),
+    ...A.sacredWindowCrossEmblem(1268, 548, motifById.get("motif-sacred-window"), src),
+    ...A.inhumiMaskEmblem(1048, 610, motifById.get("motif-inhumi-fang-mask"), src),
+    ...A.nestedCodicesQuillEmblem(148, 764, motifById.get("motif-nested-codices"), src),
+    ...A.neighborRingBrookEmblem(552, 874, motifById.get("motif-neighbor-ring-corridors"), src),
+    ...A.azothHyacinthVignette(1204, 832, ["lens-memory-traps", "lens-relic-mechanics", SILKHORN_LENS]),
   );
 
-  // Layer 2: Masthead interactive hypothesis indicator strips (non-id display badges reacting via `when`)
-  for (const h of scopedHyps) {
-    const hs = HYPOTHESIS_STRIP_STYLE[h.id];
-    if (!hs) continue;
-    spec.push({
-      mark: "card",
-      box: hs.box,
-      title: h.label,
-      shape: "box",
-      align: "left",
-      tint: hs.tint,
-      line: hs.line,
-      weight: hs.weight,
-      size: 11,
-      when: hs.when,
-    });
-  }
-
-  // Layer 3: All 27 clickable board cards from sources/solar-cycle/structures.json
+  // ── LAYER 4: All 27 Clickable Board Cards (verbatim source titles at 15u!) ──
   for (const item of scopedItems) {
     const st = CARD_STYLE[item.id];
     if (!st) throw new Error(`Missing CARD_STYLE for solar-cycle-epistemic item "${item.id}"`);
+    const itemLenses = silkItemIds.has(item.id)
+      ? [...new Set([...(item.lens_ids || []), SILKHORN_LENS])]
+      : item.lens_ids;
     spec.push({
       mark: "card",
       id: item.id,
       name: item.name,
       box: st.box,
       title: item.title,
-      text: item.text,
       shape: st.shape,
       align: st.align,
       tint: st.tint,
       line: st.line,
       weight: st.weight,
       size: st.size,
-      lens: item.lens_ids,
+      lens: itemLenses,
       ...(st.when ? { when: st.when } : {}),
       locator: item.locator,
       note: shortNote(item.note),
@@ -1009,7 +300,7 @@ function buildSpec(group, sheet, src) {
     });
   }
 
-  // Layer 4: All 22 clickable orthogonal board links from sources/solar-cycle/structures.json
+  // ── LAYER 5: All 22 Clickable Planar Links (zero crossings, zero card hits) ──
   for (const lk of struct.links) {
     const st = LINK_STYLE[lk.id];
     if (!st) throw new Error(`Missing LINK_STYLE for solar-cycle-epistemic link "${lk.id}"`);
@@ -1019,6 +310,9 @@ function buildSpec(group, sheet, src) {
       throw new Error(`Link "${lk.id}" references missing item (${lk.from_id} -> ${lk.to_id})`);
     }
     const lensUnion = [...new Set([...(fromItem.lens_ids || []), ...(toItem.lens_ids || [])])];
+    if (silkItemIds.has(lk.from_id) && silkItemIds.has(lk.to_id)) {
+      lensUnion.push(SILKHORN_LENS);
+    }
     spec.push({
       mark: "link",
       id: lk.id,
@@ -1039,21 +333,41 @@ function buildSpec(group, sheet, src) {
     });
   }
 
-  // Layer 5: Masthead key & Roman-numeral register headers
+  // ── LAYER 6: Crisp Headings, Key, Era Titles, Bridge Labels & Portrait Captions (ALL >= 14.5u!) ──
   spec.push(
-    { mark: "text", at: [204, 44], text: say("board-key"), style: "heading", anchor: "start", tint: "gold", size: 11 },
+    // Left Masthead 5-item Key (14.5u — clean 1-column reading)
     {
       mark: "key",
-      at: [204, 62],
-      columns: 2,
-      width: 146,
-      size: 11,
+      at: [204, 38],
+      columns: 1,
+      width: 266,
+      size: 14.5,
       items: KEY_ITEMS,
     },
-    { mark: "text", at: [904, 44], text: "READINGS", style: "heading", anchor: "start", tint: "rose", size: 11 },
-    { mark: "text", at: [78, 186], text: say("i-three-nested-manuscripts"), style: "heading", anchor: "start", tint: "gold", size: 12 },
-    { mark: "text", at: [78, 474], text: say("ii-five-transfers-of-mind"), style: "heading", anchor: "start", tint: "orange", size: 12 },
-    { mark: "text", at: [78, 752], text: say("iii-relics-proofs-contradictions"), style: "heading", anchor: "start", tint: "red", size: 12 },
+
+    // Right Masthead Masked Scribes header & portrait names (14.5u)
+    { mark: "text", at: [1061, 47],  text: say("frieze-scribes"), style: "heading", anchor: "middle", tint: "gold", size: 14.5 },
+    { mark: "text", at: [962, 136],  text: "Severian", style: "label", anchor: "middle", tint: "ink", size: 14.5 },
+    { mark: "text", at: [1061, 136], text: "Horn",     style: "label", anchor: "middle", tint: "ink", size: 14.5 },
+    { mark: "text", at: [1160, 136], text: "SilkHorn", style: "label", anchor: "middle", tint: "ink", size: 14.5 },
+
+    // Three Column Headers (y = 184, size = 15 — zero bare counts!)
+    { mark: "text", at: [256, 184],  text: say("col-manuscripts"), style: "heading", anchor: "middle", tint: "gold", size: 15 },
+    { mark: "text", at: [700, 184],  text: say("col-transfers"),   style: "heading", anchor: "middle", tint: "teal", size: 15 },
+    { mark: "text", at: [1144, 184], text: say("col-proofs"),      style: "heading", anchor: "middle", tint: "red",  size: 15 },
+
+    // Three Nested Codex Era Headers (inside each codex top bar, size = 14.5)
+    { mark: "text", at: [72, 248], text: say("era-new-sun"),   style: "heading", anchor: "start", tint: "gold", size: 14.5, lens: ["lens-scribe-chains", "lens-memory-traps"] },
+    { mark: "text", at: [84, 510], text: say("era-long-sun"),  style: "heading", anchor: "start", tint: "gold", size: 14.5, lens: ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS] },
+    { mark: "text", at: [96, 710], text: say("era-short-sun"), style: "heading", anchor: "start", tint: "gold", size: 14.5, lens: ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS] },
+
+    // Portrait names anchored cleanly beneath contextual cast.js roundels (14.5u, lens-synced!)
+    { mark: "text", at: [544, 404],  text: "Thecla",               style: "label", anchor: "middle", tint: "teal", size: 14.5, lens: ["lens-mind-transfers"] },
+    { mark: "text", at: [116, 610],  text: "Nettle",               style: "label", anchor: "middle", tint: "gold", size: 14.5, lens: ["lens-scribe-chains", SILKHORN_LENS] },
+    { mark: "text", at: [148, 896],  text: say("twins-hoof-hide"), style: "label", anchor: "middle", tint: "gold", size: 14.5, lens: ["lens-scribe-chains", "lens-memory-traps", SILKHORN_LENS] },
+    { mark: "text", at: [854, 804],  text: "Patera Silk",          style: "label", anchor: "middle", tint: "teal", size: 14.5, lens: ["lens-mind-transfers", "lens-memory-traps", SILKHORN_LENS] },
+    { mark: "text", at: [1268, 690], text: "Prolocutor Quetzal",   style: "label", anchor: "middle", tint: "red",  size: 14.5, lens: ["lens-memory-traps"] },
+    { mark: "text", at: [1296, 874], text: "Oreb",                 style: "label", anchor: "middle", tint: "red",  size: 14.5, lens: ["lens-memory-traps", SILKHORN_LENS] },
   );
 
   return spec;
@@ -1089,20 +403,29 @@ function generate(outBase) {
     refs: src.refs(h.refs),
   }));
 
-  const lenses = struct.lenses.map((l) => ({
-    id: l.id,
-    label: l.label,
-    note: l.note,
-  }));
+  const silkPreset = (sheet.presets || []).find((p) => p.id === "silkhorn-identity-test");
+  const lenses = [
+    ...struct.lenses.map((l) => ({
+      id: l.id,
+      label: l.label,
+      note: l.note,
+    })),
+    ...(silkPreset
+      ? [{
+          id: SILKHORN_LENS,
+          label: silkPreset.label,
+          note: silkPreset.note,
+        }]
+      : []),
+  ];
 
   const presets = sheet.presets.map((p) => {
     const hyp = primaryPresetHypothesis(p);
     return {
       id: p.id,
       label: p.label,
-      lens: p.lens_id,
+      lens: p.id === "silkhorn-identity-test" ? SILKHORN_LENS : p.lens_id,
       ...(hyp ? { hypothesis: hyp } : {}),
-      ...(p.item_ids && p.item_ids[0] ? { focusId: p.item_ids[0] } : {}),
       note: p.note,
     };
   });
@@ -1112,7 +435,7 @@ function generate(outBase) {
     archetype: "board",
     kicker: sheet.kicker,
     subtitle: sheet.subtitle,
-    cartouche: [700, 94],
+    cartouche: [700, 95],
     note: sheet.note,
     sources: src.list,
     hypotheses,
@@ -1173,8 +496,9 @@ function generate(outBase) {
     title: sheet.title,
     author: sheet.author,
     category: sheet.category,
+    standard: 3,
     layout: "dense",
-    preview: [18, 18, 1364, 924],
+    preview: [14, 14, 1372, 932],
     geography: "geography.json",
     places: "places.json",
     books: ["book-01.json"],

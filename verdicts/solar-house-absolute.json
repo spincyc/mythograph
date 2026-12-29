@@ -1,0 +1,308 @@
+{
+  "sheet": "solar-house-absolute",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "6620b7645bc6bd8a",
+      "words": "37a77580d42af581",
+      "maker": "Emil",
+      "judge": "Klara",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Tour 1 stop 4 contradicts both the book and the drawing on the stair’s direction and route: the card says “Slipping up a narrow stair past closets, Jonas steps into Father Inire’s angled mirrors,” whereas the plate draws the stair descending below the Antechamber and the text states the narrow dusty stair leads “downward” about a hundred steps (Claw, Ch. 18, ¶39–41), with the under-stair closets encountered only later after Jonas departs (Ch. 19, ¶22–43). Mend: change the stop text in sources/solar-cycle/sheets/solar-house-absolute.json and book-01.json to describe descending roughly a hundred steps to the crimson-marked door.",
+          "where": "Tour “Antechamber, Mirrors & Amphitheater”, stop 4 (ha-ns2/mirrors) in book-01.json and sources/solar-cycle/sheets/solar-house-absolute.json",
+          "misleads": true
+        },
+        {
+          "what": "Tour 2 misplaces three Urth scenes onto the wrong chambers and breaks reader framing. Stop 1 pins the revived assassin to the Arched Loggia (“Above the Path of Air, Severian confronts the mute killer”), though Severian revives the assassin deep in the Secret House passages long before stepping into the loggia to watch the weeping woman (Urth, Ch. 41, ¶12–22). Stop 2 pins Empress Valeria’s throne court and Baldanders’s negotiation to Second House & Secret House rather than the Hypogeum Amaranthine (Ch. 42, ¶1–55), clipping Valeria off the left edge on a 390px phone and hiding her behind the tour card on desktop. Stop 5 pins the assassin’s fatal strike beside the rising water back upstairs to Second House & Secret House even though the assassin bursts through the sealed arras door into the Hypogeum Amaranthine dais (Ch. 43, ¶55–57) and the sheet’s own lit figures stand down in the Hypogeum. Mend: align stop 1 faithfully with the Secret House / Path of Air sequence, move stops 2 and 5 into the Hypogeum Amaranthine with non-overlapping stop anchors, and keep both Valeria’s throne and the assassin strike unclipped on desktop and phone.",
+          "where": "Tour “The Secret House & the Flooded Hypogeum”, stops 1, 2 and 5 (ha-ns5/assassin, ha-ns5/valeria, ha-ns5/strike) on desktop and 390px phone",
+          "misleads": true
+        },
+        {
+          "what": "Severian’s Claw route in book-01.json places stop 3 (“Thrust into House Absolute’s antechamber”, Ch. 14–15) on the coarse surface settlement “House Absolute” at (866, 246) in the Landscaped Gardens instead of the Antechamber. In the reader the dynamic pink route shoots diagonally up from the bottom of the Well of Green Chimes straight through the Picture Gallery and Chamber of the Picture to the surface lawn, then hairpins back down to the Antechamber, contradicting Ch. 14, ¶23–28 where the Well of Green Chimes opens directly outside the Antechamber doors. In addition, book-02.json silently drops the commissioned continuous Urth routes for Severian (protagonist), Valeria, and Baldanders because sources/solar-cycle/itineraries.json collapses them to one coarse house-absolute stop, leaving only a two-stop Juturna route containing mechanical template prose (“Juturna at Hypogeum Amaranthine: Juturna Crawls Into the Hypogeum Amaranthine.”). Mend: route Severian directly from the Well of Green Chimes into the Antechamber, expand the Urth House Absolute itineraries in sources/solar-cycle/itineraries.json so Severian, Valeria, and Baldanders render continuous multi-stop paths in book-02.json, and rewrite Juturna’s and Baldanders’s templated/fragment visit notes in plain prose.",
+          "where": "book-01.json (Severian stop 3, Baldanders stops 2–3), book-02.json (missing Severian/Valeria/Baldanders routes, Juturna stops 1–2), passages.json, and sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Tour 1 stop 1 titles the Ch. 14 ambush “Gate of Trees and Praetorian ambush” and stop 5 titles the Ch. 24 play “Thiasus Amphitheater and Talos’s drama” while pinning it to the Green Room. Severian and Jonas are ambushed in the woods at the estate edge beside a white-pebble path—not at the Gate of Trees, which Severian only reaches in Ch. 21, ¶51—and Talos’s play is performed in the Thiasus Natural Amphitheater rather than the performers’ tent meadow (Claw, Ch. 23–24). Mend: rename stop 1 for the estate edge / plum grove ambush and pin stop 5 to Thiasus Natural Amphitheater (or title it for the Green Room reunion in Ch. 22).",
+          "where": "Tour “Antechamber, Mirrors & Amphitheater”, stops 1 and 5 (ha-ns2/ambush, ha-ns2/play) in book-01.json and sources/solar-cycle/sheets/solar-house-absolute.json",
+          "misleads": true
+        },
+        {
+          "what": "Two resting labels collide directly with architectural strokes and two captions crowd tight borders: the vertical stair ladder at x=242 (lines[2]) slashes straight through the letters of “Hypogeum Apotropaic” (especially glaring in Relief and Ink); the “C” of “CHAMBER OF MIRRORS” sits directly across the chamber’s left vertical wall border at x=168; “Painted room traps Severian before the Autarch” is squeezed tightly between the Chamber of the Picture floor and Thecla’s Mirrored Chamber border; and “Chamber of the Picture” sits outside its room touching the teal Garden River boat. Mend: move the stair clear of “Hypogeum Apotropaic”, nudge “CHAMBER OF MIRRORS” right and slightly down inside the dark chamber wall clear of both frame and starlight halo, place “Chamber of the Picture” inside its ceiling margin to match “Picture Gallery”, and open vertical breathing room for the Autarch trap caption.",
+          "where": "Plate at (242, 440) “Hypogeum Apotropaic”, (228, 706) “CHAMBER OF MIRRORS”, (754, 438) “Painted room traps Severian before the Autarch”, and (736, 286) “Chamber of the Picture” across Parchment, Relief, and Ink",
+          "misleads": false
+        },
+        {
+          "what": "On 390px phone, Tour 2 stop 3 (“Juturna enters the Hypogeum Amaranthine”) clips Juturna completely off the right edge of the screen, leaving only a sliver of her elbow visible because the Hypogeum Amaranthine anchor sits left on Baldanders at (984, 842) while Juturna stands around x=1160–1240. Mend: anchor or frame stop 3 so colossal Juturna and the open lapis doorway sit cleanly inside the 390px phone viewport.",
+          "where": "390px phone reader, Tour “The Secret House & the Flooded Hypogeum” stop 3 (ha-ns5/juturna)",
+          "misleads": false
+        },
+        {
+          "what": "When Tour 1 stop 4 (Chamber of Mirrors) is selected in the reader, the two outer gold-leaf wings of Father Inire’s mirrors darken to near-black behind their still-lit white diamond studs because those outer wing polygons lack the ha-ns2/mirrors reveal tag. Mend: tag the outer gold wings with of: \"ha-ns2/mirrors\" so the entire mirror circle lights up evenly.",
+          "where": "Chamber of Mirrors outer mirror wings at (224–615, 760–922) in desktop and phone reader at stop 4",
+          "misleads": false
+        },
+        {
+          "what": "Compared with model cutaway dracula-castle, the buried palace still reads as ten separate rectangular boxes floating in flat dark earth: three vertical ladders dead-end in blank bedrock or roof bars (x=124 ending at y=598, x=946 hitting the Hypogeum Amaranthine ceiling bar, and x=1361 stopping at y=468); Father Inire’s curio storeroom at bottom-left is unlabeled; dynamic tour paths cut arbitrarily through solid chamber walls and blank earth (Tour 1 stops 4→5 out the bottom-left mirror wall, Tour 2 stops 2→3 outside the left Hypogeum wall); and dashed borders on unlocated chambers (Hypogeum Abscititious, Hypotherm Classis, Thecla’s Mirrored Chamber) have no key explaining them. Also replace straight apostrophes in four place names with curly apostrophes and vary repeated hillside/orchid stamps flagged by review.js. Mend: connect buried rooms with continuous carved bedrock corridors and arched landings that tour routes actually follow, label the curio storeroom (Claw, Ch. 19, ¶2), terminate every stair on an actual floor or doorway, and add a concise key or note explaining the dashed-border estimated chambers.",
+          "where": "Subterranean cutaway overall, ladders at (124, 598–916), (946, 616–664), (1361, 248–468), unlabeled lower-left room (60–170, 650–916), dashed rooms (776–1352, 312–610), and passages.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-house-absolute-parchment.png": "8647fcd3334930ec",
+        "solar-house-absolute-parchment-nw.png": "f5fc3503ecf160c7",
+        "solar-house-absolute-parchment-ne.png": "62023f33f69bc53a",
+        "solar-house-absolute-parchment-sw.png": "495ccca6d79c7d6d",
+        "solar-house-absolute-parchment-se.png": "6cbd05869a1209ca",
+        "solar-house-absolute-relief.png": "a778ffdb62854921",
+        "solar-house-absolute-ink.png": "2ff0f53ecd6ae7a8",
+        "solar-house-absolute-reader-desktop.png": "9aced6996ff12a41",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-1.png": "78de91a9e138b690",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-2.png": "1b5e17343c71950b",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-3.png": "7ef1b3c437391273",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-4.png": "4e0bb35042c1273e",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-5.png": "f8c67275ee63351f",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-6.png": "ad1df45a35ea9cd7",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-7.png": "f0a2810e6c9d7dfe",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "02cbf637538d6178",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "c28de134879051f1",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "39ba2c0e86bb77d7",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "3602997ee4b05fb1",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "42617d639762e236",
+        "solar-house-absolute-reader-desktop-journey-Severian.png": "1f79156e84c8b234",
+        "solar-house-absolute-reader-desktop-journey-Juturna.png": "9059aca57db7ee40",
+        "solar-house-absolute-reader-phone.png": "4814bcbe9dbfb714",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-1.png": "e9f2eef988cbdc88",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-2.png": "9457409669452800",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-3.png": "9ce246252d2effc9",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-4.png": "c1a97ac1fe129457",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-5.png": "d97aa2422ee64e32",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-6.png": "74d984be3b56615d",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-7.png": "28bbe9767afdb44a",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "fd7540ebb138b406",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "e06bf3dfb6b26707",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "38e483038abb5cde",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "dd872c90ab6905f1",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "8686bb1b49d5174e",
+        "solar-house-absolute-reader-phone-journey-Severian.png": "dd84dc3d52695f9b",
+        "solar-house-absolute-reader-phone-journey-Juturna.png": "5be7f880d343d61e"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "a520a41047faece1",
+      "words": "d53e5f91698b5596",
+      "maker": "Emil",
+      "judge": "Finn",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 7,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Tour 1 stop 4 contradicts both the book and the drawing on the stair’s direction and route: the card says “Slipping up a narrow stair past closets, Jonas steps into Father Inire’s angled mirrors,” whereas the plate draws the stair descending below the Antechamber and the text states the narrow dusty stair leads “downward” about a hundred steps (Claw, Ch. 18, ¶39–41), with the under-stair closets encountered only later after Jonas departs (Ch. 19, ¶22–43). Mend: change the stop text in sources/solar-cycle/sheets/solar-house-absolute.json and book-01.json to describe descending roughly a hundred steps to the crimson-marked door.",
+          "now": "Fixed. Both sources/solar-cycle/sheets/solar-house-absolute.json and data/solar-house-absolute/books/book-01.json (ha-ns2/mirrors) now read “Descending roughly a hundred narrow dusty steps to a crimson-marked door, Jonas steps into Father Inire’s angled mirrors,” matching Claw Ch. 18, ¶39–41 and the downward stair on the plate."
+        },
+        {
+          "fault": "Tour 2 misplaces three Urth scenes onto the wrong chambers and breaks reader framing. Stop 1 pins the revived assassin to the Arched Loggia (“Above the Path of Air, Severian confronts the mute killer”), though Severian revives the assassin deep in the Secret House passages long before stepping into the loggia to watch the weeping woman (Urth, Ch. 41, ¶12–22). Stop 2 pins Empress Valeria’s throne court and Baldanders’s negotiation to Second House & Secret House rather than the Hypogeum Amaranthine (Ch. 42, ¶1–55), clipping Valeria off the left edge on a 390px phone and hiding her behind the tour card on desktop. Stop 5 pins the assassin’s fatal strike beside the rising water back upstairs to Second House & Secret House even though the assassin bursts through the sealed arras door into the Hypogeum Amaranthine dais (Ch. 43, ¶55–57) and the sheet’s own lit figures stand down in the Hypogeum. Mend: align stop 1 faithfully with the Secret House / Path of Air sequence, move stops 2 and 5 into the Hypogeum Amaranthine with non-overlapping stop anchors, and keep both Valeria’s throne and the assassin strike unclipped on desktop and phone.",
+          "now": "Fixed. Stop 1 (ha-ns5/assassin) now pins cleanly to Second House & Secret House and narrates Severian confronting the revived killer in the narrow Secret House passages before slipping toward the loggia (Urth Ch. 41, ¶12–22). Stops 2–5 all pin to Hypogeum Amaranthine and frame Valeria, Severian, Baldanders, colossal Juturna, the ocean surge, and the assassin’s strike cleanly and unclipped on both desktop and 390px phone."
+        },
+        {
+          "fault": "Severian’s Claw route in book-01.json places stop 3 (“Thrust into House Absolute’s antechamber”, Ch. 14–15) on the coarse surface settlement “House Absolute” at (866, 246) in the Landscaped Gardens instead of the Antechamber. In the reader the dynamic pink route shoots diagonally up from the bottom of the Well of Green Chimes straight through the Picture Gallery and Chamber of the Picture to the surface lawn, then hairpins back down to the Antechamber, contradicting Ch. 14, ¶23–28 where the Well of Green Chimes opens directly outside the Antechamber doors. In addition, book-02.json silently drops the commissioned continuous Urth routes for Severian (protagonist), Valeria, and Baldanders because sources/solar-cycle/itineraries.json collapses them to one coarse house-absolute stop, leaving only a two-stop Juturna route containing mechanical template prose (“Juturna at Hypogeum Amaranthine: Juturna Crawls Into the Hypogeum Amaranthine.”). Mend: route Severian directly from the Well of Green Chimes into the Antechamber, expand the Urth House Absolute itineraries in sources/solar-cycle/itineraries.json so Severian, Valeria, and Baldanders render continuous multi-stop paths in book-02.json, and rewrite Juturna’s and Baldanders’s templated/fragment visit notes in plain prose.",
+          "now": "Mostly fixed. Severian’s Claw stop 3 now routes directly from the Well of Green Chimes into the Antechamber with zero diagonal cut through the Picture Gallery, and Juturna’s and Baldanders’s visit notes are rewritten in plain original prose. However, book-02.json still drops Severian’s commissioned continuous Urth character route (plus Valeria and Baldanders) because sources/solar-cycle/itineraries.json still collapses Severian’s House Absolute scenes into one coarse house-absolute stop; carried forward as a non-misleading fault."
+        },
+        {
+          "fault": "Tour 1 stop 1 titles the Ch. 14 ambush “Gate of Trees and Praetorian ambush” and stop 5 titles the Ch. 24 play “Thiasus Amphitheater and Talos’s drama” while pinning it to the Green Room. Severian and Jonas are ambushed in the woods at the estate edge beside a white-pebble path—not at the Gate of Trees, which Severian only reaches in Ch. 21, ¶51—and Talos’s play is performed in the Thiasus Natural Amphitheater rather than the performers’ tent meadow (Claw, Ch. 23–24). Mend: rename stop 1 for the estate edge / plum grove ambush and pin stop 5 to Thiasus Natural Amphitheater (or title it for the Green Room reunion in Ch. 22).",
+          "now": "Partially fixed. Tour 1 stop 1 (ha-ns2/ambush) now reads “Plum grove and living statue ambush” and describes the estate-edge white-pebble path capture, and stop 5 (ha-ns2/play) pins squarely to Thiasus Natural Amphitheater. However, the book-01.json “limits” blurb (rendered directly in the reader’s Contents drawer and Notes modal, copied from sources/solar-cycle/sheets/solar-house-absolute.json) still says “Follows Severian and Jonas from the Gate of Trees ambush,” repeating the Ch. 14 misplacement; carried forward as a misleading fault."
+        },
+        {
+          "fault": "Two resting labels collide directly with architectural strokes and two captions crowd tight borders: the vertical stair ladder at x=242 (lines[2]) slashes straight through the letters of “Hypogeum Apotropaic” (especially glaring in Relief and Ink); the “C” of “CHAMBER OF MIRRORS” sits directly across the chamber’s left vertical wall border at x=168; “Painted room traps Severian before the Autarch” is squeezed tightly between the Chamber of the Picture floor and Thecla’s Mirrored Chamber border; and “Chamber of the Picture” sits outside its room touching the teal Garden River boat. Mend: move the stair clear of “Hypogeum Apotropaic”, nudge “CHAMBER OF MIRRORS” right and slightly down inside the dark chamber wall clear of both frame and starlight halo, place “Chamber of the Picture” inside its ceiling margin to match “Picture Gallery”, and open vertical breathing room for the Autarch trap caption.",
+          "now": "All four named Round 1 labels are fixed: “Hypogeum Apotropaic” sits clear of the stair at x=225, “CHAMBER OF MIRRORS” sits cleanly inside the dark chamber wall, “Chamber of the Picture” sits neatly inside its ceiling margin, and “Painted room traps Severian before the Autarch” has comfortable vertical breathing room. However, the newly added Secret House descent ladder at x=768 introduces a new vertical-stair-through-label collision across the “H” of “HYPOGEUM AMARANTHINE” in Relief and Ink (and a Relief pier border crosses “Painted room traps...”); logged in this round’s faults."
+        },
+        {
+          "fault": "On 390px phone, Tour 2 stop 3 (“Juturna enters the Hypogeum Amaranthine”) clips Juturna completely off the right edge of the screen, leaving only a sliver of her elbow visible because the Hypogeum Amaranthine anchor sits left on Baldanders at (984, 842) while Juturna stands around x=1160–1240. Mend: anchor or frame stop 3 so colossal Juturna and the open lapis doorway sit cleanly inside the 390px phone viewport.",
+          "now": "Fixed. On 390px phone, Tour 2 stops 2–5 all frame Valeria, Baldanders, and colossal Juturna completely unclipped inside the viewport."
+        },
+        {
+          "fault": "When Tour 1 stop 4 (Chamber of Mirrors) is selected in the reader, the two outer gold-leaf wings of Father Inire’s mirrors darken to near-black behind their still-lit white diamond studs because those outer wing polygons lack the ha-ns2/mirrors reveal tag. Mend: tag the outer gold wings with of: \"ha-ns2/mirrors\" so the entire mirror circle lights up evenly.",
+          "now": "Fixed. Both outer gold-leaf wings of Father Inire’s mirrors now glow warmly behind their white diamond studs on desktop and 390px phone at Tour 1 stop 4."
+        },
+        {
+          "fault": "Compared with model cutaway dracula-castle, the buried palace still reads as ten separate rectangular boxes floating in flat dark earth: three vertical ladders dead-end in blank bedrock or roof bars (x=124 ending at y=598, x=946 hitting the Hypogeum Amaranthine ceiling bar, and x=1361 stopping at y=468); Father Inire’s curio storeroom at bottom-left is unlabeled; dynamic tour paths cut arbitrarily through solid chamber walls and blank earth (Tour 1 stops 4→5 out the bottom-left mirror wall, Tour 2 stops 2→3 outside the left Hypogeum wall); and dashed borders on unlocated chambers (Hypogeum Abscititious, Hypotherm Classis, Thecla’s Mirrored Chamber) have no key explaining them. Also replace straight apostrophes in four place names with curly apostrophes and vary repeated hillside/orchid stamps flagged by review.js. Mend: connect buried rooms with continuous carved bedrock corridors and arched landings that tour routes actually follow, label the curio storeroom (Claw, Ch. 19, ¶2), terminate every stair on an actual floor or doorway, and add a concise key or note explaining the dashed-border estimated chambers.",
+          "now": "Fixed. Continuous carved stone corridors and arched landings now join the buried chambers with zero dead-end ladders; the lower-left room is labeled “Curio room and broad stair” with an arched doorway and broad stair up to the Antechamber level; dashed borders on Hypogeum Abscititious, Hypotherm Classis, and Thecla’s Mirrored Chamber are replaced with arched stone vaults; tour and character passages follow the drawn corridors and shafts; zero straight apostrophes remain; and review.js --all reports 0 things to fix, 0 to look at."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The volume summary (“limits”) in book-01.json and sources/solar-cycle/sheets/solar-house-absolute.json still reads “Follows Severian and Jonas from the Gate of Trees ambush through the subterranean Antechamber, Father Inire’s mirrors, the Picture Gallery, and the Thiasus Amphitheater.” This sentence renders directly to readers in both the Contents panel and the Notes modal, contradicting Tour 1 stop 1 and Claw Ch. 14, ¶3–15 / Ch. 21, ¶51: Severian and Jonas are ambushed at the wooded estate edge before the Plum Grove, and Severian does not reach the Gate of Trees until Ch. 21 after leaving the Autarch. Mend: change “Gate of Trees ambush” to “plum grove ambush” (or “estate-edge ambush”) in sources/solar-cycle/sheets/solar-house-absolute.json and book-01.json.",
+          "where": "book-01.json (“limits”, line 5) and sources/solar-cycle/sheets/solar-house-absolute.json (books[0].limits), rendered in reader Contents and Notes panels",
+          "misleads": true
+        },
+        {
+          "what": "The vertical Secret House descent ladder at x=768 (lines[22], y=666–838) slices straight through the letter “H” of “HYPOGEUM AMARANTHINE” (centered at 902, 686), glaringly visible in Relief (gold rungs across the white “H”) and Ink (black rungs across the white “H”), and Tour 2’s active teal route also cuts vertically across that “H” on desktop and phone. In Relief, the bright vertical masonry pier border at x=762 also runs directly through “room” and “before” in “Painted room traps Severian before the Autarch”, and the upper masonry line grazes “Obelisk” in “Blue Chalcedony Obelisk”. Mend: shift “HYPOGEUM AMARANTHINE” right to about x=932 so it sits well clear of x=768 while staying left of the Juturna caption at x=1148, and end the x=762 structural pier outline cleanly at the Antechamber ceiling bar (y=462).",
+          "where": "Plate at (768, 686) “HYPOGEUM AMARANTHINE” (Relief, Ink, and Tour 2 reader views), (762, 438) “Painted room traps Severian before the Autarch” (Relief), and (1296, 282) “Blue Chalcedony Obelisk” (Relief)",
+          "misleads": false
+        },
+        {
+          "what": "book-02.json still drops the commissioned continuous Urth character route for protagonist Severian (alongside Valeria and Baldanders), leaving Volume 2 with only Juturna’s two-stop route beside Tour 2 because sources/solar-cycle/itineraries.json still collapses Severian’s House Absolute scenes into one coarse house-absolute stop (ns5-sev/house-absolute-flood). Mend: expand urth-of-the-new-sun/severian in sources/solar-cycle/itineraries.json across blue-chalcedony-obelisk, secret-house, arched-loggia-secret-house, and hypogeum-amaranthine so Volume 2 leads with Severian’s own continuous route.",
+          "where": "book-02.json (missing Severian protagonist route) and sources/solar-cycle/itineraries.json (urth-of-the-new-sun/severian)",
+          "misleads": false
+        },
+        {
+          "what": "Compared with model cutaways dracula-castle and war-worlds-sheen, colossal Juturna stands stiffly upright waist-deep in the waves with one forearm raised at a right angle and one hand on her hip, sitting awkwardly beneath “Juturna crawls in ahead of the sea” (Urth Ch. 43, ¶26–28 describes her dragging herself heavily forward on hands and arms through the lapis doors), and the dark bedrock surround lacks the sculpted geological texture of the model sheets. Mend: lean Juturna forward dragging through the open lapis doors into the surging waves, and add subtle stone-facet variation to the dark bedrock margins.",
+          "where": "Hypogeum Amaranthine, Juturna figure at (1140–1240, 740–890) and subterranean earth margins across all styles",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-house-absolute-parchment.png": "b3adbe675293125e",
+        "solar-house-absolute-parchment-nw.png": "4f67c30e3d3bd00c",
+        "solar-house-absolute-parchment-ne.png": "995933d829f89165",
+        "solar-house-absolute-parchment-sw.png": "cf6183f245cdbbab",
+        "solar-house-absolute-parchment-se.png": "57b0278ec5cc4563",
+        "solar-house-absolute-relief.png": "b1ac4aeaa9f93a36",
+        "solar-house-absolute-ink.png": "c0ce13ed533b28f7",
+        "solar-house-absolute-reader-desktop.png": "838bc2c829e46b20",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-1.png": "3ae2afb76e2de2fa",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-2.png": "efd1eac91941c978",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-3.png": "4e1130b54ce6564f",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-4.png": "9adf16fbe1271f5c",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-5.png": "3568e0cdd1bb7549",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-6.png": "777fd33f7ceef909",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-7.png": "0c6a799aebe024a0",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "0bc9f65b2dfebe27",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "d0bb12b0108b02e3",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "5257229bd8dee7b9",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "4268456b421c48f5",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "59ee3d9c33e0e9b0",
+        "solar-house-absolute-reader-desktop-journey-Severian.png": "14e34680543da822",
+        "solar-house-absolute-reader-desktop-journey-Jonas.png": "e38f8aec492d28b5",
+        "solar-house-absolute-reader-desktop-journey-Baldanders.png": "53232d88a015c1e3",
+        "solar-house-absolute-reader-desktop-journey-Juturna.png": "5750ba175dc4c079",
+        "solar-house-absolute-reader-phone.png": "7d8d25674bb48a97",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-1.png": "121072f024214940",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-2.png": "b371f3abc5e79306",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-3.png": "61ea17f91648a65e",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-4.png": "027df76283f05026",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-5.png": "7f72f76d7b4d02b5",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-6.png": "54356681cedb93f4",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-7.png": "1702e9e3ce2061be",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "1cee20abd7d9eab9",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "a4d18bacb6d254b1",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "cef905da73bd0cd5",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "c1ed5bd80b77d03c",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "f3573aad2e4bfc7a",
+        "solar-house-absolute-reader-phone-journey-Severian.png": "846a832ed36de8eb",
+        "solar-house-absolute-reader-phone-journey-Jonas.png": "193ee9199c16aefd",
+        "solar-house-absolute-reader-phone-journey-Baldanders.png": "e7757295b6031f8f",
+        "solar-house-absolute-reader-phone-journey-Juturna.png": "2caeba55000a3faa"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "04831e1a27161402",
+      "words": "220bf0cf03f50299",
+      "maker": "Emil",
+      "judge": "Pia",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The volume summary (“limits”) in book-01.json and sources/solar-cycle/sheets/solar-house-absolute.json still reads “Follows Severian and Jonas from the Gate of Trees ambush through the subterranean Antechamber, Father Inire’s mirrors, the Picture Gallery, and the Thiasus Amphitheater.” This sentence renders directly to readers in both the Contents panel and the Notes modal, contradicting Tour 1 stop 1 and Claw Ch. 14, ¶3–15 / Ch. 21, ¶51: Severian and Jonas are ambushed at the wooded estate edge before the Plum Grove, and Severian does not reach the Gate of Trees until Ch. 21 after leaving the Autarch. Mend: change “Gate of Trees ambush” to “plum grove ambush” (or “estate-edge ambush”) in sources/solar-cycle/sheets/solar-house-absolute.json and book-01.json.",
+          "now": "Fixed. Both sources/solar-cycle/sheets/solar-house-absolute.json (books[0].limits) and data/solar-house-absolute/books/book-01.json (limits) now read “Follows Severian and Jonas from the plum grove ambush through the subterranean Antechamber, Father Inire’s mirrors, the Picture Gallery, and the Thiasus Amphitheater.” Zero occurrences of “Gate of Trees ambush” remain in data/solar-house-absolute/ or the sheet view."
+        },
+        {
+          "fault": "The vertical Secret House descent ladder at x=768 (lines[22], y=666–838) slices straight through the letter “H” of “HYPOGEUM AMARANTHINE” (centered at 902, 686), glaringly visible in Relief (gold rungs across the white “H”) and Ink (black rungs across the white “H”), and Tour 2’s active teal route also cuts vertically across that “H” on desktop and phone. In Relief, the bright vertical masonry pier border at x=762 also runs directly through “room” and “before” in “Painted room traps Severian before the Autarch”, and the upper masonry line grazes “Obelisk” in “Blue Chalcedony Obelisk”. Mend: shift “HYPOGEUM AMARANTHINE” right to about x=932 so it sits well clear of x=768 while staying left of the Juturna caption at x=1148, and end the x=762 structural pier outline cleanly at the Antechamber ceiling bar (y=462).",
+          "now": "Fixed. Verified at full size and enlarged crops across Parchment, Relief, Ink, and desktop/390px phone Tour 2 views: “HYPOGEUM AMARANTHINE” (now centered at 934, 686) sits cleanly clear of the x=768 Secret House descent ladder and Tour 2’s active teal route while keeping comfortable breathing room before “Juturna crawls in ahead of the sea”; the vertical pier outline in Relief terminates cleanly below “Painted room traps Severian before the Autarch” with zero strokes crossing the text; and “Blue Chalcedony Obelisk” sits well clear of the upper masonry seam across all three styles."
+        },
+        {
+          "fault": "book-02.json still drops the commissioned continuous Urth character route for protagonist Severian (alongside Valeria and Baldanders), leaving Volume 2 with only Juturna’s two-stop route beside Tour 2 because sources/solar-cycle/itineraries.json still collapses Severian’s House Absolute scenes into one coarse house-absolute stop (ns5-sev/house-absolute-flood). Mend: expand urth-of-the-new-sun/severian in sources/solar-cycle/itineraries.json across blue-chalcedony-obelisk, secret-house, arched-loggia-secret-house, and hypogeum-amaranthine so Volume 2 leads with Severian’s own continuous route.",
+          "now": "Still open in the source layer (non-misleading). sources/solar-cycle/itineraries.json still collapses urth-of-the-new-sun/severian, valeria, and baldanders to a single coarse house-absolute stop, so book-02.json still exposes only Juturna’s two-stop route beside Tour 2 (“The Secret House & the Flooded Hypogeum”). Because Tour 2 traces Autarch Severian’s five Urth scenes through the Secret House and Hypogeum Amaranthine cleanly and expanding itineraries.json belongs to research rather than drawing, this is carried forward as a non-misleading source-layer improvement item."
+        },
+        {
+          "fault": "Compared with model cutaways dracula-castle and war-worlds-sheen, colossal Juturna stands stiffly upright waist-deep in the waves with one forearm raised at a right angle and one hand on her hip, sitting awkwardly beneath “Juturna crawls in ahead of the sea” (Urth Ch. 43, ¶26–28 describes her dragging herself heavily forward on hands and arms through the lapis doors), and the dark bedrock surround lacks the sculpted geological texture of the model sheets. Mend: lean Juturna forward dragging through the open lapis doors into the surging waves, and add subtle stone-facet variation to the dark bedrock margins.",
+          "now": "Fixed. Colossal Juturna is re-posed leaning heavily forward on both arms, crawling out through the open lapis-and-silver doors ahead of the white-crested green sea waves (Urth Ch. 43, ¶26–33, ¶52), matching the caption and remaining cleanly unclipped on desktop and 390px phone across Tour 2 stops 2–5. Subtle layered bedrock facets now add geological texture along the dark subterranean cutaway margins in Parchment, Relief, and Ink."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Volume 2 (book-02.json) still omits standalone continuous character routes for protagonist Severian, Valeria, and Baldanders—leaving only Juturna’s two-stop route alongside the five-stop Tour 2 (“The Secret House & the Flooded Hypogeum”)—because sources/solar-cycle/itineraries.json collapses their House Absolute scenes into one coarse house-absolute stop. Mend: expand urth-of-the-new-sun/severian, valeria, and baldanders in sources/solar-cycle/itineraries.json across blue-chalcedony-obelisk, secret-house, arched-loggia-secret-house, and hypogeum-amaranthine in a future source pass so Volume 2 leads with Severian’s own character route.",
+          "where": "data/solar-house-absolute/books/book-02.json and sources/solar-cycle/itineraries.json (urth-of-the-new-sun/severian, valeria, baldanders)",
+          "misleads": false
+        },
+        {
+          "what": "In the Antechamber (x≈518, y≈565) and Chamber of Mirrors (x≈600, y≈865) vignettes, Severian reuses the armed Journeyman silhouette holding Terminus Est even though the sword is also depicted waiting inside the broken under-stair closet at the right of the Antechamber (x≈725, y≈575) prior to his Ch. 20 recovery (Claw, Ch. 18 ¶43; Ch. 19 ¶2–8; Ch. 20 ¶1–5), and the flat matte interiors of the upper subterranean rooms remain slightly simpler in surface masonry texture than model cutaways dracula-castle and war-worlds-sheen. Mend: render Severian unarmed in the Antechamber and Chamber of Mirrors vignettes so the closet recovery tracks visually across rooms.",
+          "where": "Antechamber (518, 565), Chamber of Mirrors (600, 865), and upper subterranean interior walls in Parchment, Relief, and Ink",
+          "misleads": false
+        },
+        {
+          "what": "When Tour 1 (“Antechamber, Mirrors & Amphitheater”) or Severian’s/Jonas’s Claw route is selected in the 390px phone reader, the vertical descent line through the Well of Green Chimes passes across the middle letters of “Well of Green Chimes” (resting plates are unaffected). Mend: offset the label slightly left or curve the Well of Green Chimes passage waypoint just clear of the caption.",
+          "where": "390px phone reader at Tour 1 stop 1 and Severian/Jonas stop 1 around (116, 336) “Well of Green Chimes”",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-house-absolute-parchment.png": "c98309e1233bd972",
+        "solar-house-absolute-parchment-nw.png": "fedcec9d02f09001",
+        "solar-house-absolute-parchment-ne.png": "cf6242de136970d5",
+        "solar-house-absolute-parchment-sw.png": "47fbad5965e8e32f",
+        "solar-house-absolute-parchment-se.png": "5efbc70f39eb67e0",
+        "solar-house-absolute-relief.png": "d5130fb0ba94fe79",
+        "solar-house-absolute-ink.png": "ad2c133214a652c2",
+        "solar-house-absolute-reader-desktop.png": "a85f6b16cc26601f",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-1.png": "fb2524595b3a2de4",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-2.png": "cdc1ab7b06050d20",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-3.png": "43fb231890e89dbe",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-4.png": "1567d0984e7dac55",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-5.png": "c3591a122f57cdca",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-6.png": "5d12cc68c6d92cb5",
+        "solar-house-absolute-reader-desktop-journey-Antechamber--Mirrors---Amphitheater-7.png": "294e8876bdaa0dfb",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "1a4f6eb783a17ff7",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "89f0dcd3b483cb2f",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "8eccb2fc02185ac5",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "a42dfa006661de42",
+        "solar-house-absolute-reader-desktop-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "569f9e09f013870d",
+        "solar-house-absolute-reader-desktop-journey-Severian.png": "ae3e047fa3ab9193",
+        "solar-house-absolute-reader-desktop-journey-Jonas.png": "9aa39663aefd65e9",
+        "solar-house-absolute-reader-desktop-journey-Baldanders.png": "3bb5f53259d89d0d",
+        "solar-house-absolute-reader-desktop-journey-Juturna.png": "611701cf6dc26add",
+        "solar-house-absolute-reader-phone.png": "bc7afb9fcf5c06a8",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-1.png": "4b25aa98efcf7c9b",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-2.png": "8619bdf66149c855",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-3.png": "ccc975d3c5912411",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-4.png": "98ea96302ec44a90",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-5.png": "3e7eb44a3296f48b",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-6.png": "e8d433f26da32139",
+        "solar-house-absolute-reader-phone-journey-Antechamber--Mirrors---Amphitheater-7.png": "731ef997644c75c3",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-1.png": "8f1d41c0c9fb921c",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-2.png": "be31ce93a27c2848",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-3.png": "21b55ac2bb7afe98",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-4.png": "aa667b672ff1ced3",
+        "solar-house-absolute-reader-phone-journey-The-Secret-House---the-Flooded-Hypogeum-5.png": "bd12884b6d5c4b88",
+        "solar-house-absolute-reader-phone-journey-Severian.png": "687f7d8ed89f9e5c",
+        "solar-house-absolute-reader-phone-journey-Jonas.png": "b1664affb9052674",
+        "solar-house-absolute-reader-phone-journey-Baldanders.png": "ad5fea69afa5574c",
+        "solar-house-absolute-reader-phone-journey-Juturna.png": "30dfc4ac846a4082"
+      }
+    }
+  ]
+}

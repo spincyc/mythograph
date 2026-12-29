@@ -1483,6 +1483,8 @@ function geometry(spec, file, origin = file, options = {}) {
           "kind",
           "tint",
           "note",
+          "locator",
+          "refs",
           "minZoom",
           "actors",
           "readingRange",
@@ -1500,6 +1502,7 @@ function geometry(spec, file, origin = file, options = {}) {
         }
         const certainty = item.certainty === undefined ? undefined : string(item.certainty, loc + ".certainty");
         if (certainty) expect(certainties.includes(certainty), loc + ".certainty", "invalid certainty " + certainty);
+        const refs = referenceIndices(item, loc, geography.sources);
         const minZoom = item.minZoom === undefined ? 1 : number(item.minZoom, loc + ".minZoom", 1, 16);
         const actors =
           item.actors !== undefined
@@ -1533,6 +1536,8 @@ function geometry(spec, file, origin = file, options = {}) {
           kind,
           ...(item.tint !== undefined ? { tint: color(item.tint, loc + ".tint") } : {}),
           ...(item.note !== undefined ? { note: string(item.note, loc + ".note") } : {}),
+          ...(item.locator !== undefined ? { locator: string(item.locator, loc + ".locator") } : {}),
+          ...(refs ? { refs } : {}),
           ...(minZoom !== 1 ? { minZoom } : {}),
           ...(actors ? { actors } : {}),
           ...(readingRange ? { readingRange } : {}),

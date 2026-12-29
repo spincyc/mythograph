@@ -1,0 +1,261 @@
+{
+  "sheet": "solar-new-sun-loops",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "7bd26508f9010796",
+      "words": "ef2e615d17ad2ea3",
+      "maker": "Petr",
+      "judge": "Alistair",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Upper labels are offset up-left and lower labels down-right by nearly a full dot-spacing along the ascending diagonal, so six consecutive events visually swap ownership with their neighbors: Rebuilt Stone Town and Apu-Punchau (dot at [520, 440]) has its label and burning ruin vignette directly over Stone Town Ruin Séance ([468, 464]), while Stone Town Ruin Séance sits directly beneath [520, 440]; Green Man Departs Corridors ([626, 392]) has its label and Corridors portal vignette sitting directly atop Baldanders’s Castle, Claw Shattered ([572, 416]), while Baldanders’s Castle sits beneath [626, 392]; and First Severian and His Tomb ([724, 348]) sits directly above Reclaiming Vodalus’s Coin ([676, 370]), while Reclaiming Vodalus’s Coin sits beneath [724, 348]. Mend by anchoring each label and vignette closely to its own dot’s x-coordinate (with short leader ticks where needed) and widening horizontal spacing along the spine.",
+          "where": "Central diagonal spine (Claw–Citadel, x = 468–724, y = 348–464); visible at rest and in Tour 1 Stop 5, Tour 3 Stop 1, and Tour 4 Stops 4–5",
+          "misleads": true
+        },
+        {
+          "what": "The vertical axis declares five chronological strata, yet the straight diagonal ramp pushes three purely Urth/Commonwealth events from Citadel (Reclaiming Vodalus’s Coin, First Severian and His Tomb, and Autarch Completes Memoir, plus the Green Man Departs Corridors portal) into the starry Briah & Yesod band before Severian ever boards Tzadkiel’s starship. At the bottom left, the unframed dashed Clawless First Severian? silhouette, boyhood mausoleum, and Revived before the Claw? hound sit directly beside the Primeval Stone Town heading inside the Primeval Stone Town stratum, implying they occurred in primeval Stone Town rather than an earlier Commonwealth cycle. Mend by keeping the Commonwealth leg inside the Commonwealth band until Tzadkiel’s Starship climbs into Briah & Yesod, and placing First Severian / Triskele in a clearly framed speculative callout box or parallel Commonwealth branch.",
+          "where": "Center-upper spine inside Briah & Yesod (x = 626–768, y = 328–392) and lower-left Primeval Stone Town band (x = 290–490, y = 780–890)",
+          "misleads": true
+        },
+        {
+          "what": "Severian’s painted lived path climbs from Conciliator Walks Gyoll ([966, 744]) up through Ymar Founds Autarchy ([1020, 718]) and back down to Claw Forged on Mount Typhon ([1078, 754]), falsely placing Ymar’s founding of the Autarchy on Severian’s own itinerary before Mount Typhon (in Urth Ch. 38–39 Ymar is still prison boy Reechy and only founds the Autarchy after Typhon’s fall). The Blood-thorn becomes Claw ribbon also cuts across that triangular loop and through the lower rim of Typhon/Piaton’s portrait medallion ([932, 686]). Mend by routing Severian’s lived path directly from Conciliator Walks Gyoll to Claw Forged on Mount Typhon, branching Ymar Founds Autarchy upward as a separate causal spur toward the Commonwealth band, and lifting Typhon’s medallion clear of the ribbon.",
+          "where": "Lower-right Typhon’s Empire band (x = 930–1085, y = 680–760) and Tour 1 Stops 2–3",
+          "misleads": true
+        },
+        {
+          "what": "Tour 2 Stop 5 (Sunken Nessus Dive · NS5 Ch. 45–48) is titled “Juturna’s bootstrap promise in the ruins” and states “Meeting undine Juturna underwater closes the pledge that once saved him in Gyoll.” This contradicts Urth Ch. 43 (where dying Juturna closes the Gyoll rescue pledge inside flooded House Absolute, as Stop 3 of the same tour correctly notes); in Ch. 48 among the submerged Citadel towers Juturna directs Severian into the retrograde stream toward antiquity. On the plate, Juturna’s teal medallion also sits under Mausoleum Threshold (Ch. 47) rather than beside New Sun and Flood where her teal arc begins. Mend by rewriting Stop 5 in sources/solar-cycle/sheets/solar-new-sun-loops.json and book-05.json to narrate Juturna’s Ch. 48 direction into the past, and moving her medallion beside New Sun and Flood.",
+          "where": "data/solar-new-sun-loops/book-05.json (Brook Madregot & the Sunken Mausoleum, Stop 5: lp-mad/juturna), sources/solar-cycle/sheets/solar-new-sun-loops.json, and NE quarter ([1180, 210])",
+          "misleads": true
+        },
+        {
+          "what": "Although this sheet covers only the five New Sun and Urth volumes (Shadow through Urth), chronology.basis describes a twelve-book chronology including Viron’s seven-day divine week, year 332 aboard the Whorl, and Blazingstar’s second year on Blue, and chronology.travel cites centuries of Whorl drift and inhumi-mediated dream-travel across Blue and Green. Mend by scoping chronology.basis, uncertainty, and travel strictly to The Book of the New Sun and The Urth of the New Sun.",
+          "where": "data/solar-new-sun-loops/geography.json (chronology.basis and chronology.travel)",
+          "misleads": true
+        },
+        {
+          "what": "Four event notes pulled from sources/solar-cycle/chronology.json are mechanically chopped mid-clause and ended with stray periods (“…with Triskele’s loyalty before.”, “…by recalling Severian wanted.”, “…banished part of the giantess Tzadkiel who does.”, and “…weightless walk among Urth’s dead as.”). In addition, three Citadel events display bare “Ch. 30”, “Ch. 36”, “Ch. 38” in the card date slot, and verbose tour cards clip the bottom “What led to it and what follows” button on desktop (Tour 1 Stop 4, Tour 2 Stops 1/4/5, Tour 3 Stop 4, Tour 4 Stop 3). Mend by trimming at full sentence boundaries to concise 2–3 sentence notes and supplying proper in-world dates.",
+          "where": "data/solar-new-sun-loops/geography.json events st-ch33-aquastor-malrubius-triskele, ca-the-green-man-departs-down, uns-brook-madregot-and-the-banished-part, and uns-necropolis-gate-mausoleum-threshold-and-ascent; desktop tour cards",
+          "misleads": false
+        },
+        {
+          "what": "The salmon dashed First Severian line slices through five event labels (Triskele greets Severian, Malrubius and Triskele visit camp, Stone Town Ruin Séance, Baldanders’s Castle, Reclaiming Vodalus’s Coin), and two unkeyed pale green dotted arcs run from Chained Green Man and Green Man Departs Corridors through the white New Sun disc and across Days aboard ship, Lead coffer, and Sunken Nessus Dive. Mausoleum Threshold sits in dark ink on dark teal flood water (poor contrast in Parchment and Relief), Severian’s Cenotaph and Ymar Founds Autarchy straddle sharp light/dark boundaries, Seven paces on Madregot uses dark haloed ink on dark navy, a star dot touches the D of BRIAH & YESOD, the four calendar-seam captions float far from their double-slash marks, the seated memoir writer floats ~150 units below Autarch Completes Memoir, and the pale gold Sleeper dashed line ends abruptly mid-ocean under Corridors Return to Ushas. Mend by routing dashed lines clear of labels, keying or removing the green arcs, putting labels on uniform high-contrast ground, anchoring seam captions beside their marks, clearing the star off YESOD, and aiming the Sleeper dashed line cleanly toward Ushas’s bower.",
+          "where": "NW, NE, SW, and SE quarters across Parchment, Relief, and Ink plates",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-new-sun-loops-parchment.png": "c0978811d2c75aa2",
+        "solar-new-sun-loops-parchment-nw.png": "cb039090b9b5af5c",
+        "solar-new-sun-loops-parchment-ne.png": "00d840121db54556",
+        "solar-new-sun-loops-parchment-sw.png": "091686d1570414b0",
+        "solar-new-sun-loops-parchment-se.png": "3126122cf0da81c7",
+        "solar-new-sun-loops-relief.png": "8fe774556771225e",
+        "solar-new-sun-loops-ink.png": "7548f0f72bd281fb",
+        "solar-new-sun-loops-reader-desktop.png": "33d9f85f9a6f7e37",
+        "solar-new-sun-loops-reader-desktop-event-sc-apu-punchau-reign.png": "260e99a7ed8578ae",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-1.png": "1752f0587a7f374c",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-2.png": "6e629a9f50dd2a4a",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-3.png": "90a0aa52f4bb8774",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-4.png": "aabdc572a64cfa8f",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-5.png": "0ac391e8ca537a32",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-1.png": "ee8166cf9db672f6",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-2.png": "5f6bda22e8224058",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-3.png": "690d12ef4eecea85",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-4.png": "8d162b76e76cccd0",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-5.png": "5088a348f7fd4e71",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-1.png": "954c8435ce8456a9",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-2.png": "17d0d23ae01352c7",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-3.png": "832506ff94db3cb0",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-4.png": "12b03fbd460db1b1",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-1.png": "72036d7a2a4272fd",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-2.png": "734ef2b4f8f6eedc",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-3.png": "b3cc4520fc9ba088",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-4.png": "805637a3e43ae9e1",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-5.png": "71b6646baa6f66ce",
+        "solar-new-sun-loops-reader-phone.png": "e62fd626572274b7",
+        "solar-new-sun-loops-reader-phone-event-sc-apu-punchau-reign.png": "6058672f40be06f8",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-1.png": "bb91c773b4666946",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-2.png": "d8a9c04d8ac54379",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-3.png": "896b7b11adf7bafd",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-4.png": "6cc23b32ac431868",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-5.png": "4a1fbffa8ef13d30",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-1.png": "931f36010733b343",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-2.png": "96cb768c0263a9d6",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-3.png": "0540ff5364b941a2",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-4.png": "d978028352dbd3af",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-5.png": "46165d6905ddecd6",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-1.png": "968634d62af692d8",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-2.png": "8166b1ef1e95eac6",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-3.png": "014c20c992f50bc4",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-4.png": "66f55bdd25d8c47d",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-1.png": "a1083ae4f1521f87",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-2.png": "a11f0167c58bae9d",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-3.png": "3c33bd3080ccded4",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-4.png": "7a75432a9abb9363",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-5.png": "f98bfbf63f144bd8"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "172bdb6c267f8514",
+      "words": "36e318f8f5f02bdc",
+      "maker": "Kira",
+      "judge": "Rowan",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Upper labels are offset up-left and lower labels down-right by nearly a full dot-spacing along the ascending diagonal, so six consecutive events visually swap ownership with their neighbors: Rebuilt Stone Town and Apu-Punchau (dot at [520, 440]) has its label and burning ruin vignette directly over Stone Town Ruin Séance ([468, 464]), while Stone Town Ruin Séance sits directly beneath [520, 440]; Green Man Departs Corridors ([626, 392]) has its label and Corridors portal vignette sitting directly atop Baldanders’s Castle, Claw Shattered ([572, 416]), while Baldanders’s Castle sits beneath [626, 392]; and First Severian and His Tomb ([724, 348]) sits directly above Reclaiming Vodalus’s Coin ([676, 370]), while Reclaiming Vodalus’s Coin sits beneath [724, 348]. Mend by anchoring each label and vignette closely to its own dot’s x-coordinate (with short leader ticks where needed) and widening horizontal spacing along the spine.",
+          "now": "Fixed. All six central spine dots (Stone Town Ruin Séance through First Severian and His Tomb) now anchor their own labels and vignettes directly above or below their dots with short leader ticks where needed; zero neighbor swapping remains at rest or in tours."
+        },
+        {
+          "fault": "The vertical axis declares five chronological strata, yet the straight diagonal ramp pushes three purely Urth/Commonwealth events from Citadel (Reclaiming Vodalus’s Coin, First Severian and His Tomb, and Autarch Completes Memoir, plus the Green Man Departs Corridors portal) into the starry Briah & Yesod band before Severian ever boards Tzadkiel’s starship. At the bottom left, the unframed dashed Clawless First Severian? silhouette, boyhood mausoleum, and Revived before the Claw? hound sit directly beside the Primeval Stone Town heading inside the Primeval Stone Town stratum, implying they occurred in primeval Stone Town rather than an earlier Commonwealth cycle. Mend by keeping the Commonwealth leg inside the Commonwealth band until Tzadkiel’s Starship climbs into Briah & Yesod, and placing First Severian / Triskele in a clearly framed speculative callout box or parallel Commonwealth branch.",
+          "now": "Fixed. Green Man Departs Corridors, Reclaiming Vodalus’s Coin, First Severian and His Tomb, and Autarch Completes Memoir all sit squarely inside COMMONWEALTH, climbing into BRIAH & YESOD only at Tzadkiel’s Starship; Clawless First Severian? and Revived before the Claw? now sit inside a framed dark-indigo dashed callout titled Earlier cycle (unproved)."
+        },
+        {
+          "fault": "Severian’s painted lived path climbs from Conciliator Walks Gyoll ([966, 744]) up through Ymar Founds Autarchy ([1020, 718]) and back down to Claw Forged on Mount Typhon ([1078, 754]), falsely placing Ymar’s founding of the Autarchy on Severian’s own itinerary before Mount Typhon (in Urth Ch. 38–39 Ymar is still prison boy Reechy and only founds the Autarchy after Typhon’s fall). The Blood-thorn becomes Claw ribbon also cuts across that triangular loop and through the lower rim of Typhon/Piaton’s portrait medallion ([932, 686]). Mend by routing Severian’s lived path directly from Conciliator Walks Gyoll to Claw Forged on Mount Typhon, branching Ymar Founds Autarchy upward as a separate causal spur toward the Commonwealth band, and lifting Typhon’s medallion clear of the ribbon.",
+          "now": "Fixed. Severian’s lived path runs directly from Conciliator Walks Gyoll to Claw Forged on Mount Typhon, Ymar Founds Autarchy branches upward after Mount Typhon as a separate pale-gold causal spur, and Typhon/Piaton’s medallion sits well above and clear of Blood-thorn becomes Claw."
+        },
+        {
+          "fault": "Tour 2 Stop 5 (Sunken Nessus Dive · NS5 Ch. 45–48) is titled “Juturna’s bootstrap promise in the ruins” and states “Meeting undine Juturna underwater closes the pledge that once saved him in Gyoll.” This contradicts Urth Ch. 43 (where dying Juturna closes the Gyoll rescue pledge inside flooded House Absolute, as Stop 3 of the same tour correctly notes); in Ch. 48 among the submerged Citadel towers Juturna directs Severian into the retrograde stream toward antiquity. On the plate, Juturna’s teal medallion also sits under Mausoleum Threshold (Ch. 47) rather than beside New Sun and Flood where her teal arc begins. Mend by rewriting Stop 5 in sources/solar-cycle/sheets/solar-new-sun-loops.json and book-05.json to narrate Juturna’s Ch. 48 direction into the past, and moving her medallion beside New Sun and Flood.",
+          "now": "Fixed. Tour 2 Stop 5 (lp-mad/juturna) now narrates Urth Ch. 48 (“Juturna points into the past”: among submerged Citadel towers, Juturna directs Severian into the retrograde stream), and Juturna’s teal portrait medallion sits right beside New Sun and Flood, clear of Mausoleum Threshold."
+        },
+        {
+          "fault": "Although this sheet covers only the five New Sun and Urth volumes (Shadow through Urth), chronology.basis describes a twelve-book chronology including Viron’s seven-day divine week, year 332 aboard the Whorl, and Blazingstar’s second year on Blue, and chronology.travel cites centuries of Whorl drift and inhumi-mediated dream-travel across Blue and Green. Mend by scoping chronology.basis, uncertainty, and travel strictly to The Book of the New Sun and The Urth of the New Sun.",
+          "now": "Fixed. chronology.basis, uncertainty, and travel in geography.json are now scoped strictly to The Book of the New Sun and The Urth of the New Sun, with zero Whorl, Viron, 332, Blazingstar, or inhumi leakage."
+        },
+        {
+          "fault": "Four event notes pulled from sources/solar-cycle/chronology.json are mechanically chopped mid-clause and ended with stray periods (“…with Triskele’s loyalty before.”, “…by recalling Severian wanted.”, “…banished part of the giantess Tzadkiel who does.”, and “…weightless walk among Urth’s dead as.”). In addition, three Citadel events display bare “Ch. 30”, “Ch. 36”, “Ch. 38” in the card date slot, and verbose tour cards clip the bottom “What led to it and what follows” button on desktop (Tour 1 Stop 4, Tour 2 Stops 1/4/5, Tour 3 Stop 4, Tour 4 Stop 3). Mend by trimming at full sentence boundaries to concise 2–3 sentence notes and supplying proper in-world dates.",
+          "now": "Mostly fixed: all mid-clause truncations are gone, bare Ch. 30/36/38 dates are removed, and all 19 desktop tour cards show “What led to it and what follows” unclipped. However, rewriting ca-the-green-man-departs-down and ca-reclaiming-vodaluss-coin-in-the introduced two primary-text errors (logged in Round 2 faults 1–2), and four events now omit a card date subtitle."
+        },
+        {
+          "fault": "The salmon dashed First Severian line slices through five event labels (Triskele greets Severian, Malrubius and Triskele visit camp, Stone Town Ruin Séance, Baldanders’s Castle, Reclaiming Vodalus’s Coin), and two unkeyed pale green dotted arcs run from Chained Green Man and Green Man Departs Corridors through the white New Sun disc and across Days aboard ship, Lead coffer, and Sunken Nessus Dive. Mausoleum Threshold sits in dark ink on dark teal flood water (poor contrast in Parchment and Relief), Severian’s Cenotaph and Ymar Founds Autarchy straddle sharp light/dark boundaries, Seven paces on Madregot uses dark haloed ink on dark navy, a star dot touches the D of BRIAH & YESOD, the four calendar-seam captions float far from their double-slash marks, the seated memoir writer floats ~150 units below Autarch Completes Memoir, and the pale gold Sleeper dashed line ends abruptly mid-ocean under Corridors Return to Ushas. Mend by routing dashed lines clear of labels, keying or removing the green arcs, putting labels on uniform high-contrast ground, anchoring seam captions beside their marks, clearing the star off YESOD, and aiming the Sleeper dashed line cleanly toward Ushas’s bower.",
+          "now": "Fixed. The salmon dashed loop and legend-keyed green dotted arcs run clear of all labels and the New Sun; Mausoleum Threshold, Severian’s Cenotaph, Ymar Founds Autarchy, and Seven paces on Madregot sit on uniform high-contrast ground across Parchment, Relief, and Ink; BRIAH & YESOD is clear of stars; the seated memoir-writer sits grounded beside Autarch Completes Memoir; calendar seams link via dashed leaders; and the pale-gold Sleeper dashed line curves cleanly and feathers beneath Ushas’s bower."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The event note for Green Man Departs Corridors (ca-the-green-man-departs-down) states the Green Man searched the Corridors of Time “to repay Severian’s coin at Saltus,” which contradicts Claw Ch. 3 (¶79, p. 284), Citadel Ch. 30 (¶24, p. 434), and sources/solar-cycle/chronology.json: Severian broke his whetstone on the chain-stake and gave him half the stone to gnaw through his iron shackle, not a coin. Mend in wording.event_notes and geography.json by replacing “Severian’s coin” with “half of Severian’s whetstone” (or “the half-stone that freed him”).",
+          "where": "sources/solar-cycle/sheets/solar-new-sun-loops.json (wording.event_notes.ca-the-green-man-departs-down) and data/solar-new-sun-loops/geography.json (event ca-the-green-man-departs-down)",
+          "misleads": true
+        },
+        {
+          "what": "The event note for Reclaiming Vodalus’s Coin (ca-reclaiming-vodaluss-coin-in-the) states Autarch Severian slips inside his boyhood mausoleum, “lifts the hearthstone, and recovers the damp gold coin he hid in Chapter 3.” This contradicts Shadow Ch. 3 (¶27, p. 23), Citadel Ch. 36 (¶9, ¶25–31, pp. 476–479), and sources/solar-cycle/chronology.json: there is no hearthstone in the boyhood mausoleum (he hid the coin under a loose floor stone at the foot of his funeral bronze; the fireplace/hearth is later in the chapter inside the Autarch’s Citadel chambers), and Citadel Ch. 36 exposes the coin as a false brassy counterfeit rather than true gold. Mend in wording.event_notes and geography.json to say he lifts the loose floor stone and recovers the damp-dulled coin.",
+          "where": "sources/solar-cycle/sheets/solar-new-sun-loops.json (wording.event_notes.ca-reclaiming-vodaluss-coin-in-the) and data/solar-new-sun-loops/geography.json (event ca-reclaiming-vodaluss-coin-in-the); also visible in Tour 4 Stop 4",
+          "misleads": true
+        },
+        {
+          "what": "Tour 1 Stop 2 (lp-claw/gyoll, Conciliator Walks Gyoll) is subtitled “Healing down Gyoll and freeing boy Ymar.” In Urth Ch. 36–38 Severian himself is the prisoner in Matachin Tower while ragged Guild apprentice Reechy/Ymar carries trays and smuggles visitors into his cell; Severian kills Ymar’s hated superior Madame Prefect and blesses/prophesies his future reign rather than releasing him from captivity. Changing “freeing boy Ymar” to “blessing boy Ymar” would match the chapters cleanly.",
+          "where": "sources/solar-cycle/sheets/solar-new-sun-loops.json (tours[0].stops[1]) and data/solar-new-sun-loops/book-05.json (visit lp-claw/gyoll)",
+          "misleads": false
+        },
+        {
+          "what": "Minor polish that does not hold back the plate: the right edge of “Tomb” in First Severian and His Tomb ([744, 376.1]) sits very tight (~2 px) against the dark border of the climbing crimson road, the three golden dashed leader lines from the upper calendar-seam captions are pale on warm Parchment, and four events (ca-the-green-man-departs-down, ca-reclaiming-vodaluss-coin-in-the, ca-deductions-on-the-first-severian, uns-necropolis-gate-mausoleum-threshold-and-ascent) omit an in-world date subtitle on their cards.",
+          "where": "Center-right Commonwealth spine ([744, 376.1]), Parchment calendar-seam leaders, and the four event cards in geography.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "solar-new-sun-loops-parchment.png": "41c7417b02d654e0",
+        "solar-new-sun-loops-parchment-nw.png": "e3ff8ee1b65f6764",
+        "solar-new-sun-loops-parchment-ne.png": "3b4f19c38186ac96",
+        "solar-new-sun-loops-parchment-sw.png": "31c6ca0444130c84",
+        "solar-new-sun-loops-parchment-se.png": "3c32757142f28e39",
+        "solar-new-sun-loops-relief.png": "d8f7dbbcd8e6b15e",
+        "solar-new-sun-loops-ink.png": "c5d3f53f956e2746",
+        "solar-new-sun-loops-reader-desktop.png": "324ca062e49e072a",
+        "solar-new-sun-loops-reader-desktop-event-sc-apu-punchau-reign.png": "3f3959b480f18867",
+        "solar-new-sun-loops-reader-desktop-preset-claw-and-conciliator-bootstrap.png": "76a7dcbf60a0ef92",
+        "solar-new-sun-loops-reader-desktop-preset-stone-town-and-madregot.png": "4d75211e11640278",
+        "solar-new-sun-loops-reader-desktop-preset-first-severian-hypothesis.png": "c3ba12698f960b48",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-1.png": "d7aad7bcfffdc018",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-2.png": "2a6dc7d7efe248e7",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-3.png": "c7745d87b841c05b",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-4.png": "7423469617048768",
+        "solar-new-sun-loops-reader-desktop-journey-The-Claw---Conciliator-Bootstrap-5.png": "8a684f53a3c3b389",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-1.png": "a46ffd916b97cc70",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-2.png": "e8ab873310fa566c",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-3.png": "d5d8e6c284096b2b",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-4.png": "245d27849a43d698",
+        "solar-new-sun-loops-reader-desktop-journey-Brook-Madregot---the-Sunken-Mausoleum-5.png": "c6f110bb3c91e83c",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-1.png": "11915e3fda04be69",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-2.png": "bc37d8dd03f2f729",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-3.png": "50850a93d5f1b438",
+        "solar-new-sun-loops-reader-desktop-journey-Stone-Town---Three-Body-Apu-Punchau-4.png": "068240e114ec3223",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-1.png": "2239ddf48e416981",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-2.png": "40abde491183ac69",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-3.png": "7091b775be4de5ac",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-4.png": "e85b4943795b7642",
+        "solar-new-sun-loops-reader-desktop-journey-Triskele--the-Green-Man---First-Severian-5.png": "289448ce37ecef9c",
+        "solar-new-sun-loops-reader-phone.png": "3fea1a89081f07de",
+        "solar-new-sun-loops-reader-phone-event-sc-apu-punchau-reign.png": "c74745c75a54db4b",
+        "solar-new-sun-loops-reader-phone-preset-claw-and-conciliator-bootstrap.png": "5db7842adffd5c2e",
+        "solar-new-sun-loops-reader-phone-preset-stone-town-and-madregot.png": "83984da6ef6ff0a5",
+        "solar-new-sun-loops-reader-phone-preset-first-severian-hypothesis.png": "28d753abeb8dcf8a",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-1.png": "fd744bdbfbcad4af",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-2.png": "14f887025303e4d8",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-3.png": "a61756eabcd8d9cb",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-4.png": "75a493a9c25ba6df",
+        "solar-new-sun-loops-reader-phone-journey-The-Claw---Conciliator-Bootstrap-5.png": "c240be5449434abe",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-1.png": "642b07189682f8e9",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-2.png": "73473c02375aaaf4",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-3.png": "90fa5ea50394c5d1",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-4.png": "ce9c032de8c2e30f",
+        "solar-new-sun-loops-reader-phone-journey-Brook-Madregot---the-Sunken-Mausoleum-5.png": "03012cd0370b409c",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-1.png": "90c429e1acf77332",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-2.png": "09b4d2a9acf52a18",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-3.png": "4854e8954fc93452",
+        "solar-new-sun-loops-reader-phone-journey-Stone-Town---Three-Body-Apu-Punchau-4.png": "501b880a89ea8df9",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-1.png": "c7937b49449f8292",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-2.png": "d6ac8f22799cbabb",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-3.png": "2a4a09074480b7c1",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-4.png": "b16d2c82bdec352e",
+        "solar-new-sun-loops-reader-phone-journey-Triskele--the-Green-Man---First-Severian-5.png": "4fdf2b761a3109b0"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "172bdb6c267f8514",
+      "words": "ebfbf0a9b033098b",
+      "maker": "Kira",
+      "judge": "Viola",
+      "read": "Verified the unchanged Round 2 picture hash (172bdb6c267f8514) and audited all revised and surrounding prose across sources/solar-cycle/sheets/solar-new-sun-loops.json, data/solar-new-sun-loops/geography.json, book-02.json, book-04.json, and book-05.json directly against primary passages via search_book.py: Shadow Ch. 1–4 & 33, Claw Ch. 3 & 31, Citadel Ch. 30, 36 & 38, and Urth Ch. 28–29, 37–41, 43, 47–48, and 50–51, plus check.js and review.js --all.",
+      "answered": [
+        {
+          "fault": "The event note for Green Man Departs Corridors (ca-the-green-man-departs-down) states the Green Man searched the Corridors of Time “to repay Severian’s coin at Saltus,” which contradicts Claw Ch. 3 (¶79, p. 284), Citadel Ch. 30 (¶24, p. 434), and sources/solar-cycle/chronology.json: Severian broke his whetstone on the chain-stake and gave him half the stone to gnaw through his iron shackle, not a coin. Mend in wording.event_notes and geography.json by replacing “Severian’s coin” with “half of Severian’s whetstone” (or “the half-stone that freed him”).",
+          "now": "Fixed. Both wording.event_notes and geography.json now state the Green Man searched the Corridors of Time “to repay the broken half of Severian’s whetstone at Saltus, then departs down an angled tunnel of flashing light,” matching Claw Ch. 3 ¶79 (p. 284) and Citadel Ch. 30 ¶24–29 (p. 434)."
+        },
+        {
+          "fault": "The event note for Reclaiming Vodalus’s Coin (ca-reclaiming-vodaluss-coin-in-the) states Autarch Severian slips inside his boyhood mausoleum, “lifts the hearthstone, and recovers the damp gold coin he hid in Chapter 3.” This contradicts Shadow Ch. 3 (¶27, p. 23), Citadel Ch. 36 (¶9, ¶25–31, pp. 476–479), and sources/solar-cycle/chronology.json: there is no hearthstone in the boyhood mausoleum (he hid the coin under a loose floor stone at the foot of his funeral bronze; the fireplace/hearth is later in the chapter inside the Autarch’s Citadel chambers), and Citadel Ch. 36 exposes the coin as a false brassy counterfeit rather than true gold. Mend in wording.event_notes and geography.json to say he lifts the loose floor stone and recovers the damp-dulled coin.",
+          "now": "Fixed. wording.event_notes and geography.json now state Autarch Severian “lifts a loose floor stone at the foot of his bronze, and recovers Vodalus’s coin—now exposed as a brassy counterfeit,” and Tour 4 Stop 4 (lp-first/coin in book-04.json) adds “exposing it as a brassy counterfeit,” matching Shadow Ch. 3 ¶27 (p. 23) and Citadel Ch. 36 ¶6, 9, 25–31 (pp. 476–479)."
+        },
+        {
+          "fault": "Tour 1 Stop 2 (lp-claw/gyoll, Conciliator Walks Gyoll) is subtitled “Healing down Gyoll and freeing boy Ymar.” In Urth Ch. 36–38 Severian himself is the prisoner in Matachin Tower while ragged Guild apprentice Reechy/Ymar carries trays and smuggles visitors into his cell; Severian kills Ymar’s hated superior Madame Prefect and blesses/prophesies his future reign rather than releasing him from captivity. Changing “freeing boy Ymar” to “blessing boy Ymar” would match the chapters cleanly.",
+          "now": "Fixed. Tour 1 Stop 2 (lp-claw/gyoll) in sources/solar-cycle/sheets/solar-new-sun-loops.json and data/solar-new-sun-loops/book-05.json now reads “Healing down Gyoll and blessing boy Ymar,” matching Urth Ch. 37–38 ¶13–26 (pp. 268–269)."
+        },
+        {
+          "fault": "Minor polish that does not hold back the plate: the right edge of “Tomb” in First Severian and His Tomb ([744, 376.1]) sits very tight (~2 px) against the dark border of the climbing crimson road, the three golden dashed leader lines from the upper calendar-seam captions are pale on warm Parchment, and four events (ca-the-green-man-departs-down, ca-reclaiming-vodaluss-coin-in-the, ca-deductions-on-the-first-severian, uns-necropolis-gate-mausoleum-threshold-and-ascent) omit an in-world date subtitle on their cards.",
+          "now": "Left untouched as non-blocking polish so the accepted Round 2 picture (172bdb6c267f8514) stands unchanged; the four event cards still omit an in-world date field while carrying exact chapter/page locators, none of which mislead."
+        }
+      ],
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
+    }
+  ]
+}

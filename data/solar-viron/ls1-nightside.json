@@ -1,0 +1,635 @@
+{
+  "title": "Nightside the Long Sun",
+  "unit": "book",
+  "series": "The Book of the Long Sun",
+  "limits": "Foot-travel across Sun Street Quarter, Viron Market, the Orilla, Orchid’s Yellow House, Blood’s hillside villa, and Master Xiphias’s hall.",
+  "sources": [
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 1: THE MANTEION ON SUN STREET",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 2: THE SACRIFICE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 3: TWILIGHT",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 4: NIGHTSIDE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 5: THE WHITE-HEADED ONE",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 6: NEW WEAPONS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 7: THE BARGAIN",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 8: THE BOARDER ON THE LARDER",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 9: OREB AND OTHERS",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 10: THE CAT WITH THE RED-HOT TAIL",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 11: SUMMONED",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 13: SILK FOR CALDÉ"
+  ],
+  "routes": [
+    {
+      "name": "Patera Silk",
+      "major": true,
+      "tint": "#9c2824",
+      "time": "Midday enlightenment through the first two days in Viron",
+      "note": "Unbroken arc from Sun Street’s ball court through Blood’s villa burglary, Orchid’s exorcism, and Xiphias’s fencing hall.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "stops": [
+        "Sun Street Palaestra",
+        "Viron Market",
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "The Orilla",
+        "The Cock Tavern",
+        "Auk’s Bolthole",
+        "Blood’s Villa",
+        "Orchid’s Yellow House",
+        "Sun Street Manse",
+        "Sun Street",
+        "Orchid’s Yellow House",
+        "Sun Street Manteion",
+        "Sun Street",
+        "Master Xiphias’s House",
+        "Sun Street Manse"
+      ],
+      "visits": [
+        {
+          "id": "silk/ls1-ball-court",
+          "place": "Sun Street Palaestra",
+          "label": "Enlightenment on the ball court",
+          "locator": "LS1 Ch. 1",
+          "note": "Silk receives a sudden vision from the Outsider during ball play, delivers younger boys to Maytera Marble, and encounters Blood.",
+          "refs": [0],
+          "told": { "from": "nightside-the-long-sun/ch01" }
+        },
+        {
+          "id": "silk/ls1-viron-market",
+          "place": "Viron Market",
+          "label": "Buys speaking night chough",
+          "locator": "LS1 Ch. 2",
+          "note": "Silk crosses the crowded market aisles, heeds a talking catachrest’s cry as an omen, and buys the glossy black night chough Oreb.",
+          "refs": [1],
+          "told": { "from": "nightside-the-long-sun/ch02" }
+        },
+        {
+          "id": "silk/ls1-manse-prep",
+          "place": "Sun Street Manse",
+          "label": "Hides Oreb before altar rites",
+          "locator": "LS1 Ch. 2",
+          "note": "Silk leaves the caged night chough on his kitchen table during assembly, then returns to pull on leather sacrificial gauntlets and carry the struggling bird to the manteion.",
+          "refs": [1],
+          "told": { "from": "nightside-the-long-sun/ch02" }
+        },
+        {
+          "id": "silk/ls1-manteion-sacrifice",
+          "place": "Sun Street Manteion",
+          "label": "Spares Oreb and hears Marble",
+          "locator": "LS1 Ch. 2–3",
+          "note": "Oreb begs for life and plays dead on the altar; afterward Marble reveals in the rain-wet arbor that Blood now owns the compound.",
+          "refs": [1, 2],
+          "told": { "from": "nightside-the-long-sun/ch02", "through": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "silk/ls1-orilla-walk",
+          "place": "The Orilla",
+          "label": "Walks east as shade falls",
+          "locator": "LS1 Ch. 3",
+          "note": "Disguised in his collarless second-best robe and straw hat with a hatchet tucked in his waist rope, Silk walks eight streets east into the darkening quay slums.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "silk/ls1-cock-tavern",
+          "place": "The Cock Tavern",
+          "label": "Recruits burglar Auk underground",
+          "locator": "LS1 Ch. 3",
+          "note": "Down chalk-marked cellar steps beneath a warehouse ruin, Silk finds the tough burglar Auk and persuades him to guide an infiltration.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "silk/ls1-auks-bolthole",
+          "place": "Auk’s Bolthole",
+          "label": "Shrives Auk and calls Blood’s villa",
+          "locator": "LS1 Ch. 3–4",
+          "note": "Inside a boarded coiffeur shop with a talking cosmetic glass, Silk and Auk shrive each other and call Blood’s villa before setting off.",
+          "refs": [2, 3],
+          "told": { "from": "nightside-the-long-sun/ch03", "through": "nightside-the-long-sun/ch04" }
+        },
+        {
+          "id": "silk/ls1-bloods-villa-burglary",
+          "place": "Blood’s Villa",
+          "label": "Scales walls and breaks ankle",
+          "locator": "LS1 Ch. 4–7",
+          "note": "Silk climbs onto the conservatory roof, speaks with Mucor, steals Hyacinth’s azoth, dives from her window, and strikes Blood’s bargain.",
+          "refs": [3, 4, 5, 6],
+          "told": { "from": "nightside-the-long-sun/ch04", "through": "nightside-the-long-sun/ch07" }
+        },
+        {
+          "id": "silk/ls1-orchids-glimpse",
+          "place": "Orchid’s Yellow House",
+          "label": "Driver bolts from Lamp Street",
+          "locator": "LS1 Ch. 8",
+          "note": "Riding back as Blood’s reluctant agent, Silk hears a scream and shattering glass outside Orchid’s before his panicked driver bolts.",
+          "refs": [7],
+          "told": { "from": "nightside-the-long-sun/ch08" }
+        },
+        {
+          "id": "silk/ls1-manse-recovery",
+          "place": "Sun Street Manse",
+          "label": "Cooks and tends Teasel’s call",
+          "locator": "LS1 Ch. 8–9",
+          "note": "Silk hobbles upstairs on Blood’s lioness-headed stick, finds Oreb perched above the larder, and hosts Doctor Crane’s ankle inspection.",
+          "refs": [7, 8],
+          "told": { "from": "nightside-the-long-sun/ch08", "through": "nightside-the-long-sun/ch09" }
+        },
+        {
+          "id": "silk/ls1-sun-street-teasel",
+          "place": "Sun Street",
+          "label": "Encounters Mucor on tenement stair",
+          "locator": "LS1 Ch. 9",
+          "note": "Visiting blood-drained Teasel in a four-story tenement near Sun Street, Silk confronts disembodied Mucor speaking through her father Marten.",
+          "refs": [8],
+          "told": { "from": "nightside-the-long-sun/ch09" }
+        },
+        {
+          "id": "silk/ls1-orchids-exorcism",
+          "place": "Orchid’s Yellow House",
+          "label": "Shrives Chenille and expels spirit",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Silk pardons dead Orpine, hears Chenille’s confession, leads three solemn exorcism circuits around Orchid’s house starting from Music Street, and beholds Kypris in Orchid’s glass.",
+          "refs": [9, 10, 11],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch12" }
+        },
+        {
+          "id": "silk/ls1-manteion-orpine",
+          "place": "Sun Street Manteion",
+          "label": "Brings Orpine’s shrouded body for rites",
+          "locator": "LS1 Ch. 12",
+          "note": "Riding Loach’s wagon beside Orpine’s shrouded corpse, Silk sets her body inside his temple and sends Marble for funeral ice.",
+          "refs": [11],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        },
+        {
+          "id": "silk/ls1-sun-street-dinner",
+          "place": "Sun Street",
+          "label": "Dines with Auk on needlers",
+          "locator": "LS1 Ch. 12–13",
+          "note": "Inside a shiprock booth at the Sun Street eating house, Silk learns electromagnetic needler mechanics from Auk over a late supper.",
+          "refs": [11, 12],
+          "told": { "from": "nightside-the-long-sun/ch12", "through": "nightside-the-long-sun/ch13" }
+        },
+        {
+          "id": "silk/ls1-xiphias-house",
+          "place": "Master Xiphias’s House",
+          "label": "Accepts fencing lessons by litter",
+          "locator": "LS1 Ch. 13",
+          "note": "Carried by hired litter, Silk meets one-legged Master Xiphias in his upstairs room before limping home down String Street and Sun Street.",
+          "refs": [12],
+          "told": { "from": "nightside-the-long-sun/ch13" }
+        },
+        {
+          "id": "silk/ls1-manse-return",
+          "place": "Sun Street Manse",
+          "label": "Overhears Horn imitating him",
+          "locator": "LS1 Ch. 13",
+          "note": "Returning late along String and Sun Streets, Silk pauses outside his triangular manse door under quiet nightside light.",
+          "refs": [12],
+          "told": { "from": "nightside-the-long-sun/ch13" }
+        }
+      ],
+      "entity_id": "patera-silk"
+    },
+    {
+      "name": "Oreb",
+      "tint": "#4c4340",
+      "time": "Purchase in Viron Market through kitchen roosting",
+      "note": "From animal cage in the market to surviving sacrifice and guarding Silk’s kitchen larder.",
+      "refs": [1, 7, 8],
+      "stops": ["Viron Market", "Sun Street Manteion", "Sun Street Manse"],
+      "visits": [
+        {
+          "id": "oreb/ls1-market-cage",
+          "place": "Viron Market",
+          "label": "Sold from live-animal stall",
+          "locator": "LS1 Ch. 2",
+          "note": "Crowded downhearted inside a cage beneath the seller’s table, the crimson-billed marsh night chough mutters “No, no” and is bought by Silk for a single card.",
+          "refs": [1],
+          "told": { "from": "nightside-the-long-sun/ch02" }
+        },
+        {
+          "id": "oreb/ls1-manteion-altar",
+          "place": "Sun Street Manteion",
+          "label": "Feigns death beneath the knife",
+          "locator": "LS1 Ch. 2",
+          "note": "Carried down the nave under Silk’s gauntleted arm, Oreb cries for mercy and goes limp until Silk spares his throat.",
+          "refs": [1],
+          "told": { "from": "nightside-the-long-sun/ch02" }
+        },
+        {
+          "id": "oreb/ls1-manse-larder",
+          "place": "Sun Street Manse",
+          "label": "Roosts high on kitchen larder",
+          "locator": "LS1 Ch. 8–9",
+          "note": "Escaping the waste bin inside Silk’s manse, Oreb perches atop the high kitchen larder and flutters down only after Crane calls Silk to swear peace and smash the cage.",
+          "refs": [7, 8],
+          "told": { "from": "nightside-the-long-sun/ch08", "through": "nightside-the-long-sun/ch09" }
+        }
+      ],
+      "entity_id": "oreb"
+    },
+    {
+      "name": "Auk",
+      "tint": "#a85c1b",
+      "time": "Nightside tavern pact through Master Xiphias’s hall",
+      "note": "Underworld thief who shrives Silk, rents and returns donkeys to guide him to Blood’s villa, helps carry Orpine’s body after the exorcism, and introduces fencing master Xiphias.",
+      "refs": [2, 3, 7, 11, 12],
+      "stops": [
+        "The Cock Tavern", "Auk’s Bolthole", "Blood’s Villa", "Viron", "Sun Street Manteion",
+        "Master Xiphias’s House"
+      ],
+      "visits": [
+        {
+          "id": "auk/ls1-cock-meeting",
+          "place": "The Cock Tavern",
+          "label": "Meets Silk beneath Orilla warehouse",
+          "locator": "LS1 Ch. 3",
+          "note": "Drinking in the cellar tavern beneath an Orilla warehouse, Auk hears Silk ask for urgent private shriving and leads him out into the alleys.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "auk/ls1-bolthole-gear",
+          "place": "Auk’s Bolthole",
+          "label": "Shrives Silk and agrees to guide burglary",
+          "locator": "LS1 Ch. 3–4",
+          "note": "In his boarded-up Orilla shop, Auk exchanges shriving with Silk, learns Blood is the target, insists on guiding him there, and lets Silk call Blood’s villa on the glass.",
+          "refs": [2, 3],
+          "told": { "from": "nightside-the-long-sun/ch03", "through": "nightside-the-long-sun/ch04" }
+        },
+        {
+          "id": "auk/ls1-bloods-hilltop",
+          "place": "Blood’s Villa",
+          "label": "Briefs Silk on forest hilltop",
+          "locator": "LS1 Ch. 4",
+          "note": "After riding out along Palustria Road on rented donkeys, Auk points out Blood’s spiked stone walls from the flint ridge.",
+          "refs": [3],
+          "told": { "from": "nightside-the-long-sun/ch04" }
+        },
+        {
+          "id": "auk/ls1-viron-donkeys",
+          "place": "Viron",
+          "label": "Returns rented donkeys before dawn",
+          "locator": "LS1 Ch. 4, 8",
+          "note": "Leading Silk’s black mount behind his gray donkey, Auk rides back to Viron’s stable and later meets Silk’s floater in traffic.",
+          "refs": [3, 7],
+          "told": { "from": "nightside-the-long-sun/ch04", "through": "nightside-the-long-sun/ch08" }
+        },
+        {
+          "id": "auk/ls1-manteion-wagon",
+          "place": "Sun Street Manteion",
+          "label": "Carries Orpine’s shrouded body inside",
+          "locator": "LS1 Ch. 12",
+          "note": "Meeting Loach’s wagon at the Sun Street manteion, Auk helps Loach carry Orpine’s shrouded body inside to Silk’s sanctuary.",
+          "refs": [11],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        },
+        {
+          "id": "auk/ls1-xiphias-intro",
+          "place": "Master Xiphias’s House",
+          "label": "Walks beside Silk’s hired litter",
+          "locator": "LS1 Ch. 13",
+          "note": "After teaching Silk needler craft down Sun Street, Auk escorts his litter to Xiphias’s hall and reheats Crane’s ankle bandage.",
+          "refs": [12],
+          "told": { "from": "nightside-the-long-sun/ch13" }
+        }
+      ],
+      "entity_id": "auk"
+    },
+    {
+      "name": "Maytera Marble",
+      "tint": "#265c7a",
+      "time": "Schoolroom morning through funeral supply errands",
+      "note": "Aged mechanical sibyl tending Sun Street’s schoolroom, garden confidences, and Orpine’s funeral arrangements.",
+      "refs": [0, 2, 8, 11],
+      "stops": ["Sun Street Palaestra", "Sun Street Manteion", "Sun Street Cenoby", "Sun Street", "Viron Market"],
+      "visits": [
+        {
+          "id": "marble/ls1-palaestra-class",
+          "place": "Sun Street Palaestra",
+          "label": "Greets Blood at school door",
+          "locator": "LS1 Ch. 1",
+          "note": "Rising stiffly on a sluggish leg actuator, Marble watches Blood inspect the compound and learns he has already purchased it.",
+          "refs": [0],
+          "told": { "from": "nightside-the-long-sun/ch01" }
+        },
+        {
+          "id": "marble/ls1-manteion-arbor",
+          "place": "Sun Street Manteion",
+          "label": "Breaks news of compound sale",
+          "locator": "LS1 Ch. 3",
+          "note": "Beneath the rain-soaked grapevine arbor, Marble asks Silk to shrive Auk and warns him that Blood claims to have bought the property from the Ayuntamiento.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "marble/ls1-cenoby-watch",
+          "place": "Sun Street Cenoby",
+          "label": "Consults Mint across the garden",
+          "locator": "LS1 Ch. 3",
+          "note": "Watched by aging Maytera Rose from a cenoby window, Marble crosses to the manteion to question Mint about Auk.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "marble/ls1-sun-street-litter",
+          "place": "Sun Street",
+          "label": "Rides Crane’s litter to Teasel",
+          "locator": "LS1 Ch. 9",
+          "note": "Trotting round from Silver Street to summon bearers, Marble rides beside Doctor Crane down Sun Street to tend injured Teasel.",
+          "refs": [8],
+          "told": { "from": "nightside-the-long-sun/ch09" }
+        },
+        {
+          "id": "marble/ls1-market-errands",
+          "place": "Viron Market",
+          "label": "Buys ice and funeral flowers",
+          "locator": "LS1 Ch. 12",
+          "note": "Carrying Orchid’s hundred-card draft from the manteion, Marble taps rapidly toward Viron’s icemongers and florists.",
+          "refs": [11],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        }
+      ],
+      "entity_id": "maytera-marble"
+    },
+    {
+      "name": "Maytera Rose",
+      "tint": "#7d3c68",
+      "note": "Elderly senior sibyl crossing between the cenoby, manteion altar, manse kitchen, and shady garden fig tree.",
+      "refs": [1, 2, 7, 8],
+      "stops": ["Sun Street Manteion", "Sun Street Cenoby", "Sun Street Manse", "Manteion Garden & Grapevine Arbor"],
+      "visits": [
+        {
+          "id": "ls1-maytera-rose/rose-01-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Altar knife at the sacrifice",
+          "locator": "Nightside, Ch. 2",
+          "note": "Senior sibyl Maytera Rose hands Silk the crooked bone-hilted sacrificial knife and sniffs disapprovingly when the chough collapses.",
+          "refs": [1],
+          "told": { "from": "nightside-the-long-sun/ch02" }
+        },
+        {
+          "id": "ls1-maytera-rose/rose-02-cenoby",
+          "place": "Sun Street Cenoby",
+          "label": "Watching from the cenoby",
+          "locator": "Nightside, Ch. 3",
+          "note": "From the Sun Street cenoby window, Maytera Rose observes the garden after Silk and Marble part.",
+          "refs": [2],
+          "told": { "from": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "ls1-maytera-rose/rose-03-kitchen",
+          "place": "Sun Street Manse",
+          "label": "Summons at the manse kitchen",
+          "locator": "Nightside, Ch. 8",
+          "note": "Maytera Rose crosses from the cenoby to Silk’s kitchen door to report that Marten came seeking him for sick Teasel.",
+          "refs": [7],
+          "told": { "from": "nightside-the-long-sun/ch08" }
+        },
+        {
+          "id": "ls1-maytera-rose/rose-04-garden",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "Lunch under the fig tree",
+          "locator": "Nightside, Ch. 9",
+          "note": "Maytera Rose eats buttered rolls with Maytera Mint beneath the garden fig tree, talks with Silk (who declines to join their lunch), and defends the holy offices of augur and sibyl.",
+          "refs": [8],
+          "told": { "from": "nightside-the-long-sun/ch09" }
+        }
+      ],
+      "entity_id": "maytera-rose"
+    },
+    {
+      "name": "Orchid",
+      "tint": "#b3446c",
+      "note": "Proprietor of Lamp Street’s yellow house greeting Silk, mourning Orpine in her sellaria, writing a funeral draft, and walking the exorcism circuits.",
+      "refs": [9],
+      "stops": ["Orchid’s Yellow House", "Orchid’s Abandoned Manteion", "Viron"],
+      "visits": [
+        {
+          "id": "ls1-orchid/orchid-01-office",
+          "place": "Orchid’s Yellow House",
+          "label": "Hosting Silk in her office",
+          "locator": "Nightside, Ch. 10",
+          "note": "Orchid welcomes Silk through the front doorway into her stifling beaded-archway office and discloses the rear wing was once a manteion.",
+          "refs": [9],
+          "told": { "from": "nightside-the-long-sun/ch10" }
+        },
+        {
+          "id": "ls1-orchid/orchid-05-theater",
+          "place": "Orchid’s Abandoned Manteion",
+          "label": "Sitting grimly in the rear theater",
+          "locator": "Nightside, Ch. 11",
+          "note": "Dry-eyed and resolute, Orchid takes her seat beside Crane in the abandoned manteion for Silk’s exorcism sermon.",
+          "refs": [10],
+          "told": { "from": "nightside-the-long-sun/ch11" }
+        },
+        {
+          "id": "ls1-orchid/orchid-06-circuit",
+          "place": "Viron",
+          "label": "Marching the triple circuit",
+          "locator": "Nightside, Ch. 11; Nightside, Ch. 12",
+          "note": "With hands clasped in prayer, Orchid follows Silk out Music Street and round Lamp Street through all three procession circuits.",
+          "refs": [10, 11],
+          "told": { "from": "nightside-the-long-sun/ch11", "through": "nightside-the-long-sun/ch12" }
+        }
+      ],
+      "entity_id": "orchid"
+    },
+    {
+      "name": "Blood",
+      "tint": "#6e1f27",
+      "time": "Sun Street inspection through Orchid’s expulsion rite",
+      "note": "Wealthy underworld buyer of the Sun Street compound who turns Silk into his reluctant factor to raise money for him.",
+      "refs": [0, 6, 9, 10, 11],
+      "stops": ["Sun Street Manteion", "Blood’s Villa", "Orchid’s Yellow House"],
+      "visits": [
+        {
+          "id": "blood/ls1-sun-street-inspection",
+          "place": "Sun Street Manteion",
+          "label": "Arrives by floater to inspect purchase",
+          "locator": "LS1 Ch. 1",
+          "note": "Scattering pedestrians in his roaring black floater, Blood inspects the locked garden buildings and conceals the sale from Silk.",
+          "refs": [0],
+          "told": { "from": "nightside-the-long-sun/ch01" }
+        },
+        {
+          "id": "blood/ls1-villa-bargain",
+          "place": "Blood’s Villa",
+          "label": "Tortures Silk and proposes terms",
+          "locator": "LS1 Ch. 7",
+          "note": "After Musk tortures the injured burglar in Blood’s parlor, Blood spares Silk’s life, offers to sell back the manteion for twenty-six thousand cards, and later assigns him an exorcism at Orchid’s house.",
+          "refs": [6],
+          "told": { "from": "nightside-the-long-sun/ch07" }
+        },
+        {
+          "id": "blood/ls1-orchids-procession",
+          "place": "Orchid’s Yellow House",
+          "label": "Herds courtesans into rear theater",
+          "locator": "LS1 Ch. 10–12",
+          "note": "Striding late into the brick courtyard with Musk, Blood orders the women into the converted manteion for Silk’s exorcism.",
+          "refs": [9, 10, 11],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch12" }
+        }
+      ],
+      "entity_id": "blood"
+    },
+    {
+      "name": "Musk",
+      "tint": "#5f5236",
+      "note": "Blood’s steward searching Hyacinth’s suite, tending Hawk in his mews, supervising Orchid’s exorcism, and calling his eagle down at dusk.",
+      "refs": [5, 6],
+      "stops": [
+        "Hyacinth’s Suite", "Blood’s Villa", "Scylla’s Fountain", "Orchid’s Yellow House",
+        "Orchid’s Abandoned Manteion", "Blood’s Villa"
+      ],
+      "visits": [
+        {
+          "id": "ls1-musk/musk-01-suite",
+          "place": "Hyacinth’s Suite",
+          "label": "Searching Hyacinth’s bedchamber",
+          "locator": "Nightside, Ch. 6",
+          "note": "Leading armored villa searchers into Hyacinth’s suite, Musk spots Silk in bed, silences a confused guard, and withdraws.",
+          "refs": [5],
+          "told": { "from": "nightside-the-long-sun/ch06" }
+        },
+        {
+          "id": "ls1-musk/musk-02-room",
+          "place": "Blood’s Villa",
+          "label": "Interrogation beside Blood",
+          "locator": "Nightside, Ch. 7",
+          "note": "In Blood’s ornate chamber, Musk presses behind Silk’s ears, fetches Blood’s stick, and rattles Silk’s cast.",
+          "refs": [6],
+          "told": { "from": "nightside-the-long-sun/ch07" }
+        },
+        {
+          "id": "ls1-musk/musk-04-fountain",
+          "place": "Scylla’s Fountain",
+          "label": "Casting Hawk by Scylla’s fountain",
+          "locator": "Nightside, Ch. 9",
+          "note": "Before Blood, Lemur, Loris, and Simuliid, Musk unhoods his eagle by Scylla’s fountain and scans the empty sky with Hare’s binoculars.",
+          "refs": [8],
+          "told": { "from": "nightside-the-long-sun/ch09" }
+        },
+        {
+          "id": "ls1-musk/musk-05-orchids",
+          "place": "Orchid’s Yellow House",
+          "label": "Inspecting Orpine’s dagger and herding women",
+          "locator": "Nightside, Ch. 10; Nightside, Ch. 11",
+          "note": "At Orchid’s yellow house, Musk takes the burning-cat dagger (actually Chenille’s), orders Bass to move Orpine’s body, and drives the women into the rear theater.",
+          "refs": [9, 10],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch11" }
+        },
+        {
+          "id": "ls1-musk/musk-06-manteion",
+          "place": "Orchid’s Abandoned Manteion",
+          "label": "Striking Silk after the expulsion",
+          "locator": "Nightside, Ch. 12",
+          "note": "After the triple circuit and final expulsion rite, Musk strikes Silk in the chest with his knife pommel and leaves before Silk pulls himself up with Hyacinth’s azoth reflexively drawn.",
+          "refs": [11],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        },
+        {
+          "id": "ls1-musk/musk-07-villa",
+          "place": "Blood’s Villa",
+          "label": "Luring Hawk back at dusk",
+          "locator": "Nightside, Ch. 12",
+          "note": "Returning to Blood’s villa by floater at dusk, Musk shoots a wood weaver with his needler and twirls a lure to call Hawk down from a blasted pine.",
+          "refs": [11],
+          "told": { "from": "nightside-the-long-sun/ch12" }
+        }
+      ],
+      "entity_id": "musk"
+    },
+    {
+      "name": "Sun Street to Blood’s Villa & Orchid’s",
+      "major": true,
+      "tint": "#7f2c26",
+      "note": "Follows Patera Silk’s first day across Sun Street Quarter, Viron Market, the Orilla, and Blood’s hillside estate.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12],
+      "stops": ["Sun Street Manteion", "Blood’s Villa", "Orchid’s Yellow House"],
+      "visits": [
+        {
+          "id": "vir-ls1/sunstreet",
+          "place": "Sun Street Manteion",
+          "label": "Sun Street Ball Court and Manteion",
+          "locator": "LS1 Ch. 1–3",
+          "note": "Enlightened on the ball court, Silk buys Oreb in Viron Market and vows to rescue the chapter.",
+          "refs": [0, 1, 2],
+          "told": { "from": "nightside-the-long-sun/ch01", "through": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "vir-ls1/villa",
+          "place": "Blood’s Villa",
+          "label": "Blood’s Villa above the suburbs",
+          "locator": "LS1 Ch. 4–8",
+          "note": "Climbing the villa wall by night, Silk confronts Blood, Mucor, and Hyacinth.",
+          "refs": [3, 4, 5, 6, 7],
+          "told": { "from": "nightside-the-long-sun/ch04", "through": "nightside-the-long-sun/ch08" }
+        },
+        {
+          "id": "vir-ls1/orchid",
+          "place": "Orchid’s Yellow House",
+          "label": "Orchid’s Yellow House and Xiphias’s hall",
+          "locator": "LS1 Ch. 10–13",
+          "note": "At midday in Orchid’s Yellow House, Silk meets Chenille, witnesses Kypris in the parlor wall glass, and confronts Blood and Musk before rejoining Auk and visiting Xiphias.",
+          "refs": [9, 10, 11, 12],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch13" }
+        }
+      ]
+    },
+    {
+      "name": "Sun Street Chapter & Clergy",
+      "entity_id": "chapter",
+      "tint": "#8a2b28",
+      "note": "Augurs, sibyls, and Oreb traversing Sun Street, Limna, Palatine Hill, and the Grand Manteion.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "stops": [
+        "Sun Street Palaestra",
+        "Viron Market",
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "The Orilla",
+        "The Cock Tavern",
+        "Auk’s Bolthole",
+        "Blood’s Villa",
+        "Orchid’s Yellow House",
+        "Sun Street Manse",
+        "Sun Street",
+        "Orchid’s Yellow House",
+        "Sun Street Manteion",
+        "Sun Street",
+        "Master Xiphias’s House",
+        "Sun Street Manse",
+        "Sun Street Cenoby",
+        "Manteion Garden & Grapevine Arbor"
+      ],
+      "members": ["Patera Silk", "Oreb", "Maytera Marble", "Maytera Rose"]
+    },
+    {
+      "name": "Orchid’s House & Auk’s Flash",
+      "entity_id": "orchids-women",
+      "tint": "#9c4d24",
+      "note": "Orchid, Chenille, Hyacinth, and burglar Auk linking Sun Street, the Orilla, and Palatine quarters.",
+      "refs": [2, 3, 7, 11, 12, 9],
+      "stops": [
+        "The Cock Tavern", "Auk’s Bolthole", "Blood’s Villa", "Viron", "Sun Street Manteion",
+        "Master Xiphias’s House", "Orchid’s Yellow House", "Orchid’s Abandoned Manteion"
+      ],
+      "members": ["Auk", "Orchid"]
+    },
+    {
+      "name": "Blood’s Villa, Civil Guard & Trivigaunte",
+      "entity_id": "bloods-household",
+      "tint": "#3a4f66",
+      "note": "Blood’s men, Viron’s Civil Guard, chem Hammerstone, and Trivigaunti forces contesting Viron’s streets.",
+      "refs": [0, 6, 9, 10, 11, 5],
+      "stops": [
+        "Sun Street Manteion", "Blood’s Villa", "Orchid’s Yellow House", "Hyacinth’s Suite", "Scylla’s Fountain",
+        "Orchid’s Abandoned Manteion"
+      ],
+      "members": ["Blood", "Musk"]
+    }
+  ]
+}

@@ -23,7 +23,7 @@
     {
       "name": "Patera Silk",
       "major": true,
-      "tint": "#a82924",
+      "tint": "#d43d35",
       "time": "Orpine’s funeral through subterranean vaults and Lake Limna escape",
       "aliases": ["Augur Silk", "Silk"],
       "note": "Unbroken descent from Sun Street to Limna, Scylla’s cliff trap, buried chem armies, a berthed lander, and Lemur’s submarine.",
@@ -186,7 +186,7 @@
     },
     {
       "name": "Oreb",
-      "tint": "#2d4c6e",
+      "tint": "#6496c8",
       "time": "Sun Street departure through Limna’s lakeside pursuit",
       "aliases": ["Night Chough"],
       "note": "Follows Silk to Limna, survives Scylla’s cliff trap with a splinted wing, and rides Auk’s shoulder onto the lake.",
@@ -243,7 +243,7 @@
     },
     {
       "name": "Chenille",
-      "tint": "#b5375c",
+      "tint": "#e05a84",
       "time": "Sun Street shelter through Scylla’s cliff dive",
       "aliases": ["Lady Scylla (possessed)"],
       "note": "Shelters in the cenoby, blacks out in Limna, and becomes Scylla’s physical vessel leaping off the cliff promontory.",
@@ -300,7 +300,7 @@
     },
     {
       "name": "Auk",
-      "tint": "#9a5926",
+      "tint": "#d98236",
       "time": "Palatine burglaries through Lake Limna night embarkation",
       "aliases": ["Auk"],
       "note": "Arrives sleepless from Palatine rooftops, tracks Chenille through Limna, climbs Scylla’s cliff, and boards the seized boat.",
@@ -357,7 +357,7 @@
     },
     {
       "name": "Maytera Marble",
-      "tint": "#2d6f62",
+      "tint": "#42a898",
       "time": "Orpine’s burial through Rose’s death and Sun Street riot",
       "aliases": ["Magnesia"],
       "note": "Maintains parish order, suffers severe overheating while salvaging dead Rose’s parts, and withstands the manteion riot.",
@@ -405,7 +405,7 @@
     },
     {
       "name": "Doctor Crane",
-      "tint": "#6b3b75",
+      "tint": "#a66cc2",
       "time": "Blood’s wine subcellar through submarine breakout and fatal ambush",
       "aliases": ["Crane"],
       "note": "Hunts the hidden tunnel beneath Blood’s estate, gets captured underground, aids Silk’s escape, and dies on the Viron road.",
@@ -462,7 +462,7 @@
     },
     {
       "name": "Corporal Hammerstone",
-      "tint": "#3b6285",
+      "tint": "#6294c4",
       "time": "Limna ash-chute arrest through Division Headquarters tour",
       "aliases": ["Hammerstone"],
       "note": "Steel-framed chem soldier who rescues Silk in the ash drifts and opens his eyes to Pas’s dormant underground legions.",
@@ -489,6 +489,81 @@
         }
       ],
       "entity_id": "corporal-hammerstone"
+    },
+    {
+      "name": "Lake: Shrine of Scylla into Shiprock Tunnels",
+      "tint": "#48b4b8",
+      "note": "Follows the descent beneath Lake Limna into the green-lit construction tunnels and submarine bay.",
+      "refs": [6, 7, 8, 9, 10, 11, 12],
+      "stops": ["Mainframe Tunnels", "Ayuntamiento Submarine"],
+      "visits": [
+        {
+          "id": "whorl-ls2/tunnels",
+          "place": "Mainframe Tunnels",
+          "label": "Snared beneath Scylla’s shrine",
+          "locator": "LS2 Ch. 7–10",
+          "note": "Alone inside Scylla’s Shrine, a mechanical stone pillar snares Silk and drops him onto carpeted steps into the sub-hull tunnels.",
+          "refs": [6, 7, 8, 9],
+          "told": { "from": "lake-of-the-long-sun/ch07", "through": "lake-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "whorl-ls2/submarine",
+          "place": "Ayuntamiento Submarine",
+          "label": "Maytera Rose’s death and submarine escape",
+          "locator": "LS2 Ch. 11–13",
+          "note": "Silk and Dr. Crane escape Councillor Lemur’s submarine toward Limna after a lake fish devours Mamelta, while Auk and Chenille cross Lake Limna in Dace’s boat.",
+          "refs": [10, 11, 12],
+          "told": { "from": "lake-of-the-long-sun/ch11", "through": "lake-of-the-long-sun/ch13" }
+        }
+      ]
+    },
+    {
+      "name": "Sun Street Chapter & Clergy",
+      "entity_id": "chapter",
+      "tint": "#c9463c",
+      "note": "Patera Silk, Oreb, Marble, Mint, Remora, and Quetzal from Sun Street to Mainframe and the lander bays.",
+      "refs": [13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "stops": [
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "Old Cemetery",
+        "Limna",
+        "Pilgrims’ Way",
+        "Shrine of Scylla",
+        "Mainframe Tunnels",
+        "Division Headquarters & Bio Stasis Hall",
+        "Lander Bays & Berthed Lander",
+        "Ayuntamiento Submarine",
+        "Lake Limna",
+        "The Rusty Lantern",
+        "Sun Street Palaestra",
+        "Sun Street Cenoby"
+      ],
+      "members": ["Patera Silk", "Oreb", "Maytera Marble"]
+    },
+    {
+      "name": "Auk, Blood’s Villa & Orchid’s Circle",
+      "entity_id": "the-flash",
+      "tint": "#d47c38",
+      "note": "Auk, Chenille, Hyacinth, Blood, and Mucor moving through the Orilla, Blood’s Villa, and sub-hull tunnels.",
+      "refs": [4, 7, 8, 9, 10, 2, 3, 5],
+      "stops": [
+        "The Palatine", "Sun Street Manteion", "Limna", "Shrine of Scylla", "Lake Limna", "Sun Street Manse",
+        "Sun Street Cenoby"
+      ],
+      "members": ["Auk", "Chenille"]
+    },
+    {
+      "name": "Airships, Spies & Dormant Chems",
+      "entity_id": "horde-of-trivigaunte",
+      "tint": "#5c92ba",
+      "note": "Doctor Crane, Corporal Hammerstone, General Saba’s airship voyage to East Pole, and young Horn’s exodus.",
+      "refs": [5, 11, 12, 7, 8],
+      "stops": [
+        "Blood’s Villa", "Ayuntamiento Submarine", "Lake Limna", "The Rusty Lantern", "Limna", "Mainframe Tunnels",
+        "Division Headquarters & Bio Stasis Hall"
+      ],
+      "members": ["Doctor Crane", "Corporal Hammerstone"]
     }
   ]
 }

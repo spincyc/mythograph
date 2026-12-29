@@ -41,7 +41,7 @@
     {
       "name": "Severian",
       "major": true,
-      "tint": "#7d2922",
+      "tint": "#8d261e",
       "time": "Late spring",
       "note": "Travels north from Saltus through Vodalus’s forest and subterranean House Absolute to the ruined Stone Town séance.",
       "refs": [
@@ -207,7 +207,7 @@
     {
       "name": "Jonas",
       "major": true,
-      "tint": "#2f628c",
+      "tint": "#215a8c",
       "time": "Late spring",
       "note": "Escorts Severian from Piteous Gate through Saltus and Vodalus’s Wood until stepping off Urth through Father Inire’s mirrors.",
       "refs": [0, 17, 19, 1, 21, 2, 3, 22, 23, 4, 5, 6, 24, 7, 8],
@@ -312,7 +312,7 @@
     {
       "name": "Dorcas",
       "major": true,
-      "tint": "#2c6d73",
+      "tint": "#1f6a73",
       "time": "Late spring",
       "note": "Reaches House Absolute with Dr. Talos’s players, rejoins Severian in the Green Room, and rides with him to ruined Stone Town.",
       "refs": [6, 26, 27, 30, 12, 13, 14, 15, 31],
@@ -368,7 +368,7 @@
     },
     {
       "name": "Jolenta",
-      "tint": "#b55d47",
+      "tint": "#b8543d",
       "time": "Late spring",
       "note": "Rides to House Absolute transformed by Dr. Talos’s artifice, only to fade and die after abandonment on the road to Stone Town.",
       "refs": [6, 26, 27, 28, 30, 12, 13, 14, 15, 31],
@@ -424,7 +424,7 @@
     },
     {
       "name": "Dr. Talos",
-      "tint": "#b37425",
+      "tint": "#b46c1c",
       "time": "Late spring",
       "note": "Guides his players to perform Eschatology and Genesis at House Absolute before breaking north toward Lake Diuturna.",
       "refs": [6, 26, 27, 28, 29, 30],
@@ -462,7 +462,7 @@
     },
     {
       "name": "Vodalus",
-      "tint": "#5d3238",
+      "tint": "#5e2932",
       "time": "Late spring",
       "note": "Commands rebel bands from giant forests north of Saltus, riding covertly into town before presiding over Thecla’s alzabo feast.",
       "refs": [3, 22, 23],
@@ -491,7 +491,7 @@
     },
     {
       "name": "Hethor",
-      "tint": "#6e5f44",
+      "tint": "#6d5b3b",
       "time": "Late spring",
       "note": "Shadows Severian from Nessus to Saltus, sails upriver via Quiesco to loose notules, and tumbles into House Absolute’s Antechamber.",
       "refs": [19, 5, 7],
@@ -556,6 +556,52 @@
         }
       ],
       "entity_id": "hethor"
+    },
+    {
+      "name": "Severian & Road Companions",
+      "tint": "#8d261e",
+      "entity_id": "torturers-guild",
+      "note": "Severian’s unbroken five-volume march with Dorcas, Jonas, and Little Severian from Nessus to Yesod and Ushas.",
+      "stops": [
+        "Piteous Gate",
+        "Saltus",
+        "Mine of the Man-Apes",
+        "Saltus",
+        "Vodalus’s Wood",
+        "Forbidden Road of Gyoll",
+        "House Absolute",
+        "Antechamber of House Absolute",
+        "Chamber of Mirrors",
+        "House Absolute",
+        "Second House & Secret House",
+        "House Absolute",
+        "Cephissus River",
+        "Pampa & Herdsman’s Sod House",
+        "Stone Town"
+      ],
+      "refs": [
+        16, 0, 17, 18, 19, 1, 20, 21, 2, 3, 22, 23, 4, 5, 6, 24, 7, 25, 8, 9, 10, 11, 26, 27, 28, 29, 30, 12, 13,
+        14, 15, 31
+      ],
+      "members": ["Severian", "Jonas", "Dorcas"]
+    },
+    {
+      "name": "Dr. Talos’s Troupe & Baldanders",
+      "tint": "#b46c1c",
+      "entity_id": "dr-taloss-company",
+      "note": "Dr. Talos, Baldanders, and Jolenta travelling north from Nessus to House Absolute, Lake Diuturna, and flooded Urth.",
+      "stops": ["Piteous Gate", "House Absolute", "Lake Diuturna"],
+      "refs": [6, 26, 27, 28, 29, 30, 12, 13, 14, 15, 31],
+      "members": ["Dr. Talos", "Jolenta"]
+    },
+    {
+      "name": "Vodalus, Agia & the Vodalarii",
+      "tint": "#5e2932",
+      "entity_id": "vodalarii",
+      "note": "Vodalus’s rebel network alongside Agia’s pursuit and Hethor’s monstrous shadow across the Commonwealth.",
+      "stops": ["Saltus", "Vodalus’s Wood"],
+      "refs": [3, 22, 23, 19, 5, 7],
+      "members": ["Vodalus", "Hethor"]
     }
   ]
 }

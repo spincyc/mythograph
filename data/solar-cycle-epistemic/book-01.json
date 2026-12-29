@@ -33,6 +33,10 @@
     "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 14: THE BEST THIEVES IN THE WHORL",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 9: FAVA’S SECOND STORY: THE GIRL ON GREEN",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 20: BACK AT THE BATTLEFIELD",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 19: SAY FATHER",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
     "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 13: the lictor of thrax, pp. 98–104",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 18: foila’s request, pp. 351–356",
     "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494",
@@ -45,7 +49,6 @@
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 4: THE TALE OF THE PAJAROCU",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 1: HORN’S BOOK",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 9: KRAIT",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 19: THE LAST TIME",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
     "Gene Wolfe, The Urth of the New Sun (Tor Books, 2017 omnibus; orig. 1987), Chapter 41: Severian from His Cenotaph",
@@ -61,9 +64,7 @@
     "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 9: IN DREAMS LIKE DEATH",
     "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 10: ON THE BELLY OF THE WHORL",
     "Gene Wolfe, Exodus from the Long Sun (Tor Books, 1996), Chapter 16: EXODUS FROM THE LONG SUN",
-    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE",
-    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 8: MY SECOND STORY: THE MAN WHO RETURNED",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK"
+    "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 25: THE GOD OF BLUE"
   ],
   "routes": [
     {
@@ -209,7 +210,7 @@
     {
       "name": "Five Ways a Mind Crosses",
       "major": true,
-      "tint": "#623878",
+      "tint": "#1b5f5c",
       "note": "Compares every biological, digital, mechanical, psychic, and blood-borne mind transfer across twelve volumes.",
       "refs": [
         15,
@@ -228,7 +229,11 @@
         27,
         28,
         29,
-        13
+        13,
+        30,
+        31,
+        32,
+        33
       ],
       "stops": [
         "Alzabo Feast & Thecla",
@@ -237,7 +242,8 @@
         "Typhon Into Pas",
         "Rose Inside Marble",
         "Ayuntamiento Proxies",
-        "Inhumi Blood-Imprints"
+        "Inhumi Blood-Imprints",
+        "Neighbor SilkHorn Transfer"
       ],
       "visits": [
         {
@@ -347,19 +353,32 @@
             "from": "in-greens-jungles/ch09",
             "through": "return-to-the-whorl/ch15"
           }
+        },
+        {
+          "id": "transfers/neighbor-silkhorn-transfer",
+          "place": "Neighbor SilkHorn Transfer",
+          "label": "Neighbor bargain at Green’s lander",
+          "locator": "SS2 Ch. 8, Ch. 19; SS3 Ch. 1, Ch. 4",
+          "note": "Summoned through Seawrack’s white-gold ring, a Neighbor answers Horn’s plea beside Green’s lander and binds his spirit into Silk’s bleeding body by Hyacinth’s coffin.",
+          "refs": [
+            30,
+            31,
+            32,
+            33
+          ],
+          "told": {
+            "from": "in-greens-jungles/ch08",
+            "through": "return-to-the-whorl/ch04"
+          }
         }
       ]
     },
     {
       "name": "How Three Chronicles Reached Us",
       "major": true,
-      "tint": "#8b6514",
+      "tint": "#6a4e08",
       "note": "Walks the physical handoff from stolen cell book and welded coffer to Lizard Island copyists and Remora’s silence.",
       "refs": [
-        30,
-        31,
-        32,
-        33,
         34,
         35,
         36,
@@ -369,9 +388,13 @@
         40,
         41,
         42,
-        13,
         43,
         44,
+        45,
+        32,
+        13,
+        46,
+        47,
         14
       ],
       "stops": [
@@ -391,8 +414,8 @@
           "locator": "NS1 Ch. 13, p. 103; NS4 Ch. 18, p. 352",
           "note": "Stolen from Thecla’s oubliette cell, Ultan’s brown book doubles as Severian’s field notebook when he drafts the lazaret stories onto its final leaves.",
           "refs": [
-            30,
-            31
+            34,
+            35
           ],
           "told": {
             "from": "shadow-of-the-torturer/ch13",
@@ -406,9 +429,9 @@
           "locator": "NS4 Ch. 38, p. 491; NS5 Ch. 1–2",
           "note": "Severian sends his clerestory original to Ultan’s doomed library, then fuses a shipboard memory copy in lead and flings it beyond Briah.",
           "refs": [
-            32,
-            33,
-            34
+            36,
+            37,
+            38
           ],
           "told": {
             "from": "citadel-of-the-autarch/ch38",
@@ -422,8 +445,8 @@
           "locator": "NS1 Ch. 35 App.; NS4 App., pp. 495–497",
           "note": "Refusing coined words, G.W. drapes energy rifles and starships in archaic blades and hulls, leaving readers to decode three weapon tiers.",
           "refs": [
-            35,
-            36
+            39,
+            40
           ],
           "told": {
             "from": "shadow-of-the-torturer/ch35",
@@ -437,9 +460,9 @@
           "locator": "LS4 Ch. 15; SS1 Ch. 2, Ch. 4",
           "note": "Vowed atop Saba’s gondola roof and neatly fair-copied by Nettle on handmade paper, Horn’s chronicle builds a colonial cult around Silk.",
           "refs": [
-            37,
-            38,
-            39
+            41,
+            42,
+            43
           ],
           "told": {
             "from": "exodus-from-the-long-sun/ch15",
@@ -453,9 +476,9 @@
           "locator": "SS1 Ch. 1, Ch. 9; SS3 Ch. 1",
           "note": "Writing with Oreb’s shed quills and his father’s salvaged pen case, SilkHorn marks breaks with three-whorl sketches until paper runs low.",
           "refs": [
-            40,
-            41,
-            42
+            44,
+            45,
+            32
           ],
           "told": {
             "from": "on-blues-waters/ch01",
@@ -470,8 +493,8 @@
           "note": "Where SilkHorn’s handwriting ends, Hoof adds Urth dream-travel and four co-editors invent all titles while reconstructing unwritten Whorl journeys orally.",
           "refs": [
             13,
-            43,
-            44
+            46,
+            47
           ],
           "told": {
             "from": "return-to-the-whorl/ch15",
@@ -486,7 +509,7 @@
           "note": "Patera Remora guards the final shriving behind clerical privilege while Daisy logs the Seanettle’s departure and tracks the fading Whorl through glass.",
           "refs": [
             14,
-            44
+            47
           ],
           "told": {
             "from": "return-to-the-whorl/ch20",
@@ -498,13 +521,10 @@
     {
       "name": "Time Loops & Hidden Engines",
       "major": true,
-      "tint": "#1f5a78",
+      "tint": "#235480",
       "note": "Follows bootstrap relics, multi-body loops, mirror propulsion, and starship machinery hiding under ancient ritual.",
       "refs": [
-        32,
-        45,
-        46,
-        47,
+        36,
         48,
         49,
         50,
@@ -517,8 +537,11 @@
         57,
         58,
         59,
-        42,
-        60
+        60,
+        61,
+        30,
+        32,
+        33
       ],
       "stops": [
         "Bootstrap Thorn Loop",
@@ -537,8 +560,8 @@
           "locator": "NS4 Ch. 38, p. 493; NS5 Ch. 41",
           "note": "Severian casually recalls reviving three-legged Triskele long before touching the Claw—confirmed later when an assassin revives involuntarily without any thorn.",
           "refs": [
-            32,
-            45
+            36,
+            48
           ],
           "told": {
             "from": "citadel-of-the-autarch/ch38",
@@ -552,8 +575,8 @@
           "locator": "NS3 Ch. 37–38, pp. 233–239",
           "note": "At Baldanders’s ruined castle, Terminus Est explodes on a glowing mace while the Claw’s cracked gem drops away to expose a bare black thorn.",
           "refs": [
-            46,
-            47
+            49,
+            50
           ],
           "told": {
             "from": "sword-of-the-lictor/ch37",
@@ -567,9 +590,9 @@
           "locator": "NS4 Ch. 31, p. 441; NS5 Ch. 20, Ch. 39",
           "note": "Soaked in Severian’s blood and carried in Dorcas’s pouch, a plain coastal rose thorn travels back to Mount Typhon to begin the Claw’s history.",
           "refs": [
-            48,
-            49,
-            50
+            51,
+            52,
+            53
           ],
           "told": {
             "from": "citadel-of-the-autarch/ch31",
@@ -583,8 +606,8 @@
           "locator": "NS5 Ch. 50–51",
           "note": "Reconstituted after strangling, the third Severian hears his second body begin breathing under White Fountain light and flees through time to become Ushas’s Sleeper.",
           "refs": [
-            51,
-            52
+            54,
+            55
           ],
           "told": {
             "from": "urth-of-the-new-sun/ch50",
@@ -598,8 +621,8 @@
           "locator": "NS1 Ch. 20, p. 155; NS5 Ch. 4",
           "note": "Father Inire’s nursery lessons on coherent waves explain Tzadkiel’s curved parallel foil sails, which both ride starlight and pull apports from afar.",
           "refs": [
-            53,
-            54
+            56,
+            57
           ],
           "told": {
             "from": "shadow-of-the-torturer/ch20",
@@ -613,10 +636,10 @@
           "locator": "LS2 Ch. 9–10; LS4 Ch. 16; SS2 Ch. 25",
           "note": "Mamelta slots Viron’s gold-labyrinth cards straight into a berthed lander rack, stripping religious awe from Pas’s cargo seals and hollow-asteroid ship.",
           "refs": [
-            55,
-            56,
-            57,
-            58
+            58,
+            59,
+            60,
+            61
           ],
           "told": {
             "from": "lake-of-the-long-sun/ch09",
@@ -630,9 +653,9 @@
           "locator": "SS2 Ch. 8; SS3 Ch. 1, Ch. 4",
           "note": "Gazing through Seawrack’s ring from Green’s canted lander calls a Neighbor who transfers dying Horn into Silk’s bleeding frame beside Hyacinth’s coffin.",
           "refs": [
-            59,
-            42,
-            60
+            30,
+            32,
+            33
           ],
           "told": {
             "from": "in-greens-jungles/ch08",

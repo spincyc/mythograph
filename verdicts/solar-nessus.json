@@ -1,0 +1,240 @@
+{
+  "sheet": "solar-nessus",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "64ce4b8cc68c8c9e",
+      "words": "0c3c17f18be9ef30",
+      "maker": "Xander",
+      "judge": "Callum",
+      "scores": {
+        "composition": 6,
+        "craft": 5,
+        "legibility": 6,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "The resting label “Atrium of Time” sits outside the thick black Citadel perimeter over eastern outer-city blocks, roughly 116 units east of its inner courtyard ([1058, 622]), making a reader believe the Atrium stands outside the Citadel rather than inside its walls (NS1 Ch. 4; NS4 Ch. 38). Move the label inside the Citadel immediately beside its courtyard.",
+          "where": "SE quadrant, east of the Citadel wall at [1174, 618]",
+          "misleads": true
+        },
+        {
+          "what": "The Survey Key defines a dashed rectangle for “Estimated Quarters,” yet only one tiny 2×2 dashed grid southeast of Sanguinary Field uses that outline while all 374 other conjectured street blocks across Nessus are drawn with solid hatched edges—implying the solid blocks are surveyed canon and placing the Sanguinary Field stop pin inside an urban grid instead of the open dueling meadow. Match the Survey Key swatch to the conjectured city-block style used across the plate and place the Sanguinary Field stop on the open green field.",
+          "where": "NE Survey Key box and NW near Sanguinary Field at [444, 310]",
+          "misleads": true
+        },
+        {
+          "what": "Dynamic character routes walk straight across open River Gyoll water to and from the Botanic Gardens island with no bridge or causeway drawn; Severian and Torturers’ Guild & Citadel cut straight through the intact southern Citadel wall (and through the “CITADEL OF NESSUS” title) toward House Azure; Severian’s Exile Walk cuts across intact northern Citadel masonry, Witches’ Keep, and Great Keep; and Dr. Talos’s troupe routes straight through the courtyard of Blue Dimarchi Fortress, which the troupe never enters. Draw a clean footbridge or causeway linking the west bank near the Adamnian Steps to the Botanic Gardens island (NS1 Ch. 19 places the island near the bank), route Citadel traffic through actual gates or the western breach, and route northbound avenues around Blue Dimarchi Fortress.",
+          "where": "Botanic Gardens island [706, 412] to Adamnian Steps [616, 444]; Citadel south and north walls; Blue Dimarchi Fortress [560, 232]",
+          "misleads": true
+        },
+        {
+          "what": "At 2×–4× zoom in the reader, Matachin Oubliette and Thecla’s Cell sit far east of Matachin Tower with “Thecla’s Cell” colliding directly with Great Keep’s western fin, visually assigning Thecla’s cell to Great Keep instead of the first oubliette tier beneath Matachin Tower (NS1 Ch. 7–8). Nearby zoom labels (Great Keep, Bell Keep, Corpse Door, Barbican, Broken Court, Illuminated Bridge of Gyoll, Garden of Endless Sleep & Lake of Birds) also overlap dark masonry, fins, or shorelines. Anchor Matachin Oubliette and Thecla’s Cell tightly beside Matachin Tower and offset all detail labels clear of dark structures.",
+          "where": "Citadel interior [944, 612], [958, 620], [1012, 636], and Botanic Gardens / Illuminated Bridge at zoom >= 2×",
+          "misleads": true
+        },
+        {
+          "what": "Gates of Sorrowing & Praise is drawn as a single gate even though NS1 Ch. 35 explicitly names Sorrowing and Praise as two distinct southern gates; on the north wall, Piteous Gate abuts an adjacent black river gate spanning Gyoll (with “PITEOUS GATE” clipping the river edge), implying the northern highway exits immediately beside the river rather than across open meadows. Draw two separate southern gates along the south wall, separate Piteous Gate cleanly from Gyoll’s northern Wall crossing, and keep the gate title off the water.",
+          "where": "South Wall at [586, 892] and NNE Wall at [886, 126]",
+          "misleads": true
+        },
+        {
+          "what": "On all three static styles, feeding a tight switchback into the stair renderer creates a mangled, self-crossing black scribble inside a tilted box at the Adamnian Steps; inside the Citadel, Great Keep’s SW fin pierces Bell Keep’s NE fin, Bell Keep’s SW fin stabs into Grand Court, and Matachin Tower’s N fin pierces Old Yard; and the Botanic Gardens dome’s two symmetrical side octagons read as Mickey Mouse ears rather than NS1 Ch. 19’s single soaring faceted glass tholus. Redraw the Adamnian Steps as crisp terraces or clean treads, separate Citadel towers and courts so no fins collide, and replace the three-lobe dome with a unified faceted tholus.",
+          "where": "Adamnian Steps [616, 444]; Citadel hull-towers [912, 616], [1012, 636], [992, 668]; Botanic Gardens [706, 412]",
+          "misleads": false
+        },
+        {
+          "what": "Blue Dimarchi Fortress & Hall of Justice is one of the largest resting rectangles on the northern half of the sheet yet carries no resting label (hidden behind minZoom 1.65); thin roads and dashed tracks slice directly through solid hatched city blocks around Western Nessus Inn and Rag Shop; and Iubar Street (east of Cathedral of Nessus) and Argosy Street (west of Rag Shop) abruptly dead-end in empty ground without gates or squares. Label or subordinate Blue Dimarchi Fortress at rest, carve road corridors cleanly between blocks, and terminate outer avenues cleanly.",
+          "where": "Blue Dimarchi Fortress [560, 232]; Western Nessus blocks; east of [1184, 410]; west of [312, 562]",
+          "misleads": false
+        },
+        {
+          "what": "The Book 2 tour “Up Gyoll to the Autarch’s Citadel” has only 1 stop (a lone Citadel pin) instead of tracing the Autarch’s upriver return; in Book 3, stops 2–4 (Nessus → Citadel → Matachin) display no connecting route line after the Saltus break; “Ancient Pier & Bend Meeting Place in Southern Ruins” exceeds the 7-word caption limit; and Book 2/3 visit cards surface raw upstream defects from sources/solar-cycle/itineraries.json (a leaked internal paragraph reference “before p 36” on severian/ch37-gyoll-river, templated “Character at Place (Ch. X):” prefixes, title-cased scene stubs, lowercase stop labels, and raw markdown asterisks in citations). Expand the Book 2 tour to a real multi-stop upriver arc, fix the missing Book 3 middle segment, shorten the pier label to at most 7 words, and clean up the upstream itinerary notes and citations.",
+          "where": "Up Gyoll to the Autarch’s Citadel (book-02); Severian and Typhon-Era & Flooded Nessus (book-03); Ancient Pier [480, 728]",
+          "misleads": false
+        },
+        {
+          "what": "The outer Wall of Nessus curves around all four margins like a uniform stadium oval, leaving an overly empty NW corner and placing the Wall of Nessus point coordinate ([692, 146]) ENE of Sanguinary Field so compass.py flags a 147-degree contradiction with NS1 Ch. 27 (sunset behind the Wall west of the field). Give the outer Wall stronger angular fortification facets, balance the NW armiger enclave and Sanguinary Field, and anchor the Wall of Nessus coordinate NW/W of Sanguinary Field.",
+          "where": "Outer Wall perimeter and Wall of Nessus coordinate [692, 146] vs Sanguinary Field [444, 310]",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-nessus-parchment.png": "37e1c5f53fae960d",
+        "solar-nessus-parchment-nw.png": "bdff614d3174c12c",
+        "solar-nessus-parchment-ne.png": "ddae1c9e4ba0f8c1",
+        "solar-nessus-parchment-sw.png": "06af022498a14f1e",
+        "solar-nessus-parchment-se.png": "1285ce212196a477",
+        "solar-nessus-parchment-crop-796-480-444-286.png": "dc6e16aacd1a181c",
+        "solar-nessus-parchment-crop-240-344-580-294.png": "ab727d577cd8aefb",
+        "solar-nessus-relief.png": "9ca987a6479a27d1",
+        "solar-nessus-relief-crop-796-480-444-286.png": "3436df7e1464a65f",
+        "solar-nessus-relief-crop-240-344-580-294.png": "9fdf15cf1cbf58ae",
+        "solar-nessus-ink.png": "d588992887adf18b",
+        "solar-nessus-ink-crop-796-480-444-286.png": "8d2cb54236270ad1",
+        "solar-nessus-ink-crop-240-344-580-294.png": "afb32e6da70e7173",
+        "solar-nessus-reader-desktop.png": "475aa8f754619d9b",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-1.png": "60180557f672ff12",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-2.png": "a2f7d4fbaf21e548",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-3.png": "c04de5ab4a103299",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-4.png": "d6254fdbfa8abc6b",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-5.png": "5ae96d280fa4c730",
+        "solar-nessus-reader-desktop-journey-Up-Gyoll-to-the-Autarch-s-Citadel.png": "25cec8a59b007054",
+        "solar-nessus-reader-desktop-journey-Typhon-s-Nessus---the-Sunken-Citadel-1.png": "13b6a114c3902e04",
+        "solar-nessus-reader-desktop-journey-Typhon-s-Nessus---the-Sunken-Citadel-2.png": "f041678e531817dd",
+        "solar-nessus-reader-desktop-journey-Severian.png": "2ea0da1ab739d53f",
+        "solar-nessus-reader-desktop-journey-Dorcas.png": "837f2e766f3a283c",
+        "solar-nessus-reader-desktop-journey-Triskele.png": "5605372596a5f80f",
+        "solar-nessus-reader-desktop-journey-Torturers--Guild---Citadel.png": "93974390897c621c",
+        "solar-nessus-reader-desktop-journey-Dorcas--Agia--Agilus---Thecla.png": "78340be1b14f1269",
+        "solar-nessus-reader-desktop-journey-Dr--Talos-s-Traveling-Troupe.png": "e33d3ed5b776b25d",
+        "solar-nessus-reader-desktop-journey-Typhon-Era---Flooded-Nessus.png": "ac74b3606432bee4",
+        "solar-nessus-reader-phone.png": "6d3fb083ce4b670b",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-1.png": "c8ab547171b7c34a",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-2.png": "764ee70be3ac3e60",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-3.png": "d2c73fd1de69be8e",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-4.png": "06758589683ce465",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-5.png": "3d2f13b2e8d1bda2",
+        "solar-nessus-reader-phone-journey-Up-Gyoll-to-the-Autarch-s-Citadel.png": "e5bc5c3039c3ed5e",
+        "solar-nessus-reader-phone-journey-Typhon-s-Nessus---the-Sunken-Citadel-1.png": "db2fdf1a0b6f8b6d",
+        "solar-nessus-reader-phone-journey-Typhon-s-Nessus---the-Sunken-Citadel-2.png": "b3149a8a09941bc1",
+        "solar-nessus-reader-phone-journey-Severian.png": "8483d0a75cc1b801",
+        "solar-nessus-reader-phone-journey-Dorcas.png": "1c113f85b1fac7e8",
+        "solar-nessus-reader-phone-journey-Triskele.png": "60872950bb61b79a",
+        "solar-nessus-reader-phone-journey-Torturers--Guild---Citadel.png": "25f495e6f2b94268",
+        "solar-nessus-reader-phone-journey-Dorcas--Agia--Agilus---Thecla.png": "a3b450eadbf6c0d6",
+        "solar-nessus-reader-phone-journey-Dr--Talos-s-Traveling-Troupe.png": "be233259573a9da2",
+        "solar-nessus-reader-phone-journey-Typhon-Era---Flooded-Nessus.png": "e3a8f1ae56ad278c"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "c1b3472b59f0f63d",
+      "words": "ac50a026408e83e0",
+      "maker": "Xander",
+      "judge": "Soren",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The resting label “Atrium of Time” sits outside the thick black Citadel perimeter over eastern outer-city blocks, roughly 116 units east of its inner courtyard ([1058, 622]), making a reader believe the Atrium stands outside the Citadel rather than inside its walls (NS1 Ch. 4; NS4 Ch. 38). Move the label inside the Citadel immediately beside its courtyard.",
+          "now": "Fixed. “Atrium of Time” now sits cleanly inside the eastern Citadel wall at [1092, 668] immediately beneath its square sundial courtyard in Parchment, Relief, Ink, and desktop/phone reader views."
+        },
+        {
+          "fault": "The Survey Key defines a dashed rectangle for “Estimated Quarters,” yet only one tiny 2×2 dashed grid southeast of Sanguinary Field uses that outline while all 374 other conjectured street blocks across Nessus are drawn with solid hatched edges—implying the solid blocks are surveyed canon and placing the Sanguinary Field stop pin inside an urban grid instead of the open dueling meadow. Match the Survey Key swatch to the conjectured city-block style used across the plate and place the Sanguinary Field stop on the open green field.",
+          "now": "Fixed. The Survey Key “Estimated Quarters” swatch now displays solid-outlined diagonally hatched trapezoidal blocks matching the conjectured quarters across Nessus, the dashed 2×2 grid anomaly is removed, and the Sanguinary Field stop lands cleanly in the open green dueling oval."
+        },
+        {
+          "fault": "Dynamic character routes walk straight across open River Gyoll water to and from the Botanic Gardens island with no bridge or causeway drawn; Severian and Torturers’ Guild & Citadel cut straight through the intact southern Citadel wall (and through the “CITADEL OF NESSUS” title) toward House Azure; Severian’s Exile Walk cuts across intact northern Citadel masonry, Witches’ Keep, and Great Keep; and Dr. Talos’s troupe routes straight through the courtyard of Blue Dimarchi Fortress, which the troupe never enters. Draw a clean footbridge or causeway linking the west bank near the Adamnian Steps to the Botanic Gardens island (NS1 Ch. 19 places the island near the bank), route Citadel traffic through actual gates or the western breach, and route northbound avenues around Blue Dimarchi Fortress.",
+          "now": "Fixed. A clean abutted footbridge links the Adamnian Steps to the Botanic Gardens island; every tour, character group, and solo route inspected (Severian NS1/NS4/NS5, Dorcas, Triskele, Roche, Ymar, Eata) now enters and leaves the Citadel strictly via Corpse Door, Barbican, Bitter Gate, or the western breach, crosses Gyoll only on bridges or river legs, and bypasses Blue Dimarchi Fortress cleanly to the east."
+        },
+        {
+          "fault": "At 2×–4× zoom in the reader, Matachin Oubliette and Thecla’s Cell sit far east of Matachin Tower with “Thecla’s Cell” colliding directly with Great Keep’s western fin, visually assigning Thecla’s cell to Great Keep instead of the first oubliette tier beneath Matachin Tower (NS1 Ch. 7–8). Nearby zoom labels (Great Keep, Bell Keep, Corpse Door, Barbican, Broken Court, Illuminated Bridge of Gyoll, Garden of Endless Sleep & Lake of Birds) also overlap dark masonry, fins, or shorelines. Anchor Matachin Oubliette and Thecla’s Cell tightly beside Matachin Tower and offset all detail labels clear of dark structures.",
+          "now": "Fixed for the misleading assignment and 4× readability. “Thecla’s Cell” ([916, 616]) and “Matachin Oubliette” ([916, 638]) now anchor tightly beside Matachin Tower well clear of Great Keep, and all Citadel and Botanic Gardens zoom labels read clearly at 413% zoom (minor mid-zoom edge touches on Illuminated Bridge of Gyoll, Barbican, and Corpse Door are noted below as non-misleading polish)."
+        },
+        {
+          "fault": "Gates of Sorrowing & Praise is drawn as a single gate even though NS1 Ch. 35 explicitly names Sorrowing and Praise as two distinct southern gates; on the north wall, Piteous Gate abuts an adjacent black river gate spanning Gyoll (with “PITEOUS GATE” clipping the river edge), implying the northern highway exits immediately beside the river rather than across open meadows. Draw two separate southern gates along the south wall, separate Piteous Gate cleanly from Gyoll’s northern Wall crossing, and keep the gate title off the water.",
+          "now": "Fixed. Two separate fortified twin-tower gates now pierce the southern Wall above “Gates of Sorrowing & Praise,” and Piteous Gate sits cleanly separated west of Gyoll’s black river water-gate with its title wholly over land."
+        },
+        {
+          "fault": "On all three static styles, feeding a tight switchback into the stair renderer creates a mangled, self-crossing black scribble inside a tilted box at the Adamnian Steps; inside the Citadel, Great Keep’s SW fin pierces Bell Keep’s NE fin, Bell Keep’s SW fin stabs into Grand Court, and Matachin Tower’s N fin pierces Old Yard; and the Botanic Gardens dome’s two symmetrical side octagons read as Mickey Mouse ears rather than NS1 Ch. 19’s single soaring faceted glass tholus. Redraw the Adamnian Steps as crisp terraces or clean treads, separate Citadel towers and courts so no fins collide, and replace the three-lobe dome with a unified faceted tholus.",
+          "now": "Fixed across Parchment, Relief, and Ink. The Adamnian Steps render as crisp parallel stone treads, all five Citadel hull-towers and both courts stand cleanly separated with zero colliding fins, and the Botanic Gardens displays a single unified 16-sided faceted crystal glass tholus."
+        },
+        {
+          "fault": "Blue Dimarchi Fortress & Hall of Justice is one of the largest resting rectangles on the northern half of the sheet yet carries no resting label (hidden behind minZoom 1.65); thin roads and dashed tracks slice directly through solid hatched city blocks around Western Nessus Inn and Rag Shop; and Iubar Street (east of Cathedral of Nessus) and Argosy Street (west of Rag Shop) abruptly dead-end in empty ground without gates or squares. Label or subordinate Blue Dimarchi Fortress at rest, carve road corridors cleanly between blocks, and terminate outer avenues cleanly.",
+          "now": "Fixed. “Blue Dimarchi Fortress & Hall of Justice” is cleanly labeled at rest, street corridors run clear of blocks around Western Nessus Inn and Rag Shop, and both Iubar Street and Argosy Street terminate cleanly at eastern and western postern gates in the outer Wall."
+        },
+        {
+          "fault": "The Book 2 tour “Up Gyoll to the Autarch’s Citadel” has only 1 stop (a lone Citadel pin) instead of tracing the Autarch’s upriver return; in Book 3, stops 2–4 (Nessus → Citadel → Matachin) display no connecting route line after the Saltus break; “Ancient Pier & Bend Meeting Place in Southern Ruins” exceeds the 7-word caption limit; and Book 2/3 visit cards surface raw upstream defects from sources/solar-cycle/itineraries.json (a leaked internal paragraph reference “before p 36” on severian/ch37-gyoll-river, templated “Character at Place (Ch. X):” prefixes, title-cased scene stubs, lowercase stop labels, and raw markdown asterisks in citations). Expand the Book 2 tour to a real multi-stop upriver arc, fix the missing Book 3 middle segment, shorten the pier label to at most 7 words, and clean up the upstream itinerary notes and citations.",
+          "now": "Fixed. “Up Gyoll to the Autarch’s Citadel” now spans 4 canonical stops from the Ancient Pier up Gyoll to Matachin Tower and the Atrium of Time; Book 3’s Nessus → Citadel → Matachin segment connects cleanly across Illuminated Bridge and Corpse Door; the pier caption is shortened to 5 words (“Ancient Pier in Southern Ruins”); leaked “before p 36”, templated prefixes, and markdown asterisks are purged; and check-sources.js --facts --group solar-cycle passes with 0 errors and 0 warnings (three small Ymar/Eata Book 3 wording blemishes remain, noted below)."
+        },
+        {
+          "fault": "The outer Wall of Nessus curves around all four margins like a uniform stadium oval, leaving an overly empty NW corner and placing the Wall of Nessus point coordinate ([692, 146]) ENE of Sanguinary Field so compass.py flags a 147-degree contradiction with NS1 Ch. 27 (sunset behind the Wall west of the field). Give the outer Wall stronger angular fortification facets, balance the NW armiger enclave and Sanguinary Field, and anchor the Wall of Nessus coordinate NW/W of Sanguinary Field.",
+          "now": "Substantially fixed. The outer Wall now reads as an organic, angular faceted fortification perimeter with corner bastions balancing the NW armiger quarter and Sanguinary Field. compass.py passes 59/60; the sole remaining flag (wall-of-nessus west_of sanguinary-field) is a point-vs-polygon limitation because the single stop coordinate [678, 148] marks Severian and Dorcas’s Ch. 31 northern Wall visit while the drawn enclosing Wall visibly wraps west, north, and east of Sanguinary Field per NS1 Ch. 27 and Ch. 30."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Two northern roads—the dashed highway running NNE from Ctesiphon’s Cross and the white avenue from the northern Gyoll bridge through Beech Copse Camp—terminate straight against the solid black northern Wall bastion at [678, 148] where no gate exists, while in the SW a dashed track from Southern Ruins of Nessus meets Gyoll’s west bank and resumes directly opposite on the east bank toward the western southern gate with no bridge or ferry indicated. Curve the northern avenues into Piteous Gate (or stop the moonlight walk short of the masonry) and route the SW ruin track to the southern stone bridge or terminate it cleanly at the shore.",
+          "where": "NNE Wall bastion [678, 148] and SW River Gyoll banks between [224, 774] and [544, 894]",
+          "misleads": false
+        },
+        {
+          "what": "At mid-zoom (218%–257%) in the reader, “Illuminated Bridge of Gyoll” crosses the bridge’s NW dark bartizan and “Barbican” and “Corpse Door” brush their dark gate piers (all read cleanly at 4× zoom); at rest, “Western Nessus Inn” and “Botanic Gardens” slightly cross Gyoll’s dark riverbank line, “Matachin Tower” sits tightly flush against the western Citadel gate pier, and a few translucent conjectured blocks overlap one another or adjacent green/ruin edges north of Cathedral of Nessus and beside Sanguinary Field and Southern Ruins. Nudge those offsets a few units clear of dark masonry/shorelines and clip overlapping estimated block polygons.",
+          "where": "Illuminated Bridge [658, 540], Barbican [950, 536], Corpse Door [870, 566], Western Nessus Inn [552, 588], Botanic Gardens [804, 434], and estimated blocks near [1120, 340] and [260, 320]",
+          "misleads": false
+        },
+        {
+          "what": "In Book 3 (The Urth of the New Sun), two minor-character visit labels cut off early—Ymar’s “To the paved yard inside the sally” (missing “port”) and Eata’s “From the smuggling site south of Citadel” (missing “Hill”)—while Ymar’s note begins with an imperative verb (“Emerge from the tower doorway…”) and Eata’s Algedonic Quarter note opens with a terse stub prefix (“Recounted flight: ran off…”). Complete the truncated labels and smooth those two notes into complete third-person sentences.",
+          "where": "Book 3 routes Ymar (ymar/ch36-citadel-of-nessus-2) and Eata (eata/ch46-algedonic-quarter, eata/ch46-smuggling-site-south-of-citadel-hill)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-nessus-parchment.png": "a1db59c05bebf500",
+        "solar-nessus-parchment-nw.png": "d1e8fe2b8ec03b05",
+        "solar-nessus-parchment-ne.png": "cbf313c67f881e6d",
+        "solar-nessus-parchment-sw.png": "d7ea20d2252f717d",
+        "solar-nessus-parchment-se.png": "34b4baf99d88694d",
+        "solar-nessus-parchment-crop-786-470-480-314.png": "2699e9f6094f4b85",
+        "solar-nessus-parchment-crop-240-344-580-294.png": "d04bc47cc864b345",
+        "solar-nessus-parchment-crop-306-78-616-310.png": "00f026b23c1186db",
+        "solar-nessus-relief.png": "c10c5ee29b553fb8",
+        "solar-nessus-relief-crop-786-470-480-314.png": "cddb396507d3cb40",
+        "solar-nessus-relief-crop-240-344-580-294.png": "46bd5e681eafc488",
+        "solar-nessus-relief-crop-306-78-616-310.png": "94a9be9d58f2cae2",
+        "solar-nessus-ink.png": "0e7aaed00cac0273",
+        "solar-nessus-ink-crop-786-470-480-314.png": "1771c1b721e2563b",
+        "solar-nessus-ink-crop-240-344-580-294.png": "c8fbb93606a1e21a",
+        "solar-nessus-ink-crop-306-78-616-310.png": "0a28f437325ade82",
+        "solar-nessus-reader-desktop.png": "e8574ad05220b86e",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-1.png": "2ba1f3e78bd4ae19",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-2.png": "9da6c39e43363a1a",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-3.png": "85b660d406daab5a",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-4.png": "6288d83917b9b227",
+        "solar-nessus-reader-desktop-journey-Severian-s-Exile-Walk-Across-Nessus-5.png": "3fcea6f06dfc1f0b",
+        "solar-nessus-reader-desktop-journey-Up-Gyoll-to-the-Autarch-s-Citadel-1.png": "d67ced9075f1043e",
+        "solar-nessus-reader-desktop-journey-Up-Gyoll-to-the-Autarch-s-Citadel-2.png": "d19701853368c0da",
+        "solar-nessus-reader-desktop-journey-Up-Gyoll-to-the-Autarch-s-Citadel-3.png": "4c58f0a8f38a7afe",
+        "solar-nessus-reader-desktop-journey-Up-Gyoll-to-the-Autarch-s-Citadel-4.png": "27987812c6e7c2d0",
+        "solar-nessus-reader-desktop-journey-Typhon-s-Nessus---the-Sunken-Citadel-1.png": "178c6a046df5eb47",
+        "solar-nessus-reader-desktop-journey-Typhon-s-Nessus---the-Sunken-Citadel-2.png": "4668de644793aac4",
+        "solar-nessus-reader-desktop-journey-Severian.png": "e654ce6fbb6a4748",
+        "solar-nessus-reader-desktop-journey-Dorcas.png": "31ee6a2a972badaa",
+        "solar-nessus-reader-desktop-journey-Triskele.png": "fe394ee160fb99eb",
+        "solar-nessus-reader-desktop-journey-Torturers--Guild---Citadel.png": "9e030e9d1a77935f",
+        "solar-nessus-reader-desktop-journey-Dorcas--Agia--Agilus---Thecla.png": "62e4d206b694cb76",
+        "solar-nessus-reader-desktop-journey-Dr--Talos-s-Traveling-Troupe.png": "9850ff21863ef8a5",
+        "solar-nessus-reader-desktop-journey-Typhon-Era---Flooded-Nessus.png": "d66b245cfe6032c2",
+        "solar-nessus-reader-phone.png": "3a6aea17c1d6069d",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-1.png": "42d915a0be626881",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-2.png": "7c013179c8ad9579",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-3.png": "2f4f262d0bf19da6",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-4.png": "d8f0ac7c10286dd8",
+        "solar-nessus-reader-phone-journey-Severian-s-Exile-Walk-Across-Nessus-5.png": "49343541ddfe290d",
+        "solar-nessus-reader-phone-journey-Up-Gyoll-to-the-Autarch-s-Citadel-1.png": "894b8d8c0c2a6f88",
+        "solar-nessus-reader-phone-journey-Up-Gyoll-to-the-Autarch-s-Citadel-2.png": "44eadab91b9610e7",
+        "solar-nessus-reader-phone-journey-Up-Gyoll-to-the-Autarch-s-Citadel-3.png": "e2634d48e1bd984b",
+        "solar-nessus-reader-phone-journey-Up-Gyoll-to-the-Autarch-s-Citadel-4.png": "1f60ee5d83bc66da",
+        "solar-nessus-reader-phone-journey-Typhon-s-Nessus---the-Sunken-Citadel-1.png": "644d5ee356a30afc",
+        "solar-nessus-reader-phone-journey-Typhon-s-Nessus---the-Sunken-Citadel-2.png": "a3fc1d40b1227257",
+        "solar-nessus-reader-phone-journey-Severian.png": "8da70ef873d8e107",
+        "solar-nessus-reader-phone-journey-Dorcas.png": "1f84ede5910386a7",
+        "solar-nessus-reader-phone-journey-Triskele.png": "89ea55b45d70cce2",
+        "solar-nessus-reader-phone-journey-Torturers--Guild---Citadel.png": "ca7d394fcb149dee",
+        "solar-nessus-reader-phone-journey-Dorcas--Agia--Agilus---Thecla.png": "ba0a65dbb22d4db1",
+        "solar-nessus-reader-phone-journey-Dr--Talos-s-Traveling-Troupe.png": "bdc2562ce29ab411",
+        "solar-nessus-reader-phone-journey-Typhon-Era---Flooded-Nessus.png": "51022563fdd2a315"
+      }
+    }
+  ]
+}

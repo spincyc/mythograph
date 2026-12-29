@@ -16,14 +16,13 @@
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 10: THE CAT WITH THE RED-HOT TAIL",
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 11: SUMMONED",
     "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 12: DINNER ON AUK",
-    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 13: SILK FOR CALDÉ",
-    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 3: COMPANY"
+    "Gene Wolfe, Nightside the Long Sun (Tor Books, 1993), Chapter 13: SILK FOR CALDÉ"
   ],
   "routes": [
     {
       "name": "Patera Silk",
       "major": true,
-      "tint": "#a82924",
+      "tint": "#d43d35",
       "time": "Midday enlightenment through the first two days in Viron",
       "aliases": ["Augur Silk", "Silk"],
       "note": "Unbroken arc from Sun Street’s ball court through Blood’s villa burglary, Orchid’s exorcism, and Xiphias’s fencing hall.",
@@ -104,7 +103,7 @@
         {
           "id": "silk/ls1-auks-bolthole",
           "place": "Auk’s Bolthole",
-          "label": "Shrives Auk and calls Blood’s villa from",
+          "label": "Shrives Auk and calls Blood’s villa",
           "locator": "LS1 Ch. 3–4",
           "note": "Inside a boarded coiffeur shop with a talking cosmetic glass, Silk and Auk shrive each other and call Blood’s villa before setting off.",
           "refs": [2, 3],
@@ -142,7 +141,7 @@
           "place": "Sun Street",
           "label": "Encounters Mucor on tenement stair",
           "locator": "LS1 Ch. 9",
-          "note": "Visiting Blood-drained Teasel in a four-story tenement near Sun Street, Silk confronts disembodied Mucor speaking through her father Marten.",
+          "note": "Visiting blood-drained Teasel in a four-story tenement near Sun Street, Silk confronts disembodied Mucor speaking through her father Marten.",
           "refs": [8],
           "told": { "from": "nightside-the-long-sun/ch09" }
         },
@@ -196,7 +195,7 @@
     },
     {
       "name": "Oreb",
-      "tint": "#2d4c6e",
+      "tint": "#6496c8",
       "time": "Purchase in Viron Market through kitchen roosting",
       "aliases": ["Night Chough", "Good Bird"],
       "note": "From animal cage in the market to surviving sacrifice and guarding Silk’s kitchen larder.",
@@ -235,7 +234,7 @@
     },
     {
       "name": "Auk",
-      "tint": "#9a5926",
+      "tint": "#d98236",
       "time": "Nightside tavern pact through Master Xiphias’s hall",
       "aliases": ["Auk from the Cock"],
       "note": "Underworld thief who shrives Silk, rents and returns donkeys to guide him to Blood’s villa, helps carry Orpine’s body after the exorcism, and introduces fencing master Xiphias.",
@@ -304,7 +303,7 @@
     },
     {
       "name": "Maytera Marble",
-      "tint": "#2d6f62",
+      "tint": "#42a898",
       "time": "Schoolroom morning through funeral supply errands",
       "aliases": ["Magnesia", "Molybdenum"],
       "note": "Aged mechanical sibyl tending Sun Street’s schoolroom, garden confidences, and Orpine’s funeral arrangements.",
@@ -361,7 +360,7 @@
     },
     {
       "name": "Doctor Crane",
-      "tint": "#6b3b75",
+      "tint": "#a66cc2",
       "time": "Surgical pinning at Blood’s villa through secret spy dispatch",
       "aliases": ["Doc Crane", "Crane"],
       "note": "Trivigaunti intelligence agent posing as Blood’s physician while treating Silk’s broken ankle and shadowing Orchid’s house.",
@@ -409,7 +408,7 @@
     },
     {
       "name": "Blood",
-      "tint": "#7b242c",
+      "tint": "#c44552",
       "time": "Sun Street inspection through Orchid’s expulsion rite",
       "aliases": ["Jefe", "Bloody"],
       "note": "Wealthy underworld buyer of the Sun Street compound who turns Silk into his reluctant factor to raise money for him.",
@@ -448,33 +447,113 @@
     },
     {
       "name": "Chenille",
-      "tint": "#b5375c",
+      "tint": "#e05a84",
       "time": "Orchid’s upstairs corridor through the exorcism circuits",
       "aliases": ["Pretty Chenille", "Chen"],
       "note": "Crimson-haired courtesan who confesses to Silk in her cramped chamber and marches behind his cross around Lamp Street.",
       "refs": [9, 10, 11, 6],
-      "stops": ["Orchid’s Yellow House", "Sun Street Manteion"],
+      "stops": ["Orchid’s Yellow House", "Viron"],
       "visits": [
         {
           "id": "chenille/ls1-orchids-confession",
           "place": "Orchid’s Yellow House",
           "label": "Confesses to Silk before exorcism",
-          "locator": "LS1 Ch. 10–12",
-          "note": "Leading lame Silk down the musty gallery to her room, Chenille receives shriving and follows his triple circuit out Music Street.",
-          "refs": [9, 10, 11],
-          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch12" }
+          "locator": "LS1 Ch. 10–11",
+          "note": "Leading lame Silk down the gallery to her room at Orchid’s, Chenille confesses and receives shriving before the exorcism.",
+          "refs": [9, 10],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch11" }
         },
         {
           "id": "chenille/ls1-manteion",
-          "place": "Sun Street Manteion",
-          "label": "Seeks Silk at Sun Street",
-          "locator": "Ch. 7; Lake, Ch. 3",
-          "note": "Chenille brings her plea to Silk’s manteion, drawing the young augur deeper into Viron’s troubles.",
-          "refs": [6, 13],
-          "told": { "from": "nightside-the-long-sun/ch07", "through": "lake-of-the-long-sun/ch03" }
+          "place": "Viron",
+          "label": "Marches triple circuit round Orchid’s",
+          "locator": "LS1 Ch. 11–12",
+          "note": "Stepping onto Music and Lamp Streets for Silk’s triple exorcism circuit, Chenille returns inside the rear manteion and speaks her own name to banish the spirit.",
+          "refs": [10, 11],
+          "told": { "from": "nightside-the-long-sun/ch11", "through": "nightside-the-long-sun/ch12" }
         }
       ],
       "entity_id": "chenille"
+    },
+    {
+      "name": "Nightside: Ball Court to Blood’s Villa",
+      "major": true,
+      "tint": "#e29c3b",
+      "note": "Tracks Patera Silk’s opening day from his ball-court enlightenment through Blood’s Villa and Orchid’s Yellow House.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12],
+      "stops": ["Sun Street Manteion", "Blood’s Villa", "Orchid’s Yellow House"],
+      "visits": [
+        {
+          "id": "whorl-ls1/ballcourt",
+          "place": "Sun Street Manteion",
+          "label": "Enlightenment on Sun Street ball court",
+          "locator": "LS1 Ch. 1–3",
+          "note": "The Outsider enlightens Patera Silk and sets him to save his chapter.",
+          "refs": [0, 1, 2],
+          "told": { "from": "nightside-the-long-sun/ch01", "through": "nightside-the-long-sun/ch03" }
+        },
+        {
+          "id": "whorl-ls1/villa",
+          "place": "Blood’s Villa",
+          "label": "Night burglary at Blood’s Villa",
+          "locator": "LS1 Ch. 4–8",
+          "note": "Silk climbs into Blood’s hillside estate to negotiate the manteion deed.",
+          "refs": [3, 4, 5, 6, 7],
+          "told": { "from": "nightside-the-long-sun/ch04", "through": "nightside-the-long-sun/ch08" }
+        },
+        {
+          "id": "whorl-ls1/orchid",
+          "place": "Orchid’s Yellow House",
+          "label": "Kypris appears at Orchid’s house",
+          "locator": "LS1 Ch. 10–13",
+          "note": "At midday in Orchid’s Yellow House, Silk meets Chenille and sees Kypris in the parlor glass before rejoining Auk on Sun Street under the rising shade.",
+          "refs": [9, 10, 11, 12],
+          "told": { "from": "nightside-the-long-sun/ch10", "through": "nightside-the-long-sun/ch13" }
+        }
+      ]
+    },
+    {
+      "name": "Sun Street Chapter & Clergy",
+      "entity_id": "chapter",
+      "tint": "#c9463c",
+      "note": "Patera Silk, Oreb, Marble, Mint, Remora, and Quetzal from Sun Street to Mainframe and the lander bays.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "stops": [
+        "Sun Street Palaestra",
+        "Viron Market",
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "The Orilla",
+        "The Cock Tavern",
+        "Auk’s Bolthole",
+        "Blood’s Villa",
+        "Orchid’s Yellow House",
+        "Sun Street",
+        "Master Xiphias’s House",
+        "Sun Street Cenoby"
+      ],
+      "members": ["Patera Silk", "Oreb", "Maytera Marble"]
+    },
+    {
+      "name": "Auk, Blood’s Villa & Orchid’s Circle",
+      "entity_id": "the-flash",
+      "tint": "#d47c38",
+      "note": "Auk, Chenille, Hyacinth, Blood, and Mucor moving through the Orilla, Blood’s Villa, and sub-hull tunnels.",
+      "refs": [2, 3, 7, 11, 12, 0, 6, 9, 10],
+      "stops": [
+        "The Cock Tavern", "Auk’s Bolthole", "Blood’s Villa", "Viron", "Sun Street Manteion",
+        "Master Xiphias’s House", "Orchid’s Yellow House"
+      ],
+      "members": ["Auk", "Blood", "Chenille"]
+    },
+    {
+      "name": "Airships, Spies & Dormant Chems",
+      "entity_id": "horde-of-trivigaunte",
+      "tint": "#5c92ba",
+      "note": "Doctor Crane, Corporal Hammerstone, General Saba’s airship voyage to East Pole, and young Horn’s exodus.",
+      "refs": [6, 8, 9, 10, 11, 12],
+      "stops": ["Blood’s Villa", "Sun Street Manse", "Orchid’s Yellow House"],
+      "members": ["Doctor Crane"]
     }
   ]
 }

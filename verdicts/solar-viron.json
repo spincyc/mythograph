@@ -1,0 +1,458 @@
+{
+  "sheet": "solar-viron",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "d7a077d0b120399c",
+      "words": "422a99c7cc5c4d0e",
+      "maker": "Yara",
+      "judge": "Freya",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 5,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "Eleven triangular military tents inside a dashed oval labeled TRIVIGAUNTI CAMP in all-caps display type—and “Estimated quarters & camps” in the resting legend—bake an ephemeral Book 4 wartime encampment onto a reference-only city base map. It is also placed due east of Sun Street rather than northeast of Viron as stated in Exodus Ch. 14 (Exodus Ch. 14 reports the airship flew northeast from Viron to reach the camp). Remove the baked tents and “& camps” from the resting plate and key; if kept as an estimated route stop, mark it as a quiet estimated meadow site northeast of Viron.",
+          "where": "East margin ([1256, 434]) and resting cartouche legend",
+          "misleads": true
+        },
+        {
+          "what": "Six blocks of the Burned Quarter use dark cross-hatched civic fills—which the resting key defines as “Palaces, temples & civic halls”—and the southern block straddles right across the Orilla cliff hachures. In Exodus Ch. 16 and Return Ch. 10 this quarter burned during the Trivigaunti war rather than standing as a timeless civic-hall precinct. Clip all blocks inside the Orilla cliff rim and restyle them as ordinary estimated urban blocks.",
+          "where": "Southeast rim ([1041–1142, 511–617], The Orilla / Burned Quarter)",
+          "misleads": true
+        },
+        {
+          "what": "At zoomed reader and 390px phone scales, labels pile on top of buildings, markers, and one another: Master Xiphias’s House prints directly inside The Alambrera’s dark courtyard; Sun Street Cenoby overlaps Viron Market and crowds The Corn Exchange; Sun Street Eating House collides with Orchid’s Yellow House even in the resting 281% phone view; and at 413% zoom on Stop 1 of “Sun Street to Blood’s Villa & Orchid’s”, Manteion Garden & Grapevine Arbor, Ball Court, Orchid’s Abandoned Manteion, Sun Street Eating House, Sacred Window & Rear Sanctum, and Sun Street Palaestra crash into one another and the stop marker. Separate minZoom tiers, shorten or flip offsets away from buildings and route corridors, and verify at 250%–413% on a 390px viewport.",
+          "where": "Sun Street Quarter, Viron Market, and The Alambrera (desktop & 390px phone, 258%–413% zoom; tour “Sun Street to Blood’s Villa & Orchid’s” stop 1)",
+          "misleads": false
+        },
+        {
+          "what": "The resting label Pilgrims’ Way sits atop a green stippled grove far northwest of the dotted white-stone pilgrimage path curving from Limna to the Shrine of Scylla, making the grove read as Pilgrims’ Way—and in Ink style, where land.forests disappear without outlines, the label floats in empty white space. Move the label beside the dotted white-stone path itself and give forests a light stipple or contour in Ink.",
+          "where": "Southwest promontory ([426, 738] vs dotted path [566, 732]–[495, 818])",
+          "misleads": true
+        },
+        {
+          "what": "Passages between Blood’s Villa, Endroad, and Viron route straight through the octagonal Grand Manteion building and across the Palatine cliff hachures (visible on SilkHorn, SilkHorn’s Darkday Return, and “Darkday Return From Endroad to Grand Manteion”). Underground tunnel routes (Oreb’s tunnel glide from Scylla’s Western Cliff Cavern to The Alambrera) and Saba’s airship flight (Chenille from Viron to Lake Limna) are encoded as mode “river”, shooting straight arrows across city blocks, hills, and piers. Tour “Sun Street to Blood’s Villa & Orchid’s” stop 1→2 uses Blood’s aerial floater passage over Palatine Hill for Silk’s overland burglary. Route Blood’s Villa approaches along a road skirting the Palatine, use breaks for subterranean tunnels and mode “air” for airships, and give the LS1 tour a street/land passage.",
+          "where": "passages.json: Palatine / Blood’s Villa approach ([566, 230]), Scylla’s Western Cliff Cavern → The Alambrera, Viron → Lake Limna, Lake Limna → Sun Street, and tour “Sun Street to Blood’s Villa & Orchid’s” stop 1→2",
+          "misleads": true
+        },
+        {
+          "what": "Scylla’s Western Cliff Cavern sits steps away on the eastern cliff face of the Shrine of Scylla promontory facing Limna’s harbor bay, whereas Caldé Ch. 1 describes Dace’s boat sailing out of Limna for over a day and two nights to a western lake cliff inlet. Relocate it to the western shore or SW edge of the lake bay, clearly separated from the Shrine promontory.",
+          "where": "Lake Limna shoreline ([542, 864], east face of Shrine of Scylla promontory)",
+          "misleads": true
+        },
+        {
+          "what": "At rest, Grand Manteion, Caldé’s Palace, and Gold Street sit directly across Palatine cliff hachures, THE PALATINE bridges the Blood’s Villa gate road, and SUN STREET sits in the southern blocks below the avenue. In enlarged quarters, thin unclipped hairline streets slice diagonally straight across solid hatched urban blocks and Palatine terraces, and the tilted Sun Street Cenoby polygon overlaps the Manteion Garden wall. Nudge resting titles clear of hachures and roads, clip secondary paths to block edges, and separate the Cenoby footprint from the garden wall.",
+          "where": "Palatine Hill ([512, 206], [588, 180], [712, 212], [678, 374]), Sun Street ([868, 534]), Juzgado–Palatine and Sun Street–Orilla blocks",
+          "misleads": false
+        },
+        {
+          "what": "Several reader routes plot non-chronological mentions or dreams as physical travel: SilkHorn (and SilkHorn’s Darkday Return) begins at Viron (Ch. 4 remark) before Endroad (Ch. 1) and bounces back to Viron in Ch. 8 for a memory/vision of Nettle’s dying grandmother while staying at Blood’s Villa; Patera Silk in Caldé starts at Limna/Lake Limna from Quetzal’s Ch. 1 report of Lake; Hound opens with a Ch. 10 backstory trip. Sixteen character journeys (including protagonist SilkHorn) lack route notes, all 15 Silk stops in Exodus append an erroneous “; Exodus, Ch. 1” locator, and dozens of LS2–SS3 visit cards leak raw truncated or garbled templates (“SilkHorn at To Scylla’s fountain”, “... alongside the.”, “To Caldé’s Palace in Old Viron by”). Coordinate a source cleanup pass on solar-cycle/itineraries.json and add one sentence in geography.note explaining that the map follows Long Sun (Lake Limna south of Viron) over Horn’s reversed recollection in On Blue’s Waters Ch. 14.",
+          "where": "ls2-lake.json, ls3-calde.json, ls4-exodus.json, ss3-return.json (sourced from sources/solar-cycle/itineraries.json) and geography.json note",
+          "misleads": true
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-viron-parchment.png": "0873628b85a1833f",
+        "solar-viron-parchment-nw.png": "70fdbc7baaa8b2ab",
+        "solar-viron-parchment-ne.png": "c3970ff5089aafc0",
+        "solar-viron-parchment-sw.png": "c3cd9104ff4653e8",
+        "solar-viron-parchment-se.png": "4c453379c3ba834a",
+        "solar-viron-parchment-crop-720-380-440-260.png": "0d23978b8c7bed72",
+        "solar-viron-parchment-crop-260-30-560-380.png": "ef336dbdceb375b5",
+        "solar-viron-parchment-crop-340-640-480-300.png": "6f0dc5e7c2dc0a65",
+        "solar-viron-relief.png": "7db378e1a8385ffd",
+        "solar-viron-relief-crop-720-380-440-260.png": "cd0858f0e029f6f9",
+        "solar-viron-relief-crop-260-30-560-380.png": "f6e00dc6a4e9b552",
+        "solar-viron-relief-crop-340-640-480-300.png": "c8d706fbde493b60",
+        "solar-viron-ink.png": "88d5fa15bcb8324b",
+        "solar-viron-ink-crop-720-380-440-260.png": "c8ae1ddcc469b390",
+        "solar-viron-ink-crop-260-30-560-380.png": "22a5cab9f9b1aab5",
+        "solar-viron-ink-crop-340-640-480-300.png": "0972dc79ed7eeb0f",
+        "solar-viron-reader-desktop.png": "2ac58928bb2814ff",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-1.png": "e61be0bcbf87ba70",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-2.png": "1034eaa9a2972e28",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-3.png": "84a9a2d3d6e625ae",
+        "solar-viron-reader-desktop-journey-Road-to-Limna---Shrine-of-Scylla-1.png": "5103b7a12173f7b1",
+        "solar-viron-reader-desktop-journey-Road-to-Limna---Shrine-of-Scylla-2.png": "93039085c5a333c2",
+        "solar-viron-reader-desktop-journey-Cage-Street--the-Alambrera---Palatine-Hill-1.png": "8c99e8917edee8e7",
+        "solar-viron-reader-desktop-journey-Cage-Street--the-Alambrera---Palatine-Hill-2.png": "02b83529b86880ac",
+        "solar-viron-reader-desktop-journey-The-Alameda--Juzgado---Evacuation-1.png": "d89dbf08d8780bf8",
+        "solar-viron-reader-desktop-journey-The-Alameda--Juzgado---Evacuation-2.png": "8d270d897aa71793",
+        "solar-viron-reader-desktop-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-1.png": "6e6fe3f2b1efa794",
+        "solar-viron-reader-desktop-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-2.png": "6d75135fd39a116e",
+        "solar-viron-reader-desktop-journey-Patera-Silk.png": "0f74a415766320b4",
+        "solar-viron-reader-desktop-journey-Sun-Street-Chapter---Clergy.png": "a3a830d3af63cdc0",
+        "solar-viron-reader-desktop-journey-Orchid-s-House---Auk-s-Flash.png": "b52d01bfbe353c83",
+        "solar-viron-reader-desktop-journey-Blood-s-Villa--Civil-Guard---Trivigaunte.png": "258376c5329b6f94",
+        "solar-viron-reader-desktop-journey-SilkHorn-s-Darkday-Return.png": "78d166a1bbd69629",
+        "solar-viron-reader-phone.png": "33ddd5cd7817ca39",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-1.png": "65b5cf884fa42941",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-2.png": "bec4426a81fcc825",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-3.png": "5f27dce071f93e51",
+        "solar-viron-reader-phone-journey-Road-to-Limna---Shrine-of-Scylla-1.png": "a0a04b79ce8e3f1f",
+        "solar-viron-reader-phone-journey-Road-to-Limna---Shrine-of-Scylla-2.png": "322c70e7df779080",
+        "solar-viron-reader-phone-journey-Cage-Street--the-Alambrera---Palatine-Hill-1.png": "ce8e7175a40dd69f",
+        "solar-viron-reader-phone-journey-Cage-Street--the-Alambrera---Palatine-Hill-2.png": "8bc4466b7657a31b",
+        "solar-viron-reader-phone-journey-The-Alameda--Juzgado---Evacuation-1.png": "806954494faa2c00",
+        "solar-viron-reader-phone-journey-The-Alameda--Juzgado---Evacuation-2.png": "11dd24db0fbfb09a",
+        "solar-viron-reader-phone-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-1.png": "c0cdfaa0a5275c0d",
+        "solar-viron-reader-phone-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-2.png": "bd119e563d43642d",
+        "solar-viron-reader-phone-journey-Patera-Silk.png": "b3a0898570c1594a",
+        "solar-viron-reader-phone-journey-Sun-Street-Chapter---Clergy.png": "f9dce5deb8883971",
+        "solar-viron-reader-phone-journey-Orchid-s-House---Auk-s-Flash.png": "6eddd859cf7a7a6a",
+        "solar-viron-reader-phone-journey-Blood-s-Villa--Civil-Guard---Trivigaunte.png": "5200950f1f07a4f5",
+        "solar-viron-reader-phone-journey-SilkHorn-s-Darkday-Return.png": "ed45122041c9ab2d"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "a7de0ee4e756136a",
+      "words": "e42fe7babd61d416",
+      "maker": "Yara",
+      "judge": "Wyatt",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Eleven triangular military tents inside a dashed oval labeled TRIVIGAUNTI CAMP in all-caps display type—and “Estimated quarters & camps” in the resting legend—bake an ephemeral Book 4 wartime encampment onto a reference-only city base map. It is also placed due east of Sun Street rather than northeast of Viron as stated in Exodus Ch. 14 (Exodus Ch. 14 reports the airship flew northeast from Viron to reach the camp). Remove the baked tents and “& camps” from the resting plate and key; if kept as an estimated route stop, mark it as a quiet estimated meadow site northeast of Viron.",
+          "now": "Fixed. All eleven tents and the all-caps camp callout are gone from the resting plate; the Survey Key now reads “Estimated precincts & works”, and Trivigaunti Camp sits as a quiet zoom-only estimated meadow point northeast of Viron ([1228, 148])."
+        },
+        {
+          "fault": "Six blocks of the Burned Quarter use dark cross-hatched civic fills—which the resting key defines as “Palaces, temples & civic halls”—and the southern block straddles right across the Orilla cliff hachures. In Exodus Ch. 16 and Return Ch. 10 this quarter burned during the Trivigaunti war rather than standing as a timeless civic-hall precinct. Clip all blocks inside the Orilla cliff rim and restyle them as ordinary estimated urban blocks.",
+          "now": "Fixed. Burned Quarter blocks now use ordinary engraved urban-quarter diagonal hatching and are clipped cleanly north of the Orilla cliff hachures inside a quiet dashed estimate ring."
+        },
+        {
+          "fault": "At zoomed reader and 390px phone scales, labels pile on top of buildings, markers, and one another: Master Xiphias’s House prints directly inside The Alambrera’s dark courtyard; Sun Street Cenoby overlaps Viron Market and crowds The Corn Exchange; Sun Street Eating House collides with Orchid’s Yellow House even in the resting 281% phone view; and at 413% zoom on Stop 1 of “Sun Street to Blood’s Villa & Orchid’s”, Manteion Garden & Grapevine Arbor, Ball Court, Orchid’s Abandoned Manteion, Sun Street Eating House, Sacred Window & Rear Sanctum, and Sun Street Palaestra crash into one another and the stop marker. Separate minZoom tiers, shorten or flip offsets away from buildings and route corridors, and verify at 250%–413% on a 390px viewport.",
+          "now": "Fixed. Verified on desktop and 390px phone from 258% to 413%: Master Xiphias’s House sits cleanly below its hall off the Alambrera; Sun Street Cenoby clears Viron Market and the garden wall; Sun Street Eating House clears Orchid’s Yellow House; and Tour #1 Stop 1 at 413% phone zoom has zero label collisions."
+        },
+        {
+          "fault": "The resting label Pilgrims’ Way sits atop a green stippled grove far northwest of the dotted white-stone pilgrimage path curving from Limna to the Shrine of Scylla, making the grove read as Pilgrims’ Way—and in Ink style, where land.forests disappear without outlines, the label floats in empty white space. Move the label beside the dotted white-stone path itself and give forests a light stipple or contour in Ink.",
+          "now": "Fixed. Pilgrims’ Way now sits cleanly beside the dotted lakeside path in all three styles, and woodlands carry engraved outlines and stippling in Ink, Parchment, and Relief."
+        },
+        {
+          "fault": "Passages between Blood’s Villa, Endroad, and Viron route straight through the octagonal Grand Manteion building and across the Palatine cliff hachures (visible on SilkHorn, SilkHorn’s Darkday Return, and “Darkday Return From Endroad to Grand Manteion”). Underground tunnel routes (Oreb’s tunnel glide from Scylla’s Western Cliff Cavern to The Alambrera) and Saba’s airship flight (Chenille from Viron to Lake Limna) are encoded as mode “river”, shooting straight arrows across city blocks, hills, and piers. Tour “Sun Street to Blood’s Villa & Orchid’s” stop 1→2 uses Blood’s aerial floater passage over Palatine Hill for Silk’s overland burglary. Route Blood’s Villa approaches along a road skirting the Palatine, use breaks for subterranean tunnels and mode “air” for airships, and give the LS1 tour a street/land passage.",
+          "now": "Fixed. Palatine approaches skirt around the Grand Manteion octagon; all six mode “river” passages stay strictly on Lake Limna; subterranean tunnels use break passages; airship and floater legs use mode “air”; and Tour #1 stop 1→2 follows dry streets around the eastern flank of the Palatine."
+        },
+        {
+          "fault": "Scylla’s Western Cliff Cavern sits steps away on the eastern cliff face of the Shrine of Scylla promontory facing Limna’s harbor bay, whereas Caldé Ch. 1 describes Dace’s boat sailing out of Limna for over a day and two nights to a western lake cliff inlet. Relocate it to the western shore or SW edge of the lake bay, clearly separated from the Shrine promontory.",
+          "now": "Fixed. Scylla’s Western Cliff Cavern now sits on the western lake cliff face ([274, 766]) west of the grove and well separated from the Shrine of Scylla promontory, reached by a curving lake passage around the cape."
+        },
+        {
+          "fault": "At rest, Grand Manteion, Caldé’s Palace, and Gold Street sit directly across Palatine cliff hachures, THE PALATINE bridges the Blood’s Villa gate road, and SUN STREET sits in the southern blocks below the avenue. In enlarged quarters, thin unclipped hairline streets slice diagonally straight across solid hatched urban blocks and Palatine terraces, and the tilted Sun Street Cenoby polygon overlaps the Manteion Garden wall. Nudge resting titles clear of hachures and roads, clip secondary paths to block edges, and separate the Cenoby footprint from the garden wall.",
+          "now": "Mostly fixed. Resting Palatine titles (THE PALATINE, Prolocutor’s Palace, Grand Manteion, Caldé’s Palace, Gold Street) are clear of hachures and roads, and Sun Street Cenoby is cleanly separated from the Manteion Garden wall. A few secondary roads in land.json still cross hatched urban blocks at enlarged crop magnification (noted below as non-blocking polish)."
+        },
+        {
+          "fault": "Several reader routes plot non-chronological mentions or dreams as physical travel: SilkHorn (and SilkHorn’s Darkday Return) begins at Viron (Ch. 4 remark) before Endroad (Ch. 1) and bounces back to Viron in Ch. 8 for a memory/vision of Nettle’s dying grandmother while staying at Blood’s Villa; Patera Silk in Caldé starts at Limna/Lake Limna from Quetzal’s Ch. 1 report of Lake; Hound opens with a Ch. 10 backstory trip. Sixteen character journeys (including protagonist SilkHorn) lack route notes, all 15 Silk stops in Exodus append an erroneous “; Exodus, Ch. 1” locator, and dozens of LS2–SS3 visit cards leak raw truncated or garbled templates (“SilkHorn at To Scylla’s fountain”, “... alongside the.”, “To Caldé’s Palace in Old Viron by”). Coordinate a source cleanup pass on solar-cycle/itineraries.json and add one sentence in geography.note explaining that the map follows Long Sun (Lake Limna south of Viron) over Horn’s reversed recollection in On Blue’s Waters Ch. 14.",
+          "now": "Partially fixed. All routes now carry authored route notes, SilkHorn starts at Ch. 1 Endroad without the Ch. 8 memory bounce, Hound starts at Ch. 4 Endroad, the erroneous “; Exodus, Ch. 1” suffixes and truncated strings are gone, and geography.json note cleanly discloses the On Blue’s Waters Ch. 14 compass reversal. However, chronological reversals and secondhand-report loops remain in Caldé (Oreb, Patera Incus, Patera Silk), Exodus (Corporal Hammerstone, Generalissimo Siyuf), and Return (Pig), and 116 of 340 visit cards across LS2–SS3 still emit raw mechanical templates or Title Case heading stubs from sources/solar-cycle/itineraries.json."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Several character itineraries from sources/solar-cycle/itineraries.json still plot reversed chronology, false round trips, or secondhand/predicted locations as physical travel: in Caldé, Oreb (stops 1→2→3) and Patera Incus (stops 3→4→5→6→7→8→9) place the mid-lake storm on Lake Limna before departing Limna harbor (drawing a backward hairpin loop on the lake) and bounce Incus three times between Scylla’s Western Cliff Cavern and open Lake Limna during one quay scene, while Patera Silk still opens at Lake Limna from Dace’s Ch. 1 report of Lake Ch. 13; in Exodus, Corporal Hammerstone (stops 1→2→3→4) plots Auk’s Ch. 3 retrospective mention as a round trip Auk’s Bolthole → The Alambrera (mislabeled “Crowds Press Auk at the Orilla Shop.”) → The Orilla → Auk’s Bolthole, and Generalissimo Siyuf opens in Viron at Ch. 2 from Hossaan’s prediction that she will arrive in three days; in Return, Pig Stop 1 (Endroad, Ch. 4 p. 82) is labeled “Hound and Pig Unmask Sleeping Silk.” before Stop 2 Great Pas’s Godling Bridge (Ch. 2) and Stop 3 entering Endroad (Ch. 4 p. 68), misrepresenting Pig’s pre-Ch. 2 visit to Silk’s empty country manse as the Ch. 4 unmasking with Hound. Reorder and prune these stops in sources/solar-cycle/itineraries.json and rebuild the sheet’s book files.",
+          "where": "ls3-calde.json (Patera Silk stop 1, Oreb stops 1–3, Patera Incus stops 3–9), ls4-exodus.json (Corporal Hammerstone stops 1–4, Generalissimo Siyuf stop 1), ss3-return.json (Pig stops 1–3), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Across LS2–SS3, 116 of 340 visit cards still carry raw mechanical templates (“Patera Silk at Sun Street during marble’s black lamb, gunfire, and silk’s return.”, 24 stops in ls3-calde; “Oreb at Viron: Silk’s Litter Ride Through Viron.”, 56 stops in ls4-exodus) or bare Title Case heading stubs (“Bleeding Beside a Coffin Into Pitch Night.” on SilkHorn Stop 1, “Floater Ride Across Viron.”, and all four stops of Caldé Bison in ss3-return), plus 4 missing trailing periods and 2 lowercase starts. Replace these in sources/solar-cycle/itineraries.json with concise present-tense scene prose matching the clean ls1-nightside.json standard, then close via a short --words round (the picture itself passes).",
+          "where": "ls2-lake.json (4/41 visits), ls3-calde.json (26/80), ls4-exodus.json (61/99), ss3-return.json (25/71), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": false
+        },
+        {
+          "what": "Minor non-blocking craft polish on the accepted resting plate: a few secondary land.roads hairlines (northeast of Sun Street Palaestra, diagonally across the Burned Quarter from Auk’s Bolthole, southeast of The Alambrera, and south of The Corn Exchange) still slice through hatched urban blocks in enlarged crops, and in the northeast meadow two dashed tracks converge at a sharp elbow on empty ground at 1× rest because Trivigaunti Camp appears only on zoom.",
+          "where": "Enlarged crops of Sun Street Quarter ([936,476]–[1114,534]), Alambrera/Market ([476,468]–[736,452]), and NE meadow ([1228,148])",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "solar-viron-parchment.png": "6ed7d5970b4d4792",
+        "solar-viron-parchment-nw.png": "850553a28dea3f9a",
+        "solar-viron-parchment-ne.png": "5176de070bf32ae7",
+        "solar-viron-parchment-sw.png": "955c8a4c75c14e02",
+        "solar-viron-parchment-se.png": "fe0495e553a37e10",
+        "solar-viron-parchment-crop-720-380-460-260.png": "063b3aeae0b6448f",
+        "solar-viron-parchment-crop-260-30-560-380.png": "b77e977b774fa9f4",
+        "solar-viron-parchment-crop-200-640-620-310.png": "2addbfe1600f7edb",
+        "solar-viron-parchment-crop-360-380-380-200.png": "73c0d3747cc3c429",
+        "solar-viron-relief.png": "4e81eae74647bf7f",
+        "solar-viron-relief-crop-720-380-460-260.png": "8646e4aec88dd8c0",
+        "solar-viron-relief-crop-260-30-560-380.png": "e3896190d0c80814",
+        "solar-viron-relief-crop-200-640-620-310.png": "2cfbad88f2c4551b",
+        "solar-viron-relief-crop-360-380-380-200.png": "66740bc24f78c935",
+        "solar-viron-ink.png": "c99efa8fd0946695",
+        "solar-viron-ink-crop-720-380-460-260.png": "2641949285660144",
+        "solar-viron-ink-crop-260-30-560-380.png": "62d60e6615f1bac9",
+        "solar-viron-ink-crop-200-640-620-310.png": "009a2beef1b59168",
+        "solar-viron-ink-crop-360-380-380-200.png": "cd2ffa0d558be794",
+        "solar-viron-reader-desktop.png": "208215e0f1678ddd",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-1.png": "07b3d59356b10a91",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-2.png": "b351ae3ebdf81244",
+        "solar-viron-reader-desktop-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-3.png": "e4539b606db74a31",
+        "solar-viron-reader-desktop-journey-Road-to-Limna---Shrine-of-Scylla-1.png": "f3a41e05a518c0ae",
+        "solar-viron-reader-desktop-journey-Road-to-Limna---Shrine-of-Scylla-2.png": "07f3ea955a39cc40",
+        "solar-viron-reader-desktop-journey-Cage-Street--the-Alambrera---Palatine-Hill-1.png": "08cac7d14ec1f329",
+        "solar-viron-reader-desktop-journey-Cage-Street--the-Alambrera---Palatine-Hill-2.png": "5b69c59a6f96beaf",
+        "solar-viron-reader-desktop-journey-The-Alameda--Juzgado---Evacuation-1.png": "9d2cb61a268eda7d",
+        "solar-viron-reader-desktop-journey-The-Alameda--Juzgado---Evacuation-2.png": "cfd5d9faea7a0962",
+        "solar-viron-reader-desktop-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-1.png": "c71e2f5e85b8fa14",
+        "solar-viron-reader-desktop-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-2.png": "d0b278584ab80bde",
+        "solar-viron-reader-desktop-journey-Sun-Street-Chapter---Clergy.png": "3f785b9ad0df804e",
+        "solar-viron-reader-desktop-journey-Orchid-s-House---Auk-s-Flash.png": "0cc9bdd95a4b2857",
+        "solar-viron-reader-desktop-journey-Blood-s-Villa--Civil-Guard---Trivigaunte.png": "30ae65f7f73d6733",
+        "solar-viron-reader-desktop-journey-SilkHorn-s-Darkday-Return.png": "9504a3c3cca315e0",
+        "solar-viron-reader-desktop-journey-Patera-Silk.png": "337eb38543242718",
+        "solar-viron-reader-desktop-journey-SilkHorn.png": "0a3a66157edface5",
+        "solar-viron-reader-desktop-visit-oreb-ch01-scyllas-cliff-cavern.png": "e396e89f6e72fa01",
+        "solar-viron-reader-desktop-visit-chenille-ch14-viron.png": "495aa19e509c7834",
+        "solar-viron-reader-desktop-place-master-xiphias-house.png": "b4043cf017b569f8",
+        "solar-viron-reader-desktop-place-scyllas-cliff-cavern.png": "449f4c7d88ad5406",
+        "solar-viron-reader-phone.png": "07943335f36f456c",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-1.png": "c2479a622bbae5ff",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-2.png": "b22fca2ca299560e",
+        "solar-viron-reader-phone-journey-Sun-Street-to-Blood-s-Villa---Orchid-s-3.png": "16146c7781b67996",
+        "solar-viron-reader-phone-journey-Road-to-Limna---Shrine-of-Scylla-1.png": "98c9ee8e89764183",
+        "solar-viron-reader-phone-journey-Road-to-Limna---Shrine-of-Scylla-2.png": "6336ec856c2f623b",
+        "solar-viron-reader-phone-journey-Cage-Street--the-Alambrera---Palatine-Hill-1.png": "027964b5df0df274",
+        "solar-viron-reader-phone-journey-Cage-Street--the-Alambrera---Palatine-Hill-2.png": "dc62f5e53c79a2f8",
+        "solar-viron-reader-phone-journey-The-Alameda--Juzgado---Evacuation-1.png": "c3db93e1e8561ed5",
+        "solar-viron-reader-phone-journey-The-Alameda--Juzgado---Evacuation-2.png": "b52c659c94f54973",
+        "solar-viron-reader-phone-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-1.png": "6d36ec4c67fdc8a5",
+        "solar-viron-reader-phone-journey-Darkday-Return-From-Endroad-to-Grand-Manteion-2.png": "e71979ee59c08c1c",
+        "solar-viron-reader-phone-journey-Sun-Street-Chapter---Clergy.png": "2da058020db0835d",
+        "solar-viron-reader-phone-journey-Orchid-s-House---Auk-s-Flash.png": "ac8a15fda232cfe8",
+        "solar-viron-reader-phone-journey-Blood-s-Villa--Civil-Guard---Trivigaunte.png": "d0477c4ed091624d",
+        "solar-viron-reader-phone-journey-SilkHorn-s-Darkday-Return.png": "570bccd16a974b28",
+        "solar-viron-reader-phone-journey-Patera-Silk.png": "7872623ebc895ba3",
+        "solar-viron-reader-phone-journey-SilkHorn.png": "4b3ed0a09565ff31",
+        "solar-viron-reader-phone-visit-oreb-ch01-scyllas-cliff-cavern.png": "05850becb4ad2c77",
+        "solar-viron-reader-phone-visit-chenille-ch14-viron.png": "96ce863360dbc310",
+        "solar-viron-reader-phone-place-master-xiphias-house.png": "274e9ebd946d82e8",
+        "solar-viron-reader-phone-place-scyllas-cliff-cavern.png": "f21cb9c1b99f1c33"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "a7de0ee4e756136a",
+      "words": "5ec06b7681a1a8d6",
+      "maker": "Mara",
+      "judge": "Silas",
+      "read": "Read all 5 book JSON files (ls1-nightside.json, ls2-lake.json, ls3-calde.json, ls4-exodus.json, ss3-return.json — 52 routes, 328 visits), places.json (55 notes), geography.json, and matching records in sources/solar-cycle/itineraries.json; verified picture hash unchanged (a7de0ee4e756136a), ran check.js, review.js --all (0 fixes), and check_leakage.py (0 leaks); rendered live reader sanity screenshots for calde oreb, patera-incus, hyacinth, lake captain-serval, exodus corporal-hammerstone, hyacinth, and return pig and calde-bison; and spot-checked 20+ visits directly against Lake, Caldé, Exodus, and Return via search_book.py.",
+      "answered": [
+        {
+          "fault": "Several character itineraries from sources/solar-cycle/itineraries.json still plot reversed chronology, false round trips, or secondhand/predicted locations as physical travel: in Caldé, Oreb (stops 1→2→3) and Patera Incus (stops 3→4→5→6→7→8→9) place the mid-lake storm on Lake Limna before departing Limna harbor (drawing a backward hairpin loop on the lake) and bounce Incus three times between Scylla’s Western Cliff Cavern and open Lake Limna during one quay scene, while Patera Silk still opens at Lake Limna from Dace’s Ch. 1 report of Lake Ch. 13; in Exodus, Corporal Hammerstone (stops 1→2→3→4) plots Auk’s Ch. 3 retrospective mention as a round trip Auk’s Bolthole → The Alambrera (mislabeled “Crowds Press Auk at the Orilla Shop.”) → The Orilla → Auk’s Bolthole, and Generalissimo Siyuf opens in Viron at Ch. 2 from Hossaan’s prediction that she will arrive in three days; in Return, Pig Stop 1 (Endroad, Ch. 4 p. 82) is labeled “Hound and Pig Unmask Sleeping Silk.” before Stop 2 Great Pas’s Godling Bridge (Ch. 2) and Stop 3 entering Endroad (Ch. 4 p. 68), misrepresenting Pig’s pre-Ch. 2 visit to Silk’s empty country manse as the Ch. 4 unmasking with Hound. Reorder and prune these stops in sources/solar-cycle/itineraries.json and rebuild the sheet’s book files.",
+          "now": "Fixed for all six named routes: verified in JSON, primary texts, and live reader screenshots that calde oreb runs linearly Limna → Lake Limna → Scylla’s Western Cliff Cavern; calde patera-incus runs linearly Viron → Limna → Lake Limna → Scylla’s Western Cliff Cavern → The Alambrera → Blood’s Villa with no backward loop or 3× bounce; calde patera-silk opens at Sun Street (Ch. 2) with no Lake Limna stop; exodus corporal-hammerstone opens cleanly at Auk’s Bolthole with no retrospective Alambrera/Orilla round trip; exodus generalissimo-siyuf opens at The Alameda (Ch. 4) with no Ch. 2 prediction; and return pig runs strictly chronologically Endroad (Ch. 2) → Great Pas’s Godling Bridge (Ch. 2) → Endroad (Ch. 4). However, a fresh full-sheet audit caught three additional misleading phantom-trip or prior-volume-recollection stops on other routes (Captain Serval in ls2-lake; Hyacinth in ls3-calde and ls4-exodus), recorded below."
+        },
+        {
+          "fault": "Across LS2–SS3, 116 of 340 visit cards still carry raw mechanical templates (“Patera Silk at Sun Street during marble’s black lamb, gunfire, and silk’s return.”, 24 stops in ls3-calde; “Oreb at Viron: Silk’s Litter Ride Through Viron.”, 56 stops in ls4-exodus) or bare Title Case heading stubs (“Bleeding Beside a Coffin Into Pitch Night.” on SilkHorn Stop 1, “Floater Ride Across Viron.”, and all four stops of Caldé Bison in ss3-return), plus 4 missing trailing periods and 2 lowercase starts. Replace these in sources/solar-cycle/itineraries.json with concise present-tense scene prose matching the clean ls1-nightside.json standard, then close via a short --words round (the picture itself passes).",
+          "now": "Fixed. All 328 visits across ls1-nightside through ss3-return now carry clean, original present-tense scene prose with zero mechanical “<Name> at <Place> during/colon” templates, zero bare Title Case heading stubs (verified SilkHorn Stop 1, Caldé Bison Stops 1–4, etc.), zero missing trailing periods, zero lowercase starts, and zero verbatim copyright overlap (check_leakage.py passed)."
+        },
+        {
+          "fault": "Minor non-blocking craft polish on the accepted resting plate: a few secondary land.roads hairlines (northeast of Sun Street Palaestra, diagonally across the Burned Quarter from Auk’s Bolthole, southeast of The Alambrera, and south of The Corn Exchange) still slice through hatched urban blocks in enlarged crops, and in the northeast meadow two dashed tracks converge at a sharp elbow on empty ground at 1× rest because Trivigaunti Camp appears only on zoom.",
+          "now": "Unchanged by design in this words-only round; resting picture hash a7de0ee4e756136a is unchanged from Round 2 (accepted at mean 7.75)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In ls2-lake.json, major route Captain Serval places Stop 5 (captain-serval/ch13-viron, “Plans the staged arrest escort back to Viron to protect Silk from hostile Ayuntamiento detachments.”) at central Viron between Stop 4 (The Rusty Lantern, 3:45 AM in Limna) and Stop 6 (Limna, pre-dawn departure onto the Viron road), drawing a phantom round trip all the way from Limna harbor into central Viron and back to Limna before dawn. In Lake of the Long Sun, Ch. 13 ¶185–235, Serval never leaves the Rusty Lantern for Viron before shadeup — he plans the escort inside Silk’s third-floor room. Prune Stop 5 or merge it into Stop 4 (The Rusty Lantern) in sources/solar-cycle/itineraries.json.",
+          "where": "ls2-lake.json (Captain Serval Stop 5: captain-serval/ch13-viron), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "In ls3-calde.json, Hyacinth Stop 4 (hyacinth/ch09-bloods-black-civilian-floater, “Sent away by Oosik outside Ermine’s, Hyacinth pays Willet to drive Blood’s black civilian floater through the mounted officers up to Silk’s departing parade floater.”) is mapped to Blood’s Villa between Stop 3 (Ermine’s) and Stop 5 (Ermine’s), drawing a phantom loop out to Blood’s Villa and back to Ermine’s solely because the floater belonged to Blood. In Caldé of the Long Sun, Ch. 9 ¶29–34, the entire sequence occurs right outside Ermine’s on the Palatine. Remap this stop to Ermine’s (or merge it into Stop 5) in sources/solar-cycle/itineraries.json.",
+          "where": "ls3-calde.json (Hyacinth Stop 4: hyacinth/ch09-bloods-black-civilian-floater), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "In ls4-exodus.json, Hyacinth opens with Stops 1–2 (hyacinth/ch11-bloods-villa at Blood’s Villa, LS4 Ch. 11, and hyacinth/ch02-ermines at Ermine’s, LS4 Ch. 2), both secondhand recollections of her Caldé Ch. 7 drive from Blood’s Villa to Ermine’s a week before Exodus begins, drawing a direct Blood’s Villa → Ermine’s → Auk’s Bolthole leg at the start of Exodus that omits the Alambrera crash and tunnels and misstates prior-volume backstory as Exodus travel. Prune Stops 1–2 in sources/solar-cycle/itineraries.json so Hyacinth’s Exodus route begins at Auk’s Bolthole (LS4 Ch. 3).",
+          "where": "ls4-exodus.json (Hyacinth Stops 1–2: hyacinth/ch11-bloods-villa, hyacinth/ch02-ermines), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Minor non-blocking polish: in ls4-exodus.json, Oreb Stop 8 (oreb/ch02-silks-curtained-litter-2, “Slips past the curtain of Silk’s halted litter outside Sun Street to fly straight to his old kitchen larder.”) duplicates Stop 7 (Manteion Garden & Grapevine Arbor) and pins it to generic central Viron, yanking Oreb across town between the garden gate and Sun Street Manse; and Patera Silk Stop 6 carries locator “LS4 Ch. 5, 9–10” after Stop 5 (“LS4 Ch. 7”) because it bundles Ch. 5 monitor playback with the Ch. 9–10 dinner.",
+          "where": "ls4-exodus.json (Oreb Stop 8, Patera Silk Stop 6)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 4,
+      "picture": "a7de0ee4e756136a",
+      "words": "5dbf2981f554fa4e",
+      "maker": "Fletcher",
+      "judge": "Darius",
+      "read": "Verified unchanged Round 2 picture hash (a7de0ee4e756136a), ran check.js, review.js --all (0 fixes), check-sources.js --group solar-cycle --no-generate (0 errors, 0 warnings), and check_leakage.py (0 leaks); audited all 5 book JSON files (ls1-nightside.json, ls2-lake.json, ls3-calde.json, ls4-exodus.json, ss3-return.json — 52 routes, 322 visits, all route summaries and tour cards), places.json (55 notes), passages.json (161 passages), and geography.json note; and spot-checked visits, route summaries, and tour notes directly against Nightside, Lake, Caldé, Exodus, and Return via search_book.py.",
+      "answered": [
+        {
+          "fault": "In ls2-lake.json, major route Captain Serval places Stop 5 (captain-serval/ch13-viron, “Plans the staged arrest escort back to Viron to protect Silk from hostile Ayuntamiento detachments.”) at central Viron between Stop 4 (The Rusty Lantern, 3:45 AM in Limna) and Stop 6 (Limna, pre-dawn departure onto the Viron road), drawing a phantom round trip all the way from Limna harbor into central Viron and back to Limna before dawn. In Lake of the Long Sun, Ch. 13 ¶185–235, Serval never leaves the Rusty Lantern for Viron before shadeup — he plans the escort inside Silk’s third-floor room. Prune Stop 5 or merge it into Stop 4 (The Rusty Lantern) in sources/solar-cycle/itineraries.json.",
+          "now": "Fixed. captain-serval/ch13-viron is removed; planning the staged arrest escort is folded cleanly into Stop 4 (The Rusty Lantern, Lake, Ch. 13), which proceeds directly to Stop 5 (Limna) at shadeup. Verified against Lake Ch. 13 ¶185–245."
+        },
+        {
+          "fault": "In ls3-calde.json, Hyacinth Stop 4 (hyacinth/ch09-bloods-black-civilian-floater, “Sent away by Oosik outside Ermine’s, Hyacinth pays Willet to drive Blood’s black civilian floater through the mounted officers up to Silk’s departing parade floater.”) is mapped to Blood’s Villa between Stop 3 (Ermine’s) and Stop 5 (Ermine’s), drawing a phantom loop out to Blood’s Villa and back to Ermine’s solely because the floater belonged to Blood. In Caldé of the Long Sun, Ch. 9 ¶29–34, the entire sequence occurs right outside Ermine’s on the Palatine. Remap this stop to Ermine’s (or merge it into Stop 5) in sources/solar-cycle/itineraries.json.",
+          "now": "Fixed. The phantom Blood’s Villa detour stop is removed; Hyacinth progresses cleanly from Blood’s Villa to Ermine’s Glasshouse & Mirror Pool, Ermine’s, Viron (aboard Silk’s parade floater), and The Alambrera. Verified against Caldé Ch. 9 ¶29–41."
+        },
+        {
+          "fault": "In ls4-exodus.json, Hyacinth opens with Stops 1–2 (hyacinth/ch11-bloods-villa at Blood’s Villa, LS4 Ch. 11, and hyacinth/ch02-ermines at Ermine’s, LS4 Ch. 2), both secondhand recollections of her Caldé Ch. 7 drive from Blood’s Villa to Ermine’s a week before Exodus begins, drawing a direct Blood’s Villa → Ermine’s → Auk’s Bolthole leg at the start of Exodus that omits the Alambrera crash and tunnels and misstates prior-volume backstory as Exodus travel. Prune Stops 1–2 in sources/solar-cycle/itineraries.json so Hyacinth’s Exodus route begins at Auk’s Bolthole (LS4 Ch. 3).",
+          "now": "Fixed for the visit list: both prior-volume stops are pruned and Hyacinth’s Exodus itinerary opens cleanly at Auk’s Bolthole (LS4 Ch. 3) and follows chronological progression through Orchid’s, Blood’s Villa, Caldé’s Palace (releasing Mucor’s lynx, Exodus Ch. 12 ¶207), Grand Manteion, Ermine’s, Trivigaunti Camp, and Burned Quarter. However, her route-level note in ls4-exodus.json was not updated and still summarizes the pruned opening (logged below)."
+        },
+        {
+          "fault": "Minor non-blocking polish: in ls4-exodus.json, Oreb Stop 8 (oreb/ch02-silks-curtained-litter-2, “Slips past the curtain of Silk’s halted litter outside Sun Street to fly straight to his old kitchen larder.”) duplicates Stop 7 (Manteion Garden & Grapevine Arbor) and pins it to generic central Viron, yanking Oreb across town between the garden gate and Sun Street Manse; and Patera Silk Stop 6 carries locator “LS4 Ch. 5, 9–10” after Stop 5 (“LS4 Ch. 7”) because it bundles Ch. 5 monitor playback with the Ch. 9–10 dinner.",
+          "now": "Fixed. Oreb’s duplicate central-Viron stop is removed so he moves directly from Manteion Garden & Grapevine Arbor to Sun Street Manse and Sun Street Manteion; Patera Silk Stop 6 (silk/ls4-palace-dinner) now carries locator “LS4 Ch. 9–10” (confirmed against Exodus Ch. 9 ¶281, where Bison cites Silk’s tunnel monitor playback before the state dinner)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In ls4-exodus.json, Corporal Hammerstone’s route summary note states “Defends Viron alongside the Civil Guard from Cage Street and the Juzgado through the evacuation.” This contradicts Exodus from the Long Sun (Ch. 3, 6, 9, 11, 14) and Hammerstone’s own seven plotted stops (Auk’s Bolthole → Sun Street Manteion → The Palatine → Viron [Brick Street manse] → Brick Street Manteion → Grand Manteion → Ermine’s): Hammerstone belongs to Pas’s detached chem squad under Sergeant Sand (explicitly distinct from the Civil Guard and Mint’s troopers in Ch. 14 ¶228), never defends Cage Street or the Juzgado in Exodus, and instead guards Hyacinth at Auk’s bolthole, accompanies Auk and Incus to Sun Street and Brick Street manteions, asks Quetzal to wed Maytera Marble at the Grand Manteion, and raids Ermine’s with Sand’s squad to confront Siyuf. Rewrite Hammerstone’s Exodus route note to match his actual arc.",
+          "where": "ls4-exodus.json (Corporal Hammerstone route note)",
+          "misleads": true
+        },
+        {
+          "what": "In ls4-exodus.json, Hyacinth’s route summary note still reads “Travels from Blood’s Villa to Ermine’s, Grand Manteion, Trivigaunti Camp, and the Burned Quarter blizzard.” Left unupdated after Round 4 pruned her prior-volume Caldé Ch. 7 opening, it contradicts both Exodus and her revised 16-stop route: her Exodus arc begins at Auk’s Bolthole (Ch. 3), retrieves belongings at Blood’s Villa (Ch. 11), weds Silk at the Grand Manteion (Ch. 11), and only afterward spends her wedding night at Ermine’s (Ch. 12) before capture at Trivigaunti Camp and flight into the Burned Quarter blizzard. Update the route note to match the pruned Exodus chronology.",
+          "where": "ls4-exodus.json (Hyacinth route note)",
+          "misleads": true
+        },
+        {
+          "what": "In ls2-lake.json, flagship tour “Road to Limna & Shrine of Scylla” Stop 1 (vir-ls2/shrine, locator “LS2 Ch. 2, Ch. 6–10”) is labeled “The Rusty Lantern and Shrine of Scylla” and states “Pursued by Civil Guard floaters, Silk reaches Limna and descends beneath Scylla’s Shrine.” This contradicts Lake of the Long Sun Ch. 6–13: in Ch. 6 Silk rides a public holobit wagon south to Limna seeking Simuliid and Crane with no Civil Guard pursuit until Ch. 13 after escaping Lemur’s submarine, and he does not enter the Rusty Lantern until Ch. 13 either. Similarly, in ls1-nightside.json, Tour 1 Stop 3 (vir-ls1/orchid, “LS1 Ch. 10–13”) opens “Following Auk through the Orilla, Silk witnesses Kypris in Orchid’s glass,” misplacing the Ch. 3–4 Orilla walk (which preceded Blood’s Villa) into the Ch. 10–13 Orchid/Xiphias leg. Correct both tour cards in sources/solar-cycle/sheets/solar-viron.json and rebuild.",
+          "where": "ls2-lake.json (Tour “Road to Limna & Shrine of Scylla” Stop 1: vir-ls2/shrine) and ls1-nightside.json (Tour “Sun Street to Blood’s Villa & Orchid’s” Stop 3: vir-ls1/orchid)",
+          "misleads": true
+        },
+        {
+          "what": "Minor non-blocking polish: in ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, Sun Street Manteion, LS3 Ch. 4) bundles carrying Villus upstairs in the manse (Ch. 4 pp. 112–121) with borrowing Gulo’s spare robe to walk uphill beside Silk (Ch. 4 pp. 138–144) before Stop 5 (Manteion Garden & Grapevine Arbor, Ch. 4 p. 124); and four visits in ls2-lake.json (Maytera Mint #2, #8; Captain Serval #2, #5) use bare place names as stop labels.",
+          "where": "ls3-calde.json (Prolocutor Quetzal Stop 4) and ls2-lake.json (Maytera Mint #2, #8; Captain Serval #2, #5)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 5,
+      "picture": "a7de0ee4e756136a",
+      "words": "bd4ce33b39a682ac",
+      "maker": "coordinator",
+      "judge": "Gwen",
+      "read": "Verified unchanged Round 2 picture hash (a7de0ee4e756136a), ran check.js, review.js --all (0 fixes), check-sources.js --group solar-cycle --no-generate (0 errors, 0 warnings), and check_leakage.py on all sheet JSON files (0 leaks); audited all 5 book JSON files (ls1-nightside.json, ls2-lake.json, ls3-calde.json, ls4-exodus.json, ss3-return.json — 52 routes, 322 visits, all 5 tours and 11 tour stops), places.json (55 notes), passages.json (161 passages, 5 breaks), and geography.json note; and verified every Round 4 fix plus 12+ spot-checked routes, tours, and place notes directly against Nightside, Lake, Caldé, Exodus, and Return via search_book.py.",
+      "answered": [
+        {
+          "fault": "In ls4-exodus.json, Corporal Hammerstone’s route summary note states “Defends Viron alongside the Civil Guard from Cage Street and the Juzgado through the evacuation.” This contradicts Exodus from the Long Sun (Ch. 3, 6, 9, 11, 14) and Hammerstone’s own seven plotted stops (Auk’s Bolthole → Sun Street Manteion → The Palatine → Viron [Brick Street manse] → Brick Street Manteion → Grand Manteion → Ermine’s): Hammerstone belongs to Pas’s detached chem squad under Sergeant Sand (explicitly distinct from the Civil Guard and Mint’s troopers in Ch. 14 ¶228), never defends Cage Street or the Juzgado in Exodus, and instead guards Hyacinth at Auk’s bolthole, accompanies Auk and Incus to Sun Street and Brick Street manteions, asks Quetzal to wed Maytera Marble at the Grand Manteion, and raids Ermine’s with Sand’s squad to confront Siyuf. Rewrite Hammerstone’s Exodus route note to match his actual arc.",
+          "now": "Fixed. Hammerstone’s Exodus route note now accurately tracks guarding Hyacinth from Auk’s Bolthole to Sun Street, walking with Auk and Incus to Brick Street and the Grand Manteion, and storming Ermine’s with Sergeant Sand’s chem squad, with no Civil Guard or Cage Street/Juzgado claims. Verified against Exodus Ch. 3, 6, 9, 11, and 14."
+        },
+        {
+          "fault": "In ls4-exodus.json, Hyacinth’s route summary note still reads “Travels from Blood’s Villa to Ermine’s, Grand Manteion, Trivigaunti Camp, and the Burned Quarter blizzard.” Left unupdated after Round 4 pruned her prior-volume Caldé Ch. 7 opening, it contradicts both Exodus and her revised 16-stop route: her Exodus arc begins at Auk’s Bolthole (Ch. 3), retrieves belongings at Blood’s Villa (Ch. 11), weds Silk at the Grand Manteion (Ch. 11), and only afterward spends her wedding night at Ermine’s (Ch. 12) before capture at Trivigaunti Camp and flight into the Burned Quarter blizzard. Update the route note to match the pruned Exodus chronology.",
+          "now": "Fixed. Hyacinth’s Exodus route note now cleanly follows her pruned 16-stop chronology from Auk’s Bolthole to Sun Street, her Grand Manteion wedding, Ermine’s, Trivigaunti Camp, and her bolt into the Burned Quarter blizzard. Verified against Exodus Ch. 3, 11–12, 14, and 16."
+        },
+        {
+          "fault": "In ls2-lake.json, flagship tour “Road to Limna & Shrine of Scylla” Stop 1 (vir-ls2/shrine, locator “LS2 Ch. 2, Ch. 6–10”) is labeled “The Rusty Lantern and Shrine of Scylla” and states “Pursued by Civil Guard floaters, Silk reaches Limna and descends beneath Scylla’s Shrine.” This contradicts Lake of the Long Sun Ch. 6–13: in Ch. 6 Silk rides a public holobit wagon south to Limna seeking Simuliid and Crane with no Civil Guard pursuit until Ch. 13 after escaping Lemur’s submarine, and he does not enter the Rusty Lantern until Ch. 13 either. Similarly, in ls1-nightside.json, Tour 1 Stop 3 (vir-ls1/orchid, “LS1 Ch. 10–13”) opens “Following Auk through the Orilla, Silk witnesses Kypris in Orchid’s glass,” misplacing the Ch. 3–4 Orilla walk (which preceded Blood’s Villa) into the Ch. 10–13 Orchid/Xiphias leg. Correct both tour cards in sources/solar-cycle/sheets/solar-viron.json and rebuild.",
+          "now": "Half fixed. ls2-lake.json vir-ls2/shrine is now accurate (locator LS2 Ch. 6–10, holobit wagon south to Limna seeking Dr. Crane, walking Pilgrims’ Way and descending beneath Scylla’s Shrine, verified against Lake Ch. 5–7). However, the Round 5 rewrite of ls1-nightside.json vir-ls1/orchid removed the Orilla walk only to introduce three new factual contradictions with Nightside Ch. 10–12 (entering by night, meeting Auk at Orchid’s, and witnessing Kypris in the Sacred Window instead of Orchid’s wall glass), logged below."
+        },
+        {
+          "fault": "Minor non-blocking polish: in ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, Sun Street Manteion, LS3 Ch. 4) bundles carrying Villus upstairs in the manse (Ch. 4 pp. 112–121) with borrowing Gulo’s spare robe to walk uphill beside Silk (Ch. 4 pp. 138–144) before Stop 5 (Manteion Garden & Grapevine Arbor, Ch. 4 p. 124); and four visits in ls2-lake.json (Maytera Mint #2, #8; Captain Serval #2, #5) use bare place names as stop labels.",
+          "now": "Partially fixed. All four bare-place labels in ls2-lake.json (Maytera Mint #2, #8; Captain Serval #2, #5) are now clean action labels. However, the Round 5 edit to ls3-calde.json Prolocutor Quetzal Stop 4 now explicitly states that Quetzal changes into Gulo’s spare robe before stepping out into the garden, which contradicts Caldé Ch. 4 ¶263 (p. 138), where he only borrows Gulo’s robe after the arbor talk and street cremation; logged below."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In ls1-nightside.json, Tour “Sun Street to Blood’s Villa & Orchid’s” Stop 3 (vir-ls1/orchid, LS1 Ch. 10–13) now states “Entering Orchid’s Yellow House by night, Silk meets Auk and Chenille, witnesses Kypris in the Sacred Window, and faces Blood’s men outside.” This contradicts Nightside the Long Sun Ch. 10–12 on three points: (1) Silk arrives at Orchid’s Yellow House at 1:00 PM in midday heat and daylight (Ch. 10 ¶1–5; Ch. 12 ¶35, ¶91), not by night (shade falls later, after he leaves Orchid’s); (2) Auk never visits Orchid’s Yellow House (0 appearances in Ch. 10–11) — Silk meets Chenille there and rejoins Auk only afterward back at Sun Street Manteion when Loach brings Orpine’s body (Ch. 12 ¶94–101), before dining on Sun Street and visiting Xiphias (Ch. 12–13); and (3) Silk witnesses Kypris in Orchid’s dusty sellaria wall glass (Ch. 12 ¶1–12, ¶27), not in the Sacred Window (Kypris explicitly explains the rear manteion’s broken Window still lacks beam power to light, Ch. 12 ¶8). Also Musk strikes Silk inside the abandoned manteion (Ch. 12 ¶80–86) after Blood confronts him outside (Ch. 12 ¶44). Rewrite vir-ls1/orchid in sources/solar-cycle/sheets/solar-viron.json to match Ch. 10–13.",
+          "where": "ls1-nightside.json (Tour “Sun Street to Blood’s Villa & Orchid’s” Stop 3: vir-ls1/orchid)",
+          "misleads": true
+        },
+        {
+          "what": "In ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, Sun Street Manteion, LS3 Ch. 4) now states “Hoisting poisoned Villus into Silk’s upper bedroom, stooped Quetzal changes into Gulo’s spare robe before stepping out into the garden.” This contradicts Caldé of the Long Sun Ch. 4: Quetzal carries Villus into the manse incognito in his worn tunic (Ch. 4 ¶13–15, p. 112), enters the garden arbor to confer with Silk and Marble (Stop 5, Ch. 4 ¶131–158, pp. 124–126) and helps cremate Rose and Musk on Sun Street (Ch. 4 ¶202–262, pp. 131–137) still without borrowing the robe, and only returns upstairs afterward to borrow Gulo’s spare robe so rebels will recognize him as an augur (Ch. 4 ¶263, p. 138). Remove the premature robe change from Stop 4 in sources/solar-cycle/itineraries.json (and reconcile Stop 4’s Sun Street Manteion pin with Stop 3 at Sun Street Manse).",
+          "where": "ls3-calde.json (Prolocutor Quetzal Stop 4: quetzal/ls3-sun-street-villus), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Two remaining tour stop notes on solar-viron contradict their cited chapters: (1) in ls3-calde.json, Tour “Cage Street, the Alambrera & Palatine Hill” Stop 1 (vir-ls3/alambrera, LS3 Ch. 1–6) states “General Mint marches citizens down Cage Street while Auk and Hammerstone break open the pit,” contradicting Caldé Ch. 8 ¶41–77 (pp. 274–277), where Auk and Chenille squeeze through the shiprock tunnel breach into the Alambrera’s smaller pit in Ch. 8 (not Ch. 1–6) and find Hammerstone and Incus already bound prisoners of the convicts; and (2) in ls4-exodus.json, Tour “The Alameda, Juzgado & Evacuation” Stop 2 (vir-ls4/chapel, LS4 Ch. 8–12) states “Following Sand’s sacrifice in the windowless chapel, Viron’s quarters drain into the tunnel shafts,” contradicting Exodus Ch. 10–12 & Ch. 16 — after Sand’s sacrifice in the Prolocutor’s Palace oratorium abolitus (Ch. 10 ¶275–309), Mint and Remora march openly to the Grand Manteion (Ch. 11 ¶141) where Auk revives Sand (Ch. 12 ¶92–108), and Viron’s quarters do not evacuate into the tunnel shafts until Ch. 16’s bombed Burned Quarter crater. Fix both tour cards in sources/solar-cycle/sheets/solar-viron.json and rebuild.",
+          "where": "ls3-calde.json (Tour Stop 1: vir-ls3/alambrera) and ls4-exodus.json (Tour Stop 2: vir-ls4/chapel)",
+          "misleads": true
+        },
+        {
+          "what": "Minor non-blocking polish: in ls2-lake.json, Tour “Road to Limna & Shrine of Scylla” route note (“Tracks the southward flight from the Old Cemetery to Limna’s inn, Pilgrims’ Way, and the lakeside shrine.”) compresses Ch. 3’s cemetery visit and Ch. 13’s Rusty Lantern stay into one southward flight; in ls4-exodus.json, vir-ls4/alameda (LS4 Ch. 1–5) mentions contracting iron taluses from Ch. 7, and Generalissimo Siyuf’s route note mentions parading to the Juzgado though her four plotted stops cover the Alameda, Caldé’s Palace, Ermine’s, and Viron while her troops occupy the Juzgado later.",
+          "where": "ls2-lake.json (Tour route note) and ls4-exodus.json (vir-ls4/alameda, Generalissimo Siyuf route note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 6,
+      "picture": "a7de0ee4e756136a",
+      "words": "ac5d495fbcc2a8dd",
+      "maker": "coordinator",
+      "judge": "Horatio",
+      "read": "Verified unchanged Round 2 picture hash (a7de0ee4e756136a), ran check.js, review.js --all (0 must-fix), check-sources.js --group solar-cycle --no-generate (0 errors, 0 warnings), and check_leakage.py across all sheet JSON files (0 leaks); audited all 5 book JSON files (ls1-nightside.json, ls2-lake.json, ls3-calde.json, ls4-exodus.json, ss3-return.json — 52 routes, 322 visits, all 5 tours and 11 tour stops), places.json (55 notes), passages.json (161 passages, 5 breaks), and geography.json note; and verified every Round 5 fix plus additional route, tour, and place claims directly against Nightside, Lake, Caldé, Exodus, and Return via search_book.py.",
+      "answered": [
+        {
+          "fault": "In ls1-nightside.json, Tour “Sun Street to Blood’s Villa & Orchid’s” Stop 3 (vir-ls1/orchid, LS1 Ch. 10–13) now states “Entering Orchid’s Yellow House by night, Silk meets Auk and Chenille, witnesses Kypris in the Sacred Window, and faces Blood’s men outside.” This contradicts Nightside the Long Sun Ch. 10–12 on three points: (1) Silk arrives at Orchid’s Yellow House at 1:00 PM in midday heat and daylight (Ch. 10 ¶1–5; Ch. 12 ¶35, ¶91), not by night (shade falls later, after he leaves Orchid’s); (2) Auk never visits Orchid’s Yellow House (0 appearances in Ch. 10–11) — Silk meets Chenille there and rejoins Auk only afterward back at Sun Street Manteion when Loach brings Orpine’s body (Ch. 12 ¶94–101), before dining on Sun Street and visiting Xiphias (Ch. 12–13); and (3) Silk witnesses Kypris in Orchid’s dusty sellaria wall glass (Ch. 12 ¶1–12, ¶27), not in the Sacred Window (Kypris explicitly explains the rear manteion’s broken Window still lacks beam power to light, Ch. 12 ¶8). Also Musk strikes Silk inside the abandoned manteion (Ch. 12 ¶80–86) after Blood confronts him outside (Ch. 12 ¶44). Rewrite vir-ls1/orchid in sources/solar-cycle/sheets/solar-viron.json to match Ch. 10–13.",
+          "now": "Fixed. vir-ls1/orchid now accurately sets Silk’s visit to Orchid’s Yellow House at midday, separates meeting Chenille and seeing Kypris in the parlor wall glass plus confronting Blood and Musk from rejoining Auk afterward and visiting Xiphias. Verified directly against Nightside Ch. 10 ¶1–5 and Ch. 12 ¶1–101, ¶131–133."
+        },
+        {
+          "fault": "In ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, Sun Street Manteion, LS3 Ch. 4) now states “Hoisting poisoned Villus into Silk’s upper bedroom, stooped Quetzal changes into Gulo’s spare robe before stepping out into the garden.” This contradicts Caldé of the Long Sun Ch. 4: Quetzal carries Villus into the manse incognito in his worn tunic (Ch. 4 ¶13–15, p. 112), enters the garden arbor to confer with Silk and Marble (Stop 5, Ch. 4 ¶131–158, pp. 124–126) and helps cremate Rose and Musk on Sun Street (Ch. 4 ¶202–262, pp. 131–137) still without borrowing the robe, and only returns upstairs afterward to borrow Gulo’s spare robe so rebels will recognize him as an augur (Ch. 4 ¶263, p. 138). Remove the premature robe change from Stop 4 in sources/solar-cycle/itineraries.json (and reconcile Stop 4’s Sun Street Manteion pin with Stop 3 at Sun Street Manse).",
+          "now": "Partially fixed. The premature change into Gulo’s spare robe is gone, but the replacement phrasing now claims Quetzal leaves Cassava beside Villus in Silk’s upper bedroom, which contradicts Caldé Ch. 4 ¶94–100 and ¶262 where Cassava remains downstairs in the kitchen while Quetzal carries Villus upstairs alone; Stop 4 also remains pinned to Sun Street Manteion right after Stop 3 at Sun Street Manse. Logged below."
+        },
+        {
+          "fault": "Two remaining tour stop notes on solar-viron contradict their cited chapters: (1) in ls3-calde.json, Tour “Cage Street, the Alambrera & Palatine Hill” Stop 1 (vir-ls3/alambrera, LS3 Ch. 1–6) states “General Mint marches citizens down Cage Street while Auk and Hammerstone break open the pit,” contradicting Caldé Ch. 8 ¶41–77 (pp. 274–277), where Auk and Chenille squeeze through the shiprock tunnel breach into the Alambrera’s smaller pit in Ch. 8 (not Ch. 1–6) and find Hammerstone and Incus already bound prisoners of the convicts; and (2) in ls4-exodus.json, Tour “The Alameda, Juzgado & Evacuation” Stop 2 (vir-ls4/chapel, LS4 Ch. 8–12) states “Following Sand’s sacrifice in the windowless chapel, Viron’s quarters drain into the tunnel shafts,” contradicting Exodus Ch. 10–12 & Ch. 16 — after Sand’s sacrifice in the Prolocutor’s Palace oratorium abolitus (Ch. 10 ¶275–309), Mint and Remora march openly to the Grand Manteion (Ch. 11 ¶141) where Auk revives Sand (Ch. 12 ¶92–108), and Viron’s quarters do not evacuate into the tunnel shafts until Ch. 16’s bombed Burned Quarter crater. Fix both tour cards in sources/solar-cycle/sheets/solar-viron.json and rebuild.",
+          "now": "Fixed. vir-ls3/alambrera (LS3 Ch. 1–6) now accurately describes General Mint rallying Viron’s citizen insurgents from Sun Street to the Alambrera and Cage Street while Auk and Chenille traverse the sub-hull tunnels (verified against Caldé Ch. 1–6), and vir-ls4/chapel (LS4 Ch. 8–12) accurately traces Sergeant Sand’s sacrifice in the windowless chapel, Pas’s return through the Sacred Window, and Auk reviving Sand at the Grand Manteion (verified against Exodus Ch. 10 ¶275–309 and Ch. 12 ¶92–109)."
+        },
+        {
+          "fault": "Minor non-blocking polish: in ls2-lake.json, Tour “Road to Limna & Shrine of Scylla” route note (“Tracks the southward flight from the Old Cemetery to Limna’s inn, Pilgrims’ Way, and the lakeside shrine.”) compresses Ch. 3’s cemetery visit and Ch. 13’s Rusty Lantern stay into one southward flight; in ls4-exodus.json, vir-ls4/alameda (LS4 Ch. 1–5) mentions contracting iron taluses from Ch. 7, and Generalissimo Siyuf’s route note mentions parading to the Juzgado though her four plotted stops cover the Alameda, Caldé’s Palace, Ermine’s, and Viron while her troops occupy the Juzgado later.",
+          "now": "Fixed. ls2-lake.json Tour route note now frames the journey south cleanly without calling it one flight; ls4-exodus.json vir-ls4/alameda (LS4 Ch. 1–5) removes Ch. 7 taluses and accurately cites Silk sleeping at the Juzgado before reopening Caldé’s Palace, donning the Cloak of Lawful Governance, and welcoming Siyuf on the Alameda (verified against Exodus Ch. 2 ¶223 and Ch. 4 ¶10); and Generalissimo Siyuf’s route note matches her four plotted stops through confronting her chem double in Viron (verified against Exodus Ch. 14 ¶409, ¶488–492)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, pinned to Sun Street Manteion, LS3 Ch. 4) now states “Hoisting poisoned Villus into Silk’s upper bedroom, stooped Quetzal leaves Cassava beside him before stepping out toward the garden.” This contradicts Caldé of the Long Sun Ch. 4 ¶94–100 (pp. 120–121) and ¶262 (p. 137): Cassava never goes upstairs beside Villus — Silk finds her sitting downstairs in the manse kitchen while Quetzal carries Villus upstairs alone, and Quetzal later distinguishes the old woman downstairs from the boy resting on an upstairs bed. Stop 4 also remains pinned to Sun Street Manteion directly after Stop 3 (Sun Street Manse) even though its label and note describe Silk’s manse bedroom, adding a redundant Manse → Manteion → Garden hop. Fix the note (and merge Stop 4 into Stop 3 or pin it to Sun Street Manse) in sources/solar-cycle/itineraries.json and rebuild.",
+          "where": "ls3-calde.json (Prolocutor Quetzal Stop 4: quetzal/ls3-sun-street-villus), sourced from sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Minor non-blocking polish: in ls3-calde.json, Generalissimo Oosik’s route note (“Commands Viron’s street defense from the Alambrera and Blood’s Villa to the Alameda epilogue.”) compresses his Caldé arc — his plotted stops follow brokering Charter peace at Ermine’s, parading into the Alambrera crash, besieging Blood’s Villa with General Saba, and awaiting Siyuf on the Alameda; and in places.json, about[“Hyacinth’s Suite”] could clarify that SilkHorn encounters Pig in the suite and questions him downstairs by Blood’s hearth before the Afterword confirms Silk’s presence in Pig (Return Ch. 8 ¶49–80, Afterword ¶2).",
+          "where": "ls3-calde.json (Generalissimo Oosik route note) and places.json (about[“Hyacinth’s Suite”])",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 7,
+      "picture": "a7de0ee4e756136a",
+      "words": "b609757eb894429c",
+      "maker": "coordinator",
+      "judge": "Imogen",
+      "read": "Verified unchanged Round 2 standing picture hash (a7de0ee4e756136a; scores 8/7/8/8, mean 7.75); ran check.js, review.js solar-viron --all (0 must-fix), check-sources.js --group solar-cycle --no-generate (0 errors, 0 warnings), and check_leakage.py across all sheet JSON files (0 leaks); audited all 5 book JSON files (52 routes, 321 visits, 5 tours, 11 tour stops), places.json (55 notes), passages.json (161 passages, 5 breaks), geography.json, and source timestamps confirming only ls3-calde.json words changed since Round 6; and verified the merged Quetzal manse stop and Oosik route arc directly against Caldé of the Long Sun Ch. 4, Ch. 8–10, and Epilogue via search_book.py.",
+      "answered": [
+        {
+          "fault": "In ls3-calde.json, Prolocutor Quetzal Stop 4 (quetzal/ls3-sun-street-villus, pinned to Sun Street Manteion, LS3 Ch. 4) now states “Hoisting poisoned Villus into Silk’s upper bedroom, stooped Quetzal leaves Cassava beside him before stepping out toward the garden.” This contradicts Caldé of the Long Sun Ch. 4 ¶94–100 (pp. 120–121) and ¶262 (p. 137): Cassava never goes upstairs beside Villus — Silk finds her sitting downstairs in the manse kitchen while Quetzal carries Villus upstairs alone, and Quetzal later distinguishes the old woman downstairs from the boy resting on an upstairs bed. Stop 4 also remains pinned to Sun Street Manteion directly after Stop 3 (Sun Street Manse) even though its label and note describe Silk’s manse bedroom, adding a redundant Manse → Manteion → Garden hop. Fix the note (and merge Stop 4 into Stop 3 or pin it to Sun Street Manse) in sources/solar-cycle/itineraries.json and rebuild.",
+          "now": "Fixed. Redundant quetzal/ls3-sun-street-villus (Sun Street Manteion) is removed and merged cleanly into Stop 3 (prolocutor-quetzal/ch04-sun-street-manse at Sun Street Manse, Ch. 4, pp. 112–121), which now accurately places Cassava downstairs in the manse kitchen while Quetzal carries poisoned Villus upstairs to rest before stepping out to the garden arbor, leading directly to Stop 4 (Manteion Garden & Grapevine Arbor, Ch. 4, p. 124). Verified against Caldé Ch. 4 ¶13–15, ¶94–100, ¶131–133, and ¶262."
+        },
+        {
+          "fault": "Minor non-blocking polish: in ls3-calde.json, Generalissimo Oosik’s route note (“Commands Viron’s street defense from the Alambrera and Blood’s Villa to the Alameda epilogue.”) compresses his Caldé arc — his plotted stops follow brokering Charter peace at Ermine’s, parading into the Alambrera crash, besieging Blood’s Villa with General Saba, and awaiting Siyuf on the Alameda; and in places.json, about[“Hyacinth’s Suite”] could clarify that SilkHorn encounters Pig in the suite and questions him downstairs by Blood’s hearth before the Afterword confirms Silk’s presence in Pig (Return Ch. 8 ¶49–80, Afterword ¶2).",
+          "now": "Partially addressed. Generalissimo Oosik’s route note in ls3-calde.json now tracks his full plotted Caldé arc across Ermine’s Charter truce, Silk’s parade floater crash at the Alambrera, the Blood’s Villa siege, and the Alameda epilogue (verified against Caldé Ch. 8–10 and Epilogue); places.json about[“Hyacinth’s Suite”] was left unchanged as non-blocking polish."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Minor non-blocking phrasing polish: Generalissimo Oosik’s updated route note (“drives Silk’s parade floater into the Alambrera crash”) and Stop 4 (generalissimo-oosik/ch09-cage-street: “Drives under fire to Cage Street” / “Steers the armored parade floater...”) compress his command role into piloting, whereas Caldé Ch. 9 ¶13, ¶68–74, and ¶93 show a Civil Guard sergeant operating the controls while Oosik commands from the forward seat (as Stop 3 notes) and pushes the vehicle past its vector limit by ordering faster speed; likewise places.json about[“Hyacinth’s Suite”] remains compressed as noted in Round 6.",
+          "where": "ls3-calde.json (Generalissimo Oosik route note and Stop 4) and places.json (about[“Hyacinth’s Suite”])",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
+    }
+  ]
+}

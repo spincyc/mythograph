@@ -1,59 +1,98 @@
 [
-  { "from": "Becalmed Sea off Main", "to": "New Viron", "directed": true, "mode": "sea", "via": [[534,442]] },
-  { "from": "Lizard Island", "to": "New Viron", "mode": "sea", "via": [[514,396], [538,432]] },
-  { "from": "New Viron", "to": "Mucor’s Rock", "mode": "sea", "via": [[528,506]] },
-  { "from": "Mucor’s Rock", "to": "Lizard Island", "directed": true, "mode": "sea", "via": [[472,474], [468,404]] },
+  { "from": "Becalmed Sea off Main", "to": "New Viron", "directed": true, "mode": "sea", "via": [[542,424]] },
+  { "from": "Lizard Island", "to": "New Viron", "mode": "sea", "via": [[538,340], [540,384], [546,424]] },
+  { "from": "New Viron", "to": "Mucor’s Rock", "mode": "sea", "via": [[528,504]] },
+  { "from": "Mucor’s Rock", "to": "Lizard Island", "directed": true, "mode": "sea", "via": [[466,458], [464,384]] },
   {
     "from": "New Viron",
     "to": "Floating Green Plain",
     "directed": true,
     "mode": "sea",
-    "via": [[532,578], [494,688]]
+    "via": [[534,578], [496,676]]
   },
-  { "from": "Floating Green Plain", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[426,688]] },
-  { "from": "Lizard Island", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[444,468]] },
-  { "from": "Open Sea off Blue", "to": "The Island", "directed": true, "mode": "sea", "via": [[332,646]] },
-  { "from": "The Island", "to": "The Land of Fires", "directed": true, "mode": "sea", "via": [[292,576]] },
-  { "from": "Dorp", "to": "New Viron", "mode": "sea", "via": [[444,232], [452,344], [504,424]] },
-  { "from": "New Viron", "to": "Open Sea off Blue", "mode": "sea", "via": [[488,528]] },
-  { "from": "Great River of Shadelow", "to": "Wichote", "mode": "river", "via": [[256,344]] },
-  { "from": "Wichote", "to": "Pajarocu", "mode": "river", "via": [[166,342]] },
-  { "from": "Open Sea off Blue", "to": "Wichote", "directed": true, "mode": "river", "via": [[358,468], [308,354]] },
-  { "from": "Gaon", "to": "Nadi River", "directed": true, "mode": "river", "via": [[794,806]] },
-  { "from": "Lizard Island", "to": "Horn’s Paper Mill", "mode": "land", "via": [[478,352]] },
-  { "from": "The Island", "to": "The Pit on the Island", "mode": "land", "via": [[238,678]] },
-  { "from": "Gaon", "to": "Gaon Front Line", "mode": "land", "via": [[834,738]] },
-  { "from": "Nadi River", "to": "Orphans’ Forest Hovel", "directed": true, "mode": "land", "via": [[748,768]] },
-  { "from": "Cugino’s Forest & Village", "to": "Blanko", "mode": "land", "via": [[708,554]] },
-  { "from": "Blanko", "to": "Inclito’s Farmhouse", "mode": "land", "via": [[740,522]] },
-  { "from": "Blanko", "to": "Mora’s Palaestra", "mode": "land", "via": [[716,495]] },
-  { "from": "High Hills Forward Camp", "to": "Snowy Hills Mercenary Camp", "mode": "land", "via": [[852,402]] },
-  { "from": "Blanko", "to": "Blanko Battlefield", "mode": "land", "via": [[712,458]] },
-  { "from": "Blanko Battlefield", "to": "Neighbors’ Hilltop Altar", "mode": "land", "via": [[734,374]] },
-  { "from": "Neighbors’ Hilltop Altar", "to": "Fava’s Grave", "mode": "land", "via": [[772,368]] },
-  { "from": "Fava’s Grave", "to": "Blanko Battlefield", "directed": true, "mode": "land", "via": [[746,412]] },
+  {
+    "from": "Floating Green Plain",
+    "to": "Open Sea off Blue",
+    "directed": true,
+    "mode": "sea",
+    "via": [[442,652], [414,562]]
+  },
+  { "from": "Lizard Island", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[428,466]] },
+  {
+    "from": "Open Sea off Blue",
+    "to": "The Island",
+    "directed": true,
+    "mode": "sea",
+    "via": [[328,562], [320,648], [304,702]]
+  },
+  {
+    "from": "The Island",
+    "to": "The Land of Fires",
+    "directed": true,
+    "mode": "sea",
+    "via": [[302,690], [332,620], [314,554]]
+  },
+  { "from": "Dorp", "to": "New Viron", "mode": "sea", "via": [[448,212], [456,326], [506,412]] },
+  { "from": "New Viron", "to": "Open Sea off Blue", "mode": "sea", "via": [[456,526]] },
+  { "from": "Great River of Shadelow", "to": "Wichote", "mode": "river", "via": [[188,412]] },
+  { "from": "Wichote", "to": "Pajarocu", "mode": "river", "via": [[160,408]] },
+  {
+    "from": "Open Sea off Blue",
+    "to": "Wichote",
+    "directed": true,
+    "mode": "river",
+    "via": [[342,488], [296,412], [256,418]]
+  },
+  { "from": "Gaon", "to": "Nadi River", "directed": true, "mode": "river", "via": [[790,750]] },
+  { "from": "Lizard Island", "to": "Horn’s Paper Mill", "mode": "land", "via": [[498,334]] },
+  { "from": "The Island", "to": "The Pit on the Island", "mode": "land", "via": [[236,706]] },
+  { "from": "Gaon", "to": "Gaon Front Line", "mode": "land", "via": [[832,772]] },
+  { "from": "Nadi River", "to": "Orphans’ Forest Hovel", "directed": true, "mode": "land", "via": [[760,722]] },
+  { "from": "Cugino’s Forest & Village", "to": "Blanko", "mode": "land", "via": [[730,554]] },
+  { "from": "Blanko", "to": "Inclito’s Farmhouse", "mode": "land", "via": [[755.1,525.4]] },
+  { "from": "Blanko", "to": "Mora’s Palaestra", "mode": "land", "via": [[718,508]] },
+  { "from": "High Hills Forward Camp", "to": "Snowy Hills Mercenary Camp", "mode": "land", "via": [[802,366]] },
+  { "from": "Blanko", "to": "Blanko Battlefield", "mode": "land", "via": [[728,442]] },
+  { "from": "Blanko Battlefield", "to": "Neighbors’ Hilltop Altar", "mode": "land", "via": [[756,386]] },
+  { "from": "Neighbors’ Hilltop Altar", "to": "Fava’s Grave", "mode": "land", "via": [[786,396]] },
+  { "from": "Fava’s Grave", "to": "Blanko Battlefield", "directed": true, "mode": "land", "via": [[760,418]] },
   {
     "from": "Frozen Marsh & Cliffside Cave",
     "to": "Roadside Inn near Dorp",
     "directed": true,
     "mode": "land",
-    "via": [[604,256]]
+    "via": [[612,236]]
   },
-  { "from": "Roadside Inn near Dorp", "to": "Dorp", "directed": true, "mode": "land", "via": [[518,192]] },
+  { "from": "Roadside Inn near Dorp", "to": "Dorp", "directed": true, "mode": "land", "via": [[534,176]] },
   {
     "from": "Inhumi Clearing",
     "to": "Ruined Lander on Green",
     "directed": true,
     "mode": "land",
-    "via": [[1184,616]]
+    "via": [[1178.5,609.4]]
   },
+  {
+    "from": "Endroad (Long Sun Whorl)",
+    "to": "Blood’s Villa (Long Sun Whorl)",
+    "directed": true,
+    "mode": "air",
+    "via": [[1216,73]]
+  },
+  {
+    "from": "Blood’s Villa (Long Sun Whorl)",
+    "to": "Old Viron (Long Sun Whorl)",
+    "directed": true,
+    "mode": "air",
+    "via": [[1142,104]]
+  },
+  { "from": "Old Viron (Long Sun Whorl)", "to": "Ermine’s", "mode": "air", "via": [[1192,106]] },
   {
     "from": "Open Sea off Blue",
     "to": "New Viron",
     "directed": true,
     "names": ["Krait"],
     "mode": "air",
-    "via": [[478,514]]
+    "via": [[476,488]]
   },
   {
     "from": "New Viron",
@@ -61,21 +100,41 @@
     "directed": true,
     "names": ["Krait"],
     "mode": "air",
-    "via": [[524,398]]
+    "via": [[534,386]]
   },
-  { "from": "Lizard Island", "to": "The Pit on the Island", "directed": true, "mode": "air", "via": [[374,502]] },
-  { "from": "Wichote", "to": "Pajarocu", "names": ["Krait"], "mode": "air", "via": [[162,330]] },
-  { "from": "Inclito’s Farmhouse", "to": "Soldo", "mode": "air", "via": [[822,404]] },
-  { "from": "Dorp", "to": "Lizard Island", "mode": "air", "via": [[474,252]] },
-  { "from": "City of the Inhumi", "to": "Gaon", "directed": true, "mode": "air", "via": [[986,612]] },
+  { "from": "Lizard Island", "to": "The Pit on the Island", "directed": true, "mode": "air", "via": [[336.1,497.1]] },
+  { "from": "Wichote", "to": "Pajarocu", "names": ["Krait"], "mode": "air", "via": [[162,396]] },
+  { "from": "Dorp", "to": "Lizard Island", "names": ["Oreb"], "mode": "air", "via": [[496,236]] },
+  {
+    "from": "City of the Inhumi",
+    "to": "Gaon",
+    "directed": true,
+    "break": "Every sixth year at closest orbital approach, trained young inhumi climb above Green’s clouds to cross the narrow void to feed on Blue."
+  },
   {
     "from": "Old Viron (Long Sun Whorl)",
     "to": "New Viron",
     "directed": true,
-    "mode": "starship",
-    "via": [[884,294]]
+    "break": "Vironese emigrants descend through Blue’s clouds aboard Pas’s lander, sighting lizard-shaped rocks before landing beside New Viron’s bay."
   },
-  { "from": "Pajarocu", "to": "City of the Inhumi", "directed": true, "mode": "starship", "via": [[628,344]] },
+  {
+    "from": "Pajarocu",
+    "to": "City of the Inhumi",
+    "directed": true,
+    "break": "Auk’s lander blasts off from Pajarocu’s forest promising Old Viron; betrayed by inhumi barricaded in the nose, passengers descend straight onto Green."
+  },
+  {
+    "from": "Old Viron (Long Sun Whorl)",
+    "to": "West Pole (Long Sun Whorl)",
+    "directed": true,
+    "break": "Scene break skips boarding Hari Mau’s Gaonese lander beneath Viron and flying to the West Pole."
+  },
+  {
+    "from": "West Pole (Long Sun Whorl)",
+    "to": "Gaon",
+    "directed": true,
+    "break": "Final touchdown is elided directly into SilkHorn’s horse-drawn tonga arrival before the Rajan’s mansion in Gaon."
+  },
   {
     "from": "Inclito’s Farmhouse",
     "to": "Stagnant Jungle Pool",
@@ -121,150 +180,276 @@
     "to": "Red Sun Dream-Shore (Urth)",
     "break": "Physical bodies remain asleep aboard SilkHorn’s yawl while spirits manifest aboard the four-masted river ship Samru on Urth’s River Gyoll."
   },
-  { "from": "Horn’s Paper Mill", "to": "Becalmed Sea off Main", "directed": true, "mode": "sea", "via": [[484,392]] },
-  { "from": "The Land of Fires", "to": "Wichote", "directed": true, "mode": "sea", "via": [[322,412], [274,348]] },
   {
-    "from": "Great River of Shadelow",
-    "to": "Pajarocu",
+    "from": "Horn’s Paper Mill",
+    "to": "Becalmed Sea off Main",
+    "directed": true,
+    "mode": "sea",
+    "via": [[470,368], [486,396]]
+  },
+  {
+    "from": "The Land of Fires",
+    "to": "Wichote",
     "directed": true,
     "mode": "river",
-    "via": [[216,350], [156,338]]
+    "via": [[332,476], [294,412], [256,418]]
   },
-  { "from": "Gaon Front Line", "to": "Nadi River", "directed": true, "mode": "river", "via": [[824,766], [794,808]] },
-  { "from": "Open Sea off Blue", "to": "The Pit on the Island", "directed": true, "mode": "sea", "via": [[322,648]] },
-  { "from": "The Pit on the Island", "to": "The Land of Fires", "directed": true, "mode": "sea", "via": [[284,578]] },
+  { "from": "Great River of Shadelow", "to": "Pajarocu", "directed": true, "mode": "river", "via": [[134,404]] },
+  { "from": "Gaon Front Line", "to": "Nadi River", "directed": true, "mode": "river", "via": [[826,738], [790,750]] },
+  {
+    "from": "Open Sea off Blue",
+    "to": "The Pit on the Island",
+    "directed": true,
+    "mode": "sea",
+    "via": [[328,566], [318,668], [286,744], [234,742]]
+  },
+  {
+    "from": "The Pit on the Island",
+    "to": "The Land of Fires",
+    "directed": true,
+    "mode": "sea",
+    "via": [[228,744], [298,742], [326,646], [312,558]]
+  },
   {
     "from": "The Land of Fires",
     "to": "Pajarocu",
     "directed": true,
     "mode": "river",
-    "via": [[318,412], [236,350], [164,338]]
+    "via": [[332,476], [294,412], [216,420], [160,408]]
   },
   {
     "from": "Inhumi Prison Pit on Green",
     "to": "City of the Inhumi",
     "directed": true,
     "mode": "land",
-    "via": [[1138,464]]
+    "via": [[1140,476]]
   },
   {
     "from": "City of the Inhumi",
     "to": "Green’s Jungle River",
     "directed": true,
     "mode": "river",
-    "via": [[1116,496]]
+    "via": [[1116,506]]
   },
-  { "from": "Green’s Jungle River", "to": "Inhumi Clearing", "directed": true, "mode": "land", "via": [[1162,542]] },
+  { "from": "Green’s Jungle River", "to": "Inhumi Clearing", "directed": true, "mode": "land", "via": [[1168,554]] },
   {
     "from": "Ruined Lander on Green",
     "to": "Cugino’s Forest & Village",
     "directed": true,
-    "break": "A female Neighbor summoned through Seawrack’s silver ring transfers dying Horn’s spirit into bleeding Silk’s body beside an open coffin."
+    "break": "Flashback leap skips SilkHorn’s Whorl sojourn, reign in Gaon, and Nadi flight to resume in Cugino’s forest on Blue."
   },
-  { "from": "Inclito’s Farmhouse", "to": "Mora’s Palaestra", "directed": true, "mode": "land", "via": [[744,518]] },
+  { "from": "Inclito’s Farmhouse", "to": "Mora’s Palaestra", "directed": true, "mode": "land", "via": [[752,528]] },
   {
     "from": "Mora’s Palaestra",
     "to": "Stagnant Jungle Pool",
     "directed": true,
-    "break": "Involuntary joint projection triggered when Fava refuses to kill Inclito; shatters abruptly when cook Decina opens the bedroom door."
+    "break": "Returning from Mora’s palaestra to Inclito’s bedroom, the sleepers slip involuntarily into Green’s stagnant pool."
   },
   {
     "from": "Stagnant Jungle Pool",
     "to": "High Hills Forward Camp",
     "directed": true,
-    "break": "Involuntary joint projection triggered when Fava refuses to kill Inclito; shatters abruptly when cook Decina opens the bedroom door."
+    "break": "Waking from the stagnant-pool dream when Decina opens the door, SilkHorn rides north to parley at High Hills."
   },
-  { "from": "Soldo", "to": "Blanko", "directed": true, "mode": "land", "via": [[806,366], [752,444]] },
+  {
+    "from": "Soldo",
+    "to": "Blanko",
+    "directed": true,
+    "mode": "land",
+    "via": [[808,260], [774,294], [746,326], [740,366], [732,408], [728,442]]
+  },
   {
     "from": "Red Sun Dream-Shore (Urth)",
     "to": "Frozen Marsh & Cliffside Cave",
     "directed": true,
-    "break": "Aiming for Green to find Sinew, SilkHorn’s sleep-projection is pulled instead by Duko Rigoglio to ruined Nessus on Urth."
+    "break": "Waking from the dream-crossing to ruined Nessus, SilkHorn travels north across Blue to the Frozen Marsh."
   },
   {
     "from": "Qarya (Sinew’s Village)",
     "to": "Roadside Inn near Dorp",
     "directed": true,
-    "break": "Shared dream-travel carries Hide, Jahlee, Oreb, and SilkHorn across space from thin winter ice into Green’s steaming jungle beside Sinew’s rice fields."
+    "break": "Waking from the shared dream-visit to Qarya on Green, SilkHorn escorts Jahlee north to the roadside inn near Dorp."
   },
   {
     "from": "Green’s Jungle River",
     "to": "Mora’s Palaestra",
     "directed": true,
-    "break": "Involuntary joint projection triggered when Fava refuses to kill Inclito; shatters abruptly when cook Decina opens the bedroom door."
+    "break": "After hatching in Green’s river, Fava crosses to Blue during conjunction and joins Mora at Blanko’s palaestra."
   },
-  { "from": "Mora’s Palaestra", "to": "Inclito’s Farmhouse", "directed": true, "mode": "land", "via": [[744,518]] },
+  { "from": "Mora’s Palaestra", "to": "Inclito’s Farmhouse", "directed": true, "mode": "land", "via": [[752,528]] },
   {
     "from": "Stagnant Jungle Pool",
     "to": "Soldo",
     "directed": true,
-    "break": "Under Fava’s focused memory, the slimy obsidian walkway turns into Rigoglio’s waxed throne floor before snapping the party back to Green."
+    "break": "Waking from the stagnant-pool projection at Inclito’s house, Fava flies overnight across the High Hills to Soldo."
   },
-  { "from": "Soldo", "to": "Snowy Hills Mercenary Camp", "directed": true, "mode": "land", "via": [[821,352]] },
+  { "from": "Soldo", "to": "Snowy Hills Mercenary Camp", "directed": true, "mode": "land", "via": [[828.8,327.3]] },
   {
     "from": "City of the Inhumi",
     "to": "Fava’s Grave",
     "directed": true,
-    "break": "Sleeping under thornbushes beside cold Fava, SilkHorn draws Kupus’s mercenary company in spirit into the hot subterranean prison chamber on Green."
+    "break": "Dying after the snowy-hills dream-crossing from Green’s inhumi city, Fava is buried beneath a flat stone on Blue."
   },
   {
     "from": "Inclito’s Farmhouse",
     "to": "Snowy Hills Mercenary Camp",
     "directed": true,
     "mode": "land",
-    "via": [[814,494]]
+    "via": [[826,474]]
   },
   {
     "from": "High Hills Forward Camp",
     "to": "Blanko Battlefield",
     "directed": true,
     "mode": "land",
-    "via": [[778,390]]
+    "via": [[740,366]]
   },
-  { "from": "Soldo", "to": "Blanko Battlefield", "directed": true, "mode": "land", "via": [[796,338], [754,384]] },
+  { "from": "Inclito’s Farmhouse", "to": "Soldo", "directed": true, "mode": "land", "via": [[841.5,389]] },
+  {
+    "from": "Soldo",
+    "to": "Blanko Battlefield",
+    "directed": true,
+    "mode": "land",
+    "via": [[808,260], [774,294], [746,326], [740,366]]
+  },
   {
     "from": "Red Sun Dream-Shore (Urth)",
     "to": "Soldo",
     "directed": true,
-    "break": "Aiming for Green to find Sinew, SilkHorn’s sleep-projection is pulled instead by Duko Rigoglio to ruined Nessus on Urth."
+    "break": "Born beside Nessus on Urth, Rigoglio later reaches Blue via the Whorl and rises to rule Soldo."
   },
-  { "from": "Blanko Battlefield", "to": "Fava’s Grave", "directed": true, "mode": "land", "via": [[746,404]] },
-  { "from": "Lizard Island", "to": "Blanko", "directed": true, "mode": "land", "via": [[574,418], [648,468]] },
-  { "from": "Nadi River", "to": "Blanko Battlefield", "directed": true, "mode": "air", "via": [[742,632]] },
+  { "from": "Blanko Battlefield", "to": "Fava’s Grave", "directed": true, "mode": "land", "via": [[760,418]] },
   {
-    "from": "Old Viron (Long Sun Whorl)",
-    "to": "Gaon",
+    "from": "Lizard Island",
+    "to": "Blanko",
     "directed": true,
-    "break": "Passage crosses between worlds or dream-travel; exact intermediate track is unmapped."
+    "break": "Hide’s voyage from Lizard Island across Main to enlist in Blanko’s horde occurs offstage between volumes."
   },
+  { "from": "Nadi River", "to": "Blanko Battlefield", "directed": true, "mode": "air", "via": [[746,594]] },
   {
     "from": "Gaon",
     "to": "Frozen Marsh & Cliffside Cave",
     "directed": true,
-    "mode": "land",
-    "via": [[732,616], [684,448]]
+    "break": "Route between Gaon and the Frozen Marsh skips the intermediate Blanko campaign recorded in the second volume."
   },
-  { "from": "Dorp", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[392,371]] },
-  { "from": "Mucor’s Rock", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[512,454]] },
-  { "from": "New Viron", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[512,412]] },
-  { "from": "Horn’s Paper Mill", "to": "New Viron", "directed": true, "mode": "sea", "via": [[506,416]] },
+  { "from": "Dorp", "to": "Open Sea off Blue", "directed": true, "mode": "sea", "via": [[400.8,331.1]] },
+  { "from": "Mucor’s Rock", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[512.9,453.5]] },
+  {
+    "from": "Red Sun Dream-Shore (Urth)",
+    "to": "Grand Manteion of New Viron",
+    "directed": true,
+    "break": "Lander ascent, conjunction flight, or dream-travel crosses between Blue, Green, the Whorl, and Urth."
+  },
+  { "from": "Grand Manteion of New Viron", "to": "New Viron", "directed": true, "mode": "land", "via": [[575,445]] },
+  { "from": "New Viron", "to": "Grand Manteion of New Viron", "directed": true, "mode": "land", "via": [[575,445]] },
+  { "from": "Lizard Island", "to": "Dorp", "directed": true, "mode": "sea", "via": [[456,232]] },
+  { "from": "New Viron", "to": "Horn’s Paper Mill", "directed": true, "mode": "sea", "via": [[516,412], [472,376]] },
+  { "from": "Horn’s Paper Mill", "to": "New Viron", "directed": true, "mode": "sea", "via": [[472,376], [516,412]] },
+  {
+    "from": "Grand Manteion of New Viron",
+    "to": "Lizard Island",
+    "directed": true,
+    "mode": "sea",
+    "via": [[564,446], [548,428], [540,384], [538,340]]
+  },
   {
     "from": "Dorp",
     "to": "Red Sun Dream-Shore (Urth)",
     "directed": true,
-    "break": "Passage crosses between worlds or dream-travel; exact intermediate track is unmapped."
+    "break": "Escaping Dorp’s courtroom, Jahlee rides SilkHorn’s sleep-projection to Matachin Tower on the Red Sun Whorl."
   },
   {
-    "from": "Old Viron (Long Sun Whorl)",
+    "from": "West Pole (Long Sun Whorl)",
     "to": "Open Sea off Blue",
     "directed": true,
-    "break": "Passage crosses between worlds or dream-travel; exact intermediate track is unmapped."
+    "break": "Following Hari Mau’s lander descent from the West Pole to Blue, Oreb later flies out over Blue’s open sea."
   },
   {
     "from": "Open Sea off Blue",
     "to": "Roadside Inn near Dorp",
     "directed": true,
+    "break": "Oreb flies ahead across unmapped coast and interior from Blue’s sea to the roadside inn near Dorp."
+  },
+  {
+    "from": "Lizard Island",
+    "to": "Grand Manteion of New Viron",
+    "directed": true,
     "mode": "sea",
-    "via": [[526,431]]
+    "via": [[538,340], [540,384], [548,428], [564,446]]
+  },
+  {
+    "from": "Lizard Island",
+    "to": "Mucor’s Rock",
+    "directed": true,
+    "names": ["Horn’s Sea Quest Across Blue"],
+    "mode": "sea",
+    "via": [[462,376], [462,468]]
+  },
+  {
+    "from": "Mucor’s Rock",
+    "to": "The Island",
+    "directed": true,
+    "names": ["Horn’s Sea Quest Across Blue"],
+    "mode": "sea",
+    "via": [[402,646], [326,682]]
+  },
+  {
+    "from": "The Island",
+    "to": "Pajarocu",
+    "directed": true,
+    "names": ["Horn’s Sea Quest Across Blue"],
+    "mode": "river",
+    "via": [[322,616], [334,474], [292,410], [216,420]]
+  },
+  {
+    "from": "Pajarocu",
+    "to": "Gaon",
+    "directed": true,
+    "names": ["Horn’s Sea Quest Across Blue"],
+    "break": "Horn’s flight to Green and return via the Whorl to Gaon span offstage years between the voyage and its writing."
+  },
+  {
+    "from": "City of the Inhumi",
+    "to": "Blanko",
+    "directed": true,
+    "names": ["Green’s Jungles, Blanko’s War & Dream-Shores"],
+    "break": "Flashbacks on Green jump across worlds to SilkHorn’s winter campaign defending Blanko on Blue."
+  },
+  {
+    "from": "Blanko",
+    "to": "Red Sun Dream-Shore (Urth)",
+    "directed": true,
+    "names": ["Green’s Jungles, Blanko’s War & Dream-Shores"],
+    "break": "Dream-travel anchored through Duko Rigoglio carries the sleepers from Blanko to Urth’s red-sun shore."
+  },
+  {
+    "from": "Dorp",
+    "to": "Lizard Island",
+    "directed": true,
+    "names": ["Dorp’s Court to Lizard Island & Seanettle"],
+    "mode": "sea",
+    "via": [[456,232]]
+  },
+  {
+    "from": "Lizard Island",
+    "to": "Red Sun Dream-Shore (Urth)",
+    "directed": true,
+    "names": ["Dorp’s Court to Lizard Island & Seanettle"],
+    "break": "Sleep-projection aboard the yawl carries SilkHorn and Hoof from Blue’s waters to Urth’s red-sun shore."
+  },
+  {
+    "from": "Red Sun Dream-Shore (Urth)",
+    "to": "Grand Manteion of New Viron",
+    "directed": true,
+    "names": ["Dorp’s Court to Lizard Island & Seanettle"],
+    "break": "Waking from the Necropolis dream returns the travelers to New Viron on Blue."
+  },
+  {
+    "from": "Grand Manteion of New Viron",
+    "to": "New Viron",
+    "directed": true,
+    "names": ["Dorp’s Court to Lizard Island & Seanettle"],
+    "mode": "land",
+    "via": [[575,445]]
   }
 ]

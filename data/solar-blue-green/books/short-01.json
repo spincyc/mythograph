@@ -27,7 +27,8 @@
     {
       "name": "Horn / SilkHorn",
       "major": true,
-      "tint": "#25557c",
+      "tint": "#204e78",
+      "aliases": ["Horn", "Rajan of Gaon", "SilkHorn"],
       "time": "Emissary voyage across Blue, Green landing hinge, and Rajan’s flight from Gaon",
       "note": "Unbroken quest from Lizard Island across Blue’s ocean to Pajarocu and Green, continuing past the unshown Green-to-Whorl hinge into the composite Rajan’s reign and flight from Gaon.",
       "refs": [17, 0, 1, 14, 15],
@@ -239,7 +240,7 @@
     },
     {
       "name": "Sinew",
-      "tint": "#9c432e",
+      "tint": "#a0422b",
       "time": "Pursuit from Lizard Island across Blue to Pajarocu’s lander",
       "note": "Resentful elder son who launches Horn’s leaky old boat after him, reunites on Shadelow’s river, strands Seawrack, and flies to Green.",
       "refs": [1, 5, 6, 12, 13, 14, 15],
@@ -307,7 +308,8 @@
     },
     {
       "name": "Seawrack",
-      "tint": "#2c7b68",
+      "tint": "#247362",
+      "aliases": ["Merfrow Seawrack"],
       "time": "Mid-ocean shoal across The Island and Shadelow to Pajarocu",
       "note": "One-armed siren sent up from the Mother’s shoal who sails west with Horn until Sinew strands her on the disabled sloop.",
       "refs": [6, 7, 8, 10, 11, 12, 13, 14],
@@ -372,7 +374,7 @@
     },
     {
       "name": "Krait",
-      "tint": "#5c2838",
+      "tint": "#5f2639",
       "time": "Nighttime sloop raid across Blue to Auk’s lander",
       "note": "Young inhumu who tracks Horn across ocean and island, binds him by oath in the pit, pilots through fog, and betrays him inside the lander.",
       "refs": [7, 9, 10, 11, 12, 13, 14, 15],
@@ -467,7 +469,7 @@
     },
     {
       "name": "Babbie",
-      "tint": "#8b5e34",
+      "tint": "#8b5d32",
       "time": "Mucor’s Rock across Blue’s ocean to Pajarocu",
       "note": "Loyal eight-legged tusked hus who leaps off Mucor’s cliff into the sea to follow Horn across ocean shoals, ruins, and rivers.",
       "refs": [4, 5, 6, 7, 8, 9, 11, 14],
@@ -544,7 +546,7 @@
     },
     {
       "name": "Nettle",
-      "tint": "#6c5385",
+      "tint": "#684d85",
       "time": "Exodus from Viron to Lizard Island and dream-visit in kitchen",
       "note": "Co-author of the Book of Silk who builds the Lizard homestead with Horn and faces his terrifying ghostly apparition in her kitchen.",
       "refs": [1, 9],
@@ -591,7 +593,8 @@
     },
     {
       "name": "Oreb",
-      "tint": "#3d4a54",
+      "tint": "#3b4954",
+      "aliases": ["Good bird"],
       "time": "Reunion in Gaon through Nadi river flight into northwest woods",
       "note": "Talking black night chough who flies across Blue to rejoin SilkHorn in Gaon and guides his barefoot retreat northwest.",
       "refs": [9, 14, 16, 15],
@@ -626,6 +629,121 @@
         }
       ],
       "entity_id": "oreb"
+    },
+    {
+      "name": "Horn’s Sea Quest Across Blue",
+      "major": true,
+      "tint": "#1a4a72",
+      "note": "Follows Horn from Lizard Island and New Viron across the southern sea to Shadelow, Pajarocu, and Gaon.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 12, 16],
+      "stops": ["Lizard Island", "Mucor’s Rock", "The Island", "Pajarocu", "Gaon"],
+      "visits": [
+        {
+          "id": "bg-ss1/lizard",
+          "place": "Lizard Island",
+          "label": "Lizard Island departure for Silk",
+          "locator": "SS1 Epigraph; Ch. 1–2",
+          "note": "Commissioned by New Viron’s councillors, Horn leaves Nettle and sails away alone at night while Sinew stays ashore.",
+          "refs": [0, 1, 2],
+          "told": { "from": "on-blues-waters/to-every-town", "through": "on-blues-waters/ch02" }
+        },
+        {
+          "id": "bg-ss1/mucor",
+          "place": "Mucor’s Rock",
+          "label": "New Viron and Mucor’s Rock",
+          "locator": "SS1 Ch. 3–5",
+          "note": "Mucor confirms Silk lives elsewhere and warns Horn away from seeking him.",
+          "refs": [3, 4, 5],
+          "told": { "from": "on-blues-waters/ch03", "through": "on-blues-waters/ch05" }
+        },
+        {
+          "id": "bg-ss1/pit",
+          "place": "The Island",
+          "label": "Floating Green Plain and the pit",
+          "locator": "SS1 Ch. 6–10",
+          "note": "Krait hauls Horn from the Island’s ruin pit, and Seawrack later gives him a Neighbor’s silver ring.",
+          "refs": [6, 7, 8, 9, 10],
+          "told": { "from": "on-blues-waters/ch06", "through": "on-blues-waters/ch10" }
+        },
+        {
+          "id": "bg-ss1/pajarocu",
+          "place": "Pajarocu",
+          "label": "Shadelow River to Pajarocu’s lander",
+          "locator": "SS1 Ch. 10–14",
+          "note": "Sailing up Shadelow past Wichote, Horn boards Auk’s refitted lander bound for Green.",
+          "refs": [10, 11, 13, 14],
+          "told": { "from": "on-blues-waters/ch10", "through": "on-blues-waters/ch14" }
+        },
+        {
+          "id": "bg-ss1/gaon",
+          "place": "Gaon",
+          "label": "Rajan of Gaon and Nadi flight",
+          "locator": "SS1 Ch. 1–16 (Gaon frame)",
+          "note": "Years later in Gaon, SilkHorn writes these notebooks before fleeing Han’s war downriver.",
+          "refs": [1, 10, 12, 13, 16],
+          "told": { "from": "on-blues-waters/ch01", "through": "on-blues-waters/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Horn, SilkHorn & Road Companions",
+      "tint": "#204e78",
+      "note": "Horn and SilkHorn’s three-volume arc with Sinew, Babbie, Oreb, Hide, and Pig across Blue, Green, and the Whorl.",
+      "refs": [17, 0, 1, 14, 15, 5, 6, 12, 13, 4, 7, 8, 9, 11, 16],
+      "stops": [
+        "Lizard Island",
+        "Horn’s Paper Mill",
+        "Becalmed Sea off Main",
+        "New Viron",
+        "Mucor’s Rock",
+        "New Viron",
+        "Floating Green Plain",
+        "Open Sea off Blue",
+        "The Island",
+        "The Pit on the Island",
+        "The Island",
+        "The Land of Fires",
+        "Wichote",
+        "Great River of Shadelow",
+        "Pajarocu",
+        "City of the Inhumi",
+        "Gaon",
+        "Gaon Front Line",
+        "Nadi River",
+        "Orphans’ Forest Hovel"
+      ],
+      "members": ["Horn / SilkHorn", "Sinew", "Babbie", "Oreb"],
+      "entity_id": "party-horns-voyage"
+    },
+    {
+      "name": "Nettle & Lizard Island Household",
+      "tint": "#5a4b7d",
+      "note": "Nettle, Hoof, Hide, and Daisy holding Lizard Island, sailing to Dorp, and assembling the notebooks.",
+      "refs": [1, 9],
+      "stops": ["Old Viron (Long Sun Whorl)", "New Viron", "Lizard Island", "Horn’s Paper Mill"],
+      "members": ["Nettle"],
+      "entity_id": "household-lizard-island"
+    },
+    {
+      "name": "Seawrack & the Southern Sea",
+      "tint": "#1e6e5e",
+      "note": "Seawrack’s voyage from the Floating Green Plain and the Mother’s waters to Shadelow and New Viron.",
+      "refs": [6, 7, 8, 10, 11, 12, 13, 14],
+      "stops": ["Floating Green Plain", "Open Sea off Blue", "The Island", "The Land of Fires", "Wichote", "Pajarocu"],
+      "members": ["Seawrack"],
+      "entity_id": "circle-mother-waters"
+    },
+    {
+      "name": "Krait, Fava & Jahlee (Inhumi)",
+      "tint": "#6d2948",
+      "note": "Green’s blood-imprinted inhumi crossing between the City of the Inhumi, the Island Pit, Blanko, and Lizard Island.",
+      "refs": [7, 9, 10, 11, 12, 13, 14, 15],
+      "stops": [
+        "Open Sea off Blue", "New Viron", "Lizard Island", "The Pit on the Island", "The Island",
+        "The Land of Fires", "Wichote", "Pajarocu", "City of the Inhumi"
+      ],
+      "members": ["Krait"],
+      "entity_id": "inhumi-of-green"
     }
   ]
 }

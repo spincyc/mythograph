@@ -9,9 +9,9 @@
   "author": "Gene Wolfe",
   "category": "Science fantasy",
   "brief": "docs/briefs/memory.md#solar-cycle",
-  "reader_question": "How do Viron’s streets, Lake Limna’s shores, the subterranean shiprock tunnels, the upper airship lanes, and the polar terminals stack inside the rotating generation starship across Patera Silk’s uprising and SilkHorn’s return?",
+  "reader_question": "How do the axial Long Sun, overhead Skylands, Viron’s surface, Lake Limna, shiprock tunnels, and polar Mainframe stack inside the rotating Whorl?",
   "recommended_form": "elevation",
-  "note": "A cutaway cross-section of Pas’s hollow cylindrical habitat from the burning axial Long Sun and inverted overhead skylands down through Viron’s Sun Street quarter, Palatine Hill, Blood’s villa, Lake Limna, the green-lit shiprock tunnels, dormant chem vaults, and outer-hull lander bays to East Pole Mainframe and the storm-swept West Pole. Tracks Patera Silk’s unbroken rise across four Long Sun books alongside SilkHorn’s return arc in Return to the Whorl, pairing airship flights, subterranean descents, and orbital launches with non-continuous astral jumps.",
+  "note": "Longitudinal cutaway cross-section of Pas’s hollow cylindrical generation starship, rising from outer-hull lander bays, green-lit Mainframe tunnels, and Lake Limna through Viron and the inverted overhead Skylands to the burning axial Long Sun, East Pole Mainframe Pylon, and West Pole reactor. Carries solo routes and faction groups across all four Long Sun volumes and SilkHorn’s return.",
   "sources": [
     "ls1-ch01",
     "ls1-ch02",
@@ -71,17 +71,28 @@
     "ls4-ch16",
     "ls4-my-defense",
     "ls4-afterward",
+    "ss2-ch13",
+    "ss3-proper-names-in-the-text",
     "ss3-ch01",
     "ss3-ch02",
+    "ss3-ch03",
     "ss3-ch04",
+    "ss3-ch05",
     "ss3-ch06",
+    "ss3-ch07",
     "ss3-ch08",
+    "ss3-ch09",
     "ss3-ch10",
+    "ss3-ch11",
     "ss3-ch12",
+    "ss3-ch13",
     "ss3-ch14",
+    "ss3-ch15",
     "ss3-ch16",
+    "ss3-ch17",
     "ss3-ch18",
-    "ss3-proper-names-in-the-text",
+    "ss3-ch19",
+    "ss3-ch20",
     "ss3-afterword"
   ],
   "scope": {
@@ -356,6 +367,22 @@
       "reg-mainframe-tunnels",
       "reg-east-pole-airships",
       "reg-landers-west-pole"
+    ],
+    "event_ids": [
+      "sc-silk-enlightenment",
+      "sc-blood-villa",
+      "sc-orchid-kypris",
+      "sc-limna-tunnels",
+      "sc-rose-lemur",
+      "sc-viron-revolt",
+      "sc-calde-silk",
+      "sc-siyuf-fliers",
+      "sc-pas-resurrection",
+      "sc-airship-mainframe",
+      "sc-exodus-landing",
+      "sc-whorl-darkday",
+      "sc-quadrifons-viron",
+      "sc-west-pole-gaon"
     ]
   },
   "books": [
@@ -570,12 +597,321 @@
   ],
   "wording": {
     "captions": {
-      "title-axial-long-sun-rotating-shade": "Axial Long Sun & Rotating Shade",
-      "title-skylands-upper-airship-lanes": "Skylands & Upper Airship Lanes",
-      "title-viron-surface-city-sun-street": "Viron Surface City & Sun Street",
-      "title-lake-limna-trivigaunte-countryside": "Lake Limna & Trivigaunte Countryside",
-      "title-subterranean-construction-mainframe-tunnels": "Subterranean Construction & Mainframe Tunnels",
-      "title-outer-hull-airlocks-landers-west-pole": "Outer Hull, Airlocks, Landers & West Pole"
+      "cap-long-sun": "Axial Long Sun",
+      "cap-rotating-shade": "Rotating Shade",
+      "cap-silk-vision": "Outsider enlightens Silk on Sun Street",
+      "cap-mint-revolt": "General Mint storms the Alambrera",
+      "cap-scylla-tunnels": "Scylla’s shrine drops Silk into tunnels",
+      "cap-saba-flight": "Hijacked airship sails east",
+      "cap-lander-exodus": "Exiles march down to the lander bays",
+      "cap-westpole-surgery": "Pig regains sight at the West Pole",
+      "break-exodus-landers": "After Saba’s airship returns west to Viron—where Silk empties the Fisc and vanishes in the Burned Quarter snow—Horn and Nettle bring Silk’s message into the tunnels and Quetzal leads Viron’s exiles down to the outer-hull lander bays (Exodus, Ch. 16; My Defense).",
+      "about-long-sun": "Fixed linear plasma sun spanning the Whorl’s central axis from East Pole Mainframe to West Pole, shining brightest overhead and dimming toward the poles before failing into darkdays.",
+      "about-rotating-shade": "Dark cloud and sooty band emitted from the East Pole Pylon to drift across the sky and cast moving nightside before the axial Long Sun burns it back into clear air."
+    },
+    "tells": {
+      "cap-long-sun": "long-sun",
+      "cap-rotating-shade": "long-sun",
+      "cap-silk-vision": "whorl-ls1/ballcourt",
+      "cap-mint-revolt": "whorl-ls3/revolt",
+      "cap-scylla-tunnels": "whorl-ls2/tunnels",
+      "cap-saba-flight": "whorl-ls4/mainframe",
+      "cap-lander-exodus": "whorl-ls4/launch",
+      "cap-westpole-surgery": "whorl-ss3/westpole"
     }
-  }
+  },
+  "tier": "canonical",
+  "canon_only": true,
+  "idea": "A longitudinal rock-hull cutaway of the hollow asteroid from the glowing axial Long Sun and inverted Skylands down through Viron, Lake Limna, and Mainframe Tunnels to East Pole and West Pole.",
+  "character_groups": [
+    {
+      "id": "sun-street-chapter",
+      "label": "Sun Street Chapter & Clergy",
+      "entity_id": "chapter",
+      "itinerary_ids": [
+        "nightside-the-long-sun/patera-silk",
+        "nightside-the-long-sun/oreb",
+        "nightside-the-long-sun/maytera-marble",
+        "lake-of-the-long-sun/patera-silk",
+        "lake-of-the-long-sun/oreb",
+        "lake-of-the-long-sun/maytera-marble",
+        "calde-of-the-long-sun/patera-silk",
+        "calde-of-the-long-sun/maytera-mint",
+        "calde-of-the-long-sun/prolocutor-quetzal",
+        "calde-of-the-long-sun/maytera-marble",
+        "exodus-from-the-long-sun/patera-silk",
+        "exodus-from-the-long-sun/maytera-mint",
+        "exodus-from-the-long-sun/patera-remora",
+        "return-to-the-whorl/maytera-mint"
+      ],
+      "note": "Patera Silk, Oreb, Marble, Mint, Remora, and Quetzal from Sun Street to Mainframe and the lander bays."
+    },
+    {
+      "id": "flash-and-orchids",
+      "label": "Auk, Blood’s Villa & Orchid’s Circle",
+      "entity_id": "the-flash",
+      "itinerary_ids": [
+        "nightside-the-long-sun/auk",
+        "nightside-the-long-sun/blood",
+        "nightside-the-long-sun/chenille",
+        "lake-of-the-long-sun/auk",
+        "lake-of-the-long-sun/chenille",
+        "calde-of-the-long-sun/auk",
+        "calde-of-the-long-sun/chenille",
+        "calde-of-the-long-sun/hyacinth",
+        "exodus-from-the-long-sun/auk",
+        "exodus-from-the-long-sun/mucor"
+      ],
+      "note": "Auk, Chenille, Hyacinth, Blood, and Mucor moving through the Orilla, Blood’s Villa, and sub-hull tunnels."
+    },
+    {
+      "id": "trivigaunti-and-soldiers",
+      "label": "Airships, Spies & Dormant Chems",
+      "entity_id": "horde-of-trivigaunte",
+      "itinerary_ids": [
+        "nightside-the-long-sun/doctor-crane",
+        "lake-of-the-long-sun/doctor-crane",
+        "lake-of-the-long-sun/corporal-hammerstone",
+        "exodus-from-the-long-sun/general-saba",
+        "exodus-from-the-long-sun/horn"
+      ],
+      "note": "Doctor Crane, Corporal Hammerstone, General Saba’s airship voyage to East Pole, and young Horn’s exodus."
+    },
+    {
+      "id": "whorl-return-party",
+      "label": "SilkHorn’s Darkday Return Party",
+      "entity_id": "party-horns-voyage",
+      "itinerary_ids": [
+        "return-to-the-whorl/silkhorn",
+        "return-to-the-whorl/pig",
+        "return-to-the-whorl/oreb",
+        "return-to-the-whorl/hound",
+        "return-to-the-whorl/hari-mau"
+      ],
+      "note": "SilkHorn, blind Pig, Oreb, Hound, and Gaonese pilot Hari Mau crossing the darkening Whorl to West Pole."
+    }
+  ],
+  "tours": [
+    {
+      "id": "whorl-nightside",
+      "work_id": "nightside-the-long-sun",
+      "name": "Nightside: Ball Court to Blood’s Villa",
+      "major": true,
+      "note": "Tracks Patera Silk’s opening day from his ball-court enlightenment through Blood’s Villa and Orchid’s Yellow House.",
+      "stops": [
+        {
+          "id": "whorl-ls1/ballcourt",
+          "event_id": "sc-silk-enlightenment",
+          "label": "Enlightenment on Sun Street ball court",
+          "note": "The Outsider enlightens Patera Silk and sets him to save his chapter.",
+          "locator": "LS1 Ch. 1–3",
+          "refs": [
+            "ls1-ch01",
+            "ls1-ch02",
+            "ls1-ch03"
+          ]
+        },
+        {
+          "id": "whorl-ls1/villa",
+          "event_id": "sc-blood-villa",
+          "label": "Night burglary at Blood’s Villa",
+          "note": "Silk climbs into Blood’s hillside estate to negotiate the manteion deed.",
+          "locator": "LS1 Ch. 4–8",
+          "refs": [
+            "ls1-ch04",
+            "ls1-ch05",
+            "ls1-ch06",
+            "ls1-ch07",
+            "ls1-ch08"
+          ]
+        },
+        {
+          "id": "whorl-ls1/orchid",
+          "event_id": "sc-orchid-kypris",
+          "label": "Kypris appears at Orchid’s house",
+          "note": "At midday in Orchid’s Yellow House, Silk meets Chenille and sees Kypris in the parlor glass before rejoining Auk on Sun Street under the rising shade.",
+          "locator": "LS1 Ch. 10–13",
+          "refs": [
+            "ls1-ch10",
+            "ls1-ch11",
+            "ls1-ch12",
+            "ls1-ch13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whorl-lake",
+      "work_id": "lake-of-the-long-sun",
+      "name": "Lake: Shrine of Scylla into Shiprock Tunnels",
+      "note": "Follows the descent beneath Lake Limna into the green-lit construction tunnels and submarine bay.",
+      "stops": [
+        {
+          "id": "whorl-ls2/tunnels",
+          "event_id": "sc-limna-tunnels",
+          "label": "Snared beneath Scylla’s shrine",
+          "note": "Alone inside Scylla’s Shrine, a mechanical stone pillar snares Silk and drops him onto carpeted steps into the sub-hull tunnels.",
+          "locator": "LS2 Ch. 7–10",
+          "refs": [
+            "ls2-ch07",
+            "ls2-ch08",
+            "ls2-ch09",
+            "ls2-ch10"
+          ]
+        },
+        {
+          "id": "whorl-ls2/submarine",
+          "event_id": "sc-rose-lemur",
+          "label": "Maytera Rose’s death and submarine escape",
+          "note": "Silk and Dr. Crane escape Councillor Lemur’s submarine toward Limna after a lake fish devours Mamelta, while Auk and Chenille cross Lake Limna in Dace’s boat.",
+          "locator": "LS2 Ch. 11–13",
+          "refs": [
+            "ls2-ch11",
+            "ls2-ch12",
+            "ls2-ch13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whorl-calde",
+      "work_id": "calde-of-the-long-sun",
+      "name": "Caldé: Street Uprising to Palatine Hill",
+      "note": "Traces General Mint’s uprising, the Alambrera breach, and Silk’s vestiture beneath a hovering Trivigaunti airship.",
+      "stops": [
+        {
+          "id": "whorl-ls3/revolt",
+          "event_id": "sc-viron-revolt",
+          "label": "Mint leads the Cage Street revolt",
+          "note": "General Mint rallies Viron’s citizen insurgents from Sun Street to the Alambrera and Cage Street against Ayuntamiento troops while Auk and Chenille trek underground.",
+          "locator": "LS3 Ch. 1–6",
+          "refs": [
+            "ls3-ch01",
+            "ls3-ch02",
+            "ls3-ch04",
+            "ls3-ch05",
+            "ls3-ch06"
+          ]
+        },
+        {
+          "id": "whorl-ls3/calde",
+          "event_id": "sc-calde-silk",
+          "label": "Trivigaunti airship and Caldé Silk",
+          "note": "With a Trivigaunti airship hovering overhead, Viron vests Patera Silk as Caldé.",
+          "locator": "LS3 Ch. 7–10, Epilogue",
+          "refs": [
+            "ls3-ch07",
+            "ls3-ch08",
+            "ls3-ch09",
+            "ls3-ch10",
+            "ls3-epilogue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whorl-exodus",
+      "work_id": "exodus-from-the-long-sun",
+      "name": "Exodus: Airship Flight to Mainframe & Launch",
+      "note": "Follows Siyuf’s entry, Pas’s resurrection, Saba’s flight to East Pole Mainframe, and the tunnel exodus.",
+      "stops": [
+        {
+          "id": "whorl-ls4/siyuf",
+          "event_id": "sc-siyuf-fliers",
+          "label": "Siyuf’s entry and Potto’s captives",
+          "note": "Generalissimo Siyuf marches seventy-five thousand Trivigaunti troops down the Alameda as Councillor Potto holds Mint and Remora captive underground.",
+          "locator": "LS4 Ch. 1–5",
+          "refs": [
+            "ls4-ch01",
+            "ls4-ch03",
+            "ls4-ch04",
+            "ls4-ch05"
+          ]
+        },
+        {
+          "id": "whorl-ls4/pas",
+          "event_id": "sc-pas-resurrection",
+          "label": "Sand’s sacrifice resurrects Pas",
+          "note": "Pas returns through the Sacred Window as Viron prepares to abandon the failing Whorl.",
+          "locator": "LS4 Ch. 8–12",
+          "refs": [
+            "ls4-ch08",
+            "ls4-ch09",
+            "ls4-ch10",
+            "ls4-ch11",
+            "ls4-ch12"
+          ]
+        },
+        {
+          "id": "whorl-ls4/mainframe",
+          "event_id": "sc-airship-mainframe",
+          "label": "Airship flight to East Pole Mainframe",
+          "note": "General Saba’s airship crosses the desert and Mountains That Look at Mountains to the Pylon.",
+          "locator": "LS4 Ch. 13–16",
+          "refs": [
+            "ls4-ch13",
+            "ls4-ch14",
+            "ls4-ch15",
+            "ls4-ch16"
+          ]
+        },
+        {
+          "id": "whorl-ls4/launch",
+          "event_id": "sc-exodus-landing",
+          "label": "Tunnel exodus to the lander bays",
+          "note": "Refugees march down Mainframe Tunnels into outer-hull landers bound for Blue.",
+          "locator": "LS4 Ch. 16; My Defense",
+          "refs": [
+            "ls4-ch16",
+            "ls4-my-defense"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whorl-return",
+      "work_id": "return-to-the-whorl",
+      "name": "Return: Darkday Endroad to West Pole",
+      "note": "Follows SilkHorn, Pig, Oreb, and Hound across the cooling Whorl to West Pole surgery and launch.",
+      "stops": [
+        {
+          "id": "whorl-ss3/darkday",
+          "event_id": "sc-whorl-darkday",
+          "label": "Darkday Endroad and Pas’s godling",
+          "note": "Waking wounded in Endroad’s dark fields, SilkHorn meets blind Pig and defies a godling.",
+          "locator": "SS3 Ch. 2, Ch. 4, Ch. 6, Ch. 8",
+          "refs": [
+            "ss3-ch02",
+            "ss3-ch04",
+            "ss3-ch06",
+            "ss3-ch08"
+          ]
+        },
+        {
+          "id": "whorl-ss3/viron",
+          "event_id": "sc-quadrifons-viron",
+          "label": "SilkHorn enters Viron and preaches",
+          "note": "In emptied Viron, SilkHorn dines with Caldé Bison and Mint and preaches at the Grand Manteion.",
+          "locator": "SS3 Ch. 10, Ch. 12, Ch. 14, Ch. 16",
+          "refs": [
+            "ss3-ch10",
+            "ss3-ch12",
+            "ss3-ch14",
+            "ss3-ch16"
+          ]
+        },
+        {
+          "id": "whorl-ss3/westpole",
+          "event_id": "sc-west-pole-gaon",
+          "label": "West Pole surgery and Gaon lander",
+          "note": "Blind Pig gains sight at the West Pole before Hari Mau flies SilkHorn down to Blue.",
+          "locator": "SS3 Ch. 16, Ch. 18",
+          "refs": [
+            "ss3-ch16",
+            "ss3-ch18"
+          ]
+        }
+      ]
+    }
+  ]
 }

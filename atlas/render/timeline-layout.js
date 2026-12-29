@@ -8859,7 +8859,7 @@ const AtlasTimelineLayout = ((base) => {
     const filter = computeMatchedEvents(geo, raw, norm, context);
     if (!filter.matched.length && !placed) return null;
     // A painting is not laid out again for a few of its events: the others grow faint.
-    if (placed) norm.fitAxes = false;
+    if (placed || (geo.structures && geo.structures.length > 0)) norm.fitAxes = false;
     const keep = norm.fitAxes && form !== "braid" ? filter.matchedIds : null;
     const books = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
     const kept = {

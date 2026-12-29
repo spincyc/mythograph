@@ -31,13 +31,16 @@
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 24: SINEW’S VILLAGE",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), PROPER NAMES IN THE TEXT",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 13: BROTHERS",
-    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST"
+    "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 16: NORTHWEST",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 7: DRINKING COMPANIONS"
   ],
   "routes": [
     {
       "name": "SilkHorn",
       "major": true,
-      "tint": "#25557c",
+      "tint": "#204e78",
+      "aliases": ["Incanto", "Horn", "Rajan of Gaon", "Dervis"],
       "time": "Recalled ordeal on Green through Blanko’s war, Nessus dream-journey, and Qarya",
       "note": "Continuous chronological trace from Horn’s ordeal and spirit-transfer on Green (told in dinner tales) through Incanto’s defense of Blanko, astral crossing to Nessus, and ride to Dorp’s road.",
       "refs": [25, 0, 4, 16, 20, 24, 23],
@@ -279,7 +282,8 @@
     },
     {
       "name": "Fava",
-      "tint": "#a64a6a",
+      "tint": "#a64566",
+      "aliases": ["Duka Fava"],
       "time": "Green hatching through Blanko espionage, Soldo palace raid, and hilltop burial",
       "note": "Young inhuma posing as Mora’s schoolfriend who spies for Soldo, escapes prison bars, guides SilkHorn’s dream-travel across Green, and dies beside his camp.",
       "refs": [5, 2, 3, 9, 12, 13, 14, 15],
@@ -381,7 +385,8 @@
     },
     {
       "name": "General Inclito",
-      "tint": "#4e6e48",
+      "tint": "#466942",
+      "aliases": ["Duko Inclito"],
       "time": "Blanko river meeting through captivity and victory north of town",
       "note": "Military leader of Blanko who adopts Incanto as councilor, rides north after Mora, is ransomed for SilkHorn, and breaks Soldo’s retreat.",
       "refs": [25, 0, 7, 10, 11, 15, 17],
@@ -440,7 +445,8 @@
     },
     {
       "name": "Mora",
-      "tint": "#b37e2c",
+      "tint": "#b07b28",
+      "aliases": ["Donna Mora"],
       "time": "Blanko schoolgirl through Soldo imprisonment, marriage, and Nessus dream",
       "note": "Inclito’s tall spirited daughter who confides her fear of Fava, rides north into Soldo’s prison, marries mercenary Eco, and walks ruined Nessus.",
       "refs": [5, 2, 3, 9, 8, 19, 20, 21],
@@ -517,7 +523,8 @@
     },
     {
       "name": "Duko Rigoglio",
-      "tint": "#7c2946",
+      "tint": "#7c2644",
+      "aliases": ["Roger", "His Grandeur"],
       "time": "Ancient Urth origin through Soldo’s defeat and spiritual ruin in Nessus",
       "note": "Urth-born autocrat of Soldo whose capture after Blanko’s battle leads to his fatal dream-return to his ruined ancestral house in Nessus.",
       "refs": [25, 13, 17, 18, 19, 20, 21],
@@ -585,7 +592,8 @@
     },
     {
       "name": "Hide",
-      "tint": "#347888",
+      "tint": "#2c7484",
+      "aliases": ["Cuoio"],
       "time": "Search south from Lizard Island through Blanko’s war to Qarya and Dorp road",
       "note": "Horn’s younger twin who travels south as Cuoio, reveals himself walking toward Fava’s grave, and accompanies SilkHorn across Urth, Blue, and Green.",
       "refs": [15, 18, 19, 20, 21, 22, 24, 23, 16, 17],
@@ -687,7 +695,8 @@
     },
     {
       "name": "Jahlee",
-      "tint": "#723254",
+      "tint": "#732e54",
+      "aliases": ["Fur-hooded lady on white mule"],
       "time": "Exhumation in Gaon through Nessus dream, Qarya, and Dorp road disguise",
       "note": "Inhuma exhumed by SilkHorn in Gaon who trails him to Blanko’s battlefield, feeds on a trooper in Nessus, and accompanies dream-travel to Qarya.",
       "refs": [26, 27, 19, 20, 21, 22, 24, 23],
@@ -708,7 +717,7 @@
         {
           "id": "jahlee-ss2/nadi-airspace",
           "place": "Nadi River",
-          "label": "Possibly hailed among twenty inhumi circling the",
+          "label": "Possibly hailed among twenty inhumi over isle",
           "locator": "SS1 Ch. 16",
           "note": "Addressed by name among roughly twenty inhumi circling the lower Nadi isle against Green’s disk, though none answer and all vanish before an unseen voice summons SilkHorn ashore.",
           "refs": [27],
@@ -761,6 +770,106 @@
         }
       ],
       "entity_id": "jahlee"
+    },
+    {
+      "name": "Green’s Jungles, Blanko’s War & Dream-Shores",
+      "tint": "#266844",
+      "note": "Pairs the flashbacks of Green’s ruined lander with Blanko’s winter campaign and dream-travel to Urth.",
+      "refs": [27, 1, 2, 4, 28, 29, 25, 0, 11, 16, 17, 18, 20, 21, 22, 24, 23],
+      "stops": ["City of the Inhumi", "Blanko", "Red Sun Dream-Shore (Urth)"],
+      "visits": [
+        {
+          "id": "bg-ss2/green",
+          "place": "City of the Inhumi",
+          "label": "City of the Inhumi and ruined lander",
+          "locator": "SS1 Ch. 16; SS2 Ch. 4–8; SS3 Ch. 7; Return, Ch. 2, p. 34",
+          "note": "Horn escapes the obsidian sewer, buries Krait, and dies in Green’s canted lander.",
+          "refs": [27, 1, 2, 4, 28, 29],
+          "told": { "from": "on-blues-waters/ch16", "through": "return-to-the-whorl/ch07" }
+        },
+        {
+          "id": "bg-ss2/blanko",
+          "place": "Blanko",
+          "label": "Blanko war and snowy hills",
+          "locator": "SS2 Epigraph; Ch. 1–20",
+          "note": "Called to defend Blanko, SilkHorn defeats Soldo’s troops and recognizes son Hide.",
+          "refs": [25, 0, 11, 16, 17, 18],
+          "told": { "from": "in-greens-jungles/ch01", "through": "in-greens-jungles/ch19" }
+        },
+        {
+          "id": "bg-ss2/dream",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Dream-travel to Nessus and Qarya",
+          "locator": "SS2 Ch. 21–25",
+          "note": "Using Duko Rigoglio as anchor, SilkHorn crosses to Urth and later visits Sinew at Qarya.",
+          "refs": [20, 21, 22, 24, 23],
+          "told": { "from": "in-greens-jungles/ch21", "through": "in-greens-jungles/ch25" }
+        }
+      ]
+    },
+    {
+      "name": "Horn, SilkHorn & Road Companions",
+      "tint": "#204e78",
+      "note": "Horn and SilkHorn’s three-volume arc with Sinew, Babbie, Oreb, Hide, and Pig across Blue, Green, and the Whorl.",
+      "refs": [25, 0, 4, 16, 20, 24, 23, 15, 18, 19, 21, 22, 17],
+      "stops": [
+        "Inhumi Prison Pit on Green",
+        "City of the Inhumi",
+        "Green’s Jungle River",
+        "Inhumi Clearing",
+        "Ruined Lander on Green",
+        "Cugino’s Forest & Village",
+        "Blanko",
+        "Inclito’s Farmhouse",
+        "Mora’s Palaestra",
+        "Stagnant Jungle Pool",
+        "High Hills Forward Camp",
+        "Snowy Hills Mercenary Camp",
+        "Inhumi Prison Pit on Green",
+        "Soldo",
+        "Blanko",
+        "Blanko Battlefield",
+        "Neighbors’ Hilltop Altar",
+        "Fava’s Grave",
+        "Blanko Battlefield",
+        "Red Sun Dream-Shore (Urth)",
+        "Frozen Marsh & Cliffside Cave",
+        "Qarya (Sinew’s Village)",
+        "Roadside Inn near Dorp"
+      ],
+      "members": ["SilkHorn", "Hide"],
+      "entity_id": "party-horns-voyage"
+    },
+    {
+      "name": "Krait, Fava & Jahlee (Inhumi)",
+      "tint": "#6d2948",
+      "note": "Green’s blood-imprinted inhumi crossing between the City of the Inhumi, the Island Pit, Blanko, and Lizard Island.",
+      "refs": [5, 2, 3, 9, 12, 13, 14, 15, 26, 27, 19, 20, 21, 22, 24, 23],
+      "stops": [
+        "Green’s Jungle River",
+        "Mora’s Palaestra",
+        "Inclito’s Farmhouse",
+        "Stagnant Jungle Pool",
+        "Soldo",
+        "Snowy Hills Mercenary Camp",
+        "Inhumi Prison Pit on Green",
+        "City of the Inhumi",
+        "Fava’s Grave"
+      ],
+      "members": ["Fava", "Jahlee"],
+      "entity_id": "inhumi-of-green"
+    },
+    {
+      "name": "Blanko’s Garrison & Soldo’s Horde",
+      "tint": "#4b693d",
+      "note": "General Inclito, Mora, and captured Duko Rigoglio across Blanko’s snowy hills and Soldo’s frontier.",
+      "refs": [25, 0, 7, 10, 11, 15, 17, 5, 2, 3, 9, 8, 19, 20, 21, 13, 18],
+      "stops": [
+        "Blanko", "Inclito’s Farmhouse", "Snowy Hills Mercenary Camp", "High Hills Forward Camp",
+        "Blanko Battlefield"
+      ],
+      "members": ["General Inclito", "Mora", "Duko Rigoglio"],
+      "entity_id": "inclitos-household"
     }
   ]
 }

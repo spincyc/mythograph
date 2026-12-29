@@ -62,7 +62,7 @@
     {
       "name": "Severian",
       "major": true,
-      "tint": "#7d2922",
+      "tint": "#8d261e",
       "time": "Interstellar voyage, antique Urth, Flood & Ushas",
       "note": "Wins the New Sun in Yesod, walks earlier Urth as the Conciliator, survives the Flood, reigns in ancient Stone Town, and reaches reborn Ushas.",
       "refs": [
@@ -288,7 +288,7 @@
     {
       "name": "Gunnie",
       "major": true,
-      "tint": "#2c7a72",
+      "tint": "#207870",
       "time": "Interstellar voyage to Yesod",
       "note": "Older time-looped sailor phase of Burgundofara who tends wounded Severian aboard Tzadkiel’s starship, fights on Yesod, and stays aboard seeking youth.",
       "refs": [2, 44, 45, 48, 4, 5, 51, 52, 8, 9, 11],
@@ -327,7 +327,7 @@
     {
       "name": "Burgundofara",
       "major": true,
-      "tint": "#7b5836",
+      "tint": "#78502e",
       "time": "Return voyage to antique Urth",
       "note": "Younger time-phase of Gunnie who accompanies Severian down to antique Urth, sails Alcyone with Captain Hadelin, and bids him farewell in Matachin Tower.",
       "refs": [1, 11, 12, 13, 14, 15, 16, 17, 19, 20, 23],
@@ -402,7 +402,7 @@
     {
       "name": "Tzadkiel",
       "major": true,
-      "tint": "#9e7a22",
+      "tint": "#9e7418",
       "time": "Starship, Yesod & Brook Madregot",
       "note": "Walks aboard his starship as hairy dwarf Zak, delivers the New Sun verdict on Yesod, and guides Severian along Brook Madregot.",
       "refs": [44, 46, 47, 48, 6, 51, 9, 18, 36],
@@ -449,7 +449,7 @@
     },
     {
       "name": "Valeria",
-      "tint": "#4b7a54",
+      "tint": "#3f754d",
       "time": "Decades-long reign as Autarch and the Flood",
       "note": "Claimed by Autarch Severian from her family tower in the Citadel and wed to him, later governing the Commonwealth from House Absolute until the ocean claims the throne hall.",
       "refs": [27, 28, 31],
@@ -478,7 +478,7 @@
     },
     {
       "name": "Odilo",
-      "tint": "#5f6978",
+      "tint": "#546072",
       "time": "Flood of Ushas",
       "note": "Longtime steward of House Absolute who survives the drowning of the Hypogeum Apotropaic aboard an inverted-table raft and boards Eata’s boat.",
       "refs": [29, 30],
@@ -504,6 +504,156 @@
         }
       ],
       "entity_id": "odilo"
+    },
+    {
+      "name": "Baldanders",
+      "tint": "#3f4c6b",
+      "time": "Fifty-year exile and Flood",
+      "note": "Emerges from fifty years beneath the sea to confront Autarch Valeria inside House Absolute’s throne hall before the Flood strikes.",
+      "refs": [27, 28],
+      "stops": ["World-River Uroboros", "House Absolute"],
+      "visits": [
+        {
+          "id": "ns5-bald/ushas-sea",
+          "place": "World-River Uroboros",
+          "label": "Fifty years beneath Urth’s ocean",
+          "locator": "Ch. 42",
+          "note": "Baldanders tells Valeria that he has lived beneath Urth’s sea for fifty years, listening to the currents scouring the black trenches and waves crashing on the shore.",
+          "refs": [27],
+          "told": { "from": "urth-of-the-new-sun/ch42" }
+        },
+        {
+          "id": "ns5-bald/house-absolute",
+          "place": "House Absolute",
+          "label": "Confronting Valeria over the White Fountain",
+          "locator": "Ch. 42–43",
+          "note": "Crouched before Valeria’s throne in the Hypogeum Amaranthine, Baldanders explains the approaching White Fountain shortly before Severian steps out and Juturna and Ocean surge in.",
+          "refs": [27, 28],
+          "told": { "from": "urth-of-the-new-sun/ch42", "through": "urth-of-the-new-sun/ch43" }
+        }
+      ],
+      "entity_id": "baldanders"
+    },
+    {
+      "name": "Starship, Yesod, Antique Urth & Ushas",
+      "tint": "#5b3b75",
+      "note": "Steps across the orbital and epochal insets from Tzadkiel’s starship and Yesod back to ancient Gyoll and reborn Ushas.",
+      "stops": [
+        "Tzadkiel’s Starship", "Isle of Yesod", "Os", "Brook Madregot", "Flooded Waters of Ushas",
+        "Ushas Coastal Village & Bowers"
+      ],
+      "refs": [0, 1, 40, 42, 46, 49, 3, 6, 50, 51, 8, 9, 13, 16, 20, 22, 23, 18, 26, 27, 28, 29, 36],
+      "visits": [
+        {
+          "id": "urth-coda/ship",
+          "place": "Tzadkiel’s Starship",
+          "label": "Aboard Tzadkiel’s Starship",
+          "locator": "NS5 Ch. 1–14",
+          "note": "Severian sails across the cosmos toward higher-universe Yesod to plead for Urth.",
+          "refs": [0, 1, 40, 42, 46, 49],
+          "told": { "from": "urth-of-the-new-sun/ch01", "through": "urth-of-the-new-sun/ch14" }
+        },
+        {
+          "id": "urth-coda/yesod",
+          "place": "Isle of Yesod",
+          "label": "Trial on the Isle of Yesod",
+          "locator": "NS5 Ch. 15–24",
+          "note": "On the blue-and-green world of Yesod, judged on a marble hilltop isle in a saltless sea, Severian wins the New Sun at the price of Urth’s flood.",
+          "refs": [3, 6, 50, 51, 8, 9],
+          "told": { "from": "urth-of-the-new-sun/ch15", "through": "urth-of-the-new-sun/ch24" }
+        },
+        {
+          "id": "urth-coda/conciliator",
+          "place": "Os",
+          "label": "Returning down Gyoll as the Conciliator",
+          "locator": "NS5 Ch. 28–37",
+          "note": "Overshooting into Typhon’s age, Severian travels from Vici and Os to Nessus’s cells.",
+          "refs": [13, 16, 20, 22, 23],
+          "told": { "from": "urth-of-the-new-sun/ch28", "through": "urth-of-the-new-sun/ch37" }
+        },
+        {
+          "id": "urth-coda/madregot",
+          "place": "Brook Madregot",
+          "label": "Brook Madregot to Severian’s own reign",
+          "locator": "NS5 Ch. 40–42",
+          "note": "Stepping downstream through Brook Madregot restores Severian to Valeria’s House Absolute.",
+          "refs": [18, 26, 27],
+          "told": { "from": "urth-of-the-new-sun/ch40", "through": "urth-of-the-new-sun/ch42" }
+        },
+        {
+          "id": "urth-coda/flood",
+          "place": "Flooded Waters of Ushas",
+          "label": "New Sun and the flooding of Urth",
+          "locator": "NS5 Ch. 43–44",
+          "note": "Tidal waves drown the old coasts and transform dying Urth into watery Ushas.",
+          "refs": [28, 29],
+          "told": { "from": "urth-of-the-new-sun/ch43", "through": "urth-of-the-new-sun/ch44" }
+        },
+        {
+          "id": "urth-coda/ushas",
+          "place": "Ushas Coastal Village & Bowers",
+          "label": "Coastal village on reborn Ushas",
+          "locator": "NS5 Ch. 51",
+          "note": "Surviving the flood, Severian settles beside Ushas’s fisherfolk under a bright young sun.",
+          "refs": [36],
+          "told": { "from": "urth-of-the-new-sun/ch51" }
+        }
+      ]
+    },
+    {
+      "name": "Severian & Road Companions",
+      "tint": "#8d261e",
+      "entity_id": "torturers-guild",
+      "note": "Severian’s unbroken five-volume march with Dorcas, Jonas, and Little Severian from Nessus to Yesod and Ushas.",
+      "stops": [
+        "Tzadkiel’s Starship",
+        "Isle of Yesod",
+        "Tzadkiel’s Starship",
+        "Vici",
+        "Gurgustii",
+        "Os",
+        "Gyoll River",
+        "Saltus",
+        "Nessus",
+        "Citadel of Nessus",
+        "Matachin Tower",
+        "Mount Typhon",
+        "Brook Madregot",
+        "House Absolute",
+        "Flooded Waters of Ushas",
+        "Wall of Nessus",
+        "Citadel Necropolis",
+        "Citadel of Nessus",
+        "Stone Town",
+        "Brook Madregot",
+        "Ushas Coastal Village & Bowers"
+      ],
+      "refs": [
+        38, 0, 1, 2, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 3, 4, 5, 6, 7, 50, 51, 52, 8, 9, 10, 11, 12, 13,
+        14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 18, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37
+      ],
+      "members": ["Severian"]
+    },
+    {
+      "name": "Dr. Talos’s Troupe & Baldanders",
+      "tint": "#b46c1c",
+      "entity_id": "dr-taloss-company",
+      "note": "Dr. Talos, Baldanders, and Jolenta travelling north from Nessus to House Absolute, Lake Diuturna, and flooded Urth.",
+      "stops": ["World-River Uroboros", "House Absolute"],
+      "refs": [27, 28],
+      "members": ["Baldanders"]
+    },
+    {
+      "name": "Starship Crew, Hierodules & Ushas",
+      "tint": "#207870",
+      "entity_id": "tzadkiels-ship-crew",
+      "note": "Voyagers aboard Tzadkiel’s starship, Empress Valeria’s court, and early settlers of reborn Ushas.",
+      "stops": ["Tzadkiel’s Starship", "Isle of Yesod", "Tzadkiel’s Starship"],
+      "refs": [
+        2, 44, 45, 48, 4, 5, 51, 52, 8, 9, 11, 1, 12, 13, 14, 15, 16, 17, 19, 20, 23, 46, 47, 6, 18, 36, 27, 28, 31,
+        29, 30
+      ],
+      "members": ["Gunnie", "Burgundofara", "Tzadkiel", "Valeria", "Odilo"]
     }
   ]
 }

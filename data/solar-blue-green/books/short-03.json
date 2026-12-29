@@ -4,7 +4,10 @@
   "series": "The Book of the Short Sun",
   "limits": "All 25 primary units from Chapter 1 through To My Hosts, Glossaries, Back matter, and Afterword.",
   "sources": [
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 4: HE IS SILK",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 6: DARK EMPTY ROOMS",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 12: PALACES",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 18: HOW HE CAME TO BLUE",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 1: THE BLOODSTAINED MEN",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 3: JUSTICE AND GOOD ORDER",
@@ -18,24 +21,31 @@
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 20: THE WEDDING",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), PROPER NAMES IN THE TEXT",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Afterword",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 8: SAD EXPERIENCE TEACHER ME",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 10: THROUGH QUADRIFONS’ DOOR",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
+    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 14: LUNCHEON AT THE CALDÉ’S PALACE",
     "Gene Wolfe, In Green’s Jungles (Tor Books, 2000), Chapter 19: SAY FATHER",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 7: DRINKING COMPANIONS",
     "Gene Wolfe, Return to the Whorl (Tor Books, 2001), To My Hosts,",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 16: HARI MAU",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 2: GREAT PAS’S GODLING",
-    "Gene Wolfe, Return to the Whorl (Tor Books, 2001), Chapter 6: DARK EMPTY ROOMS",
     "Gene Wolfe, On Blue’s Waters (Tor Books, 1999), Chapter 1: HORN’S BOOK"
   ],
   "routes": [
     {
       "name": "SilkHorn",
       "major": true,
-      "tint": "#25557c",
+      "tint": "#204e78",
+      "aliases": ["Horn", "Patera Silk", "Incanto", "Rajan of Gaon"],
       "time": "Whorl return to Gaon (even chapters) and Dorp trial to final departure (odd chapters)",
       "note": "Unbroken chronological arc tracing SilkHorn’s earlier Whorl passage from Endroad to West Pole and Gaon (told in alternating chapters) followed by his Dorp trial, Lizard homecoming, Urth voyages, and departure aboard Seanettle.",
-      "refs": [2, 6, 8, 1, 11, 12, 13],
+      "refs": [5, 9, 11, 4, 14, 15, 16],
       "stops": [
+        "Endroad (Long Sun Whorl)",
+        "Blood’s Villa (Long Sun Whorl)",
         "Old Viron (Long Sun Whorl)",
+        "Ermine’s",
+        "Old Viron (Long Sun Whorl)",
+        "West Pole (Long Sun Whorl)",
         "Gaon",
         "Frozen Marsh & Cliffside Cave",
         "Roadside Inn near Dorp",
@@ -58,17 +68,64 @@
         "Red Sun Dream-Shore (Urth)",
         "New Viron",
         "Red Sun Dream-Shore (Urth)",
-        "New Viron"
+        "Grand Manteion of New Viron",
+        "New Viron",
+        "Grand Manteion of New Viron"
       ],
       "visits": [
+        {
+          "id": "silkhorn-ss3/endroad-coffin-pig",
+          "place": "Endroad (Long Sun Whorl)",
+          "label": "Unmasked as Silk while sleeping in Endroad",
+          "locator": "Ch. 4, pp. 82–83",
+          "note": "After supper in Endroad, SilkHorn falls asleep while Hound, Tansy, and blind Pig conclude he is Caldé Silk and agree to keep calling him Horn when he wakes.",
+          "refs": [0],
+          "told": { "from": "return-to-the-whorl/ch04" }
+        },
+        {
+          "id": "silkhorn-ss3/bloods-villa-godling",
+          "place": "Blood’s Villa (Long Sun Whorl)",
+          "label": "Lifted by giant godling behind villa",
+          "locator": "Ch. 6, pp. 137–139",
+          "note": "Following Oreb behind Blood’s Villa into the rising gale, SilkHorn is lifted in a giant godling’s hand and told that Silk commands the remaining inhabitants to stay in the Whorl.",
+          "refs": [1],
+          "told": { "from": "return-to-the-whorl/ch06" }
+        },
         {
           "id": "silkhorn-ss3/old-viron-olivine",
           "place": "Old Viron (Long Sun Whorl)",
           "label": "Receives clean augur robes in palace",
           "locator": "Ch. 12, pp. 237–238",
           "note": "Inside Caldé’s Palace after bathing, SilkHorn dresses in clean black augur garments provided by Olivine and realizes she is a chem.",
-          "refs": [0],
+          "refs": [2],
           "told": { "from": "return-to-the-whorl/ch12" }
+        },
+        {
+          "id": "silkhorn-ss3/ermines-glasshouse",
+          "place": "Ermine’s",
+          "label": "Sees Silk and Hyacinth by pond",
+          "locator": "Ch. 12",
+          "note": "Rejoining Hound and Pig at Ermine’s, SilkHorn wakes from a fire nightmare, slips into the damp glasshouse, and sees an older Silk kneeling beside Hyacinth in the skyland-lit pool.",
+          "refs": [2],
+          "told": { "from": "return-to-the-whorl/ch12" }
+        },
+        {
+          "id": "silkhorn-ss3/old-viron-bison-mint",
+          "place": "Old Viron (Long Sun Whorl)",
+          "label": "West Pole lander bargain with Mau",
+          "locator": "Ch. 16, pp. 326–330",
+          "note": "Cleaning bloodstains from his robe in the Grand Manteion sacristy beside Pig, SilkHorn agrees to accompany Hari Mau to Gaon if Mau first flies Pig to the West Pole.",
+          "refs": [3],
+          "told": { "from": "return-to-the-whorl/ch16" }
+        },
+        {
+          "id": "silkhorn-ss3/west-pole-surgery",
+          "place": "West Pole (Long Sun Whorl)",
+          "label": "Removes Pig’s bandage and hears Silk",
+          "locator": "Ch. 18, pp. 371–374",
+          "note": "Reaching Pig’s West Pole sick-bay room, SilkHorn cuts off Pig’s bandage to reveal a transplanted blue eye like his own and later hears Silk’s voice speak through Pig.",
+          "refs": [4],
+          "told": { "from": "return-to-the-whorl/ch18" }
         },
         {
           "id": "silkhorn-ss3/gaon-tonga-arrival",
@@ -76,7 +133,7 @@
           "label": "Descends from Whorl to rule Gaon",
           "locator": "Ch. 18, pp. 377–382",
           "note": "Watching Blue beneath the lander’s darkened canopy with Hari Mau, SilkHorn lands from the Whorl to arrive in Gaon as its new Rajan.",
-          "refs": [1],
+          "refs": [4],
           "told": { "from": "return-to-the-whorl/ch18" }
         },
         {
@@ -85,7 +142,7 @@
           "label": "Begins book three on bandit paper",
           "locator": "Ch. 1",
           "note": "Skirting north around Blue’s frozen marsh on bandit-scavenged paper, SilkHorn dispatches Oreb seaward and arbitrates a quarrel among four Dorp-bound merchants on the downhill road.",
-          "refs": [2],
+          "refs": [5],
           "told": { "from": "return-to-the-whorl/ch01" }
         },
         {
@@ -94,7 +151,7 @@
           "label": "Arrested by Azijin and gets black ring",
           "locator": "Ch. 3",
           "note": "Detained by Dorp legermen summoned by merchant Nat, SilkHorn bribes Sergeant Azijin with silver cards, receives a black seal ring from Oreb, and inspects Jahlee’s bitten hosts.",
-          "refs": [3],
+          "refs": [6],
           "told": { "from": "return-to-the-whorl/ch03" }
         },
         {
@@ -103,25 +160,25 @@
           "label": "Wakes with Azijin above Green’s clouds",
           "locator": "Ch. 3",
           "note": "Pulled in sleep by freezing Jahlee, SilkHorn wakes with Azijin and Vlug inside a slender gray Neighbor tower high in a sheer red cliff above pearlescent clouds.",
-          "refs": [3],
+          "refs": [6],
           "told": { "from": "return-to-the-whorl/ch03" }
         },
         {
           "id": "silkhorn/ch05-roadside-inn-dorp",
           "place": "Roadside Inn near Dorp",
-          "label": "From the inn",
+          "label": "Recalls snowy nights at the roadside inn",
           "locator": "Ch. 5, p. 92",
-          "note": "SilkHorn at From the inn (Ch. 5, p. 92): Waking Locked in a Cold Bedroom.",
-          "refs": [4],
+          "note": "Waking locked in a cold bedroom in Dorp, SilkHorn recalls three snowy nights at the roadside inn before Sergeant Azijin forced the party onward with comatose Jahlee.",
+          "refs": [7],
           "told": { "from": "return-to-the-whorl/ch05" }
         },
         {
           "id": "silkhorn/ch05-beroep-and-aanvagens-house-dorp",
           "place": "Dorp",
-          "label": "upper room of Aanvagen’s house",
+          "label": "Wakes locked in Aanvagen’s cold upper room",
           "locator": "Ch. 5, p. 92",
-          "note": "Waking Locked in a Cold Bedroom.",
-          "refs": [4],
+          "note": "Locked in a drafty third-floor bedroom at Beroep and Aanvagen’s house, SilkHorn wraps himself in coat and quilt and resumes writing his account.",
+          "refs": [7],
           "told": { "from": "return-to-the-whorl/ch05" }
         },
         {
@@ -130,34 +187,34 @@
           "label": "Scales red cliff and meets Neighbor",
           "locator": "Ch. 9",
           "note": "Clubbed unconscious in Judge Hamer’s court, SilkHorn projects back to Green’s gray tower, softens its base stone to climb the red cliff, fights inhumi, and parleys with a Neighbor.",
-          "refs": [5],
+          "refs": [8],
           "told": { "from": "return-to-the-whorl/ch09" }
         },
         {
           "id": "silkhorn/ch09-beroep-and-aanvagens-house-dorp",
           "place": "Dorp",
-          "label": "upper room of Aanvagen’s house",
+          "label": "Plots with Vadsig and Hide after hearing",
           "locator": "Ch. 9, p. 180",
           "note": "Returning to his upper room at Beroep and Aanvagen’s after the preliminary hearing, SilkHorn questions Vadsig and plots with her and Hide to overthrow Dorp’s judges before going out to Wapen’s dram shop.",
-          "refs": [5],
+          "refs": [8],
           "told": { "from": "return-to-the-whorl/ch09" }
         },
         {
           "id": "silkhorn/ch11-open-sea-off-blue",
           "place": "Open Sea off Blue",
-          "label": "To the sea off Lizard by boat",
+          "label": "Coasts south from Dorp in light airs",
           "locator": "Ch. 11, p. 221",
           "note": "Horn and his party put out by boat from Dorp two nights earlier and have been coasting along the sea in light airs.",
-          "refs": [6],
+          "refs": [9],
           "told": { "from": "return-to-the-whorl/ch11" }
         },
         {
           "id": "silkhorn/ch13-new-viron-sandy-field",
           "place": "New Viron",
-          "label": "the sandy field",
+          "label": "Pitches tent on New Viron’s sandy field",
           "locator": "Ch. 13, p. 259",
-          "note": "SilkHorn at the sandy field (Ch. 13, p. 259): Making Port and Pitching the Tent.",
-          "refs": [7],
+          "note": "Making port at New Viron after contrary winds and passing Nettle’s lit window without landing, SilkHorn pitches a tent on the sandy field with Jahlee and Oreb.",
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
@@ -166,25 +223,25 @@
           "label": "Coaches young Severian in Matachin Tower",
           "locator": "Ch. 13",
           "note": "In recalled direct astral travel from Blue to the Broken Court, SilkHorn phases through oubliette doors in Matachin Tower beside Jahlee, advising a sharp-eyed torturer’s apprentice and encountering pale Merryn.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
           "id": "silkhorn/ch13-marrows-house",
           "place": "New Viron",
-          "label": "To Marrow’s house",
+          "label": "Seeks Marrow’s sold house in New Viron",
           "locator": "Ch. 13, p. 267",
           "note": "Horn goes out in the morning and locates the house that had belonged to Marrow, now sold.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
           "id": "silkhorn/ch13-open-sea-off-blue",
           "place": "Open Sea off Blue",
-          "label": "To the sea off Lizard by boat",
+          "label": "Takes Marrow’s yawl for a trial sail",
           "locator": "Ch. 13, p. 273",
-          "note": "SilkHorn at To the sea off Lizard by boat (Ch. 13, p. 273): They sail Wavelily out under gaff mainsail, mizzen jigsail, and jib, with Capsicum steering at the tiller.",
-          "refs": [7],
+          "note": "Sailing Marrow’s yawl Wavelily out into spring wind with Capsicum steering at the tiller, SilkHorn tests the vessel and hears that Gyrfalcon threatens his life.",
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
@@ -193,16 +250,16 @@
           "label": "Camps by shore and inherits yawl",
           "locator": "Ch. 11, 13",
           "note": "Coasting south aboard Captain Wijzer’s brown boat, SilkHorn pitches camp on New Viron’s sandy field, endures Gyrfalcon’s snub, and sails Marrow’s bequeathed yawl Seanettle.",
-          "refs": [6, 7],
+          "refs": [9, 10],
           "told": { "from": "return-to-the-whorl/ch11", "through": "return-to-the-whorl/ch13" }
         },
         {
           "id": "silkhorn/ch15-mucors-rock-tiny-harbor",
           "place": "Mucor’s Rock",
-          "label": "To the tiny harbor of Mucor’s Rock",
+          "label": "Poling into Mucor’s Rock’s narrow rock cleft",
           "locator": "Ch. 15, p. 305",
-          "note": "SilkHorn at To the tiny harbor of Mucor’s Rock by boat (Ch. 15, p. 305): Sailed south-southwest aboard the yawl in a west wind under full canvas and poled through the narrow rock cleft scraping stone.",
-          "refs": [8],
+          "note": "Sailing south-southwest aboard his yawl in a west wind, SilkHorn poles through the narrow rock cleft into Mucor’s Rock’s sheltered cleft harbor at dusk.",
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
@@ -211,25 +268,25 @@
           "label": "Prays and writes inside restarted mill",
           "locator": "Ch. 15",
           "note": "Finding Hoof has restarted the water-driven paper mill, SilkHorn listens on Tail Bay’s shingle for Seawrack’s song and prays beside his old press.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "silkhorn/ch15-horns-log-house",
           "place": "Lizard Island",
-          "label": "To Horn’s house",
+          "label": "Lays sleeping Nettle down at Horn’s house",
           "locator": "Ch. 15, p. 314",
           "note": "Lays sleeping Nettle on the sand and goes into the house for blankets, pausing to whisper briefly with awake Maytera Marble.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "silkhorn/ch17-uncle-calfs-house-new-viron",
           "place": "New Viron",
-          "label": "Uncle Calf’s house",
+          "label": "Dreams of Scylla at Uncle Calf’s house",
           "locator": "Ch. 17, p. 339",
-          "note": "SilkHorn at Uncle Calf’s house (Ch. 17, p. 339): Father’s dream of Scylla at Uncle Calf’s.",
-          "refs": [9],
+          "note": "Lodging at Uncle Calf’s house in New Viron, SilkHorn dreams of Scylla’s underwater counsel while Hoof attends him.",
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
@@ -238,7 +295,7 @@
           "label": "Streams sea anchor with captive Juganu",
           "locator": "Ch. 17",
           "note": "Taking aged inhumu Juganu aboard his yawl, SilkHorn has Hoof rig a sea anchor in deep water, leads three crossings to Urth, and beats off an ambushing gunboat with his azoth between crossings.",
-          "refs": [9],
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
@@ -247,16 +304,16 @@
           "label": "Parleys with Scylla’s sea-women on Ocean",
           "locator": "Return, Ch. 17, pp. 365–366",
           "note": "Out on open Ocean beyond the delta aboard the Samru with Hoof, Babbie, Oreb, and Juganu, SilkHorn has the captain strike sail and parleys beside Scylla with towering sea-women before leaving a ruby for the captain and returning to Blue.",
-          "refs": [9],
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
           "id": "silkhorn/ch19-capsicums-house-new-viron",
           "place": "New Viron",
-          "label": "Capsicum’s house",
+          "label": "Arranges guest room at Capsicum’s house",
           "locator": "Ch. 19, p. 383",
-          "note": "SilkHorn at Capsicum’s house (Ch. 19, p. 383): Voyage to New Viron and Capsicum’s Guest Room.",
-          "refs": [10],
+          "note": "After a slow three-day sail to New Viron, SilkHorn secures Capsicum’s bolted guest room to project into the Red Sun Whorl with Hoof, Oreb, and Juganu.",
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
         },
         {
@@ -265,30 +322,117 @@
           "label": "Consults over Triskele and extracts Juganu",
           "locator": "Return, Ch. 19, pp. 394, 396–397",
           "note": "Re-entering the tower after reassuring Brother Porter at the little gate, SilkHorn drives off a punishing master, consults with the apprentice over wounded three-legged Triskele in dark mud, and drags reluctant Juganu home from Tigridia’s cell.",
-          "refs": [10],
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
         },
         {
           "id": "silkhorn/ch20-grand-manteion-new-viron",
-          "place": "New Viron",
-          "label": "Grand Manteion",
+          "place": "Grand Manteion of New Viron",
+          "label": "Reads white waterhorse augury at Hide’s wedding",
           "locator": "Ch. 20, p. 398",
-          "note": "SilkHorn at Grand Manteion (Ch. 20, p. 398): Augury of the White Waterhorse.",
-          "refs": [11],
+          "note": "At Hide and Vadsig’s crowded wedding in New Viron’s Grand Manteion, SilkHorn reads a snow-white waterhorse’s entrails before inhumi raid the hall.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
+        },
+        {
+          "id": "silkhorn-ss3/new-viron-wedding-farewell",
+          "place": "New Viron",
+          "label": "Survives Juganu’s wedding ambush",
+          "locator": "Return, Ch. 20, pp. 400–401, 403",
+          "note": "When hundreds of inhumi swarm the wedding after Hide and Vadsig’s vows, SilkHorn cuts attacking Juganu through the waist with his azoth, spears a second inhumu at an open window, and survives the melee alongside Gyrfalcon’s armed bodyguard.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
+        },
+        {
+          "id": "silkhorn/ch20-new-viron-manse-garden",
+          "place": "Grand Manteion of New Viron",
+          "label": "the little garden",
+          "locator": "Ch. 20, p. 401",
+          "note": "Garden Counsel on Windows and Mainframe.",
+          "refs": [14],
           "told": { "from": "return-to-the-whorl/ch20" }
         }
       ],
       "entity_id": "silkhorn"
     },
     {
+      "name": "Pig",
+      "tint": "#8a6738",
+      "aliases": ["Auld Pig"],
+      "time": "Endroad road across Old Viron to West Pole surgery",
+      "note": "Monumentally tall blind trooper from the East Pole mountains who guides SilkHorn through darkdays, channels Silk’s voice, and receives a new blue eye.",
+      "refs": [19, 0, 1, 17, 18, 20, 3, 4, 16],
+      "stops": [
+        "Endroad (Long Sun Whorl)", "Blood’s Villa (Long Sun Whorl)", "Old Viron (Long Sun Whorl)", "Ermine’s",
+        "Old Viron (Long Sun Whorl)", "West Pole (Long Sun Whorl)"
+      ],
+      "visits": [
+        {
+          "id": "pig-ss3/endroad-bridge",
+          "place": "Endroad (Long Sun Whorl)",
+          "label": "Recounts mountain trek and identifies Silk",
+          "locator": "Ch. 4, pp. 74, 82–83",
+          "note": "In Endroad after supper, blind Pig recounts walking west from the East Pole mountains seeking eyes and joins Hound and Tansy in recognizing sleeping SilkHorn as Silk.",
+          "refs": [0],
+          "told": { "from": "return-to-the-whorl/ch04" }
+        },
+        {
+          "id": "pig-ss3/bloods-villa-sight",
+          "place": "Blood’s Villa (Long Sun Whorl)",
+          "label": "Sees Mucor eyeless and speaks as Silk",
+          "locator": "Ch. 6, 8",
+          "note": "Lifting SilkHorn onto Blood’s conservatory roof and seeing Mucor without eyes in pitch blackness, Pig draws his hissing sword in Hyacinth’s suite and speaks directly in Silk’s voice.",
+          "refs": [1, 17],
+          "told": { "from": "return-to-the-whorl/ch06", "through": "return-to-the-whorl/ch08" }
+        },
+        {
+          "id": "pig-ss3/old-viron-manteion",
+          "place": "Old Viron (Long Sun Whorl)",
+          "label": "Parts from SilkHorn on Silver Street",
+          "locator": "Ch. 10, pp. 211–212",
+          "note": "Agreeing to go ahead alone to Ermine’s on the Palatine, blind Pig parts from SilkHorn on Silver Street and taps slowly away with Oreb perched on his shoulder.",
+          "refs": [18],
+          "told": { "from": "return-to-the-whorl/ch10" }
+        },
+        {
+          "id": "pig-ss3/ermines-lodging",
+          "place": "Ermine’s",
+          "label": "Lodges with Hound on the Palatine",
+          "locator": "Ch. 10, 12",
+          "note": "Asking directions through Viron Market, blind Pig takes rooms at Ermine’s with Hound and greets freshly robed SilkHorn returning from Caldé’s Palace.",
+          "refs": [18, 2],
+          "told": { "from": "return-to-the-whorl/ch10", "through": "return-to-the-whorl/ch12" }
+        },
+        {
+          "id": "pig-ss3/old-viron-bison-mint",
+          "place": "Old Viron (Long Sun Whorl)",
+          "label": "Sits in Grand Manteion audience",
+          "locator": "Return, Ch. 16, pp. 323–324, 326, 328",
+          "note": "Attending the Grand Manteion with Hound, blind Pig sits in the audience while SilkHorn preaches from the ambion and watches Pig’s face before the gray stallion sacrifice.",
+          "refs": [3],
+          "told": { "from": "return-to-the-whorl/ch16" }
+        },
+        {
+          "id": "pig-ss3/west-pole-eye",
+          "place": "West Pole (Long Sun Whorl)",
+          "label": "Wakes with transplanted blue eye",
+          "locator": "Ch. 16, 18",
+          "note": "Flown aboard Hari Mau’s lander to the West Pole sick bay, Pig blinks open a transplanted blue eye matching SilkHorn’s and plans to walk back to na braithrean.",
+          "refs": [3, 4],
+          "told": { "from": "return-to-the-whorl/ch16", "through": "return-to-the-whorl/ch18" }
+        }
+      ],
+      "entity_id": "pig"
+    },
+    {
       "name": "Hoof",
-      "tint": "#426f8e",
+      "tint": "#3a698a",
       "time": "Northern search to Dorp, Lizard paper mill, and Urth dream-voyages",
       "note": "Horn’s elder twin who searches north to Dorp, restarts the Lizard paper mill, and accompanies SilkHorn on the final crossings to Urth.",
-      "refs": [15, 6, 7, 8, 9, 10, 11, 13, 14],
+      "refs": [22, 9, 10, 11, 12, 13, 14, 16, 21],
       "stops": [
         "Lizard Island", "Dorp", "New Viron", "Horn’s Paper Mill", "New Viron", "Open Sea off Blue", "New Viron",
-        "Red Sun Dream-Shore (Urth)", "New Viron", "Lizard Island"
+        "Red Sun Dream-Shore (Urth)", "New Viron", "Grand Manteion of New Viron", "Lizard Island"
       ],
       "visits": [
         {
@@ -297,7 +441,7 @@
           "label": "Departs north carrying slug gun",
           "locator": "SS2 Ch. 19",
           "note": "While brother Hide travels south, Nettle sends Hoof northward from Lizard Island with his slug gun to hunt word of their missing father.",
-          "refs": [14],
+          "refs": [21],
           "told": { "from": "in-greens-jungles/ch19" }
         },
         {
@@ -306,16 +450,16 @@
           "label": "Arrives in Dorp seeking Horn",
           "locator": "Ch. 7, pp. 154–155",
           "note": "Having made the long voyage from New Viron to Dorp in search of his father, Hoof visits Wapen’s dram shop the night before returning to meet Horn there.",
-          "refs": [15],
+          "refs": [22],
           "told": { "from": "return-to-the-whorl/ch07" }
         },
         {
           "id": "hoof/ch13-new-viron-sandy-field",
           "place": "New Viron",
-          "label": "the sandy field",
+          "label": "Makes port at New Viron’s sandy field",
           "locator": "Ch. 13, p. 259",
-          "note": "Making Port and Pitching the Tent.",
-          "refs": [7],
+          "note": "Reaching New Viron by boat from Dorp, Hoof helps bring the party ashore while SilkHorn pitches a tent on the sandy field.",
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
@@ -324,16 +468,16 @@
           "label": "Restarts Lizard’s water-driven paper mill",
           "locator": "Ch. 15",
           "note": "Returning home to Lizard Island ahead of them, Hoof has Horn’s Tail Bay paper mill running again and is making paper before SilkHorn arrives from Mucor’s Rock with Marble and Vadsig.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "hoof/ch17-uncle-calfs-house-new-viron",
           "place": "New Viron",
-          "label": "Uncle Calf’s house",
+          "label": "Attends father’s dream at Uncle Calf’s",
           "locator": "Ch. 17, p. 339",
-          "note": "Father’s dream of Scylla at Uncle Calf’s.",
-          "refs": [9],
+          "note": "Staying at Uncle Calf’s house in New Viron, Hoof records his father’s troubling dream of Scylla.",
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
@@ -342,16 +486,16 @@
           "label": "Wounded by gunboat while tending yawl",
           "locator": "Ch. 17",
           "note": "Furling sails and cooking bacon potatoes between crossings, Hoof catches a slug-gun wound from ambushing Blue boatmen and spars verbally with Scylla during night watch.",
-          "refs": [9],
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
           "id": "hoof/ch19-capsicums-house-new-viron",
           "place": "New Viron",
-          "label": "Capsicum’s house",
+          "label": "Shares Capsicum’s guest room before Urth crossing",
           "locator": "Ch. 19, p. 383",
-          "note": "Hoof at Capsicum’s house (Ch. 19, p. 383): Voyage to New Viron and Capsicum’s Guest Room.",
-          "refs": [10],
+          "note": "Sailing into New Viron for the wedding, Hoof bolts Capsicum’s guest-room door with his father, Oreb, and Juganu before their crossing to Urth.",
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
         },
         {
@@ -360,7 +504,7 @@
           "label": "Phases into Tigridia’s cell in Juzgado",
           "locator": "Ch. 19, pp. 394–397",
           "note": "Returning into the tower’s Juzgado after Brother Porter’s gate, Hoof phases alone through Tigridia’s locked cell door to summon Juganu, visits the wounded three-legged dog in a dark muddy room, and helps pull Juganu home.",
-          "refs": [10],
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
         },
         {
@@ -369,16 +513,25 @@
           "label": "Wakes in Capsicum’s house for wedding",
           "locator": "Ch. 19, p. 397",
           "note": "Waking back in Capsicum’s house with SilkHorn as Juganu leaves, Hoof greets Hide, Vadsig, and Nettle arriving from Lizard for the wedding.",
-          "refs": [10],
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
+        },
+        {
+          "id": "hoof/ch20-grand-manteion-new-viron",
+          "place": "Grand Manteion of New Viron",
+          "label": "Attends his twin’s wedding in New Viron",
+          "locator": "Ch. 20, p. 400",
+          "note": "Standing beside his family in New Viron’s Grand Manteion, Hoof watches his father read the white waterhorse augury before inhumi burst through the windows.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
         },
         {
           "id": "hoof/afterword-lizard-island",
           "place": "Lizard Island",
-          "label": "Lizard",
+          "label": "Co-edits the Short Sun notebooks on Lizard",
           "locator": "Afterword, p. 409",
-          "note": "Hoof at Lizard (Afterword, p. 409): Editorial Colophon and Authorship Disclosures.",
-          "refs": [13],
+          "note": "On Lizard Island, Hoof joins Hide, Daisy, and Vadsig in editing, chaptering, and publishing the former Rajan’s three-volume notebooks alongside Remora’s account.",
+          "refs": [16],
           "told": { "from": "return-to-the-whorl/afterword" }
         }
       ],
@@ -386,13 +539,13 @@
     },
     {
       "name": "Hide",
-      "tint": "#347888",
+      "tint": "#2c7484",
       "time": "Bandit camp through Dorp court, Mucor’s Rock, and New Viron wedding",
       "note": "SilkHorn’s steady sixteen-year-old son who poses as Hoof in Judge Hamer’s court, courts Vadsig, and survives Juganu’s wedding ambush.",
-      "refs": [2, 4, 15, 5, 6, 3, 7, 8, 10, 11, 13],
+      "refs": [5, 7, 22, 8, 9, 6, 10, 11, 13, 14, 16],
       "stops": [
         "Frozen Marsh & Cliffside Cave", "Roadside Inn near Dorp", "Dorp", "New Viron", "Mucor’s Rock",
-        "Lizard Island", "New Viron", "Lizard Island"
+        "Lizard Island", "New Viron", "Grand Manteion of New Viron", "New Viron", "Lizard Island"
       ],
       "visits": [
         {
@@ -401,7 +554,7 @@
           "label": "Dreams of multi-legged palace halls",
           "locator": "Ch. 1",
           "note": "Waking SilkHorn before dawn at their cold inland camp, Hide describes roaming a vast kitchen-like dream palace stalked by tall multi-legged men.",
-          "refs": [2],
+          "refs": [5],
           "told": { "from": "return-to-the-whorl/ch01" }
         },
         {
@@ -410,7 +563,7 @@
           "label": "Held under guard as Jahlee slips past",
           "locator": "Ch. 3, 5",
           "note": "Arrested with SilkHorn by Azijin’s legermen, Hide remains locked in an adjoining room under two guards while Jahlee slips silently past them to feed.",
-          "refs": [3, 4],
+          "refs": [6, 7],
           "told": { "from": "return-to-the-whorl/ch03", "through": "return-to-the-whorl/ch05" }
         },
         {
@@ -419,7 +572,7 @@
           "label": "Confined in house behind Jahlee’s prison",
           "locator": "Ch. 5, pp. 92, 99",
           "note": "Brought under guard from the roadside inn into Dorp, Hide is confined in the house behind Jahlee’s prison, pacing and asking questions until Vadsig locates him.",
-          "refs": [4],
+          "refs": [7],
           "told": { "from": "return-to-the-whorl/ch05" }
         },
         {
@@ -428,16 +581,16 @@
           "label": "Lands from Wijzer’s boat with Vadsig",
           "locator": "Ch. 13",
           "note": "Coming ashore at New Viron after winter headwinds carry them past Lizard’s glowing window, Hide prepares to sail south aboard his father’s newly acquired yawl.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
           "id": "hide/ch15-mucors-rock-tiny-harbor",
           "place": "Mucor’s Rock",
-          "label": "To the tiny harbor of Mucor’s Rock",
+          "label": "Sails yawl into Mucor’s Rock’s cleft",
           "locator": "Ch. 15, p. 305",
           "note": "Sailed south-southwest aboard the yawl in a west wind under full canvas and poled through the narrow rock cleft scraping stone.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
@@ -446,25 +599,43 @@
           "label": "Brings bride Vadsig home to Nettle",
           "locator": "Ch. 15, pp. 313, 315",
           "note": "Reuniting on Lizard Island as Nettle kisses Vadsig, Hide lodges in Horn’s log house with the family before running out with a slug gun during the night commotion.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "hide/ch19-new-viron",
           "place": "New Viron",
-          "label": "To New Viron",
+          "label": "Arrives in New Viron for his wedding",
           "locator": "Ch. 19, p. 397",
           "note": "Arrive from Lizard for the wedding after the travelers wake in Capsicum’s house.",
-          "refs": [10],
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
+        },
+        {
+          "id": "hide/ch20-grand-manteion-new-viron",
+          "place": "Grand Manteion of New Viron",
+          "label": "Marries Vadsig inside New Viron’s Grand Manteion",
+          "locator": "Ch. 20, p. 398",
+          "note": "Wedded to Vadsig before Gyrfalcon’s armed guards in New Viron’s Grand Manteion, Hide fights off the sudden inhumi raid alongside the guests.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
+        },
+        {
+          "id": "hide-ss3/new-viron-wedding-attack",
+          "place": "New Viron",
+          "label": "Marries Vadsig under Juganu’s swoop",
+          "locator": "Ch. 20",
+          "note": "Exchanging vows and kisses with pearl-draped Vadsig before New Viron’s crowded manteion altar, Hide turns up the aisle straight into Juganu’s deadly airborne ambush.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
         },
         {
           "id": "hide/afterword-lizard-island",
           "place": "Lizard Island",
-          "label": "Lizard",
+          "label": "Co-edits the Short Sun manuscripts on Lizard",
           "locator": "Afterword, p. 409",
-          "note": "Hide at Lizard (Afterword, p. 409): Editorial Colophon and Authorship Disclosures.",
-          "refs": [13],
+          "note": "With Hoof, Daisy, and Vadsig on Lizard Island, Hide helps edit the notebooks and defend SilkHorn’s bargain with Hari Mau for blind Pig.",
+          "refs": [16],
           "told": { "from": "return-to-the-whorl/afterword" }
         }
       ],
@@ -472,10 +643,10 @@
     },
     {
       "name": "Jahlee",
-      "tint": "#723254",
+      "tint": "#732e54",
       "time": "Bandit camp through Dorp coma, Matachin Tower, and death on Lizard",
       "note": "Vampiric daughter-figure whose feeding and spirit-travel carry the party to Green’s cliff tower and Matachin Tower before her failed attack on Nettle costs her life.",
-      "refs": [2, 7, 4, 15, 16, 3, 5, 6, 8],
+      "refs": [5, 10, 7, 22, 23, 6, 8, 9, 11],
       "stops": [
         "Frozen Marsh & Cliffside Cave", "Roadside Inn near Dorp", "Cliff Tower on Green", "Dorp",
         "Red Sun Dream-Shore (Urth)", "New Viron", "Mucor’s Rock", "Lizard Island"
@@ -487,7 +658,7 @@
           "label": "Rides downhill terrifying horses",
           "locator": "Ch. 1",
           "note": "Accompanying SilkHorn and Hide out of the frozen bandit camp toward milder coastal cold, red-haired Jahlee keeps the mounts nervous along the downhill Dorp road.",
-          "refs": [2],
+          "refs": [5],
           "told": { "from": "return-to-the-whorl/ch01" }
         },
         {
@@ -496,7 +667,7 @@
           "label": "Evades guards and bites both innkeepers",
           "locator": "Ch. 3",
           "note": "Slipping silently past Azijin’s barred doors at night, Jahlee drains the sleeping innkeepers below before climbing into SilkHorn’s bed to pull four sleepers to Green.",
-          "refs": [3],
+          "refs": [6],
           "told": { "from": "return-to-the-whorl/ch03" }
         },
         {
@@ -505,7 +676,7 @@
           "label": "Shows sleepers her childhood cliff refuge",
           "locator": "Ch. 3",
           "note": "High above Green’s pearlescent clouds in the gray cliff tower she reached in youth while learning to fly, Jahlee stands human and warm beside SilkHorn, Azijin, and Vlug.",
-          "refs": [3],
+          "refs": [6],
           "told": { "from": "return-to-the-whorl/ch03" }
         },
         {
@@ -514,7 +685,7 @@
           "label": "Hauled comatose into Dorp",
           "locator": "Ch. 5, pp. 92, 98",
           "note": "Carried from the roadside inn on a makeshift litter while still sleeping, comatose Jahlee is confined in a locked private house in Dorp.",
-          "refs": [4],
+          "refs": [7],
           "told": { "from": "return-to-the-whorl/ch05" }
         },
         {
@@ -523,25 +694,25 @@
           "label": "Phases through Matachin cell past Merryn",
           "locator": "Ch. 13",
           "note": "Traveling from Blue to Urth’s Broken Court, Jahlee sits inside a locked Matachin Tower cell after pale visitor Merryn leaves, then steps straight through the shut door beside SilkHorn.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
           "id": "jahlee/ch13-new-viron-sandy-field",
           "place": "New Viron",
-          "label": "the sandy field",
+          "label": "Camps in tent on New Viron’s shore",
           "locator": "Ch. 13, p. 259",
           "note": "Having survived the winter voyage aboard Wijzer’s boat, Jahlee comes ashore at New Viron and camps with SilkHorn in a tent pitched on the sandy field beside the sea.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
           "id": "jahlee/ch15-mucors-rock-tiny-harbor",
           "place": "Mucor’s Rock",
-          "label": "To the tiny harbor of Mucor’s Rock",
+          "label": "Poles aboard yawl into Mucor’s Rock cleft",
           "locator": "Ch. 15, p. 305",
-          "note": "Jahlee at To the tiny harbor of Mucor’s Rock by boat (Ch. 15, p. 305): Sailed south-southwest aboard the yawl in a west wind under full canvas and poled through the narrow rock cleft scraping stone.",
-          "refs": [8],
+          "note": "Sailing south-southwest with SilkHorn, Hide, and Vadsig aboard the yawl, Jahlee enters Mucor’s Rock’s narrow cleft harbor at dusk.",
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
@@ -550,7 +721,7 @@
           "label": "Attacks sleeping Nettle on beach",
           "locator": "Ch. 15, pp. 314–315",
           "note": "Creeping down under greenlight to feed on sleeping Nettle on the beach, Jahlee is caught and beaten by SilkHorn without his azoth before he carries her into Horn’s house.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         }
       ],
@@ -558,12 +729,16 @@
     },
     {
       "name": "Oreb",
-      "tint": "#3d4a54",
+      "tint": "#3b4954",
+      "aliases": ["Good bird"],
       "time": "Whorl return across Blue’s sea and Urth to final New Viron departure",
       "note": "Faithful talking night chough bridging every world, delivering SilkHorn’s ring and letter, guiding blind Marble, and warning of Juganu’s swoop.",
-      "refs": [2, 18, 3, 19, 5, 8, 9, 1, 11, 13],
+      "refs": [5, 19, 6, 1, 8, 11, 12, 4, 14, 16],
       "stops": [
+        "Endroad (Long Sun Whorl)",
+        "Blood’s Villa (Long Sun Whorl)",
         "Old Viron (Long Sun Whorl)",
+        "West Pole (Long Sun Whorl)",
         "Open Sea off Blue",
         "Roadside Inn near Dorp",
         "Dorp",
@@ -574,25 +749,54 @@
         "Horn’s Paper Mill",
         "New Viron",
         "Red Sun Dream-Shore (Urth)",
+        "New Viron",
+        "Grand Manteion of New Viron",
         "New Viron"
       ],
       "visits": [
+        {
+          "id": "oreb-ss3/endroad-warning",
+          "place": "Endroad (Long Sun Whorl)",
+          "label": "Cries Silk’s name fleeing road godling",
+          "locator": "Ch. 2, 4",
+          "note": "Bolting upward from the road godling’s fetid breeze crying Silk’s name, Oreb rejoins SilkHorn and Pig by the woodland stream before passing under the bridge, and later directs waking Pig from Hound’s yard to the shop.",
+          "refs": [19, 0],
+          "told": { "from": "return-to-the-whorl/ch02", "through": "return-to-the-whorl/ch04" }
+        },
+        {
+          "id": "oreb-ss3/bloods-villa-scout",
+          "place": "Blood’s Villa (Long Sun Whorl)",
+          "label": "Calls in blackness and finds giant godling",
+          "locator": "Ch. 6, 8",
+          "note": "Guiding SilkHorn across Blood’s lightless lawn by aerial calls, Oreb scouts whatever panics Hound’s donkeys and leads his master straight into the giant godling’s palm.",
+          "refs": [1, 17],
+          "told": { "from": "return-to-the-whorl/ch06", "through": "return-to-the-whorl/ch08" }
+        },
         {
           "id": "oreb-ss3/old-viron-west-pole",
           "place": "Old Viron (Long Sun Whorl)",
           "label": "Watches sacristy bargain and departs for Pole",
           "locator": "Ch. 16, pp. 327–330",
           "note": "Back in the Grand Manteion sacristy after the sermon and stallion sacrifice, Oreb announces Pig’s arrival, calls from the windowsill during Hari Mau’s bargain, and departs Old Viron for the West Pole.",
-          "refs": [17],
+          "refs": [3],
           "told": { "from": "return-to-the-whorl/ch16" }
+        },
+        {
+          "id": "oreb-ss3/west-pole-gaon-descent",
+          "place": "West Pole (Long Sun Whorl)",
+          "label": "Secured under SilkHorn’s arm for Blue",
+          "locator": "Ch. 16, 18",
+          "note": "Surviving the West Pole’s hot darkday sandstorm, Oreb rides tucked under SilkHorn’s arm on a forward acceleration couch aboard Hari Mau’s lander bound for Gaon.",
+          "refs": [3, 4],
+          "told": { "from": "return-to-the-whorl/ch16", "through": "return-to-the-whorl/ch18" }
         },
         {
           "id": "oreb/ch01-open-sea-off-blue",
           "place": "Open Sea off Blue",
-          "label": "To the sea off Lizard",
+          "label": "Scouts the coast ahead from inland camp",
           "locator": "Ch. 1, p. 20",
           "note": "Horn sends Oreb away from camp to look for the sea.",
-          "refs": [2],
+          "refs": [5],
           "told": { "from": "return-to-the-whorl/ch01" }
         },
         {
@@ -601,16 +805,16 @@
           "label": "Delivers black seal ring in blizzard",
           "locator": "Ch. 1, 3",
           "note": "Sent from camp toward the coast to look for the sea, Oreb reports a big coastal town, later goes exploring, and beats through snow and whistling west wind bringing an engraved black seal ring to the Dorp road inn.",
-          "refs": [2, 3],
+          "refs": [5, 6],
           "told": { "from": "return-to-the-whorl/ch01", "through": "return-to-the-whorl/ch03" }
         },
         {
           "id": "oreb/ch05-beroep-and-aanvagens-house-dorp",
           "place": "Dorp",
-          "label": "From upper room of Aanvagen’s house",
+          "label": "Leaves Aanvagen’s room while Horn writes",
           "locator": "Ch. 5, p. 92",
-          "note": "Hunger, Distant Prayer, and an Incriminating Manuscript.",
-          "refs": [4],
+          "note": "Flying out from Beroep and Aanvagen’s upper room in Dorp, Oreb leaves hungry SilkHorn praying alone over his incriminating manuscript.",
+          "refs": [7],
           "told": { "from": "return-to-the-whorl/ch05" }
         },
         {
@@ -619,7 +823,7 @@
           "label": "Drops dry letter onto Nettle’s beach",
           "locator": "Ch. 9, 13, 15",
           "note": "Delivering SilkHorn’s half-sheet letter to Nettle’s shingle beach and later scouting ahead from Mucor’s Rock, Oreb wheels among four-winged seabirds crying Silk’s name.",
-          "refs": [5, 7, 8],
+          "refs": [8, 10, 11],
           "told": { "from": "return-to-the-whorl/ch09", "through": "return-to-the-whorl/ch15" }
         },
         {
@@ -628,16 +832,16 @@
           "label": "Judge Hamer’s house",
           "locator": "Ch. 9, p. 184",
           "note": "Cold, Hungry Oreb Returns from Lizard.",
-          "refs": [5],
+          "refs": [8],
           "told": { "from": "return-to-the-whorl/ch09" }
         },
         {
           "id": "oreb/ch13-new-viron",
           "place": "New Viron",
-          "label": "To New Viron by boat",
+          "label": "Lands at New Viron after contrary winds",
           "locator": "Ch. 13, p. 259",
           "note": "Made port at New Viron the morning before Horn writes, glad to leave the boat after a full day held off the town by contrary winds.",
-          "refs": [7],
+          "refs": [10],
           "told": { "from": "return-to-the-whorl/ch13" }
         },
         {
@@ -646,25 +850,25 @@
           "label": "Guides blind Marble down sheer path",
           "locator": "Ch. 15",
           "note": "Perching squarely on blind Maytera Marble’s shoulder, Oreb talks her step by step down Mucor’s steep sea cliff to SilkHorn’s waiting yawl.",
-          "refs": [8],
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "oreb/ch15-horns-paper-mill",
           "place": "Horn’s Paper Mill",
-          "label": "the narrator’s home",
+          "label": "Flies above Lizard’s seabirds at Horn’s mill",
           "locator": "Ch. 15, p. 313",
-          "note": "Oreb at the narrator’s home (Ch. 15, p. 313): Homecoming to Hoof, Nettle, and Blue’s Seabirds.",
-          "refs": [8],
+          "note": "Arriving home at Horn’s restarted paper mill as Hoof and Nettle greet the travelers, Oreb wheels overhead among Blue’s four-winged seabirds.",
+          "refs": [11],
           "told": { "from": "return-to-the-whorl/ch15" }
         },
         {
           "id": "oreb/ch17-new-viron",
           "place": "New Viron",
-          "label": "New Viron",
+          "label": "Accompanies street parables in New Viron",
           "locator": "Ch. 17, p. 338",
-          "note": "Oreb at New Viron (Ch. 17, p. 338): New Viron arrival and street parables.",
-          "refs": [9],
+          "note": "Perched with SilkHorn and Hoof along New Viron’s streets, Oreb accompanies his parables against theft and cruelty while Babbie guards the boat.",
+          "refs": [12],
           "told": { "from": "return-to-the-whorl/ch17" }
         },
         {
@@ -673,28 +877,47 @@
           "label": "Speaks Scylla’s words aboard river ship",
           "locator": "Ch. 17, 19",
           "note": "Accompanying SilkHorn, Hoof, and Babbie aboard the Samru and later SilkHorn and Hoof atop Matachin Tower, Oreb channels Scylla’s voice until Cilinia pours into her grave in the necropolis.",
-          "refs": [9, 10],
+          "refs": [12, 13],
           "told": { "from": "return-to-the-whorl/ch17", "through": "return-to-the-whorl/ch19" }
         },
         {
           "id": "oreb/ch19-capsicums-house-new-viron",
           "place": "New Viron",
-          "label": "Capsicum’s guest room",
+          "label": "Quiets Scylla’s voice in Capsicum’s room",
           "locator": "Ch. 19, p. 383",
-          "note": "Juganu Explains Breeding Ritual of The People.",
-          "refs": [10],
+          "note": "Inside Capsicum’s bolted guest room in New Viron, SilkHorn quiets Scylla inside Oreb as Juganu explains the inhumi breeding ritual before their dream-jump.",
+          "refs": [13],
           "told": { "from": "return-to-the-whorl/ch19" }
+        },
+        {
+          "id": "oreb/ch20-grand-manteion-new-viron",
+          "place": "Grand Manteion of New Viron",
+          "label": "Cries warning during New Viron’s wedding augury",
+          "locator": "Ch. 20, p. 398",
+          "note": "Perched near the altar inside New Viron’s Grand Manteion, Oreb witnesses Silk’s waterhorse augury and shrieks warning as inhumi descend on the hall.",
+          "refs": [14],
+          "told": { "from": "return-to-the-whorl/ch20" }
+        },
+        {
+          "id": "oreb-ss3/new-viron-wedding-cry",
+          "place": "New Viron",
+          "label": "Shrieks ambush warning and boards Seanettle",
+          "locator": "Ch. 20, Afterword",
+          "note": "Diving through New Viron’s manteion window crying warning against flying enemies, Oreb later perches beside Seawrack and SilkHorn as Seanettle provisions for Pajarocu.",
+          "refs": [14, 16],
+          "told": { "from": "return-to-the-whorl/ch20", "through": "return-to-the-whorl/afterword" }
         }
       ],
       "entity_id": "oreb"
     },
     {
       "name": "Daisy",
-      "tint": "#8a7048",
+      "tint": "#8c6e42",
+      "aliases": ["Hoof’s wife"],
       "time": "Lizard fishing village childhood through Seanettle farewell and telescope vigil",
       "note": "Co-editor of the Short Sun manuscripts and Hoof’s wife, who learns letters from Nettle, helps load Seanettle in New Viron, and watches the receding Whorl.",
-      "refs": [11, 13, 20],
-      "stops": ["Lizard Island", "New Viron", "Lizard Island"],
+      "refs": [14, 16, 24],
+      "stops": ["Lizard Island", "Grand Manteion of New Viron", "New Viron", "Lizard Island"],
       "visits": [
         {
           "id": "daisy-ss3/lizard-village-lessons",
@@ -702,17 +925,26 @@
           "label": "Learns letters from Nettle in village",
           "locator": "SS1 Ch. 1; SS3 Afterword",
           "note": "Raised in a fishing household on Lizard Island’s leeward bay, Daisy studies reading, writing, and arithmetic with Nettle in exchange for one large or two small fish each week.",
-          "refs": [20, 13],
+          "refs": [24, 16],
           "told": { "from": "on-blues-waters/ch01", "through": "return-to-the-whorl/afterword" }
         },
         {
           "id": "daisy/ch20-grand-manteion-new-viron",
-          "place": "New Viron",
-          "label": "Grand Manteion",
+          "place": "Grand Manteion of New Viron",
+          "label": "Witnesses the wedding augury in New Viron",
           "locator": "Ch. 20, p. 398",
-          "note": "Daisy at Grand Manteion (Ch. 20, p. 398): Augury of the White Waterhorse.",
-          "refs": [11],
+          "note": "Sailing from Lizard Island for Hide and Vadsig’s wedding in New Viron’s Grand Manteion, Daisy witnesses the waterhorse augury and survives the inhumi ambush.",
+          "refs": [14],
           "told": { "from": "return-to-the-whorl/ch20" }
+        },
+        {
+          "id": "daisy-ss3/new-viron-seanettle",
+          "place": "New Viron",
+          "label": "Helps provision Seanettle before farewell",
+          "locator": "Afterword",
+          "note": "Sailing with Lizard’s wedding guests to New Viron, Daisy meets the white-haired traveler and pack-laden hus near her father’s dry-docked boat and helps stow stores aboard Seanettle.",
+          "refs": [16],
+          "told": { "from": "return-to-the-whorl/afterword" }
         },
         {
           "id": "daisy-ss3/lizard-telescope-vigil",
@@ -720,11 +952,130 @@
           "label": "Tracks fading Whorl through island telescope",
           "locator": "Afterword",
           "note": "Stepping outside her Lizard Island writing room with a telescope, Daisy picks out the dim pulsing Whorl beyond unaided sight and hopes all five voyagers reached it.",
-          "refs": [13],
+          "refs": [16],
           "told": { "from": "return-to-the-whorl/afterword" }
         }
       ],
       "entity_id": "daisy"
+    },
+    {
+      "name": "Dorp’s Court to Lizard Island & Seanettle",
+      "tint": "#7a3048",
+      "note": "Traces the homecoming through Dorp, Mucor’s Rock, Lizard Island, and the final sailing from New Viron.",
+      "refs": [5, 6, 7, 22, 8, 9, 10, 11, 12, 13, 14, 23, 16],
+      "stops": ["Dorp", "Lizard Island", "Red Sun Dream-Shore (Urth)", "Grand Manteion of New Viron", "New Viron"],
+      "visits": [
+        {
+          "id": "bg-ss3/dorp",
+          "place": "Dorp",
+          "label": "Arrest and trial in Dorp",
+          "locator": "SS3 Ch. 1, Ch. 3, Ch. 5, Ch. 7, Ch. 9, Ch. 11",
+          "note": "SilkHorn stands before Judge Hamer while Hide and Hoof swap names and topple the court.",
+          "refs": [5, 6, 7, 22, 8, 9],
+          "told": { "from": "return-to-the-whorl/ch01", "through": "return-to-the-whorl/ch11" }
+        },
+        {
+          "id": "bg-ss3/lizard",
+          "place": "Lizard Island",
+          "label": "Homecoming via Mucor’s Rock",
+          "locator": "SS3 Ch. 13, Ch. 15",
+          "note": "Bringing Maytera Marble off the rock, SilkHorn returns to Nettle and slays Jahlee.",
+          "refs": [10, 11],
+          "told": { "from": "return-to-the-whorl/ch13", "through": "return-to-the-whorl/ch15" }
+        },
+        {
+          "id": "bg-ss3/urth",
+          "place": "Red Sun Dream-Shore (Urth)",
+          "label": "Dream-voyage to Urth’s Necropolis",
+          "locator": "SS3 Ch. 13, Ch. 17, Ch. 19",
+          "note": "Hoof chronicles the sea dream-jump to Greater Scylla and young Severian’s Citadel.",
+          "refs": [10, 12, 13],
+          "told": { "from": "return-to-the-whorl/ch13", "through": "return-to-the-whorl/ch19" }
+        },
+        {
+          "id": "bg-ss3/wedding",
+          "place": "Grand Manteion of New Viron",
+          "label": "Wedding ambush and Remora’s garden",
+          "locator": "SS3 Ch. 20; To My Hosts",
+          "note": "After inhumi raid Hide’s wedding, Patera Remora opens the scorched scripture.",
+          "refs": [14, 23],
+          "told": { "from": "return-to-the-whorl/ch20", "through": "return-to-the-whorl/to-my-hosts" }
+        },
+        {
+          "id": "bg-ss3/afterword",
+          "place": "New Viron",
+          "label": "Seanettle sails beneath the fading Whorl",
+          "locator": "SS3 Afterword",
+          "note": "Daisy meets Silk provisioning the yawl and watches the receding Whorl through glass.",
+          "refs": [16],
+          "told": { "from": "return-to-the-whorl/afterword" }
+        }
+      ]
+    },
+    {
+      "name": "Horn, SilkHorn & Road Companions",
+      "tint": "#204e78",
+      "note": "Horn and SilkHorn’s three-volume arc with Sinew, Babbie, Oreb, Hide, and Pig across Blue, Green, and the Whorl.",
+      "refs": [5, 9, 11, 4, 14, 15, 16, 19, 0, 1, 17, 18, 20, 3, 6, 8, 12],
+      "stops": [
+        "Endroad (Long Sun Whorl)",
+        "Blood’s Villa (Long Sun Whorl)",
+        "Old Viron (Long Sun Whorl)",
+        "Ermine’s",
+        "Old Viron (Long Sun Whorl)",
+        "West Pole (Long Sun Whorl)",
+        "Gaon",
+        "Frozen Marsh & Cliffside Cave",
+        "Roadside Inn near Dorp",
+        "Cliff Tower on Green",
+        "Roadside Inn near Dorp",
+        "Dorp",
+        "Cliff Tower on Green",
+        "Dorp",
+        "Open Sea off Blue",
+        "New Viron",
+        "Red Sun Dream-Shore (Urth)",
+        "New Viron",
+        "Open Sea off Blue",
+        "New Viron",
+        "Mucor’s Rock",
+        "Horn’s Paper Mill",
+        "Lizard Island",
+        "New Viron",
+        "Open Sea off Blue",
+        "Red Sun Dream-Shore (Urth)",
+        "New Viron",
+        "Red Sun Dream-Shore (Urth)",
+        "Grand Manteion of New Viron",
+        "New Viron",
+        "Grand Manteion of New Viron"
+      ],
+      "members": ["SilkHorn", "Pig", "Oreb"],
+      "entity_id": "party-horns-voyage"
+    },
+    {
+      "name": "Nettle & Lizard Island Household",
+      "tint": "#5a4b7d",
+      "note": "Nettle, Hoof, Hide, and Daisy holding Lizard Island, sailing to Dorp, and assembling the notebooks.",
+      "refs": [22, 9, 10, 11, 12, 13, 14, 16, 21, 5, 7, 8, 6, 24],
+      "stops": [
+        "Lizard Island", "Dorp", "New Viron", "Horn’s Paper Mill", "New Viron", "Open Sea off Blue", "New Viron",
+        "Red Sun Dream-Shore (Urth)", "New Viron", "Grand Manteion of New Viron", "Lizard Island"
+      ],
+      "members": ["Hoof", "Hide", "Daisy"],
+      "entity_id": "household-lizard-island"
+    },
+    {
+      "name": "Krait, Fava & Jahlee (Inhumi)",
+      "tint": "#6d2948",
+      "note": "Green’s blood-imprinted inhumi crossing between the City of the Inhumi, the Island Pit, Blanko, and Lizard Island.",
+      "refs": [5, 10, 7, 22, 23, 6, 8, 9, 11],
+      "stops": [
+        "Frozen Marsh & Cliffside Cave", "Roadside Inn near Dorp", "Cliff Tower on Green", "Dorp",
+        "Red Sun Dream-Shore (Urth)", "New Viron", "Mucor’s Rock", "Lizard Island"
+      ],
+      "members": ["Jahlee"],
+      "entity_id": "inhumi-of-green"
     }
   ]
 }

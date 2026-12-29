@@ -1,0 +1,510 @@
+{
+  "title": "Lake of the Long Sun",
+  "unit": "book",
+  "series": "The Book of the Long Sun",
+  "limits": "Follows the road south from Sun Street and the Old Cemetery to Limna, the Rusty Lantern, Pilgrims’ Way, and the Shrine of Scylla on Lake Limna.",
+  "sources": [
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 1: THEY HAD SCIENTISTS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 2: LADY KYPRIS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 3: COMPANY",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 4: THE PROCHEIN AMI",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 5: THE SLAVE OF SPHIGX",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 6: LAKE LIMNA",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 7: THE ARMS OF SCYLLA",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 11: SOME SUMMATIONS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 12: LEMUR",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 13: THE CALDÉ SURRENDERS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), GODS, PERSONS, AND ANIMALS MENTIONED IN THE TEXT",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 8: FOOD FOR THE GODS",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 9: IN DREAMS LIKE DEATH",
+    "Gene Wolfe, Lake of the Long Sun (Tor Books, 1994), Chapter 10: ON THE BELLY OF THE WHORL"
+  ],
+  "routes": [
+    {
+      "name": "Patera Silk",
+      "major": true,
+      "tint": "#9c2824",
+      "time": "Orpine’s funeral through subterranean vaults and Lake Limna escape",
+      "note": "Unbroken descent from Sun Street to Limna, Scylla’s cliff trap, buried chem armies, a berthed lander, and Lemur’s submarine.",
+      "refs": [10, 0, 1, 2, 3, 4, 5, 6, 11, 12, 13, 7, 8, 9],
+      "stops": [
+        "Sun Street Manse", "Sun Street Manteion", "Old Cemetery", "Sun Street Manse", "Limna", "Pilgrims’ Way",
+        "Shrine of Scylla", "Lake Limna", "The Rusty Lantern", "Limna"
+      ],
+      "visits": [
+        {
+          "id": "silk/ls2-manse-horn",
+          "place": "Sun Street Manse",
+          "label": "Meets Horn in musty sellaria",
+          "locator": "LS2 Ch. 1",
+          "note": "Limping home past Horn’s mimicry, Silk discusses Short-Sun science and ascends stairs with a loaded needler when Pike’s old room creaks.",
+          "refs": [0],
+          "told": { "from": "lake-of-the-long-sun/ch01" }
+        },
+        {
+          "id": "silk/ls2-manteion-kypris",
+          "place": "Sun Street Manteion",
+          "label": "Performs Orpine’s funeral rites",
+          "locator": "LS2 Ch. 2",
+          "note": "Amid cedar smoke and mourning cries, Silk offers Auk’s gray ram and hears Lady Kypris speak through the Sacred Window.",
+          "refs": [1],
+          "told": { "from": "lake-of-the-long-sun/ch02" }
+        },
+        {
+          "id": "silk/ls2-old-cemetery",
+          "place": "Old Cemetery",
+          "label": "Walks behind Orpine’s deadcoach",
+          "locator": "LS2 Ch. 3",
+          "note": "Reading prayers along the country road to the burial ground, Silk attends Orpine’s burial before accepting a ride home.",
+          "refs": [2],
+          "told": { "from": "lake-of-the-long-sun/ch03" }
+        },
+        {
+          "id": "silk/ls2-manse-remora",
+          "place": "Sun Street Manse",
+          "label": "Admits Patera Remora late at night",
+          "locator": "LS2 Ch. 3–5",
+          "note": "Silk finds Chenille hiding indoors, unbars the street door for Coadjutor Remora, receives acolyte Gulo, and plans the trip south.",
+          "refs": [2, 3, 4],
+          "told": { "from": "lake-of-the-long-sun/ch03", "through": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "silk/ls2-limna-arrival",
+          "place": "Limna",
+          "label": "Rides holobit wagon to lakeshore",
+          "locator": "LS2 Ch. 6",
+          "note": "Riding the holobit wagon past the splash of a downed Flier, Silk disembarks on Water Street, inspects Dock Street jetties, and visits Limna’s Juzgado.",
+          "refs": [5],
+          "told": { "from": "lake-of-the-long-sun/ch06" }
+        },
+        {
+          "id": "silk/ls2-pilgrims-way",
+          "place": "Pilgrims’ Way",
+          "label": "Limps past white marker stones",
+          "locator": "LS2 Ch. 6",
+          "note": "After praying at the carved Scylla boulder, Silk climbs the stony coastal footpath with Oreb toward the southern headland.",
+          "refs": [5],
+          "told": { "from": "lake-of-the-long-sun/ch06" }
+        },
+        {
+          "id": "silk/ls2-shrine-trap",
+          "place": "Shrine of Scylla",
+          "label": "Snared by mechanical temple pillars",
+          "locator": "LS2 Ch. 7",
+          "note": "Stepping onto the bronze floor beneath the chalcedony dome, Silk triggers a detaching pillar that drops him into a hidden anteroom.",
+          "refs": [6],
+          "told": { "from": "lake-of-the-long-sun/ch07" }
+        },
+        {
+          "id": "silk/ls2-submarine-escape",
+          "place": "Lake Limna",
+          "label": "Confronts Lemur and escapes through keel hatch",
+          "locator": "LS2 Ch. 11–12",
+          "note": "Seventy cubits deep, Silk confronts Lemur’s dead biological body while Crane blasts Lemur’s proxy with the azoth, then Silk, Crane, and Mamelta heave open the keel hatch to escape.",
+          "refs": [7, 8],
+          "told": { "from": "lake-of-the-long-sun/ch11", "through": "lake-of-the-long-sun/ch12" }
+        },
+        {
+          "id": "silk/ls2-rusty-lantern",
+          "place": "The Rusty Lantern",
+          "label": "Hides in Dock Street guestroom",
+          "locator": "LS2 Ch. 13",
+          "note": "Changing into fresh clothes inside a quiet alley, Silk and Crane take a third-floor waterfront room before departing at shadeup on donkeys.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "silk/ls2-limna-surrender",
+          "place": "Limna",
+          "label": "Surrenders after Crane falls dead",
+          "locator": "LS2 Ch. 13",
+          "note": "Ambushed among low sandy hills on the Viron road out of Limna, Silk rises beside Crane’s corpse and yields to Civil Guard troopers.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        }
+      ],
+      "entity_id": "patera-silk"
+    },
+    {
+      "name": "Oreb",
+      "tint": "#4c4340",
+      "time": "Sun Street departure through Limna’s lakeside pursuit",
+      "note": "Follows Silk to Limna, survives Scylla’s cliff trap with a splinted wing, and rides Auk’s shoulder onto the lake.",
+      "refs": [4, 5, 6, 13, 7],
+      "stops": ["Sun Street Manteion", "Limna", "Shrine of Scylla", "Pilgrims’ Way", "Lake Limna"],
+      "visits": [
+        {
+          "id": "oreb/ls2-manteion-start",
+          "place": "Sun Street Manteion",
+          "label": "Joins Silk and Chenille south",
+          "locator": "LS2 Ch. 5",
+          "note": "Perching near the garden arbor after morning prayers, Oreb sets out with Silk and Chenille toward the Lake Street wagon.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "oreb/ls2-limna-fish",
+          "place": "Limna",
+          "label": "Feasts on fish scraps at jetty",
+          "locator": "LS2 Ch. 6",
+          "note": "Hopping along Dock Street beside the fish market, Oreb devours tossed fish heads while Silk scans the recruiting broadside.",
+          "refs": [5],
+          "told": { "from": "lake-of-the-long-sun/ch06" }
+        },
+        {
+          "id": "oreb/ls2-shrine-escape",
+          "place": "Shrine of Scylla",
+          "label": "Flees trap and glides down cliff",
+          "locator": "LS2 Ch. 7, 10",
+          "note": "Escaping onto a naked rock spur when Silk falls underground, Oreb is later pitched off the balustrade by Auk to scout.",
+          "refs": [6, 13],
+          "told": { "from": "lake-of-the-long-sun/ch07", "through": "lake-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "oreb/ls2-pilgrims-return",
+          "place": "Pilgrims’ Way",
+          "label": "Rides Auk’s shoulder past spinney",
+          "locator": "LS2 Ch. 11",
+          "note": "Rejoining shaken Auk along the white-stoned night path, Oreb clutches his shoulder as they descend toward Limna’s waterfront.",
+          "refs": [7],
+          "told": { "from": "lake-of-the-long-sun/ch11" }
+        },
+        {
+          "id": "oreb/ls2-lake-sail",
+          "place": "Lake Limna",
+          "label": "Sails into night with Scylla-possessed Chenille",
+          "locator": "LS2 Ch. 11",
+          "note": "Aboard the commandeered harbor fishing boat, Oreb rides out across dark waters under Scylla’s sudden command.",
+          "refs": [7],
+          "told": { "from": "lake-of-the-long-sun/ch11" }
+        }
+      ],
+      "entity_id": "oreb"
+    },
+    {
+      "name": "Maytera Mint",
+      "tint": "#246b50",
+      "note": "Keeps watch across Sun Street Manteion, Cenoby, and Palaestra during Silk’s absence.",
+      "refs": [1, 4, 7, 9],
+      "stops": [
+        "Sun Street Manteion", "Sun Street Cenoby", "Sun Street Manteion", "Manteion Garden & Grapevine Arbor",
+        "Sun Street Palaestra", "Sun Street Cenoby", "Sun Street Manteion", "Sun Street"
+      ],
+      "visits": [
+        {
+          "id": "maytera-mint/ch02-sun-street-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Assists Silk at Orpine’s rites",
+          "locator": "Lake, Ch. 2",
+          "note": "Seats Auk among the front-bench mourners at Orpine’s funeral, splashes sacrificial blood onto the altar fire, and shuts her eyes when Lady Kypris shines in the Sacred Window.",
+          "refs": [1],
+          "told": { "from": "lake-of-the-long-sun/ch02" }
+        },
+        {
+          "id": "maytera-mint/ch02-sun-street-cenoby",
+          "place": "Sun Street Cenoby",
+          "label": "Hurries back to the cenoby",
+          "locator": "Lake, Ch. 2",
+          "note": "Maytera Mint asks to be excused from watching Orpine placed in the casket and hurries off to the cenoby.",
+          "refs": [1],
+          "told": { "from": "lake-of-the-long-sun/ch02" }
+        },
+        {
+          "id": "maytera-mint/ch05-sun-street-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Leaves morning prayers for garden",
+          "locator": "Lake, Ch. 5",
+          "note": "Follows Silk, Maytera Rose, and Maytera Marble out the manteion’s side door after morning prayers into the sunlit garden.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-mint/ch05-manteion-garden-arbor-2",
+          "place": "Manteion Garden & Grapevine Arbor",
+          "label": "Confesses sisterly love under arbor",
+          "locator": "Lake, Ch. 5",
+          "note": "Waiting in the grapevine arbor’s shade after morning prayers, Maytera Mint steps forward to confess her sudden sisterly love to Chenille.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-mint/ch05-sun-street-palaestra",
+          "place": "Sun Street Palaestra",
+          "label": "Darts across grass to palaestra",
+          "locator": "Lake, Ch. 5",
+          "note": "Maytera Mint whirls down the cenoby path, swerves halfway, and cuts across parched brown grass toward the palaestra beyond the playground.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "maytera-mint/ch11-sun-street-cenoby",
+          "place": "Sun Street Cenoby",
+          "label": "Waits as Marble overheats at breakfast",
+          "locator": "Lake, Ch. 11",
+          "note": "Waits patiently in the cenoby refectory for breakfast while scorching heat overwhelms Maytera Marble over the porridge pot.",
+          "refs": [7],
+          "told": { "from": "lake-of-the-long-sun/ch11" }
+        },
+        {
+          "id": "maytera-mint/ch13-sun-street-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Pleads for peace on manteion steps",
+          "locator": "Lake, Ch. 13",
+          "note": "Admires Captain Serval’s dress sword on the Sun Street steps, then hands it back and raises both hands to plead for peace as the crowd hurls stones.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "maytera-mint/ch13-sun-street",
+          "place": "Sun Street",
+          "label": "Dashes into the Sun Street crowd",
+          "locator": "Lake, Ch. 13",
+          "note": "Maytera Mint dashes down the manteion steps into the Sun Street crowd immediately after the first shot and scream.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        }
+      ],
+      "entity_id": "maytera-mint"
+    },
+    {
+      "name": "Chenille",
+      "tint": "#1f7872",
+      "time": "Sun Street shelter through Scylla’s cliff dive",
+      "note": "Shelters in the cenoby, blacks out in Limna, and becomes Scylla’s physical vessel leaping off the cliff promontory.",
+      "refs": [2, 3, 4, 5, 11, 7],
+      "stops": ["Sun Street Manse", "Sun Street Cenoby", "Limna", "Shrine of Scylla", "Lake Limna"],
+      "visits": [
+        {
+          "id": "chenille/ls2-manse-cenoby",
+          "place": "Sun Street Manse",
+          "label": "Surprises Silk and Remora",
+          "locator": "LS2 Ch. 3–4",
+          "note": "Slipping from the manteion into Silk’s sellaria, Chenille throws Musk’s knife with uncanny skill before Marble escorts her to the cenoby.",
+          "refs": [2, 3],
+          "told": { "from": "lake-of-the-long-sun/ch03", "through": "lake-of-the-long-sun/ch04" }
+        },
+        {
+          "id": "chenille/ls2-cenoby-stay",
+          "place": "Sun Street Cenoby",
+          "label": "Spends night among the sibyls",
+          "locator": "LS2 Ch. 4–5",
+          "note": "Led down the garden walk by Marble, Chenille stays overnight with the sibyls before joining Silk at the arbor.",
+          "refs": [3, 4],
+          "told": { "from": "lake-of-the-long-sun/ch04", "through": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "chenille/ls2-limna-full-sail",
+          "place": "Limna",
+          "label": "Wanders drunkenly to Full Sail",
+          "locator": "LS2 Ch. 6, 8",
+          "note": "Splitting from Silk at Water Street to scout low taverns, amnesiac Chenille leans on Auk inside the Full Sail tavern.",
+          "refs": [5, 11],
+          "told": { "from": "lake-of-the-long-sun/ch06", "through": "lake-of-the-long-sun/ch08" }
+        },
+        {
+          "id": "chenille/ls2-shrine-dive",
+          "place": "Shrine of Scylla",
+          "label": "Strips and plunges off headland",
+          "locator": "LS2 Ch. 10–11",
+          "note": "Possessed suddenly by Lacustral Scylla atop the cliff shrine, Chenille sheds her clothes and dives headlong into dark lake waves.",
+          "refs": [13, 7],
+          "told": { "from": "lake-of-the-long-sun/ch10", "through": "lake-of-the-long-sun/ch11" }
+        },
+        {
+          "id": "chenille/ls2-lake-boat",
+          "place": "Lake Limna",
+          "label": "Commands seized boat onto lake",
+          "locator": "LS2 Ch. 11",
+          "note": "Marching naked past Limna’s shocked diners to a moored boat, Scylla-in-Chenille forces Incus and the fisherman out onto the lake.",
+          "refs": [7],
+          "told": { "from": "lake-of-the-long-sun/ch11" }
+        }
+      ],
+      "entity_id": "chenille"
+    },
+    {
+      "name": "Auk",
+      "tint": "#a85c1b",
+      "time": "Palatine burglaries through Lake Limna night embarkation",
+      "note": "Arrives sleepless from Palatine rooftops, tracks Chenille through Limna, climbs Scylla’s cliff, and boards the seized boat.",
+      "refs": [4, 11, 12, 13, 7],
+      "stops": ["The Palatine", "Sun Street Manteion", "Limna", "Shrine of Scylla", "Lake Limna"],
+      "visits": [
+        {
+          "id": "auk/ls2-palatine-spree",
+          "place": "The Palatine",
+          "label": "Finishes all-night hilltop burglaries",
+          "locator": "LS2 Ch. 5",
+          "note": "Descending from a sleepless night robbing wealthy mansions atop the Palatine, Auk heads straight for Silk’s garden gate.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "auk/ls2-manteion-join",
+          "place": "Sun Street Manteion",
+          "label": "Meets Silk in grapevine arbor",
+          "locator": "LS2 Ch. 5",
+          "note": "Joining Silk, Chenille, and Oreb in the hot morning garden, Auk vows to catch brief sleep before following them south.",
+          "refs": [4],
+          "told": { "from": "lake-of-the-long-sun/ch05" }
+        },
+        {
+          "id": "auk/ls2-limna-search",
+          "place": "Limna",
+          "label": "Questions dazed Chenille in tavern",
+          "locator": "LS2 Ch. 8–9",
+          "note": "Ordering a beer inside the Full Sail and hearing of a talking black bird, Auk marches Chenille out to the first white stone.",
+          "refs": [11, 12],
+          "told": { "from": "lake-of-the-long-sun/ch08", "through": "lake-of-the-long-sun/ch09" }
+        },
+        {
+          "id": "auk/ls2-shrine-search",
+          "place": "Shrine of Scylla",
+          "label": "Climbs cliff hunting missing Silk",
+          "locator": "LS2 Ch. 10",
+          "note": "Climbing partway down the cliff without finding Silk, Auk returns to wake Chenille before leaving the shrine alone.",
+          "refs": [13],
+          "told": { "from": "lake-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "auk/ls2-lake-pursuit",
+          "place": "Lake Limna",
+          "label": "Boards boat under Scylla’s command",
+          "locator": "LS2 Ch. 11",
+          "note": "Trailing naked possessed Chenille along the Pilgrims’ Way into Limna’s alleys, Auk draws his needler and hurries after her onto the moored fishing boat.",
+          "refs": [7],
+          "told": { "from": "lake-of-the-long-sun/ch11" }
+        }
+      ],
+      "entity_id": "auk"
+    },
+    {
+      "name": "Captain Serval",
+      "major": true,
+      "tint": "#365070",
+      "note": "Pursues arrest warrants from Sun Street Manteion south to Limna and the Rusty Lantern.",
+      "refs": [9],
+      "stops": ["Sun Street Manteion", "Sun Street", "Sun Street Manteion", "The Rusty Lantern", "Limna"],
+      "visits": [
+        {
+          "id": "captain-serval/ch13-sun-street-manteion",
+          "place": "Sun Street Manteion",
+          "label": "Displays sword on manteion steps",
+          "locator": "Lake, Ch. 13",
+          "note": "Stands on the Sun Street manteion steps showing his dress sword to Maytera Mint while armored troopers wait to arrest Silk.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "captain-serval/ch13-sun-street",
+          "place": "Sun Street",
+          "label": "Faces the hostile Sun Street crowd",
+          "locator": "Lake, Ch. 13",
+          "note": "Faces the hostile Sun Street crowd while holding his sword and restraining his escort before retreating inside.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "captain-serval/ch13-sun-street-manteion-2",
+          "place": "Sun Street Manteion",
+          "label": "Barricades inside and kneels at Window",
+          "locator": "Lake, Ch. 13",
+          "note": "Retreats with Gulo and Maytera Marble behind the barred manteion doors under flying stones, then kneels as a goddess speaks from the Sacred Window.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "captain-serval/ch13-the-rusty-lantern",
+          "place": "The Rusty Lantern",
+          "label": "Warns Silk in Rusty Lantern room",
+          "locator": "Lake, Ch. 13",
+          "note": "Knocks before dawn at Silk’s inn room, salutes him as Caldé, warns of arrest warrants, and plans a staged arrest escort back to Viron.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        },
+        {
+          "id": "captain-serval/ch13-limna",
+          "place": "Limna",
+          "label": "Directs pre-dawn departure from Limna",
+          "locator": "Lake, Ch. 13",
+          "note": "Directs the pre-dawn departure from Limna onto the sandy road toward Viron.",
+          "refs": [9],
+          "told": { "from": "lake-of-the-long-sun/ch13" }
+        }
+      ],
+      "entity_id": "captain-serval"
+    },
+    {
+      "name": "Road to Limna & Shrine of Scylla",
+      "tint": "#1e5c78",
+      "note": "Tracks the journey south from Sun Street and the Old Cemetery to Limna, Pilgrims’ Way, Scylla’s Shrine, and the Rusty Lantern.",
+      "refs": [5, 11, 12, 13, 7, 8, 9],
+      "stops": ["Shrine of Scylla", "Lake Limna"],
+      "visits": [
+        {
+          "id": "vir-ls2/shrine",
+          "place": "Shrine of Scylla",
+          "label": "Limna road and Shrine of Scylla",
+          "locator": "LS2 Ch. 6–10",
+          "note": "Riding a holobit wagon south to Limna in search of Dr. Crane, Silk walks Pilgrims’ Way and descends beneath Scylla’s Shrine.",
+          "refs": [5, 11, 12, 13],
+          "told": { "from": "lake-of-the-long-sun/ch06", "through": "lake-of-the-long-sun/ch10" }
+        },
+        {
+          "id": "vir-ls2/rose",
+          "place": "Lake Limna",
+          "label": "Lake Limna and Maytera Rose’s last watch",
+          "locator": "LS2 Ch. 11–13",
+          "note": "Marble salvages Rose’s parts back on Sun Street while Silk escapes beneath the lake.",
+          "refs": [7, 8, 9],
+          "told": { "from": "lake-of-the-long-sun/ch11", "through": "lake-of-the-long-sun/ch13" }
+        }
+      ]
+    },
+    {
+      "name": "Sun Street Chapter & Clergy",
+      "entity_id": "chapter",
+      "tint": "#8a2b28",
+      "note": "Augurs, sibyls, and Oreb traversing Sun Street, Limna, Palatine Hill, and the Grand Manteion.",
+      "refs": [10, 0, 1, 2, 3, 4, 5, 6, 11, 12, 13, 7, 8, 9],
+      "stops": [
+        "Sun Street Manse",
+        "Sun Street Manteion",
+        "Old Cemetery",
+        "Sun Street Manse",
+        "Limna",
+        "Pilgrims’ Way",
+        "Shrine of Scylla",
+        "Lake Limna",
+        "The Rusty Lantern",
+        "Limna",
+        "Sun Street Cenoby",
+        "Manteion Garden & Grapevine Arbor",
+        "Sun Street Palaestra",
+        "Sun Street"
+      ],
+      "members": ["Patera Silk", "Maytera Mint"]
+    },
+    {
+      "name": "Orchid’s House & Auk’s Flash",
+      "entity_id": "orchids-women",
+      "tint": "#9c4d24",
+      "note": "Orchid, Chenille, Hyacinth, and burglar Auk linking Sun Street, the Orilla, and Palatine quarters.",
+      "refs": [2, 3, 4, 5, 11, 7, 12, 13],
+      "stops": [
+        "Sun Street Manse", "Sun Street Cenoby", "Limna", "Shrine of Scylla", "Lake Limna", "The Palatine",
+        "Sun Street Manteion"
+      ],
+      "members": ["Chenille", "Auk"]
+    },
+    {
+      "name": "Blood’s Villa, Civil Guard & Trivigaunte",
+      "entity_id": "bloods-household",
+      "tint": "#3a4f66",
+      "note": "Blood’s men, Viron’s Civil Guard, chem Hammerstone, and Trivigaunti forces contesting Viron’s streets.",
+      "refs": [9],
+      "stops": ["Sun Street Manteion", "Sun Street", "Sun Street Manteion", "The Rusty Lantern", "Limna"],
+      "members": ["Captain Serval"]
+    }
+  ]
+}

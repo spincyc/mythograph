@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,611 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 9,638 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 1625 connections, including 262 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 1634 connections, including 269 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -32,7 +32,7 @@ The reader’s **Links** view lets you inspect 1625 connections, including 262 j
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
 | [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 11 | 6 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
-| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 58 | 18 |
+| [The Solar Cycle](#solar-new-sun-loops) | cycle | 3 books | 27 | 9 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
 | [The Broken Earth](#broken-earth) | warp · narrative | 3 books | 40 | 14 |
 | [Dune](#dune) | chronicle | 6 books | 52 | 23 |
@@ -388,11 +388,20 @@ The tales give no common year ordering Turjan, Cugel and Rhialto. The two openin
 <a id="solar-cycle"></a>
 ## [The Solar Cycle](../data/solar-cycle-timeline/geography.json)
 
-Urth runs from Apu-Punchau’s people to Ushas. After the break, read the Whorl by shipboard experience and the colonies by events since the landing. The twelve books include The Urth of the New Sun between the first and second series. [1](https://en.wikipedia.org/wiki/The_Book_of_the_New_Sun) [2](https://en.wikipedia.org/wiki/The_Urth_of_the_New_Sun) [3](https://ultan.org.uk/five-steps-towards-briah/) [4](https://ultan.org.uk/the-reader-as-augur/) [5](https://www.propagule.co/musings-motes/babbies-horn-s) [6](https://mbc1955.wordpress.com/2018/09/05/a-lycanthrope-in-wolfs-clothing-gene-wolfes-return-to-the-whorl/) [7](https://books.google.com/books/about/Return_to_the_Whorl.html?id=-UXZtQzOmdsC)
+Urth runs from Apu-Punchau’s people to Ushas. After the break, read the Whorl by shipboard experience and the colonies by events since the landing. The twelve books include *The Urth of the New Sun* between the first and second series, cited directly from the Tor Books omnibus editions (New Sun, Long Sun, and Short Sun).
 
 For Severian, start at the necropolis and follow the trial back to the Conciliator, then the flood, Apu-Punchau and Ushas. The Dorp prisoner’s encounter with an apprentice is placed at Severian’s end of the visit. The later trip to Cilinia’s grave is a separate scene.
 
 The Whorl leaves in Typhon’s era. Its position beside the later books does not date Silk’s revolt against the flood on Urth. Horn’s pit, his death on Green and the voice that writes in Gaon raise distinct questions about bodily survival and identity.
+
+<a id="solar-new-sun-loops"></a>
+## [The Solar Cycle — Severian’s Time Loops & Retrograde Returns](../data/solar-new-sun-loops/geography.json)
+
+Dual-axis chronology aligning *The Book of the New Sun* and *The Urth of the New Sun* (*Shadow* through *Urth*) in reading order against Urth’s deep ages from primeval Stone Town and Typhon’s empire through Commonwealth seasons (Midsummer New Year and Katharine’s Feast) to Ushas, cited directly from the Tor Books omnibus editions.
+
+Tzadkiel’s starship weaves upstream and downstream through Briah, Hierodules walk opposite human time, Brook Madregot flows from Yesod toward the New Sun, and the Corridors of Time link drowned Nessus, primeval Stone Town, and Ushas.
+
+Absolute year numbers are never invented where Severian leaves spans open. Relativistic starflight dilation, equinoctial precession, and narrator memory slips are recorded as explicit calendar seams, while First Severian and the Sleeper remain marked as unproved hypotheses.
 
 <a id="sun-eater"></a>
 ## [The Sun Eater](../data/sun-eater-timeline/geography.json)

@@ -1,0 +1,72 @@
+{
+  "title": "The Citadel of the Autarch",
+  "unit": "book",
+  "series": "The Book of the New Sun",
+  "limits": "Green Man’s corridor exit, mausoleum return, and Severian’s First Severian deduction.",
+  "sources": [
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 4: triskele, pp. 28–35",
+    "Gene Wolfe, The Shadow of the Torturer (Tor Books, 2017 omnibus; orig. 1980), Chapter 33: five legs, pp. 238–243",
+    "Gene Wolfe, The Claw of the Conciliator (Tor Books, 2017 omnibus; orig. 1981), Chapter 3: the showman’s tent, pp. 278–284",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 36: of bad gold and burning, pp. 475–480",
+    "Gene Wolfe, The Citadel of the Autarch (Tor Books, 2017 omnibus; orig. 1982), Chapter 38: resurrection, pp. 491–494"
+  ],
+  "routes": [
+    {
+      "name": "Triskele, the Green Man & First Severian",
+      "tint": "#7e4694",
+      "note": "Weighs the open clues pointing to a clawless predecessor who walked the Corridors of Time before our narrator.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": [
+        "Triskele greets Severian", "Malrubius and Triskele visit camp", "Chained Green Man",
+        "Reclaiming Vodalus’s Coin", "First Severian and His Tomb"
+      ],
+      "visits": [
+        {
+          "id": "lp-first/triskele",
+          "place": "Triskele greets Severian",
+          "label": "Triskele revived years before the Claw",
+          "locator": "Shadow, Ch. 4, p. 35",
+          "note": "Severian tends the crippled pit hound and later realizes he raised him without any relic.",
+          "refs": [0],
+          "told": { "from": "shadow-of-the-torturer/ch04" }
+        },
+        {
+          "id": "lp-first/malrubius",
+          "place": "Malrubius and Triskele visit camp",
+          "label": "Aquastors of Master Malrubius and Triskele",
+          "locator": "Shadow, Ch. 33, pp. 241–243",
+          "note": "Time-sent eidolons visit Severian’s camp to test the future Autarch.",
+          "refs": [1],
+          "told": { "from": "shadow-of-the-torturer/ch33" }
+        },
+        {
+          "id": "lp-first/greenman",
+          "place": "Chained Green Man",
+          "label": "Green Man from Ushas’s distant future",
+          "locator": "Claw, Ch. 3, pp. 281–283",
+          "note": "The photosynthetic traveler trapped at Saltus Fair enters Severian’s timeline from ages ahead.",
+          "refs": [2],
+          "told": { "from": "claw-of-the-conciliator/ch03" }
+        },
+        {
+          "id": "lp-first/coin",
+          "place": "Reclaiming Vodalus’s Coin",
+          "label": "Returning to the boyhood mausoleum",
+          "locator": "Citadel, Ch. 36, p. 476",
+          "note": "Autarch Severian revisits the Necropolis tomb to reclaim the coin he hid in Chapter 3, exposing it as a brassy counterfeit.",
+          "refs": [3],
+          "told": { "from": "citadel-of-the-autarch/ch36" }
+        },
+        {
+          "id": "lp-first/deduction",
+          "place": "First Severian and His Tomb",
+          "label": "Deducing a clawless First Severian",
+          "locator": "Citadel, Ch. 38, p. 492",
+          "note": "Closing his memoir, Severian infers an earlier self rose without the Claw and bent time toward his tomb.",
+          "refs": [4],
+          "told": { "from": "citadel-of-the-autarch/ch38" }
+        }
+      ]
+    }
+  ]
+}

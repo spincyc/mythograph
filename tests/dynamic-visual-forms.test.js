@@ -213,7 +213,7 @@ test("timeline hit-testing resolves every timeline’s event markers and labels 
 });
 
 test("all genealogies that change shape support dynamic panel reflow, lineage cones, era rails, lenses, and SVG/Canvas2D parity", () => {
-  assert.ok(GENEALOGY_IDS.length >= 27);
+  assert.ok(GENEALOGY_IDS.length >= 26);
   const { worlds } = compile({ ids: GENEALOGY_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
 
@@ -254,7 +254,7 @@ test("all genealogies that change shape support dynamic panel reflow, lineage co
 });
 
 test("all analytical diagrams that change shape expose dynamic controls, active presets, and Tier-2 Canvas2D overlays", () => {
-  assert.ok(DIAGRAM_IDS.length >= 60);
+  assert.ok(DIAGRAM_IDS.length >= 59);
   const { worlds } = compile({ ids: DIAGRAM_IDS });
   const { _AtlasCanvasInternals: AC } = createCanvasHarness();
   const archCounts = {};
