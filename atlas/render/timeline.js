@@ -78,7 +78,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     return scenes.get(geo);
   }
   function prepare(geo, dynamicView = null, context = null) {
-    const geom = layout.prepare(geo, dynamicView, context), scene = geo ? sceneOf(geo) : null;
+    const geom = layout.prepare(geo, dynamicView, context), scene = geo && geom?.engraving ? sceneOf(geo) : null;
     if (scene) Object.assign(geom, { scene, lineGeoms: scene.lineGeoms });
     return geom;
   }
@@ -401,7 +401,12 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     const w = layout.measureText(name, size, { bold: true, tracking: 0.6 }) / 2 + 22;
     const rule = `M${round(700 - w)} 36H${round(Math.max(60, 700 - w - 150))}M${round(700 + w)} 36H${round(Math.min(1340, 700 + w + 150))}`;
     const stop = (x) => `M${round(x - 3.5)} 36L${round(x)} 32.5L${round(x + 3.5)} 36L${round(x)} 39.5Z`;
+    const frame = geom.scene ? [] : [
+      { layer: "frame", d: "M7 7H1393V953H7Z", stroke: "pen", width: 1.5 },
+      { layer: "frame", d: "M12 12H1388V948H12Z", stroke: "pen", width: 0.5, op: 0.72 },
+    ];
     return [
+      ...frame,
       { layer: "frame", text: name, x: 700, y: round(36 + size * 0.33), size, tracking: 0.6, ink: "pen" },
       ...(note ? [{ layer: "frame", text: note, x: 700, y: 67, size: 13.5, italic: true, ink: "date" }] : []),
       { layer: "frame", d: rule, stroke: "pen", width: 0.7 },
@@ -409,6 +414,99 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       { layer: "frame", d: "M26 80H1374", stroke: "pen", width: 1.6 },
       { layer: "frame", d: "M26 83.4H1374", stroke: "pen", width: 0.5 },
     ];
+  }
+
+  // Vector SVG parity for semantic-zoom LOD details when exporting a zoomed crop.
+  function renderTimelineLODSVG(c, geom, opts = {}) {
+    const zoom = opts.zoomRatio ?? 1;
+    if (zoom <= 1.05 || (!geom.lodEvents?.length && !geom.lodLinks?.length)) return "";
+    const disp = opts.displayOpts || null;
+    const showEvents = c.layers.events !== false && (!disp || disp.settlements !== false);
+    const showLinks = c.layers.links !== false && (!disp || disp.networks !== false);
+    const vb = opts.viewBox || opts.box || [0, 0, world[2], world[3]];
+    const pad = 40 / zoom;
+    const vx0 = vb[0] - pad, vy0 = vb[1] - pad, vx1 = vb[0] + vb[2] + pad, vy1 = vb[1] + vb[3] + pad;
+    const activeBooks = opts.activeBooks || null;
+    const fs = round(Math.max(2.2, Math.min(11, 10.6 / Math.pow(zoom, 0.72))));
+    const mr = round(Math.max(1.1, 3.8 / Math.pow(zoom, 0.65)));
+    let out = "";
+    // Keep static zoomed SVG crops free of ambient spaghetti links; draw LOD links only when focused.
+    if (showLinks && geom.lodLinks?.length && opts.focusEventIds?.size) {
+      const focusSet = opts.focusEventIds;
+      let lOut = "";
+      for (const l of geom.lodLinks) {
+        if ((l._effMinZoom ?? l.minZoom ?? 1) > zoom || !l.d) continue;
+        if (!focusSet.has(l.from) && !focusSet.has(l.to)) continue;
+        const a = l.fromEv?.at, b = l.toEv?.at;
+        if (!a || !b) continue;
+        if ((a[0] < vx0 || a[0] > vx1 || a[1] < vy0 || a[1] > vy1) && (b[0] < vx0 || b[0] > vx1 || b[1] < vy0 || b[1] > vy1)) continue;
+        const col = linkColor(c, l.kind);
+        const dim = itemDimmed("link", l, activeBooks, geom);
+        const dash = LINK_META[l.kind]?.dash;
+        lOut += path(l.d, `fill="none" stroke="${col}" stroke-width="${round(Math.max(0.5, 1.15 / Math.pow(zoom, 0.55)))}"${dash ? ` stroke-dasharray="${dash.join(" ")}"` : ""} opacity="${dim ? 0.18 : 0.78}"`);
+      }
+      if (lOut) out += group('data-layer="lod-links"', lOut);
+    }
+    if (showEvents && geom.lodEvents?.length) {
+      const taken = [];
+      const restPad = 5.5 / Math.pow(zoom, 0.42);
+      for (const ev of geom.events || []) {
+        if (!ev._lodDetail) {
+          if (ev._labelBox) taken.push([ev._labelBox[0] - restPad, ev._labelBox[1] - restPad, ev._labelBox[2] + restPad, ev._labelBox[3] + restPad]);
+          if (ev.at) { const rr = (ev._r || 5) + 5; taken.push([ev.at[0] - rr, ev.at[1] - rr, ev.at[0] + rr, ev.at[1] + rr]); }
+        }
+      }
+      for (const sp of geom.spans || []) if (sp._box) taken.push([sp._box[0] - 4, sp._box[1] - 4, sp._box[2] + 4, sp._box[3] + 4]);
+      const hitsBox = (b) => taken.some((t) => b[0] < t[2] + 2 / zoom && b[2] > t[0] - 2 / zoom && b[1] < t[3] + 1.5 / zoom && b[3] > t[1] - 1.5 / zoom);
+      const ptBlocked = (x, y) => taken.some((t) => x >= t[0] && x <= t[2] && y >= t[1] && y <= t[3]);
+      const drawnPts = [];
+      const minDotDistSq = Math.pow(11 / Math.pow(zoom, 0.65), 2);
+      const elig = geom.lodEvents
+        .filter((ev) => ev.at && (ev._effMinZoom ?? ev.minZoom ?? 1) <= zoom && ev.at[0] >= vx0 && ev.at[0] <= vx1 && ev.at[1] >= vy0 && ev.at[1] <= vy1)
+        .sort((a, b) => (a._effMinZoom ?? 2) - (b._effMinZoom ?? 2) || Number(b._rawMajor || 0) - Number(a._rawMajor || 0) || a.t - b.t);
+      let eOut = "";
+      for (const ev of elig) {
+        const [x, y] = ev.at;
+        if (ptBlocked(x, y)) continue;
+        const dim = itemDimmed("event", ev, activeBooks, geom);
+        const alpha = round(Math.min(1, 0.35 + (zoom - (ev._effMinZoom ?? 1.5)) / 0.45) * (dim ? 0.22 : 1));
+        const col = eventColor(c, ev.kind);
+        const lbl = ev.name.length > 36 ? ev.name.slice(0, 34) + "…" : ev.name;
+        const w = layout.measureText(lbl, fs, { bold: true });
+        const era = ev._col;
+        const minX = era ? era.x0 + 2 : 18, maxX = era ? era.x1 - 2 : 1382;
+        const gap = mr + 3.5 / Math.pow(zoom, 0.55);
+        const cands = [
+          [x + gap, y + fs * 0.34, "start", x + gap],
+          [x - gap, y + fs * 0.34, "end", x - gap - w],
+          [x + gap, y - fs * 0.9, "start", x + gap],
+          [x + gap, y + fs * 1.45, "start", x + gap],
+        ];
+        let placed = null;
+        for (const [lx, ly, anchor, bx0] of cands) {
+          const box = [bx0, ly - fs * 0.9, bx0 + w, ly + fs * 0.25];
+          if (box[0] < minX || box[2] > maxX || box[1] < 86 || box[3] > 930 || hitsBox(box)) continue;
+          placed = { lx, ly, anchor, box };
+          break;
+        }
+        if (!placed && drawnPts.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < minDotDistSq)) continue;
+        drawnPts.push([x, y]);
+        if (ev.kind === "jump" || ev.kind === "paradox") {
+          const dr = round(mr * 1.25);
+          eOut += path(`M${x} ${round(y - dr)}L${round(x + dr)} ${y}L${x} ${round(y + dr)}L${round(x - dr)} ${y}Z`, `fill="${c.paper}" stroke="${col}" stroke-width="${round(mr * 0.42)}" opacity="${alpha}"`);
+        } else if (ev.kind === "death") {
+          eOut += path(`M${x} ${round(y - mr * 1.25)}V${round(y + mr * 1.35)}M${round(x - mr * 0.8)} ${round(y - mr * 0.4)}H${round(x + mr * 0.8)}`, `fill="none" stroke="${col}" stroke-width="${round(mr * 0.46)}" opacity="${alpha}"`);
+        } else {
+          eOut += circle(x, y, mr, `fill="${col}" stroke="${c.paper}" stroke-width="${round(mr * 0.35)}" opacity="${alpha}"`);
+        }
+        if (placed) {
+          taken.push(placed.box);
+          eOut += text(lbl, round(placed.lx), round(placed.ly), fs, `text-anchor="${placed.anchor}" fill="${c.pen}" paint-order="stroke" stroke="${c.paper}" stroke-width="${round(fs * 0.24)}" stroke-opacity=".86" opacity="${alpha}"`);
+        }
+      }
+      if (eOut) out += group('data-layer="lod-events"', eOut);
+    }
+    return out;
   }
 
   function renderEngraved(c, geom, data, opts) {
@@ -427,6 +525,7 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
       }
     }
     flush();
+    if ((opts?.zoomRatio ?? 1) > 1.05) out += renderTimelineLODSVG(c, geom, opts);
     if (opts.playhead) out += renderPlayheadSVG(c, geom, opts.playhead);
     return out;
   }
@@ -476,15 +575,6 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
         ctx.lineWidth = it.width;
         ctx.setLineDash(it.dash || []);
         ctx.stroke(shape);
-      }
-    }
-    if (!geom.scene && !opts.skipOrnaments && c.layers.frame && opts.displayOpts?.ornament !== false && opts.displayOpts?.ornaments !== false) {
-      ctx.setLineDash([]);
-      for (const [at, stroke, width, alpha] of [[7, c.pen, c.modern ? 1.3 : 1.8, 1], [12, c.trim, 0.7, 0.75]]) {
-        ctx.globalAlpha = alpha;
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = width;
-        ctx.strokeRect(at, at, 1400 - at * 2, 960 - at * 2);
       }
     }
     ctx.restore();
@@ -1383,7 +1473,9 @@ const AtlasTimeline = ((base, layout, elevation, labels) => {
     samplePlayhead: layout.samplePlayhead,
     ornament,
     renderPlayheadSVG,
+    renderTimelineLODSVG,
     paintEngraved,
+    engravedItems,
     activeLegendItems,
     LINK_META,
     linkColor,

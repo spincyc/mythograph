@@ -13,6 +13,20 @@
     drawPanelSeparators,
   } = AC;
 
+  const getOverlays = () =>
+    AC.overlaysMod ||
+    (typeof AtlasOverlays !== "undefined"
+      ? AtlasOverlays
+      : typeof require === "function"
+        ? (() => {
+            try {
+              return require("../render/overlays");
+            } catch {
+              return null;
+            }
+          })()
+        : null);
+
   function traceStructure(ctx, s) {
     const pts = s.points || [];
     if (!pts.length) return;
@@ -386,6 +400,21 @@
         const [vx, vy] = nv.at || [0, 0];
         if (!objectInView(nv.kind, vx, vy, nv.scale, nv.flip, activeView)) continue;
         elevObjsMod.drawVesselCanvas(ctx, c, nv.kind, vx, vy, nv.scale, nv.flip, strokeScale);
+      }
+    }
+
+    // 7b. Style-adaptive dynamic cutaway overlays
+    if (geo.overlays?.length) {
+      const ovMod = getOverlays();
+      if (ovMod) {
+        ovMod.drawCanvas(ctx, c, geo.overlays, {
+          ...opts,
+          view: activeView,
+          zoomRatio,
+          pxPerWorld,
+          strokeScale,
+          ac: AC,
+        });
       }
     }
 

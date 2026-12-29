@@ -12,7 +12,10 @@ const TRACK_KIND = { cosmic: "realm", planet: "world", people: "faction", person
 const SPAN_KIND = { apprenticeship: "lifespan", "writing-frame": "era", settlement: "location", journey: "voyage", siege: "war" };
 // The sources also tell of echoes, callbacks, promises and scenes that answer an earlier one. A
 // chart has one sign for them all.
-const LINK_KIND = Object.fromEntries(["echo", "callback", "reveal", "payoff", "promise", "prophecy"].map((kind) => [kind, "foreshadow"]));
+const LINK_KIND = {
+  ...Object.fromEntries(["echo", "callback", "reveal", "payoff", "promise", "prophecy"].map((kind) => [kind, "foreshadow"])),
+  synchrony: "convergence",
+};
 // What an event may be is a list of its own, with the sign that a chart draws for each.
 const EVENT_SIGN = Object.fromEntries(Object.entries(require("./event-kinds.json").kinds).flatMap(([kind, { sign, also }]) => [kind, ...also].map((word) => [word, sign])));
 const CERTAINTY = { relative: "inferred", inferred: "inferred", disputed: "disputed" };

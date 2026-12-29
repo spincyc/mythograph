@@ -15,22 +15,28 @@ The best visual companions to these books that anybody has made: every fact read
 
 1. Review the process and the drawings from cold. **Done.**
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
-3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done**: all 8 books (**55 sheets**, including new dedicated reference base maps `dracula-map` and `wuthering-heights-map`) are at `standard: 3` and published in [data/site.json](../data/site.json).
-4. Second review from cold, of the process, tools, base-map layering, and all 8 published books, plus follow-up items 1–6. **Done on items 2–6; item 1 paused cleanly at 99.7% (`46,089 / 46,208` Solar Cycle claims judged right) ahead of the per-book guidance refactor** (29 December 2026).
-5. Malazan, paused on 29 December 2026 after the fourth independent review. The [first reading](algorithm.md#1--read), registry checks and independent sampling cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. All 782 available units have citations. Readers confirmed 329,676 of 331,442 claims. The remaining 1,766 include proposed corrections that have yet to reach these sources. The coordinator can resume from the private handoff with no outstanding leases.
+3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done (prior wave):** all 8 books (**55 sheets**) reached `standard: 3` and were published in [data/site.json](../data/site.json).
+4. Second review from cold, of the process, tools, base-map layering, and all 8 published books, plus follow-up items 1–6. **Done on items 2–6; item 1 paused cleanly at 99.7% (`46,089 / 46,208` Solar Cycle claims judged right) ahead of the unified museum-print & 4-tier canonical refactor** (29 December 2026).
+5. **Unified museum-print & 4-tier canonical refactor (29 December 2026 — live policy):** Guidance, schemas (`manifest`, `fitness`, `sheet`), checkers (`check-fitness.js`, `check-sources.js`, `review.js`, `review/strict.js`, `review/lineage.js`), and legacy-plan cleanup are complete under D1–D4:
+   - **D1:** One shared archival museum-print visual system across all sheets (`engine/styles/*.json`), print/framing ready (A3/A2/A1/24×36). Retired bespoke per-book over-theming, dark-ground chiaroscuro storybook paintings (`horizon: 958`), axis-less painted timelines (`picture` mode), per-book cartoon `cast.js`/`folk.js` dioramas, and the anti-uniformity frame penalty.
+   - **D2:** Strict four-tier canonical production order: **Tier 1 `timeline`** (2D multi-axis zoom-resolution, 100% `place_ids[]` map-linked) → **Tier 2 `atlas`** (reference-only maps/cutaways + dynamic `geography.overlays[]` + solo routes & `character_groups`) → **Tier 3 `relations`** (genealogies, character relations & progressions) → **Tier 4 `structure`** (non-speculative canonical systems).
+   - **D3:** Speculative visuals disallowed (`"speculative"` tier removed; `epistemic_threads` / `hypotheses` / `riddles` stay strictly archival in `sources/<group>/structures.json`). The 3 legacy Solar Cycle speculative sheets (`solar-cycle-epistemic`, `solar-new-sun-loops`, `solar-whorl-pantheon`) are retired (`STAGE=off`) and removed from `sources/registry.json`, `sources/solar-cycle/manifest.json`, and `sources/solar-cycle/fitness.json`.
+   - **D4:** Removed obsolete historical baseline audit docs, legacy research plan folders, legacy pre-algorithm subject briefs, queue tooling, and the anti-uniformity frame checker.
+   - **Phase 1 prototypes (Coldfire & Solar Cycle — accepted in cold review 29 December 2026; 55 of 55 sheets accepted):** Rebuilt `coldfire-timeline` (582 zoom-LOD events, 5 multi-axis 2D projections, accepted R12 mean 7.88), `coldfire` (unified museum Parchment/Relief/Ink base map + 3 toggleable `geography.overlays[]`, accepted R16 mean 8.25), `solar-cycle-timeline` (1,721 zoom-LOD events, 5 multi-axis 2D projections, accepted R9 mean 8.50), and `urth` (2 toggleable canonical `geography.overlays[]`, accepted R3 mean 8.00), plus the independent-zoom side-by-side Timeline ↔ Map split-view reader (`atlas/reader/{crosslink,split}.js`). Sibling Coldfire cutaways (`coldfire-{forest,east,camp,longmonth,bond,genealogy,phase}`) keep their accepted prior-wave plates with updated 4-tier tags pending a Phase 2 cutaway modernization pass. See [the museum-print refactor report](museum-refactor-report.md).
+6. Malazan, paused on 29 December 2026 after the fourth independent review. The [first reading](algorithm.md#1--read), registry checks and independent sampling cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. All 782 available units have citations. Readers confirmed 329,676 of 331,442 claims. The remaining 1,766 include proposed corrections that have yet to reach these sources. The coordinator can resume from the private handoff with no outstanding leases. **Do not touch `malazan` without owner confirmation** (owned separately).
 
 ## What each book has
 
 | Book | Research | Sheets | On the site |
 | --- | --- | --- | --- |
-| Coldfire, 5 volumes | complete | 9 of 9 accepted (with `character_groups` backfill) | yes |
+| Coldfire, 5 volumes | complete | 9 of 9 sheets (`coldfire-timeline` + `coldfire` refactored to 4-tier museum-print prototype with zoom-LOD & overlays; 7 sibling sheets tagged with 4-tier taxonomy pending Phase 2 cutaway pass) | yes |
 | The Wizard Knight, 2 volumes | complete | 7 of 7 accepted (with `character_groups` backfill) | yes |
 | Pirate Freedom | complete | 5 of 5 accepted (with `character_groups` backfill) | yes |
 | The Sorcerer’s House | complete | 5 of 5 accepted (mends + `character_groups` backfill) | yes |
 | Dracula | complete (29 chapters read; 3,843 of 3,843 claims judged right) | 6 of 6 accepted (added reference base map `dracula-map`, `dracula` relabeled `Cutaway`, single-stop `of` on `dracula-whitby`) | yes |
 | Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 6 of 6 accepted (added reference base map `wuthering-heights-map`, single-stop `of` on `wuthering-heights-window`) | yes |
 | The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 of 5 accepted (single-stop `of` on `war-worlds-thunder-child`) | yes |
-| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 46,089 of 46,208 claims judged right — 119 open across 15 homes in `$CORPUS` after applying 59 claim corrections, 6 citations, and 8 itinerary order fixes) | 12 sheets (9 Tier 1 canonical + 3 Tier 2 speculative); `solar-cycle-timeline` accepted (`8.00`), 11 sheets regenerated after claim corrections + `urth`/`solar-cycle-epistemic` mends awaiting fresh `--words`/mend verdicts once final 119 claims close | yes |
+| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 46,089 of 46,208 claims judged right — 119 open across 15 homes in `$CORPUS` after applying 59 claim corrections, 6 citations, and 8 itinerary order fixes) | 9 canonical sheets accepted (`solar-cycle-timeline` R9 mean 8.50, `urth` R3 mean 8.00, `solar-viron` R9 `--words` mean 7.75, 6 sibling `--words` accepted; 3 legacy speculative sheets retired to `STAGE=off`) | yes |
 | Malazan, 31 volumes available | 782 units read in 910 assignments, including 393 independent samples and 121 joins. The registry now has 77,552 entities. The sources cover 25,087 scenes, 16,965 events and all 2,881 questions. Review continues. | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
@@ -62,13 +68,14 @@ Paused cleanly before starting the per-book guidance refactor. Every item below 
   - Re-judged reopened homes across all 12 volumes + `uncited` with blind readers (`oswald`, `quentin`, `rosalind`, `pippa`, `soren`, `felix`, `greta`, `hugo`), advancing `3 claims` from `188 done / 140 ready` to **`313 done / 15 ready`** (`46,089 / 46,208` right, `0` wrong-chapter citations, `0` manual hand-fixes).
   - Applied `59` double-read claim corrections, `6` chapter citations, and `8` manual itinerary ordering/place fixes (`calde/patera-silk`, `calde/maytera-mint`, `exodus/hyacinth`, `exodus/maytera-marble`, `exodus/oreb`) and regenerated all 12 Solar Cycle sheets (`check-sources.js`: 0 errors, 0 warnings; `depth.js`: 12/12 pass; `solar-cycle.test.js`: 9/9 pass).
 
-## Next steps, in order (after the per-book guidance refactor)
+## Next steps, in order
 
 | | Step | For | Size | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Close the remaining `119` open Solar Cycle claims (`15` homes in `$CORPUS`: `40` named-chapter claims + `79` `uncited` claims) and run final `claims.py apply` | careful | 2 blind judges | `claims.py check --group solar-cycle` prints `CLAIMS CHECK PASSED` (`0` open) |
-| 2 | Regenerate Solar Cycle sheets if #1 edits text, run fresh independent `--words` rounds on the 10 word-changed sheets + visual/mend round on `urth`, and run `dag.py run --group solar-cycle` | eyes | 11 verdicts + 1 DAG run | `check-verdicts.js` prints `55 of 55 sheets accepted.` and `publish/solar-cycle` stamps `done` |
-| 3 | Resume the Malazan research. Review the pending changes, then assign fresh readers to the affected chapters. Leave sheets for a later phase. | careful | 554 of 780 chapter groups still open | All claims pass independent review, with facts and citations checked again. |
+| 2 | Regenerate Solar Cycle sheets if #1 edits text, run any needed `--words` rounds, and run `dag.py run --group solar-cycle` | eyes | `--words` rounds + 1 DAG run | `check-verdicts.js` passes all active sheets and `publish/solar-cycle` stamps `done` |
+| 3 | Phase 2 museum modernization: migrate the remaining 7 legacy Coldfire cutaways (`coldfire-{forest,east,camp,longmonth,bond,genealogy,phase}`) and older dark-ground cutaways (e.g. `solar-whorl`, other published groups) onto the shared archival museum-print visual family as prioritized | eyes | per-group waves | all published sheets share the unified museum aesthetic and pass cold review |
+| 4 | Resume the Malazan research. Review the pending changes, then assign fresh readers to the affected chapters. Leave sheets for a later phase (owned separately — confirm with owner before touching). | careful | 554 of 780 chapter groups still open | All claims pass independent review, with facts and citations checked again. |
 
 ## Remaining minor non-blocking follow-ups
 
@@ -78,8 +85,9 @@ Paused cleanly before starting the per-book guidance refactor. Every item below 
 ## What we learned, and it is easy to forget
 
 - **Look at the picture before you believe the numbers.** `review.js` said “0 to fix” of every sheet that a judge returned.
-- **Base maps stay strictly geographic at rest.** Draw only coastlines, relief, water, roads, walls, streets, and place names on `land`/`city`/`stars` plates; let the reader overlay character paths and `character_groups` dynamically.
-- **One scene for each stop.** `K.belongs("tour/stop", …)` (and single-stop `of` on captions) shows a scene only at that stop.
+- **Base maps and architectural cutaways stay strictly reference-only at rest.** Draw only coastlines, relief, water, roads, walls, streets, architectural structure, and reference names on Tier 2 plates; layer world phenomena via toggleable `geography.overlays[]` and character paths via `books[].routes` / `character_groups`.
+- **Timelines come first and link 100% to places.** Every Tier 1 timeline uses explicit 2D multi-axis projections with 3-tier semantic zoom and `place_ids[]` on every event so side-by-side reader view syncs with Tier 2 maps.
+- **No speculative visuals.** Keep `epistemic_threads`, `hypotheses`, and `riddles` archival in `sources/<group>/structures.json`; never admit them onto visual sheets.
 - **Mend and `--words` rounds are cheap; full rounds are not.** If less than 5 in 100 of the plate changed since an accepted picture, `--mend` is enough; if only notes changed, `--words` is enough.
 - **Do not edit words after a verdict.** Words are part of what was judged. Finish them first, and keep every displayed string in `sources/` so `check-sources.js` stays at 0 errors.
 - **Heavy checks come last and once.** Suites, site build, and full leakage scans run when nobody works any more. `make check` and `make verify` refuse while a lease is out.

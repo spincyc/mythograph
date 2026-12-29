@@ -6,6 +6,10 @@
     default: "Default",
     story: "Story",
     reading: "Reading",
+    "reading-2d": "Story × Reading",
+    theaters: "By Theater",
+    volumes: "By Volume",
+    characters: "By Character",
     "curve-2d": "2D Curve",
     dual: "Dual Clocks",
     "clock-a": "Clock A",
@@ -124,6 +128,9 @@
     const arch = geo.archetype || "chronicle";
     const warpMode = geo.warp?.mode || "";
     let projs = normalizeOptionList(dyn.projections);
+    if (dyn.projectionLabels) {
+      projs = projs.map((p) => (dyn.projectionLabels[p.id] ? { ...p, label: dyn.projectionLabels[p.id] } : p));
+    }
     if (!projs.length) {
       if (arch === "warp" && warpMode === "narrative") {
         projs = normalizeOptionList(["curve-2d", "story", "reading"]);
@@ -484,6 +491,7 @@
           try {
             const s = AtlasTimelineLayout.samplePlayhead(geom, dv.playhead);
             if (s) {
+              MR.syncSplitFromPlayhead?.(s.activeEvents || []);
               if (s.primaryLabel && s.secondaryLabel) {
                 return s.deltaLabel
                   ? `${s.primaryLabel} ↔ ${s.secondaryLabel} (${s.deltaLabel})`
@@ -1996,6 +2004,8 @@
       if (hit?.[key]?.id) params[key] = hit[key].id;
       else delete params[key];
     }
+    if (MR.splitActive && MR.splitSheetId) params.with = MR.splitSheetId;
+    else delete params.with;
     MR.updateUrlHash(MR.data.id, { replace, params });
     return params;
   }
@@ -2616,20 +2626,25 @@
       if (ev.place_ids) {
         const ids = w.places?.ids || {};
         const found = new Map();
-        for (const id of ev.place_ids) {
+        for (let idx = 0; idx < ev.place_ids.length; idx++) {
+          const id = ev.place_ids[idx];
           const all = Object.keys(ids).filter((n) => ids[n] === id);
           const drawn = all.find((n) => names.includes(n));
           const name = drawn || all.map((n) => w.places.within?.[n]).find((n) => names.includes(n));
-          if (name && (drawn || !found.has(name))) found.set(name, !drawn);
+          if (name && (drawn || !found.has(name))) {
+            const rank = idx + (drawn ? 0 : 0.5);
+            if (!found.has(name) || rank < found.get(name).rank) found.set(name, { near: !drawn, rank });
+          }
         }
-        for (const [name, near] of found) out.push({ world: w, name, near });
+        for (const [name, info] of found) out.push({ world: w, name, near: info.near, rank: info.rank });
         continue;
       }
       const hits = names.filter((n) => MR.eventNames(ev, n));
       // "Minas" inside "Minas Tirith" is the same mention.
       const longest = hits.filter((n) => !hits.some((o) => o.length > n.length && hasWordPhrase(fold(o), fold(n))));
-      if (new Set(longest.map(fold)).size === 1) out.push({ world: w, name: longest[0] });
+      if (new Set(longest.map(fold)).size === 1) out.push({ world: w, name: longest[0], rank: 999 });
     }
+    out.sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
     const books = new Set(ev.books || []);
     const inVolume = out.filter((o) => (o.world.books || []).some((b) => books.has(b.title)));
     return inVolume.length ? inVolume : new Set(out.map((o) => o.world)).size === 1 ? out : [];

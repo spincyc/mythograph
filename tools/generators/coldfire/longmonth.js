@@ -56,6 +56,7 @@ function buildLongmonth(out) {
   // The title stands in two lines, and the kit sets those under it too small for a laptop.
   Object.assign(built.places.titles["One Longmonth from Today"], { at: [1206, 828], size: 34, wrap: 13 });
   for (const [line, down, size] of [["The Coldfire Trilogy", 34, 18], ["C. S. Friedman", 39, 16]]) { const t = built.places.titles[line]; Object.assign(t, { at: [t.at[0], t.at[1] + down], size }); }
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

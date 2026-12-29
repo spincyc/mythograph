@@ -350,6 +350,327 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 4,
+      "picture": "84f710651de6e2f6",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Maren",
+      "scores": {
+        "composition": 8,
+        "craft": 7,
+        "legibility": 4,
+        "insight": 9
+      },
+      "faults": [
+        {
+          "what": "At 2x (250%, 303/1721), 4x (450%, 1721/1721), and default phone load (281%, 1721/1721), hundreds of unlabeled dark scene dots and dense micro-labels scatter directly on top of the 1x milestone text glyphs (e.g., 'Thecla’s Suicide and Exile to Thrax', 'Botanic Gardens and Dorcas Revived', 'Agilus Executed', 'Saltus Fair', 'House Absolute', 'Stone Town Ruin') and across each other, rendering zoomed and mobile views unreadable.",
+          "where": "Desktop 2x/4x views, split-view left timeline pane, and phone reader default load",
+          "misleads": false
+        },
+        {
+          "what": "The double-ring bullseye icon used on twelve major milestones (including 'Typhon’s Empire', 'Necropolis Rescue of Vodalus', 'Nightside Burglary', 'Viron Tunnel Exodus', and 'Rajan of Gaon') is omitted from the bottom legend key.",
+          "where": "All five epoch columns; bottom legend bar",
+          "misleads": false
+        },
+        {
+          "what": "Duration span bars 'First two decades on Blue' (between Long Sun and Short Sun columns) and 'Whorl’s three-century starflight' (entering the Long Sun Whorl column) bend nearly 90 degrees vertically for 250–300 px along steep track borders, reading like vertical hooks rather than clean horizontal spans.",
+          "where": "Column 4 left border (ne/sw) and column 4–5 boundary (se quadrant)",
+          "misleads": false
+        },
+        {
+          "what": "An orphan dotted circle ('Another date given' glyph) sits directly on top of the purple dashed arrow entering 'Horn Dies on Green, SilkHorn Wakes', while top-margin temporal loops cross directly over 'Typhon launches Whorl' (nw) and 'Hari Mau brings SilkHorn to Gaon' (ne).",
+          "where": "Upper-left and upper-right arc channels (nw, ne) and lower-right Blue & Green column (se)",
+          "misleads": false
+        },
+        {
+          "what": "In reading-2d, roughly a dozen milestone titles truncate with trailing ellipses ('Agilus Executed and Nessus Wall ...', 'Stone Town Ruin and Cumaean’s Sé...', 'Nightside Burglary at Blood’s Vi...').",
+          "where": "reading-2d projection across New Sun, Long Sun, and Short Sun rows",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "86c50a2da4ab0abb",
+        "solar-cycle-timeline-parchment-nw.png": "b4654dada4b40211",
+        "solar-cycle-timeline-parchment-ne.png": "90edcc8489d5c27a",
+        "solar-cycle-timeline-parchment-sw.png": "cc1354ab9ded62f3",
+        "solar-cycle-timeline-parchment-se.png": "3b58ce6a205d8584",
+        "solar-cycle-timeline-relief.png": "0886f7bd57dcb72f",
+        "solar-cycle-timeline-ink.png": "7fc1b940b5297881",
+        "solar-cycle-timeline-reader-desktop.png": "cb06ccb343f39cb2",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "ddc481e305a144ed",
+        "solar-cycle-timeline-reader-phone.png": "b72c689a8e133598",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "d8432b4c0f92ae00"
+      }
+    },
+    {
+      "round": 5,
+      "picture": "1ca974488ffd3a61",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Cora",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "At 2x (250%, 303/1721), 4x (450%, 1721/1721), and default phone load (281%, 1721/1721), hundreds of unlabeled dark scene dots and dense micro-labels scatter directly on top of the 1x milestone text glyphs (e.g., 'Thecla’s Suicide and Exile to Thrax', 'Botanic Gardens and Dorcas Revived', 'Agilus Executed', 'Saltus Fair', 'House Absolute', 'Stone Town Ruin') and across each other, rendering zoomed and mobile views unreadable.",
+          "now": "Mostly resolved on default phone load (now opens cleanly at 281% · 58/1721 with zero dark dot explosion) and the massive dark dot scatter over those six Severian milestones is cleared. However, curved cross-links at 2x/4x still sweep directly across 1x milestone titles ('Agilus Executed', 'House Absolute', 'Stone Town Ruin', 'Triskele Revived'), almost no chapter/scene beats render in the 4x Severian’s Exile pane even though the zoom pill reports 450% · 1721/1721, and residual micro-label/dot collisions persist in the Volume 1 desktop tour and the 2x Short Sun split pane."
+        },
+        {
+          "fault": "The double-ring bullseye icon used on twelve major milestones (including 'Typhon’s Empire', 'Necropolis Rescue of Vodalus', 'Nightside Burglary', 'Viron Tunnel Exodus', and 'Rajan of Gaon') is omitted from the bottom legend key.",
+          "now": "Resolved: the double-ring bullseye marker now appears clearly in the bottom legend key as 'Turning point' across Parchment, Relief, and monochrome Ink."
+        },
+        {
+          "fault": "Duration span bars 'First two decades on Blue' (between Long Sun and Short Sun columns) and 'Whorl’s three-century starflight' (entering the Long Sun Whorl column) bend nearly 90 degrees vertically for 250–300 px along steep track borders, reading like vertical hooks rather than clean horizontal spans.",
+          "now": "Replaced by a new defect: the vertical 90-degree hooks are gone, but splitting the spans leaves three unlabelled orphan continuation arrow stubs (├──→ above 'Whorl Launched Under Typhon' in sw, a 20 px ←──┤ stub under 'THE LONG SUN WHORL' in ne, and a 25 px ←──┤ stub above 'Horn’s sea quest' in se) whose continuation arrow glyphs are absent from the bottom legend key."
+        },
+        {
+          "fault": "An orphan dotted circle ('Another date given' glyph) sits directly on top of the purple dashed arrow entering 'Horn Dies on Green, SilkHorn Wakes', while top-margin temporal loops cross directly over 'Typhon launches Whorl' (nw) and 'Hari Mau brings SilkHorn to Gaon' (ne).",
+          "now": "Partially resolved: the 'Another date given' dotted circle now sits cleanly below-left of the purple arrow entering 'Horn Dies on Green, SilkHorn Wakes' with a delicate dotted leader (se), and 'Typhon launches Whorl' and 'Hari Mau brings SilkHorn to Gaon' are no longer crossed through their centers. However, the brown dash-dot loop ('Rigoglio anchors dream-jump to Urth') now curves down directly through the initial 'S' of 'Séance closes Apu-Punchau loop' (nw), and top-margin link-label descenders touch the horizontal rules directly underneath them."
+        },
+        {
+          "fault": "In reading-2d, roughly a dozen milestone titles truncate with trailing ellipses ('Agilus Executed and Nessus Wall ...', 'Stone Town Ruin and Cumaean’s Sé...', 'Nightside Burglary at Blood’s Vi...').",
+          "now": "Resolved for truncation: visible milestone titles in reading-2d now appear in full with zero trailing ellipses. However, aggressive vertical nudging without leader lines now pushes multiple milestone labels across horizontal book dividers into the wrong novel rows (noted below)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d, vertical label nudging without leader lines pushes milestone labels across horizontal book dividers into the wrong book rows and out of reading order: 'Agilus Executed and Nessus Wall Crossed' (Book 1 finale) sits at the top of The Shadow of the Torturer above 'Necropolis Rescue of Vodalus' (Ch. 1); 'Saltus Fair and Alzabo Feast' (Book 2) sits inside The Shadow of the Torturer; 'Lictor of Thrax and Mountain Flight' (Book 3) sits inside The Claw of the Conciliator beside 'Stone Town Ruin'; and 'Darkday Return, Pig and Pas’s Godling' (Book 12) sits inside In Green’s Jungles.",
+          "where": "reading-2d projection (live/solar-timeline-reading2d.png)",
+          "misleads": true
+        },
+        {
+          "what": "Splitting 'Whorl’s three-century starflight' and 'First two decades on Blue' leaves three completely unlabelled orphan continuation arrow stubs (├──→ above 'Whorl Launched Under Typhon', a 20 px ←──┤ stub under 'THE LONG SUN WHORL', and a 25 px ←──┤ stub above 'Horn’s sea quest') using arrow glyphs absent from the bottom legend key; especially in monochrome Ink without colour matching, these stranded stubs read as unexplained stray marks or separate unnamed intervals.",
+          "where": "1x resting plate across Parchment, Relief, and monochrome Ink (sw, ne, and se quadrants)",
+          "misleads": true
+        },
+        {
+          "what": "The brown dash-dot 'Rigoglio anchors dream-jump to Urth' loop cuts directly through the initial 'S' of 'Séance closes Apu-Punchau loop' (nw), top-margin link-label descenders sit touching the horizontal rules beneath them, and the two purple world-crossing links along the left edge of Column 5 cross over each other and run ~2 px apart.",
+          "where": "1x resting plate top margin and Column 5 left edge (nw and ne quadrants)",
+          "misleads": false
+        },
+        {
+          "what": "At 2x (250%) and 4x (450%) zoom in Severian’s Exile, curved cross-links cut directly across 1x milestone titles ('Agilus Executed', 'House Absolute', 'Stone Town Ruin', 'Triskele Revived') while virtually zero chapter/scene beats appear in the 4x frame despite the pill reporting 1721/1721; meanwhile, scene dots print atop micro-labels in the Volume 1 desktop tour ('Severian strikes the wax...', 'Gurloes, Roche...') and micro-labels collide with text and rules in the 2x Short Sun split pane ('Pas Writes...').",
+          "where": "live/solar-timeline-2x.png, live/solar-timeline-4x.png, live/solar-split-whorl-autofollow.png, and reader-desktop-journey-Volume-1-Chronological-Tour.png",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "ec90f583ee5b46da",
+        "solar-cycle-timeline-parchment-nw.png": "c5f8e7d9fefe78fd",
+        "solar-cycle-timeline-parchment-ne.png": "f72c7f61734b8239",
+        "solar-cycle-timeline-parchment-sw.png": "cbfa4d7bf21ec1f1",
+        "solar-cycle-timeline-parchment-se.png": "4fb3d394eac4250e",
+        "solar-cycle-timeline-relief.png": "48f3643b62ea57cf",
+        "solar-cycle-timeline-ink.png": "cd14b9b5f800bd0c",
+        "solar-cycle-timeline-reader-desktop.png": "26fa68af7cc499cb",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "90b0de7a45c41ea6",
+        "solar-cycle-timeline-reader-phone.png": "608bfad95797570c",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "3089806e9840fe1b"
+      }
+    },
+    {
+      "round": 6,
+      "picture": "d9bbbc773403ca29",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Hanna",
+      "scores": {
+        "composition": 8.5,
+        "craft": 7.5,
+        "legibility": 6.5,
+        "insight": 8.5
+      },
+      "answered": [
+        {
+          "fault": "In reading-2d, vertical label nudging without leader lines pushes milestone labels across horizontal book dividers into the wrong book rows and out of reading order: 'Agilus Executed and Nessus Wall Crossed' (Book 1 finale) sits at the top of The Shadow of the Torturer above 'Necropolis Rescue of Vodalus' (Ch. 1); 'Saltus Fair and Alzabo Feast' (Book 2) sits inside The Shadow of the Torturer; 'Lictor of Thrax and Mountain Flight' (Book 3) sits inside The Claw of the Conciliator beside 'Stone Town Ruin'; and 'Darkday Return, Pig and Pas’s Godling' (Book 12) sits inside In Green’s Jungles.",
+          "now": "Cross-row spills resolved, but within-row mis-association remains: every visible label in reading-2d now stays inside its own book row and all four cited cross-row inversions are gone. However, in Row 10 ('On Blue’s Waters'), 'Seawrack, Island Pit and Krait’s Oath' is pushed ~70 px right of its own ◎ marker—past 'Shadelow River' (⋖) and 'Horn Dies on Green' (⧖)—directly underneath the far-right ◎ marker ('Rajan of Gaon') with the vertical dashed reading-sequence line from 'Rajan of Gaon' slicing through 'Seawrack,' and 'and'; and in Row 9 ('Exodus from the Long Sun'), 'Sand’s Sacrifice Resurrects Pas' sits ~20 px below its ✦ marker, flush-left of 'Viron Tunnel Exodus' (◎)."
+        },
+        {
+          "fault": "Splitting 'Whorl’s three-century starflight' and 'First two decades on Blue' leaves three completely unlabelled orphan continuation arrow stubs (├──→ above 'Whorl Launched Under Typhon', a 20 px ←──┤ stub under 'THE LONG SUN WHORL', and a 25 px ←──┤ stub above 'Horn’s sea quest') using arrow glyphs absent from the bottom legend key; especially in monochrome Ink without colour matching, these stranded stubs read as unexplained stray marks or separate unnamed intervals.",
+          "now": "Resolved: 'Whorl’s three-century starflight' now runs as a single continuous, unbroken tan horizontal span (├──────┤) from above 'Whorl Launched Under Typhon' smoothly along the bottom Whorl ribbon through Column 3; 'First two decades on Blue' is a clean self-contained green span (├──┤) inside Column 4; and all three orphan continuation stubs are completely gone across Parchment, Relief, and monochrome Ink."
+        },
+        {
+          "fault": "The brown dash-dot 'Rigoglio anchors dream-jump to Urth' loop cuts directly through the initial 'S' of 'Séance closes Apu-Punchau loop' (nw), top-margin link-label descenders sit touching the horizontal rules beneath them, and the two purple world-crossing links along the left edge of Column 5 cross over each other and run ~2 px apart.",
+          "now": "Resolved: the brown dash-dot 'Rigoglio anchors dream-jump to Urth' loop now clears the 'S' of 'Séance closes Apu-Punchau loop' by ~25 px (nw); all top-margin link-label descenders ('Typhon launches Whorl', 'Séance closes Apu-Punchau loop', 'Rigoglio anchors dream-jump to Urth', 'Hari Mau brings SilkHorn to Gaon') sit cleanly above their rules across Parchment, Relief, and Ink; and the two vertical purple world-crossing runs along Column 5’s left margin are now separated by ~7–8 px with a single crisp perpendicular crossing where 'West Pole Surgery' exits left."
+        },
+        {
+          "fault": "At 2x (250%) and 4x (450%) zoom in Severian’s Exile, curved cross-links cut directly across 1x milestone titles ('Agilus Executed', 'House Absolute', 'Stone Town Ruin', 'Triskele Revived') while virtually zero chapter/scene beats appear in the 4x frame despite the pill reporting 1721/1721; meanwhile, scene dots print atop micro-labels in the Volume 1 desktop tour ('Severian strikes the wax...', 'Gurloes, Roche...') and micro-labels collide with text and rules in the 2x Short Sun split pane ('Pas Writes...').",
+          "now": "Resolved across all four views: 2x (250% · 303/1721) and 4x (450% · 1721/1721) in Severian’s Exile have zero curved cross-links slicing 1x titles, and the 4x frame now displays rich, cleanly spaced chapter and scene beats with zero dot-over-text collisions; the Volume 1 desktop tour (228% · 24/131) is completely collision-free; and the 2x split view (220% · 303/1721) renders crisp, non-overlapping micro-labels beside 'General Mint and Cage Street Uprising' with clean auto-follow highlights on 'The Whorl'."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d, Row 10 ('On Blue’s Waters') places 'Seawrack, Island Pit and Krait’s Oath' ~70 px to the right of its own ◎ Turning point (x≈1096), jumping past 'Shadelow River' (⋖) and 'Horn Dies on Green, SilkHorn Wakes' (⧖) so it sits directly beneath the far-right ◎ Turning point ('Rajan of Gaon', x≈1172), while the vertical dashed reading-sequence line descending from 'Rajan of Gaon' slices directly through 'Seawrack,' and 'and' and the long faint dotted leader back to x≈1096 is barely legible at 100% view. This visually attaches the pre-Green Island Pit milestone to the post-Green Gaon ◎ marker despite ~180 px of completely empty parchment immediately left of 'Seawrack'’s ◎. Similarly, in Row 9 ('Exodus from the Long Sun'), 'Sand’s Sacrifice Resurrects Pas' is displaced ~20 px below its ✦ star so it sits horizontally flush-left of 'Viron Tunnel Exodus' (◎) despite >300 px of empty parchment directly left of ✦.",
+          "where": "live/solar-timeline-reading2d.png (Row 10 On Blue’s Waters, x 1090–1245, y 626–675; Row 9 Exodus from the Long Sun, x 890–1040, y 580–618)",
+          "misleads": true
+        },
+        {
+          "what": "In reading-2d, the dashed reading-sequence polyline slices directly across the text of 'Typhon’s Empire' in Row 3 ('The Sword of the Lictor') and across 'Qarya' at the right end of 'Dream-Travel to Nessus and Qarya' in Row 11 ('In Green’s Jungles'), while 'Lizard Homecoming and Jahlee’s Death' in Row 12 ('Return to the Whorl') relies on an ~80 px horizontal leader crossing two dashed reading lines.",
+          "where": "live/solar-timeline-reading2d.png (Row 3 x 415–510, y 335–355; Row 11 x 1060–1185, y 700–710; Row 12 x 1065–1220, y 764–780)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "a9e0f5c9162b75b9",
+        "solar-cycle-timeline-parchment-nw.png": "82baa6a7fb04c565",
+        "solar-cycle-timeline-parchment-ne.png": "46f3e81a72575f93",
+        "solar-cycle-timeline-parchment-sw.png": "6e4093bb4921b380",
+        "solar-cycle-timeline-parchment-se.png": "0d81eb7d25394c00",
+        "solar-cycle-timeline-relief.png": "c7292e49bd30fbe0",
+        "solar-cycle-timeline-ink.png": "314c72d0891e0471",
+        "solar-cycle-timeline-reader-desktop.png": "7c4ba2f93f0b1df2",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "f4faefd14ce2fd0b",
+        "solar-cycle-timeline-reader-phone.png": "69fe22fe85e65b4e",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "3089806e9840fe1b"
+      }
+    },
+    {
+      "round": 7,
+      "picture": "c8d81a83230bbaae",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Astrid",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7.5,
+        "insight": 8.5
+      },
+      "answered": [
+        {
+          "fault": "In reading-2d, Row 10 ('On Blue’s Waters') places 'Seawrack, Island Pit and Krait’s Oath' ~70 px to the right of its own ◎ Turning point (x≈1096), jumping past 'Shadelow River' (⋖) and 'Horn Dies on Green, SilkHorn Wakes' (⧖) so it sits directly beneath the far-right ◎ Turning point ('Rajan of Gaon', x≈1172), while the vertical dashed reading-sequence line descending from 'Rajan of Gaon' slices directly through 'Seawrack,' and 'and' and the long faint dotted leader back to x≈1096 is barely legible at 100% view. This visually attaches the pre-Green Island Pit milestone to the post-Green Gaon ◎ marker despite ~180 px of completely empty parchment immediately left of 'Seawrack'’s ◎. Similarly, in Row 9 ('Exodus from the Long Sun'), 'Sand’s Sacrifice Resurrects Pas' is displaced ~20 px below its ✦ star so it sits horizontally flush-left of 'Viron Tunnel Exodus' (◎) despite >300 px of empty parchment directly left of ✦.",
+          "now": "Resolved for mis-association via label suppression: neither 'Seawrack, Island Pit and Krait’s Oath' nor 'Sand’s Sacrifice Resurrects Pas' is rendered as a displaced resting label in reading-2d anymore, so nothing in Row 9 or Row 10 attaches to a neighboring ◎ marker or gets sliced by a dashed reading line. However, suppressing all labels across Rows 6–12 leaves the entire Long Sun and Short Sun half of reading-2d unlabelled at 1× (noted as a non-misleading weakness below)."
+        },
+        {
+          "fault": "In reading-2d, the dashed reading-sequence polyline slices directly across the text of 'Typhon’s Empire' in Row 3 ('The Sword of the Lictor') and across 'Qarya' at the right end of 'Dream-Travel to Nessus and Qarya' in Row 11 ('In Green’s Jungles'), while 'Lizard Homecoming and Jahlee’s Death' in Row 12 ('Return to the Whorl') relies on an ~80 px horizontal leader crossing two dashed reading lines.",
+          "now": "Resolved: 'Typhon’s Empire and Mount Typhon' in Row 3 ('The Sword of the Lictor') now sits cleanly above its ◎ marker well clear of the dashed reading-sequence line below it, and the Row 11 and Row 12 labels are suppressed at 1× so zero dashed lines cross text and zero long crossing leaders remain in reading-2d."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d at 1x, suppressing crowded labels removed 53 of 58 resting milestone titles—leaving only 5 labeled milestones across the 12-book matrix and leaving Row 2 ('The Claw of the Conciliator') plus all seven Long Sun and Short Sun rows (Rows 6–12, 28 milestones) completely unlabelled at 1x despite wide open parchment beside isolated landmarks such as 'Whorl Launched Under Typhon' (Row 7) and 'Rajan of Gaon' (Row 10); in Row 5 ('The Urth of the New Sun'), closely spaced glyphs in the TZADKIEL column also slightly overlap (✦ atop ◇, and ✦ touching ◎).",
+          "where": "live/solar-timeline-reading2d.png (Row 5 TZADKIEL column x 690–840, y 455–485; Rows 2 and 6–12)",
+          "misleads": false
+        },
+        {
+          "what": "On the dark Relief plate, the small dotted 'Another date given' circle below-left of 'Horn Dies on Green, SilkHorn Wakes' is somewhat muted against the dark teal-slate band at 1x overview compared with Parchment and monochrome Ink; at 4x zoom in SEVERIAN'S EXILE, four scene micro-labels along the left margin display bare 'Ch. 13' locators without a book abbreviation beside neighboring labels that cite book and chapter.",
+          "where": "solar-cycle-timeline-relief.png (se quadrant near 'Horn Dies on Green, SilkHorn Wakes') and live/solar-timeline-4x.png (left margin of SEVERIAN'S EXILE)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "67cc6e07b85044cd",
+        "solar-cycle-timeline-parchment-nw.png": "82baa6a7fb04c565",
+        "solar-cycle-timeline-parchment-ne.png": "fe910bff359e85ef",
+        "solar-cycle-timeline-parchment-sw.png": "afc90e929371c3b9",
+        "solar-cycle-timeline-parchment-se.png": "be025b6f5faade49",
+        "solar-cycle-timeline-relief.png": "2481868840a3b613",
+        "solar-cycle-timeline-ink.png": "d39cace156d334bc",
+        "solar-cycle-timeline-reader-desktop.png": "2c37546d4e6f5fc0",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "638add35237cde77",
+        "solar-cycle-timeline-reader-phone.png": "703c65e5f09c9ba9",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "5db73f36fd92efe4"
+      }
+    },
+    {
+      "round": 8,
+      "picture": "d9bbbc773403ca29",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Marta",
+      "mended": "Held the Round 8 plates (Parchment with all four quadrants, dark Relief, and monochrome Ink), desktop and phone reader/journey shots, and all six live interactive shots (1x, 2x, 4x, reading-2d, split-Urth, and split-Whorl auto-follow) against Round 7 (proto-shots-r4) by eye and pixel-by-pixel, and verified tools/review.js solar-cycle-timeline (0 things to fix) and tools/check.js --id solar-cycle-timeline. On the 1x resting plate, only 0.1376% of pixels changed on Parchment (0.1362% Relief, 0.1364% Ink)—strictly the bottom cadence rug ticks shifting cleanly to exact chronological t, with zero plate regressions across Parchment, Relief, Ink, desktop/phone reader, 2x/4x zoom, and both split-view panes. However, removing X-jitter shifted the background scene-dot cloud in live/solar-timeline-reading2d.png and introduced a visual regression in Row 9 ('Exodus from the Long Sun'): 'Sand’s Sacrifice Resurrects Pas' reappeared displaced below its own ✦ star, sitting horizontally flush-left of the purple ≺ ('Airship Flight to Mainframe') and ◎ ('Viron Tunnel Exodus') markers with no leader line, directly reintroducing the Round 6 misleads: true mis-association fault that Round 7 had cleared. Note also that removing X-jitter returned the resting 1x plate picture hash to d9bbbc773403ca29, matching Round 6's returned hash.",
+      "faults": [
+        {
+          "what": "Visual regression in reading-2d Row 9 ('Exodus from the Long Sun'): removing X-jitter shifted the background scene-dot cloud and caused the resting label 'Sand’s Sacrifice Resurrects Pas' to reappear at x 897–1005, y 595–604 (vertical center y=599.5)—12.5 px below its own ✦ Revelation star (y=587, bottom tip y=592) and completely below the star, sitting horizontally flush-left (within 1.5 px) of the purple ≺ Paths-part marker ('Airship Flight to Mainframe', y=601) and adjacent to ◎ ('Viron Tunnel Exodus and Landing Day', y=609) with zero leader line linking it back up to ✦, despite >300 px of empty parchment directly left of ✦. This directly reintroduces the Round 6 misleads: true mis-association regression that Round 7 had resolved. Mend: align 'Sand’s Sacrifice Resurrects Pas' horizontally level with its own ✦ star (y=587) in the open parchment to its left, or keep it suppressed at 1x as in Round 7.",
+          "where": "live/solar-timeline-reading2d.png (Row 9 Exodus from the Long Sun, x 897–1043, y 582–616)",
+          "misleads": true
+        },
+        {
+          "what": "In reading-2d at 1x, 52 of 58 resting milestone titles remain suppressed (leaving Row 2, Rows 6–8, and Rows 10–12 bare) and in Row 5 ('The Urth of the New Sun') closely spaced glyphs in TZADKIEL slightly overlap; on dark Relief the 'Another date given' dotted ring near 'Horn Dies on Green, SilkHorn Wakes' remains somewhat muted, and at 4x zoom four left-margin micro-labels in SEVERIAN'S EXILE still cite bare 'Ch. 13' without a book abbreviation.",
+          "where": "live/solar-timeline-reading2d.png, solar-cycle-timeline-relief.png (se quadrant), and live/solar-timeline-4x.png (left margin)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "a9e0f5c9162b75b9",
+        "solar-cycle-timeline-parchment-nw.png": "82baa6a7fb04c565",
+        "solar-cycle-timeline-parchment-ne.png": "46f3e81a72575f93",
+        "solar-cycle-timeline-parchment-sw.png": "6e4093bb4921b380",
+        "solar-cycle-timeline-parchment-se.png": "0d81eb7d25394c00",
+        "solar-cycle-timeline-relief.png": "c7292e49bd30fbe0",
+        "solar-cycle-timeline-ink.png": "314c72d0891e0471",
+        "solar-cycle-timeline-reader-desktop.png": "7c4ba2f93f0b1df2",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "638add35237cde77",
+        "solar-cycle-timeline-reader-phone.png": "69fe22fe85e65b4e",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "5db73f36fd92efe4"
+      },
+      "changed": 0.00115
+    },
+    {
+      "round": 9,
+      "picture": "f4297e26a285d531",
+      "words": "e59cb2d4709e2111",
+      "maker": "Alder",
+      "judge": "Selma",
+      "scores": {
+        "composition": 8.5,
+        "craft": 8.5,
+        "legibility": 8,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "Visual regression in reading-2d Row 9 ('Exodus from the Long Sun'): removing X-jitter shifted the background scene-dot cloud and caused the resting label 'Sand’s Sacrifice Resurrects Pas' to reappear at x 897–1005, y 595–604 (vertical center y=599.5)—12.5 px below its own ✦ Revelation star (y=587, bottom tip y=592) and completely below the star, sitting horizontally flush-left (within 1.5 px) of the purple ≺ Paths-part marker ('Airship Flight to Mainframe', y=601) and adjacent to ◎ ('Viron Tunnel Exodus and Landing Day', y=609) with zero leader line linking it back up to ✦, despite >300 px of empty parchment directly left of ✦. This directly reintroduces the Round 6 misleads: true mis-association regression that Round 7 had resolved. Mend: align 'Sand’s Sacrifice Resurrects Pas' horizontally level with its own ✦ star (y=587) in the open parchment to its left, or keep it suppressed at 1x as in Round 7.",
+          "now": "Resolved. Inspected live/solar-timeline-reading2d.png at high resolution and verified zero displaced label remains in Row 9 ('Exodus from the Long Sun'): 'Sand’s Sacrifice Resurrects Pas' is cleanly suppressed at 1×, leaving completely clear parchment left of ✦, ≺, and ◎ with zero mis-association anywhere in Row 9 or Rows 10–12."
+        },
+        {
+          "fault": "In reading-2d at 1x, 52 of 58 resting milestone titles remain suppressed (leaving Row 2, Rows 6–8, and Rows 10–12 bare) and in Row 5 ('The Urth of the New Sun') closely spaced glyphs in TZADKIEL slightly overlap; on dark Relief the 'Another date given' dotted ring near 'Horn Dies on Green, SilkHorn Wakes' remains somewhat muted, and at 4x zoom four left-margin micro-labels in SEVERIAN'S EXILE still cite bare 'Ch. 13' without a book abbreviation.",
+          "now": "Partially resolved. Two of the three polish items are cleanly fixed: (1) on solar-cycle-timeline-relief.png, the 'Another date given' dotted ring and connector below-left of 'Horn Dies on Green, SilkHorn Wakes' now render in bright coral-rose (5.12:1 WCAG contrast against the dark slate ground) and read clearly at 1×; (2) in live/solar-timeline-4x.png, all four left-margin micro-labels in SEVERIAN'S EXILE ('Ambush Foiled on the Mountain Bridge', 'The Gale Unmasks the Brown Angel', 'The Remote Villa and Disguised Suitor Screening', and 'Duel at the Northern River Ford') now include the book name ('Citadel, Ch. 13'). Still open (non-misleading, carried below): in live/solar-timeline-reading2d.png at 1×, 53 of 58 resting milestone titles remain suppressed (leaving Rows 2 and 6–12 bare) and closely spaced markers in Row 5's TZADKIEL column still slightly overlap."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d at 1×, 53 of 58 resting milestone titles remain suppressed (only five titles display across Rows 1, 3, 4, and 5), leaving Row 2 ('The Claw of the Conciliator') and all seven Long Sun and Short Sun rows (Rows 6–12) bare at 1× even where open parchment sits directly beside isolated landmarks such as 'Whorl Launched Under Typhon' (Row 7) and 'Rajan of Gaon' (Row 10); in Row 5 ('The Urth of the New Sun'), closely spaced markers in the TZADKIEL column slightly overlap (✦ atop ◇, and ✦ grazing ◎), and in Row 6 ('Nightside the Long Sun') ✦ grazes the left edge of ◎.",
+          "where": "live/solar-timeline-reading2d.png (Rows 2, 5, 6–12; Row 5 TZADKIEL column x 690–840, y 455–470)",
+          "misleads": false
+        },
+        {
+          "what": "On the resting 1× plate, the bottom key carries 14 entries and Column 5 omits repeated sub-band headings on the middle Whorl and lower Blue & Green pockets (relying on continuous ribbon borders across the Column 4/5 transition, which is subtler in monochrome Ink where the vertical purple dashed wire runs along the border seam); in the desktop Volume 1 tour card, the scroll container clips the top edge of a secondary control below 'Move the marker here' until scrolled.",
+          "where": "solar-cycle-timeline-ink.png (Column 4/5 transition), bottom legend bar across all resting styles, and solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "solar-cycle-timeline-parchment.png": "1a5d31f4e3818410",
+        "solar-cycle-timeline-parchment-nw.png": "82baa6a7fb04c565",
+        "solar-cycle-timeline-parchment-ne.png": "46f3e81a72575f93",
+        "solar-cycle-timeline-parchment-sw.png": "6e4093bb4921b380",
+        "solar-cycle-timeline-parchment-se.png": "4faa444605294948",
+        "solar-cycle-timeline-relief.png": "9a87775c945547c6",
+        "solar-cycle-timeline-ink.png": "e12da9533725ebe9",
+        "solar-cycle-timeline-reader-desktop.png": "4c277447d2c0ac82",
+        "solar-cycle-timeline-reader-desktop-journey-Volume-1-Chronological-Tour.png": "638add35237cde77",
+        "solar-cycle-timeline-reader-phone.png": "69fe22fe85e65b4e",
+        "solar-cycle-timeline-reader-phone-journey-Volume-1-Chronological-Tour.png": "5db73f36fd92efe4"
+      }
     }
   ]
 }

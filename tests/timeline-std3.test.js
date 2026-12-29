@@ -91,22 +91,26 @@ test("a crowded run becomes a numbered mark whose line names every event", () =>
 
 test("the key lists what is drawn and nothing else", () => {
   const { dir, group } = sources(), tale = timelineSheet(group, "tale-timeline").geography;
-  for (const geo of [solar, tale]) {
+  for (const geo of [solar, coldfire, tale]) {
     const geom = lay(geo), said = geom.key.flatMap((k) => k.kinds);
+    const resting = geom.events.filter((e) => e._clusterNo === undefined && !e._lodDetail);
     const drawn = new Set([
-      ...geom.events.filter((e) => e._clusterNo === undefined).map((e) => "event:" + e.kind),
-      ...(geom.events.some((e) => e.tAlt !== undefined) ? ["event:contested"] : []),
+      ...resting.map((e) => "event:" + e.kind),
+      ...(resting.some((e) => e.major && (e.kind || "milestone") === "milestone") ? ["event:major"] : []),
+      ...(resting.some((e) => e.tAlt !== undefined) ? ["event:contested"] : []),
       ...geom.links.filter((l) => l.d).map((l) => "link:" + l.kind),
-      ...(geom.links.some((l) => l.certainty === "disputed") ? ["link:disputed"] : []),
-      "span",
+      ...(geom.links.some((l) => l.d && l.certainty === "disputed") ? ["link:disputed"] : []),
+      ...(geom.spans.length ? ["span"] : []),
       ...(geom.clusters.length ? ["cluster"] : []),
+      ...(geom.lodEvents?.length ? ["lod:rug"] : []),
     ]);
     assert.deepEqual([...said].sort(), [...drawn].sort());
     assert.equal(new Set(geom.key.map((k) => k.label)).size, geom.key.length, "no two entries say the same");
   }
   // A painted timeline has no bands and no signs, and so nothing to explain.
-  assert.ok(coldfire.path);
-  assert.deepEqual(lay(coldfire).key, []);
+  const painted = require("../data/dracula-timeline/geography.json");
+  assert.ok(painted.path);
+  assert.deepEqual(lay(painted).key, []);
   fs.rmSync(dir, { recursive: true });
 });
 

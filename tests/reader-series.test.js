@@ -14,7 +14,7 @@ const stated = require("../atlas/reader/volumes.json");
 
 const { worlds } = library({
   ids: ["coldfire", "coldfire-genealogy", "coldfire-timeline", "coldfire-phase", "coldfire-east", "coldfire-camp", "coldfire-bond", "coldfire-forest", "coldfire-longmonth",
-    "urth", "solar-blue-green", "solar-whorl", "solar-cycle-genealogy", "solar-cycle-timeline", "solar-cycle-epistemic",
+    "urth", "solar-blue-green", "solar-whorl", "solar-cycle-genealogy", "solar-cycle-timeline",
     "wizard-knight-mythgarthr", "wizard-knight-utgard", "wizard-knight-worlds", "wizard-knight-genealogy", "wizard-knight-timeline", "wizard-knight-oaths",
     "dune-genealogy", "dune-timeline", "malazan-timeline", "monte-cristo", "monte-cristo-timeline"],
   vectorOnly: true, reliefTier: "none",
@@ -100,21 +100,38 @@ test("one person is found on every other sheet by id, whatever each sheet calls 
   const MR = reader("solar-blue-green");
   const journeys = world("solar-blue-green").books.flatMap(b => b.routes);
   const holds = (x, id) => [x.entity_id || []].flat().includes(id);
-  // Somebody whose journey and whose card in the tree bear different names, and who is on the board too.
+  // Somebody whose journey and whose card in the tree bear different names, and who appears on the timeline too.
   const node = world("solar-cycle-genealogy").geography.nodes.find(n => journeys.some(r => holds(r, n.entity_id) && r.name !== n.name) &&
-    world("solar-cycle-epistemic").geography.spec.some(m => holds(m, n.entity_id)) && world("solar-cycle-timeline").geography.dynamic.actors.some(a => holds(a, n.entity_id)));
+    world("solar-cycle-timeline").geography.dynamic.actors.some(a => holds(a, n.entity_id)));
   assert.ok(node, "the series calls one person by two names");
   const route = journeys.find(r => holds(r, node.entity_id) && r.name !== node.name);
   MR.routes = [route];
   const rows = MR.crossSheetActionsForCallout({ kind: "stop", visibleRoutes: [route] }).join("\n");
   assert.match(rows, /data-xref-node="[^"]+"/);
   assert.match(rows, /data-xref-event="[^"]+"/);
-  assert.match(rows, /data-xref-world="solar-cycle-epistemic" data-xref-item=/);
   assert.match(rows, /^<button type="button"/, "each one is a button, so the keyboard reaches it");
 
   // From the tree back to the map.
   MR.data = world("solar-cycle-genealogy");
   assert.match(MR.crossSheetActionsForCallout({ kind: "gnode", node }).join("\n"), /data-xref-world="solar-blue-green"/);
+
+  // A person on a journey also links to a canonical diagram item when the shelf has one with spec[].
+  const diagShelf = [
+    ...solar,
+    {
+      id: "solar-test-structure",
+      name: "Test Structure",
+      title: world("urth").title,
+      books: [],
+      places: {},
+      geography: { chart: "diagram", spec: [{ id: "node-silkhorn", label: "SilkHorn Structure", entity_id: node.entity_id }] },
+    },
+  ];
+  MR.data = world("solar-blue-green");
+  MR.shelfItems = diagShelf;
+  MR.indexPeople(diagShelf);
+  MR.routes = [route];
+  assert.match(MR.crossSheetActionsForCallout({ kind: "stop", visibleRoutes: [route] }).join("\n"), /data-xref-world="solar-test-structure" data-xref-item="node-silkhorn"/);
 });
 
 test("an event opens its main place first", () => {

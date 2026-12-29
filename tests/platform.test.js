@@ -1457,28 +1457,34 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     const rawGeo = fs.readFileSync(path.join(dataDir, d, "geography.json"), "utf8");
     assert.doesNotMatch(rawGeo, /…|\.\.\./, `${d}: ellipsis in timeline geography`);
     const geo = JSON.parse(rawGeo);
-    const g = AtlasTimelineLayout.prepare(geo);
+    const g = AtlasTimelineLayout.prepare({ ...geo, standard: mapJson.standard });
     const archKey = g.archetype + (g.warpMeta?.mode ? `:${g.warpMeta.mode}` : "");
     archCounts[archKey] = (archCounts[archKey] || 0) + 1;
 
-    // Event label zero-overlap & frame bounds
-    for (let i = 0; i < g.events.length; i++) {
-      const a = g.events[i]._labelBox;
-      assert.ok(a, `${d}: missing _labelBox on ${g.events[i].id}`);
-      assert.ok(a[0] >= 12 && a[2] <= 1388 && a[1] >= 12 && a[3] <= 948, `${d}/${g.events[i].id}: OOB label`);
-      for (let j = i + 1; j < g.events.length; j++) {
-        const b = g.events[j]._labelBox;
-        assert.ok(
-          !(a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5),
-          `${d}: event label overlap ${g.events[i].id} vs ${g.events[j].id}`,
-        );
+    // Event label zero-overlap & frame bounds (resting 1x events; clustered events open on zoom)
+    const restEvents = g.events.filter((e) => !e._lodDetail && !e._clusterNo);
+    for (let i = 0; i < restEvents.length; i++) {
+      const a = restEvents[i]._labelBox;
+      assert.ok(a, `${d}: missing _labelBox on ${restEvents[i].id}`);
+      assert.ok(a[0] >= 12 && a[2] <= 1388 && a[1] >= 12 && a[3] <= 948, `${d}/${restEvents[i].id}: OOB label`);
+      for (let j = i + 1; j < restEvents.length; j++) {
+        const b = restEvents[j]._labelBox;
+        if (g.course && restEvents[i]._lineBoxes && restEvents[j]._lineBoxes) {
+          const over = restEvents[i]._lineBoxes.some((la) => restEvents[j]._lineBoxes.some((lb) => Math.min(la[2], lb[2]) - Math.max(la[0], lb[0]) > 2 && Math.min(la[3], lb[3]) - Math.max(la[1], lb[1]) > 2));
+          assert.ok(!over, `${d}: event label overlap ${restEvents[i].id} vs ${restEvents[j].id}`);
+        } else {
+          assert.ok(
+            !(a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5),
+            `${d}: event label overlap ${restEvents[i].id} vs ${restEvents[j].id}`,
+          );
+        }
       }
       // A painted timeline runs along its own path, which may turn back.
-      if (mapJson.standard !== 3 && g.archetype !== "warp" && g.events[i].t !== undefined && !g.events[i].prologue) {
-        for (let j = i + 1; j < g.events.length; j++) {
-          if (g.events[j].t !== undefined && !g.events[j].prologue) {
-            if (g.events[i].t < g.events[j].t - 0.1) assert.ok(g.events[i].at[0] <= g.events[j].at[0] + 0.5, `${d}: X(t) inversion`);
-            if (g.events[j].t < g.events[i].t - 0.1) assert.ok(g.events[j].at[0] <= g.events[i].at[0] + 0.5, `${d}: X(t) inversion`);
+      if (mapJson.standard !== 3 && g.archetype !== "warp" && restEvents[i].t !== undefined && !restEvents[i].prologue) {
+        for (let j = i + 1; j < restEvents.length; j++) {
+          if (restEvents[j].t !== undefined && !restEvents[j].prologue) {
+            if (restEvents[i].t < restEvents[j].t - 0.1) assert.ok(restEvents[i].at[0] <= restEvents[j].at[0] + 0.5, `${d}: X(t) inversion`);
+            if (restEvents[j].t < restEvents[i].t - 0.1) assert.ok(restEvents[j].at[0] <= restEvents[i].at[0] + 0.5, `${d}: X(t) inversion`);
           }
         }
       }

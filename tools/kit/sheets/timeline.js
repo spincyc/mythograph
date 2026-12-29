@@ -92,6 +92,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   const reading = sheet.wording?.reading_segments || {};
   const cited = [...list(ch.refs), ...pick(ch.calendar_seams, scope.calendar_seam_ids || []).flatMap((s) => list(s.refs)), ...pick(ch.frame_interruptions, scope.frame_interruption_ids || []).flatMap((s) => list(s.refs)), ...spans.flatMap((s) => list(s.refs))];
 
+  let geographyRestingSet = null;
   const geography = clean({
     chart: "timeline", archetype: form, calendar: sheet.calendar_title || ch.calendar_label || sheet.subtitle, note: sheet.note, keyLabels: sheet.key_labels,
     eras: eras.map((e) => clean({ id: e.id, label: named(e, e.label), shortLabel: braid ? numerals.get(e.id) : sheet.wording?.era_labels?.[e.id], dates: e.dates, t0: e.t0, t1: e.t1, kind: e.kind, ...art?.eras[e.id] })),
@@ -104,12 +105,38 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
       closedLoop: ch.loops.closed || undefined, causalRoots: list(ch.loops.root_event_ids).filter((e) => shown.has(e)),
       loops: list(ch.loops.loops).map((l) => clean({ id: l.id, label: l.label, kind: l.kind, closed: l.closed, eventIds: l.event_ids.filter((e) => shown.has(e)), note: l.note })).filter((l) => list(l.eventIds).length > 1),
     }) : undefined,
-    events: events.map((e) => clean({
-      id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
-      books: e.books, actors: here(e), readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
-      locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
-    })),
-    links: links.map((l) => clean({ from: l.from_id, to: l.to_id, kind: LINK_KIND[l.kind] || l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, ...layout.picture?.links?.[l.id], certainty: CERTAINTY[l.certainty], books: l.books, locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) })),
+    events: (() => {
+      const lodCap = !braid && !art && events.length > 80;
+      const restingSet = lodCap ? new Set() : null;
+      if (lodCap) {
+        const cap = 32;
+        const perEra = Math.max(2, Math.floor(cap / Math.max(1, eras.length)));
+        for (const era of eras) {
+          const inEra = events.filter((e) => e.era_id === era.id);
+          const majors = inEra.filter((e) => (large ? large.has(e.id) : e.major));
+          const pool = majors.length ? majors : inEra;
+          const step = Math.max(1, Math.ceil(pool.length / perEra));
+          for (let i = 0; i < pool.length && inEra.filter((e) => restingSet.has(e.id)).length < perEra; i += step) restingSet.add(pool[i].id);
+        }
+      }
+      geographyRestingSet = restingSet;
+      return events.map((e) => clean({
+        id: e.id, name: named(e, e.name), ...art?.events[e.id], t: e.t, era: e.era_id, track: braid ? undefined : e.track_id, date: e.calendar_date, tAlt: e.t_alt, altDate: e.alt_date, kind: EVENT_SIGN[e.kind] || e.kind, major: (large ? large.has(e.id) : e.major) || undefined, certainty: CERTAINTY[e.certainty],
+        minZoom: restingSet && !restingSet.has(e.id) ? 1.6 : undefined,
+        books: e.books, actors: here(e), readingOrder: e.reading_order, readingSegment: reading[e.id] || list(e.work_ids).map((w) => reading[w]).find(Boolean), axisLabel: sheet.wording?.event_axis_labels?.[e.id],
+        locator: e.locator, note: e.note, refs: src.refs(list(e.refs)),
+      }));
+    })(),
+    links: (() => {
+      const linkCap = !braid && !art && (events.length > 80 || links.length > 12);
+      let restLinks = 0;
+      return links.map((l) => {
+        const endsRest = !geographyRestingSet || (geographyRestingSet.has(l.from_id) && geographyRestingSet.has(l.to_id));
+        const atRest = !linkCap || lead.has(l.id) || (endsRest && restLinks < 6 && l.from_id !== l.to_id);
+        if (atRest) restLinks++;
+        return clean({ from: l.from_id, to: l.to_id, kind: LINK_KIND[l.kind] || l.kind, label: named(l, l.label), major: lead.has(l.id) || undefined, minZoom: atRest ? undefined : 2, ...layout.picture?.links?.[l.id], certainty: CERTAINTY[l.certainty], books: l.books, locator: l.locator, note: l.note, refs: src.refs(list(l.refs)) });
+      });
+    })(),
     chronology: ch.calendar_basis && clean({ basis: ch.calendar_basis, uncertainty: ch.uncertainty_note, travel: ch.travel_note, refs: src.refs([...new Set(cited)]) }),
     dynamic: clean({
       defaultProjection: sheet.default_projection || "calendar-worlds", projections: braid || art ? undefined : sheet.projections || ["calendar-worlds", "reading"], timeUnit: sheet.time_unit,
@@ -200,7 +227,13 @@ function misplaced(geom) {
   });
   const out = [], eras = new Map(geom.eras.flatMap((e) => [[e.id, e], [e.segment || e.id, e]]));
   for (const ev of geom.events) {
-    const name = ev.segment || ev.era, era = (name && eras.get(name)) || geom.eras.find((e) => ev.t >= e.t0 && ev.t <= e.t1), box = ev._labelBox || (ev._clusterNo && [...ev.at, ...ev.at]);
+    const name = ev.segment || ev.era, era = (name && eras.get(name)) || geom.eras.find((e) => ev.t >= e.t0 && ev.t <= e.t1);
+    if (ev._lodDetail) {
+      if (!ev.at) { out.push(`"${ev.name}" (zoom detail) has no coordinate`); continue; }
+      if (era && (ev.at[0] < era.xLeft - 1 || ev.at[0] > era.xRight + 1)) out.push(`"${ev.name}" (zoom detail) stands outside its era, "${era.label}"`);
+      continue;
+    }
+    const box = ev._labelBox || (ev._clusterNo && [...ev.at, ...ev.at]);
     if (!box) { out.push(`"${ev.name}" is neither named nor in the index`); continue; }
     if (box[0] < era.xLeft - 1 || box[2] > era.xRight + 1 || ev.at[0] < era.xLeft - 1 || ev.at[0] > era.xRight + 1) out.push(`"${ev.name}" stands outside its era, "${era.label}"`);
     const cells = ev._trackObj?._cells;

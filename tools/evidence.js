@@ -193,7 +193,7 @@ function pilot() {
     },
     osee: {
       key: "HOS 2:22", bundled: verse("HOS 2:22"),
-      alternative: { word: "corn", url: "https://www.drbo.org/chapter/33002.htm", record: "docs/normalization.md" },
+      alternative: { word: "corn", url: "https://www.drbo.org/chapter/33002.htm", record: "docs/sources.md" },
     },
     aaron: {
       accounts: [verse("DEU 10:6"), verse("DEU 32:50")], site: null,

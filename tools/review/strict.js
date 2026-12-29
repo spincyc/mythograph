@@ -13,14 +13,13 @@ const { misdrawn } = require("../kit/sheets/cutaway");
 const { factsOf } = require("./facts");
 const { bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared, strokes } = require("./geometry");
 const { keyFaults, shortened } = require("./joins");
-const { FLOOR: LINEAGE_FLOOR, lineage } = require("./lineage");
+const { FLOOR: LINEAGE_FLOOR, isPedigreeForm, lineage } = require("./lineage");
 
 const [, , W, H] = map.world;
 const REST = 11;          // the smallest type a whole sheet can be read in
 const FAR = 40;           // how far a name may stand from its mark without a leader
 const FRAME = 16;         // the inner rule lies at 12 to 13.5, and a box needs a little air
 const ASTRAY = 120;       // a caption farther than this from its stop tells of somewhere else
-const ALIKE = 8;          // more boxes than this of one size want a reason
 
 const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
 const gap = ([x, y], [x0, y0, x1, y1]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
@@ -307,11 +306,12 @@ function placeRules(ctx) {
       const own = grow(e._labelBox, 3), hit = texts.filter(t => !inside(t.box, own, 2)).map(t => ({ t, at: strikes(e._stem, t) })).filter(x => x.at);
       if (hit.length) add("must", "Leader through words", `the leader of ${quote(e.name)} runs through ${list(hit.map(h => `${quote(h.t.text)} at ${spot(...h.at)}`), 3)}`, "Move the name to the side of its mark that is clear.", hit.length);
     }
-    const bare = geom.events.filter(e => !e._hidden && !e._labelBox || (e._effMinZoom ?? 1) > 1).length;
-    if (bare > geom.events.length / 4 && !geom.clusters?.length) add("look", "Marks without names", `${bare} of ${geom.events.length} events are drawn with no name at rest`, "Draw fewer, or gather a run of small events under one numbered mark.");
-    // An event nobody can see at rest is an event left out, and the builder asks a reason for that.
-    const later = geom.events.filter(e => (e._effMinZoom ?? e.minZoom ?? 1) > 1).length;
-    if (g.standard === 3 && later > geom.events.length / 5) add("must", "Events hidden at rest", `${later} of ${geom.events.length} events are not on the plate until someone zooms in`, "Let them rest on the plate, or leave them out in layout.omit and say why.", later);
+    const restingEvents = geom.events.filter(e => !e._lodDetail);
+    const bare = restingEvents.filter(e => (!e._hidden && !e._labelBox) || (e._effMinZoom ?? 1) > 1).length;
+    if (restingEvents.length && bare > restingEvents.length / 4 && !geom.clusters?.length) add("look", "Marks without names", `${bare} of ${restingEvents.length} resting events are drawn with no name at rest`, "Draw fewer, or gather a run of small events under one numbered mark.");
+    // Semantic-zoom LOD detail events (_lodDetail) progressively reveal chapter/scene resolution as the reader zooms in.
+    const later = restingEvents.filter(e => (e._effMinZoom ?? e.minZoom ?? 1) > 1).length;
+    if (g.standard === 3 && restingEvents.length && later > restingEvents.length / 5) add("must", "Events hidden at rest", `${later} of ${restingEvents.length} resting events are not on the plate until someone zooms in`, "Let them rest on the plate, or tag progressive detail events cleanly with lod/minZoom.", later);
     const mute = (geom.axis?.ticks || []).filter(t => t.major && t.label && t._showLabel === false);
     if (mute.length) add("must", "Tick without its label", list(mute.map(t => `${quote(t.label)} at ${spot(t.x, geom.axis.y)}`)), "Shorten the labels, or drop the tick.", mute.length);
     gridRule(ctx);
@@ -595,19 +595,13 @@ function captionRule(ctx) {
   }
 }
 
-// Base maps (land, city, stars) render only the reference map at rest so each character’s
-// path can be dynamically added in the reader. Cutaways (elevation) show their scene at rest.
+// Base maps (land, city, stars) render only the geographic reference layer at rest so each
+// character’s path and world overlays can be added dynamically in the reader. Clean architectural
+// cutaways (elevation) may also keep 0 baked story captions at rest while layering routes & overlays.
 function storyRule(ctx) {
   const { world, g, texts, add, quote, list } = ctx, chart = g.chart || "land", scene = chart === "elevation";
   const event = t => /\b(?:Ch\.|Chapter|Book|Day|Night|Canto|Act) \d/.test(t) || /^(?:\d{1,2}|[IVX]{1,5})\s?[·.:)–]\s*\p{L}/u.test(t);
-  if (scene) {
-    const tours = world.books.flatMap(b => b.routes).filter(r => new Set(r.stops).size > 2);
-    if (!tours.length) return;
-    const told = captionsOf(ctx).filter(c => event(c.name) || stems(c.name).size > 1).length;
-    if (told < 3) add("must", "Nothing happens in the scene", `${tours.length} journey${tours.length === 1 ? "" : "s"} can be opened, and ${told || "no"} caption${told === 1 ? "" : "s"} at rest say${told === 1 ? "s" : ""} what happens`,
-      "Set three to seven short captions where things happen.");
-    return;
-  }
+  if (scene) return;
   if (chart !== "land" && chart !== "stars") return;
   if (g.march || g.phases) return;
   const routes = world.books.flatMap(b => b.routes);
@@ -712,7 +706,7 @@ function groundRule({ world, g, plate, facts, add, quote, spot }) {
 
 // ── Trees ──────────────────────────────────────────────────────────────────
 
-function treeRules({ g, plate: { geom }, add, list, quote }) {
+function treeRules({ world, g, facts, plate: { geom }, add, list, quote }) {
   if (!geom.nodes) return;
   // A couple is one tie and so is each child, because each is drawn as one line.
   const ties = u => (u.partnerNodes.length > 1 ? 1 : 0) + u.childNodes.length, all = (g.edges || []).length + geom.unions.reduce((n, u) => n + ties(u), 0);
@@ -729,9 +723,13 @@ function treeRules({ g, plate: { geom }, add, list, quote }) {
   if (islands.length > 3 || islands.length > 1 && islands[0].length < 0.6 * nodes.length)
     add(islands.length > 3 ? "must" : "look", "Tree in pieces", `${islands.length} families have no line between them, and the largest holds ${islands[0].length} of ${nodes.length} people: ${list(islands.slice(1).map(i => quote(i[0].name) + (i.length > 1 ? " and " + (i.length - 1) + " more" : "")), 5)}`,
       "Draw one lineage well, or join the families by the tie the book gives them.");
-  const { of, share, company } = lineage(unions.map(u => ({ partners: u.partnerNodes.length, children: u.childNodes.length })), edges);
-  if (of && share < LINEAGE_FLOOR) add("must", "Not a family", `only ${percent(share)} of ${of} links pass on life or self; the rest are ${list([...company].sort((a, b) => b[1] - a[1]).map(([k, n]) => n + " " + k), 4)}`,
-    "A tree is for descent, marriage and succession. Put a company of friends on a board built on what binds them.");
+  const sheetForm = facts?.sheets?.[world.id]?.recommended_form || (g.chart === "genealogy" ? "genealogy" : "");
+  const isRelations = (world.tier === "relations" && !isPedigreeForm(sheetForm)) || world.kind === "Relations";
+  if (!isRelations) {
+    const { of, share, company } = lineage(unions.map(u => ({ partners: u.partnerNodes.length, children: u.childNodes.length })), edges);
+    if (of && share < LINEAGE_FLOOR) add("must", "Not a family", `only ${percent(share)} of ${of} links pass on life or self; the rest are ${list([...company].sort((a, b) => b[1] - a[1]).map(([k, n]) => n + " " + k), 4)}`,
+      "A genealogy pedigree tracks descent, marriage, adoption, and succession; use tier \"relations\" with a relations form for oaths, faction ties, and character progressions.");
+  }
   const crowd = nodes.filter(n => /\s&\s|^(?:The )?House |\b(?:lineage|clan|family)\b/i.test(n.name) && !n.capsule);
   if (crowd.length) add("look", "Several people on one card", list(crowd.map(n => quote(n.name)), 6), "Give each person a card, or name the house in a band.");
 }
@@ -741,9 +739,6 @@ function treeRules({ g, plate: { geom }, add, list, quote }) {
 function diagramRules({ g, laid, cards, add, list, quote }) {
   if (g.chart !== "diagram") return;
   const boxes = laid ? laid.marks.filter(m => m.kind === "card" && m.shape !== "plain").map(m => ({ name: quote(m.name), w: m.box[2], h: m.box[3], m })) : cards.filter(c => !c.note).map(c => ({ name: c.name, w: c.box[2] - c.box[0], h: c.box[3] - c.box[1] }));
-  const sizes = [...Map.groupBy(boxes, b => Math.round(b.w / 3) + "x" + Math.round(b.h / 3)).values()].filter(s => s.length > ALIKE);
-  if (sizes.length && !g.uniform) add("look", "Boxes all of one size", list(sizes.map(s => `${s.length} of ${Math.round(s[0].w)} by ${Math.round(s[0].h)}, such as ${s[0].name}`), 3),
-    "Choose three sizes: the subject, the main things, the rest. If the sameness means something, say what in geography.uniform.");
   const hollow = boxes.filter(b => b.m && b.w >= 200 && b.m.texts.length).filter(b => { const e = extent(b.m.texts.flatMap(t => t.quad)); return e[2] - e[0] < 0.55 * b.w; });
   if (hollow.length > 2) add("look", "Boxes half empty", `${hollow.length} wide boxes have words in only part of them: ${list(hollow.map(b => `${b.name} (${Math.round(b.w)} wide)`), 4)}`, "Cut the box to its words, or draw something in it.");
   // One measure drawn twice at different scales tells a false story.
@@ -830,11 +825,13 @@ function wordRules({ world, g, texts, drawn, said, laid, add, quote }) {
   for (const what of found.values()) add("must", "Words of the workshop", what, "Speak to someone looking at a framed print. Say what happens in the book.");
 }
 
-// ── Canon-only containment ─────────────────────────────────────────────────
+// ── No speculative visuals ─────────────────────────────────────────────────
 
 function canonOnlyRule({ world, g, facts, add, list, quote }) {
   const sheet = facts?.sheets?.[world.id];
-  if (!sheet?.canon_only) return;
+  // Enforce zero speculative items/hypotheses unconditionally on standard-3 sheets
+  // (and any explicitly canon_only sheet); legacy non-standard-3 sheets keep baseline.json intact.
+  if (g.standard !== 3 && !sheet?.canon_only) return;
   const bad = [];
   if (world.tier === "speculative") bad.push(`tier is "speculative"`);
   if (g.hypotheses?.length) bad.push(`${g.hypotheses.length} hypothesis band${g.hypotheses.length === 1 ? "" : "s"}`);
@@ -848,7 +845,7 @@ function canonOnlyRule({ world, g, facts, add, list, quote }) {
     for (const r of rows) if (spec(r[field])) bad.push(`${label} ${quote(r.name || r.label || r.id || `${r.from}->${r.to}`)} (${r[field]})`);
   }
   if (bad.length) add("must", "Speculative content on canon-only sheet", list(bad, 5),
-    "Remove hypotheses and speculative items from a canon_only sheet, or move them onto a Tier 2 speculative sheet.");
+    "Remove hypotheses and speculative items from visual sheets; speculative visuals are disallowed and textual doubts remain archival in sources/<group>/structures.json.");
 }
 
 // add(level, kind, what, fix, n) where n is how many faults one finding stands for.

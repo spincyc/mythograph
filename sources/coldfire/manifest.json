@@ -1130,65 +1130,78 @@
   ],
   "sheets": [
     {
+      "sheet_id": "coldfire-timeline",
+      "chart": "timeline",
+      "archetype": "chronicle",
+      "name": "Chronology of Erna & the Coldfire",
+      "file": "sheets/coldfire-timeline.json",
+      "tier": "timeline"
+    },
+    {
       "sheet_id": "coldfire",
       "chart": "land",
-      "name": "The Black Sun in the North",
-      "file": "sheets/coldfire.json"
-    },
-    {
-      "sheet_id": "coldfire-bond",
-      "chart": "elevation",
-      "name": "One Carries the Other",
-      "file": "sheets/coldfire-bond.json"
-    },
-    {
-      "sheet_id": "coldfire-longmonth",
-      "chart": "elevation",
-      "name": "One Longmonth from Today",
-      "file": "sheets/coldfire-longmonth.json"
+      "name": "The West of Erna",
+      "file": "sheets/coldfire.json",
+      "tier": "atlas"
     },
     {
       "sheet_id": "coldfire-forest",
       "chart": "elevation",
       "name": "Under the Roof of the Forest",
-      "file": "sheets/coldfire-forest.json"
-    },
-    {
-      "sheet_id": "coldfire-genealogy",
-      "chart": "elevation",
-      "name": "One Is Always Left",
-      "file": "sheets/coldfire-genealogy.json"
+      "file": "sheets/coldfire-forest.json",
+      "tier": "atlas"
     },
     {
       "sheet_id": "coldfire-east",
       "chart": "elevation",
       "name": "What the Water Shows",
-      "file": "sheets/coldfire-east.json"
-    },
-    {
-      "sheet_id": "coldfire-timeline",
-      "chart": "timeline",
-      "archetype": "chronicle",
-      "name": "What Was Given to the Fire",
-      "file": "sheets/coldfire-timeline.json"
-    },
-    {
-      "sheet_id": "coldfire-phase",
-      "chart": "elevation",
-      "name": "One Street, from Noon to True Night",
-      "file": "sheets/coldfire-phase.json"
+      "file": "sheets/coldfire-east.json",
+      "tier": "atlas"
     },
     {
       "sheet_id": "coldfire-camp",
       "chart": "elevation",
       "name": "A Ring of Lamps",
-      "file": "sheets/coldfire-camp.json"
+      "file": "sheets/coldfire-camp.json",
+      "tier": "atlas"
+    },
+    {
+      "sheet_id": "coldfire-longmonth",
+      "chart": "elevation",
+      "name": "One Longmonth from Today",
+      "file": "sheets/coldfire-longmonth.json",
+      "tier": "atlas"
+    },
+    {
+      "sheet_id": "coldfire-bond",
+      "chart": "elevation",
+      "name": "One Carries the Other",
+      "file": "sheets/coldfire-bond.json",
+      "tier": "relations"
+    },
+    {
+      "sheet_id": "coldfire-genealogy",
+      "chart": "elevation",
+      "name": "One Is Always Left",
+      "file": "sheets/coldfire-genealogy.json",
+      "tier": "relations"
+    },
+    {
+      "sheet_id": "coldfire-phase",
+      "chart": "elevation",
+      "name": "One Street, from Noon to True Night",
+      "file": "sheets/coldfire-phase.json",
+      "tier": "structure"
     }
   ],
   "revisions": [
     {
       "date": "2026-12-22",
       "summary": "Initial canonical non-visual source separation from the 170-unit Coldfire cold-room extraction across all five volumes and four sheets."
+    },
+    {
+      "date": "2026-12-29",
+      "summary": "Rebuilt coldfire-timeline (Tier 1 multi-axis zoom-resolution chronicle across all 582 events) and coldfire (Tier 2 museum-style West of Erna base map with Earth-Fae, Canopy, and Tectonic Rifts overlays); added verified Western Continent within_id parentage and 4-tier hierarchy metadata."
     }
   ]
 }

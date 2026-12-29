@@ -1,6 +1,6 @@
 # The library, one source at a time
 
-[Works directory](../works.md) · [Find a review](by-source.md) · [Review checklist](#checks) · [Visual audit](../visual-review.md) · [Integration plan](../integration-plan.md)
+[Works directory](../works.md) · [Find a review](by-source.md) · [Review checklist](#checks)
 
 **Spoilers throughout.** Start with a case. How does [Pip pay for his friend’s opportunity](britain.md#reading-345) without revealing his part in it? Where did [the gulls take the torn pages](memory.md#reading-152)? Can [a pine branch and a poem](asia.md#reading-335) make the structure of a household visible? Each design starts from something a reader might want to find out.
 
@@ -13,7 +13,7 @@ The complete reader has **694 entries** in **All 694 works**. Use the [works dir
 | Proposals and companions | 176 | 360 | 352 readings from the main inventory plus eight separately identified companions and listings |
 | **All** | **235** | **694** | **334 atlas and Bible entries and 360 additional readings** |
 
-**Reading the labels.** The guides record the [original review](https://github.com/spincyc/mythograph/tree/ba46f3bd21b881d0ea34af033b80aba3d6713a91). “Proposal”, “Companion” and “Proposed designs” describe that stage of research. Use the [works directory](../works.md) to see which titles now open on an atlas sheet, in a figure or in a study. Where the evidence stops at a listing, edition or credit, **All 694 works** opens the research note. The guides preserve design ideas and tests that can go beyond the published views. Later textual evidence identifies the passages used for each new reading and corrects earlier proposals where needed. The [access notes](../../research/volume-review/reading-access.md) explain where a passage is still missing.
+**Reading the labels.** The guides record the original subject-by-subject source review. “Proposal”, “Companion” and “Proposed designs” describe that stage of research. Use the [works directory](../works.md) to see which titles now open on an atlas sheet, in a figure or in a study. Where the evidence stops at a listing, edition or credit, **All 694 works** opens the research note. The guides preserve design ideas and tests that can go beyond the published views. Later textual evidence identifies the passages used for each new reading and corrects earlier proposals where needed. The [access notes](../../research/volume-review/reading-access.md) explain where a passage is still missing.
 
 The original 300 timeline selections include 49 parts and four overlapping overviews. The review counts those 53 selections once per underlying work. Multi-volume series get separate readings. Collected tales, poetry volumes, games, the essay register and the credit register retain their frames. The two numbered parts of *Don Quixote* and Bunyan’s two journeys receive separate treatments. Screen series use seasons, with *Fire Walk with Me* separate.
 
@@ -87,7 +87,7 @@ The table counts the field questions in the guides. Multiple entries can cite di
 <a id="checks"></a>
 ## Checks for each reading
 
-Each source went to a fresh reviewer with its own assignment, the relevant repository files and a request for a further public lookup. Reviewers could consult the existing research. They worked independently of the broader audit and other source reviews. Earlier readings received the additional field question in a second pass. The separate [visual audit](../visual-review.md) covers rendered compositions and shared behavior. Each source review concentrates on a revealing case. No claim of full-text collation or a browser run for every book follows from inclusion.
+Each source went to a fresh reviewer with its own assignment, the relevant repository files and a request for a further public lookup. Reviewers could consult the existing research. They worked independently of the broader audit and other source reviews. Earlier readings received the additional field question in a second pass. Each source review concentrates on a revealing case. No claim of full-text collation or a browser run for every book follows from inclusion.
 
 | Check | Question for this source | Where to look |
 |---|---|---|

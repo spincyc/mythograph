@@ -193,9 +193,9 @@ console.log(built.report);
 
 | Option | What it does |
 | --- | --- |
-| `form` | `"chronicle"`, `"cycle"` or `"braid"`. By default what the sheet recommends |
+| `form` | `"chronicle"`, `"cycle"` or `"braid"` (structured 2D multi-axis timelines in the shared Chronicle / Blueprint / Ink styles). By default what the sheet recommends |
 | `tints` | A colour for each track, region, actor or tour |
-| `picture` | A painting in place of the bands and the ruler. See [below](#a-timeline-as-a-painting) |
+| `picture` | **Retired for new/refactored sheets.** Axis-less painted timelines are deprecated under the unified museum-print standard; use structured 2D multi-axis projections (`story`, `reading-2d`, `theaters`, `volumes`, `characters`) with 3-tier semantic zoom and 100% `place_ids[]` map linkage instead. |
 | `lead` | The few links that carry the argument, drawn heavy |
 | `major` | The few events to set large. By default what the sources call major |
 | `breaks` | Eras after which years are passed over |
@@ -211,40 +211,12 @@ When an era holds too much, its lesser dates wait for a closer view first. Then 
 
 `report` lists the numbered marks, any link without its words and, for a braid, how often threads cross.
 
-#### A timeline as a painting
+#### Multi-axis 2D zoom-resolution timelines (Tier 1 standard)
 
-A chronicle or a cycle can be one painted picture with a line that runs through it. You draw the scene, as for a cutaway, and lay the line. You also say where each event stands on it. The words, the links and the tours still come from the sources. The model is [`tools/generators/pirate-freedom/timeline.js`](../tools/generators/pirate-freedom/timeline.js).
+Every Tier 1 timeline uses explicit 2D coordinate axes (`story`, `reading-2d`, `theaters`, `volumes`, `characters`, `dual`, `curve-2d`, with custom `dynamic.projectionLabels` and `dynamic.theaters`) in the shared archival **Chronicle**, **Blueprint**, and **Ink** styles — never axis-less painted scenes (`picture` mode is retired for new and refactored sheets):
 
-```js
-const PATH = [[694, 328], [360, 325], [152, 336], [124, 424], [270, 508], [660, 501]]; // from the first event to the last
-const built = timelineSheet("pirate-freedom", "pirate-freedom-timeline", {
-  lead: ["tl-lnk-11"], major: ["pf-abbot-gate"], tints: { "pf-life": "#26315f" },
-  picture: {
-    path: PATH,
-    scene: (marks, line) => group(sky(), garden(), sea(), lifeline(line, marks)),
-    events: {
-      "pf-nj-cuba": { on: [656, 326], wrap: 20 },
-      "pf-abbot-gate": { on: [216, 324], x: 263, wrap: 22 },
-      "pf-stolen-chicken": { on: [308, 505], wrap: 17 },
-    },
-    eras: { "boyhood-cuba": { at: [168, 74] } },
-    links: { "tl-lnk-11": { via: [[640, 411], [1172, 520]], painted: true, at: [1068, 757] } },
-    titles: { "The Brother": { at: [700, 106], size: 36, kind: "polity" } },
-  },
-});
-```
-
-| In `picture` | What it is |
-| --- | --- |
-| `path` | The corners of the line, from the first event to the last. The kit rounds them |
-| `scene` | `(marks, line) => part`. It paints everything that is not a word. `lifeline(line, marks)` from `scene.js` paints the line and a round mark for each event |
-| `events` | One entry for every event. `on` is a point near the line, and the mark goes to the nearest point of the line. The name hangs under the mark, `wrap` letters to a line. `x` moves its middle, `y` its upper edge, and `up: true` sets it above |
-| `eras` | Where the name of an era stands: `{ at, size, angle }` |
-| `links` | `via` leads a link through points of your own. Without it the link bows round the names. For a lead, `at` and `angle` set its words, and `painted: true` says that the scene already holds the line |
-| `titles` | The title and every other word, as in `places.titles` |
-| `horizon` | As in a cutaway |
-
-Every link that is not a lead stays off the plate until someone chooses one of its events. A tour colours the line from stop to stop. Give the tours their colours in `tints`. The builder refuses an event without a place, a mark far from the line, a name that runs into the frame and two names set over each other. A painting has no bands, so `spans` and `axis_marks` are not drawn, and `report.unpainted` lists the spans. The plate may weigh as much as a cutaway.
+- **3-tier semantic zoom:** Set `lod` / `minZoom` so `1×` framed-print overview shows major milestones + a density rug, `1.6×` opens chapter/arc beats, and `2.8×+` reveals full scene detail without resting label collisions.
+- **100% place linkage (`place_ids[]`):** Every timeline event links to its canonical `scene_id` → `place_ids[]` so hovering or selecting an event in side-by-side reader mode highlights its location(s) on the paired Tier 2 map(s) while preserving independent pan & zoom on both panes.
 
 ### sheets/land.js
 
@@ -270,7 +242,8 @@ console.log(built.report);
 | `roads` | `{ id or name, kind, through }`. `through` mixes place ids and points |
 | `features` | A title for each named feature: `at`, or `along` a line, with `size` and `wrap`. `false` leaves it out |
 | `legs` | `{ connection_id: { via, mode, off } }`, for the few legs that need it |
-| `story` | **Disallowed on base reference maps** (produces a fault). Base maps render only the reference geography at rest; supply every character’s path dynamically via `books` and `passages.json` |
+| `story` | **Disallowed on base reference maps** (produces a fault). Base maps render only the reference geography at rest; supply world phenomena via `geography.overlays[]` and every character’s path dynamically via `books` and `passages.json` |
+| `overlays` | Toggleable world-phenomena layers (`geography.overlays[]`: currents, barriers, faults, battlefronts, zones, annotations) layered dynamically over the clean reference plate in the reader |
 | `march` | `{ unit, widest, columns: [{ from, to, tint, name }], counts: { visit_id: { value, said, why, source } } }`. All columns share one scale. The band is solid where the text gives a number and hatched between. Each column needs 5 counts. Columns of two colours need a `name` for the key |
 | `battles`, `arrows` | A mark with a date, and a sweep with words. Both need `source` |
 | `insets` | `{ title, box, ground, at }`: framed ground of its own for another scale or another world. `ground` is land, `"void"` or `"dream"`. A leg between it and the map becomes a break |
@@ -385,7 +358,7 @@ Each is a picture that carries a claim. An entry may carry `id`, `name`, `note`,
 
 - A heading with a number lists what it counts, by id or by the words printed: `counts: ["relic-bow", "relic-cloud"]`. A heading with two numbers takes two lists. A bare number is refused.
 - Arrows that close a ring say that the last thing leads back to the first. `cycles: { mark_id: source_id }` names the source that says so. Otherwise leave the last arrow out.
-- It also finds an arrow that says nothing, words about the screen, a title box on the frame, and a card over a sign. More than eight boxes of one size are worth a look.
+- It also finds an arrow that says nothing, words about the screen, a title box on the frame, and a card over a sign. Clean uniform museum card grids are welcomed (never penalized for uniformity).
 
 ### sheets/board.js
 
@@ -429,7 +402,7 @@ const built = cutawaySheet("wizard-knight", "wizard-knight-worlds", {
 - `name` in a place is a shorter form of its name, for a sheet of one building: `Sail locker` for “Sail locker of the Castillo Blanco”.
 - `tours: { "wall/gold": "guzmans-cabin" }` makes a journey of each reading tour in the view. Each stop stands at the place where it happens. `ways: [[from, to, [[x, y]]]]` gives the bends between those places. `report.unwalked` lists the stops that have no place. `report.elsewhere`, printed as LOOK when the sheet is written, lists the stops that stand somewhere other than their scene. A stop may stand where its scene is remembered or told of, if its words say so.
 - `omit` gives a reason for each place: `{ id: "why it is not drawn" }`.
-- `captions` say what happens where. They are held against their `source`, as on a map. Three to seven are enough.
+- `captions` say what happens where, only when a cutaway explicitly carries narrative annotations. Clean Tier 2 architectural cutaways with dynamic overlays and routes legitimately carry zero resting captions.
 - The title piece is part of the drawing and is set in type of 11 or more. `block: { kind: "open" }` leaves its plaque away and sets the words on a quiet sky.
 - It refuses rectangles of water or ground, a marker on its thing, a title box on the frame, a scale bar on a sheet that is not to scale, a named figure under 24 units, and one creature drawn twice in one pose. It also refuses a marker on a figure, ground that ends in an upright cut, a bare slab, and icicles that are all one drawing. List a building in `buildings` when its cellar floor is a rectangle.
 
@@ -451,13 +424,13 @@ Shapes as points (`circle`, `star`, `diamond`, `drop`, `crescent`, `leaf`, `flam
 
 `paletteFor(group)` holds one palette for each group. `tint(id, { sheet })` gives the colour of a person or house. It is the same on every sheet, unless an override says why. `check()` tests the contrast in all three styles. `audit(sheet, { id: hex })` lists the colours that a sheet got wrong.
 
-`diagram:board` marks also accept optional `lens` (string or list of strings), `hypothesis` (string or list of strings), and `when` (`{ lens, hypothesis, mode, focus, show: "only" | "hide", tint, line, weight, alpha }`). Paired with top-level `geography.hypotheses` and `geography.dynamic.presets`, one plate can toggle competing readings or isolate thematic layers cleanly across SVG and Canvas2D.
+`diagram:board` marks also accept optional `lens` (string or list of strings) and `when` (`{ lens, mode, focus, show: "only" | "hide", tint, line, weight, alpha }`). Paired with `geography.dynamic.presets`, one canonical structural plate can toggle clean thematic layers across SVG and Canvas2D. (`hypothesis` / `geography.hypotheses` are disallowed on standard-3 sheets.)
 
-## Genealogy primitives cookbook
+## Genealogy & relations primitives cookbook
 
-`atlas/render/genealogy.js` already supports rich typographic and narrative primitives beyond bare card-and-line trees:
+`atlas/render/genealogy.js` already supports rich typographic and narrative primitives for Tier 3 (`tier: "relations"`) genealogies and character-relation plates:
 
-- **Wolfean & speculative transmission edges (`edge.kind`):** Beyond `parent`, `marriage`, and `secret-parent`, use `biological`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `oath`, `patronage`, and `professed` so distinct transmission channels keep distinct strokes, glyphs, legend entries, and edge lenses.
+- **Canonical lineage, succession & character-relation edges (`edge.kind`):** Beyond `parent`, `marriage`, and `secret-parent`, use `biological`, `adoptive`, `foster`, `succession`, `reclone`, `memory-transfer`, `blood-imprint`, `doppelganger`, `counterpart`, `oath`, `patronage`, `professed`, and `bond` so distinct canonical channels keep distinct strokes, glyphs, legend entries, and edge lenses. Bloodline pedigrees (`form: "genealogy"`) enforce the 60% lineage floor; broader Tier 3 character-relation/progression plates (`tier: "relations"`, `relations` or `genealogy:relations` form) accept non-blood oaths, faction ties, and progressions cleanly.
 - **Visual hierarchy (`solid`, `size`, `major`):** Set `solid: true` and `size: 13..16` on anchor figures (such as Severian or Silk) so key cards read at plate scale while minor figures recede.
 - **Multi-form identities (`forms`, `capsules`):** Attach `forms: [{ name, kind, context }]` (`kind` in `"name" | "alias" | "title" | "disguise" | "transformation" | "incarnation" | "identity"`, plus optional `certainty`, `refs`, `era`, `eraOrder`) to keep one person on one card across masks and offices, or group co-hosted/composite figures with a shared `capsule`.
 - **Epistemic discipline (`certainty: "false-belief"`, `annotations`):** Mark narrated-but-false kinships with `certainty: "false-belief"` (excluded from vertical descent and marked `×` in the key) and use `annotations` for archival margin notes.
@@ -509,7 +482,7 @@ Write people row by row, oldest first. Within a row they stand in the order writ
 - At `"standard": 3` an elevation keeps the tint of every shape in all three styles, turned to blue or grey of the same lightness. An engraved dragon costs 10 to 30 KB, a person 8 to 10 KB and an emblem about 3 KB. Set `fine: false` on small ones.
 - `geography.panels` lines run the full height or width of the sheet, and the coast is cut to each panel.
 - **`smooth` + `rough` adds jitter, not geography:** Never wrap a sparse 20–30-point oval in `smooth(..., closed)` + `rough()` to manufacture a 100–200-vertex floating coastline, and never pass 4-point axis-aligned rectangles into `smooth`/`rough` to fabricate `land.forests` or `land.deserts`. Both `tools/review.js` and `tools/depth.js` fail over-subdivided floating blob coastlines and rectangular biome patches. For any justified sub-regional `land` sheet (see [forms.md](briefs/forms.md#map)), crop and affine-project verified polygons from the parent `land.json` rather than redrawing freehand ovals.
-- **Illuminated-folio `elevation` plates vs. flat clipart:** Top reference elevations (`beowulf`, `yggdrasil`, `xibalba`) use the same `atlas/render/elevation.js` renderer and `tools/kit/shapes.js` primitives without special engine modes: they set `horizon: 958` (pushing the rigid groundline off-canvas) and omit flat `strata` bars, painting full-bleed atmospheric skies, overlapping curved mountain or cloud ridges, and carved subterranean strata across `0..1400 × 0..960`. Build depth back-to-front with dark-ground chiaroscuro, `shade(tint, k)` three-value (light/mid/shadow) facets, `hatch` textures, 5–6 cohesive pigment families, and `smooth()` / `ribbon()` organic curves for creatures, waves, and trees (using `200–300 KiB` of the `320 KiB` plate budget when a layered world merits real illustration density). Never ship flat horizontal rectangle bands, lollipop circle-on-stick tree rows, sawtooth zigzag icicles, or cloned geometric stick creatures.
+- **Unified archival museum-print `elevation` plates (no storybook chiaroscuro):** Render architectural and structural cutaways in Mythograph’s shared **Folio**, **Blueprint**, and **Ink** styles with crisp walls, decks, chambers, hatches, measured levels/scales, and toggleable `geography.overlays[]` for world phenomena — keeping the resting base plate clean and reference-only (zero resting story captions is valid and preferred). Do not use dark-ground chiaroscuro storybook paintings (`horizon: 958` painted landscapes), cartoon `cast.js`/`folk.js` character dioramas, copy-pasted stick creatures, lollipop circle-on-stick trees, sawtooth zigzags, or flat unlabelled colour stripes.
 - `survey: true` gives a land map straight coasts and civic marks, but the library then calls it a city map. Leave it out for a map of countries.
 - The atlas draws one kind of ship. Put `ships` only where that ship is right, and name the rest with sea titles.
 - Static plates do not draw routes. A journey shows on the plate only as roads, rails or sea lanes drawn into `land.roads`. Sea lanes are faint: lay one three to five times, a unit apart.

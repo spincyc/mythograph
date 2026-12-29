@@ -27,6 +27,20 @@
     onClearCaches,
   } = AC;
 
+  const getOverlays = () =>
+    AC.overlaysMod ||
+    (typeof AtlasOverlays !== "undefined"
+      ? AtlasOverlays
+      : typeof require === "function"
+        ? (() => {
+            try {
+              return require("../render/overlays");
+            } catch {
+              return null;
+            }
+          })()
+        : null);
+
   // Cached canopy/park micro-texture tiles matching AtlasTerrain SVG <pattern id="reliefForest" / "surveyPark">.
   const canopyTileCache = new Map();
   if (typeof onClearCaches === "function") {
@@ -1095,6 +1109,20 @@
       });
     }
 
+    if (geo.overlays?.length) {
+      const ovMod = getOverlays();
+      if (ovMod) {
+        ovMod.drawCanvas(ctx, c, geo.overlays, {
+          ...opts,
+          view: activeView,
+          zoomRatio,
+          pxPerWorld,
+          strokeScale,
+          ac: AC,
+        });
+      }
+    }
+
     if (geo.panels) drawPanelSeparators(ctx, c, geo.panels, showOrnaments);
 
     if (showOrnaments) {
@@ -1104,5 +1132,13 @@
     }
   }
 
+  function drawOverlaysLayer(ctx, c, overlays, opts = {}) {
+    const ovMod = getOverlays();
+    if (ovMod && overlays?.length) {
+      ovMod.drawCanvas(ctx, c, overlays, { ac: AC, ...opts });
+    }
+  }
+
+  AC.drawOverlaysLayer = drawOverlaysLayer;
   AC.drawLandBase = drawLandBase;
 })(_AtlasCanvasInternals);

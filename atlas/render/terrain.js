@@ -24,6 +24,8 @@ const AtlasTerrain = ((base) => {
     use,
     world,
   } = base;
+  const overlaysMod = typeof module !== "undefined" ? require("./overlays") : null;
+  const getOverlays = () => overlaysMod || (typeof AtlasOverlays !== "undefined" ? AtlasOverlays : null);
 
   function snapEndpoint(pt, prev, coastEdgeIdx, lakeEdgeIdx, edgeOut) {
     let bestDist = Infinity, bestX = 0, bestY = 0, bestPush = 0;
@@ -1610,6 +1612,10 @@ const AtlasTerrain = ((base) => {
     if (layers.ships && flags.showTerrain) {
       const vesselId = geom.survey ? "steamer" : "ship";
       for (const args of geo.ships || []) surface += use(vesselId, ...args);
+    }
+    if (!opts._deferOverlays && geo.overlays?.length) {
+      const ovMod = getOverlays();
+      if (ovMod) surface += ovMod.renderSVG(c, geo.overlays, { ...opts, zoomRatio });
     }
     body += surface;
     return body;

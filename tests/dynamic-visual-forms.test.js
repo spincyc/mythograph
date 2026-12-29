@@ -318,7 +318,7 @@ test("40 cross-corpus comparative atlases validate cleanly against live sheets a
       if (e.worldId !== "engDRA") assert.ok(colSet.has(e.worldId), `${atlas.id} unknown worldId ${e.worldId}`);
     }
   }
-  assert.equal(totalEntries, 402);
+  assert.equal(totalEntries, 401);
 });
 
 test("reader HTML and built site bundle dynamic-ui.js, #dynamicBar, #dynamicPanel under strict CI budgets", () => {

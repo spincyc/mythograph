@@ -143,6 +143,10 @@
         <button id="sheetPrev" class="sheet-step-btn" type="button" aria-label="Previous visual" title="Previous visual">‹</button>
         <button id="sheetNext" class="sheet-step-btn" type="button" aria-label="Next visual" title="Next visual">›</button>
       </div>
+      <button id="splitBtn" class="split-btn" type="button" hidden aria-pressed="false" title="View timeline and map side by side with independent zoom">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><line x1="8" y1="2.5" x2="8" y2="13.5"/></svg>
+        <span class="split-btn-label">Side-by-side map</span>
+      </button>
     </div>
     <div id="sheetNavPanel" class="sheet-nav-panel">
       <div id="sheetFilterWrap" class="sheet-filter-wrap" hidden>
@@ -151,6 +155,7 @@
       <div id="mapTabs" class="sheet-strip" role="tablist" aria-label="Collection artifacts"></div>
     </div>
   </nav>
+  <div id="overlayBar" class="overlay-bar" hidden aria-label="Dynamic map overlays"></div>
 </header>
 
 <main hidden>
@@ -162,6 +167,36 @@
       </div>
       <canvas id="hoverCanvas"></canvas>
     </div>
+    <div id="splitHandle" class="split-handle" hidden role="separator" aria-orientation="vertical" aria-label="Resize side-by-side panes" tabindex="0"></div>
+    <section id="splitPane" class="split-pane" hidden aria-label="Companion side-by-side view">
+      <header class="split-pane-head">
+        <span class="split-pane-role">Map</span>
+        <div id="splitSheetSelect" class="split-sheet-picker">
+          <button id="splitSheetBtn" class="split-sheet-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Companion sheet"><span id="splitSheetLabel"></span><span aria-hidden="true">▾</span></button>
+          <div id="splitSheetMenu" class="split-sheet-menu" role="listbox" aria-label="Companion sheet" hidden></div>
+        </div>
+        <div class="split-pane-actions">
+          <button id="splitFollow" class="split-chip" type="button" aria-pressed="true" title="Automatically switch map & pan when selecting timeline events">Follow</button>
+          <button id="splitSwap" class="split-icon-btn" type="button" title="Swap left and right sheets" aria-label="Swap panes">⇄</button>
+          <button id="splitClose" class="split-icon-btn" type="button" title="Close side-by-side view" aria-label="Close side-by-side view">×</button>
+        </div>
+      </header>
+      <div id="splitOverlayBar" class="split-overlay-bar" hidden aria-label="Companion map overlays"></div>
+      <div id="splitPeerNotice" class="split-peer-notice" hidden></div>
+      <div id="splitViewport" class="split-viewport" tabindex="0" role="region" aria-label="Companion interactive view. Drag to pan, scroll or pinch to zoom independently.">
+        <div id="splitCameraLayer" class="split-camera-layer">
+          <canvas id="splitBaseCanvas"></canvas>
+          <canvas id="splitOverlayCanvas"></canvas>
+        </div>
+        <canvas id="splitHoverCanvas"></canvas>
+      </div>
+      <div class="split-zoom-controls" aria-label="Companion zoom controls">
+        <button id="splitZoomOut" type="button" aria-label="Zoom out companion">−</button>
+        <span id="splitZoomPct" class="split-zoom-pct">100%</span>
+        <button id="splitZoomIn" type="button" aria-label="Zoom in companion">+</button>
+        <button id="splitZoomFit" type="button" aria-label="Fit companion view">Fit</button>
+      </div>
+    </section>
 
     <aside id="drawer" aria-label="Workspace controls">
       <div class="drawer-head">

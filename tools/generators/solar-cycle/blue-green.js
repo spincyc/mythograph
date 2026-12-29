@@ -858,6 +858,7 @@ function buildSpec() {
 
   return {
     id: sheet.sheet_id,
+    tier: sheet.tier || "atlas",
     name: curly(sheet.name),
     title: curly(sheet.title),
     author: curly(sheet.author),
@@ -891,6 +892,7 @@ function generate(outBase) {
   const mapDoc = {
     version: 1,
     standard: 3,
+    tier: spec.tier || "atlas",
     id: spec.id,
     name: spec.name,
     title: spec.title,

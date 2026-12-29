@@ -53,8 +53,8 @@ function shelfIndex(worlds, useReviewed) {
     }
   }
   for (const w of worlds) {
-    // The reviewed trees and speculative Tier 2 analytical sheets have guide volumes, not new shelf books.
-    if (!w.companion && (["genealogy", "diagram"].includes(w.geography?.chart) || w.tier === "speculative")) continue;
+    // Reviewed trees and analytical diagrams carry guide volumes, not new shelf books.
+    if (!w.companion && ["genealogy", "diagram"].includes(w.geography?.chart)) continue;
     if (!shelves.has(w.title)) shelves.set(w.title, new Map());
     const groups = shelves.get(w.title);
     for (const [i, b] of w.books.entries()) {
@@ -214,7 +214,7 @@ function localRows(worlds, collections, groups) {
     const collection = byTitle.get(title);
     check(collection && map?.title === title, "Unmapped sheet " + id);
     const group = groups.get(collection.id);
-    const kind = world.tier === "speculative" ? "guide" : geography.chart === "timeline" ? "timeline" : geography.chart === "genealogy" ? "guide" : "spatial";
+    const kind = geography.chart === "timeline" ? "timeline" : geography.chart === "genealogy" ? "guide" : "spatial";
     if (kind === "guide" && geography.chart === "genealogy") {
       const source = json(path.posix.join(map.dir, map.geography));
       for (const table of ["nodes", "unions", "edges"]) {

@@ -1,6 +1,6 @@
 # Seventy-three readings in the Douay-Rheims Bible
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **73 readings** · Bible reader · Spoilers throughout
 

@@ -1,6 +1,6 @@
 # Stephenson’s collaborations, shorter pieces and public writing
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **24 readings** · Proposed designs · Spoilers throughout
 

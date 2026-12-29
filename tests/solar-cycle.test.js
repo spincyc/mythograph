@@ -2,26 +2,29 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 const { blocking } = require("../tools/tasks");
 const depth = require("../tools/depth");
+const fitness = require("../tools/check-fitness");
 const { plate } = require("../atlas/cartography");
 const timeline = require("../atlas/render/timeline-layout");
 const genealogy = require("../atlas/render/genealogy");
-const diagram = require("../atlas/render/diagram");
 
 const ROOT = path.join(__dirname, "..");
 const ids = [
+  "solar-cycle-timeline",
   "urth",
   "solar-blue-green",
   "solar-whorl",
   "solar-nessus",
   "solar-viron",
-  "solar-cycle-timeline",
-  "solar-cycle-genealogy",
   "solar-house-absolute",
   "solar-tzadkiel-ship",
+  "solar-cycle-genealogy",
+];
+const RETIRED_SPECULATIVE = [
   "solar-cycle-epistemic",
   "solar-new-sun-loops",
   "solar-whorl-pantheon",
@@ -58,11 +61,23 @@ test("the Citadel stays visible as smaller landmarks appear on zooming into Ness
   }
 });
 
-test("all twelve Solar Cycle sheets are standard 3, clear blocking review, depth integrity, craft, and weak links", () => {
+test("all nine canonical Solar Cycle sheets are standard 3, follow the 4-tier taxonomy, and clear review, depth, and weak links", () => {
   assert.deepEqual(worlds.flatMap(review).filter(blocking), []);
+  const expectedTiers = {
+    "solar-cycle-timeline": "timeline",
+    urth: "atlas",
+    "solar-blue-green": "atlas",
+    "solar-whorl": "atlas",
+    "solar-nessus": "atlas",
+    "solar-viron": "atlas",
+    "solar-house-absolute": "atlas",
+    "solar-tzadkiel-ship": "atlas",
+    "solar-cycle-genealogy": "relations",
+  };
   const dataDir = path.join(ROOT, "data");
   for (const w of worlds) {
     assert.equal(w.title, "The Solar Cycle", `${w.id} preserves exact collection title`);
+    assert.equal(w.tier, expectedTiers[w.id], `${w.id} declares canonical 4-tier value`);
     assert.equal(w.geography.standard, 3, `${w.id} is standard 3`);
     assert.deepEqual(review(w).filter(blocking), [], `${w.id} clears all blocking review checks (0 MUST FIX)`);
     const row = depth.measure(w);
@@ -80,9 +95,19 @@ test("all twelve Solar Cycle sheets are standard 3, clear blocking review, depth
     assert.deepEqual([...integ, ...craft, ...unloc], [], `${w.id} passes integrity, craft, and locator checks`);
     assert.deepEqual(row.weak, [], `${w.id} has zero weak citations`);
   }
+  for (const retiredId of RETIRED_SPECULATIVE) {
+    const stage = fs.readFileSync(path.join(dataDir, retiredId, "STAGE"), "utf8").trim();
+    assert.equal(stage, "off", `${retiredId} is retired (STAGE=off)`);
+    const rawMap = JSON.parse(fs.readFileSync(path.join(dataDir, retiredId, "map.json"), "utf8"));
+    assert.notEqual(rawMap.tier, "speculative", `${retiredId}/map.json omits disallowed tier "speculative"`);
+    assert.doesNotThrow(() => compile({ spec: path.join(dataDir, retiredId, "map.json"), reliefTier: "none" }), `${retiredId} compiles without throwing on disallowed tier`);
+  }
+  const fit = fitness.check("solar-cycle");
+  assert.deepEqual(fit.errors, [], `fitness.json clears check-fitness (${fit.errors.join("; ")})`);
+  assert.equal(fit.candidates.filter(c => c.decision === "admitted").length, 9);
 });
 
-test("geographic and urban base maps stay reference-only at rest with dynamic character paths", () => {
+test("geographic and urban base maps stay reference-only at rest with dynamic character paths and toggleable overlays on urth", () => {
   for (const id of ["urth", "solar-blue-green", "solar-nessus", "solar-viron"]) {
     const w = byWorld.get(id);
     assert.equal(w.geography.chart, "land", `${id} renders as land/survey reference base map`);
@@ -91,6 +116,27 @@ test("geographic and urban base maps stay reference-only at rest with dynamic ch
   }
   assert.equal(byWorld.get("solar-nessus").geography.survey, true);
   assert.equal(byWorld.get("solar-viron").geography.survey, true);
+
+  // Urth carries strictly canonical toggleable overlays (defaultOn: false to keep resting plate uncluttered)
+  const overlays = urth.geography.overlays || [];
+  assert.equal(overlays.length, 2);
+  assert.deepEqual(overlays.map(o => o.id), ["ascian-war-theater", "commonwealth-gyoll-corridor"]);
+  assert.ok(overlays.every(o => o.defaultOn === false), "urth overlays default off at rest");
+  for (const style of Object.keys(urth.styles)) {
+    const resting = plate({ ...urth, assets: { grain: "", font: "" } }, style);
+    assert.doesNotMatch(resting.ground, /data-overlay=/, `${style} resting plate omits defaultOn:false overlays`);
+    const active = plate(
+      {
+        ...urth,
+        assets: { grain: "", font: "" },
+        geography: { ...urth.geography, overlays: overlays.map(o => ({ ...o, defaultOn: true })) },
+      },
+      style,
+    );
+    assert.match(active.ground, /data-overlay="ascian-war-theater"/, `${style} renders Ascian frontier overlay when enabled`);
+    assert.match(active.ground, /data-overlay="commonwealth-gyoll-corridor"/, `${style} renders Gyoll corridor overlay when enabled`);
+    assert.doesNotMatch(active.ground + active.labels, /\bNaN\b/, `${style} overlays render without NaN`);
+  }
 });
 
 test("Urth, Whorl, and Blue & Green uphold primary-text canon repairs and reading contracts #171–#182", () => {
@@ -154,7 +200,6 @@ test("solar-cycle-genealogy holds 100% canonical lineage, fixes male Caldé Tuss
   assert.ok(g.edges.some(e => e.from === "pas" && e.to === "patera-silk" && e.kind === "eugenics"));
   const theclaEdge = g.edges.find(e => e.from === "thecla" && e.to === "severian" && e.kind === "memory-transfer");
   assert.ok(theclaEdge && /alzabo/i.test(theclaEdge.label + " " + theclaEdge.note));
-  // Divine possessions belong on Tier 2 solar-whorl-pantheon, keeping genealogy 100% canonical lineage.
   assert.ok(!g.edges.some(e => e.kind === "possession"), "genealogy contains zero non-lineage possession edges");
   assert.ok(g.edges.some(e => e.from === "sinew" && e.to === "jahlee" && e.kind === "blood-imprint"));
   assert.ok(g.edges.some(e => e.from === "jahlee" && e.to === "krait" && e.kind === "parent"));
@@ -165,25 +210,74 @@ test("solar-cycle-genealogy holds 100% canonical lineage, fixes male Caldé Tuss
   assert.equal(geom.nodes.length, 57);
 });
 
-test("solar-cycle-timeline keeps Whorl prior to Ushas, locates all spans, and isolates Horn’s disputed death", () => {
-  const tl = byWorld.get("solar-cycle-timeline").geography;
-  const { eventById } = timeline.prepare(tl);
+test("solar-cycle-timeline uses unified museum style with 1,721 zoom-LOD events, multi-axis 2D views, and place linkage", () => {
+  const tlWorld = byWorld.get("solar-cycle-timeline");
+  const tl = tlWorld.geography;
+  assert.equal(tl.horizon, undefined, "no bespoke painted horizon remains");
+  assert.equal(tl.structures, undefined, "no bespoke painted structures backdrop remains");
+  const geom = timeline.prepare(tl);
+  const { eventById } = geom;
   assert.equal(tl.scale.segments.length, 5);
   assert.equal(tl.scale.segments.filter(s => s.breakAfter).length, 3);
   assert.equal(tl.spans.length, 13);
   assert.ok(tl.spans.every(s => s.locator && Array.isArray(s.refs) && s.refs.length > 0), "every span carries locator and refs");
-  assert.equal(tl.events.length, 58);
-  for (const deepId of ["sc-tzadkiel-ship", "sc-necropolis", "sc-autarch-memoir"]) {
-    assert.ok(eventById.has(deepId), `preserves comparisons.json deep-link event ${deepId}`);
+
+  // 3-tier semantic zoom LOD: 58 resting spine milestones + 1,663 chapter/scene events = 1,721 total
+  assert.equal(tl.events.length, 1721);
+  const tier0 = tl.events.filter(e => e.lod === 0 && (e.minZoom ?? 1) === 1);
+  const tier1 = tl.events.filter(e => e.lod === 1 && e.minZoom === 1.6);
+  const tier2 = tl.events.filter(e => e.lod === 2 && e.minZoom === 2.8);
+  assert.equal(tier0.length, 58, "58 resting Tier-0 spine milestones at 1x");
+  assert.ok(tier1.length >= 200 && tier1.length <= 280, `Tier-1 chapter beats balanced across 12 volumes (${tier1.length})`);
+  assert.equal(tier0.length + tier1.length + tier2.length, 1721);
+  assert.equal(geom.restingEventCount, 58);
+  assert.equal(geom.lodEvents.length, 1663);
+  assert.equal(geom.lodLinks.length, 12);
+
+  // Place linkage (including within_id ancestor expansion) & multi-axis 2D projections
+  const placeLinked = tl.events.filter(e => Array.isArray(e.place_ids) && e.place_ids.length > 0).length;
+  assert.ok(placeLinked >= 1675, `place_ids linked across Solar Cycle maps (${placeLinked}/1721)`);
+  const crossSandbox = {
+    window: {
+      _MR: {
+        shelfItems: worlds,
+        fold: s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
+      },
+    },
+    console, Map, Set, Array, Object, String, Boolean, Math, Number,
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "atlas/reader/crosslink.js"), "utf8"), crossSandbox);
+  const crossIdx = crossSandbox.window._MR.buildShelfCrossIndex(worlds);
+  const resolvedCount = tl.events.filter(ev => (ev.place_ids || []).some(pid => crossIdx.placeIdToTargets.has(pid))).length;
+  assert.ok(resolvedCount / tl.events.length >= 0.85, `crosslink map resolution >= 85% via within_id expansion (got ${resolvedCount}/${tl.events.length} = ${(resolvedCount / tl.events.length * 100).toFixed(1)}%)`);
+  assert.deepEqual(tl.dynamic.projections, ["calendar-worlds", "reading-2d", "theaters", "volumes", "characters"]);
+  assert.equal(tl.dynamic.bookOrder.length, 12);
+  const expectedTrackCounts = { "calendar-worlds": 4, "reading-2d": 12, theaters: 3, volumes: 12 };
+  for (const proj of tl.dynamic.projections) {
+    const pGeom = timeline.prepare(tl, { projection: proj });
+    assert.ok(pGeom && pGeom.events.length > 0, `projection ${proj} lays out cleanly`);
+    if (proj in expectedTrackCounts) {
+      assert.equal(pGeom.tracks.length, expectedTrackCounts[proj], `projection ${proj} renders ${expectedTrackCounts[proj]} tracks`);
+    } else if (proj === "characters") {
+      assert.ok(pGeom.tracks.length >= 5, `projection characters renders >=5 protagonist tracks (${pGeom.tracks.length})`);
+    }
+    if (proj === "reading-2d") {
+      assert.equal(pGeom.axis?.label, "Story Time × Reading Order", "reading-2d renders 2D Story Time × Reading Order matrix");
+    }
+  }
+
+  for (const deepId of ["sc-tzadkiel-ship", "sc-necropolis", "sc-autarch-memoir", "sc-stone-town-ruin", "sc-apu-punchau-reign"]) {
+    assert.ok(eventById.has(deepId), `preserves immutable deep-link event ${deepId}`);
   }
   assert.ok(eventById.get("sc-whorl-launch").t < eventById.get("sc-ushas-flood").t, "Typhon’s Whorl launch strictly precedes Ushas flood");
   assert.ok(eventById.get("sc-stone-town-ruin").t > eventById.get("sc-apu-punchau-reign").t, "Apu-Punchau reign strictly precedes Stone Town ruin in story time");
   const retrograde = tl.links.filter(l => l.kind === "retrograde");
   assert.ok(retrograde.length >= 3, "retrograde links mark backward temporal leaps");
   assert.match(eventById.get("sc-seawrack-pit").note, /disputed/i, "#180 isolates disputed Island Pit death");
+  assert.equal(eventById.get("sc-green-pit-silkhorn").tAlt, 493, "Green death keeps disputed Island Pit alternate date");
 });
 
-test("elevations and Tier 2 speculative sheets carry their domain contracts", () => {
+test("canonical elevations, source hygiene, Track B print citations, and chapter bounds hold across all nine sheets", () => {
   const ha = byWorld.get("solar-house-absolute");
   assert.equal(ha.geography.chart, "elevation");
   assert.ok(Object.keys(ha.places.settlements).length >= 12);
@@ -192,40 +286,33 @@ test("elevations and Tier 2 speculative sheets carry their domain contracts", ()
   assert.equal(ship.geography.chart, "elevation");
   assert.ok(Object.keys(ship.places.settlements).length >= 15);
 
-  const loops = byWorld.get("solar-new-sun-loops");
-  assert.equal(loops.geography.chart, "timeline");
-  assert.equal(loops.geography.events.length, 27);
-  assert.equal(loops.geography.links.length, 9);
-  assert.ok(loops.geography.dynamic.presets.some(p => p.id === "first-severian-hypothesis"));
+  // Source hygiene invariants: manifest story_order aligns with chronology.json (1..12) & zero null certainty
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "sources/solar-cycle/manifest.json"), "utf8"));
+  assert.deepEqual(manifest.volumes.map(v => v.story_order), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(manifest.sheets.length, 9);
+  const chrono = JSON.parse(fs.readFileSync(path.join(ROOT, "sources/solar-cycle/chronology.json"), "utf8"));
+  assert.equal(chrono.events.filter(e => !e.certainty).length, 0, "zero events have null/missing certainty");
+  assert.equal(
+    chrono.events.find(e => e.id === "nls-assembly-sermon-and-chrasmologic-oracle").certainty,
+    "canonical",
+  );
 
-  const pan = byWorld.get("solar-whorl-pantheon");
-  const panText = JSON.stringify([pan.places, pan.books]);
-  assert.equal(pan.geography.chart, "elevation");
-  assert.match(panText, /Kypris.*Maytera Mint/i, "Tier 2 pantheon maps Kypris’s militant fragment in Maytera Mint");
-  assert.match(panText, /Echidna.*Marble|Echidna/i, "Tier 2 pantheon maps Echidna’s Sacred Window & chem possession");
-  assert.match(panText, /Scylla.*Chenille.*Oreb/i, "Tier 2 pantheon tracks Scylla through Chenille into Oreb");
-});
-
-test("solar-cycle-epistemic fixes scribe chains, preserves presets, and all twelve sheets uphold Track B citations and chapter bounds", () => {
-  const ep = byWorld.get("solar-cycle-epistemic");
-  const g = ep.geography;
-  assert.equal(g.archetype, "board");
-  const cardById = new Map(g.spec.filter(m => m.mark === "card" && m.id).map(m => [m.id, m]));
-  assert.equal(cardById.size, 27);
-  const alzaboCard = cardById.get("cm-alzabo-thecla");
-  assert.ok(alzaboCard && /Vodalus/i.test(alzaboCard.title + " " + alzaboCard.note));
-  const editorsCard = cardById.get("ms-lizard-coeditors");
-  assert.ok(editorsCard && /Hoof.*Hide.*Daisy.*Vadsig/i.test(editorsCard.title + " " + editorsCard.note), "Lizard edition credits Hoof, Hide, Daisy & Vadsig");
-  assert.ok(ep.books.length === 1 && ep.books[0].routes.length === 4, "board provides 4 curated step-through tours");
-  assert.doesNotMatch(JSON.stringify(g), /Maytera Rose\/Mint|Maytera Rose\/Mint\/Marble/i);
-  assert.ok(g.dynamic.presets.some(p => p.id === "narrator-mask-veil"), "narrator-mask-veil deep-link preset preserved");
-  for (const preset of g.dynamic.presets) {
-    const geom = diagram.prepare(g, preset);
-    const scene = diagram.buildScene(ep.styles.parchment, g, geom, ep, { dynamicView: preset });
-    assert.equal(scene.meta.dynamicActive, true, `preset ${preset.id} activates dynamic scene`);
+  // solar-viron Exodus preserves Hyacinth’s final flight into the snow and zero stage-1 boilerplate stubs
+  const viron = byWorld.get("solar-viron");
+  const exodusBook = viron.books.find(b => b.title === "Exodus from the Long Sun");
+  const hyacinthRoute = exodusBook.routes.find(r => r.name === "Hyacinth");
+  assert.equal(hyacinthRoute.visits.at(-1).id, "hyacinth/ch16-viron", "Hyacinth’s Exodus route ends with her flight into the snow");
+  assert.match(hyacinthRoute.visits.at(-1).note, /refuses to leave Viron|swirling snow/i);
+  for (const bk of viron.books) {
+    for (const r of bk.routes) {
+      for (const v of r.visits || []) {
+        assert.doesNotMatch(v.note, /\bat\s+[^:]{2,70}:/, `${bk.title} ${v.id} has no stage-1 boilerplate "<Character> at <Place>:" stub`);
+        assert.doesNotMatch(v.note, /\([^)]+\)\.$/, `${bk.title} ${v.id} has no parenthetical scene-title stub`);
+      }
+    }
   }
 
-  // Verify 100% Track B print citations (zero web/Google Books/blog URLs) and real chapter bounds across all 12 sheets
+  // Verify 100% Track B print citations (zero web/Google Books/blog URLs) and real chapter bounds across all 9 sheets
   const badChapters = /Caldé\s*(?:·\s*)?(?:chs?\.?\s*)?(?:1[1-9]|1–1[1-9]|4–1[1-9])|Exodus\s*(?:·\s*)?(?:chs?\.?\s*)?(?:1[7-9]|1–1[7-9])|Ex\.\s*1[5-8]–1[7-8]|Blue\s*(?:·\s*)?(?:chs?\.?\s*)?(?:1[7-9]|2[0-9]|1–2[0-9])|Return\s*(?:·\s*)?(?:chs?\.?\s*)?(?:2[1-9]|1–2[1-9])/i;
   for (const id of ids) {
     const dir = path.join(ROOT, "data", id);

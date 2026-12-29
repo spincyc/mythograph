@@ -279,6 +279,26 @@ function buildVironSpec() {
     return null;
   };
 
+  // Detect raw stage-1 boilerplate stubs vs. curated prose visits when multiple consecutive
+  // micro-visits project onto the same mapped Viron place (prevents itinerary sub-stop
+  // chronological reordering from replacing a curated note or climax stop with a stub).
+  const isStage1Stub = (v) =>
+    /\bat\s+[^:]{2,70}:/.test(v.note || "") ||
+    /\([^)]+\)\.$/.test(v.note || "") ||
+    /^(?:To|From)\s+/i.test(v.label || "");
+
+  const collapseConsecutiveSamePlace = (list) => {
+    const runs = [];
+    for (const v of list) {
+      if (!runs.length || runs[runs.length - 1][0].place !== v.place) runs.push([v]);
+      else runs[runs.length - 1].push(v);
+    }
+    return runs.map((run) => {
+      if (run.length === 1 || !isStage1Stub(run[0])) return run[0];
+      return run.find((v) => !isStage1Stub(v)) || run[0];
+    });
+  };
+
   // Load all 5 books with unbroken solo character routes (protagonist first!)
   // Filter explicit non-physical/non-chronological remarks & visions so routes track true physical travel.
   const rawBooks = sheetBooks(groupData, SHEET_ID);
@@ -286,14 +306,15 @@ function buildVironSpec() {
     ...bk,
     routes: bk.routes
       .map((r) => {
-        const visits = r.visits
-          .filter((v) => !SKIP_VISITS.has(v.id))
-          .map((v) => {
-            const pid = projectPlace(v.place_id);
-            return pid ? { ...v, place_id: pid, place: placeById.get(pid).name } : null;
-          })
-          .filter(Boolean)
-          .filter((v, i, all) => i === 0 || all[i - 1].place !== v.place);
+        const visits = collapseConsecutiveSamePlace(
+          r.visits
+            .filter((v) => !SKIP_VISITS.has(v.id))
+            .map((v) => {
+              const pid = projectPlace(v.place_id);
+              return pid ? { ...v, place_id: pid, place: placeById.get(pid).name } : null;
+            })
+            .filter(Boolean),
+        );
         return { ...r, visits };
       })
       .filter((r) => r.visits.length >= 2),
@@ -664,6 +685,7 @@ function buildVironSpec() {
   const mapDoc = {
     version: 1,
     standard: 3,
+    tier: sheet.tier || "atlas",
     id: SHEET_ID,
     name: sheet.name,
     title: sheet.title,

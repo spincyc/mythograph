@@ -49,6 +49,7 @@ function buildEast(out) {
   // Two lines for the long names, and the lines of the title stand on either side of the sun, large enough for a laptop.
   for (const [key, wrap] of [["The valley of the Terata", 13], ["The Sea of Dreams", 9], ["The crystal palace", 11]]) set(key, { wrap });
   set("What the Water Shows", { at: [262, 48] }); set("The Coldfire Trilogy", { at: [108, 88], size: 18 }); set("C. S. Friedman", { at: [416, 88], size: 18 }); set("Positions are estimated", { at: [700, 934], size: 16 });
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

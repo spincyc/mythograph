@@ -453,6 +453,60 @@
       ],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 8,
+      "picture": "a7de0ee4e756136a",
+      "words": "a639f30e4f30826f",
+      "maker": "Alder",
+      "judge": "Maren",
+      "read": "Verified all wording changes across data/solar-viron/ls1-nightside.json, ls3-calde.json, ls4-exodus.json, and ss3-return.json against sources/solar-cycle/chronology.json, itineraries.json, and sheets/solar-viron.json. While the targeted claim fixes in ls1-nightside, ls3-calde, ss3-return, and several ls4-exodus stops are sound, reordering consecutive same-place stops in sources/solar-cycle/itineraries.json introduced a misleading climax inversion on Hyacinth’s Exodus route and four raw boilerplate stub regressions in data/solar-viron/ls4-exodus.json.",
+      "faults": [
+        {
+          "what": "Hyacinth’s final Exodus stop in data/solar-viron/ls4-exodus.json (hyacinth/ch16-mainframe-tunnels replacing hyacinth/ch16-viron after itineraries.json stop reordering and same-place deduplication) ends her route with her vanishing into the refuge tunnel beneath the burned quarter, omitting that she climbs back out, refuses the broken landers, and bolts away into the snow (contradicting ev-els-saved-congregation-hyacinths-flight-and and Oreb’s neighboring stop oreb/ch16-viron).",
+          "where": "data/solar-viron/ls4-exodus.json (Hyacinth final visit hyacinth/ch16-mainframe-tunnels) and sources/solar-cycle/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Four hand-crafted visit notes in data/solar-viron/ls4-exodus.json regressed to raw stage-1 boilerplate stubs after paired same-place stops were reordered in sources/solar-cycle/itineraries.json: oreb/ch02-yellow-house-courtyard ('Oreb at Courtyard of Orchid’s Yellow House: Silk steps inside...'), oreb/ch02-caldes-palace ('Silk and Saba Discuss Oreb and Augury (Caldé’s Palace).'), oreb/ch11-alley-where-tick-caught ('Oreb at Alley Where Tick Was Caught: Reunion Inside the Darkened Floater.'), and maytera-marble/ch11-grand-manteion-echidnas-chapel ('Maytera Marble at Echidna’s Chapel in the Grand Manteion: Dispensations and Wedding Plans at the Grand Manteion.').",
+          "where": "data/solar-viron/ls4-exodus.json (Oreb and Maytera Marble routes) and sources/solar-cycle/itineraries.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 9,
+      "picture": "a7de0ee4e756136a",
+      "words": "c9356ccd9314206f",
+      "maker": "Alder",
+      "judge": "Cora",
+      "read": "Audited git diff for data/solar-viron/ (ls4-exodus.json and map.json) and full data/solar-viron/ls4-exodus.json against sources/solar-cycle/itineraries.json, scenes.json, and chronology.json — verifying Hyacinth’s final stop (hyacinth/ch16-viron) against ev-els-saved-congregation-hyacinths-flight-and and oreb/ch16-viron, verifying all four restored stops (oreb/ch02-orchids-yellow-house, oreb/ch02-caldes-palace-2, oreb/ch11-hossaans-floater-2, maytera-marble/ch11-grand-manteion) against their curated itinerary records and chapter events, and scanning all data/solar-viron/*.json visit notes for any remaining stage-1 boilerplate stubs.",
+      "answered": [
+        {
+          "fault": "Hyacinth’s final Exodus stop in data/solar-viron/ls4-exodus.json (hyacinth/ch16-mainframe-tunnels replacing hyacinth/ch16-viron after itineraries.json stop reordering and same-place deduplication) ends her route with her vanishing into the refuge tunnel beneath the burned quarter, omitting that she climbs back out, refuses the broken landers, and bolts away into the snow (contradicting ev-els-saved-congregation-hyacinths-flight-and and Oreb’s neighboring stop oreb/ch16-viron).",
+          "now": "Resolved: hyacinth/ch16-viron ('Bolts from bombed crater into snow', place Viron, LS4 Ch. 16) is restored as Hyacinth’s final stop, accurately stating that after sliding down to the crater’s tunnel breach and recoiling at the broken landers, she refuses to leave Viron and dashes away into swirling snow — matching ev-els-saved-congregation-hyacinths-flight-and, exodus-from-the-long-sun/hyacinth (seq 26–29), oreb/ch16-viron, and silk/ls4-burned-quarter-vanish."
+        },
+        {
+          "fault": "Four hand-crafted visit notes in data/solar-viron/ls4-exodus.json regressed to raw stage-1 boilerplate stubs after paired same-place stops were reordered in sources/solar-cycle/itineraries.json: oreb/ch02-yellow-house-courtyard ('Oreb at Courtyard of Orchid’s Yellow House: Silk steps inside...'), oreb/ch02-caldes-palace ('Silk and Saba Discuss Oreb and Augury (Caldé’s Palace).'), oreb/ch11-alley-where-tick-caught ('Oreb at Alley Where Tick Was Caught: Reunion Inside the Darkened Floater.'), and maytera-marble/ch11-grand-manteion-echidnas-chapel ('Maytera Marble at Echidna’s Chapel in the Grand Manteion: Dispensations and Wedding Plans at the Grand Manteion.').",
+          "now": "Resolved: all four stops are restored to curated, original, source-verified prose (oreb/ch02-orchids-yellow-house, oreb/ch02-caldes-palace-2, oreb/ch11-hossaans-floater-2, and maytera-marble/ch11-grand-manteion), matching sources/solar-cycle/itineraries.json and chronology.json with zero remaining stage-1 boilerplate stubs across data/solar-viron/*.json."
+        }
+      ],
+      "faults": [
+        {
+          "what": "oreb/ch02-caldes-palace-2 writes 'while Silk serves coffee to General Saba', whereas ev-els-chenille-serves-coffee-and-saba and chenille/ch02-caldes-palace specify that Chenille brings and serves the coffee while Silk hosts Saba ('hosts General Saba for coffee' would align more tightly with silk/ls4-palace-reopening).",
+          "where": "data/solar-viron/ls4-exodus.json (oreb/ch02-caldes-palace-2)",
+          "misleads": false
+        },
+        {
+          "what": "oreb/ch02-sun-street and chenille/ch02-sun-street share an identical verbatim sentence rather than tailoring each visit note to its own traveler.",
+          "where": "data/solar-viron/ls4-exodus.json (oreb/ch02-sun-street and chenille/ch02-sun-street)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

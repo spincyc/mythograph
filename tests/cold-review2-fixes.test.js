@@ -11,7 +11,7 @@ const trips = require("../atlas/journeys");
 
 const root = path.join(__dirname, "..");
 
-test("hasFixedTimelineAxes disables Fit-axes UI on painted engraved-band timelines (solar-cycle-timeline)", () => {
+test("hasFixedTimelineAxes disables Fit-axes UI on painted timelines while engraved museum timelines allow axis fitting", () => {
   const context = vm.createContext({
     Cartography: { esc: require("../atlas/render/base").esc },
     AtlasLabels: {},
@@ -23,10 +23,14 @@ test("hasFixedTimelineAxes disables Fit-axes UI on painted engraved-band timelin
   });
   vm.runInContext(fs.readFileSync(path.join(root, "atlas/reader/state.js"), "utf8"), context);
   const MR = context._MR;
-  const { worlds } = compile({ ids: ["solar-cycle-timeline", "coldfire-timeline", "dune-timeline"], reliefTier: "none" });
+  const { worlds } = compile({ ids: ["solar-cycle-timeline", "coldfire-timeline", "dracula-timeline", "dune-timeline"], reliefTier: "none" });
   const byId = new Map(worlds.map(w => [w.id, w]));
-  assert.equal(MR.hasFixedTimelineAxes(byId.get("solar-cycle-timeline")), true, "painted structures timeline keeps fixed axes");
-  assert.equal(MR.hasFixedTimelineAxes(byId.get("coldfire-timeline")), true, "painted-line timeline keeps fixed axes");
+  const paintedStructures = structuredClone(byId.get("solar-cycle-timeline"));
+  paintedStructures.geography.structures = [{ kind: "poly", points: [[0, 0], [10, 0], [10, 10]], fill: "#222" }];
+  assert.equal(MR.hasFixedTimelineAxes(paintedStructures), true, "painted structures timeline keeps fixed axes");
+  assert.equal(MR.hasFixedTimelineAxes(byId.get("dracula-timeline")), true, "painted-line timeline keeps fixed axes");
+  assert.equal(MR.hasFixedTimelineAxes(byId.get("solar-cycle-timeline")), false, "unified museum solar-cycle-timeline supports multi-axis fitting");
+  assert.equal(MR.hasFixedTimelineAxes(byId.get("coldfire-timeline")), false, "unified museum coldfire-timeline supports multi-axis fitting");
   assert.equal(MR.hasFixedTimelineAxes(byId.get("dune-timeline")), false, "unpainted timeline supports Fit axes");
 });
 

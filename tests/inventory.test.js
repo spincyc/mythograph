@@ -52,9 +52,9 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
     assert.equal(Object.keys(after).length, oldBooks, id);
     const old = membership(before);
     if (id === "name-of-the-rose") {
-      assert.deepEqual(after["id:name-of-the-rose/days-4-5"].members, ["name-of-the-rose/1", "name-of-the-rose-timeline/1"]);
-      assert.deepEqual(old.splice(3), [["name-of-the-rose-timeline/1"]]);
-      old[1].push("name-of-the-rose-timeline/1");
+      assert.deepEqual(after["id:name-of-the-rose/days-4-5"].members, ["name-of-the-rose-timeline/1", "name-of-the-rose/1"]);
+      assert.deepEqual(old.splice(3), [["name-of-the-rose/1"]]);
+      old[1].push("name-of-the-rose/1");
     }
     assert.deepEqual(membership(after), old, id);
   }

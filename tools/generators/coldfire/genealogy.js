@@ -127,7 +127,7 @@ function buildGenealogy(out) {
   const geography = { chart: "elevation", horizon: 958, brief: sheet.brief, note: sheet.note, sources: about.list, structures: art.structures, lines: art.lines };
   const books = sheet.books.map((v, b) => ({ title: v.title, series: v.series, limits: v.limits, sources: src[b].list, routes: routes.filter((_, i) => sheet.tours[i].work_id === v.work_id) }));
   const places = { settlements, titles }, files = books.map((_, i) => `book-0${i + 1}.json`);
-  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), ...(sheet.former && { former: sheet.former }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: files };
+  const map = { version: 1, id: sheet.sheet_id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.tier && { tier: sheet.tier }), ...(sheet.kind && { kind: sheet.kind }), ...(sheet.former && { former: sheet.former }), standard: 3, layout: "dense", preview: [14, 14, 1372, 932], companion: sheet.companion, geography: "geography.json", places: "places.json", passages: "passages.json", books: files };
   tagSheet(source, SHEET, { geography, places, books });
   for (const [file, data] of [["map.json", map], ["geography.json", geography], ["places.json", places], ["passages.json", [...passages.values()]], ...files.map((name, i) => [name, books[i]])]) writeCompactJSON(path.join(dir, file), data);
   writeStage(dir, "live");

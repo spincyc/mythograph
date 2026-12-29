@@ -608,6 +608,7 @@ var _MR = (() => {
     fm: "forms",
     ds: "dissolve",
     ft: "fit",
+    with: "with",
   };
   const KEY_TO_SHORT_PARAM = Object.fromEntries(
     Object.entries(SHORT_PARAM_TO_KEY).map(([short, key]) => [key, short]),
@@ -833,6 +834,11 @@ var _MR = (() => {
           segs.push(shortKey + ":" + encodeURIComponent(String(v)));
         }
       }
+    }
+
+    // Side-by-side companion sheet
+    if (MR.splitActive && MR.splitSheetId) {
+      segs.push("with:" + encodeURIComponent(MR.splitSheetId));
     }
 
     // Camera framing when zoomed or panned away from default fit

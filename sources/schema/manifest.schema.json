@@ -233,10 +233,13 @@
         },
         "tier": {
           "enum": [
-            "canonical",
-            "speculative"
+            "timeline",
+            "atlas",
+            "relations",
+            "structure",
+            "canonical"
           ],
-          "description": "canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after)."
+          "description": "Four-tier canonical hierarchy: timeline (Tier 1, always first), atlas (Tier 2), relations (Tier 3), structure (Tier 4), plus transitional legacy canonical; speculative visuals are disallowed."
         }
       },
       "additionalProperties": false

@@ -219,10 +219,12 @@
     MR.rendered.valid = false;
     renderDisplayMenu();
     MR.renderNotes();
+    MR.syncSplitStyle?.(MR.style);
     MR.schedule(true);
   }
 
   function library({ keepAddress = false } = {}) {
+    MR.closeSplit?.();
     MR.navToken++;
     MR.a11y?.clear();
     MR.stopPlayback();
@@ -577,14 +579,21 @@
     MR.setBooks(matchedBooks);
   }
 
+  const TIER_ORDER = { timeline: 1, atlas: 2, relations: 3, structure: 4 };
+  const TIER_HEADINGS = {
+    timeline: "Timelines",
+    atlas: "Maps & Cutaways",
+    relations: "Genealogies & Relations",
+    structure: "Structural Diagrams",
+  };
+
   function sheetTierOf(w) {
-    if (w.tier === "canonical" || w.tier === "speculative") return w.tier;
-    const k = fold(w.kind || "");
-    const id = fold(w.id || "");
-    if (k === "riddle" || k === "riddles" || id.includes("epistemic") || id.endsWith("-board") || id.endsWith("-letters")) {
-      return "speculative";
-    }
-    return "canonical";
+    if (Object.hasOwn(TIER_ORDER, w.tier)) return w.tier;
+    const ch = w.geography?.chart || w.chart || "land";
+    if (ch === "timeline") return "timeline";
+    if (ch === "genealogy") return "relations";
+    if (ch === "diagram") return "structure";
+    return "atlas";
   }
 
   function setSheetMenuExpanded(open) {
@@ -667,6 +676,8 @@
         : prevSeries && seriesList.includes(prevSeries)
           ? prevSeries
           : seriesList[0] || "";
+    MR.renderPrimaryOverlayBar?.();
+    MR.updateSplitButton?.();
     selectSeries(nextSeries, preserveBookTitles);
   }
 
@@ -721,15 +732,14 @@
     $("mapSwitch").hidden = MR.shelfItems.length < 2;
     if (MR.shelfItems.length >= 2) {
       $("mapCount").textContent = String(MR.shelfItems.length);
-      const hasBothTiers = new Set(MR.shelfItems.map(sheetTierOf)).size > 1;
-      const ordered = hasBothTiers
-        ? [...MR.shelfItems.filter((w) => sheetTierOf(w) === "canonical"), ...MR.shelfItems.filter((w) => sheetTierOf(w) === "speculative")]
-        : MR.shelfItems;
+      const ordered = [...MR.shelfItems].sort((a, b) => (TIER_ORDER[sheetTierOf(a)] || 9) - (TIER_ORDER[sheetTierOf(b)] || 9));
       MR.shelfItems = ordered;
+      MR.buildShelfCrossIndex?.(MR.shelfItems);
+      const tierCount = new Set(MR.shelfItems.map(sheetTierOf)).size;
       let lastTier = null;
       for (const w of MR.shelfItems) {
         const tier = sheetTierOf(w);
-        if (hasBothTiers && tier !== lastTier) {
+        if (tierCount > 1 && tier !== lastTier) {
           if (lastTier !== null) {
             const sep = document.createElement("span");
             sep.className = "sheet-tier-sep";
@@ -739,7 +749,7 @@
           const heading = document.createElement("div");
           heading.className = "sheet-tier-heading";
           heading.setAttribute("role", "presentation");
-          heading.textContent = tier === "canonical" ? "Canonical Maps & Tracking" : "Speculative & Interpretive Studies";
+          heading.textContent = TIER_HEADINGS[tier] || "Canonical Atlas";
           mapTabs.append(heading);
           lastTier = tier;
         }

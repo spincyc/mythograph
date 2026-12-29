@@ -691,8 +691,13 @@ function checkSheets(g, stands, opts, report) {
     const map = JSON.parse(fs.readFileSync(path.join(dir, "map.json"), "utf8"));
     if (map.id !== id) report.fail(`data/${id}/map.json: calls itself ${map.id}`);
     const sheetMeta = g.sheets[id];
-    if (sheetMeta.tier === "canonical" && ((sheetMeta.scope?.epistemic_thread_ids?.length || 0) > 0 || (sheetMeta.scope?.hypothesis_ids?.length || 0) > 0)) {
-      report.fail(`sheets/${id}.json: tier is "canonical" but scope includes epistemic_thread_ids or hypothesis_ids; move speculative threads to a "speculative" sheet`);
+    if (sheetMeta.tier === "speculative") {
+      report.fail(`sheets/${id}.json: tier "speculative" is disallowed; speculative visuals are not admitted`);
+    }
+    if ((sheetMeta.scope?.epistemic_thread_ids?.length || 0) > 0 || (sheetMeta.scope?.hypothesis_ids?.length || 0) > 0) {
+      const msg = `sheets/${id}.json: admitted visual sheets may not scope epistemic_thread_ids or hypothesis_ids; keep them strictly archival in structures.json`;
+      if (sheetMeta.tier || sheetMeta.canon_only) report.fail(msg);
+      else report.warn(msg);
     }
     report.counts.sheets++;
     const captions = Object.values(g.sheets[id].wording?.captions || {}).map(flat);

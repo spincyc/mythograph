@@ -531,6 +531,7 @@ function generate(outBase) {
   const mapDoc = {
     version: 1,
     standard: 3,
+    tier: sheet.tier || "atlas",
     id: SHEET_ID,
     name: sheet.name,
     title: sheet.title,

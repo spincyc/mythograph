@@ -22,12 +22,12 @@ A file holds the `sheet` and its `rounds`, oldest first. Each round has these fi
 | `judge` | Who judged. No one judges a picture of a sheet twice, and no one judges a sheet they made. Case, spaces, signs and numbers do not make a new name: “Ada 2” is “Ada” |
 | `scores` | `composition`, `craft`, `legibility` and `insight`, each out of 10 |
 | `faults` | Each has `what`, `where` and `misleads`: true when it tells the reader something that is not so, and false when it does not |
-| `captions` | Only where captions tell of events. `--blank` prints each beside what its record says. Write `true` or `false` after reading both |
+| `captions` | Only where a plate carries event captions (reference base maps and clean architectural cutaways may carry none). `--blank` prints each beside what its record says. Write `true` or `false` after reading both |
 | `answered` | Only after a return. What became of each fault of the round before |
 | `verdict` | `accept` or `return` |
 | `return_to` | `draw`, `choose`, `source` or `read`; `null` when accepted |
 
-A sheet is accepted when every score is 7 or more, their mean is 7.5 or more, and no fault misleads. The checker refuses an `accept` below that bar. It also refuses one
+A sheet is accepted when every score is 7 or more, their mean is 7.5 or more, and no fault misleads. The judge evaluates every plate against the unified archival museum-print standard ([docs/briefs/README.md](../docs/briefs/README.md)), the four-tier canonical hierarchy ([docs/briefs/forms.md](../docs/briefs/forms.md)), print/framing legibility across all stock styles (Parchment/Chronicle/Folio/Pedigree, Relief/Blueprint/Survey/Obsidian, and monochrome Ink), and zero speculative visuals. The checker refuses an `accept` below that bar. It also refuses one
 
 - that names no fault, for no picture is without a weakest thing,
 - with a caption that is not true, or a fault that is called false or wrong and is said not to mislead,

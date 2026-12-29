@@ -58,6 +58,7 @@ function buildForest(out) {
   // The title stands on the lid in two lines, and the kit sets those under it too small for a laptop.
   Object.assign(built.places.titles["Under the Roof of the Forest"], { at: [474, 300], size: 34, wrap: 15 });
   for (const [line, y, size] of [["The Coldfire Trilogy", 344, 18], ["C. S. Friedman", 366, 16]]) Object.assign(built.places.titles[line], { at: [474, y], size });
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

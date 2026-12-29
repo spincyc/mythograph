@@ -58,6 +58,7 @@
         reliefImg: reliefBmp,
         display: disp,
         displayOpts: disp,
+        activeOverlays: opts.activeOverlays ?? MR.activeOverlaysFor?.(dataObj) ?? null,
         activeBooks: opts.activeBooks || null,
         dynamicView: opts.dynamicView ?? null,
         dynamicKey: opts.dynamicKey || "",
@@ -72,6 +73,7 @@
         zoomRatio,
         display: disp,
         displayOpts: disp,
+        activeOverlays: opts.activeOverlays ?? MR.activeOverlaysFor?.(dataObj) ?? null,
         activeBooks: opts.activeBooks || null,
         dynamicView: opts.dynamicView ?? null,
         dynamicKey: opts.dynamicKey || "",
@@ -359,7 +361,8 @@
         : "";
     const diagLblMask =
       chart === "diagram" ? (MR.displayOpts.settlements ? 2 : 0) | (MR.displayOpts.titles ? 1 : 0) : "";
-    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask, dynKey].join("|");
+    const ovMask = MR.overlayMaskFor?.(MR.data) || "";
+    return [MR.data.id, MR.style, MR.displayBaseMask(), relTier, plateW, bookKey, diagLblMask, dynKey, ovMask].join("|");
   }
 
   function getBasePlateCanvas() {
@@ -593,6 +596,12 @@
     const dynView = isDyn ? MR.dynamicView : null;
     const dynGeom = isDyn ? getCurrentGeom() : null;
     const activeHit = MR.hoveredHit || MR.selectedDiagHit;
+    const zoomRatio = Math.max(1, MR.scale / Math.max(1e-4, MR.fitted));
+    const hvx0 = clamp(-MR.x / MR.scale, 0, world[2]);
+    const hvy0 = clamp(-MR.y / MR.scale, 0, world[3]);
+    const hvx1 = clamp((MR.viewW - MR.x) / MR.scale, 0, world[2]);
+    const hvy1 = clamp((MR.viewH - MR.y) / MR.scale, 0, world[3]);
+    const hoverViewBox = [hvx0, hvy0, Math.max(1, hvx1 - hvx0), Math.max(1, hvy1 - hvy0)];
     hoverFn(
       MR.dom.hoverCanvas,
       c,
@@ -610,6 +619,9 @@
         geom: dynGeom,
         dynamicView: dynView,
         dynamicOverlay: isDyn && MR.hasActiveDynamicOverlay?.() ? { geom: dynGeom, dynamicView: dynView } : null,
+        peerHighlights: MR.primaryPeerHighlights || null,
+        viewBox: hoverViewBox,
+        zoomRatio,
       },
     );
 
@@ -835,6 +847,23 @@
     if (MR.lastLabelLayout) {
       renderer.drawLabelsLayer(octx, c, MR.lastLabelLayout, viewBox, labelScale, null, null, !!MR.data.geography?.survey);
     }
+    if (MR.data.geography?.chart === "timeline" && typeof renderer.drawTimelineLOD === "function") {
+      const tlGeom = getCurrentGeom();
+      const lodBox = [viewBox[0], viewBox[1], Math.max(1, viewBox[2] - viewBox[0]), Math.max(1, viewBox[3] - viewBox[1])];
+      const lodBase = MR.viewW < 640 ? Math.max(MR.fitted, (MR.viewH - 24) / world[3]) : MR.fitted;
+      const lodZoom = Math.max(1, MR.scale / Math.max(1e-4, lodBase));
+      const focusIds = [MR.hoveredHit?.event?.id, MR.selectedDiagHit?.event?.id].filter(Boolean);
+      const stats = renderer.drawTimelineLOD(octx, c, MR.data, tlGeom, lodBox, {
+        zoomRatio: lodZoom,
+        activeBooks: activeTimelineBookSet(),
+        displayOpts: MR.displayOpts,
+        focusEventIds: focusIds.length ? new Set(focusIds) : null,
+      });
+      if (stats && tlGeom?.lodEvents?.length) {
+        const pct = Math.round((100 * MR.scale) / MR.fitted) + "%";
+        $("percent").value = `${pct} · ${stats.visibleTotal}/${stats.allTotal}`;
+      }
+    }
     if (MR.displayOpts.routes && MR.usesJourneyOverlay() && MR.lastJourneyLayout) {
       // On a map only the little pictures light up. The road itself is still the reader's to draw.
       const g = MR.data.geography, painted = new Set(["elevation", "timeline", "genealogy"].includes(g?.chart) ? g.owners : []);
@@ -907,7 +936,9 @@
     MR.x = clamp(MR.x, Math.min(drawerInsetLeft(), MR.viewW * 0.22 - width), MR.viewW * 0.85);
     MR.y = clamp(MR.y, Math.min(0, MR.viewH * 0.22 - height), MR.viewH * 0.82);
 
-    $("percent").value = Math.round((100 * MR.scale) / MR.fitted) + "%";
+    const tlStats = MR.data.geography?.chart === "timeline" ? MR.lastGeom?._liveLodStats : null;
+    const pctStr = Math.round((100 * MR.scale) / MR.fitted) + "%";
+    $("percent").value = tlStats && MR.lastGeom?.lodEvents?.length ? `${pctStr} · ${tlStats.visibleTotal}/${tlStats.allTotal}` : pctStr;
 
     const c = MR.data.styles[MR.style];
     const wantsRelief = !!(c.usesRelief && MR.displayOpts.terrain && (MR.data.relief || MR.data._reliefUrl));
@@ -921,7 +952,7 @@
       const relY = MR.y - MR.rendered.y * relS;
       if (withinOverscan(relX, relY, relS)) {
         MR.dom.cameraLayer.style.transform = `translate3d(${relX.toFixed(2)}px, ${relY.toFixed(2)}px, 0) scale(${relS.toFixed(5)})`;
-        if (MR.hoveredHit || MR.selectedDiagHit || MR.hoveredRouteIdx >= 0 || MR.hasActiveDynamicOverlay?.()) drawHover();
+        if (MR.hoveredHit || MR.selectedDiagHit || MR.hoveredRouteIdx >= 0 || MR.hasActiveDynamicOverlay?.() || MR.primaryPeerHighlights) drawHover();
         queueSettledPasses(false);
         return;
       }
@@ -1269,7 +1300,10 @@
     const nextKey = hitKey(hit);
     MR.hoveredHit = hit;
     updateTooltip(p.x, p.y, hit, nextKey);
-    if (prevKey !== nextKey) drawHover();
+    if (prevKey !== nextKey) {
+      drawHover();
+      MR.onPrimaryHoverChange?.(hit);
+    }
   }
 
   // DPR change monitoring
@@ -1350,6 +1384,7 @@
         MR.lastTooltipKey = "";
         view.classList.remove("pointer");
         drawHover();
+        MR.onPrimaryHoverChange?.(null);
       }
     };
 
@@ -1369,6 +1404,7 @@
             if (!handledExclusively) {
               MR.selectedDiagHit = hit;
               drawHover();
+              MR.onPrimarySelectChange?.(hit);
               MR.openDiagramCallout?.(hit);
             }
             return true;
@@ -1377,6 +1413,7 @@
           if (MR.selectedDiagHit) {
             MR.selectedDiagHit = null;
             drawHover();
+            MR.onPrimarySelectChange?.(null);
             MR.syncDynamicUrlHash({ preserveView: true });
           }
           if (MR.tap.hit?.kind === "stop") {
@@ -1388,7 +1425,10 @@
             MR.renderFollow();
             MR.renderNotes();
           } else if (["settlement", "detail", "title"].includes(MR.tap.hit?.kind)) {
+            MR.onPrimarySelectChange?.(MR.tap.hit);
             MR.openPlace((MR.tap.hit.settlement || MR.tap.hit.detail || MR.tap.hit.title).name, { move: false });
+          } else {
+            MR.onPrimarySelectChange?.(null);
           }
         }
       }
@@ -1506,5 +1546,21 @@
   MR.clampBoxToWorldAndPanel = clampBoxToWorldAndPanel;
   MR.onDprChange = onDprChange;
   MR.watchDevicePixelRatio = watchDevicePixelRatio;
+  MR.renderPlateToCanvas = renderPlateToCanvas;
+  MR.setPrimaryPeerHighlights = function setPrimaryPeerHighlights(peer) {
+    MR.primaryPeerHighlights = peer || null;
+    drawHover();
+  };
+  MR.panToWorldPoint = function panToWorldPoint(wx, wy) {
+    if (!MR.data) return;
+    const sx = MR.x + wx * MR.scale;
+    const sy = MR.y + wy * MR.scale;
+    const left = drawerInsetLeft() + 60;
+    if (sx >= left && sx <= MR.viewW - 60 && sy >= 60 && sy <= MR.viewH - 60) return;
+    const tx = (MR.viewW + drawerInsetLeft()) / 2 - wx * MR.scale;
+    const ty = MR.viewH / 2 - wy * MR.scale;
+    MR.anim = { t0: performance.now(), dur: 260, x0: MR.x, y0: MR.y, s0: MR.scale, x1: tx, y1: ty, s1: MR.scale };
+    schedule();
+  };
   MR.bindViewportEvents = bindViewportEvents;
 })(_MR);

@@ -1,6 +1,6 @@
 # Twelve traditions across editions and performances
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **13 readings** · Proposed designs · Spoilers throughout
 

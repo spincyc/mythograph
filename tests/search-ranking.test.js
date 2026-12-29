@@ -70,8 +70,8 @@ test("exact people, places and works lead the full index and Saul precedes Paul'
     ["Titus Groan", "Person", "gormenghast-genealogy"],
     ["Finis Africae", "Visit", "name-of-the-rose"],
     ["Ithaca", "Detail", "aeneid"],
-    ["Gormenghast", "Collection", "gormenghast"],
-    ["Titus Alone", "Book", "gormenghast"],
+    ["Gormenghast", "Collection", "gormenghast-timeline"],
+    ["Titus Alone", "Book", "gormenghast-timeline"],
   ]) {
     const [top] = await lookup(name);
     assert.deepEqual([top.label, top.type, top.item.id], [name, type, sheet], name);

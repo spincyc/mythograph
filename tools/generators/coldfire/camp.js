@@ -54,6 +54,7 @@ function buildCamp(out) {
   // The title stands at the outer side, where a phone opens, and the kit sets the lines under it too small for a laptop.
   Object.assign(built.places.titles["A Ring of Lamps"], { at: [1204, 86], size: 42, wrap: 9 });
   for (const [line, y, size] of [["The Coldfire Trilogy", 148, 19], ["C. S. Friedman", 173, 17]]) Object.assign(built.places.titles[line], { at: [1204, y], size });
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

@@ -262,8 +262,12 @@
           exportData.geography?.standard === 3 && selected.length
             ? trips.lit(selected, MR.activeRoute, partial ? MR.current : -1)
             : [];
+        const exportOverlays = MR.activeOverlaysFor?.(exportData) ? { ...MR.activeOverlaysFor(exportData) } : null;
+        const viewZoom = mode === "view" ? Math.max(1, Math.min(world[2] / Math.max(1, box[2]), world[3] / Math.max(1, box[3]))) : 1;
         const plateOpts = {
           displayOpts,
+          ...(exportOverlays ? { activeOverlays: exportOverlays } : {}),
+          ...(mode === "view" ? { zoomRatio: viewZoom, viewBox: box } : {}),
           activeBooks: exportActiveBooks,
           dynamicView: exportDynamicView,
           dynamicKey: exportDynamicKey,

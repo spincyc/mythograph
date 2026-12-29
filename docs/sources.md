@@ -38,10 +38,10 @@ Use `--facts` while a group has no sheets yet, or while they are being drawn.
 6. **Leave a plain way plain.** A connection between two visits needs no note, because the visits prove it. Add a note only for something the visits do not say, and then give `refs` and a `locator`. A break always needs a note.
 7. **Say how sure it is.** `certainty` is `canonical`, `inferred`, `disputed` or `false-belief`. When one person’s word is the only support, add that person as `witness`.
 8. **Say why someone is named at an event.** Leave `role` out for a person who is there. Use `subject` for someone talked about, `teller` for the one who tells it, `descendant` for a later relative, `mentioned` for someone only named, and `voice` for someone who speaks from elsewhere, as by telephone or in a dream. A timeline puts only those who are there on stage. `entity_ids` of the scene holds the same people.
-9. **Give a scene its main place.** A scene has `place_ids`, or a `no_place` with the reason. If it has more than one place, `place_id` is where it mainly happens. Its event takes over both.
+9. **Give a scene its main place.** A scene has `place_ids`, or a `no_place` with the reason. If it has more than one place, `place_id` is where it mainly happens. Its event takes over both, giving Tier 1 timelines 100% `place_ids[]` linkage to Tier 2 maps in side-by-side reader view.
 10. **Keep change by volume.** What is true of a person only in one volume goes in `volume_states`, with a citation from that volume.
-11. **Keep research apart.** It goes in `research.json` with its own source. It never replaces what the book says.
-12. **Keep settings in the sheet file.** Short labels, tiers and the wording of a key belong to one sheet, not to the facts. Texts that only one sheet uses are in its `wording`.
+11. **Keep research and textual doubts apart.** Outside research goes in `research.json` with its own source and never replaces what the book says. Textual doubts, riddles, `epistemic_threads`, and `hypotheses` remain strictly archival inside `structures.json` and may not be scoped onto admitted visual sheets (`tier: "speculative"` is disallowed).
+12. **Keep settings in the sheet file.** Short labels, tiers (`timeline`, `atlas`, `relations`, `structure`), and the wording of a key belong to one sheet, not to the facts. Texts that only one sheet uses are in its `wording`.
 
 A road on a map has a `basis`. `text` means the book uses the name. `real` means the road is real and the book does not name it. `editor` means the label was made for the map.
 
@@ -96,7 +96,7 @@ unit: unit label also? title cite_id pages? kind?
     # cite_id: The citation that stands for this unit.
     # pages: First and last page.
 sheet: sheet_id chart name file archetype? tier?
-    # tier: canonical: non-speculative base maps and straightforward canon tracking (always first); speculative: interpretive, riddle, hypothesis, or thematic visuals (always after).
+    # tier: Four-tier canonical hierarchy: timeline (Tier 1, always first), atlas (Tier 2), relations (Tier 3), structure (Tier 4), plus transitional legacy canonical; speculative visuals are disallowed.
 revision: date summary
 
 citations.json: version sources
@@ -211,7 +211,7 @@ sheet.json: version sheet_id group title name subtitle? kind? former? kicker? au
     # kind: One word for the tab, such as Family, where the way it is drawn says another.
     # former: The volumes before the sheet was drawn again, in their old order. Old shared links count on it.
     # idea: The one thing the sheet should teach, in a sentence.
-    # canon_only: When true, drawing engines filter to certainty=canonical facts only and omit hypotheses/epistemic threads.
+    # canon_only: When true (enforced unconditionally on standard-3 sheets), drawing engines filter to canonical facts only and omit hypotheses and epistemic threads.
     # character_groups: Per-character-group route collections shown on or split from the canonical map.
 scope: calendar_seam_ids? connection_ids? custody_chain_ids? detail_place_ids? entity_ids?
     epistemic_thread_ids? era_ids? estimate_place_ids? event_ids? event_link_ids?
@@ -252,8 +252,8 @@ These are never typed in, so they cannot go stale. All are in [`tools/kit/source
 | --- | --- |
 | `loadSourceGroup(group)` | Every file, with an index for each kind of record in `byId`. |
 | `unitCoverage(g)` | For each chapter, which files cite it. |
-| `sliceSource(g, { work_ids, canonicalOnly })` | The part of a group resting on those volumes; with `canonicalOnly: true`, strips speculative layers (`epistemic_threads`, `hypotheses`) and non-canonical records (`inferred`, `disputed`, `false-belief`) for non-speculative maps. |
-| `groupItineraries(g, { work_ids, canonicalOnly })` | Groups itineraries by individual character (`byCharacter`) and by character group (`byGroup`, via `group_id` / `group_label`) for per-character-group maps. |
+| `sliceSource(g, { work_ids, canonicalOnly })` | The part of a group resting on those volumes; with `canonicalOnly: true`, strips archival non-visual layers (`epistemic_threads`, `hypotheses`) and non-canonical records (`inferred`, `disputed`, `false-belief`) for canonical visual sheets. |
+| `groupItineraries(g, { work_ids, canonicalOnly })` | Groups itineraries by individual character (`byCharacter`) and by character group (`byGroup`, via `group_id` / `group_label`) for Tier 2 dynamic route layering. |
 | `toldOf(g, record)` | `{ from, through }`: [where the book tells a record](#where-a-thing-is-told). |
 | `sheetBooks(g, sheetId)`, `sheetTours(g, sheetId)` | The journeys and tours one sheet draws. |
 | `sheetWords(g, sheetId)` | `say(key)` and `road(id)`: a sheet’s captions and road names. |
@@ -342,8 +342,8 @@ node tools/export-research.js --group coldfire --mode canonical --out .scratch/c
 node tools/export-research.js --group coldfire --mode full --out .scratch/coldfire-full.json
 ```
 
-- `--mode canonical` emits strictly non-speculative canon-tracking data (`geography`, `entities`, `scenes`, `itineraries`, `routes_by_character`, `routes_by_group`, `chronology`, `custody_chains`) with `epistemic_threads`, `hypotheses`, and non-canonical certainty records excluded.
-- `--mode full` adds `interpretive_layer` (`epistemic_threads`, `hypotheses`, non-canonical claims, and `research.json`) as a separate top-level object so speculative visuals never contaminate the canonical map layer.
+- `--mode canonical` emits strictly non-speculative canon-tracking data (`geography`, `entities`, `scenes`, `itineraries`, `routes_by_character`, `routes_by_group`, `chronology`, `custody_chains`, `systems_and_motifs`, `items`) and four-tier canonical sheets (`timeline`, `atlas`, `relations`, `structure`), excluding `epistemic_threads`, `hypotheses`, and non-canonical certainty records.
+- `--mode full` adds `archival_research` (`visual_admitted: false`: `epistemic_threads`, `hypotheses`, non-canonical claims, and `research.json`) as a strictly non-visual top-level archive so speculative records never enter visual sheets.
 
 ## Older groups
 

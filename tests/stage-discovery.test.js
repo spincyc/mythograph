@@ -128,20 +128,20 @@ test("deriveTaxonomy and deriveTours track live worlds dynamically when sheets a
       geography: { chart: "land" },
     },
     {
-      id: "solar-cycle-epistemic",
+      id: "solar-cycle-timeline",
       title: "The Solar Cycle",
       category: "Science fiction",
-      geography: { chart: "diagram", archetype: "epistemic" },
+      geography: { chart: "timeline", archetype: "bands" },
     },
   ];
   const tax = deriveTaxonomy(subset);
   assert.equal(tax.collections.length, 1);
   assert.equal(tax.collections[0].id, "solar-cycle");
   assert.equal(tax.collections[0].worldId, "urth");
-  assert.deepEqual(tax.collections[0].visualForms, ["diagram", "epistemic", "land"]);
-  assert.deepEqual(tax.vocabulary.visualForms, ["diagram", "epistemic", "land"]);
+  assert.deepEqual(tax.collections[0].visualForms, ["bands", "land", "timeline"]);
+  assert.deepEqual(tax.vocabulary.visualForms, ["bands", "land", "timeline"]);
   assert.deepEqual(tax.heritageLinks, []);
 
   const tours = deriveTours(subset);
-  assert.ok(tours.tours.every((tour) => tour.stops.every((s) => s.kind === "bible" || ["urth", "solar-cycle-epistemic"].includes(s.worldId))));
+  assert.ok(tours.tours.every((tour) => tour.stops.every((s) => s.kind === "bible" || ["urth", "solar-cycle-timeline"].includes(s.worldId))));
 });

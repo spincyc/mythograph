@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Clean-slate Cold-Room pure visual renderer orchestrator for The Solar Cycle (12 sheets).
+// Clean-slate Cold-Room pure visual renderer orchestrator for The Solar Cycle (9 canonical sheets).
 // Reads 100% of literary facts from sources/solar-cycle/ via tools/kit/source.js.
 // Usage:
 //   node tools/generators/solar-cycle.js                     # writes to data/<sheet>/
@@ -9,18 +9,15 @@
 
 const { outBase } = require("../kit/source");
 const MODULES = [
+  ["solar-cycle-timeline", "./solar-cycle/timeline"],
   ["urth", "./solar-cycle/urth"],
   ["solar-blue-green", "./solar-cycle/blue-green"],
   ["solar-whorl", "./solar-cycle/whorl"],
   ["solar-nessus", "./solar-cycle/nessus"],
   ["solar-viron", "./solar-cycle/viron"],
-  ["solar-cycle-timeline", "./solar-cycle/timeline"],
-  ["solar-cycle-genealogy", "./solar-cycle/genealogy"],
   ["solar-house-absolute", "./solar-cycle/house-absolute"],
   ["solar-tzadkiel-ship", "./solar-cycle/tzadkiel-ship"],
-  ["solar-cycle-epistemic", "./solar-cycle/epistemic"],
-  ["solar-new-sun-loops", "./solar-cycle/new-sun-loops"],
-  ["solar-whorl-pantheon", "./solar-cycle/whorl-pantheon"],
+  ["solar-cycle-genealogy", "./solar-cycle/genealogy"],
 ];
 
 function main(out) {

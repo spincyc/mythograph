@@ -47,6 +47,7 @@ function buildPhase(out) {
   // The four powers are names and not captions, and the title stands in the dark rock beside the leap.
   for (const id of ["fae-solar", "fae-earth", "fae-tidal", "fae-dark"]) set(group.byId.items.get(id).name, { kind: "region", size: { "fae-earth": 28, "fae-dark": 26 }[id] || 23 });
   set("One Street, from Noon to True Night", { at: [396, 830], wrap: 13 }); set("The Coldfire Trilogy", { at: [396, 914], size: 19 }); set("C. S. Friedman", { at: [396, 938], size: 18 }); set("Positions are estimated", { at: [770, 940], size: 16 });
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

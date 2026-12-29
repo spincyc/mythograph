@@ -224,6 +224,7 @@
         MR.lastGeomKey = MR.lastLabelKey = MR.lastJourneyKey = "";
         MR.lastLabelLayout = null;
         MR.rendered.valid = false;
+        MR.clearSplitCaches?.();
         if (!MR.dom.main.hidden && MR.data) MR.schedule(true);
       };
       const faces = Promise.all(['italic 600 12px Cartographer', '700 12px Cartographer'].map(face => fonts.load(face))).then(repaint, () => {});
@@ -507,6 +508,13 @@
       if (cam && !restore) {
         MR._initialCam = cam;
         MR.applyCameraView?.(cam);
+      }
+      if (params.with) {
+        MR.openSplit?.(params.with, { preservePrimaryCam: Boolean(cam || selectors.length || visit || place), fromHash: true });
+      } else if (MR.splitActive && fromHash) {
+        MR.closeSplit?.({ fromHash: true });
+      } else if (!same && MR.splitActive && MR.splitSheetId === worldId) {
+        MR.updateSplitButton?.();
       }
       configure?.(target);
       if (!same && !hasParams && !restore) MR.openOnPhone?.();

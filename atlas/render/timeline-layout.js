@@ -2212,11 +2212,14 @@ const AtlasTimelineLayout = ((base) => {
     const ak = archetypeKey(geo);
     // A painted course has one order only.
     if (isPlaced(geo)) return [canonicalDefaultProjection(geo)];
-    if (ak === "warp:narrative") return ["curve-2d", "story", "reading"];
-    if (ak === "warp:dilation") return ["dual", "clock-a", "clock-b", "reading"];
-    if (ak === "clock") return ["clock-strip", "clock-dial", "unrolled", "reading"];
-    if (ak === "cycle") return ["calendar-worlds", "causal-loop", "reading"];
-    return ["story", "reading"];
+    let base;
+    if (ak === "warp:narrative") base = ["curve-2d", "story", "reading"];
+    else if (ak === "warp:dilation") base = ["dual", "clock-a", "clock-b", "reading"];
+    else if (ak === "clock") base = ["clock-strip", "clock-dial", "unrolled", "reading"];
+    else if (ak === "cycle") base = geo.standard === 3 ? ["calendar-worlds", "causal-loop", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["calendar-worlds", "causal-loop", "reading"];
+    else base = geo.standard === 3 ? ["story", "calendar-worlds", "reading", "reading-2d", "theaters", "volumes", "characters"] : ["story", "reading"];
+    const extra = Array.isArray(geo.dynamic?.projections) ? geo.dynamic.projections : [];
+    return [...new Set([...base, ...extra])];
   }
 
   function normalizeProjectionId(geo, rawProj) {
@@ -2254,9 +2257,15 @@ const AtlasTimelineLayout = ((base) => {
 
   function projectionDescriptor(geo, id) {
     const ak = archetypeKey(geo);
+    const custom = geo.dynamic?.projectionLabels?.[id];
+    if (custom) return { id, label: custom, shortLabel: custom };
     if (id === "curve-2d") return { id, label: "2D Curve", shortLabel: "2D Curve" };
     if (id === "story") return { id, label: ak === "warp:narrative" ? "Story Order" : "Story Time", shortLabel: "Story" };
     if (id === "reading") return { id, label: "Reading Order", shortLabel: "Reading" };
+    if (id === "reading-2d") return { id, label: "Story × Reading", shortLabel: "Story × Reading" };
+    if (id === "theaters") return { id, label: "By Theater", shortLabel: "Theater" };
+    if (id === "volumes") return { id, label: "By Volume", shortLabel: "Volumes" };
+    if (id === "characters") return { id, label: "By Character", shortLabel: "Characters" };
     if (id === "dual") return { id, label: "Dual Clocks", shortLabel: "Dual" };
     if (id === "clock-a") {
       const aLbl = geo.warp?.axisA?.shortLabel || shortAxisTitle(geo.warp?.axisA?.label, "Clock A");
@@ -2720,7 +2729,7 @@ const AtlasTimelineLayout = ((base) => {
       projections.push(desc);
     }
     if (!seenP.has(defaultProjection)) projections.unshift(projectionDescriptor(geo, defaultProjection));
-    if (!seenP.has("reading") && !isPlaced(geo)) projections.push(projectionDescriptor(geo, "reading"));
+    if (!seenP.has("reading") && !seenP.has("reading-2d") && !isPlaced(geo)) projections.push(projectionDescriptor(geo, "reading"));
 
     // Actors (from geo.dynamic.actors + braid ribbons + event/span actors[])
     const actorMap = new Map();
@@ -7421,7 +7430,7 @@ const AtlasTimelineLayout = ((base) => {
     const alt = ev.tAlt !== undefined && ev.tAlt >= Math.min(col.t0, col.t1) && ev.tAlt <= Math.max(col.t0, col.t1) ? columnX(col, ev.tAlt) : null;
     const lo = Math.min(x, alt ?? x), hi = Math.max(x, alt ?? x);
     const gap = ev.cluster ? 13 : ev.major ? 12 : 9;
-    const room = { right: col.x1 - hi - gap, left: lo - gap - col.x0, under: col.x1 - col.x0 };
+    const room = { right: col.x1 - hi - gap, left: lo - gap - col.x0, under: Math.max(0, col.x1 - col.x0 - 10) };
     let best = null;
     for (const side of ["right", "left", "under"]) {
       const w = Math.min(room[side], 230);
@@ -7440,7 +7449,7 @@ const AtlasTimelineLayout = ((base) => {
     const w = best.beside ? nameW + 7 + dateW : Math.max(nameW, dateW);
     const drop = best.side === "under" ? (ev.major ? 15 : 12) : 0;
     const h = best.lines.length * lineH + (best.beside ? 0 : best.dates.length * dateH) + drop;
-    const x0 = best.side === "right" ? hi + gap : best.side === "left" ? lo - gap - w : clamp(x - 8, col.x0, col.x1 - w);
+    const x0 = best.side === "right" ? hi + gap : best.side === "left" ? lo - gap - w : clamp(x - 8, col.x0 + 5, Math.max(col.x0 + 5, col.x1 - 5 - w));
     return { ...best, later: later ? written : null, size, lineH, dateH, nameW, dateW, w, h, x, alt, lo, hi, drop, x0, x1: x0 + w };
   }
 
@@ -7514,6 +7523,10 @@ const AtlasTimelineLayout = ((base) => {
     const fake = { cluster: true, name: words, date: dates, t: (first.t + last.t) / 2 };
     let label = eventLabel(fake, col);
     if (!label) label = eventLabel({ ...fake, date: "" }, col);
+    if (!label) {
+      const side = x < (col.x0 + col.x1) / 2 ? "right" : "left";
+      label = { x, side, x0: round(x - 14), x1: round(x + 14), lo: x, hi: x, h: 20, lines: [words], size: REST_TYPE, lineH: REST_TYPE + 1.5, dateLines: [] };
+    }
     const free = emptySide(label, col), linked = cluster.events.some((e) => e._linked);
     return { kind: "mark", cluster, label, free, x, h: Math.max(20, label.h), a: linked && free === "left" ? col.x0 - 1 : Math.min(label.x0, x - 9), b: linked && free === "right" ? col.x1 + 1 : Math.max(label.x1, x + 9) };
   }
@@ -7611,10 +7624,18 @@ const AtlasTimelineLayout = ((base) => {
       const look = LINK_LOOK[kind];
       return { id: "link:" + kind, kinds: ["link:" + kind], label: names[kind] || look.name, wide: 28, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 23)}`, stroke: look.ink, width: look.width + 0.2, dash: look.dash }, { d: arrowHead([x + 28, y], 0), fill: look.ink }] };
     };
-    for (const kind of Object.keys(EVENT_NAMES)) if (events.some((e) => (e.kind || "milestone") === kind && !e._cluster)) out.push(mark(kind));
+    for (const kind of Object.keys(EVENT_NAMES)) {
+      if (events.some((e) => (e.kind || "milestone") === kind && !e._cluster)) {
+        out.push(mark(kind));
+        if (kind === "milestone" && events.some((e) => e.major && (e.kind || "milestone") === "milestone" && !e._cluster)) {
+          out.push({ id: "event:major", kinds: ["event:major"], label: names.major || "Turning point", wide: 15, draw: (x, y) => [{ d: discPath(x + 7.5, y, 4.4), fill: "pen" }, { d: discPath(x + 7.5, y, 6.8), stroke: "pen", width: 0.85 }] });
+        }
+      }
+    }
     if (events.some((e) => e.tAlt !== undefined)) out.push({ id: "event:contested", kinds: ["event:contested"], label: "Another date given", wide: 10, draw: (x, y) => [{ d: discPath(x + 5, y, 3.6), fill: "paper", stroke: "pen", width: 0.9, dash: [1.5, 1.5] }] });
     if (clusters.length) out.push({ id: "cluster", kinds: ["cluster"], label: "Several events, named above", wide: 16, draw: (x, y) => [{ d: discPath(x + 8, y, 8), fill: "paper", stroke: "pen", width: 1 }, { text: "1", x: round(x + 8), y: y + 3.8, size: REST_TYPE, ink: "accent" }] });
     if (spans.length) out.push({ id: "span", kinds: ["span"], label: names.span || "How long it lasts", wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 24)}`, stroke: "trim", width: 2.6 }, { d: `M${round(x)} ${y - 4}V${y + 4}M${round(x + 24)} ${y - 4}V${y + 4}`, stroke: "trim", width: 0.8 }] });
+    if (geo._hasLodDetails) out.push({ id: "lod:rug", kinds: ["lod:rug"], label: names.lod || "Chapter & scene cadence", wide: 20, draw: (x, y) => [{ d: `M${round(x)} ${y + 3}H${round(x + 20)}M${round(x + 3)} ${y + 3}V${y - 2}M${round(x + 8)} ${y + 3}V${y - 4}M${round(x + 12)} ${y + 3}V${y - 2}M${round(x + 17)} ${y + 3}V${y - 3}`, stroke: "axis", width: 0.8, op: 0.7 }] });
     for (const kind of Object.keys(LINK_LOOK)) {
       if (!links.some((l) => l.kind === kind)) continue;
       const entry = line(kind), same = out.find((e) => e.label === entry.label);
@@ -7664,6 +7685,18 @@ const AtlasTimelineLayout = ((base) => {
       ink.line("axis", `M${c.x0} ${y}H${c.x1}`, "axis", 1.1);
       ink.line("axis", `M${c.x0} ${y + 2.4}H${c.x1}`, "axis", 0.4);
       const rug = (list, len) => list.map((e) => `M${columnX(c, e.t)} ${round(y)}V${round(y - len)}`).join("");
+      const detail = (c.detailItems || []);
+      if (detail.length) {
+        const seenX = new Set();
+        let dPath = "";
+        for (const e of detail) {
+          const rx = Math.round(columnX(c, e.t) * 0.67) / 0.67;
+          if (seenX.has(rx)) continue;
+          seenX.add(rx);
+          dPath += `M${round(rx)} ${round(y)}V${round(y - 3)}`;
+        }
+        if (dPath) ink.line("axis", dPath, "axis", 0.45, { op: 0.35 });
+      }
       const major = c.items.filter((e) => e.major), minor = c.items.filter((e) => !e.major);
       if (minor.length) ink.line("axis", rug(minor, 4), "axis", 0.6);
       if (major.length) ink.line("axis", rug(major, 8), "axis", 1);
@@ -7723,31 +7756,61 @@ const AtlasTimelineLayout = ((base) => {
     return { entries, rows, index, h: rows.length * 17 + (index.length ? index.length * 14 + 6 : 0) + 6 };
   };
 
-  // ── Chronicle and cycle: bands of time ──
+  // ── Chronicle and cycle: bands of time (with semantic-zoom LOD details) ──
   function prepareEngravedBands(geo, view) {
     const ink = engraver();
     const columns = engravedColumns(geo);
     const tracks = geo.tracks?.length ? geo.tracks.map((t, i) => ({ ...t, _idx: i })) : [{ id: "__all__", label: "", _idx: 0 }];
     const trackOf = (item) => tracks.find((t) => t.id === (item.track ?? item.region)) || tracks[0];
-    // An event held back for a closer view is not a major one on this plate.
-    const events = (geo.events || []).map((e, i) => ({ ...e, _origIdx: e._origIdx ?? i, major: Boolean(e.major && !((e.minZoom ?? 1) > 1)) }));
-    for (const ev of events) {
+    // Separate resting 1x museum milestones (minZoom <= 1) from semantic-zoom LOD detail events (minZoom > 1).
+    const allEvents = (geo.events || []).map((e, i) => ({
+      ...e,
+      _origIdx: e._origIdx ?? i,
+      major: Boolean(e.major && !((e.minZoom ?? 1) > 1)),
+      _rawMajor: Boolean(e.major),
+    }));
+    const events = [];
+    const detailEvents = [];
+    for (const ev of allEvents) {
       if (ev.t === undefined) throw Error(`timeline: "${ev.name}" (${ev.id}) needs a time t to be drawn to standard 3`);
       ev._col = columnOf(columns, ev);
       ev._trackObj = trackOf(ev);
-      ev._col.items.push(ev);
+      if ((ev.minZoom ?? 1) > 1) {
+        ev._lodDetail = true;
+        ev._effMinZoom = ev.minZoom;
+        (ev._col.detailItems ||= []).push(ev);
+        detailEvents.push(ev);
+      } else {
+        ev._col.items.push(ev);
+        events.push(ev);
+      }
     }
-    const eventById = new Map(events.map((e) => [e.id, e]));
+    // If every single event in a refitted/filtered view is a detail event, promote them cleanly to resting.
+    if (!events.length && detailEvents.length) {
+      for (const ev of detailEvents) {
+        ev._lodDetail = false;
+        ev._effMinZoom = 1;
+        ev.major = ev._rawMajor;
+        ev._col.items.push(ev);
+        events.push(ev);
+      }
+      for (const col of columns) col.detailItems = [];
+      detailEvents.length = 0;
+    }
+    const eventById = new Map(allEvents.map((e) => [e.id, e]));
+    const restingIds = new Set(events.map((e) => e.id));
     const links = (geo.links || []).map((l, i) => ({ ...l, _idx: l._idx ?? i, fromEv: eventById.get(l.from), toEv: eventById.get(l.to) })).filter((l) => l.fromEv && l.toEv);
-    for (const l of links) if (!((l.minZoom ?? 1) > 1)) l.fromEv._linked = l.toEv._linked = true;
+    const arcs = links.filter((l) => !((l.minZoom ?? 1) > 1) && restingIds.has(l.from) && restingIds.has(l.to));
+    const lodLinks = links.filter((l) => !arcs.includes(l));
+    for (const l of arcs) l.fromEv._linked = l.toEv._linked = true;
     const spans = (geo.spans || []).map((s, i) => ({ ...s, _idx: s._idx ?? i, _trackObj: trackOf(s) }));
+    const geoForKey = detailEvents.length ? { ...geo, _hasLodDetails: true } : geo;
 
     // The head: names of the eras, then a ruler with a stroke for every event.
     const clusters = [];
     const gutters = Array(columns.length + 1).fill(24);
     const ticksOf = (col) => (geo.axis?.ticks || []).filter((t) => t.t !== undefined && t.label !== col.era.dates && (t.segment ? t.segment === col.id : t.t >= col.t0 && t.t <= col.t1));
     const anyTicks = columns.some((c) => ticksOf(c).length > 1);
-    const arcs = links.filter((l) => !((l.minZoom ?? 1) > 1));
     let head, zone, foot, H, need;
 
     const spanPieces = (col) => spans.filter((s) => !((s.minZoom ?? 1) > 1) && s.t0 < col.t1 && s.t1 > col.t0 || (s.t0 === s.t1 && s.t0 >= col.t0 && s.t0 <= col.t1));
@@ -7881,8 +7944,8 @@ const AtlasTimelineLayout = ((base) => {
       head = { top: PAGE.rule + 8, h: setEraNames(columns) };
       head.axis = head.top + head.h + 14;
       const levels = arcLevels(cross);
-      zone = { top: head.axis + (anyTicks ? 18 : 7), h: levels ? levels * 15.5 + 14 : 5 };
-      const entries = keyEntries(geo, { events, links: arcs, spans, clusters });
+      zone = { top: head.axis + (anyTicks ? 18 : 7), h: levels ? levels * 19.5 + 14 : 5 };
+      const entries = keyEntries(geoForKey, { events, links: arcs, spans, clusters });
       clusters.forEach((c, k) => (c.n = k + 1));
       const index = clusters.length ? layIndex(clusters.map((c) => ({ n: c.n, events: c.events, of: ["cluster", c] }))) : [];
       foot = footOf(entries, index);
@@ -7961,12 +8024,12 @@ const AtlasTimelineLayout = ((base) => {
       for (const s of spans) {
         const parts = columns.map((c) => c.cells.flatMap((cell) => cell.spans).find((p) => p.span === s)).filter(Boolean);
         if (!parts.length) continue;
+        parts.forEach((p) => { p.y = round(p.lane.y + p.lane.h - 4.5); });
         const tint = s.tint || s._trackObj.tint || "trim";
         const of = ["span", s];
         let pen = null;
         parts.forEach((p, k) => {
-          const y = round(p.lane.y + p.lane.h - 4.5);
-          p.y = y;
+          const y = p.y;
           if (!pen) pen = penFrom(p.x0, y);
           else {
             const from = parts[k - 1], mid = (from.x1 + p.x0) / 2;
@@ -8009,14 +8072,17 @@ const AtlasTimelineLayout = ((base) => {
         }
         const r = ev.major ? 6 : 4.4, tone = eventInk(ev.kind), of = ["event", ev];
         if (label.alt !== null) {
-          ink.line("events", `M${x} ${y}H${label.alt}`, tone, 0.8, { dash: [1.5, 2.5], of });
-          ink.items.push({ layer: "events", d: discPath(label.alt, y, 3.6), fill: "paper", stroke: tone, width: 0.9, dash: [1.5, 1.5], of });
+          const sameSideLink = ev._linked && ((label.alt < x && item.free === "left") || (label.alt > x && item.free === "right"));
+          const ay = sameSideLink ? round(y + 11) : y;
+          const dAlt = sameSideLink ? `M${x} ${y}Q${round((x + label.alt) / 2)} ${ay} ${label.alt} ${ay}` : `M${x} ${y}H${label.alt}`;
+          ink.line("events", dAlt, tone, 1.05, { dash: [2.0, 2.2], of });
+          ink.items.push({ layer: "events", d: discPath(label.alt, ay, 4.0), fill: "paper", stroke: tone, width: 1.35, dash: [2.2, 1.6], of });
           ev._ghostX = label.alt;
         }
         for (const s of inked(markSign(ev.kind, x, y, r), tone)) ink.items.push({ layer: "events", ...s, of });
         if (ev.major && ev.kind === "milestone") ink.items.push({ layer: "events", d: discPath(x, y, round(r + 2.2)), stroke: tone, width: 0.8, of });
         write({ of });
-        Object.assign(ev, { at: [x, y], _lines: label.lines, _lx: lx, _ly: round(base), _align: anchor, _fontSize: label.size, _lineH: label.lineH, _dateSize: REST_TYPE,
+        Object.assign(ev, { at: [x, y], _lines: label.lines, _dateLines: label.dates, _dateH: label.dateH, _dateBeside: label.beside, _nameW: label.nameW, _lx: lx, _ly: round(base), _align: anchor, _fontSize: label.size, _lineH: label.lineH, _dateSize: REST_TYPE,
           _labelBox: box, _stem: null, _effMinZoom: 1, _free: item.free, _r: r });
       }
     }
@@ -8066,17 +8132,25 @@ const AtlasTimelineLayout = ((base) => {
         list.sort((a, b) => other(a) - other(b));
         list.forEach((e, k) => (e.y = round(e.item.y + (k - (list.length - 1) / 2) * 3.6)));
       }
+      const cross = arcs.filter((l) => !l._local && !l._hidden);
+      // Pre-compute overhead arc levels so concentric nested bends descend outer-to-inner without crossing.
+      arcLevels(cross);
       risers.forEach((list, g) => {
         const left = g ? columns[g - 1].x1 : PAGE.left, right = g < columns.length ? columns[g].x0 : PAGE.right;
         const rank = (r) => (r.side === "right" ? 0 : r.side === "both" ? 1 : 2);
-        list.sort((p, q) => rank(p) - rank(q) || (p.side === "right" ? p.deep - q.deep : q.deep - p.deep) || p.l._idx - q.l._idx);
+        const busOrder = (r) => {
+          if (r.l._local) return 0;
+          const e = r.ends[0], other = r.l._ends.find((o) => o !== e);
+          const goesRight = (other?.gutter ?? g) > g;
+          return (goesRight ? -1 : 1) * ((r.l._level ?? 0) + 1);
+        };
+        list.sort((p, q) => rank(p) - rank(q) || busOrder(p) - busOrder(q) || (p.side === "right" ? p.deep - q.deep : q.deep - p.deep) || p.l._idx - q.l._idx);
         const pitch = Math.min(LINK_PITCH, (right - left - 8) / Math.max(1, list.length));
         list.forEach((r, k) => {
           const x = round((left + right) / 2 + (k - (list.length - 1) / 2) * pitch);
           for (const e of r.ends) e.x = x;
         });
       });
-      const cross = arcs.filter((l) => !l._local && !l._hidden);
       placeArcs(cross, base);
       for (const l of arcs) {
         if (l._hidden) continue;
@@ -8138,30 +8212,436 @@ const AtlasTimelineLayout = ((base) => {
         const middle = (a + b) / 2, spots = [middle];
         for (let off = 8; off < 700; off += 8) spots.push(middle - off, middle + off);
         const at = spots.filter((x) => lo > hi ? x === middle : x >= lo && x <= hi).find((x) => {
-          const box = [x - w / 2 - 3, l._arc.y - size + 1, x + w / 2 + 3, l._arc.y - 1.6];
+          const box = [x - w / 2 - 8, l._arc.y - size - 4, x + w / 2 + 8, l._arc.y + 1];
           return x - w / 2 > PAGE.left && x + w / 2 < PAGE.right && !taken.some((t) => boxesMeet(box, t)) && !list.some((o) => o !== l && lineHitsBox(o.pts, box));
         });
         if (at === undefined) { l._unlabelled = true; continue; }
-        const box = [round(at - w / 2), round(l._arc.y - size + 1), round(at + w / 2), round(l._arc.y - 2)];
+        const box = [round(at - w / 2), round(l._arc.y - size - 1), round(at + w / 2), round(l._arc.y - 3.5)];
         taken.push(box);
         l._labelBox = box;
         l.mid = [round(at), l._arc.y];
-        ink.text("links", words, at, l._arc.y - 3.4, size, { italic: true, ink: (LINK_LOOK[l.kind] || LINK_LOOK.causal).ink, halo: true, of: ["link", l] });
+        ink.text("links", words, at, l._arc.y - 5.2, size, { italic: true, ink: (LINK_LOOK[l.kind] || LINK_LOOK.causal).ink, halo: true, of: ["link", l] });
       }
     }
 
     const breaks = columns.slice(0, -1).filter((c) => c.gapAfter).map((c) => ({ x: round((c.x1 + columns[c.i + 1].x0) / 2), x0: c.x1, x1: columns[c.i + 1].x0, afterId: c.id }));
+    const builtTracks = tracks.map((t) => {
+      const cells = columns.flatMap((c) => c.cells.filter((k) => k.track === t));
+      return { ...t, yTop: cells.length ? Math.min(...cells.map((c) => c.y0)) : plotTop, yBottom: cells.length ? Math.max(...cells.map((c) => c.y1)) : plotBottom,
+        xLeft: cells[0]?.col.x0 ?? columns[0].x0, xRight: cells.at(-1)?.col.x1 ?? columns.at(-1).x1,
+        _cells: cells.map((c) => ({ era: c.col.i, box: [c.col.x0, c.y0, c.col.x1, c.y1] })) };
+    }).filter((t) => t._cells.length || detailEvents.some((e) => e._trackObj === t));
+
+    // Place semantic-zoom detail events (minZoom > 1) deterministically inside their era & track band,
+    // emit a fine archival density rug along the bottom of each band cell, and curve-route zoom links.
+    if (detailEvents.length) {
+      const trackByIdLocal = new Map(builtTracks.map((t) => [t.id, t]));
+      const byCellKey = new Map();
+      for (const ev of detailEvents) {
+        const col = ev._col, tr = trackByIdLocal.get(ev._trackObj?.id) || builtTracks[0];
+        const cell = col.cells.find((k) => k.track.id === tr?.id);
+        const y1 = cell ? cell.y1 - 8 : tr ? tr.yBottom - 8 : plotBottom - 8;
+        const headerBottom = cell
+          ? Math.max(cell.y0 + 18, cell.nameBox ? cell.nameBox[3] + 6 : 0, ...(cell.spans || []).map((p) => (p.y ?? cell.y0) + 10))
+          : tr ? tr.yTop + 14 : plotTop + 14;
+        const y0 = Math.min(headerBottom, Math.max((cell ? cell.y0 : plotTop) + 14, y1 - 12));
+        const key = `${col.i}:${tr?.id || "all"}`;
+        if (!byCellKey.has(key)) byCellKey.set(key, { col, cell, tr, y0, y1, list: [] });
+        byCellKey.get(key).list.push(ev);
+      }
+      const PHI = 0.61803398875;
+      for (const group of byCellKey.values()) {
+        group.list.sort((a, b) => a.t - b.t || a._origIdx - b._origIdx);
+        // Gather resting 1x obstacles in this cell so zoomed detail dots never land on milestone headlines or span bars.
+        const obstacles = [];
+        if (group.cell) {
+          if (group.cell.nameBox) obstacles.push(group.cell.nameBox);
+          for (const sp of group.cell.spans || []) {
+            if (sp.y !== undefined) obstacles.push([Math.min(sp.x0, sp.lx) - 4, sp.y - 6 - sp.lines.length * 13, Math.max(sp.x1, sp.lx + sp.w) + 4, sp.y + 6]);
+          }
+          for (const m of group.cell.marks || []) {
+            const mev = m.ev;
+            if (mev?._labelBox) obstacles.push([mev._labelBox[0] - 5, mev._labelBox[1] - 4, mev._labelBox[2] + 5, mev._labelBox[3] + 4]);
+            if (mev?.at) obstacles.push([mev.at[0] - 10, mev.at[1] - 10, mev.at[0] + 10, mev.at[1] + 10]);
+          }
+        }
+        const hitsObs = (px, py) => obstacles.some((b) => px + 8.5 >= b[0] && px - 8.5 <= b[2] && py + 8.5 >= b[1] && py - 8.5 <= b[3]);
+        const spanY = Math.max(12, group.y1 - group.y0);
+        // Collect open horizontal alleys between consecutive resting lanes so dense columns still reveal scene beats on 4x zoom.
+        const alleyYs = [];
+        if (group.cell?.lanes?.length) {
+          const sortedLanes = [...group.cell.lanes].sort((a, b) => a.y - b.y);
+          for (let k = 1; k < sortedLanes.length; k++) {
+            const prevEnd = sortedLanes[k - 1].y + sortedLanes[k - 1].h;
+            const nextStart = sortedLanes[k].y;
+            if (nextStart - prevEnd >= 5) alleyYs.push(round((prevEnd + nextStart) / 2));
+          }
+          const lastEnd = sortedLanes.at(-1).y + sortedLanes.at(-1).h;
+          if (group.y1 - lastEnd >= 6) alleyYs.push(round((lastEnd + group.y1) / 2));
+        }
+        const rugSeen = new Set();
+        let rugD = "";
+        const placedDetailPts = [];
+        const nearDetail = (px, py, sepSq = 42.25) => placedDetailPts.some((p) => (p[0] - px) ** 2 + (p[1] - py) ** 2 < sepSq);
+        group.list.forEach((ev, idx) => {
+          // Keep X strictly faithful to chronological time t (never jitter X past neighboring dates).
+          const x = columnX(group.col, ev.t);
+          const u = ((idx + 0.5) * PHI) % 1;
+          let y = round(group.y0 + u * spanY);
+          const bad = (py, sepSq = 42.25) => (obstacles.length && hitsObs(x, py)) || nearDetail(x, py, sepSq);
+          if (bad(y)) {
+            let found = null;
+            if (alleyYs.length) {
+              for (let k = 0; k < alleyYs.length; k++) {
+                const candY = alleyYs[(idx + k) % alleyYs.length];
+                if (candY >= group.y0 && candY <= group.y1 && !bad(candY)) { found = candY; break; }
+              }
+            }
+            const steps = Math.max(18, Math.min(60, Math.floor(spanY / 4)));
+            if (found === null) {
+              for (let k = 0; k <= steps; k++) {
+                const candY = round(group.y0 + (((idx * 7 + k) % (steps + 1)) / Math.max(1, steps)) * spanY);
+                if (!bad(candY)) { found = candY; break; }
+              }
+            }
+            // Progressively relax vertical inter-detail spacing (still strictly clear of resting 1x obstacles and strictly unique y).
+            if (found === null) {
+              for (const sepSq of [16, 4, 0.8, 0.04]) {
+                for (let sy = round(group.y0 + 2); sy <= group.y1 - 2; sy = round(sy + (sepSq >= 4 ? 2.5 : 0.7))) {
+                  if (!bad(sy, sepSq)) { found = sy; break; }
+                }
+                if (found !== null) break;
+              }
+            }
+            if (found !== null) y = found;
+            else {
+              // Last-resort strictly unique y on the bottom rug strip (never inside a resting label).
+              let sy = round(group.y1 - 2.5);
+              while (nearDetail(x, sy, 0.04) && sy > group.y0 + 2) sy = round(sy - 0.5);
+              y = sy;
+            }
+          }
+          placedDetailPts.push([round(x), y]);
+          Object.assign(ev, {
+            at: [round(x), y],
+            _lines: [ev.name],
+            _lx: round(x + 6),
+            _ly: y,
+            _align: "start",
+            _fontSize: REST_TYPE,
+            _lineH: REST_TYPE + 1.5,
+            _dateSize: REST_TYPE,
+            _labelBox: null,
+            _stem: null,
+            _effMinZoom: ev.minZoom,
+            _r: ev._rawMajor ? 4.4 : 3.2,
+          });
+          const bx = Math.round(x / 1.6) * 1.6;
+          if (!rugSeen.has(bx) && group.cell) {
+            rugSeen.add(bx);
+            const ry = round(group.cell.y1 - 1.2);
+            rugD += `M${round(bx)} ${ry}V${round(ry - 4)}`;
+          }
+        });
+        if (rugD) ink.line("grid", rugD, group.tr?.tint || "grid", 0.55, { op: 0.36 });
+      }
+    }
+    const builtLodLinks = [];
+    for (const l of lodLinks) {
+      const a = l.fromEv?.at, b = l.toEv?.at;
+      if (!a || !b) continue;
+      const dx = b[0] - a[0], dy = b[1] - a[1], dist = Math.hypot(dx, dy) || 1;
+      const bow = Math.min(48, Math.max(14, dist * 0.16)) * (dy >= 0 ? -1 : 1);
+      const ctrl = [round((a[0] + b[0]) / 2 - (dy / dist) * bow * 0.35), round(Math.min(a[1], b[1]) - Math.abs(bow) * 0.55)];
+      const pts = sampleQuad(a, ctrl, b, 14).map((p) => [round(p[0]), round(p[1])]);
+      const d = `M${round(a[0])} ${round(a[1])}Q${ctrl[0]} ${ctrl[1]} ${round(b[0])} ${round(b[1])}`;
+      const fromPt = pts[pts.length - 2] || a;
+      builtLodLinks.push({
+        ...l,
+        d, pts, end: b, mid: pts[Math.floor(pts.length / 2)] || ctrl,
+        angle: Math.atan2(b[1] - fromPt[1], b[0] - fromPt[0]),
+        _lodDetail: true,
+        _effMinZoom: Math.max(l.minZoom ?? 1, l.fromEv._effMinZoom ?? 1, l.toEv._effMinZoom ?? 1),
+        _hidden: false,
+      });
+    }
+    const finalLinks = links.map((l) => (l.d ? l : Object.assign(l, { _hidden: true, pts: [], d: "", mid: l.toEv.at, end: l.toEv.at, angle: 0 })));
     return engravedGeom(geo, view, {
-      ink, columns, tracks: tracks.map((t) => {
-        const cells = columns.flatMap((c) => c.cells.filter((k) => k.track === t));
-        return { ...t, yTop: Math.min(...cells.map((c) => c.y0)), yBottom: Math.max(...cells.map((c) => c.y1)), xLeft: cells[0]?.col.x0, xRight: cells.at(-1)?.col.x1,
-          _cells: cells.map((c) => ({ era: c.col.i, box: [c.col.x0, c.y0, c.col.x1, c.y1] })) };
-      }).filter((t) => t._cells.length),
-      spans: spanGeoms, events, eventById, links: links.map((l) => (l.d ? l : Object.assign(l, { _hidden: true, pts: [], d: "", mid: l.toEv.at, end: l.toEv.at, angle: 0 }))),
+      ink, columns, tracks: builtTracks,
+      spans: spanGeoms, events: allEvents, eventById, links: finalLinks,
+      lodEvents: detailEvents, lodLinks: builtLodLinks,
+      restingEventCount: events.length,
       clusters: clusters.map((c) => ({ n: c.n, eventIds: c.events.map((e) => e.id), at: c.at, labelBox: c.labelBox, minZoom: c.minZoom, words: foot.index.flat().filter((l) => l.n === c.n || l.entry.of[1] === c).map((l) => l.words).join(" ") })),
       key: foot.entries.map(({ id, kinds, label, box }) => ({ id, kinds, label, box })), breaks,
       axis: { y: head.axis, xLeft: columns[0].x0, xRight: columns.at(-1).x1, label: geo.axis?.label || "", ticks: [] }, plotTop, plotBottom,
     });
+  }
+
+  // ── Standard 3 True 2D Reading × Story Matrix (X = Story Time, Y = Reading Order) ──
+  function prepareEngravedReading2D(geo, view) {
+    const ink = engraver();
+    const columns = engravedColumns(geo);
+    if (!columns.length) return null;
+    const allEvents = (geo.events || [])
+      .filter((e) => e.t !== undefined && Number.isFinite(e.t))
+      .map((e, i) => ({
+        ...e,
+        _origIdx: e._origIdx ?? i,
+        major: Boolean(e.major && !((e.minZoom ?? 1) > 1)),
+        _rawMajor: Boolean(e.major),
+      }));
+    const events = [];
+    const detailEvents = [];
+    for (const ev of allEvents) {
+      ev._col = columnOf(columns, ev);
+      if ((ev.minZoom ?? 1) > 1) {
+        ev._lodDetail = true;
+        ev._effMinZoom = ev.minZoom;
+        (ev._col.detailItems ||= []).push(ev);
+        detailEvents.push(ev);
+      } else {
+        ev._col.items.push(ev);
+        events.push(ev);
+      }
+    }
+    if (!events.length && detailEvents.length) {
+      for (const ev of detailEvents) { ev._lodDetail = false; ev._effMinZoom = 1; ev.major = ev._rawMajor; ev._col.items.push(ev); events.push(ev); }
+      for (const col of columns) col.detailItems = [];
+      detailEvents.length = 0;
+    }
+    const eventById = new Map(allEvents.map((e) => [e.id, e]));
+    const bookOrder = geo.dynamic?.bookOrder?.length
+      ? geo.dynamic.bookOrder
+      : [...new Set(allEvents.map((e) => e.books?.[0]).filter(Boolean))];
+    const bookList = bookOrder.length ? bookOrder : ["Reading Order"];
+    const RAIL_W = 148;
+    const plotLeft = PAGE.left + RAIL_W;
+    const gap = 14;
+    const totalW = PAGE.right - plotLeft - gap * Math.max(0, columns.length - 1);
+    const colWeights = columns.map((c) => Math.max(1, c.weight || 1));
+    const wSum = colWeights.reduce((a, b) => a + b, 0);
+    let cx = plotLeft;
+    columns.forEach((c, i) => {
+      const cw = (totalW * colWeights[i]) / wSum;
+      c.x0 = round(cx);
+      c.x1 = round(cx + cw);
+      cx += cw + gap;
+    });
+    const head = { top: PAGE.rule + 8, h: setEraNames(columns, 4) };
+    head.axis = head.top + head.h + 14;
+    const geoForKey = detailEvents.length ? { ...geo, _hasLodDetails: true } : geo;
+    const entries = keyEntries(geoForKey, { events, links: [], spans: [], clusters: [] });
+    entries.push({ id: "reading:curve", kinds: ["reading:curve"], label: "Reading sequence (Book 1 → N)", wide: 24, draw: (x, y) => [{ d: `M${round(x)} ${y}H${round(x + 24)}`, stroke: "axis", width: 1.1, dash: [4, 2.5] }] });
+    const foot = footOf(entries, []);
+    const plotTop = head.axis + 16;
+    const plotBottom = PAGE.foot - foot.h - 10;
+    const plotH = Math.max(120, plotBottom - plotTop);
+
+    // Compute calibrated reading-order rank for every event, grouped by earliest publication-order appearance.
+    const bookIdxOf = (ev) => {
+      const indices = (ev.books || []).map((b) => bookList.indexOf(b)).filter((i) => i >= 0);
+      return indices.length ? Math.min(...indices) : 0;
+    };
+    const byBook = bookList.map((title, i) => ({ id: `book-${i + 1}`, label: title, idx: i, items: [] }));
+    for (const ev of allEvents) byBook[bookIdxOf(ev)].items.push(ev);
+    const rowWeights = byBook.map((b) => Math.max(0.75, Math.sqrt(Math.max(1, b.items.length))));
+    const rowSum = rowWeights.reduce((a, b) => a + b, 0);
+    let ry = plotTop;
+    const tracks = byBook.map((b, i) => {
+      const rh = (plotH * rowWeights[i]) / rowSum;
+      const y0 = round(ry), y1 = round(ry + rh);
+      ry += rh;
+      b.items.sort((p, q) => (p.readingOrder ?? p._origIdx) - (q.readingOrder ?? q._origIdx));
+      const minR = b.items.length ? (b.items[0].readingOrder ?? b.items[0]._origIdx) : 0;
+      const maxR = b.items.length ? (b.items.at(-1).readingOrder ?? b.items.at(-1)._origIdx) : 1;
+      const tint = i % 2 ? "bandAlt" : "band";
+      ink.fill("tracks", `M${PAGE.left} ${y0}H${PAGE.right}V${y1}H${PAGE.left}Z`, tint, { op: i % 2 ? 0.34 : 0.14 });
+      ink.line("grid", `M${PAGE.left} ${y1}H${PAGE.right}`, "grid", 0.55, { op: 0.45 });
+      const shortTitle = fitWords(b.label, RAIL_W - 14, REST_TYPE, { bold: true }, 2) || [b.label.slice(0, 22)];
+      const midY = (y0 + y1) / 2 - ((shortTitle.length - 1) * 12.5) / 2 + 4;
+      shortTitle.forEach((ln, k) => ink.text("tracks", ln, PAGE.left + 6, round(midY + k * 12.5), REST_TYPE, { anchor: "start", ink: "pen" }));
+      return { id: b.id, label: b.label, _idx: i, yTop: y0, yBottom: y1, xLeft: plotLeft, xRight: PAGE.right, _minR: minR, _maxR: maxR, _cells: columns.map((c) => ({ era: c.i, box: [c.x0, y0, c.x1, y1] })) };
+    });
+    ink.line("axis", `M${plotLeft} ${plotTop}V${plotBottom}`, "axis", 1.0);
+    ink.text("axis", "READING ORDER ↓", PAGE.left + 6, plotTop - 5, REST_TYPE - 0.5, { anchor: "start", ink: "date", italic: true });
+
+    const readingY = (ev) => {
+      const tr = tracks[bookIdxOf(ev)];
+      const r = ev.readingOrder ?? ev._origIdx;
+      const u = tr._maxR > tr._minR ? clamp((r - tr._minR) / (tr._maxR - tr._minR), 0, 1) : 0.5;
+      return round(tr.yTop + 10 + u * Math.max(8, tr.yBottom - tr.yTop - 20));
+    };
+
+    // Draw column vertical rules and era headers
+    drawEras(ink, columns, head, null);
+    for (let i = 1; i < columns.length; i++) {
+      const gx = round((columns[i - 1].x1 + columns[i].x0) / 2);
+      ink.line("grid", `M${gx} ${plotTop}V${plotBottom}`, "grid", 0.6, { dash: columns[i - 1].gapAfter ? [4, 3] : null, op: 0.45 });
+    }
+
+    // Project ALL events to true (Story Time X, Reading Order Y)
+    for (const ev of allEvents) {
+      const tr = tracks[bookIdxOf(ev)];
+      ev._trackObj = tr;
+      ev.at = [columnX(ev._col, ev.t), readingY(ev)];
+    }
+
+    // Faint micro-dot scatter for all LOD detail events so the 2D reading curve shape is visible even at 1x!
+    if (detailEvents.length) {
+      let dotsD = "";
+      for (const ev of detailEvents) {
+        dotsD += discPath(ev.at[0], ev.at[1], 1.15);
+        Object.assign(ev, { _lines: [ev.name], _lx: ev.at[0] + 6, _ly: ev.at[1], _align: "start", _fontSize: REST_TYPE, _lineH: REST_TYPE + 1.5, _dateSize: REST_TYPE, _labelBox: null, _stem: null, _r: ev._rawMajor ? 4.2 : 3.0 });
+      }
+      ink.fill("grid", dotsD, "axis", { op: 0.28 });
+    }
+
+    // Reading trajectory line connecting Tier-0 events strictly top-to-bottom (Book 1 -> N); backward X jumps in retrograde ink!
+    const inReading = [...events].sort((a, b) => bookIdxOf(a) - bookIdxOf(b) || (a.readingOrder ?? a._origIdx) - (b.readingOrder ?? b._origIdx) || a.at[1] - b.at[1]);
+    const readingSegs = [];
+    for (let i = 1; i < inReading.length; i++) {
+      const a = inReading[i - 1], b = inReading[i];
+      readingSegs.push([a.at, b.at]);
+      const back = b.at[0] < a.at[0] - 28;
+      const d = `M${a.at[0]} ${a.at[1]}L${b.at[0]} ${b.at[1]}`;
+      ink.line("links", d, back ? "retrograde" : "axis", back ? 1.25 : 0.85, { dash: back ? [5, 2.5] : [3, 2.5], op: back ? 0.72 : 0.34 });
+      if (back) {
+        const ang = Math.atan2(b.at[1] - a.at[1], b.at[0] - a.at[0]);
+        ink.fill("links", arrowHead(b.at, ang, 6.5), "retrograde", { op: 0.8 });
+      }
+    }
+
+    // Greedy collision-free label placement for Tier-0 resting events:
+    // Ironclad museum guards: (A) strictly inside own book row & era column, (B) zero overlap with
+    // placed labels/markers, (C) zero reading-sequence line slicing, (D) strictly nearest to own dot
+    // (no far-away edge teleports or mis-associations), (E) monotonic top-to-bottom order per row/col.
+    const markerBoxes = events.map((ev) => {
+      const r = (ev.major ? 5.2 : 4.0) + 2.5;
+      return { ev, box: [ev.at[0] - r, ev.at[1] - r, ev.at[0] + r, ev.at[1] + r] };
+    });
+    const placedLabelBoxes = [];
+    const placedLabels = [];
+    const distPtToBox = (px, py, b) => {
+      const cx = clamp(px, b[0], b[2]), cy = clamp(py, b[1], b[3]);
+      return Math.hypot(px - cx, py - cy);
+    };
+    const sortedRest = [...events].sort((a, b) => Number(b.major || 0) - Number(a.major || 0) || a.at[1] - b.at[1] || a.at[0] - b.at[0]);
+    for (const ev of sortedRest) {
+      const [x, y] = ev.at;
+      const r = ev.major ? 5.2 : 4.0, tone = eventInk(ev.kind), of = ["event", ev];
+      for (const s of inked(markSign(ev.kind, x, y, r), tone)) ink.items.push({ layer: "events", ...s, of });
+      if (ev.major && ev.kind === "milestone") ink.items.push({ layer: "events", d: discPath(x, y, round(r + 2.2)), stroke: tone, width: 0.8, of });
+      const tr = ev._trackObj;
+      const bMinX = ev._col.x0 + 2, bMaxX = ev._col.x1 - 2;
+      const bMinY = Math.max(plotTop + 2, (tr?.yTop ?? plotTop) + 2);
+      const bMaxY = Math.min(plotBottom - 2, (tr?.yBottom ?? plotBottom) - 2);
+      const rowH = bMaxY - bMinY;
+      const colW = bMaxX - bMinX;
+      const size = rowH < 52 ? (ev.major ? 9.8 : 9.2) : (ev.major ? 11.4 : REST_TYPE);
+      const lineH = size + 1.3;
+      const maxWrapW = Math.max(84, Math.min(168, colW - 10));
+      const maxLines = rowH >= 48 ? 2 : 1;
+      const lines = fitWords(ev.name, maxWrapW, size, { bold: true }, maxLines)
+        || (rowH >= 56 ? fitWords(ev.name, maxWrapW, size, { bold: true }, 3) : null)
+        || fitWords(ev.name, Math.max(maxWrapW, colW - 4), size, { bold: true }, 2)
+        || [ev.name];
+      const w = Math.ceil(widest(lines, size, { bold: true }) * 1.04 + 4);
+      const h = lines.length * lineH;
+      const clampY = (ly) => clamp(ly, bMinY + size * 0.92, bMaxY - (lines.length - 1) * lineH - 2);
+      const baseCy = clampY(y + size * 0.34 - (lines.length - 1) * (lineH * 0.5));
+      const centeredX = clamp(x - w / 2, bMinX, Math.max(bMinX, bMaxX - w));
+      const cands = [
+        // Tight directly adjacent left/right at the dot's own height
+        [x + r + 7, baseCy, "start", x + r + 7],
+        [x - r - 7, baseCy, "end", x - r - 7 - w],
+        // Tight micro-nudged right/left (<= 5px vertical shift, zero leaping across neighbors)
+        [x + r + 7, clampY(baseCy - 5), "start", x + r + 7],
+        [x + r + 7, clampY(baseCy + 5), "start", x + r + 7],
+        [x - r - 7, clampY(baseCy - 5), "end", x - r - 7 - w],
+        [x - r - 7, clampY(baseCy + 5), "end", x - r - 7 - w],
+        // Directly above or below the marker (horizontally centered over the marker only; never shift diagonally onto a neighbor's row)
+        [centeredX, y - r - 6 - (lines.length - 1) * lineH, "start", centeredX],
+        [centeredX, y + r + size + 4, "start", centeredX],
+      ];
+      let chosen = null;
+      for (const [lx, ly, anchor, bx0] of cands) {
+        const box = wordsBox(bx0, ly - size * 0.9, w, h + 2);
+        // Guard A: strictly inside own book row & own era column
+        if (box[0] < bMinX - 0.5 || box[2] > bMaxX + 0.5 || box[1] < bMinY - 0.5 || box[3] > bMaxY + 0.5) continue;
+        const ownDist = distPtToBox(x, y, box);
+        // No far-away teleports (must remain tightly attached to own marker)
+        if (ownDist > r + 14) continue;
+        // Guard B: zero overlap with already placed labels or OTHER resting markers
+        if (placedLabelBoxes.some((b) => boxesMeet(box, b, 3))) continue;
+        if (markerBoxes.some((m) => m.ev !== ev && boxesMeet(box, m.box, 2.5))) continue;
+        // Guard C: hard zero reading-sequence line slicing across label text
+        if (readingSegs.some((seg) => lineHitsBox(seg, box))) continue;
+        // Guard D: strict nearest-owner invariant (no other resting dot may be closer to this label)
+        if (events.some((o) => o !== ev && distPtToBox(o.at[0], o.at[1], box) <= ownDist + 8)) continue;
+        // Guard E: monotonic vertical reading order inside the same book row & nearby column
+        const midY = (box[1] + box[3]) / 2;
+        if (placedLabels.some((p) => p.tr === tr && p.col === ev._col && Math.abs(p.ev.at[0] - x) < 160 && ((y > p.ev.at[1] + 1.5 && midY < p.midY) || (y < p.ev.at[1] - 1.5 && midY > p.midY)))) continue;
+        chosen = { lx: round(lx), ly: round(ly), anchor, box, midY };
+        break;
+      }
+      if (chosen) {
+        placedLabelBoxes.push(chosen.box);
+        placedLabels.push({ ev, tr, col: ev._col, midY: chosen.midY });
+        lines.forEach((ln, k) => ink.text("events", ln, chosen.lx, round(chosen.ly + k * lineH), size, { anchor: chosen.anchor, ink: "pen", halo: true, of }));
+        Object.assign(ev, { _lines: lines, _lx: chosen.lx, _ly: chosen.ly, _align: chosen.anchor, _fontSize: size, _lineH: lineH, _dateSize: REST_TYPE, _labelBox: chosen.box, _effMinZoom: 1, _r: r });
+      } else {
+        Object.assign(ev, { _lines: lines, _lx: round(x + r + 4), _ly: round(y), _align: "start", _fontSize: size, _lineH: lineH, _dateSize: REST_TYPE, _labelBox: null, _effMinZoom: 1, _r: r });
+      }
+    }
+
+    drawFoot(ink, foot);
+    const breaks = columns.slice(0, -1).filter((c) => c.gapAfter).map((c) => ({ x: round((c.x1 + columns[c.i + 1].x0) / 2), x0: c.x1, x1: columns[c.i + 1].x0, afterId: c.id }));
+    return engravedGeom(geo, view, {
+      ink, columns, tracks, spans: [], events: allEvents, eventById, links: [],
+      lodEvents: detailEvents, lodLinks: [], restingEventCount: events.length,
+      clusters: [], key: foot.entries.map(({ id, kinds, label, box }) => ({ id, kinds, label, box })), breaks,
+      axis: { y: head.axis, xLeft: columns[0].x0, xRight: columns.at(-1).x1, label: "Story Time × Reading Order", ticks: [] }, plotTop, plotBottom,
+    });
+  }
+
+  // Re-axes a standard-3 engraved timeline onto Geographic Theaters, Volumes, or Character Lanes.
+  function reaxisEngraved(geo, proj) {
+    const PAL = ["#8c3b2e", "#2c688a", "#2a7556", "#9c6a22", "#6b4c7a", "#5c6f46", "#8a4258", "#386e82"];
+    if (proj === "theaters") {
+      const defs = geo.dynamic?.theaters?.length
+        ? geo.dynamic.theaters
+        : [...new Set((geo.events || []).map((e) => e.theater).filter(Boolean))].map((id) => ({ id, label: id.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()) }));
+      if (!defs.length) return null;
+      const tracks = defs.map((d, i) => ({ id: d.id, label: d.label, kind: "world", tint: d.color || PAL[i % PAL.length] }));
+      const valid = new Set(tracks.map((t) => t.id));
+      const events = (geo.events || []).map((e) => ({ ...e, track: valid.has(e.theater) ? e.theater : tracks[0].id }));
+      return { ...geo, tracks, events, spans: [] };
+    }
+    if (proj === "volumes") {
+      const titles = geo.dynamic?.bookOrder?.length
+        ? geo.dynamic.bookOrder
+        : [...new Set((geo.events || []).map((e) => e.books?.[0]).filter(Boolean))];
+      if (!titles.length) return null;
+      const tracks = titles.map((title, i) => ({ id: `vol-${i + 1}`, label: title, kind: "book", tint: PAL[i % PAL.length] }));
+      const byTitle = new Map(titles.map((t, i) => [t, `vol-${i + 1}`]));
+      const events = (geo.events || []).map((e) => ({ ...e, track: byTitle.get(e.books?.[0]) || tracks[0].id }));
+      return { ...geo, tracks, events, spans: [] };
+    }
+    if (proj === "characters") {
+      const actors = (geo.dynamic?.actors || []).filter((a) => (geo.events || []).some((e) => e.actors?.includes(a.id))).slice(0, 8);
+      if (actors.length < 2) return null;
+      const tracks = actors.map((a, i) => ({ id: `act-${a.id}`, label: a.label, kind: "character", tint: a.color || PAL[i % PAL.length] }));
+      const actorSet = new Set(actors.map((a) => a.id));
+      const events = (geo.events || [])
+        .map((e) => {
+          const lead = (e.actors || []).find((id) => actorSet.has(id));
+          return lead ? { ...e, track: `act-${lead}` } : null;
+        })
+        .filter(Boolean);
+      if (!events.length) return null;
+      return { ...geo, tracks, events, spans: [] };
+    }
+    return null;
   }
 
   // The fields the reader, the hit test and the review expect of any timeline.
@@ -8187,6 +8667,7 @@ const AtlasTimelineLayout = ((base) => {
       channels: null, clockMeta: null, warpMeta: null, storyCurve: [], annotations: [], diagramStops: new Set(p.events.map((e) => e.name)), adjById,
       roadGeoms: [], laneGeoms: [], lineGeoms: [], peaks: [], trees: [],
       clusters: p.clusters, crossings: p.crossings, key: p.key, engraving: p.ink.items, scale, trackBreaks: [],
+      lodEvents: p.lodEvents || [], lodLinks: p.lodLinks || [], restingEventCount: p.restingEventCount ?? p.events.length,
     };
     // On a painted course nothing is measured from left to right, and no rail stands at the side.
     if (p.course) Object.assign(geom, { course: p.course, isV2: false, railLeft: 0, railRight: 0, plotLeft: 0, plotRight: 1400 });
@@ -8854,7 +9335,11 @@ const AtlasTimelineLayout = ((base) => {
       return lay(geo, null);
     }
     const norm = normalizeDynamicView(geo, dynamicView, context);
-    if (!lay || norm.projection !== norm.defaultProjection) return null;
+    const isDefaultEngraved =
+      norm.projection === norm.defaultProjection ||
+      ((form === "chronicle" || form === "cycle") && (norm.projection === "calendar-worlds" || norm.projection === "story"));
+    const multiAxisProj = !placed && (norm.projection === "reading-2d" || norm.projection === "theaters" || norm.projection === "volumes" || norm.projection === "characters");
+    if (!lay || (!isDefaultEngraved && !multiAxisProj)) return null;
     const raw = (geo.events || []).map((ev, i) => (norm.variantDate && ev.tAlt !== undefined ? { ...ev, _origIdx: i, t: ev.tAlt, tAlt: ev.t, segment: undefined, era: undefined, _variantActive: true } : { ...ev, _origIdx: i }));
     const filter = computeMatchedEvents(geo, raw, norm, context);
     if (!filter.matched.length && !placed) return null;
@@ -8862,16 +9347,25 @@ const AtlasTimelineLayout = ((base) => {
     if (placed || (geo.structures && geo.structures.length > 0)) norm.fitAxes = false;
     const keep = norm.fitAxes && form !== "braid" ? filter.matchedIds : null;
     const books = norm.activeBooks.length ? new Set(norm.activeBooks) : null;
-    const kept = {
+    let kept = {
       ...geo,
       events: keep ? raw.filter((e) => keep.has(e.id)) : raw,
       links: (geo.links || []).map((l, i) => ({ ...l, _idx: i })).filter((l) => linkPassesFilter(l, norm.linkFilter) && (!keep || (keep.has(l.from) && keep.has(l.to)))),
       spans: (geo.spans || []).map((s, i) => ({ ...s, _idx: i })).filter((s) => !keep || ((!books || !s.books?.length || s.books.some((b) => books.has(b))) && (!norm.trackIds || norm.trackIds.includes(s.track)))),
     };
     if (keep && geo.eras?.length) kept.eras = geo.eras.filter((era) => kept.events.some((e) => (e.segment ? e.segment === (era.segment || era.id) || e.segment === era.id : e.era === era.id || (e.t >= era.t0 && e.t <= era.t1))));
+    let activeLay = lay;
+    if (norm.projection === "reading-2d") {
+      activeLay = prepareEngravedReading2D;
+    } else if (norm.projection === "theaters" || norm.projection === "volumes" || norm.projection === "characters") {
+      const remapped = reaxisEngraved(kept, norm.projection);
+      if (!remapped) return null;
+      kept = remapped;
+      activeLay = prepareEngravedBands;
+    }
     let geom;
     try {
-      geom = lay(kept, { norm, dynKey, refit: Boolean(keep), filter });
+      geom = activeLay(kept, { norm, dynKey, refit: Boolean(keep), filter });
     } catch {
       return null; // A close selection that does not fit still has the older layout.
     }

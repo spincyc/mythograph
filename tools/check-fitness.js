@@ -15,9 +15,19 @@ const path = require("node:path");
 const { parseArgs } = require("node:util");
 const { SOURCES_DIR, loadRegistry, loadSourceGroup } = require("./kit/source");
 const { loadSchemas } = require("./kit/schema");
-const { FLOOR, lineage } = require("./review/lineage");
+const { FLOOR, isPedigreeForm, lineage } = require("./review/lineage");
 const { stems } = require("./review/joins");
 const { isName, plainName } = require("./review/names");
+
+const TIER_RANK = { timeline: 1, atlas: 2, relations: 3, structure: 4 };
+function inferTier(form, explicit) {
+  if (explicit && (Object.hasOwn(TIER_RANK, explicit) || explicit === "canonical")) return explicit;
+  const chart = String(form || "").split(":")[0];
+  if (chart === "timeline") return "timeline";
+  if (["land", "city", "stars", "elevation", "phases"].includes(chart)) return "atlas";
+  if (["genealogy", "relations"].includes(chart)) return "relations";
+  return "structure";
+}
 
 const SAME_QUESTION = 0.7, SAME_IDS = 0.8;
 // The fewest words that can say what a picture looks like, and why it was chosen.
@@ -133,6 +143,7 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
       if (!view) wrong(`is admitted but has no view at sheets/${c.id}.json listed in the manifest`);
       else {
         if (view.recommended_form !== c.form) wrong(`is ${c.form} here and ${view.recommended_form} in its view`);
+        if (c.tier && view.tier && c.tier !== "canonical" && view.tier !== "canonical" && view.tier !== c.tier) wrong(`is tier "${c.tier}" here and "${view.tier}" in its view`);
         if (view.reader_question.trim() !== c.question.trim()) wrong("asks a different question in its view");
         if (!view.idea) wrong("has no idea written in its view");
         else if (said(view.idea) < LEAST_IDEA) wrong(`has an idea of ${wordCount(said(view.idea))} in its view: “${view.idea}”. Say what the picture looks like, in ${LEAST_IDEA} words or more`);
@@ -143,10 +154,11 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     if (said(c.reason) < LEAST_REASON) wrong(`gives a reason of ${wordCount(said(c.reason))}: “${c.reason}”. Say why it was ${c.decision}, in ${LEAST_REASON} words or more`);
 
     const shown = evidence(source, c.shows || view?.scope, wrong), cited = new Set([...shown.values()].flatMap(r => [...r.volumes]));
-    if (c.tier === "canonical") {
+    if (c.tier === "speculative") wrong('uses tier "speculative", which is disallowed; speculative visuals are not admitted');
+    if (c.decision === "admitted") {
       const sc = c.shows || view?.scope || {};
       if ((sc.epistemic_thread_ids?.length || 0) > 0 || (sc.hypothesis_ids?.length || 0) > 0) {
-        wrong("has tier \"canonical\" but includes epistemic_thread_ids or hypothesis_ids; speculative studies belong in tier \"speculative\"");
+        wrong("scopes epistemic_thread_ids or hypothesis_ids; speculative threads and hypotheses stay strictly archival in structures.json and may not be admitted as visual sheets");
       }
     }
     if (!shown.size) wrong("names no ids that answer its question");
@@ -168,13 +180,13 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
     }
 
     const row = { id: c.id, decision: c.decision, form: c.form, level: c.level, volumes: c.work_ids.length, records: shown.size, better: 0, worse: 0 };
-    if (c.form.split(":")[0] === "genealogy") {
+    if (isPedigreeForm(c.form)) {
       const kindOf = r => ({ kind: ALSO_LINEAGE[r.kind] || r.kind }), of = k => [...shown.values()].filter(r => r.kind === k).map(r => r.record);
       const sum = lineage(of("unions").map(u => ({ partners: (u.partner_ids || []).length, children: (u.child_ids || []).length })), of("relationships").map(kindOf));
       row.lineage = Math.round(sum.share * 100) / 100;
       row.links = sum.of;
       if (c.decision === "admitted" && !sum.of) wrong("is a family tree with no unions or relationships");
-      else if (c.decision === "admitted" && sum.share < FLOOR) wrong(`is no family tree: ${percent(sum.share)} of ${sum.of} links pass on life or self, and ${percent(FLOOR)} is the least. The rest are ${[...sum.company].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => n + " " + k).join(", ")}`);
+      else if (c.decision === "admitted" && sum.share < FLOOR) wrong(`is no family tree: ${percent(sum.share)} of ${sum.of} links pass on life or self, and ${percent(FLOOR)} is the least. The rest are ${[...sum.company].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => n + " " + k).join(", ")}. Use tier "relations" with form "relations" or "diagram:*" for non-blood character relations and progressions`);
     }
     c._ids = new Set(shown.keys());
     report.candidates.push(row);
@@ -216,20 +228,35 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
 
   for (const id of Object.keys(source.sheets)) if (!byId.has(id)) say(`${id} has a view but is no candidate`);
 
-  // Two-tier canonical-first policy: when tiers are declared, canonical sheets precede speculative
-  // sheets, and geographic groups must lead with a canonical geographic map (land, city, or stars).
-  if (admitted.some(c => c.tier)) {
-    const MAP_FORMS = new Set(["land", "city", "stars"]);
-    let seenSpeculative = false;
+  // Four-tier canonical artifact hierarchy: when admitted sheets declare 4-tier values
+  // (timeline, atlas, relations, structure), enforce strict monotonic order
+  // (timeline <= atlas <= relations <= structure) and require a Tier 1 timeline first
+  // for works with chronology (>= 4 events). Legacy "canonical" groups stay allowed until refactored.
+  const usesFourTier = admitted.some(c => Object.hasOwn(TIER_RANK, c.tier));
+  if (usesFourTier) {
+    let maxRank = 0;
     for (const c of admitted) {
-      if (!c.tier) say(`${c.id} has no tier ("canonical" or "speculative") while sibling admitted sheets declare one`);
-      else if (c.tier === "speculative") seenSpeculative = true;
-      else if (seenSpeculative) say(`${c.id} is "canonical" but appears after a "speculative" sheet; canonical maps and tracking visuals must come first`);
+      if (!c.tier || !Object.hasOwn(TIER_RANK, c.tier)) {
+        say(`${c.id} has tier ${JSON.stringify(c.tier ?? null)} while sibling admitted sheets use the 4-tier hierarchy (timeline, atlas, relations, structure)`);
+        continue;
+      }
+      const rank = TIER_RANK[c.tier];
+      if (rank < maxRank) {
+        say(`${c.id} has tier "${c.tier}" (Tier ${rank}) after a higher-tier sheet; admitted sheets must follow strict order: timeline → atlas → relations → structure`);
+      }
+      maxRank = Math.max(maxRank, rank);
+      if (c.tier === "timeline" && c.form.split(":")[0] !== "timeline") {
+        say(`${c.id} has tier "timeline" but form "${c.form}"; Tier 1 sheets must use a timeline form`);
+      }
     }
-    const hasGeography = (source.geography?.places?.length || 0) >= 4 && (source.itineraries?.itineraries?.length || 0) >= 1;
+    const hasChronology = (source.chronology?.events?.length || 0) >= 4;
     const first = admitted[0];
-    if (hasGeography && first && (first.tier !== "canonical" || !MAP_FORMS.has(first.form.split(":")[0]))) {
-      say(`first admitted sheet "${first.id}" is ${first.tier || "untiered"} ${first.form}; books with travel must lead with a canonical non-speculative map (land, city, or stars)`);
+    if (hasChronology && first && (first.tier !== "timeline" || first.form.split(":")[0] !== "timeline")) {
+      say(`first admitted sheet "${first.id}" is ${first.tier || "untiered"} ${first.form}; works with chronology must lead with a Tier 1 timeline (tier: "timeline")`);
+    }
+  } else if (admitted.some(c => c.tier)) {
+    for (const c of admitted) {
+      if (!c.tier) say(`${c.id} has no tier while sibling admitted sheets declare one`);
     }
   }
 
@@ -248,12 +275,14 @@ function check(group, { sourcesDir = process.env.MYTHOGRAPH_SOURCES || SOURCES_D
 // What the views already say, with the judgements left blank.
 function draft(group, options) {
   const source = loadSourceGroup(group, options), all = source.manifest.volumes.map(v => v.work_id);
-  const candidates = Object.entries(source.sheets).map(([id, view]) => {
-    const cited = new Set([...evidence(source, view.scope, () => {}).values()].flatMap(r => [...r.volumes])), own = PARTS.book(view), work_ids = all.filter(w => cited.has(w) && (!own?.length || own.includes(w)));
-    const isSpec = (view.scope?.epistemic_thread_ids?.length || 0) > 0 || (view.scope?.hypothesis_ids?.length || 0) > 0;
-    const tier = view.tier || (isSpec ? "speculative" : "canonical");
-    return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, tier, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, kind: "", id: "" })) } : {}), decision: "admitted", reason: "" };
-  });
+  const candidates = Object.entries(source.sheets)
+    .filter(([, view]) => view.tier !== "speculative")
+    .map(([id, view]) => {
+      const cited = new Set([...evidence(source, view.scope, () => {}).values()].flatMap(r => [...r.volumes])), own = PARTS.book(view), work_ids = all.filter(w => cited.has(w) && (!own?.length || own.includes(w)));
+      const tier = inferTier(view.recommended_form, view.tier);
+      return { id, level: work_ids.length === 1 ? "volume" : "series", work_ids, question: view.reader_question, form: view.recommended_form, tier, idea: view.idea || "", ...(work_ids.length > 1 ? { parts: work_ids.map(work_id => ({ work_id, kind: "", id: "" })) } : {}), decision: "admitted", reason: "" };
+    })
+    .sort((a, b) => (TIER_RANK[a.tier] || 2) - (TIER_RANK[b.tier] || 2));
   return { version: 2, group, candidates, ranking: candidates.slice(1).map((c, i) => ({ better: candidates[i].id, worse: c.id, reason: "" })) };
 }
 

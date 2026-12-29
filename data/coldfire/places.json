@@ -1,98 +1,79 @@
 {
   "settlements": {
-    "Ganji-on-the-Cliffs": { "at": [66, 744], "offset": [4, 16], "kind": "illustrated", "minZoom": 2 },
-    "Briand": { "at": [428, 744], "offset": [26, 2], "kind": "illustrated", "minZoom": 2 },
-    "The daes": { "at": [412, 688], "offset": [-18, -2], "kind": "illustrated", "minZoom": 2.2 },
-    "Lasta": { "at": [478, 808], "offset": [16, 12], "kind": "illustrated", "minZoom": 2.4 },
-    "The Church camp before the Forest": { "at": [424, 404], "offset": [0, 0], "kind": "illustrated", "minZoom": 4 },
-    "The Hunter’s mountain": { "at": [370, 290], "offset": [0, 0], "kind": "illustrated", "minZoom": 5 },
-    "The farmhouse west of the Forest": { "at": [118, 298], "offset": [-14, -4], "kind": "illustrated", "minZoom": 2.2 },
-    "The border of the Forest": { "at": [196, 412], "offset": [-14, 14], "kind": "illustrated", "minZoom": 2.4 },
-    "The Raksha Valley": { "at": [742, 342], "offset": [112, 6], "kind": "illustrated", "minZoom": 1.7 },
-    "The landing between Hade and Asmody": { "at": [626, 458], "offset": [0, -10], "kind": "illustrated", "minZoom": 4 },
-    "Black Ridge Pass": { "at": [600, 134], "offset": [18, 8], "kind": "illustrated", "minZoom": 2 },
-    "Shaitan’s valley": { "at": [646, 100], "offset": [0, 0], "kind": "illustrated", "minZoom": 5 },
-    "Shaitan": { "at": [664, 66], "offset": [-72, -18], "kind": "illustrated", "minZoom": 1.7 },
-    "The tunnel from the keep to Shaitan’s valley": { "at": [476, 128], "offset": [0, 0], "kind": "illustrated", "minZoom": 5 },
-    "The rakhland shore": { "at": [892, 552], "offset": [0, 16], "kind": "illustrated", "minZoom": 3 },
-    "The rakhene camp": { "at": [866, 692], "offset": [-10, -14], "kind": "illustrated", "minZoom": 2.2 },
-    "The plains of the rakhlands": { "at": [852, 754], "offset": [0, 18], "kind": "illustrated", "minZoom": 2.2 },
-    "The low pass": { "at": [1124, 804], "offset": [-18, 12], "kind": "illustrated", "minZoom": 2.4 },
-    "The eastern mountains of the rakhlands": { "at": [1142, 762], "offset": [-16, -12], "kind": "illustrated", "minZoom": 2.2 },
-    "The camp by the thicket": { "at": [1186, 786], "offset": [14, 14], "kind": "illustrated", "minZoom": 5 },
-    "Lema": { "at": [1236, 726], "offset": [12, 4], "kind": "illustrated", "minZoom": 2.4 }
+    "Ganji-on-the-Cliffs": { "at": [66, 744], "offset": [10, -18], "kind": "town", "minZoom": 2 },
+    "Merentha Castle": { "at": [230, 748], "offset": [0, 20], "major": true, "kind": "fortress" },
+    "Jaggonath": { "at": [392, 806], "offset": [-14, 12], "major": true, "kind": "capital" },
+    "Briand": { "at": [428, 744], "offset": [14, 4], "kind": "town", "minZoom": 2 },
+    "The daes": { "at": [412, 688], "offset": [-14, -2], "kind": "landmark", "minZoom": 2.2 },
+    "Lasta": { "at": [478, 808], "offset": [14, 10], "kind": "town", "minZoom": 2.4 },
+    "Seth": { "at": [494, 590], "offset": [14, 4], "major": true, "kind": "port" },
+    "Kale": { "at": [386, 594], "offset": [-14, 6], "major": true, "kind": "port" },
+    "Morgot": { "at": [348, 512], "offset": [-16, 6], "major": true, "kind": "port" },
+    "Mordreth": { "at": [404, 438], "offset": [14, -6], "major": true, "kind": "port" },
+    "The Church camp before the Forest": { "at": [424, 404], "offset": [12, 0], "kind": "camp", "minZoom": 3.6 },
+    "The Hunter’s keep": { "at": [338, 268], "offset": [14, 14], "major": true, "kind": "fortress" },
+    "The Hunter’s mountain": { "at": [370, 290], "offset": [10, 4], "kind": "landmark", "minZoom": 4.4 },
+    "The farmhouse west of the Forest": { "at": [118, 298], "offset": [12, -4], "kind": "village", "minZoom": 2.2 },
+    "The border of the Forest": { "at": [196, 412], "offset": [-12, 12], "kind": "landmark", "minZoom": 2.4 },
+    "Sheva": { "at": [566, 262], "offset": [12, 14], "major": true, "kind": "town" },
+    "The Raksha Valley": { "at": [742, 342], "offset": [14, 8], "kind": "landmark", "minZoom": 1.6 },
+    "Sattin": { "at": [904, 426], "offset": [14, -10], "major": true, "kind": "port" },
+    "The landing between Hade and Asmody": { "at": [626, 458], "offset": [0, -12], "kind": "port", "minZoom": 3.6 },
+    "Black Ridge Pass": { "at": [600, 134], "offset": [14, 8], "kind": "pass", "minZoom": 1.8 },
+    "Shaitan’s valley": { "at": [646, 100], "offset": [12, 6], "kind": "landmark", "minZoom": 4.4 },
+    "Shaitan": { "at": [664, 66], "offset": [-14, -6], "major": true, "kind": "landmark" },
+    "The tunnel from the keep to Shaitan’s valley": { "at": [476, 128], "offset": [10, 4], "kind": "pass", "minZoom": 4.4 },
+    "The rakhland shore": { "at": [892, 552], "offset": [12, 12], "kind": "port", "minZoom": 2.8 },
+    "The rakhene camp": { "at": [866, 692], "offset": [12, -10], "kind": "camp", "minZoom": 2 },
+    "The plains of the rakhlands": { "at": [852, 754], "offset": [0, 14], "kind": "landmark", "minZoom": 2.2 },
+    "The low pass": { "at": [1124, 804], "offset": [-14, 12], "kind": "pass", "minZoom": 2.2 },
+    "The eastern mountains of the rakhlands": { "at": [1142, 762], "offset": [-14, -10], "kind": "landmark", "minZoom": 2 },
+    "The camp by the thicket": { "at": [1186, 786], "offset": [14, 10], "kind": "camp", "minZoom": 4.2 },
+    "Lema": { "at": [1236, 726], "offset": [12, 6], "kind": "ruin", "minZoom": 2.2 },
+    "The House of Storms": { "at": [1190, 632], "offset": [-14, -10], "major": true, "kind": "fortress" },
+    "Faraday": { "at": [1282, 366], "offset": [-14, -12], "major": true, "kind": "port" }
   },
   "estimates": {
-    "Merentha Castle": [230, 748],
-    "The city of Merentha": [172, 704],
-    "Jaggonath": [392, 806],
     "The Stekkis": [502, 890],
-    "Seth": [494, 590],
-    "Kale": [386, 594],
     "The Serpent Straits": [576, 516],
-    "Morgot": [348, 512],
-    "Mordreth": [404, 438],
     "The Forbidden Forest": [382, 328],
-    "The Hunter’s keep": [338, 268],
-    "Yamas": [612, 218],
-    "Sheva": [566, 262],
     "The Lethe": [476, 264],
-    "Sattin": [904, 426],
     "The Black Ridge": [592, 106],
     "The Worldsend Mountains": [646, 740],
-    "The Canopy": [908, 506],
+    "The Canopy": { "at": [908, 506], "minZoom": 16 },
     "The rakhlands": [1004, 712],
-    "The Achron": [806, 584],
-    "The House of Storms": [1190, 632],
-    "Faraday": [1282, 366]
+    "The Achron": [806, 584]
   },
   "details": {
-    "The Divider Mountains": { "at": [130, 800], "minZoom": 1.5, "kind": "landmark", "offset": [0, 14] },
-    "Naigra Falls": { "at": [474, 702], "minZoom": 1.5, "kind": "landmark", "offset": [-12, 4] },
-    "Hade": { "at": [704, 460], "minZoom": 1.5, "kind": "port", "offset": [0, -14] },
-    "Asmody": { "at": [540, 462], "minZoom": 1.5, "kind": "port", "offset": [0, -14] },
-    "Gastine Pass": { "at": [796, 134], "minZoom": 1.5, "kind": "landmark", "offset": [0, -16] }
+    "The Divider Mountains": { "at": [130, 800], "minZoom": 1.5, "kind": "landmark", "offset": [-12, 16] },
+    "The city of Merentha": { "at": [172, 704], "minZoom": 1.6, "kind": "landmark", "offset": [-10, -14] },
+    "Naigra Falls": { "at": [474, 702], "minZoom": 1.6, "kind": "landmark", "offset": [-12, 4] },
+    "Yamas": { "at": [612, 218], "minZoom": 1.8, "kind": "landmark", "offset": [12, 6] },
+    "Hade": { "at": [704, 460], "minZoom": 1.6, "kind": "port", "offset": [0, -14] },
+    "Asmody": { "at": [540, 462], "minZoom": 1.6, "kind": "port", "offset": [0, -14] },
+    "Gastine Pass": { "at": [796, 134], "minZoom": 1.6, "kind": "pass", "offset": [0, -14] }
   },
   "titles": {
-    "Merentha Castle": { "at": [230, 774], "size": 16, "kind": "chamber", "wrap": 10 },
-    "The city of Merentha": { "at": [164, 662], "size": 16, "kind": "chamber", "wrap": 12 },
-    "Jaggonath": { "at": [392, 850], "size": 21, "kind": "chamber" },
     "The Stekkis": {
-      "at": [528, 886],
-      "size": 16,
+      "at": [518, 864],
       "kind": "river",
+      "size": 15,
       "along": [
-        [548.2,975.4], [547,972.3], [545.5,968.3], [543.7,963.6], [541.7,958.4], [539.6,952.7], [537.3,946.8],
-        [535,940.6], [532.6,934.4], [530.3,928.3], [528.1,922.3], [526.1,916.8], [524.2,911.6], [522.2,905.9],
-        [520.2,900.3], [518.3,894.8], [516.5,889.5], [514.7,884.3], [513,879.2], [511.3,874.1], [509.7,868.9],
-        [508.1,863.7], [506.5,858.3], [504.7,852.6], [502.9,846.9], [501.1,841.3], [499.4,835.8], [497.7,830.4],
-        [496.3,825.1], [495,819.9], [494,814.9], [493.3,810.1], [493,805.6], [493.1,801], [493.5,795.8],
-        [494.4,790.1], [495.5,784.3], [496.8,778.5], [498.2,772.8], [499.6,767.4], [500.8,762.6], [501.9,758.2],
-        [502.7,754.8]
+        [549.1,975.1], [547.9,971.9], [546.4,967.9], [544.6,963.3], [542.6,958.1], [540.5,952.4], [538.2,946.4],
+        [535.9,940.3], [533.6,934], [531.3,927.9], [529.1,922], [527,916.4], [525.2,911.3], [523.1,905.5],
+        [521.2,899.9], [519.3,894.5], [517.4,889.2], [515.6,884], [513.9,878.9], [512.2,873.7], [510.6,868.6],
+        [509,863.4], [507.4,858], [505.7,852.3], [503.9,846.6], [502.1,841], [500.3,835.5], [498.7,830.1],
+        [497.2,824.8], [496,819.7], [495,814.8], [494.3,810], [494,805.6], [494.1,801], [494.5,795.9],
+        [495.4,790.3], [496.5,784.5], [497.8,778.7], [499.1,773], [500.5,767.7], [501.8,762.8], [502.9,758.5],
+        [503.7,755]
       ]
     },
-    "Seth": { "at": [484, 563], "size": 16, "kind": "chamber" },
-    "Kale": { "at": [319, 606], "size": 16, "kind": "chamber" },
-    "The Serpent Straits": { "at": [592, 510], "size": 18, "kind": "sea", "wrap": 11 },
-    "Morgot": { "at": [274, 518], "size": 16, "kind": "chamber" },
-    "Mordreth": { "at": [484, 428], "size": 16, "kind": "chamber" },
-    "The Forbidden Forest": {
-      "at": [382, 328],
-      "size": 17,
-      "kind": "chamber",
-      "along": [
-        [258.2,227.1], [262.3,216], [267.9,205.5], [275,196], [283.3,187.5], [292.8,180.4], [303.2,174.7],
-        [314.3,170.5], [325.9,167.9], [337.7,167], [349.6,167.8], [361.2,170.3], [372.3,174.4], [382.7,180.1],
-        [392.2,187.2], [400.6,195.5], [407.8,205], [413.5,215.4], [417.6,226.6]
-      ]
-    },
-    "The Hunter’s keep": { "at": [320, 310], "size": 16, "kind": "chamber" },
-    "Yamas": { "at": [612, 234], "size": 16, "kind": "chamber" },
-    "Sheva": { "at": [566, 278], "size": 16, "kind": "chamber" },
+    "The Serpent Straits": { "at": [576, 512], "kind": "sea", "size": 19, "wrap": 11 },
+    "The Forbidden Forest": { "at": [322, 358], "kind": "forest", "size": 17.5 },
     "The Lethe": {
-      "at": [476, 264],
-      "size": 16,
+      "at": [724, 326],
       "kind": "river",
+      "size": 15,
       "along": [
         [666,308], [669.1,308.9], [672.9,310], [677.5,311.2], [682.6,312.6], [688.1,314.2], [694,315.9],
         [700,317.7], [706.2,319.6], [712.3,321.6], [718.3,323.8], [724,326], [729.3,328.3], [735.1,330.9],
@@ -100,29 +81,24 @@
         [781,354.4], [784.9,356.4], [788,358]
       ]
     },
-    "Sattin": { "at": [910, 400], "size": 16, "kind": "chamber" },
-    "The Black Ridge": { "at": [786, 182], "size": 17, "kind": "chamber" },
-    "The Worldsend Mountains": { "at": [722, 728], "size": 16, "kind": "range", "angle": -90 },
-    "The Canopy": { "at": [896, 864], "size": 17, "kind": "chamber" },
-    "The rakhlands": { "at": [1004, 702], "size": 21, "kind": "polity" },
+    "The Black Ridge": { "at": [834, 88], "kind": "range", "size": 17 },
+    "The Worldsend Mountains": { "at": [706, 742], "kind": "range", "size": 16, "angle": -86 },
+    "The rakhlands": { "at": [1004, 718], "kind": "polity", "size": 21 },
     "The Achron": {
-      "at": [828, 774],
-      "size": 16,
+      "at": [828, 788],
       "kind": "river",
+      "size": 15,
       "along": [
-        [804,834], [805.1,830.9], [806.6,826.9], [808.5,822.1], [810.5,816.8], [812.6,811.1], [814.5,805.2],
-        [816.2,799.2], [817.4,793.5], [818,788], [818,782.5], [817.4,776.5], [816.4,770.4], [815.1,764.2],
-        [813.6,758.2], [812.2,752.5], [810.8,747.5], [809.7,743.2], [809,740]
+        [822,834], [822.9,830.5], [824.2,825.8], [825.8,820.2], [827.5,814], [829.1,807.4], [830.5,800.7],
+        [831.5,794.2], [832,788], [831.9,782.5], [831.3,776.5], [830.4,770.4], [829.2,764.2], [828,758.2],
+        [826.7,752.5], [825.6,747.5], [824.6,743.2], [824,740]
       ]
     },
-    "The House of Storms": { "at": [1112, 602], "size": 16, "kind": "chamber", "wrap": 9 },
-    "Faraday": { "at": [1330, 408], "size": 16, "kind": "chamber" },
-    "The Black Sun in the North": { "at": [114, 92], "size": 24.5, "kind": "polity", "wrap": 10 },
-    "The Coldfire Trilogy, by C. S. Friedman": { "at": [98, 160], "size": 14.3, "kind": "polity", "wrap": 14 },
-    "Earth-fae, currents of power": { "at": [1252.5, 57.2], "size": 14.5, "kind": "plain" },
-    "Broken inside the Canopy": { "at": [1245.6, 81.2], "size": 14.5, "kind": "plain" },
-    "Tectonic faults": { "at": [1217.4, 105.2], "size": 14.5, "kind": "plain" }
+    "The West of Erna": { "at": [1178, 64], "size": 22.5, "kind": "polity" },
+    "The Coldfire Trilogy, by C. S. Friedman": { "at": [1178, 96], "size": 14.5, "kind": "plain", "wrap": 24 },
+    "Positions are estimated": { "at": [1178, 134], "size": 12.8, "kind": "plain" }
   },
+  "within": { "The Hunter’s mountain": "The Forbidden Forest" },
   "regions": {
     "The Forest and the north": [268, 16, 706, 536],
     "The land of Jaggonath": [160, 286, 1192, 644],
@@ -130,14 +106,23 @@
   },
   "ids": {
     "Ganji-on-the-Cliffs": "ganji-on-the-cliffs",
+    "Merentha Castle": "merentha",
+    "Jaggonath": "jaggonath",
     "Briand": "briand",
     "The daes": "trade-road-daes",
     "Lasta": "lasta",
+    "Seth": "seth",
+    "Kale": "kale",
+    "Morgot": "morgot",
+    "Mordreth": "mordreth",
     "The Church camp before the Forest": "forest-camp-of-the-church",
+    "The Hunter’s keep": "hunters-keep",
     "The Hunter’s mountain": "hunters-mountain",
     "The farmhouse west of the Forest": "rural-farmhouse",
     "The border of the Forest": "forest-borderlands",
+    "Sheva": "sheva",
     "The Raksha Valley": "raksha-valley",
+    "Sattin": "sattin",
     "The landing between Hade and Asmody": "landing-between-hade-and-asmody",
     "Black Ridge Pass": "black-ridge-pass",
     "Shaitan’s valley": "shaitans-valley",
@@ -150,66 +135,50 @@
     "The eastern mountains of the rakhlands": "eastern-range",
     "The camp by the thicket": "forest-camp-in-the-east",
     "Lema": "lema",
-    "Merentha Castle": "merentha",
-    "The city of Merentha": "merentha-town",
-    "Jaggonath": "jaggonath",
+    "The House of Storms": "citadel-of-lema",
+    "Faraday": "faraday",
     "The Stekkis": "stekkis-river",
-    "Seth": "seth",
-    "Kale": "kale",
     "The Serpent Straits": "serpent-straits",
-    "Morgot": "morgot",
-    "Mordreth": "mordreth",
     "The Forbidden Forest": "forbidden-forest",
-    "The Hunter’s keep": "hunters-keep",
-    "Yamas": "yamas",
-    "Sheva": "sheva",
     "The Lethe": "river-lethe",
-    "Sattin": "sattin",
     "The Black Ridge": "black-ridge",
     "The Worldsend Mountains": "worldsend-mountains",
     "The Canopy": "canopy",
     "The rakhlands": "rakhlands",
     "The Achron": "achron-river",
-    "The House of Storms": "citadel-of-lema",
-    "Faraday": "faraday",
     "The Divider Mountains": "the-dividers",
+    "The city of Merentha": "merentha-town",
     "Naigra Falls": "det-naigra-falls",
+    "Yamas": "yamas",
     "Hade": "det-hade",
     "Asmody": "det-asmody",
     "Gastine Pass": "det-gastine-pass"
   },
   "told": {
-    "Merentha Castle": "black-sun-rising/prologue",
-    "The city of Merentha": "black-sun-rising/ch19",
-    "Jaggonath": "black-sun-rising/ch01",
     "The Stekkis": "black-sun-rising/ch19",
-    "Seth": "black-sun-rising/ch01",
-    "Kale": "black-sun-rising/ch19",
     "The Serpent Straits": "black-sun-rising/ch01",
-    "Morgot": "black-sun-rising/ch19",
-    "Mordreth": "black-sun-rising/ch22",
     "The Forbidden Forest": "black-sun-rising/ch01",
-    "The Hunter’s keep": "black-sun-rising/ch22",
-    "Yamas": "crown-of-shadows/ch23",
-    "Sheva": "black-sun-rising/ch25",
     "The Lethe": "black-sun-rising/ch28",
-    "Sattin": "black-sun-rising/ch06",
     "The Black Ridge": "crown-of-shadows/ch31",
     "The Worldsend Mountains": "black-sun-rising/ch12",
-    "The Canopy": "black-sun-rising/ch12",
     "The rakhlands": "black-sun-rising/ch05",
-    "The Achron": "black-sun-rising/ch12",
-    "The House of Storms": "black-sun-rising/ch30",
-    "Faraday": "black-sun-rising/ch01",
-    "Earth-fae, currents of power": "black-sun-rising",
-    "Broken inside the Canopy": "black-sun-rising",
-    "Tectonic faults": "black-sun-rising"
+    "The Achron": "black-sun-rising/ch12"
   },
   "about": {
     "Ganji-on-the-Cliffs": {
       "note": "The western city that sent Damien Vryce east. Its Great Cathedral stands among other buildings of the same faith.",
       "locator": "Black Sun Rising, Ch. 1",
       "told": { "from": "black-sun-rising/ch01" }
+    },
+    "Merentha Castle": {
+      "note": "The seat of Gerald Tarrant, Neocount of Merentha, who designed it himself. Here he kills his wife and children in the prologue.",
+      "locator": "Black Sun Rising, Prologue; Ch. 25; Crown of Shadows, Prologue; Ch. 2",
+      "told": { "from": "black-sun-rising/prologue", "through": "crown-of-shadows/ch02" }
+    },
+    "Jaggonath": {
+      "note": "The city in the east where Damien Vryce comes to serve the Patriarch, and where Ciani keeps her Fae Shoppe. The cathedral of his Church stands in the middle of a busy town, not among buildings of its own faith. The ground shakes several times a month, so houses rarely have more than two stories.",
+      "locator": "Black Sun Rising, Ch. 1; Ch. 3; Ch. 19; Crown of Shadows, Ch. 11; Ch. 29",
+      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch29" }
     },
     "Briand": {
       "note": "A dae on the road from Jaggonath to the north, a fortified stop for travelers. Damien’s party meets a stranger named Gerald Tarrant here, and a boy who cannot be woken.",
@@ -226,10 +195,35 @@
       "locator": "Crown of Shadows, Ch. 29",
       "told": { "from": "crown-of-shadows/ch29" }
     },
+    "Seth": {
+      "note": "A small port with one good harbor, where Damien and Tarrant look for a boat at night.",
+      "locator": "Black Sun Rising, Ch. 1; Crown of Shadows, Ch. 29",
+      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch29" }
+    },
+    "Kale": {
+      "note": "A crowded port, muddy and hastily built, where rich and poor live wall to wall. The goods of the river are weighed, taxed and shipped here.",
+      "locator": "Black Sun Rising, Ch. 19",
+      "told": { "from": "black-sun-rising/ch19" }
+    },
+    "Morgot": {
+      "note": "An island of the Serpent, the crater of an old volcano made into a port. Tarrant calls it a way station for people of doubtful repute. A fight here ends with Ciani in the hands of the Hunter.",
+      "locator": "Black Sun Rising, Ch. 19; Ch. 21",
+      "told": { "from": "black-sun-rising/ch19", "through": "black-sun-rising/ch21" }
+    },
+    "Mordreth": {
+      "note": "A gray mining and trapping town of bars and poor inns, a camp that never went away. In 1183 everyone in it was killed in one night, after a faction from there had set fire to the Forest. When the Church marches through, many people have fled.",
+      "locator": "Black Sun Rising, Ch. 22; Crown of Shadows, Ch. 18; Ch. 32",
+      "told": { "from": "black-sun-rising/ch22", "through": "crown-of-shadows/ch32" }
+    },
     "The Church camp before the Forest": {
       "note": "Here Andrys puts on his armor and is shown to the army of the Church. At least a dozen of its people are to stay behind and guard the supply line.",
       "locator": "Crown of Shadows, Ch. 32",
       "told": { "from": "crown-of-shadows/ch32" }
+    },
+    "The Hunter’s keep": {
+      "note": "The Hunter’s castle, a copy in black glass of the castle of Merentha. It breaks through the roof of the Forest. Within are halls that shine black, but its chapel has no black stone at all and serves the God of the Church.",
+      "locator": "Black Sun Rising, Ch. 22; Ch. 25",
+      "told": { "from": "black-sun-rising/ch22", "through": "black-sun-rising/ch25" }
     },
     "The Hunter’s mountain": {
       "note": "The mountain that carries the black keep. The Church’s soldiers bury their dead on the way up and leave the horses behind.",
@@ -246,10 +240,20 @@
       "locator": "Dominion, Year 613",
       "told": { "from": "dominion/dominion-year-613" }
     },
+    "Sheva": {
+      "note": "The first town east of the Forest, where Damien’s party shelters by day.",
+      "locator": "Black Sun Rising, Ch. 25; Ch. 28",
+      "told": { "from": "black-sun-rising/ch25", "through": "black-sun-rising/ch28" }
+    },
     "The Raksha Valley": {
       "note": "Fertile land, built up since the truce with the Hunter. A river runs down the middle, and some dozen small settlements lie along it.",
       "locator": "Black Sun Rising, Ch. 28; Crown of Shadows, Ch. 3; Ch. 18; Ch. 31",
       "told": { "from": "black-sun-rising/ch28", "through": "crown-of-shadows/ch31" }
+    },
+    "Sattin": {
+      "note": "A small city around a tiny harbor, living on tourists who come to look at the land of the rakh across the water.",
+      "locator": "Black Sun Rising, Ch. 6; Ch. 28",
+      "told": { "from": "black-sun-rising/ch06", "through": "black-sun-rising/ch28" }
     },
     "The landing between Hade and Asmody": {
       "note": "Damien and Tarrant wreck their boat here and ride inland over land as good as dead.",
@@ -311,50 +315,25 @@
       "locator": "Black Sun Rising, Ch. 33; Ch. 34; Ch. 43",
       "told": { "from": "black-sun-rising/ch33", "through": "black-sun-rising/ch43" }
     },
-    "Merentha Castle": {
-      "note": "The seat of Gerald Tarrant, Neocount of Merentha, who designed it himself. Here he kills his wife and children in the prologue.",
-      "locator": "Black Sun Rising, Prologue; Ch. 25; Crown of Shadows, Prologue; Ch. 2",
-      "told": { "from": "black-sun-rising/prologue", "through": "crown-of-shadows/ch02" }
+    "The House of Storms": {
+      "note": "The Master’s citadel, set on the point where three plates of the earth’s crust meet, so that the power there can be drawn on. Wards hold off the earthquakes that this place would breed.",
+      "locator": "Black Sun Rising, Ch. 30; Ch. 33; Ch. 34; Ch. 40; Ch. 43; Ch. 44; Black Sun Rising, Ch. 38",
+      "told": { "from": "black-sun-rising/ch30", "through": "black-sun-rising/ch44" }
     },
-    "The city of Merentha": {
-      "note": "Once the port at the mouth of the Stekkis. When the river changed its course five centuries ago it was left on dry land.",
-      "locator": "Black Sun Rising, Ch. 19; Ch. 30; Crown of Shadows, Ch. 24",
-      "told": { "from": "black-sun-rising/ch19", "through": "crown-of-shadows/ch24" }
-    },
-    "Jaggonath": {
-      "note": "The city in the east where Damien Vryce comes to serve the Patriarch, and where Ciani keeps her Fae Shoppe. The cathedral of his Church stands in the middle of a busy town, not among buildings of its own faith. The ground shakes several times a month, so houses rarely have more than two stories.",
-      "locator": "Black Sun Rising, Ch. 1; Ch. 3; Ch. 19; Crown of Shadows, Ch. 11; Ch. 29",
-      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch29" }
+    "Faraday": {
+      "note": "The port in which the Golden Glory is fitted out, and Ciani’s home town. In the third book a tidal bore has broken its piers, though the town was thought to have made a science of living through such waves.",
+      "locator": "Black Sun Rising, Ch. 1; Epilogue; When True Night Falls, Ch. 1; Crown of Shadows, Ch. 1",
+      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch01" }
     },
     "The Stekkis": {
       "note": "The great river of the land of Jaggonath. It carries fresh water and mud into the straits at Kale. An old survey map shows it running west to the sea at Merentha.",
       "locator": "Black Sun Rising, Ch. 19; Ch. 30; Crown of Shadows, Ch. 29",
       "told": { "from": "black-sun-rising/ch19", "through": "crown-of-shadows/ch29" }
     },
-    "Seth": {
-      "note": "A small port with one good harbor, where Damien and Tarrant look for a boat at night.",
-      "locator": "Black Sun Rising, Ch. 1; Crown of Shadows, Ch. 29",
-      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch29" }
-    },
-    "Kale": {
-      "note": "A crowded port, muddy and hastily built, where rich and poor live wall to wall. The goods of the river are weighed, taxed and shipped here.",
-      "locator": "Black Sun Rising, Ch. 19",
-      "told": { "from": "black-sun-rising/ch19" }
-    },
     "The Serpent Straits": {
       "note": "Salt water that joins Erna’s great oceans and divides the human lands in two, with a hundred and some cities along it. Three moons pull its tides against one another, and drowned rocks and quakes make its shores bad for ships.",
       "locator": "Black Sun Rising, Ch. 1; Ch. 4; Ch. 19; Ch. 21; Ch. 28",
       "told": { "from": "black-sun-rising/ch01", "through": "black-sun-rising/ch28" }
-    },
-    "Morgot": {
-      "note": "An island of the Serpent, the crater of an old volcano made into a port. Tarrant calls it a way station for people of doubtful repute. A fight here ends with Ciani in the hands of the Hunter.",
-      "locator": "Black Sun Rising, Ch. 19; Ch. 21",
-      "told": { "from": "black-sun-rising/ch19", "through": "black-sun-rising/ch21" }
-    },
-    "Mordreth": {
-      "note": "A gray mining and trapping town of bars and poor inns, a camp that never went away. In 1183 everyone in it was killed in one night, after a faction from there had set fire to the Forest. When the Church marches through, many people have fled.",
-      "locator": "Black Sun Rising, Ch. 22; Crown of Shadows, Ch. 18; Ch. 32",
-      "told": { "from": "black-sun-rising/ch22", "through": "crown-of-shadows/ch32" }
     },
     "The Forbidden Forest": {
       "note": "The Hunter’s realm. Its branches are woven so thickly that no sunlight and no moonlight reach the ground, and it lies in the middle of a whirl of fae, the wildest on any human continent.",
@@ -362,30 +341,10 @@
       "told": { "from": "black-sun-rising/ch01", "through": "black-sun-rising/ch28" },
       "holds": ["The Hunter’s mountain"]
     },
-    "The Hunter’s keep": {
-      "note": "The Hunter’s castle, a copy in black glass of the castle of Merentha. It breaks through the roof of the Forest. Within are halls that shine black, but its chapel has no black stone at all and serves the God of the Church.",
-      "locator": "Black Sun Rising, Ch. 22; Ch. 25",
-      "told": { "from": "black-sun-rising/ch22", "through": "black-sun-rising/ch25" }
-    },
-    "Yamas": {
-      "note": "A town in fear of the Forest. Its people hang two of their own in the third book, to appease it.",
-      "locator": "Crown of Shadows, Ch. 23",
-      "told": { "from": "crown-of-shadows/ch23" }
-    },
-    "Sheva": {
-      "note": "The first town east of the Forest, where Damien’s party shelters by day.",
-      "locator": "Black Sun Rising, Ch. 25; Ch. 28",
-      "told": { "from": "black-sun-rising/ch25", "through": "black-sun-rising/ch28" }
-    },
     "The Lethe": {
       "note": "A river that runs through the Raksha Valley and flows into the Forest. In the third book the Church’s company gathers on its bank, near the Hunter’s mountain, to hear the Patriarch.",
       "locator": "Black Sun Rising, Ch. 28; Crown of Shadows, Ch. 42",
       "told": { "from": "black-sun-rising/ch28", "through": "crown-of-shadows/ch42" }
-    },
-    "Sattin": {
-      "note": "A small city around a tiny harbor, living on tourists who come to look at the land of the rakh across the water.",
-      "locator": "Black Sun Rising, Ch. 6; Ch. 28",
-      "told": { "from": "black-sun-rising/ch06", "through": "black-sun-rising/ch28" }
     },
     "The Black Ridge": {
       "note": "A wall of black rock with snow on its peaks. It turns aside wind, weather and fae, and that makes the valley south of it fit to live in. It was pushed up when this land was still the floor of a sea.",
@@ -412,25 +371,25 @@
       "locator": "Black Sun Rising, Ch. 12; Ch. 30; Ch. 32",
       "told": { "from": "black-sun-rising/ch12", "through": "black-sun-rising/ch32" }
     },
-    "The House of Storms": {
-      "note": "The Master’s citadel, set on the point where three plates of the earth’s crust meet, so that the power there can be drawn on. Wards hold off the earthquakes that this place would breed.",
-      "locator": "Black Sun Rising, Ch. 30; Ch. 33; Ch. 34; Ch. 40; Ch. 43; Ch. 44; Black Sun Rising, Ch. 38",
-      "told": { "from": "black-sun-rising/ch30", "through": "black-sun-rising/ch44" }
-    },
-    "Faraday": {
-      "note": "The port in which the Golden Glory is fitted out, and Ciani’s home town. In the third book a tidal bore has broken its piers, though the town was thought to have made a science of living through such waves.",
-      "locator": "Black Sun Rising, Ch. 1; Epilogue; When True Night Falls, Ch. 1; Crown of Shadows, Ch. 1",
-      "told": { "from": "black-sun-rising/ch01", "through": "crown-of-shadows/ch01" }
-    },
     "The Divider Mountains": {
       "note": "The range between the west, where Damien comes from, and Jaggonath. It is called the most treacherous of all ranges, and beasts live on its cold peaks. Damien crossed it in midsummer, and that was hard enough.",
       "locator": "Black Sun Rising, Ch. 1; Ch. 12",
       "told": { "from": "black-sun-rising/ch01", "through": "black-sun-rising/ch12" }
     },
+    "The city of Merentha": {
+      "note": "Once the port at the mouth of the Stekkis. When the river changed its course five centuries ago it was left on dry land.",
+      "locator": "Black Sun Rising, Ch. 19; Ch. 30; Crown of Shadows, Ch. 24",
+      "told": { "from": "black-sun-rising/ch19", "through": "crown-of-shadows/ch24" }
+    },
     "Naigra Falls": {
       "note": "White water on the Stekkis, named, or so people say, for a waterfall on Ancient Earth.",
       "locator": "Black Sun Rising, Ch. 19; Crown of Shadows, Ch. 29",
       "told": { "from": "black-sun-rising/ch19", "through": "crown-of-shadows/ch29" }
+    },
+    "Yamas": {
+      "note": "A town in fear of the Forest. Its people hang two of their own in the third book, to appease it.",
+      "locator": "Crown of Shadows, Ch. 23",
+      "told": { "from": "crown-of-shadows/ch23" }
     },
     "Hade": {
       "note": "A port on the northern coast. Its spices go to Kale to be shipped.",

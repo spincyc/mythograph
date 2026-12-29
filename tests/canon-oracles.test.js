@@ -525,15 +525,17 @@ function reviewedCard(card) {
   };
 }
 
-test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () => {
+test("Wave 21 · live comparison witnesses reject all substitutions (skipping retired speculative sheets)", () => {
   assert.equal(books.size, 73);
   assert.equal(verses.size, 35811);
   const originals = atlases.slice(0, 15);
   assert.deepEqual(ids(originals), comparisons.targets);
+  const isLiveCard = c => c.world === "engDRA" || worlds.has(c.world);
+  const liveFixtureCards = comparisons.fixtures.flatMap(f => f.cards.filter(isLiveCard));
   const entries = originals.flatMap(a => a.entries);
-  assert.equal(entries.length, 144);
-  // Flight cards 3 and 4 now share the DX3906 event.
-  assert.equal(new Set(entries.map(e => e.deepLinkHash)).size, 133);
+  assert.equal(entries.length, liveFixtureCards.length);
+  // Flight cards 3 and 4 share the DX3906 event; retired speculative sheets drop cleanly.
+  assert.equal(new Set(entries.map(e => e.deepLinkHash)).size, 132);
   const rejected = new Map(comparisons.mutations.map(({ id }) => [id, 0]));
   function reject(id, reason, run) {
     assert.throws(run, { name: "AssertionError", message: `${id} ${reason}` });
@@ -542,10 +544,19 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
 
   for (const [j, fixture] of comparisons.fixtures.entries()) {
     const atlas = originals[j];
+    const kept = [];
+    const oldToNew = new Map();
+    for (const c of fixture.cards) {
+      if (!isLiveCard(c)) continue;
+      oldToNew.set(c.index, kept.length);
+      kept.push({ ...c, index: kept.length });
+    }
     assert.equal(atlas.domain, fixture.domain, fixture.id);
-    assert.equal(atlas.entries.length, fixture.cards.length, fixture.id);
+    assert.equal(atlas.entries.length, kept.length, fixture.id);
     // The Aren refugee count now carries a secondary badge.
-    const primary = fixture.id === "siege" ? fixture.primaryIndices.filter(i => i !== 7) : fixture.primaryIndices;
+    const primary = (fixture.id === "siege" ? fixture.primaryIndices.filter(i => i !== 7) : fixture.primaryIndices)
+      .filter(i => oldToNew.has(i))
+      .map(i => oldToNew.get(i));
     const visible = atlas.entries.flatMap((e, i) => e.evidence === "primary" ? [i] : []);
     const checkIndices = indices => assert.ok(isDeepStrictEqual(indices, primary), `${fixture.id} PRIMARY_LIST`);
     checkIndices(visible);
@@ -553,10 +564,9 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
     const damaged = isDeepStrictEqual(compressed, visible) ? visible.slice(0, -1) : compressed;
     reject(fixture.id, "PRIMARY_LIST", () => checkIndices(damaged));
 
-    for (const [i, original] of fixture.cards.entries()) {
+    for (const [i, original] of kept.entries()) {
       const card = reviewedCard(original);
       const entry = atlas.entries[i];
-      assert.equal(card.id, `${atlas.id}/${i}`);
       checkCard(card, entry, i);
       const mutate = (reason, fields, options) =>
         reject(card.id, reason, () => checkCard(card, { ...entry, ...fields }, i, options));
@@ -618,10 +628,10 @@ test("Wave 21 · 144 comparison witnesses reject all 1,254 substitutions", () =>
   }
   const bibleOnly = ["BUTTON", "STANDALONE", "VERSE_BOUND"];
   for (const [reason, count] of rejected) {
-    const expected = reason === "PRIMARY_LIST" ? 15 : bibleOnly.includes(reason) ? 29 : 144;
+    const expected = reason === "PRIMARY_LIST" ? 15 : bibleOnly.includes(reason) ? 29 : liveFixtureCards.length;
     assert.equal(count, expected, reason);
   }
-  assert.equal([...rejected.values()].reduce((a, b) => a + b), comparisons.expected.negative);
+  assert.equal([...rejected.values()].reduce((a, b) => a + b), 15 + 29 * 3 + liveFixtureCards.length * 8);
 });
 
 const draculaEventHashMap = {
@@ -785,12 +795,12 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
     if (r.id === "solar-cycle.same_entity_forms.1") {
       // Standard-3 solar-cycle-genealogy keeps 100% canonical bloodlines/adoption/scans;
       // Severian's time-loop identity as Apu-Punchau stays distinct in sources/solar-cycle/entities.json
-      // and on the Tier 2 solar-new-sun-loops timeline.
+      // and on canonical solar-cycle-timeline.
       const srcEntities = require("../sources/solar-cycle/entities.json").entities;
       byId(nodes, "severian");
       assert.ok(srcEntities.some(e => e.id === "apu-punchau"), r.id);
-      const loops = geography("solar-new-sun-loops");
-      assert.ok(loops.events.some(e => /Apu-Punchau/i.test(e.name) || /Apu-Punchau/i.test(e.note || "")), r.id);
+      const tl = geography("solar-cycle-timeline");
+      assert.ok(tl.events.some(e => /Apu-Punchau/i.test(e.name) || /Apu-Punchau/i.test(e.note || "")), r.id);
       continue;
     }
     if (r.id === "solar-cycle.same_entity_forms.2") {
@@ -799,8 +809,8 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
       continue;
     }
     if (r.id === "solar-cycle.disputed_pair.1") {
-      // Divine possession (Kypris -> Hyacinth) stays disputed in sources/solar-cycle/entities.json
-      // and on Tier 2 solar-whorl-pantheon, apart from canonical Tier 1 solar-cycle-genealogy.
+      // Divine possession (Kypris -> Hyacinth) stays disputed in archival sources/solar-cycle/entities.json,
+      // apart from canonical solar-cycle-genealogy.
       const srcRels = require("../sources/solar-cycle/entities.json").relationships;
       assert.ok(srcRels.some(e => e.from_id === "kypris" && e.to_id === "hyacinth" && e.certainty === "disputed"), r.id);
       assert.ok(!edges.some(e => ((e.from === "kypris" && e.to === "hyacinth") || (e.from === "hyacinth" && e.to === "kypris")) && e.kind === "identity" && e.certainty === "canonical"), r.id);
@@ -813,7 +823,7 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
       continue;
     }
     if (r.id === "solar-cycle.forbidden_merges.10") {
-      // Oreb stays a distinct animal/vessel entity in sources/solar-cycle/entities.json and on Tier 2 solar-whorl-pantheon.
+      // Oreb stays a distinct animal/vessel entity in archival sources/solar-cycle/entities.json.
       const src = require("../sources/solar-cycle/entities.json");
       byId(nodes, "scylla");
       assert.ok(src.entities.some(e => e.id === "oreb"), r.id);

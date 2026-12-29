@@ -770,6 +770,91 @@ function buildUrthSpec() {
     roads: G.buildRoads(),
   };
 
+  // Canonical toggleable world overlays (defaultOn: false so urth's accepted museum resting plate
+  // stays spotless at rest while demonstrating dynamic world phenomena in the reader).
+  const overlays = [
+    {
+      id: "ascian-war-theater",
+      label: say("ov-ascian-label"),
+      note: say("ov-ascian-note"),
+      defaultOn: false,
+      kind: "front",
+      color: "#8f3428",
+      polygons: [
+        {
+          points: [
+            [692, 46], [836, 42], [1004, 38], [1166, 44], [1334, 62],
+            [1348, 134], [1226, 152], [1062, 162], [932, 174], [790, 176],
+            [718, 156], [682, 108],
+          ],
+          opacity: 0.12,
+          hatch: "diag",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          points: [
+            [746, 154], [818, 138], [898, 134], [964, 146],
+            [1048, 114], [1134, 82], [1214, 94], [1296, 110],
+          ],
+          width: 2.0,
+          smooth: true,
+          label: say("ov-ascian-front"),
+        },
+      ],
+    },
+    {
+      id: "commonwealth-gyoll-corridor",
+      label: say("ov-corridor-label"),
+      note: say("ov-corridor-note"),
+      defaultOn: false,
+      kind: "route",
+      color: "#2b6782",
+      polygons: [
+        {
+          points: [
+            [598, 766], [678, 696], [734, 594], [708, 496], [702, 424],
+            [780, 358], [858, 286], [912, 294], [904, 376], [872, 444],
+            [848, 524], [880, 616], [834, 686], [736, 742], [632, 792],
+          ],
+          opacity: 0.08,
+          hatch: "dots",
+          smooth: true,
+        },
+      ],
+      lines: [
+        {
+          points: [
+            [900, 286], [892, 320], [876, 356], [854, 412], [836, 444],
+            [804, 498], [782, 536], [814, 594], [812, 628], [762, 686],
+            [682, 736], [614, 774],
+          ],
+          width: 2.2,
+          opacity: 0.72,
+          smooth: true,
+        },
+        {
+          points: [
+            [784, 616], [822, 558], [752, 532], [786, 468],
+            [734, 444], [788, 412], [840, 358], [880, 308],
+          ],
+          width: 1.75,
+          dash: [6, 3],
+          opacity: 0.78,
+          smooth: true,
+        },
+        {
+          points: [[944, 362], [900, 388], [854, 412]],
+          width: 1.45,
+          dash: [4, 2.5],
+          opacity: 0.72,
+          smooth: true,
+        },
+      ],
+    },
+  ];
+
   // Reference-only scene furniture (polar frost, organic Nessus rampart, plaque, two insets, wind compass, key)
   const drawn = G.buildScene(spot, coast);
   const geography = {
@@ -780,6 +865,7 @@ function buildUrthSpec() {
     forestDensity: 0.76,
     note: curly(sheet.note),
     sources: geoSrc.list,
+    overlays,
     structures: drawn.structures
       .map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) }))
       .filter((s) => s.points.length > 2),
@@ -838,6 +924,7 @@ function generate(outBase) {
     version: 1,
     standard: 3,
     id: spec.id,
+    tier: "atlas",
     lead: true,
     name: spec.name,
     title: spec.title,

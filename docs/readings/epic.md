@@ -1,6 +1,6 @@
 # Middle-earth, the Wheel, Westeros and Kekon
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **34 readings** · Existing atlas · Spoilers throughout
 

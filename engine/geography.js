@@ -143,7 +143,7 @@ function geometry(spec, file, origin = file, options = {}) {
     "expected land, stars, elevation, genealogy, timeline or diagram",
   );
   const allowed = stars
-    ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies"]
+    ? ["core", "arms", "scale", "lanes", "orbits", "belts", "bodies", "overlays"]
     : elevation
       ? [
           "cartouche",
@@ -159,6 +159,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "objects",
           "levels",
           "allLevels",
+          "overlays",
         ]
       : genealogy
         ? ["cartouche", "subtitle", "form", "vignettes", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
@@ -187,13 +188,14 @@ function geometry(spec, file, origin = file, options = {}) {
               "keyLabels",
               "annotations",
               "dynamic",
+              "placeParents",
               "path",
               ...PAINTED,
               "horizon",
             ]
           : diagram
             ? ["archetype", "subtitle", "kicker", "edition", "preferDark", "cartouche", "panels", "spec", "stops", "annotations", "dynamic", "legend", "hypotheses"]
-            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march", "phases"];
+            : ["compass", "cartouche", "boundaries", "panels", "ships", "structures", "lines", "overlays", "symbolScale", "forestDensity", "climate", "scale", "survey", "polar", "night", "march", "phases"];
   record(g, at, ["chart", "sources", "note", "allEstimated", "brief", "composition", "uniform", ...allowed]);
   if (Object.hasOwn(spec, "allLevels")) {
     expect(elevation, origin + ".allLevels", "allLevels can only appear on an elevation chart");
@@ -217,8 +219,90 @@ function geometry(spec, file, origin = file, options = {}) {
     // Why many boxes share one size, when the sameness means something.
     ...(Object.hasOwn(g, "uniform") ? { uniform: string(g.uniform, at + ".uniform") } : {}),
     ...(composition ? { composition } : {}),
+    ...(Object.hasOwn(g, "placeParents")
+      ? {
+          placeParents: (() => {
+            expect(g.placeParents && typeof g.placeParents === "object" && !Array.isArray(g.placeParents), at + ".placeParents", "expected placeParents object");
+            const out = {};
+            for (const [k, v] of Object.entries(g.placeParents)) {
+              out[string(k, at + ".placeParents key")] = string(v, at + ".placeParents." + k);
+            }
+            return out;
+          })(),
+        }
+      : {}),
     allEstimated: boolean(g.allEstimated ?? false, at + ".allEstimated"),
   };
+  if (Object.hasOwn(g, "overlays")) {
+    const overlayKinds = ["current", "barrier", "fault", "front", "zone", "route", "annotation"];
+    const overlayIds = new Set();
+    const parseDash = (arr, loc) => list(arr, loc, 1).map((d, j) => number(d, loc + "[" + j + "]", 0.2, 80));
+    geography.overlays = list(g.overlays, at + ".overlays", 1).map((ov, i) => {
+      const loc = at + ".overlays[" + i + "]";
+      record(ov, loc, ["id", "label", "note", "defaultOn", "kind", "color", "dash", "lines", "polygons", "markers"]);
+      const id = string(ov.id, loc + ".id");
+      expect(/^[a-z0-9][a-z0-9_-]*$/i.test(id), loc + ".id", "invalid overlay id " + id);
+      expect(!overlayIds.has(id), loc + ".id", "duplicate overlay id " + id);
+      overlayIds.add(id);
+      const kind = ov.kind === undefined ? "current" : string(ov.kind, loc + ".kind");
+      expect(overlayKinds.includes(kind), loc + ".kind", "invalid overlay kind " + kind);
+      const lines = ov.lines !== undefined ? list(ov.lines, loc + ".lines").map((ln, j) => {
+        const lLoc = loc + ".lines[" + j + "]";
+        record(ln, lLoc, ["points", "width", "dash", "opacity", "closed", "smooth", "label", "minZoom"]);
+        return {
+          points: line(ln.points, lLoc + ".points", 2, Boolean(ln.closed)),
+          ...(ln.width !== undefined ? { width: number(ln.width, lLoc + ".width", 0.2, 24) } : {}),
+          ...(ln.dash !== undefined ? { dash: parseDash(ln.dash, lLoc + ".dash") } : {}),
+          ...(ln.opacity !== undefined ? { opacity: number(ln.opacity, lLoc + ".opacity", 0.05, 1) } : {}),
+          ...(ln.closed ? { closed: boolean(ln.closed, lLoc + ".closed") } : {}),
+          ...(ln.smooth ? { smooth: boolean(ln.smooth, lLoc + ".smooth") } : {}),
+          ...(ln.label !== undefined ? { label: string(ln.label, lLoc + ".label") } : {}),
+          ...(ln.minZoom !== undefined ? { minZoom: number(ln.minZoom, lLoc + ".minZoom", 1, 16) } : {}),
+        };
+      }) : undefined;
+      const polygons = ov.polygons !== undefined ? list(ov.polygons, loc + ".polygons").map((pg, j) => {
+        const pLoc = loc + ".polygons[" + j + "]";
+        record(pg, pLoc, ["points", "fill", "stroke", "width", "dash", "opacity", "hatch", "smooth", "label", "minZoom"]);
+        const hatch = pg.hatch === undefined ? undefined : string(pg.hatch, pLoc + ".hatch");
+        if (hatch) expect(["diag", "cross", "horiz", "vert", "dots"].includes(hatch), pLoc + ".hatch", "invalid hatch " + hatch);
+        return {
+          points: line(pg.points, pLoc + ".points", 3, true),
+          ...(pg.fill !== undefined ? { fill: color(pg.fill, pLoc + ".fill") } : {}),
+          ...(pg.stroke !== undefined ? { stroke: color(pg.stroke, pLoc + ".stroke") } : {}),
+          ...(pg.width !== undefined ? { width: number(pg.width, pLoc + ".width", 0.2, 16) } : {}),
+          ...(pg.dash !== undefined ? { dash: parseDash(pg.dash, pLoc + ".dash") } : {}),
+          ...(pg.opacity !== undefined ? { opacity: number(pg.opacity, pLoc + ".opacity", 0.04, 1) } : {}),
+          ...(hatch ? { hatch } : {}),
+          ...(pg.smooth ? { smooth: boolean(pg.smooth, pLoc + ".smooth") } : {}),
+          ...(pg.label !== undefined ? { label: string(pg.label, pLoc + ".label") } : {}),
+          ...(pg.minZoom !== undefined ? { minZoom: number(pg.minZoom, pLoc + ".minZoom", 1, 16) } : {}),
+        };
+      }) : undefined;
+      const markers = ov.markers !== undefined ? list(ov.markers, loc + ".markers").map((mk, j) => {
+        const mLoc = loc + ".markers[" + j + "]";
+        record(mk, mLoc, ["at", "r", "label", "kind", "minZoom"]);
+        return {
+          at: vertex(mk.at, mLoc + ".at"),
+          ...(mk.r !== undefined ? { r: number(mk.r, mLoc + ".r", 1, 40) } : {}),
+          ...(mk.label !== undefined ? { label: string(mk.label, mLoc + ".label") } : {}),
+          ...(mk.kind !== undefined ? { kind: string(mk.kind, mLoc + ".kind") } : {}),
+          ...(mk.minZoom !== undefined ? { minZoom: number(mk.minZoom, mLoc + ".minZoom", 1, 16) } : {}),
+        };
+      }) : undefined;
+      return {
+        id,
+        label: string(ov.label, loc + ".label"),
+        ...(ov.note !== undefined ? { note: string(ov.note, loc + ".note") } : {}),
+        defaultOn: ov.defaultOn === undefined ? true : boolean(ov.defaultOn, loc + ".defaultOn"),
+        kind,
+        ...(ov.color !== undefined ? { color: color(ov.color, loc + ".color") } : {}),
+        ...(ov.dash !== undefined ? { dash: parseDash(ov.dash, loc + ".dash") } : {}),
+        ...(lines?.length ? { lines } : {}),
+        ...(polygons?.length ? { polygons } : {}),
+        ...(markers?.length ? { markers } : {}),
+      };
+    });
+  }
   if (Object.hasOwn(g, "lanes")) {
     geography.lanes = list(g.lanes, at + ".lanes").map((item, i) => {
       const loc = at + ".lanes[" + i + "]";
@@ -1592,6 +1676,8 @@ function geometry(spec, file, origin = file, options = {}) {
         "altCalendarDate",
         "loopGroups",
         "room",
+        "theater",
+        "lod",
         "place_ids",
         "roles",
         ...TAGS,
@@ -1687,6 +1773,8 @@ function geometry(spec, file, origin = file, options = {}) {
         ...(item.altCalendarDate !== undefined ? { altCalendarDate: string(item.altCalendarDate, loc + ".altCalendarDate") } : {}),
         ...(loopGroups ? { loopGroups } : {}),
         ...(item.room !== undefined ? { room: string(item.room, loc + ".room") } : {}),
+        ...(item.theater !== undefined ? { theater: string(item.theater, loc + ".theater") } : {}),
+        ...(item.lod !== undefined ? { lod: number(item.lod, loc + ".lod", 0, 4) } : {}),
         ...(item.place_ids !== undefined ? { place_ids: unique(list(item.place_ids, loc + ".place_ids", 1).map((v, j) => string(v, loc + ".place_ids[" + j + "]")), loc + ".place_ids") } : {}),
         // Who is told about here without being there: entity id to role. actors holds those on stage.
         ...(item.roles !== undefined ? { roles: Object.fromEntries(Object.entries(item.roles).map(([who, role]) => [who, string(role, loc + ".roles." + who)])) } : {}),
@@ -1760,6 +1848,10 @@ function geometry(spec, file, origin = file, options = {}) {
       const tlProjections = [
         "story",
         "reading",
+        "reading-2d",
+        "theaters",
+        "volumes",
+        "characters",
         "curve-2d",
         "dual",
         "clock-a",
@@ -1776,9 +1868,11 @@ function geometry(spec, file, origin = file, options = {}) {
       record(g.dynamic, loc, [
         "defaultProjection",
         "projections",
+        "projectionLabels",
         "timeUnit",
         "playheadLabel",
         "bookOrder",
+        "theaters",
         "actors",
         "presets",
       ]);
@@ -1916,12 +2010,39 @@ function geometry(spec, file, origin = file, options = {}) {
               };
             })
           : undefined;
+      const projectionLabels =
+        g.dynamic.projectionLabels !== undefined
+          ? Object.fromEntries(
+              Object.entries(g.dynamic.projectionLabels).map(([k, v]) => {
+                expect(tlProjections.includes(k), loc + ".projectionLabels." + k, "invalid projection " + k);
+                return [k, string(v, loc + ".projectionLabels." + k)];
+              }),
+            )
+          : undefined;
+      const theaterIdSet = new Set();
+      const dynTheaters =
+        g.dynamic.theaters !== undefined
+          ? list(g.dynamic.theaters, loc + ".theaters", 1).map((th, i) => {
+              const tLoc = loc + ".theaters[" + i + "]";
+              record(th, tLoc, ["id", "label", "color"]);
+              const id = string(th.id, tLoc + ".id");
+              expect(!theaterIdSet.has(id), tLoc + ".id", "duplicate dynamic theater id " + id);
+              theaterIdSet.add(id);
+              return {
+                id,
+                label: string(th.label, tLoc + ".label"),
+                ...(th.color !== undefined ? { color: color(th.color, tLoc + ".color") } : {}),
+              };
+            })
+          : undefined;
       geography.dynamic = {
         ...(defaultProjection !== undefined ? { defaultProjection } : {}),
         ...(projections ? { projections } : {}),
+        ...(projectionLabels ? { projectionLabels } : {}),
         ...(g.dynamic.timeUnit !== undefined ? { timeUnit: string(g.dynamic.timeUnit, loc + ".timeUnit") } : {}),
         ...(g.dynamic.playheadLabel !== undefined ? { playheadLabel: string(g.dynamic.playheadLabel, loc + ".playheadLabel") } : {}),
         ...(bookOrder ? { bookOrder } : {}),
+        ...(dynTheaters ? { theaters: dynTheaters } : {}),
         ...(actors ? { actors } : {}),
         ...(presets ? { presets } : {}),
       };

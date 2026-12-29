@@ -69,7 +69,7 @@ test("all fourteen tours keep their ordered stops, sources and inclusive reading
 
 test("every tour stop and comparison card declares its evidence and destination type", () => {
   assert.equal(atlases.length, 40);
-  assert.equal(entries.length, 402);
+  assert.equal(entries.length, 401);
   const evidence = new Set(["primary", "secondary", "inferred", "disputed"]);
   for (const card of entries) {
     assert.ok(evidence.has(card.evidence), card.deepLinkHash);
@@ -139,7 +139,7 @@ test("every sheet link in all 40 atlases and 14 tours resolves in the compiled r
   const atlas = stops.filter((s) => s.kind !== "bible");
   const cards = entries.filter((e) => e.chart !== "bible");
   const ids = [...new Set([...atlas, ...cards].map((s) => s.worldId))];
-  assert.equal(cards.length, 251);
+  assert.equal(cards.length, 250);
   assert.equal(atlas.length, 93);
   for (const id of ids) assert.ok(maps.has(`${id}/map.json`), id);
   const worlds = new Map(compile({ ids }).worlds.map((w) => [w.id, w]));

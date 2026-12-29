@@ -3,39 +3,53 @@
   "group": "coldfire",
   "candidates": [
     {
-      "id": "coldfire-bond",
-      "level": "arc",
-      "arc_id": "trilogy",
+      "id": "coldfire-timeline",
+      "level": "series",
       "work_ids": [
+        "nightborn-coldfire-rising",
+        "dominion",
         "black-sun-rising",
         "when-true-night-falls",
         "crown-of-shadows"
       ],
-      "question": "How do a priest and a murderer come to save each other again and again, and what does each of them pay for it?",
-      "form": "elevation",
-      "idea": "One long black hill is cut open under a sky that goes from night at its foot to full day at its top. The same two figures stand on it and in it again and again, Damien in warm light and Gerald Tarrant with cold blue light on his face, and each time one of them is hauling the other: out of a river, out of fire, out of the fallen earth, down into a cave before the sun can burn him, and out of Hell on a shoulder. The load changes sides. With every place they come closer together, until on the last ridge the blue light is gone, and beside Damien there is only the outline of a stranger.",
+      "question": "How do twelve centuries of Erna’s colony, Church, Forbidden Forest, and rakhlands unfold across all five books?",
+      "form": "timeline:chronicle",
+      "idea": "A twelve-century chronicle of Erna set across four parallel tracks—Colony & Fae pattern, Church & western realm, Gerald Tarrant & Forest, and Rakh, east & south—from Ian Casca’s burning of the landing ship and Leo Case’s stand through Merentha, Dominion, Black Sun Rising, When True Night Falls, and Mount Shaitan to the seal on the Lethe. Duration spans frame the long phases of the fae and the Forest truce, while story time links directly to reading order, continents, volumes, and character lifelines across all five books.",
       "parts": [
         {
+          "work_id": "nightborn-coldfire-rising",
+          "kind": "era",
+          "id": "era-landing",
+          "part": "Casca’s fire and Leo’s blood in the first weeks."
+        },
+        {
+          "work_id": "dominion",
+          "kind": "era",
+          "id": "era-centuries",
+          "part": "Amoril’s service, a small light among the centuries."
+        },
+        {
           "work_id": "black-sun-rising",
-          "kind": "book",
-          "id": "black-sun-rising",
-          "part": "The foot of the hill: the river Achron, the fire under the citadel, and the morning when Tarrant lets in the sun."
+          "kind": "era",
+          "id": "era-bsr",
+          "part": "The Fae Shoppe, and Senzei with the flask."
         },
         {
           "work_id": "when-true-night-falls",
-          "kind": "book",
-          "id": "when-true-night-falls",
-          "part": "The middle: the cave before sunrise, and the crystal roof of the palace, where Damien frees Tarrant."
+          "kind": "era",
+          "id": "era-wtnf",
+          "part": "Jenseny and the knife, and the life without end that Tarrant refuses."
         },
         {
           "work_id": "crown-of-shadows",
-          "kind": "book",
-          "id": "crown-of-shadows",
-          "part": "The top: Hell and the scar, the failing heart, the door, and the ridge at dawn."
+          "kind": "era",
+          "id": "era-cos",
+          "part": "The mountain, the river, the burning Forest and the name."
         }
       ],
       "decision": "admitted",
-      "reason": "This is what readers of the trilogy remember longest, and no other book has it: a priest and a damned man who carry each other by turns. It can be drawn without one word, because in nearly every scene one of the two has hold of the other."
+      "reason": "All five books obey one law, that power answers to loss, and only a view over twelve centuries shows who paid with others and who with himself. It is the one sheet that joins Nightborn to the end of the trilogy.",
+      "tier": "timeline"
     },
     {
       "id": "coldfire",
@@ -47,7 +61,7 @@
       ],
       "question": "What draws all the power of the West, and every traveler sooner or later, to the Forbidden Forest?",
       "form": "land",
-      "idea": "This is a map of the kind that Ciani draws, with the currents of the earth-fae as pale threads over a dark land. South and east of the Serpent they wander, and then they all bend north, cross the water and run together into the Forbidden Forest as into a whirlpool. In the middle of it they are too thick to read, and there the map is black, a sun that drinks light. One warm thread leaves Jaggonath, crosses the straits at Kale, goes through the black, and comes round far in the east to the House of Storms.",
+      "idea": "A reference map of the Western Continent of Erna from Ganji and Jaggonath across the Serpent Straits to the Forbidden Forest, the Black Ridge, Mount Shaitan, and the rakhlands beyond the Worldsend Mountains, with dynamic overlays for Earth-Fae currents, the Canopy wall, and the eastern tectonic rifts.",
       "parts": [
         {
           "work_id": "dominion",
@@ -69,19 +83,8 @@
         }
       ],
       "decision": "admitted",
-      "reason": "The first volume takes its name from what Senzei sees in the north, and a map of power that runs together in one black wood shows it at once. It is also the only sheet of the set on which somebody who has just begun can follow the way."
-    },
-    {
-      "id": "coldfire-longmonth",
-      "level": "volume",
-      "work_ids": [
-        "crown-of-shadows"
-      ],
-      "question": "What does Tarrant do with the one month that Damien wins for him in Hell?",
-      "form": "elevation",
-      "idea": "Two darknesses stand at the ends of the sheet. At the left is the pit of Tarrant’s Hell, where he hangs in living bonds at the bottom of a chasm, and the ground above him is made of the women he killed. At the right Mount Shaitan burns under a sky of ash. Between them runs one narrow road by night, through Jaggonath, over the water and up to a black ridge. On the rim of the mountain he has bound Calesta to himself and flings his sword into the fire, the Iezu stand round to watch, and over them all the colors that the sheet has kept back rise in one cloud.",
-      "decision": "admitted",
-      "reason": "The third volume lies between a black pit and a burning mountain, and everything in it hangs on how short the way is from the one to the other. The deceptions of Calesta find their place on the slope, and so need no sheet of their own."
+      "reason": "The first volume takes its name from what Senzei sees in the north, and a map of power that runs together in one black wood shows it at once. It is also the only sheet of the set on which somebody who has just begun can follow the way.",
+      "tier": "atlas"
     },
     {
       "id": "coldfire-forest",
@@ -115,7 +118,83 @@
         }
       ],
       "decision": "admitted",
-      "reason": "The Forest is the one great building of the series, and a cut through it answers a question that Ciani asks in the first chapter. It gives Dominion a picture of its own at the left edge, where the roof still has gaps."
+      "reason": "The Forest is the one great building of the series, and a cut through it answers a question that Ciani asks in the first chapter. It gives Dominion a picture of its own at the left edge, where the roof still has gaps.",
+      "tier": "atlas"
+    },
+    {
+      "id": "coldfire-east",
+      "level": "volume",
+      "work_ids": [
+        "when-true-night-falls"
+      ],
+      "question": "What is wrong with the land that looks like the Prophet’s dream come true?",
+      "form": "elevation",
+      "idea": "A woman in white, tall as a mountain, holds up her hands over a golden city, with the sun behind her head: the Matria of Mercia. Still black water lies at her feet, and the one who looks out of it makes the same sign with her claws and has the face of a rakh. From her the light goes out in rings along the whole coast, from the north at the left to the crystal palace at the far right, and every place there stands foot to foot with what it is: a father on a beast with a torn coat in its jaws, dancing children on people who are old and sick, white trees on arms of bone, a captain and a girl on a body in a tank of glass. Beside the city a child is chained to a rock in the moonlight. Two things are the same above and below: a small brick church, and three travelers with a girl.",
+      "decision": "admitted",
+      "reason": "The second volume is a journey through a country that wears a mask, and a coast with a false reflection says so before anybody has read a name. Without it the longest journey of the series would have no map at all.",
+      "tier": "atlas"
+    },
+    {
+      "id": "coldfire-camp",
+      "level": "volume",
+      "work_ids": [
+        "nightborn-coldfire-rising"
+      ],
+      "question": "What is killing the settlers of the first camp, and where does it come from?",
+      "form": "elevation",
+      "idea": "A ring of drop pods stands on a huge dark plain with every lamp lit, and we can see through the walls to the people asleep. Out of the sleepers and out of the people at table rise, like breath in the cold, the things that kill here: a crying child that nobody can find, violet serpents, a beast with the head of a rat and the legs of a spider, a dead son who only wants to be held. The fence is strong, and it stands on the wrong side of them. Outside, the forest is quiet. On its plateau the landing ship burns like a second sunrise, and at the southern gate, before all the others, Leo Case stands next to one small painted sign.",
+      "decision": "admitted",
+      "reason": "Nightborn plays in one camp, and its secret is that the danger sits inside the fence. A lighted ring in which every sleeper breathes out a monster says it in one look, and a newcomer can begin with it.",
+      "tier": "atlas"
+    },
+    {
+      "id": "coldfire-longmonth",
+      "level": "volume",
+      "work_ids": [
+        "crown-of-shadows"
+      ],
+      "question": "What does Tarrant do with the one month that Damien wins for him in Hell?",
+      "form": "elevation",
+      "idea": "Two darknesses stand at the ends of the sheet. At the left is the pit of Tarrant’s Hell, where he hangs in living bonds at the bottom of a chasm, and the ground above him is made of the women he killed. At the right Mount Shaitan burns under a sky of ash. Between them runs one narrow road by night, through Jaggonath, over the water and up to a black ridge. On the rim of the mountain he has bound Calesta to himself and flings his sword into the fire, the Iezu stand round to watch, and over them all the colors that the sheet has kept back rise in one cloud.",
+      "decision": "admitted",
+      "reason": "The third volume lies between a black pit and a burning mountain, and everything in it hangs on how short the way is from the one to the other. The deceptions of Calesta find their place on the slope, and so need no sheet of their own.",
+      "tier": "atlas"
+    },
+    {
+      "id": "coldfire-bond",
+      "level": "arc",
+      "arc_id": "trilogy",
+      "work_ids": [
+        "black-sun-rising",
+        "when-true-night-falls",
+        "crown-of-shadows"
+      ],
+      "question": "How do a priest and a murderer come to save each other again and again, and what does each of them pay for it?",
+      "form": "elevation",
+      "idea": "One long black hill is cut open under a sky that goes from night at its foot to full day at its top. The same two figures stand on it and in it again and again, Damien in warm light and Gerald Tarrant with cold blue light on his face, and each time one of them is hauling the other: out of a river, out of fire, out of the fallen earth, down into a cave before the sun can burn him, and out of Hell on a shoulder. The load changes sides. With every place they come closer together, until on the last ridge the blue light is gone, and beside Damien there is only the outline of a stranger.",
+      "parts": [
+        {
+          "work_id": "black-sun-rising",
+          "kind": "book",
+          "id": "black-sun-rising",
+          "part": "The foot of the hill: the river Achron, the fire under the citadel, and the morning when Tarrant lets in the sun."
+        },
+        {
+          "work_id": "when-true-night-falls",
+          "kind": "book",
+          "id": "when-true-night-falls",
+          "part": "The middle: the cave before sunrise, and the crystal roof of the palace, where Damien frees Tarrant."
+        },
+        {
+          "work_id": "crown-of-shadows",
+          "kind": "book",
+          "id": "crown-of-shadows",
+          "part": "The top: Hell and the scar, the failing heart, the door, and the ridge at dawn."
+        }
+      ],
+      "decision": "admitted",
+      "reason": "This is what readers of the trilogy remember longest, and no other book has it: a priest and a damned man who carry each other by turns. It can be drawn without one word, because in nearly every scene one of the two has hold of the other.",
+      "tier": "relations"
     },
     {
       "id": "coldfire-genealogy",
@@ -150,67 +229,8 @@
         }
       ],
       "decision": "admitted",
-      "reason": "The last chapters ask whose child somebody is, twice, and nobody can weigh the question who does not see both families at once. A man who prunes his own descendants like a tree is an idea that only this series has."
-    },
-    {
-      "id": "coldfire-east",
-      "level": "volume",
-      "work_ids": [
-        "when-true-night-falls"
-      ],
-      "question": "What is wrong with the land that looks like the Prophet’s dream come true?",
-      "form": "elevation",
-      "idea": "A woman in white, tall as a mountain, holds up her hands over a golden city, with the sun behind her head: the Matria of Mercia. Still black water lies at her feet, and the one who looks out of it makes the same sign with her claws and has the face of a rakh. From her the light goes out in rings along the whole coast, from the north at the left to the crystal palace at the far right, and every place there stands foot to foot with what it is: a father on a beast with a torn coat in its jaws, dancing children on people who are old and sick, white trees on arms of bone, a captain and a girl on a body in a tank of glass. Beside the city a child is chained to a rock in the moonlight. Two things are the same above and below: a small brick church, and three travelers with a girl.",
-      "decision": "admitted",
-      "reason": "The second volume is a journey through a country that wears a mask, and a coast with a false reflection says so before anybody has read a name. Without it the longest journey of the series would have no map at all."
-    },
-    {
-      "id": "coldfire-timeline",
-      "level": "series",
-      "work_ids": [
-        "nightborn-coldfire-rising",
-        "dominion",
-        "black-sun-rising",
-        "when-true-night-falls",
-        "crown-of-shadows"
-      ],
-      "question": "What has been given up for power on Erna, and what did each gift buy?",
-      "form": "timeline:chronicle",
-      "idea": "A dark plain runs from our feet to the horizon, and a line of fires goes away over it into twelve hundred years. The first stands higher than the sheet: the landing ship of the colonists, which Ian Casca burns with everything that they know. Behind it Leo Case stands before a gate in a white light of his own. Then come smaller ones: a stone slab under Merentha, a wolf in the moonlight with the pale man behind it whom it becomes, a shop that burns cold blue, a silver flask with one flame left in it, a girl who holds the Prince in her light, and logs that nobody has lit. Whoever gives up what belongs to others has a ragged fire. Whoever gives himself has one still, white flame, and there are few. On the horizon stand Mount Shaitan, a river in full sun and the burning Forest, and before it a flame that is only an outline.",
-      "parts": [
-        {
-          "work_id": "nightborn-coldfire-rising",
-          "kind": "era",
-          "id": "era-landing",
-          "part": "Casca’s fire and Leo’s blood in the first weeks."
-        },
-        {
-          "work_id": "dominion",
-          "kind": "era",
-          "id": "era-centuries",
-          "part": "Amoril’s service, a small light among the centuries."
-        },
-        {
-          "work_id": "black-sun-rising",
-          "kind": "era",
-          "id": "era-bsr",
-          "part": "The Fae Shoppe, and Senzei with the flask."
-        },
-        {
-          "work_id": "when-true-night-falls",
-          "kind": "era",
-          "id": "era-wtnf",
-          "part": "Jenseny and the knife, and the life without end that Tarrant refuses."
-        },
-        {
-          "work_id": "crown-of-shadows",
-          "kind": "era",
-          "id": "era-cos",
-          "part": "The mountain, the river, the burning Forest and the name."
-        }
-      ],
-      "decision": "admitted",
-      "reason": "All five books obey one law, that power answers to loss, and only a view over twelve centuries shows who paid with others and who with himself. It is the one sheet that joins Nightborn to the end of the trilogy."
+      "reason": "The last chapters ask whose child somebody is, twice, and nobody can weigh the question who does not see both families at once. A man who prunes his own descendants like a tree is an idea that only this series has.",
+      "tier": "relations"
     },
     {
       "id": "coldfire-phase",
@@ -222,19 +242,8 @@
       "form": "elevation",
       "idea": "One street of Jaggonath is cut open down to the rock, and the hours pass along it from left to right. At the left edge it is noon, and in the light of the sun nothing walks that should not. Then comes the gold of the Core, then the blue of the moons, and at the right edge three minutes of true night. Under the paving the earth-fae runs the whole length of the street, and where the ground shakes it leaps up, and the wards on every door blaze silver-blue. Over the roofs a veil of tidal fae trembles for one moment between two moons. And at the right deep violet threads creep out of the cracks and start to have fingers.",
       "decision": "admitted",
-      "reason": "Whoever opens the first volume meets four powers and three moons in a few chapters. One street from noon to true night explains them all, and spoils nothing of what comes after."
-    },
-    {
-      "id": "coldfire-camp",
-      "level": "volume",
-      "work_ids": [
-        "nightborn-coldfire-rising"
-      ],
-      "question": "What is killing the settlers of the first camp, and where does it come from?",
-      "form": "elevation",
-      "idea": "A ring of drop pods stands on a huge dark plain with every lamp lit, and we can see through the walls to the people asleep. Out of the sleepers and out of the people at table rise, like breath in the cold, the things that kill here: a crying child that nobody can find, violet serpents, a beast with the head of a rat and the legs of a spider, a dead son who only wants to be held. The fence is strong, and it stands on the wrong side of them. Outside, the forest is quiet. On its plateau the landing ship burns like a second sunrise, and at the southern gate, before all the others, Leo Case stands next to one small painted sign.",
-      "decision": "admitted",
-      "reason": "Nightborn plays in one camp, and its secret is that the danger sits inside the fence. A lighted ring in which every sleeper breathes out a monster says it in one look, and a newcomer can begin with it."
+      "reason": "Whoever opens the first volume meets four powers and three moons in a few chapters. One street from noon to true night explains them all, and spoils nothing of what comes after.",
+      "tier": "structure"
     },
     {
       "id": "coldfire-house-of-storms",

@@ -44,6 +44,16 @@ function listStages(dataDir = path.dirname(defaultSpec)) {
   return groups;
 }
 
+const CANONICAL_TIERS = ["timeline", "atlas", "relations", "structure"];
+const TIER_RANK = { timeline: 1, atlas: 2, relations: 3, structure: 4, canonical: 2 };
+const CHART_TIER_RANK = { timeline: 1, land: 2, stars: 2, elevation: 2, genealogy: 3, diagram: 4 };
+
+function tierRank(meta, chart) {
+  if (meta.tier && Object.hasOwn(TIER_RANK, meta.tier)) return TIER_RANK[meta.tier];
+  if (chart && Object.hasOwn(CHART_TIER_RANK, chart)) return CHART_TIER_RANK[chart];
+  return 2;
+}
+
 function discoverMaps(specFile = defaultSpec, { stage } = {}) {
   const file = path.resolve(specFile);
   const root = readJSON(file);
@@ -70,14 +80,19 @@ function discoverMaps(specFile = defaultSpec, { stage } = {}) {
     const meta = readJSON(mapFile);
     const lead = meta.lead === undefined ? false : boolean(meta.lead, mapFile + ".lead");
     const companion = Boolean(meta.companion);
-    const speculative = meta.tier === "speculative";
+    let chart;
+    if (!meta.tier && meta.geography) {
+      const gPath = path.join(sub, meta.geography);
+      if (fs.existsSync(gPath)) chart = readJSON(gPath)?.chart;
+    }
+    const rank = tierRank(meta, chart);
     const group = String(meta.companion || meta.title || entry.name);
-    found.push({ ref: entry.name + "/map.json", id: entry.name, companion, speculative, group, lead });
+    found.push({ ref: entry.name + "/map.json", id: entry.name, companion, rank, group, lead });
   }
   found.sort((a, b) =>
     Number(a.companion) - Number(b.companion)
     || a.group.localeCompare(b.group)
-    || Number(a.speculative) - Number(b.speculative)
+    || a.rank - b.rank
     || (a.lead === b.lead ? a.id.localeCompare(b.id) : a.lead ? -1 : 1));
   return found.map((item) => item.ref);
 }
@@ -239,7 +254,11 @@ function compileMap(input, at, owner, engine, options = {}) {
   const kind = input.kind === undefined ? undefined : string(input.kind, at + ".kind");
   expect(kind === undefined || /^[A-Z][a-z]{2,11}$/.test(kind), at + ".kind", "give one short word with a capital");
   const tier = input.tier === undefined ? undefined : string(input.tier, at + ".tier");
-  expect(tier === undefined || tier === "canonical" || tier === "speculative", at + ".tier", "expected canonical or speculative");
+  expect(
+    tier === undefined || CANONICAL_TIERS.includes(tier) || tier === "canonical",
+    at + ".tier",
+    "expected one of timeline, atlas, relations, structure (or legacy canonical); speculative visuals are disallowed",
+  );
   // The volumes of the sheet before it was drawn again. Old shared links count positions in this list.
   const former = input.former === undefined ? undefined : list(input.former, at + ".former").map((title, i) => string(title, at + ".former[" + i + "]"));
   // A sheet drawn to a numbered standard opts in to stricter drawing and review.

@@ -65,18 +65,20 @@ test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catche
     "remediated solar-cycle-timeline clears all Link through timeline label findings",
   );
 
-  // Synthetic cross-track link slicing an unrelated zoom-1 label box must trigger Link through timeline label as look.
-  const slicedSc = structuredClone(scTl);
-  slicedSc.geography.links.push({
-    from: "sc-necropolis",
-    to: "sc-rajan-gaon",
+  // Synthetic cross-track link slicing an unrelated zoom-1 label box on a legacy non-Standard-3 timeline
+  // must trigger Link through timeline label as look.
+  const slicedHyp = structuredClone(hypTl);
+  const hypEvs = slicedHyp.geography.events.filter((e) => (e.minZoom ?? 1) <= 1);
+  slicedHyp.geography.links.push({
+    from: hypEvs[0].id,
+    to: hypEvs.at(-1).id,
     kind: "causal",
     channel: "top",
     label: "Synthetic cross-track link",
     locator: "Synthetic test",
     refs: [0],
   });
-  const linkHits = review(slicedSc).filter(f => f.kind === "Link through timeline label");
+  const linkHits = review(slicedHyp).filter(f => f.kind === "Link through timeline label");
   assert.ok(linkHits.length > 0, "reviewTimeline must detect vertical link risers slicing event _labelBox");
   assert.ok(linkHits.every(f => f.level === "look"), "timeline link-slice check emits as look");
 

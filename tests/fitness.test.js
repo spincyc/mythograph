@@ -27,6 +27,9 @@ function group(t) {
     const at = path.join(dir, "sheets", file), view = read(at);
     if (!view.sheet_id) continue;
     view.idea ||= `The world of ${view.name} seen in one picture that no other sheet has.`;
+    // Strip legacy archival epistemic_thread_ids / hypothesis_ids from admitted visual sheet views (D3).
+    delete view.scope?.epistemic_thread_ids;
+    delete view.scope?.hypothesis_ids;
     // The published tree is a painting. Here it is drawn as cards and lines, and so has to be a tree.
     if (at === tree) { view.recommended_form = "genealogy"; view.scope.relationship_ids = facts.relationships.map(r => r.id).filter(id => kept.has(kind.get(id))); }
     fs.writeFileSync(at, JSON.stringify(view));
@@ -84,13 +87,13 @@ test("every volume is answered by a sheet of its own or a named part of a shared
 });
 
 test("a part is a real part of the view, and tells of its volume", t => {
-  const { run } = group(t), line = f => f.candidates.find(c => c.id === "coldfire-timeline"), part = (f, work, to) => Object.assign(line(f).parts.find(p => p.work_id === work), to);
+  const { run } = group(t), line = f => f.candidates.find(c => c.id === "coldfire-timeline"), land = f => f.candidates.find(c => c.id === "coldfire"), part = (f, work, to) => Object.assign(line(f).parts.find(p => p.work_id === work), to);
   // The words of the skeptic: a place that no view has.
   says(run(f => part(f, "crown-of-shadows", { kind: "region", id: "the-top-left-corner" })), /with the region “the-top-left-corner”, which its view does not have/);
   says(run(f => part(f, "crown-of-shadows", { kind: "era", id: "era-of-nothing" })), /It has era-landing, era-centuries/);
   says(run(f => part(f, "crown-of-shadows", { kind: "era", id: "era-landing" })), /answers crown-of-shadows with the era “era-landing”, where nothing is cited from that volume/);
   says(run(f => part(f, "crown-of-shadows", { kind: "book", id: "dominion" })), /nothing is cited from that volume/);
-  const twice = run(f => { for (const p of f.candidates[0].parts) if (p.work_id !== "dominion") Object.assign(p, { kind: "theater", id: "western-continent" }); });
+  const twice = run(f => { for (const p of land(f).parts) if (p.work_id !== "dominion") Object.assign(p, { kind: "theater", id: "western-continent" }); });
   says(twice, /A volume needs a part of its own/);
 });
 
@@ -137,9 +140,48 @@ test("the ranking decides, without rings or gaps", t => {
 test("ids must be in the sources, and a view must agree", t => {
   const { run } = group(t);
   says(run(f => { f.candidates.at(-1).shows.entity_ids = ["nobody"]; }), /“nobody”, which is not in the sources/);
-  says(run(f => { f.candidates[0].form = "stars"; }), /is stars here and land in its view/);
+  says(run(f => { f.candidates.find(c => c.id === "coldfire").form = "stars"; }), /is stars here and land in its view/);
   says(run(f => { f.candidates.splice(1, 1); }), /has a view but is no candidate/);
   says(run(f => { delete f.ranking; }), /lacks ranking/);
+});
+
+test("4-tier hierarchy enforces timeline-first monotonic order, disallows speculative visuals, and allows non-blood Tier 3 relations", t => {
+  const { run, dir } = group(t);
+  // 1. Disallow tier "speculative" via schema validation.
+  says(run(f => { f.candidates[1].tier = "speculative"; }), /is not one of timeline, atlas, relations, structure, canonical/);
+
+  // 2. Disallow epistemic_thread_ids or hypothesis_ids on admitted sheets.
+  const epId = read(path.join(dir, "structures.json")).epistemic_threads[0]?.id;
+  if (epId) {
+    const viewFile = path.join(dir, "sheets", "coldfire-timeline.json");
+    const orig = read(viewFile);
+    fs.writeFileSync(viewFile, JSON.stringify({ ...orig, scope: { ...orig.scope, epistemic_thread_ids: [epId] } }));
+    says(run(), /epistemic_thread_ids or hypothesis_ids/);
+    fs.writeFileSync(viewFile, JSON.stringify(orig));
+  }
+
+  // 3. Enforce monotonic order (timeline <= atlas <= relations <= structure) and timeline first.
+  says(run(f => {
+    const tlIdx = f.candidates.findIndex(c => c.id === "coldfire-timeline");
+    const mapIdx = f.candidates.findIndex(c => c.id === "coldfire");
+    [f.candidates[tlIdx], f.candidates[mapIdx]] = [f.candidates[mapIdx], f.candidates[tlIdx]];
+  }), /must lead with a Tier 1 timeline|strict order: timeline → atlas → relations → structure/);
+
+  // 4. Gracefully allow transitional legacy "canonical" tier groups.
+  assert.deepEqual(run(f => { for (const c of f.candidates) if (c.decision === "admitted") c.tier = "canonical"; }).errors, []);
+
+  // 5. Tier 3 relations sheet with oaths/bonds (form: "relations" or "genealogy:relations") is NOT rejected by blood-only 60% floor.
+  const treeFile = path.join(dir, "sheets", "coldfire-genealogy.json");
+  const origTree = read(treeFile);
+  const allRels = read(path.join(dir, "entities.json")).relationships.map(r => r.id);
+  fs.writeFileSync(treeFile, JSON.stringify({ ...origTree, recommended_form: "genealogy:relations", scope: { ...origTree.scope, relationship_ids: allRels } }));
+  const relReport = run(f => {
+    const c = f.candidates.find(x => x.id === "coldfire-genealogy");
+    c.tier = "relations";
+    c.form = "genealogy:relations";
+  });
+  assert.deepEqual(relReport.errors, []);
+  fs.writeFileSync(treeFile, JSON.stringify(origTree));
 });
 
 test("the old form, a missing file and an unknown group all exit with 1", t => {

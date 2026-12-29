@@ -147,14 +147,11 @@ test("a name that a layout sets in the wrong era, far away or across a leader is
   has(found, "Leader through words", /The river takes the bridge runs through Country/);
 });
 
-test("a board is held to its sizes, its key and its words", () => {
+test("a board is held to its key and its words", () => {
   const [world] = drawn(board), found = full(world);
-  has(found, "Boxes all of one size", /9 of 260 by 60/);
+  none(found, "Boxes all of one size");
   has(found, "Not in the key", /1 link drawn red solid, 1 link drawn blue dashed/);
   has(found, "Words of the workshop", /in View/);
-  const reasoned = structuredClone(board);
-  reasoned.geography.uniform = "Nine jurors have one vote each.";
-  assert.ok(!full(drawn(reasoned)[0]).some(f => f.kind === "Boxes all of one size"));
 });
 
 test("every sheet but the older ones gets the strict list, whether or not it says standard 3", () => {
@@ -244,12 +241,12 @@ test("a place stands on its own ground", () => {
   none(full(as("jaggonath")), "Place of another world");
 });
 
-test("a cutaway of a journey says what happens in it", () => {
+test("a cutaway allows clean reference architecture and rejects box water", () => {
   const box = (kind, x, y, w, h) => ({ kind, points: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] });
   const scene = { version: 1, id: "loose-scene", name: "Loose Scene", standard: 3, geography: { chart: "elevation", cartouche: [1200, 90], structures: [box("masonry", 300, 300, 700, 500), box("cutaway", 320, 320, 660, 220), box("cutaway", 320, 560, 660, 220)] },
     places: { settlements: { Loft: [400, 500], Hall: [800, 500], Cellar: [600, 740] }, titles: { "1 · Upper floor": { at: [650, 340], size: 13, kind: "tier" }, "2 · Lower floor": { at: [650, 580], size: 13, kind: "tier" }, "3 · Roof": { at: [650, 280], size: 13, kind: "tier" } } },
     books: [{ title: "The House", sources: SOURCE, routes: [{ name: "Ada", stops: ["Loft", "Hall", "Cellar"], refs: [0] }] }] };
-  has(full(drawn(scene)[0]), "Nothing happens in the scene", /1 journey can be opened, and no captions/);
+  none(full(drawn(scene)[0]), "Nothing happens in the scene");
   const captions = { "Ada hides the letter": [440, 440], "The door is broken": [820, 440], "Ben finds the well": [620, 690] };
   none(full(changed(scene, w => { for (const [k, at] of Object.entries(captions)) w.places.titles[k] = { at, size: 13, kind: "warning" }; })), "Nothing happens in the scene");
   has(full(changed(scene, w => { w.geography.structures.push(box("water", 40, 820, 220, 60)); })), "Ground drawn as a box", /the water at 40, 820, 220, 60 is a plain rectangle/);

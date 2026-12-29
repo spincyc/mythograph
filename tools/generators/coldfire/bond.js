@@ -66,6 +66,7 @@ function buildBond(out) {
     if (!line.endsWith(group.byId.volumes.get(work).title)) throw new Error(`${SHEET}: "${line}" is not the title of ${work}`);
     built.places.titles[line] = { at: [248, 200 + 21 * i], size: 16, kind: "warning" };
   });
+  if (group.sheets[SHEET]?.tier) built.map.tier = group.sheets[SHEET].tier;
   if (built.report.unwalked.length) throw new Error(`${SHEET}: ${built.report.unwalked.join("; ")}`);
   writeCutaway(dir, built, { draft: Boolean(out) });
   writeStage(dir, "live");

@@ -1,8 +1,12 @@
-// Pure visual standard-3 timeline renderer for solar-cycle-timeline (timeline:cycle).
+// Unified museum-grade standard-3 multi-axis 2D zoom-resolution timeline renderer
+// for solar-cycle-timeline (Tier 1: timeline:cycle).
 // Reads 100% of events, eras, tracks, spans, links, chronology basis/seams/frames,
-// presets, citations, and 12-volume chronology tours strictly from sources/solar-cycle/
-// via ./common.js. Paints the illuminated five-epoch backdrop and cast.js roundels
-// via ./timeline-scene.js aligned deterministically to the engraved timeline layout.
+// presets, theaters, actors, citations, and 12-volume chronology tours strictly from
+// sources/solar-cycle/ via ./common.js and tools/kit/source.js.
+// Renders cleanly in Mythograph's shared Chronicle / Blueprint / Ink styles with
+// 58 resting spine milestones (minZoom: 1) + 1,663 semantic-zoom chapter & scene
+// events (minZoom: 1.6 / 2.8) across all 12 volumes, full place_ids[] linkage,
+// and multi-axis projections (Epoch × Worlds, Epoch × Reading, Theater, Volume, Protagonist).
 "use strict";
 
 const path = require("node:path");
@@ -13,19 +17,21 @@ const {
   buildSourceIndex,
   scopeFilter,
   writeJSON,
+  writeCompactJSON,
   writeStage,
   sheetBooks,
   sheetTours,
   eventActors,
 } = require("./common");
-const { tagSheet } = require("../../kit/source");
+const { sheetWords, tagSheet } = require("../../kit/source");
 const { EVENT_SIGN } = require("../../kit/timeline");
 const timelineLayout = require("../../../atlas/render/timeline-layout");
-const { buildTimelineScene } = require("./timeline-scene");
 
 const SHEET_ID = "solar-cycle-timeline";
 
 // ── Visual Piecewise Scale & Epoch Segment Geometry ─────────────────────────
+// Matches sources/solar-cycle/chronology.json era bounds strictly so every one
+// of the 1,721 canonical events falls inside its era's [t0, t1].
 const SCALE_CHROME = {
   unit: "epoch",
   xLeft: 164,
@@ -34,11 +40,11 @@ const SCALE_CHROME = {
 };
 
 const SEGMENT_LAYOUT = {
-  "epoch-deep-time": { t0: 6, weight: 2.26, mode: "linear", breakAfter: true },
+  "epoch-deep-time": { t0: 0, weight: 2.26, mode: "linear", breakAfter: true },
   "epoch-new-sun": { weight: 3.00, mode: "linear", breakAfter: false },
   "epoch-ushas": { weight: 2.28, mode: "linear", breakAfter: true },
-  "epoch-long-sun": { t1: 476, weight: 2.18, mode: "linear", breakAfter: true },
-  "epoch-short-sun": { t0: 476, weight: 2.54, mode: "linear", breakAfter: false },
+  "epoch-long-sun": { weight: 2.18, mode: "linear", breakAfter: true },
+  "epoch-short-sun": { weight: 2.54, mode: "linear", breakAfter: false },
 };
 
 // Twelve commission calendar seams surfaced individually along the epoch axis ruler.
@@ -57,8 +63,8 @@ const SEAM_TICKS = [
   { t: 580, segment: "epoch-short-sun", captionKey: "tick-dorp-oral" },
 ];
 
-// Headline major events in denser columns so all 58 event dates fit at rest without
-// collapsing into colliding zoom-only micro-dates.
+// Headline major events in denser columns so all 58 spine dates fit cleanly at 1x
+// without collapsing into colliding micro-dates.
 const DENSE_COL_MAJORS = {
   "epoch-new-sun": new Set([
     "sc-necropolis",
@@ -81,6 +87,19 @@ const TRACK_VISUAL = {
   "tzadkiel-ushas": { weight: 1.12, tint: "#2c688a" },
   whorl: { weight: 1.0, tint: "#9c6a22" },
   "blue-green": { weight: 1.0, tint: "#2a7556" },
+};
+
+const TRACK_TO_THEATER = {
+  "urth-commonwealth": "urth",
+  "tzadkiel-ushas": "urth",
+  whorl: "whorl",
+  "blue-green": "blue-green",
+};
+
+const THEATER_COLORS = {
+  urth: "#8c3b2e",
+  whorl: "#9c6a22",
+  "blue-green": "#2a7556",
 };
 
 const TRACK_LABEL_SHORT = {
@@ -111,9 +130,8 @@ const CERTAINTY_MAP = {
 };
 
 // Foreground the canonical world-hops, Typhon's Whorl launch, and the two
-// signature retrograde / time-loop arcs at rest so the resting plate stays clean,
-// the footer key holds exactly 12 signs, and preset-retrograde-jumps illuminates
-// active retrograde & time-loop arcs at 100% zoom with zero coordinate drift.
+// signature retrograde / time-loop arcs at 1x so the resting plate stays crisp
+// and the footer key stays concise, while the other 12 links emerge in lodLinks on zoom.
 const RESTING_LINKS = new Set([
   "lnk-typhon-whorl-launch",
   "lnk-exodus-blue-hop",
@@ -125,31 +143,33 @@ const RESTING_LINKS = new Set([
 
 const PRESET_VIEW = {
   "preset-full-cycle": { projection: "calendar-worlds", fitAxes: false },
-  "preset-reading-vs-story": { projection: "reading", fitAxes: false },
-  "preset-retrograde-jumps": { projection: "calendar-worlds", fitAxes: false },
-  "preset-whorl-exodus": { projection: "calendar-worlds", fitAxes: false },
-  "preset-short-sun-braid": { projection: "calendar-worlds", domain: [350, 600], fitAxes: false },
+  "preset-reading-vs-story": { projection: "reading-2d", fitAxes: false },
+  "preset-retrograde-jumps": { projection: "calendar-worlds", linkFilter: "temporal", fitAxes: true },
+  "preset-whorl-exodus": { projection: "calendar-worlds", fitAxes: true },
+  "preset-short-sun-braid": { projection: "calendar-worlds", domain: [350, 600], fitAxes: true },
 };
 
-// Keep event sign vocabulary to 12 total footer key entries (including dashed
-// disputed date, span bar, world-hop, time-loop, and retrograde arcs).
+// Keep event sign vocabulary concise at 1x (<= 12 total footer key entries).
 const PLATE_EVENT_KIND = {
   discovery: "revelation",
   convergence: "milestone",
   battle: "milestone",
 };
 
-function readingSegmentFor(rank) {
-  if (rank <= 3) return "Shadow I";
-  if (rank <= 7) return "Shadow II";
-  if (rank <= 10) return "Claw";
-  if (rank <= 13) return "Sword I";
-  if (rank <= 15) return "Sword II";
-  if (rank <= 18) return "Citadel";
-  if (rank <= 29) return "Urth (Vol. 5)";
-  if (rank <= 42) return "Long Sun (VI–IX)";
-  return "Short Sun (X–XII)";
-}
+const WORK_READING_SEGMENT = {
+  "shadow-of-the-torturer": "Shadow",
+  "claw-of-the-conciliator": "Claw",
+  "sword-of-the-lictor": "Sword",
+  "citadel-of-the-autarch": "Citadel",
+  "urth-of-the-new-sun": "Urth (Vol. 5)",
+  "nightside-the-long-sun": "Long Sun (VI–IX)",
+  "lake-of-the-long-sun": "Long Sun (VI–IX)",
+  "calde-of-the-long-sun": "Long Sun (VI–IX)",
+  "exodus-from-the-long-sun": "Long Sun (VI–IX)",
+  "on-blues-waters": "Short Sun (X–XII)",
+  "in-greens-jungles": "Short Sun (X–XII)",
+  "return-to-the-whorl": "Short Sun (X–XII)",
+};
 
 const ACTOR_PALETTE = [
   "#8c3b2e",
@@ -228,8 +248,46 @@ function sentenceCaseHeading(text) {
     .join("");
 }
 
+// Select ~240 balanced Tier-1 (minZoom: 1.6) chapter beats across all 12 volumes
+// by evenly sampling each volume's major scene-events along canonical reading order.
+function selectTier1SceneIds(sceneEvents, targetTotal = 240) {
+  const majorsByWork = new Map();
+  let totalMajors = 0;
+  for (const ev of sceneEvents) {
+    if (!ev.major) continue;
+    const work = ev.work_ids?.[0] || "__other__";
+    if (!majorsByWork.has(work)) majorsByWork.set(work, []);
+    majorsByWork.get(work).push(ev);
+    totalMajors++;
+  }
+  const picked = new Set();
+  for (const list of majorsByWork.values()) {
+    list.sort((a, b) => (a.reading_order - b.reading_order) || a.id.localeCompare(b.id));
+    const quota = Math.min(list.length, Math.max(14, Math.round((list.length / Math.max(1, totalMajors)) * targetTotal)));
+    if (quota >= list.length) {
+      for (const ev of list) picked.add(ev.id);
+      continue;
+    }
+    const step = (list.length - 1) / Math.max(1, quota - 1);
+    for (let i = 0; i < quota; i++) {
+      picked.add(list[Math.round(i * step)].id);
+    }
+  }
+  return picked;
+}
+
+function resolveEventTheater(group, ev, canonicalTrack) {
+  const pids = ev.place_ids || (ev.place_id ? [ev.place_id] : []);
+  for (const pid of pids) {
+    const th = group.byId.places.get(pid)?.theater_id;
+    if (th && THEATER_COLORS[th]) return th;
+  }
+  return TRACK_TO_THEATER[canonicalTrack] || "urth";
+}
+
 function generate(outBase) {
   const { group, sheet } = getSheet(SHEET_ID);
+  const { say } = sheetWords(group, SHEET_ID);
   const outDir = resolveSheetDir(SHEET_ID, outBase);
   const ch = group.chronology;
 
@@ -238,8 +296,13 @@ function generate(outBase) {
   const scopedEras = scopeFilter(ch.eras, sheet.scope.era_ids);
   const scopedTracks = scopeFilter(ch.tracks, sheet.scope.track_ids);
   const scopedSpans = scopeFilter(ch.spans, sheet.scope.span_ids);
-  const scopedEvents = scopeFilter(ch.events, sheet.scope.event_ids);
+  const spineEvents = scopeFilter(ch.events, sheet.scope.event_ids);
+  const spineIdSet = new Set(spineEvents.map((e) => e.id));
+  const sceneEvents = ch.events.filter((e) => !spineIdSet.has(e.id));
+  const allSourceEvents = [...spineEvents, ...sceneEvents];
   const scopedLinks = scopeFilter(ch.links, sheet.scope.event_link_ids);
+
+  const tier1SceneIds = selectTier1SceneIds(sceneEvents, 240);
 
   const eraBounds = (era) => {
     const lay = SEGMENT_LAYOUT[era.id];
@@ -275,10 +338,10 @@ function generate(outBase) {
       kind: era.kind,
     };
   });
+  const eraById = new Map(eras.map((e) => [e.id, e]));
 
-  const captions = sheet.wording?.captions || {};
   const axis = {
-    ticks: SEAM_TICKS.map((tk) => (tk.captionKey ? { t: tk.t, segment: tk.segment, label: captions[tk.captionKey] } : tk)),
+    ticks: SEAM_TICKS.map((tk) => (tk.captionKey ? { t: tk.t, segment: tk.segment, label: say(tk.captionKey) } : tk)),
   };
 
   const tracks = scopedTracks.map((tr) => ({
@@ -287,12 +350,21 @@ function generate(outBase) {
     kind: TRACK_KIND_MAP[tr.kind] || tr.kind,
     ...TRACK_VISUAL[tr.id],
   }));
+  const validTrackIds = new Set(tracks.map((t) => t.id));
 
   const dynamicActors = sheet.actors.map((actor, idx) => ({
     id: actor.id,
     label: actor.label,
     color: ACTOR_PALETTE[idx % ACTOR_PALETTE.length],
   }));
+
+  const dynamicTheaters = (group.geography.theaters || [])
+    .filter((th) => THEATER_COLORS[th.id])
+    .map((th) => ({
+      id: th.id,
+      label: th.name,
+      color: THEATER_COLORS[th.id],
+    }));
 
   const inOrder = (books) => [...books].sort((a, b) => a.localeCompare(b, "en"));
 
@@ -315,38 +387,57 @@ function generate(outBase) {
     };
   });
 
+  // Global calibrated reading order across all 1,721 canonical events.
   const rankByEventId = new Map(
-    [...scopedEvents]
+    [...allSourceEvents]
       .sort((a, b) => (a.reading_order - b.reading_order) || a.id.localeCompare(b.id))
       .map((ev, idx) => [ev.id, idx + 1]),
   );
 
-  // All 58 macro events stay visible at resting zoom 1 with zero hidden markers.
-  // Omit the straight-quoted calendar_date on sc-new-viron-mucor until chronology.json
-  // normalizes "Main's" to curly apostrophe (avoids strict source-vs-quote conflict).
-  // Keep Horn's disputed Island Pit vs. Green lander death visibly open across all styles
-  // via certainty: "disputed", paradox sign, tAlt -> sc-seawrack-pit (493), and explicit note.
-  const events = scopedEvents.map((ev) => {
+  // Build all 1,721 canonical events across 3 semantic-zoom tiers:
+  //   Tier 0 (lod: 0, minZoom: 1):   58 curated spine milestones (visible at 1x)
+  //   Tier 1 (lod: 1, minZoom: 1.6): ~240 balanced chapter beats across 12 volumes
+  //   Tier 2 (lod: 2, minZoom: 2.8): remaining canonical scene events
+  // Omit straight-quoted calendar_date strings so curly-quote normalization never conflicts
+  // with strict source-equality checks. Keep Horn's disputed Island Pit vs. Green death open.
+  const events = allSourceEvents.map((ev) => {
+    const isSpine = spineIdSet.has(ev.id);
+    const isTier1 = !isSpine && tier1SceneIds.has(ev.id);
     const isPit = ev.id === "sc-seawrack-pit";
     const isGreenDeath = ev.id === "sc-green-pit-silkhorn";
     const cert = isPit || isGreenDeath ? "disputed" : CERTAINTY_MAP[ev.certainty];
     const evActors = eventActors(group, SHEET_ID, ev);
     const hasStraightQuoteDate = typeof ev.calendar_date === "string" && /['"]/.test(ev.calendar_date);
     const rank = rankByEventId.get(ev.id);
-    const rawSign = EVENT_SIGN[ev.kind];
+    const rawSign = EVENT_SIGN[ev.kind] || "milestone";
     const sign = isGreenDeath ? "paradox" : (PLATE_EVENT_KIND[rawSign] || rawSign);
+    const canonicalTrack = String(ev.track_id || "").replace(/-scenes$/, "");
+    const theater = resolveEventTheater(group, ev, canonicalTrack);
     const denseMajors = DENSE_COL_MAJORS[ev.era_id];
-    const isMajor = denseMajors ? denseMajors.has(ev.id) : Boolean(ev.major);
-    const note = isGreenDeath ? captions["note-green-pit-silkhorn"] : ev.note;
+    const isMajor = isSpine
+      ? (denseMajors ? denseMajors.has(ev.id) : Boolean(ev.major))
+      : isTier1;
+    const note = isGreenDeath
+      ? say("note-green-pit-silkhorn")
+      : ev.id === "rw-visiting-capsicum-and-receiving-calfs"
+        ? say("note-rw-capsicum")
+        : ev.note;
+    const lod = isSpine ? 0 : isTier1 ? 1 : 2;
+    const minZoom = isSpine ? 1 : isTier1 ? 1.6 : 2.8;
+    const readingSegment = WORK_READING_SEGMENT[ev.work_ids?.[0]] || "Short Sun (X–XII)";
+
     return {
       id: ev.id,
       name: ev.name,
       t: ev.t,
       ...(isGreenDeath ? { tAlt: 493, altDate: "Island Pit" } : {}),
       readingOrder: rank,
-      readingSegment: readingSegmentFor(rank),
+      readingSegment,
       segment: ev.era_id,
-      track: ev.track_id,
+      track: canonicalTrack,
+      theater,
+      lod,
+      ...(minZoom > 1 ? { minZoom } : {}),
       ...(ev.calendar_date && !hasStraightQuoteDate ? { date: ev.calendar_date } : {}),
       kind: sign,
       books: ev.books,
@@ -362,11 +453,13 @@ function generate(outBase) {
   const links = scopedLinks.map((lk) => {
     const cert = CERTAINTY_MAP[lk.certainty];
     const atRest = RESTING_LINKS.has(lk.id);
+    const shortLabel = lk.id === "lnk-typhon-whorl-launch" ? sheet.wording?.captions?.["link-typhon-whorl-launch"] : undefined;
     return {
       from: lk.from_id,
       to: lk.to_id,
       kind: lk.kind,
       label: lk.label,
+      ...(shortLabel ? { shortLabel } : {}),
       ...(atRest ? { major: true } : { minZoom: 2 }),
       ...(cert ? { certainty: cert } : {}),
       books: inOrder(lk.books),
@@ -407,18 +500,40 @@ function generate(outBase) {
     };
   });
 
-  // Enforce required canonical structural invariants
+  const projectionLabels = {
+    "calendar-worlds": say("proj-calendar-worlds"),
+    "reading-2d": say("proj-reading-2d"),
+    theaters: say("proj-theaters"),
+    volumes: say("proj-volumes"),
+    characters: say("proj-characters"),
+  };
+
+  // Enforce required canonical structural invariants across all 1,721 events
   const eventMap = new Map(events.map((e) => [e.id, e]));
   const mustHold = (cond, msg) => {
     if (!cond) throw new Error(`[${SHEET_ID}] invariant failed: ${msg}`);
   };
-  mustHold(events.length === 58, `expected 58 events, got ${events.length}`);
+  const tier0Count = events.filter((e) => e.lod === 0).length;
+  const tier1Count = events.filter((e) => e.lod === 1).length;
+  const tier2Count = events.filter((e) => e.lod === 2).length;
+  mustHold(tier0Count === 58, `expected 58 Tier-0 spine events, got ${tier0Count}`);
+  mustHold(events.length === 1721, `expected 1721 total events, got ${events.length}`);
+  for (const ev of events) {
+    mustHold(validTrackIds.has(ev.track), `event ${ev.id} maps to invalid track "${ev.track}"`);
+    const era = eraById.get(ev.segment);
+    mustHold(Boolean(era), `event ${ev.id} has unknown era segment "${ev.segment}"`);
+    mustHold(ev.t >= era.t0 && ev.t <= era.t1, `event ${ev.id} t=${ev.t} outside ${era.id} [${era.t0}, ${era.t1}]`);
+  }
   for (const deepId of [
     "sc-necropolis",
     "sc-autarch-memoir",
     "sc-tzadkiel-ship",
     "sc-stone-town-ruin",
     "sc-apu-punchau-reign",
+    "sc-whorl-launch",
+    "sc-ushas-flood",
+    "sc-seawrack-pit",
+    "sc-green-pit-silkhorn",
   ]) {
     mustHold(eventMap.has(deepId), `missing immutable ID ${deepId}`);
   }
@@ -432,9 +547,8 @@ function generate(outBase) {
     "Stone Town ruin must precede Apu-Punchau in reading order and follow it in story time",
   );
 
-  // Build base engraved geography first, run deterministic layout to inspect exact
-  // column/cell/event/span geometry, then paint the standard-3 illustrated backdrop.
-  const baseGeo = {
+  // Unified shared museum engraved timeline (NO bespoke painted horizon/structures/lines).
+  const geography = {
     chart: "timeline",
     archetype: "cycle",
     calendar: sheet.subtitle,
@@ -448,8 +562,10 @@ function generate(outBase) {
     chronology,
     dynamic: {
       defaultProjection: "calendar-worlds",
-      projections: ["calendar-worlds", "reading"],
+      projections: ["calendar-worlds", "reading-2d", "theaters", "volumes", "characters"],
+      projectionLabels,
       bookOrder: sheetBooks(group, SHEET_ID).map((vol) => vol.title),
+      theaters: dynamicTheaters,
       actors: dynamicActors,
       presets,
     },
@@ -457,15 +573,7 @@ function generate(outBase) {
     sources: geoSrc.list,
   };
 
-  const geom = timelineLayout.prepare({ ...baseGeo, standard: 3 });
-  const scene = buildTimelineScene(geom);
-
-  const geography = {
-    ...baseGeo,
-    horizon: 958,
-    structures: scene.structures,
-    ...(scene.lines?.length ? { lines: scene.lines } : {}),
-  };
+  const geom = timelineLayout.prepare({ ...geography, standard: 3 });
 
   const places = {
     regions: Object.fromEntries(
@@ -546,6 +654,7 @@ function generate(outBase) {
     version: 1,
     standard: 3,
     id: sheet.sheet_id,
+    tier: "timeline",
     name: sheet.name,
     title: sheet.title,
     author: sheet.author,
@@ -558,8 +667,21 @@ function generate(outBase) {
   };
 
   tagSheet(group, SHEET_ID, { geography, places, books: volumeFiles.map(([, doc]) => doc) });
+
+  // Export canonical within_id parent pointers cleanly in geography.placeParents so crosslink.js
+  // resolves room/sub-place events (e.g. hyacinths-bedchamber -> bloods-villa -> viron,
+  // matachin-tower -> citadel-of-nessus -> nessus) onto Solar Cycle maps without mutating
+  // each event's verbatim place_ids array.
+  const placeParents = {};
+  for (const pl of group.geography.places || []) {
+    if (pl.id && pl.within_id && pl.id !== pl.within_id) placeParents[pl.id] = pl.within_id;
+  }
+  if (Object.keys(placeParents).length) geography.placeParents = placeParents;
+
+  const placeLinked = geography.events.filter((e) => Array.isArray(e.place_ids) && e.place_ids.length > 0).length;
+
   writeJSON(path.join(outDir, "map.json"), mapDoc);
-  writeJSON(path.join(outDir, "geography.json"), geography);
+  writeCompactJSON(path.join(outDir, "geography.json"), geography);
   writeJSON(path.join(outDir, "places.json"), places);
   for (const [file, bk] of volumeFiles) {
     writeJSON(path.join(outDir, file), bk);
@@ -570,6 +692,10 @@ function generate(outBase) {
     ...weigh(path.join(outDir, "map.json")),
     outDir,
     events: events.length,
+    tier0: tier0Count,
+    tier1: tier1Count,
+    tier2: tier2Count,
+    placeLinked,
     tracks: tracks.length,
     spans: spans.length,
     links: links.length,
@@ -578,15 +704,15 @@ function generate(outBase) {
     routes: totalRoutes,
     visits: seenVisitIds.size,
     sources: geoSrc.list.length,
-    structures: geography.structures.length,
   };
 }
 
 if (require.main === module) {
   const outBase = process.argv[2];
   const stats = generate(outBase);
+  const pct = ((stats.placeLinked / stats.events) * 100).toFixed(1);
   console.log(
-    `[${SHEET_ID}] wrote ${stats.outDir} (${stats.events} events, ${stats.tracks} tracks, ${stats.spans} spans, ${stats.links} links, ${stats.presets} presets, ${stats.books} books, ${stats.routes} routes, ${stats.visits} visits, ${stats.sources} geo sources, ${stats.structures} structures, ${Math.round(stats.bytes / 1024)}/${Math.round(stats.limit / 1024)} KiB)`,
+    `[${SHEET_ID}] wrote ${stats.outDir} (${stats.events} events: T0=${stats.tier0}, T1=${stats.tier1}, T2=${stats.tier2}; place_ids=${stats.placeLinked}/${stats.events} (${pct}%); ${stats.tracks} tracks, ${stats.spans} spans, ${stats.links} links, ${stats.presets} presets, ${stats.books} books, ${stats.routes} routes, ${stats.visits} visits, ${stats.sources} geo sources, ${(stats.bytes / 1024).toFixed(1)}/${Math.round(stats.limit / 1024)} KiB)`,
   );
 }
 

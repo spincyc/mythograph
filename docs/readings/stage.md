@@ -1,6 +1,6 @@
 # Shakespeare, Euripides, Ibsen and Gothic narrators
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **16 readings** · Proposed designs · Spoilers throughout
 

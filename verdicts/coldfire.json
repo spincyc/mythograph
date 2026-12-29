@@ -650,6 +650,124 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 15,
+      "picture": "e08507a681a1d3d9",
+      "words": "0a43b27120b2c1bc",
+      "maker": "Alder",
+      "judge": "Maren",
+      "scores": {
+        "composition": 8,
+        "craft": 6,
+        "legibility": 7,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "When all overlays (including The Canopy) are toggled off in the reader, the 'THE CANOPY' label remains baked onto the base map in the open water of the Serpent Straits south of Sattin with no barrier drawn, making open sea read as a geographic area named The Canopy.",
+          "where": "Eastern Serpent Straits south of Sattin (overlays-off view and resting base plate)",
+          "misleads": true
+        },
+        {
+          "what": "All three thematic overlays (Earth-Fae currents, The Canopy, Tectonic rifts) render on by default on the static 1x museum print with zero legend or key on the plate naming Earth-Fae currents or Tectonic rifts; in monochrome Ink this leaves four distinct dashed and dash-dot line systems (roads, Earth-Fae currents, Canopy perimeter, tectonic rifts) unkeyed and visually hard to separate without interactive UI pills.",
+          "where": "Full 1x resting plate across Parchment, Relief, and monochrome Ink",
+          "misleads": false
+        },
+        {
+          "what": "The floating top-right OVERLAYS toolbar overlaps the top edge of the 'THE WEST OF ERNA' title cartouche on desktop reader load and covers almost the entire title cartouche on phone reader load.",
+          "where": "Top-right cartouche area in desktop and phone reader views",
+          "misleads": false
+        },
+        {
+          "what": "At 413% phone zoom on Damien Vryce’s journey, the dashed route cuts across the word 'Mountains' in 'The Divider Mountains', and the stop-1 pin crowds 'Ganji-on-the-Cliffs'.",
+          "where": "Southwest coast around Ganji-on-the-Cliffs and The Divider Mountains (phone journey view)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-parchment.png": "e2b315691aac3ca4",
+        "coldfire-parchment-nw.png": "41ab87e5f69d96e6",
+        "coldfire-parchment-ne.png": "9f3e3e124c584247",
+        "coldfire-parchment-sw.png": "3ab97eb20a28915f",
+        "coldfire-parchment-se.png": "6c37ae86b4ed0741",
+        "coldfire-relief.png": "c533dd9f38b76814",
+        "coldfire-ink.png": "c9043ab314c2229b",
+        "coldfire-reader-desktop.png": "97f05f5613bc9e19",
+        "coldfire-reader-desktop-journey-Damien-Vryce.png": "babf681bded849ae",
+        "coldfire-reader-phone.png": "8bfe0d73672bc2e0",
+        "coldfire-reader-phone-journey-Damien-Vryce.png": "7fdcbdfb9b360669"
+      }
+    },
+    {
+      "round": 16,
+      "picture": "689889ee2c956566",
+      "words": "3fb5c80e59c60998",
+      "maker": "Alder",
+      "judge": "Cora",
+      "scores": {
+        "composition": 8,
+        "craft": 9,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "When all overlays (including The Canopy) are toggled off in the reader, the 'THE CANOPY' label remains baked onto the base map in the open water of the Serpent Straits south of Sattin with no barrier drawn, making open sea read as a geographic area named The Canopy.",
+          "now": "Resolved: with overlays off (resting Parchment, Relief, Ink plates, default desktop/phone reader, and live overlays-off view), the Serpent Straits are completely clear open water with no baked Canopy label; toggling The Canopy on renders a delicate curved 'The Canopy' label directly along the purple dashed barrier perimeter."
+        },
+        {
+          "fault": "All three thematic overlays (Earth-Fae currents, The Canopy, Tectonic rifts) render on by default on the static 1x museum print with zero legend or key on the plate naming Earth-Fae currents or Tectonic rifts; in monochrome Ink this leaves four distinct dashed and dash-dot line systems (roads, Earth-Fae currents, Canopy perimeter, tectonic rifts) unkeyed and visually hard to separate without interactive UI pills.",
+          "now": "Resolved: all three thematic overlays now default off on the resting 1x museum print and initial reader load, keeping Parchment, Relief, and monochrome Ink strictly reference-only and crisply separable; toggling overlays on in the reader identifies all three by colour-coded pills in the docked OVERLAYS bar plus inline italic map labels."
+        },
+        {
+          "fault": "The floating top-right OVERLAYS toolbar overlaps the top edge of the 'THE WEST OF ERNA' title cartouche on desktop reader load and covers almost the entire title cartouche on phone reader load.",
+          "now": "Resolved: the OVERLAYS toolbar is now docked cleanly in its own dedicated horizontal bar above the map canvas, leaving the 'THE WEST OF ERNA' title cartouche and full map border completely unobstructed on desktop, phone, and split-view."
+        },
+        {
+          "fault": "At 413% phone zoom on Damien Vryce’s journey, the dashed route cuts across the word 'Mountains' in 'The Divider Mountains', and the stop-1 pin crowds 'Ganji-on-the-Cliffs'.",
+          "now": "Resolved: in the 413% phone Damien Vryce view, 'The Divider Mountains' sits well below and completely clear of the dashed red route, and 'Ganji-on-the-Cliffs' sits cleanly above-right of the stop-1 pin with crisp halo clearance."
+        }
+      ],
+      "faults": [
+        {
+          "what": "When all three overlays are toggled on in the reader, the inline italic labels ('Earth-Fae currents', 'The Canopy', 'Tectonic rifts') render small at 100% desktop zoom without zooming in, and the spiraling Earth-Fae current lines pass lightly across the leading word of 'The Forbidden Forest'.",
+          "where": "live/coldfire-map-overlays-on.png (northern continent and Rakhlands)",
+          "misleads": false
+        },
+        {
+          "what": "In monochrome Ink, 'The Hunter’s keep' sits inside the dense black-hatched tree canopy of the Forbidden Forest; its white halo preserves legibility, but surrounding tree strokes lower contrast compared to Parchment and Relief.",
+          "where": "coldfire-ink.png (NW quadrant, Forbidden Forest)",
+          "misleads": false
+        },
+        {
+          "what": "The open plain between The Black Ridge, the unlabelled central-eastern hill ridge, and Faraday is noticeably sparser than the western and southern quadrants, leaving a light upper-right field below the title cartouche.",
+          "where": "resting plate NE quadrant (coldfire-parchment-ne.png)",
+          "misleads": false
+        },
+        {
+          "what": "When Damien Vryce’s full 50-stop route is displayed at 118% desktop view, the eastern return leg crosses the letters 'THE' in 'THE RAKHLANDS' and loops tightly through the southeastern hills near The House of Storms.",
+          "where": "coldfire-reader-desktop-journey-Damien-Vryce.png (SE Rakhlands)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "coldfire-parchment.png": "d2c93cf6038ebb9b",
+        "coldfire-parchment-nw.png": "21b9ab021a2bcae1",
+        "coldfire-parchment-ne.png": "6cf1f960769817f4",
+        "coldfire-parchment-sw.png": "76198ab2c9a3faa2",
+        "coldfire-parchment-se.png": "21ba01a761f06f7e",
+        "coldfire-relief.png": "7380d83b28989e55",
+        "coldfire-ink.png": "a8b228c1e47fd628",
+        "coldfire-reader-desktop.png": "6dcd87a723025752",
+        "coldfire-reader-desktop-journey-Damien-Vryce.png": "752427f10db945d1",
+        "coldfire-reader-phone.png": "a1deda22c8f7b8bf",
+        "coldfire-reader-phone-journey-Damien-Vryce.png": "4a7a4bcd70dd3c8a"
+      }
     }
   ]
 }

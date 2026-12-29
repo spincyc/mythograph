@@ -393,6 +393,318 @@
         "coldfire-timeline-ink-crop-880-300-170-130.png": "b631fe7e15eb2851"
       },
       "changed": 0.00361
+    },
+    {
+      "round": 8,
+      "picture": "7f374c08d78304e6",
+      "words": "ece7be0cd05c9c7f",
+      "maker": "Alder",
+      "judge": "Maren",
+      "scores": {
+        "composition": 7,
+        "craft": 7,
+        "legibility": 5,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "In reading-2d (Story Time x Reading Order), 'Casca’s sacrifice: the ship burns' is plotted down at the Nightborn (Book 4) row while the Reading sequence (Book 1 -> N) dashed line drops across Books 2 and 3 to reach it and then reverses upward back into When True Night Falls (Book 2), directly contradicting the downward READING ORDER axis.",
+          "where": "reading-2d projection, Crown of Shadows / Nightborn row boundary",
+          "misleads": true
+        },
+        {
+          "what": "Default phone load opens at 281% (582/582) and progressive 2x/4x zoom scatter dense unlabeled chapter and scene dots plus crossing dashed arcs directly on top of the 1x milestone glyphs and span bars (e.g., 'Damien rides into Jaggonath', 'Senzei sacrifices the Fae Shoppe', 'Late sacrifice pattern', 'The Neocount gives his family for time'), creating an unreadable collision tangle on phone and zoomed views.",
+          "where": "Phone reader default view (281%) and desktop 2x (230%) / 4x (420%) views across all tracks",
+          "misleads": false
+        },
+        {
+          "what": "The double-ring bullseye marker used on 'The Hunter comes to Faraday after all' and 'The Church blows up the Hunter’s keep' is omitted from the bottom legend key.",
+          "where": "Black Sun Rising and Crown of Shadows columns; bottom legend bar",
+          "misleads": false
+        },
+        {
+          "what": "The green duration span 'Eastern & southern crossing' kinks nearly 90 degrees vertically for ~200 px along the steep curved border between Black Sun Rising and When True Night Falls instead of reading cleanly as a horizontal span.",
+          "where": "Lower-center boundary between Black Sun Rising and When True Night Falls (se quadrant)",
+          "misleads": false
+        },
+        {
+          "what": "'Casca’s sacrifice: the ship burns' and its date subtitle spill left past the Colony & Fae Pattern track edge into the outer cream margin, nearly touching the inner border rule, while the three top-right dotted echo links ('From sacrifice to self-sacrifice', 'Blood of one’s own', 'The same courtyard') converge and overlap along the upper-right bend.",
+          "where": "Far-left Colony track (sw quadrant) and upper-right arc channel (ne quadrant)",
+          "misleads": false
+        },
+        {
+          "what": "In split-view cross-linking ('Damien rides into Jaggonath'), the active single-line italic date subtitle draws directly over the faded two-line resting subtitle ('...first true night of the season'), causing double-text ghosting; reading-2d also truncates ~14 milestone labels with trailing ellipses.",
+          "where": "Split-view left timeline pane (Black Sun Rising column) and reading-2d labels",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-timeline-parchment.png": "eba7a49e8c43425e",
+        "coldfire-timeline-parchment-nw.png": "726277d69aa28137",
+        "coldfire-timeline-parchment-ne.png": "7f3bbf0d7c1d73c9",
+        "coldfire-timeline-parchment-sw.png": "4ef8aaa08f5d38b3",
+        "coldfire-timeline-parchment-se.png": "29414b10dd13b0a6",
+        "coldfire-timeline-relief.png": "ee3a6a27259126cb",
+        "coldfire-timeline-ink.png": "ff63d62bd8ef1854",
+        "coldfire-timeline-reader-desktop.png": "bd9c4b4d9e0b3bd4",
+        "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png": "96da00f515f0b4c0",
+        "coldfire-timeline-reader-phone.png": "7ec4357c2e3fa26f",
+        "coldfire-timeline-reader-phone-journey-The-first-two-fires.png": "9158bb1972fd1f46"
+      }
+    },
+    {
+      "round": 9,
+      "picture": "418f52d6045ded8c",
+      "words": "ece7be0cd05c9c7f",
+      "maker": "Alder",
+      "judge": "Cora",
+      "scores": {
+        "composition": 7,
+        "craft": 6,
+        "legibility": 6,
+        "insight": 7
+      },
+      "answered": [
+        {
+          "fault": "In reading-2d (Story Time x Reading Order), 'Casca’s sacrifice: the ship burns' is plotted down at the Nightborn (Book 4) row while the Reading sequence (Book 1 -> N) dashed line drops across Books 2 and 3 to reach it and then reverses upward back into When True Night Falls (Book 2), directly contradicting the downward READING ORDER axis.",
+          "now": "Partially resolved: the dashed reading-sequence line no longer reverses upward from Book 4 into Book 2, now descending monotonically from Crown of Shadows into Nightborn: Coldfire Rising. However, 'Casca’s sacrifice: the ship burns' (When True Night Falls Prologue; Nightborn Ch. 17) still sits at the very top of Nightborn: Coldfire Rising ahead of 'The landing module comes down in an earthquake' (Nightborn Ch. 1, Day 1), inverting Nightborn’s internal reading order."
+        },
+        {
+          "fault": "Default phone load opens at 281% (582/582) and progressive 2x/4x zoom scatter dense unlabeled chapter and scene dots plus crossing dashed arcs directly on top of the 1x milestone glyphs and span bars (e.g., 'Damien rides into Jaggonath', 'Senzei sacrifices the Fae Shoppe', 'Late sacrifice pattern', 'The Neocount gives his family for time'), creating an unreadable collision tangle on phone and zoomed views.",
+          "now": "Mostly resolved on default phone load (now opens cleanly at 281% · 40/582 with zero dot scatter) and much cleaner on 2x/4x milestones overall, but residual collisions remain: at 2x (230% · 190/582), two chapter micro-labels print directly atop each other above 'Senzei opens himself to the Forest’s power' ('Damien lets Tarrant kill...' double-struck into illegible characters), and at 4x (420% · 582/582) dashed sub-arcs still slice across 'Senzei opens himself to the Forest’s power'."
+        },
+        {
+          "fault": "The double-ring bullseye marker used on 'The Hunter comes to Faraday after all' and 'The Church blows up the Hunter’s keep' is omitted from the bottom legend key.",
+          "now": "Resolved: the double-ring bullseye marker now appears clearly in the bottom legend key as 'Turning point' across Parchment, Relief, and monochrome Ink."
+        },
+        {
+          "fault": "The green duration span 'Eastern & southern crossing' kinks nearly 90 degrees vertically for ~200 px along the steep curved border between Black Sun Rising and When True Night Falls instead of reading cleanly as a horizontal span.",
+          "now": "Replaced by a new defect: the vertical kink is gone, but splitting the span leaves an unlabelled orphan green arrow stub (├──→) floating alone in Black Sun Rising below 'The Hunter comes to Faraday after all' and 200 px below the labeled 'Eastern & southern crossing' (←──┤) bar in When True Night Falls, using continuation arrow glyphs absent from the bottom legend key."
+        },
+        {
+          "fault": "'Casca’s sacrifice: the ship burns' and its date subtitle spill left past the Colony & Fae Pattern track edge into the outer cream margin, nearly touching the inner border rule, while the three top-right dotted echo links ('From sacrifice to self-sacrifice', 'Blood of one’s own', 'The same courtyard') converge and overlap along the upper-right bend.",
+          "now": "Partially resolved: 'Casca’s sacrifice: the ship burns' and its subtitle now sit cleanly inside the Colony & Fae Pattern band with clear left padding (sw quadrant). However, the three top-right dotted echo links still cross directly over one another at the upper-right bend (ne quadrant) because their top-to-bottom horizontal tracks enter their vertical descent columns in inverse left-to-right order."
+        },
+        {
+          "fault": "In split-view cross-linking ('Damien rides into Jaggonath'), the active single-line italic date subtitle draws directly over the faded two-line resting subtitle ('...first true night of the season'), causing double-text ghosting; reading-2d also truncates ~14 milestone labels with trailing ellipses.",
+          "now": "Resolved: split-view selection on 'Damien rides into Jaggonath' now renders crisply with zero double-text ghosting and highlights Jaggonath cleanly on West of Erna, and visible milestone labels in reading-2d wrap cleanly with zero trailing ellipses (though reading-2d has label-offset and line-crossing faults noted below)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d, 'Casca’s sacrifice: the ship burns' (When True Night Falls Prologue; Nightborn Ch. 17) is plotted at the top of the Nightborn: Coldfire Rising row above 'The landing module comes down in an earthquake' (Nightborn Ch. 1, Day 1), inverting Nightborn’s reading order; in the Black Sun Rising row, the label 'Senzei sacrifices the Fae Shoppe' is shifted left into the Twelve Centuries of Erna column directly beneath the red battle × ('The Church’s war on the Forest'), making a centuries-old war marker read as the Fae Shoppe sacrifice.",
+          "where": "reading-2d projection (live/coldfire-timeline-reading2d.png — Black Sun Rising and Nightborn rows)",
+          "misleads": true
+        },
+        {
+          "what": "Splitting the 'Eastern & southern crossing' span leaves an unlabelled orphan arrow stub (├──→) floating in Black Sun Rising below 'The Hunter comes to Faraday after all', 200 px below the labeled continuation (←──┤) in When True Night Falls, with neither continuation arrow glyph defined in the bottom legend key; in monochrome Ink without colour matching, the orphan stub reads like an unexplained stray span or causal pointer next to 'Jenseny dies'.",
+          "where": "1x resting plate across Parchment, Relief, and monochrome Ink (ne and se quadrants)",
+          "misleads": true
+        },
+        {
+          "what": "The three top-right dotted echo links ('From sacrifice to self-sacrifice', 'Blood of one’s own', 'The same courtyard') still cross directly over one another at the upper-right corner bend because their horizontal top-to-bottom track order is inverted relative to their left-to-right vertical descent columns.",
+          "where": "1x resting plate upper-right margin bend (ne quadrant across Parchment, Relief, and Ink)",
+          "misleads": false
+        },
+        {
+          "what": "At 2x zoom (230% · 190/582), two chapter micro-labels print directly atop each other above 'Senzei opens himself to the Forest’s power' ('Damien lets Tarrant kill...' double-struck into illegible letters); at 4x zoom (420% · 582/582), dashed sub-arcs pass across 'Senzei opens himself to the Forest’s power' and 'Ciani says that she was Tarrant’s ap...' truncates with an ellipsis; in reading-2d, the horizontal reading-sequence line slices through the top of 'The Church blows up the Hunter’s keep'.",
+          "where": "live/coldfire-timeline-2x.png, live/coldfire-timeline-4x.png, and live/coldfire-timeline-reading2d.png",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-timeline-parchment.png": "994e77141b6f75a1",
+        "coldfire-timeline-parchment-nw.png": "9331aedd0db56250",
+        "coldfire-timeline-parchment-ne.png": "d6fff848a39a570a",
+        "coldfire-timeline-parchment-sw.png": "2d4db90c81cca269",
+        "coldfire-timeline-parchment-se.png": "c1871654392448d5",
+        "coldfire-timeline-relief.png": "5fae0a70c4127d89",
+        "coldfire-timeline-ink.png": "e19c6438b98914a3",
+        "coldfire-timeline-reader-desktop.png": "b1e3099dcca252bb",
+        "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png": "78c2da27a781196a",
+        "coldfire-timeline-reader-phone.png": "94718f3c0c2b4dc0",
+        "coldfire-timeline-reader-phone-journey-The-first-two-fires.png": "6753ee58a05cc424"
+      }
+    },
+    {
+      "round": 10,
+      "picture": "5fb3d30efa2b5f62",
+      "words": "ece7be0cd05c9c7f",
+      "maker": "Alder",
+      "judge": "Hanna",
+      "scores": {
+        "composition": 8,
+        "craft": 7.5,
+        "legibility": 6.5,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In reading-2d, 'Casca’s sacrifice: the ship burns' (When True Night Falls Prologue; Nightborn Ch. 17) is plotted at the top of the Nightborn: Coldfire Rising row above 'The landing module comes down in an earthquake' (Nightborn Ch. 1, Day 1), inverting Nightborn’s reading order; in the Black Sun Rising row, the label 'Senzei sacrifices the Fae Shoppe' is shifted left into the Twelve Centuries of Erna column directly beneath the red battle × ('The Church’s war on the Forest'), making a centuries-old war marker read as the Fae Shoppe sacrifice.",
+          "now": "Half resolved, half replaced by a new misleading swap: 'Casca’s sacrifice: the ship burns' now sits cleanly at the top of the When True Night Falls row (Book 2, Prologue) and 'The landing module comes down in an earthquake' starts Nightborn: Coldfire Rising in monotonic order. However, in the Black Sun Rising row ('BLACK SUN RISING' column), 'Senzei sacrifices the Fae Shoppe' (later ✦ at y=234) is now placed above 'Damien rides into Jaggonath' (earlier • at y=221), directly horizontally level with • while 'Damien rides into Jaggonath' sits level with ✦, joined by ultra-faint X-crossing diagonal leaders—visually inverting both the reading order and event glyphs of those two opening milestones."
+        },
+        {
+          "fault": "Splitting the 'Eastern & southern crossing' span leaves an unlabelled orphan arrow stub (├──→) floating in Black Sun Rising below 'The Hunter comes to Faraday after all', 200 px below the labeled continuation (←──┤) in When True Night Falls, with neither continuation arrow glyph defined in the bottom legend key; in monochrome Ink without colour matching, the orphan stub reads like an unexplained stray span or causal pointer next to 'Jenseny dies'.",
+          "now": "Resolved: 'Eastern & southern crossing' is now a clean, self-contained horizontal green span bar (├──┤) inside When True Night Falls, with zero orphan stubs in Black Sun Rising across Parchment, Relief, and monochrome Ink."
+        },
+        {
+          "fault": "The three top-right dotted echo links ('From sacrifice to self-sacrifice', 'Blood of one’s own', 'The same courtyard') still cross directly over one another at the upper-right corner bend because their horizontal top-to-bottom track order is inverted relative to their left-to-right vertical descent columns.",
+          "now": "Resolved at the corner bend: the three dotted echo links ('Blood of one’s own', 'From sacrifice to self-sacrifice', 'The same courtyard') now turn the upper-right bend as three parallel concentric curves with zero bend overlap across Parchment, Relief, and monochrome Ink. (On the lower vertical right descent, the horizontal arrows into 'Tarrant gives up his life' and 'The Patriarch dies' still make two clean 90-degree crossings over the innermost vertical lane of 'The same courtyard'.)"
+        },
+        {
+          "fault": "At 2x zoom (230% · 190/582), two chapter micro-labels print directly atop each other above 'Senzei opens himself to the Forest’s power' ('Damien lets Tarrant kill...' double-struck into illegible letters); at 4x zoom (420% · 582/582), dashed sub-arcs pass across 'Senzei opens himself to the Forest’s power' and 'Ciani says that she was Tarrant’s ap...' truncates with an ellipsis; in reading-2d, the horizontal reading-sequence line slices through the top of 'The Church blows up the Hunter’s keep'.",
+          "now": "Resolved on 2x and 4x zoom, shifted in reading-2d: at 2x (230% · 190/582) there are zero double-struck micro-labels above 'Senzei opens himself to the Forest’s power'; at 4x (420% · 582/582) there are zero dashed sub-arcs crossing that title and 'Ciani says that she was Tarrant’s apprentice' wraps cleanly on two lines with zero ellipsis truncation. In reading-2d, 'The Church blows up the Hunter’s keep' is no longer labeled, so it is no longer struck, but the same horizontal dashed reading-sequence line now slices through the bottom line of 'The Patriarch dies, and the fae is changed for good'."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d ('Black Sun Rising' row, 'BLACK SUN RISING' column), 'Senzei sacrifices the Fae Shoppe' (whose ✦ Revelation marker is lower at y=234, later in reading order and story time) is placed above 'Damien rides into Jaggonath' (whose • Event marker is higher at y=221, earlier in reading order and story time), connected by ultra-faint X-crossing diagonal leader lines. At 100% viewing scale the faint leaders nearly disappear and 'Senzei sacrifices the Fae Shoppe' aligns horizontally with • while 'Damien rides into Jaggonath' aligns horizontally with ✦, directly inverting both the vertical reading order and the event glyphs of Book 1’s opening milestones.",
+          "where": "live/coldfire-timeline-reading2d.png (Black Sun Rising row, BLACK SUN RISING column, x 695–860, y 216–240)",
+          "misleads": true
+        },
+        {
+          "what": "In reading-2d ('Crown of Shadows' row), the long horizontal dashed reading-sequence line heading toward Nightborn slices directly across the bottom text line ('the fae is changed for good') of 'The Patriarch dies, and the fae is changed for good', and that label’s horizontal leader line shoots straight through the center of the unlabeled ◎ Turning point marker ('The Church blows up the Hunter’s keep') to reach the † cross behind it, making the label look tied to the adjacent ◎ bullseye rather than †.",
+          "where": "live/coldfire-timeline-reading2d.png (Crown of Shadows row, bottom-right, x 1055–1235, y 634–656)",
+          "misleads": false
+        },
+        {
+          "what": "In desktop and phone journey selection for 'The first two fires' (stop 1, 'Casca’s sacrifice: the ship burns'), an unkeyed white-filled red circled × badge renders directly over the resting † Death cross inside the orange selection ring (only the top and bottom tips of † peek out), whereas other selected timeline stops ring their native glyph cleanly. On the 1x plate’s far-right margin, keeping 'The same courtyard' on the innermost vertical descent lane also creates two avoidable perpendicular crossings where 'Tarrant gives up his life' and 'The Patriarch dies' enter from the middle and outer lanes.",
+          "where": "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png (x 505–550, y 435–465), reader-phone-journey, and 1x plate ne quadrant right margin",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-timeline-parchment.png": "28cb8f12effd18ea",
+        "coldfire-timeline-parchment-nw.png": "67fc46e8fc831edb",
+        "coldfire-timeline-parchment-ne.png": "47a7af78146f33e3",
+        "coldfire-timeline-parchment-sw.png": "7caf7ea12aa1721b",
+        "coldfire-timeline-parchment-se.png": "edd8356528934348",
+        "coldfire-timeline-relief.png": "231cfd265ba601a0",
+        "coldfire-timeline-ink.png": "cceff10dd3334904",
+        "coldfire-timeline-reader-desktop.png": "d09c3e14046c5ea8",
+        "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png": "a254aba71a80ea5f",
+        "coldfire-timeline-reader-phone.png": "6d786c36572f5bfe",
+        "coldfire-timeline-reader-phone-journey-The-first-two-fires.png": "6753ee58a05cc424"
+      }
+    },
+    {
+      "round": 11,
+      "picture": "2227e01609dedf95",
+      "words": "ece7be0cd05c9c7f",
+      "maker": "Alder",
+      "judge": "Astrid",
+      "scores": {
+        "composition": 8,
+        "craft": 7.5,
+        "legibility": 7.5,
+        "insight": 7.5
+      },
+      "answered": [
+        {
+          "fault": "In reading-2d ('Black Sun Rising' row, 'BLACK SUN RISING' column), 'Senzei sacrifices the Fae Shoppe' (whose ✦ Revelation marker is lower at y=234, later in reading order and story time) is placed above 'Damien rides into Jaggonath' (whose • Event marker is higher at y=221, earlier in reading order and story time), connected by ultra-faint X-crossing diagonal leader lines. At 100% viewing scale the faint leaders nearly disappear and 'Senzei sacrifices the Fae Shoppe' aligns horizontally with • while 'Damien rides into Jaggonath' aligns horizontally with ✦, directly inverting both the vertical reading order and the event glyphs of Book 1’s opening milestones.",
+          "now": "Resolved: 'Damien rides into Jaggonath' is no longer labeled in that tight opening cluster of reading-2d, eliminating the X-crossing diagonal leaders; 'Senzei sacrifices the Fae Shoppe' now sits directly right of its own ✦ Revelation marker at its exact height with zero glyph or reading-order inversion."
+        },
+        {
+          "fault": "In reading-2d ('Crown of Shadows' row), the long horizontal dashed reading-sequence line heading toward Nightborn slices directly across the bottom text line ('the fae is changed for good') of 'The Patriarch dies, and the fae is changed for good', and that label’s horizontal leader line shoots straight through the center of the unlabeled ◎ Turning point marker ('The Church blows up the Hunter’s keep') to reach the † cross behind it, making the label look tied to the adjacent ◎ bullseye rather than †.",
+          "now": "Resolved: 'The Patriarch dies, and the fae is changed for good' is no longer labeled in that bottom-right Crown of Shadows cluster, so no horizontal leader shoots through ◎ and no text is struck by the dashed reading-sequence line; 'Tarrant gives up his life to destroy Calesta' now sits cleanly left of its own ✦ marker well above the horizontal dashed line."
+        },
+        {
+          "fault": "In desktop and phone journey selection for 'The first two fires' (stop 1, 'Casca’s sacrifice: the ship burns'), an unkeyed white-filled red circled × badge renders directly over the resting † Death cross inside the orange selection ring (only the top and bottom tips of † peek out), whereas other selected timeline stops ring their native glyph cleanly. On the 1x plate’s far-right margin, keeping 'The same courtyard' on the innermost vertical descent lane also creates two avoidable perpendicular crossings where 'Tarrant gives up his life' and 'The Patriarch dies' enter from the middle and outer lanes.",
+          "now": "Half resolved, half unchanged: in both desktop and phone journey views for 'The first two fires' stop 1 ('Casca’s sacrifice: the ship burns'), the unkeyed red circled × badge is gone and the orange selection ring now encircles the native red † Death cross cleanly. However, on the 1x plate’s far-right margin (ne quadrant across Parchment, Relief, and Ink), 'The same courtyard' still rides the innermost vertical descent lane, leaving the two perpendicular crossings where 'Tarrant gives up his life' and 'The Patriarch dies' turn left from the middle and outer lanes."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Three dated events run against the horizontal Story Time axis order (blocking MUST FIX 'Date against the axis' in tools/review.js): '“~347 A.S.”' of 'Karril greets Tarrant' at x 327, '“846 A.S.”' of 'A wall is raised around the Tarrant estate' at x 520 (plotted past the ~1146 A.S. 'The House of Storms is built' and ~1241 A.S. 'The first Neocount kills the Tarrants' milestones near the right edge of TWELVE CENTURIES OF ERNA), and '“The start of winter 1246, in the days after Tarrant’s dis…”' of 'Two of them dream of Tarrant in fire' at x 781 (plotted past Spring 1247 in BLACK SUN RISING). Placing 846 A.S. after ~1241 A.S. and winter 1246 after Spring 1247 contradicts the left-to-right Story Time axis.",
+          "where": "TWELVE CENTURIES OF ERNA (x 327 and x 520) and BLACK SUN RISING (x 781); blocking review.js 'Date against the axis' finding",
+          "misleads": true
+        },
+        {
+          "what": "In reading-2d, resolving the prior label collisions suppressed 31 of 40 milestone labels at 1x, leaving only 9 labeled milestones across the five books and leaving the entire 'Nightborn: Coldfire Rising' row (5 milestones) and 'Dominion' row (1 milestone) with zero resting titles despite large expanses of empty parchment; additionally, at the bottom-right of 'Crown of Shadows', the red † Death cross slightly overlaps the lower-right outer ring of the ◎ Turning point marker.",
+          "where": "live/coldfire-timeline-reading2d.png (Nightborn: Coldfire Rising and Dominion rows; Crown of Shadows bottom-right cluster x 1170–1220, y 620–650)",
+          "misleads": false
+        },
+        {
+          "what": "On the 1x resting plate’s far-right margin, keeping 'The same courtyard' on the innermost vertical descent lane still produces two avoidable perpendicular crossings where 'Tarrant gives up his life to destroy Calesta' and 'The Patriarch dies, and the fae is changed for good' turn left from the middle and outer lanes.",
+          "where": "1x resting plate ne quadrant right margin across Parchment, Relief, and monochrome Ink",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "coldfire-timeline-parchment.png": "22b6d4980ef2c9ae",
+        "coldfire-timeline-parchment-nw.png": "c688bb0a659956fa",
+        "coldfire-timeline-parchment-ne.png": "dd8a1fe4e587148b",
+        "coldfire-timeline-parchment-sw.png": "181076130ca2e805",
+        "coldfire-timeline-parchment-se.png": "b653fe322035ccbf",
+        "coldfire-timeline-relief.png": "421df340892c3d5e",
+        "coldfire-timeline-ink.png": "c7ba0138bbbddc71",
+        "coldfire-timeline-reader-desktop.png": "4ce17b2afd9b9289",
+        "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png": "c2d8f9c156fc7e33",
+        "coldfire-timeline-reader-phone.png": "fb0204aa6334abee",
+        "coldfire-timeline-reader-phone-journey-The-first-two-fires.png": "e8dce63ea147e32a"
+      }
+    },
+    {
+      "round": 12,
+      "picture": "a04ed9e3e5d0d6be",
+      "words": "ece7be0cd05c9c7f",
+      "maker": "Alder",
+      "judge": "Marta",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7.5,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "Three dated events run against the horizontal Story Time axis order (blocking MUST FIX 'Date against the axis' in tools/review.js): '“~347 A.S.”' of 'Karril greets Tarrant' at x 327, '“846 A.S.”' of 'A wall is raised around the Tarrant estate' at x 520 (plotted past the ~1146 A.S. 'The House of Storms is built' and ~1241 A.S. 'The first Neocount kills the Tarrants' milestones near the right edge of TWELVE CENTURIES OF ERNA), and '“The start of winter 1246, in the days after Tarrant’s dis…”' of 'Two of them dream of Tarrant in fire' at x 781 (plotted past Spring 1247 in BLACK SUN RISING). Placing 846 A.S. after ~1241 A.S. and winter 1246 after Spring 1247 contradicts the left-to-right Story Time axis.",
+          "now": "Resolved: tools/review.js coldfire-timeline now reports 0 things to fix (zero 'Date against the axis' findings), and all 40 resting milestones across Parchment, Relief, and monochrome Ink sit strictly in left-to-right chronological order across all five epochs—with 'Karril greets Tarrant' (~347 A.S.) placed cleanly left of Year 613, 'The Church’s war on the Forest', 'The House of Storms is built', and 'The first Neocount kills the Tarrants' in TWELVE CENTURIES OF ERNA, and with the cadence rug ticks and 2x/4x detail beats cleanly aligned along the Story Time axis."
+        },
+        {
+          "fault": "In reading-2d, resolving the prior label collisions suppressed 31 of 40 milestone labels at 1x, leaving only 9 labeled milestones across the five books and leaving the entire 'Nightborn: Coldfire Rising' row (5 milestones) and 'Dominion' row (1 milestone) with zero resting titles despite large expanses of empty parchment; additionally, at the bottom-right of 'Crown of Shadows', the red † Death cross slightly overlaps the lower-right outer ring of the ◎ Turning point marker.",
+          "now": "Mostly unchanged: 'Karril greets Tarrant' now appears cleanly beneath its ✦ marker in the 'When True Night Falls' row (bringing resting reading-2d labels from 9 to 10 of 40, while 'Crown of Shadows' swaps 'Amoril sells his master to the Unnamed' for 'Damien wins Tarrant one longmonth of life'), but 30 of 40 milestones remain unlabeled at 1x—still leaving 'Nightborn: Coldfire Rising' (5 milestones) and 'Dominion' (1 milestone) bare—and at the bottom-right of 'Crown of Shadows' the red † Death cross still slightly overlaps the lower-right outer ring of the ◎ Turning point marker. Carried forward below as a non-misleading polish fault."
+        },
+        {
+          "fault": "On the 1x resting plate’s far-right margin, keeping 'The same courtyard' on the innermost vertical descent lane still produces two avoidable perpendicular crossings where 'Tarrant gives up his life to destroy Calesta' and 'The Patriarch dies, and the fae is changed for good' turn left from the middle and outer lanes.",
+          "now": "Unchanged: on the far-right margin of the 1x plate across Parchment, Relief, and monochrome Ink, 'The same courtyard' still rides the innermost vertical descent lane, leaving the two perpendicular crossings where 'Tarrant gives up his life to destroy Calesta' and 'The Patriarch dies, and the fae is changed for good' turn left from the middle and outer lanes. Carried forward below as a non-misleading craft fault."
+        }
+      ],
+      "faults": [
+        {
+          "what": "In reading-2d at 1x, 30 of 40 milestone titles remain suppressed—leaving the entire 'Nightborn: Coldfire Rising' row (5 milestones) and 'Dominion' row (1 milestone) with zero resting labels despite wide expanses of empty parchment; in 'Crown of Shadows', 'Damien wins Tarrant / one longmonth of life' perches ~15 px high in the upper-right quadrant of its ✦ star (3 px right and 2 px above its own ✦ tip vs 30 px from the upper star) where open parchment exists directly horizontally level with ✦, and at the bottom-right of 'Crown of Shadows' the red † Death cross slightly overlaps the lower-right outer ring of the ◎ Turning point marker.",
+          "where": "live/coldfire-timeline-reading2d.png (Nightborn: Coldfire Rising and Dominion rows; Crown of Shadows middle ✦ and bottom-right cluster x 1124–1215, y 540–655)",
+          "misleads": false
+        },
+        {
+          "what": "On the 1x resting plate’s far-right margin, keeping 'The same courtyard' on the innermost vertical descent lane still produces two avoidable perpendicular crossings where 'Tarrant gives up his life to destroy Calesta' and 'The Patriarch dies, and the fae is changed for good' turn left from the middle and outer lanes; routing the deepest target ('Andrys and Narilka are married') to the outermost vertical lane would eliminate both crossings.",
+          "where": "1x resting plate ne quadrant right margin across Parchment, Relief, and monochrome Ink",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "coldfire-timeline-parchment.png": "2166fb66890c0cfc",
+        "coldfire-timeline-parchment-nw.png": "3943d30b8def1aba",
+        "coldfire-timeline-parchment-ne.png": "aae1763f0acc8f69",
+        "coldfire-timeline-parchment-sw.png": "7caf7ea12aa1721b",
+        "coldfire-timeline-parchment-se.png": "edd8356528934348",
+        "coldfire-timeline-relief.png": "51a1642802ac830e",
+        "coldfire-timeline-ink.png": "ed5a599c1aefe3b8",
+        "coldfire-timeline-reader-desktop.png": "c2298732141bc31e",
+        "coldfire-timeline-reader-desktop-journey-The-first-two-fires.png": "c2d8f9c156fc7e33",
+        "coldfire-timeline-reader-phone.png": "6d786c36572f5bfe",
+        "coldfire-timeline-reader-phone-journey-The-first-two-fires.png": "e8dce63ea147e32a"
+      }
     }
   ]
 }

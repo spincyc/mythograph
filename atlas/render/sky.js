@@ -1,6 +1,8 @@
 const AtlasSky = ((base) => {
   const { catmullRomCubics, circle, cubicsToPath, group, path, random, rect, repeat, round, sampleCubics, text, world } =
     base;
+  const overlaysMod = typeof module !== "undefined" ? require("./overlays") : null;
+  const getOverlays = () => overlaysMod || (typeof AtlasOverlays !== "undefined" ? AtlasOverlays : null);
 
   // Deterministic starfield & spline-smoothed galactic arms shared by SVG and Canvas2D.
   function prepare(geo) {
@@ -493,6 +495,10 @@ const AtlasSky = ((base) => {
       if (laneBody) laneLayer = group('fill="none" stroke-linecap="round" stroke-linejoin="round"', laneBody);
     }
 
+    // Style-adaptive dynamic star-chart overlays (before astronomical frame & title plaque)
+    const ovMod = geo?.overlays?.length ? getOverlays() : null;
+    const overlayLayer = ovMod ? ovMod.renderSVG(c, geo.overlays, { ...opts, zoomRatio }) : "";
+
     // Sleek astronomical frame & title plaque
     const frame =
       layers.frame && showOrnaments
@@ -533,6 +539,7 @@ const AtlasSky = ((base) => {
       disk +
       bodyLayer +
       laneLayer +
+      overlayLayer +
       frame +
       plaque
     );

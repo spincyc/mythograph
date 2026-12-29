@@ -81,7 +81,7 @@ const examples = {
   epistemic: ["ent-mother", /Mother\. Gives “Duny”.*pp\. 7–8.*stated/],
   "faction-board": ["joffrey", /King Joffrey.*Lord Tywin Lannister.*reported.*invoked by Cersei/],
   "phase-space": ["daniel-bruks", /Daniel Brüks\. Horizontal band Baseline human\. Vertical band Full Baseline\. HOST\./],
-  board: ["motif-lead-coffer", /Welded Lead Coffer of the New Sun\. .*fused airtight in lead.*NS4 Ch\. 38; NS5 Ch\. 1–2/],
+  board: ["walton", /Robert Walton\. From St\. Petersburgh.*Letters 1–4 and Walton in continuation/],
   mandala: ["bridge_br-loophole", /Adam’s World.*to Eva’s World.*both directions.*Jun 27, 2020/],
   "cast-hierarchy": ["brenin", /Rank 1\. KING BRENIN.*Murdered King.*p\. ix/],
   itinerary: ["s1-troy", /Aeneas.*Troy & Antandros\. departure\. Aeneas’s Tale.*step 0\. Evidence primary\. Books II–III/],
@@ -106,7 +106,7 @@ test("all live sheet and diagram descriptions are deterministic plain text", () 
       assert.equal(text, hitSummary(g, { item }));
       assert.doesNotMatch(text, /\[object Object\]|\b(?:undefined|null|NaN)\b|<\/?\w+[^>]*>/, item.id);
     }
-    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase" || w.id === "solar-cycle-epistemic" || w.id === "name-of-the-rose-testimony") {
+    if (fixtures.some(f => f.sheet === w.id) || w.id === "firefall-phase" || w.id === "frankenstein" || w.id === "name-of-the-rose-testimony") {
       const [id, expected] = examples[g.archetype];
       const item = geom.hitById.get(id);
       assert.ok(item, id);

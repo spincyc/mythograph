@@ -1,6 +1,18 @@
-# Adding a style to Mythograph
+# Shared archival museum-print styles
 
-A style is one JSON file. The build reads [engine/styles/](../engine/styles/) in filename order. An external engine's `styles/` directory can append options to this list. Maps supply the chart type and geometry. The same style applies to every map of that chart type.
+Every sheet across Mythograph belongs to **one coherent archival museum-print visual system**, defined in [engine/styles/](../engine/styles/) and engineered to print and frame cleanly at A3, A2, A1, and 24×36:
+
+| File | ID | Chart labels | Role |
+| --- | --- | --- | --- |
+| [10-parchment.json](../engine/styles/10-parchment.json) | `parchment` | **Parchment** (land), **Chronicle** (timeline), **Folio** (elevation / diagram), **Pedigree** (genealogy) | Warm archival paper print with engraved linework and restrained mineral tints |
+| [20-relief.json](../engine/styles/20-relief.json) | `relief` | **Relief** (land), **Blueprint** (timeline / elevation), **Survey** (urban), **Obsidian** (genealogy / diagram / stars) | High-contrast shaded relief, architectural blueprint, and dark-ground analytical display |
+| [30-ink.json](../engine/styles/30-ink.json) | `ink` | **Ink** (all charts) | Lossless monochrome archival plate using stroke weight, dash patterns, and hatching instead of colour |
+
+**Policy (D1):** Do not invent bespoke per-book style themes, dark-ground chiaroscuro storybook paintings, or custom palette overrides for individual works in the main library. Visual clarity comes from the book’s geography, chronology, architecture, kinship, and structure rendered cleanly inside the shared style system.
+
+## Adding a custom style (external engines)
+
+A style is one JSON file. The build reads [engine/styles/](../engine/styles/) in filename order. An external `--engine DIR`’s `styles/` directory can append options to this list. Maps supply the chart type and geometry. The same style applies to every map of that chart type.
 
 To try a fourth style, save this as `.scratch/dusk/styles/40-dusk.json` from the repository root, creating the directories first.
 

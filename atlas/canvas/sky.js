@@ -2,6 +2,20 @@
 ((AC) => {
   const { skyMod, getPath2D, traceCubics, inView, ensurePath2DCache } = AC;
 
+  const getOverlays = () =>
+    AC.overlaysMod ||
+    (typeof AtlasOverlays !== "undefined"
+      ? AtlasOverlays
+      : typeof require === "function"
+        ? (() => {
+            try {
+              return require("../render/overlays");
+            } catch {
+              return null;
+            }
+          })()
+        : null);
+
   function drawSkyBase(ctx, c, data, geom, view, opts = {}) {
     const [cx, cy] = data.geography.core;
     const { cloud, dark, dust, layers, sky } = c;
@@ -414,6 +428,21 @@
       }
       ctx.setLineDash([]);
       ctx.restore();
+    }
+
+    // Style-adaptive dynamic star-chart overlays
+    if (data.geography?.overlays?.length) {
+      const ovMod = getOverlays();
+      if (ovMod) {
+        ovMod.drawCanvas(ctx, c, data.geography.overlays, {
+          ...opts,
+          view: activeView,
+          zoomRatio,
+          pxPerWorld: opts.pxPerWorld || 2,
+          strokeScale,
+          ac: AC,
+        });
+      }
     }
 
     // Astronomical frame, 4 gold corner brackets & title plaque

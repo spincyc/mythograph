@@ -248,3 +248,13 @@ test("what a sheet says of its limits is read again when it changes", t => {
   edit("books/treasure-island.json", b => { b.limits = "Nobody measured the island."; });
   assert.equal(now().state, "reread");
 });
+
+test("a retired sheet keeps its sealed verdict history without re-compiling withdrawn data", t => {
+  const { at, now, put, sheet } = desk(t);
+  assert.equal(put().state, "accepted");
+  fs.writeFileSync(path.join(at.dataDir, sheet, "STAGE"), "off\n");
+  fs.writeFileSync(path.join(at.dataDir, sheet, "map.json"), JSON.stringify({ version: 1, id: sheet, tier: "speculative" }));
+  const res = now();
+  assert.equal(res.state, "accepted");
+  assert.equal(res.retired, true);
+});

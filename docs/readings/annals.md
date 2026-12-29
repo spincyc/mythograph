@@ -1,6 +1,6 @@
 # The Black Company, the Second Apocalypse, Covenant, Coldfire and Elric
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **38 readings** · Existing atlas · Spoilers throughout
 

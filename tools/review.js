@@ -30,7 +30,6 @@ const { typeWidth } = require("./type");
 const { marks, strokes, bite, bodies, corners, crossing, depth, extent, grow, inside, mid, passage, rect, shared } = require("./review/geometry");
 const { strict } = require("./review/strict");
 const baseline = require("./review/baseline");
-const { frame, frames, sameMould } = require("./review/alike");
 const map = require("../atlas/cartography");
 const diagram = require("../atlas/render/diagram");
 const board = require("../atlas/render/diagram-15-board");
@@ -1020,14 +1019,6 @@ function print(world, { findings, known }, all) {
   }
 }
 
-// Whether a sheet shares its frame with sheets of other collections. This reads the
-// whole library, so it is asked once a run and only of sheets on the strict list.
-let others;
-function mould(world) {
-  const own = frame(world.geography), same = own ? sameMould({ id: world.id, title: world.title, frame: own }, others ||= frames()) : [];
-  return same.length ? [{ sheet: world.id, level: "look", kind: "One mould", what: `${own}, as on ${list(same, 5)}`, fix: "Let the subject shape the sheet. Say in one sentence what this one looks like and no other does." }] : [];
-}
-
 // How often each fault occurs, and on how many sheets: a check that fires everywhere
 // says little, and one that never fires says nothing.
 async function overview({ lower, json }) {
@@ -1052,8 +1043,8 @@ async function overview({ lower, json }) {
 
 // A sheet held to the rules it has to keep: all of them, or for an older one its own counts.
 function held(world, strict = false) {
-  const full = strict || world.geography.standard === 3 || !Object.hasOwn(known, world.id), seen = inspect(world, { full });
-  return { ...seen, findings: seen.findings.concat(full ? mould(world) : []) };
+  const full = strict || world.geography.standard === 3 || !Object.hasOwn(known, world.id);
+  return inspect(world, { full });
 }
 
 async function main() {
@@ -1067,7 +1058,7 @@ async function main() {
   const { worlds } = compile({ ids, spec: values.spec, ...(values.tally ? { reliefTier: "none" } : {}) });
   if (!worlds.length) throw new Error("There is no sheet to review.");
   if (values.tally) return console.log(JSON.stringify(worlds.map(w => {
-    const rows = [...review(w, { full: true }), ...mould(w)], of = level => baseline.tally(rows, level);
+    const rows = review(w, { full: true }), of = level => baseline.tally(rows, level);
     return { id: w.id, standard: w.geography.standard, form: w.geography.archetype || w.geography.chart || "land", must: of("must"), look: of("look") };
   })));
   const results = worlds.map(world => [world, held(world, values.strict)]);

@@ -3,7 +3,7 @@
 Run `node tools/evidence.js` to check source resolution and the eight cases
 below. Add `--json` to inspect the private records. Run
 `node --test tests/evidence.test.js` for deliberately damaged inputs.
-These checks complement the [selection inventory](inventory.md). They
+These checks complement `node tools/inventory.js` and [the source layer](sources.md). They
 write no data and register no public collections.
 
 ## Follow a reference through a shuffle
@@ -33,7 +33,7 @@ and requires the bell to retain the page 229 witness.
 | [The Odyssey](../data/odyssey-timeline/geography.json) | Five tellings point to one death. Menelaus repeats Proteus in IV. Odysseus reports Agamemnon’s words in XI. Chapter fragments select the passages independently of reference order. |
 | [Rizal](../research/verification-v7/traditions.md#rizal-2) | Elías jumps. The captain repeats an officer’s identification of Ibarra. The alias comparison waits for the confession. Unplaced localities retain no coordinates. |
 | [Frankenstein](../research/expansion/frankenstein.json) | The revised and 1818 witnesses supply different pairs of parents for Elizabeth. Foster care and marriage stay separate. |
-| [Osee 2:22](normalization.md#rebind-evidence-before-drawing-anything) | The bundled verse retains “core”. The recorded online reading “corn” stays separate pending comparison with printed witnesses. |
+| [Osee 2:22](sources.md) | The bundled verse retains “core”. The recorded online reading “corn” stays separate pending comparison with printed witnesses. |
 | [Aaron](../research/verification-v7/traditions.md#bible-5) | Deuteronomy names Mosera and mount Her in separate passages. The pilot leaves the site unresolved. |
 | [The Pillow Book](../research/verification-v7/traditions.md#pillow-book-3) | Keep Waley’s printed 998 alongside the supported reconstruction of 999. |
 | [Home and Away](readings/kayextras.md#reading-694) | The advance listing supports a scheduled date. Publication and individual contents remain unknown. |

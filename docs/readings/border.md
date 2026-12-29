@@ -1,6 +1,6 @@
 # McCarthy’s borderlands and Tennessee
 
-[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks) · [Integration plan](../integration-plan.md)
+[All reviews](README.md) · [By title](by-source.md) · [How to read the checks](README.md#checks)
 
 **6 readings** · Existing atlas · Spoilers throughout
 

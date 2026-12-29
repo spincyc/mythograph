@@ -225,7 +225,7 @@ function roundsOf(sheet, dir) {
   return { rounds: v.rounds, problems };
 }
 
-function check(sheet, { dataDir = DATA, dir = DIR, picture = pictureOf(sheet, dataDir) } = {}) {
+function check(sheet, { dataDir = DATA, dir = DIR, picture } = {}) {
   const { rounds, problems } = roundsOf(sheet, dir), lost = dropped(dir).filter(r => r.sheet === sheet);
   if (lost.length) problems.push(`has lost ${count(lost.length, "round")} that the last commit had`);
   if (!rounds.length && !problems.length) {
@@ -235,8 +235,15 @@ function check(sheet, { dataDir = DATA, dir = DIR, picture = pictureOf(sheet, da
   if (!problems.length) problems.push(...sealed(sheet, rounds, dir));
   if (!problems.length) problems.push(...inOrder(rounds));
   if (problems.length) return { sheet, state: "broken", problems };
+  const stage = fs.existsSync(path.join(dataDir, sheet, "map.json")) ? readStage(path.join(dataDir, sheet)) : "off";
+  if (stage === "off") {
+    const v = rounds.at(-1), scored = rounds.findLast(r => r.scores);
+    if (v.verdict === "return") return { sheet, state: "returned", retired: true, problems: [`was returned to ${v.return_to} in round ${v.round} before retirement`], round: v.round };
+    return { sheet, state: "accepted", retired: true, problems: [], round: v.round, mean: scored ? mean(scored.scores) : 0 };
+  }
+  const pic = picture ?? pictureOf(sheet, dataDir);
   const v = rounds.at(-1);
-  if (v.picture !== picture) return { sheet, state: "stale", problems: [`looks different from the picture of round ${v.round} (${v.picture} then, ${picture} now). A small mend needs a short look, --blank ${sheet} --mend, and anything more a new round`] };
+  if (v.picture !== pic) return { sheet, state: "stale", problems: [`looks different from the picture of round ${v.round} (${v.picture} then, ${pic} now). A small mend needs a short look, --blank ${sheet} --mend, and anything more a new round`] };
   if (v.verdict === "return") return { sheet, state: "returned", problems: [`was returned to ${v.return_to} in round ${v.round}: ${v.faults.slice(0, 3).map(f => f.what).join("; ")}`] };
   // Until December 2026 a round did not mark what a sheet says of its limits.
   if (v.words !== wordsOf(sheet, dataDir) && v.words !== wordsOf(sheet, dataDir, { limits: false })) return { sheet, state: "reread", problems: [`has other words than in round ${v.round}, and the same picture. Someone who did not write them reads the new ones: --blank ${sheet} --words`] };

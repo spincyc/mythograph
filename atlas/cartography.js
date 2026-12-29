@@ -1,5 +1,5 @@
 // The plate, the browser and every exported crop use the same 1400 × 960 grid.
-const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky, symbols, terrain, timeline) => {
+const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, overlays, sky, symbols, terrain, timeline) => {
   const { world, group, path } = base;
 
   function stylesFor(data) {
@@ -106,6 +106,9 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
     "chevrons",
     "badges",
     "presenceRings",
+    "activeOverlays",
+    "hiddenOverlays",
+    "overlays",
   ]);
   const TIER2_ONLY_KEYS = new Set(["playhead", "playheadMode", "dialAngle", "playSpeed"]);
 
@@ -331,23 +334,40 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
               ? timeline(c, data.geography, geom, data, renderOpts)
               : chart === "diagram"
                 ? diagram(c, data.geography, geom, data, renderOpts)
-                : terrain(c, data, marks, geom, renderOpts) +
-                  (geom.scene ? elevation.landScene(c, geom.scene, renderOpts) : "");
+                : geom.scene
+                  ? terrain(c, data, marks, geom, { ...renderOpts, _deferOverlays: true }) +
+                    elevation.landScene(c, geom.scene, renderOpts) +
+                    (data.geography?.overlays?.length ? overlays.renderSVG(c, data.geography.overlays, renderOpts) : "")
+                  : terrain(c, data, marks, geom, renderOpts);
 
     const activeBooks = opts.activeBooks || null;
+    const activeOverlays = opts.activeOverlays !== undefined ? opts.activeOverlays : displayOpts?.activeOverlays;
+    const hiddenOverlays = opts.hiddenOverlays !== undefined ? opts.hiddenOverlays : displayOpts?.hiddenOverlays;
+    const overlayRenderExtras = {
+      ...(activeOverlays !== undefined ? { activeOverlays } : {}),
+      ...(hiddenOverlays !== undefined ? { hiddenOverlays } : {}),
+    };
     const dynRenderExtras = {
       ...(dynamicView ? { dynamicView } : {}),
       ...(playhead ? { playhead } : {}),
     };
-    const background = renderBackground({ displayOpts, activeBooks, ...dynRenderExtras });
+    const background = renderBackground({
+      displayOpts,
+      activeBooks,
+      ...overlayRenderExtras,
+      ...dynRenderExtras,
+      ...(opts.zoomRatio !== undefined ? { zoomRatio: opts.zoomRatio } : {}),
+    });
     const sepMarkup = separators(c, data.geography.panels);
     const terrainLayer = group(attrs, background + sepMarkup);
 
     const terrainAt = (box, zoomRatio, timelineSlice) => {
       const inferredZoom =
         zoomRatio ?? (box && box !== world ? Math.max(1, world[2] / Math.max(1, box[2])) : 1);
+      const hasOverlays = Boolean(data.geography?.overlays?.length);
+      const hasLodTimeline = chart === "timeline" && Boolean(geom.lodEvents?.length);
       if (!box || (!timelineSlice && inferredZoom <= 1.02)) return terrainLayer;
-      if (!timelineSlice && inferredZoom < (chart === "timeline" ? 1.4 : 1.45) && chart !== "stars") return terrainLayer;
+      if (!timelineSlice && !hasOverlays && !hasLodTimeline && inferredZoom < (chart === "timeline" ? 1.4 : 1.45) && chart !== "stars") return terrainLayer;
       if (chart === "land" && terrain.ensureLod) {
         const neededLod = inferredZoom >= 3.0 ? 2 : 1;
         terrain.ensureLod(geom, neededLod);
@@ -357,6 +377,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
         renderBackground({
           displayOpts,
           activeBooks,
+          ...overlayRenderExtras,
           ...dynRenderExtras,
           box,
           timelineSlice,
@@ -434,6 +455,7 @@ const Cartography = ((base, diagram, elevation, genealogy, labels, ornament, sky
   typeof module !== "undefined" ? require("./render/genealogy") : AtlasGenealogy,
   typeof module !== "undefined" ? require("./render/labels") : AtlasLabels,
   typeof module !== "undefined" ? require("./render/ornament") : AtlasOrnament,
+  typeof module !== "undefined" ? require("./render/overlays") : AtlasOverlays,
   typeof module !== "undefined" ? require("./render/sky") : AtlasSky,
   typeof module !== "undefined" ? require("./render/symbols") : AtlasSymbols,
   typeof module !== "undefined" ? require("./render/terrain") : AtlasTerrain,

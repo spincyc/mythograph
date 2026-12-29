@@ -305,6 +305,7 @@
     } else {
       // O(N) 6-tier score bucketing (exact, prefix, substring × non-visit/visit) — zero O(M log M) sort!
       const identities = [];
+      const exactRegions = [];
       const buckets = [[], [], [], [], [], []];
       const places = new Set();
       for (let i = 0; i < idx.length; i++) {
@@ -328,6 +329,7 @@
         if (score === 6) continue;
         const match = matchedName ? { ...hit, matchedName } : hit;
         if (score === 0 && hit.type === "Person") identities.push(match);
+        else if (score === 0 && hit.type === "Region") exactRegions.push(match);
         else {
           const bucket = buckets[score + (hit.stop ? 1 : 0)];
           bucket.push(match);
@@ -339,7 +341,7 @@
           }
         }
       }
-      MR.searchMatches = identities.concat(buckets[0], buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
+      MR.searchMatches = identities.concat(buckets[0], exactRegions, buckets[1], buckets[2], buckets[3], buckets[4], buckets[5]);
     }
 
     if (q && !scopeTitle && MR.atlasData.bible) {

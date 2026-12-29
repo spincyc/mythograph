@@ -230,7 +230,9 @@
         (playhead != null && (opts.data || opts.geom || hit?.geom)) ||
         (dynView && (dynView.dialAngle != null || opts.forceDynamicOverlay) && (opts.data || opts.geom || hit?.geom)),
     );
-    if (!hit && !(hoveredRouteIdx >= 0 && journeyLayout) && !hasDynOverlay) {
+    const peer = opts.peerHighlights || null;
+    const hasPeer = Boolean(peer && (peer.places?.length || peer.eventIds?.size || peer.routeIndices?.size));
+    if (!hit && !(hoveredRouteIdx >= 0 && journeyLayout) && !hasDynOverlay && !hasPeer) {
       ctx.restore();
       return;
     }
@@ -452,6 +454,130 @@
       }
       ctx.restore();
     }
+
+    // Cross-pane highlights (Timeline <-> Map bidirectional hover/selection in split view)
+    if (hasPeer) {
+      if (peer.eventIds?.size && AC.drawTimelinePeerHighlights) {
+        const tlGeom = opts.geom || dynOv?.geom || (opts.data && map ? map.prepareWorld(opts.data, undefined, { maxLod: 0, dynamicView: dynView || undefined }) : null);
+        if (tlGeom) AC.drawTimelinePeerHighlights(ctx, c, tlGeom, peer, unit, opts.zoomRatio || 1);
+      }
+      if (peer.routeIndices?.size && journeyLayout) {
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        for (const leg of journeyLayout.legs) {
+          const origIdx = leg.route?._origIdx ?? leg.routeIdx;
+          if (!peer.routeIndices.has(origIdx)) continue;
+          ctx.beginPath();
+          tracePoly(ctx, leg.pts, false);
+          ctx.strokeStyle = haloColor;
+          ctx.lineWidth = leg.width + 4.4 * unit;
+          ctx.globalAlpha = 0.85;
+          ctx.stroke();
+          if (leg.dash) ctx.setLineDash(leg.dash);
+          ctx.strokeStyle = leg.stroke;
+          ctx.lineWidth = leg.width * 1.3;
+          ctx.globalAlpha = 0.98;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      }
+      if (peer.places?.length) {
+        const hlCol = c.dark ? "#ffca64" : "#b83a22";
+        const vb = opts.viewBox || [0, 0, world[2], world[3]];
+        const vx0 = vb[0], vy0 = vb[1], vx1 = vb[0] + vb[2], vy1 = vb[1] + vb[3];
+        const cx = (vx0 + vx1) / 2, cy = (vy0 + vy1) / 2;
+        const rOuter = 16 * unit;
+        const rInner = 8.5 * unit;
+        const fs = 11.2 * unit;
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.textBaseline = "alphabetic";
+        for (const pl of peer.places) {
+          const inBounds = pl.x >= vx0 + 8 * unit && pl.x <= vx1 - 8 * unit && pl.y >= vy0 + 8 * unit && pl.y <= vy1 - 8 * unit;
+          if (inBounds) {
+            ctx.beginPath();
+            ctx.arc(pl.x, pl.y, rOuter, 0, Math.PI * 2);
+            ctx.fillStyle = hlCol;
+            ctx.globalAlpha = pl.primary ? 0.18 : 0.11;
+            ctx.fill();
+            ctx.strokeStyle = haloColor;
+            ctx.lineWidth = 4.2 * unit;
+            ctx.globalAlpha = 0.92;
+            ctx.beginPath();
+            ctx.arc(pl.x, pl.y, rInner, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = hlCol;
+            ctx.lineWidth = 2.1 * unit;
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(pl.x, pl.y, rInner, 0, Math.PI * 2);
+            ctx.stroke();
+            const t0 = rInner + 2 * unit, t1 = rOuter + 2 * unit;
+            ctx.beginPath();
+            ctx.moveTo(pl.x - t1, pl.y); ctx.lineTo(pl.x - t0, pl.y);
+            ctx.moveTo(pl.x + t0, pl.y); ctx.lineTo(pl.x + t1, pl.y);
+            ctx.moveTo(pl.x, pl.y - t1); ctx.lineTo(pl.x, pl.y - t0);
+            ctx.moveTo(pl.x, pl.y + t0); ctx.lineTo(pl.x, pl.y + t1);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(pl.x, pl.y, 2.8 * unit, 0, Math.PI * 2);
+            ctx.fillStyle = hlCol;
+            ctx.fill();
+            const txt = pl.label || pl.name;
+            if (txt) {
+              ctx.font = `700 ${fs}px ${c.font.face}`;
+              const tw = ctx.measureText(txt).width;
+              const pw = tw + 14 * unit, ph = fs + 8 * unit;
+              const px = Math.max(vx0 + 8 * unit, Math.min(vx1 - pw - 8 * unit, pl.x - pw / 2));
+              const py = Math.max(vy0 + 8 * unit, pl.y - rOuter - ph - 6 * unit);
+              ctx.beginPath();
+              if (hasRoundRect) ctx.roundRect(px, py, pw, ph, 4 * unit);
+              else ctx.rect(px, py, pw, ph);
+              ctx.fillStyle = c.dark ? "rgba(14,24,36,0.94)" : "rgba(251,246,234,0.96)";
+              ctx.globalAlpha = 0.96;
+              ctx.fill();
+              ctx.strokeStyle = hlCol;
+              ctx.lineWidth = 1.25 * unit;
+              ctx.stroke();
+              ctx.fillStyle = c.pen;
+              ctx.textAlign = "center";
+              ctx.fillText(txt, px + pw / 2, py + ph - 5.2 * unit);
+            }
+          } else {
+            const ang = Math.atan2(pl.y - cy, pl.x - cx);
+            const margin = 22 * unit;
+            const halfW = Math.max(10, (vx1 - vx0) / 2 - margin);
+            const halfH = Math.max(10, (vy1 - vy0) / 2 - margin);
+            const cos = Math.cos(ang), sin = Math.sin(ang);
+            const txEdge = Math.abs(cos) > 1e-4 ? halfW / Math.abs(cos) : 1e9;
+            const tyEdge = Math.abs(sin) > 1e-4 ? halfH / Math.abs(sin) : 1e9;
+            const distEdge = Math.min(txEdge, tyEdge);
+            const ex = cx + cos * distEdge, ey = cy + sin * distEdge;
+            ctx.save();
+            ctx.translate(ex, ey);
+            ctx.rotate(ang);
+            ctx.fillStyle = hlCol;
+            ctx.strokeStyle = haloColor;
+            ctx.lineWidth = 1.8 * unit;
+            ctx.globalAlpha = 0.95;
+            ctx.beginPath();
+            ctx.moveTo(9 * unit, 0);
+            ctx.lineTo(-6 * unit, -6 * unit);
+            ctx.lineTo(-3 * unit, 0);
+            ctx.lineTo(-6 * unit, 6 * unit);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+      }
+    }
+
     ctx.restore();
   }
 
@@ -715,30 +841,45 @@
           }
         }
       } else if (diagramGeom._chart === "timeline" && diagramGeom.events) {
-        const tol = Math.max(9 / scale, 6);
-        const tolSq = tol * tol;
-        // Pass 1: nearest event marker center within tolerance (prevents distant label union boxes stealing marker clicks).
+        const tol = Math.max(9 / scale, Math.min(6, 6 / Math.pow(Math.max(1, zoomRatio), 0.45)));
+        const lodTol = Math.min(tol, Math.max(5.5 / scale, 3.8));
+        // Pass 1: nearest event marker center within tolerance (tighter radius on micro LOD dots so they never steal clicks from adjacent 1x labels).
         let bestEv = null;
-        let bestD2 = tolSq;
+        let bestD2 = Infinity;
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
           if (ev._hidden || !ev.at) continue;
-          if ((ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
+          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
+          const rTol = ev._lodDetail ? lodTol : tol;
           const dx = wx - ev.at[0], dy = wy - ev.at[1];
           const d2 = dx * dx + dy * dy;
-          if (d2 <= bestD2) {
+          if (d2 <= rTol * rTol && d2 < bestD2) {
             bestD2 = d2;
             bestEv = ev;
           }
         }
         if (bestEv) return { kind: "tevent", event: bestEv, geom: diagramGeom };
-        // Pass 2: exact label rectangle hit test (with fallback to _hitBox only if _labelBox is absent).
+        // Pass 1b: numbered cluster ring hit test (fixes dead zoom-1 clusters!).
+        if (diagramGeom.clusters?.length) {
+          for (let i = diagramGeom.clusters.length - 1; i >= 0; i--) {
+            const cl = diagramGeom.clusters[i];
+            if (!cl.at || (cl.minZoom && zoomRatio >= cl.minZoom)) continue;
+            const dx = wx - cl.at[0], dy = wy - cl.at[1];
+            const lb = cl.labelBox;
+            const inLabel = lb && wx >= lb[0] - 2 && wx <= lb[2] + 2 && wy >= lb[1] - 2 && wy <= lb[3] + 2;
+            if (dx * dx + dy * dy <= 11 * 11 || inLabel) {
+              const leadEv = cl.eventIds?.length ? diagramGeom.eventById?.get(cl.eventIds[0]) : null;
+              if (leadEv) return { kind: "tevent", event: leadEv, cluster: cl, geom: diagramGeom };
+            }
+          }
+        }
+        // Pass 2: exact label rectangle hit test (prefers live zoomed _liveLabelBox, then _labelBox / _hitBox).
         const pad = Math.min(3 / scale, 2.5);
         for (let i = diagramGeom.events.length - 1; i >= 0; i--) {
           const ev = diagramGeom.events[i];
           if (ev._hidden || !ev.at) continue;
-          if ((ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
-          const lb = ev._labelBox || ev._hitBox;
+          if (!ev._liveVisible && (ev._effMinZoom ?? ev.minZoom ?? 1) > zoomRatio) continue;
+          const lb = ev._liveLabelBox || ev._labelBox || ev._hitBox;
           if (lb && wx >= lb[0] - pad && wx <= lb[2] + pad && wy >= lb[1] - pad && wy <= lb[3] + pad) {
             return { kind: "tevent", event: ev, geom: diagramGeom };
           }
@@ -746,9 +887,11 @@
         if (showNetworks && diagramGeom.links) {
           const lTol = Math.max(7 / scale, 5);
           const lTolSq = lTol * lTol;
-          for (let i = diagramGeom.links.length - 1; i >= 0; i--) {
-            const l = diagramGeom.links[i];
-            if (l._hidden) continue;
+          const allLinks = zoomRatio > 1.05 && diagramGeom.lodLinks?.length ? [...diagramGeom.links, ...diagramGeom.lodLinks] : diagramGeom.links;
+          for (let i = allLinks.length - 1; i >= 0; i--) {
+            const l = allLinks[i];
+            if (l._hidden && !l._lodDetail) continue;
+            if (l._lodDetail && !l._liveVisible) continue;
             if ((l._effMinZoom ?? l.minZoom ?? 1) > zoomRatio) continue;
             if (l.mid) {
               const dx = wx - l.mid[0], dy = wy - l.mid[1];
@@ -1028,5 +1171,7 @@
 
 const AtlasCanvas = Object.assign(_AtlasCanvasInternals.finalize(), {
   drawDynamicOverlay: _AtlasCanvasInternals.drawDynamicOverlay,
+  drawTimelineLOD: _AtlasCanvasInternals.drawTimelineLOD,
+  drawTimelinePeerHighlights: _AtlasCanvasInternals.drawTimelinePeerHighlights,
 });
 if (typeof module !== "undefined") module.exports = AtlasCanvas;

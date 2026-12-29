@@ -59,6 +59,8 @@ const READER_MODULES = [
   "tours.js",
   "taxonomy.js",
   "dynamic-ui.js",
+  "crosslink.js",
+  "split.js",
   "compare.js",
   "search.js",
   "cite.js",
@@ -1545,7 +1547,7 @@ function decodeReliefDataUri(uri) {
 
 function readerCSS() {
   return ["reader/tokens.css", "header.css", "reader/chrome.css", "reader/drawer.css", "reader/dock.css",
-    "reader/dialogs.css", "reader/print.css", "library.css", "works.css", "tours.css", "taxonomy.css"].map(read).join("\n");
+    "reader/split.css", "reader/dialogs.css", "reader/print.css", "library.css", "works.css", "tours.css", "taxonomy.css"].map(read).join("\n");
 }
 
 function renderHTML(data, options = {}) {
@@ -1947,7 +1949,10 @@ function writeShell(dir, data, options = {}) {
       socialHead,
     )
     .replace("<style></style>", '<link rel="stylesheet" href="app.css">')
-    .replace("<script></script>", '<script defer src="app.js"></script>');
+    .replace("<script></script>", '<script defer src="app.js"></script>')
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^[ \t]+/gm, "")
+    .replace(/\n{2,}/g, "\n");
   fs.writeFileSync(path.join(dir, "index.html"), html);
 
   // Keep lazy payloads and positional indexes in the same generation. Only

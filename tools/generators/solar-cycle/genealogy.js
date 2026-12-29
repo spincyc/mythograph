@@ -656,6 +656,7 @@ function generate(outBase) {
   const mapDoc = {
     version: 1,
     standard: 3,
+    tier: sheet.tier || "relations",
     id: sheet.sheet_id,
     name: sheet.name,
     title: sheet.title,

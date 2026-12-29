@@ -1,0 +1,378 @@
+/* Side-by-side Museum Split View (Timeline <-> Map) & Dynamic Overlay Bar */
+
+.split-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  margin-left: auto;
+  border-radius: 7px;
+  border: 1px solid rgba(228, 191, 116, 0.34);
+  background: rgba(20, 47, 48, 0.72);
+  color: var(--paper);
+  font: 600 12px/1 var(--sans);
+  white-space: nowrap;
+  flex: none;
+}
+.split-btn:hover {
+  background: rgba(30, 91, 83, 0.9);
+  border-color: var(--gold);
+}
+.split-btn[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink-deep);
+  border-color: var(--gold);
+}
+
+/* Primary map overlay toggle bar — docked cleanly inside reader header chrome, zero plate occlusion */
+.overlay-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px 14px;
+  background: var(--paper-glass);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.overlay-bar[hidden] {
+  display: none;
+}
+.overlay-bar-title {
+  font: 700 10.5px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.overlay-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-soft);
+  color: var(--pine);
+  font: 600 11.5px/1.1 var(--sans);
+}
+.overlay-pill[aria-pressed="true"] {
+  background: var(--pine);
+  color: var(--paper);
+  border-color: var(--pine);
+}
+.overlay-pill[aria-pressed="false"] {
+  opacity: 0.62;
+}
+.overlay-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+
+/* Split-mode stage layout */
+#stage.split-active {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+#stage.split-active > #viewport {
+  position: relative;
+  inset: auto;
+  flex: 0 0 var(--split-primary, 52%);
+  width: var(--split-primary, 52%);
+  height: 100%;
+  min-width: 260px;
+}
+#stage.split-active.is-resizing-split {
+  cursor: col-resize;
+  user-select: none;
+}
+#stage.split-active > .controls-br {
+  right: auto;
+  left: calc(var(--split-primary, 52%) - 14px);
+  transform: translateX(-100%);
+}
+#stage.split-active #startPill {
+  display: none !important;
+}
+
+.split-handle {
+  flex: 0 0 8px;
+  width: 8px;
+  cursor: col-resize;
+  background: linear-gradient(90deg, rgba(20, 47, 48, 0.9), rgba(228, 191, 116, 0.35) 50%, rgba(20, 47, 48, 0.9));
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 25;
+  position: relative;
+}
+.split-handle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: rgba(228, 191, 116, 0.72);
+}
+.split-handle:hover {
+  background: linear-gradient(90deg, var(--pine), var(--gold) 50%, var(--pine));
+}
+
+.split-pane {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 260px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-deep);
+  overflow: hidden;
+  z-index: 15;
+}
+
+.split-pane-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--pine);
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--paper);
+  flex: none;
+  z-index: 4;
+}
+.split-pane-role {
+  font: 700 10px/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(228, 191, 116, 0.18);
+  color: var(--gold);
+  flex: none;
+}
+.split-sheet-picker {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.split-sheet-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(12, 29, 30, 0.6);
+  color: var(--paper);
+  font: 600 12.5px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.split-sheet-btn > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.split-sheet-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(228, 191, 116, 0.35);
+  background: var(--pine);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  z-index: 40;
+}
+.split-sheet-menu[hidden] { display: none; }
+.split-sheet-opt {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--paper);
+  font: 600 12px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.split-sheet-opt:hover,
+.split-sheet-opt[aria-selected="true"] {
+  background: rgba(228, 191, 116, 0.22);
+  color: var(--gold);
+}
+.split-pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.split-chip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font: 600 11.5px/1 var(--sans);
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.06);
+}
+.split-chip[aria-pressed="true"] {
+  background: rgba(228, 191, 116, 0.24);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.split-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--paper);
+  font: 700 14px/1 var(--sans);
+}
+.split-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.split-overlay-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  background: var(--paper-glass);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  z-index: 4;
+}
+
+.split-peer-notice {
+  position: absolute;
+  top: 46px;
+  left: 12px;
+  right: 12px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(20, 47, 48, 0.94);
+  border: 1px solid var(--gold);
+  color: var(--paper);
+  font: 600 12px/1.25 var(--sans);
+  box-shadow: var(--shadow-md);
+}
+.split-notice-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink-deep);
+  font: 700 11.5px/1 var(--sans);
+  flex: none;
+}
+
+.split-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: var(--ink-deep);
+}
+.split-viewport:active { cursor: grabbing; }
+.split-viewport.pointer { cursor: pointer; }
+.split-camera-layer,
+.split-viewport canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+#splitHoverCanvas {
+  pointer-events: none;
+}
+
+.split-zoom-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--paper-glass);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  color: var(--pine);
+  font: 600 12px/1 var(--sans);
+}
+.split-zoom-controls button {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 5px;
+  color: var(--pine);
+  font: 700 12px/1 var(--sans);
+}
+.split-zoom-controls button:hover {
+  background: var(--paper-soft);
+}
+.split-zoom-pct {
+  padding: 0 6px;
+  font: 600 11.5px/1 var(--sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  #stage.split-active {
+    flex-direction: column;
+  }
+  #stage.split-active > #viewport {
+    flex: 0 0 var(--split-primary, 52%);
+    width: 100%;
+    height: var(--split-primary, 52%);
+  }
+  .split-handle {
+    flex: 0 0 6px;
+    width: 100%;
+    height: 6px;
+    cursor: row-resize;
+  }
+  #stage.split-active > .controls-br {
+    left: auto;
+    right: 12px;
+    bottom: calc((100% - var(--split-primary, 52%)) + 12px);
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .split-btn { display: none; }
+}
+
+@media print {
+  .split-pane-head,
+  .split-overlay-bar,
+  .split-peer-notice,
+  .split-zoom-controls,
+  .split-handle,
+  .overlay-bar {
+    display: none !important;
+  }
+}

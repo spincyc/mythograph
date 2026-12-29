@@ -1,5 +1,7 @@
 const AtlasElevation = ((base, elevObjs) => {
   const { circle, contains, esc, group, move, path, pointsToPath, polyBox, rect, repeat, round, text, world } = base;
+  const overlaysMod = typeof module !== "undefined" ? require("./overlays") : null;
+  const getOverlays = () => overlaysMod || (typeof AtlasOverlays !== "undefined" ? AtlasOverlays : null);
 
   function normVessel(v) {
     if (Array.isArray(v)) {
@@ -824,6 +826,10 @@ const AtlasElevation = ((base, elevObjs) => {
         ? geom.vessels.map((v) => vesselMarkup(c, v)).join("")
         : "";
 
+    // 7b. Style-adaptive dynamic cutaway overlays (before axis ruler & frame)
+    const ovMod = geo?.overlays?.length ? getOverlays() : null;
+    const overlayLayer = ovMod ? ovMod.renderSVG(c, geo.overlays, { ...opts, zoomRatio }) : "";
+
     // 8. Vertical elevation axis ruler
     const axisLayer = layers.axis && showOrnaments && geom.axis ? axisMarkup(c, geom.axis) : "";
 
@@ -835,7 +841,7 @@ const AtlasElevation = ((base, elevObjs) => {
       texLayer = rect(...world, 'fill="url(#elevFade)"');
     }
 
-    return defs + backdrop + gridLayer + strataLayer + cloudLayer + structLayer + fgCloudLayer + lineLayer + objectLayer + levelsLayer + vesselLayer + axisLayer + texLayer;
+    return defs + backdrop + gridLayer + strataLayer + cloudLayer + structLayer + fgCloudLayer + lineLayer + objectLayer + levelsLayer + vesselLayer + overlayLayer + axisLayer + texLayer;
   }
 
   function scaleNotes(geo) {
