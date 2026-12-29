@@ -5994,9 +5994,13 @@
       "house_id": "house-cadre",
       "refs": [
         "gm-dramatis-personae",
-        "gm-ch02"
+        "gm-ch02",
+        "deadhouse-landing-ch02"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 2"
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 2; Deadhouse Landing, Ch. 2",
+      "aliases": [
+        "Sail"
+      ]
     },
     {
       "id": "hairlock",
@@ -6333,9 +6337,21 @@
         "Surly"
       ],
       "refs": [
-        "gm-dramatis-personae"
+        "gm-dramatis-personae",
+        "deadhouse-landing-ch03"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae"
+      "locator": "Gardens of the Moon, Dramatis Personae; Deadhouse Landing, Ch. 3",
+      "forms": [
+        {
+          "name": "Sureth",
+          "kind": "name",
+          "context": "Cartheron recalls that Lady Sureth now calls herself Surly.",
+          "certainty": "canonical",
+          "refs": [
+            "deadhouse-landing-ch03"
+          ]
+        }
+      ]
     },
     {
       "id": "tavore",
@@ -6385,9 +6401,47 @@
       "role_summary": "Kellanved founded the Malazan Empire on Malaz Island with Dancer.",
       "refs": [
         "gm-dramatis-personae",
-        "gm-glossary"
+        "gm-glossary",
+        "dg-ch05",
+        "deadhouse-landing-ch06"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary"
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary; Deadhouse Gates, Ch. 5; Deadhouse Landing, Ch. 6",
+      "forms": [
+        {
+          "name": "Wu",
+          "kind": "alias",
+          "context": "Wu surprises Dancer by introducing himself to Durard as Kellanved.",
+          "certainty": "canonical",
+          "refs": [
+            "deadhouse-landing-ch06"
+          ]
+        },
+        {
+          "name": "Shadowthrone",
+          "kind": "name",
+          "context": "Crokus identifies Shadowthrone as the ascended Emperor Kellanved. Apsalar confirms the deduction.",
+          "certainty": "canonical",
+          "refs": [
+            "dg-ch05"
+          ]
+        },
+        {
+          "name": "Ammanas",
+          "kind": "name",
+          "context": "Ammanas is another name for the ruler of Shadow whom Crokus identifies as Kellanved.",
+          "certainty": "canonical",
+          "told": {
+            "from": "deadhouse-gates/ch05"
+          },
+          "allow": {
+            "told": "Ammanas is another name for the ruler of Shadow whom Crokus identifies as Kellanved."
+          },
+          "refs": [
+            "gm-dramatis-personae",
+            "dg-ch05"
+          ]
+        }
+      ]
     },
     {
       "id": "dancer",
@@ -6398,9 +6452,57 @@
       "role_summary": "Dancer helped establish the Empire and served Kellanved as his closest adviser.",
       "refs": [
         "gm-dramatis-personae",
-        "gm-glossary"
+        "gm-glossary",
+        "dg-ch05",
+        "dancers-lament-dramatis-personae",
+        "dancers-lament-ch03",
+        "dancers-lament-ch22"
       ],
-      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary"
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary; Deadhouse Gates, Ch. 5; Dancer’s Lament, DRAMATIS PERSONAE; Dancer’s Lament, Ch. 3; Dancer’s Lament, Ch. 22",
+      "forms": [
+        {
+          "name": "Dorin Rav",
+          "kind": "name",
+          "context": "Ullara calls Dorin Rav Dancer. Only after the siege does he decide to keep the name.",
+          "certainty": "canonical",
+          "told": {
+            "from": "dancers-lament/ch22"
+          },
+          "allow": {
+            "told": "Ullara calls Dorin Rav Dancer. Only after the siege does he decide to keep the name."
+          },
+          "refs": [
+            "dancers-lament-dramatis-personae",
+            "dancers-lament-ch03",
+            "dancers-lament-ch22"
+          ]
+        },
+        {
+          "name": "Cotillion",
+          "kind": "name",
+          "context": "Apsalar’s memories lead Fiddler to recognize Dancer in Cotillion, the god who possessed her.",
+          "certainty": "canonical",
+          "refs": [
+            "dg-ch05"
+          ]
+        },
+        {
+          "name": "The Rope",
+          "kind": "title",
+          "context": "The Rope is the patron of assassins. Fiddler and Crokus realize that Dancer ascended to that position.",
+          "certainty": "canonical",
+          "told": {
+            "from": "deadhouse-gates/ch05"
+          },
+          "allow": {
+            "told": "The Rope is the patron of assassins. Fiddler and Crokus realize that Dancer ascended to that position."
+          },
+          "refs": [
+            "gm-dramatis-personae",
+            "dg-ch05"
+          ]
+        }
+      ]
     },
     {
       "id": "dassem-ultor",
@@ -19105,10 +19207,10 @@
     },
     {
       "id": "supplier-of-the-diamonds",
-      "name": "Diamond trader of G’danisban",
+      "name": "The hawker in G’danisban",
       "kind": "person",
       "world": "Malazan",
-      "role_summary": "Diamonds from the trader’s stall in G’danisban release azalan demons when they crumble.",
+      "role_summary": "The hawker sells Kalam two Wickan knives for dark diamonds. Later, gems traced to a trader in the same market release azalan demons.",
       "refs": [
         "hc-ch09",
         "hc-ch20"
@@ -27050,9 +27152,44 @@
       "role_summary": "The fisherman’s daughter hears the old woman recall seeing her father at market and ask if he lacks an arm.",
       "refs": [
         "gm-ch01",
-        "gm-ch16"
+        "gm-ch16",
+        "dg-ch02",
+        "dg-ch11",
+        "dg-ch15",
+        "hc-ch06"
       ],
-      "locator": "Gardens of the Moon, Ch. 1; Gardens of the Moon, Ch. 16"
+      "locator": "Gardens of the Moon, Ch. 1; Gardens of the Moon, Ch. 16; Deadhouse Gates, Ch. 2; Deadhouse Gates, Ch. 11; Deadhouse Gates, Ch. 15; House of Chains, Ch. 6",
+      "forms": [
+        {
+          "name": "Servant",
+          "kind": "alias",
+          "context": "Mappo knows Iskaral Pust’s veiled attendant as Servant. He suspects the fisherman is Apsalar’s father even before their reunion.",
+          "certainty": "canonical",
+          "refs": [
+            "dg-ch02",
+            "dg-ch11",
+            "dg-ch15"
+          ]
+        },
+        {
+          "name": "Rellock",
+          "kind": "name",
+          "context": "When Mappo asks his name, Apsalar’s father gives it as Rellock. He explains how he and his daughter laid the false trail.",
+          "certainty": "canonical",
+          "refs": [
+            "dg-ch15"
+          ]
+        }
+      ],
+      "volume_states": [
+        {
+          "work_id": "house-of-chains",
+          "note": "Rellock dies in his sleep on returning to his village in Itko Kan. Cutter buries him above the tide line.",
+          "refs": [
+            "hc-ch06"
+          ]
+        }
+      ]
     },
     {
       "id": "aragan",
