@@ -90346,12 +90346,16 @@
       "visited_in_text": true,
       "kind": "tavern",
       "theater_id": "th-quon-tali",
-      "note": "The harbour guard uses The Figurehead as a billet. Nait finds the guards playing dice there.",
+      "note": "The Figurehead houses Unta’s harbour guard. Nait plays dice with Hands, Honey Boy and Least, losing the dice among the floorboards before the disturbance in the bay.",
       "within_id": "unta",
       "refs": [
-        "rcg-part01-ch04"
+        "rcg-part01-ch04",
+        "rcg-part02-ch02"
       ],
-      "locator": "Return of the Crimson Guard, Book I, Chapter 4"
+      "locator": "Return of the Crimson Guard, Book I, Chapter 4; Return of the Crimson Guard, Book II, Chapter 2",
+      "aliases": [
+        "Figurehead Inn"
+      ]
     },
     {
       "id": "guard-camp",
@@ -91689,24 +91693,10 @@
       "locator": "Return of the Crimson Guard, Book II, Chapter 1"
     },
     {
-      "kind": "tavern",
-      "theater_id": "th-quon-tali",
-      "note": "Nait loses his dice among the boards of the Figurehead Inn before the strange light over Unta Bay.",
-      "within_id": "unta",
-      "visited_in_text": true,
-      "estimated": true,
-      "name": "Figurehead Inn",
-      "id": "figurehead-inn",
-      "refs": [
-        "rcg-part02-ch02"
-      ],
-      "locator": "Return of the Crimson Guard, Book II, Chapter 2"
-    },
-    {
       "kind": "room",
       "theater_id": "th-quon-tali",
       "note": "A dishevelled man bursts in to announce the end of the world to a crowded common room.",
-      "within_id": "figurehead-inn",
+      "within_id": "figurehead",
       "name": "Common room of the Figurehead Inn",
       "visited_in_text": true,
       "estimated": true,
@@ -128187,13 +128177,15 @@
       "major": true,
       "kind": "city",
       "theater_id": "th-lether",
-      "note": "Drene lies east of Bluerose. Its garrison occupies a hill north of the centre, where Letherii troops have held power for centuries.",
+      "note": "Drene lies east of Bluerose, its garrison on a hill north of the city centre. Abasard grew up here. His sister Stayandi remembers being locked in a trunk in the city before the family left for the plain.",
       "refs": [
         "rg-ch02",
         "rg-ch19",
-        "rg-glossary"
+        "rg-glossary",
+        "rg-ch04",
+        "rg-ch10"
       ],
-      "locator": "Reaper’s Gale, Ch. 2; Reaper’s Gale, Ch. 19; Reaper’s Gale, Glossary"
+      "locator": "Reaper’s Gale, Ch. 2; Reaper’s Gale, Ch. 19; Reaper’s Gale, Glossary; Reaper’s Gale, Ch. 4; Reaper’s Gale, Ch. 10"
     },
     {
       "id": "refugium",
@@ -130495,12 +130487,14 @@
       "visited_in_text": true,
       "kind": "room",
       "theater_id": "th-lether",
-      "note": "Tanal finds a suspended cage and rusted devices in the old inquisition chamber.",
+      "note": "Tanal keeps Janath in an old inquisition chamber reached by worn stairs. He unchains her here before carrying her towards the wells.",
       "within_id": "patriotists-headquarters",
       "refs": [
-        "rg-ch02"
+        "rg-ch02",
+        "rg-ch05",
+        "rg-ch07"
       ],
-      "locator": "Reaper’s Gale, Ch. 2"
+      "locator": "Reaper’s Gale, Ch. 2; Reaper’s Gale, Ch. 5; Reaper’s Gale, Ch. 7"
     },
     {
       "id": "lowest-level",
@@ -132998,12 +132992,14 @@
       "visited_in_text": true,
       "kind": "camp",
       "theater_id": "th-lether",
-      "note": "Redmask sees a camp above the herds with two permanent log buildings. Bivatt later inspects a slaughtered camp of settlers and drovers.",
+      "note": "Redmask watches a camp above the herds where settlers have begun building houses. Bivatt examines the wreckage. Stayandi remembers how her brother Abasard died saving her.",
       "refs": [
         "rg-ch04",
-        "rg-ch06"
+        "rg-ch06",
+        "rg-ch10"
       ],
-      "locator": "Reaper’s Gale, Ch. 4; Reaper’s Gale, Ch. 6"
+      "locator": "Reaper’s Gale, Ch. 4; Reaper’s Gale, Ch. 6; Reaper’s Gale, Ch. 10",
+      "within_id": "colonists-plain"
     },
     {
       "id": "shallow-valley-2",
@@ -133261,20 +133257,6 @@
       "theater_id": "th-lether",
       "note": "Below the ancient streets of Letheras lies another city whose passages now carry sewage.",
       "within_id": "letheras",
-      "refs": [
-        "rg-ch05"
-      ],
-      "locator": "Reaper’s Gale, Ch. 5"
-    },
-    {
-      "id": "cell",
-      "name": "Janath’s cell in the Patriotist compound",
-      "estimated": true,
-      "visited_in_text": true,
-      "kind": "room",
-      "theater_id": "th-lether",
-      "note": "A lantern dazzles Janath when the heavy cell door opens. Tanal walks away without remembering his exit.",
-      "within_id": "patriotists-headquarters",
       "refs": [
         "rg-ch05"
       ],
@@ -143173,19 +143155,6 @@
       "locator": "Reaper’s Gale, Ch. 10"
     },
     {
-      "kind": "city",
-      "theater_id": "th-lether",
-      "note": "Stayandi remembers a steward who punished slave children by locking them in a trunk.",
-      "visited_in_text": true,
-      "name": "City of Stayandi’s memories",
-      "id": "city-of-stayandis-memories",
-      "estimated": true,
-      "refs": [
-        "rg-ch10"
-      ],
-      "locator": "Reaper’s Gale, Ch. 10"
-    },
-    {
       "kind": "plain",
       "theater_id": "th-lether",
       "note": "Stayandi survives on the plain by drinking dew and water from animal tracks.",
@@ -143220,20 +143189,6 @@
       "visited_in_text": true,
       "name": "Hummock where Stayandi hides",
       "id": "hummock-where-stayandi-hides",
-      "estimated": true,
-      "refs": [
-        "rg-ch10"
-      ],
-      "locator": "Reaper’s Gale, Ch. 10"
-    },
-    {
-      "kind": "camp",
-      "theater_id": "th-lether",
-      "note": "Stayandi recalls cellar pits and houses built of sod before the camp came under attack.",
-      "within_id": "colonists-plain",
-      "visited_in_text": true,
-      "name": "Colonists’ encampment in Stayandi’s memory",
-      "id": "colonists-encampment-in-stayandis-memory",
       "estimated": true,
       "refs": [
         "rg-ch10"
