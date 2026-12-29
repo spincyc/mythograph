@@ -990,8 +990,8 @@
     // 2. Unified View tab: #dynScope (only non-duplicated scope options)
     const scopeEl = $("dynScope");
     let scopeHtml = "";
-    // A painted line stays where its painter laid it.
-    if (ch === "timeline" && !MR.getCurrentGeom?.()?.course) {
+    // A painted line or painted-structure timeline stays where its painter laid it.
+    if (ch === "timeline" && !MR.hasFixedTimelineAxes?.()) {
       const fit = dv.fitAxes !== false;
       scopeHtml =
         `<span class="dyn-scope-lbl">Axes</span>` +

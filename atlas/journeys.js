@@ -1440,6 +1440,7 @@ const Journeys = ((map, labelsMod) => {
       showDetails,
       survey,
       displayOpts,
+      ...(opts.chosen?.length ? { chosen: opts.chosen } : {}),
       peaks: p.geom?.peaks,
       trees: p.geom?.trees,
       roads: p.geom?.roadGeoms,

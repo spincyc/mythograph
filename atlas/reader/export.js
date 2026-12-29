@@ -258,12 +258,17 @@
         const canTiled = typeof renderer.exportTiledPNG === "function";
         const preferTiled = format !== "svg" && canTiled && isSafariOrIOS() && targetSize > 4096;
 
+        const chosen =
+          exportData.geography?.standard === 3 && selected.length
+            ? trips.lit(selected, MR.activeRoute, partial ? MR.current : -1)
+            : [];
         const plateOpts = {
           displayOpts,
           activeBooks: exportActiveBooks,
           dynamicView: exportDynamicView,
           dynamicKey: exportDynamicKey,
           playhead: exportPlayhead,
+          ...(chosen.length ? { chosen } : {}),
         };
         const tiledOptions = {
           box: styleObj.timeline && mode === "region" ? world : box,
@@ -285,7 +290,7 @@
           return runTiledPng(exportData, style, tiledOptions);
         };
         const svg = () => trips.sheet(exportData, map.plate(exportData, style, plateOpts),
-          box, title, selected, targetSize, selectedKeys, { displayOpts, preserveCrop: mode === "view" });
+          box, title, selected, targetSize, selectedKeys, { displayOpts, preserveCrop: mode === "view", chosen });
         if (format === "svg") href = urlFor(svg());
         else if (preferTiled) {
           try {

@@ -367,6 +367,15 @@ var _MR = (() => {
     return Boolean(w?.geography?.chart === "timeline" && w.geography.events?.some(e => e.label) && w.books?.some(b => b.routes.length));
   };
 
+  // A painted or painted-structure timeline keeps fixed axes (timeline-layout sets fitAxes=false).
+  MR.hasFixedTimelineAxes = function hasFixedTimelineAxes(w = MR.data) {
+    const geo = w?.geography;
+    return Boolean(
+      geo?.chart === "timeline" &&
+        (MR.hasPaintedLine(w) || MR.getCurrentGeom?.()?.course || (geo.structures && geo.structures.length > 0)),
+    );
+  };
+
   MR.hasBoardBooks = function hasBoardBooks(w = MR.data) {
     const geo = w?.geography;
     return geo?.archetype === "board" && geo.spec.some(mark => mark.books);

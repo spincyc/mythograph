@@ -616,11 +616,18 @@ function storyRule(ctx) {
   const placeNames = new Set([...Object.keys(world.places.settlements || {}), ...Object.keys(world.places.estimates || {}), ...Object.keys(world.places.regions || {})]);
   // 1. Story captions or event callouts baked onto a base reference map.
   const bakedCaptions = [];
+  const visitIds = new Set(routes.flatMap(r => (r.visits || []).map(v => v.id)).filter(Boolean));
+  const travelerNames = [...new Set(routes.map(r => r.name).filter(n => n && n.length >= 4 && !placeNames.has(n) && !roadNames.has(n) && !books.has(n)))];
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const travelerRe = travelerNames.length ? new RegExp(`\\b(?:${travelerNames.map(escRe).join("|")})\\b`, "i") : null;
   for (const t of texts) {
     if (t.of?.kind !== "title") continue;
     const name = t.of.name, row = world.places.titles?.[name];
     if (!row || books.has(name) || roadNames.has(name) || placeNames.has(name) || (block && inside(t.box, block, 4))) continue;
-    if (row[4] === "warning" || event(name)) if (!bakedCaptions.includes(name)) bakedCaptions.push(name);
+    const linkedId = world.places.ids?.[name];
+    const isStoryRecord = Boolean(linkedId && (visitIds.has(linkedId) || ctx.facts?.byId?.events?.has(linkedId) || ctx.facts?.byId?.scenes?.has(linkedId)));
+    const isPlainStory = row[4] === "plain" && travelerRe && name.trim().split(/\s+/).length >= 4 && travelerRe.test(name);
+    if (row[4] === "warning" || event(name) || isStoryRecord || isPlainStory) if (!bakedCaptions.includes(name)) bakedCaptions.push(name);
   }
   // 2. Route-owned (K.belongs) geometry or stop-owned captions on a base reference map.
   const routeKeys = new Set([...routes.map(r => r.name), ...routes.flatMap(r => (r.visits || []).map(v => v.id)), ...books]);
@@ -823,13 +830,34 @@ function wordRules({ world, g, texts, drawn, said, laid, add, quote }) {
   for (const what of found.values()) add("must", "Words of the workshop", what, "Speak to someone looking at a framed print. Say what happens in the book.");
 }
 
+// ── Canon-only containment ─────────────────────────────────────────────────
+
+function canonOnlyRule({ world, g, facts, add, list, quote }) {
+  const sheet = facts?.sheets?.[world.id];
+  if (!sheet?.canon_only) return;
+  const bad = [];
+  if (world.tier === "speculative") bad.push(`tier is "speculative"`);
+  if (g.hypotheses?.length) bad.push(`${g.hypotheses.length} hypothesis band${g.hypotheses.length === 1 ? "" : "s"}`);
+  const spec = v => v === "speculative" || v === "hypothesis";
+  for (const [label, rows, field] of [
+    ["event", g.events || [], "certainty"],
+    ["link", g.links || [], "certainty"],
+    ["node", g.nodes || [], "status"],
+    ["edge", g.edges || [], "certainty"],
+  ]) {
+    for (const r of rows) if (spec(r[field])) bad.push(`${label} ${quote(r.name || r.label || r.id || `${r.from}->${r.to}`)} (${r[field]})`);
+  }
+  if (bad.length) add("must", "Speculative content on canon-only sheet", list(bad, 5),
+    "Remove hypotheses and speculative items from a canon_only sheet, or move them onto a Tier 2 speculative sheet.");
+}
+
 // add(level, kind, what, fix, n) where n is how many faults one finding stands for.
 function strict(ctx) {
   const { world, plate, drawn } = ctx, g = world.geography;
   const laid = g.chart === "diagram" && g.archetype === "board" && Array.isArray(g.spec) ? board.layout(board.resolveBoardMarks(g.spec, g, null).marks, { ...world, ...board.about(g, world) }) : null;
   const full = { ...ctx, g, laid, facts: factsOf(world), texts: drawn.filter(words) };
   full.links = linksOf(full);
-  for (const rule of [typeRules, lineRules, keyRules, keyWordRule, placeRules, dateRule, sourceRule, frameRules, landRules, groundRule, storyRule, captionRule, treeRules, diagramRules, sceneRules, noteRule, builderRules, wordRules]) rule(full);
+  for (const rule of [typeRules, lineRules, keyRules, keyWordRule, placeRules, dateRule, sourceRule, frameRules, landRules, groundRule, storyRule, canonOnlyRule, captionRule, treeRules, diagramRules, sceneRules, noteRule, builderRules, wordRules]) rule(full);
 }
 
 module.exports = { strict, strikes, sharedRun, REST, FAR };

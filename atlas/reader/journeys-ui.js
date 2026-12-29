@@ -294,7 +294,7 @@
       hint.hidden = false;
       hint.className = "vol-hint";
       hint.textContent = "Choose a volume to highlight its passages.";
-    } else if (chart === "genealogy" || MR.hasPaintedLine?.()) {
+    } else if (chart === "genealogy" || MR.hasFixedTimelineAxes?.()) {
       hint.hidden = true;
     } else if (chart === "timeline" && selCount > 0 && MR.selectedBooks[0]?.unit !== "overview") {
       const ranges = formatIndexRanges(MR.selectedBooks.map((b) => volumeNumber(b) - 1).filter((n) => n >= 0));
@@ -1462,7 +1462,7 @@
       if (tr) badges.push(`<span class="diag-badge">${esc(tr.label)}</span>`);
       if (s.books?.length) badges.push(`<span class="diag-badge">${esc(s.books.join(", "))}</span>`);
       items.push(`<div class="diag-meta">${badges.join("")}</div>`);
-      if (MR.dynamicView && Number.isFinite(s.t0) && Number.isFinite(s.t1) && s.t1 > s.t0) {
+      if (MR.dynamicView && !MR.hasFixedTimelineAxes?.() && Number.isFinite(s.t0) && Number.isFinite(s.t1) && s.t1 > s.t0) {
         items.push(
           `<div class="diag-actions"><button type="button" data-dyn-action="fit-span" data-t0="${s.t0}" data-t1="${s.t1}">Fit span to axes</button></div>`,
         );
