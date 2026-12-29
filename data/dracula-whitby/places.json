@@ -19,14 +19,46 @@
     "St. Mary’s Church": [716, 341, 0, 19.6, "plain"],
     "Whitby Abbey": [1020, 318, 0, 19.6, "plain"],
     "The bridge": [1150, 676, 0, 19.6, "plain"],
-    "A band of light as sharp as a sword-cut": { "at": [540, 134], "size": 17, "kind": "warning", "along": [[400,212], [470,167], [530,129], [660,47]] },
-    "Lucy, and something dark behind her": { "at": [262, 290], "size": 17, "kind": "warning", "wrap": 20 },
-    "Mina, 11 August, one in the morning": { "at": [104, 900], "size": 17, "kind": "warning", "wrap": 18 },
-    "400 yards over the water": { "at": [800, 746], "size": 19, "kind": "warning" },
-    "more than half a mile on foot": { "at": [900, 838], "size": 19, "kind": "warning", "along": [[690,884], [850,850], [1000,813], [1130,768]] },
-    "The only way across": { "at": [1150, 701], "size": 17, "kind": "warning" },
+    "A band of light as sharp as a sword-cut": {
+      "at": [540, 134],
+      "size": 17,
+      "kind": "warning",
+      "along": [[400,212], [470,167], [530,129], [660,47]],
+      "of": ["dr-whitby-run/ev-lucy-cliff", "dr-whitby-summer/ev-lucy-cliff"]
+    },
+    "Lucy, and something dark behind her": {
+      "at": [262, 290],
+      "size": 17,
+      "kind": "warning",
+      "wrap": 20,
+      "of": [
+        "dr-whitby-run/ev-lucy-cliff", "dr-whitby-run/ev-lucy-found", "dr-whitby-summer/ev-lucy-cliff",
+        "dr-whitby-summer/ev-red-eyes"
+      ]
+    },
+    "Mina, 11 August, one in the morning": {
+      "at": [104, 900],
+      "size": 17,
+      "kind": "warning",
+      "wrap": 18,
+      "of": ["dr-whitby-run/ev-mina-wakes", "dr-whitby-run/ev-lucy-cliff", "dr-whitby-summer/ev-lucy-cliff"]
+    },
+    "400 yards over the water": { "at": [800, 746], "size": 19, "kind": "warning", "of": ["Mina’s run", "dr-whitby-summer/ev-lucy-cliff"] },
+    "more than half a mile on foot": {
+      "at": [900, 838],
+      "size": 19,
+      "kind": "warning",
+      "along": [[690,884], [850,850], [1000,813], [1130,768]],
+      "of": "Mina’s run"
+    },
+    "The only way across": { "at": [1150, 701], "size": 17, "kind": "warning", "of": ["Mina’s run", "dr-whitby-summer/ev-mina-whitby"] },
     "199 steps": { "at": [912, 392], "size": 17, "kind": "warning" },
-    "The Demeter, steered in by a dead man": { "at": [754, 674], "size": 17, "kind": "warning" },
+    "The Demeter, steered in by a dead man": {
+      "at": [754, 674],
+      "size": 17,
+      "kind": "warning",
+      "of": ["dr-whitby-ship/ev-demeter-wreck", "dr-whitby-ship/thing-wheel-beads"]
+    },
     "The Night on the Cliff": { "at": [270, 88.6], "size": 32, "kind": "polity" },
     "Dracula": { "at": [270, 111.4], "size": 14, "kind": "plain" },
     "Bram Stoker": { "at": [270, 128.4], "size": 12, "kind": "plain" }

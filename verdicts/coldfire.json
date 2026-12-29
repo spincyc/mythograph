@@ -598,6 +598,58 @@
         "coldfire-reader-phone-journey-The-road-to-the-mountain-of-fire-8.png": "df8b7ecd968bf807",
         "coldfire-reader-phone-journey-Eighty-seven-against-the-Forest.png": "488474f4f1eda8c9"
       }
+    },
+    {
+      "round": 13,
+      "picture": "0d83963c1d9ac165",
+      "words": "c01923461c3573d6",
+      "maker": "Codex",
+      "judge": "Tamsin",
+      "read": "Inspected all diffs in data/coldfire/coldfire-01.json, coldfire-02.json, and coldfire-03.json (matching sources/coldfire/sheets/coldfire.json), adding three canonical character_groups routes: “Quest Party for the Forest & Rakhlands”, “Hunter & Kin of the Keep”, and “Northern Campaign to Mount Shaitan”. Verified every name, note, members list, stops array, and refs union against Black Sun Rising (Ch. 8–12, 21, 30–46), Dominion (Year 613, pp. 246–296), and Crown of Shadows (Ch. 25, 29–42). Structural links (members, stops, refs) and check-sources.js --group coldfire --no-generate (0 errors, 0 warnings) are clean and picture hash 0d83963c1d9ac165 is unchanged, but all three added group titles/notes contain factual errors against the primary text.",
+      "faults": [
+        {
+          "what": "“Hunter & Kin of the Keep” and its note “Gerald Tarrant, Amoril, and Faith between the Hunter’s Keep and the western farmhouse.” are factually false on two counts. First, neither Amoril nor Faith is Tarrant’s kin: in Dominion (pp. 271–279, 294), Amoril is a stranger — an albino sorcerer mutated by the Forest whom Tarrant restores to human form in exchange for lifelong servitude — and Faith is a wounded Church knight whom Tarrant spares and sends south with a warning. Second, the Hunter’s keep does not exist yet in Dominion (Year 613): Tarrant begins as an itinerant “monster without a home” (p. 248) and only decides at the end of his first night in the Forest to shape the place into a home (p. 296); zero stops in coldfire-02.json visit the Hunter’s keep, and neither Amoril nor Faith ever visits the western farmhouse. Rename and rewrite the group in sources/coldfire/sheets/coldfire.json around Tarrant’s first night entering the Forbidden Forest from the western farmhouse and encountering Amoril and Faith inside the Forest.",
+          "where": "data/coldfire/coldfire-02.json (“Hunter & Kin of the Keep”, name and note) and sources/coldfire/sheets/coldfire.json (cf-dom-keep)",
+          "misleads": true
+        },
+        {
+          "what": "“Northern Campaign to Mount Shaitan” and its note “Damien, Andrys, Narilka, and the Church’s army advancing across the northern coast toward Mount Shaitan.” misrepresent three of the four members’ routes. In Crown of Shadows (Ch. 32–42) and in coldfire-03.json itself, Andrys Tarrant, the Church’s army, and Narilka Lessing never cross the northern coast or advance toward Mount Shaitan: they march up the north road from Kale and Mordreth into the Forbidden Forest to assault the Hunter’s keep and end at the River Lethe. Only Damien Vryce (riding with Gerald Tarrant) crosses the northern coast between Hade and Asmody to Mount Shaitan before returning through the tunnel to the keep and the Lethe. Retitle and rewrite the note to describe the two northern campaigns converging on the Forest and keep (Damien to Mount Shaitan; Andrys, Narilka, and the Church’s army into the Forbidden Forest), or split them into separate accurate groups.",
+          "where": "data/coldfire/coldfire-03.json (“Northern Campaign to Mount Shaitan”, name and note) and sources/coldfire/sheets/coldfire.json (cf-cos-campaign)",
+          "misleads": true
+        },
+        {
+          "what": "“Damien, Tarrant, Ciani, Senzei, and Hesseth following the stolen work from Jaggonath to the Forest and across the Canopy into the Rakhlands.” misstates what was stolen and overstates Hesseth’s path. In Black Sun Rising (Ch. 8–12, 40; and coldfire-01.json’s own route notes), what was stolen from Ciani in Jaggonath is her memories and Sight — not “the stolen work”. Moreover, Hesseth never visits Jaggonath or the Forbidden Forest; she crosses the Serpent Straits from the Worldsend Mountains to Morgot and later joins the four humans in the Rakhlands to guide them. Say that Damien, Tarrant, Ciani, and Senzei pursue Ciani’s stolen memories from Jaggonath through the Forest and across the Canopy into the Rakhlands, where Hesseth guides them.",
+          "where": "data/coldfire/coldfire-01.json (“Quest Party for the Forest & Rakhlands”, note) and sources/coldfire/sheets/coldfire.json (cf-bsr-quest)",
+          "misleads": true
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 14,
+      "picture": "0d83963c1d9ac165",
+      "words": "57f66565f710693c",
+      "maker": "Codex",
+      "judge": "Ulric",
+      "read": "Inspected git diff data/coldfire/ (coldfire-01.json, coldfire-02.json, coldfire-03.json) and sources/coldfire/sheets/coldfire.json, verifying all three character_groups routes (name, note, members, stops, refs) against primary texts: Black Sun Rising (Ch. 10, 12, 14, 16, 18, 21, 28, 34–38), Dominion (Year 613, pp. 246–296), and Crown of Shadows (Ch. 25, 29, 31–35, 42). All three Round 13 faults from Tamsin are accurately resolved, every group’s stops match its lead member and refs equal the exact union of its members’ refs, check-sources.js --group coldfire --no-generate passes with 0 errors and 0 warnings, and picture hash 0d83963c1d9ac165 is unchanged.",
+      "answered": [
+        {
+          "fault": "“Hunter & Kin of the Keep” and its note “Gerald Tarrant, Amoril, and Faith between the Hunter’s Keep and the western farmhouse.” are factually false on two counts. First, neither Amoril nor Faith is Tarrant’s kin: in Dominion (pp. 271–279, 294), Amoril is a stranger — an albino sorcerer mutated by the Forest whom Tarrant restores to human form in exchange for lifelong servitude — and Faith is a wounded Church knight whom Tarrant spares and sends south with a warning. Second, the Hunter’s keep does not exist yet in Dominion (Year 613): Tarrant begins as an itinerant “monster without a home” (p. 248) and only decides at the end of his first night in the Forest to shape the place into a home (p. 296); zero stops in coldfire-02.json visit the Hunter’s keep, and neither Amoril nor Faith ever visits the western farmhouse. Rename and rewrite the group in sources/coldfire/sheets/coldfire.json around Tarrant’s first night entering the Forbidden Forest from the western farmhouse and encountering Amoril and Faith inside the Forest.",
+          "now": "Resolved. Renamed to “First Night in the Forbidden Forest” and rewritten as “Gerald Tarrant’s first night in the Forbidden Forest (Year 613), where he encounters the mutated sorcerer Amoril and the wounded Church knight Faith.” Verified against Dominion (Year 613, pp. 246–279): removes both the false kin relationship and the anachronistic Hunter’s keep reference while accurately describing Tarrant, Amoril, and Faith."
+        },
+        {
+          "fault": "“Northern Campaign to Mount Shaitan” and its note “Damien, Andrys, Narilka, and the Church’s army advancing across the northern coast toward Mount Shaitan.” misrepresent three of the four members’ routes. In Crown of Shadows (Ch. 32–42) and in coldfire-03.json itself, Andrys Tarrant, the Church’s army, and Narilka Lessing never cross the northern coast or advance toward Mount Shaitan: they march up the north road from Kale and Mordreth into the Forbidden Forest to assault the Hunter’s keep and end at the River Lethe. Only Damien Vryce (riding with Gerald Tarrant) crosses the northern coast between Hade and Asmody to Mount Shaitan before returning through the tunnel to the keep and the Lethe. Retitle and rewrite the note to describe the two northern campaigns converging on the Forest and keep (Damien to Mount Shaitan; Andrys, Narilka, and the Church’s army into the Forbidden Forest), or split them into separate accurate groups.",
+          "now": "Resolved. Renamed to “Assault on the Keep & Road to Shaitan” and rewritten as “Damien crosses the northern coast to Shaitan while Andrys, Narilka, and the Church’s army advance via Mordreth into the Forbidden Forest, all converging on the Hunter’s keep and the Lethe.” Verified against Crown of Shadows (Ch. 25, 29, 31–35, 42) and all four member routes in coldfire-03.json."
+        },
+        {
+          "fault": "“Damien, Tarrant, Ciani, Senzei, and Hesseth following the stolen work from Jaggonath to the Forest and across the Canopy into the Rakhlands.” misstates what was stolen and overstates Hesseth’s path. In Black Sun Rising (Ch. 8–12, 40; and coldfire-01.json’s own route notes), what was stolen from Ciani in Jaggonath is her memories and Sight — not “the stolen work”. Moreover, Hesseth never visits Jaggonath or the Forbidden Forest; she crosses the Serpent Straits from the Worldsend Mountains to Morgot and later joins the four humans in the Rakhlands to guide them. Say that Damien, Tarrant, Ciani, and Senzei pursue Ciani’s stolen memories from Jaggonath through the Forest and across the Canopy into the Rakhlands, where Hesseth guides them.",
+          "now": "Resolved. Rewritten as “Damien, Tarrant, Ciani, and Senzei track Ciani’s stolen memories and Sight from Jaggonath to the Forest and across the Canopy into the rakhlands, where Hesseth guides them after crossing from the Worldsend Mountains through Morgot.” Verified against Black Sun Rising (Ch. 10, 12, 14, 16, 18, 21, 28, 34–38): identifies Ciani’s stolen memories and Sight accurately and traces Hesseth’s actual route from the Worldsend Mountains through Morgot into the rakhlands."
+        }
+      ],
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

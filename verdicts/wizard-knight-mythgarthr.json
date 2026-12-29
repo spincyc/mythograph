@@ -703,6 +703,23 @@
         "wizard-knight-mythgarthr-reader-phone-volumes-The-Knight-journey-sir-able-of-the-high-heart-cam-10.png": "44fabf26fc796222",
         "wizard-knight-mythgarthr-reader-phone-volumes-The-Wizard-journey-sir-able-of-the-high-heart-cam-12.png": "c561fd101d850887"
       }
+    },
+    {
+      "round": 13,
+      "picture": "edf6309716c461d7",
+      "words": "fe7111fae9bcd5c9",
+      "maker": "Codex",
+      "judge": "Tamsin",
+      "read": "Inspected all diffs in data/wizard-knight-mythgarthr/books/wk-01.json and wk-02.json (matching sources/wizard-knight/sheets/wizard-knight-mythgarthr.json), adding two canonical character_groups routes: “Able’s Road Companions” in The Knight (Sir Able of the High Heart, Pouk Badeye, Bold Berthold, Toug) and “Celidon’s War Host” in The Wizard (Sir Able of the High Heart, Sir Toug, Svon, King Arnthor, Duke Marder). Verified every title, name, place, members match, lead stops array, and refs union against The Knight (Glossary, Ch. 2–3, 8, 10, 15–56, 65–69) and The Wizard (Ch. 2–27, Ch. 23 p. 710, Ch. 36 p. 866 confirming “Sir Toug” and “Prince Svon”, Ch. 37–40). All named ranks, companions, and geographic endpoints (Celidon, the Irring, the northern pass; Utgard, Kingsdoom, the Greenflood fords) are grounded in the primary text, picture hash edf6309716c461d7 is unchanged, and check-sources.js --group wizard-knight --no-generate (0 errors, 0 warnings), check.js, and review.js (0 must-fix) all pass with zero typos or leakage.",
+      "faults": [
+        {
+          "what": "The collective-span summary “from Utgard through Kingsdoom to the Greenflood fords” reflects Able’s full arc across the group’s northern and southern theatres, while King Arnthor begins at Kingsdoom and Prince Svon holds Redhall after coming south from Utgard; expanding the group shows each member’s individual endpoints clearly.",
+          "where": "data/wizard-knight-mythgarthr/books/wk-02.json (“Celidon’s War Host”, note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

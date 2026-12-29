@@ -14,8 +14,8 @@ Mythograph is an atlas of books. Each one is read whole, paragraph by paragraph,
 - **The Wizard Knight**, Gene Wolfe. [One World Is Another’s Sky](https://spincyc.github.io/mythograph/#wizard-knight-worlds) · [Through the Old Helm](https://spincyc.github.io/mythograph/#wizard-knight-helm) · [The Boy in the Water](https://spincyc.github.io/mythograph/#wizard-knight-timeline) · [Small People in the House of the Giants](https://spincyc.github.io/mythograph/#wizard-knight-utgard) · [The Black Sword and the Gray](https://spincyc.github.io/mythograph/#wizard-knight-oaths) · [From the Ice to the Fire](https://spincyc.github.io/mythograph/#wizard-knight-mythgarthr) · [Children of Two Worlds](https://spincyc.github.io/mythograph/#wizard-knight-genealogy)
 - **Pirate Freedom**, Gene Wolfe. [The Caribbean & Spanish Main](https://spincyc.github.io/mythograph/#pirate-freedom) · [The White Ship](https://spincyc.github.io/mythograph/#pirate-freedom-castillo-blanco) · [The Ship’s Company](https://spincyc.github.io/mythograph/#pirate-freedom-genealogy) · [The Brother at the Gate](https://spincyc.github.io/mythograph/#pirate-freedom-timeline) · [Loose Ends](https://spincyc.github.io/mythograph/#pirate-freedom-board)
 - **The Sorcerer’s House**, Gene Wolfe. [The Black House](https://spincyc.github.io/mythograph/#sorcerers-house) · [Who Comes Home?](https://spincyc.github.io/mythograph/#sorcerers-house-letters) · [Strangers and Kin](https://spincyc.github.io/mythograph/#sorcerers-house-genealogy) · [The Past Comes Last](https://spincyc.github.io/mythograph/#sorcerers-house-timeline) · [The River and the Far Bank](https://spincyc.github.io/mythograph/#sorcerers-house-medicine-man)
-- **Dracula**, Bram Stoker. [The Castle Cut Open](https://spincyc.github.io/mythograph/#dracula-castle) · [The Night on the Cliff](https://spincyc.github.io/mythograph/#dracula-whitby) · [There and Back](https://spincyc.github.io/mythograph/#dracula-timeline) · [The House Next Door](https://spincyc.github.io/mythograph/#dracula-dossier) · [The Race for the Sunset](https://spincyc.github.io/mythograph/#dracula)
-- **Wuthering Heights**, Emily Brontë. [Two Families and a Stranger](https://spincyc.github.io/mythograph/#wuthering-heights) · [Four Miles of Moor](https://spincyc.github.io/mythograph/#wuthering-heights-moors) · [The House on the Hill Top](https://spincyc.github.io/mythograph/#wuthering-heights-house) · [Let Me In](https://spincyc.github.io/mythograph/#wuthering-heights-window) · [Three Harvest Moons](https://spincyc.github.io/mythograph/#wuthering-heights-timeline)
+- **Dracula**, Bram Stoker. [Britain, Europe & the Carpathians](https://spincyc.github.io/mythograph/#dracula-map) · [The Castle Cut Open](https://spincyc.github.io/mythograph/#dracula-castle) · [The Night on the Cliff](https://spincyc.github.io/mythograph/#dracula-whitby) · [There and Back](https://spincyc.github.io/mythograph/#dracula-timeline) · [The House Next Door](https://spincyc.github.io/mythograph/#dracula-dossier) · [The Race for the Sunset](https://spincyc.github.io/mythograph/#dracula)
+- **Wuthering Heights**, Emily Brontë. [Gimmerton and the Moors](https://spincyc.github.io/mythograph/#wuthering-heights-map) · [Two Families and a Stranger](https://spincyc.github.io/mythograph/#wuthering-heights) · [Four Miles of Moor](https://spincyc.github.io/mythograph/#wuthering-heights-moors) · [The House on the Hill Top](https://spincyc.github.io/mythograph/#wuthering-heights-house) · [Let Me In](https://spincyc.github.io/mythograph/#wuthering-heights-window) · [Three Harvest Moons](https://spincyc.github.io/mythograph/#wuthering-heights-timeline)
 - **The War of the Worlds**, H. G. Wells. [Surrey, London, and the Coast](https://spincyc.github.io/mythograph/#war-worlds) · [One in the River, Two at Sea](https://spincyc.github.io/mythograph/#war-worlds-thunder-child) · [The House on the Edge of the Pit](https://spincyc.github.io/mythograph/#war-worlds-sheen) · [The Voice in the Empty City](https://spincyc.github.io/mythograph/#war-worlds-dead-london) · [Three Weeks under One Moon](https://spincyc.github.io/mythograph/#war-worlds-timeline)
 - **The Solar Cycle**, Gene Wolfe. [Urth & the Commonwealth](https://spincyc.github.io/mythograph/#urth) · [Blue & Green](https://spincyc.github.io/mythograph/#solar-blue-green) · [The Whorl](https://spincyc.github.io/mythograph/#solar-whorl) · [Nessus & the Citadel](https://spincyc.github.io/mythograph/#solar-nessus) · [Viron & Lake Limna](https://spincyc.github.io/mythograph/#solar-viron) · [Twelve-Book Chronology of Urth, the Whorl & the Short Sun](https://spincyc.github.io/mythograph/#solar-cycle-timeline) · [Bloodlines, Adoption & Succession Across Twelve Books](https://spincyc.github.io/mythograph/#solar-cycle-genealogy) · [House Absolute](https://spincyc.github.io/mythograph/#solar-house-absolute) · [Tzadkiel’s Starship](https://spincyc.github.io/mythograph/#solar-tzadkiel-ship) · [Scribes, Masks & Minds](https://spincyc.github.io/mythograph/#solar-cycle-epistemic) · [Severian’s Time Loops & Retrograde Returns](https://spincyc.github.io/mythograph/#solar-new-sun-loops) · [Mainframe’s Nine Gods & Sacred Windows](https://spincyc.github.io/mythograph/#solar-whorl-pantheon)
 
@@ -64,9 +64,9 @@ This section counts all sheets, on the site or not.
 
 <!-- guide collection -->
 
-The **307 literary and screen collections** contain **793 sheets** with 2,447 named regions and zones. Explore the 290 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 263 analytical diagrams](docs/representations.md).
+The **307 literary and screen collections** contain **795 sheets** with 2,457 named regions and zones. Explore the 292 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 263 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **673 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1574 local records, including 723 geographical selections, 460 timeline selections, 117 genealogy guides and 274 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **673 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1576 local records, including 725 geographical selections, 460 timeline selections, 117 genealogy guides and 274 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -77,6 +77,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Dracula · Europe & Transylvania (1893 by convention)](data/dracula/map.json) | Land | 1 | 0 | 7 | 0 | 0 | 24 |
 | [Dracula · The Castle Cut Open](data/dracula-castle/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [Dracula · The House Next Door](data/dracula-dossier/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
+| [Dracula · Britain, Europe & the Carpathians](data/dracula-map/map.json) | Land | 1 | 6 | 9 | 1 | 0 | 48 |
 | [Dracula · The Night on the Cliff](data/dracula-whitby/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
 | [Dune · Arrakis (Dune)](data/dune-arrakis/map.json) | Land (Polar) | 5 | 12 | 70 | 14 | 20 | 249 |
 | [Dune · The Known Universe](data/dune-imperium/map.json) | Star Chart | 6 | 6 | 84 | 14 | 23 | 273 |
@@ -107,7 +108,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Mrs Dalloway · London (1923)](data/mrs-dalloway/map.json) | Urban Survey (1923) | 4 | 9 | 52 | 12 | 16 | 186 |
 | [Outer Dark · Appalachian Hollows & Roads](data/outer-dark/map.json) | Elevation | 1 | 8 | 14 | 1 | 3 | 69 |
 | [Piranesi](data/piranesi/map.json) | Elevation | 1 | 11 | 18 | 3 | 2 | 90 |
-| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 7 | 0 | 0 | 45 |
+| [Pirate Freedom](data/pirate-freedom/map.json) | Land (Caribbean) | 1 | 7 | 8 | 1 | 0 | 48 |
 | [Pirate Freedom · Loose Ends](data/pirate-freedom-board/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
 | [Pirate Freedom · The White Ship](data/pirate-freedom-castillo-blanco/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [Pirate Freedom · The Ship’s Company](data/pirate-freedom-genealogy/map.json) | Elevation | 1 | 0 | 15 | 0 | 0 | 48 |
@@ -127,7 +128,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Broken Earth · The Stillness](data/broken-earth/map.json) | Land | 3 | 10 | 70 | 14 | 5 | 243 |
 | [The Cemetery of Forgotten Books](data/zafon/map.json) | Urban Survey (1917–60s) | 4 | 14 | 92 | 8 | 4 | 321 |
 | [The Chronicles of Thomas Covenant](data/covenant/map.json) | Land | 10 | 19 | 211 | 29 | 15 | 693 |
-| [Coldfire and prequels](data/coldfire/map.json) | Land | 3 | 3 | 17 | 0 | 0 | 63 |
+| [Coldfire and prequels](data/coldfire/map.json) | Land | 3 | 3 | 20 | 3 | 0 | 72 |
 | [The Coldfire Trilogy · One Carries the Other](data/coldfire-bond/map.json) | Elevation | 3 | 0 | 4 | 0 | 0 | 15 |
 | [The Coldfire Trilogy · A Ring of Lamps](data/coldfire-camp/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
 | [The Coldfire Trilogy · What the Water Shows](data/coldfire-east/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
@@ -169,7 +170,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Wheel of Time](data/wheel-of-time/map.json) | Land | 15 | 18 | 352 | 49 | 63 | 1,113 |
 | [The Wizard Knight · Children of Two Worlds](data/wizard-knight-genealogy/map.json) | Elevation | 2 | 0 | 4 | 0 | 0 | 15 |
 | [The Wizard Knight · Through the Old Helm](data/wizard-knight-helm/map.json) | Elevation | 1 | 0 | 2 | 0 | 0 | 9 |
-| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 7 | 15 | 0 | 0 | 69 |
+| [The Wizard Knight · Mythgarthr](data/wizard-knight-mythgarthr/map.json) | Land | 2 | 7 | 17 | 2 | 0 | 75 |
 | [The Wizard Knight · The Black Sword and the Gray](data/wizard-knight-oaths/map.json) | Elevation | 2 | 0 | 3 | 0 | 0 | 12 |
 | [The Wizard Knight · Small People in the House of the Giants](data/wizard-knight-utgard/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Wizard Knight · The Seven Worlds](data/wizard-knight-worlds/map.json) | Elevation (Cosmology) | 2 | 0 | 4 | 0 | 0 | 15 |
@@ -312,7 +313,7 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Sorcerer’s House · Strangers and Kin](data/sorcerers-house-genealogy/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Sorcerer’s House · Who Comes Home?](data/sorcerers-house-letters/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |
-| [The Sorcerer’s House · Medicine Man & the River Valley](data/sorcerers-house-medicine-man/map.json) | Land | 1 | 5 | 13 | 0 | 0 | 57 |
+| [The Sorcerer’s House · Medicine Man & the River Valley](data/sorcerers-house-medicine-man/map.json) | Land | 1 | 5 | 15 | 2 | 0 | 63 |
 | [The Space Trilogy · The fourth ring](data/space-trilogy/map.json) | Star Chart | 3 | 4 | 4 | 0 | 0 | 27 |
 | [The Sprawl trilogy · Where the body goes](data/sprawl-crossings/map.json) | Land | 3 | 5 | 9 | 0 | 0 | 45 |
 | [New Rose Hotel · Who went where?](data/sprawl-escape/map.json) | Land | 1 | 6 | 8 | 0 | 0 | 45 |
@@ -356,11 +357,12 @@ The atlas sheets contain **673 distinct selections** across books, parts, season
 | [Written on the Dark · Ice in Orane](data/written-on-the-dark/map.json) | Elevation | 1 | 11 | 11 | 0 | 0 | 69 |
 | [Wuthering Heights · Two Families and a Stranger](data/wuthering-heights/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [Wuthering Heights · The House on the Hill Top](data/wuthering-heights-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
+| [Wuthering Heights · Gimmerton and the Moors](data/wuthering-heights-map/map.json) | Land | 1 | 4 | 14 | 2 | 0 | 57 |
 | [Wuthering Heights · The Yorkshire Moors & Estates](data/wuthering-heights-moors/map.json) | Elevation | 1 | 0 | 9 | 0 | 0 | 30 |
 | [Wuthering Heights · Three Harvest Moons](data/wuthering-heights-timeline/map.json) | Elevation | 1 | 0 | 5 | 0 | 0 | 18 |
 | [Wuthering Heights · Let Me In](data/wuthering-heights-window/map.json) | Elevation | 1 | 0 | 3 | 0 | 0 | 12 |
 | [Ysabel · Looking back](data/ysabel-aix/map.json) | Urban Survey | 1 | 4 | 16 | 0 | 0 | 63 |
-| **Total** |  | **723** | **1,662** | **9,720** | **1,403** | **1,098** | **35,016** |
+| **Total** |  | **725** | **1,672** | **9,751** | **1,414** | **1,098** | **35,145** |
 
 <!-- /guide -->
 

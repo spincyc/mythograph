@@ -210,6 +210,7 @@ function buildLandMap(outBase) {
   // The legs of all dynamic journeys, and the bends each takes.
   const stops = new Set(scoped.filter((p) => tier(p.id) !== "title").map((p) => p.id)), books = sheetBooks(g, ID), ways = scopeFilter(g.geography.connections, sheet.scope.connection_ids);
   const bookSrc = buildSourceIndex([], { autoAdd: true }), used = new Set(), missing = [];
+  const soloByItId = new Map();
   const routes = books[0].routes.map((rt) => {
     const visits = rt.visits.flatMap((v) => { const at = stopOf(g, stops, v); return at ? [{ at: at.id, id: v.id, place: at.name, label: v.label, locator: v.locator, note: v.note, refs: bookSrc.refs(v.refs), ...(v.links && { links: v.links }) }] : []; });
     visits.slice(1).forEach((v, i) => {
@@ -218,7 +219,9 @@ function buildLandMap(outBase) {
       const fit = ways.filter((c) => (c.from_id === a && c.to_id === b) || (!c.directed && c.from_id === b && c.to_id === a)), own = fit.filter((c) => c.traveler_ids?.some((id) => rt.traveler_ids.includes(id))), way = own[0] || fit.find((c) => !c.traveler_ids);
       if (!way) missing.push(`${rt.name}: ${a} to ${b}`); else used.add(way.id);
     });
-    return { name: rt.name, ...(rt.major && { major: true }), ...(TINT[rt.traveler_ids[0]] && { tint: TINT[rt.traveler_ids[0]] }), ...(rt.time && { time: rt.time }), note: rt.note, stops: visits.map((v) => v.place), refs: [...new Set(visits.flatMap((v) => v.refs))], visits: visits.map(({ at, ...v }) => v) };
+    const built = { name: rt.name, ...(rt.major && { major: true }), ...(TINT[rt.traveler_ids[0]] && { tint: TINT[rt.traveler_ids[0]] }), ...(rt.time && { time: rt.time }), note: rt.note, stops: visits.map((v) => v.place), refs: [...new Set(visits.flatMap((v) => v.refs))], visits: visits.map(({ at, ...v }) => v) };
+    soloByItId.set(rt.id, built);
+    return built;
   });
   if (missing.length) throw Error(`${ID}: no connection for ${missing.join("; ")}`);
   const passages = ways.filter((c) => used.has(c.id)).map((c) => {
@@ -285,6 +288,20 @@ function buildLandMap(outBase) {
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
   const book = { title: books[0].title, unit: books[0].unit, series: books[0].series, limits: books[0].limits, sources: bookSrc.list, routes };
   tagSheet(g, ID, { geography, places, books: [book] });
+  for (const cg of sheet.character_groups || []) {
+    const matched = cg.itinerary_ids.map((id) => soloByItId.get(id)).filter(Boolean);
+    if (!matched.length) continue;
+    const lead = matched[0];
+    book.routes.push({
+      name: cg.label,
+      tint: RED,
+      ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+      note: cg.note,
+      stops: lead.stops,
+      refs: [...new Set(matched.flatMap((m) => m.refs))],
+      members: [...new Set(matched.map((m) => m.name))],
+    });
+  }
   const map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", companion: sheet.companion, preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: ["pirate-freedom.json"] };
   for (const [file, doc] of Object.entries({ map, geography, land, places, passages, "pirate-freedom": book })) writeText(path.join(dir, `${file}.json`), doc);
   writeStage(dir);

@@ -130,11 +130,20 @@ function buildLand(out) {
     if (prev === "sattin" && next === "rakhland-shore") return { ...v, at: "canopy" };
     return v;
   });
+  const booksMeta = [];
   const books = sheetBooks(g, ID).map((volume) => {
-    const index = buildSourceIndex(g), routes = [
-      ...volume.routes.map((r) => route(index, r.name, TINT[r.key], direct(g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id); return at ? [{ ...v, at }] : []; })), r)),
+    const index = buildSourceIndex(g);
+    const soloByItId = new Map();
+    const soloRoutes = volume.routes.map((r) => {
+      const built = route(index, r.name, TINT[r.key], direct(g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id); return at ? [{ ...v, at }] : []; })), r);
+      soloByItId.set(r.id, built);
+      return built;
+    });
+    const routes = [
+      ...soloRoutes,
       ...tours.filter((t) => t.work_id === volume.work_id).map((t) => route(index, t.name, TINT[t.id], direct(t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), at: STOP[s.id] || home(e.place_id) }; })), t)),
     ];
+    booksMeta.push({ soloByItId });
     return { title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: index.list, routes };
   });
   // Break merged multi-volume character routes whenever a character resumes in a different place across volumes.
@@ -170,6 +179,24 @@ function buildLand(out) {
   const geography = { chart: "land", climate: "none", night: true, allEstimated: true, symbolScale: 0.5, note: sheet.note, sources: index.list, structures: drawn.structures.map((s) => ({ ...s, points: s.points.map((p) => p.map(round)) })).filter((s) => s.points.length > 2), ...(drawn.lines.length && { lines: drawn.lines }) };
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
   tagSheet(g, ID, { geography, places, books });
+  const GROUP_TINT = { "cf-bsr-quest": "#ffc24d", "cf-dom-keep": "#e69df5", "cf-cos-campaign": "#ff8a5c" };
+  for (let i = 0; i < books.length; i++) {
+    const { soloByItId } = booksMeta[i];
+    for (const cg of sheet.character_groups || []) {
+      const matched = cg.itinerary_ids.map((id) => soloByItId.get(id)).filter(Boolean);
+      if (!matched.length) continue;
+      const lead = matched[0];
+      books[i].routes.push({
+        name: cg.label,
+        ...(GROUP_TINT[cg.id] || lead.tint ? { tint: GROUP_TINT[cg.id] || lead.tint } : {}),
+        ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+        note: cg.note,
+        stops: lead.stops,
+        refs: [...new Set(matched.flatMap((m) => m.refs))],
+        members: [...new Set(matched.map((m) => m.name))],
+      });
+    }
+  }
   const files = books.map((_, i) => `coldfire-0${i + 1}.json`), map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), ...(sheet.former && { former: sheet.former }), layout: "dense", ...(sheet.companion !== ID && { companion: sheet.companion }), ...(sheet.lead && { lead: true }), preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: files };
   for (const [file, doc] of Object.entries({ "map.json": map, "geography.json": geography, "land.json": land, "places.json": places, "passages.json": passages, ...Object.fromEntries(files.map((f, i) => [f, books[i]])) })) writeText(path.join(dir, file), doc);
   for (const f of fs.readdirSync(dir)) if (/\.json$/.test(f) && !["map.json", "geography.json", "land.json", "places.json", "passages.json", ...files].includes(f)) fs.rmSync(path.join(dir, f));

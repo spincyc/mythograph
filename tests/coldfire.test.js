@@ -45,7 +45,8 @@ test("every tour has its stops told, and every source is a printed chapter or a 
     }
     for (const b of w.books) for (const r of b.routes) {
       assert.ok(r.stops.length >= 2, `${id}: ${r.name}`);
-      assert.equal(r.visits?.length, r.stops.length, `${id}: ${r.name}`);
+      if (r.members?.length) assert.ok(r.members.length >= 2, `${id}: ${r.name}`);
+      else assert.equal(r.visits?.length, r.stops.length, `${id}: ${r.name}`);
     }
   }
 });

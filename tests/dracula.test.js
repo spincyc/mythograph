@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { facts, sheet, event, person, stops, printed } = require("./painted")("dracula", { title: "Dracula", count: 5, companion: null });
+const { facts, sheet, event, person, stops, printed } = require("./painted")("dracula", { title: "Dracula", count: 6, companion: null });
 
 const item = (id) => facts.structures.items.find((i) => i.id === id);
 const note = (id) => event(id).note;
@@ -42,4 +42,51 @@ test("every voice of the book is kept apart until Mina types them all", () => {
 test("one person has one record, whatever name the journals use", () => {
   assert.ok(person("mina-harker").aliases.some((a) => /Murray/.test(a)));
   assert.ok(person("arthur-holmwood").aliases.some((a) => /Lord Godalming/.test(a)));
+});
+
+test("dracula-map is a strict reference-only land map with unbroken solo character paths", () => {
+  const m = sheet("dracula-map");
+  assert.equal(m.geography.chart || "land", "land");
+  assert.equal(m.geography.standard, 3);
+  assert.equal(m.kind, "Map");
+  assert.equal((m.geography.owners || []).length, 0);
+  assert.equal(Object.keys(m.places.titleOwners || {}).length, 0);
+  for (const [label, spec] of Object.entries(m.places.titles || {})) {
+    assert.notEqual(spec[4], "warning", `reference base map must not carry warning caption "${label}"`);
+  }
+  const routes = m.books.flatMap((b) => b.routes);
+  assert.equal(routes[0].name, "Jonathan Harker");
+  assert.ok(!routes[0].stops.includes("Mile End") && !routes[0].stops.includes("Bermondsey"));
+  const names = new Set(routes.map((r) => r.name));
+  for (const who of [
+    "Jonathan Harker", "Count Dracula", "Mina Harker", "Abraham Van Helsing",
+    "Dr. John Seward", "Arthur Holmwood", "Quincey Morris", "Lucy Westenra", "The Council of Six",
+  ]) assert.ok(names.has(who), `dracula-map missing route "${who}"`);
+  const council = routes.find((r) => r.name === "The Council of Six");
+  assert.equal(council.members.length, 6);
+  assert.ok(council.stops.includes("Bucharest"), "Council of Six visits Bucharest");
+  const lucy = routes.find((r) => r.name === "Lucy Westenra");
+  assert.deepEqual(lucy.stops, ["London", "Whitby", "Robin Hood’s Bay", "Whitby", "Hillingham", "Kingstead (Hampstead)"]);
+  const quincey = routes.find((r) => r.name === "Quincey Morris");
+  assert.ok(quincey.stops.includes("Paris") && quincey.stops.includes("Varna"), "Quincey Morris travels via Paris and Varna");
+  const arthur = routes.find((r) => r.name === "Arthur Holmwood");
+  assert.ok(arthur.stops.indexOf("London (Piccadilly)", arthur.stops.indexOf("Bermondsey")) > arthur.stops.indexOf("Bermondsey"), "Arthur returns to Piccadilly after Bermondsey");
+  const sewardLast = routes.find((r) => r.name === "Dr. John Seward").visits.at(-1);
+  assert.match(sewardLast.note, /6 November/);
+  assert.doesNotMatch(sewardLast.note, /5 November/);
+  for (const est of ["Strasba", "The hollow under the castle", "The ring in the snow", "The by-road to the castle"]) {
+    assert.ok(Object.hasOwn(m.places.estimates, est), `dracula-map missing estimate "${est}"`);
+  }
+  const castleVarna = m.passages.find((p) => p.from === "Castle Dracula" && p.to === "Varna");
+  assert.ok(castleVarna?.break, "Castle Dracula → Varna uses a narrative break");
+  const northSea = m.passages.filter((p) => (p.from === "Amsterdam" || p.to === "Amsterdam") && !p.break);
+  assert.ok(northSea.length >= 3 && northSea.every((p) => p.mode === "sea"), "Van Helsing North Sea crossings use mode sea");
+});
+
+test("the sunset elevation is no longer labelled Map, and Whitby dims Demeter captions during Mina’s run", () => {
+  assert.notEqual(sheet("dracula").kind, "Map");
+  const whitbyOwners = sheet("dracula-whitby").places.titleOwners || {};
+  const demeter = whitbyOwners["The Demeter, steered in by a dead man"] || [];
+  assert.ok(demeter.length > 0 && demeter.every((o) => o.startsWith("dr-whitby-ship/")));
+  assert.ok(!demeter.some((o) => /Mina|dr-whitby-run/.test(o)));
 });

@@ -685,6 +685,23 @@
         "pirate-freedom-reader-phone-region-Cuba-20-26-20Modern-20Threshold.png": "55ec39f93df12df8",
         "pirate-freedom-reader-phone-place-callao.png": "f35b1805176f7887"
       }
+    },
+    {
+      "round": 12,
+      "picture": "9dfea0a936e353e1",
+      "words": "40d72c5ecdc587a4",
+      "maker": "Codex",
+      "judge": "Tamsin",
+      "read": "Inspected the diff in data/pirate-freedom/pirate-freedom.json (matching sources/pirate-freedom/sheets/pirate-freedom.json), adding the canonical character_groups route “Chris & His Shipmates” (members: Chris, Novia, Capt. Burt, Lesage, Azuka; 80 lead stops; refs union 0..30 of 36 sources). Verified every name, title, and place against Pirate Freedom: Novia sails and fights alongside Chris (Ch. 17–34), Capt. Burt recruits and raids with him (Ch. 3–7, 24–33), Lesage serves as his first mate on the slave ship (Ch. 6–7) and is explicitly titled “Capt. Lesage” / “Captain Lesage” in Ch. 21 (p. 204), Ch. 24 (p. 228), and Ch. 27 (p. 259), and Azuka sails and marches ashore with him to Darien and Callao (Ch. 7–33), while Chris’s own track spans Cuba (Havana and Our Lady of Bethlehem, Ch. 1–2; return off Cuba/Miami, Ch. 34), Port Royal, Tortuga, and the Spanish Main. Picture hash 9dfea0a936e353e1 is unchanged, and check-sources.js --group pirate-freedom --no-generate (0 errors, 0 warnings), check.js, and review.js (0 must-fix) all pass with zero typos or leakage.",
+      "faults": [
+        {
+          "what": "Cuba belongs to Chris’s solo opening and closing chapters rather than voyages shared with Novia, Burt, Lesage, or Azuka, and Capt. Burt and Capt. Lesage also turn antagonist (marooning Chris in Ch. 7 and seizing the fleet at Río Hato in Ch. 34); expanding the group displays each member’s distinct route and notes clearly.",
+          "where": "data/pirate-freedom/pirate-freedom.json (“Chris & His Shipmates”, name and note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

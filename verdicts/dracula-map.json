@@ -1,0 +1,160 @@
+{
+  "sheet": "dracula-map",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "00d7539e008bde58",
+      "words": "3e21d9e1ea79d6f8",
+      "maker": "Codex",
+      "judge": "Waldo",
+      "scores": {
+        "composition": 7.5,
+        "craft": 7.5,
+        "legibility": 6,
+        "insight": 7.5
+      },
+      "faults": [
+        {
+          "what": "Region title “Transylvania” sits at [916, 404] directly above Buda-Pesth (touching its spire, stretching halfway to Vienna, and ending west of Klausenburgh — ~174 miles northwest of Klausenburgh, over northern Hungary and Slovakia), while “Moldavia” at [1170, 372] sits over southwestern Ukraine north of Crimea (~213 miles east-northeast of Veresti and ~217 miles north-northeast of Galatz). Move “Transylvania” east into the Carpathian basin around Klausenburgh and Bistritz, and move “Moldavia” southwest into the Veresti–Fundu–Galatz corridor west of the Prut.",
+          "where": "Resting plate (parchment, parchment-ne, relief, ink) — places.json titles “Transylvania” and “Moldavia”",
+          "misleads": true
+        },
+        {
+          "what": "On the 390px phone view of The Council of Six (413% zoom), dynamic label avoidance pushes “Doolittle’s Wharf” ~70 grid units west into Devon directly beside Exeter’s double-ring mark with no leader line, making a phone reader locate the Thames departure wharf in southwestern England; across the other phone views, London (Piccadilly), Hillingham, Carfax (Purfleet), Seward’s Asylum, and Doolittle’s Wharf jam together under active route lines. At 1x rest (parchment-nw), London (Piccadilly)’s capital icon collides with Carfax (Purfleet)’s dot (12.7 units apart), its label crosses the Great Northern Railway and covers a river mouth, and Exeter’s “E” touches the Welsh coast. Raise minZoom or separate offsets on inner-London stops so they never displace across England, separate London and Carfax visually at rest, and shift London (Piccadilly) off the rail line and coast.",
+          "where": "Reader phone views (The Council of Six, Jonathan Harker, Mina Harker, Abraham Van Helsing) and parchment-nw — places.json London–Exeter cluster",
+          "misleads": true
+        },
+        {
+          "what": "Lucy Westenra’s route drops all five Whitby visits present in sources/dracula/itineraries.json (whitby-crescent, whitby-harbour-basin, whitby-st-marys, whitby-seat, whitby-east-cliff), routing her straight from London (Piccadilly) to zoom-2.6 Robin Hood’s Bay and back to Hillingham via off-rail bowed arcs, contradicting both Dracula (Ch. 6–8) and her own route note (“moves from London to Whitby for the summer”). Roll her whitby-* child stops up to Whitby on the Great Northern Railway and keep Robin Hood’s Bay as the cliff-walk side excursion from Whitby.",
+          "where": "data/dracula-map/book-01.json (routes: “Lucy Westenra”) and passages.json",
+          "misleads": true
+        },
+        {
+          "what": "Quincey Morris’s route (also missing in sources/dracula/itineraries.json) skips Varna and Paris entirely, jumping overland from Seward’s Asylum via Bucharest straight to Galatz despite his two-week Varna vigil with the other hunters in Ch. 25 (even his preceding stop ID is quincey/varna-rifles); Arthur Holmwood similarly omits his Ch. 23 Piccadilly ambush return. Separately, Dr. John Seward’s final stop note at “The hollow under the castle” says “Spotting the Szgany wagon at dawn on 5 November, Seward covers the surrender and kneels beside dying Quincey”, conflating the 5 November dawn river sighting (Ch. 27) with the 6 November sunset intercept and Quincey’s death below the castle. Fix both itinerary records in sources/dracula/itineraries.json and regenerate the route stops and passages.",
+          "where": "data/dracula-map/book-01.json (“Quincey Morris” stops 8–9, “Dr. John Seward” stop 10 seward/borgo-south) and passages.json",
+          "misleads": true
+        },
+        {
+          "what": "The Council of Six draws a direct overland diagonal from Galatz across Moldavia and the Carpathians to The hollow under the castle instead of following the documented pursuit corridors or marking the three-way split, and Count Dracula’s Castle Dracula → Varna leg cuts in a straight crow-flies diagonal across the Carpathians and the Danube with no road or rail beneath it (where the novel leaves the inland haul unstated, a narrative break would be cleaner). Van Helsing’s North Sea crossings (Amsterdam ↔ Hillingham, Kingstead, Seward’s Asylum) and Channel crossings are tagged mode “land” instead of “sea”, rendering land dash-dot lines across open water.",
+          "where": "data/dracula-map/passages.json and reader journey overlays (The Council of Six, Count Dracula, Abraham Van Helsing)",
+          "misleads": false
+        },
+        {
+          "what": "Resting-plate typography and detail polish: “Robin Hood's Bay” and “Regent's Park Zoo” use straight apostrophes (flagged by review.js), and places.json about notes mix straight and curly apostrophes; range titles “Pyrenees” and “Balkans” sit directly over brown mountain-peak hachures; a dangling Cornwall rail stub extends west of Exeter at 1x toward zoom-2 Launceston; three continental railways meet at an unlabeled bare junction in Romania at 1x because Bucharest is gated at minZoom 1.3; Borgo Pass’s symbol is buried inside forest trees in parchment-ne (and Castle Dracula’s label is crossed by the active route stem on phone at 413%); and zoom-gated speculative sites (Strasba, The hollow under the castle, The ring in the snow, The by-road to the castle) sit in places.settlements with places.estimates left empty instead of displaying dashed uncertainty rings.",
+          "where": "parchment-nw, parchment-ne, parchment-sw, parchment-se, reader-phone-journey-Count-Dracula, and places.json",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "dracula-map-parchment.png": "79c97ec7377dd41d",
+        "dracula-map-parchment-nw.png": "4b784acca9670a00",
+        "dracula-map-parchment-ne.png": "d8c9e3fd722b36c1",
+        "dracula-map-parchment-sw.png": "ad3a00fe37bd3738",
+        "dracula-map-parchment-se.png": "22cf5dd025ed6e08",
+        "dracula-map-relief.png": "697369d9c2b00ca0",
+        "dracula-map-ink.png": "cc6c6eb99998e99f",
+        "dracula-map-reader-desktop.png": "5531c78e75f2032c",
+        "dracula-map-reader-desktop-journey-Jonathan-Harker.png": "afe62a383729164e",
+        "dracula-map-reader-desktop-journey-Count-Dracula.png": "05128deb301cb977",
+        "dracula-map-reader-desktop-journey-Mina-Harker.png": "f7cd6ec8ab5dd664",
+        "dracula-map-reader-desktop-journey-Abraham-Van-Helsing.png": "48dbf137420c9b47",
+        "dracula-map-reader-desktop-journey-The-Council-of-Six.png": "282a0495dd939086",
+        "dracula-map-reader-desktop-place-Castle-Dracula.png": "2029b0ba78a44d6f",
+        "dracula-map-reader-phone.png": "6f14ab5153cf4436",
+        "dracula-map-reader-phone-journey-Jonathan-Harker.png": "0c4c9d422e4a20b2",
+        "dracula-map-reader-phone-journey-Count-Dracula.png": "bb5a0bab12aee2b1",
+        "dracula-map-reader-phone-journey-Mina-Harker.png": "a5dacc125b936cd3",
+        "dracula-map-reader-phone-journey-Abraham-Van-Helsing.png": "3840b8bd2f7a1ac4",
+        "dracula-map-reader-phone-journey-The-Council-of-Six.png": "e642c063c01d0154",
+        "dracula-map-reader-phone-place-Castle-Dracula.png": "3249d4a71a513ccd"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "1973424a2c168376",
+      "words": "f9529a656ef9c679",
+      "maker": "Codex",
+      "judge": "Arthur",
+      "scores": {
+        "composition": 8.5,
+        "craft": 8.5,
+        "legibility": 7.5,
+        "insight": 8.5
+      },
+      "answered": [
+        {
+          "fault": "Region title “Transylvania” sits at [916, 404] directly above Buda-Pesth (touching its spire, stretching halfway to Vienna, and ending west of Klausenburgh — ~174 miles northwest of Klausenburgh, over northern Hungary and Slovakia), while “Moldavia” at [1170, 372] sits over southwestern Ukraine north of Crimea (~213 miles east-northeast of Veresti and ~217 miles north-northeast of Galatz). Move “Transylvania” east into the Carpathian basin around Klausenburgh and Bistritz, and move “Moldavia” southwest into the Veresti–Fundu–Galatz corridor west of the Prut.",
+          "now": "Fixed: “Transylvania” moved east to [1004, 463] inside the Transylvanian basin (~46.1°N, 23.7°E) clear of Buda-Pesth and Klausenburgh; “Moldavia” moved southwest to [1114, 396] directly north of Galatz and adjacent to Veresti across historical Moldavia/Bessarabia, clear of nearby settlement labels (only its trailing letters slightly cross the Dniester, noted as minor polish)."
+        },
+        {
+          "fault": "On the 390px phone view of The Council of Six (413% zoom), dynamic label avoidance pushes “Doolittle’s Wharf” ~70 grid units west into Devon directly beside Exeter’s double-ring mark with no leader line, making a phone reader locate the Thames departure wharf in southwestern England; across the other phone views, London (Piccadilly), Hillingham, Carfax (Purfleet), Seward’s Asylum, and Doolittle’s Wharf jam together under active route lines. At 1x rest (parchment-nw), London (Piccadilly)’s capital icon collides with Carfax (Purfleet)’s dot (12.7 units apart), its label crosses the Great Northern Railway and covers a river mouth, and Exeter’s “E” touches the Welsh coast. Raise minZoom or separate offsets on inner-London stops so they never displace across England, separate London and Carfax visually at rest, and shift London (Piccadilly) off the rail line and coast.",
+          "now": "Fixed: inner-London stops are now zoom-gated above 4.13x (London (Piccadilly) 4.4, Hillingham 4.8, Doolittle’s Wharf 5.2, Kingstead 5.6, Mile End/Bermondsey 6.4), completely eliminating the Devon displacement and phone pileup; at 1x rest only London appears (Carfax gated at 2.5) and Exeter sits cleanly clear of the Welsh coast."
+        },
+        {
+          "fault": "Lucy Westenra’s route drops all five Whitby visits present in sources/dracula/itineraries.json (whitby-crescent, whitby-harbour-basin, whitby-st-marys, whitby-seat, whitby-east-cliff), routing her straight from London (Piccadilly) to zoom-2.6 Robin Hood’s Bay and back to Hillingham via off-rail bowed arcs, contradicting both Dracula (Ch. 6–8) and her own route note (“moves from London to Whitby for the summer”). Roll her whitby-* child stops up to Whitby on the Great Northern Railway and keep Robin Hood’s Bay as the cliff-walk side excursion from Whitby.",
+          "now": "Fixed: Lucy Westenra now rolls up her whitby-* stops to Whitby (London → Whitby → Robin Hood’s Bay → Whitby → Hillingham → Kingstead), hugging the Great Northern Railway in both directions with Robin Hood’s Bay as the short cliff-walk excursion from Whitby."
+        },
+        {
+          "fault": "Quincey Morris’s route (also missing in sources/dracula/itineraries.json) skips Varna and Paris entirely, jumping overland from Seward’s Asylum via Bucharest straight to Galatz despite his two-week Varna vigil with the other hunters in Ch. 25 (even his preceding stop ID is quincey/varna-rifles); Arthur Holmwood similarly omits his Ch. 23 Piccadilly ambush return. Separately, Dr. John Seward’s final stop note at “The hollow under the castle” says “Spotting the Szgany wagon at dawn on 5 November, Seward covers the surrender and kneels beside dying Quincey”, conflating the 5 November dawn river sighting (Ch. 27) with the 6 November sunset intercept and Quincey’s death below the castle. Fix both itinerary records in sources/dracula/itineraries.json and regenerate the route stops and passages.",
+          "now": "Fixed and verified against Dracula Ch. 23, Ch. 25, and Ch. 27: Quincey Morris now includes Paris and Varna (quincey/paris-express, quincey/varna-vigil); Arthur Holmwood includes his Ch. 23 Piccadilly ambush return (arthur/piccadilly-ambush); and Dr. John Seward cleanly separates the 5 November dawn river sighting (seward/strasba) from the 6 November sunset intercept from the south (seward/borgo-south)."
+        },
+        {
+          "fault": "The Council of Six draws a direct overland diagonal from Galatz across Moldavia and the Carpathians to The hollow under the castle instead of following the documented pursuit corridors or marking the three-way split, and Count Dracula’s Castle Dracula → Varna leg cuts in a straight crow-flies diagonal across the Carpathians and the Danube with no road or rail beneath it (where the novel leaves the inland haul unstated, a narrative break would be cleaner). Van Helsing’s North Sea crossings (Amsterdam ↔ Hillingham, Kingstead, Seward’s Asylum) and Channel crossings are tagged mode “land” instead of “sea”, rendering land dash-dot lines across open water.",
+          "now": "Fixed: Count Dracula’s Castle Dracula → Varna haul now uses an explicit narrative break; The Council of Six adds the Bucharest layover stop and follows the Sereth–Bistritza corridor upstream from Galatz (as does Quincey Morris); and all three of Van Helsing’s North Sea crossings are tagged mode “sea”."
+        },
+        {
+          "fault": "Resting-plate typography and detail polish: “Robin Hood's Bay” and “Regent's Park Zoo” use straight apostrophes (flagged by review.js), and places.json about notes mix straight and curly apostrophes; range titles “Pyrenees” and “Balkans” sit directly over brown mountain-peak hachures; a dangling Cornwall rail stub extends west of Exeter at 1x toward zoom-2 Launceston; three continental railways meet at an unlabeled bare junction in Romania at 1x because Bucharest is gated at minZoom 1.3; Borgo Pass’s symbol is buried inside forest trees in parchment-ne (and Castle Dracula’s label is crossed by the active route stem on phone at 413%); and zoom-gated speculative sites (Strasba, The hollow under the castle, The ring in the snow, The by-road to the castle) sit in places.settlements with places.estimates left empty instead of displaying dashed uncertainty rings.",
+          "now": "Mostly fixed: curly apostrophes are now uniform across all sheet JSON (review.js reports 0 issues); Pyrenees and Balkans sit clear of mountain peaks; Bucharest is visible at 1x on the three-way rail junction; Borgo Pass is clear of forest trees and Castle Dracula sits clear of the phone route stem; and all four speculative Carpathian sites are moved into places.estimates. Only the 19-unit Cornwall rail stub still draws at 1x because the terrain renderer ignores minZoom on land.roads strokes (noted as minor polish)."
+        }
+      ],
+      "faults": [
+        {
+          "what": "On 390px phone views at 413% zoom, active route overlays pass over the opening letters of “Seward’s Asylum” on Abraham Van Helsing’s North Sea crossing and lightly over the parenthetical part of “Carfax (Purfleet)” on Dover–Calais crossings; at 1x rest (parchment-nw), “London” crosses the vertical Great Northern Railway stroke, and at 296% desktop zoom (Lucy Westenra), “Launceston” sits tightly above “Exeter”.",
+          "where": "reader-phone-journey-Abraham-Van-Helsing, reader-phone-journey-Jonathan-Harker, reader-desktop-journey-Lucy-Westenra, and parchment-nw",
+          "misleads": false
+        },
+        {
+          "what": "The 19-unit Cornwall railway branch west of Exeter ([352.4, 292.2]–[371.1, 292.9]) still appears as an unlabeled stub at 1x rest even though land.json marks it minZoom 2, because the terrain renderer draws all land.roads geometry at 1x and zoom-gates only road labels.",
+          "where": "Resting plates (parchment, parchment-nw, relief, ink) and reader-desktop — land.json road[5]",
+          "misleads": false
+        },
+        {
+          "what": "“Moldavia” at [1114, 396] fits cleanly north of Galatz and east of Veresti without crowding the Veresti–Castle Dracula–Fundu cluster, though its final letters (“AVIA”) extend slightly across the Dniester line (x ≈ 1123).",
+          "where": "Resting plate (parchment-ne, relief, ink) — places.json title “Moldavia”",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "dracula-map-parchment.png": "20ad7498c7b47e72",
+        "dracula-map-parchment-nw.png": "32d76ff4c668ccd4",
+        "dracula-map-parchment-ne.png": "04430a36448ac8d6",
+        "dracula-map-parchment-sw.png": "ab748a95a865945e",
+        "dracula-map-parchment-se.png": "ffac46b20195ae4e",
+        "dracula-map-relief.png": "5a08297ea82bf9b6",
+        "dracula-map-ink.png": "6bd95e959fddacb9",
+        "dracula-map-reader-desktop.png": "64340e62932e38cc",
+        "dracula-map-reader-desktop-journey-Jonathan-Harker.png": "4169443346fee93e",
+        "dracula-map-reader-desktop-journey-Count-Dracula.png": "60a3676b4563c3b1",
+        "dracula-map-reader-desktop-journey-Mina-Harker.png": "679a53956ff83455",
+        "dracula-map-reader-desktop-journey-Abraham-Van-Helsing.png": "8e187dc94c0bd9bb",
+        "dracula-map-reader-desktop-journey-The-Council-of-Six.png": "4f3e558e94b351a8",
+        "dracula-map-reader-desktop-journey-Lucy-Westenra.png": "c19137266d0d5cdd",
+        "dracula-map-reader-desktop-journey-Quincey-Morris.png": "f26dfc6a3c6cd70a",
+        "dracula-map-reader-desktop-place-Castle-Dracula.png": "24b22a094a9b6e32",
+        "dracula-map-reader-phone.png": "7c5ad0e443fcc2d9",
+        "dracula-map-reader-phone-journey-Jonathan-Harker.png": "55f29a5b2848d316",
+        "dracula-map-reader-phone-journey-Count-Dracula.png": "6d9bea746b088710",
+        "dracula-map-reader-phone-journey-Mina-Harker.png": "19802aabe130699f",
+        "dracula-map-reader-phone-journey-Abraham-Van-Helsing.png": "eb45154ecf662579",
+        "dracula-map-reader-phone-journey-The-Council-of-Six.png": "93b85d93ea141fef",
+        "dracula-map-reader-phone-journey-Lucy-Westenra.png": "5244885a4d27b561",
+        "dracula-map-reader-phone-journey-Quincey-Morris.png": "25c43d2019f39b0f",
+        "dracula-map-reader-phone-place-Castle-Dracula.png": "aae2d4f60901a3aa"
+      }
+    }
+  ]
+}

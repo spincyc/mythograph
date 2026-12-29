@@ -53,9 +53,9 @@ function buildThunderChild(out) {
     captions: [
       caption("river", "ev-shepperton-kill", 108, 846, 20, { wrap: 14 }), caption("sea", "ev-steamer", 872, 836, 18.5, { wrap: 14 }),
       caption("height", "sys-tripod", 100, 197), caption("person", "sys-tripod", 66, 756, 15.4, { wrap: 14 }),
-      caption("narrator", "shepperton-lock", 414, 822, 16.5, { wrap: 14 }), caption("guns", "sys-hidden-guns", 164, 660, 15.4), caption("no-head", "ev-shepperton-kill", 488, 378),
-      caption("ram", "sys-thunder-child", 1086, 748, 17, { wrap: 31 }), caption("first", "sys-tripod", 1330, 368), caption("second", "sys-tripod", 750, 434), caption("third", "third-martian-at-sea", 900, 504),
-      caption("brother", "narrator-brother", 886, 912, 16.5, { wrap: 12 }),
+      caption("narrator", "shepperton-lock", 414, 822, 16.5, { wrap: 14, of: [S2] }), caption("guns", "sys-hidden-guns", 164, 660, 15.4, { of: [S1, F1] }), caption("no-head", "ev-shepperton-kill", 488, 378, 15.4, { of: [S1, F1] }),
+      caption("ram", "sys-thunder-child", 1086, 748, 17, { wrap: 31, of: [S4, S5, F3, F4] }), caption("first", "sys-tripod", 1330, 368, 15.4, { of: [S4, F3] }), caption("second", "sys-tripod", 750, 434, 15.4, { of: [S5, F4] }), caption("third", "third-martian-at-sea", 900, 504, 15.4, { of: [S4, S5, F3, F4] }),
+      caption("brother", "narrator-brother", 886, 912, 16.5, { wrap: 12, of: [S3, S5, S6] }),
     ],
     figures: [
       { entity: "narrator", look: ["loses his hat", "bursts his collar"], at: [298, 958], height: 196, wide: 216 },

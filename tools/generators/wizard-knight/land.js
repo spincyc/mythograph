@@ -205,11 +205,18 @@ function buildLand(out) {
     });
     return { name, tint, ...(more.major && { major: true }), ...(more.time && { time: more.time }), note: more.note, stops: visits.map((v) => nameOf.get(v.at)), refs: [...new Set(visits.flatMap((v) => index.refs(v.refs)))], visits: visits.map((v) => ({ id: v.id.replaceAll("_", "-"), place: nameOf.get(v.at), label: v.label, locator: v.locator, note: v.note, refs: index.refs(v.refs), ...(v.links && { links: v.links }) })) };
   };
-  const tours = sheetTours(g, ID), books = sheetBooks(g, ID).map((volume) => {
-    const index = buildSourceIndex(g), routes = [
-      ...volume.routes.map((r) => route(index, r.name, TINT[r.key], g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id, v.id); return at ? [{ ...v, at }] : []; }), r)),
+  const tours = sheetTours(g, ID), booksMeta = [], books = sheetBooks(g, ID).map((volume) => {
+    const index = buildSourceIndex(g), soloByItId = new Map();
+    const soloRoutes = volume.routes.map((r) => {
+      const built = route(index, r.name, TINT[r.key], g.byId.itineraries.get(r.id).visits.flatMap((v) => { const at = home(v.place_id, v.id); return at ? [{ ...v, at }] : []; }), r);
+      soloByItId.set(r.id, built);
+      return built;
+    });
+    const routes = [
+      ...soloRoutes,
       ...tours.filter((t) => t.work_id === volume.work_id).map((t) => route(index, t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id); return { ...e, id: s.id, label: e.name, at: STOP[s.id] || home(e.place_id, s.id) }; }), t)),
     ];
+    booksMeta.push({ soloByItId });
     return { title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: index.list, routes };
   });
   const passages = [...legs.values()];
@@ -257,6 +264,24 @@ function buildLand(out) {
   const geography = { chart: "land", climate: "none", allEstimated: true, symbolScale: 0.5, note: sheet.note, sources: index.list, structures, ...(drawn.lines.length && { lines: drawn.lines }) };
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
   tagSheet(g, ID, { geography, places, books });
+  const GROUP_TINT = { "wk-able-companions": "#17803f", "wk-celidon-host": "#a3271f" };
+  for (let i = 0; i < books.length; i++) {
+    const { soloByItId } = booksMeta[i];
+    for (const cg of sheet.character_groups || []) {
+      const matched = cg.itinerary_ids.map((id) => soloByItId.get(id)).filter(Boolean);
+      if (!matched.length) continue;
+      const lead = matched[0];
+      books[i].routes.push({
+        name: cg.label,
+        tint: GROUP_TINT[cg.id] || lead.tint,
+        ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+        note: cg.note,
+        stops: lead.stops,
+        refs: [...new Set(matched.flatMap((m) => m.refs))],
+        members: [...new Set(matched.map((m) => m.name))],
+      });
+    }
+  }
   const files = ["books/wk-01.json", "books/wk-02.json"], map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", companion: sheet.companion, preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: files };
   for (const [file, doc] of Object.entries({ "map.json": map, "geography.json": geography, "land.json": land, "places.json": places, "passages.json": passages, [files[0]]: books[0], [files[1]]: books[1] })) writeText(path.join(dir, file), doc);
   writeStage(dir);

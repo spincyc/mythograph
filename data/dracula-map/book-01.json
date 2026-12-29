@@ -1,0 +1,1323 @@
+{
+  "title": "Dracula",
+  "unit": "book",
+  "series": "Dracula",
+  "limits": "The whole novel from Jonathan Harker’s departure out of Exeter and Munich on 1 May to the sunset intercept below Castle Dracula on 6 November.",
+  "sources": [
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 2",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 3",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 4",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 8",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 9",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 12",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 14",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 13",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 17",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 19",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 22",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 20",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 23",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 24",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 25",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 26",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 27",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 7",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 11",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 21",
+    "Hans Corneel de Roos, “Exploring the Route to Castle Dracula”, Bulletin of the Transilvania University of Brașov, Series IV, 18(67) no. 1 (2025), https://doi.org/10.31926/but.pcs.2025.67.18.1.1",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 6",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 10",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 15",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 16",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 18",
+    "Bram Stoker, Dracula (Constable, 1897), Ch. 5"
+  ],
+  "routes": [
+    {
+      "name": "Jonathan Harker",
+      "major": true,
+      "tint": "#b02a2a",
+      "time": "1 May to 6 November, plus seven-year revisit",
+      "note": "Young solicitor drawn east into captivity, nursed at Buda-Pesth, and returning via river launch to strike the final blow with Quincey Morris.",
+      "stops": [
+        "Exeter",
+        "Munich",
+        "Vienna",
+        "Buda-Pesth",
+        "Klausenburgh",
+        "Bistritz",
+        "Borgo Prund",
+        "Borgo Pass",
+        "The by-road to the castle",
+        "Castle Dracula",
+        "Klausenburgh",
+        "Buda-Pesth",
+        "Exeter",
+        "London (Piccadilly)",
+        "Whitby",
+        "Carfax (Purfleet)",
+        "London (Piccadilly)",
+        "Seward’s Asylum",
+        "Paris",
+        "Varna",
+        "Galatz",
+        "Fundu",
+        "Sereth & Bistritza Rivers",
+        "The hollow under the castle"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+      "visits": [
+        {
+          "id": "jonathan/exeter-brief",
+          "place": "Exeter",
+          "label": "Dispatched east by Hawkins",
+          "locator": "Ch. 1-2",
+          "note": "Peter Hawkins sends his young solicitor to settle the Carfax estate papers in Transylvania.",
+          "refs": [0],
+          "told": { "from": "dracula/u0003" }
+        },
+        {
+          "id": "jonathan/munich-rail",
+          "place": "Munich",
+          "label": "Leaves Munich at night",
+          "locator": "Ch. 1",
+          "note": "Jonathan departs Munich on 1 May at 8:35 p.m., starting the shorthand travel journal.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/vienna-stop",
+          "place": "Vienna",
+          "label": "Early stop in Vienna",
+          "locator": "Ch. 1",
+          "note": "Arriving behind schedule on 2 May, he pauses briefly before heading down the Danube corridor.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/budapesth-out",
+          "place": "Buda-Pesth",
+          "label": "Crosses into the East",
+          "locator": "Ch. 1",
+          "note": "A quick look at Buda-Pesth marks his passage beyond familiar Western Europe into Hungarian borderlands.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/klausenburgh-out",
+          "place": "Klausenburgh",
+          "label": "Paprika hendl and bad dreams",
+          "locator": "Ch. 1",
+          "note": "At Hotel Royale he tastes paprika hendl, makes a note to get the recipe for Mina, and sleeps fitfully with a dog howling outside.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/bistritz-eve",
+          "place": "Bistritz",
+          "label": "Crucifix at the Golden Krone",
+          "locator": "Ch. 1",
+          "note": "On St. George’s Eve the terrified landlady presses a rosary crucifix round his neck before coach departure.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/borgo-prund",
+          "place": "Borgo Prund",
+          "label": "Haste through the blossom",
+          "locator": "Ch. 1",
+          "note": "Fruit trees stand in full flower along the road, and the coach flies over it as if something were behind it.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/borgo-caleche",
+          "place": "Borgo Pass",
+          "label": "Boarded by black calèche",
+          "locator": "Ch. 1",
+          "note": "A red-eyed driver sweeps him off the Bukovina coach at Borgo Pass and carries him on through howling wolves and blue flames.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/by-road",
+          "place": "The by-road to the castle",
+          "label": "Wolves and blue flames",
+          "locator": "Ch. 1",
+          "note": "In a tunnel of trees the driver stops for small blue lights, and a ring of wolves closes round the calèche.",
+          "refs": [1],
+          "told": { "from": "dracula/u0002" }
+        },
+        {
+          "id": "jonathan/castle-captive",
+          "place": "Castle Dracula",
+          "label": "Prisoner and shovel blow",
+          "locator": "Ch. 2-4",
+          "note": "Mirrorless rooms, three vampire women, and coerced letters trap Jonathan; on 30 June he gashes the Count’s brow.",
+          "refs": [0, 2, 3],
+          "told": { "from": "dracula/u0003", "through": "dracula/u0005" }
+        },
+        {
+          "id": "jonathan/escape-break",
+          "place": "Klausenburgh",
+          "label": "Unseen flight to station",
+          "locator": "Ch. 8",
+          "note": "His climb off the castle cliff passes unrecorded until he rushes into Klausenburgh demanding a ticket home.",
+          "refs": [4],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "jonathan/budapesth-hospital",
+          "place": "Buda-Pesth",
+          "label": "Brain fever and wedding",
+          "locator": "Ch. 8-9",
+          "note": "Sister Agatha nurses his six-week fever; Mina arrives, marries him beside his bed, and seals his shorthand notebook.",
+          "refs": [4, 5],
+          "told": { "from": "dracula/u0009", "through": "dracula/u0010" }
+        },
+        {
+          "id": "jonathan/exeter-partner",
+          "place": "Exeter",
+          "label": "Hawkins’s heir and partner",
+          "locator": "Ch. 12-14",
+          "note": "Hawkins dies making Jonathan his heir; Van Helsing validates the diary and lifts Jonathan’s paralyzing doubt.",
+          "refs": [6, 7],
+          "told": { "from": "dracula/u0013", "through": "dracula/u0015" }
+        },
+        {
+          "id": "jonathan/piccadilly-shock",
+          "place": "London (Piccadilly)",
+          "label": "Spotting the younger Count",
+          "locator": "Ch. 13",
+          "note": "After Hawkins’s funeral, Jonathan freezes outside Guiliano’s when he recognizes a younger Dracula trailing a carriage.",
+          "refs": [8],
+          "told": { "from": "dracula/u0014" }
+        },
+        {
+          "id": "jonathan/whitby-trace",
+          "place": "Whitby",
+          "label": "Checks Billington’s papers",
+          "locator": "Ch. 17",
+          "note": "Late in September Jonathan verifies the Demeter landing, port tally, and Great Northern rail dispatch of fifty boxes.",
+          "refs": [9],
+          "told": { "from": "dracula/u0018" }
+        },
+        {
+          "id": "jonathan/carfax-raid",
+          "place": "Carfax (Purfleet)",
+          "label": "Counts twenty-nine boxes",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "Using his estate map, he enters the rat-infested chapel, counts twenty-nine boxes, and helps sterilize them on 3 October.",
+          "refs": [10, 11],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0023" }
+        },
+        {
+          "id": "jonathan/piccadilly-ambush",
+          "place": "London (Piccadilly)",
+          "label": "Kukri slash misses mark",
+          "locator": "Ch. 20, Ch. 23",
+          "note": "After tracing Bloxam’s cartloads and Count de Ville, Jonathan slashes Dracula’s coat during the failed trap.",
+          "refs": [12, 13],
+          "told": { "from": "dracula/u0021", "through": "dracula/u0024" }
+        },
+        {
+          "id": "jonathan/doolittle-check",
+          "place": "Seward’s Asylum",
+          "label": "Reads the shipping trail",
+          "locator": "Ch. 24",
+          "note": "Staying with Mina at Seward’s Asylum on 4 October, Jonathan hears Van Helsing’s report of the four men’s wharf inquiry confirming Dracula shipped his final earth box aboard the Czarina Catherine.",
+          "refs": [14],
+          "told": { "from": "dracula/u0025" }
+        },
+        {
+          "id": "jonathan/paris-express",
+          "place": "Paris",
+          "label": "Orient Express departure",
+          "locator": "Ch. 25",
+          "note": "Jonathan joins Mina and the four allies leaving Charing Cross through Paris toward the Black Sea.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "jonathan/varna-wait",
+          "place": "Varna",
+          "label": "Waiting for the ship",
+          "locator": "Ch. 25",
+          "note": "At Hotel Odessus Jonathan sharpens his Kukri while telegrams report the ship missing Varna.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "jonathan/galatz-launch",
+          "place": "Galatz",
+          "label": "Boards the steam launch",
+          "locator": "Ch. 26",
+          "note": "Pairing with Lord Godalming, Jonathan pushes up the Danube tributary day and night under steam.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "jonathan/fundu-flag",
+          "place": "Fundu",
+          "label": "Raises Roumanian flag",
+          "locator": "Ch. 26",
+          "note": "After startling boatmen with their electric lamp, they hoist a Roumanian flag at the Fundu fork and steam upriver toward the rapids.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "jonathan/sereth-rapids",
+          "place": "Sereth & Bistritza Rivers",
+          "label": "Launch breaks in rapids",
+          "locator": "Ch. 26-27",
+          "note": "The launch is damaged on the way up the rapids by 4 November. Jonathan and Arthur take horses and follow the river track.",
+          "refs": [16, 17],
+          "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
+        },
+        {
+          "id": "jonathan/borgo-climax",
+          "place": "The hollow under the castle",
+          "label": "Shears Dracula’s throat",
+          "locator": "Ch. 27",
+          "note": "Intercepting the Szgany cart just before sunset on 6 November, Jonathan wrenches the lid and strikes with his Kukri.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "jonathan-harker"
+    },
+    {
+      "name": "Count Dracula",
+      "major": true,
+      "tint": "#4a1b54",
+      "time": "May to 6 November",
+      "note": "Centuries-old vampire executing a methodical real-estate transfer from Transylvania to London and fleeing home by river.",
+      "stops": [
+        "Castle Dracula",
+        "Varna",
+        "Strait of Gibraltar",
+        "Whitby",
+        "Carfax (Purfleet)",
+        "Hillingham",
+        "London (Piccadilly)",
+        "Seward’s Asylum",
+        "Bermondsey",
+        "Mile End",
+        "London (Piccadilly)",
+        "Doolittle’s Wharf",
+        "Strait of Gibraltar",
+        "Dardanelles",
+        "Bosphorus",
+        "Galatz",
+        "Sereth & Bistritza Rivers",
+        "Strasba",
+        "The hollow under the castle"
+      ],
+      "refs": [3, 18, 4, 5, 19, 6, 8, 12, 20, 13, 14, 16, 15, 17, 21],
+      "visits": [
+        {
+          "id": "dracula/castle-departure",
+          "place": "Castle Dracula",
+          "label": "Sails in one of fifty boxes",
+          "locator": "Ch. 4",
+          "note": "Nailed inside his earth-lined box after Jonathan’s shovel blow, Dracula departs down the rocky road on 30 June.",
+          "refs": [3],
+          "told": { "from": "dracula/u0005" }
+        },
+        {
+          "id": "dracula/varna-boards",
+          "place": "Varna",
+          "label": "Loads onto the Demeter",
+          "locator": "Ch. 7",
+          "note": "Shipped from Varna on 6 July atop silver sand ballast; crewmen vanish one by one on night watches.",
+          "refs": [18],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dracula/gibraltar-demeter",
+          "place": "Strait of Gibraltar",
+          "label": "Crosses into the Atlantic",
+          "locator": "Ch. 7",
+          "note": "By 22 July the shrinking crew of the Demeter passes Gibraltar, shadowed by a gaunt intruder below decks.",
+          "refs": [18],
+          "told": { "from": "dracula/u0008" }
+        },
+        {
+          "id": "dracula/whitby-landfall",
+          "place": "Whitby",
+          "label": "Black hound leaps ashore",
+          "locator": "Ch. 7-8",
+          "note": "The schooner runs up on the sand beside Tate Hill Pier, and an immense dog leaps ashore and is gone in the dark.",
+          "refs": [18, 4],
+          "told": { "from": "dracula/u0008", "through": "dracula/u0009" }
+        },
+        {
+          "id": "dracula/carfax-hub",
+          "place": "Carfax (Purfleet)",
+          "label": "Receives fifty earth boxes",
+          "locator": "Ch. 8-9",
+          "note": "The boxes come by rail and van on 18 August. The same night Renfield climbs the wall to greet his master.",
+          "refs": [4, 5],
+          "told": { "from": "dracula/u0009", "through": "dracula/u0010" }
+        },
+        {
+          "id": "dracula/hillingham-raids",
+          "place": "Hillingham",
+          "label": "Bat and wolf window attacks",
+          "locator": "Ch. 9-12",
+          "note": "Flying west by night and unleashing Bersicker on 17 September, Dracula drains Lucy to death.",
+          "refs": [5, 19, 6],
+          "told": { "from": "dracula/u0010", "through": "dracula/u0013" }
+        },
+        {
+          "id": "dracula/piccadilly-alias",
+          "place": "London (Piccadilly)",
+          "label": "Buys 347 as Count de Ville",
+          "locator": "Ch. 13, Ch. 20",
+          "note": "Seen rejuvenated on Piccadilly, Dracula buys No. 347 in banknotes as Count de Ville, beats Bloxam’s cart there to open the door, and helps carry nine earth-boxes from Carfax inside.",
+          "refs": [8, 12],
+          "told": { "from": "dracula/u0014", "through": "dracula/u0021" }
+        },
+        {
+          "id": "dracula/seward-assault",
+          "place": "Seward’s Asylum",
+          "label": "Burns archive, claims Mina",
+          "locator": "Ch. 21",
+          "note": "Having entered through Renfield’s invitation, Dracula flings Renfield down—fracturing his skull—forces Mina to drink from his chest, and burns the manuscripts and wax cylinders in the study fire.",
+          "refs": [20],
+          "told": { "from": "dracula/u0022" }
+        },
+        {
+          "id": "dracula/bermondsey-check",
+          "place": "Bermondsey",
+          "label": "Finds six boxes ruined",
+          "locator": "Ch. 23",
+          "note": "Crossing the Thames south at slack tide on 3 October, Dracula discovers his south-bank sanctuary sterilized.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "dracula/mileend-check",
+          "place": "Mile End",
+          "label": "East lair already cleansed",
+          "locator": "Ch. 23",
+          "note": "Van Helsing deduces that Dracula crosses back north of the river to check Mile End, where Arthur and Quincey have already sterilized its six boxes.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "dracula/piccadilly-flight",
+          "place": "London (Piccadilly)",
+          "label": "Leaps out through window",
+          "locator": "Ch. 23",
+          "note": "Ambushed by five hunters, Dracula vaults through the glass into the yard, bolts the stable, and vanishes into the mews.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "dracula/doolittle-sail",
+          "place": "Doolittle’s Wharf",
+          "label": "Boards Czarina Catherine",
+          "locator": "Ch. 24",
+          "note": "In black dress and a straw hat on 3 October afternoon, he carts his final earth box to the wharf, lifts it down for dockmen to truck aboard, and boards in dense fog at full tide.",
+          "refs": [14],
+          "told": { "from": "dracula/u0025" }
+        },
+        {
+          "id": "dracula/gibraltar-return",
+          "place": "Strait of Gibraltar",
+          "label": "Passes unseen in fog",
+          "locator": "Ch. 26",
+          "note": "Pushed by supernatural tailwinds, Captain Donelson’s ship slips past Gibraltar without signalling.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dracula/dardanelles-sighted",
+          "place": "Dardanelles",
+          "label": "Lloyd’s spots the ship",
+          "locator": "Ch. 25-26",
+          "note": "The ship clears the transit permit checkpoint on 24 October before entering Black Sea fog.",
+          "refs": [15, 16],
+          "told": { "from": "dracula/u0026", "through": "dracula/u0027" }
+        },
+        {
+          "id": "dracula/bosphorus-fog",
+          "place": "Bosphorus",
+          "label": "Five-day fog bypasses Varna",
+          "locator": "Ch. 26",
+          "note": "Reading Varna from Mina’s mind, Dracula cloaks the ship in fog straight past the waiting hunters.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dracula/galatz-landing",
+          "place": "Galatz",
+          "label": "Pre-dawn dock clearance",
+          "locator": "Ch. 26",
+          "note": "On 29 October Hildesheim and Skinsky unload the box before sunrise; Skinsky is soon found with a torn throat.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dracula/sereth-flight",
+          "place": "Sereth & Bistritza Rivers",
+          "label": "Double-crewed Slovak boat",
+          "locator": "Ch. 26",
+          "note": "Swift Slovak oarsmen race Dracula upriver past Fundu and up the steepening rapids toward the mountains.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dracula/strasba-landing",
+          "place": "Strasba",
+          "label": "From boat to wagon",
+          "locator": "Ch. 27",
+          "note": "At dawn on 5 November the gipsies carry him away from the river. The book does not name the place; Stoker’s notes seem to.",
+          "refs": [17, 21],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "dracula/borgo-dust",
+          "place": "The hollow under the castle",
+          "label": "Dust at sunset",
+          "locator": "Ch. 27",
+          "note": "Intercepted boxed on a Szgany wagon a mile below the castle, Dracula is flung to the ground, pried open, and crumbles to dust at sunset on 6 November.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "count-dracula"
+    },
+    {
+      "name": "Mina Harker",
+      "major": true,
+      "tint": "#1d5d8a",
+      "time": "May to 6 November",
+      "note": "Compiler, typist, railway-timetable strategist, and reluctant telepathic compass driving the final river deduction.",
+      "stops": [
+        "Whitby", "Hull", "Hamburg", "Buda-Pesth", "Exeter", "Seward’s Asylum", "Paris", "Varna", "Galatz",
+        "Veresti", "Borgo Pass", "The ring in the snow", "The hollow under the castle"
+      ],
+      "refs": [22, 18, 4, 5, 6, 7, 9, 20, 11, 15, 16, 17],
+      "visits": [
+        {
+          "id": "mina/whitby-rescue",
+          "place": "Whitby",
+          "label": "Rescues sleepwalking Lucy",
+          "locator": "Ch. 6-8",
+          "note": "Mina tends sleepwalking Lucy through the storm night, walks with her to Robin Hood’s Bay, and leads her home from East Cliff barefoot.",
+          "refs": [22, 18, 4],
+          "told": { "from": "dracula/u0007", "through": "dracula/u0009" }
+        },
+        {
+          "id": "mina/hull-northsea",
+          "place": "Hull",
+          "label": "North Sea departure",
+          "locator": "Ch. 9",
+          "note": "Receiving Sister Agatha’s letter, Mina hurries from Whitby rail to Hull to catch the packet across the sea.",
+          "refs": [5],
+          "told": { "from": "dracula/u0010" }
+        },
+        {
+          "id": "mina/hamburg-rail",
+          "place": "Hamburg",
+          "label": "Continental rail transfer",
+          "locator": "Ch. 9",
+          "note": "Sleeping when she can during the crossing, she boards the express train through Germany to Hungary.",
+          "refs": [5],
+          "told": { "from": "dracula/u0010" }
+        },
+        {
+          "id": "mina/budapesth-wedding",
+          "place": "Buda-Pesth",
+          "label": "Marries Jonathan in ward",
+          "locator": "Ch. 9",
+          "note": "Mina seals Jonathan’s notebook unread with blue ribbon and wedding ring, signing herself Mina Harker.",
+          "refs": [5],
+          "told": { "from": "dracula/u0010" }
+        },
+        {
+          "id": "mina/exeter-typing",
+          "place": "Exeter",
+          "label": "Types Jonathan’s journal",
+          "locator": "Ch. 12-14",
+          "note": "Fearing for Jonathan’s sanity after Piccadilly, she unlocks his diary, types it clean, and hands it to Van Helsing.",
+          "refs": [6, 7],
+          "told": { "from": "dracula/u0013", "through": "dracula/u0015" }
+        },
+        {
+          "id": "mina/asylum-archive",
+          "place": "Seward’s Asylum",
+          "label": "Builds three manifold copies",
+          "locator": "Ch. 17-22",
+          "note": "She indexes Seward’s wax cylinders into typed transcripts, survives Dracula’s forced feeding, and wears the Wafer scar.",
+          "refs": [9, 20, 11],
+          "told": { "from": "dracula/u0018", "through": "dracula/u0023" }
+        },
+        {
+          "id": "mina/paris-sleep",
+          "place": "Paris",
+          "label": "Orient Express sleeper",
+          "locator": "Ch. 25",
+          "note": "Refusing to stay behind where Dracula might command her, Mina sleeps across Europe between dawn and dusk trances.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "mina/varna-lombroso",
+          "place": "Varna",
+          "label": "Deduces Dracula’s pattern",
+          "locator": "Ch. 25",
+          "note": "Using criminal psychology and train tables, Mina identifies Dracula’s retreat to Galatz and times the 6:30 a.m. train.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "mina/galatz-memo",
+          "place": "Galatz",
+          "label": "River-chase memorandum",
+          "locator": "Ch. 26",
+          "note": "On her Traveller’s typewriter Mina rules out road and rail, deducing that the Sereth-Bistritza corridor likely carries the box.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "mina/veresti-outfit",
+          "place": "Veresti",
+          "label": "Night rail to carriage road",
+          "locator": "Ch. 26",
+          "note": "Riding overnight from Galatz with Van Helsing, she arrives at noon on 31 October to equip the mountain carriage.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "mina/pass-sunrise",
+          "place": "Borgo Pass",
+          "label": "The pass at sunrise",
+          "locator": "Ch. 27",
+          "note": "She is suddenly all on fire with zeal and points out the side road that she has never seen.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "mina/ring",
+          "place": "The ring in the snow",
+          "label": "A night inside the ring",
+          "locator": "Ch. 27",
+          "note": "She cannot step out of the ring, and the three women cannot step in.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "mina/borgo-circle",
+          "place": "The hollow under the castle",
+          "label": "The scar is gone",
+          "locator": "Ch. 27",
+          "note": "Mina watches from the rock with a revolver in her hand. When the Count is dust, the red light falls on a forehead without a mark.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "mina-harker"
+    },
+    {
+      "name": "Abraham Van Helsing",
+      "major": true,
+      "tint": "#9b5d16",
+      "time": "2 September to 6 November",
+      "note": "Dutch physician, lawyer, and occult scholar crossing the North Sea repeatedly before purifying Castle Dracula himself.",
+      "stops": [
+        "Amsterdam",
+        "Hillingham",
+        "Exeter",
+        "Kingstead (Hampstead)",
+        "Amsterdam",
+        "Seward’s Asylum",
+        "Carfax (Purfleet)",
+        "London (Piccadilly)",
+        "Varna",
+        "Galatz",
+        "Veresti",
+        "Borgo Pass",
+        "The ring in the snow",
+        "Castle Dracula",
+        "The hollow under the castle"
+      ],
+      "refs": [5, 23, 19, 6, 8, 7, 24, 25, 9, 26, 20, 11, 10, 13, 15, 16, 17],
+      "visits": [
+        {
+          "id": "vh/amsterdam-base",
+          "place": "Amsterdam",
+          "label": "Summoned by Seward’s letter",
+          "locator": "Ch. 9-10",
+          "note": "From his university study Van Helsing answers Seward’s call, later returning overnight for lore, garlic, and Hosts.",
+          "refs": [5, 23],
+          "told": { "from": "dracula/u0010", "through": "dracula/u0011" }
+        },
+        {
+          "id": "vh/hillingham-wards",
+          "place": "Hillingham",
+          "label": "Garlic, transfusions, vigil",
+          "locator": "Ch. 10-13",
+          "note": "He directs all four transfusions, donates blood himself, telegraphs Haarlem for garlic, and halts Arthur’s fatal kiss.",
+          "refs": [23, 19, 6, 8],
+          "told": { "from": "dracula/u0011", "through": "dracula/u0014" }
+        },
+        {
+          "id": "vh/exeter-verify",
+          "place": "Exeter",
+          "label": "Confirms Harker’s account",
+          "locator": "Ch. 14",
+          "note": "Reading Mina’s typed transcript on 25 September, he certifies Jonathan’s sanity in writing and next morning spots the revealing Westminster Gazette Jonathan brings him at the station.",
+          "refs": [7],
+          "told": { "from": "dracula/u0015" }
+        },
+        {
+          "id": "vh/kingstead-rite",
+          "place": "Kingstead (Hampstead)",
+          "label": "Seals vault and directs stake",
+          "locator": "Ch. 15-16",
+          "note": "He pries Lucy’s lead coffin open, seals the door with Host putty, and leads the staking oath on 29 September.",
+          "refs": [24, 25],
+          "told": { "from": "dracula/u0016", "through": "dracula/u0017" }
+        },
+        {
+          "id": "vh/whitby-trip",
+          "place": "Amsterdam",
+          "label": "Brief return to Amsterdam",
+          "locator": "Ch. 16-17",
+          "note": "Returning via Liverpool Street to Amsterdam in Ch. 16-17, Van Helsing leaves Seward to bring Mina to Purfleet ahead of the hunters’ reunion.",
+          "refs": [25, 9],
+          "told": { "from": "dracula/u0017", "through": "dracula/u0018" }
+        },
+        {
+          "id": "vh/asylum-command",
+          "place": "Seward’s Asylum",
+          "label": "Trephines Renfield, wards Mina",
+          "locator": "Ch. 18-22",
+          "note": "He operates on Renfield’s skull, drives Dracula back with the Sacred Wafer, and fortifies Mina’s room.",
+          "refs": [26, 20, 11],
+          "told": { "from": "dracula/u0019", "through": "dracula/u0023" }
+        },
+        {
+          "id": "vh/carfax-sterilize",
+          "place": "Carfax (Purfleet)",
+          "label": "Sanctifies twenty-nine boxes",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "Distributing crucifixes and electric breast lamps, he leads both the survey and the Host-wafer sterilization.",
+          "refs": [10, 11],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0023" }
+        },
+        {
+          "id": "vh/piccadilly-trap",
+          "place": "London (Piccadilly)",
+          "label": "Fails to hold the Count",
+          "locator": "Ch. 22-23",
+          "note": "After watching from Green Park while the locksmith enters, he faces Dracula’s leap and pockets the spilled bank-notes.",
+          "refs": [11, 13],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
+        },
+        {
+          "id": "vh/varna-hypnosis",
+          "place": "Varna",
+          "label": "Keeps Mina’s leak secret",
+          "locator": "Ch. 25",
+          "note": "Discovering Dracula read Mina’s mind on 25 October, he warns Seward privately to shield Mina from despair.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "vh/galatz-split",
+          "place": "Galatz",
+          "label": "Orders three-way pincer",
+          "locator": "Ch. 26",
+          "note": "Convinced by Mina’s river map, Van Helsing chooses the carriage route himself to guard Mina past Veresti.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "vh/veresti-hammer",
+          "place": "Veresti",
+          "label": "Buys carriage and hammer",
+          "locator": "Ch. 26-27",
+          "note": "Along with furs and food for seventy miles, he purchases a blacksmith hammer for the castle doors.",
+          "refs": [16, 17],
+          "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
+        },
+        {
+          "id": "vh/pass-sunrise",
+          "place": "Borgo Pass",
+          "label": "The pass at sunrise",
+          "locator": "Ch. 27",
+          "note": "He asks how she can know the way; at first he thinks her answer strange, then sees there is only one by-road.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "vh/ring",
+          "place": "The ring in the snow",
+          "label": "A night inside the ring",
+          "locator": "Ch. 27",
+          "note": "He keeps the fire alive until dawn and hears the horses die one after another.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "vh/castle-sisters",
+          "place": "Castle Dracula",
+          "label": "Stakes the three sisters",
+          "locator": "Ch. 27",
+          "note": "On 5 November he breaks the castle doors off their hinges, sanctifies Dracula’s empty tomb with Wafer, and destroys the three vampire women.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "vh/borgo-witness",
+          "place": "The hollow under the castle",
+          "label": "Shelters Mina in hollow",
+          "locator": "Ch. 27",
+          "note": "From a Wafer-ringed rock hollow below the castle, he guards Mina through the final sunset charge.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "van-helsing"
+    },
+    {
+      "name": "Dr. John Seward",
+      "major": true,
+      "tint": "#1f7a53",
+      "time": "24 May to 6 November",
+      "note": "Asylum director whose phonograph diary frames the crisis, bridging clinical skepticism and mounted frontier pursuit.",
+      "stops": [
+        "Seward’s Asylum", "Hillingham", "Kingstead (Hampstead)", "Carfax (Purfleet)", "London (Piccadilly)",
+        "Varna", "Galatz", "Fundu", "Strasba", "The hollow under the castle"
+      ],
+      "refs": [27, 22, 5, 23, 19, 6, 24, 25, 10, 11, 13, 15, 16, 17],
+      "visits": [
+        {
+          "id": "seward/asylum-start",
+          "place": "Seward’s Asylum",
+          "label": "Studies patient Renfield",
+          "locator": "Ch. 5-9",
+          "note": "Heartbroken after Lucy’s refusal on 24 May, he fills wax cylinders tracking Renfield’s escalating animal feedings.",
+          "refs": [27, 22, 5],
+          "told": { "from": "dracula/u0006", "through": "dracula/u0010" }
+        },
+        {
+          "id": "seward/hillingham-donor",
+          "place": "Hillingham",
+          "label": "Second blood donor",
+          "locator": "Ch. 10-12",
+          "note": "He gives blood on 10 September, certifies Mrs. Westenra’s heart failure to prevent an inquest, and watches Lucy die.",
+          "refs": [23, 19, 6],
+          "told": { "from": "dracula/u0011", "through": "dracula/u0013" }
+        },
+        {
+          "id": "seward/kingstead-doubt",
+          "place": "Kingstead (Hampstead)",
+          "label": "Forced past skepticism",
+          "locator": "Ch. 15-16",
+          "note": "Reluctantly watching Van Helsing saw open Lucy’s coffin, Seward later assists with sawing the stake, beheading, and soldering once Arthur drives the stake.",
+          "refs": [24, 25],
+          "told": { "from": "dracula/u0016", "through": "dracula/u0017" }
+        },
+        {
+          "id": "seward/carfax-keys",
+          "place": "Carfax (Purfleet)",
+          "label": "Picks lock with skeleton keys",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "Seward unlocks Carfax’s front door without breaking a window and later says he thinks he can certify Renfield’s death as misadventure from falling from bed.",
+          "refs": [10, 11],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0023" }
+        },
+        {
+          "id": "seward/piccadilly-bench",
+          "place": "London (Piccadilly)",
+          "label": "Green Park lookout",
+          "locator": "Ch. 22-23",
+          "note": "Waiting across Piccadilly while the smith works, Seward joins the box cleansing and failed house ambush.",
+          "refs": [11, 13],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
+        },
+        {
+          "id": "seward/varna-notes",
+          "place": "Varna",
+          "label": "Laments missing phonograph",
+          "locator": "Ch. 25",
+          "note": "Writing irritably by pen at Hotel Odessus, he watches Mina grow lethargic before Van Helsing reveals the mind leak.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "seward/galatz-ride",
+          "place": "Galatz",
+          "label": "Saddles up with Quincey",
+          "locator": "Ch. 26",
+          "note": "Assigned the overland riverbank trail, Seward leaves on horseback on 30 October tracking the river boats.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "seward/fundu-trail",
+          "place": "Fundu",
+          "label": "Learns launch turned west",
+          "locator": "Ch. 26",
+          "note": "Passing Fundu on 3 November in biting cold, Seward and Quincey hear the steam launch climbed the Bistritza.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "seward/strasba",
+          "place": "Strasba",
+          "label": "The wagon in the first light",
+          "locator": "Ch. 27",
+          "note": "He notes a strange excitement in the air and writes that they ride to the death of someone.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "seward/borgo-south",
+          "place": "The hollow under the castle",
+          "label": "Closes from the south",
+          "locator": "Ch. 27",
+          "note": "Charging in from the south just before sunset on 6 November, Seward covers the Szgany with his Winchester alongside Godalming and kneels beside dying Quincey.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "dr-seward"
+    },
+    {
+      "name": "Arthur Holmwood",
+      "major": true,
+      "tint": "#6d3b8c",
+      "time": "24 May to 6 November",
+      "note": "Lucy’s fiancé and newly titled peer whose wealth, title, and launch piloting anchor the London raids and river chase.",
+      "stops": [
+        "Ring",
+        "Hillingham",
+        "Kingstead (Hampstead)",
+        "Carfax (Purfleet)",
+        "London (Piccadilly)",
+        "Mile End",
+        "Bermondsey",
+        "London (Piccadilly)",
+        "Varna",
+        "Galatz",
+        "Sereth & Bistritza Rivers",
+        "The hollow under the castle"
+      ],
+      "refs": [22, 5, 8, 23, 6, 24, 25, 10, 11, 13, 15, 16, 17],
+      "visits": [
+        {
+          "id": "arthur/ring-summons",
+          "place": "Ring",
+          "label": "Tends his dying father",
+          "locator": "Ch. 6, Ch. 9, Ch. 13",
+          "note": "Family illness pulls Arthur away twice from Lucy until he inherits the title Lord Godalming on 20-21 September.",
+          "refs": [22, 5, 8],
+          "told": { "from": "dracula/u0007", "through": "dracula/u0014" }
+        },
+        {
+          "id": "arthur/hillingham-first",
+          "place": "Hillingham",
+          "label": "First blood donor",
+          "locator": "Ch. 10, Ch. 12",
+          "note": "Arriving on 7 September, Arthur gives his blood joyfully and later kneels shattered beside Lucy’s deathbed.",
+          "refs": [23, 6],
+          "told": { "from": "dracula/u0011", "through": "dracula/u0013" }
+        },
+        {
+          "id": "arthur/kingstead-stake",
+          "place": "Kingstead (Hampstead)",
+          "label": "Drives the wooden stake",
+          "locator": "Ch. 15-16",
+          "note": "Saved by Van Helsing’s crucifix from Lucy’s undead lure, Arthur strikes the hammer blows that free her face to peace on 29 September.",
+          "refs": [24, 25],
+          "told": { "from": "dracula/u0016", "through": "dracula/u0017" }
+        },
+        {
+          "id": "arthur/carfax-terriers",
+          "place": "Carfax (Purfleet)",
+          "label": "Whistles up three terriers",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "He carries his dogs over the chapel threshold to rout phosphorescent rats swarming around the earth boxes.",
+          "refs": [10, 11],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0023" }
+        },
+        {
+          "id": "arthur/piccadilly-title",
+          "place": "London (Piccadilly)",
+          "label": "Shields Jonathan from Law Society",
+          "locator": "Ch. 22",
+          "note": "Relying on his title to keep the entry above suspicion, Arthur brings a locksmith who picks the lock of No. 347 cleanly.",
+          "refs": [11],
+          "told": { "from": "dracula/u0023" }
+        },
+        {
+          "id": "arthur/mileend-sweep",
+          "place": "Mile End",
+          "label": "Cleanses six East End boxes",
+          "locator": "Ch. 22-23",
+          "note": "With Quincey Morris and Dracula’s own keys, he rides to 197 Chicksand Street and sterilizes all six boxes.",
+          "refs": [11, 13],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
+        },
+        {
+          "id": "arthur/bermondsey-sweep",
+          "place": "Bermondsey",
+          "label": "Cleanses six south-bank boxes",
+          "locator": "Ch. 23",
+          "note": "Crossing the river, they finish Jamaica Lane minutes before Dracula returns to check his hiding spots.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "arthur/piccadilly-ambush",
+          "place": "London (Piccadilly)",
+          "label": "Returns to the Piccadilly ambush",
+          "locator": "Ch. 23",
+          "note": "Returning from Bermondsey with Quincey, Arthur guards the window at No. 347 and rushes into the yard to force the bolted stable door after Dracula vaults through the glass.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "arthur/varna-consulate",
+          "place": "Varna",
+          "label": "Tracks Lloyd’s telegrams",
+          "locator": "Ch. 25",
+          "note": "Arranging daily Lloyd’s dispatches from Rufus Smith via the Vice-Consul, he also secures shipowner search letters by claiming the box may hold stolen property.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "arthur/galatz-launch",
+          "place": "Galatz",
+          "label": "Pilots hired steam launch",
+          "locator": "Ch. 26",
+          "note": "Drawing on Thames boating skill, Lord Godalming secures a fast launch and pushes upstream with Jonathan.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "arthur/rapids",
+          "place": "Sereth & Bistritza Rivers",
+          "label": "He mends the launch",
+          "locator": "Ch. 26-27",
+          "note": "He has kept a launch of his own on the Thames for years and gets the damaged engine going again, but not for long.",
+          "refs": [16, 17],
+          "told": { "from": "dracula/u0027", "through": "dracula/u0028" }
+        },
+        {
+          "id": "arthur/borgo-north",
+          "place": "The hollow under the castle",
+          "label": "Charges down from north",
+          "locator": "Ch. 27",
+          "note": "Abandoning the damaged launch on 4 November, he rides hard with Jonathan and holds a Winchester on the Szgany.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "arthur-holmwood"
+    },
+    {
+      "name": "Quincey Morris",
+      "major": true,
+      "tint": "#b34b20",
+      "time": "24 May to 6 November",
+      "note": "Texan adventurer whose Pampas insight names the vampire, whose Winchesters awe the Szgany, and whose sacrifice closes the novel.",
+      "stops": [
+        "Hillingham",
+        "Kingstead (Hampstead)",
+        "Carfax (Purfleet)",
+        "Mile End",
+        "Bermondsey",
+        "London (Piccadilly)",
+        "Doolittle’s Wharf",
+        "Seward’s Asylum",
+        "Paris",
+        "Varna",
+        "Galatz",
+        "Strasba",
+        "The hollow under the castle"
+      ],
+      "refs": [6, 24, 25, 26, 10, 11, 13, 14, 15, 16, 17],
+      "visits": [
+        {
+          "id": "quincey/hillingham-fourth",
+          "place": "Hillingham",
+          "label": "Fourth donor and first clue",
+          "locator": "Ch. 12",
+          "note": "After donating blood on 18 September, Quincey compares Arthur’s weakening to a mare bled by a Pampas vampire bat and demands what drained Lucy.",
+          "refs": [6],
+          "told": { "from": "dracula/u0013" }
+        },
+        {
+          "id": "quincey/kingstead-oath",
+          "place": "Kingstead (Hampstead)",
+          "label": "Backs the staking pact",
+          "locator": "Ch. 15-16",
+          "note": "Vouching blindly for Van Helsing’s honor, Quincey stands watch in black during Lucy’s final rest.",
+          "refs": [24, 25],
+          "told": { "from": "dracula/u0016", "through": "dracula/u0017" }
+        },
+        {
+          "id": "quincey/carfax-shot",
+          "place": "Carfax (Purfleet)",
+          "label": "Shoots at window bat",
+          "locator": "Ch. 18-19, Ch. 22",
+          "note": "After firing through Seward’s study glass at the giant bat, he spots the glowing rat swarm in Carfax chapel.",
+          "refs": [26, 10, 11],
+          "told": { "from": "dracula/u0019", "through": "dracula/u0023" }
+        },
+        {
+          "id": "quincey/mileend-raid",
+          "place": "Mile End",
+          "label": "Sanctifies six Mile End boxes",
+          "locator": "Ch. 22-23",
+          "note": "Preferring plain cabs over crested carriages, he and Arthur sanctify the six Mile End boxes.",
+          "refs": [11, 13],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
+        },
+        {
+          "id": "quincey/bermondsey-raid",
+          "place": "Bermondsey",
+          "label": "Finishes south-bank lair",
+          "locator": "Ch. 23",
+          "note": "Finishing the six Jamaica Lane boxes, he races back to Piccadilly thirty minutes after Mina’s warning.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "quincey/piccadilly-ambush",
+          "place": "London (Piccadilly)",
+          "label": "Directs silent room trap",
+          "locator": "Ch. 23",
+          "note": "By glance and gesture Quincey positions the hunters before Dracula dives through the window pane.",
+          "refs": [13],
+          "told": { "from": "dracula/u0024" }
+        },
+        {
+          "id": "quincey/doolittle-bribe",
+          "place": "Doolittle’s Wharf",
+          "label": "Bribes clerk and dockmen",
+          "locator": "Ch. 24",
+          "note": "A crackly banknote and rounds of drinks uncover the straw-hatted stranger who boarded the Czarina Catherine.",
+          "refs": [14],
+          "told": { "from": "dracula/u0025" }
+        },
+        {
+          "id": "quincey/varna-rifles",
+          "place": "Seward’s Asylum",
+          "label": "Supplies Winchesters and vow",
+          "locator": "Ch. 24-25",
+          "note": "Quincey equips the expedition with repeating rifles and kneels first to pledge mercy if Mina turns.",
+          "refs": [14, 15],
+          "told": { "from": "dracula/u0025", "through": "dracula/u0026" }
+        },
+        {
+          "id": "quincey/paris-express",
+          "place": "Paris",
+          "label": "Orient Express through Paris",
+          "locator": "Ch. 25",
+          "note": "Leaving Charing Cross on 12 October with the other five hunters, Quincey reaches Paris that night and boards the Orient Express for Varna.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "quincey/varna-vigil",
+          "place": "Varna",
+          "label": "Armed vigil at Hotel Odessus",
+          "locator": "Ch. 25",
+          "note": "Waiting at Varna from 15 to 28 October to cover the box opening with Jonathan and Arthur, Quincey tightens his belt for action when the Galatz telegram arrives.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "quincey/galatz-horse",
+          "place": "Galatz",
+          "label": "Guards Mina, rides bank",
+          "locator": "Ch. 26",
+          "note": "After escorting Mina to the hotel, he joins Seward on horseback along the Sereth’s right bank.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "quincey/strasba",
+          "place": "Strasba",
+          "label": "The wagon in the first light",
+          "locator": "Ch. 27",
+          "note": "The horses are hardly ready when the hunt begins again.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        },
+        {
+          "id": "quincey/borgo-death",
+          "place": "The hollow under the castle",
+          "label": "Heart blow and martyr’s death",
+          "locator": "Ch. 27",
+          "note": "Stabbed in the side by a Szgany knife, Quincey drives his bowie knife into Dracula’s heart and dies smiling.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "entity_id": "quincey-morris"
+    },
+    {
+      "name": "Lucy Westenra",
+      "tint": "#8c3d5e",
+      "note": "Lucy moves from London to Whitby for the summer, returns home to Hillingham during her decline, and after burial stalks from the Westenra tomb in Kingstead churchyard.",
+      "stops": ["London", "Whitby", "Robin Hood’s Bay", "Whitby", "Hillingham", "Kingstead (Hampstead)"],
+      "refs": [27, 22, 4, 5, 25],
+      "visits": [
+        {
+          "id": "lucy/london-chatham",
+          "place": "London",
+          "label": "17 Chatham Street, London",
+          "locator": "Ch. 5",
+          "note": "Lucy writes from 17 Chatham Street about receiving three marriage proposals in one day before leaving for Whitby.",
+          "refs": [27],
+          "told": { "from": "dracula/u0006" }
+        },
+        {
+          "id": "lucy/whitby-crescent",
+          "place": "Whitby",
+          "label": "The Crescent, Whitby",
+          "locator": "Ch. 6",
+          "note": "Lucy greets Mina at Whitby station and drives up with her to the Westenras’ lodgings on the Crescent.",
+          "refs": [22],
+          "told": { "from": "dracula/u0007" }
+        },
+        {
+          "id": "lucy/robin-hoods-bay",
+          "place": "Robin Hood’s Bay",
+          "label": "Robin Hood’s Bay",
+          "locator": "Ch. 8",
+          "note": "Lucy walks with Mina to Robin Hood’s Bay and back in a vigorous excursion that briefly lifts Mina’s worries.",
+          "refs": [4],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "lucy/whitby-seat-night",
+          "place": "Whitby",
+          "label": "East Cliff seat, Whitby",
+          "locator": "Ch. 8",
+          "note": "Sleepwalking in her nightdress after midnight, Lucy reaches her favourite churchyard seat, where Mina finds a dark figure bending over her.",
+          "refs": [4],
+          "told": { "from": "dracula/u0009" }
+        },
+        {
+          "id": "lucy/hillingham-boudoir",
+          "place": "Hillingham",
+          "label": "Lucy’s Boudoir, Hillingham",
+          "locator": "Ch. 9",
+          "note": "Back home at Hillingham, Lucy drops her cheerful front in her boudoir so Dr. Seward can examine her and test her blood.",
+          "refs": [5],
+          "told": { "from": "dracula/u0010" }
+        },
+        {
+          "id": "lucy/kingstead-yews",
+          "place": "Kingstead (Hampstead)",
+          "label": "Kingstead Churchyard",
+          "locator": "Ch. 16",
+          "note": "As an Un-Dead figure in burial robes, Lucy advances down the avenue of yews in Kingstead churchyard clutching a fair-haired child.",
+          "refs": [25],
+          "told": { "from": "dracula/u0017" }
+        }
+      ],
+      "entity_id": "lucy-westenra"
+    },
+    {
+      "name": "The Council of Six",
+      "tint": "#2b3d59",
+      "note": "The six hunters united from Purfleet across Europe to the Carpathian sunset: select to inspect their collective milestones or expand all six solo paths together.",
+      "stops": [
+        "Seward’s Asylum", "Carfax (Purfleet)", "London (Piccadilly)", "Paris", "Varna", "Bucharest", "Galatz",
+        "The hollow under the castle"
+      ],
+      "refs": [9, 26, 10, 11, 13, 15, 16, 17],
+      "visits": [
+        {
+          "id": "dr-council-pursuit/asylum",
+          "place": "Seward’s Asylum",
+          "label": "The Purfleet alliance",
+          "locator": "Ch. 17–18",
+          "note": "Jonathan, Mina, Van Helsing, Seward, Godalming, and Quincey pool their journals at Seward’s Asylum and swear to hunt the Count down.",
+          "refs": [9, 26],
+          "told": { "from": "dracula/u0018", "through": "dracula/u0019" }
+        },
+        {
+          "id": "dr-council-pursuit/carfax",
+          "place": "Carfax (Purfleet)",
+          "label": "Carfax chapel counted and cleansed",
+          "locator": "Ch. 19, Ch. 22",
+          "note": "Crossing the boundary wall by night, the five men find twenty-nine of fifty boxes left in the chapel and later sanctify each with the Host.",
+          "refs": [10, 11],
+          "told": { "from": "dracula/u0020", "through": "dracula/u0023" }
+        },
+        {
+          "id": "dr-council-pursuit/piccadilly",
+          "place": "London (Piccadilly)",
+          "label": "Piccadilly ambush and forty-nine boxes",
+          "locator": "Ch. 22–23",
+          "note": "Having sterilized Carfax, Mile End, and Bermondsey, the men corner Dracula at No. 347 Piccadilly before he vaults through the window.",
+          "refs": [11, 13],
+          "told": { "from": "dracula/u0023", "through": "dracula/u0024" }
+        },
+        {
+          "id": "dr-council-pursuit/paris",
+          "place": "Paris",
+          "label": "Orient Express through Paris",
+          "locator": "Ch. 25",
+          "note": "All six leave Charing Cross on 12 October, cross the Channel, and board the Orient Express through Paris toward the Black Sea.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "dr-council-pursuit/varna",
+          "place": "Varna",
+          "label": "Vigil at Varna",
+          "locator": "Ch. 25",
+          "note": "Waiting at Hotel Odessus for the Czarina Catherine, Mina deduces from her dawn trances and train tables that the Count has bypassed them for Galatz.",
+          "refs": [15],
+          "told": { "from": "dracula/u0026" }
+        },
+        {
+          "id": "dr-council-pursuit/bucharest",
+          "place": "Bucharest",
+          "label": "Three-hour delay at Bucharest",
+          "locator": "Ch. 26",
+          "note": "Already three hours behind schedule at Bucharest on 29 October, the hunters press on toward Galatz while Van Helsing records Mina’s hypnotic trances on the train.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dr-council-pursuit/galatz",
+          "place": "Galatz",
+          "label": "Three prongs out of Galatz",
+          "locator": "Ch. 26",
+          "note": "At Galatz the company divides: Jonathan and Arthur take a steam launch upriver, Seward and Quincey ride the bank, and Mina and Van Helsing go by rail to Veresti.",
+          "refs": [16],
+          "told": { "from": "dracula/u0027" }
+        },
+        {
+          "id": "dr-council-pursuit/hollow",
+          "place": "The hollow under the castle",
+          "label": "Convergence before sunset",
+          "locator": "Ch. 27",
+          "note": "All three parties close on the Szgany wagon below Castle Dracula on 6 November, where Jonathan’s kukri and Quincey’s bowie knife end the Count as the sun drops.",
+          "refs": [17],
+          "told": { "from": "dracula/u0028" }
+        }
+      ],
+      "members": [
+        "Jonathan Harker", "Mina Harker", "Abraham Van Helsing", "Dr. John Seward", "Arthur Holmwood",
+        "Quincey Morris"
+      ],
+      "entity_id": "council-of-six"
+    }
+  ]
+}

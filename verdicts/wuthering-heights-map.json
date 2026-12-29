@@ -1,0 +1,220 @@
+{
+  "sheet": "wuthering-heights-map",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "33e73ebb007fa785",
+      "words": "694487123a061ea9",
+      "maker": "Codex",
+      "judge": "Xenia",
+      "scores": {
+        "composition": 6,
+        "craft": 7,
+        "legibility": 6,
+        "insight": 7
+      },
+      "faults": [
+        {
+          "what": "The Roadside Public-House is plotted on-sheet inside an estimated-site oval only ~2.2 miles south-east of Gimmerton under the engraved 4-mile scale bar, with no off-sheet arrow, no distance note, and no label at rest, contradicting Ch. 32 ¶2–4 ('within fifteen miles' / 'fourteen mile o'er th' hills', and off-moor in sources). Worse, Mr. Lockwood's passage from London and the South to The Roadside Public-House has no break, falsely drawing him from London straight through The Three Headstones, Gimmerton Kirk, and Gimmerton out to the inn, and then back to Wuthering Heights skipping Thrushcross Grange (contradicting Ch. 32 ¶5–17 and Stop 8's own note). Fix by giving the inn an off-sheet arrow with its fourteen-mile distance like Liverpool and London, inserting a break from London and the South to The Roadside Public-House, and routing Lockwood through Thrushcross Grange before Wuthering Heights.",
+          "where": "SE edge [1218, 624] on resting plate and desktop/phone Mr. Lockwood route (passages.json & book-01.json stops 7–9)",
+          "misleads": true
+        },
+        {
+          "what": "The uppercase region heading 'THE PARK AND THE GRANGE' sits far out on the open western moorland west of the western beck and directly above an unenclosed outer wood, ~300 units west of the actual walled Thrushcross Park and Thrushcross Grange, visually mislabeling moorland outside the estate; likewise 'THE GLEN OF GIMMERTON' floats high on the NE upland far north of Gimmerton and its kirk. Move both region headings onto the terrain they name (matching places.regions).",
+          "where": "SW moorland [164, 646] and NE upland [1048, 224] on resting plate",
+          "misleads": true
+        },
+        {
+          "what": "Heathcliff's and Cathy Linton's Ch. 22 park-wall ambush stops ('heathcliff/park-wall-ambush' and 'cathy/park-wall-rose-hips', where Cathy drops her hat over Thrushcross Park's cemented wall) are placed at The Guide-Post 0.75 miles away on the moor road, while Nelly Dean's stop for the exact same scene ('nelly/park-wall-rain-retreat') sits at The Park. Move both Ch. 22 stops to The Park so all three participants share the park-wall location.",
+          "where": "The Guide-Post [688, 456] vs The Park [628, 506] in book-01.json (Heathcliff stop 8, Cathy stop 5)",
+          "misleads": true
+        },
+        {
+          "what": "Gimmerton Beck cuts across the inside of the southeastern wall of Thrushcross Park ([530..645, 710..770]) instead of flowing along Gimmerton glen beyond the park as described in Ch. 10 ¶22. Keep the beck outside the southeastern park wall.",
+          "where": "SE corner of Thrushcross Park wall [530..645, 710..770] in land.json",
+          "misleads": true
+        },
+        {
+          "what": "Zoomed reader and phone views show multiple label collisions: at 281% on phone the landmark dot for 'The Chapel at Gimmerton' stamps directly onto the letter 'I' of 'GIMMERTON'; at 413% 'The High-Road' prints twice on top of itself (from both land.roads[0].name and places.titles); the 'Liverpool' estimate text collides with Heathcliff's departing route beneath 'To Liverpool, sixty miles'; and 'T. G.' sits directly under the highway corridor so every active journey ribbon between the Guide-Post and Park obscures 'T. '.",
+          "where": "Gimmerton [1108, 434], High-Road [824, 480], Liverpool [104, 342], and Guide-Post T. G. [660, 482] on reader desktop/phone shots",
+          "misleads": false
+        },
+        {
+          "what": "At rest, hill hachure chains run directly behind the uppercase lettering of 'WUTHERING HEIGHTS' and 'GIMMERTON KIRK', a contour line slices through the middle of 'The Park', and 'The Beck and the Mist' lies over its own blue stream stroke (crowded in Ink). Clear hill chains behind major titles and nudge 'The Park' and the river label off their strokes.",
+          "where": "Wuthering Heights [812, 286], Gimmerton Kirk [1034, 540], The Park [576, 496], and Beck [754, 650] on parchment/ink plates",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wuthering-heights-map-parchment.png": "74652a537a0af371",
+        "wuthering-heights-map-parchment-nw.png": "3dbbe3078fa96850",
+        "wuthering-heights-map-parchment-ne.png": "bb3e386285b7a0b1",
+        "wuthering-heights-map-parchment-sw.png": "72cf66a3b4e802a4",
+        "wuthering-heights-map-parchment-se.png": "d0b3e9b00a557789",
+        "wuthering-heights-map-relief.png": "ab61c34df55ede8a",
+        "wuthering-heights-map-ink.png": "cbe80e10417a0955",
+        "wuthering-heights-map-reader-desktop.png": "991437bd37b8220a",
+        "wuthering-heights-map-reader-desktop-journey-Heathcliff.png": "7c9da6c338139225",
+        "wuthering-heights-map-reader-desktop-journey-Catherine-Earnshaw.png": "625825f26463cb42",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood.png": "85c2372e21a84111",
+        "wuthering-heights-map-reader-desktop-journey-Isabella-Linton.png": "d270053b22b45807",
+        "wuthering-heights-map-reader-desktop-journey-Cathy-Linton.png": "bf9d81efdfa4d2d8",
+        "wuthering-heights-map-reader-phone.png": "5c9b54a2b05239b4",
+        "wuthering-heights-map-reader-phone-journey-Heathcliff.png": "25e24f1818a2a7d6",
+        "wuthering-heights-map-reader-phone-journey-Catherine-Earnshaw.png": "007f844cb14035f7",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood.png": "f49581c8039a9c48",
+        "wuthering-heights-map-reader-phone-journey-Isabella-Linton.png": "260824f6a0c1dd75",
+        "wuthering-heights-map-reader-phone-journey-Cathy-Linton.png": "925eb4ececc958e3"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "5157f48fb1fa717d",
+      "words": "4db2b6fff79d2b74",
+      "maker": "Codex",
+      "judge": "Zelda",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "The Roadside Public-House is plotted on-sheet inside an estimated-site oval only ~2.2 miles south-east of Gimmerton under the engraved 4-mile scale bar, with no off-sheet arrow, no distance note, and no label at rest, contradicting Ch. 32 ¶2–4 ('within fifteen miles' / 'fourteen mile o'er th' hills', and off-moor in sources). Worse, Mr. Lockwood's passage from London and the South to The Roadside Public-House has no break, falsely drawing him from London straight through The Three Headstones, Gimmerton Kirk, and Gimmerton out to the inn, and then back to Wuthering Heights skipping Thrushcross Grange (contradicting Ch. 32 ¶5–17 and Stop 8's own note). Fix by giving the inn an off-sheet arrow with its fourteen-mile distance like Liverpool and London, inserting a break from London and the South to The Roadside Public-House, and routing Lockwood through Thrushcross Grange before Wuthering Heights.",
+          "now": "Fixed on the plate and break structure: The Roadside Public-House now sits at [1296, 636] with an off-sheet eastward arrow, dashed estimated-site ring, and 'To the roadside inn, fourteen miles' label; London and the South -> The Roadside Public-House now has a September 1802 break with no cross-map line; and Lockwood now visits Thrushcross Grange (lockwood/grange-sept-call) before Wuthering Heights. However, the newly added Ch. 32 stop note and passage introduce two smaller factual contradictions recorded below."
+        },
+        {
+          "fault": "The uppercase region heading 'THE PARK AND THE GRANGE' sits far out on the open western moorland west of the western beck and directly above an unenclosed outer wood, ~300 units west of the actual walled Thrushcross Park and Thrushcross Grange, visually mislabeling moorland outside the estate; likewise 'THE GLEN OF GIMMERTON' floats high on the NE upland far north of Gimmerton and its kirk. Move both region headings onto the terrain they name (matching places.regions).",
+          "now": "Fixed: 'THE PARK AND THE GRANGE' now sits at [472, 740] inside the southern half of walled Thrushcross Park directly below Thrushcross Grange, and 'THE GLEN OF GIMMERTON' sits at [966, 654] in Gimmerton glen just south of Gimmerton Kirk and The Three Headstones."
+        },
+        {
+          "fault": "Heathcliff's and Cathy Linton's Ch. 22 park-wall ambush stops ('heathcliff/park-wall-ambush' and 'cathy/park-wall-rose-hips', where Cathy drops her hat over Thrushcross Park's cemented wall) are placed at The Guide-Post 0.75 miles away on the moor road, while Nelly Dean's stop for the exact same scene ('nelly/park-wall-rain-retreat') sits at The Park. Move both Ch. 22 stops to The Park so all three participants share the park-wall location.",
+          "now": "Fixed: both 'heathcliff/park-wall-ambush' (Heathcliff stop 8) and 'cathy/park-wall-rose-hips' (Cathy stop 5) now sit at The Park [628, 506], matching 'nelly/park-wall-rain-retreat', while Nelly's Ch. 18 highway walk stays at The Guide-Post."
+        },
+        {
+          "fault": "Gimmerton Beck cuts across the inside of the southeastern wall of Thrushcross Park ([530..645, 710..770]) instead of flowing along Gimmerton glen beyond the park as described in Ch. 10 ¶22. Keep the beck outside the southeastern park wall.",
+          "now": "Fixed: Gimmerton Beck now flows entirely outside the southeastern wall of Thrushcross Park (0 points inside the wall, minimum clearance ~48.6 units) before meeting the western beck south of the estate."
+        },
+        {
+          "fault": "Zoomed reader and phone views show multiple label collisions: at 281% on phone the landmark dot for 'The Chapel at Gimmerton' stamps directly onto the letter 'I' of 'GIMMERTON'; at 413% 'The High-Road' prints twice on top of itself (from both land.roads[0].name and places.titles); the 'Liverpool' estimate text collides with Heathcliff's departing route beneath 'To Liverpool, sixty miles'; and 'T. G.' sits directly under the highway corridor so every active journey ribbon between the Guide-Post and Park obscures 'T. '.",
+          "now": "Fixed: 'The Chapel at Gimmerton' moved to [1054, 412] well clear of 'GIMMERTON'; duplicate 'The High-Road' road name was removed so it prints once at all zoom levels; 'Liverpool' estimate text is hidden at normal zoom leaving only 'To Liverpool, sixty miles'; and 'T. G.' moved to [680, 496] clear of all route ribbons on desktop and phone."
+        },
+        {
+          "fault": "At rest, hill hachure chains run directly behind the uppercase lettering of 'WUTHERING HEIGHTS' and 'GIMMERTON KIRK', a contour line slices through the middle of 'The Park', and 'The Beck and the Mist' lies over its own blue stream stroke (crowded in Ink). Clear hill chains behind major titles and nudge 'The Park' and the river label off their strokes.",
+          "now": "Fixed: hill hachures are cleared behind 'WUTHERING HEIGHTS' and 'GIMMERTON KIRK', 'The Park' at [570, 502] sits cleanly between the contour line and park wall, and 'The Beck and the Mist' at [774, 702] sits parallel and clear of its stream stroke across Parchment, Relief, and Ink."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Mr. Lockwood's newly added Stop 9 visit note ('lockwood/grange-sept-call') states 'Reaching Thrushcross Grange before dinner', contradicting Ch. 32 ¶5–7 and ¶14 (it is 'scarcely noon' at the roadside inn fourteen miles away, the ride to Gimmerton takes 'some three hours', he writes 'I reached the Grange before sunset', and he asks for a room 'to sup in'; Ch. 2 ¶1 explicitly puts Lockwood's dinner between twelve and one o'clock). Change 'before dinner' to 'before sunset' in sources/wuthering-heights/itineraries.json and regenerate book-01.json.",
+          "where": "book-01.json (Mr. Lockwood stop 9, lockwood/grange-sept-call) and sources/wuthering-heights/itineraries.json",
+          "misleads": true
+        },
+        {
+          "what": "Mr. Lockwood's passage from The Roadside Public-House to Thrushcross Grange (Stops 8 to 9) enters Gimmerton and then turns west along The High-Road past The Guide-Post and The Park, bypassing Gimmerton Kirk by ~100 units to the north, contradicting Ch. 32 ¶6 (where Lockwood leaves his servant at Gimmerton and rides alone down the valley past the grey kirk and churchyard, spotting a moor-sheep grazing on the graves). Route this passage from [1006, 464] south-west down the already-drawn valley road (land.roads[2]) past Gimmerton Kirk [930, 548] and The Three Headstones [964, 594] to Thrushcross Grange [474, 646].",
+          "where": "passages.json ('The Roadside Public-House' -> 'Thrushcross Grange') and desktop/phone Mr. Lockwood route (Stops 8–9)",
+          "misleads": true
+        },
+        {
+          "what": "On the resting plate the western beck (land.rivers[2] near x=273, y=174) cuts vertically through the second 'O' of 'THE HIGH MOOR' ([232, 174], most noticeable in parchment-nw and ink); at 257–281% zoom the detail label 'The Chapel at Gimmerton' ([1054, 412], offset [-12, -8]) extends across the eastern beck junction near [1015, 399]; and a faint contour line grazes 'THE GLEN OF GIMMERTON' ([966, 654]). Nudge 'THE HIGH MOOR' west onto clear moorland (around [170, 174]), flip 'The Chapel at Gimmerton' label offset clear of the stream, and optionally nudge 'THE GLEN OF GIMMERTON' slightly off its contour.",
+          "where": "NW moorland [232, 174], Gimmerton chapel [1054, 412], and SE glen [966, 654] on parchment/ink plates and zoomed reader views",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "wuthering-heights-map-parchment.png": "e19c6e1d52dede87",
+        "wuthering-heights-map-parchment-nw.png": "00457ab246756b81",
+        "wuthering-heights-map-parchment-ne.png": "cbf67403f4fbc0a0",
+        "wuthering-heights-map-parchment-sw.png": "d546f092423f9cea",
+        "wuthering-heights-map-parchment-se.png": "02e41da9eb7ed954",
+        "wuthering-heights-map-relief.png": "1a03914af57ff2e4",
+        "wuthering-heights-map-ink.png": "231af44f80bcbbc3",
+        "wuthering-heights-map-reader-desktop.png": "0c7f12ef2734cd82",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood.png": "bf4ec8f683c2aca7",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood-8.png": "fc490a7c3358a6d2",
+        "wuthering-heights-map-reader-desktop-journey-Heathcliff.png": "cfec75b619e6f9a6",
+        "wuthering-heights-map-reader-desktop-journey-Heathcliff-8.png": "db45f6a7cf23bd3a",
+        "wuthering-heights-map-reader-desktop-journey-Cathy-Linton.png": "a80e1c7171018e0c",
+        "wuthering-heights-map-reader-desktop-journey-Cathy-Linton-5.png": "ec0e24ecd0690a76",
+        "wuthering-heights-map-reader-desktop-journey-Isabella-Linton.png": "ebef29a66edaddd5",
+        "wuthering-heights-map-reader-phone.png": "d03fe4ff88e63a85",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood.png": "aa22d657b189691b",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood-8.png": "d8c9063c849340be",
+        "wuthering-heights-map-reader-phone-journey-Heathcliff.png": "8a20ac6bda8ef3db",
+        "wuthering-heights-map-reader-phone-journey-Heathcliff-8.png": "2601ac90f532958b",
+        "wuthering-heights-map-reader-phone-journey-Cathy-Linton.png": "c2bcc7e520433a40",
+        "wuthering-heights-map-reader-phone-journey-Cathy-Linton-5.png": "5d07f10b804c6aaf",
+        "wuthering-heights-map-reader-phone-journey-Isabella-Linton.png": "d9dd655c24db70fe"
+      }
+    },
+    {
+      "round": 3,
+      "picture": "b002e74f74745874",
+      "words": "99c0f71d79698c2d",
+      "maker": "Codex",
+      "judge": "Beatrice",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 8,
+        "insight": 9
+      },
+      "answered": [
+        {
+          "fault": "Mr. Lockwood's newly added Stop 9 visit note ('lockwood/grange-sept-call') states 'Reaching Thrushcross Grange before dinner', contradicting Ch. 32 ¶5–7 and ¶14 (it is 'scarcely noon' at the roadside inn fourteen miles away, the ride to Gimmerton takes 'some three hours', he writes 'I reached the Grange before sunset', and he asks for a room 'to sup in'; Ch. 2 ¶1 explicitly puts Lockwood's dinner between twelve and one o'clock). Change 'before dinner' to 'before sunset' in sources/wuthering-heights/itineraries.json and regenerate book-01.json.",
+          "now": "Fixed: both sources/wuthering-heights/itineraries.json and data/wuthering-heights-map/book-01.json (and the rendered desktop/phone Stop 9 cards) now state 'Reaching Thrushcross Grange before sunset, Lockwood learns from the old woman in charge that Nelly Dean now lives at Wuthering Heights, and sets off on foot up the moor road', matching Ch. 32 ¶5–17."
+        },
+        {
+          "fault": "Mr. Lockwood's passage from The Roadside Public-House to Thrushcross Grange (Stops 8 to 9) enters Gimmerton and then turns west along The High-Road past The Guide-Post and The Park, bypassing Gimmerton Kirk by ~100 units to the north, contradicting Ch. 32 ¶6 (where Lockwood leaves his servant at Gimmerton and rides alone down the valley past the grey kirk and churchyard, spotting a moor-sheep grazing on the graves). Route this passage from [1006, 464] south-west down the already-drawn valley road (land.roads[2]) past Gimmerton Kirk [930, 548] and The Three Headstones [964, 594] to Thrushcross Grange [474, 646].",
+          "now": "Fixed: passages.json ('The Roadside Public-House' -> 'Thrushcross Grange') now turns south-west from [1006, 464] down the valley road past Gimmerton Kirk [930, 548] and The Three Headstones [964, 594] into Thrushcross Grange [474, 646], clearly verified in desktop and phone Mr. Lockwood overview, Stop 8, and Stop 9 screenshots."
+        },
+        {
+          "fault": "On the resting plate the western beck (land.rivers[2] near x=273, y=174) cuts vertically through the second 'O' of 'THE HIGH MOOR' ([232, 174], most noticeable in parchment-nw and ink); at 257–281% zoom the detail label 'The Chapel at Gimmerton' ([1054, 412], offset [-12, -8]) extends across the eastern beck junction near [1015, 399]; and a faint contour line grazes 'THE GLEN OF GIMMERTON' ([966, 654]). Nudge 'THE HIGH MOOR' west onto clear moorland (around [170, 174]), flip 'The Chapel at Gimmerton' label offset clear of the stream, and optionally nudge 'THE GLEN OF GIMMERTON' slightly off its contour.",
+          "now": "Fixed: 'THE HIGH MOOR' moved west to [158, 174] with generous open moorland west of the western beck across Parchment, NW crop, Relief, Ink, and zoomed phone views; 'The Chapel at Gimmerton' flipped its label offset to [10, -8], clearing both the eastern beck junction and 'GIMMERTON' at 281% phone zoom; and 'THE GLEN OF GIMMERTON' moved down to [966, 672] onto clean open parchment well below its contour line."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Inside Thrushcross Park, the trailing 'SS' of 'THRUSHCROSS' ([474, 686]) overlaps the westernmost trees of the eastern woodland grove; halos keep the word legible across Parchment, Relief, Ink, and zoomed phone views, though nudging the eastern grove edge back slightly or tightening letter spacing would give the title a clean meadow margin on both sides.",
+          "where": "Thrushcross Park [474, 686] on parchment-sw, ink, and zoomed phone views",
+          "misleads": false
+        },
+        {
+          "what": "Faint contour lines still pass behind 'Blackhorse Marsh' ([376, 408]) and along the lower baseline of 'The High-Road' ([824, 482], tucked snugly above a small hill chain), slightly noticeable in Ink; and at 281% phone zoom the rightward 'The Chapel at Gimmerton' label ([1054, 412], offset [10, -8]) clears both the beck junction and 'GIMMERTON' but sits within a few units below the southern bend of the eastern tributary near [1068, 398].",
+          "where": "Blackhorse Marsh [376, 408], The High-Road [824, 482], and Gimmerton chapel [1054, 412] on ink and 281% phone views",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "wuthering-heights-map-parchment.png": "e44ad9ad9c8e21d4",
+        "wuthering-heights-map-parchment-nw.png": "91bf21429c2b719d",
+        "wuthering-heights-map-parchment-ne.png": "cbf67403f4fbc0a0",
+        "wuthering-heights-map-parchment-sw.png": "4207ab5bf27a0c65",
+        "wuthering-heights-map-parchment-se.png": "25f47443baf3da0e",
+        "wuthering-heights-map-relief.png": "f20548ef0b913e74",
+        "wuthering-heights-map-ink.png": "70d84296bdfda703",
+        "wuthering-heights-map-reader-desktop.png": "b1d1686f21b1ee8c",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood.png": "b02f2ef637b05e05",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood-8.png": "927fbb0c7d9b2af0",
+        "wuthering-heights-map-reader-desktop-journey-Mr--Lockwood-9.png": "ebf36fd5adf34e7d",
+        "wuthering-heights-map-reader-desktop-journey-Heathcliff.png": "a2a260ca584b3acf",
+        "wuthering-heights-map-reader-desktop-journey-Cathy-Linton.png": "a1c2c732fe566100",
+        "wuthering-heights-map-reader-desktop-journey-Isabella-Linton.png": "df39aca30b478623",
+        "wuthering-heights-map-reader-phone.png": "459c04f6f9951e9d",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood.png": "0ea789eafd8d0936",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood-8.png": "053c48ab7b458bbc",
+        "wuthering-heights-map-reader-phone-journey-Mr--Lockwood-9.png": "17a3d6488faf5f81",
+        "wuthering-heights-map-reader-phone-journey-Heathcliff.png": "f1f4431db80505a0",
+        "wuthering-heights-map-reader-phone-journey-Cathy-Linton.png": "22a025ee3b01a406",
+        "wuthering-heights-map-reader-phone-journey-Isabella-Linton.png": "d9dd655c24db70fe"
+      }
+    }
+  ]
+}

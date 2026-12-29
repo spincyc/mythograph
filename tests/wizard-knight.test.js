@@ -40,7 +40,10 @@ test("all Wizard Knight sheets are live, hold to standard 3 and pass review and 
     assert.equal(fs.readFileSync(path.join(DATA_DIR, w.id, "STAGE"), "utf8").trim(), "live", `${w.id} STAGE is live`);
     assert.equal(w.geography.standard, 3, w.id);
     assert.deepEqual(review(w).filter((f) => f.level === "must"), [], `${w.id} has nothing that must be fixed`);
-    for (const r of w.books.flatMap((b) => b.routes)) assert.equal(r.visits.length, r.stops.length, `${w.id}: “${r.name}” has a visit for each stop`);
+    for (const r of w.books.flatMap((b) => b.routes)) {
+      if (r.members?.length) assert.ok(r.members.length >= 2, `${w.id}: “${r.name}” lists its members`);
+      else assert.equal(r.visits.length, r.stops.length, `${w.id}: “${r.name}” has a visit for each stop`);
+    }
     const row = depth.measure(w, depth.directoryBytes(path.join(DATA_DIR, w.id)));
     const required = depth.floors(row.archetype, row.metrics);
     const res = depth.evaluate(row.metrics, required);

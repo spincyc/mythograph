@@ -33,7 +33,8 @@ test("all Sorcerer’s House sheets are live, hold to standard 3 and pass review
     assert.deepEqual(review(w).filter((f) => f.level === "must"), [], `${w.id} has nothing that must be fixed`);
     for (const r of w.books[0].routes) {
       assert.ok(r.note, `${w.id}: “${r.name}” says what it is about`);
-      assert.equal(r.visits.length, r.stops.length, `${w.id}: “${r.name}” has a visit for each stop`);
+      if (r.members?.length) assert.ok(r.members.length >= 2, `${w.id}: “${r.name}” lists its members`);
+      else assert.equal(r.visits.length, r.stops.length, `${w.id}: “${r.name}” has a visit for each stop`);
     }
     const row = depth.measure(w, depth.directoryBytes(path.join(DATA_DIR, w.id)));
     const required = depth.floors(row.archetype, row.metrics);

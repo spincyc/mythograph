@@ -10,7 +10,7 @@ const { sheetWords } = require("../../kit/source");
 const { weigh } = require("../../kit/write");
 const { getGroup, resolveSheetDir, writeStage } = require("./common");
 const { scene } = require("./whitby-scene");
-const { go } = require("./whitby-tours");
+const { go, RUN } = require("./whitby-tours");
 
 const SHEET = "dracula-whitby";
 function generate(out) {
@@ -37,14 +37,14 @@ function generate(out) {
     },
     titles,
     captions: [
-      says("band", "ev-lucy-cliff", [540, 134], { along: [[400, 212], [470, 167], [530, 129], [660, 47]] }),
-      says("lucy", "ev-lucy-cliff", [262, 290], { wrap: 20 }),
-      says("mina", "ev-mina-wakes", [104, 900], { wrap: 18 }),
-      says("water", "whitby-west-cliff", [800, 746], { size: 19 }),
-      says("foot", "whitby-bridge", [900, 838], { size: 19, along: [[690, 884], [850, 850], [1000, 813], [1130, 768]] }),
-      says("bridge", "whitby-bridge", [1150, 701]),
+      says("band", "ev-lucy-cliff", [540, 134], { along: [[400, 212], [470, 167], [530, 129], [660, 47]], of: ["dr-whitby-run/ev-lucy-cliff", "dr-whitby-summer/ev-lucy-cliff"] }),
+      says("lucy", "ev-lucy-cliff", [262, 290], { wrap: 20, of: ["dr-whitby-run/ev-lucy-cliff", "dr-whitby-run/ev-lucy-found", "dr-whitby-summer/ev-lucy-cliff", "dr-whitby-summer/ev-red-eyes"] }),
+      says("mina", "ev-mina-wakes", [104, 900], { wrap: 18, of: ["dr-whitby-run/ev-mina-wakes", "dr-whitby-run/ev-lucy-cliff", "dr-whitby-summer/ev-lucy-cliff"] }),
+      says("water", "whitby-west-cliff", [800, 746], { size: 19, of: [RUN, "dr-whitby-summer/ev-lucy-cliff"] }),
+      says("foot", "whitby-bridge", [900, 838], { size: 19, along: [[690, 884], [850, 850], [1000, 813], [1130, 768]], of: RUN }),
+      says("bridge", "whitby-bridge", [1150, 701], { of: [RUN, "dr-whitby-summer/ev-mina-whitby"] }),
       says("steps", "whitby-church-steps", [912, 392]),
-      says("wreck", "ev-demeter-wreck", [754, 674]),
+      says("wreck", "ev-demeter-wreck", [754, 674], { of: ["dr-whitby-ship/ev-demeter-wreck", "dr-whitby-ship/thing-wheel-beads"] }),
     ],
     figures: [
       { entity: "mina-harker", look: ["Portable typewriter"], at: [330, 940], height: 345, wide: 140 },

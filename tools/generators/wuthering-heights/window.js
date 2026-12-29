@@ -24,6 +24,24 @@ const { LIGHTS: { left: L, middle: M, right: R }, TOP, FOOT, HOLE, came, cell, b
 const SHEET = "wuthering-heights-window";
 const HIM = "Heathcliff outside", THEM = "Two Catherines at the window", BED = "One lattice, three nights";
 const TINT = { [HIM]: "#5f819a", [THEM]: "#c8502a", [BED]: "#b98a2e" };
+// Single-stop ownership: each vignette and its caption light up on their own stop (and on full-tour view)
+// and dim cleanly when viewing any other stop or tour.
+const H_OUT = "tour-heathcliff-outside", C_GLS = "tour-catherines-glass", SAME = "tour-same-lattice";
+const OWN = {
+  raid: `${H_OUT}/ev-08`,
+  stranger: `${H_OUT}/ev-15`,
+  coffin: `${H_OUT}/ev-39`,
+  face: `${H_OUT}/ev-40`,
+  calling: `${H_OUT}/ev-35`,
+  rain: [`${H_OUT}/ev-37`, `${SAME}/ev-37`],
+  delirium: `${C_GLS}/ev-17`,
+  crags: `${C_GLS}/ev-41`,
+  casement: `${C_GLS}/ev-28`,
+  fir: [`${C_GLS}/ev-50`, `${SAME}/ev-50`],
+  pane: `${C_GLS}/ev-42`,
+  last: `${C_GLS}/ev-38`,
+  hand: `${SAME}/ev-35`,
+};
 
 const slim = (part) => merge(lean(part, { off: 0.36, under: 420 }), { crisp: 0, reach: 0.3, tiny: 1.5, back: 1500 });
 // The lead between the scenes. A broad band carries words.
@@ -62,15 +80,15 @@ function pane(part, [x0, x1], { top, foot, left, right }) {
 function scene() {
   const near = (x, y) => Math.abs(x - HOLE[0]) < 2 && Math.abs(y - HOLE[1]) < 2;
   return group(
-    of(HIM, pane(V.children(L[0], L[1], TOP, 314), L, { foot: "l1" }), pane(V.stranger(L[0], L[1], 292, 462), L, { top: "l1", foot: "l2" })),
-    of(THEM, pane(V.leaning(L[0], 264, 440, 624), L, { top: "l2", foot: "l3", right: "a" })), of(HIM, pane(V.coffin(226, L[1], 440, 622), L, { top: "l2", foot: "l3", left: "a" })),
-    of(THEM, pane(V.nursery(L[0], 234, 606, 768), L, { top: "l3", foot: "l4", right: "b" }), pane(V.climbing(204, L[1], 620, 768), L, { top: "l3", foot: "l4", left: "b" })),
-    of(HIM, pane(V.face(R[0], R[1], TOP, 344), R, { foot: "r1" })), of([THEM, BED], pane(V.escape(966, 1148, 330, 500), R, { top: "r1", foot: "r2", right: "c" })), of(THEM, pane(V.drawing(1114, R[1], 330, 494), R, { top: "r1", foot: "r2", left: "c" })), of(THEM, pane(V.evening(R[0], R[1], 482, 762), R, { top: "r2", foot: "r3" })),
-    came(B.a, 9), came(B.b, 9), came(B.c, 9), band(B.l1, 31), of(HIM, V.fists((L[0] + L[1]) / 2, 299)), band(B.l2), band(B.l3), band(B.l4), band(B.r1), band(B.r2), band(B.r3),
-    of(BED, f(box(M[0], TOP, M[1] - M[0], FOOT - TOP), "#0b131b"), G.diamonds(M, [TOP, FOOT], outside(), { skip: near, plain: (x, y) => Math.abs(x - 700) < 100 && y < 330 }), hole(), G.leading(M, [TOP, FOOT])),
-    of([HIM, BED], C.within(cell(V.calling(M[0], 624, TOP, 210), { foot: off(B.m4, -12.5), right: aside(B.m3, -3.4) }), [M[0], TOP, M[1], FOOT]), band(B.m4), came(B.m3, 9)), of([HIM, BED], C.within(cell(V.rain(706, M[1], 552, 762), { left: aside(B.m1, 3) }), [M[0], TOP, M[1], 759]), came(B.m1, 9), band(B.m2)),
+    of(OWN.raid, pane(V.children(L[0], L[1], TOP, 314), L, { foot: "l1" })), of(OWN.stranger, pane(V.stranger(L[0], L[1], 292, 462), L, { top: "l1", foot: "l2" })),
+    of(OWN.delirium, pane(V.leaning(L[0], 264, 440, 624), L, { top: "l2", foot: "l3", right: "a" })), of(OWN.coffin, pane(V.coffin(226, L[1], 440, 622), L, { top: "l2", foot: "l3", left: "a" })),
+    of(OWN.crags, pane(V.nursery(L[0], 234, 606, 768), L, { top: "l3", foot: "l4", right: "b" })), of(OWN.casement, pane(V.climbing(204, L[1], 620, 768), L, { top: "l3", foot: "l4", left: "b" })),
+    of(OWN.face, pane(V.face(R[0], R[1], TOP, 344), R, { foot: "r1" })), of(OWN.fir, pane(V.escape(966, 1148, 330, 500), R, { top: "r1", foot: "r2", right: "c" })), of(OWN.pane, pane(V.drawing(1114, R[1], 330, 494), R, { top: "r1", foot: "r2", left: "c" })), of(OWN.last, pane(V.evening(R[0], R[1], 482, 762), R, { top: "r2", foot: "r3" })),
+    came(B.a, 9), came(B.b, 9), came(B.c, 9), of(OWN.raid, band(B.l1, 31), V.fists((L[0] + L[1]) / 2, 299)), of(OWN.stranger, band(B.l2)), of([OWN.delirium, OWN.coffin], band(B.l3)), of([OWN.crags, OWN.casement], band(B.l4)), of(OWN.face, band(B.r1)), of([...OWN.fir, OWN.pane], band(B.r2)), of(OWN.last, band(B.r3)),
+    of(OWN.hand, f(box(M[0], TOP, M[1] - M[0], FOOT - TOP), "#0b131b"), G.diamonds(M, [TOP, FOOT], outside(), { skip: near, plain: (x, y) => Math.abs(x - 700) < 100 && y < 330 }), hole(), G.leading(M, [TOP, FOOT])),
+    of(OWN.calling, C.within(cell(V.calling(M[0], 624, TOP, 210), { foot: off(B.m4, -12.5), right: aside(B.m3, -3.4) }), [M[0], TOP, M[1], FOOT]), band(B.m4), came(B.m3, 9)), of(OWN.rain, C.within(cell(V.rain(706, M[1], 552, 762), { left: aside(B.m1, 3) }), [M[0], TOP, M[1], 759]), came(B.m1, 9), band(B.m2)),
     G.stone(), G.ledge(), K.place(G.books(0, 0), 1212, 882, { scale: 0.84 }), G.candle(434, 890),
-    of(BED, hold(H.thumb()), K.place(H.his(), HOLE[0] - 62, HOLE[1] - 26, { scale: 1.2, turn: 6 }), hold(H.hers())));
+    of(OWN.hand, hold(H.thumb()), K.place(H.his(), HOLE[0] - 62, HOLE[1] - 26, { scale: 1.2, turn: 6 }), hold(H.hers())));
 }
 // The wall that the three lights are let into. It lies behind everything that is drawn in them.
 const wall = () => group([[14, 452], [420, 546], [934, 452]].map(([x, w]) => K.shape(box(x, 40, w, 916), "masonry", G.STONE.mid)));
@@ -85,7 +103,7 @@ function words(sheet, say) {
   put(sheet.name, 796, 930, 34, "");
   put(sheet.subtitle, 206, 936, 17);
   put(`${sheet.title} · ${sheet.author}`, 1180, 936, 17.4);
-  for (const [key, [x, y, size]] of Object.entries(NOTES)) put(say(key), x, y, size);
+  for (const [key, [x, y, size]] of Object.entries(NOTES)) put(say(key), x, y, size, "plain", { of: OWN[key] });
   return out;
 }
 

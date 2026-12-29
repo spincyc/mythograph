@@ -65,11 +65,15 @@ function toursOnly() {
     belongs(RUN, road(go([90, 934], [206, 922], "quay", "bridge", "town", "stairs", "up", "graves", "seat"), "#ffd98a", { marks: 7 })),
     belongs(SHIP, road([[318, 451], [248, 452], [186, 455], [152, 468], [160, 492], [184, 516], [190, 552], [236, 574], [290, 566], [350, 562], [430, 578], [540, 600], [640, 604], ...go("strand", "stairs", "up")], "#a9dcf0", { step: 11, r: 1.9, marks: 8 })),
     belongs(SUMMER, road(go("terrace", "quay", "bridge", "town", "stairs", "up", "graves", "seat"), "#e6b6cd", { step: 13, r: 1.8 }), road([[440, 330], [320, 380], [220, 440], [160, 400]], "#e6b6cd", { step: 13, r: 1.8, marks: 6 })),
-    belongs([RUN, SUMMER], N.atTheSeat(seat)),
-    belongs(RUN, small(1010, 850, 0.46), small(1286, 676, 0.36, true), small(858, 418, 0.24, true)),
-    belongs(SHIP, glow([[330, 318], [336, 326], [196, 566], [40, 530]], "#fff3cf"), glow([[331, 319], [335, 325], [170, 556], [80, 536]], "#fff3cf"), place(T.demeter({ sails: true }), 186, 592, { scale: 0.56, turn: -5 }),
-      C.person("captain", { state: "wheel", x: 470, y: 577, scale: 0.36, light: "moon", from: [1, -0.6] }), C.beast("dog", { x: 640, y: 584, scale: 0.72, light: "moon", from: [1, -0.6], turn: -12 }), bearers(), train()),
-    belongs(SUMMER, N.bat({ x: 132, y: 806, scale: 1.7, turn: -10 }), C.person("swales", { state: "bench", pose: "sit", x: 602, y: 338, scale: 0.46, flip: true, light: "moon", from: [0.6, -1] }), many([box(588, 326, 32, 4), box(592, 330, 24, 9)], "#8b949e")),
+    belongs(["dr-whitby-run/ev-lucy-cliff", "dr-whitby-run/ev-lucy-found", "dr-whitby-summer/ev-lucy-cliff", "dr-whitby-summer/ev-red-eyes"], N.atTheSeat(seat)),
+    belongs("dr-whitby-run/ev-mina-runs", small(1010, 850, 0.46), small(1286, 676, 0.36, true)),
+    belongs(["dr-whitby-run/ev-lucy-found", "dr-whitby-run/ev-mud-shoes"], small(858, 418, 0.24, true)),
+    belongs("dr-whitby-ship/ev-demeter-wreck", glow([[330, 318], [336, 326], [196, 566], [40, 530]], "#fff3cf"), glow([[331, 319], [335, 325], [170, 556], [80, 536]], "#fff3cf"), place(T.demeter({ sails: true }), 186, 592, { scale: 0.56, turn: -5 })),
+    belongs("dr-whitby-ship/thing-wheel-beads", C.person("captain", { state: "wheel", x: 470, y: 577, scale: 0.36, light: "moon", from: [1, -0.6] }), C.beast("dog", { x: 640, y: 584, scale: 0.72, light: "moon", from: [1, -0.6], turn: -12 })),
+    belongs("dr-whitby-ship/ev-swales-dead", bearers()),
+    belongs("dr-whitby-ship/ev-boxes-rail-london", train()),
+    belongs("dr-whitby-summer/ev-bat-crescent", N.bat({ x: 132, y: 806, scale: 1.7, turn: -10 })),
+    belongs(["dr-whitby-summer/ev-lying-stones", "dr-whitby-summer/thing-canon-stone", "dr-whitby-summer/ev-swales-dead"], C.person("swales", { state: "bench", pose: "sit", x: 602, y: 338, scale: 0.46, flip: true, light: "moon", from: [0.6, -1] }), many([box(588, 326, 32, 4), box(592, 330, 24, 9)], "#8b949e")),
   );
 }
 

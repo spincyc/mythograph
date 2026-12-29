@@ -4,6 +4,7 @@
 
 const { outBase } = require("../kit/source");
 const race = require("./dracula/race");
+const map = require("./dracula/map");
 const timeline = require("./dracula/timeline");
 const castle = require("./dracula/castle");
 const whitby = require("./dracula/whitby");
@@ -11,6 +12,7 @@ const dossier = require("./dracula/dossier");
 
 function generateAll(out) {
   race.generate(out);
+  map.generate(out);
   timeline.generate(out);
   castle.generate(out);
   whitby.generate(out);

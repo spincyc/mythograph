@@ -29,8 +29,8 @@ const ID = "sorcerers-house-medicine-man";
 const BANK = [774, round(G.water(774, 1))];
 const SPOT = {
   "mm-black-house": [614, 744, 0, 17], "mm-mrs-nabers": [930, 660, 0, 11], "mm-martha-star": [1104, 758, 0, 14], "mm-two-miles-downriver": [1040, 598, 0, 14],
-  "mm-hospital": [308, 524, -10, 8], "mm-finn-house": [342, 588, -6, 10], "mm-hilton": [168, 616, 0, -11], "mm-police-hq": [224, 648, -4, 13], "mm-library-courthouse": [130, 801, 0, 14], "mm-riverman-inn": [350, 714, 0, 14],
-  "mm-broad-street": [98, 562, 0, 14], "mm-country-hill": [290, 684, -2, 16], "mm-garden-happiness": [282, 784, 0, 14], "mm-doris-apartment": [262, 876, -8, 12], "mm-trelawny-office": [216, 790, -8, -14],
+  "mm-hospital": [308, 524, -10, 8], "mm-finn-house": [342, 588, -6, 10], "mm-hilton": [168, 616, 0, -11], "mm-police-hq": [224, 648, 12, -8], "mm-library-courthouse": [130, 801, 0, 14], "mm-riverman-inn": [350, 714, 0, 14],
+  "mm-broad-street": [98, 562, 0, 14], "mm-country-hill": [290, 684, -2, 16], "mm-garden-happiness": [282, 784, 0, 14], "mm-doris-apartment": [262, 876, -8, 12], "mm-trelawny-office": [230, 790, 14, 6],
   "mm-port-saint-jude": [1290, 648, 0, 15], "mm-det-psj-bridge": [1308, 480, 14, 4], "mm-lakeshore-inn": [1236, 926, 0, 15], "mm-skotos-strip": [858, 334, -322, -172],
   "mm-kiki-woods": [770, 893, 0, 16], "mm-ruined-church": [1000, 893, 0, 16], "mm-wolf-pack-road": [1130, 906, 0, 16],
   "mm-det-greenwood-road": [1174, 230, 0, 0], "mm-det-old-willow": [268, 226, 0, 0], "mm-det-little-wood": [572, 474, 0, 0], "bh-river": [...BANK, 14, 3], "bh-front-porch": [...H.DECK, -37, 31],
@@ -148,8 +148,15 @@ function buildValley(out) {
     });
     return { name, tint, ...(more.major && { major: true }), ...(more.time && { time: more.time }), note: more.note, stops: visits.map((v) => nameOf.get(v.at)), refs: [...new Set(visits.flatMap((v) => src.refs(v.refs)))], visits: visits.map((v) => ({ id: v.id.replaceAll("_", "-"), place: nameOf.get(v.at), label: v.label, locator: v.locator, note: v.note, refs: src.refs(v.refs), ...(v.links && { links: v.links }) })) };
   };
-  const [volume] = sheetBooks(g, ID), routes = [
-    ...volume.routes.map((r) => route(r.name, TINT[r.key], visitsOf(g, sheet, r), r, r.traveler_ids)),
+  const [volume] = sheetBooks(g, ID);
+  const soloByItId = new Map();
+  const soloRoutes = volume.routes.map((r) => {
+    const built = route(r.name, TINT[r.key], visitsOf(g, sheet, r), r, r.traveler_ids);
+    soloByItId.set(r.id, built);
+    return built;
+  });
+  const routes = [
+    ...soloRoutes,
     ...sheetTours(g, ID).map((t) => route(t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id) || g.byId.entities.get(s.entity_id); return { ...e, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), id: s.id, label: s.label || e.name, at: STOP[s.id] || e.place_id }; }), { ...t, tour: true })),
   ];
   const passages = [...legs.values()].map(({ names, ...p }) => ({ ...p, ...(p.break || p.mode === "river" ? { names: [...names] } : {}) }));
@@ -161,7 +168,7 @@ function buildValley(out) {
   tell(`${sheet.title}, by ${sheet.author}`, { at: [182, 420], size: 16, kind: "plain" });
   const scene = group(plate({ say, tell })), strip = estimate(STRIP, undefined, 26);
   for (const [id, [x, y, size = 18.5, kind = "plain", wrap, angle]] of Object.entries(NAMES)) tell(nameOf.get(id), { at: [x, y], size, kind, ...(wrap && { wrap }), ...(angle !== undefined && { angle }) });
-  tell(say("town"), { at: [128, 914], size: 18.5, kind: "polity" }); tell(nameOf.get("mm-riverman-inn"), { at: [334, 632], size: 18.5, kind: "plain", wrap: 9 }); tell(say("town-library"), { at: [122, 824], size: 18.5, kind: "plain" }); tell(say("town-courthouse"), { at: [108, 748], size: 18.5, kind: "plain" });
+  tell(say("town"), { at: [128, 914], size: 18.5, kind: "polity" }); tell(nameOf.get("mm-riverman-inn"), { at: [342, 654], size: 18.5, kind: "plain", wrap: 9 }); tell(say("town-library"), { at: [122, 824], size: 18.5, kind: "plain" }); tell(say("town-courthouse"), { at: [108, 748], size: 18.5, kind: "plain" });
   tell(road("road-state-route-37"), { at: [1274, 112], size: 18.5, kind: "plain", wrap: 9 });
   const named = { riverpath: "road-riverpath", broad: "road-broad", wilson: "road-wilson", railway: "road-railway", walnut: "road-walnut" };
   const land = { coast: [], roads: [...Object.entries({ ...T.ROADS, ...S.LINES }).map(([key, points]) => ({ ...(named[key] && { name: road(named[key]) }), kind: "road", points: M.simplify(K.smooth(points, 12), 0.8).map((p) => p.map(round)) })), { kind: "road", points: T.SPAN }, ...PATHS.map((points) => ({ kind: "road", points: points.map((p) => p.map(round)), minZoom: 2.4 }))] };
@@ -172,6 +179,21 @@ function buildValley(out) {
   const places = { settlements, estimates, details, titles, regions: Object.fromEntries(scopeFilter(g.geography.regions, sheet.scope.region_ids).map((r) => [r.name, box(r)])) };
   const book = { title: volume.title, unit: volume.unit, series: volume.series, limits: volume.limits, sources: src.list, routes };
   tagSheet(g, ID, { geography, places, books: [book] });
+  const GROUP_TINT = { "sh-bax-allies": "#8a2f1d", "sh-hidden-guests": "#4a4650" };
+  for (const cg of sheet.character_groups || []) {
+    const matched = cg.itinerary_ids.map((id) => soloByItId.get(id)).filter(Boolean);
+    if (!matched.length) continue;
+    const lead = matched[0];
+    book.routes.push({
+      name: cg.label,
+      tint: GROUP_TINT[cg.id] || lead.tint,
+      ...(cg.entity_id ? { entity_id: cg.entity_id } : {}),
+      note: cg.note,
+      stops: lead.stops,
+      refs: [...new Set(matched.flatMap((m) => m.refs))],
+      members: [...new Set(matched.map((m) => m.name))],
+    });
+  }
   const map = { version: 1, standard: 3, id: ID, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, ...(sheet.kind && { kind: sheet.kind }), layout: "dense", companion: sheet.companion, preview: [0, 0, 1400, 960], geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: ["book-01.json"] };
   for (const [file, doc] of Object.entries({ map, geography, land, places, passages, "book-01": book })) writeText(path.join(dir, `${file}.json`), doc);
   writeStage(dir);

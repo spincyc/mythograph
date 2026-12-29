@@ -98,8 +98,9 @@ test("the map follows Chris from the gate to the altar and to the plane, by real
   // Every journey but the tour of true history has one traveller, and every stop is where the sources put
   // the visit. A visit in a room or on a ship stands at the town or water of its scene.
   const around = (id) => { const out = []; for (let p = facts.byId.places.get(id); p; p = facts.byId.places.get(p.within_id)) out.push(p.name); return out; };
-  const history = routes.filter((r) => !r.entity_id);
+  const history = routes.filter((r) => !r.entity_id && !r.members?.length);
   assert.deepEqual(history.map((r) => r.name), ["What really happened here"]);
+  assert.deepEqual(routes.filter((r) => r.members?.length).map((r) => r.name), ["Chris & His Shipmates"]);
   for (const v of history[0].visits) assert.ok(v.note && v.locator, v.label);
   for (const r of routes.filter((x) => x.entity_id)) {
     const journey = facts.itineraries.itineraries.find((i) => i.traveler_ids.length === 1 && i.traveler_ids[0] === r.entity_id);

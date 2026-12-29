@@ -913,6 +913,119 @@
       "faults": [],
       "verdict": "accept",
       "return_to": null
+    },
+    {
+      "round": 12,
+      "picture": "6585366e9fcd27e0",
+      "words": "8b98a05c1dd61dfd",
+      "maker": "Codex",
+      "judge": "Ulric",
+      "scores": {
+        "composition": 8,
+        "craft": 8,
+        "legibility": 7,
+        "insight": 8
+      },
+      "faults": [
+        {
+          "what": "“Bax’s Household & Allies” falsely groups the book’s werewolf antagonist Lupine and Bax’s hostile twin brother George as members of Bax’s household or allies, and misstates the group’s geographic range. In The Sorcerer’s House, Lupine is the Horror Hound who murders Star Paxton (Letter 11, pp. 83–86; Letter 41, p. 285), leaves a severed leg on Bax’s porch, terrorizes Bax (Letter 20, p. 148; Letter 26, p. 202), and leads a werewolf pack and animated corpses against Bax and Martha on the Skotos Strip (Letter 41, pp. 280–284); George bursts into Trelawny’s office calling Bax a cheat (Letter 22, pp. 168–171), threatens in a note to kill Bax (Letter 35, p. 253; Letter 41, p. 286), and spends most of his stay in Medicine Man jailed or chasing Nicholas (Letters 22, 30, 38, 41), reconciling only in the closing letter (Letter 44, p. 295). The note (“moving between the Black House, Medicine Man, and Brompton Lake”) also omits the Skotos Strip — where Bax, Doris, Lupine, and Martha converge — while naming Brompton Lake, which Lupine, Martha, and George never visit. Reorganize or rename and rewrite the group in sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json so allies, antagonists, and locations match the text.",
+          "where": "data/sorcerers-house-medicine-man/book-01.json (“Bax’s Household & Allies”, name, members, note) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json (sh-bax-allies)",
+          "misleads": true
+        },
+        {
+          "what": "“The House’s Hidden Guests” falsely labels the Rivermen and newspaper reporter Cathy Ruth as hidden guests of the Black House and falsely states that all four members cross between town, the far bank, and the Black House. In The Sorcerer’s House, the Rivermen are eight-foot hairy forest giants dwelling in the Skotos Strip woods who never enter town or the Black House (Letter 41, pp. 283–284; all three stops on their route are at The Skotos Strip); Cathy Ruth is a Sentinel reporter who meets Bax at Lakeshore Inn, openly visits the Black House for a promised cellar tour before a dwarf binds her, and never crosses to the far bank (Letters 12, 23, 26, 28, 31); Nicholas is the vampire butler confined to the trunk whose route only visits the Black House and a house two miles down the river (Letters 14, 31, 36, 41, 42); and Zwart Black — listed in members as “Zwart” but called only “Old Nick” in the note — is the sorcerer who built and owns the Black House, disguised as Bax’s elderly butler (Letter 36, pp. 258–259; Letter 41, pp. 278, 285–286). Rename and rewrite the group truthfully (and align Zwart’s name between members and note) or split the characters into accurate groups matching their roles and routes.",
+          "where": "data/sorcerers-house-medicine-man/book-01.json (“The House’s Hidden Guests”, name, members, note) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json (sh-hidden-guests)",
+          "misleads": true
+        },
+        {
+          "what": "While the base map stays strictly reference-only at rest and Riverman Inn now clears the dashed town boundary and green Faerie edge across all styles and viewports, on the 390px phone viewport (281% and 413% zoom) moving Police headquarters and jail to offset [12, -8] cleared the Courthouse spire by placing “and jail” directly over the dark roof and upper facade of the neighboring green-hills building in resting, Bax, and Asking about town views. In addition, active dynamic routes at 413% phone zoom still cut across Police headquarters and jail, Country Hill office, and Trelawny’s office (though Trelawny’s office now clears the Library roof), Garden of Happiness grazes the vertical dashed town border at 281% phone zoom with a stray dotted leader, and desktop captures (100% and 174%) sit below the minZoom 1.7 town-detail threshold.",
+          "where": "Medicine Man town core on phone viewport (sorcerers-house-medicine-man-reader-phone.png at 281%; Bax and Asking about town phone views at 413%; data/sorcerers-house-medicine-man/places.json)",
+          "misleads": false
+        },
+        {
+          "what": "Two minor resting-plate spacing details remain: the descender of p in The Skotos Strip touches the bottom edge of its pale paper label strip, and THE BLACK HOUSE sits shifted left beside Medicine Man’s dashed boundary rather than centered under the house facade.",
+          "where": "The Skotos Strip paper label (NW quarter) and THE BLACK HOUSE title below the driveway (SW quarter) across parchment, relief, and ink",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "sorcerers-house-medicine-man-parchment.png": "d6280a04c55563bc",
+        "sorcerers-house-medicine-man-parchment-nw.png": "4bdebd7056d3dd5c",
+        "sorcerers-house-medicine-man-parchment-ne.png": "5ed20f9b7920fec7",
+        "sorcerers-house-medicine-man-parchment-sw.png": "b2686d9a72064028",
+        "sorcerers-house-medicine-man-parchment-se.png": "d54cb24321927d07",
+        "sorcerers-house-medicine-man-relief.png": "2f61f5f64f54b4ae",
+        "sorcerers-house-medicine-man-ink.png": "7b2a58d983f7bc82",
+        "sorcerers-house-medicine-man-reader-desktop.png": "1fcf3f21d2aa6ffe",
+        "sorcerers-house-medicine-man-reader-desktop-journey-Bax.png": "c3df1c0e79e0b2df",
+        "sorcerers-house-medicine-man-reader-desktop-journey-Asking-about-town.png": "984ddb1728fb359a",
+        "sorcerers-house-medicine-man-reader-phone.png": "d899295398565923",
+        "sorcerers-house-medicine-man-reader-phone-journey-Bax.png": "bc35089646faefdc",
+        "sorcerers-house-medicine-man-reader-phone-journey-Asking-about-town.png": "c71d2a5afd32ea10"
+      }
+    },
+    {
+      "round": 13,
+      "picture": "6585366e9fcd27e0",
+      "words": "5378bf72018dac3e",
+      "maker": "Codex",
+      "judge": "Vera",
+      "read": "Audited the two rewritten character_groups routes in data/sorcerers-house-medicine-man/book-01.json (“Bax, Doris & Martha” and “Zwart, Lupine & the Skotos Strip”) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json against The Sorcerer’s House primary text (Letters 1–42) and Round 12’s faults, checking every member, stop, ref, place, and note claim. Confirmed pictureOf is unchanged from Round 12 (6585366e9fcd27e0) and check-sources.js --group sorcerers-house --no-generate passes with 0 errors and 0 warnings (check.js and review.js --all also pass with 0 must-fix). “Bax, Doris & Martha” is now factually accurate and resolves Round 12’s first fault, but the note of “Zwart, Lupine & the Skotos Strip” still misstates the Rivermen’s locations and introduces a false claim that Lupine visits Martha Murrey’s house.",
+      "answered": [
+        {
+          "fault": "“Bax’s Household & Allies” falsely groups the book’s werewolf antagonist Lupine and Bax’s hostile twin brother George as members of Bax’s household or allies, and misstates the group’s geographic range. In The Sorcerer’s House, Lupine is the Horror Hound who murders Star Paxton (Letter 11, pp. 83–86; Letter 41, p. 285), leaves a severed leg on Bax’s porch, terrorizes Bax (Letter 20, p. 148; Letter 26, p. 202), and leads a werewolf pack and animated corpses against Bax and Martha on the Skotos Strip (Letter 41, pp. 280–284); George bursts into Trelawny’s office calling Bax a cheat (Letter 22, pp. 168–171), threatens in a note to kill Bax (Letter 35, p. 253; Letter 41, p. 286), and spends most of his stay in Medicine Man jailed or chasing Nicholas (Letters 22, 30, 38, 41), reconciling only in the closing letter (Letter 44, p. 295). The note (“moving between the Black House, Medicine Man, and Brompton Lake”) also omits the Skotos Strip — where Bax, Doris, Lupine, and Martha converge — while naming Brompton Lake, which Lupine, Martha, and George never visit. Reorganize or rename and rewrite the group in sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json so allies, antagonists, and locations match the text.",
+          "now": "Mended. Renamed “Bax, Doris & Martha” with members [“Bax”, “Doris”, “Martha”] (removing antagonist Lupine and hostile twin George), union refs [0..20] covering Letters 1–42, and Bax’s 42 trunk stops. The rewritten note accurately states that all three move between the Black House and the Skotos Strip (Letters 8, 11, 18, 41) while scoping Medicine Man, Port Saint Jude, and the road to Lakeshore Inn to Bax and Doris (Letters 2, 5, 14, 18, 22, 23, 25, 26, 28, 31, 34, 42)."
+        },
+        {
+          "fault": "“The House’s Hidden Guests” falsely labels the Rivermen and newspaper reporter Cathy Ruth as hidden guests of the Black House and falsely states that all four members cross between town, the far bank, and the Black House. In The Sorcerer’s House, the Rivermen are eight-foot hairy forest giants dwelling in the Skotos Strip woods who never enter town or the Black House (Letter 41, pp. 283–284; all three stops on their route are at The Skotos Strip); Cathy Ruth is a Sentinel reporter who meets Bax at Lakeshore Inn, openly visits the Black House for a promised cellar tour before a dwarf binds her, and never crosses to the far bank (Letters 12, 23, 26, 28, 31); Nicholas is the vampire butler confined to the trunk whose route only visits the Black House and a house two miles down the river (Letters 14, 31, 36, 41, 42); and Zwart Black — listed in members as “Zwart” but called only “Old Nick” in the note — is the sorcerer who built and owns the Black House, disguised as Bax’s elderly butler (Letter 36, pp. 258–259; Letter 41, pp. 278, 285–286). Rename and rewrite the group truthfully (and align Zwart’s name between members and note) or split the characters into accurate groups matching their roles and routes.",
+          "now": "Mended in part, but two factual faults remain in the rewritten note. Cathy Ruth and Nicholas were removed, the group was retitled “Zwart, Lupine & the Skotos Strip”, and “Zwart (Old Nick)” aligns Zwart’s name between members and note (Letters 18, 20, 41). However, the note still places the Rivermen under “moving between the far bank and the Black House” even though they appear solely in the Skotos Strip woods (Letter 41, pp. 283–284) and never go to the Black House, and it adds “(with Lupine also visiting Martha Murrey’s house)” when Lupine kills Martha’s next-door neighbor Star Paxton on the Paxtons’ front lawn (Letter 11, pp. 82–84; Letter 12, p. 91; Letter 23, p. 191) and never visits Martha’s house."
+        },
+        {
+          "fault": "While the base map stays strictly reference-only at rest and Riverman Inn now clears the dashed town boundary and green Faerie edge across all styles and viewports, on the 390px phone viewport (281% and 413% zoom) moving Police headquarters and jail to offset [12, -8] cleared the Courthouse spire by placing “and jail” directly over the dark roof and upper facade of the neighboring green-hills building in resting, Bax, and Asking about town views. In addition, active dynamic routes at 413% phone zoom still cut across Police headquarters and jail, Country Hill office, and Trelawny’s office (though Trelawny’s office now clears the Library roof), Garden of Happiness grazes the vertical dashed town border at 281% phone zoom with a stray dotted leader, and desktop captures (100% and 174%) sit below the minZoom 1.7 town-detail threshold.",
+          "now": "Unchanged in this words-only round: picture hash 6585366e9fcd27e0 is identical to Round 12, where the picture stood at mean 7.75 and was returned only to source."
+        },
+        {
+          "fault": "Two minor resting-plate spacing details remain: the descender of p in The Skotos Strip touches the bottom edge of its pale paper label strip, and THE BLACK HOUSE sits shifted left beside Medicine Man’s dashed boundary rather than centered under the house facade.",
+          "now": "Unchanged in this words-only round: picture hash 6585366e9fcd27e0 is identical to Round 12, where the picture stood at mean 7.75 and was returned only to source."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The note of “Zwart, Lupine & the Skotos Strip” (“Zwart (Old Nick), the werewolf Lupine, and the Rivermen of the Skotos Strip, moving between the far bank and the Black House…”) falsely states that the Rivermen move between the far bank and the Black House. In The Sorcerer’s House, the Rivermen appear only in the Skotos Strip woods on the far bank (Letter 41, pp. 283–284), emerging from the slope at Bax’s call to scatter Lupine’s wolves and animated dead and fading back into the forest; they never visit the Black House, and all three stops of their route on this sheet are at The Skotos Strip. Scope “moving between the Black House and the far bank” strictly to Zwart (Old Nick) and Lupine, and keep the Rivermen on the Skotos Strip.",
+          "where": "data/sorcerers-house-medicine-man/book-01.json (“Zwart, Lupine & the Skotos Strip”, note) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json (sh-hidden-guests)",
+          "misleads": true
+        },
+        {
+          "what": "The parenthetical “(with Lupine also visiting Martha Murrey’s house)” in the note of “Zwart, Lupine & the Skotos Strip” falsely states that Lupine visits Martha Murrey’s house. In The Sorcerer’s House, Lupine never visits Martha’s house: while Bax and Martha are inside, the Hound of Horror kills Martha’s next-door neighbor Star Paxton on Star Paxton’s own front lawn (Letter 11, pp. 82–84; Letter 12, p. 91; Letter 23, p. 191), and this sheet’s own Lupine route describes the stop as “a killing in Martha’s street” at “The neighbor of Martha.” State accurately that Lupine strikes next door to Martha Murrey’s house (Star Paxton’s lawn) rather than “visiting Martha Murrey’s house.”",
+          "where": "data/sorcerers-house-medicine-man/book-01.json (“Zwart, Lupine & the Skotos Strip”, note) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json (sh-hidden-guests)",
+          "misleads": true
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 14,
+      "picture": "6585366e9fcd27e0",
+      "words": "eb914c33efd21341",
+      "maker": "Codex",
+      "judge": "Yolanda",
+      "read": "Inspected both character_groups routes (“Bax, Doris & Martha” and “Zwart, Lupine & the Skotos Strip”) in data/sorcerers-house-medicine-man/book-01.json and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json against The Sorcerer’s House primary text (Letters 1–42) and Round 13’s two faults. Verified every member, stop list, source ref, and note claim directly against Letters 11, 12, 14, 18, 20, 22, 23, 26, 28, 31, 34, 36, 38, and 41. Confirmed pictureOf is unchanged from Round 12 (6585366e9fcd27e0), check-sources.js --group sorcerers-house --no-generate passes with 0 errors and 0 warnings, and check.js and review.js --all pass with 0 must-fix findings. Both character-group notes are now factually accurate and free of misleading claims.",
+      "answered": [
+        {
+          "fault": "The note of “Zwart, Lupine & the Skotos Strip” (“Zwart (Old Nick), the werewolf Lupine, and the Rivermen of the Skotos Strip, moving between the far bank and the Black House…”) falsely states that the Rivermen move between the far bank and the Black House. In The Sorcerer’s House, the Rivermen appear only in the Skotos Strip woods on the far bank (Letter 41, pp. 283–284), emerging from the slope at Bax’s call to scatter Lupine’s wolves and animated dead and fading back into the forest; they never visit the Black House, and all three stops of their route on this sheet are at The Skotos Strip. Scope “moving between the Black House and the far bank” strictly to Zwart (Old Nick) and Lupine, and keep the Rivermen on the Skotos Strip.",
+          "now": "Mended. The rewritten note now reads “Zwart (Old Nick) and the werewolf Lupine move between the Black House and the Skotos Strip, where the Rivermen dwell in the woods across the river,” strictly scoping movement between the Black House and the Skotos Strip to Zwart (Letters 18, 20, 22, 26, 31, 34, 41) and Lupine (Letters 11, 18, 26, 41), while keeping the Rivermen solely in the Skotos Strip woods across the river (Letter 14, p. 103; Letter 18, pp. 124–126; Letter 41, pp. 283–284)."
+        },
+        {
+          "fault": "The parenthetical “(with Lupine also visiting Martha Murrey’s house)” in the note of “Zwart, Lupine & the Skotos Strip” falsely states that Lupine visits Martha Murrey’s house. In The Sorcerer’s House, Lupine never visits Martha’s house: while Bax and Martha are inside, the Hound of Horror kills Martha’s next-door neighbor Star Paxton on Star Paxton’s own front lawn (Letter 11, pp. 82–84; Letter 12, p. 91; Letter 23, p. 191), and this sheet’s own Lupine route describes the stop as “a killing in Martha’s street” at “The neighbor of Martha.” State accurately that Lupine strikes next door to Martha Murrey’s house (Star Paxton’s lawn) rather than “visiting Martha Murrey’s house.”",
+          "now": "Mended. Replaced “(with Lupine also visiting Martha Murrey’s house)” with “while Lupine also strikes next door to Martha Murrey’s house,” matching Star Paxton’s murder on her front lawn next door to Martha Murrey’s house in Letter 11 (pp. 83–84), Letter 12 (p. 91), Letter 18 (p. 131), Letter 23 (p. 191), and Letter 41 (p. 285)."
+        }
+      ],
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }
