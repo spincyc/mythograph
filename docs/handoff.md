@@ -17,7 +17,7 @@ The best visual companions to these books that anybody has made: every fact read
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
 3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done**: all 8 books (53 sheets) are at `standard: 3`, independently accepted (`53 of 53`), and published in [data/site.json](../data/site.json).
 4. Second review from cold, of the process, tools, base-map layering, and all 8 published books. **Done** (29 December 2026, by three independent reviewers: `Agnes`, `Balthazar`, `Camille`). Blocking reader, CSS, engine, linter, weak-citation, route-order, and DAG findings repaired; remaining design/polish items are listed below.
-5. Malazan, updated 28 December 2026. The [first reading](algorithm.md#1--read) and registry checks cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. The next step is to write the public records and have other readers check them.
+5. Malazan, updated 29 December 2026. The [first reading](algorithm.md#1--read) and registry checks cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. The public records cite all 782 available units. Independent review of the claims is under way.
 
 ## What each book has
 
@@ -31,7 +31,7 @@ The best visual companions to these books that anybody has made: every fact read
 | Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 5 of 5 accepted | yes |
 | The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 of 5 accepted | yes |
 | The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 45,651 of 45,651 claims judged right; see DAG note below on itinerary edits) | 12 of 12 accepted (9 Tier 1 canonical + 3 Tier 2 speculative) | yes |
-| Malazan, 31 volumes available | 782 units read in 910 assignments, including 393 independent samples and 121 joins. The registry passed for all available books. It records 79,130 entities and 2,881 questions. | old sheets, none judged | no |
+| Malazan, 31 volumes available | 782 units read in 910 assignments, including 393 independent samples and 121 joins. The registry now has 77,552 entities. The sources cover 25,087 scenes and all 2,881 questions. Review continues. | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`.
@@ -42,7 +42,7 @@ The site shows only the books in [data/site.json](../data/site.json). The rest i
 | --- | --- | --- | --- | --- |
 | 1 | Add dedicated reference-only `chart: "land"` base maps for `dracula` and `wuthering-heights` (see Cold Review #2 below) | eyes | 2 maps | both books have reference-only `land` base maps with solo character paths accepted by judges |
 | 2 | Re-verify Solar Cycle `claims` jobs reopened in `$CORPUS` after Stage 6 itinerary wording/chronology repairs (`dag.py status --group solar-cycle`) | careful | ~140 reopened homes | `dag.py status --group solar-cycle` reaches `0 ready` on `3 claims` and `publish/solar-cycle` stamps cleanly |
-| 3 | Write and verify Malazan sources, then choose, draw and judge the sheets | careful, then eyes | 31 available volumes | independently judged claims and accepted sheets |
+| 3 | Finish checking the Malazan sources, then choose, draw and judge the sheets | careful, then eyes | 31 available volumes | independently judged claims and accepted sheets |
 
 ## Open findings from Cold Review #2 (29 December 2026)
 
