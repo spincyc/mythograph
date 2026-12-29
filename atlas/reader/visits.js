@@ -14,18 +14,24 @@
   }
 
   function selectVisit({ book, route, index }) {
-    if (MR.hasFamilyTours?.() && MR.dynamicViewKey()) MR.resetDynamicView({ refit: false });
+    if ((MR.hasFamilyTours?.() || MR.hasBoardTours?.()) && MR.dynamicViewKey()) MR.resetDynamicView({ refit: false });
     MR.routes = [];
     MR.previousName = route.name;
     MR.setBook(book);
     // The dynamic bar replaces the map's journey dock. Open the actual
-    // event or person and select the requested occurrence in its callout.
+    // event, person, or board card and select the requested occurrence in its callout.
     const visit = route.visits?.[index];
-    const { nodes, events } = MR.data.geography;
+    const { nodes, events, archetype, spec } = MR.data.geography;
     const mark = visit && (nodes || events)?.find(entry => entry.name === visit.place);
     if (mark) {
       const target = nodes ? { diagNode: mark.id } : { diagEvent: mark.id };
       return MR.focusDiagramEntry({ ...target, visitId: visit.id });
+    }
+    const boardMark = visit && archetype === "board" && Array.isArray(spec)
+      ? spec.find(entry => entry && entry.id && (entry.title === visit.place || entry.name === visit.place || entry.label === visit.place))
+      : null;
+    if (boardMark) {
+      return MR.focusDiagramEntry({ diagItem: boardMark.id, visitId: visit.id });
     }
     const phone = window.innerWidth <= 720;
     if (phone && !MR.dom.drawer.inert) $("drawerClose").click();
@@ -82,8 +88,9 @@
   // so that the way on and the story are both in view, and foot after it. rest holds the other
   // tours that pass here.
   function tourReadings(hit) {
-    const mark = hit.node || hit.event, out = { top: "", foot: "", rest: "", told: false };
+    const mark = hit.node || hit.event || hit.item, out = { top: "", foot: "", rest: "", told: false };
     if (!mark) return out;
+    const markName = mark.name || mark.title || mark.label;
     for (const book of MR.data.books) for (const route of book.routes) {
       if (!route.visits) continue;
       const linkTo = (other, rel, sign) => {
@@ -92,7 +99,7 @@
         return `<a class="tour-step" rel="${rel}" href="${esc(hash)}" title="${says}" aria-label="${says}">${sign}</a>`;
       };
       route.visits.forEach((visit, i) => {
-        if (visit.place !== mark.name) return;
+        if (visit.place !== markName) return;
         const where = `${esc(route.name)} · ${i + 1} of ${route.visits.length}`;
         if (visit.id === hit.visitId) {
           out.top = `<div class="tour-line"><span>${where}</span>${linkTo(route.visits[i - 1], "prev", "‹")}${linkTo(route.visits[i + 1], "next", "›")}</div>

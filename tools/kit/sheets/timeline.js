@@ -134,7 +134,7 @@ function timelineSheet(groupOrId, sheetOrId, layout = {}) {
   return {
     id,
     map: clean({
-      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
+      version: 1, id, name: layout.name || sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, tier: sheet.tier, former: sheet.former, standard: 3, layout: "dense", preview: [14, 14, 1372, 932],
       companion: layout.companion, geography: "geography.json", places: "places.json", books: Object.keys(books),
     }),
     geography, places: clean({ regions, titles: art?.titles }), books,

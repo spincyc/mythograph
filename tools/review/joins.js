@@ -37,8 +37,8 @@ function keyFaults(labels, { used, table, own = [], kindOf = (k) => k }) {
   for (const all of Map.groupBy(rows, ([, word]) => word.trim().toLowerCase()).values()) {
     const kinds = all.map(([k]) => k), word = all[0][1], sorts = new Set(kinds.map(kindOf));
     if (sorts.size > 1 && !alike(kinds)) { out.push(`“${word}” stands for ${kinds.map((k) => `“${k}”`).join(" and ")}, which are not the same tie`); continue; }
-    // A word that the group gives to one kind only cannot mislead: its sources stand behind it.
-    const given = (k) => sorts.size === 1 && own.some((set) => set?.[k]?.trim().toLowerCase() === word.trim().toLowerCase());
+    // A word that the group gives to one kind (or to alike kinds) cannot mislead: its sources stand behind it.
+    const given = (k) => (sorts.size === 1 || kinds.every((j) => own.some((set) => set?.[j]?.trim().toLowerCase() === word.trim().toLowerCase()))) && own.some((set) => set?.[k]?.trim().toLowerCase() === word.trim().toLowerCase());
     if (kinds.some((k) => given(k) || share(word, `${table(k) || ""} ${k.replaceAll("-", " ")}`))) continue;
     for (const k of kinds) out.push(`“${k}” is called “${word}”, and the table calls it “${table(k) || k}”`);
   }

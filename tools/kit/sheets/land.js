@@ -437,6 +437,9 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   }
   const battles = list(layout.battles).map((b) => { if (b.place && !spot[b.place]) throw Error(`${id}: a battle is set at ${b.place}, which is not on the sheet`); return prove(`The battle ${b.text ? `"${b.text}"` : `at ${b.place || b.at}`}`, b, b.place); });
   const sweeps = list(layout.arrows).map((a) => prove(`The arrow ${a.text ? `"${a.text}"` : `from ${a.points[0]}`}`, a));
+  if (!march && (battles.length || sweeps.length)) {
+    faults.push("Base reference maps cannot bake layout.battles or layout.arrows onto the plate; reserve them for a march or phases sheet.");
+  }
   const arrows = sweeps.map((a) => { const shape = K.arrow(a.points, { tail: 4, neck: 8, head: 19, length: 20, ...a.size }), part = group(P.facet(shape, a.tint || TINTS[1], false), P.pen([...shape, shape[0]], 0.9, { press: [1, 1], curved: false })); marks.push(smooth(a.points, 8)); return part; });
   let widest = 0, perMan = 0;
   const counts = [];
@@ -464,6 +467,9 @@ function landSheet(groupOrId, sheetOrId, layout = {}) {
   }
   scene.push(...arrows);
   const stretchOf = story.from ? between(story.from, story.to) : [];
+  if (stretchOf.length && !march) {
+    faults.push("Base reference maps cannot bake layout.story paths onto the plate; let the reader add character paths dynamically.");
+  }
   if (stretchOf.length) { const { r } = walkOf(story.from), wrong = storyKeyFault(story.key, r, reads.find((b) => b.routes.includes(r)), group_); if (wrong) faults.push(wrong); }
   if (stretchOf.length) { const parts = wayOf(stretchOf); scene.push(trail(parts, story.tint || (layout.night ? NIGHT.trail : TINTS[0]), layout.night ? NIGHT.ground : PAPER)); parts.forEach((l) => marks.push(l.line)); }
   for (const i of insets) { scene.push(inset(i)); solidBoxes.push(i.box); }

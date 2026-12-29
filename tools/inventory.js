@@ -40,15 +40,27 @@ function assignment(world, index) {
 // Prefixes keep a local title from colliding with a reviewed ID.
 function shelfIndex(worlds, useReviewed) {
   const shelves = new Map();
+  const byReviewedTitle = new Map();
+  if (useReviewed) {
+    const titleByWorld = new Map(worlds.map(w => [w.id, w.title]));
+    for (const group of mappings) {
+      for (const m of group.members) {
+        const col = titleByWorld.get(m.world);
+        if (!col) continue;
+        const k = col + "\0" + m.title;
+        if (!byReviewedTitle.has(k)) byReviewedTitle.set(k, group.id);
+      }
+    }
+  }
   for (const w of worlds) {
-    // The reviewed trees have synthetic guide volumes. On a companion
-    // tree or board the volumes are the actual works, as on a map.
-    if (!w.companion && ["genealogy", "diagram"].includes(w.geography?.chart)) continue;
+    // The reviewed trees and speculative Tier 2 analytical sheets have guide volumes, not new shelf books.
+    if (!w.companion && (["genealogy", "diagram"].includes(w.geography?.chart) || w.tier === "speculative")) continue;
     if (!shelves.has(w.title)) shelves.set(w.title, new Map());
     const groups = shelves.get(w.title);
     for (const [i, b] of w.books.entries()) {
       const row = useReviewed && assignment(w, i);
-      const key = row ? "id:" + row.id : "title:" + b.title;
+      const matchedId = row?.id || (useReviewed && byReviewedTitle.get(w.title + "\0" + b.title));
+      const key = matchedId ? "id:" + matchedId : "title:" + b.title;
       if (!groups.has(key)) groups.set(key, { members: [] });
       const group = groups.get(key);
       group.unit = b.unit || "book";
@@ -202,8 +214,8 @@ function localRows(worlds, collections, groups) {
     const collection = byTitle.get(title);
     check(collection && map?.title === title, "Unmapped sheet " + id);
     const group = groups.get(collection.id);
-    const kind = geography.chart === "timeline" ? "timeline" : geography.chart === "genealogy" ? "guide" : "spatial";
-    if (kind === "guide") {
+    const kind = world.tier === "speculative" ? "guide" : geography.chart === "timeline" ? "timeline" : geography.chart === "genealogy" ? "guide" : "spatial";
+    if (kind === "guide" && geography.chart === "genealogy") {
       const source = json(path.posix.join(map.dir, map.geography));
       for (const table of ["nodes", "unions", "edges"]) {
         const field = table === "nodes" ? "status" : "certainty";

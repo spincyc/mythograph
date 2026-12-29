@@ -628,7 +628,8 @@
     const clipped = stripRect && strip.scrollWidth > strip.clientWidth + 4
       ? btns.filter((b) => {
           const r = b.getBoundingClientRect();
-          return r.right > stripRect.right + 2 || r.left < stripRect.left - 2;
+          const vis = Math.min(r.right, stripRect.right) - Math.max(r.left, stripRect.left);
+          return vis < 24;
         }).length
       : 0;
     bar.classList.toggle("has-overflow", clipped > 0);

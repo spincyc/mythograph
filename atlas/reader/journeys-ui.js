@@ -1468,6 +1468,7 @@
         );
       }
       if (s.note) items.push(`<p class="diag-note">${esc(s.note)}</p>`);
+      items.push(claimLinks(s));
     } else if (hit.kind === "tribbon") {
       const rb = hit.ribbon;
       title = rb.label;
@@ -1694,6 +1695,10 @@
       if (MR.data?.geography?.chart === "timeline" && MR.dynamicView) {
         const chosen = pick || tog;
         if (!chosen) return;
+        const matched = MR.mergedCatalog.routes.find((r) => r.name === chosen);
+        if (matched?.visits?.length && matched._books?.[0]) {
+          return MR.selectVisit({ book: matched._books[0], route: matched, index: 0 });
+        }
         const nextActor = MR.dynamicView.actor === chosen ? null : chosen;
         MR.updateDynamicView?.({ actor: nextActor }, { tier: 1 });
         return;

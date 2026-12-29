@@ -105,7 +105,7 @@ function volumePlates(worlds) {
       // Index all mapped stops without copying rendered geometry into each
       // subject. Jump back by sheet, book and route, even for repeated names.
       aid.paths = [];
-      const maps = companions.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart));
+      const maps = companions.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart) && w.tier !== "speculative");
       for (const chart of maps) {
         chart.books.forEach((b, bi) => {
           if (book && b.title !== book) return;

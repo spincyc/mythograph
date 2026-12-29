@@ -670,7 +670,6 @@ function buildVironSpec() {
     author: sheet.author,
     category: sheet.category,
     layout: "urban",
-    companion: "solar-cycle",
     preview: [0, 0, 1400, 960],
     geography: "geography.json",
     land: "land.json",

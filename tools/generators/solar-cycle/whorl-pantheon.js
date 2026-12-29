@@ -347,6 +347,7 @@ function generate(outBase) {
     title: sheet.title,
     author: sheet.author,
     category: sheet.category,
+    ...(sheet.tier ? { tier: sheet.tier } : {}),
     standard: 3,
     layout: "dense",
     preview: [14, 14, 1372, 932],

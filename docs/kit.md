@@ -153,8 +153,7 @@ console.log(built.report);
 | `hub` | For a fan: the person in the middle. Everyone needs a path of ties to them. A fan needs no bands |
 | `join` | `{ "made by": ["creation", "eugenics"] }` gives several kinds of tie one sign and one line in the key. Only kinds that mean nearly the same may share a word: `ALIKE` in `tools/review/joins.js` lists them |
 | `omit` | `{ id: "why this person is not on the sheet" }`, at least three words each. “Not needed here” is no reason |
-| `scope` | `{ houses, people, volumes, why }` cuts one lineage out of a large cast. `why` says which one, and where the others are |
-| `scope` | `{ houses, people, volumes }` cuts one lineage or some volumes out of a large cast. Give the sheet its own `id` and `name` |
+| `scope` | `{ houses, people, volumes, why }` cuts one lineage or some volumes out of a large cast. `why` says which one, and where the others are; give the sheet its own `id` and `name` |
 | `rest`, `focus` | Kinds or link ids to draw at rest, or to keep for focus |
 | `keep` | People to show although no tie at rest holds them |
 | `emblems` | `[{ id, marks }]`, with the id of an emblem in the sources |

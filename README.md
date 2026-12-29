@@ -66,7 +66,7 @@ This section counts all sheets, on the site or not.
 
 The **307 literary and screen collections** contain **793 sheets** with 2,447 named regions and zones. Explore the 290 geographical sheets below, the [163 timelines](docs/chronology.md), or the [77 genealogies and 263 analytical diagrams](docs/representations.md).
 
-The atlas sheets contain **675 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1574 local records, including 723 geographical selections, 460 timeline selections, 117 genealogy guides and 274 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
+The atlas sheets contain **673 distinct selections** across books, parts, seasons and overviews. Counting each appearance on a sheet gives 1574 local records, including 723 geographical selections, 460 timeline selections, 117 genealogy guides and 274 diagram selections. The [14 guided tours](data/tours.json) contain 132 stops. The [40 comparisons](data/comparisons.json) bring together 402 entries.
 
 | Map set | Chart | Selections | Regions | Entries | Groups included | Single locations | SVG sheets |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -157,7 +157,11 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [The Second Apocalypse](data/second-apocalypse/map.json) | Land | 7 | 18 | 188 | 31 | 11 | 621 |
 | [The Solar Cycle · Urth](data/urth/map.json) | Land | 5 | 7 | 52 | 16 | 0 | 180 |
 | [The Solar Cycle · Blue & Green](data/solar-blue-green/map.json) | Land (Twin Worlds) | 3 | 6 | 34 | 10 | 0 | 123 |
+| [The Solar Cycle · House Absolute](data/solar-house-absolute/map.json) | Elevation | 2 | 1 | 10 | 0 | 0 | 36 |
 | [The Solar Cycle · Nessus & the Citadel](data/solar-nessus/map.json) | Urban Survey | 3 | 5 | 25 | 5 | 2 | 93 |
+| [The Solar Cycle · Tzadkiel’s Starship](data/solar-tzadkiel-ship/map.json) | Elevation | 1 | 1 | 13 | 0 | 1 | 45 |
+| [The Solar Cycle · Viron & Lake Limna](data/solar-viron/map.json) | Urban Survey | 5 | 3 | 52 | 13 | 0 | 168 |
+| [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 6 | 52 | 13 | 0 | 177 |
 | [The Solar Cycle · Mainframe’s Nine Gods & Sacred Windows](data/solar-whorl-pantheon/map.json) | Elevation | 1 | 5 | 4 | 0 | 0 | 30 |
 | [The Sun Eater · The Settled Galaxy](data/sun-eater/map.json) | Star Chart | 7 | 24 | 233 | 53 | 112 | 774 |
 | [The Sun Eater · Emesh](data/sun-eater-emesh/map.json) | Land (Planetary) | 1 | 4 | 34 | 9 | 3 | 117 |
@@ -305,10 +309,6 @@ The atlas sheets contain **675 distinct selections** across books, parts, season
 | [The Signal-Man · Down the cutting](data/signal-man/map.json) | Elevation | 1 | 4 | 4 | 0 | 0 | 27 |
 | [The Adventurous Simplicissimus · The book at sea](data/simplicissimus/map.json) | Land | 1 | 3 | 11 | 0 | 0 | 45 |
 | [Snow Crash · One pizza, two couriers](data/snow-crash/map.json) | Urban Survey | 1 | 0 | 12 | 0 | 0 | 39 |
-| [The Solar Cycle · House Absolute](data/solar-house-absolute/map.json) | Elevation | 2 | 1 | 10 | 0 | 0 | 36 |
-| [The Solar Cycle · Tzadkiel’s Starship](data/solar-tzadkiel-ship/map.json) | Elevation | 1 | 1 | 13 | 0 | 1 | 45 |
-| [The Solar Cycle · Viron & Lake Limna](data/solar-viron/map.json) | Urban Survey | 5 | 3 | 52 | 13 | 0 | 168 |
-| [The Solar Cycle · The Whorl](data/solar-whorl/map.json) | Elevation (Cutaway) | 5 | 6 | 52 | 13 | 0 | 177 |
 | [The Sorcerer's House · Baxendale House](data/sorcerers-house/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Sorcerer’s House · Strangers and Kin](data/sorcerers-house-genealogy/map.json) | Elevation | 1 | 0 | 4 | 0 | 0 | 15 |
 | [The Sorcerer’s House · Who Comes Home?](data/sorcerers-house-letters/map.json) | Elevation | 1 | 0 | 6 | 0 | 0 | 21 |

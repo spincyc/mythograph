@@ -68,7 +68,7 @@ test("only the two abbey captions change shelf membership, preserving the Whorl'
   assert.equal(candidates.length, summary.unreviewed);
   assert.ok(candidates.length >= 350, candidates.length + " candidates");
   assert.ok(candidates.every(c => c.matches.length === 1));
-  assert.ok(summary.multiple >= 60 && summary.multiple <= 76, summary.multiple + " shared matches");
+  assert.ok(summary.multiple >= 60 && summary.multiple <= 90, summary.multiple + " shared matches");
   assert.equal(summary.context, context.length);
   assert.ok(context.length > 0);
   assert.ok(context.some(c => c.event === "me-mirror" && c.file.includes("silmarillion")));

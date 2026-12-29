@@ -430,7 +430,7 @@ const destinations = {
   "selves/11": { state: { mode: "panel", panelId: "blue-green-silkhorn" } },
   "archive/1": { date: "Late autumn, apprentice year", eventLocator: "NS1 Ch. 1–3" },
   "archive/2": { date: "Tenth reign year, eve of voyage", eventLocator: "NS4 Ch. 31–38" },
-  "archive/3": { state: { lens: "lens-memory-traps", hypothesis: "narrator-veil", focusId: "ms-house-absolute" } },
+  "archive/3": { state: { lens: "lens-memory-traps", hypothesis: "narrator-veil" } },
   "frames/2": {
     ...onSheet("wizard-knight-timeline", "wk-letter"),
     scope: `${geography("wizard-knight-timeline").calendar} · Primary witness`,
@@ -782,15 +782,42 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
       byId(nodes, "dorcas");
       continue;
     }
+    if (r.id === "solar-cycle.same_entity_forms.1") {
+      // Standard-3 solar-cycle-genealogy keeps 100% canonical bloodlines/adoption/scans;
+      // Severian's time-loop identity as Apu-Punchau stays distinct in sources/solar-cycle/entities.json
+      // and on the Tier 2 solar-new-sun-loops timeline.
+      const srcEntities = require("../sources/solar-cycle/entities.json").entities;
+      byId(nodes, "severian");
+      assert.ok(srcEntities.some(e => e.id === "apu-punchau"), r.id);
+      const loops = geography("solar-new-sun-loops");
+      assert.ok(loops.events.some(e => /Apu-Punchau/i.test(e.name) || /Apu-Punchau/i.test(e.note || "")), r.id);
+      continue;
+    }
     if (r.id === "solar-cycle.same_entity_forms.2") {
       const sev = byId(nodes, "severian");
       assert.ok(sev.forms.some(f => /Eidolon/i.test(f.name)), r.id);
+      continue;
+    }
+    if (r.id === "solar-cycle.disputed_pair.1") {
+      // Divine possession (Kypris -> Hyacinth) stays disputed in sources/solar-cycle/entities.json
+      // and on Tier 2 solar-whorl-pantheon, apart from canonical Tier 1 solar-cycle-genealogy.
+      const srcRels = require("../sources/solar-cycle/entities.json").relationships;
+      assert.ok(srcRels.some(e => e.from_id === "kypris" && e.to_id === "hyacinth" && e.certainty === "disputed"), r.id);
+      assert.ok(!edges.some(e => ((e.from === "kypris" && e.to === "hyacinth") || (e.from === "hyacinth" && e.to === "kypris")) && e.kind === "identity" && e.certainty === "canonical"), r.id);
       continue;
     }
     if (r.id === "solar-cycle.forbidden_merges.9") {
       const marble = byId(nodes, "maytera-marble");
       assert.ok(marble.forms.some(f => f.name === "Molybdenum"), r.id);
       assert.ok(!edges.some(e => e.from === "moly" && e.to === "maytera-marble" && e.kind === "identity"), r.id);
+      continue;
+    }
+    if (r.id === "solar-cycle.forbidden_merges.10") {
+      // Oreb stays a distinct animal/vessel entity in sources/solar-cycle/entities.json and on Tier 2 solar-whorl-pantheon.
+      const src = require("../sources/solar-cycle/entities.json");
+      byId(nodes, "scylla");
+      assert.ok(src.entities.some(e => e.id === "oreb"), r.id);
+      assert.ok(!src.relationships.some(e => ((e.from_id === "scylla" && e.to_id === "oreb") || (e.from_id === "oreb" && e.to_id === "scylla")) && e.kind === "identity"), r.id);
       continue;
     }
     const mapId = id => (r.sheet === "solar-cycle-genealogy" ? (solarNodeAlias[id] ?? id) : id);

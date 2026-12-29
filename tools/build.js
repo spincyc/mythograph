@@ -1678,6 +1678,7 @@ function writeSheet(w, dir, defaults, options = {}) {
   const worldPayload = {
     id: w.id,
     ...(w.companion ? { companion: w.companion } : {}),
+    ...(w.tier ? { tier: w.tier } : {}),
     ...(w.former ? { former: w.former } : {}),
     geography: w.geography,
     land: w.land,
@@ -1728,6 +1729,7 @@ function writeIndexes(data, dir, options = {}) {
       author: w.author,
       category: w.category,
       ...(w.kind ? { kind: w.kind } : {}),
+      ...(w.tier ? { tier: w.tier } : {}),
       chart,
       ...(w.geography?.archetype ? { archetype: w.geography.archetype } : {}),
       ...(styleKey !== chart ? { _styleKey: styleKey } : {}),

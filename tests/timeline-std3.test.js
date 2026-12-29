@@ -93,7 +93,14 @@ test("the key lists what is drawn and nothing else", () => {
   const { dir, group } = sources(), tale = timelineSheet(group, "tale-timeline").geography;
   for (const geo of [solar, tale]) {
     const geom = lay(geo), said = geom.key.flatMap((k) => k.kinds);
-    const drawn = new Set([...geom.events.filter((e) => e._clusterNo === undefined).map((e) => "event:" + e.kind), ...geom.links.filter((l) => l.d).map((l) => "link:" + l.kind), "span", ...(geom.clusters.length ? ["cluster"] : [])]);
+    const drawn = new Set([
+      ...geom.events.filter((e) => e._clusterNo === undefined).map((e) => "event:" + e.kind),
+      ...(geom.events.some((e) => e.tAlt !== undefined) ? ["event:contested"] : []),
+      ...geom.links.filter((l) => l.d).map((l) => "link:" + l.kind),
+      ...(geom.links.some((l) => l.certainty === "disputed") ? ["link:disputed"] : []),
+      "span",
+      ...(geom.clusters.length ? ["cluster"] : []),
+    ]);
     assert.deepEqual([...said].sort(), [...drawn].sort());
     assert.equal(new Set(geom.key.map((k) => k.label)).size, geom.key.length, "no two entries say the same");
   }

@@ -143,17 +143,28 @@ function companionTables(source, timelines, trees, diagrams) {
     "| Collection | Timeline and event count | Genealogy with cards, unions and edges | Analytical diagrams | Other directions |",
     "| --- | --- | --- | --- | --- |",
   ];
-  const byTitle = new Map(timelines.map(w => [w.title, w]));
+  const byTitle = new Map();
+  for (const w of timelines) {
+    if (!byTitle.has(w.title)) byTitle.set(w.title, []);
+    byTitle.get(w.title).push(w);
+  }
   const titles = new Set([...byTitle.keys(), ...trees.map(w => w.title), ...diagrams.map(w => w.title)]);
   for (const title of titles) {
-    const timeline = byTitle.get(title);
+    const tls = byTitle.get(title) || [];
     let when = "—";
-    if (timeline) {
-      const { id, geography: g, books } = timeline;
-      const units = Object.groupBy(books, b => b.unit || "book");
-      const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
-      events.push(row([`[${title}](#${timelineAnchor(timeline)})`, axis(g), selections, g.events.length, g.links?.length ?? 0]));
-      when = `[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`;
+    if (tls.length) {
+      const parts = [];
+      for (const timeline of tls) {
+        const { id, name, geography: g, books } = timeline;
+        const units = Object.groupBy(books, b => b.unit || "book");
+        const selections = Object.entries(units).map(([unit, rows]) => plural(rows.length, unit)).join(", ");
+        const label = tls.length > 1 && timeline.tier === "speculative"
+          ? `${title} · ${name.startsWith(title + " · ") ? name.slice(title.length + 3) : name}`
+          : title;
+        events.push(row([`[${label}](#${timelineAnchor(timeline)})`, axis(g), selections, g.events.length, g.links?.length ?? 0]));
+        parts.push(`[${axis(g)} · ${g.events.length}](../data/${id}/geography.json)`);
+      }
+      when = parts.join(" · ");
     }
     const tree = trees.find(w => w.title === title);
     const family = tree?.geography;
@@ -163,7 +174,7 @@ function companionTables(source, timelines, trees, diagrams) {
     });
     index.push(row([title, when,
       family ? `[${family.nodes.length} / ${family.unions?.length ?? 0} / ${family.edges?.length ?? 0}](../data/${tree.id}/geography.json)` : "—",
-      links.join(" · ") || "—", saved.get(timeline?.id)?.at(-1) ?? "—"]));
+      links.join(" · ") || "—", saved.get(tls[0]?.id)?.at(-1) ?? "—"]));
   }
   return { index: index.join("\n"), events: events.join("\n") };
 }

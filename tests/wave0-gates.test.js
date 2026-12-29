@@ -56,7 +56,7 @@ test("review.js strokes() samples SVG arc (A/a) and smooth Bezier (S/s, T/t) cur
 });
 
 test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catches vertical link risers slicing labels", (t) => {
-  const [scTl] = compile({ ids: ["solar-cycle-timeline"] }).worlds;
+  const [scTl, hypTl] = compile({ ids: ["solar-cycle-timeline", "hyperion-timeline"] }).worlds;
   const scFindings = review(scTl);
   assert.deepEqual(scFindings.filter(f => f.level === "must"), [], "solar-cycle-timeline has zero MUST FIX findings");
   assert.deepEqual(
@@ -82,7 +82,8 @@ test("reviewTimeline() ignores minZoom > 1 zoom-tier false collisions and catche
 
   // Two names in one spot are an overlap, unless one of them is shown only from a closer zoom.
   const crowded = minZoom => {
-    const copy = structuredClone(scTl);
+    const copy = structuredClone(hypTl);
+    delete copy.geography.dynamic;
     const base = copy.geography.events.find(e => (e.minZoom ?? 1) <= 1);
     copy.geography.events.push({ ...structuredClone(base), id: "wave0-zoom-only-detail", name: "Zoom-Only Detail Event", minZoom });
     // The layout would move the two apart, so the test puts the second name back on the first.

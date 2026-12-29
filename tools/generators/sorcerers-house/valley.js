@@ -149,8 +149,8 @@ function buildValley(out) {
     return { name, tint, ...(more.major && { major: true }), ...(more.time && { time: more.time }), note: more.note, stops: visits.map((v) => nameOf.get(v.at)), refs: [...new Set(visits.flatMap((v) => src.refs(v.refs)))], visits: visits.map((v) => ({ id: v.id.replaceAll("_", "-"), place: nameOf.get(v.at), label: v.label, locator: v.locator, note: v.note, refs: src.refs(v.refs), ...(v.links && { links: v.links }) })) };
   };
   const [volume] = sheetBooks(g, ID), routes = [
-    ...sheetTours(g, ID).map((t) => route(t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id) || g.byId.entities.get(s.entity_id); return { ...e, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), id: s.id, label: s.label || e.name, at: STOP[s.id] || e.place_id }; }), { ...t, tour: true })),
     ...volume.routes.map((r) => route(r.name, TINT[r.key], visitsOf(g, sheet, r), r, r.traveler_ids)),
+    ...sheetTours(g, ID).map((t) => route(t.name, TINT[t.id], t.stops.map((s) => { const e = g.byId.events.get(s.event_id) || g.byId.entities.get(s.entity_id); return { ...e, ...(s.note && { note: s.note }), ...(s.refs && { refs: s.refs }), ...(s.locator && { locator: s.locator }), id: s.id, label: s.label || e.name, at: STOP[s.id] || e.place_id }; }), { ...t, tour: true })),
   ];
   const passages = [...legs.values()].map(({ names, ...p }) => ({ ...p, ...(p.break || p.mode === "river" ? { names: [...names] } : {}) }));
   const idle = ways.filter((c) => !used.has(c.id)).map((c) => c.id);

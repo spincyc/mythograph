@@ -109,7 +109,8 @@ test("Krait encounters Horn on Blue before the lander leaves for Green", () => {
   const death = event("solar-cycle", "sc-green-pit-silkhorn");
   assert.ok(pit.t < death.t && death.t < event("solar-cycle", "sc-whorl-darkday").t);
   assert.match(pit.note, /disputed/);
-  assert.equal(death.kind, "death");
+  assert.equal(death.kind, "paradox");
+  assert.equal(death.certainty, "disputed");
   cited(data("solar-cycle-timeline"), pit, /On Blue’s Waters/);
   assert.ok(data("solar-cycle-timeline").links.some(l => l.from === death.id && l.to === "sc-whorl-darkday"));
   const blanko = event("solar-cycle", "sc-blanko-battle");

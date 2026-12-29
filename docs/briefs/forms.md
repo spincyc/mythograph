@@ -89,7 +89,7 @@ All sheets share one grid: **1400 wide, 960 high, origin at the top left**. Keep
 
 ```json
 { "title": "Treasure Island", "limits": "England and the voyage are off the sheet.", "sources": ["https://…"],
-  "routes": [ { "name": "Jim, the first day", "time": "Ch. 13–15, 19", "refs": [0],
+  "routes": [ { "name": "Jim Hawkins", "time": "Ch. 13–34", "refs": [0],
     "stops": ["Off the eastern coast", "Stockade"], "note": "Jim goes ashore with Silver’s men and …" } ] }
 ```
 

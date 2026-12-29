@@ -574,7 +574,6 @@ function generate(outBase) {
     title: sheet.title,
     author: sheet.author,
     category: sheet.category,
-    companion: "solar-cycle",
     layout: "dense",
     preview: [12, 12, 1376, 936],
     geography: "geography.json",

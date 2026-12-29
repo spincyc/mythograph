@@ -148,7 +148,7 @@ test("works known only from notices or records say so and keep their sources", (
 
 test("the map index partitions every spatial record, preserving stop order, sources and breaks", () => {
   const trips = require("../atlas/journeys");
-  const spatial = new Map(worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart))
+  const spatial = new Map(worlds.filter(w => ["land", "stars", "elevation"].includes(w.geography.chart) && w.tier !== "speculative")
     .map(w => [w.id, w]));
   const seen = new Set();
   for (const w of books.filter(w => w.atlas || w.sheet)) {

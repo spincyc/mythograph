@@ -60,5 +60,10 @@ test("Short Sun retains the narrator’s local names and the family Jahlee descr
   assert.equal(edge(solar, "jahlee", "krait").kind, "parent");
   assert.equal(edge(solar, "horn", "krait").kind, "adoptive");
   assert.equal(edge(solar, "silkhorn", "jahlee").kind, "adoptive");
-  assert.equal(edge(solar, "scylla", "oreb").kind, "possession");
+  // Divine possession (Scylla -> Oreb) lives in sources/solar-cycle/entities.json and Tier 2 solar-whorl-pantheon,
+  // keeping Tier 1 solar-cycle-genealogy strictly canonical bloodlines/adoption/scans.
+  const scEntities = require("../sources/solar-cycle/entities.json");
+  assert.ok(scEntities.relationships.some((r) => r.from_id === "scylla" && r.to_id === "oreb" && r.kind === "possession"));
+  const pantheon = require("../data/solar-whorl-pantheon/places.json");
+  assert.ok(Object.keys(pantheon.titles || {}).some((t) => /Oreb/i.test(t)));
 });

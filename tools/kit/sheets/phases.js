@@ -108,7 +108,7 @@ function phasesSheet(groupOrId, sheetOrId, layout = {}) {
   });
 
   for (const m of all) src.refs(m.event.refs);
-  const part = tidy(drawn.part), geography = { chart: "land", survey: true, note: sheet.note, sources: src.list, structures: part.structures, ...(part.lines.length && { lines: part.lines }) };
+  const part = tidy(drawn.part), geography = { chart: "land", survey: true, phases: true, note: sheet.note, sources: src.list, structures: part.structures, ...(part.lines.length && { lines: part.lines }) };
   const places = { settlements, titles: drawn.titles, regions: Object.fromEntries(drawn.frames.map((f) => [f.title, f.box])) };
   const map = clean({ version: 1, standard: 3, id, name: sheet.name, title: sheet.title, author: sheet.author, category: sheet.category, kind: sheet.kind, former: sheet.former, lead: sheet.lead || undefined, layout: "urban", geography: "geography.json", land: "land.json", places: "places.json", passages: "passages.json", books: Object.keys(books) });
   if (group.sheets[sheet.sheet_id]) tagSheet(group, sheet.sheet_id, { geography, places, books: Object.values(books) });

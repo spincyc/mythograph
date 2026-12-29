@@ -675,6 +675,7 @@
 a.tour-step:hover { background: #e8ecdf; }
 @media (max-width: 720px) {
   .tour-step { width: 40px; height: 40px; }
-  #visitEvidence { max-height: 17dvh; }
+  #visitEvidence { max-height: 24dvh; padding-bottom: 10px; }
+  #step { margin-top: 6px; }
   #drawer:not(.collapsed) ~ #dock #visitEvidence { display: none; }
 }

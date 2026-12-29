@@ -32,7 +32,8 @@ The reader’s **Links** view lets you inspect 1634 connections, including 269 j
 | [Between Two Fires](#between-two-fires) | chronicle | 1 book | 35 | 6 |
 | [The Coldfire Trilogy](#coldfire) | chronicle | 5 books | 11 | 6 |
 | [The Dying Earth](#dying-earth) | chronicle | 4 books | 37 | 9 |
-| [The Solar Cycle](#solar-new-sun-loops) | cycle | 3 books | 27 | 9 |
+| [The Solar Cycle](#solar-cycle) | cycle | 12 books | 58 | 18 |
+| [The Solar Cycle · Severian’s Time Loops & Retrograde Returns](#solar-new-sun-loops) | cycle | 3 books | 27 | 9 |
 | [The Sun Eater](#sun-eater) | warp · dilation | 7 books | 50 | 17 |
 | [The Broken Earth](#broken-earth) | warp · narrative | 3 books | 40 | 14 |
 | [Dune](#dune) | chronicle | 6 books | 52 | 23 |

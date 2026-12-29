@@ -609,7 +609,7 @@ function storyRule(ctx) {
     return;
   }
   if (chart !== "land" && chart !== "stars") return;
-  if (g.march) return;
+  if (g.march || g.phases) return;
   const routes = world.books.flatMap(b => b.routes);
   const block = titlePlaque(ctx), books = new Set(world.books.map(b => b.title));
   const roadNames = new Set((world.land?.roads || []).map(r => r.name).filter(Boolean));
@@ -627,10 +627,10 @@ function storyRule(ctx) {
   const bakedOwners = (g.owners || []).filter(o => routeKeys.has(o));
   for (const [name, own] of Object.entries(world.places.titleOwners || {}))
     if (own.some(o => routeKeys.has(o)) && !bakedCaptions.includes(name)) bakedCaptions.push(name);
-  // 3. Baked journey strokes along off-road/off-river stretches of a route on a land map.
+  // 3. Baked journey strokes along off-road/off-river stretches of a route on a land or city map.
   // Match only real segments (excluding P.joined zero-width bridges) running parallel to the leg.
   const bakedRoutes = [];
-  if (chart === "land" && !g.survey) {
+  if (chart === "land") {
     const polyArea = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; };
     const polyPerim = pts => { let l = 0; for (let i = 0; i < pts.length; i++) l += dist(pts[i], pts[(i + 1) % pts.length]); return l; };
     const thin = s => !s.points || s.points.length < 3 || ["pen", "thread"].includes(s.kind) || (2 * polyArea(s.points)) / (polyPerim(s.points) || 1) < 8;
@@ -645,10 +645,12 @@ function storyRule(ctx) {
       }
       return out;
     };
-    const segs = [
-      ...(g.structures || []).filter(thin).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, true)),
-      ...(g.lines || []).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, false)),
-    ];
+    const segs = g.survey
+      ? (g.structures || []).filter(s => ["pen", "thread"].includes(s.kind) && s.points?.length > 1).flatMap(s => realEdges(s.points, true))
+      : [
+          ...(g.structures || []).filter(thin).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, true)),
+          ...(g.lines || []).filter(s => s.points?.length > 1).flatMap(s => realEdges(s.points, false)),
+        ];
     const roads = [...(world.land?.roads || []).map(r => r.points), ...(world.land?.rivers || []).map(r => r.points || r)].filter(p => p?.length > 1);
     const onPermanent = p => roads.some(l => near(p, l, 8));
     const segDist = (px, py, a, b) => {

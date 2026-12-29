@@ -145,33 +145,33 @@ test("focal compositions allow intentional negative space without triggering Bar
 });
 
 test("review audits timeline empty canvas, leader crossings, scale-break collisions, dynamic presets, and ink mode", () => {
-  const [cfTl, wkTl, scTl] = compile({
-    ids: ["coldfire-timeline", "wizard-knight-timeline", "solar-cycle-timeline"],
+  const [cfTl, wkTl, scTl, duneTl, wotTl] = compile({
+    ids: ["coldfire-timeline", "wizard-knight-timeline", "solar-cycle-timeline", "dune-timeline", "wheel-of-time-timeline"],
   }).worlds;
   const cfFindings = review(cfTl);
   assert.deepEqual(cfFindings.filter(f => f.level === "must"), [], "coldfire-timeline has nothing that must be mended");
-  const sparse = structuredClone(scTl);
+  const wkFindings = review(wkTl);
+  assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "wizard-knight-timeline has nothing that must be mended");
+  assert.deepEqual(review(scTl).filter(f => f.level === "must"), [], "standard-3 solar-cycle-timeline has zero MUST FIX findings");
+  const sparse = structuredClone(duneTl);
   sparse.geography.spans = [];
   sparse.geography.tracks = [sparse.geography.tracks[0]];
   sparse.geography.events = sparse.geography.events.slice(0, 4).map(e => ({ ...e, track: sparse.geography.tracks[0].id }));
   sparse.geography.links = [];
   assert.ok(review(sparse).some(f => f.kind === "Empty timeline canvas"), "flags empty resting canvas on sparse timeline");
-  const wkFindings = review(wkTl);
-  assert.deepEqual(wkFindings.filter(f => f.level === "must"), [], "wizard-knight-timeline has nothing that must be mended");
-  const brokenBreak = structuredClone(scTl);
+  const brokenBreak = structuredClone(wotTl);
   for (const ev of brokenBreak.geography.events) delete ev.minZoom;
   brokenBreak.geography.scale.segments[0].weight = 0.02;
   brokenBreak.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenBreak).some(f => f.kind === "Scale-break label collision"));
-  const brokenPreset = structuredClone(scTl);
+  const brokenPreset = structuredClone(duneTl);
   for (const ev of brokenPreset.geography.events) delete ev.minZoom;
   brokenPreset.geography.scale.segments[1].weight = 0.02;
   assert.ok(review(brokenPreset).some(f => f.what.includes("[preset:")), "audits declared dynamic presets");
-  assert.deepEqual(review(scTl).filter(f => f.level === "must"), [], "remediated solar-cycle-timeline has zero MUST FIX findings");
-  const crowdedSc = structuredClone(scTl);
-  for (const ev of crowdedSc.geography.events) delete ev.minZoom;
-  crowdedSc.geography.scale.segments[1].weight = 0.14;
-  assert.ok(review(crowdedSc).some(f => f.kind === "Crossing leader elbows"), "flags crossing leader elbows on crowded timeline");
+  const crowded = structuredClone(duneTl);
+  for (const ev of crowded.geography.events) delete ev.minZoom;
+  crowded.geography.scale.segments[1].weight = 0.14;
+  assert.ok(review(crowded).some(f => f.kind === "Crossing leader elbows"), "flags crossing leader elbows on crowded timeline");
 });
 
 test("review catches templated visit notes, floating blob coastlines, and rectangular biome patches", () => {

@@ -70,12 +70,14 @@ function discoverMaps(specFile = defaultSpec, { stage } = {}) {
     const meta = readJSON(mapFile);
     const lead = meta.lead === undefined ? false : boolean(meta.lead, mapFile + ".lead");
     const companion = Boolean(meta.companion);
+    const speculative = meta.tier === "speculative";
     const group = String(meta.companion || meta.title || entry.name);
-    found.push({ ref: entry.name + "/map.json", id: entry.name, companion, group, lead });
+    found.push({ ref: entry.name + "/map.json", id: entry.name, companion, speculative, group, lead });
   }
   found.sort((a, b) =>
     Number(a.companion) - Number(b.companion)
     || a.group.localeCompare(b.group)
+    || Number(a.speculative) - Number(b.speculative)
     || (a.lead === b.lead ? a.id.localeCompare(b.id) : a.lead ? -1 : 1));
   return found.map((item) => item.ref);
 }
@@ -207,6 +209,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     "lead",
     "companion",
     "kind",
+    "tier",
     "former",
     "standard",
     "geography",
@@ -235,6 +238,8 @@ function compileMap(input, at, owner, engine, options = {}) {
   // One word for the tab and the library card, where the way it is drawn says another.
   const kind = input.kind === undefined ? undefined : string(input.kind, at + ".kind");
   expect(kind === undefined || /^[A-Z][a-z]{2,11}$/.test(kind), at + ".kind", "give one short word with a capital");
+  const tier = input.tier === undefined ? undefined : string(input.tier, at + ".tier");
+  expect(tier === undefined || tier === "canonical" || tier === "speculative", at + ".tier", "expected canonical or speculative");
   // The volumes of the sheet before it was drawn again. Old shared links count positions in this list.
   const former = input.former === undefined ? undefined : list(input.former, at + ".former").map((title, i) => string(title, at + ".former[" + i + "]"));
   // A sheet drawn to a numbered standard opts in to stricter drawing and review.
@@ -282,6 +287,7 @@ function compileMap(input, at, owner, engine, options = {}) {
     category,
     ...(companion ? { companion } : {}),
     ...(kind ? { kind } : {}),
+    ...(tier ? { tier } : {}),
     ...(former ? { former } : {}),
     preview,
     ...shape,

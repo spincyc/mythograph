@@ -902,6 +902,17 @@
         "sorcerers-house-medicine-man-reader-phone-style-parchment-journey-bax-lupine.png": "e07a261fc6d212c5",
         "sorcerers-house-medicine-man-reader-phone-place-mm-mrs-nabers.png": "ae086d2f7543b187"
       }
+    },
+    {
+      "round": 11,
+      "picture": "0d59cf3a49a5ae0b",
+      "words": "82178945a42ffb01",
+      "maker": "coordinator",
+      "judge": "Jules",
+      "read": "Compared all seven files in data/sorcerers-house-medicine-man/ against HEAD (Round 10 words 74b7ba40e83e2006, picture 0d59cf3a49a5ae0b) and sources/sorcerers-house/sheets/sorcerers-house-medicine-man.json. Only book-01.json and passages.json changed; map.json, places.json, land.json, geography.json, and STAGE are byte-identical and the picture hash 0d59cf3a49a5ae0b is unchanged. In book-01.json, the 13 routes were strictly permuted ([4..12, 0..3]) so protagonist Bax (42 stops) leads at routes[0], followed by the 8 solo character routes (Lupine, Doris, Martha, George, Cathy Ruth, The Rivermen, Nicholas, Zwart) and then the 4 thematic tours (What the river brings back, The last fight, A night drive to the lake, Asking about town); all 29 source citations match by multiset, every route’s resolved refs, stops, visits, labels, locators, and notes are identical, and all wordsOf tokens match HEAD with zero text mutations. In passages.json, all 57 passages match HEAD in content with only route-order permutation (including names ordering on the shared Lupine/What the river brings back passage). Confirmed check.js, review.js --all (0 must-fix), and check-sources.js --group sorcerers-house --no-generate (0 errors, 0 warnings).",
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

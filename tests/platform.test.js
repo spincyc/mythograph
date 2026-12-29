@@ -1425,8 +1425,15 @@ test("Genealogy and timeline geometry across collections and companions", () => 
   const solarData = { ...solarGen.worlds[0], assets: solarGen.shared };
   const pWithOv = map.plate(solarData, "relief", { displayOpts: { genealogyOverlays: true } });
   const pNoOv = map.plate(solarData, "relief", { displayOpts: { genealogyOverlays: false } });
-  assert.match(pWithOv.ground, /⊕|✦/, "overlays enabled renders fusion/riding medallions");
   assert.ok(pNoOv.ground.length < pWithOv.ground.length, "genealogyOverlays=false hides Layer 2 ontological edges");
+
+  // Legacy non-standard-3 genealogy with overlay edges still renders fusion/riding medallions
+  const legGen = library({ ids: ["kharkanas-genealogy"], reliefTier: "none" });
+  const legData = { ...legGen.worlds[0], assets: legGen.shared };
+  const legWithOv = map.plate(legData, "relief", { displayOpts: { genealogyOverlays: true } });
+  const legNoOv = map.plate(legData, "relief", { displayOpts: { genealogyOverlays: false } });
+  assert.match(legWithOv.ground, /⊕|✦/, "overlays enabled renders fusion/riding medallions");
+  assert.ok(legNoOv.ground.length < legWithOv.ground.length, "genealogyOverlays=false hides Layer 2 ontological edges on legacy genealogy");
 
   // The key uses plain words unless a book has its own
   const keyOf = (id) => {
@@ -1434,7 +1441,8 @@ test("Genealogy and timeline geometry across collections and companions", () => 
     const p = map.plate({ ...lib.worlds[0], assets: lib.shared }, "relief", { displayOpts: { genealogyOverlays: true } });
     return Object.values(p).filter((v) => typeof v === "string").join("");
   };
-  assert.match(keyOf("solar-cycle-genealogy"), />riding</);
+  assert.match(keyOf("solar-cycle-genealogy"), />made or bred</);
+  assert.match(keyOf("solar-cycle-genealogy"), />copy \/ scan</);
   assert.match(keyOf("elderlings-genealogy"), />possession</);
   assert.doesNotMatch(keyOf("elderlings-genealogy"), />riding</);
   assert.match(keyOf("odyssey-genealogy"), />incest</);

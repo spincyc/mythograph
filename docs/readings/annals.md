@@ -575,7 +575,7 @@ The crossed circle at Calesta’s traps marks a death, yet its only indexed acto
 
 **Try it** · Selecting Senzei should end his trail here with Ciani’s apparition. Selecting Tarrant should show Almea’s image here and continue to the Keeper’s fall.
 
-**Encounters and relationships** · At the Inn of the New Sun, Ciani explains how Jaggonath survives so near the Forest. On her map draw dark manifestations spiralling inward and the Hunter’s servants venturing out for prey. Label both movements as Ciani’s account and leave the hunting range open. [C. S. Friedman · Black Sun Rising, chapter 1, dinner at the Inn of the New Sun · Everand preview](https://www.everand.com/book/770530991/Black-Sun-Rising)
+**Encounters and relationships** · At the Inn of the New Sun, Ciani explains how Jaggonath survives so near the Forest. On her map draw dark manifestations spiralling inward and the Hunter’s servants venturing out for prey. Label both movements as Ciani’s account and leave the hunting range open. C. S. Friedman, Black Sun Rising (DAW Books, 1991), Prologue & Ch. 1 (Inn of the New Sun).
 
 <a id="reading-165"></a>
 ### When True Night Falls
