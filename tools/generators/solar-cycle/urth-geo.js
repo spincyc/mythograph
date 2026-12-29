@@ -981,7 +981,6 @@ function buildScene(spot, coast) {
     vague([kx + 32, ky + 32], 6.8),
     pen([[kx + 18, ky + 56], [kx + kw - 18, ky + 56]], 0.75, { tint: GILT, press: [1, 1], curved: false }),
     vague(spot["western-ocean-beach"], 7.5),
-    vague(spot["world-river-uroboros"], 7.5),
   );
 }
 

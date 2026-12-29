@@ -47,7 +47,7 @@ const SETTLEMENT_LAYOUT = {
   // 2.5x Nessus anchors (7 cleanly spaced sites >= 30u apart; matches solar-cycle.test.js)
   "piteous-gate": { at: [822, 558], offset: [10, -4], minZoom: 1.9 },
   "botanic-gardens": { at: [786, 594], offset: [-10, -4], minZoom: 2.1 },
-  "matachin-tower": { at: [842, 600], offset: [0, -12], minZoom: 2.0 },
+  "matachin-tower": { at: [842, 600], offset: [32, 1], minZoom: 2.0 },
   "citadel-library": { at: [856, 588], offset: [16, -6], minZoom: 2.2 },
   "house-azure": { at: [856, 654], offset: [10, 8], minZoom: 2.1 },
   "western-nessus-inn": { at: [768, 652], offset: [-10, 6], minZoom: 2.2 },

@@ -15,53 +15,64 @@ The best visual companions to these books that anybody has made: every fact read
 
 1. Review the process and the drawings from cold. **Done.**
 2. Repair what the review found. **Done**: the eight stages, the job graph, the sources apart from the drawing, a judge for every note and every picture.
-3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done**: all 8 books (53 sheets) are at `standard: 3`, independently accepted (`53 of 53`), and published in [data/site.json](../data/site.json).
-4. Second review from cold, of the process, tools, base-map layering, and all 8 published books. **Done** (29 December 2026, by three independent reviewers: `Agnes`, `Balthazar`, `Camille`). Blocking reader, CSS, engine, linter, weak-citation, route-order, and DAG findings repaired; remaining design/polish items are listed below.
+3. Take Coldfire, Gene Wolfe (Wizard Knight, Pirate Freedom, Sorcerer’s House, and the 12-volume Solar Cycle), Dracula, Wuthering Heights, and The War of the Worlds through the process. **Done**: all 8 books (**55 sheets**, including new dedicated reference base maps `dracula-map` and `wuthering-heights-map`) are at `standard: 3` and published in [data/site.json](../data/site.json).
+4. Second review from cold, of the process, tools, base-map layering, and all 8 published books, plus follow-up items 1–6. **Done on items 2–6; item 1 paused cleanly at 99.7% (`46,089 / 46,208` Solar Cycle claims judged right) ahead of the per-book guidance refactor** (29 December 2026).
 5. Malazan, paused on 29 December 2026 after the fourth independent review. The [first reading](algorithm.md#1--read), registry checks and independent sampling cover all 31 available volumes. *Upon a Dark of Evil Overlords* remains unavailable. All 782 available units have citations. Readers confirmed 329,676 of 331,442 claims. The remaining 1,766 include proposed corrections that have yet to reach these sources. The coordinator can resume from the private handoff with no outstanding leases.
 
 ## What each book has
 
 | Book | Research | Sheets | On the site |
 | --- | --- | --- | --- |
-| Coldfire, 5 volumes | complete | 9 of 9 accepted | yes |
-| The Wizard Knight, 2 volumes | complete | 7 of 7 accepted | yes |
-| Pirate Freedom | complete | 5 of 5 accepted | yes |
-| The Sorcerer’s House | complete | 5 of 5 accepted | yes |
-| Dracula | complete (29 chapters read; 3,843 of 3,843 claims judged right) | 5 of 5 accepted | yes |
-| Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 5 of 5 accepted | yes |
-| The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 of 5 accepted | yes |
-| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 45,651 of 45,651 claims judged right; see DAG note below on itinerary edits) | 12 of 12 accepted (9 Tier 1 canonical + 3 Tier 2 speculative) | yes |
+| Coldfire, 5 volumes | complete | 9 of 9 accepted (with `character_groups` backfill) | yes |
+| The Wizard Knight, 2 volumes | complete | 7 of 7 accepted (with `character_groups` backfill) | yes |
+| Pirate Freedom | complete | 5 of 5 accepted (with `character_groups` backfill) | yes |
+| The Sorcerer’s House | complete | 5 of 5 accepted (mends + `character_groups` backfill) | yes |
+| Dracula | complete (29 chapters read; 3,843 of 3,843 claims judged right) | 6 of 6 accepted (added reference base map `dracula-map`, `dracula` relabeled `Cutaway`, single-stop `of` on `dracula-whitby`) | yes |
+| Wuthering Heights | complete (34 chapters read; 2,780 of 2,780 claims judged right) | 6 of 6 accepted (added reference base map `wuthering-heights-map`, single-stop `of` on `wuthering-heights-window`) | yes |
+| The War of the Worlds | complete (28 chapters read; 2,318 of 2,318 claims judged right; 2 of 2 look) | 5 of 5 accepted (single-stop `of` on `war-worlds-thunder-child`) | yes |
+| The Solar Cycle, 12 volumes | complete (329 of 329 chapters read; 12 of 12 facts & sample passed; 46,089 of 46,208 claims judged right — 119 open across 15 homes in `$CORPUS` after applying 59 claim corrections, 6 citations, and 8 itinerary order fixes) | 12 sheets (9 Tier 1 canonical + 3 Tier 2 speculative); `solar-cycle-timeline` accepted (`8.00`), 11 sheets regenerated after claim corrections + `urth`/`solar-cycle-epistemic` mends awaiting fresh `--words`/mend verdicts once final 119 claims close | yes |
 | Malazan, 31 volumes available | 782 units read in 910 assignments, including 393 independent samples and 121 joins. The registry now has 77,552 entities. The sources cover 25,087 scenes, 16,965 events and all 2,881 questions. Review continues. | old sheets, none judged | no |
 | Everything else in `data/` | older research | older drawings | no |
 
 The site shows only the books in [data/site.json](../data/site.json). The rest is still here, is checked like the rest, and is built with `BOOKS=all`.
 
-## Next steps, in order
+## Completed in the 29 December 2026 Cold Review #2 follow-up phase
+
+Paused cleanly before starting the per-book guidance refactor. Every item below is committed locally on `main` (unpushed) and verified against `check-sources.js` (0 errors across all 8 published groups), `guide.js --check`, `depth.js --check`, `lint-canon.js` (0 errors), `node --test tests/*.test.js`, corpus `unittest`, and `check_leakage.py --all` (0 leaks):
+
+- **Item 2 — Dedicated reference-only base maps (`dracula-map`, `wuthering-heights-map`):**
+  - Built and registered `dracula-map` (*From the Carpathians to the Thames*, `chart: "land"`, north-up, unbroken solo character paths + `The Council of Six`), independently **accepted in Round 2** by `Arthur` (mean **8.25**); relabeled `dracula` (*The Race for the Sunset*) from `kind: "Map"` to `"Cutaway"` (accepted R3, **8.25**).
+  - Built and registered `wuthering-heights-map` (*Gimmerton and the Moors*, `chart: "land"`, 4-mile parish scale bar, 12 unbroken solo character routes + 2 household groups with canonical `told`), independently **accepted in Round 3** by `Beatrice` (mean **8.25**).
+  - Refreshed `README.md` (`tools/guide.js`) and `research/depth-audit.json` (`tools/depth.js --write`); `44 of 55` sheets currently accepted (all `43 of 43` non-Solar-Cycle sheets + `solar-cycle-timeline`).
+- **Item 3 — Reader, export, linter, and leakage-firewall hardening:**
+  - Added `MR.hasFixedTimelineAxes()` in `atlas/reader/state.js` and hid inert Fit-axes controls on painted engraved-band timelines (`atlas/reader/dynamic-ui.js`, `atlas/reader/journeys-ui.js`).
+  - Forwarded active stop `chosen` (`trips.lit(...)`) into `plateOpts`, `tiledOptions`, and `trips.sheet()` in `atlas/reader/export.js` and `atlas/journeys.js` so partial-stop exports filter single-stop `titleOwners`.
+  - Enforced `sheet.canon_only` against speculative items/hypotheses and caught plain-kind story captions on `land`/`stars` base maps in `tools/review/strict.js` (covered by new `tests/cold-review2-fixes.test.js`).
+  - Extended `$CORPUS/tools/check_leakage.py` to check all extensions in `file_names` (tested in `test_check_leakage.py`).
+- **Item 4 — Single-stop `of` ownership and minor visual/copy mends:**
+  - Added single-stop `of` / `K.belongs` ownership on `dracula-whitby` (accepted R4, **8.25**), `war-worlds-thunder-child` (accepted R5, **8.25**), and `wuthering-heights-window` (accepted R4, **8.00**).
+  - Fixed Stop 5 typo (`"made him to take"` → `"made him take"`) on `sorcerers-house-timeline` (accepted R9 `--words`, `Tamsin`, **8.00**).
+  - Moved `Riverman Inn` resting title and zoomed `Trelawny’s office` / `Police headquarters and jail` offsets on `sorcerers-house-medicine-man` (picture + groups accepted R12–R14, `Ulric` / `Yolanda`, **7.75**).
+  - Removed unmarked SW sea dashed circle (`vague(spot["world-river-uroboros"])`) in `tools/generators/solar-cycle/urth-geo.js`, shifted `Matachin Tower` cleanly outside the eastern Citadel rampart (`offset: [32, 1]`) in `tools/generators/solar-cycle/urth.js`, and fixed `solar-cycle-epistemic`’s 12-book tour bundle title/series (`"The Solar Cycle"` instead of `"Return to the Whorl"`).
+- **Item 5 — `character_groups` backfill across earlier published books:**
+  - Added `members`-backed expandable `character_groups` routes and re-accepted via independent `--words` rounds on `coldfire` (R14 `Ulric`, **8.13**), `wizard-knight-mythgarthr` (R13 `Tamsin`, **7.75**), `pirate-freedom` (R12 `Tamsin`, **8.00**), and `sorcerers-house-medicine-man` (R14 `Yolanda`, **7.75**); updated per-book tests for `members`-backed routes.
+- **Item 6 — Per-sheet and per-group DAG input hashing (`$CORPUS/tools/dag.py`):**
+  - Scoped `draw/{g}/*` `made_from` hashes to sheet-relevant domain files and `publish/{g}` to group-scoped digests of `registry.json` + `site.json` (verified in `test_dag.py`, 31/31 pass).
+- **Item 1 — Solar Cycle claims re-verification (paused cleanly at 313/328 homes done):**
+  - Re-judged reopened homes across all 12 volumes + `uncited` with blind readers (`oswald`, `quentin`, `rosalind`, `pippa`, `soren`, `felix`, `greta`, `hugo`), advancing `3 claims` from `188 done / 140 ready` to **`313 done / 15 ready`** (`46,089 / 46,208` right, `0` wrong-chapter citations, `0` manual hand-fixes).
+  - Applied `59` double-read claim corrections, `6` chapter citations, and `8` manual itinerary ordering/place fixes (`calde/patera-silk`, `calde/maytera-mint`, `exodus/hyacinth`, `exodus/maytera-marble`, `exodus/oreb`) and regenerated all 12 Solar Cycle sheets (`check-sources.js`: 0 errors, 0 warnings; `depth.js`: 12/12 pass; `solar-cycle.test.js`: 9/9 pass).
+
+## Next steps, in order (after the per-book guidance refactor)
 
 | | Step | For | Size | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Add dedicated reference-only `chart: "land"` base maps for `dracula` and `wuthering-heights` (see Cold Review #2 below) | eyes | 2 maps | both books have reference-only `land` base maps with solo character paths accepted by judges |
-| 2 | Re-verify Solar Cycle `claims` jobs reopened in `$CORPUS` after Stage 6 itinerary wording/chronology repairs (`dag.py status --group solar-cycle`) | careful | ~140 reopened homes | `dag.py status --group solar-cycle` reaches `0 ready` on `3 claims` and `publish/solar-cycle` stamps cleanly |
+| 1 | Close the remaining `119` open Solar Cycle claims (`15` homes in `$CORPUS`: `40` named-chapter claims + `79` `uncited` claims) and run final `claims.py apply` | careful | 2 blind judges | `claims.py check --group solar-cycle` prints `CLAIMS CHECK PASSED` (`0` open) |
+| 2 | Regenerate Solar Cycle sheets if #1 edits text, run fresh independent `--words` rounds on the 10 word-changed sheets + visual/mend round on `urth`, and run `dag.py run --group solar-cycle` | eyes | 11 verdicts + 1 DAG run | `check-verdicts.js` prints `55 of 55 sheets accepted.` and `publish/solar-cycle` stamps `done` |
 | 3 | Resume the Malazan research. Review the pending changes, then assign fresh readers to the affected chapters. Leave sheets for a later phase. | careful | 554 of 780 chapter groups still open | All claims pass independent review, with facts and citations checked again. |
 
-## Open findings from Cold Review #2 (29 December 2026)
+## Remaining minor non-blocking follow-ups
 
-Blocking findings from the second cold review were repaired immediately (reference-only base-map layering verified clean across all 9 `land`/`city` base maps; `diagram:board` and `solar-cycle-genealogy` tours enabled; timeline `#roster` tour click fixed; `spans[].locator`/`refs` validated and rendered without empty `refs: []`; `map.json` `tier` propagated for Solar Cycle Tier 1/2 shelf ordering; 390px phone callout overlap, stop-card clipping, and `+N more` off-by-one fixed; `sorcerers-house-medicine-man` reordered to protagonist-first `Bax`; legacy Wikipedia plate/sheet citations removed so all 8 published books pass `depth.js --group`; `strict.js` hardened to check city surveys and `land.js` guarded against non-march baked `story`/`battles`/`arrows`; `dag.py` `publish` gate wired to `choose`, `sample`, and `check-fitness.js`).
-
-Remaining non-blocking / architectural follow-ups logged here:
-
-- **Dedicated reference base maps for `dracula` and `wuthering-heights` (`Camille` B1/B2):** `dracula` (*The Race for the Sunset*, `kind: "Map"`) and `wuthering-heights-moors` (*Four Miles of Moor*, `kind: "Moor"`) were commissioned and drawn as painted narrative `elevation` cutaways/panoramas (requiring 3–7 story captions under `strict.js`) rather than reference-only `chart: "land"` base maps, and `dracula` carries 7 episode/object tours rather than unbroken solo character paths. Both books still need clean reference-only `chart: "land"` geographic base maps (and `dracula`’s chase elevation should drop `kind: "Map"` once a real Europe/Transylvania/Whitby/London base map joins the shelf).
-- **`character_groups` parity on earlier books (`Balthazar`):** Only `solar-cycle` currently populates `character_groups` (`members`-backed expandable group routes); `coldfire`, `wizard-knight`, `pirate-freedom`, and `sorcerers-house` carry solo routes only (`groups = 0`).
-- **`solar-cycle-timeline` Axes UI (`Agnes` F1):** `atlas/render/timeline-layout.js` sets `fitAxes = false` whenever `geo.structures.length > 0`, but `dynamic-ui.js:970` and `journeys-ui.js:303, 1468` check only `!geom?.course`, leaving inert "Fit selection" / "Fit span to axes" controls on painted engraved-band timelines.
-- **Per-sheet DAG granularity (`Agnes` F2):** `dag.py` hashes all `sources/<group>/*.json` into `choose`, every `draw/{g}/*`, and the `notes to judge` cache, so editing one sheet’s itinerary visits marks sibling sheets `unchecked` and re-hashes group claims; `publish/{g}` also hashes shared `sources/registry.json`.
-- **Single-stop `of` caption polish & minor visual mends (`Balthazar`, `Camille`):**
-  - `dracula-whitby`, `war-worlds-thunder-child`, and `wuthering-heights-window` do not yet use single-stop `of` caption/vignette ownership (`"The Demeter, steered in by a dead man"` stays un-dimmed during `"Mina’s run"`; `"HMS Thunder Child comes towards us, 240 feet long"` stays visible at twilight Stop 6).
-  - `solar-cycle-epistemic`: `book-01.json` still labels the 12-book tour bundle as `"title": "Return to the Whorl"`, `"series": "The Book of the Short Sun"`.
-  - `urth`: `estimates["World-River Uroboros"]` draws an unmarked dashed circle in the SW sea; at 296%–413% zoom into Nessus, `"Matachin Tower"` touches Stop 1 pin.
-  - `sorcerers-house-medicine-man`: zoomed `Trelawny’s office` overlaps the Library roof, `Police headquarters and jail` touches the Courthouse spire, and resting title `Riverman Inn` stands ~82u north of its motel strip.
-  - `sorcerers-house-timeline`: Stop 5 typo (`"made him to take"` → `"made him take"`).
-  - `atlas/reader/export.js`: pass active stop `chosen` for single-stop `titleOwners` (`of`) captions during partial-stop SVG export.
-  - Remaining linter gaps (`Agnes` B4/F3): `strict.js` cannot yet detect unowned baked character figures in `structures`, plain-kind story captions without `Ch. N`/`Day N`/`1 ·` prefix, or baked trails lying within 8u of roads; `sheet.canon_only` is not yet enforced in code; `check_leakage.py:390` only tracks `.epub`/`.pdf` in `file_names`.
+- **Remaining linter gaps (`Agnes` B4):** `strict.js` does not yet detect unowned baked character figures in `structures` or baked trails lying within 8u of roads.
 - **Environment note:** `tests/review.test.js` (`preview.py` browser screenshot tests, 2 tests) requires the Python `playwright` package, which is not installed in the sandbox environment.
 
 ## What we learned, and it is easy to forget
