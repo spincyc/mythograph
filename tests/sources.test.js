@@ -214,8 +214,11 @@ test("a step back in time, a full citation list and a few such reasons are hones
   const before = cites();
   c.source("entities", (d) => (d.entities.find((one) => one.id === "damien-vryce").allow = { cites: "He is on nearly every page of the first volume." }));
   assert.deepEqual([before, cites()], [1, 0]);
-  assert.ok(Object.values(S.loadRegistry().groups).length > 0);
-  for (const group of groups) assert.deepEqual(checkSources({ group, generate: false }).errors.filter((e) => /allow|break the rule|share the/.test(e)), [], group);
+  const registry = S.loadRegistry().groups;
+  assert.ok(Object.values(registry).length > 0);
+  for (const [group, entry] of Object.entries(registry)) {
+    assert.deepEqual(checkSources({ group, generate: false, facts: entry.status === "pending" }).errors.filter((e) => /\ballow\b|break the rule|share the/.test(e)), [], group);
+  }
 });
 
 test("a missing book keeps its number and supplies no chapters", (t) => {
