@@ -818,6 +818,43 @@
         "coldfire-timeline-reader-phone.png": "fc6ad05fd318ee19",
         "coldfire-timeline-reader-phone-event-cs-a-key-to-the-basement.png": "99b35da53dae22df"
       }
+    },
+    {
+      "round": 15,
+      "picture": "806ec57d7c2a2028",
+      "words": "47e452f5a33d2aae",
+      "maker": "coldfire-claims-mender",
+      "judge": "elara",
+      "mended": "Visually inspected freshly rendered resting plates in Chronicle (full plate and nw/ne/sw/se quarters), Blueprint, and monochrome Ink, plus zoomed Era 3 crops (480,140,420,380) in all three styles and desktop/phone reader views (including selected event cf-bsr-damien-takes-the-sword), holding them by eye and pixel-by-pixel against Gideon's Round 14 resting plates. Exactly one resting text line changed across the entire plate (bbox x 602–813, y 460–487; tools/changed.py max share 0.00215 in Blueprint, 0.00149 in Chronicle, 0.00184 in Ink—far under the 0.05 mend cap): beneath “Senzei opens himself to the Forest’s power” in Era 3 (Black Sun Rising, Church & Western Realm), the italic date subtitle changed from “Shortly after nightfall, five days out of Jaggonath” to “Shortly after nightfall, five days after leaving Briand”. Across all three stock styles it sits crisp, evenly kerned, and free of overlap with clear vertical spacing above “Senzei drinks” and ~12–15 px right clearance before the Column 3–4 curved divider; every other pixel of the resting plate matches Round 14. Verified all seven revised timeline strings and placeParents updates against the primary Coldfire texts: Black Sun Rising Ch. 14–19 confirms one day from Jaggonath to Briand plus five days and nights hiding from Tarrant in trade-road daes before arriving in Kale at dusk and climbing to the roof after nightfall; When True Night Falls Prologue and Nightborn Ch. 17 confirm Case confronting Casca with the two bound guards after his offering and pronouncing sentence of death (now sequenced cleanly after nb-ian-at-the-altar); Black Sun Rising Ch. 17 confirms Ciani asking about a guise before the guards while Senzei objects that wards should stop a false body; Black Sun Rising Ch. 32 confirms Tarrant shattering his blindfold and ropes with coldfire, living because he saved Damien while the others were spared for questioning, and rising as a white bird with fear on his face; Black Sun Rising Ch. 38 confirms the hunting-pit sword ordeal on a later winter night near midnight under Domina; Crown of Shadows Ch. 31 confirms Tarrant holding the hull under first before snapping and sinking the masts, four days without proper feeding, leaning black monuments, Damien guessing he shifted earth to hide tracks, and grass after two hours; Nightborn Ch. 12 confirms emotion moving the fae, a childhood tormentor’s face forming, and Ian losing sight of the fae after kicking his fire apart while unsure if the figure vanished; and updated placeParents cleanly map the eastern-mountain features to eastern-range and remove inexact parent links for the Stekkis shelter and Raksha hills. check.js, review.js (0 MUST FIX), and check-sources.js --group coldfire (0 errors, 0 warnings) all pass cleanly, with original prose strictly under 12 verbatim words.",
+      "faults": [
+        {
+          "what": "Two mended click-through notes use ASCII straight apostrophes ('Tarrant's' and 'tormentor's') instead of Mythograph's curly typographic apostrophe (’), introducing the sheet's only two 'Straight quotes' warnings in tools/review.js.",
+          "where": "data/coldfire-timeline/geography.json — notes of cf-bsr-black-trail (“Senzei and Ciani read Tarrant’s trail”) and nb-face-in-the-light (“The fae answers a memory”)",
+          "misleads": false
+        },
+        {
+          "what": "The updated date string “A later night, near midnight under Domina” on cf-bsr-damien-takes-the-sword (t=313.19, Gerald Tarrant & Forest) reads smoothly within its own track, but read directly after cf-bsr-sword-in-the-pit (t=313.03, Rakh, East & South, “Near midnight, under a full Domina”) the opening words “A later night” momentarily sound like a separate evening before the note's text clarifies it is the same hunting-pit scene; “Near midnight, under a full Domina” or “The same night, near midnight under Domina” would remove that phrasing friction.",
+          "where": "Column 3 (Black Sun Rising), Gerald Tarrant & Forest track, lod=1 event cf-bsr-damien-takes-the-sword (“Damien takes up Tarrant’s sword”)",
+          "misleads": false
+        },
+        {
+          "what": "Lengthening the resting date subtitle beneath “Senzei opens himself to the Forest’s power” to “Shortly after nightfall, five days after leaving Briand” preserves clean legibility without any collision (~12–15 px right margin remains), though the line now extends noticeably wider to the right than its heading and sits closer to the curved Column 3–4 track divider than neighboring subtitles.",
+          "where": "Column 3 (Black Sun Rising), Church & Western Realm track, resting plate x 602–813, y 460–487 across Chronicle, Blueprint, and Ink",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "coldfire-timeline-parchment.png": "d95e876315b8ffc6",
+        "coldfire-timeline-parchment-nw.png": "6a24b9c525e06c36",
+        "coldfire-timeline-parchment-ne.png": "81c64d0b2bf13795",
+        "coldfire-timeline-parchment-sw.png": "fb38b1e4d1333f32",
+        "coldfire-timeline-parchment-se.png": "00737d04728f6a17",
+        "coldfire-timeline-relief.png": "4e08d32a9dd5671a",
+        "coldfire-timeline-ink.png": "d3c0f33f01031d68"
+      },
+      "changed": 0.00215
     }
   ]
 }

@@ -885,6 +885,23 @@
         "coldfire-reader-phone.png": "71fa871483bc8df9",
         "coldfire-reader-phone-journey-Damien-Vryce.png": "ac66ca008ca31648"
       }
+    },
+    {
+      "round": 19,
+      "picture": "54138146f0f0d5aa",
+      "words": "a038c86e3dfb90d0",
+      "maker": "coldfire-claims-mender",
+      "judge": "fiona",
+      "read": "Inspected the sole wording change in data/coldfire/ since accepted Round 18: the Canopy overlay note in data/coldfire/geography.json (line 215, mirrored in sources/coldfire/sheets/coldfire.json ov-canopy-note and read by tools/generators/coldfire/land.js), updated from 'sealing off the northern earth-fae currents' to 'blocking natural earth-fae currents from crossing' (full note: 'A living wall of fae enclosing the rakhlands along the Worldsend Mountains, the northern shore, and the eastern sea, blocking natural earth-fae currents from crossing.'). Verified against Black Sun Rising Ch. 1 (para 37), Ch. 10 (paras 96-100), Ch. 12 (paras 35, 40-45), Ch. 28 (para 65), Ch. 30 (paras 36-39, 77-78), Ch. 43 (para 141), and Crown of Shadows Ch. 8 (para 45): the Canopy is a wall of living fae ringing the rakhlands through which no natural fae-current or Working passes, while western earth-fae currents bend north into the Forbidden Forest and weakened local earth-fae currents remain inside the rakhlands. The revised note is accurate, clear, original prose (at most two consecutive verbatim words from the primary text), aligned with the sibling Earth-Fae currents overlay and the unchanged resting plate (picture hash 54138146f0f0d5aa), and passes check.js, check-sources.js, and review.js with zero blocking issues.",
+      "faults": [
+        {
+          "what": "For minor completeness, Black Sun Rising Ch. 12 (paras 41 and 43) adds that the Canopy closes on the south through the swamps as well as along the Worldsend, northern shore, and eastern sea, and stops all natural fae-currents and Workings rather than earth-fae currents alone; the overlay note stays focused on the three mapped edges and earth-fae currents to match the sibling Earth-Fae currents overlay, while the Canopy place card in data/coldfire/places.json supplies the fuller detail.",
+          "where": "data/coldfire/geography.json (overlays[id=canopy].note, line 215) and sources/coldfire/sheets/coldfire.json (wording.captions.ov-canopy-note, line 499)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }
