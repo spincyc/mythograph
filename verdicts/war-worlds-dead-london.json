@@ -224,6 +224,28 @@
         "war-worlds-dead-london-reader-phone.png": "adb3246e8a3f05cc",
         "war-worlds-dead-london-reader-phone-journey-Towards-the-voice.png": "2bfaf076354dfd34"
       }
+    },
+    {
+      "round": 4,
+      "picture": "205493ddb30f0835",
+      "words": "09abf58e9a389e4a",
+      "maker": "coordinator",
+      "judge": "verity-reader",
+      "read": "Read both updated visit notes in data/war-worlds-dead-london/book-01.json since accepted Round 3 — “Towards the voice” stop dl-the-voice/primrose-hill (line 88) and “On the hill” stop dl-sunrise/primrose-hill (line 125), both regenerated from sources/war-worlds/chronology.json ev-primrose-hill (line 2725) — updated from “He runs up the hill to be killed, and birds are pecking at the hood. Inside the great earthwork lie the Martians, nearly fifty of them, dead of the smallest things on earth.” to “He marches towards the Martian to die, sees birds at its hood, and runs up the hill. Inside the great earthwork lie nearly fifty Martians, dead of the smallest things on earth.” Held against H. G. Wells’s The War of the Worlds Book II, Ch. 8 (paras 20–25: before dawn he resolves to die and marches recklessly along the road towards the Titan on Primrose Hill, sees a multitude of black birds circling and clustering about its hood, feels his heart bound and runs up the hill in trembling exultation, and finds nearly fifty Martians dead of bacteria inside the great earthwork) and against sources/war-worlds/chronology.json, data/war-worlds-dead-london/places.json, and data/war-worlds-dead-london/geography.json. Both updated notes are factually accurate, cleanly punctuated, keep the resting plate unchanged from accepted Round 3 (205493ddb30f0835), and pass check.js --id war-worlds-dead-london, check-sources.js --group war-worlds, and review.js war-worlds-dead-london --all (0 things to fix).",
+      "faults": [
+        {
+          "what": "The untouched route summary for “On the hill” (“He goes up to be killed.”) reads slightly elliptically right above the tightened stop note dl-sunrise/primrose-hill (“He marches towards the Martian to die, sees birds at its hood, and runs up the hill”), since he has already spotted the birds before running up the hill slope; tightening the route intro to “He marches towards the hill to die” in a future pass would keep route and stop prose fully aligned.",
+          "where": "data/war-worlds-dead-london/book-01.json (route “On the hill”, note on line 104)",
+          "misleads": false
+        },
+        {
+          "what": "Both tours (“Towards the voice” stop dl-the-voice/primrose-hill and “On the hill” stop dl-sunrise/primrose-hill) continue to share identical visit prose from ev-primrose-hill (an existing non-blocking review.js advisory first noted in Round 1).",
+          "where": "data/war-worlds-dead-london/book-01.json (lines 88 and 125)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

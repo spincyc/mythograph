@@ -56,10 +56,10 @@ const NODE_LAYOUT = {
   "anomander-rake": { at: [286, 217], band: 0, house: "high-houses", solid: true, size: 14 },
   "high-house-dark": { at: [478, 217], band: 0, house: "high-houses", solid: true, major: true, size: 13 },
   "silchas-ruin": { at: [650, 217], band: 0, house: "elder-unaligned", size: 12.5 },
-  "high-house-shadow": { at: [828, 217], band: 0, house: "high-houses", solid: true, major: true, size: 13 },
-  "high-house-death": { at: [1006, 217], band: 0, house: "high-houses", solid: true, major: true, size: 13 },
-  "lord-of-death": { at: [1158, 217], band: 0, house: "high-houses", solid: true, size: 13.5 },
-  "korbal-broach": { at: [1304, 217], band: 0, house: "elder-unaligned", size: 12.5 },
+  "high-house-shadow": { at: [814, 217], band: 0, house: "high-houses", solid: true, major: true, size: 13 },
+  "high-house-death": { at: [984, 217], band: 0, house: "high-houses", solid: true, major: true, size: 13 },
+  "lord-of-death": { at: [1124, 217], band: 0, house: "high-houses", solid: true, size: 13.5 },
+  "korbal-broach": { at: [1282, 217], band: 0, house: "elder-unaligned", size: 12.5 },
 
   // Band 2: Row 2 y=344, Row 3 y=436
   tayschrenn: { at: [340, 344], band: 1, house: "imperial-command", size: 13 },

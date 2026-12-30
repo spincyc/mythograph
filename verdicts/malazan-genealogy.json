@@ -380,6 +380,28 @@
         "malazan-genealogy-reader-phone.png": "2702c725e8204e20",
         "malazan-genealogy-reader-phone-journey-Paran--Toc---Silverfox-s-origins.png": "55d67052d024fd1b"
       }
+    },
+    {
+      "round": 6,
+      "picture": "000d650c7131d9ac",
+      "words": "601615ea89e78860",
+      "maker": "coordinator",
+      "judge": "dorothea-judge",
+      "read": "Read every changed string across data/malazan-genealogy/geography.json and four volume tour files (mirrored from sources/malazan/sheets/malazan-genealogy.json and sources/malazan/entities.json) since accepted Round 5 and held each directly against the primary Malazan texts: (1) geography.json houses[0].note (house-teblor-genabackis-note) updated from “Karsa Orlong’s Uryd children Delas Fana, Tonith Agra, and Rant” to “Karsa Orlong’s Uryd daughters Delas Fana and Tonith Agra and half-Teblor son Rant”, verified against The God Is Not Willing Dramatis Personae paras 1, 28–29 (Rant as half-Teblor bastard son; Delas Fana and Tonith Agra as daughters), Prologue paras 20, 34, 42, 80 (Tonith of the Uryd), and Ch. 13 paras 5, 16, 45 (Delas Fana of the Uryd); (2) four added entity locators/sources in geography.json verified directly: Osserc in Return of the Crimson Guard Glossary para 65 (“Champion (Osserc)”), Ganoes Paran in House of Chains Glossary para 134 (“Master of the Deck (Ganoes Paran)”), Tavore in The Bonehunters Dramatis Personae para 3 (“Adjunct Tavore, commander of the Fourteenth Army”), and Karsa Orlong in House of Chains Ch. 21 paras 427–460; (3) vol-08-return-of-the-crimson-guard.json route note updated from “Vorcan and her daughter Taya in Quon Tali” to “Vorcan’s daughter Taya in Quon Tali”, verified against Return of the Crimson Guard Dramatis Personae para 20 and Book I, Ch. 2 paras 520–582 (only Taya operates in Unta in Quon Tali, while Vorcan is mentioned once in para 582 and believed dead by Mallick); (4) vol-09-toll-the-hounds.json route note updated from “Anomander Rake’s sons Nimander and Skintick” to “Anomander Rake’s son Nimander and his cousin Skintick”, verified against Toll the Hounds Ch. 2 paras 113, 159, Ch. 4 para 144, Ch. 6 para 145, Ch. 8 paras 172, 496, Ch. 10 para 304, Ch. 14 paras 200–209, and Ch. 20 paras 20, 34 (repeatedly naming Skintick as Nimander’s cousin, alongside the novel’s dual usage in Ch. 8 para 519 and The Crippled God Ch. 1 para 320); (5) vol-10-dust-of-dreams.json route note updated from “surviving children Korlat and Orfantal” to “surviving daughter Korlat and lost son Orfantal”, verified against Toll the Hounds Ch. 23 paras 502–504 (Orfantal’s death at Kallor’s hand), Dust of Dreams Ch. 18 paras 61–65, 110–119, and The Crippled God Ch. 19 paras 116–205, 277–290, 337 (Korlat survives while Sandalath grieves for lost Orfantal); and (6) vol-14-assail.json route note updated from “Hood’s distant watch” to “the aftermath of Hood’s released grip”, verified directly against Assail Ch. 11 para 260 (Tyvar noting that with Hood’s grip released, guardianship of spirits has changed) and Ch. 11 paras 2, 20–21. Checked remaining sheet files for stale wording (none found), and verified check.js --id malazan-genealogy and review.js malazan-genealogy (0 things to fix).",
+      "faults": [
+        {
+          "what": "In vol-09-toll-the-hounds.json, “Anomander Rake’s son Nimander and his cousin Skintick” has a slightly ambiguous possessive pronoun (“his” could be read as Rake’s cousin rather than Nimander’s cousin), and the phrasing sits in mild tension with the untouched parent edge and visit[0] citing Gothos in Toll the Hounds Ch. 8 para 519 (reflecting the novel’s own dual naming of Skintick as Nimander’s cousin across Ch. 2–20 and as a brother/son in Ch. 8 and The Crippled God Ch. 1). Writing “Nimander’s cousin Skintick” would remove the pronoun ambiguity.",
+          "where": "data/malazan-genealogy/vol-09-toll-the-hounds.json (route note) and sources/malazan/sheets/malazan-genealogy.json (tour-toll-the-hounds-note)",
+          "misleads": false
+        },
+        {
+          "what": "In vol-08-return-of-the-crimson-guard.json, while the updated route note accurately places only Taya in Quon Tali, the untouched Vorcan stop card (visit[0], inherited from the cross-book vorcan->taya edge note) still mentions Vorcan putting Taya in chains under a Return of the Crimson Guard Book I, Ch. 2 locator even though that reunion occurs later in Orb Sceptre Throne Ch. 21.",
+          "where": "data/malazan-genealogy/vol-08-return-of-the-crimson-guard.json (route visits[0], Vorcan)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

@@ -155,6 +155,28 @@
         "dracula-map-reader-phone-journey-Quincey-Morris.png": "25c43d2019f39b0f",
         "dracula-map-reader-phone-place-Castle-Dracula.png": "aae2d4f60901a3aa"
       }
+    },
+    {
+      "round": 3,
+      "picture": "1973424a2c168376",
+      "words": "81de9b7a85df1fba",
+      "maker": "coordinator",
+      "judge": "verity-reader",
+      "read": "Read all three wording updates in data/dracula-map/book-01.json (mirrored from sources/dracula/sheets/dracula-map.json) since accepted Round 2: (1) limits updated from “departure out of Exeter and Munich on 1 May to the sunset intercept below Castle Dracula on 6 November” to “departure from Munich on 1 May through the 6 November sunset intercept below Castle Dracula to his closing Note seven years later”; (2) The Council of Six stop “Vigil at Varna” (dr-council-pursuit/varna, Ch. 25) updated to “Waiting at Hotel Odessus for the Czarina Catherine, the hunters learn by Lloyd’s telegram that it entered Galatz, and Mina supplies the 6:30 a.m. train time.”; and (3) stop “Three-hour delay at Bucharest” (dr-council-pursuit/bucharest, Ch. 26) updated to “Already three hours behind schedule at Bucharest on 29 October, the hunters press on toward Galatz while Van Helsing induces and Seward records Mina’s hypnotic trances on the train.” Held every changed phrase against Bram Stoker’s Dracula (Ch. 1 para 4: leaving Munich on 1 May at 8:35 p.m.; Ch. 25 paras 31, 42, 58–64: Hotel Odessus, Rufus Smith’s 28 October Lloyd’s telegram reporting the Czarina Catherine entering Galatz, and Mina supplying the 6:30 a.m. train time; Ch. 26 paras 2–3, 9–18: Dr. Seward’s diary recording Mina’s trances on the Varna–Galatz train three hours late at Bucharest while Van Helsing induces and questions her; Ch. 27 paras 52–75: 6 November sunset intercept below Castle Dracula; Closing Note paras 1–6: Jonathan Harker’s Note seven years later) and against sources/dracula/chronology.json, sources/dracula/itineraries.json, and sources/dracula/sheets/dracula-map.json. All three updated strings are factually accurate, cleanly punctuated with curly apostrophes in data/dracula-map/book-01.json, and pass check.js, check-sources.js, and review.js (0 things to fix, 0 to look at).",
+      "faults": [
+        {
+          "what": "In sources/dracula/sheets/dracula-map.json, the two newly updated tour stop notes use straight ASCII apostrophes (“Lloyd's” and “Mina's”), whereas the regenerated sheet data/dracula-map/book-01.json normalizes both cleanly to curly apostrophes (“Lloyd’s” and “Mina’s”).",
+          "where": "sources/dracula/sheets/dracula-map.json (dr-council-pursuit/varna and dr-council-pursuit/bucharest)",
+          "misleads": false
+        },
+        {
+          "what": "An untouched sibling stop on Mina Harker’s solo route (“Using criminal psychology and train tables, Mina identifies Dracula’s retreat to Galatz and times the 6:30 a.m. train”) reads slightly compressed beside the updated Council of Six stop, since Rufus Smith’s Lloyd’s telegram first broke the news of the ship entering Galatz before Mina’s Lombroso analysis explained his homeward retreat pattern; tightening “identifies” to “explains” in a future pass would align both stops tightly.",
+          "where": "data/dracula-map/book-01.json (route “Mina Harker”, stop mina/varna-lombroso)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

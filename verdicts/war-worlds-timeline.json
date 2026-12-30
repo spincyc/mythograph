@@ -530,6 +530,49 @@
         "war-worlds-timeline-reader-phone.png": "74c6f5b90c0b7c95",
         "war-worlds-timeline-reader-phone-event-ev-cylinder-opens.png": "baf38e820ee1d9cc"
       }
+    },
+    {
+      "round": 6,
+      "picture": "fab028d5f6c16732",
+      "words": "8aa0a1861b892fad",
+      "maker": "coordinator",
+      "judge": "verity-reader",
+      "read": "Read both wording updates in data/war-worlds-timeline/book-01.json (mirrored from sources/war-worlds/sheets/war-worlds-timeline.json) since accepted Round 5, together with their corresponding Tier-0 timeline event cards in data/war-worlds-timeline/geography.json and sources/war-worlds/chronology.json: (1) Night after night stop tl-nights/primrose-hill (“The fourth Friday, at dawn: He marches towards the Martian to die, sees birds at its hood, and runs up the hill. Inside the great earthwork lie nearly fifty Martians, dead of the smallest things on earth.”) held against H. G. Wells’s The War of the Worlds Book II, Ch. 8 (paras 20–25); and (2) The brother, in the same days stop tl-brother/barnet-crossing (“Monday: He knocks one robber down and has two more upon him when Miss Elphinstone stops the chaise, runs back and fires her revolver. Then they must force a way across the road by which all London is leaving.”) held against Book I, Ch. 16 (paras 11–21, 78–81). Both updated tour stop notes in data/war-worlds-timeline/book-01.json match the primary text accurately. However, the two matching Tier-0 milestone event records in sources/war-worlds/chronology.json (ev-primrose-hill and ev-barnet-crossing) were left unamended, so data/war-worlds-timeline/geography.json still serves both uncorrected false notes directly on the resting timeline’s clickable milestone cards, contradicting both the novel and the sheet’s own updated tours.",
+      "faults": [
+        {
+          "what": "The Tier-0 milestone event card ev-barnet-crossing (“Across the road at Barnet”) in data/war-worlds-timeline/geography.json still retains the uncorrected false wording “when Miss Elphinstone turns the chaise and fires her revolver”, contradicting both Book I, Ch. 16 (paras 15–18, where she pulls up the chaise, leaves Mrs. Elphinstone struggling with the pony, and runs back on foot with the revolver) and the newly updated tour stop tl-brother/barnet-crossing in data/war-worlds-timeline/book-01.json. Update ev-barnet-crossing in sources/war-worlds/chronology.json to “stops the chaise, runs back and fires her revolver” and regenerate war-worlds-timeline.",
+          "where": "data/war-worlds-timeline/geography.json (events[id=ev-barnet-crossing].note) and sources/war-worlds/chronology.json (events[id=ev-barnet-crossing].note)",
+          "misleads": true
+        },
+        {
+          "what": "The major Tier-0 milestone event card ev-primrose-hill (“The redoubt on Primrose Hill”) in data/war-worlds-timeline/geography.json still retains the uncorrected false wording “He runs up the hill to be killed, and birds are pecking at the hood”, contradicting both Book II, Ch. 8 (paras 21–22, where he marches along the road towards the Martian intending to die, then sees black birds circling its hood and runs up the hill in exultation) and the newly updated tour stop tl-nights/primrose-hill in data/war-worlds-timeline/book-01.json. Update ev-primrose-hill in sources/war-worlds/chronology.json to match the corrected sequence and regenerate war-worlds-timeline.",
+          "where": "data/war-worlds-timeline/geography.json (events[id=ev-primrose-hill].note) and sources/war-worlds/chronology.json (events[id=ev-primrose-hill].note)",
+          "misleads": true
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 7,
+      "picture": "fab028d5f6c16732",
+      "words": "5f304d007075b1f5",
+      "maker": "coordinator",
+      "judge": "verity-reader",
+      "read": "Verified both amended Tier-0 milestone event notes in data/war-worlds-timeline/geography.json (regenerated from sources/war-worlds/chronology.json) alongside the matching tour stops in data/war-worlds-timeline/book-01.json (mirrored from sources/war-worlds/sheets/war-worlds-timeline.json): (1) ev-barnet-crossing (geography.json line 1006, matching tl-brother/barnet-crossing in book-01.json line 246) now reads “He knocks one robber down and has two more upon him when Miss Elphinstone stops the chaise, runs back and fires her revolver. Then they must force a way across the road by which all London is leaving.” — held against H. G. Wells’s The War of the Worlds Book I, Ch. 16 (paras 11–21, 78–81: she pulls up the chaise, leaves Mrs. Elphinstone with the pony, and runs back on foot to fire at six yards); and (2) ev-primrose-hill (geography.json line 1804, matching tl-nights/primrose-hill in book-01.json line 193) now reads “He marches towards the Martian to die, sees birds at its hood, and runs up the hill. Inside the great earthwork lie nearly fifty Martians, dead of the smallest things on earth.” — held against Book II, Ch. 8 (paras 20–25: marching along the road to die, seeing black birds circling the hood, running up the hill in exultation, and finding nearly fifty dead Martians inside the earthwork). Zero stale copies remain anywhere in data/war-worlds-timeline/ or sources/war-worlds/, punctuation is clean, the resting plate hash is unchanged from accepted Round 5 (fab028d5f6c16732), and check.js --id war-worlds-timeline and check-sources.js --group war-worlds pass cleanly.",
+      "answered": [
+        {
+          "fault": "The Tier-0 milestone event card ev-barnet-crossing (“Across the road at Barnet”) in data/war-worlds-timeline/geography.json still retains the uncorrected false wording “when Miss Elphinstone turns the chaise and fires her revolver”, contradicting both Book I, Ch. 16 (paras 15–18, where she pulls up the chaise, leaves Mrs. Elphinstone struggling with the pony, and runs back on foot with the revolver) and the newly updated tour stop tl-brother/barnet-crossing in data/war-worlds-timeline/book-01.json. Update ev-barnet-crossing in sources/war-worlds/chronology.json to “stops the chaise, runs back and fires her revolver” and regenerate war-worlds-timeline.",
+          "now": "Resolved. Updated in sources/war-worlds/chronology.json (line 1590) and regenerated in data/war-worlds-timeline/geography.json (line 1006): ev-barnet-crossing now reads “when Miss Elphinstone stops the chaise, runs back and fires her revolver”, matching Book I, Ch. 16 (paras 15–18) and book-01.json stop tl-brother/barnet-crossing."
+        },
+        {
+          "fault": "The major Tier-0 milestone event card ev-primrose-hill (“The redoubt on Primrose Hill”) in data/war-worlds-timeline/geography.json still retains the uncorrected false wording “He runs up the hill to be killed, and birds are pecking at the hood”, contradicting both Book II, Ch. 8 (paras 21–22, where he marches along the road towards the Martian intending to die, then sees black birds circling its hood and runs up the hill in exultation) and the newly updated tour stop tl-nights/primrose-hill in data/war-worlds-timeline/book-01.json. Update ev-primrose-hill in sources/war-worlds/chronology.json to match the corrected sequence and regenerate war-worlds-timeline.",
+          "now": "Resolved. Updated in sources/war-worlds/chronology.json (line 2725) and regenerated in data/war-worlds-timeline/geography.json (line 1804): ev-primrose-hill now reads “He marches towards the Martian to die, sees birds at its hood, and runs up the hill. Inside the great earthwork lie nearly fifty Martians, dead of the smallest things on earth.”, matching Book II, Ch. 8 (paras 20–25) and book-01.json stop tl-nights/primrose-hill."
+        }
+      ],
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

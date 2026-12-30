@@ -149,6 +149,64 @@
         "malazan-relics-reader-phone.png": "c0ed9c75a9de9b8e",
         "malazan-relics-reader-phone-journey-Chance--Paran-s-sword.png": "05d3b1f35adbab68"
       }
+    },
+    {
+      "round": 3,
+      "picture": "5f585393a07a2f6e",
+      "words": "2eaef243ef376195",
+      "maker": "coordinator",
+      "judge": "florence-judge",
+      "read": "Read all 20 changed strings across data/malazan-relics/book-01-gardens-of-the-moon.json (v-gm-chance-0), book-02-memories-of-ice.json (route-mi-dragnipur), book-03-house-of-chains.json (v-hc-karsa-2, v-hc-karsa-4, v-hc-karsa-5, v-hc-kal-1, v-hc-dry-9), book-04-the-bonehunters.json (v-bh-kal-8, v-bh-kal-10, route-bh-dryjhna, v-bh-dry-11), book-06-stonewielder.json (v-sw-oss-3, v-sw-kis-6), book-07-dust-of-dreams.json (route-dd-tool, v-dd-tool-5), book-08-the-crippled-god.json (route-cg-tavore, v-cg-tav-9, v-cg-tav-card, v-cg-kal-12), and book-10-kellanveds-reach.json (v-kr-flint-13), mirrored in sources/malazan/sheets/malazan-relics.json, and cross-checked against data/malazan-relics/geography.json and sources/malazan/structures.json. Held every changed string directly against the primary texts: (1) Gardens of the Moon Ch. 9 (¶120–124, Paran recounting Chance’s purchase in Pale); (2) Memories of Ice Prologue (¶196–198, Draconus forging Dragnipur since All Darkness); (3) House of Chains Ch. 1 (¶74), Ch. 2 (¶485–499, collapsing warehouse floor and bloodwood sword), Ch. 3 (¶279, 287, 365–376, grounded raider galley breaking apart), Ch. 4 (¶22–44, 79–106, 210–219, ambush outside Ehrlitan, arrest/detention in the city, sword hidden under rubbish in an Ehrlitan alley), Ch. 9 (¶3, 19–52, trading diamonds for a brace of two black Wickan long-knives), Ch. 7 (¶182–197) & Deadhouse Gates Ch. 16 (¶256–278, Felisin calling on Leoman for the Book of Dryjhna), and Ch. 25 (¶52–54, 439–440, Sha’ik entrusting the book to Mathok); (4) The Bonehunters Ch. 21 (¶16–25, Mathok secretly guarding the book during the Y’Ghatan campaign before Felisin Younger refuses it) and Ch. 23 (¶857–878, Apsalar avenging Kalam on Pearl whose grip on the Otataral knife blocks his warren; ¶1074–1078, Shadowthrone handing the knives to his wraiths at the Deadhouse front door); (5) Stonewielder Ch. 1 (¶374, 384, Greymane bulling through Best’s bodyguard and holding him over a privy hole before running down the wharf pursued) and Ch. 9 (¶66–67, 110–119, Army of Light patrol in the Chaos realm near the Whorl); (6) Dust of Dreams Ch. 10 (¶78–79, collecting fur-wrapped flint sword in Hetan’s yurt), Ch. 12 (¶237–256, Tool forcing Bakal’s knife into his own chest; ¶336, Barahn throwing the sword into a fire of dung and Tool’s furs and clothing), and Ch. 15 (¶593, reborn T’lan Imass reclaiming the blade); (7) The Crippled God Ch. 18 (¶26–51, Minala flinging a belted brace holding Kalam’s long-knives at the Deadhouse) and Ch. 24 (¶63–72, 89–94, 135, 1616–1634, Tavore plunging her Otataral sword into earth atop the boulder-ringed hill in Kolanse, bleeding copper light and summoning the Otataral Dragon); (8) Kellanved’s Reach Ch. 2 (¶6, 42) and Ch. 3 (¶145, 158–167, brown flint spear-point kept in Kellanved’s vest). Nineteen of the twenty strings are factually accurate, but route-dd-tool in book-07-dust-of-dreams.json introduces a factual falsehood about Onos T’oolan’s death.",
+      "faults": [
+        {
+          "what": "The updated route note for Tool’s flint sword among the Barghast says “after his murder, the Barahn fail to break it in the pyre”, which is factually false. In Dust of Dreams Ch. 12 (¶237–256), Onos T’oolan is not murdered: to save his hundred Senan warriors from Maral Eb’s approaching Barahn army, Tool calls over a horrified Bakal, overrides Bakal’s refusal (“Warleader! I will not—”), grabs Bakal’s wrist and hand (dislocating Bakal’s elbow as Bakal tries to pull away), and drives the dagger into his own chest (“He drove the dagger into his chest”, ¶251). Replace “after his murder” with “after his death” or “after he sacrifices himself” (matching the accurate sibling notes “After Onos falls” and “After Tool dies”).",
+          "where": "data/malazan-relics/book-07-dust-of-dreams.json (route Tool’s flint sword among the Barghast, line 15) and sources/malazan/sheets/malazan-relics.json (wording.captions.route-dd-tool)",
+          "misleads": true
+        },
+        {
+          "what": "Two updated Dryjhna visit notes state facts whose primary attestation sits in an earlier book than their single listed locator: v-hc-dry-9 (“Sha’ik Reborn takes hold of the Book of Dryjhna from Leoman in Raraku”) lists only House of Chains, Ch. 7 (where Sha’ik Reborn already has the book in her lap and Leoman is absent), whereas Felisin’s demand “I shall have the Book now, Leoman” occurs in Deadhouse Gates, Ch. 16 (¶278, cited alongside HoC Ch. 7 in sources/malazan/structures.json); likewise, v-bh-dry-11 (“Entrusted with the book by Sha’ik in Raraku…”) lists only The Bonehunters, Ch. 21, whereas Sha’ik entrusting the book to Mathok is attested in House of Chains, Ch. 25 (¶52–54), and the untouched board card in geography.json (.spec[255]) still notes only that the book changes hands out of sight from the altar.",
+          "where": "data/malazan-relics/book-03-house-of-chains.json (v-hc-dry-9), data/malazan-relics/book-04-the-bonehunters.json (v-bh-dry-11), and data/malazan-relics/geography.json (.spec[255])",
+          "misleads": false
+        },
+        {
+          "what": "Untouched sibling copy on Kiska’s staff still uses broader theatre/actor phrasing beside the newly tightened visit note v-sw-kis-6 (“Army of Light patrol in the Chaos realm near the Whorl”): route-sw-kiska still summarizes the arc as “across Korel”, and the board node card in geography.json (.spec[238], The escort) still refers to “the strangers’ demand”.",
+          "where": "data/malazan-relics/book-06-stonewielder.json (route Kiska’s staff) and data/malazan-relics/geography.json (.spec[238])",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 4,
+      "picture": "5f585393a07a2f6e",
+      "words": "730cab5aea9d72cb",
+      "maker": "coordinator",
+      "judge": "florence-judge",
+      "read": "Re-read the updated route note for Tool’s flint sword among the Barghast in data/malazan-relics/book-07-dust-of-dreams.json (mirrored in sources/malazan/sheets/malazan-relics.json, wording.captions.route-dd-tool) and verified via git diff HEAD that all other nineteen wording updates from Round 3 remain unchanged and accurate. Held the revised route note (“Onos collects his flint sword in Hetan’s yurt; after he sacrifices himself, the Barahn fail to break it in the pyre, and the reborn First Sword reclaims it.”) directly against Dust of Dreams Ch. 10 (¶78–79, collecting the fur-bound flint sword in Hetan’s yurt), Ch. 12 (¶237–256, Tool forcing Bakal’s knife into his own chest to spare his Senan warriors from Maral Eb’s Barahn ambush; ¶336, Barahn warriors failing to break the sword and casting it into a fire of dung and Tool’s furs and clothing), and Ch. 15 (¶593, reborn T’lan Imass reclaiming the fire-annealed flint sword beside the pyre). Confirmed clean curly apostrophes, consistency with sibling visit notes and geography.json, and clean single-sheet check.js and review.js runs (0 things to fix, 1 pre-existing resting type-size advisory to look at).",
+      "answered": [
+        {
+          "fault": "The updated route note for Tool’s flint sword among the Barghast says “after his murder, the Barahn fail to break it in the pyre”, which is factually false. In Dust of Dreams Ch. 12 (¶237–256), Onos T’oolan is not murdered: to save his hundred Senan warriors from Maral Eb’s approaching Barahn army, Tool calls over a horrified Bakal, overrides Bakal’s refusal (“Warleader! I will not—”), grabs Bakal’s wrist and hand (dislocating Bakal’s elbow as Bakal tries to pull away), and drives the dagger into his own chest (“He drove the dagger into his chest”, ¶251). Replace “after his murder” with “after his death” or “after he sacrifices himself” (matching the accurate sibling notes “After Onos falls” and “After Tool dies”).",
+          "now": "Fixed. Updated in sources/malazan/sheets/malazan-relics.json (route-dd-tool) and regenerated in data/malazan-relics/book-07-dust-of-dreams.json to read “Onos collects his flint sword in Hetan’s yurt; after he sacrifices himself, the Barahn fail to break it in the pyre, and the reborn First Sword reclaims it.” Matches Dust of Dreams Ch. 10 (¶78–79), Ch. 12 (¶237–256, 336), and Ch. 15 (¶593) and aligns cleanly with sibling notes."
+        },
+        {
+          "fault": "Two updated Dryjhna visit notes state facts whose primary attestation sits in an earlier book than their single listed locator: v-hc-dry-9 (“Sha’ik Reborn takes hold of the Book of Dryjhna from Leoman in Raraku”) lists only House of Chains, Ch. 7 (where Sha’ik Reborn already has the book in her lap and Leoman is absent), whereas Felisin’s demand “I shall have the Book now, Leoman” occurs in Deadhouse Gates, Ch. 16 (¶278, cited alongside HoC Ch. 7 in sources/malazan/structures.json); likewise, v-bh-dry-11 (“Entrusted with the book by Sha’ik in Raraku…”) lists only The Bonehunters, Ch. 21, whereas Sha’ik entrusting the book to Mathok is attested in House of Chains, Ch. 25 (¶52–54), and the untouched board card in geography.json (.spec[255]) still notes only that the book changes hands out of sight from the altar.",
+          "now": "Unchanged; remains a minor non-misleading locator-coverage and board-card alignment note."
+        },
+        {
+          "fault": "Untouched sibling copy on Kiska’s staff still uses broader theatre/actor phrasing beside the newly tightened visit note v-sw-kis-6 (“Army of Light patrol in the Chaos realm near the Whorl”): route-sw-kiska still summarizes the arc as “across Korel”, and the board node card in geography.json (.spec[238], The escort) still refers to “the strangers’ demand”.",
+          "now": "Unchanged; remains a minor non-misleading phrasing-polish item on untouched sibling copy."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Minor locator-coverage and untouched sibling-copy polish notes remain from Round 3: v-hc-dry-9 cites only House of Chains, Ch. 7 (without Deadhouse Gates, Ch. 16 ¶278) and v-bh-dry-11 cites only The Bonehunters, Ch. 21 (without House of Chains, Ch. 25 ¶52–54, while geography.json .spec[255] still says the transfer is out of sight); on Kiska’s staff, untouched route-sw-kiska (“across Korel”) and geography.json .spec[238] (“the strangers’ demand”) retain broader phrasing beside v-sw-kis-6.",
+          "where": "data/malazan-relics/book-03-house-of-chains.json (v-hc-dry-9), book-04-the-bonehunters.json (v-bh-dry-11), book-06-stonewielder.json (route Kiska’s staff), and geography.json (.spec[238], .spec[255])",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

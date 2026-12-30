@@ -312,6 +312,28 @@
         "malazan-letheras-reader-phone.png": "33ef87c765374ad3",
         "malazan-letheras-reader-phone-journey-Tehol-Beddict.png": "224c9f83863b2802"
       }
+    },
+    {
+      "round": 6,
+      "picture": "1feac3c26668532b",
+      "words": "3a36909a89706a2b",
+      "maker": "coordinator",
+      "judge": "evelyn-judge",
+      "read": "Verified all five wording updates across data/malazan-letheras/book-01.json, book-02.json, and geography.json (all mirrored identically from sources/malazan/sheets/malazan-letheras.json) since accepted Round 5: (1) Midnight Tides group “House Sengar & Edur Occupiers” (grp-sengar-mt) updated to “Rhulad, Trull, and Fear Sengar and Hannan Mosag cross Principal Bridge over Main Canal to seize the Eternal Domicile and claim the throne, while Udinaas breaks away.”; (2) Reaper’s Gale group “Tehol & Bugg’s Household” (grp-tehol-rg) updated to “Tehol Beddict, Bugg, Janath Anar, and Ublala Pung operate across canals, under-river tunnels, and rooftops against the Patriotists before Janath and Tehol are captured and later freed during Letheras’s fall.”; (3) Reaper’s Gale group “House Sengar & Edur Occupiers” (grp-sengar-rg) updated to “Emperor Rhulad, Hannan Mosag, and Bruthen Trana occupy the imperial palace and arena as Edur rule fractures from within, while the exiled Trull Sengar returns only at Letheras’s fall.”; (4) Reaper’s Gale group “Fourteenth Army in Letheras” (grp-14th-rg) updated to “Fiddler, Cuttle, and Keneb’s marines slip through a wall tunnel to rooftops opposite the Eternal Domicile, where Quick Ben joins them as Tavore enters through the open west gate to end Edur rule.”; and (5) overlay “edur-occupation-assault” (ov-edur-note) updated to “Tiste Edur landing at the main piers and entry through the open West Gate in Midnight Tides, paired with the Fourteenth Army’s wall-tunnel infiltration and move on the Eternal Domicile alongside Karsa’s Imperial Arena duel in Reaper’s Gale.” Held every changed clause against Steven Erikson’s Midnight Tides (Ch. 24 paras 109, 155, 182–195, 205–211, 217, 241–271, 272–309; Ch. 25 paras 237–238, 253–265, 306–340: Edur landing unopposed at the main piers, entering the open, unguarded West Gate, crossing Principal Bridge over Main Canal after Moroch Nevath’s stand to enter the Eternal Domicile while the Wyval-driven Udinaas breaks away from Uruth’s household toward the Azath) and Reaper’s Gale (Dramatis Personae para 30; Ch. 1 paras 325–335; Ch. 3 paras 60–63, 79, 85–98; Ch. 7 paras 278–307, 341–347; Ch. 9 paras 414–416, 517, 579–625; Ch. 11 paras 56–123, 478–483; Ch. 18 paras 357–443, 470, 521; Ch. 20 paras 7–45, 671–696, 767–773; Ch. 24 paras 88, 114, 354–385, 532–534, 654–688, 691–735, 754–755, 891–964, 1101–1163, 1190–1297, 1302–1381, 1439–1492; Epilogue paras 85–107: Bugg’s under-river vaults and rescue of Janath from the submerged domed chambers, the household’s rooftop and canal plotting, Tanal Yathvanar’s capture of Janath and Tehol and their rescue by Brys and Bugg during Letheras’s fall; Rhulad, Hannan Mosag, and Bruthen Trana inside the fracturing palace/arena administration while Shorn, exiled Trull returns only at the fall; Fiddler, Cuttle, and Keneb’s marines slipping through the wall tunnel after the Seguleh clears its guardhouse, Keneb seizing and holding the open West Gate for Tavore’s entry while Fiddler and Cuttle’s marines take the gutted building roof opposite the Eternal Domicile where Quick Ben and Hedge join them; and Karsa Orlong’s Imperial Arena duel killing Rhulad). Cross-checked all sibling stops, places, and overlays across data/malazan-letheras/ and sources/malazan/sheets/malazan-letheras.json; no stale contradicting notes remain, curly apostrophes are uniform, and single-sheet check.js and review.js pass with 0 things to fix.",
+      "faults": [
+        {
+          "what": "Capitalization of “open west gate” in book-02.json (“Fourteenth Army in Letheras”) is lowercase, whereas the paired overlay in geography.json and the group’s stops array title-case “West Gate”; noting that Keneb’s marines seized and opened the gate from within (rather than finding it unguarded as in Midnight Tides) would also sharpen the contrast slightly.",
+          "where": "data/malazan-letheras/book-02.json (route “Fourteenth Army in Letheras”) and sources/malazan/sheets/malazan-letheras.json (grp-14th-rg)",
+          "misleads": false
+        },
+        {
+          "what": "In book-01.json (“House Sengar & Edur Occupiers”), “Rhulad, Trull, and Fear Sengar and Hannan Mosag” repeats “and” closely; phrasing such as “Rhulad, Trull, and Fear Sengar, along with Hannan Mosag,” would smooth the cadence without altering meaning.",
+          "where": "data/malazan-letheras/book-01.json (route “House Sengar & Edur Occupiers”) and sources/malazan/sheets/malazan-letheras.json (grp-sengar-mt)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

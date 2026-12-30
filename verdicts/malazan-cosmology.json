@@ -122,6 +122,86 @@
         "malazan-cosmology-reader-phone.png": "c456e008e0a187ba",
         "malazan-cosmology-reader-phone-journey-Warrens-at-Pale-and-Darujhistan.png": "2816ee26607109a0"
       }
+    },
+    {
+      "round": 3,
+      "picture": "9d5c79ac396fe30c",
+      "words": "4658807ff42ae1e7",
+      "maker": "Malazan-Step1-Mend",
+      "judge": "clarissa-judge",
+      "mended": "Mended two on-plate subtitles (Azathanai -> 'Unwritten laws on sanctity and liberty'; Hold of the Azath -> 'Errant’s deadly shelter for tyrants; Barrow') and six visit labels/notes across book-01, book-02, book-03, and book-11. Held every changed claim against primary texts via search_book.py --group malazan (Gardens of the Moon Ch. 2 & 4; Deadhouse Gates Ch. 3, 9, 11 & 12; Memories of Ice Ch. 25; Midnight Tides Ch. 1 & 2; Orb Sceptre Throne Ch. 1; Forge of Darkness Ch. 4, 7 & 17; Fall of Light Ch. 5) and visually compared fresh Parchment, Relief, Ink, NW, and NE PNGs against Round 2 shots-r2 (0.19% max plate diff; 0 review.js MUST FIX). Found a misleading attribution introduced in book-03.json (mi/tellann) where renaming the label to 'The Mhybe dreams of Tellann' leaves the unchanged 'She meant to restore her mother’s youth...' note attributing Silverfox’s actions and thoughts to the Mhybe.",
+      "faults": [
+        {
+          "what": "In book-03.json (visit mi/tellann, Memories of Ice, Ch. 25), changing the label from 'Silverfox recalls her dreamed Tellann' to 'The Mhybe dreams of Tellann' without updating the pronoun-led note ('She meant to restore her mother’s youth in a world dreamed with K’rul and Kruppe. She had gathered spirits to become gods and heal the Imass. She believes the courage of the people around her has undone those plans.') makes 'The Mhybe' the sole named antecedent for 'She', falsely attributing Silverfox’s internal monologue and acts (Memories of Ice, Ch. 25 ¶116–134) to her mother the Mhybe.",
+          "where": "data/malazan-cosmology/book-03.json (visit mi/tellann, Tellann)",
+          "misleads": true
+        },
+        {
+          "what": "On the plate, updating Azathanai’s subtitle to 'Unwritten laws on sanctity and liberty' wraps 'liberty' onto a lone second line (breaking the single-line subtitle rhythm of the other 42 cards, though well clear of card borders with zero clipping), and in book-11.json (fd/vitr) the updated 8-word label 'Maker’s and the Wardens’ views of the Vitr' cites only Forge of Darkness Ch. 4 and Ch. 7 while Maker’s statement comes from Orb Sceptre Throne Ch. 1 (and geography.json’s sea-of-vitr card note still keeps the older phrasing 'In the Wardens’ account T’riss insists it destroys what it touches').",
+          "where": "PRIMORDIAL LAW AND VITR (Azathanai card across Parchment, Relief, and Ink), data/malazan-cosmology/book-11.json (fd/vitr), and data/malazan-cosmology/geography.json (sea-of-vitr note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source",
+      "pictures": {
+        "malazan-cosmology-parchment.png": "4ccd47fc72c12965",
+        "malazan-cosmology-parchment-nw.png": "5b4e0680d68698fa",
+        "malazan-cosmology-parchment-ne.png": "e9aeee0db2f872df",
+        "malazan-cosmology-parchment-sw.png": "d7b22b5f1a669bbd",
+        "malazan-cosmology-parchment-se.png": "1a869291ee66f23e",
+        "malazan-cosmology-relief.png": "a120d30fd5292cbb",
+        "malazan-cosmology-ink.png": "fc840d3ff690a102"
+      },
+      "changed": 0.00395
+    },
+    {
+      "round": 4,
+      "picture": "9d5c79ac396fe30c",
+      "words": "42c3a85eda75f824",
+      "maker": "Malazan-Step1-Mend",
+      "judge": "clarissa-judge",
+      "mended": "Updated book-03.json visit mi/tellann label from 'The Mhybe dreams of Tellann' to 'Silverfox recalls the dreamed Tellann', restoring Silverfox as the explicit named antecedent for the Memories of Ice Ch. 25 ¶116–134 note alongside the previously verified on-plate subtitle mends (Azathanai and Hold of the Azath) and book-01/02/11 fixes. Verified book-03.json against Memories of Ice Ch. 25 ¶116–134 via search_book.py --group malazan and visually confirmed fresh Round 4 Parchment, Relief, and Ink plates against Round 2 shots-r2 (0.40% max diff across all plate/quarter PNGs, 0.19% full plates; 0 review.js MUST FIX).",
+      "answered": [
+        {
+          "fault": "In book-03.json (visit mi/tellann, Memories of Ice, Ch. 25), changing the label from 'Silverfox recalls her dreamed Tellann' to 'The Mhybe dreams of Tellann' without updating the pronoun-led note ('She meant to restore her mother’s youth in a world dreamed with K’rul and Kruppe. She had gathered spirits to become gods and heal the Imass. She believes the courage of the people around her has undone those plans.') makes 'The Mhybe' the sole named antecedent for 'She', falsely attributing Silverfox’s internal monologue and acts (Memories of Ice, Ch. 25 ¶116–134) to her mother the Mhybe.",
+          "now": "Fixed. data/malazan-cosmology/book-03.json (mi/tellann) now reads 'Silverfox recalls the dreamed Tellann', restoring Silverfox as the clear subject of 'She meant to restore her mother’s youth...' in agreement with Memories of Ice Ch. 25 ¶116–134."
+        },
+        {
+          "fault": "On the plate, updating Azathanai’s subtitle to 'Unwritten laws on sanctity and liberty' wraps 'liberty' onto a lone second line (breaking the single-line subtitle rhythm of the other 42 cards, though well clear of card borders with zero clipping), and in book-11.json (fd/vitr) the updated 8-word label 'Maker’s and the Wardens’ views of the Vitr' cites only Forge of Darkness Ch. 4 and Ch. 7 while Maker’s statement comes from Orb Sceptre Throne Ch. 1 (and geography.json’s sea-of-vitr card note still keeps the older phrasing 'In the Wardens’ account T’riss insists it destroys what it touches').",
+          "now": "Left unchanged as non-misleading polish; Azathanai remains crisp and unclipped inside its 76-unit box across Parchment, Relief, and Ink, and Maker’s and the Wardens’ views of the Vitr remain factually attested."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Azathanai’s subtitle 'Unwritten laws on sanctity and liberty' wraps 'liberty' onto a centered lone second line (well clear of card borders with zero clipping), and book-11.json (fd/vitr) uses an 8-word label citing only Forge of Darkness Ch. 4 and Ch. 7 while Maker’s remark appears in Orb Sceptre Throne Ch. 1 (with geography.json’s sea-of-vitr note still using 'In the Wardens’ account T’riss insists it destroys what it touches').",
+          "where": "PRIMORDIAL LAW AND VITR (Azathanai card across Parchment, Relief, and Ink), data/malazan-cosmology/book-11.json (fd/vitr), and data/malazan-cosmology/geography.json (sea-of-vitr note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "malazan-cosmology-parchment.png": "4ccd47fc72c12965",
+        "malazan-cosmology-parchment-nw.png": "5b4e0680d68698fa",
+        "malazan-cosmology-parchment-ne.png": "e9aeee0db2f872df",
+        "malazan-cosmology-parchment-sw.png": "d7b22b5f1a669bbd",
+        "malazan-cosmology-parchment-se.png": "1a869291ee66f23e",
+        "malazan-cosmology-relief.png": "a120d30fd5292cbb",
+        "malazan-cosmology-ink.png": "fc840d3ff690a102"
+      },
+      "changed": 0.00395
+    },
+    {
+      "round": 5,
+      "picture": "9d5c79ac396fe30c",
+      "words": "b5220df3ff98d965",
+      "maker": "Malazan-Step1-Mend",
+      "judge": "clarissa-judge",
+      "read": "Verified the 1-line label update in data/malazan-cosmology/book-03.json (visit mi/tellann: 'Silverfox recalls the dreamed Tellann' -> 'Silverfox mourns her Imass dreamworld') alongside its unchanged note against Memories of Ice, Ch. 25 ¶116–134 via search_book.py --group malazan. Matches Silverfox’s tearful mourning over the dreamworld fashioned with K’rul and Kruppe to heal the T’lan Imass and restore her mother’s youth without calling that dreamworld Tellann, preserves Silverfox as the antecedent of 'She', leaves the accepted Round 4 picture hash unchanged (9d5c79ac396fe30c), and passes review.js with 0 MUST FIX.",
+      "faults": [],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

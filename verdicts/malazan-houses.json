@@ -167,6 +167,38 @@
         "malazan-houses-reader-phone.png": "58cf00498bedea05",
         "malazan-houses-reader-phone-journey-Elder-oaths-and-broken-shields.png": "e62c5a49c430b44b"
       }
+    },
+    {
+      "round": 3,
+      "picture": "67fb5e610204a57b",
+      "words": "7dd8861b9520dc2b",
+      "maker": "Malazan-Step1-Mend",
+      "judge": "clarissa-judge",
+      "mended": "Mended Korbal Broach’s on-plate epithet to 'Necromancer who collects blood' (widening card w 109->162 and shifting high-house-shadow, high-house-death, and lord-of-death slightly left), refined the SE 'Other houses of the Deck' callout to distinguish High House Life and High House War from the linked Azath Houses, and tightened wording and citations across book-01..05, book-08, book-09, and dynamic era notes. Held every changed claim against primary texts via search_book.py --group malazan (Fall of Light Ch. 9 & 16; Deadhouse Landing DP & Ch. 4; Gardens of the Moon Ch. 6, 11, 15, 21 & Glossary; Deadhouse Gates Ch. 23; Memories of Ice Ch. 6, 13, 18 & 25; The Bonehunters Glossary; Return of the Crimson Guard Book III Ch. 2–4; Blood and Bone Ch. 15; Assail Ch. 1, 4, 11 & 14) and visually compared fresh Parchment, Relief, Ink, NE, and SE PNGs against Round 2 shots-r2 (1.07% max plate diff; 0 review.js MUST FIX).",
+      "faults": [
+        {
+          "what": "Shifting Hood left to accommodate Korbal Broach’s widened card introduces an angled diagonal upper exit segment on the dashed red Hood — Dassem Ultor edge (previously orthogonal) and slightly tightens horizontal clearance on High House Death ← Hood — Korbal Broach, though all cards, glyphs, and edges remain crisp with zero overlap.",
+          "where": "Band 1–2 NE quarter (Hood, Korbal Broach, High House Death, Dassem Ultor) across Parchment, Relief, and monochrome Ink",
+          "misleads": false
+        },
+        {
+          "what": "In book-09.json (Assail), Iron Bars’s visit note combines his boarding of a Letherii vessel (Assail, Ch. 4) with gathering survivors on the gravel strand (Assail, Ch. 11) while the visit locator cites only Assail, Ch. 11.",
+          "where": "data/malazan-houses/book-09.json (Iron Bars visit locator)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "malazan-houses-parchment.png": "624f7265b6a54e7a",
+        "malazan-houses-parchment-nw.png": "c7d01a1de3e0f884",
+        "malazan-houses-parchment-ne.png": "101e8b8668ae778b",
+        "malazan-houses-parchment-sw.png": "8fb61050e7e28dec",
+        "malazan-houses-parchment-se.png": "76b1a7c2e06607f1",
+        "malazan-houses-relief.png": "2e8f43e1b4cefb94",
+        "malazan-houses-ink.png": "16e05920467a8584"
+      },
+      "changed": 0.03286
     }
   ]
 }

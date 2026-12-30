@@ -283,6 +283,28 @@
         "malazan-li-heng-reader-phone-overlays-protectorate-wards.png": "c5843e8a05a38f05",
         "malazan-li-heng-reader-phone-overlays-crimson-guard-siege.png": "0fc920984586f08e"
       }
+    },
+    {
+      "round": 5,
+      "picture": "c830e1c698efcb2a",
+      "words": "5c93b58ea5abf9fb",
+      "maker": "coordinator",
+      "judge": "florence-judge",
+      "read": "Read all 10 changed strings across data/malazan-li-heng/book-01.json (5 route notes: Dorin Rav, Rheena, Smoky, Ullara, Shalmanat), book-02.json (route Smoky), book-03.json (limits and routes Sunny and Shaky), and geography.json (overlay protectorate-wards note), mirrored in sources/malazan/sheets/malazan-li-heng.json, and checked sibling notes and places.json for consistency. Held every changed string directly against the primary texts: (1) Dorin Rav against Dancer’s Lament Ch. 9 (¶87–125), Ch. 10 (¶44–50, covering for Wu’s breakout from Pung’s cellar cell), Ch. 11 (¶112–174, fighting Pung’s thugs in the warehouse as Wu’s tunnel trap collapses the floor), and Ch. 21 (¶107–201, escaping Ho’s cell with Wu and searching Ho’s catacomb library, laboratory, and twin-cells); (2) Rheena against Dancer’s Lament Ch. 3 (¶1–28), Ch. 4 (¶47–67, Outer Round night-time market streets and Tran’s leather works), Ch. 5 (¶1, 20–58, downriver barge ambush), Ch. 21 (¶14, running territory from Pung’s old quarters), and Ch. 22 (¶1, left in charge in Li Heng); (3) Smoky against Dancer’s Lament Ch. 2 (¶1–37, confronting Dassem at Hood’s Mausoleum with Silk and Koroll), Ch. 6 (¶49–58, wounded defending the besieged South Wall tower), and Ch. 18 (¶160, 175–195, 239–264, climbing to the High Tower viewing terrace during the Kanese assault); (4) Ullara against Dancer’s Lament Ch. 1 (¶115–138, 233–239), Ch. 6 (¶99–132, sheltering and nursing the wounded Dorin), and Ch. 21 (¶56–69, Caravanserai district); (5) Shalmanat against Dancer’s Lament Ch. 1 (¶191), Ch. 2, Ch. 18, and Ch. 22 (¶24–68, exiling Wu and Dorin via the river tunnel rather than fleeing); (6) Kellanved’s Reach Smoky against Kellanved’s Reach Ch. 19 (¶67–80, Cawnese riverboats commandeered to carry Malazan and Napan troops upriver) and Ch. 20 (¶1–17, 49–56, 178–195, 200–216); (7) Return of the Crimson Guard limits, Sunny, and Shaky against Book I Ch. 3 (¶358–366, Sunny covering Hurl as she blows the warehouse wall breach with a cracker; ¶378–451, downriver launch escape with Shaky relieving Sunny at the oars while Silk steers for the north bank, then through the brick sewer tunnel and Ryllandaras head to the City Temple) and Book II Ch. 3 (¶244–279, Shaky watching Talian siege lines from the westernmost North Wall tower) and Ch. 4 (¶674); (8) protectorate-wards overlay note against Return of the Crimson Guard Book I Ch. 3 (¶447, no Warren entry/exit at the City Temple) and Book II Ch. 4 (¶78–80, 698, multilayered containment wards in the limestone vault beneath the City Temple) plus Dancer’s Lament Ch. 3 (¶99–137), Ch. 7 (¶217–240), Ch. 9 (¶17–24), and Ch. 21 (¶154–167, separate catacomb stretches for Pung’s diggers and Ho’s private precincts). All 10 updated strings are factually accurate, clean, properly punctuated, and pass check.js and review.js (0 to fix, 0 to look at).",
+      "faults": [
+        {
+          "what": "Untouched sibling strings still retain slightly looser earlier phrasing beside the tightened notes: the Dorin & Wu group note still says “raiding Ho’s catacombs” (beside Dorin Rav’s “escapes and searches Ho’s catacombs with Wu”), Storo Matash’s route and squad group note still say “beneath the Idryn sewers” / “beneath the sewers” (beside limits’ “through the sewers”), and the route display name remains “Smoky” while the updated notes and primary texts spell “Smokey”.",
+          "where": "data/malazan-li-heng/book-01.json (character_groups[0], route name Smoky), book-02.json (route name Smoky), and book-03.json (route Storo Matash and character_groups[0])",
+          "misleads": false
+        },
+        {
+          "what": "The updated protectorate-wards overlay note narrows ward coverage to the City Temple and its under-vaults and separates Pung’s diggers from Ho’s precincts, while the untouched overlay features on the same layer still carry a “Temple wards” polygon label over the western Inner Round beside “Mage ward ring” around Palace Circle.",
+          "where": "data/malazan-li-heng/geography.json (overlays[0] protectorate-wards)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

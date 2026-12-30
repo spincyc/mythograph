@@ -189,6 +189,55 @@
         "malazan-moons-spawn-reader-phone.png": "965df008edd0dd74",
         "malazan-moons-spawn-reader-phone-journey-Endest-Silann.png": "25c9eed0d39a8236"
       }
+    },
+    {
+      "round": 4,
+      "picture": "8cf933fc5d65fd72",
+      "words": "cd1daa4f61ad57b2",
+      "maker": "coordinator",
+      "judge": "florence-judge",
+      "read": "Read all 9 changed strings across data/malazan-moons-spawn/book-01.json (limits and routes Endest Silann and Feral), book-03.json (route Quick Ben), book-05.json (limits and routes Antsy, Orchid, and Cull Heel), and geography.json (overlay moons-spawn-pale-siege note), mirrored in sources/malazan/sheets/malazan-moons-spawn.json, and checked sibling notes and places.json for consistency. Held every changed string directly against the primary texts: (1) Forge of the High Mage limits, Endest Silann, and Feral against Ch. 5 (¶207–212, stone plinth and basalt halls), Ch. 8 (¶225–251, chair in a darkened room, empty adapted reception hall, narrow way to the exterior watch-post ledge, Anomandaris dispatching Endest west), and Epilogue (¶1–34, Feral returning with Endest from investigating the western K’Chain Che’Malle nest, striding past him through the dark antechamber into the side-chamber, warning Anomander of the Malazans’ arcane meddling); (2) Quick Ben against Memories of Ice Ch. 25 (¶1422–1454, identifying Twist and Hedge among the sarcophagi, placing a pebble on the floor in front of the dais, returning to the throne room’s arched entrance to leave by portal); (3) Siege of Pale overlay note against Gardens of the Moon Ch. 2 (¶210, 222–235, High Mages battering Moon’s Spawn’s basalt face until cliffs shear off and it withdraws south toward the Tahlyn Mountains); (4) Orb Sceptre Throne limits, Antsy, Orchid, and Cull Heel against Ch. 11 (¶346–348, Torbal Loat’s complex and the prisoners’ narrow cell), Ch. 13 (¶3–45, Torbal Loat’s guards marching Antsy, Corien, and Orchid out of the narrow cell and relocating all three to captive living quarters; ¶108–113, all three escaping from those captive quarters during the alarm), Ch. 15 (¶40, 72, 101–102, Malazan camp off the high assembly chamber, sea-well, curving black stairs, metal-inlaid stone doors, and Cull Heel flanked by two covered-shield guards), and Ch. 16 (¶180, 200–248, 256, 296–361, chiselling the threshold under the stone doors, Orchid leading Antsy to the hidden garden, sheltering behind the thick pillar with Corien, Heels reinforcing the marine cordon, Orchid pushing open the stone doors and touching/entering the floor barrier to open the Path). Eight of the nine strings are accurate, but the updated Orchid route note in book-05.json is factually wrong on her escape and contradicts Antsy’s updated note in the same file.",
+      "faults": [
+        {
+          "what": "The updated Orchid route note states “Orchid escapes the narrow cell”, which is factually incorrect and directly contradicts Antsy’s updated route note in the same file (“Moved from the prisoners’ narrow cell to captive quarters, Antsy escapes…”). In Orb Sceptre Throne Ch. 13 (¶3–45, 108–113), Torbal Loat’s detachment marches Orchid, Antsy, and Corien out of the narrow cell and relocates all three to separate captive living quarters (with a side room for Orchid), from which they later escape together during the alarm. In addition, the closing clause “push open the doors and barrier” slightly conflates pushing open the stone doors (Ch. 16 ¶325–326) with kneeling to touch and pass through the liquid-like floor barrier inside the shrine to open the Path (Ch. 16 ¶350–361).",
+          "where": "data/malazan-moons-spawn/book-05.json (route Orchid, line 111) and sources/malazan/sheets/malazan-moons-spawn.json (wording.captions.rt-ost-orchid)",
+          "misleads": true
+        },
+        {
+          "what": "Minor wording polish across untouched sibling strings: Feral’s updated route note hyphenates “side-chamber” while Anomander Rake’s route note and places.json write “side chamber”; Corien’s untouched route note still opens with “Corien leaves the prisoners’ narrow cell” without mentioning the move to captive quarters (aligning it with Antsy and Orchid would read more consistently).",
+          "where": "data/malazan-moons-spawn/book-01.json (routes Feral vs. Anomander Rake), places.json, and book-05.json (route Corien)",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "source"
+    },
+    {
+      "round": 5,
+      "picture": "8cf933fc5d65fd72",
+      "words": "d09a7c5d9b2213ff",
+      "maker": "coordinator",
+      "judge": "florence-judge",
+      "read": "Re-read the updated Orchid route note in data/malazan-moons-spawn/book-05.json (mirrored in sources/malazan/sheets/malazan-moons-spawn.json, wording.captions.rt-ost-orchid) and verified via git diff HEAD that all other eight wording updates from Round 4 remain unchanged and accurate. Held the revised Orchid route note (“Moved from the prisoners’ narrow cell to captive quarters, Orchid escapes, leads Antsy from the doors to a hidden garden, later shelters with Corien behind the thick pillar, and answers Morn’s call to open the stone doors and pass the shrine barrier.”) directly against Orb Sceptre Throne Ch. 11 (¶348, locked in the narrow cell), Ch. 13 (¶3–45, marched out to Torbal Loat and relocated to captive living quarters; ¶108–113, escape during the alarm), and Ch. 16 (¶228–236, leading Antsy to the hidden garden; ¶256–259, sheltering behind the thick pillar with Corien; ¶301–311, Morn’s call; ¶324–328, pushing open the stone doors into the circular shrine-like chamber; ¶347–361, touching and passing through the liquid-like floor barrier to open the Path). Also confirmed clean curly apostrophes, alignment with Antsy’s route note in book-05.json, and clean single-sheet check.js and review.js runs (0 things to fix, 0 to look at).",
+      "answered": [
+        {
+          "fault": "The updated Orchid route note states “Orchid escapes the narrow cell”, which is factually incorrect and directly contradicts Antsy’s updated route note in the same file (“Moved from the prisoners’ narrow cell to captive quarters, Antsy escapes…”). In Orb Sceptre Throne Ch. 13 (¶3–45, 108–113), Torbal Loat’s detachment marches Orchid, Antsy, and Corien out of the narrow cell and relocates all three to separate captive living quarters (with a side room for Orchid), from which they later escape together during the alarm. In addition, the closing clause “push open the doors and barrier” slightly conflates pushing open the stone doors (Ch. 16 ¶325–326) with kneeling to touch and pass through the liquid-like floor barrier inside the shrine to open the Path (Ch. 16 ¶350–361).",
+          "now": "Fixed. Updated in sources/malazan/sheets/malazan-moons-spawn.json (rt-ost-orchid) and regenerated in data/malazan-moons-spawn/book-05.json to read “Moved from the prisoners’ narrow cell to captive quarters, Orchid escapes, leads Antsy from the doors to a hidden garden, later shelters with Corien behind the thick pillar, and answers Morn’s call to open the stone doors and pass the shrine barrier.” Matches Orb Sceptre Throne Ch. 11 (¶348), Ch. 13 (¶3–45, 108–113), and Ch. 16 (¶228–236, 256–259, 301–361) and aligns cleanly with Antsy’s route note."
+        },
+        {
+          "fault": "Minor wording polish across untouched sibling strings: Feral’s updated route note hyphenates “side-chamber” while Anomander Rake’s route note and places.json write “side chamber”; Corien’s untouched route note still opens with “Corien leaves the prisoners’ narrow cell” without mentioning the move to captive quarters (aligning it with Antsy and Orchid would read more consistently).",
+          "now": "Unchanged; both remain minor non-misleading polish items on untouched sibling copy."
+        }
+      ],
+      "faults": [
+        {
+          "what": "Minor wording polish remains on untouched sibling copy: Feral’s note hyphenates “side-chamber” while Anomander Rake’s note and places.json write “side chamber”, and Corien’s untouched opener (“Corien leaves the prisoners’ narrow cell”) omits the move to captive quarters.",
+          "where": "data/malazan-moons-spawn/book-01.json (routes Feral vs. Anomander Rake), places.json, and book-05.json (route Corien)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

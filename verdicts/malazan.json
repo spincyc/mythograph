@@ -525,6 +525,28 @@
         "malazan-reader-phone.png": "ae2bc8c2707d8c85",
         "malazan-reader-phone-journey-Ganoes-Paran.png": "ef11baa928a0b49a"
       }
+    },
+    {
+      "round": 7,
+      "picture": "5cdba5cd532239f3",
+      "words": "b4ec909d88eab594",
+      "maker": "coordinator",
+      "judge": "dorothea-judge",
+      "read": "Read the single changed wording across data/malazan/necro-01.json, data/malazan/necro-02.json, and data/malazan/necro-05.json (character_groups entry “Bauchelain & Korbal Broach”, mirrored from sources/malazan/sheets/malazan.json grp-necromancers-note) since accepted Round 6: “Bauchelain, Korbal Broach, and their manservant Emancipor Reese fleeing across Theft, Stratem, the Free Lands, and southern Genabackis.” updated to “Bauchelain, Korbal Broach, and their manservant Emancipor Reese fleeing across Theft, West Elingarth, southern Genabackis, and Capustan.” Held every element against the primary Malazan texts: Blood Follows (Sec. 6 paras 4, 28; Sec. 12 para 51; Sec. 15 para 16; Sec. 19–20: Lamentable Moll is on the island of Theft, from which the trio depart aboard the Stratem-built Suncurl) and The Lees of Laughter’s End (Sec. 1 paras 1–2; Sec. 2 para 15; Sec. 3 para 4: Suncurl’s deserter crew, rather than the necromancers, fled Stratem); The Wurms of Blearmouth (Sec. 1 paras 3, 21, 474, 1361: Spendrugle of Blearmouth lies in West Elingarth’s Forgotten Holding, which they depart by black carriage) and The Fiends of Nightmaria (Part Two para 35: confirming their flight from Blearmouth ahead of the Nehemothanai); Memories of Ice (Ch. 1 paras 18, 62–133; Ch. 4 para 12; Ch. 6 paras 209–328; Ch. 14 paras 546–588; Ch. 18 paras 494–668; Ch. 25 paras 1461–1475: the trio travel from Darujhistan via Saltoan into Capustan and depart southeast past Black Coral in southern Genabackis, a theater also named “southern Genabackis” in Orb Sceptre Throne Ch. 7 para 222); and a corpus-wide search confirming “Free Lands” has zero occurrences in the primary texts. Also inspected all necro-*.json files, fallen-03.json, and places.json for stale wording; no old copy remains in any group or route note, and the sheet passes check.js --id malazan and review.js malazan (0 things to fix).",
+      "faults": [
+        {
+          "what": "While “the Free Lands” was cleanly removed from the necromancers group note as unattested in the primary texts, the untouched region zoom-box key “Stratem & Free Lands” remains in data/malazan/places.json (and “title-free-lands” in sources/malazan/sheets/malazan.json); aligning that region label in a future pass would keep sheet terminology uniform.",
+          "where": "data/malazan/places.json (regions) and sources/malazan/sheets/malazan.json (wording.captions.title-free-lands)",
+          "misleads": false
+        },
+        {
+          "what": "The phrasing “southern Genabackis, and Capustan” lists a regional theater alongside a city inside it, and in necro-05.json the group entry’s stops array still begins with “Stratem” because Bauchelain’s solo route opens on a childhood kitchen memory mapped there; clear in context for a cross-volume group blurb, though slightly broad on a single-novella view.",
+          "where": "data/malazan/necro-01.json, data/malazan/necro-02.json, and data/malazan/necro-05.json (character_groups “Bauchelain & Korbal Broach”)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

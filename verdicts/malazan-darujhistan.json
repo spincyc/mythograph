@@ -464,6 +464,28 @@
         "malazan-darujhistan-reader-phone-overlays-tyrant-hounds-convergence.png": "691c68decfa05d83",
         "malazan-darujhistan-reader-phone-overlays-seguleh-baruk-quarters.png": "a54c1600098dc0f8"
       }
+    },
+    {
+      "round": 7,
+      "picture": "e417b4821ca40792",
+      "words": "ccad0cbeb0ebd557",
+      "maker": "coordinator",
+      "judge": "evelyn-judge",
+      "read": "Verified both wording updates in data/malazan-darujhistan/book-03.json (mirrored from sources/malazan/sheets/malazan-darujhistan.json) since accepted Round 6: (1) group “Bridgeburners at K’rul’s Bar” (grp-bridgeburners-ost) updated to “Picker, Blend, and Duiker hold K’rul’s Bar against a stone giant alongside undead Seguleh guardians while Spindle climbs Majesty Hill and Antsy returns afterward.”; and (2) group “Cabal of Alchemists” (grp-cabal-ost) updated to “After dismissing Chillbais at his tower, Baruk is claimed as Barukanal in the waking Tyrant’s service across Despot’s Barbican, the Great Hall, and K’rul’s Bar before Chillbais revives him.” Held every phrase against Ian C. Esslemont’s Orb Sceptre Throne: Ch. 1 para 326 and Ch. 6 paras 588–594 (Aman’s stone-armoured Jacuruku soldier statue); Ch. 2 paras 279–350 (Antsy away at the Rivan Sea / Spawn); Ch. 3 paras 245–248 (Baruk releasing Chillbais at his tallest tower) and paras 312–319 (Barukanal crawling atop Despot’s Barbican before the Tyrant’s avatar); Ch. 6 para 359 (Baruk claiming the reborn name Barukanal); Ch. 11 paras 81–118 (Barukanal confronting Spindle, Fisher, Blend, Picker, and Duiker inside K’rul’s Bar); Ch. 13 paras 202–211 and Ch. 19 paras 16–24 (Barukanal on the throne-room gable and inside the Great Hall answering the Mouthpiece’s order to defend the Circle); Ch. 13 para 341 and Ch. 14 para 230 (pickled undead Seguleh cellar guardians); Ch. 19 paras 135–271 and Ch. 20 paras 19–39, 174–243, 296–303 (Spindle climbing Majesty Hill with Fisher to disrupt the foundation circle, then meeting the newly returned Antsy); Ch. 21 paras 4–53 and 81–92 plus Epilogue paras 2–10 (Picker, Blend, and Duiker defending K’rul’s Bar against the stone giant alongside the cellar’s undead Seguleh guardians until Tayschrenn shatters it, then finding Antsy and Spindle upstairs at the bar); and Ch. 21 paras 173–179 (Chillbais dragging the wounded Baruk into his tower and reviving him with a flask). Also checked all sibling routes, places, and overlays across data/malazan-darujhistan/ and sources/malazan/sheets/malazan-darujhistan.json for consistency; no stale contradicting notes remain, punctuation uses uniform curly apostrophes, and single-sheet check.js and review.js report 0 things to fix.",
+      "faults": [
+        {
+          "what": "In “Cabal of Alchemists”, the location trio lists “Despot’s Barbican, the Great Hall, and K’rul’s Bar” slightly out of chapter sequence (Barukanal visits K’rul’s Bar in Ch. 11 before answering the Mouthpiece in the Great Hall in Ch. 19), and the group’s stops array keeps Hinter’s Tower and Majesty Hall rather than Despot’s Barbican and K’rul’s Bar.",
+          "where": "data/malazan-darujhistan/book-03.json (route “Cabal of Alchemists”) and sources/malazan/sheets/malazan-darujhistan.json (grp-cabal-ost)",
+          "misleads": false
+        },
+        {
+          "what": "In “Bridgeburners at K’rul’s Bar”, “while Spindle climbs Majesty Hill” mildly compresses consecutive night-to-morning beats (Spindle digs on Majesty Hill the night before the morning stone-giant attack on the bar, though he remains away during the fight and returns upstairs alongside Antsy right afterward); clear as a contrastive group summary.",
+          "where": "data/malazan-darujhistan/book-03.json (route “Bridgeburners at K’rul’s Bar”) and sources/malazan/sheets/malazan-darujhistan.json (grp-bridgeburners-ost)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }

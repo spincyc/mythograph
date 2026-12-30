@@ -847,6 +847,23 @@
         "war-worlds-reader-phone.png": "d39fe82a18bd8f0c",
         "war-worlds-reader-phone-journey-Narrator.png": "941ef46d17fcf9a3"
       }
+    },
+    {
+      "round": 6,
+      "picture": "05c0055555ac2592",
+      "words": "cde0a4f03fd4d946",
+      "maker": "coordinator",
+      "judge": "verity-reader",
+      "read": "Read the sole wording update in data/war-worlds/geography.json (overlay id red-weed-spread, mirrored from sources/war-worlds/sheets/war-worlds.json ov-weed-note) since accepted Round 5: “Scarlet Martian creeper chokes the River Wey and Thames valley from Woking and Byfleet past Richmond, East Sheen, Putney Bridge, and Fulham before terrestrial bacteria kill it.” changed to “Scarlet Martian red weed chokes the River Wey and Thames valley from Woking and Byfleet past Richmond, East Sheen, Putney Bridge, and Fulham before terrestrial bacteria kill it.” Held the full sentence against H. G. Wells’s The War of the Worlds (Book II, Ch. 1 para 11: red masses drifting past Richmond Bridge; Ch. 2 para 25: vivid blood-red Martian flora explicitly distinguishing the widespread red weed from the rare, transitory red creeper; Ch. 5 paras 8, 16, 20–21: red weed engulfing East Sheen; Ch. 6 paras 5–8: scarlet and crimson growth choking the Wey and Thames, flooding Richmond and Putney Bridge before bacterial disease rots it; Ch. 7 para 85: Putney river choked with red weed opposite Fulham’s old palace; Ch. 8 paras 3, 23: red weed choking Putney Bridge into Fulham and slain by bacteria; Ch. 9 paras 10–12: red fronds and neck-high red weed between Byfleet and Woking/Maybury) and against sources/war-worlds/sheets/war-worlds.json, data/war-worlds/places.json, and data/war-worlds/book-01.json. The fix resolves the red-weed vs. red-creeper distinction accurately, leaves no stale creeper wording on the sheet, has clean punctuation, and passes check.js, check-sources.js, and review.js (0 things to fix).",
+      "faults": [
+        {
+          "what": "Replacing “creeper” with “red weed” leaves a mild colour echo in “Scarlet Martian red weed” (“Scarlet ... red”); clear and accurate, though “Martian red weed” or “Crimson Martian weed” would avoid repeating the colour.",
+          "where": "data/war-worlds/geography.json (overlays[id=red-weed-spread].note) and sources/war-worlds/sheets/war-worlds.json (wording.captions.ov-weed-note)",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null
     }
   ]
 }
