@@ -1,0 +1,103 @@
+{
+  "title": "Midnight Tides",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 25"
+  ],
+  "routes": [
+    {
+      "name": "Midnight Tides",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Elder Sundering · 1159 BS Lether",
+      "note": "Scabandari’s ancient treachery echoes through Rhulad’s cursed sword, Ahlrada’s confession to Trull, and Brys Beddict’s fatal toast in Letheras.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Scabandari stabs Silchas Ruin",
+        "Rhulad takes up the forbidden sword",
+        "Rhulad claims the sword",
+        "Ahlrada tells Trull which side betrayed",
+        "Brys drinks poisoned wine"
+      ],
+      "visits": [
+        {
+          "id": "midnight-tides/scabandari-betrayal",
+          "place": "Scabandari stabs Silchas Ruin",
+          "label": "Prologue · Elder Sundering",
+          "locator": "Midnight Tides, Prologue",
+          "note": "Driving a knife into his Tiste Andii ally’s back as sorcerous chains bind Silchas Ruin, Scabandari claims the invaded gate for the Edur alone.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "midnight-tides/prologue"
+          }
+        },
+        {
+          "id": "midnight-tides/rhulad-sword",
+          "place": "Rhulad takes up the forbidden sword",
+          "label": "Icefields · Cursed blade",
+          "locator": "Midnight Tides, Ch. 8",
+          "note": "Leaping among Jheck raiders to sever a head with the bell-hilted blade, young Rhulad falls impaled by spears with fingers locked round the hilt.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "midnight-tides/ch08"
+          }
+        },
+        {
+          "id": "midnight-tides/rhulad-emperor",
+          "place": "Rhulad claims the sword",
+          "label": "Hiroth · Risen tyrant",
+          "locator": "Midnight Tides, Ch. 11",
+          "note": "Declaring that the hidden power behind Hannan Mosag’s pact chose him instead, resurrected Rhulad demands his brothers and Warlock King kneel.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "midnight-tides/ch11"
+          }
+        },
+        {
+          "id": "midnight-tides/ahlrada-truth",
+          "place": "Ahlrada tells Trull which side betrayed",
+          "label": "Campaign · Buried truth",
+          "locator": "Midnight Tides, Ch. 21",
+          "note": "Revealing his Bluerose descent from Andii survivors, Ahlrada tells Trull that Scabandari — not Silchas — struck the treacherous first blow.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "midnight-tides/ch21"
+          }
+        },
+        {
+          "id": "midnight-tides/brys-poisoned",
+          "place": "Brys drinks poisoned wine",
+          "label": "Letheras · Eternal Domicile",
+          "locator": "Midnight Tides, Ch. 25",
+          "note": "Seconds before Trull can shout a warning about the dead king, victorious Champion Brys drinks the poisoned goblet beneath Hannan Mosag’s jeers.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "midnight-tides/ch25"
+          }
+        }
+      ]
+    }
+  ]
+}

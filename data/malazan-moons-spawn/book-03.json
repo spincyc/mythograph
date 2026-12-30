@@ -1,0 +1,85 @@
+{
+  "title": "Memories of Ice",
+  "series": "Malazan Book of the Fallen",
+  "limits": "The text describes the throne pushed aside for three sarcophagi on the dais above rows of fallen Bridgeburners; exact chamber proportions are estimated.",
+  "sources": ["Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 25"],
+  "routes": [
+    {
+      "name": "Ganoes Paran",
+      "major": true,
+      "entity_id": "ganoes-paran",
+      "tint": "#9c2f24",
+      "note": "Ganoes Paran brings Quick Ben into Rake’s throne room, walks past the guarded coffins to the raised dais, and blesses the fallen Bridgeburners.",
+      "refs": [0],
+      "stops": ["Rake’s throne room", "Dais of Rake’s throne room", "Rake’s throne room"],
+      "visits": [
+        {
+          "id": "ganoes-paran/ch25-rakes-throne-room",
+          "place": "Rake’s throne room",
+          "label": "Rake’s throne room",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Paran takes Quick Ben inside Moon’s Spawn.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "ganoes-paran/ch25-raised-dais",
+          "place": "Dais of Rake’s throne room",
+          "label": "Dais of Rake’s throne room",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Paran walks past the coffins to the dais.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "ganoes-paran/ch25-rakes-throne-room-2",
+          "place": "Rake’s throne room",
+          "label": "Rake’s throne room",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Paran blesses the dead in Moon’s Spawn.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        }
+      ]
+    },
+    {
+      "name": "Quick Ben",
+      "major": true,
+      "entity_id": "quick-ben",
+      "tint": "#2b6782",
+      "note": "Quick Ben identifies Twist and Hedge among the sarcophagi, lays a pebble beneath the dais, and withdraws to the entrance of Moon’s Spawn.",
+      "refs": [0],
+      "stops": ["Rake’s throne room", "Dais of Rake’s throne room", "Moon’s Spawn"],
+      "visits": [
+        {
+          "id": "quick-ben/ch25-rakes-throne-room",
+          "place": "Rake’s throne room",
+          "label": "Rake’s throne room",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Quick Ben identifies Twist and Hedge among the guarded coffins.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "quick-ben/ch25-raised-dais",
+          "place": "Dais of Rake’s throne room",
+          "label": "Dais of Rake’s throne room",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Quick Ben names the dead and leaves a pebble below the dais.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "quick-ben/ch25-moons-spawn-2",
+          "place": "Moon’s Spawn",
+          "label": "Moon’s Spawn",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Quick Ben walks back to the entrance.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch25" }
+        }
+      ]
+    }
+  ],
+  "unit": "book"
+}

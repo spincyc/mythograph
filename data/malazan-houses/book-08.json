@@ -1,0 +1,82 @@
+{
+  "title": "Return of the Crimson Guard",
+  "unit": "book",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Tracks the rift inside the Crimson Guard between K’azz, Shimmer, Greymane, and Skinner as Mallick Rel consolidates Unta.",
+  "sources": [
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 1",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 4",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 4",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 2",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 2",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 4",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 5",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 2"
+  ],
+  "routes": [
+    {
+      "name": "Diaspora and the Crimson Guard schism",
+      "major": true,
+      "tint": "#9c6816",
+      "note": "Tracks the rift inside the Crimson Guard between K’azz, Shimmer, Greymane, and Skinner as Mallick Rel consolidates Unta.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": ["K’azz D’Avore", "Shimmer", "Greymane", "Skinner", "Dassem Ultor", "Mallick Rel"],
+      "visits": [
+        {
+          "id": "crimson-guard-schism/kazz-accuses-skinner",
+          "place": "K’azz D’Avore",
+          "label": "K’azz denounces Skinner",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 1",
+          "note": "Returned from long exile, Prince K’azz charges Skinner and Cowl with betraying his leadership of the Avowed.",
+          "refs": [0],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch01" }
+        },
+        {
+          "id": "crimson-guard-schism/shimmer-serves-kazz",
+          "place": "Shimmer",
+          "label": "Shimmer holds the Second",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 4",
+          "note": "Forced to obey Skinner’s Diaspora withdrawal order, Shimmer rallies the Avowed once K’azz calls the Brethren together.",
+          "refs": [1],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch04" }
+        },
+        {
+          "id": "crimson-guard-schism/greymane-oath-shimmer",
+          "place": "Greymane",
+          "label": "Greymane swears to Shimmer",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 4; Return of the Crimson Guard, Book III, Chapter 2",
+          "note": "Accepting a captaincy beneath Shimmer, the former Malazan Fist pledges his life to her defence in Quon Tali.",
+          "refs": [2, 3],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch04", "through": "return-of-the-crimson-guard/part03-ch02" }
+        },
+        {
+          "id": "crimson-guard-schism/skinner-duels-dassem",
+          "place": "Skinner",
+          "label": "Skinner’s draw with Dassem",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2; Return of the Crimson Guard, Book I, Chapter 4",
+          "note": "Stoop recalls Skinner fighting Dassem Ultor to a draw during the campaign that scattered the Guard across the continents.",
+          "refs": [4, 5],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02", "through": "return-of-the-crimson-guard/part01-ch04" }
+        },
+        {
+          "id": "crimson-guard-schism/dassem-former-knight",
+          "place": "Dassem Ultor",
+          "label": "Former Knight of Death",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 5",
+          "note": "Old companions still remember Dassem as Hood’s former Knight before his feud with Death and return to Quon Tali.",
+          "refs": [6],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch05" }
+        },
+        {
+          "id": "crimson-guard-schism/mallick-left-in-unta",
+          "place": "Mallick Rel",
+          "label": "Laseen leaves Unta to Mallick",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 2",
+          "note": "While Laseen rides out to meet the Guard, she entrusts Unta’s defence and rebuilding to Mallick Rel.",
+          "refs": [7],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch02" }
+        }
+      ]
+    }
+  ]
+}

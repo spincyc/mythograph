@@ -1,293 +1,289 @@
 {
   "title": "Gardens of the Moon",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Gardens of the Moon (Tor), Prologue & Ch. 1–6",
-    "Steven Erikson, Gardens of the Moon (Tor), Ch. 7–15",
-    "Steven Erikson, Gardens of the Moon (Tor), Ch. 16–24"
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 11"
   ],
   "routes": [
     {
       "name": "Ganoes Paran",
-      "stops": [
-        "Mock’s Hold", "Itko Kan", "Unta", "Genabaris", "Pale", "Rhivi Plain", "Gadrobi Hills", "Darujhistan",
-        "Lake Azur"
-      ],
-      "note": "As a boy at Mock’s Hold he watches the Mouse Quarter burn. Years later he investigates Gerrom for Lorn, flies from Genabaris to Pale, follows Tattersail and enters Dragnipur near the hills. He brings Coll to the Phoenix Inn.",
-      "refs": [0, 1, 2],
-      "time": "1154–1163 BS"
-    },
-    {
-      "name": "Apsalar",
-      "stops": ["Itko Kan", "Pale", "Lake Azur", "Darujhistan", "Gadrobi Hills", "Darujhistan", "Lake Azur"],
-      "note": "Cotillion takes the fishergirl as Sorry. She joins the Ninth, tracks Crokus out of the city and returns free of possession. She leaves aboard a trading ship.",
-      "refs": [0, 1, 2],
-      "time": "1161–1163 BS"
-    },
-    {
-      "name": "Whiskeyjack",
-      "stops": ["Mock’s Hold", "Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "After the prologue he reappears as a sergeant at Pale. His squad crosses the lake, infiltrates the fête and regroups at the shore for pickup.",
-      "refs": [0, 1, 2],
-      "time": "1154–1163 BS",
+      "major": true,
+      "tint": "#8e2820",
+      "entity_id": "ganoes-paran",
+      "time": "1161–1163 BS",
+      "note": "Ganoes watches the riots and asks a Bridgeburner about Dassem. Paran helps the waiting guard lift Coll from the saddle as Vildron approaches.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Mock’s Hold", "Itko Kan", "Unta", "Genabaris", "Pale", "Darujhistan"],
       "visits": [
         {
-          "id": "fallen-01-whiskeyjack/mock-s-hold",
+          "id": "fallen-01-ganoes-paran/s1-mocks-hold",
           "place": "Mock’s Hold",
-          "label": "Mock’s Hold",
+          "label": "Wall of Mock’s Hold",
           "locator": "Gardens of the Moon, Prologue",
-          "note": "Watching Malaz City’s Mouse Quarter burn from Mock’s Vane, commander Whiskeyjack warns young Ganoes Paran away from soldiering.",
-          "refs": [0]
+          "note": "Ganoes watches the riots and asks a Bridgeburner about Dassem.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/prologue" }
         },
         {
-          "id": "fallen-01-whiskeyjack/pale",
+          "id": "fallen-01-ganoes-paran/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "Basin on the Kanese road",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "Paran rides up from the road below and relays orders to the work crews.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "fallen-01-ganoes-paran/s3-unta",
+          "place": "Unta",
+          "label": "Lorn’s chambers",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "Paran receives instructions for his return to the Officer Corps in Unta.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "fallen-01-ganoes-paran/s4-genabaris",
+          "place": "Genabaris",
+          "label": "First street on the right from",
+          "locator": "Gardens of the Moon, Ch. 3",
+          "note": "Paran turns off the pier with the agent to discuss transport by Quorl.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch03" }
+        },
+        {
+          "id": "fallen-01-ganoes-paran/s5-pale",
           "place": "Pale",
-          "label": "Pale",
-          "locator": "Gardens of the Moon, Ch. 2",
-          "note": "Tayschrenn’s sorcery collapses Pale’s siege tunnels around Whiskeyjack’s veteran Bridgeburners during Moon’s Spawn’s withdrawal.",
-          "refs": [0]
+          "label": "Estate gate at the Second’s quarters",
+          "locator": "Gardens of the Moon, Ch. 4",
+          "note": "Two men carry the unconscious captain past the sentries at the estate.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch04" }
         },
         {
-          "id": "fallen-01-whiskeyjack/lake-azur",
-          "place": "Lake Azur",
-          "label": "Lake Azur",
-          "locator": "Gardens of the Moon, Ch. 9–11",
-          "note": "Crossing from the Rhivi Plain to Lake Azur, the squad keeps watch over Sorry and Quick Ben’s wards before sailing for Darujhistan.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-01-whiskeyjack/darujhistan",
+          "id": "fallen-01-ganoes-paran/s6-darujhistan",
           "place": "Darujhistan",
-          "label": "Darujhistan",
-          "locator": "Gardens of the Moon, Ch. 18–22",
-          "note": "Disguised beneath the city’s Fête, Bridgeburners hold Darujhistan’s alleys against Jaghut Tyrant Raest and T’lan Imass.",
-          "refs": [2]
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Paran helps the waiting guard lift Coll from the saddle as Vildron approaches.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Lorn",
+      "tint": "#1f6874",
+      "entity_id": "lorn",
+      "time": "1161–1163 BS",
+      "note": "Aragan hears that the Adjunct came from Unta. Wounded, Lorn turns the corner and puts her back to the wall.",
+      "refs": [1, 5, 6],
+      "stops": ["Unta", "Itko Kan", "Unta", "Pale", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-01-lorn/s1-unta",
+          "place": "Unta",
+          "label": "Unta",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "Aragan hears that the Adjunct came from Unta.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
         },
         {
-          "id": "fallen-01-whiskeyjack/lake-azur-2",
-          "place": "Lake Azur",
-          "label": "Lake Azur",
-          "locator": "Gardens of the Moon, Ch. 24",
-          "note": "After Raest is sealed inside the new Finnest House, the surviving squad regroups along Lake Azur’s eastern shore to join Dujek’s outlaw pact.",
-          "refs": [2]
+          "id": "fallen-01-lorn/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "Coast road near Kan",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "The captain tells the Adjunct how he closed the road.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "fallen-01-lorn/s3-unta",
+          "place": "Unta",
+          "label": "Unta",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "Topper reports that Lorn has returned to Unta.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "fallen-01-lorn/s4-pale",
+          "place": "Pale",
+          "label": "Guarded hallway at Pale headquarters",
+          "locator": "Gardens of the Moon, Ch. 9",
+          "note": "The number of guards prompts Lorn to ask about attempts on Dujek’s life.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch09" }
+        },
+        {
+          "id": "fallen-01-lorn/s5-darujhistan",
+          "place": "Darujhistan",
+          "label": "Alley mouth where Paran finds Lorn",
+          "locator": "Gardens of the Moon, Ch. 23",
+          "note": "Wounded, Lorn turns the corner and puts her back to the wall.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Sorry",
+      "tint": "#7e3c6b",
+      "entity_id": "sorry",
+      "time": "1161–1163 BS",
+      "note": "The girl meets Rigga beside the road and hears Ammanas name Cotillion. Sorry leaves the city unhurried, sure she can track the Coin Bearer.",
+      "refs": [1, 2, 3, 7],
+      "stops": ["Itko Kan", "Pale", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-01-sorry/s1-itko-kan",
+          "place": "Itko Kan",
+          "label": "Roadside where the old woman was",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "The girl meets Rigga beside the road and hears Ammanas name Cotillion.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "fallen-01-sorry/s2-pale",
+          "place": "Pale",
+          "label": "Barracks alley in Pale",
+          "locator": "Gardens of the Moon, Ch. 3; Gardens of the Moon, Ch. 4",
+          "note": "Paran hears a girl’s voice above him after the attack that the squad suspects was Sorry’s.",
+          "refs": [2, 3],
+          "told": { "from": "gardens-of-the-moon/ch03", "through": "gardens-of-the-moon/ch04" }
+        },
+        {
+          "id": "fallen-01-sorry/s3-darujhistan",
+          "place": "Darujhistan",
+          "label": "Jammit’s Gate",
+          "locator": "Gardens of the Moon, Ch. 14",
+          "note": "Sorry leaves the city unhurried, sure she can track the Coin Bearer.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch14" }
         }
       ]
     },
     {
       "name": "Quick Ben",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "He transfers Hairlock into a puppet, bargains with Shadowthrone and confronts the Tyrant at Simtal’s estate. His journeys through warrens are omitted.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
+      "tint": "#a8661d",
+      "entity_id": "quick-ben",
+      "time": "1161–1163 BS",
+      "note": "Whiskeyjack orders Quick Ben to tell Tattersail about Sorry. Quick Ben hurls himself at Derudan as power sweeps between the soldiers.",
+      "refs": [3, 8],
+      "stops": ["Pale", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-01-quick-ben/s1-pale",
+          "place": "Pale",
+          "label": "Tattersail’s quarters",
+          "locator": "Gardens of the Moon, Ch. 4",
+          "note": "Whiskeyjack orders Quick Ben to tell Tattersail about Sorry.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch04" }
+        },
+        {
+          "id": "fallen-01-quick-ben/s2-darujhistan",
+          "place": "Darujhistan",
+          "label": "Terrace of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "Quick Ben hurls himself at Derudan as power sweeps between the soldiers.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch22" }
+        }
+      ]
     },
     {
-      "name": "Kalam Mekhar",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "He seeks the city’s assassins, makes Vorcan an offer and sails with Apsalar.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
+      "name": "Kalam",
+      "tint": "#335886",
+      "entity_id": "kalam",
+      "time": "1161–1163 BS",
+      "note": "Kalam is with Quick Ben when Whiskeyjack tells the wizard to explain about Sorry. Kalam goes upstairs and assembles his crossbow in the room with Quick Ben.",
+      "refs": [3, 9],
+      "stops": ["Pale", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-01-kalam/s1-pale",
+          "place": "Pale",
+          "label": "Tattersail’s quarters",
+          "locator": "Gardens of the Moon, Ch. 4",
+          "note": "Kalam is with Quick Ben when Whiskeyjack tells the wizard to explain about Sorry.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch04" }
+        },
+        {
+          "id": "fallen-01-kalam/s2-darujhistan",
+          "place": "Darujhistan",
+          "label": "Last room off the gallery at",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Kalam goes upstairs and assembles his crossbow in the room with Quick Ben.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch13" }
+        }
+      ]
     },
     {
-      "name": "Fiddler",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "The sapper works beneath the city streets with Hedge before volunteering to escort Apsalar home.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
+      "name": "Whiskeyjack",
+      "tint": "#2f704e",
+      "entity_id": "whiskeyjack",
+      "time": "1161–1163 BS",
+      "note": "A Bridgeburner joins Ganoes on the wall above Malaz City. Whiskeyjack watches Baruk’s gate while his squad digs up the road.",
+      "refs": [0, 10, 11, 12],
+      "stops": ["Mock’s Hold", "Pale", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-01-whiskeyjack/s1-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Wall of Mock’s Hold",
+          "locator": "Gardens of the Moon, Prologue",
+          "note": "A Bridgeburner joins Ganoes on the wall above Malaz City.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/prologue" }
+        },
+        {
+          "id": "fallen-01-whiskeyjack/s2-pale",
+          "place": "Pale",
+          "label": "Siege tunnels at Pale",
+          "locator": "Gardens of the Moon, Ch. 2",
+          "note": "Tattersail learns of the collapse that Whiskeyjack’s soldiers survived.",
+          "refs": [10],
+          "told": { "from": "gardens-of-the-moon/ch02" }
+        },
+        {
+          "id": "fallen-01-whiskeyjack/s3-darujhistan",
+          "place": "Darujhistan",
+          "label": "Street outside Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 7; Gardens of the Moon, Ch. 11",
+          "note": "Whiskeyjack watches Baruk’s gate while his squad digs up the road.",
+          "refs": [11, 12],
+          "told": { "from": "gardens-of-the-moon/ch07", "through": "gardens-of-the-moon/ch11" }
+        }
+      ]
     },
     {
-      "name": "Hedge",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "He and Fiddler prepare the intersections and fight at the fête. He stays with the squad.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Trotts",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "The Barghast helps the squad obtain work as guards at Simtal’s estate.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Mallet",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "He treats Coll at the inn, examines Apsalar and checks Whiskeyjack’s leg beside the lake.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Lorn",
-      "stops": ["Itko Kan", "Unta", "Rhivi Plain", "Pale", "Rhivi Plain", "Gadrobi Hills", "Darujhistan"],
-      "note": "The Adjunct investigates the massacre and briefs Paran at Unta. Years later she survives an ambush on the plain, enters the barrow with Tool and carries the Finnest to Darujhistan.",
-      "refs": [0, 1, 2],
-      "time": "1161–1163 BS"
-    },
-    {
-      "name": "Toc the Younger",
-      "stops": ["Pale", "Rhivi Plain", "Pale", "Rhivi Plain", "Gadrobi Hills"],
-      "note": "He brings Lorn to Pale and joins Paran in pursuit. Hairlock casts him into a warren near the hills.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Onos T’oolan",
-      "stops": ["Rhivi Plain", "Pale", "Rhivi Plain", "Gadrobi Hills"],
-      "note": "Tool rescues Lorn and later accompanies her to Raest’s barrow. He confronts the Tyrant in Kruppe’s dream.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Tattersail",
-      "stops": ["Pale", "Rhivi Plain"],
-      "note": "Leaving Pale to warn Whiskeyjack, she meets Bellurdan on the plain. Her rebirth involves Kruppe’s dream.",
-      "refs": [0],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Bellurdan",
-      "stops": ["Pale", "Genabaris", "Pale", "Rhivi Plain"],
-      "note": "Sent to Genabaris to research Gothos’s Folly, he later goes after Tattersail and dies in the confrontation.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Nightchill",
-      "stops": ["Pale", "Rhivi Plain"],
-      "note": "She dies at Pale. Bellurdan carries her remains onto the plain.",
-      "refs": [2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Hairlock",
-      "stops": ["Pale", "Rhivi Plain", "Gadrobi Hills"],
-      "note": "His soul survives Pale in a puppet. A trail of dead ravens leads Paran and Toc to him near the hills.",
-      "refs": [0],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Laseen",
-      "stops": ["Mock’s Hold", "Unta"],
-      "note": "Surly confronts Whiskeyjack during the purge. Years later the Empress recognizes Paran in the imperial throne room.",
-      "refs": [1],
-      "time": "1154–1161 BS"
-    },
-    {
-      "name": "Topper",
-      "stops": ["Itko Kan", "Unta"],
-      "note": "He escorts Paran through the Imperial Warren to the throne room.",
-      "refs": [2],
-      "time": "1161 BS"
-    },
-    {
-      "name": "Kruppe",
-      "stops": ["Darujhistan", "Gadrobi Hills", "Darujhistan"],
-      "note": "He leads Baruk’s observers into the hills, survives Lorn’s attack and returns with Murillio.",
-      "refs": [0],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Crokus Younghand",
-      "stops": ["Darujhistan", "Gadrobi Hills", "Darujhistan", "Lake Azur"],
-      "note": "The Coin Bearer escorts the bewildered Apsalar back from the hills. He saves Baruk and throws the coin into the lake on departure.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Murillio",
-      "stops": ["Darujhistan", "Gadrobi Hills", "Darujhistan"],
-      "note": "After the encounter with Lorn he follows Crokus home and helps Rallick restore Coll’s standing.",
-      "refs": [2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Coll",
-      "stops": ["Darujhistan", "Gadrobi Hills", "Darujhistan"],
-      "note": "Wounded by Lorn, he reaches the Phoenix Inn with Paran’s help.",
-      "refs": [0],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Circle Breaker",
-      "stops": ["Darujhistan", "Lake Azur"],
-      "note": "The Eel’s agent carries messages during the council intrigue, then sails into retirement.",
-      "refs": [1],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Anomander Rake",
-      "stops": ["Pale", "Darujhistan", "Gadrobi Hills", "Darujhistan"],
-      "note": "He withdraws Moon’s Spawn, negotiates with Baruk, intervenes against the Hounds near the hills and fights the Galayn in the city.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Crone",
-      "stops": ["Darujhistan", "Rhivi Plain", "Blackdog Forest", "Rhivi Plain", "Darujhistan", "Gadrobi Hills"],
-      "note": "The Great Raven relays news between Baruk, Brood and Rake. She watches the dragons fight Raest.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Raest",
-      "stops": ["Gadrobi Hills", "Darujhistan"],
-      "note": "Freed from the barrow, the Tyrant battles dragons before reaching the fête by possessing Mammot.",
-      "refs": [1],
-      "time": "1163 BS"
-    },
-    {
-      "name": "Whiskeyjack’s Ninth Squad",
-      "stops": ["Pale", "Lake Azur", "Darujhistan", "Lake Azur"],
-      "note": "The Bridgeburners cross Lake Azur and pose as workers and guards. Sorry leaves the squad before the others split at the lakeshore.",
-      "refs": [0, 1, 2],
-      "time": "1163 BS",
-      "members": ["Whiskeyjack", "Quick Ben", "Kalam Mekhar", "Fiddler", "Hedge", "Trotts", "Mallet", "Apsalar"]
-    },
-    {
-      "name": "Baruk’s observers",
-      "stops": ["Darujhistan", "Gadrobi Hills", "Darujhistan"],
-      "note": "Four friends investigate the barrow. They return separately after Lorn wounds Coll.",
-      "refs": [0],
-      "time": "1163 BS",
-      "members": ["Kruppe", "Murillio", "Crokus Younghand", "Coll"]
-    },
-    {
-      "name": "The barrow expedition",
-      "stops": ["Pale", "Rhivi Plain", "Gadrobi Hills"],
-      "note": "The Adjunct and the First Sword open the prison. Only Lorn continues into town with the Finnest.",
-      "refs": [1],
-      "time": "1163 BS",
-      "members": ["Lorn", "Onos T’oolan"]
-    },
-    {
-      "name": "Apsalar’s escort",
-      "stops": ["Darujhistan", "Lake Azur"],
-      "note": "The four leave by trading ship. The epilogue ends before they reach the Empire.",
-      "refs": [2],
-      "time": "1163 BS · Epilogue",
-      "members": ["Apsalar", "Crokus Younghand", "Kalam Mekhar", "Fiddler"]
-    },
-    {
-      "name": "Cotillion",
-      "stops": ["Itko Kan", "Pale", "Lake Azur", "Darujhistan", "Gadrobi Hills"],
-      "note": "This line follows the body of Sorry during possession. Rake demands the Rope’s withdrawal near the barrow.",
-      "refs": [0, 1, 2],
-      "time": "1161–1163 BS"
-    },
-    {
-      "name": "Shadowthrone",
-      "stops": ["Itko Kan", "Gadrobi Hills"],
-      "note": "Ammanas releases the Hounds at Itko Kan and later confronts Rake on the plain near the Gadrobi Hills. His realm lies off this map.",
-      "refs": [1],
-      "time": "1161–1163 BS"
-    },
-    {
-      "name": "The pursuit from Pale",
-      "stops": ["Pale", "Rhivi Plain", "Gadrobi Hills"],
-      "note": "Paran and Toc inspect the site of Tattersail’s death and take a shortcut through Tahlyn Forest. Hairlock ends their pursuit near the hills.",
-      "refs": [2],
-      "time": "1163 BS",
-      "members": ["Ganoes Paran", "Toc the Younger"]
+      "name": "Bridgeburners",
+      "tint": "#8e2820",
+      "entity_id": "bridgeburners",
+      "time": "1161–1163 BS",
+      "note": "Veterans of the Bridgeburners moving together across Quon Tali and Genabackis through the campaigns of Pale, Darujhistan, Capustan, and Coral.",
+      "stops": ["Mock’s Hold", "Itko Kan", "Unta", "Genabaris", "Pale", "Darujhistan"],
+      "refs": [0, 1, 2, 3, 4, 10, 11, 12, 8, 9, 7],
+      "members": ["Ganoes Paran", "Whiskeyjack", "Quick Ben", "Kalam", "Sorry"]
     }
-  ],
-  "limits": "Years separate the Malaz City prologue, the Itko Kan investigation and the campaign on Genabackis. The map combines the streets and rooftops of Darujhistan. Lake Azur marks both shores and the epilogue departures. Warren crossings and possession link distant scenes."
+  ]
 }

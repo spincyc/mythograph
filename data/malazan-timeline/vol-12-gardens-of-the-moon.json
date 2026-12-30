@@ -1,0 +1,103 @@
+{
+  "title": "Gardens of the Moon",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 24"
+  ],
+  "routes": [
+    {
+      "name": "Gardens of the Moon",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "1163 BS · Pale and Darujhistan",
+      "note": "From the bloody assault on Moon’s Spawn and Shadow’s ambush of Paran to Raest’s awakening, the Azath’s roots, and the Bridgeburners’ stand.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Dujek orders attack on Moon’s Spawn",
+        "Cotillion strikes Paran in the alley",
+        "Raest breaks out of the barrow",
+        "Paran holds the Finnest",
+        "Dujek gives Paran command of the Bridgeburners"
+      ],
+      "visits": [
+        {
+          "id": "gardens-of-the-moon/siege-of-pale",
+          "place": "Dujek orders attack on Moon’s Spawn",
+          "label": "Siege of Pale · Moon’s Spawn",
+          "locator": "Gardens of the Moon, Ch. 2",
+          "note": "Warning his cadre that a Claw is purging Pale’s wizards, High Fist Dujek launches the fateful magical assault on Anomander Rake’s fortress.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "gardens-of-the-moon/ch02"
+          }
+        },
+        {
+          "id": "gardens-of-the-moon/cotillion-ambush",
+          "place": "Cotillion strikes Paran in the alley",
+          "label": "Pale · Shadow’s ambush",
+          "locator": "Gardens of the Moon, Ch. 3",
+          "note": "Cut down with his steel barely cleared, Captain Paran hears Ammanas and Cotillion plot against Laseen while an unseen coin keeps spinning.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "gardens-of-the-moon/ch03"
+          }
+        },
+        {
+          "id": "gardens-of-the-moon/raest-awakens",
+          "place": "Raest breaks out of the barrow",
+          "label": "Gadrobi Hills · Tyrant loose",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Sensing most of his ancient might locked inside his missing Finnest, the Jaghut Tyrant shatters his barrow seal and steps into daylight.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "gardens-of-the-moon/ch20"
+          }
+        },
+        {
+          "id": "gardens-of-the-moon/finnest-azath",
+          "place": "Paran holds the Finnest",
+          "label": "Darujhistan Fête · Azath roots",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "Unable to rely on Chance against the Tyrant’s soul-assault, Paran grapples the Finnest in Simtal’s garden until newborn Azath roots pull it down.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "gardens-of-the-moon/ch22"
+          }
+        },
+        {
+          "id": "gardens-of-the-moon/phoenix-inn-command",
+          "place": "Dujek gives Paran command of the Bridgeburners",
+          "label": "Phoenix Inn · Outlawed Host",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Leaving Darujhistan’s gas tunnels intact, Dujek names Whiskeyjack second-in-command and marches Onearm’s survivors onto Catlin Plain.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "gardens-of-the-moon/ch24"
+          }
+        }
+      ]
+    }
+  ]
+}

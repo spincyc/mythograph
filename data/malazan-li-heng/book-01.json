@@ -1,0 +1,3094 @@
+{
+  "title": "Dancer’s Lament",
+  "unit": "book",
+  "limits": "In-city stops across Li Heng’s rounds, waterfront, and catacombs during Dancer’s Lament; excursions across the Seti plains and southern approaches lie beyond this plan.",
+  "sources": [
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 1",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 2",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 3",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 4",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 5",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 7",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 11",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 15",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 16",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 18",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 22",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 10",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 13",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 17",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 21",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 6",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 8",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 9",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 14",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 19",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 20",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Epilogue"
+  ],
+  "routes": [
+    {
+      "name": "Dorin Rav",
+      "major": true,
+      "tint": "#8f1f18",
+      "entity_id": "dancer",
+      "note": "Dorin Rav enters by the Gate of the Dusk, shelters in Ullara’s garret, frees Wu beneath Pung’s warehouse, raids Ho’s catacombs, and slips into Palace Circle.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "stops": [
+        "Gate of the Dusk",
+        "Caravanserai District",
+        "Ullara’s Barn",
+        "Ullara’s Garret",
+        "Rafall’s Quarters",
+        "Gate of the Plains",
+        "North Wall",
+        "Thieves’ Street",
+        "Gang Headquarters",
+        "Tran’s Leatherworks",
+        "Waterfront",
+        "Riverside Wharf",
+        "Outer River Gate",
+        "East Dock",
+        "Street of the Gods",
+        "Mausoleum",
+        "Pung’s Compound",
+        "Pung’s Warehouse",
+        "Catacombs",
+        "Dal Hon Cell",
+        "Covered Gatehouse",
+        "Ho’s Precincts",
+        "Palace Circle",
+        "Inner River Gate",
+        "North Bank",
+        "Catacombs",
+        "Gang Headquarters",
+        "Inner Round Wall",
+        "Thieves’ Street",
+        "Palace of the Protectress",
+        "Shalmanat’s Sanctum",
+        "River Tunnel",
+        "North Bank"
+      ],
+      "visits": [
+        {
+          "id": "dancer/ch01-gate-of-the-dusk",
+          "place": "Gate of the Dusk",
+          "label": "Gate of the Dusk",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin slips past the guards with a merchant.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch01-curved-boulevard",
+          "place": "Caravanserai District",
+          "label": "Curved boulevard of the Outer Round",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin pretends to be lost in the crowd.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch01-roof-of-ullaras-barn",
+          "place": "Ullara’s Barn",
+          "label": "The roof of Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin reaches the barn roof beside the Inner Round.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch01-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Ullara helps Dorin inside among her birds.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch01-rafalls-chambers",
+          "place": "Rafall’s Quarters",
+          "label": "Rafall’s chambers",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin surprises Rafall at his desk.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch01-plains-bourse",
+          "place": "Gate of the Plains",
+          "label": "Plains Bourse",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin climbs down to follow a short figure.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "dancer/ch02-stone-stairs-to-the-outer-wall",
+          "place": "North Wall",
+          "label": "Stone stairs to the outer wall of",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Dorin heads for the stairs to the wall.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "dancer/ch03-thieves-street-in-heng",
+          "place": "Thieves’ Street",
+          "label": "The thieves’ street in Heng",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Dorin follows Rheena’s crew among the revellers.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "dancer/ch04-flat-rooftop-2",
+          "place": "Gang Headquarters",
+          "label": "The flat rooftop above the alley",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Dorin catches his breath on a flat roof.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "dancer/ch04-trans-leather-works",
+          "place": "Tran’s Leatherworks",
+          "label": "Tran’s leather works",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "A thug stops Dorin at the entrance to the leather works.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "dancer/ch05-wharf-where-rheena-boards",
+          "place": "Waterfront",
+          "label": "Wharf where Rheena boards",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin joins Bruneth and the crew at the wharf.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch05-bruneths-barge",
+          "place": "Riverside Wharf",
+          "label": "Bruneth’s cargo barge",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin inspects Bruneth’s cargo.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch05-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "The barge carries Dorin under the outer wall.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch05-easternmost-dock-of-heng",
+          "place": "East Dock",
+          "label": "Easternmost dock of Heng",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "The survivors lift Shreth onto the dock.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch05-back-streets-near-the-temples",
+          "place": "Street of the Gods",
+          "label": "Back streets near the temples",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin approaches the temples by the back streets.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch05-mausoleum",
+          "place": "Mausoleum",
+          "label": "Mausoleum on the Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin slips inside the tomb after the gang leaves.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancer/ch07-compound-entrance",
+          "place": "Pung’s Compound",
+          "label": "Entrance to Pung’s compound",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Dorin approaches Pung’s gate with the returning shift.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "dancer/ch07-warehouse-2",
+          "place": "Pung’s Warehouse",
+          "label": "Pung’s warehouse",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Dorin follows Greneth inside the largest warehouse.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "dancer/ch07-tunnel-junction",
+          "place": "Catacombs",
+          "label": "Tunnel junction below Pung’s warehouse",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Dorin sees children in chains at the intersection.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "dancer/ch07-cell-doorway",
+          "place": "Dal Hon Cell",
+          "label": "Doorway of the Dal Hon mage’s cell",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Greneth takes Dorin to a locked door.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "dancer/ch11-covered-gatehouse-heng",
+          "place": "Covered Gatehouse",
+          "label": "Covered gatehouse to the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dorin approaches the gatehouse at the end of the circuit.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dancer/ch11-avenue-by-the-tunnel",
+          "place": "Ho’s Precincts",
+          "label": "Avenue by the tunnel in Heng",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dorin is beside Wu when armed figures descend onto the avenue.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dancer/ch15-tower-on-the-palace-circle-wall",
+          "place": "Palace Circle",
+          "label": "Tower on the Palace Circle wall",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Dorin watches the fighting from a tower.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "dancer/ch16-inner-round-river-gate",
+          "place": "Inner River Gate",
+          "label": "Eastern Inner river gate",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Dorin seeks out the Inner Round’s water gate.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "dancer/ch16-north-bank-of-the-idryn",
+          "place": "North Bank",
+          "label": "The north bank of the Idryn",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Dorin pulls Wu onto the northern bank.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "dancer/ch16-diggers-tunnels",
+          "place": "Catacombs",
+          "label": "Dorin’s return to the diggers’ tunnels",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Dorin brings Wu down the tunnel and hands him over to the boys.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "dancer/ch18-dorins-sleeping-quarters",
+          "place": "Gang Headquarters",
+          "label": "Dorin’s sleeping quarters",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Dorin wakes to news of the invasion.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "dancer/ch18-river-gate-of-the-inner-round",
+          "place": "Inner Round Wall",
+          "label": "River gate of the Inner Round where",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Dorin follows a runner to the river gate.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "dancer/ch22-city-streets-of-heng",
+          "place": "Thieves’ Street",
+          "label": "City streets of Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin and Wu leave at dusk without telling Rheena.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "dancer/ch22-side-gallery-in-heng",
+          "place": "Palace of the Protectress",
+          "label": "Side gallery in the palace of Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu leads Dorin in by a little-used entrance.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "dancer/ch22-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin enters the dome where he eventually takes Silk hostage.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "dancer/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin keeps his hands around Silk’s neck on the way out.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "dancer/ch22-old-rowboat-2",
+          "place": "North Bank",
+          "label": "Old rowboat on the Idryn",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "As Heng recedes, Dorin chooses to keep the name Dancer.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Wu",
+      "major": true,
+      "tint": "#35466d",
+      "entity_id": "kellanved",
+      "note": "Wu escapes Pung’s underground cell, gathers a street gang in his collapsed-roof tenement, probes Ho’s vaulted catacombs, and infiltrates the Protectress’s sanctum.",
+      "refs": [0, 5, 11, 6, 12, 8, 13, 9, 14, 10],
+      "stops": [
+        "Gate of the Plains",
+        "Caravanserai District",
+        "Outer Round",
+        "Dal Hon Cell",
+        "Catacombs",
+        "Inner Round",
+        "Covered Gatehouse",
+        "Ho’s Precincts",
+        "Thieves’ Street",
+        "Caravanserai District",
+        "Gang Headquarters",
+        "Idryn",
+        "North Bank",
+        "Catacombs",
+        "Caravanserai District",
+        "Catacombs",
+        "Pung’s Compound",
+        "Gang Headquarters",
+        "Street of the Gods",
+        "Mausoleum",
+        "Gang Headquarters",
+        "Ho’s Precincts",
+        "Catacombs",
+        "Ho’s Precincts",
+        "Street of the Gods",
+        "Mausoleum",
+        "Gate of the Dusk",
+        "Thieves’ Street",
+        "Palace Circle",
+        "Palace Grounds",
+        "Palace of the Protectress",
+        "Shalmanat’s Sanctum",
+        "River Tunnel",
+        "Riverside Wharf",
+        "Outer River Gate",
+        "North Bank"
+      ],
+      "visits": [
+        {
+          "id": "kellanved/ch01-plains-bourse",
+          "place": "Gate of the Plains",
+          "label": "Plains Bourse",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin follows the sound of Wu’s stick through the market.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "kellanved/ch01-amulet-stall",
+          "place": "Caravanserai District",
+          "label": "The amulet stall",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Wu stops to examine a stall.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "kellanved/ch01-narrow-alley-of-the-stabbing",
+          "place": "Outer Round",
+          "label": "The narrow alley of the stabbing",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin catches up with Wu in disguise and stabs him.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "kellanved/ch07-dal-hon-mages-cell",
+          "place": "Dal Hon Cell",
+          "label": "The Dal Hon mage’s cell",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Dorin finds Wu in chains.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "kellanved/ch10-treasure-tomb",
+          "place": "Catacombs",
+          "label": "Treasure tomb beneath Heng",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Wu is busy drawing in the tomb when Dorin approaches.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "kellanved/ch11-inner-round",
+          "place": "Inner Round",
+          "label": "Inner Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Wu joins Dorin and Dassem at the festival.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "kellanved/ch11-covered-gatehouse-heng",
+          "place": "Covered Gatehouse",
+          "label": "Covered gatehouse to the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "As they near the gate, Dassem asks again about the work and Wu calls it bodyguarding.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "kellanved/ch11-avenue-by-the-tunnel",
+          "place": "Ho’s Precincts",
+          "label": "Avenue by the tunnel in Heng",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Wu stands with Dorin as attackers descend on the avenue.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "kellanved/ch11-empty-street-in-heng",
+          "place": "Thieves’ Street",
+          "label": "Empty street after the procession",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Wu walks away between Dassem and Dorin.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "kellanved/ch13-dorins-last-rented-room",
+          "place": "Caravanserai District",
+          "label": "Dorin’s last rented room",
+          "locator": "Dancer’s Lament, Ch. 13",
+          "note": "Wu eats by the closed door.",
+          "refs": [12],
+          "told": { "from": "dancers-lament/ch13" }
+        },
+        {
+          "id": "kellanved/ch13-gang-headquarters",
+          "place": "Gang Headquarters",
+          "label": "The gang headquarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 13",
+          "note": "Wu takes Dorin to the tenement under guard.",
+          "refs": [12],
+          "told": { "from": "dancers-lament/ch13" }
+        },
+        {
+          "id": "kellanved/ch16-idryn",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "The cage sinks with Wu and Dorin trapped inside.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-north-bank-of-the-idryn",
+          "place": "North Bank",
+          "label": "The north bank of the Idryn",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Dorin drags Wu from the water.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-diggers-tunnels",
+          "place": "Catacombs",
+          "label": "Diggers’ tunnel where the boys take charge",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "The boys take charge of Wu in the tunnel.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-alley-by-ullaras-barn",
+          "place": "Caravanserai District",
+          "label": "Alley by Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Wu drops his vagrant disguise and tells Dorin how sorry he is about Ullara.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-tunnel-below-pungs-quarters",
+          "place": "Catacombs",
+          "label": "Tunnel below Pung’s quarters",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Wu and Dorin gather below Pung’s house.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-root-cellar-of-pungs-house",
+          "place": "Pung’s Compound",
+          "label": "Root cellar of Pung’s house",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Wu follows Dorin from the cellar up to the trapdoor.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "kellanved/ch17-dorins-sleeping-quarters",
+          "place": "Gang Headquarters",
+          "label": "Dorin’s sleeping quarters",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Wu appears in the doorway after Rheena leaves.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "kellanved/ch17-street-of-the-gods",
+          "place": "Street of the Gods",
+          "label": "Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Wu takes Dorin out in the sleet to see Hood’s acolyte.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "kellanved/ch17-mausoleum",
+          "place": "Mausoleum",
+          "label": "Mausoleum on the Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Wu plants his stick at the entrance and asks to speak.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "kellanved/ch18-wus-rooms",
+          "place": "Gang Headquarters",
+          "label": "Wu’s rooms in Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Dorin finds Wu intent on his drawings and shadows.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "kellanved/ch21-dorins-cell",
+          "place": "Ho’s Precincts",
+          "label": "Dorin’s cell in Ho’s precincts",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu appears in a corner and explains the deception.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch21-iron-doored-passage",
+          "place": "Catacombs",
+          "label": "Iron-doored passage beneath Heng",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu checks the cells and recoils at a blow to the door.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch21-vaulted-limestone-tunnels-2",
+          "place": "Ho’s Precincts",
+          "label": "Vaulted limestone tunnels beneath Heng",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu hurries on despite Dorin’s demand for an explanation.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch21-street-of-the-gods",
+          "place": "Street of the Gods",
+          "label": "Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu heads for the Street of the Gods.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch21-mausoleum",
+          "place": "Mausoleum",
+          "label": "Mausoleum on the Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu finds the approach blocked and asks about Dassem.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch21-gate-of-the-dusk",
+          "place": "Gate of the Dusk",
+          "label": "Gate of the Dusk",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu and Dorin leave through the damaged west gate.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "kellanved/ch22-city-streets-of-heng",
+          "place": "Thieves’ Street",
+          "label": "City streets of Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu and Dorin set out together at dusk.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-central-precincts",
+          "place": "Palace Circle",
+          "label": "Central precincts on the palace approach",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu takes a winding route to the city centre.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-servants-entrance-in-heng",
+          "place": "Palace Grounds",
+          "label": "Servants’ entrance to the palace grounds",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu scouts ahead at the entrance used by servants.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu skirts the throne room inside the palace grounds.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu and Dorin enter the dome together.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Mara takes Wu down a tunnel to the river.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-muddy-shore-at-heng",
+          "place": "Riverside Wharf",
+          "label": "Muddy shore where Ho finds a boat",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu waits with Mara while Ho brings a boat.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "The boat nears the gate while Silk rows.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "kellanved/ch22-old-rowboat-2",
+          "place": "North Bank",
+          "label": "Old rowboat on the Idryn",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Wu grumbles in the stern as Heng falls behind.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Silk",
+      "major": true,
+      "tint": "#226c6f",
+      "entity_id": "silk",
+      "note": "Silk serves the Protectress across Palace Circle and the Street of the Gods, patrols the besieged walls, and rows the exiles out along the Idryn.",
+      "refs": [0, 1, 2, 3, 4, 15, 5, 16, 17, 11, 6, 18, 7, 9, 10],
+      "stops": [
+        "Thieves’ Street",
+        "Inner Round",
+        "Central Round",
+        "Palace Circle",
+        "Palace of the Protectress",
+        "Palace Gardens",
+        "Street of the Gods",
+        "Mausoleum",
+        "Audience Chamber",
+        "Palace of the Protectress",
+        "Idryn",
+        "Waterfront",
+        "Catacombs",
+        "Limestone Chamber",
+        "Catacombs",
+        "Gang Headquarters",
+        "Gate of the Plains",
+        "North Wall",
+        "Audience Chamber",
+        "Shalmanat’s Sanctum",
+        "Gang Headquarters",
+        "Gate of the Dusk",
+        "South Wall",
+        "South Wall Tower",
+        "South Wall",
+        "Thieves’ Street",
+        "Palace of the Protectress",
+        "Shalmanat’s Sanctum",
+        "Outer Round",
+        "Thieves’ Street",
+        "Palace of the Protectress",
+        "Shalmanat’s Sanctum",
+        "Catacombs",
+        "South Wall",
+        "High Tower",
+        "Palace of the Protectress",
+        "Catacombs",
+        "Inner Round Gate",
+        "Inner Round Wall",
+        "Palace Grounds",
+        "River Tunnel",
+        "Riverside Wharf",
+        "North Bank",
+        "Outer River Gate",
+        "Waterfront"
+      ],
+      "visits": [
+        {
+          "id": "silk/ch01-brothel-entrance-hall",
+          "place": "Thieves’ Street",
+          "label": "Entrance hall of the brothel",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk arrives early to investigate a death.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch01-inner-round",
+          "place": "Inner Round",
+          "label": "Inner Round",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "The guards let Silk through the Inner Round gate.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch01-central-round",
+          "place": "Central Round",
+          "label": "Central Round",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk passes the guards again at the Central Round.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch01-palace-circle",
+          "place": "Palace Circle",
+          "label": "Palace Circle",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk crosses the marshalling grounds.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch01-palace-halls",
+          "place": "Palace of the Protectress",
+          "label": "Palace halls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk walks through the palace corridors.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch01-palace-gardens-at-heng",
+          "place": "Palace Gardens",
+          "label": "Palace gardens of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk joins the gathering around Shalmanat.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "silk/ch02-street-of-the-gods",
+          "place": "Street of the Gods",
+          "label": "Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Silk meets Koroll as the day begins.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "silk/ch02-steps-of-the-mausoleum",
+          "place": "Mausoleum",
+          "label": "Steps of the mausoleum",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Smokey joins the mages by the mausoleum steps.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "silk/ch02-side-door-to-the-reception-hall",
+          "place": "Audience Chamber",
+          "label": "Side door to the reception hall",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko notices Silk entering by a side door.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "silk/ch02-tall-palace-doors",
+          "place": "Palace of the Protectress",
+          "label": "Tall palace doors at Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Silk backs towards the doors.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "silk/ch03-idryn",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Silk takes a dugout under the wharves and calls to Liss.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "silk/ch03-landing-by-the-river-grating",
+          "place": "Waterfront",
+          "label": "Landing by the river grating",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Silk draws up the dugout.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "silk/ch03-sandstone-tunnel-heng",
+          "place": "Catacombs",
+          "label": "Sandstone tunnel beneath Heng",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Silk follows the sandstone passage by magical light.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "silk/ch03-chamber-in-silks-vision",
+          "place": "Limestone Chamber",
+          "label": "Domed prison chamber",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Silk raises his light and sees Ho beside the stone block.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "silk/ch03-catacombs-3",
+          "place": "Catacombs",
+          "label": "Catacombs of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Silk salutes and leaves the underground chamber.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "silk/ch04-flat-rooftop-2",
+          "place": "Gang Headquarters",
+          "label": "The flat rooftop above the alley",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Silk and Ho approach Dorin about a job.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "silk/ch04-north-gate-tower",
+          "place": "Gate of the Plains",
+          "label": "North gate tower of Heng",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Captain Glenyllen meets Silk at the top of the north gate tower.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "silk/ch04-north-wall-4",
+          "place": "North Wall",
+          "label": "North wall of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Silk begins his watch on the north wall.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "silk/ch05-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Silk finds the audience chamber empty.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "silk/ch05-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Silk joins Shalmanat inside the Inner Focus.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "silk/ch05-appointed-rooftop",
+          "place": "Gang Headquarters",
+          "label": "The appointed rooftop",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Silk asks Dorin for proof that the priest is dead.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "silk/ch06-west-wall-of-heng",
+          "place": "Gate of the Dusk",
+          "label": "West wall of Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk stands watch on the west wall.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "silk/ch06-stairs-to-the-southern-walk",
+          "place": "South Wall",
+          "label": "Stairs to the southern walk",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk meets guards preparing to hold the stairs.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "silk/ch06-besieged-tower-at-heng",
+          "place": "South Wall Tower",
+          "label": "Besieged tower on Heng’s south wall",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk enters the tower as the archers target him.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "silk/ch06-wide-parapet-of-the-south-wall",
+          "place": "South Wall",
+          "label": "Wide parapet of the south wall",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk follows his men onto the parapet.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "silk/ch07-merchant-daughters-room",
+          "place": "Thieves’ Street",
+          "label": "The merchant daughter’s room",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Silk receives a wordless summons while with a merchant’s daughter.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "silk/ch07-palace-stairs",
+          "place": "Palace of the Protectress",
+          "label": "Palace stairs at Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Silk runs up the steps past the guards.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "silk/ch07-sanctum-doors",
+          "place": "Shalmanat’s Sanctum",
+          "label": "The sanctum doors in Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Silk gets through the press of guards and opens the doors.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "silk/ch08-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 8",
+          "note": "Silk meets Shalmanat among the foragers.",
+          "refs": [16],
+          "told": { "from": "dancers-lament/ch08" }
+        },
+        {
+          "id": "silk/ch09-tailors-shop",
+          "place": "Thieves’ Street",
+          "label": "The tailor’s shop in Heng",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Silk hears a crash while inspecting his clothes.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "silk/ch09-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Silk hurries to the palace.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "silk/ch09-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Silk finds the Protectress with her head in her hands.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "silk/ch09-catacombs-3",
+          "place": "Catacombs",
+          "label": "Catacombs of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Silk goes underground looking for Koroll.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "silk/ch10-southern-parapets",
+          "place": "South Wall",
+          "label": "Southern parapets of Heng",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Silk watches preparations for the festival from the wall.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "silk/ch11-viewing-terrace",
+          "place": "High Tower",
+          "label": "Viewing terrace of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Silk joins Shalmanat on the terrace in a bitter wind.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "silk/ch14-palace-halls",
+          "place": "Palace of the Protectress",
+          "label": "Palace halls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Silk finds the palace halls deserted.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "silk/ch15-remaining-northern-tunnel-entrance",
+          "place": "Catacombs",
+          "label": "Remaining northern tunnel entrance at Heng",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Silk hurries to the remaining entrance.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "silk/ch18-north-central-round-wall",
+          "place": "Inner Round Gate",
+          "label": "North central round wall",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk checks the defences of the north wall.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "silk/ch18-contested-gate-to-the-inner-round",
+          "place": "Inner Round Wall",
+          "label": "Contested gate to the Inner Round",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk blasts the Kanese holding the gate.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "silk/ch18-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk reaches the palace grounds.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "silk/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin keeps Silk in his grasp through the tunnel.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "silk/ch22-muddy-shore-at-heng",
+          "place": "Riverside Wharf",
+          "label": "Muddy shore where Ho finds a boat",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Silk emerges with the others on the muddy shore.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "silk/ch22-old-rowboat",
+          "place": "North Bank",
+          "label": "Old rowboat on the Idryn",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Silk boards the boat under duress.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "silk/ch22-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin orders Silk to jump at the eastern gate.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "silk/ch22-walls-dancer-fears",
+          "place": "Waterfront",
+          "label": "Walls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Silk walks the walls and pauses to look down at the river.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Iko",
+      "tint": "#8c3368",
+      "entity_id": "shimmer",
+      "note": "Iko attends the Kanese embassy in the Palace of the Protectress, fights through the Palace Gardens and Inner Round, and escapes toward the south.",
+      "refs": [1, 3, 15, 5, 16, 17, 18, 7, 9],
+      "stops": [
+        "Palace Circle",
+        "Palace Grounds",
+        "Audience Chamber",
+        "Sisters’ Quarters",
+        "Palace Gardens",
+        "Sisters’ Quarters",
+        "Palace Gardens",
+        "Sisters’ Quarters",
+        "Palace Grounds",
+        "Palace Gardens",
+        "Palace Grounds",
+        "Sisters’ Quarters",
+        "Palace Grounds",
+        "Palace of the Protectress",
+        "Sisters’ Quarters",
+        "Palace Grounds",
+        "Palace Gardens",
+        "Palace Grounds",
+        "Sisters’ Quarters",
+        "Palace Gardens",
+        "Thieves’ Street",
+        "Inner Round",
+        "Inner Round Wall",
+        "Outer Round",
+        "Gate of the Mountains",
+        "Inner Round Wall",
+        "Inner Round",
+        "Outer River Gate",
+        "Idryn",
+        "South Wall",
+        "North Wall",
+        "North Bank",
+        "Idryn"
+      ],
+      "visits": [
+        {
+          "id": "shimmer/ch02-streets-on-the-palace-approach",
+          "place": "Palace Circle",
+          "label": "Streets on the palace approach in Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko takes a dim view of the streets on escort duty.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shimmer/ch02-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko inspects the Hengan escort at the gates.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shimmer/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko studies the watchers during the dance and looks back at Silk as she leaves.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shimmer/ch02-sisters-quarters",
+          "place": "Sisters’ Quarters",
+          "label": "The sisters’ quarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko remembers arriving in the lavish guest suite.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shimmer/ch02-covered-walkway-in-heng",
+          "place": "Palace Gardens",
+          "label": "Covered walkway in the palace gardens",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko hears the crowds and meets Smokey on her walk.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shimmer/ch04-sisters-quarters",
+          "place": "Sisters’ Quarters",
+          "label": "The sisters’ quarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Iko runs back to report the attack.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "shimmer/ch04-gravel-path-2",
+          "place": "Palace Gardens",
+          "label": "The gravel path in the palace gardens",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Hallens takes Iko outside to speak in private.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "shimmer/ch06-sword-dancers-sleeping-place",
+          "place": "Sisters’ Quarters",
+          "label": "The Sword-Dancers’ sleeping chamber",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Hallens wakes Iko among the other sisters.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "shimmer/ch06-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Iko follows Hallens outside.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "shimmer/ch06-remote-garden-meeting-place",
+          "place": "Palace Gardens",
+          "label": "Remote garden meeting place",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Iko waits in a secluded part of the gardens.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "shimmer/ch06-palace-grounds-2-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Iko questions Hallens on the way back.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "shimmer/ch07-sisters-quarters",
+          "place": "Sisters’ Quarters",
+          "label": "The sisters’ quarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Iko picks Rei to join her on watch.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "shimmer/ch07-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Iko walks the grounds with Rei trailing behind.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "shimmer/ch07-doors-to-the-inner-chambers",
+          "place": "Palace of the Protectress",
+          "label": "Doors to the inner chambers of Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Iko asks the guards what they saw.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "shimmer/ch08-barred-window-in-the-suite",
+          "place": "Sisters’ Quarters",
+          "label": "Barred window in the Sword-Dancers’ quarters",
+          "locator": "Dancer’s Lament, Ch. 8",
+          "note": "Iko faces complaints from the sisters.",
+          "refs": [16],
+          "told": { "from": "dancers-lament/ch08" }
+        },
+        {
+          "id": "shimmer/ch09-gravel-walk",
+          "place": "Palace Grounds",
+          "label": "Gravel walk on Hallens’s route",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Iko walks with a subdued Hallens.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "shimmer/ch14-western-gardens",
+          "place": "Palace Gardens",
+          "label": "Western gardens of Heng’s palace",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Iko seeks out Hallens among the gardens.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "shimmer/ch14-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Iko and Hallens turn back towards their quarters.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "shimmer/ch15-sword-dancers-sleeping-place",
+          "place": "Sisters’ Quarters",
+          "label": "The Sword-Dancers’ sleeping chamber",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko wakes to the order to leave at once.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-palace-gardens-at-heng",
+          "place": "Palace Gardens",
+          "label": "Palace gardens of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko crosses the gardens in formation with the others.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-empty-streets-under-curfew",
+          "place": "Thieves’ Street",
+          "label": "Empty streets under curfew in Heng",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "The sisters run south in double file.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-inner-round",
+          "place": "Inner Round",
+          "label": "Inner Round",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko reaches the front as Hallens gives orders by the Inner wall.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-catwalk-reached-through-a-crenel",
+          "place": "Inner Round Wall",
+          "label": "Catwalk reached through a crenel",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko slips through a gap and kills a young guard.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko runs at the rear and realizes where they are headed.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-gate-of-the-mountains",
+          "place": "Gate of the Mountains",
+          "label": "Gate of the Mountains",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko reaches the gate after the skirmishes end.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-briefly-held-inner-gate",
+          "place": "Inner Round Wall",
+          "label": "Inner gate briefly held by the sisters",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko recalls the sisters capturing and losing an Inner Round gate.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch15-building-with-the-slitted-door",
+          "place": "Inner Round",
+          "label": "Building with the slitted door",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Iko shuts the door behind Rei and catches her breath.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "shimmer/ch18-shore-where-the-king-watches",
+          "place": "Outer River Gate",
+          "label": "Shore where the king watches",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Iko stands guard over Chulalorn beside the frozen river.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shimmer/ch18-idryn",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Blinded by the flash, Iko joins the circle guarding the king.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shimmer/ch18-stone-stairs-from-the-ice",
+          "place": "South Wall",
+          "label": "Stone stairs from the ice",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "The guards steer Chulalorn up the steps in pairs.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shimmer/ch18-outer-wall-of-heng",
+          "place": "North Wall",
+          "label": "The outer wall of Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "The sisters move west to the Outer Round wall.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shimmer/ch18-north-bank-of-the-idryn",
+          "place": "North Bank",
+          "label": "The north bank of the Idryn",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Iko waits on the north shore as the crossing begins.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shimmer/ch18-idryn-2",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Iko makes one of the last crossings on the softening ice.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Rheena",
+      "tint": "#b36a1a",
+      "entity_id": "rheena",
+      "note": "Rheena leads her street crew along Thieves’ Street, the night market, and Tran’s leather works before escaping downriver from the waterfront.",
+      "refs": [1, 2, 3, 4, 15, 11, 8, 13, 9],
+      "stops": [
+        "North Wall",
+        "Thieves’ Street",
+        "Central Round",
+        "Tran’s Leatherworks",
+        "Caravanserai District",
+        "Thieves’ Street",
+        "Waterfront",
+        "Riverside Wharf",
+        "Outer River Gate",
+        "Riverside Wharf",
+        "Idryn",
+        "Outer River Gate",
+        "East Dock",
+        "Tran’s Leatherworks",
+        "Outer Round",
+        "Caravanserai District",
+        "Street of the Gods",
+        "Caravanserai District",
+        "Thieves’ Street",
+        "Gang Headquarters",
+        "Street of the Gods",
+        "Gang Headquarters"
+      ],
+      "visits": [
+        {
+          "id": "rheena/ch02-merlon-where-dorin-stands",
+          "place": "North Wall",
+          "label": "The merlon where Dorin stands",
+          "locator": "Dancer’s Lament, Ch. 2; Dancer’s Lament, Ch. 3",
+          "note": "Rheena approaches Dorin on the wall to suggest a job.",
+          "refs": [1, 2],
+          "told": { "from": "dancers-lament/ch02", "through": "dancers-lament/ch03" }
+        },
+        {
+          "id": "rheena/ch03-thieves-street-in-heng",
+          "place": "Thieves’ Street",
+          "label": "The thieves’ street in Heng",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Rheena works the crowd celebrating the Guard’s arrival with her crew.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "rheena/ch04-hide-merchants-bourse",
+          "place": "Central Round",
+          "label": "Hide merchants’ bourse",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Rheena guides Dorin to the hide merchants.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "rheena/ch04-trans-leather-works",
+          "place": "Tran’s Leatherworks",
+          "label": "Tran’s leather works",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Rheena walks past the men at the door.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "rheena/ch05-alley-corner-in-the-outer-round",
+          "place": "Caravanserai District",
+          "label": "Alley corner in the Outer Round",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "News of work reaches Rheena and Dorin.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-night-market-in-heng",
+          "place": "Thieves’ Street",
+          "label": "Night market in Heng",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena makes her way through the crowd with Dorin.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-wharf-where-rheena-boards",
+          "place": "Waterfront",
+          "label": "Wharf where Rheena boards",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena leads the others along the wharf to find Bruneth.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-bruneths-barge",
+          "place": "Riverside Wharf",
+          "label": "Bruneth’s cargo barge",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena jumps aboard and urges Bruneth to leave.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "The barge carries Rheena through the gate.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-bruneths-barge-2",
+          "place": "Riverside Wharf",
+          "label": "Bruneth’s cargo barge",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena tells Dorin she cannot swim as they make the delivery.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-idryn",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin pushes Rheena into the river under fire.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-outer-river-gate-2",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dorin swims the survivors back through the gate.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-easternmost-dock-of-heng",
+          "place": "East Dock",
+          "label": "Easternmost dock of Heng",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena is one of three who lift Shreth onto the dock.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch05-back-alleys-near-trans-territory",
+          "place": "Tran’s Leatherworks",
+          "label": "Back alleys near Tran’s territory",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Rheena argues against running away from Tran.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "rheena/ch06-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Rheena surprises Dorin on the Outer Round.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "rheena/ch10-alley-by-ullaras-barn",
+          "place": "Caravanserai District",
+          "label": "Alley by Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Rheena comes out of hiding to confront Dorin.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "rheena/ch10-small-altar-to-the-sleeping-goddess",
+          "place": "Street of the Gods",
+          "label": "Small altar to the sleeping goddess",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Rheena and Dorin stand beside a woman praying.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "rheena/ch10-avenue-outside-ullaras-home-2",
+          "place": "Caravanserai District",
+          "label": "Avenue outside Ullara’s home",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Dorin urges Rheena along and she recalls the pilgrimage.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "rheena/ch10-side-alley-at-the-parting",
+          "place": "Thieves’ Street",
+          "label": "Side alley where Dorin and Rheena part",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Rheena and Dorin part by a side alley.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "rheena/ch16-open-cellar-in-the-disputed-streets",
+          "place": "Gang Headquarters",
+          "label": "Open cellar in the disputed streets",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Rheena meets Dorin in the disputed territory.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "rheena/ch17-alley-between-shrines",
+          "place": "Street of the Gods",
+          "label": "Alley between shrines in Heng",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Rheena brings Gren to meet Wu.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "rheena/ch18-main-common-room",
+          "place": "Gang Headquarters",
+          "label": "Main common room at Wu’s headquarters",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Rheena has already called everyone in when Dorin asks her to keep the cellars secure.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Ho",
+      "tint": "#5a3c7c",
+      "entity_id": "ho",
+      "note": "Ho plots from his vaulted precincts in the catacombs, chains Ryllandaras beneath Heng, and carries the stricken Protectress from the High Tower.",
+      "refs": [0, 1, 2, 3, 17, 6, 7, 8, 9, 19, 20, 14, 10],
+      "stops": [
+        "Palace Gardens",
+        "Audience Chamber",
+        "Limestone Chamber",
+        "Gang Headquarters",
+        "Catacombs",
+        "Covered Gatehouse",
+        "Ho’s Precincts",
+        "Catacombs",
+        "Limestone Chamber",
+        "Shalmanat’s Sanctum",
+        "Palace of the Protectress",
+        "Audience Chamber",
+        "Palace of the Protectress",
+        "Audience Chamber",
+        "High Tower",
+        "Waterfront",
+        "Palace of the Protectress",
+        "Audience Chamber",
+        "Inner Round",
+        "Gang Headquarters",
+        "Shalmanat’s Sanctum",
+        "River Tunnel",
+        "Riverside Wharf"
+      ],
+      "visits": [
+        {
+          "id": "ho/ch01-palace-gardens-at-heng",
+          "place": "Palace Gardens",
+          "label": "Palace gardens of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Ho stands with Shalmanat in the gardens.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "ho/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Ho is among the mages receiving the embassy.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "ho/ch03-chamber-in-silks-vision",
+          "place": "Limestone Chamber",
+          "label": "Domed prison chamber",
+          "locator": "Dancer’s Lament, Ch. 3",
+          "note": "Ho stands beside the stone prison as Silk spots the hanging lid.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch03" }
+        },
+        {
+          "id": "ho/ch04-flat-rooftop-2",
+          "place": "Gang Headquarters",
+          "label": "The flat rooftop above the alley",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Ho confronts Dorin on the roof.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "ho/ch09-catacombs-3",
+          "place": "Catacombs",
+          "label": "Catacombs of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Mara reports that Ho and Koroll are searching below the city.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "ho/ch11-arched-tunnel",
+          "place": "Covered Gatehouse",
+          "label": "Arched tunnel into the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Ho steps out to confront the procession at the mouth of the tunnel.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "ho/ch11-avenue-by-the-tunnel",
+          "place": "Ho’s Precincts",
+          "label": "Avenue by the tunnel in Heng",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "A crowd surrounds Ho and his fellow mage.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "ho/ch15-catacomb-tunnels",
+          "place": "Catacombs",
+          "label": "Catacomb tunnels holding Ryllandaras",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Ho calls for Mara to restrain Ryllandaras.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "ho/ch15-ryllandarass-sarcophagus",
+          "place": "Limestone Chamber",
+          "label": "Ryllandaras’s sarcophagus",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Ho and Koroll drag the creature to its prison and Ho lowers the lid.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "ho/ch16-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Ho reports on the defences to Shalmanat.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "ho/ch16-palace-halls",
+          "place": "Palace of the Protectress",
+          "label": "Palace halls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Ho leaves the sanctum ahead of Silk.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "ho/ch18-shalmanats-sanctum",
+          "place": "Audience Chamber",
+          "label": "Palace throne room in Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk finds Ho with the Protectress again.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "ho/ch18-east-wing-of-the-palace",
+          "place": "Palace of the Protectress",
+          "label": "East wing of the palace in Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk finds Ho withdrawing with the guards in the east wing.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "ho/ch18-shalmanats-sanctum-2",
+          "place": "Audience Chamber",
+          "label": "Throne room in the palace",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Ho waits for the others to recover.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "ho/ch18-circular-stone-staircase",
+          "place": "High Tower",
+          "label": "Circular stone staircase of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Ho insists on leading the climb.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "ho/ch19-worst-fires-on-the-idryn",
+          "place": "Waterfront",
+          "label": "Worst fires along the Idryn",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Ho heads for the fires with Koroll and Mara.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "ho/ch20-shalmanats-private-apartments",
+          "place": "Palace of the Protectress",
+          "label": "Shalmanat’s private apartments",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Ho stays with Shalmanat to ease her pain.",
+          "refs": [20],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "ho/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Ho tells the waiting mages how Shalmanat is faring.",
+          "refs": [20],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "ho/ch21-roof-above-the-inner-round",
+          "place": "Inner Round",
+          "label": "Roof above the Inner Round",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Ho comes out of hiding to face Dorin.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "ho/ch21-lower-roof-opposite",
+          "place": "Gang Headquarters",
+          "label": "Lower roof opposite Dorin’s perch",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Ho follows the jump and hauls Dorin onto the lower roof.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "ho/ch22-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Ho reaches for Dorin inside the dome.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "ho/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Ho steadies Shalmanat on the way to the river.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "ho/ch22-muddy-shore-at-heng",
+          "place": "Riverside Wharf",
+          "label": "Muddy shore where Ho finds a boat",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Shalmanat sends Ho to get a boat.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Smoky",
+      "tint": "#4a5d3b",
+      "entity_id": "smokey",
+      "note": "Smoky stands watch at the Mausoleum, defends the besieged South Wall tower, and climbs the High Tower staircase during the fall of the rounds.",
+      "refs": [1, 15, 11, 6, 7, 13, 9, 19, 20, 14],
+      "stops": [
+        "Street of the Gods",
+        "Mausoleum",
+        "Audience Chamber",
+        "Palace Gardens",
+        "South Wall Tower",
+        "South Wall",
+        "Covered Gatehouse",
+        "Ho’s Precincts",
+        "High Tower",
+        "North Wall",
+        "Catacombs",
+        "Limestone Chamber",
+        "Thieves’ Street",
+        "Audience Chamber",
+        "High Tower",
+        "Palace of the Protectress",
+        "Waterfront",
+        "Inner Round Wall",
+        "Audience Chamber",
+        "Ho’s Precincts"
+      ],
+      "visits": [
+        {
+          "id": "smokey/ch02-street-of-the-gods",
+          "place": "Street of the Gods",
+          "label": "Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Smokey approaches Silk on the street.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "smokey/ch02-steps-of-the-mausoleum",
+          "place": "Mausoleum",
+          "label": "Steps of the mausoleum",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Smokey waits outside the dark hall.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "smokey/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Smokey stands before Shalmanat with the other mages.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "smokey/ch02-covered-walkway-in-heng",
+          "place": "Palace Gardens",
+          "label": "Covered walkway in the palace gardens",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Smokey meets Iko in the palace grounds.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "smokey/ch06-besieged-tower-at-heng",
+          "place": "South Wall Tower",
+          "label": "Besieged tower on Heng’s south wall",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk discovers Smokey badly wounded in the tower.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "smokey/ch10-southern-parapets",
+          "place": "South Wall",
+          "label": "Southern parapets of Heng",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Silk joins Smokey by a crenel.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "smokey/ch11-arched-tunnel",
+          "place": "Covered Gatehouse",
+          "label": "Arched tunnel into the Central Round",
+          "locator": "Dancer’s Lament, Ch. 2; Dancer’s Lament, Ch. 11",
+          "note": "The second mage answers Dassem at the blocked passage.",
+          "refs": [1, 6],
+          "told": { "from": "dancers-lament/ch02", "through": "dancers-lament/ch11" }
+        },
+        {
+          "id": "smokey/ch11-avenue-by-the-tunnel",
+          "place": "Ho’s Precincts",
+          "label": "Avenue by the tunnel in Heng",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Citizens press around the mages during the attack.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "smokey/ch11-circular-stone-staircase",
+          "place": "High Tower",
+          "label": "Circular stone staircase of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Smokey climbs the tower after dealing with the fires.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "smokey/ch15-opening-at-the-base-of-the-wall",
+          "place": "North Wall",
+          "label": "Opening at the base of the north",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Smokey signals to Silk at the foot of the wall.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "smokey/ch15-catacomb-tunnels",
+          "place": "Catacombs",
+          "label": "Catacomb tunnels holding Ryllandaras",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Smokey waits against a wall near the chained beast.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "smokey/ch15-ryllandarass-sarcophagus",
+          "place": "Limestone Chamber",
+          "label": "Ryllandaras’s sarcophagus",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Smokey stands ready while the others force Ryllandaras inside.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "smokey/ch17-cobbled-alley-in-heng",
+          "place": "Thieves’ Street",
+          "label": "Cobbled alley in Heng",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Smokey questions Silk about a suspicious death.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "smokey/ch18-hengs-city-temple",
+          "place": "Audience Chamber",
+          "label": "Main entrance of the throne room",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk thinks Smokey is holding the approach in a cloud of smoke.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "smokey/ch18-viewing-terrace",
+          "place": "High Tower",
+          "label": "Viewing terrace of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Smokey catches up with Silk at the top of the tower.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "smokey/ch19-entrance-hall-3",
+          "place": "Palace of the Protectress",
+          "label": "Entrance hall of the palace in Heng",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "The two find the entrance hall deserted.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "smokey/ch19-streets-by-the-river",
+          "place": "Waterfront",
+          "label": "Streets by the burning riverfront",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Smokey and Silk pass through streets filled with casualties.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "smokey/ch19-inner-round-wall",
+          "place": "Inner Round Wall",
+          "label": "The Inner Round wall",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Smokey and Silk divide their watch.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "smokey/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Smokey waits at the palace for Ho.",
+          "refs": [20],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "smokey/ch21-hall-beyond-dorins-cell",
+          "place": "Ho’s Precincts",
+          "label": "Hall beyond Dorin’s cell",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Smokey answers Dorin from outside the cell and walks away.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Ullara",
+      "tint": "#7a5b2e",
+      "entity_id": "ullara",
+      "note": "Ullara tends her birds of prey in the garret above her family barn in the Caravanserai district and shelters Dorin from pursuing gangs.",
+      "refs": [0, 4, 15, 19, 21],
+      "stops": [
+        "Ullara’s Barn",
+        "Ullara’s Garret",
+        "Thieves’ Street",
+        "Ullara’s Barn",
+        "Ullara’s Garret",
+        "Caravanserai District",
+        "Ullara’s Barn",
+        "Ullara’s Garret",
+        "Caravanserai District",
+        "Ullara’s Barn",
+        "Ullara’s Garret"
+      ],
+      "visits": [
+        {
+          "id": "ullara/ch01-roof-of-ullaras-barn",
+          "place": "Ullara’s Barn",
+          "label": "The roof of Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Ullara wakes Dorin on the barn roof.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "ullara/ch01-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Ullara steadies Dorin and takes him in among the birds.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "ullara/ch05-narrow-brick-alleys",
+          "place": "Thieves’ Street",
+          "label": "Narrow brick alleys of Heng",
+          "locator": "Dancer’s Lament, Ch. 5; Dancer’s Lament, Ch. 6",
+          "note": "A girl who appears to be Ullara finds Dorin in the alleys.",
+          "refs": [4, 15],
+          "told": { "from": "dancers-lament/ch05", "through": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch05-plain-wooden-stairs",
+          "place": "Ullara’s Barn",
+          "label": "Plain wooden stairs in Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 5; Dancer’s Lament, Ch. 6",
+          "note": "She helps the wounded Dorin up the stairs.",
+          "refs": [4, 15],
+          "told": { "from": "dancers-lament/ch05", "through": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch05-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Dancer’s Lament, Ch. 5; Dancer’s Lament, Ch. 6",
+          "note": "Ullara nurses Dorin back to strength.",
+          "refs": [4, 15],
+          "told": { "from": "dancers-lament/ch05", "through": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch06-market-ullara-visits",
+          "place": "Caravanserai District",
+          "label": "Market Ullara visits",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Ullara spends Dorin’s money on food for her family.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch06-ullaras-family-barn",
+          "place": "Ullara’s Barn",
+          "label": "Ullara’s family barn",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Ullara brings back enough provisions to arouse suspicion.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch06-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Ullara arrives through the trapdoor with wine.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "ullara/ch19-alley-mouth-5",
+          "place": "Caravanserai District",
+          "label": "Roadside by Ullara’s barn",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Ullara sits by the roadside with her arm linked through a woman’s as the fires spread.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "ullara/epilogue-family-kitchen",
+          "place": "Ullara’s Barn",
+          "label": "Ullara’s family kitchen",
+          "locator": "Dancer’s Lament, Epilogue",
+          "note": "Ullara rises from her pallet in the kitchen.",
+          "refs": [21],
+          "told": { "from": "dancers-lament/epilogue" }
+        },
+        {
+          "id": "ullara/epilogue-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Dancer’s Lament, Epilogue",
+          "note": "Ullara and the bird reach the attic.",
+          "refs": [21],
+          "told": { "from": "dancers-lament/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "tint": "#3d3f4a",
+      "entity_id": "dassem-ultor",
+      "note": "Dassem Ultor guards Hood’s consecrated Mausoleum on the Street of the Gods and escorts the festival procession through the Central Round.",
+      "refs": [1, 6, 13],
+      "stops": [
+        "Mausoleum", "Caravanserai District", "Outer Round", "Inner Round", "Covered Gatehouse", "Ho’s Precincts",
+        "Covered Gatehouse", "Thieves’ Street", "Mausoleum"
+      ],
+      "visits": [
+        {
+          "id": "dassem-ultor/ch02-mausoleum",
+          "place": "Mausoleum",
+          "label": "Mausoleum on the Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Dassem confronts the mages and calls himself Hood’s Sword.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "dassem-ultor/ch11-avenue-of-the-procession",
+          "place": "Caravanserai District",
+          "label": "Main avenue of the procession",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dassem walks with the last image in the festival procession.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "The procession completes its circuit of the Outer Round.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-roofed-gates-to-the-inner-round",
+          "place": "Inner Round",
+          "label": "Roofed gates to the Inner Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dassem passes through the covered gates with the procession.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-covered-gatehouse-heng",
+          "place": "Covered Gatehouse",
+          "label": "Covered gatehouse to the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dassem questions Wu as they approach the gatehouse.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-avenue-by-the-tunnel",
+          "place": "Ho’s Precincts",
+          "label": "Avenue by the tunnel in Heng",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "The attack leaves Dassem and his companions unguarded.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-arched-tunnel-2",
+          "place": "Covered Gatehouse",
+          "label": "Arched tunnel into the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dassem points the others back down the tunnel.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch11-empty-street-in-heng",
+          "place": "Thieves’ Street",
+          "label": "Empty street after the procession",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Dassem walks away on one side of Wu.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dassem-ultor/ch17-mausoleum",
+          "place": "Mausoleum",
+          "label": "Mausoleum on the Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Dassem answers his visitors from the mausoleum doorway.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        }
+      ]
+    },
+    {
+      "name": "Pung",
+      "tint": "#6d3b27",
+      "entity_id": "pung",
+      "note": "Pung runs his timber yards, brick kilns, and warehouse prison near the north gate before Dorin and Wu tear his compound apart.",
+      "refs": [5, 6, 13],
+      "stops": ["Street of the Gods", "Mausoleum", "Pung’s Compound", "Pung’s Warehouse", "Waterfront", "Gate of the Dawn"],
+      "visits": [
+        {
+          "id": "pung/ch07-street-of-the-gods",
+          "place": "Street of the Gods",
+          "label": "Street of the Gods",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Pung steps forward between the enforcers.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "pung/ch07-mausoleum-threshold",
+          "place": "Mausoleum",
+          "label": "Mausoleum threshold",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Pung kneels before speaking to Dorin.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "pung/ch07-pungs-quarters",
+          "place": "Pung’s Compound",
+          "label": "Pung’s quarters",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Pung receives Dorin at his desk.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "pung/ch11-warehouse-2",
+          "place": "Pung’s Warehouse",
+          "label": "Pung’s warehouse",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Pung faces Dorin after sending ten men below.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "pung/ch17-walls-dancer-fears",
+          "place": "Waterfront",
+          "label": "Walls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Pung follows Gren down the wall.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        },
+        {
+          "id": "pung/ch17-foot-of-the-city-wall",
+          "place": "Gate of the Dawn",
+          "label": "Foot of Heng’s east wall",
+          "locator": "Dancer’s Lament, Ch. 17",
+          "note": "Pung strikes Gren in the neck before running.",
+          "refs": [13],
+          "told": { "from": "dancers-lament/ch17" }
+        }
+      ]
+    },
+    {
+      "name": "Hallens",
+      "tint": "#733058",
+      "entity_id": "hallens",
+      "note": "Hallens commands the Kanese Sword-Dancers from the Palace guest quarters and plans their desperate breakout across the Palace Gardens.",
+      "refs": [1, 3, 15, 5, 17, 18, 7],
+      "stops": [
+        "Palace Circle",
+        "Audience Chamber",
+        "Sisters’ Quarters",
+        "Palace Gardens",
+        "Sisters’ Quarters",
+        "Palace Grounds",
+        "Palace Gardens",
+        "Palace Grounds",
+        "Sisters’ Quarters",
+        "Palace Grounds",
+        "Palace Gardens",
+        "Palace Grounds",
+        "Sisters’ Quarters",
+        "Palace Gardens",
+        "Thieves’ Street",
+        "Inner Round",
+        "Inner Round Wall",
+        "Outer Round",
+        "Gate of the Mountains"
+      ],
+      "visits": [
+        {
+          "id": "hallens/ch02-streets-on-the-palace-approach",
+          "place": "Palace Circle",
+          "label": "Streets on the palace approach in Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Hallens accompanies the embassy to the palace.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "hallens/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Hallens requests space for a demonstration.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "hallens/ch02-sisters-quarters",
+          "place": "Sisters’ Quarters",
+          "label": "The sisters’ quarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Hallens kicks open the doors of the assigned rooms.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "hallens/ch04-gravel-path",
+          "place": "Palace Gardens",
+          "label": "The gravel path in the palace gardens",
+          "locator": "Dancer’s Lament, Ch. 4",
+          "note": "Hallens takes Iko aside for a walk.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch04" }
+        },
+        {
+          "id": "hallens/ch06-sword-dancers-sleeping-place",
+          "place": "Sisters’ Quarters",
+          "label": "The Sword-Dancers’ sleeping chamber",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Hallens shakes Iko awake.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "hallens/ch06-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Hallens hurries out into the grounds.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "hallens/ch06-remote-garden-meeting-place",
+          "place": "Palace Gardens",
+          "label": "Remote garden meeting place",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Hallens waits with Iko in the remote garden.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "hallens/ch06-palace-grounds-2-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Hallens asks Iko to keep their news to herself on the walk back.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "hallens/ch07-sisters-quarters",
+          "place": "Sisters’ Quarters",
+          "label": "The sisters’ quarters in Heng",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Iko points Hallens out to Rei after supper.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "hallens/ch09-gravel-walk",
+          "place": "Palace Grounds",
+          "label": "Gravel walk on Hallens’s route",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Hallens pauses during a walk with Iko.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "hallens/ch14-western-gardens",
+          "place": "Palace Gardens",
+          "label": "Western gardens of Heng’s palace",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Iko finds Hallens in the western gardens.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "hallens/ch14-palace-grounds-2",
+          "place": "Palace Grounds",
+          "label": "Palace grounds of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Hallens starts back with Iko.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "hallens/ch15-sword-dancers-sleeping-place",
+          "place": "Sisters’ Quarters",
+          "label": "The Sword-Dancers’ sleeping chamber",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens announces the order to move.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-palace-gardens-at-heng",
+          "place": "Palace Gardens",
+          "label": "Palace gardens of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens takes the company across the gardens.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-empty-streets-under-curfew",
+          "place": "Thieves’ Street",
+          "label": "Empty streets under curfew in Heng",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens leads the run south.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-inner-round",
+          "place": "Inner Round",
+          "label": "Inner Round",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens directs the ascent of the Inner wall.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-catwalk-reached-through-a-crenel",
+          "place": "Inner Round Wall",
+          "label": "Catwalk reached through a crenel",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens assigns Iko to the rear after seeing the dead guard.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens brings the company through the Outer Round.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "hallens/ch15-gate-of-the-mountains",
+          "place": "Gate of the Mountains",
+          "label": "Gate of the Mountains",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Hallens holds the captured gate.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Mara",
+      "tint": "#2d5c46",
+      "entity_id": "mara",
+      "note": "Mara rallies Hengan defenders along the South Wall and Inner Round before opening the secret river tunnel beneath the piers for the Protectress.",
+      "refs": [1, 15, 17, 11, 7, 8, 9, 19, 20, 14, 10],
+      "stops": [
+        "Audience Chamber",
+        "South Wall",
+        "Shalmanat’s Sanctum",
+        "Palace of the Protectress",
+        "South Wall",
+        "Catacombs",
+        "Limestone Chamber",
+        "Inner Round",
+        "Shalmanat’s Sanctum",
+        "Palace of the Protectress",
+        "Audience Chamber",
+        "Waterfront",
+        "Audience Chamber",
+        "Gang Headquarters",
+        "Inner Round",
+        "Shalmanat’s Sanctum",
+        "River Tunnel",
+        "Riverside Wharf"
+      ],
+      "visits": [
+        {
+          "id": "mara/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Mara stands before the Protectress at the reception.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "mara/ch06-south-wall-3",
+          "place": "South Wall",
+          "label": "South wall of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Mara holds a stretch of wall on her own.",
+          "refs": [15],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "mara/ch09-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Mara stands over the distraught Protectress.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "mara/ch09-palace-hall",
+          "place": "Palace of the Protectress",
+          "label": "Palace hall outside the guards in Heng",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Mara leaves with Silk and passes the guards.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "mara/ch10-southern-parapets",
+          "place": "South Wall",
+          "label": "Southern parapets of Heng",
+          "locator": "Dancer’s Lament, Ch. 10",
+          "note": "Mara approaches Silk and Smokey on the parapets.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/ch10" }
+        },
+        {
+          "id": "mara/ch15-catacomb-tunnels",
+          "place": "Catacombs",
+          "label": "Catacomb tunnels holding Ryllandaras",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Mara tries to hold Ryllandaras still.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "mara/ch15-ryllandarass-sarcophagus",
+          "place": "Limestone Chamber",
+          "label": "Ryllandaras’s sarcophagus",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Mara lends her power to the effort to force the beast into his prison.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "mara/ch15-avenue-of-maras-advance",
+          "place": "Inner Round",
+          "label": "Avenue of Mara’s advance",
+          "locator": "Dancer’s Lament, Ch. 15",
+          "note": "Mara leads the Hengans up the avenue against Iko and Rei.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch15" }
+        },
+        {
+          "id": "mara/ch16-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Mara attends the briefing on the invaders’ position.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "mara/ch16-palace-halls",
+          "place": "Palace of the Protectress",
+          "label": "Palace halls of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Mara leaves ahead of Silk.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "mara/ch18-barred-throne-room-doors",
+          "place": "Audience Chamber",
+          "label": "Barred throne room doors of Heng",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Mara joins the guards holding the doors.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "mara/ch19-worst-fires-on-the-idryn",
+          "place": "Waterfront",
+          "label": "Worst fires along the Idryn",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Mara sets off for the worst fires with Ho and Koroll.",
+          "refs": [19],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "mara/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Mara falls asleep while waiting for Ho.",
+          "refs": [20],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "mara/ch21-alley-beneath-the-roof",
+          "place": "Gang Headquarters",
+          "label": "Alley beneath the roof where Dorin sits",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Mara rises from an alley below Dorin.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "mara/ch21-roof-above-the-inner-round",
+          "place": "Inner Round",
+          "label": "Roof above the Inner Round",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Mara holds Dorin down from the far roof.",
+          "refs": [14],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "mara/ch22-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Mara calls for the confrontation to move outside.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "mara/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Mara leads the way through the tunnel and opens the exit.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "mara/ch22-muddy-shore-at-heng",
+          "place": "Riverside Wharf",
+          "label": "Muddy shore where Ho finds a boat",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Mara pushes Wu into the boat from the shore.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Shalmanat",
+      "tint": "#6e4e7c",
+      "entity_id": "shalmanat",
+      "note": "Shalmanat holds court in the Palace Gardens and Audience Chamber, directs the city’s defence from her domed sanctum, and flees by the river tunnel.",
+      "refs": [0, 1, 4, 16, 17, 6, 18, 8, 9, 20, 10],
+      "stops": [
+        "Palace Gardens",
+        "Palace of the Protectress",
+        "Audience Chamber",
+        "Shalmanat’s Sanctum",
+        "Outer Round",
+        "Shalmanat’s Sanctum",
+        "High Tower",
+        "Shalmanat’s Sanctum",
+        "Gang Headquarters",
+        "Shalmanat’s Sanctum",
+        "Audience Chamber",
+        "High Tower",
+        "Palace of the Protectress",
+        "Shalmanat’s Sanctum",
+        "River Tunnel",
+        "Riverside Wharf"
+      ],
+      "visits": [
+        {
+          "id": "shalmanat/ch01-palace-gardens-at-heng",
+          "place": "Palace Gardens",
+          "label": "Palace gardens of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Shalmanat receives the mages and priest in the gardens.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "shalmanat/ch01-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Shalmanat heads back to the palace entrance.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "shalmanat/ch02-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Shalmanat permits the display of swordsmanship.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "shalmanat/ch05-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Shalmanat asks Silk to watch her interview a sorceress.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "shalmanat/ch08-outer-round",
+          "place": "Outer Round",
+          "label": "Outer Round",
+          "locator": "Dancer’s Lament, Ch. 8",
+          "note": "Shalmanat waits in disguise among the foragers.",
+          "refs": [16],
+          "told": { "from": "dancers-lament/ch08" }
+        },
+        {
+          "id": "shalmanat/ch09-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Mara stands beside the seated Shalmanat.",
+          "refs": [17],
+          "told": { "from": "dancers-lament/ch09" }
+        },
+        {
+          "id": "shalmanat/ch11-viewing-terrace",
+          "place": "High Tower",
+          "label": "Viewing terrace of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Shalmanat faces the cold wind beside Silk.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "shalmanat/ch14-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Shalmanat returns through a hidden door after consulting Ryllandaras.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "shalmanat/ch14-dirt-cellar-of-the-ruin",
+          "place": "Gang Headquarters",
+          "label": "Dirt cellar of Sister Night’s ruin",
+          "locator": "Dancer’s Lament, Ch. 14",
+          "note": "Shalmanat finds Sister Night in a ruined cellar.",
+          "refs": [18],
+          "told": { "from": "dancers-lament/ch14" }
+        },
+        {
+          "id": "shalmanat/ch16-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Dancer’s Lament, Ch. 16",
+          "note": "Shalmanat hears Ho’s assessment of the siege.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch16" }
+        },
+        {
+          "id": "shalmanat/ch18-shalmanats-sanctum",
+          "place": "Audience Chamber",
+          "label": "The palace throne room",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Shalmanat sends the men away and asks them to hold until dawn.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shalmanat/ch18-viewing-terrace",
+          "place": "High Tower",
+          "label": "Viewing terrace of the palace tower",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Silk and Ho find Shalmanat bleeding on the parapet.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch18" }
+        },
+        {
+          "id": "shalmanat/ch20-shalmanats-private-apartments",
+          "place": "Palace of the Protectress",
+          "label": "Shalmanat’s private apartments",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Ho tends Shalmanat in her rooms.",
+          "refs": [20],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "shalmanat/ch22-centre-of-the-dome-in-heng",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Centre of the dome in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Shalmanat sits wrapped in cloth as the intruders approach.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "shalmanat/ch22-tunnel-to-the-river-in-heng",
+          "place": "River Tunnel",
+          "label": "Tunnel to the river in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "With Ho’s help, Shalmanat goes with the group and offers the intruders exile.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        },
+        {
+          "id": "shalmanat/ch22-muddy-shore-at-heng",
+          "place": "Riverside Wharf",
+          "label": "Muddy shore where Ho finds a boat",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Shalmanat orders Ho to fetch a boat.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Dorin & Wu",
+      "tint": "#692521",
+      "note": "Dorin Rav and Wu join forces across Li Heng’s underworld, breaking out of Pung’s compound and raiding Ho’s catacombs before infiltrating Palace Circle.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "stops": [
+        "Pung’s Warehouse", "Dal Hon Cell", "Catacombs", "Gang Headquarters", "Ho’s Precincts", "Palace Grounds",
+        "Palace of the Protectress", "Shalmanat’s Sanctum"
+      ],
+      "members": ["Dorin Rav", "Wu"]
+    },
+    {
+      "name": "Kanese Sword-Dancers",
+      "entity_id": "kanese-sword-dancers",
+      "tint": "#7a2e5c",
+      "note": "Iko, Hallens, and their sisters keep quarters in the Palace of the Protectress before fighting their way through the Palace Gardens and South Wall.",
+      "refs": [1, 3, 15, 5, 16, 17, 18, 7, 9],
+      "stops": ["Palace Grounds", "Audience Chamber", "Sisters’ Quarters", "Palace Gardens", "Inner Round", "South Wall"],
+      "members": ["Iko", "Hallens"]
+    }
+  ],
+  "series": "Path to Ascendancy"
+}

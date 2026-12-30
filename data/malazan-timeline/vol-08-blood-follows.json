@@ -1,158 +1,84 @@
 {
   "title": "Blood Follows",
+  "unit": "book",
   "series": "Bauchelain and Korbal Broach",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "limits": "Places the six available Bauchelain and Korbal Broach novellas; Upon a Dark of Evil Overlords is omitted.",
   "sources": [
-    "Steven Erikson, Blood Follows (Tor), Parts I–III",
-    "Steven Erikson, The Lees of Laughter’s End (Tor), Parts I–III",
-    "Steven Erikson, The Wurms of Blearmouth (Tor), Parts I–IV",
-    "Steven Erikson, The Healthy Dead (Tor), Parts I–IV",
-    "Steven Erikson, Crack’d Pot Trail (Tor), Parts I–IV",
-    "Steven Erikson, The Fiends of Nightmaria (Tor), Parts I–III",
-    "Steven Erikson, Upon a Dark of Evil Overlords (Subterranean Press, 2020), Parts I–III",
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor), Ch. 1"
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 3",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 6",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 19",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 20"
   ],
   "routes": [
     {
-      "name": "Blood Follows · Arc",
-      "time": "Moll · before Capustan",
-      "stops": ["Reese loses his job", "A notice in Moll"],
-      "refs": [0],
-      "note": "Emancipor Reese enters Bauchelain and Korbal Broach’s service during Lamentable Moll’s killings.",
-      "visits": [
-        {
-          "id": "blood-follows-arc/mal-murder",
-          "place": "Reese loses his job",
-          "label": "Moll · before Capustan",
-          "locator": "Blood Follows, Part I",
-          "note": "Sacked from a butchered noble household in Lamentable Moll, beleaguered manservant Emancipor Reese tramps rainy cobbles praying for duller employers.",
-          "refs": [0]
-        },
-        {
-          "id": "blood-follows-arc/mal-blood-follows",
-          "place": "A notice in Moll",
-          "label": "Before Capustan",
-          "locator": "Blood Follows, Parts I–III",
-          "note": "Answering a genteel post for a manservant, Reese signs on with Bauchelain and Korbal Broach as headless corpses multiply across Moll’s fog.",
-          "refs": [0]
-        }
-      ]
-    },
-    {
-      "name": "Bauchelain",
-      "time": "Moll to Earbeford",
-      "stops": [
-        "A notice in Moll",
-        "Aboard the Suncurl",
-        "Undead on deck",
-        "Beach at Blearmouth",
-        "Siege of Capustan",
-        "Health rules in Quaint",
-        "Gold for bad habits",
-        "Hunters take the trail",
-        "A king in Farrog",
-        "Nightmaria’s envoy",
-        "Bauchelain’s price",
-        "Antsy seeks the wreck"
+      "name": "Blood Follows",
+      "tint": "#9c6a22",
+      "time": "Lamentable Moll · Suncurl",
+      "note": "Necromantic murders haunt Lamentable Moll until Sergeant Guld’s hunt drives Bauchelain and Korbal Broach aboard the Suncurl.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
       ],
-      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
-      "note": "Full chronological flight of Bauchelain, Korbal Broach, and Reese from Moll through Capustan, Quaint, Farrog, and Earbeford.",
+      "stops": [
+        "Stul Ophan detects necromancy in the killer’s trail",
+        "Three lights announce twelfth victim",
+        "Birklas dismisses the demon and Whitemane escapes",
+        "Bauchelain fears the ship’s nails will undo his magic"
+      ],
       "visits": [
         {
-          "id": "bauchelain/mal-blood-follows",
-          "place": "A notice in Moll",
-          "label": "Before Capustan",
-          "locator": "Blood Follows, Parts I–III",
-          "note": "Residing behind locked shutters in Lamentable Moll, Bauchelain hires Emancipor Reese while effortlessly outwitting Constable Thordy’s investigation.",
-          "refs": [0]
+          "id": "blood-follows/necromancy-scent",
+          "place": "Stul Ophan detects necromancy in the killer’s trail",
+          "label": "Opening · Court inquiry",
+          "locator": "Blood Follows, Section 3",
+          "note": "Reading the cold trail of the city killings, court mage Stul Ophan points straight to necromancy after even the sewer rats draw a blank.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "blood-follows/section-03"
+          }
         },
         {
-          "id": "bauchelain/mal-lees-laughter",
-          "place": "Aboard the Suncurl",
-          "label": "After Moll",
-          "locator": "The Lees of Laughter’s End, Part I",
-          "note": "Shipping out of Moll aboard the ill-fated Suncurl with Korbal Broach’s mysterious crates, Bauchelain eyes a superstitious crew edging toward panic.",
-          "refs": [1]
+          "id": "blood-follows/twelfth-victim",
+          "place": "Three lights announce twelfth victim",
+          "label": "Midnight · Twelfth flare",
+          "locator": "Blood Follows, Section 6",
+          "note": "Watching three warning flares climb over the noble district, Sergeant Guld reconsiders Stul Ophan’s theory about who selects the dead.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "blood-follows/section-06"
+          }
         },
         {
-          "id": "bauchelain/mal-lich",
-          "place": "Undead on deck",
-          "label": "Voyage from Moll",
-          "locator": "The Lees of Laughter’s End, Part III",
-          "note": "When ancient spirits and animated corpses seize the Suncurl’s planking, Bauchelain’s cold elegance subdues the maritime nightmare.",
-          "refs": [1]
+          "id": "blood-follows/demon-dismissed",
+          "place": "Birklas dismisses the demon and Whitemane escapes",
+          "label": "Confrontation · Informants",
+          "locator": "Blood Follows, Section 19",
+          "note": "Startled when Guld’s agents close in on the necromancers’ residence, Birklas banishes his summoned demon in haste while Whitemane bolts.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "blood-follows/section-19"
+          }
         },
         {
-          "id": "bauchelain/mal-wurms-blearmouth",
-          "place": "Beach at Blearmouth",
-          "label": "Before Capustan",
-          "locator": "The Wurms of Blearmouth, Parts I–IV",
-          "note": "Washed ashore beneath Blearmouth’s chalk cliffs after wrecking off Spendrugle, the necromancer bargains through subterranean wurm-cults to reach the road north.",
-          "refs": [2]
-        },
-        {
-          "id": "bauchelain/mal-capustan",
-          "place": "Siege of Capustan",
-          "label": "1164 BS (2 mos. post-Fête)",
-          "locator": "Memories of Ice, Ch. 16",
-          "note": "Briefly lodging in Capustan before the Pannion Tenescowri close in, Bauchelain slips out of the doomed city ahead of the siege’s worst slaughter.",
-          "refs": [3]
-        },
-        {
-          "id": "bauchelain/mal-healthy-dead",
-          "place": "Health rules in Quaint",
-          "label": "After Capustan",
-          "locator": "The Healthy Dead, Parts I–IV",
-          "note": "Arriving in aggressively wholesome Quaint, Bauchelain studies a city where civic zealots punish sloth and outlaw every comfortable vice.",
-          "refs": [3]
-        },
-        {
-          "id": "bauchelain/mal-gold",
-          "place": "Gold for bad habits",
-          "label": "Quaint",
-          "locator": "The Healthy Dead, Part III",
-          "note": "Turning Quaint’s own bounty decrees and pious bureaucrats upside down, the necromancers spark a riot of sudden debauchery before decamping again.",
-          "refs": [3]
-        },
-        {
-          "id": "bauchelain/mal-crackd-pot",
-          "place": "Hunters take the trail",
-          "label": "After Quaint",
-          "locator": "Crack’d Pot Trail, Parts I–IV",
-          "note": "Outpacing a starving caravan of self-righteous hunters, poets, and pilgrims across the Great Dry, Bauchelain leaves only rumors and emptied water-skins behind.",
-          "refs": [4]
-        },
-        {
-          "id": "bauchelain/mal-crown",
-          "place": "A king in Farrog",
-          "label": "After the trail",
-          "locator": "The Fiends of Nightmaria, Part I",
-          "note": "After usurping Farrog’s petty throne, Bauchelain presides over bewildered courtiers and arrested thieves with impeccable necromantic poise.",
-          "refs": [5]
-        },
-        {
-          "id": "bauchelain/mal-fiends-nightmaria",
-          "place": "Nightmaria’s envoy",
-          "label": "Farrog",
-          "locator": "The Fiends of Nightmaria, Parts I–III",
-          "note": "Facing Nightmaria’s courier Beetle Praata and an infernal delegation at the bronze embassy doors, Bauchelain twists diplomatic terror to his own amusement.",
-          "refs": [5]
-        },
-        {
-          "id": "bauchelain/mal-evil-overlords",
-          "place": "Bauchelain’s price",
-          "label": "Siege of Earbeford",
-          "locator": "Upon a Dark of Evil Overlords, Parts I–III",
-          "note": "As panicked Earbeford braces for mythical evil overlords, Bauchelain names his steep fee and bends the town’s terror into another clean getaway.",
-          "refs": [6]
-        },
-        {
-          "id": "bauchelain/mal-wreckage",
-          "place": "Antsy seeks the wreck",
-          "label": "~2 yrs post-Coral",
-          "locator": "Orb Sceptre Throne, Ch. 1",
-          "note": "Years after his departure from Genabackis, Bauchelain’s notorious shadow still lingers in veterans’ gossip when Antsy heads south toward Moon’s Spawn.",
-          "refs": [7]
+          "id": "blood-follows/suncurl-nails",
+          "place": "Bauchelain fears the ship’s nails will undo his magic",
+          "label": "At sea · Iron hull nails",
+          "locator": "Blood Follows, Section 20",
+          "note": "Settling in for a months-long voyage aboard the Suncurl, Bauchelain frets that strange iron nails could crack his wards around Broach’s child.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "blood-follows/section-20"
+          }
         }
       ]
     }

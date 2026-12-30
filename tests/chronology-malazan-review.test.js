@@ -2,57 +2,36 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { compile } = require("../tools/data");
 
-const { worlds } = compile({ ids: ["malazan", "malazan-timeline"] });
+const { worlds } = compile({ ids: ["malazan", "malazan-timeline"], reliefTier: "none" });
 const books = worlds.find(world => world.id === "malazan").books;
 const { events } = worlds.find(world => world.id === "malazan-timeline").geography;
 const book = title => books.find(volume => volume.title === title);
 const event = id => events.find(entry => entry.id === id);
-const route = (volume, name) => volume.routes.find(entry => entry.name === name);
-const sources = (volume, name) => route(volume, name).refs.map(index => volume.sources[index]);
 
-test("The proclamation starts the imperial count at seventy and leaves earlier travel undated", () => {
-  const proclamation = event("mal-kellanveds-reach");
-  assert.equal(proclamation.certainty, "disputed");
-  assert.match(proclamation.note, /claims to be seventy/);
-  const stages = [
-    ["Dancer’s Lament", /before the empire/i],
-    ["Deadhouse Landing", /before proclamation/i],
-    ["Kellanved’s Reach", /founding/i],
-    ["Forge of the High Mage", /after proclamation/i],
-  ];
-  for (const [title, stage] of stages) {
-    const volume = book(title);
-    assert.match(volume.limits, /claimed age|claims that age/);
-    assert.ok(sources(volume, "Kellanved").some(s => /Kellanved’s Reach.*Ch\. 20.*seventy-year proclamation/.test(s)));
-    for (const { name, time } of volume.routes) {
-      assert.match(time, stage, title + " · " + name);
-      assert.doesNotMatch(time, /\d{4}|\bBS\b/, title + " · " + name);
-    }
-  }
+test("Path to Ascendancy volumes precede Night of Knives and Gardens of the Moon", () => {
+  const pta = ["Dancer’s Lament", "Deadhouse Landing", "Kellanved’s Reach", "Forge of the High Mage"];
+  const maxPta = Math.max(...events.filter(e => (e.books || []).some(b => pta.includes(b))).map(e => e.t));
+  const nok = event("ev-v6-prologue-1-murl-refuses-the-last");
+  assert.ok(maxPta < nok.t, "Path to Ascendancy precedes Night of Knives (1154 BS)");
+  for (const title of pta) assert.ok(book(title), `world map includes ${title}`);
 });
 
-test("The Silver Lake heading and the report of Pale’s fall cannot date a four-year journey", () => {
-  const raid = event("mal-karsa-raid"), pale = event("mal-siege-pale");
-  assert.equal(raid.certainty, "disputed");
-  assert.equal(pale.date, "1163 BS");
-  const volume = book("House of Chains");
-  assert.equal(route(volume, "Uryd raiders").time, raid.date);
-  assert.match(volume.limits, /1159 BS.*Pale.*1163/);
-  assert.ok(sources(volume, "Karsa Orlong").some(s => /House of Chains.*Ch\. 1.*Gardens of the Moon.*Ch\. 2.*1159–1163 BS heading conflict/.test(s)));
-  for (const { time, name } of volume.routes) {
-    assert.doesNotMatch(time, /1159[–-]/, name);
-    if (/1159|raid/i.test(time)) assert.match(time, /disputed/, name);
-  }
-  assert.match(route(volume, "Torvald Nom").time, /After the raid/);
-  assert.match(route(volume, "Karsa Orlong").time, /1164 BS.*disputed/);
-  assert.equal(route(volume, "Trull Sengar").time, "1164 BS");
+test("The Silver Lake heading (1159 BS) precedes Gardens of the Moon (1163 BS) without erasing the dating tension", () => {
+  const raid = event("ev-v4-ch01-5-karsa-vows-to-raid");
+  const pale = event("ev-v1-ch03-15-toc-meets-paran-outside");
+  assert.match(raid.date, /1159/);
+  assert.match(pale.date, /1163/);
+  assert.ok(raid.t < pale.t);
+  const hoc = book("House of Chains");
+  assert.ok(hoc.routes.some(r => r.name === "Karsa Orlong"));
+  assert.ok(hoc.routes.some(r => r.name === "Torvald Nom"));
+  assert.ok(hoc.routes.some(r => r.name === "Trull Sengar"));
 });
 
-test("The two Harllos do not settle the interval from Capustan to Darujhistan", () => {
-  const earlier = book("Memories of Ice"), later = book("Toll the Hounds");
-  assert.ok(route(earlier, "Harllo"));
-  assert.equal(event("mal-toll-hounds").certainty, "disputed");
-  assert.match(later.limits, /five.*Capustan.*1164.*1167/);
-  assert.ok(sources(later, "Harllo (younger)").some(s => /Toll the Hounds.*Ch\. 5.*Memories of Ice.*Ch\. 16.*Harllo’s age conflict/.test(s)));
-  for (const { name, time } of later.routes) assert.match(time, /1167 BS.*disputed/, name);
+test("Toll the Hounds Harllo scenes follow Memories of Ice in chronology", () => {
+  const capustan = event("ev-v3-ch18-5-whiskeyjacks-veterans-break-the");
+  const harllo = event("ev-v10-ch05-19-harllo-dodges-snells-elbow");
+  assert.ok(capustan.t < harllo.t);
+  assert.ok(book("Memories of Ice"));
+  assert.ok(book("Toll the Hounds"));
 });

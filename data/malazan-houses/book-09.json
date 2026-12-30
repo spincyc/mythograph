@@ -1,0 +1,60 @@
+{
+  "title": "Assail",
+  "unit": "book",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Traces the final reckoning of K’azz, Shimmer, Iron Bars, and Skinner on the northern continent of Assail.",
+  "sources": [
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 14",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Avowed oaths on the ice of Assail",
+      "major": false,
+      "tint": "#9c6816",
+      "note": "Traces the final reckoning of K’azz, Shimmer, Iron Bars, and Skinner on the northern continent of Assail.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Shimmer", "Iron Bars", "K’azz D’Avore", "Skinner"],
+      "visits": [
+        {
+          "id": "assail-oaths/shimmer-oath-unbroken",
+          "place": "Shimmer",
+          "label": "An oath without release",
+          "locator": "Assail, Ch. 1",
+          "note": "Landing on Assail, Shimmer fears her sworn vow to Prince K’azz will bind her to his banner until the last Avowed falls.",
+          "refs": [0],
+          "told": { "from": "assail/ch01" }
+        },
+        {
+          "id": "assail-oaths/bars-boards-strand",
+          "place": "Iron Bars",
+          "label": "Iron Bars follows K’azz and Shimmer",
+          "locator": "Assail, Ch. 11",
+          "note": "Taking orders from both K’azz and Shimmer along the ice strand, Iron Bars leads the boarding and shore withdrawal.",
+          "refs": [1],
+          "told": { "from": "assail/ch11" }
+        },
+        {
+          "id": "assail-oaths/kazz-cal-brinn-promise",
+          "place": "K’azz D’Avore",
+          "label": "K’azz’s pledge to Shimmer",
+          "locator": "Assail, Ch. 14",
+          "note": "K’azz promises Shimmer that they will find Cal-Brinn, steadying his exhausted second on the return across the ice.",
+          "refs": [2],
+          "told": { "from": "assail/ch14" }
+        },
+        {
+          "id": "assail-oaths/skinner-buried-grave",
+          "place": "Skinner",
+          "label": "The grave K’azz escaped",
+          "locator": "Assail, EPILOGUE",
+          "note": "Smoky reveals how Skinner helped bury K’azz alive during the betrayal that split the Crimson Guard forever.",
+          "refs": [3],
+          "told": { "from": "assail/epilogue" }
+        }
+      ]
+    }
+  ]
+}

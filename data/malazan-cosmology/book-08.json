@@ -1,0 +1,68 @@
+{
+  "title": "Stonewielder",
+  "unit": "book",
+  "sources": [
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Marese sea-magic and the Vitr shore",
+      "tint": "#8e3156",
+      "note": "Follows Stonewielder across Kiska’s Shadow crossing, the cadre’s Imperial Warren passage, Marese Ruse sea-magic, Ussü’s Mockra vision, and the glowing Vitr.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Kurald Emurlahn", "Imperial Warren", "Ruse", "Mockra", "Vitr"],
+      "visits": [
+        {
+          "id": "sw/emurlahn",
+          "place": "Kurald Emurlahn",
+          "label": "Kiska crosses the sands of Shadow",
+          "locator": "Stonewielder, Ch. 3",
+          "note": "Jheval questions her choice of light armour as Kiska packs the Enchantress’s sack and checks her knives.",
+          "refs": [0],
+          "told": { "from": "stonewielder/ch03" }
+        },
+        {
+          "id": "sw/imperial",
+          "place": "Imperial Warren",
+          "label": "Cadre mages enter the ash plain",
+          "locator": "Stonewielder, Ch. 3",
+          "note": "The guides trace lines in the air until Rillish can see through to a barren plain. He and Devaleth follow them across the threshold.",
+          "refs": [0],
+          "told": { "from": "stonewielder/ch03" }
+        },
+        {
+          "id": "sw/ruse",
+          "place": "Ruse",
+          "label": "Marese priest-mages and Ruse currents",
+          "locator": "Stonewielder, Ch. 5; Stonewielder, Ch. 11",
+          "note": "Devaleth tells of Marese ships bound to captains and leads Greymane out of a flooded Ruse plain through a swift current.",
+          "refs": [1, 2],
+          "told": { "from": "stonewielder/ch05", "through": "stonewielder/ch11" }
+        },
+        {
+          "id": "sw/mockra",
+          "place": "Mockra",
+          "label": "Rival breaks the Lady’s grip",
+          "locator": "Stonewielder, Ch. 6",
+          "note": "Unable to answer the Lady, Ussü glimpses a bright blade in mist. The Lady cries out against an intruder.",
+          "refs": [3],
+          "told": { "from": "stonewielder/ch06" }
+        },
+        {
+          "id": "sw/vitr",
+          "place": "Vitr",
+          "label": "Kiska glimpses the glowing Vitr",
+          "locator": "Stonewielder, EPILOGUE",
+          "note": "Against black sand Kiska beholds a sea of radiant light that shimmers between creation and destruction.",
+          "refs": [4],
+          "told": { "from": "stonewielder/epilogue" }
+        }
+      ]
+    }
+  ],
+  "series": "Novels of the Malazan Empire"
+}

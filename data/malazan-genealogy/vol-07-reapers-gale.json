@@ -1,0 +1,103 @@
+{
+  "title": "Reaper’s Gale",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 16"
+  ],
+  "routes": [
+    {
+      "name": "Brothers of Darkness & Lether’s fall",
+      "major": false,
+      "tint": "#244c72",
+      "note": "Anomander, Silchas Ruin, and Andarist mirrored against the doomed Sengar brothers, Toc’s oath to Hood, and Fear beside Silchas.",
+      "stops": [
+        "Kilmandaros", "Binadas Sengar", "Anomander Rake", "Andarist", "Silchas Ruin", "Mother Dark", "Hood",
+        "Fear Sengar"
+      ],
+      "visits": [
+        {
+          "id": "reapers-gale/kilmandaros",
+          "place": "Kilmandaros",
+          "label": "Knuckles and his mother",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Knuckles calls Kilmandaros Mother, says he must start the grains again and tells her the pattern is calling her back. Bruthen follows her son out.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "reapers-gale/binadas",
+          "place": "Binadas Sengar",
+          "label": "The emperor’s brother",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Binadas is older than Rhulad, under whose command he goes in search of champions and other Edur.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "reapers-gale/anomander-rake",
+          "place": "Anomander Rake",
+          "label": "A brief affair",
+          "locator": "Reaper’s Gale, Ch. 6",
+          "note": "Clip says the histories of his order tell of a turbulent affair between Rake and Lady Envy.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch06" }
+        },
+        {
+          "id": "reapers-gale/andarist",
+          "place": "Andarist",
+          "label": "Two brothers of Silchas",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Anomander and Andarist belong to the same trio of brothers as Silchas Ruin.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "reapers-gale/silchas-ruin",
+          "place": "Silchas Ruin",
+          "label": "Brothers who drank dragon blood",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Silchas Ruin blames the blood of Tiam for his estrangement from Anomander, despite Andarist’s efforts to hold the brothers together.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "reapers-gale/mother-dark",
+          "place": "Mother Dark",
+          "label": "Mother Dark · Reaper’s Gale",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Hannan Mosag appeals to Mother Dark and Father Light to heal him and restore the shattered realm of Shadow.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "reapers-gale/lord-of-death",
+          "place": "Hood",
+          "label": "A prior claim on Toc",
+          "locator": "Reaper’s Gale, Ch. 22",
+          "note": "Hood tells Toc the Younger that his father pledged his soul to Hood before the Wolves could claim it.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch22" }
+        },
+        {
+          "id": "reapers-gale/fear-sengar",
+          "place": "Fear Sengar",
+          "label": "An unlikely companion",
+          "locator": "Reaper’s Gale, Ch. 5; Reaper’s Gale, Ch. 16",
+          "note": "Fear travels with Silchas Ruin. Orbyn hears the name White Crow and mistakes his people.",
+          "refs": [6, 7],
+          "told": { "from": "reapers-gale/ch05", "through": "reapers-gale/ch16" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "unit": "book"
+}

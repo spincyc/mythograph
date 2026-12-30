@@ -1,0 +1,71 @@
+{
+  "title": "Deadhouse Landing",
+  "unit": "book",
+  "series": "Path to Ascendancy",
+  "limits": "Traces how Kellanved, Dancer, Surly, Dassem Ultor, and Hood’s Mortal Sword assemble the nucleus of the Malazan Empire.",
+  "sources": [
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 10",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 7",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 16",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 18",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), DRAMATIS PERSONAE",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13"
+  ],
+  "routes": [
+    {
+      "name": "Kellanved’s circle on Malaz Island",
+      "major": true,
+      "tint": "#8f2d38",
+      "note": "Traces how Kellanved, Dancer, Surly, Dassem Ultor, and Hood’s Mortal Sword assemble the nucleus of the Malazan Empire.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": ["Kellanved", "Dancer", "Laseen", "Dassem Ultor", "Hood"],
+      "visits": [
+        {
+          "id": "malaz-founding/kellanved-sponsor",
+          "place": "Kellanved",
+          "label": "Dal Hon mage and sponsor",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "Cowl identifies the Dal Hon mage working beside Dancer on Malaz Island as his sponsor and partner in ambition.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "malaz-founding/dancer-leaves-surly",
+          "place": "Dancer",
+          "label": "Dancer delegates to Surly",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Departing Malaz City with Kellanved, Dancer leaves Surly in charge of their network and tavern base.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "malaz-founding/surly-at-smileys",
+          "place": "Laseen",
+          "label": "Surly speaks for Kellanved",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Recruits at Smiley’s treat Surly as Kellanved’s trusted representative, answering both the mage and Dancer before the throne is seized.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "malaz-founding/dassem-enters-service",
+          "place": "Dassem Ultor",
+          "label": "Dassem answers to Dancer",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Dassem tells Lee that he serves Dancer directly, bringing his blade into the nascent imperial circle.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "malaz-founding/hood-mortal-sword",
+          "place": "Hood",
+          "label": "Hood’s Mortal Sword",
+          "locator": "Deadhouse Landing, DRAMATIS PERSONAE; Deadhouse Landing, Ch. 13",
+          "note": "Though Dassem prays at Hood’s altar as Mortal Sword, he tells Shear that his formal service to Death is already fracturing.",
+          "refs": [4, 5],
+          "told": { "from": "deadhouse-landing/dramatis-personae", "through": "deadhouse-landing/ch13" }
+        }
+      ]
+    }
+  ]
+}

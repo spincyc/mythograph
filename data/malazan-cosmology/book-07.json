@@ -1,0 +1,58 @@
+{
+  "title": "Reaper’s Gale",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 23"
+  ],
+  "routes": [
+    {
+      "name": "Refugium and the breaking of ice",
+      "tint": "#874009",
+      "note": "Tracks Reaper’s Gale from the sealed breach in Kurald Emurlahn and the Deadhouse to Shadow, Barghast emergence from Tellann, and Onrack’s living Refugium.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Kurald Emurlahn", "Warren of Shadow", "Tellann", "Refugium"],
+      "visits": [
+        {
+          "id": "rg/emurlahn",
+          "place": "Kurald Emurlahn",
+          "label": "Breach sealed in Kurald Emurlahn",
+          "locator": "Reaper’s Gale, Prologue",
+          "note": "Kilmandaros and Anomandaris close the tear behind them and begin clearing the devastated realm of intruders.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/prologue" }
+        },
+        {
+          "id": "rg/shadow",
+          "place": "Warren of Shadow",
+          "label": "Quick Ben’s spirit reaches tundra",
+          "locator": "Reaper’s Gale, Ch. 10",
+          "note": "A powerful breath pulls the wizard into suffocating vapours. Blown clear into cold air among tiny trees, he decides this is where the three must go.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch10" }
+        },
+        {
+          "id": "rg/tellann",
+          "place": "Tellann",
+          "label": "The Barghast vanguard emerges from Tellann",
+          "locator": "Reaper’s Gale, Ch. 22",
+          "note": "Tool, Hetan and Kilava emerge ahead of the White Face clans near Torrent and the children. They watch a lone rider charge the skirmishers.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch22" }
+        },
+        {
+          "id": "rg/refugium",
+          "place": "Refugium",
+          "label": "Quick Ben foresees Starvald’s route",
+          "locator": "Reaper’s Gale, Ch. 23",
+          "note": "On the way to the cave, Quick Ben tells Hedge that the new Azath could give the rulers of Shadow access to the gates. He plans to take Hedge through one to see Fid.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch23" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

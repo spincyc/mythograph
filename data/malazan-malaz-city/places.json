@@ -1,84 +1,478 @@
 {
   "settlements": {
-    "Mock’s Hold": { "at": [962, 148], "offset": [0, -50], "major": true, "kind": "fortress" },
-    "Mock’s Vane": { "at": [1032, 162], "offset": [16, -8], "major": false, "minZoom": 1.4, "kind": "landmark" },
-    "Rampart Way": { "at": [866, 224], "offset": [-26, -8], "major": false, "minZoom": 1, "kind": "pass" },
-    "Kiska’s Cliff Cavern": { "at": [912, 232], "offset": [12, -8], "major": false, "minZoom": 1.45, "kind": "landmark" },
-    "Well of Plenty": { "at": [596, 198], "offset": [0, -16], "major": false, "minZoom": 1.15, "kind": "ruin" },
-    "Military Wharf": { "at": [1014, 264], "offset": [6, -32], "major": false, "minZoom": 1, "kind": "port" },
-    "The Lightings": { "at": [754, 304], "offset": [0, 18], "major": true, "kind": "city" },
-    "Oleg Vikat’s Estate": { "at": [676, 278], "offset": [-12, -10], "major": false, "minZoom": 1.45, "kind": "landmark" },
-    "Old Upper": { "at": [302, 286], "offset": [0, -14], "major": false, "minZoom": 1, "kind": "temple" },
-    "Raven Hill Park": { "at": [468, 388], "offset": [0, -14], "major": true, "kind": "landmark" },
-    "Tak’s Workshop": { "at": [576, 404], "offset": [10, -8], "major": false, "minZoom": 1.45, "kind": "landmark" },
-    "Jakani Square": { "at": [648, 366], "offset": [-10, -10], "major": false, "minZoom": 1.15, "kind": "landmark" },
-    "Market Quarter": { "at": [722, 418], "offset": [0, -12], "major": false, "minZoom": 1, "kind": "city" },
-    "Agayla’s Shop": { "at": [816, 424], "offset": [0, -12], "major": false, "minZoom": 1, "kind": "landmark" },
-    "Front Way Warehouses": { "at": [922, 344], "offset": [-14, -10], "major": false, "minZoom": 1.35, "kind": "port" },
-    "Golden Gyrfalcon": { "at": [914, 458], "offset": [-14, 12], "major": false, "minZoom": 1.3, "kind": "landmark" },
-    "Centre Docks": { "at": [984, 402], "offset": [66, 12], "major": true, "kind": "port" },
-    "Old Stone Bridge": { "at": [840, 518.8], "offset": [-18, -22], "major": false, "minZoom": 1, "kind": "landmark" },
-    "Stonemason’s Bridge": { "at": [662, 515.5], "offset": [0, -16], "major": false, "minZoom": 1.1, "kind": "landmark" },
-    "Admiral Bridge": { "at": [466, 491], "offset": [0, -24], "major": true, "kind": "landmark" },
-    "Malaz River Mouth": { "at": [948, 520], "offset": [56, -34], "major": false, "minZoom": 1, "kind": "landmark" },
-    "Malaz Bay": { "at": [1132, 394], "offset": [0, -14], "major": true, "kind": "port" },
-    "The Deadhouse": { "at": [788, 606], "offset": [0, -44], "major": true, "kind": "capital" },
-    "Coop’s Hanged Man Inn": { "at": [836, 658], "offset": [-6, 22], "major": true, "kind": "landmark" },
-    "Seal’s Residence": { "at": [870, 614], "offset": [-10, -10], "major": false, "minZoom": 1.5, "kind": "landmark" },
-    "Smiley’s Tavern": { "at": [900, 618], "offset": [0, -26], "major": true, "kind": "landmark" },
-    "Obo’s Tower": { "at": [646, 672], "offset": [-16, 12], "major": false, "minZoom": 1, "kind": "ruin" },
-    "Braven Tooth’s House": { "at": [604, 728], "offset": [-12, 10], "major": false, "minZoom": 1.45, "kind": "landmark" },
-    "The Mouse Quarter": { "at": [414, 658], "offset": [0, -16], "major": true, "kind": "city" },
-    "Mouse Docks": { "at": [962, 704], "offset": [78, 2], "major": true, "kind": "port" },
-    "Southern Shore": { "at": [838, 868], "offset": [-14, 10], "major": false, "minZoom": 1, "kind": "port" }
+    "Rampart Way": { "at": [862, 232], "offset": [-16, 10], "major": true, "minZoom": 1, "kind": "pass" },
+    "Military wharf": { "at": [996, 256], "offset": [18, -12], "major": true, "minZoom": 1, "kind": "port" },
+    "Lightings": { "at": [736, 298], "offset": [12, 12], "major": true, "minZoom": 1, "kind": "city" },
+    "Old Upper": { "at": [348, 286], "offset": [14, 4], "major": true, "minZoom": 1, "kind": "temple" },
+    "Raven Hill Park": { "at": [464, 390], "offset": [0, -14], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Centre District": { "at": [644, 384], "offset": [14, -10], "major": true, "minZoom": 1, "kind": "city" },
+    "Agayla’s shop": { "at": [798, 428], "offset": [-14, -8], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Malaz waterfront": { "at": [910, 348], "offset": [-16, -4], "major": true, "minZoom": 1, "kind": "port" },
+    "Centre Docks": { "at": [960, 404], "offset": [-14, 4], "major": true, "minZoom": 1, "kind": "port" },
+    "Admiral Bridge": { "at": [464, 496], "offset": [0, -21], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Stonemason’s Bridge": { "at": [648, 506], "offset": [0, -21], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Old Stone Bridge": { "at": [798, 512], "offset": [0, -21], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Smiley’s": { "at": [900, 594], "offset": [-16, -8], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Hanged Man Inn": { "at": [848, 672], "offset": [-16, 12], "major": true, "minZoom": 1, "kind": "landmark" },
+    "Obo’s tower": { "at": [642, 658], "offset": [-16, 6], "major": true, "minZoom": 1, "kind": "ruin" },
+    "Mouse Quarter": { "at": [376, 648], "offset": [0, -16], "major": true, "minZoom": 1, "kind": "city" },
+    "Mouse Docks": { "at": [946, 718], "offset": [-16, 6], "major": true, "minZoom": 1, "kind": "port" },
+    "South coast of Malaz": { "at": [860, 856], "offset": [-14, 4], "major": true, "minZoom": 1, "kind": "port" },
+    "Mock’s Hold": { "at": [952, 148], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Deadhouse": { "at": [764, 604], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Malaz Harbour": { "at": [1092, 412], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Malaz Bay": { "at": [1160, 496], "offset": [10, 4], "major": true, "minZoom": 16, "kind": "illustrated" },
+    "Keep at Mock’s Hold": { "at": [890, 148], "offset": [0, 21], "minZoom": 1.85, "kind": "fortress" },
+    "Wall of Mock’s Hold": { "at": [1054, 122], "offset": [-12, 2], "minZoom": 1.9, "kind": "fortress" },
+    "Rampart concourse": { "at": [826, 272], "offset": [0, 16], "minZoom": 2, "kind": "landmark" },
+    "Rampart cleft": { "at": [918, 236], "offset": [0, 12], "minZoom": 2.15, "kind": "pass" },
+    "Well of Plenty": { "at": [582, 260], "offset": [-14, -6], "minZoom": 1.85, "kind": "ruin" },
+    "The E’Karial family manor": { "at": [666, 286], "offset": [-14, -8], "minZoom": 2.1, "kind": "landmark" },
+    "Abandoned burial field on Malaz": { "at": [458, 166], "offset": [14, 4], "minZoom": 1.8, "kind": "ruin" },
+    "Jakani Square": { "at": [662, 338], "offset": [14, -6], "minZoom": 1.95, "kind": "landmark" },
+    "Tak’s shop": { "at": [590, 412], "offset": [-14, 6], "minZoom": 2.15, "kind": "landmark" },
+    "The fountain square": { "at": [710, 444], "offset": [12, 8], "minZoom": 2.1, "kind": "landmark" },
+    "Golden Gyrfalcon": { "at": [892, 444], "offset": [-16, 4], "minZoom": 1.9, "kind": "landmark" },
+    "Warehouses": { "at": [924, 308], "offset": [-12, 4], "minZoom": 2.05, "kind": "port" },
+    "Pier of the Twisted": { "at": [990, 354], "offset": [8, 16], "minZoom": 1.95, "kind": "port" },
+    "Froth Wolf’s jetty": { "at": [978, 450], "offset": [10, 16], "minZoom": 1.85, "kind": "port" },
+    "Bridge to Centre Docks": { "at": [886, 512], "offset": [8, 4], "minZoom": 1.9, "kind": "landmark" },
+    "Deadhouse yard": { "at": [772, 636], "offset": [0, 9], "minZoom": 1.85, "kind": "landmark" },
+    "Wu’s office": { "at": [914, 560], "offset": [-10, -4], "minZoom": 2.3, "kind": "landmark" },
+    "Seal’s house": { "at": [874, 632], "offset": [10, -4], "minZoom": 2.15, "kind": "landmark" },
+    "Braven Tooth’s house": { "at": [606, 720], "offset": [-14, 8], "minZoom": 2, "kind": "landmark" },
+    "Mossy Tors Commons": { "at": [536, 582], "offset": [-14, -6], "minZoom": 1.85, "kind": "ruin" },
+    "Southern Crescent": { "at": [584, 620], "offset": [14, 6], "minZoom": 2.2, "kind": "landmark" },
+    "Oar and Anchor": { "at": [944, 656], "offset": [18, 2], "minZoom": 2.15, "kind": "landmark" }
   },
   "estimates": {},
-  "within": { "Mock’s Vane": "Mock’s Hold", "Oleg Vikat’s Estate": "The Lightings" },
   "details": {
-    "Mock’s Tower": { "at": [924, 146], "minZoom": 1.8, "kind": "fort", "offset": [8, -8] },
-    "Old Keep Stables": { "at": [994, 150], "minZoom": 2, "kind": "fort", "offset": [8, 8] },
-    "Rampart Gate": { "at": [886, 188], "minZoom": 1.8, "kind": "fort", "offset": [-10, -8] },
-    "Garrison Barracks": { "at": [856, 162], "minZoom": 2.2, "kind": "fort", "offset": [-8, 8] },
-    "Old Orchard Wall": { "at": [564, 252], "minZoom": 1.9, "kind": "landmark", "offset": [0, -8] },
-    "Temple of Hood": { "at": [302, 286], "minZoom": 2, "kind": "landmark", "offset": [10, 8] },
-    "Fourth Bridge": { "at": [248, 511.8], "minZoom": 1.8, "kind": "bridge", "offset": [-10, -10] },
-    "Old City Wall": { "at": [540, 444], "minZoom": 2, "kind": "fort", "offset": [10, 4] },
-    "Broken Fountain of Poliel": { "at": [694, 460], "minZoom": 2.2, "kind": "ruin", "offset": [8, 8] },
-    "Reach Lane": { "at": [848, 424], "minZoom": 2, "kind": "landmark", "offset": [0, 10] },
-    "Grinner’s March": { "at": [792, 326], "minZoom": 2.1, "kind": "landmark", "offset": [8, -6] },
-    "Cormorant Road": { "at": [884, 366], "minZoom": 2.2, "kind": "landmark", "offset": [8, 4] },
-    "Back Street": { "at": [854, 576], "minZoom": 2.1, "kind": "landmark", "offset": [10, -4] },
-    "Coral Way": { "at": [748, 488], "minZoom": 2.3, "kind": "landmark", "offset": [-8, -6] },
-    "Azath Wrought-Iron Gate": { "at": [818, 632], "minZoom": 2.2, "kind": "landmark", "offset": [10, -4] },
-    "Froth Wolf Berth": { "at": [1028, 402], "minZoom": 1.9, "kind": "port", "offset": [10, -8] },
-    "The Twisted Pier": { "at": [1018, 363], "minZoom": 2.2, "kind": "port", "offset": [10, -6] },
-    "Harbour Breakwater": { "at": [1098, 272], "minZoom": 1.8, "kind": "port", "offset": [10, 4] },
-    "Old Lookout Island": { "at": [1224, 336], "minZoom": 1.8, "kind": "port", "offset": [0, 26] },
-    "Mud Island": { "at": [1028, 520], "minZoom": 1.8, "kind": "landmark", "offset": [0, 22] },
-    "Worm Island": { "at": [1136, 598], "minZoom": 2, "kind": "landmark", "offset": [10, 6] },
-    "Mouse Abattoirs": { "at": [406, 714], "minZoom": 2.1, "kind": "landmark", "offset": [0, 12] }
+    "Mock’s Tower": { "at": [950, 138], "minZoom": 2, "kind": "fort", "offset": [12, 4] },
+    "Old Keep": { "at": [988, 158], "minZoom": 2.35, "kind": "fort", "offset": [0, 20] },
+    "Rampart Gate": { "at": [876, 188], "minZoom": 1.9, "kind": "fort", "offset": [-14, 15] },
+    "Fourth Bridge": { "at": [268, 502], "minZoom": 1.9, "kind": "bridge", "offset": [-12, -16] },
+    "Old City Wall": { "at": [536, 404], "minZoom": 2, "kind": "fort", "offset": [12, 4] },
+    "Iron Gate": { "at": [810, 612], "minZoom": 1.95, "kind": "fort", "offset": [8, -10] },
+    "Mud Island": { "at": [1054, 524], "minZoom": 1.95, "kind": "landmark", "offset": [0, 44] },
+    "Worm Island": { "at": [1144, 612], "minZoom": 2.15, "kind": "landmark", "offset": [0, 40] }
   },
   "titles": {
-    "MALAZ BAY": { "at": [1248, 578], "angle": 0, "size": 17, "kind": "sea" },
-    "MALAZ STRAIT": { "at": [1274, 248], "angle": -14, "size": 15, "kind": "sea" },
-    "SEA OF STORMS": { "at": [956, 864], "angle": -24, "size": 14, "kind": "sea" },
-    "Old Lookout Isle": { "at": [1226, 402], "angle": 0, "size": 12, "kind": "sea" },
-    "Mud Island": { "at": [1028, 560], "angle": 0, "size": 11, "kind": "marsh" },
-    "Malaz River": { "at": [344, 495.3], "angle": -7, "size": 12, "kind": "river" },
-    "THE PINNACLE": { "at": [954, 72], "angle": 0, "size": 13, "kind": "range" },
-    "Inland Barrows": { "at": [276, 114], "angle": -5, "size": 13, "kind": "plain" },
-    "HEADLAND SHOALS": { "at": [1152, 92], "angle": 12, "size": 11, "kind": "sea" },
-    "CENTRE DISTRICT": { "at": [722, 366], "angle": 0, "size": 12, "kind": "region" },
-    "OLD QUARTER": { "at": [782, 728], "angle": 0, "size": 12, "kind": "region" },
-    "LOWER": { "at": [646, 616], "angle": 0, "size": 11, "kind": "region" },
-    "Western Hills": { "at": [106, 356], "angle": -12, "size": 13, "kind": "range" }
+    "Mock’s Hold": { "at": [952, 80], "size": 19, "kind": "polity" },
+    "Deadhouse": { "at": [754, 566], "size": 17.5, "kind": "polity" },
+    "Malaz Bay": { "at": [1222, 456], "size": 20, "kind": "sea" },
+    "Malaz Harbour": { "at": [1106, 326], "size": 16, "kind": "sea" },
+    "Sea of Storms": { "at": [1174, 704], "size": 18, "kind": "sea", "angle": -18 },
+    "Malaz River": { "at": [148, 492], "size": 16, "kind": "river", "angle": -8 },
+    "Flint Plain": { "at": [532, 114], "size": 16.5, "kind": "plain" },
+    "Pinnacle": { "at": [954, 56], "size": 15.5, "kind": "range" },
+    "Old Quarter": { "at": [834, 756], "size": 16.5, "kind": "region" },
+    "Lower": { "at": [604, 774], "size": 16.5, "kind": "region" },
+    "Old Lookout Isle": { "at": [1238, 396], "size": 15, "kind": "plain" },
+    "Western hills": { "at": [128, 326], "size": 16, "kind": "range", "angle": -10 },
+    "Malaz City & the Deadhouse Precinct": { "at": [210, 66], "size": 17.5, "kind": "polity", "wrap": 22 },
+    "Steven Erikson & Ian C. Esslemont": { "at": [210, 114], "size": 15, "kind": "plain" },
+    "Harbour survey · Positions estimated": { "at": [210, 138], "size": 14.8, "kind": "plain" },
+    "Survey key": { "at": [1230, 800], "size": 15.5, "kind": "polity" },
+    "Cliff hold & rampart": { "at": [1221, 826], "size": 14.8, "kind": "plain" },
+    "Azath & civic masonry": { "at": [1227, 848], "size": 14.8, "kind": "plain" },
+    "Quays, piers & bridges": { "at": [1226, 870], "size": 14.8, "kind": "plain" },
+    "Estimated urban quarters": { "at": [1234, 892], "size": 14.8, "kind": "plain" }
+  },
+  "within": {
+    "Keep at Mock’s Hold": "Mock’s Hold",
+    "Wall of Mock’s Hold": "Mock’s Hold",
+    "The E’Karial family manor": "Lightings",
+    "Tak’s shop": "Centre District",
+    "Froth Wolf’s jetty": "Centre Docks",
+    "Deadhouse yard": "Deadhouse",
+    "Wu’s office": "Smiley’s"
   },
   "regions": {
-    "Mock’s Hold & Cliff Terrace": [540, 56, 630, 275],
-    "Malaz Harbour & Quays": [845, 210, 480, 575],
-    "The Deadhouse & Old Quarter": [610, 480, 420, 320],
-    "Centre District & Raven Hill": [270, 245, 725, 290],
-    "The Mouse Quarter & Bridges": [175, 455, 580, 405],
-    "Southern Shore & Outer Bay": [685, 535, 650, 410]
+    "Mock’s Hold & Rampart Way": [536, 48, 616, 266],
+    "Malaz Harbour & Centre Docks": [854, 214, 476, 560],
+    "Deadhouse & Old Quarter": [610, 486, 412, 316],
+    "Centre District & Raven Hill": [270, 240, 720, 290],
+    "Mouse Quarter & Bridges": [172, 468, 560, 380],
+    "South Coast & Outer Bay": [670, 520, 680, 416]
+  },
+  "ids": {
+    "Agayla’s shop": "agaylas-shop",
+    "Malaz waterfront": "malaz-waterfront",
+    "Centre Docks": "centre-docks",
+    "Smiley’s": "smileys",
+    "Hanged Man Inn": "coops",
+    "Mock’s Hold": "mocks-hold",
+    "Deadhouse": "deadhouse",
+    "Keep at Mock’s Hold": "keep-at-mocks-hold",
+    "Abandoned burial field on Malaz": "burial-field-on-malaz",
+    "Deadhouse yard": "deadhouse-yard",
+    "Rampart Way": "rampart-way",
+    "Military wharf": "military-wharf",
+    "Lightings": "lightings",
+    "Old Upper": "old-upper",
+    "Raven Hill Park": "raven-hill-park",
+    "Centre District": "centre-district",
+    "Admiral Bridge": "admiral-bridge",
+    "Stonemason’s Bridge": "stonemasons-bridge",
+    "Old Stone Bridge": "old-stone-bridge",
+    "Obo’s tower": "obos-tower",
+    "Mouse Quarter": "mouse-quarter",
+    "Mouse Docks": "mouse-docks",
+    "South coast of Malaz": "south-coast-2",
+    "Malaz Harbour": "malaz-harbour",
+    "Malaz Bay": "malaz-bay",
+    "Wall of Mock’s Hold": "wall-of-the-hold",
+    "Rampart concourse": "concourse-below-rampart-way",
+    "Rampart cleft": "cleft-below-rampart-way",
+    "Well of Plenty": "well-of-plenty",
+    "The E’Karial family manor": "ekarial-family-manor",
+    "Jakani Square": "jakani-square",
+    "Tak’s shop": "taks-shop",
+    "The fountain square": "fountain-square",
+    "Golden Gyrfalcon": "golden-gyrfalcon",
+    "Warehouses": "waterfront-warehouses",
+    "Pier of the Twisted": "twisted-pier",
+    "Froth Wolf’s jetty": "jetty-froth-wolf-approaches",
+    "Bridge to Centre Docks": "bridge-to-centre-docks",
+    "Wu’s office": "kellanveds-office",
+    "Seal’s house": "private-dwelling",
+    "Braven Tooth’s house": "braven-tooths-house",
+    "Mossy Tors Commons": "mossy-tors-commons",
+    "Southern Crescent": "southern-crescent",
+    "Oar and Anchor": "oar-and-anchor",
+    "Mock’s Tower": "mocks-tower",
+    "Old Keep": "old-keep",
+    "Rampart Gate": "rampart-gate",
+    "Fourth Bridge": "fourth-bridge",
+    "Old City Wall": "old-city-wall",
+    "Iron Gate": "wrought-iron-gate",
+    "Mud Island": "mud-island",
+    "Worm Island": "worm-island",
+    "Sea of Storms": "sea-south-of-malaz",
+    "Flint Plain": "flint-plain",
+    "Pinnacle": "pinnacle",
+    "Old Quarter": "old-town",
+    "Lower": "lower",
+    "Old Lookout Isle": "old-lookout-isle",
+    "Malaz River": "malaz-river"
+  },
+  "told": {
+    "Mock’s Hold": "gardens-of-the-moon/prologue",
+    "Deadhouse": "gardens-of-the-moon/ch24",
+    "Malaz Bay": "gardens-of-the-moon/prologue",
+    "Malaz Harbour": "gardens-of-the-moon/prologue",
+    "Sea of Storms": "night-of-knives/prologue",
+    "Malaz River": "gardens-of-the-moon/prologue",
+    "Flint Plain": "deadhouse-landing/ch05",
+    "Pinnacle": "gardens-of-the-moon/prologue",
+    "Old Quarter": "gardens-of-the-moon/prologue",
+    "Lower": "the-bonehunters/ch22",
+    "Old Lookout Isle": "night-of-knives/ch01"
+  },
+  "about": {
+    "Agayla’s shop": {
+      "note": "Agayla lives behind her shop on Reach Lane. Kiska remembers the clusters of salt and quartz she keeps there.",
+      "locator": "Night of Knives, Ch. 3; Night of Knives, Ch. 5",
+      "told": { "from": "night-of-knives/ch03", "through": "night-of-knives/ch05" }
+    },
+    "Malaz waterfront": {
+      "note": "Shurll looks downhill to the wharf. The Malaz waterfront holds the Oar and Anchor.",
+      "locator": "Return of the Crimson Guard, Epilogue; The Crippled God, Ch. 18; Deadhouse Landing, Prologue",
+      "told": { "from": "return-of-the-crimson-guard/epilogue", "through": "deadhouse-landing/prologue" },
+      "holds": ["Oar and Anchor"]
+    },
+    "Centre Docks": {
+      "note": "Fiddler hears cries from the Centre Docks. Later Kalam looks back at the fighting there.",
+      "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" },
+      "holds": ["Froth Wolf’s jetty"]
+    },
+    "Smiley’s": {
+      "note": "Wu buys Smiley’s for its access to the waterfront and keeps the tavern’s familiar name.",
+      "locator": "Deadhouse Gates, Ch. 20; Deadhouse Landing, Ch. 1; Deadhouse Landing, Ch. 2; Deadhouse Landing, Ch. 6",
+      "told": { "from": "deadhouse-gates/ch20", "through": "deadhouse-landing/ch06" },
+      "holds": ["Wu’s office"]
+    },
+    "Hanged Man Inn": {
+      "note": "Coop’s Hanged Man Inn stands below street level in Malaz. Temper, Trenech and Faro Balkat rent rooms above the common room.",
+      "locator": "Night of Knives, Ch. 1",
+      "told": { "from": "night-of-knives/ch01" }
+    },
+    "Mock’s Hold": {
+      "note": "Mock’s Hold once served as the imperial capital. A Fist holds it after the conquest of the mainland.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" },
+      "holds": ["Keep at Mock’s Hold", "Wall of Mock’s Hold", "Mock’s Tower", "Old Keep", "Rampart Gate"]
+    },
+    "Deadhouse": {
+      "note": "The Deadhouse is an Azath in Malaz City. A low wall encloses its yard and a path leads to an arched gate.",
+      "locator": "Gardens of the Moon, Ch. 24; Deadhouse Gates, Ch. 23; Night of Knives, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch24", "through": "night-of-knives/ch05" },
+      "holds": ["Deadhouse yard", "Iron Gate"]
+    },
+    "Keep at Mock’s Hold": {
+      "note": "A guard brings Nedurian and Tayschrenn up into the keep at Mock’s Hold.",
+      "locator": "Kellanved’s Reach, Ch. 14",
+      "told": { "from": "kellanveds-reach/ch14" }
+    },
+    "Abandoned burial field on Malaz": {
+      "note": "Followers of Hood pitch tents among old graves the locals avoid. Nedurian seeks Dassem in the middle of the field.",
+      "locator": "Kellanved’s Reach, Ch. 2",
+      "told": { "from": "kellanveds-reach/ch02" }
+    },
+    "Deadhouse yard": {
+      "note": "Fiddler follows a path through the neglected yard of the Deadhouse to an arched gate. Rumour puts the Emperor’s ghost in the same grounds.",
+      "locator": "Deadhouse Gates, Ch. 23; The Bonehunters, Ch. 17",
+      "told": { "from": "deadhouse-gates/ch23", "through": "the-bonehunters/ch17" }
+    },
+    "Rampart Way": {
+      "note": "Rampart Way climbs the cliff in switchbacks. Temper takes the steep stair down into Malaz City.",
+      "locator": "Gardens of the Moon, Prologue; Night of Knives, Ch. 1",
+      "told": { "from": "gardens-of-the-moon/prologue", "through": "night-of-knives/ch01" }
+    },
+    "Military wharf": {
+      "note": "Skiffs bring passengers to the military wharf beneath Mock’s Hold, where Kiska scales the enclosing walls.",
+      "locator": "Night of Knives, Ch. 1",
+      "told": { "from": "night-of-knives/ch01" }
+    },
+    "Lightings": {
+      "note": "The Lightings nestles beneath the cliff of Mock’s Hold. Wealthy families who moved to Unta keep estates here.",
+      "locator": "Night of Knives, Ch. 1; Night of Knives, Ch. 2",
+      "told": { "from": "night-of-knives/ch01", "through": "night-of-knives/ch02" },
+      "holds": ["The E’Karial family manor"]
+    },
+    "Old Upper": {
+      "note": "Tak places the temple of Hood in Old Upper.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" }
+    },
+    "Raven Hill Park": {
+      "note": "Fiddler recognizes the streets on the bay side of Raven Hill Park.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" }
+    },
+    "Centre District": {
+      "note": "Fiddler walks west into Centre District while Gesler and Stormy head for the bridge.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" },
+      "holds": ["Tak’s shop"]
+    },
+    "Admiral Bridge": {
+      "note": "Pearl orders two Hands to the south of Admiral Bridge. Halfway across the span Kalam reaches for his acorn.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Stonemason’s Bridge": {
+      "note": "A lone swordsman holds Stonemason’s Bridge against Napan infantry. Lee keeps watch until dawn.",
+      "locator": "Deadhouse Landing, Ch. 17; Deadhouse Landing, Ch. 18",
+      "told": { "from": "deadhouse-landing/ch17", "through": "deadhouse-landing/ch18" }
+    },
+    "Old Stone Bridge": {
+      "note": "Temper heads towards the Old Stone Bridge near the marshy mouth of the Malaz River.",
+      "locator": "Night of Knives, Ch. 3",
+      "told": { "from": "night-of-knives/ch03" }
+    },
+    "Obo’s tower": {
+      "note": "Kiska runs from a Hound into the yard of Obo’s apparently ruined tower. When the old man points it out as his home the tower stands intact.",
+      "locator": "Night of Knives, Ch. 3",
+      "told": { "from": "night-of-knives/ch03" }
+    },
+    "Mouse Quarter": {
+      "note": "From the height of Mock’s Hold, Ganoes can see smoke rising over the Mouse Quarter during the riots.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    },
+    "Mouse Docks": {
+      "note": "Grub urges Lostara to turn towards Mouse Docks as the ships cast off.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "South coast of Malaz": {
+      "note": "The south coast faces the Strait of Storms. Nedurian watches the battle above Malaz City from the rocky strand.",
+      "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 18",
+      "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch18" }
+    },
+    "Malaz Harbour": {
+      "note": "Malaz Harbour receives the silt-laden river that divides the Mouse.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" },
+      "holds": ["Mouse Docks", "Pier of the Twisted", "Mud Island", "Worm Island"]
+    },
+    "Malaz Bay": {
+      "note": "Malaz Bay has a marshy shore. Local witches find schools of coraval on the shoals.",
+      "locator": "Gardens of the Moon, Prologue; Night of Knives, Ch. 1",
+      "told": { "from": "gardens-of-the-moon/prologue", "through": "night-of-knives/ch01" }
+    },
+    "Wall of Mock’s Hold": {
+      "note": "Mock’s Vane stands on a pike fastened to the outer edge of the wall.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    },
+    "Rampart concourse": {
+      "note": "Kalam leaps down the last steps towards a concourse facing three imperial buildings, including the armoury of the City Watch.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Rampart cleft": {
+      "note": "Kiska climbs into a fissure in the granite where in places the walls narrow until there is scarcely a floor.",
+      "locator": "Night of Knives, Ch. 3",
+      "told": { "from": "night-of-knives/ch03" }
+    },
+    "Well of Plenty": {
+      "note": "Kalam calls it the Well of Plenty and tells his companions how to lower themselves into it.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "The E’Karial family manor": {
+      "note": "Kiska follows the party to the abandoned E’Karial estate and discovers a meeting in its neglected garden.",
+      "locator": "Night of Knives, Ch. 2",
+      "told": { "from": "night-of-knives/ch02" }
+    },
+    "Jakani Square": {
+      "note": "Temper runs from fogbound Jakani Square by the nearest of some seven exits.",
+      "locator": "Night of Knives, Ch. 3",
+      "told": { "from": "night-of-knives/ch03" }
+    },
+    "Tak’s shop": {
+      "note": "Tak shows Fiddler an upstairs shop crowded with weapons, jewellery and standards from fallen armies.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" }
+    },
+    "The fountain square": {
+      "note": "Nightchill follows the source of power to a crossroads with a small stone drinking fountain.",
+      "locator": "Deadhouse Landing, Ch. 15",
+      "told": { "from": "deadhouse-landing/ch15" }
+    },
+    "Golden Gyrfalcon": {
+      "note": "Geffen’s gambling house near the waterfront takes its sign from his nickname. His hired men pack the Golden Gyrfalcon before the assault.",
+      "locator": "Deadhouse Landing, Ch. 3; Deadhouse Landing, Ch. 9; Deadhouse Landing, Ch. 12",
+      "told": { "from": "deadhouse-landing/ch03", "through": "deadhouse-landing/ch12" }
+    },
+    "Warehouses": {
+      "note": "The warehouses along the waterfront conceal the new base of Surly’s agents.",
+      "locator": "Kellanved’s Reach, Ch. 9",
+      "told": { "from": "kellanveds-reach/ch09" }
+    },
+    "Pier of the Twisted": {
+      "note": "Surly walks along the pier to inspect the Twisted. Cartheron later heats glue there for repairs.",
+      "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 17",
+      "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch17" }
+    },
+    "Froth Wolf’s jetty": {
+      "note": "The garrison captain approaches along the stone jetty as Froth Wolf makes fast and lowers the gangplank.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" }
+    },
+    "Bridge to Centre Docks": {
+      "note": "Gesler and Stormy crouch low as they cross the bridge towards Centre Docks.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Wu’s office": {
+      "note": "In the office over Smiley’s common room, Dassem tells Kellanved what he wants from the Deadhouse.",
+      "locator": "Deadhouse Landing, Ch. 1; Deadhouse Landing, Ch. 16; Deadhouse Landing, Epilogue",
+      "told": { "from": "deadhouse-landing/ch01", "through": "deadhouse-landing/epilogue" }
+    },
+    "Seal’s house": {
+      "note": "Seal lives in a house of whitewashed brick and timber behind Coop’s inn. His front door is the first on the right from the alley.",
+      "locator": "Night of Knives, Ch. 1; Night of Knives, Ch. 3; Night of Knives, Ch. 6",
+      "told": { "from": "night-of-knives/ch01", "through": "night-of-knives/ch06" }
+    },
+    "Braven Tooth’s house": {
+      "note": "Tak confirms that Braven Tooth still lives near Obo’s Tower. Fiddler goes to the top floor of the tenement.",
+      "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" }
+    },
+    "Mossy Tors Commons": {
+      "note": "Mossy Tors is a meadow of scattered ruins and birch groves where Temper sees robed sentries.",
+      "locator": "Night of Knives, Ch. 3; Night of Knives, Ch. 4",
+      "told": { "from": "night-of-knives/ch03", "through": "night-of-knives/ch04" }
+    },
+    "Southern Crescent": {
+      "note": "Kiska counts about forty men on watch at the Southern Crescent, an inn across the street from Mossy Tors Commons.",
+      "locator": "Night of Knives, Ch. 3",
+      "told": { "from": "night-of-knives/ch03" }
+    },
+    "Oar and Anchor": {
+      "note": "Nedurian makes a habit of walking to the Oar and Anchor for supper after fishing.",
+      "locator": "Deadhouse Landing, Prologue",
+      "told": { "from": "deadhouse-landing/prologue" }
+    },
+    "Mock’s Tower": {
+      "note": "The bell on Mock’s Tower marks the end of Temper’s watch.",
+      "locator": "Night of Knives, Ch. 1",
+      "told": { "from": "night-of-knives/ch01" }
+    },
+    "Old Keep": {
+      "note": "The Old Keep now houses a stable. Bats and birds roost upstairs.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    },
+    "Rampart Gate": {
+      "note": "Kalam remembers Lubben keeping Rampart Gate as far back as the Emperor’s reign.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Fourth Bridge": {
+      "note": "Fiddler recognizes Fourth Bridge as the landmark near a great leaded window that Tak’s horse story brings to mind.",
+      "locator": "The Bonehunters, Ch. 22",
+      "told": { "from": "the-bonehunters/ch22" }
+    },
+    "Old City Wall": {
+      "note": "Kalam plans to lead the Adjunct along the Old City Wall on the east side of Raven Hill.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Iron Gate": {
+      "note": "A winding path leads from the Deadhouse door to a wrought iron gate. Trenech blocks Temper’s retreat there with his pike-axe. Quick Ben follows the path between overgrown mounds to the gate.",
+      "locator": "Night of Knives, Ch. 5; Deadhouse Gates, Ch. 23; Stonewielder, Ch. 1; The Crippled God, Ch. 18; Blood and Bone, Ch. 2; Blood and Bone, Ch. 14",
+      "told": { "from": "deadhouse-gates/ch23", "through": "blood-and-bone/ch14" }
+    },
+    "Mud Island": {
+      "note": "Reeds shine on Mud Island beyond the anchored transports.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Worm Island": {
+      "note": "Worm Island lies south of Mud Island opposite the mouth of Redcave River.",
+      "locator": "The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch23" }
+    },
+    "Sea of Storms": {
+      "note": "The Sea of Storms lies south of Malaz Isle. Sailors fear meeting Stormriders in the passage known as the Cut.",
+      "locator": "Night of Knives, PROLOGUE; Night of Knives, Ch. 1; Night of Knives, EPILOGUE; Return of the Crimson Guard, Book I, Chapter 2",
+      "told": { "from": "night-of-knives/prologue", "through": "return-of-the-crimson-guard/part01-ch02" }
+    },
+    "Flint Plain": {
+      "note": "Tattersail sees the brown hillocks of the Flint Plain below the battlements.",
+      "locator": "Deadhouse Landing, Ch. 5",
+      "told": { "from": "deadhouse-landing/ch05" }
+    },
+    "Pinnacle": {
+      "note": "A switchback stair cut into the limestone cliff leads up to the Pinnacle.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    },
+    "Old Quarter": {
+      "note": "The commander reminds Surly that people remember her waiting tables in the Old Quarter.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    },
+    "Lower": {
+      "note": "Fiddler asks about Braven Tooth’s old house in Lower before making his surprise visit.",
+      "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+      "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" },
+      "holds": ["Braven Tooth’s house"]
+    },
+    "Old Lookout Isle": {
+      "note": "Old Lookout Isle marks the outer edge of the harbour. Temper sees a cutter pass dangerously close to the reefs.",
+      "locator": "Night of Knives, Ch. 1; The Bonehunters, Ch. 23",
+      "told": { "from": "night-of-knives/ch01", "through": "the-bonehunters/ch23" }
+    },
+    "Malaz River": {
+      "note": "The slow current of the Malaz River carries silt down through the Mouse to the harbour.",
+      "locator": "Gardens of the Moon, Prologue",
+      "told": { "from": "gardens-of-the-moon/prologue" }
+    }
   }
 }

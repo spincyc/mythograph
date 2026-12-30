@@ -1,0 +1,100 @@
+{
+  "title": "Forge of Darkness",
+  "series": "The Kharkanas Trilogy",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 5",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 13",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 8",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 11"
+  ],
+  "routes": [
+    {
+      "name": "Households of Kharkanas",
+      "major": true,
+      "tint": "#5b336e",
+      "note": "Draconus and Olar Ethil’s children, Mother Dark adopting the Purake brothers, Hust Henarald’s heir, and Grizzin Farl’s sons.",
+      "stops": ["Draconus", "Malice", "Calat Hustain", "Grizzin Farl", "Errant", "Sechul Lath", "Olar Ethil", "Spite"],
+      "visits": [
+        {
+          "id": "forge-of-darkness/draconus",
+          "place": "Draconus",
+          "label": "A son sent away",
+          "locator": "Forge of Darkness, Ch. 1; Forge of Darkness, Ch. 5; Forge of Darkness, Ch. 16",
+          "note": "Draconus keeps his son Arathan at a distance for years. Fearing enemies could use the boy against him, he takes him west and leaves him with the Lord of Hate.",
+          "refs": [0, 1, 2],
+          "told": { "from": "forge-of-darkness/ch01", "through": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "forge-of-darkness/malice",
+          "place": "Malice",
+          "label": "One of three daughters",
+          "locator": "Forge of Darkness, Ch. 1; Forge of Darkness, Ch. 13",
+          "note": "Malice is one of Draconus’s daughters. Those searching the house think the remains in the oven are hers.",
+          "refs": [0, 3],
+          "told": { "from": "forge-of-darkness/ch01", "through": "forge-of-darkness/ch13" }
+        },
+        {
+          "id": "forge-of-darkness/calat-hustain",
+          "place": "Calat Hustain",
+          "label": "Firstborn son",
+          "locator": "Forge of Darkness, Ch. 3; Forge of Darkness, Ch. 7",
+          "note": "Calat Hustain, Hust Henarald’s firstborn son, gave Galar his sword and said it welcomed his touch.",
+          "refs": [4, 5],
+          "told": { "from": "forge-of-darkness/ch03", "through": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "forge-of-darkness/grizzin-farl",
+          "place": "Grizzin Farl",
+          "label": "An estranged couple",
+          "locator": "Forge of Darkness, Ch. 8; Forge of Darkness, Ch. 16",
+          "note": "Grizzin Farl is married to Kilmandaros. He admits he fled his wife.",
+          "refs": [6, 2],
+          "told": { "from": "forge-of-darkness/ch08", "through": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "forge-of-darkness/errant",
+          "place": "Errant",
+          "label": "First child",
+          "locator": "Forge of Darkness, Ch. 8; Forge of Darkness, Ch. 16",
+          "note": "Grizzin Farl calls Errastas his first child and deplores his influence on Sechul Lath.",
+          "refs": [6, 2],
+          "told": { "from": "forge-of-darkness/ch08", "through": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "forge-of-darkness/sechul-lath",
+          "place": "Sechul Lath",
+          "label": "A son driven out",
+          "locator": "Forge of Darkness, Ch. 8; Forge of Darkness, Ch. 16",
+          "note": "Grizzin acknowledges Sechul Lath as his son and tells Brood he threw him out for following Errastas.",
+          "refs": [6, 2],
+          "told": { "from": "forge-of-darkness/ch08", "through": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "forge-of-darkness/olar-ethil",
+          "place": "Olar Ethil",
+          "label": "A daughter spared",
+          "locator": "Forge of Darkness, Ch. 11",
+          "note": "Envy appeals to Olar Ethil as her mother. Olar acknowledges her daughter and spares her the fury of the Finnest.",
+          "refs": [7],
+          "told": { "from": "forge-of-darkness/ch11" }
+        },
+        {
+          "id": "forge-of-darkness/spite",
+          "place": "Spite",
+          "label": "One of the twins",
+          "locator": "Forge of Darkness, Ch. 11",
+          "note": "Olar Ethil names Spite and Envy as her twin daughters.",
+          "refs": [7],
+          "told": { "from": "forge-of-darkness/ch11" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "unit": "book"
+}

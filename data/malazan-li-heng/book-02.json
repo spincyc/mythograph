@@ -1,0 +1,455 @@
+{
+  "title": "Kellanved’s Reach",
+  "unit": "book",
+  "limits": "In-city stops across Li Heng during Kellanved’s Reach, from Silk’s inquiries and Heboric’s priesthood to Dancer and Kellanved’s return up the Idryn to claim the throne.",
+  "sources": [
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Prologue",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 5",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 20",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 3",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 15",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 19",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 21"
+  ],
+  "routes": [
+    {
+      "name": "Silk",
+      "major": true,
+      "tint": "#226c6f",
+      "entity_id": "silk",
+      "note": "Silk investigates Ullara’s garret in the Caravanserai district, guards the Eastern Inner River Gate, and confronts the invasion in Shalmanat’s sanctum.",
+      "refs": [0, 1, 2],
+      "stops": [
+        "Waterfront", "Caravanserai District", "Ullara’s Barn", "Ullara’s Garret", "Gate of the Dusk",
+        "Inner River Gate", "Palace of the Protectress", "Shalmanat’s Sanctum", "High Tower", "Waterfront"
+      ],
+      "visits": [
+        {
+          "id": "silk/prologue-northern-waterfront",
+          "place": "Waterfront",
+          "label": "Northern waterfront on the Idryn",
+          "locator": "Kellanved’s Reach, Prologue",
+          "note": "Silk trudges along the muddy riverbank in search of Liss.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/prologue" }
+        },
+        {
+          "id": "silk/ch05-caravanserai-district",
+          "place": "Caravanserai District",
+          "label": "Caravanserai district of Heng",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "Shopkeepers and residents press around him with complaints.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "silk/ch05-ullaras-family-barn",
+          "place": "Ullara’s Barn",
+          "label": "Ullara’s family barn",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "He enters the shuttered stables through a small door.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "silk/ch05-ullaras-garret",
+          "place": "Ullara’s Garret",
+          "label": "Ullara’s garret",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "He climbs into the loft and finds a girl playing with a bird.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "silk/ch05-gate-of-the-dusk",
+          "place": "Gate of the Dusk",
+          "label": "Gate of the Dusk",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "A cloaked city mage, apparently Silk, has the gate opened for the mule cart at midnight.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "silk/ch20-inner-round-river-gate",
+          "place": "Inner River Gate",
+          "label": "Eastern Inner river gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "A wave of sorcery hits him at his post.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "silk/ch20-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He stops a fleeing woman in the palace and questions her.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "silk/ch20-shalmanats-sanctum",
+          "place": "Shalmanat’s Sanctum",
+          "label": "Shalmanat’s sanctum",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Silk blasts the four figures in the sanctum and sees the Protectress limping away.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "silk/ch20-circular-staircase-2",
+          "place": "High Tower",
+          "label": "Circular stairs of the High Tower",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Silk follows her up the spiral stairs, gasping for breath.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "silk/ch20-waterfront-3",
+          "place": "Waterfront",
+          "label": "Waterfront of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He reaches the water with no memory of leaving the palace.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer",
+      "major": true,
+      "tint": "#8f1f18",
+      "entity_id": "dancer",
+      "note": "Dancer enters Heng up the Idryn past the Outer River Gate, shifts through Shadow into Ho’s precincts, and claims the palace alongside Kellanved.",
+      "refs": [3, 2],
+      "stops": [
+        "North Bank", "Outer River Gate", "Ho’s Precincts", "Palace Circle", "Palace of the Protectress",
+        "Audience Chamber"
+      ],
+      "visits": [
+        {
+          "id": "dancer/ch03-leaky-punt",
+          "place": "North Bank",
+          "label": "Leaky punt on the Idryn",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "Dancer boards the leaking boat and bails as the boatman rows.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "dancer/ch20-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "On the approach to the gate the lead boat bucks under Dancer.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "dancer/ch20-hos-precincts",
+          "place": "Ho’s Precincts",
+          "label": "Ho’s precincts",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He recognises Ho’s precincts as they emerge from Shadow.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "dancer/ch20-inner-precinct-wall",
+          "place": "Palace Circle",
+          "label": "Inner Precinct wall of Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He draws his blades and warns Kellanved against compelling the Imass.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "dancer/ch20-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He pushes the mage back as three Imass appear in the empty palace.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "dancer/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He accompanies Kellanved to the room where the Protectress heard petitions.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved",
+      "major": true,
+      "tint": "#35466d",
+      "entity_id": "kellanved",
+      "note": "Kellanved sails past the Outer River Gate, bypasses the walls through Ho’s catacombs, and strides into the Audience Chamber to seize Li Heng.",
+      "refs": [3, 2],
+      "stops": [
+        "North Bank", "Outer River Gate", "Ho’s Precincts", "Palace Circle", "Palace of the Protectress",
+        "Audience Chamber"
+      ],
+      "visits": [
+        {
+          "id": "kellanved/ch03-leaky-punt",
+          "place": "North Bank",
+          "label": "Leaky punt on the Idryn",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "He takes a seat on a plank in the leaky punt.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "kellanved/ch20-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Kellanved asks Nightchill to deal with the gate and gets drenched as it falls.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "kellanved/ch20-hos-precincts",
+          "place": "Ho’s Precincts",
+          "label": "Ho’s precincts",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He takes Dancer through Shadow into Ho’s precincts.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "kellanved/ch20-inner-precinct-wall",
+          "place": "Palace Circle",
+          "label": "Inner Precinct wall of Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He calls Tem Benasto from the wall and the guards run at the sight of the Imass.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "kellanved/ch20-palace-of-the-protectress",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Kellanved enters a deserted palace where the Imass confront him.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "kellanved/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He orders a clerk to gather the court.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Heboric",
+      "tint": "#9c5624",
+      "entity_id": "heboric-2",
+      "note": "Heboric rises to high priest at the Main Temple of Fener and attends the Hengan court at the Palace as undead warriors occupy the Inner Focus.",
+      "refs": [2],
+      "stops": [
+        "Li Heng", "Temple of Fener", "Hall of Prudence", "Temple of Fener", "Inner Round",
+        "Palace of the Protectress", "Audience Chamber", "Palace of the Protectress"
+      ],
+      "visits": [
+        {
+          "id": "heboric-2/ch20-li-heng",
+          "place": "Li Heng",
+          "label": "Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He reaches Heng and asks for the temple.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-main-temple-of-fener",
+          "place": "Temple of Fener",
+          "label": "Main temple of Fener in Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "His markings win him the role of High Priest.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-court-gathering-place",
+          "place": "Hall of Prudence",
+          "label": "Court of Li Heng during Heboric’s visit",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He attends court hoping to see the Protectress.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-main-temple-of-fener-2",
+          "place": "Temple of Fener",
+          "label": "Main temple of Fener in Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "A guard interrupts his duties a week later.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-training-grounds-2",
+          "place": "Inner Round",
+          "label": "Training grounds at the garrison of Li",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He seeks out an officer amid the preparations for a raid.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-palace-walls",
+          "place": "Palace of the Protectress",
+          "label": "Palace walls on Heboric’s circuit",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He blesses the guards as he looks for a view.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-throne-of-heng",
+          "place": "Audience Chamber",
+          "label": "The throne of Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He approaches the throne to answer a question about the imperial title.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "heboric-2/ch20-palace-of-the-protectress-2",
+          "place": "Palace of the Protectress",
+          "label": "Palace of the Protectress",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Guards escort Heboric out after he questions the emperor’s age.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Smoky",
+      "tint": "#4a5d3b",
+      "entity_id": "smokey",
+      "note": "Smoky defends the Eastern Inner River Gate and Inner Round streets as Malazan and Napan boats push upriver into Heng.",
+      "refs": [4, 2],
+      "stops": ["Gate of the Dusk", "Hall of Prudence", "Inner River Gate"],
+      "visits": [
+        {
+          "id": "smokey/ch15-street-under-hengs-west-wall",
+          "place": "Gate of the Dusk",
+          "label": "Street under Heng’s west wall",
+          "locator": "Kellanved’s Reach, Ch. 15",
+          "note": "Smokey waits in the street below the wall.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch15" }
+        },
+        {
+          "id": "smokey/ch20-court-gathering-place",
+          "place": "Hall of Prudence",
+          "label": "Court of Li Heng during Heboric’s visit",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He dispenses justice in the ruler’s absence.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "smokey/ch20-inner-round-river-gate",
+          "place": "Inner River Gate",
+          "label": "Eastern Inner river gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He staggers under a surge of sorcery at his post.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Surly",
+      "tint": "#2c4257",
+      "entity_id": "laseen",
+      "note": "Surly brings the lead cargo vessels upriver past the Outer River Gate and enters the Audience Chamber behind Kellanved and Dancer.",
+      "refs": [5, 2, 6],
+      "stops": ["Idryn", "Outer River Gate", "Audience Chamber"],
+      "visits": [
+        {
+          "id": "laseen/ch19-idryn",
+          "place": "Idryn",
+          "label": "Idryn",
+          "locator": "Kellanved’s Reach, Ch. 19; Kellanved’s Reach, Ch. 20",
+          "note": "The party sails upriver and Surly warns against failure.",
+          "refs": [5, 2],
+          "told": { "from": "kellanveds-reach/ch19", "through": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "laseen/ch20-outer-river-gate",
+          "place": "Outer River Gate",
+          "label": "Outer River Gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Once the gate blocking the approach to Heng collapses, Kellanved orders Surly to gain a foothold in the Outer Round.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "laseen/ch20-audience-chamber-of-li-heng",
+          "place": "Audience Chamber",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20; Kellanved’s Reach, Ch. 21",
+          "note": "The Napan woman flanks the new ruler as he addresses the court.",
+          "refs": [2, 6],
+          "told": { "from": "kellanveds-reach/ch20", "through": "kellanveds-reach/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Mara",
+      "tint": "#2d5c46",
+      "entity_id": "mara",
+      "note": "Mara holds the Inner Round approaches and Eastern Inner River Gate during the swift Malazan assault on Heng.",
+      "refs": [2],
+      "stops": ["Li Heng", "Inner River Gate"],
+      "visits": [
+        {
+          "id": "mara/ch20-li-heng",
+          "place": "Li Heng",
+          "label": "Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "The woman apparently identifiable as Mara attacks the lead vessel from shore.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        },
+        {
+          "id": "mara/ch20-heap-near-the-ruined-gate",
+          "place": "Inner River Gate",
+          "label": "Rubble beside the Inner Round river gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Smokey frees her from debris beside the gate.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer & Kellanved",
+      "tint": "#3a3860",
+      "note": "Dancer and Kellanved return up the Idryn through the Outer River Gate, slip through Ho’s precincts by Shadow, and walk straight into the Audience Chamber.",
+      "refs": [3, 2],
+      "stops": [
+        "Idryn", "Outer River Gate", "Ho’s Precincts", "Palace Circle", "Palace of the Protectress",
+        "Audience Chamber"
+      ],
+      "members": ["Dancer", "Kellanved"]
+    }
+  ],
+  "series": "Path to Ascendancy"
+}

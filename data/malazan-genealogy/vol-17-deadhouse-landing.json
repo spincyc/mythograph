@@ -1,0 +1,102 @@
+{
+  "title": "Deadhouse Landing",
+  "series": "Path to Ascendancy",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 2",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 5",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 15",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 6",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 11",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 1",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 3",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), DRAMATIS PERSONAE",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 7"
+  ],
+  "routes": [
+    {
+      "name": "Malaz Island before the throne",
+      "major": false,
+      "tint": "#244c72",
+      "note": "Admiral Mock and Tattersail, Dancer and Kellanved’s partnership, Dassem’s years under Hood, and Toc’s early service.",
+      "stops": ["Tattersail", "Admiral Mock", "Dancer", "Kellanved", "Dassem Ultor", "Hood", "Toc the Elder", "Laseen"],
+      "visits": [
+        {
+          "id": "deadhouse-landing/tattersail",
+          "place": "Tattersail",
+          "label": "Tattersail and Mock",
+          "locator": "Deadhouse Landing, Ch. 2; Deadhouse Landing, Ch. 5; Deadhouse Landing, Ch. 15",
+          "note": "Tattersail is Mock’s lover while he commands as admiral. She ends their affair and packs to leave.",
+          "refs": [0, 1, 2],
+          "told": { "from": "deadhouse-landing/ch02", "through": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "deadhouse-landing/admiral-mock",
+          "place": "Admiral Mock",
+          "label": "The admiral and the mage",
+          "locator": "Deadhouse Landing, Ch. 6; Deadhouse Landing, Ch. 11",
+          "note": "Mock and Tattersail are lovers who share quarters. He calls her his love, and she remembers how he charmed her during their first long raid.",
+          "refs": [3, 4],
+          "told": { "from": "deadhouse-landing/ch06", "through": "deadhouse-landing/ch11" }
+        },
+        {
+          "id": "deadhouse-landing/dancer",
+          "place": "Dancer",
+          "label": "The emperor’s partner",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "Wu introduces Dancer as his partner. Temper remembers fearing the two above all other men.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "deadhouse-landing/kellanved",
+          "place": "Kellanved",
+          "label": "Pressing Wu to act",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer demands help from Wu as they struggle at the mound. Later he knocks Wu’s feet off the desk and insists they get a ship.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "deadhouse-landing/dassem-ultor",
+          "place": "Dassem Ultor",
+          "label": "Twelve years under Hood",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "Dassem credits Hood with training him as a swordsman through twelve years of duels.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "deadhouse-landing/lord-of-death",
+          "place": "Hood",
+          "label": "A devotee of Hood",
+          "locator": "Deadhouse Landing, DRAMATIS PERSONAE; Deadhouse Landing, Ch. 2",
+          "note": "Dassem prays to Hood at a sarcophagus he has made his altar.",
+          "refs": [8, 0],
+          "told": { "from": "deadhouse-landing/dramatis-personae", "through": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "deadhouse-landing/toc-the-elder",
+          "place": "Toc the Elder",
+          "label": "Watching the owner",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Dancer has Tocaras and Choss follow the shipowner from the vessel to prevent interference.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "deadhouse-landing/laseen",
+          "place": "Laseen",
+          "label": "In charge during an absence",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Dancer tells Surly to run things while he and Kellanved are away.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch07" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+  ],
+  "unit": "book"
+}

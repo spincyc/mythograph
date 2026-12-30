@@ -1,0 +1,61 @@
+{
+  "title": "The Crippled God",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 22"
+  ],
+  "routes": [
+    {
+      "name": "Chaos, Korabas and the Assail warren",
+      "major": true,
+      "tint": "#9a2d22",
+      "note": "Follows The Crippled God from Akhrast Korvalain’s resistance against the Azath to Chaos beneath the Spar, Onos T’oolan in Tellann, and Korabas’s total negation.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": ["Akhrast Korvalain", "Chaos beyond the Spar", "Tellann", "Korabas · Otataral Dragon"],
+      "visits": [
+        {
+          "id": "cg/akhrast",
+          "place": "Akhrast Korvalain",
+          "label": "Azath cannot pierce Akhrast Korvalain",
+          "locator": "The Crippled God, Ch. 1; The Crippled God, Ch. 23",
+          "note": "Calm asserts that even the binding might of an Azath House fails to penetrate the Forkrul Assail warren.",
+          "refs": [0, 1],
+          "told": { "from": "the-crippled-god/ch01", "through": "the-crippled-god/ch23" }
+        },
+        {
+          "id": "cg/chaos",
+          "place": "Chaos beyond the Spar",
+          "label": "Chaos tears Sechul Lath apart",
+          "locator": "The Crippled God, Ch. 5",
+          "note": "Sechul Lath remembers challenging the laws of existence. A silver fissure split his body. When he came to, a man and a woman knelt before him.",
+          "refs": [2],
+          "told": { "from": "the-crippled-god/ch05" }
+        },
+        {
+          "id": "cg/tellann",
+          "place": "Tellann",
+          "label": "Onos T’oolan rejects Olar Ethil",
+          "locator": "The Crippled God, Ch. 6",
+          "note": "A voice claiming to be Onos promises revenge against every child. Onos sees Olar Ethil’s influence in memories of events he could never have witnessed. He marches on, forgiving Toc.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/ch06" }
+        },
+        {
+          "id": "cg/korabas",
+          "place": "Korabas · Otataral Dragon",
+          "label": "Korabas’s touch unmakes living magic",
+          "locator": "The Crippled God, Ch. 16; The Crippled God, Ch. 22",
+          "note": "Freed against the Eleint, Korabas consumes every spell around her, proving fatal because living flesh itself relies on sorcery.",
+          "refs": [4, 5],
+          "told": { "from": "the-crippled-god/ch16", "through": "the-crippled-god/ch22" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

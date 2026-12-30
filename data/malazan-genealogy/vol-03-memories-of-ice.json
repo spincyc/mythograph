@@ -1,0 +1,101 @@
+{
+  "title": "Memories of Ice",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 25",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 21"
+  ],
+  "routes": [
+    {
+      "name": "Silverfox & Draconus’s daughters",
+      "major": true,
+      "tint": "#5b336e",
+      "note": "Nightchill and Bellurdan within Silverfox, Mother Dark’s adopted son Anomander Rake, and Draconus’s rival daughters Envy and Spite.",
+      "stops": ["Draconus", "Lady Envy", "Mother Dark", "Silverfox", "Nightchill", "Tattersail", "Spite", "Bellurdan"],
+      "visits": [
+        {
+          "id": "memories-of-ice/draconus",
+          "place": "Draconus",
+          "label": "Father of Spite",
+          "locator": "Memories of Ice, Ch. 1",
+          "note": "Tool counts Spite among the daughters Draconus named. Baruk fears what she and Envy might do together.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch01" }
+        },
+        {
+          "id": "memories-of-ice/lady-envy",
+          "place": "Lady Envy",
+          "label": "Father of Envy",
+          "locator": "Memories of Ice, Ch. 1; Memories of Ice, Ch. 25",
+          "note": "Lady Envy names Draconus as her father when she warns Rake of his plans to escape Dragnipur.",
+          "refs": [0, 1],
+          "told": { "from": "memories-of-ice/ch01", "through": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "memories-of-ice/mother-dark",
+          "place": "Mother Dark",
+          "label": "Chosen son",
+          "locator": "Memories of Ice, Ch. 3",
+          "note": "Crone calls Rake the son of Mother Dark. In Emral’s recollection Anomander and his brothers were the first children she chose.",
+          "refs": [2],
+          "told": { "from": "memories-of-ice/ch03" }
+        },
+        {
+          "id": "memories-of-ice/silverfox",
+          "place": "Silverfox",
+          "label": "One of Silverfox’s souls",
+          "locator": "Memories of Ice, Ch. 3; Memories of Ice, Ch. 5; Memories of Ice, Ch. 25",
+          "note": "Silverfox names Bellurdan among the selves joined in her. His memories surface alongside those of Tattersail and Nightchill.",
+          "refs": [2, 3, 1],
+          "told": { "from": "memories-of-ice/ch03", "through": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "memories-of-ice/nightchill",
+          "place": "Nightchill",
+          "label": "Nightchill within Silverfox",
+          "locator": "Memories of Ice, Ch. 3; Memories of Ice, Ch. 4; Memories of Ice, Ch. 24; Memories of Ice, Ch. 25",
+          "note": "Silverfox says Nightchill’s soul helped form her. She credits that part of herself with recognizing Tayschrenn.",
+          "refs": [2, 4, 5, 1],
+          "told": { "from": "memories-of-ice/ch03", "through": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "memories-of-ice/tattersail",
+          "place": "Tattersail",
+          "label": "Tattersail reborn",
+          "locator": "Memories of Ice, Ch. 3; Memories of Ice, Ch. 4; Memories of Ice, Ch. 15; Memories of Ice, Ch. 25",
+          "note": "Silverfox names Tattersail as one of the souls joined in her rebirth, alongside Nightchill and Bellurdan.",
+          "refs": [2, 4, 6, 1],
+          "told": { "from": "memories-of-ice/ch03", "through": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "memories-of-ice/spite",
+          "place": "Spite",
+          "label": "Daughters of Draconus",
+          "locator": "Memories of Ice, Ch. 1",
+          "note": "Envy and Spite are sisters. The account of their alliance calls them twins, while Arathan remembers triplets.",
+          "refs": [0],
+          "told": { "from": "memories-of-ice/ch01" }
+        },
+        {
+          "id": "memories-of-ice/bellurdan",
+          "place": "Bellurdan",
+          "label": "Lovers and High Mages",
+          "locator": "Memories of Ice, Ch. 3; Memories of Ice, Ch. 4; Memories of Ice, Ch. 20; Memories of Ice, Ch. 21",
+          "note": "Bellurdan was Nightchill’s lover and followed her lead. Dujek says he investigated Rake’s sword for her.",
+          "refs": [2, 4, 7, 8],
+          "told": { "from": "memories-of-ice/ch03", "through": "memories-of-ice/ch21" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "unit": "book"
+}

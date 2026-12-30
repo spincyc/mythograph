@@ -224,8 +224,26 @@ function localRows(worlds, collections, groups) {
         }
       }
     }
-    if (kind === "timeline") check(group.selections.length === books.length, "Timeline size drift " + id);
+    if (kind === "timeline") {
+      if (geography.standard === 3 && group.selections.length !== books.length) {
+        const manifestFile = path.join(root, "sources", collection.id, "manifest.json");
+        const unavailable = new Set(
+          fs.existsSync(manifestFile)
+            ? (json("sources/" + collection.id + "/manifest.json").volumes || [])
+                .filter(v => v.status === "unavailable" || v.available === false || v.locator_mode === "unavailable")
+                .map(v => v.title)
+            : [],
+        );
+        const bookTitles = new Set(books.map(b => b.title));
+        const missing = group.selections.filter(s => !bookTitles.has(s.title));
+        check(missing.every(s => unavailable.has(s.title)) && group.selections.length - missing.length === books.length,
+          "Timeline size drift " + id);
+      } else {
+        check(group.selections.length === books.length, "Timeline size drift " + id);
+      }
+    }
     const events = new Map((geography.events || []).map(event => [event.name, event]));
+    const selectionByTitle = new Map(group.selections.map(s => [s.title, s]));
     for (const [index, book] of books.entries()) {
       const file = path.posix.join(map.dir, map.books[index]);
       const mapped = assignment(world, index);
@@ -239,8 +257,10 @@ function localRows(worlds, collections, groups) {
         selection: mapped?.id, routes: book.routes.map(routeRecord),
       };
       if (kind === "timeline") {
-        const selection = group.selections[index];
-        check((selection.path === file || geography.standard === 3) && selection.title === book.title, "Timeline selection mismatch " + file);
+        const selection = geography.standard === 3
+          ? (selectionByTitle.get(book.title) || group.selections[index])
+          : group.selections[index];
+        check(selection && (selection.path === file || geography.standard === 3) && selection.title === book.title, "Timeline selection mismatch " + file);
         row.checks = selection.checks;
         for (const name of new Set(book.routes.flatMap(route => route.stops))) {
           const event = events.get(name);

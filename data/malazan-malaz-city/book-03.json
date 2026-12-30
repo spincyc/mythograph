@@ -1,355 +1,1282 @@
 {
   "title": "Night of Knives",
-  "series": "Novels of the Malazan Empire",
-  "limits": "Shadow Moon of 1154 BS: Kiska and Temper cross a fog-bound Malaz City as Surly’s Claws, Shadow cultists, Hounds, and Stormriders converge on Mock’s Hold and the Deadhouse.",
+  "unit": "book",
+  "limits": "Tracks the Shadow Moon night in Night of Knives across the wharves, Lightings, Mossy Tors Commons, Obo’s tower, Coop’s, the Deadhouse, and Mock’s Hold.",
   "sources": [
-    "Ian C. Esslemont, Night of Knives (Tor, 2009), Prologue & Ch. 1",
-    "Ian C. Esslemont, Night of Knives (Tor, 2009), Ch. 2",
-    "Ian C. Esslemont, Night of Knives (Tor, 2009), Ch. 3",
-    "Ian C. Esslemont, Night of Knives (Tor, 2009), Ch. 4",
-    "Ian C. Esslemont, Night of Knives (Tor, 2009), Ch. 5–6 & Epilogue"
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 4",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), EPILOGUE"
   ],
   "routes": [
     {
-      "name": "Temper — Shadow Moon Vigil",
+      "name": "Kiska",
+      "entity_id": "kiska",
       "major": true,
-      "time": "1154 BS · Shadow Moon",
-      "tint": "#2e6b5e",
+      "tint": "#9c2620",
+      "note": "During the riots Kiska throws a roof tile at soldiers attacking an old man. Kiska gets halfway down the lane before wondering how Agayla knew Artan’s name.",
+      "refs": [1, 2, 0, 3, 4, 5],
       "stops": [
-        "Mock’s Hold", "Rampart Way", "Front Way Warehouses", "Coop’s Hanged Man Inn", "Seal’s Residence",
-        "Old Stone Bridge", "Jakani Square", "Rampart Way", "Mock’s Hold", "The Deadhouse"
+        "Mouse Quarter",
+        "Agayla’s shop",
+        "Military wharf",
+        "Warehouses",
+        "Military wharf",
+        "Mock’s Hold",
+        "Malaz Harbour",
+        "Centre Docks",
+        "Warehouses",
+        "Mouse Quarter",
+        "Lightings",
+        "The E’Karial family manor",
+        "Lightings",
+        "The E’Karial family manor",
+        "Lightings",
+        "The E’Karial family manor",
+        "Old Stone Bridge",
+        "Obo’s tower",
+        "Agayla’s shop",
+        "Old Upper",
+        "Mossy Tors Commons",
+        "Southern Crescent",
+        "Military wharf",
+        "Rampart cleft",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Deadhouse yard",
+        "Hanged Man Inn",
+        "Seal’s house",
+        "Hanged Man Inn",
+        "Centre Docks",
+        "Agayla’s shop"
       ],
-      "note": "Ex-Sword veteran Temper leaves watch by Mock’s Vane, defends Coop’s against Ash’s squad and Hounds, climbs Rampart Way to rescue Corinn from Dancer, and stands at the Deadhouse gate.",
-      "refs": [0, 1, 2, 3, 4],
       "visits": [
         {
-          "id": "nok-temp/watch",
+          "id": "kiska/ch03-riot-rooftops-v6",
+          "place": "Mouse Quarter",
+          "label": "The riot rooftops",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "During the riots Kiska throws a roof tile at soldiers attacking an old man.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-agaylas-upstairs",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s upstairs",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "During the arrests Agayla locks Kiska upstairs. Kiska watches soldiers confront her aunt below.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch01-military-wharf",
+          "place": "Military wharf",
+          "label": "Military wharf",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Days before the cutter arrives, Kiska scales the wall around the military wharf.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "kiska/ch01-government-warehouse-v6",
+          "place": "Warehouses",
+          "label": "Government warehouse",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Kiska watches seven passengers from the Inexorable land.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "kiska/ch01-overlook-2",
+          "place": "Military wharf",
+          "label": "Overlook",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Racing across the rooftops to get ahead of the party, Kiska runs into a Claw.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "kiska/ch01-main-entrance",
           "place": "Mock’s Hold",
-          "label": "Bell from Mock’s Tower",
-          "locator": "Ch. 1",
-          "note": "Temper leans his spear beside Mock’s Vane, watching a carmine-sailed message cutter skirt Old Lookout Isle as the iron demon hums in calm air.",
-          "refs": [0]
+          "label": "The main entrance",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "A second guard refuses Kiska’s offer of service at the Hold.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
         },
         {
-          "id": "nok-temp/descent",
-          "place": "Rampart Way",
-          "label": "Four switchbacks in cold rain",
-          "locator": "Ch. 1",
-          "note": "After Lubben unlocks the thieves’ door, Temper descends Rampart Way’s four cliff switchbacks beneath the Hold’s springalds as storm clouds mass.",
-          "refs": [0]
+          "id": "kiska/ch01-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Kiska goes down to the harbour to brood over her rejection.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
         },
         {
-          "id": "nok-temp/frontway",
-          "place": "Front Way Warehouses",
-          "label": "Watching the Inexorable skiffs",
-          "locator": "Ch. 1",
-          "note": "Earlier that week Temper strolled from Coop’s down to Front Way between sagging warehouses to watch hooded Claws disembark at the military wharf.",
-          "refs": [0]
+          "id": "kiska/ch01-guard-hut",
+          "place": "Centre Docks",
+          "label": "Guard hut",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Looking back, Kiska realizes the man appeared in a space she had searched.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
         },
         {
-          "id": "nok-temp/coops",
-          "place": "Coop’s Hanged Man Inn",
-          "label": "Corinn’s warning and ambush",
-          "locator": "Ch. 1–3",
-          "note": "Inside the sunken limestone tavern opposite the Deadhouse, Bridgeburner mage Corinn warns Temper before Ash’s squad and a Hound strike.",
-          "refs": [0, 1, 2]
+          "id": "kiska/ch02-warehouse-district",
+          "place": "Warehouses",
+          "label": "The warehouse district",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska loses the man in grey and picks up the passenger’s trail inland.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
         },
         {
-          "id": "nok-temp/seals",
-          "place": "Seal’s Residence",
-          "label": "Carrying wounded Coop down the alley",
-          "locator": "Ch. 3",
-          "note": "Temper hoists heavy Coop onto his back, gripping Sallil’s kitchen knife, and staggers through the muddy alley to army healer Seal’s door.",
-          "refs": [2]
+          "id": "kiska/ch02-poorest-quarters-v6",
+          "place": "Mouse Quarter",
+          "label": "The poorest quarters",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "The pursuit takes Kiska back towards her childhood neighbourhood.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
         },
         {
-          "id": "nok-temp/stone-bridge",
+          "id": "kiska/ch02-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska climbs past the cloth merchants into the old estate district.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch02-recessed-postern-v6",
+          "place": "The E’Karial family manor",
+          "label": "The recessed postern",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska listens at the decaying door before trying the wall.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch02-muddy-postern-alley",
+          "place": "Lightings",
+          "label": "The muddy postern alley",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska climbs down to leave but hears tiles clatter.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch02-rear-estate-wall-2",
+          "place": "The E’Karial family manor",
+          "label": "The rear estate wall",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska sees the man from the wharf vanish beside the fallen elder.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch02-muddy-postern-alley-2",
+          "place": "Lightings",
+          "label": "The muddy postern alley",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska drops back into the vines and covers the alley with her crossbow.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch02-north-planting-bed",
+          "place": "The E’Karial family manor",
+          "label": "The north planting bed",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Oleg’s shade appears during the attack on Kiska and a blast throws her into a planting bed.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kiska/ch03-stone-bridge-4",
           "place": "Old Stone Bridge",
-          "label": "Running toward the river mouth",
-          "locator": "Ch. 3",
-          "note": "Leaving Seal’s door, Temper runs up Back Street toward Old Stone Bridge by the swampy river mouth and finds fresh slaughter on the cobbles.",
-          "refs": [2]
+          "label": "Stone bridge",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska pauses on the bridge as a wave of shadows sweeps over her.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
         },
         {
-          "id": "nok-temp/jakani",
+          "id": "kiska/ch03-tower-yard",
+          "place": "Obo’s tower",
+          "label": "The tower yard",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Fleeing a howl, Kiska dives over a wall. The ruined tower stands whole and the city has vanished.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-agaylas-shop",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s shop",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska tells Agayla about Oleg but keeps two encounters to herself.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-chimney-roof",
+          "place": "Old Upper",
+          "label": "The chimney roof",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska loses her way and flees when a wisp of mist takes a hound’s shape and she hears a howl.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-thicker-woods-v6",
+          "place": "Mossy Tors Commons",
+          "label": "The thicker woods",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska’s captor carries her past the dead cultist into the woods. Two men join him.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-southern-crescent",
+          "place": "Southern Crescent",
+          "label": "Southern Crescent",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "When the hood comes off, Kiska recognizes the inn where her captors have taken her.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-waterfront-by-the-cliffs",
+          "place": "Military wharf",
+          "label": "The waterfront by the cliffs",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska reaches the foot of the cliffs by the old piers.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch03-cleft-below-rampart-way",
+          "place": "Rampart cleft",
+          "label": "The cleft below Rampart Way",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "At her childhood refuge Kiska falls into Hattar’s hands and Artan orders her left behind.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "kiska/ch04-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Kiska reaches the top of Rampart Way without a challenge.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "kiska/ch04-lubbens-quarters",
+          "place": "Mock’s Hold",
+          "label": "Lubben’s quarters",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Kiska asks the gatekeeper for a weapon and borrows a curved dagger.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "kiska/ch04-main-keep",
+          "place": "Keep at Mock’s Hold",
+          "label": "The main keep",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Kiska finds four dead mercenaries inside the keep and suspects a ward.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "kiska/ch04-hall-beyond-the-landing",
+          "place": "Mock’s Hold",
+          "label": "The hall beyond the landing",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Kiska retreats down the stairs and sees an armoured figure in the hall.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "kiska/ch04-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Kiska finds Hattar and Artan in the dark.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "kiska/ch05-firelit-doorway",
+          "place": "Mock’s Hold",
+          "label": "The firelit doorway",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska takes up a position opposite Hattar in the doorway.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "kiska/ch05-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska asks Hattar about the red dust upstairs. She lights a fire and falls asleep by the wall.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "kiska/ch05-dining-hall-hearth",
+          "place": "Mock’s Hold",
+          "label": "The dining hall hearth",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska sees a passage open in front of the hearth.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "kiska/ch05-front-of-the-house",
+          "place": "Deadhouse yard",
+          "label": "The front of the House",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Circling to the front, Kiska recognizes the man from Coop’s inn.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "kiska/ch05-old-town",
+          "place": "Hanged Man Inn",
+          "label": "Old Quarter",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska takes the lead when Hattar asks where to find a healer.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "kiska/ch06-padded-bench",
+          "place": "Seal’s house",
+          "label": "The padded bench",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska wakes to find she has been sleeping on Coop’s apron.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "kiska/ch06-way-of-the-eel",
+          "place": "Hanged Man Inn",
+          "label": "Way of the Eel",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska leaves Seal and steps onto the Way of the Eel.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "kiska/ch06-wharves",
+          "place": "Centre Docks",
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska hails Hattar from the wharf and asks whether her offer of service has been accepted.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "kiska/ch06-reach-lane-2",
+          "place": "Agayla’s shop",
+          "label": "Reach lane",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska gets halfway down the lane before wondering how Agayla knew Artan’s name.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
+    },
+    {
+      "name": "Temper",
+      "entity_id": "temper",
+      "major": true,
+      "tint": "#1f5e78",
+      "note": "Three days before his evening watch, news of a warship draws Temper upstairs at the inn. Temper joins Chase on the wall.",
+      "refs": [1, 2, 0, 3, 4, 5],
+      "stops": [
+        "Hanged Man Inn",
+        "Malaz waterfront",
+        "Warehouses",
+        "Wall of Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Hanged Man Inn",
+        "Seal’s house",
+        "Hanged Man Inn",
+        "Centre District",
+        "Mossy Tors Commons",
+        "The fountain square",
+        "Centre District",
+        "Jakani Square",
+        "Centre District",
+        "Mossy Tors Commons",
+        "Old Stone Bridge",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Deadhouse yard",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Wall of Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "temper/ch01-coops",
+          "place": "Hanged Man Inn",
+          "label": "Hanged Man Inn",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Three days before his evening watch, news of a warship draws Temper upstairs at the inn.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-harbour-wall-v6",
+          "place": "Malaz waterfront",
+          "label": "Harbour wall",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Temper joins the crowd watching the official land.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-warehouse-district",
+          "place": "Warehouses",
+          "label": "The warehouse district",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Among the warehouses Temper hears conflicting rumours and watches cloaked figures come ashore.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-wall-of-the-hold",
+          "place": "Wall of Mock’s Hold",
+          "label": "Wall of Mock’s Hold",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "During his watch Temper sees a message cutter in the strait.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-barracks-hall-2",
+          "place": "Mock’s Hold",
+          "label": "Barracks hall",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The other guards pull Temper into the hall and fetch his cloak.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Temper takes the cliff stairs down from the Hold.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch01-tempers-table",
+          "place": "Hanged Man Inn",
+          "label": "Temper’s table",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "With his usual bench taken, Temper sits at the table Coop indicates.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "temper/ch03-seals-storeroom",
+          "place": "Seal’s house",
+          "label": "Seal’s storeroom",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper recovers the weapons and helmet he hid at Seal’s house.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-back-street",
+          "place": "Hanged Man Inn",
+          "label": "Back street",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper heads for the bridge and finds human remains on the cobbles.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-town-centre-v6",
+          "place": "Centre District",
+          "label": "The town centre",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper crosses town hoping to find answers at the Hold.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-lane-of-the-serpent-attack",
+          "place": "Mossy Tors Commons",
+          "label": "The lane of the serpent attack",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "A cry from the alleys stops Temper.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-fountain-of-poliel",
+          "place": "The fountain square",
+          "label": "The fountain of Poliel",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper washes at Poliel’s fountain.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-unfamiliar-lanes",
+          "place": "Centre District",
+          "label": "The unfamiliar lanes",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper loses his bearings and sees fog overtaking the waterfront.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "temper/ch03-stairs-to-jakani-square",
           "place": "Jakani Square",
-          "label": "Mist and Poliel’s broken fountain",
-          "locator": "Ch. 3",
-          "note": "After dousing his head at Poliel’s broken fountain and losing Stone Lane in the gloom, Temper emerges through a cleft into mist-filled Jakani Square.",
-          "refs": [2]
+          "label": "The stairs to Jakani Square",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper backs up the narrow steps with his weapons drawn.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
         },
         {
-          "id": "nok-temp/grinner-climb",
-          "place": "Rampart Way",
-          "label": "Turning north off Grinner’s March",
-          "locator": "Ch. 4",
-          "note": "Escorted by silent Shadow cultists up Grinner’s March, Temper lays a hand on Rampart Way’s cold granite and climbs back into freezing mist.",
-          "refs": [3]
+          "id": "temper/ch03-market-esplanade",
+          "place": "Centre District",
+          "label": "The market esplanade",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Temper chooses the open market for his stand against a Hound.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
         },
         {
-          "id": "nok-temp/bailey-dancer",
-          "place": "Mock’s Hold",
-          "label": "Bargaining with Dancer for Corinn",
-          "locator": "Ch. 4",
-          "note": "Past Lubben’s door in the silent bailey, Temper confronts shimmering Dancer on the stairs, lifts cold Corinn over his shoulder, and leaves her with Lubben.",
-          "refs": [3]
+          "id": "temper/ch04-mossy-tors-commons",
+          "place": "Mossy Tors Commons",
+          "label": "Mossy Tors Commons",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper wakes on the commons and finds his wounds healed.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
         },
         {
-          "id": "nok-temp/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Standing before the Jaghut guardian",
-          "locator": "Ch. 5–6",
-          "note": "Led up the cobbled rise by Pralt past Faro and halberd-wielding Trenech, Temper enters the heaving Deadhouse grounds and survives Jhenna’s wrath.",
-          "refs": [4]
-        }
-      ]
-    },
-    {
-      "name": "Kiska — Into the Shadow Moon",
-      "major": true,
-      "time": "1154 BS · Shadow Moon",
-      "tint": "#b84a39",
-      "stops": [
-        "Military Wharf", "Centre Docks", "Market Quarter", "Oleg Vikat’s Estate", "Old Stone Bridge",
-        "Obo’s Tower", "Agayla’s Shop", "Kiska’s Cliff Cavern", "Mock’s Hold", "The Deadhouse"
-      ],
-      "note": "Determined to prove herself to Imperial intelligence, Kiska spies on the cutter crew, witnesses Oleg Vikat’s murder, flees a Hound into Obo’s tower, meets Artan in her cliff cave, and reaches the Deadhouse.",
-      "refs": [0, 1, 2, 3, 4],
-      "visits": [
-        {
-          "id": "nok-kiska/wharf",
-          "place": "Military Wharf",
-          "label": "Spying on the hooded Claws",
-          "locator": "Ch. 1",
-          "note": "Days earlier Kiska climbs the stone wharf walls to watch seven hooded figures land from the Inexorable and marvels when a Claw vanishes off a roof.",
-          "refs": [0]
-        },
-        {
-          "id": "nok-kiska/cutter",
-          "place": "Centre Docks",
-          "label": "Watching the silent cutter crew",
-          "locator": "Ch. 1",
-          "note": "Lying flat on an adjacent ship’s wet deck, Kiska studies a silent Seti plainsman and his employer disembark from a wind-driven message cutter.",
-          "refs": [0]
-        },
-        {
-          "id": "nok-kiska/market",
-          "place": "Market Quarter",
-          "label": "Trailing north through the arcades",
-          "locator": "Ch. 2",
-          "note": "Kiska shadows the cutter party up the gentle grade across shuttered market lanes and cloth-merchant arcades heading straight north.",
-          "refs": [1]
-        },
-        {
-          "id": "nok-kiska/oleg",
-          "place": "Oleg Vikat’s Estate",
-          "label": "Edgewalker and Oleg’s dying warning",
-          "locator": "Ch. 2",
-          "note": "Slipping through ivy-choked alleys to a Lightings postern gate, Kiska hears dying scholar Oleg warn of Kellanved’s return and faces spectral Edgewalker.",
-          "refs": [1]
-        },
-        {
-          "id": "nok-kiska/bridge",
+          "id": "temper/ch04-riverwalk",
           "place": "Old Stone Bridge",
-          "label": "Shadows flickering on the riverfront",
-          "locator": "Ch. 3",
-          "note": "Pausing on Stone Bridge in hanging vapour, Kiska sees soot-like shadows flicker along the riverfront and hears the baying of a Hound.",
-          "refs": [2]
+          "label": "Riverwalk",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Two escorts follow Temper along Riverwalk.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
         },
         {
-          "id": "nok-kiska/obo",
-          "place": "Obo’s Tower",
-          "label": "Shelter beyond the shattered illusion",
-          "locator": "Ch. 3",
-          "note": "Fleeing the thunderous Hound howl, Kiska crosses the wall of Obo’s jagged-looking tower and briefly sees it whole beneath a moonless ancient sky.",
-          "refs": [2]
-        },
-        {
-          "id": "nok-kiska/agayla",
-          "place": "Agayla’s Shop",
-          "label": "Second bell on narrow Reach Lane",
-          "locator": "Ch. 3 & Ch. 6",
-          "note": "Beneath the touching balconies of Reach Lane, Aunt Agayla dries Kiska’s hair, hears of Oleg’s murder, and later bids her farewell in quiet sunlight.",
-          "refs": [2, 4]
-        },
-        {
-          "id": "nok-kiska/cavern",
-          "place": "Kiska’s Cliff Cavern",
-          "label": "Captured by Hattar and Artan",
-          "locator": "Ch. 3",
-          "note": "Climbing slick thorned granite ledges beneath Rampart Way into her secret cavern, Kiska is seized by Hattar and questioned by High Mage Artan.",
-          "refs": [2]
-        },
-        {
-          "id": "nok-kiska/hold",
-          "place": "Mock’s Hold",
-          "label": "Slipping through the thieves’ door",
-          "locator": "Ch. 4–5",
-          "note": "Finding the iron-studded gates dark and a dead mercenary wedged in the thieves’ door, Kiska sits beside Tayschrenn as dread pressure sweeps the keep.",
-          "refs": [3, 4]
-        },
-        {
-          "id": "nok-kiska/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Aftermath in the old town",
-          "locator": "Ch. 5–6",
-          "note": "Circling the silent front of the Deadhouse after the Warren storm subsides, Kiska guides survivors through the old town and wakes under Coop’s quilt.",
-          "refs": [4]
-        }
-      ]
-    },
-    {
-      "name": "Surly, Kellanved & the Inexorable",
-      "major": true,
-      "time": "1154 BS · Shadow Moon",
-      "tint": "#5c3d7a",
-      "stops": ["Malaz Bay", "Military Wharf", "Rampart Way", "Mock’s Hold", "The Deadhouse"],
-      "note": "The tarred warship Inexorable brings Regent Surly and her Claws into Malaz Bay; on Shadow Moon, Kellanved and Dancer return to Mock’s Hold and pass through the Deadhouse to claim Shadow.",
-      "refs": [0, 3, 4],
-      "visits": [
-        {
-          "id": "nok-surly/bay",
-          "place": "Malaz Bay",
-          "label": "Blue-black sails at first light",
-          "locator": "Ch. 1",
-          "note": "Dawn reveals the dark-tarred hull and blue-black sails of the Imperial man-of-war Inexorable anchored inside Malaz Bay.",
-          "refs": [0]
-        },
-        {
-          "id": "nok-surly/wharf",
-          "place": "Military Wharf",
-          "label": "Claw skiffs at the floating docks",
-          "locator": "Ch. 1",
-          "note": "Long sweeps drive skiffs from the Inexorable to the fortified military wharf beneath the cliff, landing hooded Claws and the veiled Regent.",
-          "refs": [0]
-        },
-        {
-          "id": "nok-surly/rampart",
+          "id": "temper/ch04-grinners-march",
           "place": "Rampart Way",
-          "label": "Clearing the citadel approaches",
-          "locator": "Ch. 1 & Ch. 4",
-          "note": "Garrison soldiers pull double shifts along the switchbacks as non-essential townsfolk are swept out of Mock’s Hold ahead of the Shadow Moon.",
-          "refs": [0, 3]
+          "label": "Grinner’s March",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper turns north and sees Rampart Way ahead.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
         },
         {
-          "id": "nok-surly/hold",
+          "id": "temper/ch04-main-entrance",
           "place": "Mock’s Hold",
-          "label": "Bloodshed in the citadel",
-          "locator": "Ch. 4–5",
-          "note": "As Surly’s Claws spring their trap in Mock’s Hold, Kellanved and Dancer slip through blood and shadow, leaving the throne behind for a higher realm.",
-          "refs": [3, 4]
+          "label": "The main entrance",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper draws both swords when he sees four bodies at the Hold’s main gate.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
         },
         {
-          "id": "nok-surly/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Crossing the Azath threshold",
-          "locator": "Ch. 5",
-          "note": "Using the Shadow Moon convergence, Kellanved and Dancer pass through the Deadhouse precinct to claim the throne of Shadow while Surly takes the Empire.",
-          "refs": [4]
+          "id": "temper/ch04-main-keep",
+          "place": "Keep at Mock’s Hold",
+          "label": "The main keep",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper opens the keep door with a sword.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "temper/ch04-reception-chamber-v6",
+          "place": "Mock’s Hold",
+          "label": "The reception chamber",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper survives an encounter with a wounded Claw in the reception chamber.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "temper/ch05-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "The two cultists meet Temper at the foot of Rampart Way.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "temper/ch05-house-grounds-2",
+          "place": "Deadhouse yard",
+          "label": "House grounds",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Temper watches the roots take Jhenna and sees the House surrounded by buildings again.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "temper/ch06-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper rests at every landing on the way back up to the Hold.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "temper/ch06-barracks-5",
+          "place": "Mock’s Hold",
+          "label": "The barracks",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper changes into his guard uniform after four challenges on the way in.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "temper/ch06-wall-of-the-hold",
+          "place": "Wall of Mock’s Hold",
+          "label": "Wall of Mock’s Hold",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper joins Chase on the wall.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
         }
       ]
     },
     {
-      "name": "Tayschrenn on the Shadow Moon",
-      "major": false,
-      "time": "1154 BS · Shadow Moon",
-      "tint": "#446c8a",
-      "stops": ["Malaz Bay", "Centre Docks", "Kiska’s Cliff Cavern", "Mock’s Hold", "Southern Shore"],
-      "note": "Arriving covertly as Artan aboard a wind-driven message cutter, High Mage Tayschrenn interrogates Kiska in her cliff cave, waits out the Hold ambush, and joins Agayla and Obo against the Stormriders.",
-      "refs": [0, 2, 3, 4],
+      "name": "Tayschrenn",
+      "entity_id": "tayschrenn",
+      "major": true,
+      "tint": "#3f466e",
+      "note": "At a signal from the Seti the guards close around the passenger and head up the pier. Kiska learns from Seal that the mage largely saw to his own recovery.",
+      "refs": [1, 2, 0, 3, 4, 5],
+      "stops": [
+        "Centre Docks",
+        "Warehouses",
+        "Mouse Quarter",
+        "Lightings",
+        "The E’Karial family manor",
+        "Mossy Tors Commons",
+        "Rampart cleft",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "South coast of Malaz",
+        "Deadhouse yard",
+        "Hanged Man Inn",
+        "Seal’s house"
+      ],
       "visits": [
         {
-          "id": "nok-tay/bay",
-          "place": "Malaz Bay",
-          "label": "Wind-driven run past Lookout reefs",
-          "locator": "Ch. 1",
-          "note": "Driven by wind-talent, Tayschrenn’s carmine-sailed message cutter swoops dangerously windward of Old Lookout Isle’s reefs at dusk.",
-          "refs": [0]
-        },
-        {
-          "id": "nok-tay/docks",
+          "id": "tayschrenn/ch01-wharves",
           "place": "Centre Docks",
-          "label": "Disembarking under Seti guard",
-          "locator": "Ch. 1",
-          "note": "Wrapped in a plain dark cloak behind Hattar and four armed crewmen, Tayschrenn steps quietly onto the wet harbour planking.",
-          "refs": [0]
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "At a signal from the Seti the guards close around the passenger and head up the pier.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
         },
         {
-          "id": "nok-tay/cavern",
-          "place": "Kiska’s Cliff Cavern",
-          "label": "Receiving Oleg’s cryptic message",
-          "locator": "Ch. 3",
-          "note": "In the damp granite cliff hollow under Rampart Way, Artan burns a token to ash and listens carefully to Oleg Vikat’s dying warning.",
-          "refs": [2]
+          "id": "tayschrenn/ch02-warehouse-district",
+          "place": "Warehouses",
+          "label": "The warehouse district",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska picks up the party’s trail inland.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
         },
         {
-          "id": "nok-tay/hold",
+          "id": "tayschrenn/ch02-poorest-quarters-v6",
+          "place": "Mouse Quarter",
+          "label": "The poorest quarters",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "The passenger and his guards head towards the Mouse.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "tayschrenn/ch02-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "The party climbs through the merchant districts to the estates.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "tayschrenn/ch02-garden-of-olegs-meeting",
+          "place": "The E’Karial family manor",
+          "label": "The garden of Oleg’s meeting",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska sees the passenger meet an old man in the garden and leave him there.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "tayschrenn/ch03-main-mound",
+          "place": "Mossy Tors Commons",
+          "label": "The main mound",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "The passenger sits within a ring of guards as cloaked figures surround the mound.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "tayschrenn/ch03-cleft-below-rampart-way",
+          "place": "Rampart cleft",
+          "label": "The cleft below Rampart Way",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "The man Kiska has followed crouches before her to receive a message.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "tayschrenn/ch04-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Artan and Hattar wait in the dark dining room at Mock’s Hold.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "tayschrenn/ch05-dining-hall-door",
           "place": "Mock’s Hold",
-          "label": "Waiting in a candlelit chamber",
-          "locator": "Ch. 5",
-          "note": "Separated by dressed stone from the clash upstairs, Tayschrenn sits calmly at a candlelit table beside Hattar and Kiska, keeping his neutrality.",
-          "refs": [4]
+          "label": "The dining hall door",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar blocks Tayschrenn’s way before agreeing to let him pass.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
         },
         {
-          "id": "nok-tay/shore",
-          "place": "Southern Shore",
-          "label": "Standing beside Agayla and Obo",
-          "locator": "Ch. 5",
-          "note": "Out on the southern rocks facing the storm-front, Tayschrenn realizes the alien Riders of Ice may be drawn straight toward the Deadhouse.",
-          "refs": [4]
+          "id": "tayschrenn/ch05-upstairs-chamber",
+          "place": "Keep at Mock’s Hold",
+          "label": "The upstairs chamber",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Tayschrenn crosses the chamber to the shattered doors.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch05-balcony-4",
+          "place": "Mock’s Hold",
+          "label": "The balcony",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Tayschrenn looks down from the broken railing.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch05-upstairs-chamber-2",
+          "place": "Keep at Mock’s Hold",
+          "label": "The upstairs chamber",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Tayschrenn steps back inside to challenge Surly’s certainty.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch05-bare-hillside",
+          "place": "South coast of Malaz",
+          "label": "The bare hillside",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Tayschrenn leaves his companion among the rocks.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch05-slope-below-the-gate-2",
+          "place": "Deadhouse yard",
+          "label": "The slope below the gate",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar brings the mage back to Kiska, who carries him downhill.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch05-old-town",
+          "place": "Hanged Man Inn",
+          "label": "Old Quarter",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska and Hattar take the injured mage into the old town.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch06-private-dwelling",
+          "place": "Seal’s house",
+          "label": "Seal’s house",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska learns from Seal that the mage largely saw to his own recovery.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
         }
       ]
     },
     {
-      "name": "Agayla, Obo & the Fisherman",
-      "major": false,
-      "time": "1154 BS · Shadow Moon",
-      "tint": "#2d7d8a",
-      "stops": ["Agayla’s Shop", "Obo’s Tower", "Southern Shore", "Malaz Bay", "Southern Shore"],
-      "note": "While the Fisherman rows his lone skiff off the barren southern shingle into hail and ice-light to stem the Stormriders, Agayla and Obo unite on the wave-pounded southern rocks.",
-      "refs": [1, 3, 4],
+      "name": "Hattar",
+      "entity_id": "hattar",
+      "tint": "#7d491c",
+      "note": "The Seti signals his companions to move up the pier with their charge. Seal takes particular pride in saving the Seti.",
+      "refs": [1, 2, 0, 3, 4, 5],
+      "stops": [
+        "Centre Docks", "Mouse Quarter", "Lightings", "Mossy Tors Commons", "Rampart cleft", "Keep at Mock’s Hold",
+        "Mock’s Hold", "Keep at Mock’s Hold", "Deadhouse yard", "Hanged Man Inn", "Seal’s house"
+      ],
       "visits": [
         {
-          "id": "nok-mage/agayla",
-          "place": "Agayla’s Shop",
-          "label": "Weaving against the coming dark",
-          "locator": "Ch. 3",
-          "note": "From her cramped spice shop on Reach Lane, Agayla sends Kiska out with unguents and reads the gathering sorcery across the island.",
-          "refs": [2]
+          "id": "hattar/ch01-wharves",
+          "place": "Centre Docks",
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The Seti signals his companions to move up the pier with their charge.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
         },
         {
-          "id": "nok-mage/obo",
-          "place": "Obo’s Tower",
-          "label": "Reluctant call from the tower",
-          "locator": "Ch. 4",
-          "note": "Obo grumbles that he could shut his ancient tower against the storm, yet Agayla shames him into leaving its walls to save the island.",
-          "refs": [3]
+          "id": "hattar/ch02-poorest-quarters-v6",
+          "place": "Mouse Quarter",
+          "label": "The poorest quarters",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Kiska follows the trail of the passenger and his escort.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
         },
         {
-          "id": "nok-mage/shore-launch",
-          "place": "Southern Shore",
-          "label": "Brazier on the barren shingle",
-          "locator": "Ch. 2",
-          "note": "Beneath the newly risen moon, the grey-haired Fisherman carries his glowing brazier past the southern shacks and shoves his skiff off the shingle.",
-          "refs": [1]
+          "id": "hattar/ch02-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "The escort climbs towards the old estates.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
         },
         {
-          "id": "nok-mage/sea-stand",
-          "place": "Malaz Bay",
-          "label": "Facing the Riders of Ice",
-          "locator": "Ch. 2",
-          "note": "With Malaz reduced to a dark northern line, the Fisherman holds his skiff bow-south through emerald lightning and lashing hail against the Riders.",
-          "refs": [1]
+          "id": "hattar/ch03-main-mound",
+          "place": "Mossy Tors Commons",
+          "label": "The main mound",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "The four guards take positions around the passenger at Mossy Tors.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
         },
         {
-          "id": "nok-mage/shore-hold",
-          "place": "Southern Shore",
-          "label": "Three mages against the storm",
-          "locator": "Ch. 4–5",
-          "note": "Picking her way over slick rocks with shawl pulled tight, Agayla rallies Obo and Tayschrenn on the southern headland to turn the wall of ice.",
-          "refs": [3, 4]
+          "id": "hattar/ch03-cleft-below-rampart-way",
+          "place": "Rampart cleft",
+          "label": "The cleft below Rampart Way",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Kiska recognizes the guard who catches her in the cleft.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "hattar/ch04-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Hattar warns Kiska to be silent as she steps into the dining room.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "hattar/ch05-dining-hall-door-2",
+          "place": "Mock’s Hold",
+          "label": "The dining hall door",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar resumes his watch at the door and briefly blocks Tayschrenn’s way.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "hattar/ch05-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar blocks the door with a chair and explains the effect of Otataral.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "hattar/ch05-slope-below-the-gate",
+          "place": "Deadhouse yard",
+          "label": "The slope below the gate",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar steadies the mage on the climb out of the fog.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "hattar/ch05-old-town",
+          "place": "Hanged Man Inn",
+          "label": "Old Quarter",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar asks Kiska to find a healer in the old town.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "hattar/ch06-private-dwelling",
+          "place": "Seal’s house",
+          "label": "Seal’s house",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Seal takes particular pride in saving the Seti.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
         }
       ]
+    },
+    {
+      "name": "Corinn",
+      "entity_id": "corinn",
+      "tint": "#6a346e",
+      "note": "Corinn calls to Temper in the hall and pulls him through the door. Corinn crouches by Temper as he asks her for protection.",
+      "refs": [2, 0, 3, 4],
+      "stops": [
+        "Hanged Man Inn", "Southern Crescent", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold",
+        "Deadhouse yard"
+      ],
+      "visits": [
+        {
+          "id": "corinn/ch02-room-anji-uses",
+          "place": "Hanged Man Inn",
+          "label": "The room Anji uses",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Corinn calls to Temper in the hall and pulls him through the door.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "corinn/ch03-southern-crescent",
+          "place": "Southern Crescent",
+          "label": "Southern Crescent",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "The tattooed woman recognizes Kiska and tells the commander the girl works independently.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "corinn/ch04-upper-hall-3",
+          "place": "Mock’s Hold",
+          "label": "The upper hall by the private dining",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Dancer reveals Corinn lying in the hall. Temper lifts her onto his shoulder.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "corinn/ch05-private-dining-room",
+          "place": "Keep at Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "The mage finds Kiska asleep under a ward.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "corinn/ch05-dining-hall-hearth",
+          "place": "Mock’s Hold",
+          "label": "The dining hall hearth",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn opens a silver passage by the fire.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "corinn/ch05-front-of-the-house",
+          "place": "Deadhouse yard",
+          "label": "The front of the House",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn crouches by Temper as he asks her for protection.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Agayla",
+      "entity_id": "agayla",
+      "tint": "#2f6e52",
+      "note": "On the night of the Shadow Moon Agayla questions Kiska before letting her in. In the morning Kiska finds Agayla back in the shop, her head under a towel.",
+      "refs": [0, 3, 5],
+      "stops": ["Agayla’s shop", "South coast of Malaz", "Agayla’s shop"],
+      "visits": [
+        {
+          "id": "agayla/ch03-agaylas-doorway-2",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s doorway",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "On the night of the Shadow Moon Agayla questions Kiska before letting her in.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "agayla/ch04-driftwood-cottage",
+          "place": "South coast of Malaz",
+          "label": "The driftwood cottage",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Agayla enters a frozen cottage and the knitting shatters at her touch.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "agayla/ch06-back-of-the-shop",
+          "place": "Agayla’s shop",
+          "label": "The back of the shop",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "In the morning Kiska finds Agayla back in the shop, her head under a towel.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
+    },
+    {
+      "name": "Coop",
+      "entity_id": "coop",
+      "tint": "#5e4c36",
+      "note": "Coop tells Temper how the strangers made him dismiss his staff. Coop nearly falls before Temper breaks in the door.",
+      "refs": [1, 2, 0, 5],
+      "stops": ["Hanged Man Inn", "Seal’s house"],
+      "visits": [
+        {
+          "id": "coop/ch02-rear-booth-v6",
+          "place": "Hanged Man Inn",
+          "label": "The rear booth",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Coop tells Temper how the strangers made him dismiss his staff.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "coop/ch03-damaged-door",
+          "place": "Seal’s house",
+          "label": "The damaged door",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Coop nearly falls before Temper breaks in the door.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch03" }
+        }
+      ]
+    },
+    {
+      "name": "Lubben",
+      "entity_id": "lubben",
+      "tint": "#445a6e",
+      "note": "Lubben pulls Kiska inside and pins her with his hatchet. Temper finds Lubben bandaged and asleep at the entrance.",
+      "refs": [1, 3, 4, 5],
+      "stops": ["Mock’s Hold", "Deadhouse yard", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "lubben/ch04-lubbens-quarters",
+          "place": "Mock’s Hold",
+          "label": "Lubben’s quarters",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Lubben pulls Kiska inside and pins her with his hatchet. Later he admits Temper with Corinn.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "lubben/ch05-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Lubben prepares to attack alongside Temper.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "lubben/ch06-main-entrance",
+          "place": "Mock’s Hold",
+          "label": "The main entrance",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper finds Lubben bandaged and asleep at the entrance.",
+          "refs": [5],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
+    },
+    {
+      "name": "Oleg Vikat",
+      "entity_id": "oleg",
+      "tint": "#7d353b",
+      "note": "The old man lies beside the bench and catches Kiska’s wrist despite his death. Dancer throws Oleg to the creature that has seized Kellanved.",
+      "refs": [2, 4],
+      "stops": ["The E’Karial family manor", "Deadhouse yard"],
+      "visits": [
+        {
+          "id": "oleg/ch02-tiled-patio-v6",
+          "place": "The E’Karial family manor",
+          "label": "The tiled patio",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "The old man lies beside the bench and catches Kiska’s wrist despite his death.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "oleg/ch05-rear-mounds",
+          "place": "Deadhouse yard",
+          "label": "The rear mounds",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Dancer throws Oleg to the creature that has seized Kellanved. It drags Oleg into the mound.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer",
+      "entity_id": "dancer",
+      "tint": "#7c231c",
+      "note": "Oleg says Dancer and Kellanved entered the Deadhouse long ago. Dancer pulls open the door and plunges through.",
+      "refs": [2, 3, 4, 6],
+      "stops": ["Deadhouse", "Mock’s Hold", "Deadhouse yard", "Deadhouse"],
+      "visits": [
+        {
+          "id": "dancer/ch02-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Oleg says Dancer and Kellanved entered the Deadhouse long ago.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "dancer/ch04-stairs-to-the-top-floor",
+          "place": "Mock’s Hold",
+          "label": "The stairs to the top floor",
+          "locator": "Night of Knives, Ch. 4; Night of Knives, Ch. 5",
+          "note": "Temper recognizes Dancer on the stairs. Artan later describes the visitor as an image.",
+          "refs": [3, 4],
+          "told": { "from": "night-of-knives/ch04", "through": "night-of-knives/ch05" }
+        },
+        {
+          "id": "dancer/ch05-house-grounds",
+          "place": "Deadhouse yard",
+          "label": "House grounds",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Dancer frees Kellanved by giving the creature Oleg in his place.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "dancer/ch05-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Dancer pulls open the door and plunges through.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved",
+      "entity_id": "kellanved",
+      "tint": "#4a306e",
+      "note": "Oleg reports that Kellanved and Dancer once entered the Deadhouse and made a discovery. A creature from a mound seizes Kellanved before Dancer pulls him free.",
+      "refs": [2, 4, 6],
+      "stops": ["Deadhouse", "Deadhouse yard"],
+      "visits": [
+        {
+          "id": "kellanved/ch02-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Night of Knives, Ch. 2",
+          "note": "Oleg reports that Kellanved and Dancer once entered the Deadhouse and made a discovery.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch02" }
+        },
+        {
+          "id": "kellanved/ch05-rear-mounds",
+          "place": "Deadhouse yard",
+          "label": "The rear mounds",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "A creature from a mound seizes Kellanved before Dancer pulls him free.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Laseen",
+      "entity_id": "laseen",
+      "tint": "#204e73",
+      "note": "The official lands with a hooded party below Mock’s Hold. The visitor and her escort displace Pell from the top floors.",
+      "refs": [1, 3, 4],
+      "stops": ["Military wharf", "Keep at Mock’s Hold"],
+      "visits": [
+        {
+          "id": "laseen/ch01-military-wharf",
+          "place": "Military wharf",
+          "label": "Military wharf",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The official lands with a hooded party below Mock’s Hold.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "laseen/ch01-main-keep",
+          "place": "Keep at Mock’s Hold",
+          "label": "The main keep",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The visitor and her escort displace Pell from the top floors.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch01" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved’s Old Guard",
+      "entity_id": "old-guard",
+      "tint": "#6b231e",
+      "note": "Tayschrenn, Dancer, Kellanved, and Temper cross Mock’s Hold, Mossy Tors, and the Deadhouse grounds on the night of the Shadow Moon.",
+      "refs": [1, 2, 0, 3, 4, 5, 6],
+      "stops": ["Hanged Man Inn", "Mossy Tors Commons", "Rampart Way", "Keep at Mock’s Hold", "Deadhouse yard", "Deadhouse"],
+      "members": ["Tayschrenn", "Dancer", "Kellanved", "Temper"]
+    },
+    {
+      "name": "Claw & Imperial Court",
+      "entity_id": "malazan-court",
+      "tint": "#284c6b",
+      "note": "Laseen, Hattar, Oleg Vikat, and Lubben cross between the military wharf, Lightings, Mock’s Hold, and the Deadhouse gate during the Shadow Moon.",
+      "refs": [1, 2, 0, 3, 4, 5],
+      "stops": ["Military wharf", "Lightings", "Keep at Mock’s Hold", "Deadhouse yard"],
+      "members": ["Laseen", "Hattar", "Oleg Vikat", "Lubben"]
     }
-  ]
+  ],
+  "series": "Novels of the Malazan Empire"
 }

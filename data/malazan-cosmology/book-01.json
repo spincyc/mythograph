@@ -1,0 +1,113 @@
+{
+  "title": "Gardens of the Moon",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 20"
+  ],
+  "routes": [
+    {
+      "name": "Warrens at Pale and Darujhistan",
+      "major": true,
+      "tint": "#9a2d22",
+      "note": "Tracks how Gardens of the Moon introduces the Imperial Warren, human paths, Elder Darkness, Dragnipur’s chained realm, Tellann, Omtose Phellack, and the Deck of Dragons.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "stops": [
+        "Imperial Warren", "Thyr", "Kurald Galain", "Meanas", "D’riss", "Warren of Shadow", "Omtose Phellack",
+        "Realm within Dragnipur", "Deck of Dragons"
+      ],
+      "visits": [
+        {
+          "id": "gm/imperial",
+          "place": "Imperial Warren",
+          "label": "Topper leads Paran through the Imperial Warren",
+          "locator": "Gardens of the Moon, Ch. 1",
+          "note": "The road gives way to ash as Topper takes Paran towards Unta. Broad tracks and scattered chain links make Paran doubt the safety of the route.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch01" }
+        },
+        {
+          "id": "gm/thyr",
+          "place": "Thyr",
+          "label": "Tattersail shapes Thyr at Pale",
+          "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Glossary",
+          "note": "Tattersail weaves a whispered chain of words to draw light from Thyr while Calot channels Mockra beside her in the siege.",
+          "refs": [1, 2],
+          "told": { "from": "gardens-of-the-moon/ch02", "through": "gardens-of-the-moon/glossary" }
+        },
+        {
+          "id": "gm/galain",
+          "place": "Kurald Galain",
+          "label": "Hairlock senses Kurald Galain",
+          "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Ch. 14",
+          "note": "Tremors shake the Warrens as Hairlock recognizes Kurald Galain, the ancient Elder Darkness wielded by the Tiste Andii.",
+          "refs": [1, 3],
+          "told": { "from": "gardens-of-the-moon/ch02", "through": "gardens-of-the-moon/ch14" }
+        },
+        {
+          "id": "gm/meanas",
+          "place": "Meanas",
+          "label": "Quick Ben distinguishes Meanas",
+          "locator": "Gardens of the Moon, Ch. 4; Gardens of the Moon, Glossary",
+          "note": "Quick Ben explains that Meanas is an illusion distinct from ancient Shadow, while Mallet uses Denul to heal mind and body.",
+          "refs": [4, 2],
+          "told": { "from": "gardens-of-the-moon/ch04", "through": "gardens-of-the-moon/glossary" }
+        },
+        {
+          "id": "gm/driss",
+          "place": "D’riss",
+          "label": "Stone, land and First Warren",
+          "locator": "Gardens of the Moon, Ch. 10; Gardens of the Moon, Glossary",
+          "note": "Crone spots magenta earth magic from D’riss as Tool detects Tennes, Tellann, and Starvald Demelain feeding the blazing pillar.",
+          "refs": [5, 2],
+          "told": { "from": "gardens-of-the-moon/ch10", "through": "gardens-of-the-moon/glossary" }
+        },
+        {
+          "id": "gm/shadow",
+          "place": "Warren of Shadow",
+          "label": "Quick Ben names his escort",
+          "locator": "Gardens of the Moon, Ch. 12",
+          "note": "Quick Ben greets Blind, Baran and Shan by name. A growl encourages him to follow the Hounds.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch12" }
+        },
+        {
+          "id": "gm/omtose",
+          "place": "Omtose Phellack",
+          "label": "K’rul warns of Tellann and ice",
+          "locator": "Gardens of the Moon, Ch. 13; Gardens of the Moon, Ch. 14",
+          "note": "K’rul cautions Kruppe about Tellann colliding with Jaghut Omtose Phellack, while Tool tells Lorn Tellann is both time and sorcery.",
+          "refs": [7, 3],
+          "told": { "from": "gardens-of-the-moon/ch13", "through": "gardens-of-the-moon/ch14" }
+        },
+        {
+          "id": "gm/dragnipur",
+          "place": "Realm within Dragnipur",
+          "label": "A prisoner identifies the Warren inside Dragnipur",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "The stranger says Rake killed him long ago. Nobody has yet broken a chain here. With the Hounds threatening to overturn the wagon, Paran offers to help.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch15" }
+        },
+        {
+          "id": "gm/deck",
+          "place": "Deck of Dragons",
+          "label": "Hairlock reads the Deck of Dragons",
+          "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Ch. 20",
+          "note": "A reading arranges Ascendants within Houses, and Hairlock observes that the first House drawn sets the course of all that follows.",
+          "refs": [1, 9],
+          "told": { "from": "gardens-of-the-moon/ch02", "through": "gardens-of-the-moon/ch20" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

@@ -1,0 +1,103 @@
+{
+  "title": "The Crippled God",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Epilogue I",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 22"
+  ],
+  "routes": [
+    {
+      "name": "Light, Dark & the shattered houses",
+      "major": false,
+      "tint": "#8c2d23",
+      "note": "Urusander’s promised wedding to Mother Dark, Sandalath’s grief for Orfantal, Silchas with Nimander, and Ganoes Paran’s command.",
+      "stops": [
+        "Vatha Urusander", "Korlat", "Nimander", "Orfantal", "Silchas Ruin", "Tehol Beddict", "Ganoes Paran",
+        "Draconus"
+      ],
+      "visits": [
+        {
+          "id": "the-crippled-god/urusander",
+          "place": "Vatha Urusander",
+          "label": "Father Light’s wedding",
+          "locator": "The Crippled God, Ch. 1; The Crippled God, Ch. 12",
+          "note": "Aparal remembers a promise of peace at the union of Light and Dark. He thinks of the gate named for Father Light’s wedding procession.",
+          "refs": [0, 1],
+          "told": { "from": "the-crippled-god/ch01", "through": "the-crippled-god/ch12" }
+        },
+        {
+          "id": "the-crippled-god/korlat",
+          "place": "Korlat",
+          "label": "The surviving daughter",
+          "locator": "The Crippled God, Ch. 19",
+          "note": "Korlat names Sandalath Drukorlat as her mother. In Gallan’s telling Sandalath gives the name Korlat to the child who lived.",
+          "refs": [2],
+          "told": { "from": "the-crippled-god/ch19" }
+        },
+        {
+          "id": "the-crippled-god/nimander",
+          "place": "Nimander",
+          "label": "Brother and adviser",
+          "locator": "The Crippled God, Ch. 1",
+          "note": "Nimander counts Skintick among his closest advisers and calls him a brother.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch01" }
+        },
+        {
+          "id": "the-crippled-god/orfantal",
+          "place": "Orfantal",
+          "label": "The stone for Orfantal",
+          "locator": "The Crippled God, Epilogue I; The Crippled God, Ch. 19",
+          "note": "Orfantal promises to look after his sister Korlat. She too undertakes to protect him. After his death she keeps a stone in his memory.",
+          "refs": [3, 2],
+          "told": { "from": "the-crippled-god/ch19", "through": "the-crippled-god/epilogue-i" }
+        },
+        {
+          "id": "the-crippled-god/silchas-ruin",
+          "place": "Silchas Ruin",
+          "label": "An uncle at the coast",
+          "locator": "The Crippled God, Epilogue I",
+          "note": "Silchas Ruin accompanies his nephew Nimander on the long journey to the coast.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/epilogue-i" }
+        },
+        {
+          "id": "the-crippled-god/tehol-beddict",
+          "place": "Tehol Beddict",
+          "label": "Tehol Beddict · The Crippled God",
+          "locator": "The Crippled God, Ch. 11",
+          "note": "When Banaschar produces the box in the Glass Desert, Lostara remembers Tehol’s complaint that the dagger Bugg gave Tavore was too plain.",
+          "refs": [4, 5],
+          "told": { "from": "dust-of-dreams/ch11", "through": "the-crippled-god/ch20" }
+        },
+        {
+          "id": "the-crippled-god/ganoes-paran",
+          "place": "Ganoes Paran",
+          "label": "Ganoes Paran · The Crippled God",
+          "locator": "The Crippled God, Dramatis Personae",
+          "note": "The roster of the Host lists Ganoes Paran as High Fist and Master of the Deck.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/dramatis-personae" }
+        },
+        {
+          "id": "the-crippled-god/draconus",
+          "place": "Draconus",
+          "label": "Mother Dark’s consort",
+          "locator": "The Crippled God, Ch. 22",
+          "note": "Silchas speaks of what passed between Mother Dark and her consort. Tulas answers that Draconus will never go back to her.",
+          "refs": [7],
+          "told": { "from": "the-crippled-god/ch22" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "unit": "book"
+}

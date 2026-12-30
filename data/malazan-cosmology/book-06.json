@@ -1,0 +1,75 @@
+{
+  "title": "Night of Knives",
+  "unit": "book",
+  "sources": [
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), A PATH WITHIN SHADOW",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 6"
+  ],
+  "routes": [
+    {
+      "name": "Shadow Conjunction and the Deadhouse",
+      "tint": "#36602f",
+      "note": "Follows Night of Knives through Edgewalker in Kurald Emurlahn, the Deadhouse’s gifts, Otataral suppression, Kiska’s mirrored Thyr, Jhenna’s Omtose Phellack, and Seal’s Denul healing.",
+      "refs": [0, 1, 2],
+      "stops": ["Kurald Emurlahn", "The Deadhouse", "Otataral ore", "Thyr", "Omtose Phellack", "Denul"],
+      "visits": [
+        {
+          "id": "nk/emurlahn",
+          "place": "Kurald Emurlahn",
+          "label": "Edgewalker leaves Jhedel calling after him",
+          "locator": "Night of Knives, A PATH WITHIN SHADOW",
+          "note": "Edgewalker walks on despite Jhedel’s pleas and threats. The Throne has stood empty through many conjunctions, but this time Edgewalker senses the possibility of change.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/a-path-within-shadow" }
+        },
+        {
+          "id": "nk/deadhouse",
+          "place": "The Deadhouse",
+          "label": "Mastery or servitude in Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Pralt warns that challengers who fail to master the Deadhouse are bound into becoming its permanent guardians.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "nk/otataral",
+          "place": "Otataral ore",
+          "label": "Otataral forces steel and numbers",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar observes that Otataral ore smothers sorcery outright, reducing battle to knives and sheer numbers.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "nk/thyr",
+          "place": "Thyr",
+          "label": "Kiska follows Corinn into Thyr",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn opens a silver passage in front of the hearth. Among hundreds of reflections Kiska catches the real Corinn by the hand. Lubben is nowhere in sight.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "nk/omtose",
+          "place": "Omtose Phellack",
+          "label": "Jhenna traps Temper in Omtose Phellack",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Jhenna says the Conjunction has allowed her to revisit her home. She claims she can hold Temper here for ages while scarcely an instant passes outside.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "nk/denul",
+          "place": "Denul",
+          "label": "Strain of Denul healing",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "After a night tending the wounded, Kiska sees how heavily the work of Denul drains Seal’s strength.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
+    }
+  ],
+  "series": "Novels of the Malazan Empire"
+}

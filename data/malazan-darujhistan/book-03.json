@@ -1,226 +1,2098 @@
 {
   "title": "Orb Sceptre Throne",
-  "series": "Novels of the Malazan Empire",
-  "limits": "Charts the Darujhistan crisis of the Tyrant’s return, Seguleh march, and Moranth bombardment. Campaigns at Moon’s Spawn’s wreckage and the southern Lamatath lie beyond the city frame.",
+  "unit": "book",
+  "limits": "In-city Darujhistan movements from Orb Sceptre Throne; Moon’s Spawn wreckage and southern valleys lie off-sheet.",
   "sources": [
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor, 2012), Ch. 1–3",
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor, 2012), Ch. 5–9",
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor, 2012), Ch. 10–14",
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor, 2012), Ch. 15–18",
-    "Ian C. Esslemont, Orb Sceptre Throne (Tor, 2012), Ch. 19–21 & Epilogue"
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 8",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 9",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 10",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 17",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 18",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 19",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 21",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 13",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 15",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 20",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 7",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 12",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), EPILOGUE",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 16",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 14",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), PROLOGUE",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 4"
   ],
   "routes": [
     {
-      "name": "Torvald Nom & Moranth Quorls",
+      "name": "Spindle",
+      "entity_id": "spindle",
       "major": true,
-      "tint": "#2e6d9e",
-      "time": "Book I – Book III · Flight over the tiers",
-      "refs": [0, 1, 2, 4],
-      "note": "Serving as Captain of Vorcan’s Guard at Nom Manor, Torvald sails out across Lake Azur and returns on Galene’s Moranth quorl to bombard the Tyrant’s pale Orb atop Majesty Hill.",
-      "stops": ["Nom Manor", "Gadrobi Harbor", "The Mole", "Majesty Hill"],
+      "tint": "#8c241e",
+      "note": "He squeezes in despite Blend. He is back when the others come upstairs.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 11, 12, 7, 8, 9, 13, 10],
+      "stops": [
+        "K’rul’s Bar",
+        "Darujhistan",
+        "Majesty Hill",
+        "K’rul’s Bar",
+        "Daru District",
+        "K’rul’s Bar",
+        "Majesty Hill",
+        "K’rul’s Bar",
+        "Lakefront",
+        "Baruk’s estate",
+        "Baruk’s tower",
+        "Darujhistan",
+        "K’rul’s Bar",
+        "Majesty Hill",
+        "K’rul’s Bar"
+      ],
       "visits": [
         {
-          "id": "torvald/nom-manor",
-          "place": "Nom Manor",
-          "label": "Guard captain in a hushed city",
-          "locator": "Ch. 5",
-          "note": "Walking through unnaturally quiet streets from Nom Manor toward the Second Tier Way, Torvald hears the unfamiliar tramp of marching soldiers.",
-          "refs": [1]
+          "id": "ost-spindle/ch02-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "He squeezes in despite Blend.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
         },
         {
-          "id": "torvald/lake-crossing",
-          "place": "Gadrobi Harbor",
-          "label": "Watching the stepped tiers at dawn",
-          "locator": "Ch. 10",
-          "note": "Aboard a crowded cargo deck crossing Lake Azur, Torvald watches Darujhistan’s terraced cliffs glow pink and gold up to Majesty Hill.",
-          "refs": [2]
+          "id": "ost-spindle/ch03-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "He sets off after Blend.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
         },
         {
-          "id": "torvald/mole-skimming",
-          "place": "The Mole",
-          "label": "Quorl chevron skimming harbor masts",
-          "locator": "Ch. 19",
-          "note": "Strapped behind Galene’s quorl saddle with four cussers, Torvald skims just above coastal bark masts and vaults over Second Tier Wall.",
-          "refs": [4]
-        },
-        {
-          "id": "torvald/orb-bombardment",
+          "id": "ost-spindle/ch05-majesty-hill",
           "place": "Majesty Hill",
-          "label": "Bombarding the Tyrant’s pale Orb",
-          "locator": "Ch. 19",
-          "note": "Tilting sideways above Majesty Hill’s wooded park, Torvald hurls Moranth cussers onto the shimmering dome shielding Majesty Hall.",
-          "refs": [4]
+          "label": "Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He leaves the base of the hill.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-spindle/ch05-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "Spindle, Blend and Picker return to K’rul’s in silence.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-spindle/ch06-circle-of-faiths",
+          "place": "Daru District",
+          "label": "Circle of Faiths",
+          "locator": "Orb Sceptre Throne, Ch. 6",
+          "note": "Spindle watches a battered priest preach.",
+          "refs": [3],
+          "told": { "from": "orb-sceptre-throne/ch06" }
+        },
+        {
+          "id": "ost-spindle/ch08-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 8",
+          "note": "He thinks he has done enough for the Malazans.",
+          "refs": [4],
+          "told": { "from": "orb-sceptre-throne/ch08" }
+        },
+        {
+          "id": "ost-spindle/ch09-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9",
+          "note": "He calls himself Turner on the work crew.",
+          "refs": [5],
+          "told": { "from": "orb-sceptre-throne/ch09" }
+        },
+        {
+          "id": "ost-spindle/ch10-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 10",
+          "note": "Spindle questions the purpose of the new foundation.",
+          "refs": [6],
+          "told": { "from": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-spindle/ch17-waterfront-beside-the-mole",
+          "place": "Lakefront",
+          "label": "The waterfront beside the mole",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "He sees new shacks.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-spindle/ch17-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "He brings samples wrapped in his cloak.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-spindle/ch17-door-of-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "The door of Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "He reaches for the knife he left behind.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-spindle/ch18-streets-of-darujhistan",
+          "place": "Darujhistan",
+          "label": "The streets of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "Spindle is patient as Duiker struggles with the load.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-spindle/ch18-rear-alley-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "The rear alley at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "He reaches the back of the bar by evening.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-spindle/ch19-rising-walk-on-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "The rising walk on Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He stumbles under the load.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-spindle/ch21-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He is back when the others come upstairs.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
         }
       ]
     },
     {
-      "name": "The Seguleh Army (Jan & the Second)",
+      "name": "Rallick Nom",
+      "entity_id": "rallick-nom",
       "major": true,
-      "tint": "#8e2d2d",
-      "time": "Book II – Book III · March up Cutter Lake Road",
-      "refs": [2, 3, 4],
-      "note": "Crossing the ruined canals of Lamatath Road and the Dwelling Plain, the Seguleh stride through Cutter Road Gate along Second Tier Way to seize Majesty Hall.",
-      "stops": ["Lamatath Road", "Cutter Lake Road", "Cutter Road Gate", "Salt Walk", "Majesty Hill"],
+      "tint": "#3d4c68",
+      "note": "He stands where Hood and Rake fell. He brings Ebbin to Raest.",
+      "refs": [14, 1, 2, 3, 15, 6, 16, 11, 9, 13, 10, 17],
+      "stops": [
+        "Gadrobi District",
+        "Phoenix Inn",
+        "Baruk’s estate",
+        "Baruk’s tower",
+        "Baruk’s estate",
+        "Finnest House",
+        "Phoenix Inn",
+        "Gadrobi District",
+        "Simtal Estate",
+        "Majesty Hall",
+        "Majesty Hill",
+        "Phoenix Inn",
+        "Great Hall",
+        "Majesty Hill",
+        "Finnest House"
+      ],
       "visits": [
         {
-          "id": "seguleh/lamatath-plain",
-          "place": "Lamatath Road",
-          "label": "Old songs across the ruined plain",
-          "locator": "Ch. 12",
-          "note": "Striding north across dry ancient canal-beds from the plains of Lamatath, Jan measures the sun-baked flats against Seguleh lays that still remembered irrigated orchards.",
-          "refs": [2]
+          "id": "ost-rallick-nom/ch01-gadrobi-crossroads",
+          "place": "Gadrobi District",
+          "label": "The Gadrobi crossroads",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "He stands where Hood and Rake fell.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
         },
         {
-          "id": "seguleh/cutter-turnip-dust",
-          "place": "Cutter Lake Road",
-          "label": "Sweeping past Grisp Falaunt’s shack",
-          "locator": "Ch. 12",
-          "note": "Raising clouds of yellow ochre dust outside the southern shanties, masked ranks jog past impoverished turnip-farmer Grisp Falaunt along Cutter Lake Road without breaking stride.",
-          "refs": [2]
-        },
-        {
-          "id": "seguleh/cutter-gate-alarm",
-          "place": "Cutter Road Gate",
-          "label": "Watchtower alarm at the rebuilt gate",
-          "locator": "Ch. 12",
-          "note": "As watchtower horns blare above newly rebuilt Cutter Road Gate, startled guards drop a Lamatath wood-dealer’s robes and watch silent ranks pour straight into the city.",
-          "refs": [2]
-        },
-        {
-          "id": "seguleh/second-tier-scrolls",
-          "place": "Salt Walk",
-          "label": "Clerk’s scrolls scattered over Second Tier",
-          "locator": "Ch. 12",
-          "note": "Bounding effortlessly along the broad Second Tier Way beside Salt Walk, the army sends a startled clerk’s trampled scrolls fluttering over the terrace wall toward Lake Azur.",
-          "refs": [2]
-        },
-        {
-          "id": "seguleh/majesty-garrison",
-          "place": "Majesty Hill",
-          "label": "Occupying the Great Hall at sunset",
-          "locator": "Ch. 12, 18–19",
-          "note": "Brushing past stunned citizens into sunset-lit Majesty Hall, Jan faces golden-masked courtiers and later withdraws his surviving warriors onto the hill until the Second dismisses them.",
-          "refs": [2, 3, 4]
-        }
-      ]
-    },
-    {
-      "name": "Humble Measure & the Tyrant’s Excavation",
-      "tint": "#6e4472",
-      "time": "Book I – Book III · Eldra foundry to Great Hall",
-      "refs": [0, 1, 2, 4],
-      "note": "Bankrolled from Eldra Iron Mongers, Scholar Ebbin is dragged to Despot’s Barbican beside Hinter’s ghost as torchlit trenches encircle Majesty Hall for the Legate’s usurpation.",
-      "stops": ["Eldra Iron Mongers", "Despot’s Barbican", "Hinter’s Tower", "Majesty Hill"],
-      "visits": [
-        {
-          "id": "excavation/eldra-commission",
-          "place": "Eldra Iron Mongers",
-          "label": "Scholar Ebbin meets the iron magnate",
-          "locator": "Ch. 2",
-          "note": "Crossing soot-smeared mule rails and spark-showered forge hangars, Scholar Ebbin climbs polished stairs to receive Humble Measure’s guarded commission near Cutter Town Gate.",
-          "refs": [0]
-        },
-        {
-          "id": "excavation/barbican-summons",
-          "place": "Despot’s Barbican",
-          "label": "Aman drags Ebbin to the ruined arch",
-          "locator": "Ch. 2–3",
-          "note": "After evening guard Arfan walks his quiet post around the cracked ruin, hunched mage Aman hauls terrified Ebbin atop Despot’s Barbican to await the awakening master.",
-          "refs": [0]
-        },
-        {
-          "id": "excavation/hinters-shade",
-          "place": "Hinter’s Tower",
-          "label": "The sorcerer’s wraith stirs in the archway",
-          "locator": "Ch. 2–3",
-          "note": "Among the abandoned ruins on Hinter’s Tower Hill, the hollow-eyed ghost of the dead sorcerer manifests within the broken archway and greets Aman as the Tyrant draws near.",
-          "refs": [0]
-        },
-        {
-          "id": "excavation/majesty-trench",
-          "place": "Majesty Hill",
-          "label": "Scarred grounds and the Legate’s audience",
-          "locator": "Ch. 9–10 & 19",
-          "note": "Broad back-filled excavation trenches slash across Majesty Hill’s gravel paths and hedges as the usurping Legate abandons council debate to hold court inside the Great Hall.",
-          "refs": [1, 2, 4]
-        }
-      ]
-    },
-    {
-      "name": "Kruppe, Rallick Nom & the Bridgeburners",
-      "tint": "#b87a24",
-      "time": "Book I – Epilogue · Siege of K’rul’s & Great Hall",
-      "refs": [0, 1, 2, 3, 4],
-      "note": "Spindle checks the abandoned stonework by the Mole and helps barricade K’rul’s Bar while Kruppe outdances the Legate in the Great Hall and Rallick greets sunrise on Majesty Hill.",
-      "stops": ["Phoenix Inn", "The Mole", "K’rul’s Belfry", "Majesty Hill"],
-      "visits": [
-        {
-          "id": "ost-bb/phoenix-gas-trap",
+          "id": "ost-rallick-nom/ch01-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Kruppe’s corner table and Rallick’s warning",
-          "locator": "Ch. 1, 7 & 21",
-          "note": "While Kruppe banters with Jess over dried fruit, Rallick overhears rumours of Majesty Hill diggings at his table before Krute shouts warning of a gas-leak trap—and Kruppe returns at journey’s end.",
-          "refs": [0, 1, 4]
+          "label": "Phoenix Inn",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "He arrives before opening.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
         },
         {
-          "id": "ost-bb/mole-wreckage",
-          "place": "The Mole",
-          "label": "Spindle surveys abandoned harbor stonework",
-          "locator": "Ch. 17",
-          "note": "Walking to the paved waterfront green where The Mole begins, Bridgeburner mage Spindle inspects the collapsed Tyrant construction works now occupied by shanty squatters.",
-          "refs": [3]
+          "id": "ost-rallick-nom/ch05-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He enters the alchemist’s grounds.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
         },
         {
-          "id": "ost-bb/kruls-bar-siege",
-          "place": "K’rul’s Belfry",
-          "label": "Barricaded windows against Aman’s Seguleh",
-          "locator": "Ch. 8, 13–14",
-          "note": "Hammering timber slats across K’rul’s Bar windows, Blend and Spindle loose crossbow bolts at Aman’s advancing Seguleh until K’rul’s own undead Seguleh emerge to break the siege.",
-          "refs": [1, 2]
+          "id": "ost-rallick-nom/ch05-door-of-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "The door of Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He assembles his crossbow outside.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
         },
         {
-          "id": "ost-bb/great-hall-dance",
+          "id": "ost-rallick-nom/ch05-baruks-deepest-donjon",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s deepest donjon",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "The creature leads him down to the metal chest.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-rallick-nom/ch06-wild-ground-before-the-azath",
+          "place": "Finnest House",
+          "label": "Yard of Finnest House",
+          "locator": "Orb Sceptre Throne, Ch. 6",
+          "note": "He approaches despite his fear of imprisonment.",
+          "refs": [3],
+          "told": { "from": "orb-sceptre-throne/ch06" }
+        },
+        {
+          "id": "ost-rallick-nom/ch07-kruppes-usual-table",
+          "place": "Phoenix Inn",
+          "label": "Kruppe’s usual table",
+          "locator": "Orb Sceptre Throne, Ch. 7",
+          "note": "He buys a round for two dusty visitors.",
+          "refs": [15],
+          "told": { "from": "orb-sceptre-throne/ch07" }
+        },
+        {
+          "id": "ost-rallick-nom/ch07-rallicks-room-in-the-tenement",
+          "place": "Gadrobi District",
+          "label": "Rallick’s room in the tenement",
+          "locator": "Orb Sceptre Throne, Ch. 7",
+          "note": "He reviews his progress over tea.",
+          "refs": [15],
+          "told": { "from": "orb-sceptre-throne/ch07" }
+        },
+        {
+          "id": "ost-rallick-nom/ch12-colonnaded-walk",
+          "place": "Simtal Estate",
+          "label": "The colonnaded walk at Coll’s manor",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "He appears hooded before Coll.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-rallick-nom/ch13-majesty-hall-roof",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall roof",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He rescues Krute.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-rallick-nom/ch13-canted-roofs",
           "place": "Majesty Hill",
-          "label": "Kruppe’s dance and Rallick’s dawn bench",
-          "locator": "Ch. 19–21",
-          "note": "While Rallick watches from a high window above the Great Hall, waving-handkerchief Kruppe dances past the bolt-riddled Legate’s claws until the tyrant collapses; next morning Rallick shares sunrise on a hilltop bench.",
-          "refs": [4]
+          "label": "The canted roofs around Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He runs across the tiled roofs.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-rallick-nom/ch13-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He returns when he judges it safe.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-rallick-nom/ch19-throne-room-roof",
+          "place": "Great Hall",
+          "label": "The throne room roof",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He sees the bombardment begin.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-rallick-nom/ch21-bench-in-the-grounds",
+          "place": "Majesty Hill",
+          "label": "The bench in the grounds of Majesty",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He sits beside the scholar.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-rallick-nom/ch21-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He brings Ebbin to Raest.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
         }
       ]
     },
     {
-      "name": "Caladan Brood & Ambassador Aragan",
-      "tint": "#4c5f3e",
-      "time": "Book II – Book III · Vigil west of the Maiten",
-      "refs": [3, 4],
-      "note": "While Aragan and Fist K’ess entrench west of the Maiten River watching Darujhistan’s blue glow dim, Caladan Brood keeps quiet vigil beside Rake’s Barrow near Maiten.",
-      "stops": ["Eldra Iron Mines Road", "Maiten Shanty Town", "Great Barrow of Anomander Rake"],
+      "name": "Picker",
+      "entity_id": "picker",
+      "major": true,
+      "tint": "#265d75",
+      "note": "She recognizes Spindle by smell. Spindle, Blend and Picker return to K’rul’s in silence.",
+      "refs": [0, 1, 2, 6, 11, 12, 18, 7, 9, 10],
+      "stops": ["K’rul’s Bar", "Darujhistan", "Majesty Hill", "K’rul’s Bar"],
       "visits": [
         {
-          "id": "brood/west-foothills-rally",
-          "place": "Eldra Iron Mines Road",
-          "label": "Aragan joins Fist K’ess’s shield wall",
-          "locator": "Ch. 17",
-          "note": "Leading horses ashore toward the misty western foothills past Rhivi outriders, Ambassador Aragan gallops to Fist K’ess’s ridge-line regulars as they endure devastating Seguleh charges.",
-          "refs": [3]
+          "id": "ost-picker/ch02-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "She recognizes Spindle by smell.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
         },
         {
-          "id": "brood/maiten-trenches",
-          "place": "Maiten Shanty Town",
-          "label": "Entrenching west of the Maiten River",
-          "locator": "Ch. 18–19",
-          "note": "Halting his battered column west of the Maiten, Aragan orders Fist K’ess to dig defensive lines and watches quorls stoop overhead as explosions flash across Darujhistan’s dimmed blue haze.",
-          "refs": [3, 4]
+          "id": "ost-picker/ch03-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "She follows Blend into the silent streets.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
         },
         {
-          "id": "brood/rake-barrow-vigil",
-          "place": "Great Barrow of Anomander Rake",
-          "label": "Warlord’s tent beside the lakeside barrow",
-          "locator": "Ch. 18",
-          "note": "Just inland from Lake Azur beside the great mound he raised for Anomander Rake, Caladan Brood parts his tent flap into the darkening dusk to watch the city’s silent crisis.",
-          "refs": [3]
+          "id": "ost-picker/ch05-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "She leaves the foot of the hill at dawn.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-picker/ch05-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "Spindle, Blend and Picker return to K’rul’s in silence.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
         }
       ]
+    },
+    {
+      "name": "Blend",
+      "entity_id": "blend",
+      "tint": "#4a5e44",
+      "note": "She looks over at Duiker. She feigns interest in a game of cards.",
+      "refs": [0, 1, 2, 4, 6, 19, 11, 18, 9, 10],
+      "stops": ["K’rul’s Bar", "Majesty Hill", "K’rul’s Bar", "Majesty Hill", "K’rul’s Bar"],
+      "visits": [
+        {
+          "id": "ost-blend/ch02-counter-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Counter at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "She looks over at Duiker.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
+        },
+        {
+          "id": "ost-blend/ch05-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "She sets off from the foot of the hill.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-blend/ch05-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "Spindle, Blend and Picker return to K’rul’s in silence.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-blend/ch11-hilltop-woods",
+          "place": "Majesty Hill",
+          "label": "The hilltop woods",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "Barathol blocks a thrust with his crowbar and recognizes Blend.",
+          "refs": [19],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "ost-blend/ch11-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "She feigns interest in a game of cards.",
+          "refs": [19],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Torvald Nom",
+      "entity_id": "torvald-nom",
+      "major": true,
+      "tint": "#a66418",
+      "note": "Torvald wakes with claws in his chest. Tiserra blocks the door while he explains himself.",
+      "refs": [2, 15, 4, 6, 16, 20, 12, 7, 8, 9, 13, 10],
+      "stops": [
+        "Torvald and Tiserra’s home",
+        "Way of Justice",
+        "Majesty Hall",
+        "Torvald and Tiserra’s home",
+        "Darujhistan’s harbour",
+        "Lake Azur",
+        "Higher Estates District",
+        "Majesty Hill",
+        "Higher Estates District",
+        "Majesty Hill",
+        "Torvald and Tiserra’s home"
+      ],
+      "visits": [
+        {
+          "id": "ost-torvald-nom/ch05-torvalds-sleeping-room",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Torvald’s sleeping room",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "Torvald wakes with claws in his chest.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-torvald-nom/ch05-gate-to-the-way-of-justice",
+          "place": "Way of Justice",
+          "label": "The gate to the Way of Justice",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "Wardens stop him to have his papers checked.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-torvald-nom/ch05-main-reception-hall-2",
+          "place": "Majesty Hall",
+          "label": "The reception hall at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He cannot locate the shouting. A clerk slips away, but he stops another official who guides him through the halls.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-torvald-nom/ch07-torvalds-home",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Torvald and Tiserra’s home",
+          "locator": "Orb Sceptre Throne, Ch. 7",
+          "note": "Tiserra asks about his pay.",
+          "refs": [15],
+          "told": { "from": "orb-sceptre-throne/ch07" }
+        },
+        {
+          "id": "ost-torvald-nom/ch10-departure-wharf",
+          "place": "Darujhistan’s harbour",
+          "label": "The departure wharf in Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 10",
+          "note": "He tries to object to the choice of ship.",
+          "refs": [6],
+          "told": { "from": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-torvald-nom/ch10-old-merchantman",
+          "place": "Lake Azur",
+          "label": "The old merchantman to Dhavran",
+          "locator": "Orb Sceptre Throne, Ch. 10",
+          "note": "He leans against the side near two unusual travellers.",
+          "refs": [6],
+          "told": { "from": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-torvald-nom/ch19-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He looks for the usual lights.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-torvald-nom/ch19-sky-over-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "The sky over Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He fails to break the shield in repeated passes.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-torvald-nom/ch19-estate-district-of-darujhistan-2",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He prepares to jump free.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-torvald-nom/ch20-rickety-hillside-stairs",
+          "place": "Majesty Hill",
+          "label": "The rickety hillside stairs",
+          "locator": "Orb Sceptre Throne, Ch. 19; Orb Sceptre Throne, Ch. 20",
+          "note": "He gets Galene up the hill.",
+          "refs": [9, 13],
+          "told": { "from": "orb-sceptre-throne/ch19", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-torvald-nom/ch21-tiserras-door",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Tiserra’s door",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Tiserra blocks the door while he explains himself.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Barathol",
+      "entity_id": "barathol",
+      "tint": "#734224",
+      "note": "He remembers taking his dying friend to the Azath. A teamster knocks.",
+      "refs": [14, 15, 4, 19, 16, 11, 20, 12, 18, 9, 10, 17],
+      "stops": [
+        "Finnest House",
+        "Barathol’s row-house",
+        "Majesty Hill",
+        "Barathol’s row-house",
+        "Majesty Hill",
+        "Barathol’s row-house",
+        "Eldra Iron Mongers",
+        "Barathol’s row-house",
+        "Gadrobi District",
+        "Eldra Iron Mongers",
+        "Barathol’s row-house"
+      ],
+      "visits": [
+        {
+          "id": "ost-barathol/ch13-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He remembers taking his dying friend to the Azath.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-barathol/ch01-barathols-yard-forge",
+          "place": "Barathol’s row-house",
+          "label": "Barathol’s yard forge",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "He checks the coals.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
+        },
+        {
+          "id": "ost-barathol/ch11-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "He listens against the stone.",
+          "refs": [19],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "ost-barathol/ch12-back-where-barathol-works",
+          "place": "Barathol’s row-house",
+          "label": "The back where Barathol works",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "He struggles with the cuts for a new crib.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-barathol/ch13-installation",
+          "place": "Majesty Hill",
+          "label": "The installation on Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He sees the last blocks ready to complete the circle.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-barathol/ch14-barathols-row-house",
+          "place": "Barathol’s row-house",
+          "label": "Barathol’s row-house",
+          "locator": "Orb Sceptre Throne, Ch. 14",
+          "note": "Scillara wakes him to receive a visitor.",
+          "refs": [20],
+          "told": { "from": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-barathol/ch15-gate-of-eldra-iron-mongers",
+          "place": "Eldra Iron Mongers",
+          "label": "The gate of Eldra Iron Mongers",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "Barathol slips through the unlocked gate after curfew.",
+          "refs": [12],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "ost-barathol/ch16-barathols-row-house",
+          "place": "Barathol’s row-house",
+          "label": "Barathol’s row-house",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Scillara finds him wet and shaking by the fire.",
+          "refs": [18],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "ost-barathol/ch19-street-outside-barathols-house",
+          "place": "Gadrobi District",
+          "label": "The street outside Barathol’s house",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He clears a path through the crowd.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-barathol/ch21-yard-at-the-iron-works",
+          "place": "Eldra Iron Mongers",
+          "label": "The yard at the iron works",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He delivers a metal casket.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-barathol/epilogue-barathols-doorway",
+          "place": "Barathol’s row-house",
+          "label": "Barathol’s doorway",
+          "locator": "Orb Sceptre Throne, EPILOGUE",
+          "note": "A teamster knocks.",
+          "refs": [17],
+          "told": { "from": "orb-sceptre-throne/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Duiker",
+      "entity_id": "duiker",
+      "tint": "#524c38",
+      "note": "He offers to mind the bar. He reaches the alley by evening.",
+      "refs": [0, 2, 11, 7, 8, 9, 10, 17],
+      "stops": ["K’rul’s Bar", "Lakefront", "Baruk’s estate", "Baruk’s tower", "Darujhistan", "K’rul’s Bar"],
+      "visits": [
+        {
+          "id": "ost-duiker/ch02-main-room-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Main room at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "He offers to mind the bar.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
+        },
+        {
+          "id": "ost-duiker/ch17-waterfront-beside-the-mole",
+          "place": "Lakefront",
+          "label": "The waterfront beside the mole",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "The new shacks remind him of Seven Cities.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-duiker/ch17-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "He carries shards to the neglected estate.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-duiker/ch17-door-of-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "The door of Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "He slips inside and closes the door.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-duiker/ch18-streets-of-darujhistan",
+          "place": "Darujhistan",
+          "label": "The streets of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "The crate slows him down.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-duiker/ch18-rear-alley-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "The rear alley at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "He reaches the alley by evening.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Coll",
+      "entity_id": "coll",
+      "tint": "#8c5930",
+      "note": "He gets Torvald past the Wardens. He walks the empty house again.",
+      "refs": [2, 5, 16, 9, 13, 10],
+      "stops": [
+        "Majesty Hall", "Great Hall", "Simtal Estate", "Great Hall", "Majesty Hall", "Great Hall", "Majesty Hall",
+        "Simtal Estate"
+      ],
+      "visits": [
+        {
+          "id": "ost-coll/ch05-emergency-session-doors",
+          "place": "Majesty Hall",
+          "label": "The emergency session doors",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He gets Torvald past the Wardens.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-coll/ch09-metal-doors-of-the-great-hall",
+          "place": "Great Hall",
+          "label": "The metal doors of the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9",
+          "note": "He ignores Orr and demands entry.",
+          "refs": [5],
+          "told": { "from": "orb-sceptre-throne/ch09" }
+        },
+        {
+          "id": "ost-coll/ch12-estate-house",
+          "place": "Simtal Estate",
+          "label": "Estate house at Simtal’s fête",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "He wanders his manor expecting an assassin.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-coll/ch19-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He urges Redda to be more careful.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-coll/ch19-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He pretends to stumble into the councillors to cover his departure.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-coll/ch19-great-hall-of-darujhistan-2",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He rushes back to find everyone around the throne.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-coll/ch20-lowest-cellars",
+          "place": "Majesty Hall",
+          "label": "The lowest cellars of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 19; Orb Sceptre Throne, Ch. 20",
+          "note": "After leading the court downstairs he offers to investigate the silence.",
+          "refs": [9, 13],
+          "told": { "from": "orb-sceptre-throne/ch19", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-coll/ch21-estate-house",
+          "place": "Simtal Estate",
+          "label": "Estate house at Simtal’s fête",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He walks the empty house again.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Baruk",
+      "entity_id": "baruk",
+      "major": true,
+      "tint": "#1e6e68",
+      "note": "Kruppe interrupts his mapmaking. His familiar hauls him in and gives him a drink.",
+      "refs": [21, 1, 3, 4, 5, 19, 11, 9, 10],
+      "stops": [
+        "Baruk’s estate", "Baruk’s tower", "Baruk’s estate", "Despot’s Barbican", "Majesty Hill", "Majesty Hall",
+        "Majesty Hill", "K’rul’s Bar", "Majesty Hall", "Great Hall", "Baruk’s estate", "Baruk’s tower"
+      ],
+      "visits": [
+        {
+          "id": "ost-baruk/prologue-baruks-worktable",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s worktable",
+          "locator": "Orb Sceptre Throne, PROLOGUE",
+          "note": "Kruppe interrupts his mapmaking.",
+          "refs": [21],
+          "told": { "from": "orb-sceptre-throne/prologue" }
+        },
+        {
+          "id": "ost-baruk/ch03-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "Baruk sees a second city over the estate district and dismisses Chillbais.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-baruk/ch03-baruks-deepest-donjon",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s deepest donjon",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "His working fails to hold him in the chamber.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-baruk/ch03-ruins-atop-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "The ruins atop Despot’s Barbican",
+          "locator": "Orb Sceptre Throne, Ch. 3; Orb Sceptre Throne, Ch. 13",
+          "note": "Barukanal crawls to the foot of the masked figure.",
+          "refs": [1, 11],
+          "told": { "from": "orb-sceptre-throne/ch03", "through": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-baruk/ch09-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 13",
+          "note": "He seizes Spindle outside the tent and lets him go.",
+          "refs": [5, 11],
+          "told": { "from": "orb-sceptre-throne/ch09", "through": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-baruk/ch09-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9",
+          "note": "Baruk steps out to address Coll.",
+          "refs": [5],
+          "told": { "from": "orb-sceptre-throne/ch09" }
+        },
+        {
+          "id": "ost-baruk/ch11-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 11; Orb Sceptre Throne, Ch. 13",
+          "note": "The tall mage waits for Barathol back at the trench.",
+          "refs": [19, 11],
+          "told": { "from": "orb-sceptre-throne/ch11", "through": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-baruk/ch11-main-room-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Main room at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "Barukanal seizes Spindle and backs away under orders from K’rul.",
+          "refs": [19],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "ost-baruk/ch13-gable-overlooking-the-throne-room",
+          "place": "Majesty Hall",
+          "label": "The gable overlooking the throne room",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "He appears on the roof and gives Rallick a lead.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-baruk/ch19-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "Baruk answers the call to defend the Circle and vanishes.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-baruk/ch21-walk-to-the-tower",
+          "place": "Baruk’s estate",
+          "label": "The walk to Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Chillbais finds him badly wounded.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-baruk/ch21-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "His familiar hauls him in and gives him a drink.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Chillbais",
+      "entity_id": "chillbais",
+      "tint": "#4c5c6b",
+      "note": "He snaps up Kruppe’s fish. He props Baruk against the wall and fetches a flask.",
+      "refs": [21, 0, 1, 2, 7, 8, 10],
+      "stops": [
+        "Baruk’s estate", "Hinter’s Tower", "Baruk’s tower", "Baruk’s estate", "Baruk’s tower", "Baruk’s estate",
+        "Baruk’s tower"
+      ],
+      "visits": [
+        {
+          "id": "ost-chillbais/prologue-baruks-worktable",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s worktable",
+          "locator": "Orb Sceptre Throne, PROLOGUE",
+          "note": "He snaps up Kruppe’s fish.",
+          "refs": [21],
+          "told": { "from": "orb-sceptre-throne/prologue" }
+        },
+        {
+          "id": "ost-chillbais/ch02-hinters-tower",
+          "place": "Hinter’s Tower",
+          "label": "Hinter’s Tower",
+          "locator": "Orb Sceptre Throne, Ch. 2; Orb Sceptre Throne, Ch. 3",
+          "note": "The demon sleeps among the ruins as the ghost stirs.",
+          "refs": [0, 1],
+          "told": { "from": "orb-sceptre-throne/ch02", "through": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-chillbais/ch03-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "Baruk releases the frightened demon from service.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-chillbais/ch05-baruks-deepest-donjon",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s deepest donjon",
+          "locator": "Orb Sceptre Throne, Ch. 3; Orb Sceptre Throne, Ch. 5",
+          "note": "He recoils from a metal chest.",
+          "refs": [1, 2],
+          "told": { "from": "orb-sceptre-throne/ch03", "through": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-chillbais/ch17-hall-where-the-demon-lands",
+          "place": "Baruk’s tower",
+          "label": "The hall where the demon lands",
+          "locator": "Orb Sceptre Throne, Ch. 17; Orb Sceptre Throne, Ch. 21",
+          "note": "Spindle knocks him down the hall and breaks a tooth.",
+          "refs": [7, 10],
+          "told": { "from": "orb-sceptre-throne/ch17", "through": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-chillbais/ch21-walk-to-the-tower",
+          "place": "Baruk’s estate",
+          "label": "The walk to Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Chillbais tries to drag his master up the walk.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-chillbais/ch21-baruks-tower",
+          "place": "Baruk’s tower",
+          "label": "Baruk’s tower",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He props Baruk against the wall and fetches a flask.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Kruppe",
+      "entity_id": "kruppe",
+      "tint": "#9a5d14",
+      "note": "Kruppe startles Baruk into spilling ink across a map. Kruppe orders dinner and two glasses despite Jess’s threat to have him thrown out.",
+      "refs": [21, 14, 1, 5, 11, 20, 12, 7, 13, 10, 17],
+      "stops": [
+        "Baruk’s estate", "Phoenix Inn", "Maiten", "Barathol’s row-house", "Eldra Iron Mongers", "Phoenix Inn",
+        "Great Hall", "Phoenix Inn"
+      ],
+      "visits": [
+        {
+          "id": "ost-kruppe/prologue-baruks-worktable",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s worktable",
+          "locator": "Orb Sceptre Throne, PROLOGUE",
+          "note": "Kruppe startles Baruk into spilling ink across a map.",
+          "refs": [21],
+          "told": { "from": "orb-sceptre-throne/prologue" }
+        },
+        {
+          "id": "ost-kruppe/ch01-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "Rallick wakes him.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
+        },
+        {
+          "id": "ost-kruppe/ch09-winding-alley",
+          "place": "Maiten",
+          "label": "The winding alley in Maiten",
+          "locator": "Orb Sceptre Throne, Ch. 9",
+          "note": "He picks his way through the mud.",
+          "refs": [5],
+          "told": { "from": "orb-sceptre-throne/ch09" }
+        },
+        {
+          "id": "ost-kruppe/ch14-barathols-row-house",
+          "place": "Barathol’s row-house",
+          "label": "Barathol’s row-house",
+          "locator": "Orb Sceptre Throne, Ch. 14",
+          "note": "Kruppe finds little to eat at the smith’s table.",
+          "refs": [20],
+          "told": { "from": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-kruppe/ch15-eldra-iron-mongers-2",
+          "place": "Eldra Iron Mongers",
+          "label": "Eldra Iron Mongers",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He waits by abandoned tools.",
+          "refs": [12],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "ost-kruppe/ch17-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Orb Sceptre Throne, Ch. 17",
+          "note": "Kruppe beckons Scorch and Leff through the crowd.",
+          "refs": [7],
+          "told": { "from": "orb-sceptre-throne/ch17" }
+        },
+        {
+          "id": "ost-kruppe/ch20-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He draws the Legate after him.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-kruppe/ch21-kruppes-usual-table",
+          "place": "Phoenix Inn",
+          "label": "Kruppe’s usual table",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Kruppe orders dinner and two glasses despite Jess’s threat to have him thrown out.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Antsy",
+      "entity_id": "antsy",
+      "tint": "#8f3224",
+      "note": "Barathol remembers Antsy guiding him and Chaur to the house. He rejoins his comrades.",
+      "refs": [14, 0, 22, 3, 15, 5, 19, 11, 12, 18, 8, 9, 13, 10, 17],
+      "stops": ["Finnest House", "Darujhistan Temple of Shadow", "Majesty Hill", "K’rul’s Bar"],
+      "visits": [
+        {
+          "id": "ost-antsy/ch13-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Orb Sceptre Throne, Ch. 13",
+          "note": "Barathol remembers Antsy guiding him and Chaur to the house.",
+          "refs": [11],
+          "told": { "from": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-antsy/ch19-inner-temple-of-shadow",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "The inner temple of Shadow in Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "He asks if they have reached Darujhistan.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-antsy/ch20-hilltop-woods",
+          "place": "Majesty Hill",
+          "label": "The hilltop woods",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He embraces Spindle.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-antsy/ch21-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He rejoins his comrades.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Jan",
+      "entity_id": "jan",
+      "major": true,
+      "tint": "#2d5c78",
+      "note": "Jan compares Darujhistan with the city of the old songs. Jan orders the citizens released and plans a retreat.",
+      "refs": [0, 1, 16, 18, 8, 9, 13],
+      "stops": [
+        "Darujhistan", "Way of Justice", "Majesty Hall", "Great Hall", "Seguleh", "Great Hall", "Seguleh",
+        "Great Hall", "Majesty Hall", "Great Hall", "Majesty Hall", "Majesty Hill", "Majesty Hall"
+      ],
+      "visits": [
+        {
+          "id": "ost-jan/ch12-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "Jan compares Darujhistan with the city of the old songs.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-jan/ch12-way-of-justice",
+          "place": "Way of Justice",
+          "label": "Way of Justice",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "He wonders why the First said so little.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-jan/ch12-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "Jan finds his way by the descriptions in old songs.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-jan/ch12-metal-doors-of-the-great-hall",
+          "place": "Great Hall",
+          "label": "The metal doors of the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 12",
+          "note": "He pushes the panelled doors open.",
+          "refs": [16],
+          "told": { "from": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-jan/ch16-seguleh-quarters",
+          "place": "Seguleh",
+          "label": "Seguleh quarters",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He receives a summons.",
+          "refs": [18],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "ost-jan/ch16-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He crosses a crowded room.",
+          "refs": [18],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "ost-jan/ch18-jans-quarters",
+          "place": "Seguleh",
+          "label": "Jan’s quarters in Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "He plans to restore the Exile.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-jan/ch18-great-hall-of-darujhistan-2",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "He sees Gall return wounded.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-jan/ch20-front-entrance-of-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 19; Orb Sceptre Throne, Ch. 20",
+          "note": "He watches the Moranth gather.",
+          "refs": [9, 13],
+          "told": { "from": "orb-sceptre-throne/ch19", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-jan/ch20-metal-doors-of-the-great-hall",
+          "place": "Great Hall",
+          "label": "The metal doors of the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He opens the closed doors.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-jan/ch20-front-entrance-of-majesty-hall-3",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He comes forward with Palla.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-jan/ch20-parley-ground",
+          "place": "Majesty Hill",
+          "label": "The parley ground before Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He authorizes the release of the citizens.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-jan/ch20-front-entrance-of-majesty-hall-4",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Jan orders the citizens released and plans a retreat.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Palla the Sixth",
+      "entity_id": "palla-2",
+      "tint": "#486e56",
+      "note": "She brings two guards before Jan. She agrees to second Jan.",
+      "refs": [0, 20, 8, 13],
+      "stops": ["Great Hall", "Seguleh", "Majesty Hall", "Great Hall", "Majesty Hall", "Majesty Hill", "Majesty Hall"],
+      "visits": [
+        {
+          "id": "ost-palla-2/ch14-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 14",
+          "note": "She brings two guards before Jan.",
+          "refs": [20],
+          "told": { "from": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-palla-2/ch18-jans-quarters",
+          "place": "Seguleh",
+          "label": "Jan’s quarters in Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "She slips in for a private consultation.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-palla-2/ch20-front-entrance-of-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Jan leaves her in command.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-palla-2/ch20-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "She sees the Legate down and runs.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-palla-2/ch20-front-entrance-of-majesty-hall-2",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "She brings the news to Jan.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-palla-2/ch20-parley-ground",
+          "place": "Majesty Hill",
+          "label": "The parley ground before Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "She promises to free the citizens.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-palla-2/ch20-main-entrance-foyer",
+          "place": "Majesty Hall",
+          "label": "The main entrance foyer at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "She agrees to second Jan.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Seguleh",
+      "entity_id": "seguleh",
+      "tint": "#3b4c63",
+      "note": "Five hundred enter the city. Four leaders emerge to meet Galene.",
+      "refs": [0, 2, 16, 12, 7, 8, 9, 13, 17],
+      "stops": [
+        "Way of Justice", "Great Hall", "Majesty Hill", "Darujhistan Temple of Shadow", "Majesty Hill",
+        "Majesty Hall", "Majesty Hill", "Majesty Hall", "Majesty Hill"
+      ],
+      "visits": [
+        {
+          "id": "ost-seguleh/ch12-way-of-justice",
+          "place": "Way of Justice",
+          "label": "Way of Justice",
+          "locator": "Orb Sceptre Throne, Ch. 5; Orb Sceptre Throne, Ch. 12",
+          "note": "Five hundred enter the city.",
+          "refs": [2, 16],
+          "told": { "from": "orb-sceptre-throne/ch05", "through": "orb-sceptre-throne/ch12" }
+        },
+        {
+          "id": "ost-seguleh/ch18-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "Gall leads a handful back into the hall.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-seguleh/ch18-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "Fisher reports that they have withdrawn here.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-seguleh/ch19-darujhistan-temple-of-shadow",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Darujhistan Temple of Shadow",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "A separate party leaves the temple.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-seguleh/ch20-hilltop-woods",
+          "place": "Majesty Hill",
+          "label": "The hilltop woods",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Two guard a path crossing.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-seguleh/ch20-front-entrance-of-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "They hold the main doors.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-seguleh/ch20-parley-ground",
+          "place": "Majesty Hill",
+          "label": "The parley ground before Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Two parley with Galene and Torvald.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-seguleh/ch20-front-entrance-of-majesty-hall-2",
+          "place": "Majesty Hall",
+          "label": "The front entrance of Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Another group darts for the entrance.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-seguleh/ch20-parley-ground-2",
+          "place": "Majesty Hill",
+          "label": "The parley ground before Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Four leaders emerge to meet Galene.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "entity_id": "dassem-ultor",
+      "major": true,
+      "tint": "#2d4c70",
+      "note": "He follows the river north. The new First promises to lead the Seguleh south.",
+      "refs": [21, 20, 12, 7, 8, 9, 13],
+      "stops": ["Maiten River", "Cutter Lake Road", "Majesty Hall", "Majesty Hill"],
+      "visits": [
+        {
+          "id": "ost-dassem-ultor/ch17-maiten-river",
+          "place": "Maiten River",
+          "label": "Maiten River",
+          "locator": "Orb Sceptre Throne, Ch. 17; Orb Sceptre Throne, Ch. 20",
+          "note": "He follows the river north.",
+          "refs": [7, 13],
+          "told": { "from": "orb-sceptre-throne/ch17", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-dassem-ultor/ch18-cutter-lake-road",
+          "place": "Cutter Lake Road",
+          "label": "Cutter Lake Road",
+          "locator": "Orb Sceptre Throne, Ch. 18; Orb Sceptre Throne, Ch. 20",
+          "note": "He slows on the approach to the city.",
+          "refs": [8, 13],
+          "told": { "from": "orb-sceptre-throne/ch18", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-dassem-ultor/ch20-main-entrance-foyer",
+          "place": "Majesty Hall",
+          "label": "The main entrance foyer at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "A Moranth veteran lets the group through.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-dassem-ultor/ch20-parley-ground",
+          "place": "Majesty Hill",
+          "label": "The parley ground before Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "The new First promises to lead the Seguleh south.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Jeshin Lim",
+      "entity_id": "legate",
+      "tint": "#7a3b4c",
+      "note": "The Council elects Lim as Legate. He staggers towards the doors as they slam shut.",
+      "refs": [21, 2, 3, 15, 4, 5, 6, 16, 11, 8, 9, 13],
+      "stops": [
+        "Majesty Hall", "Majesty Hill", "Lim estate", "Darujhistan", "Lim estate", "Great Hall", "Majesty Hall",
+        "Great Hall"
+      ],
+      "visits": [
+        {
+          "id": "ost-legate/ch05-council-amphitheatre",
+          "place": "Majesty Hall",
+          "label": "Council amphitheatre",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "The Council elects Lim as Legate.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-legate/ch06-jeshin-lims-office",
+          "place": "Majesty Hill",
+          "label": "Jeshin Lim’s office",
+          "locator": "Orb Sceptre Throne, Ch. 6",
+          "note": "Humble Measure interrupts his writing.",
+          "refs": [3],
+          "told": { "from": "orb-sceptre-throne/ch06" }
+        },
+        {
+          "id": "ost-legate/ch07-lims-bed",
+          "place": "Lim estate",
+          "label": "Lim’s bed",
+          "locator": "Orb Sceptre Throne, Ch. 7",
+          "note": "Lim sleeps through an attack on the house.",
+          "refs": [15],
+          "told": { "from": "orb-sceptre-throne/ch07" }
+        },
+        {
+          "id": "ost-legate/ch08-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 8",
+          "note": "Lim orders Councillor Nom north during a special session.",
+          "refs": [4],
+          "told": { "from": "orb-sceptre-throne/ch08" }
+        },
+        {
+          "id": "ost-legate/ch08-lims-bed",
+          "place": "Lim estate",
+          "label": "Lim’s bed",
+          "locator": "Orb Sceptre Throne, Ch. 8",
+          "note": "He wakes to Taya’s touch.",
+          "refs": [4],
+          "told": { "from": "orb-sceptre-throne/ch08" }
+        },
+        {
+          "id": "ost-legate/ch09-legates-throne",
+          "place": "Great Hall",
+          "label": "Legate’s throne",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 10",
+          "note": "Coll confronts the masked ruler on his throne.",
+          "refs": [5, 6],
+          "told": { "from": "orb-sceptre-throne/ch09", "through": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-legate/ch20-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "An Imass catches him backing away and throws him down.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-legate/ch20-metal-doors-of-the-great-hall",
+          "place": "Great Hall",
+          "label": "The metal doors of the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "He staggers towards the doors as they slam shut.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Ebbin",
+      "entity_id": "ebbin",
+      "tint": "#6e4e2a",
+      "note": "He knocks at a shuttered shop in the Gadrobi district. He faints at the sight of Raest.",
+      "refs": [21, 14, 0, 1, 15, 5, 6, 16, 20, 8, 9, 13, 10],
+      "stops": [
+        "Gadrobi District",
+        "Eldra Iron Mongers",
+        "Higher Estates District",
+        "Despot’s Barbican",
+        "Great Hall",
+        "Majesty Hall",
+        "Majesty Hill",
+        "Great Hall",
+        "Majesty Hall",
+        "Great Hall",
+        "Majesty Hall",
+        "Majesty Hill",
+        "Finnest House"
+      ],
+      "visits": [
+        {
+          "id": "ost-ebbin/ch01-street-of-the-pure-gatherers",
+          "place": "Gadrobi District",
+          "label": "The street of the pure-gatherers",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "He knocks at a shuttered shop in the Gadrobi district.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
+        },
+        {
+          "id": "ost-ebbin/ch02-gate-of-eldra-iron-mongers",
+          "place": "Eldra Iron Mongers",
+          "label": "The gate of Eldra Iron Mongers",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "He waits while a clerk inspects his letter.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
+        },
+        {
+          "id": "ost-ebbin/ch03-gates-of-the-estate-district",
+          "place": "Higher Estates District",
+          "label": "The gates of the estate district",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "Aman brings him face to face with Hinter.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-ebbin/ch03-ruins-atop-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "The ruins atop Despot’s Barbican",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "Atop the ruins Ebbin becomes the masked figure’s spokesman.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-ebbin/ch09-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 10",
+          "note": "The old scholar speaks for the Legate before Coll and Aragan.",
+          "refs": [5, 6],
+          "told": { "from": "orb-sceptre-throne/ch09", "through": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-ebbin/ch12-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 12; Orb Sceptre Throne, Ch. 14",
+          "note": "The Mouthpiece greets the returning Seguleh.",
+          "refs": [6, 16, 20],
+          "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-ebbin/ch18-ledge-on-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "The ledge on Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 18",
+          "note": "Ebbin dreams of the overlook and flees from the masked figure.",
+          "refs": [8],
+          "told": { "from": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-ebbin/ch18-colonnade-4",
+          "place": "Great Hall",
+          "label": "The colonnade in the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 14; Orb Sceptre Throne, Ch. 18",
+          "note": "He draws Jan aside to order the Seguleh to the city.",
+          "refs": [6, 20, 8],
+          "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-ebbin/ch18-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 18",
+          "note": "He appears at Jan’s side to demand order in the streets.",
+          "refs": [6, 8],
+          "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-ebbin/ch19-great-hall-of-darujhistan",
+          "place": "Great Hall",
+          "label": "Great Hall of Darujhistan",
+          "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 19",
+          "note": "He joins the Legate at the throne and sends defenders out.",
+          "refs": [6, 9],
+          "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-ebbin/ch20-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20; Orb Sceptre Throne, Ch. 21",
+          "note": "The Mouthpiece leaves the shadows and flees in terror.",
+          "refs": [13, 10],
+          "told": { "from": "orb-sceptre-throne/ch20", "through": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-ebbin/ch21-bench-in-the-grounds",
+          "place": "Majesty Hill",
+          "label": "The bench in the grounds of Majesty",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Rallick finds him watching the sunrise.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-ebbin/ch21-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He faints at the sight of Raest.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Taya",
+      "entity_id": "taya",
+      "tint": "#6b365e",
+      "note": "She appears at the counter after Ebbin leaves. Taya meets Jan at the doors.",
+      "refs": [21, 14, 1, 3, 15, 4, 5, 19, 11, 20, 8, 9, 13, 10],
+      "stops": [
+        "Gadrobi District",
+        "Higher Estates District",
+        "Despot’s Barbican",
+        "Gadrobi District",
+        "Lim estate",
+        "K’rul’s Bar",
+        "Majesty Hall",
+        "Gadrobi District",
+        "Majesty Hall",
+        "Great Hall",
+        "Majesty Hill",
+        "Great Hall"
+      ],
+      "visits": [
+        {
+          "id": "ost-taya/ch01-amans-shop",
+          "place": "Gadrobi District",
+          "label": "Aman’s shop",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "She appears at the counter after Ebbin leaves.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
+        },
+        {
+          "id": "ost-taya/ch03-gates-of-the-estate-district",
+          "place": "Higher Estates District",
+          "label": "The gates of the estate district",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "She curtsies to Hinter.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-taya/ch03-ruins-atop-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "The ruins atop Despot’s Barbican",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "She runs up to announce an arrival.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-taya/ch06-amans-shop",
+          "place": "Gadrobi District",
+          "label": "Aman’s shop",
+          "locator": "Orb Sceptre Throne, Ch. 6",
+          "note": "She follows Aman through the debris.",
+          "refs": [3],
+          "told": { "from": "orb-sceptre-throne/ch06" }
+        },
+        {
+          "id": "ost-taya/ch08-lims-bed",
+          "place": "Lim estate",
+          "label": "Lim’s bed",
+          "locator": "Orb Sceptre Throne, Ch. 8",
+          "note": "She wakes Lim.",
+          "refs": [4],
+          "told": { "from": "orb-sceptre-throne/ch08" }
+        },
+        {
+          "id": "ost-taya/ch11-main-room-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Main room at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 8; Orb Sceptre Throne, Ch. 11; Orb Sceptre Throne, Ch. 20",
+          "note": "The dancer appears beside Fisher with a dagger.",
+          "refs": [4, 19, 13],
+          "told": { "from": "orb-sceptre-throne/ch08", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-taya/ch13-majesty-hall-roof",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall roof",
+          "locator": "Orb Sceptre Throne, Ch. 13; Orb Sceptre Throne, Ch. 20",
+          "note": "A girl in scarves attacks Krute until a bolt strikes her.",
+          "refs": [11, 13],
+          "told": { "from": "orb-sceptre-throne/ch13", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-taya/ch14-entrance-to-amans-old-shop",
+          "place": "Gadrobi District",
+          "label": "The entrance to Aman’s old shop",
+          "locator": "Orb Sceptre Throne, Ch. 14",
+          "note": "Aman stops her outside the shop.",
+          "refs": [20],
+          "told": { "from": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-taya/ch18-majesty-hall",
+          "place": "Majesty Hall",
+          "label": "Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 18",
+          "note": "Vorcan’s daughter approaches Lady Envy in public.",
+          "refs": [5, 8],
+          "told": { "from": "orb-sceptre-throne/ch09", "through": "orb-sceptre-throne/ch18" }
+        },
+        {
+          "id": "ost-taya/ch19-throne-room-roof",
+          "place": "Great Hall",
+          "label": "The throne room roof",
+          "locator": "Orb Sceptre Throne, Ch. 19; Orb Sceptre Throne, Ch. 20",
+          "note": "The dancer attacks Rallick beneath the bombardment.",
+          "refs": [9, 13],
+          "told": { "from": "orb-sceptre-throne/ch19", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-taya/ch19-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 19; Orb Sceptre Throne, Ch. 20",
+          "note": "Her clothes slashed, the dancer challenges Spindle.",
+          "refs": [9, 13],
+          "told": { "from": "orb-sceptre-throne/ch19", "through": "orb-sceptre-throne/ch20" }
+        },
+        {
+          "id": "ost-taya/ch20-metal-doors-of-the-great-hall",
+          "place": "Great Hall",
+          "label": "The metal doors of the Great Hall",
+          "locator": "Orb Sceptre Throne, Ch. 20",
+          "note": "Taya meets Jan at the doors.",
+          "refs": [13],
+          "told": { "from": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Aman",
+      "entity_id": "aman",
+      "tint": "#5c3d32",
+      "note": "He secures the door after admitting Ebbin. Torvald sees the hunched mage collapse beside a building and vanish.",
+      "refs": [14, 1, 3, 4, 5, 19, 11, 20, 12, 13],
+      "stops": [
+        "Gadrobi District", "Higher Estates District", "Despot’s Barbican", "Gadrobi District", "Majesty Hill",
+        "K’rul’s Bar", "Gadrobi District", "Majesty Hill"
+      ],
+      "visits": [
+        {
+          "id": "ost-aman/ch01-amans-shop",
+          "place": "Gadrobi District",
+          "label": "Aman’s shop",
+          "locator": "Orb Sceptre Throne, Ch. 1",
+          "note": "He secures the door after admitting Ebbin.",
+          "refs": [14],
+          "told": { "from": "orb-sceptre-throne/ch01" }
+        },
+        {
+          "id": "ost-aman/ch03-gates-of-the-estate-district",
+          "place": "Higher Estates District",
+          "label": "The gates of the estate district",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "He greets Hinter at the ruined gates.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-aman/ch03-ruins-atop-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "The ruins atop Despot’s Barbican",
+          "locator": "Orb Sceptre Throne, Ch. 3",
+          "note": "Aman brings Ebbin to the ruins and kneels before Father.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch03" }
+        },
+        {
+          "id": "ost-aman/ch06-amans-shop",
+          "place": "Gadrobi District",
+          "label": "Aman’s shop",
+          "locator": "Orb Sceptre Throne, Ch. 6",
+          "note": "He picks his way through the wreckage with Taya.",
+          "refs": [3],
+          "told": { "from": "orb-sceptre-throne/ch06" }
+        },
+        {
+          "id": "ost-aman/ch09-trench-spindle-recalls",
+          "place": "Majesty Hill",
+          "label": "The foundation trench at Majesty Hall",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 13",
+          "note": "He supervises the crews laying the foundations.",
+          "refs": [5, 11],
+          "told": { "from": "orb-sceptre-throne/ch09", "through": "orb-sceptre-throne/ch13" }
+        },
+        {
+          "id": "ost-aman/ch11-main-room-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Main room at K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "Aman hurls the table aside but the old woman drives him off.",
+          "refs": [19],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "ost-aman/ch14-entrance-to-amans-old-shop",
+          "place": "Gadrobi District",
+          "label": "The entrance to Aman’s old shop",
+          "locator": "Orb Sceptre Throne, Ch. 14",
+          "note": "He brings Taya to his old shop.",
+          "refs": [20],
+          "told": { "from": "orb-sceptre-throne/ch14" }
+        },
+        {
+          "id": "ost-aman/ch20-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 13; Orb Sceptre Throne, Ch. 20",
+          "note": "Torvald sees the hunched mage collapse beside a building and vanish.",
+          "refs": [11, 13],
+          "told": { "from": "orb-sceptre-throne/ch13", "through": "orb-sceptre-throne/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Kiska",
+      "entity_id": "kiska",
+      "tint": "#2e6b6b",
+      "note": "Blend finds her behind Tayschrenn. Kiska walks on alone after Topper turns aside.",
+      "refs": [14, 0, 22, 15, 5, 16, 20, 18, 7, 8, 10, 17],
+      "stops": ["K’rul’s Bar", "Darujhistan"],
+      "visits": [
+        {
+          "id": "ost-kiska/ch21-sloping-tunnel-at-the-bar",
+          "place": "K’rul’s Bar",
+          "label": "The sloping tunnel at the bar",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "Blend finds her behind Tayschrenn.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        },
+        {
+          "id": "ost-kiska/epilogue-streets-of-darujhistan",
+          "place": "Darujhistan",
+          "label": "The streets of Darujhistan",
+          "locator": "Orb Sceptre Throne, EPILOGUE",
+          "note": "Kiska walks on alone after Topper turns aside.",
+          "refs": [17],
+          "told": { "from": "orb-sceptre-throne/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Fisher kel Tath",
+      "entity_id": "fisher-kel-tath",
+      "tint": "#5a426e",
+      "note": "Fisher wonders how to end his affair with Lady Envy. He rejoins the veterans.",
+      "refs": [0, 2, 4, 6, 8, 9, 13, 10],
+      "stops": [
+        "Higher Estates District", "K’rul’s Bar", "Lady Envy’s estate", "K’rul’s Bar", "Majesty Hill",
+        "K’rul’s Bar"
+      ],
+      "visits": [
+        {
+          "id": "ost-fisher-kel-tath/ch02-fishers-garden-walk",
+          "place": "Higher Estates District",
+          "label": "Fisher’s garden walk",
+          "locator": "Orb Sceptre Throne, Ch. 2",
+          "note": "Fisher wonders how to end his affair with Lady Envy.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch02" }
+        },
+        {
+          "id": "ost-fisher-kel-tath/ch05-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 5",
+          "note": "He meets Spindle at Duiker’s table.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch05" }
+        },
+        {
+          "id": "ost-fisher-kel-tath/ch08-lady-envys-manor",
+          "place": "Lady Envy’s estate",
+          "label": "Lady Envy’s manor",
+          "locator": "Orb Sceptre Throne, Ch. 8",
+          "note": "Thurule admits him.",
+          "refs": [4],
+          "told": { "from": "orb-sceptre-throne/ch08" }
+        },
+        {
+          "id": "ost-fisher-kel-tath/ch10-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 10",
+          "note": "He joins a discussion of the mages.",
+          "refs": [6],
+          "told": { "from": "orb-sceptre-throne/ch10" }
+        },
+        {
+          "id": "ost-fisher-kel-tath/ch19-rising-walk-on-majesty-hill",
+          "place": "Majesty Hill",
+          "label": "The rising walk on Majesty Hill",
+          "locator": "Orb Sceptre Throne, Ch. 19",
+          "note": "Fisher accompanies Spindle up Majesty Hill as the mage carries a crate of bottles.",
+          "refs": [9],
+          "told": { "from": "orb-sceptre-throne/ch19" }
+        },
+        {
+          "id": "ost-fisher-kel-tath/ch21-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Orb Sceptre Throne, Ch. 21",
+          "note": "He rejoins the veterans.",
+          "refs": [10],
+          "told": { "from": "orb-sceptre-throne/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Phoenix Inn regulars",
+      "entity_id": "phoenix-inn-regulars",
+      "tint": "#9c3224",
+      "note": "Rallick, Kruppe, Coll, and Torvald move from the Phoenix Inn to Majesty Hall and Baruk’s tower during the Tyrant crisis.",
+      "refs": [14, 1, 2, 3, 15, 6, 16, 11, 9, 13, 10, 17, 4, 20, 12, 7, 8, 5, 21],
+      "stops": ["Phoenix Inn", "Baruk’s estate", "Simtal Estate", "Majesty Hall", "Great Hall"],
+      "members": ["Rallick Nom", "Kruppe", "Coll", "Torvald Nom"]
+    },
+    {
+      "name": "Bridgeburners at K’rul’s Bar",
+      "entity_id": "bridgeburners",
+      "tint": "#225c6e",
+      "note": "Spindle, Picker, Blend, Duiker, and Antsy hold K’rul’s Bar against undead Seguleh and climb Majesty Hill during the assault.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 11, 12, 7, 8, 9, 13, 10, 18, 19, 17, 14, 22, 15],
+      "stops": ["K’rul’s Bar", "Lakefront", "Baruk’s estate", "Baruk’s tower", "Majesty Hill", "K’rul’s Bar"],
+      "members": ["Spindle", "Picker", "Blend", "Duiker", "Antsy"]
+    },
+    {
+      "name": "Cabal of Alchemists",
+      "entity_id": "torrud-cabal",
+      "tint": "#1e665c",
+      "note": "Baruk and Chillbais monitor the waking Tyrant between Baruk’s tower, Hinter’s Tower, K’rul’s Bar, and the Great Hall.",
+      "refs": [21, 1, 3, 4, 5, 19, 11, 9, 10, 0, 2, 7, 8],
+      "stops": ["Baruk’s estate", "Baruk’s tower", "Hinter’s Tower", "Majesty Hall", "Great Hall"],
+      "members": ["Baruk", "Chillbais"]
+    },
+    {
+      "name": "Seguleh garrison",
+      "entity_id": "seguleh",
+      "tint": "#473b6e",
+      "note": "Jan, Palla the Sixth, the Seguleh garrison, and Dassem Ultor converge on Majesty Hall and the Great Hall to claim the white mask.",
+      "refs": [0, 1, 16, 18, 8, 9, 13, 20, 2, 12, 7, 17, 21],
+      "stops": ["Way of Justice", "Majesty Hall", "Great Hall", "Seguleh", "Majesty Hill"],
+      "members": ["Jan", "Palla the Sixth", "Seguleh", "Dassem Ultor"]
     }
-  ]
+  ],
+  "series": "Novels of the Malazan Empire"
 }

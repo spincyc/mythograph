@@ -1,883 +1,1585 @@
 {
   "title": "Forge of Darkness",
-  "series": "The Kharkanas Trilogy",
+  "unit": "book",
+  "limits": "Tracks the journeys of Forge of Darkness across Kurald Galain, the western marches, the Jaghut Odhan, and the Vitr frontier.",
   "sources": [
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1–3",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4–6",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7–9",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 10–12",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 13–15",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16–18",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 19–20"
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 5",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 8",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 11",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 20",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 12",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 9",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 2",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 15",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 6",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 18",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 19",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 13",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 14",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 17"
   ],
-  "limits": "Bearings follow prose rides and the regional frontispiece map; southern Forulkan lands and the western Ilnap sea strand lie off-sheet.",
   "routes": [
-    {
-      "name": "Arathan",
-      "major": true,
-      "tint": "#6a4a7a",
-      "time": "Ch. 1, 5, 8, 11, 16, 20",
-      "refs": [0, 1, 2, 3, 5, 6],
-      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack", "Tower of Hate"],
-      "note": "Draconus takes his bastard son west across Bareth Solitude, past Olar Ethil’s wrath, and leaves him in Gothos’s keeping.",
-      "visits": [
-        {
-          "id": "fod-arathan/v1",
-          "place": "Dracons Hold",
-          "label": "Departure from Dracons Hold",
-          "locator": "Ch. 1",
-          "note": "Arathan rides out of his father’s northern keep beside Sagander and Raskan’s escort.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-arathan/v2",
-          "place": "Bareth Solitude",
-          "label": "Crossing Bareth Solitude",
-          "locator": "Ch. 5",
-          "note": "The column crosses the cobble beach ridges of the ancient dry seabed.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-arathan/v3",
-          "place": "Azathanai Village",
-          "label": "Encounter with Olar Ethil",
-          "locator": "Ch. 8–11",
-          "note": "Olar Ethil confronts father and son and denies any maternal claim on Arathan.",
-          "refs": [2, 3]
-        },
-        {
-          "id": "fod-arathan/v4",
-          "place": "Omtose Phellack",
-          "label": "The Empty City",
-          "locator": "Ch. 16",
-          "note": "Draconus leads Arathan into ruined Omtose Phellack to free Hood from ice.",
-          "refs": [5]
-        },
-        {
-          "id": "fod-arathan/v5",
-          "place": "Tower of Hate",
-          "label": "Ward of Gothos",
-          "locator": "Ch. 16–20",
-          "note": "Arathan remains at the white Tower of Hate to serve Gothos.",
-          "refs": [5, 6]
-        }
-      ]
-    },
     {
       "name": "Draconus",
       "major": true,
-      "tint": "#5c3b5e",
-      "time": "Ch. 1, 5, 8, 16, 20",
-      "refs": [0, 1, 2, 5, 6],
-      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack", "Kharkanas"],
-      "note": "Leaving Arathan in Jaghut lands after confronting Errastas and Kilmandaros, Draconus returns to Mother Dark with the Terondai.",
+      "tint": "#4b3869",
+      "entity_id": "draconus",
+      "note": "Draconus escorts Arathan west across Bareth Solitude into Omtose Phellack before returning east to stand before Mother Dark in Kharkanas.",
+      "stops": [
+        "Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack of the Jaghut",
+        "Citadel of Kharkanas", "Great Hall of the Citadel"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5],
       "visits": [
         {
-          "id": "fod-draconus/v1",
+          "id": "fd-draconus/ch01-clay-road-to-dracons-hold",
           "place": "Dracons Hold",
-          "label": "Consort leaves Dracons",
-          "locator": "Ch. 1",
-          "note": "Srela’s adopted heir rides west across the Azathanai bridge to settle Elder accounts.",
-          "refs": [0]
+          "label": "The clay road to Dracons Hold",
+          "locator": "Forge of Darkness, Ch. 1",
+          "note": "Draconus rides home through the night on Calaras.",
+          "refs": [0],
+          "told": { "from": "forge-of-darkness/ch01" }
         },
         {
-          "id": "fod-draconus/v2",
+          "id": "fd-draconus/ch05-bareth-solitude",
           "place": "Bareth Solitude",
-          "label": "West across the Solitude",
-          "locator": "Ch. 5",
-          "note": "Draconus presses onward with Raskan, Rint, and Feren after Sagander’s injury.",
-          "refs": [1]
+          "label": "Bareth Solitude",
+          "locator": "Forge of Darkness, Ch. 5; Forge of Darkness, Ch. 8",
+          "note": "Draconus crosses the old seabed with Arathan at his side.",
+          "refs": [1, 2],
+          "told": { "from": "forge-of-darkness/ch05", "through": "forge-of-darkness/ch08" }
         },
         {
-          "id": "fod-draconus/v3",
+          "id": "fd-draconus/ch11-azathanai-village",
           "place": "Azathanai Village",
-          "label": "Reckoning over Karish",
-          "locator": "Ch. 8, 16",
-          "note": "Draconus faces Olar Ethil and warns Kilmandaros of her son’s murder of Karish.",
-          "refs": [2, 5]
+          "label": "Azathanai village",
+          "locator": "Forge of Darkness, Ch. 11",
+          "note": "Draconus points out the flowers among the weeds.",
+          "refs": [3],
+          "told": { "from": "forge-of-darkness/ch11" }
         },
         {
-          "id": "fod-draconus/v4",
-          "place": "Omtose Phellack",
-          "label": "Omtose Phellack pact",
-          "locator": "Ch. 16",
-          "note": "He leaves Arathan with Gothos in the Empty City.",
-          "refs": [5]
+          "id": "fd-draconus/ch16-tower-of-the-rain-shelter",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The tower of the rain shelter",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "At shelter with Calaras, Draconus accuses his visitor’s son of murder.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
         },
         {
-          "id": "fod-draconus/v5",
-          "place": "Kharkanas",
-          "label": "Return to the Citadel",
-          "locator": "Ch. 20",
-          "note": "Draconus returns to Mother Dark in Kharkanas to carve the Gate of Darkness.",
-          "refs": [6]
+          "id": "fd-draconus/ch20-citadel-courtyard",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel courtyard",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Draconus rides out of darkness and later names his route the Road of Night.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-draconus/ch20-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Draconus unfolds the Terondai as Mother Dark watches through Emral’s eyes.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
         }
       ]
     },
     {
-      "name": "Raskan",
-      "tint": "#7a5c44",
-      "time": "Ch. 1, 5, 8",
-      "refs": [0, 1, 2],
-      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village"],
-      "note": "The Bordersword sergeant escorts Draconus across Bareth Solitude and dies after facing Olar Ethil in the western ruins.",
-      "visits": [
-        {
-          "id": "fod-raskan/v1",
-          "place": "Dracons Hold",
-          "label": "Escort musters",
-          "locator": "Ch. 1",
-          "note": "Sergeant Raskan commands the Borderswords detailed to ride west.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-raskan/v2",
-          "place": "Bareth Solitude",
-          "label": "Dry seabed march",
-          "locator": "Ch. 5",
-          "note": "Raskan guides the party across Bareth Solitude after sending Sagander back.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-raskan/v3",
-          "place": "Azathanai Village",
-          "label": "Raskan’s end",
-          "locator": "Ch. 8",
-          "note": "He falls after the Azathanai encounter west of the Solitude.",
-          "refs": [2]
-        }
-      ]
-    },
-    {
-      "name": "Rint & Feren",
-      "tint": "#8a523c",
-      "time": "Ch. 1, 8, 17–19",
-      "refs": [0, 2, 5, 6],
-      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Riven", "Dracons Hold"],
-      "note": "Surviving the western escort, Rint and Feren return to find Riven massacred and ride with Borderswords against Dracons Hold.",
-      "visits": [
-        {
-          "id": "fod-rint-feren/v1",
-          "place": "Dracons Hold",
-          "label": "Riding out with Draconus",
-          "locator": "Ch. 1",
-          "note": "Rint and Feren leave Dracons Hold under Sergeant Raskan.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-rint-feren/v2",
-          "place": "Bareth Solitude",
-          "label": "Across Bareth Solitude",
-          "locator": "Ch. 5",
-          "note": "They push into the barren western flats with Arathan.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-rint-feren/v3",
-          "place": "Azathanai Village",
-          "label": "Olar Ethil’s omen",
-          "locator": "Ch. 8",
-          "note": "Olar Ethil reveals Feren’s pregnancy before the pair turn east.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-rint-feren/v4",
-          "place": "Riven",
-          "label": "Massacre at Riven",
-          "locator": "Ch. 17–18",
-          "note": "They find Riven slaughtered by raiders disguised as Dracons Houseblades.",
-          "refs": [5]
-        },
-        {
-          "id": "fod-rint-feren/v5",
-          "place": "Dracons Hold",
-          "label": "Bordersword assault",
-          "locator": "Ch. 19",
-          "note": "Rint and Feren ride with angry Borderswords upon Dracons Hold.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Galak & Ville",
-      "tint": "#70564a",
-      "time": "Ch. 5, 17–19",
-      "refs": [1, 5, 6],
-      "stops": ["Dracons Hold", "Abara Delack", "Riven", "Dracons Hold"],
-      "note": "Detailed to carry injured tutor Sagander to Abara Delack, the two Borderswords rejoin their troop at ruined Riven.",
-      "visits": [
-        {
-          "id": "fod-galak-ville/v1",
-          "place": "Dracons Hold",
-          "label": "Detached from escort",
-          "locator": "Ch. 1, 5",
-          "note": "Galak and Ville ride west with Draconus until Sagander’s accident.",
-          "refs": [0, 1]
-        },
-        {
-          "id": "fod-galak-ville/v2",
-          "place": "Abara Delack",
-          "label": "Monks of Abara Delack",
-          "locator": "Ch. 5",
-          "note": "They deliver the wounded tutor to the healers at Abara Delack.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-galak-ville/v3",
-          "place": "Riven",
-          "label": "Ruins of Riven",
-          "locator": "Ch. 17",
-          "note": "They meet the returning escort amid Riven’s dead.",
-          "refs": [5]
-        },
-        {
-          "id": "fod-galak-ville/v4",
-          "place": "Dracons Hold",
-          "label": "March on Dracons",
-          "locator": "Ch. 19",
-          "note": "Convinced of Draconus’s guilt, they join the raid on his keep.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Sagander",
-      "tint": "#7d6844",
-      "time": "Ch. 1, 5, 18",
-      "refs": [0, 1, 5],
-      "stops": ["Dracons Hold", "Abara Delack"],
-      "note": "Arathan’s pompous tutor loses a leg on the road west and is left with the monks of Abara Delack.",
-      "visits": [
-        {
-          "id": "fod-sagander/v1",
-          "place": "Dracons Hold",
-          "label": "Tutor at Dracons Hold",
-          "locator": "Ch. 1",
-          "note": "Sagander rides out lecturing young Arathan.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-sagander/v2",
-          "place": "Abara Delack",
-          "label": "Left at Abara Delack",
-          "locator": "Ch. 5",
-          "note": "Galak and Ville carry him maimed to the monks of Abara Delack.",
-          "refs": [1]
-        }
-      ]
-    },
-    {
-      "name": "Haut & Korya Delath",
+      "name": "T’riss",
       "major": true,
-      "tint": "#4c6278",
-      "time": "Ch. 3, 8, 16",
-      "refs": [0, 2, 5],
-      "stops": ["Haut’s Keep", "Spar of Andii", "Omtose Phellack"],
-      "note": "The northern Jaghut lord rides with his Tiste hostage Korya from the Arudine Hills to the Spar and Omtose Phellack.",
+      "tint": "#8a4876",
+      "entity_id": "queen-of-dreams",
+      "note": "Emerging from the Sea of Vitr, T’riss crosses Glimmer Fate, Yannis Monastery, and Youth Forest on her pilgrimage to Kharkanas.",
+      "stops": [
+        "The South Shore of the Vitr", "Glimmer Fate", "Yannis Monastery", "Youth Forest", "Kharkanas",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [6, 7, 5, 8, 9],
       "visits": [
         {
-          "id": "fod-haut-korya/v1",
-          "place": "Haut’s Keep",
-          "label": "Beneath the Arudine Hills",
-          "locator": "Ch. 3",
-          "note": "Haut tutors Korya Delath in his northernmost keep beside the Herelech.",
-          "refs": [0]
+          "id": "fd-queen-of-dreams/ch20-sea-of-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "Vitr",
+          "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 12; Forge of Darkness, Ch. 20",
+          "note": "Grizzin Farl says T’riss walked into the Vitr and out again.",
+          "refs": [6, 7, 5],
+          "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch20" }
         },
         {
-          "id": "fod-haut-korya/v2",
-          "place": "Spar of Andii",
-          "label": "Karish at the Spar",
-          "locator": "Ch. 8",
-          "note": "Korya discovers murdered Karish after Errastas and Sechul strike.",
-          "refs": [2]
+          "id": "fd-queen-of-dreams/ch04-strangers-clearing",
+          "place": "Glimmer Fate",
+          "label": "The stranger’s clearing",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Faror names the stranger, who makes herself a horse of grass.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
         },
         {
-          "id": "fod-haut-korya/v3",
-          "place": "Omtose Phellack",
-          "label": "Counsel in Omtose Phellack",
-          "locator": "Ch. 16",
-          "note": "Haut explains K’rul’s free blood-warrens on the road to the Empty City.",
-          "refs": [5]
-        }
-      ]
-    },
-    {
-      "name": "Hood",
-      "tint": "#4f4169",
-      "time": "Ch. 16, 20",
-      "refs": [5, 6],
-      "stops": ["Omtose Phellack", "Hood’s Camp"],
-      "note": "After Karish’s murder, Hood leaves Omtose Phellack to gather Jaghut and mortal allies for his war against Death.",
-      "visits": [
-        {
-          "id": "fod-hood/v1",
-          "place": "Omtose Phellack",
-          "label": "Roused in the Empty City",
-          "locator": "Ch. 16",
-          "note": "Draconus confronts the mourning Jaghut lord in Omtose Phellack.",
-          "refs": [5]
+          "id": "fd-queen-of-dreams/ch09-yan-courtyard",
+          "place": "Yannis Monastery",
+          "label": "The Yan courtyard",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "The monks recoil from T’riss and her horse of grass.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
         },
         {
-          "id": "fod-hood/v2",
-          "place": "Hood’s Camp",
-          "label": "Muster on the Odhan",
-          "locator": "Ch. 16–20",
-          "note": "Hood begins assembling his vast host across the western Jaghut Odhan.",
-          "refs": [5, 6]
-        }
-      ]
-    },
-    {
-      "name": "T’riss & Faror Hend",
-      "major": true,
-      "tint": "#2e6b6b",
-      "time": "Ch. 4, 7, 9, 12",
-      "refs": [1, 2, 3],
-      "stops": ["Vitr Shore", "Wardens’ Fort", "Yannis", "Yedan", "Kharkanas"],
-      "note": "Walking out of the caustic Sea of Vitr, T’riss crosses the Outer Reach, wakes the Shake river god, and confronts Mother Dark.",
-      "visits": [
-        {
-          "id": "fod-triss/v1",
-          "place": "Vitr Shore",
-          "label": "Emergence from the Vitr",
-          "locator": "Ch. 4",
-          "note": "T’riss steps unharmed from the silver caustic waves onto the shore.",
-          "refs": [1]
+          "id": "fd-queen-of-dreams/ch09-easternmost-arm-of-youth-forest",
+          "place": "Youth Forest",
+          "label": "The easternmost arm of Youth Forest",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "The grass horse creaks behind the two monks.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
         },
         {
-          "id": "fod-triss/v2",
-          "place": "Wardens’ Fort",
-          "label": "Wardens of Glimmer Fate",
-          "locator": "Ch. 4",
-          "note": "Faror Hend escorts the strange Azathanai past the Outer Reach post.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-triss/v3",
-          "place": "Yannis",
-          "label": "Sons of Yannis",
-          "locator": "Ch. 7, 9",
-          "note": "She rides south-west from Yannis past the Shake monastery.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-triss/v4",
-          "place": "Yedan",
-          "label": "River god awakened",
-          "locator": "Ch. 9",
-          "note": "East of Yedan near Youth Forest, T’riss stirs the dead river god.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-triss/v5",
+          "id": "fd-queen-of-dreams/ch09-rectangular-concourse",
           "place": "Kharkanas",
-          "label": "Flood in Kharkanas",
-          "locator": "Ch. 9, 12",
-          "note": "T’riss enters Kharkanas as water surges through the Citadel avenues.",
-          "refs": [2, 3]
+          "label": "The rectangular concourse",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "The Shake ride to catch up with T’riss on her way to the gate.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-queen-of-dreams/ch09-city-gate-2",
+          "place": "Citadel of Kharkanas",
+          "label": "City Gate",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "She disappears through the City Gate and her two companions dismount.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
         }
       ]
     },
     {
       "name": "Anomander Rake",
       "major": true,
-      "tint": "#354b72",
-      "time": "Ch. 2–3, 9, 14–15, 20",
-      "refs": [0, 2, 4, 6],
-      "stops": ["Purake Hold", "Andarist’s House", "Kharkanas", "Andarist’s House", "Kharkanas"],
-      "note": "Eldest Purake son who receives T’riss in Kharkanas, names Henarald’s silent blade Vengeance over Enesdia’s body, and breaks with Andarist.",
+      "tint": "#7a2420",
+      "entity_id": "anomander-rake",
+      "note": "Anomander rides from the southern Hust borders to Andarist’s estate and the Citadel of Kharkanas before the wedding massacre shatters House Purake.",
+      "stops": [
+        "The Hust Legion Encampment", "Andarist’s Estate", "Citadel of Kharkanas", "Kharkanas", "Andarist’s Estate",
+        "Citadel of Kharkanas", "Andarist’s Estate"
+      ],
+      "refs": [10, 11, 9, 12, 5],
       "visits": [
         {
-          "id": "fod-anomander/v1",
-          "place": "Purake Hold",
-          "label": "Purake lands yielded",
-          "locator": "Ch. 2–3",
-          "note": "Lord Nimander relinquishes Purake Hold to Mother Dark for his three sons.",
-          "refs": [0]
+          "id": "fd-anomander-rake/ch03-ground-at-the-stand-at-the-mines",
+          "place": "The Hust Legion Encampment",
+          "label": "The ground at the Stand at the",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Anomander crosses the field to greet Toras Redone.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
         },
         {
-          "id": "fod-anomander/v2",
-          "place": "Andarist’s House",
-          "label": "Hearthstone laid",
-          "locator": "Ch. 2",
-          "note": "Anomander meets Caladan Brood at Andarist’s new wedding house.",
-          "refs": [0]
+          "id": "fd-anomander-rake/ch02-tree-lined-track",
+          "place": "Andarist’s Estate",
+          "label": "The tree-lined track",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Anomander talks of his wedding gift on the way to meet the mason.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
         },
         {
-          "id": "fod-anomander/v3",
+          "id": "fd-anomander-rake/ch09-corridor-approaching-the-grand-hall",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor approaching the Grand Hall",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Anomander seeks Emral’s counsel on the Azathanai’s arrival.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-anomander-rake/ch15-rectangular-concourse",
           "place": "Kharkanas",
-          "label": "Citadel court",
-          "locator": "Ch. 9, 12",
-          "note": "He defends Mother Dark’s court as T’riss floods Kharkanas.",
-          "refs": [2, 3]
+          "label": "The rectangular concourse",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Hish sees Anomander among the highborn.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
         },
         {
-          "id": "fod-anomander/v4",
-          "place": "Andarist’s House",
-          "label": "Naming of Vengeance",
-          "locator": "Ch. 15",
-          "note": "Over murdered Enesdia, Anomander names his sword Vengeance against Andarist’s Grief.",
-          "refs": [4]
+          "id": "fd-anomander-rake/ch15-track-to-the-estate",
+          "place": "Andarist’s Estate",
+          "label": "The track to the estate",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "He races after Gripp.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
         },
         {
-          "id": "fod-anomander/v5",
-          "place": "Kharkanas",
-          "label": "Return to Kharkanas",
-          "locator": "Ch. 20",
-          "note": "Estranged from Andarist, Anomander returns to the capital on war’s eve.",
-          "refs": [6]
+          "id": "fd-anomander-rake/ch20-lord-anomanders-quarters",
+          "place": "Citadel of Kharkanas",
+          "label": "Lord Anomander’s quarters",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Silchas leaves Anomander with a reminder that Mother Dark is waiting.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-anomander-rake/ch20-track-to-the-estate",
+          "place": "Andarist’s Estate",
+          "label": "The track to the estate",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Anomander climbs the track with Endest.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
         }
       ]
     },
     {
-      "name": "Andarist",
-      "tint": "#445c82",
-      "time": "Ch. 2, 9, 14–15",
-      "refs": [0, 2, 4],
-      "stops": ["Purake Hold", "Andarist’s House", "Kharkanas", "Andarist’s House"],
-      "note": "Second son of Nimander who lays his wedding hearth, attends the Citadel, and returns to find Enesdia and Lord Jaen murdered.",
+      "name": "Arathan",
+      "major": true,
+      "tint": "#215a8c",
+      "entity_id": "arathan",
+      "note": "Young Arathan leaves Dracons Hold with Draconus and the Borderswords, crossing Bareth Solitude and the Azathanai village to reach Omtose Phellack.",
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack of the Jaghut"],
+      "refs": [0, 1, 3, 4],
       "visits": [
         {
-          "id": "fod-andarist/v1",
-          "place": "Purake Hold",
-          "label": "House Purake",
-          "locator": "Ch. 2–3",
-          "note": "Andarist prepares to leave his father’s hold for his bride.",
-          "refs": [0]
+          "id": "fd-arathan/ch01-arathans-hiding-tower",
+          "place": "Dracons Hold",
+          "label": "The Old Tower at Dracons Hold",
+          "locator": "Forge of Darkness, Ch. 1",
+          "note": "Arathan watches Draconus return from the window of his refuge.",
+          "refs": [0],
+          "told": { "from": "forge-of-darkness/ch01" }
         },
         {
-          "id": "fod-andarist/v2",
-          "place": "Andarist’s House",
-          "label": "New wedding house",
-          "locator": "Ch. 2",
-          "note": "Brood sets the hearthstone for Andarist and Enesdia.",
-          "refs": [0]
+          "id": "fd-arathan/ch05-bareth-solitude",
+          "place": "Bareth Solitude",
+          "label": "Bareth Solitude",
+          "locator": "Forge of Darkness, Ch. 5",
+          "note": "On the old seabed Arathan imagines the water that once covered it.",
+          "refs": [1],
+          "told": { "from": "forge-of-darkness/ch05" }
         },
         {
-          "id": "fod-andarist/v3",
-          "place": "Kharkanas",
-          "label": "Summoned to Kharkanas",
-          "locator": "Ch. 9",
-          "note": "He stands beside his brothers at the Citadel.",
-          "refs": [2]
+          "id": "fd-arathan/ch11-azathanai-village",
+          "place": "Azathanai Village",
+          "label": "Azathanai village",
+          "locator": "Forge of Darkness, Ch. 11",
+          "note": "Arathan rides Besra among the ruined houses of the Azathanai.",
+          "refs": [3],
+          "told": { "from": "forge-of-darkness/ch11" }
         },
         {
-          "id": "fod-andarist/v4",
-          "place": "Andarist’s House",
-          "label": "Wedding slaughter",
-          "locator": "Ch. 15",
-          "note": "Finding Enesdia slain, Andarist pleads for Grief and turns from Anomander.",
-          "refs": [4]
+          "id": "fd-arathan/ch16-doorway-of-the-rain-shelter",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The doorway of the rain shelter",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "A stranger lifts Arathan by his helmet strap outside the tower.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
         }
       ]
     },
     {
       "name": "Silchas Ruin",
-      "tint": "#586d8a",
-      "time": "Ch. 3, 15, 20",
-      "refs": [0, 4, 6],
-      "stops": ["Purake Hold", "Kharkanas", "Andarist’s House", "Kharkanas"],
-      "note": "Alabaster-skinned Purake brother who rides to the wedding slaughter and returns to Kharkanas to face coming civil war.",
-      "visits": [
-        {
-          "id": "fod-silchas/v1",
-          "place": "Purake Hold",
-          "label": "Andii adoption",
-          "locator": "Ch. 3",
-          "note": "Silchas takes Mother Dark’s blessing alongside Anomander and Andarist.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-silchas/v2",
-          "place": "Kharkanas",
-          "label": "Citadel counsel",
-          "locator": "Ch. 9",
-          "note": "He gauges rising unrest among the noble Houses.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-silchas/v3",
-          "place": "Andarist’s House",
-          "label": "Aftermath of Enesdia’s murder",
-          "locator": "Ch. 15",
-          "note": "Silchas rides north to find House Enes butchered.",
-          "refs": [4]
-        },
-        {
-          "id": "fod-silchas/v4",
-          "place": "Kharkanas",
-          "label": "Capital garrison",
-          "locator": "Ch. 20",
-          "note": "He returns to Kharkanas as news of the Hust poisoning breaks.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Enesdia & Jaen Enes",
-      "tint": "#4a7359",
-      "time": "Ch. 2, 14–15",
-      "refs": [0, 4],
-      "stops": ["Durav", "Enes Hold", "Andarist’s House"],
-      "note": "With House Durav hostage Cryl, Lord Jaen escorts Enesdia to her wedding house, where Hunn Raal’s hired killers strike.",
-      "visits": [
-        {
-          "id": "fod-enesdia/v1",
-          "place": "Durav",
-          "label": "Hostage from Durav",
-          "locator": "Ch. 2",
-          "note": "Cryl Durav’s long fostersage links House Durav to House Enes.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-enesdia/v2",
-          "place": "Enes Hold",
-          "label": "Procession from Enes Hold",
-          "locator": "Ch. 14",
-          "note": "Jaen Enes and Enesdia depart their estate in the bridal carriage.",
-          "refs": [4]
-        },
-        {
-          "id": "fod-enesdia/v3",
-          "place": "Andarist’s House",
-          "label": "Murder at the hearth",
-          "locator": "Ch. 14–15",
-          "note": "Raal’s assassins kill Enesdia, Lord Jaen, and maid Ephalla before the ceremony.",
-          "refs": [4]
-        }
-      ]
-    },
-    {
-      "name": "Kadaspala",
-      "tint": "#6e4e6e",
-      "time": "Ch. 6, 15",
-      "refs": [1, 4],
-      "stops": ["Neret Sorr", "Andarist’s House"],
-      "note": "The painter finishes Vatha Urusander’s portrait in Neret Sorr, then arrives at Andarist’s house and blinds himself in grief.",
-      "visits": [
-        {
-          "id": "fod-kadaspala/v1",
-          "place": "Neret Sorr",
-          "label": "Portrait of Urusander",
-          "locator": "Ch. 6",
-          "note": "Kadaspala paints the general’s likeness at Neret Sorr.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-kadaspala/v2",
-          "place": "Andarist’s House",
-          "label": "Blinded by madness",
-          "locator": "Ch. 15",
-          "note": "Confronted with his sister’s corpse, Kadaspala puts out his own eyes.",
-          "refs": [4]
-        }
-      ]
-    },
-    {
-      "name": "Hust Henarald & Kellaras",
       "major": true,
-      "tint": "#8c5230",
-      "time": "Ch. 3, 6, 15",
-      "refs": [0, 1, 4],
-      "stops": ["Kharkanas", "Vanut Hold", "Hust Hold", "Kharkanas"],
-      "note": "Kellaras rides through Old Forest past Vanut Hold to Hust Forge, where scarred master smith Henarald forges Anomander’s silent blade.",
+      "tint": "#5d6c7a",
+      "entity_id": "silchas-ruin",
+      "note": "Silchas Ruin travels with his brothers between Andarist’s estate and the Citadel of Kharkanas as civil strife gathers.",
+      "stops": ["Andarist’s Estate", "Citadel of Kharkanas", "Kharkanas", "Andarist’s Estate", "Citadel of Kharkanas"],
+      "refs": [11, 9, 12, 5],
       "visits": [
         {
-          "id": "fod-henarald/v1",
+          "id": "fd-silchas-ruin/ch02-tree-lined-track",
+          "place": "Andarist’s Estate",
+          "label": "The tree-lined track",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Silchas remarks on the change in weather.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-silchas-ruin/ch09-corridor-approaching-the-grand-hall",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor approaching the Grand Hall",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Silchas follows Anomander and proposes joining Kellaras.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-silchas-ruin/ch15-spot-where-anomander-dismounts",
           "place": "Kharkanas",
-          "label": "Anomander’s commission",
-          "locator": "Ch. 3",
-          "note": "Captain Kellaras rides north-west from Kharkanas carrying Purake’s request.",
-          "refs": [0]
+          "label": "The bridge on the wedding route",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Anomander speaks to Silchas before riding over to Hish.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
         },
         {
-          "id": "fod-henarald/v2",
-          "place": "Vanut Hold",
-          "label": "Road past Vanut Hold",
-          "locator": "Ch. 3",
-          "note": "The road follows Dorssan Ryl past Vanut Hold into Old Forest.",
-          "refs": [0]
+          "id": "fd-silchas-ruin/ch15-track-to-the-estate",
+          "place": "Andarist’s Estate",
+          "label": "The track to the estate",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "He gallops after Gripp with his brother.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
         },
         {
-          "id": "fod-henarald/v3",
-          "place": "Hust Hold",
-          "label": "Hust Forge",
-          "locator": "Ch. 3, 6",
-          "note": "Henarald shapes screaming Hust iron and crafts one silent sword.",
-          "refs": [0, 1]
-        },
-        {
-          "id": "fod-henarald/v4",
-          "place": "Kharkanas",
-          "label": "Delivery to the Citadel",
-          "locator": "Ch. 15",
-          "note": "Henarald brings the finished sword to Kharkanas.",
-          "refs": [4]
+          "id": "fd-silchas-ruin/ch20-lord-anomanders-quarters",
+          "place": "Citadel of Kharkanas",
+          "label": "Lord Anomander’s quarters",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Silchas paces in front of the hangings before leading Orfantal out.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
         }
       ]
     },
     {
-      "name": "Galar Baras & Toras Redone",
-      "tint": "#995c34",
-      "time": "Ch. 3, 15, 19–20",
-      "refs": [0, 4, 6],
-      "stops": ["Hust Hold", "Kharkanas", "The Mines", "Hust Legion Camp"],
-      "note": "From Hust Forge and the Citadel, Galar Baras rides south to the iron mines and discovers three thousand Hust soldiers poisoned.",
-      "visits": [
-        {
-          "id": "fod-galar-toras/v1",
-          "place": "Hust Hold",
-          "label": "Hust Great House",
-          "locator": "Ch. 3",
-          "note": "Galar Baras welcomes Kellaras at Hust Hold north-west of Kharkanas.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-galar-toras/v2",
-          "place": "Kharkanas",
-          "label": "Citadel court",
-          "locator": "Ch. 15",
-          "note": "Baras accompanies Henarald before riding south.",
-          "refs": [4]
-        },
-        {
-          "id": "fod-galar-toras/v3",
-          "place": "The Mines",
-          "label": "Iron mines of the south",
-          "locator": "Ch. 15, 19",
-          "note": "The mines lie leagues south of Kharkanas, guarded by Toras Redone’s Legion.",
-          "refs": [4, 6]
-        },
-        {
-          "id": "fod-galar-toras/v4",
-          "place": "Hust Legion Camp",
-          "label": "Three thousand poisoned",
-          "locator": "Ch. 19–20",
-          "note": "Laced wine slaughters the Hust Legion; Toras Redone survives.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Orfantal",
+      "name": "Andarist",
       "major": true,
-      "tint": "#8a5a3c",
-      "time": "Ch. 3, 6, 9, 13",
-      "refs": [0, 1, 2, 4],
-      "stops": ["Abara Delack", "Toras", "Tulla Hold", "Kharkanas"],
-      "note": "Sandalath’s young son rides east from Abara Delack past Toras and cliffside Tulla Hold, surviving an ambush to reach Kharkanas.",
+      "tint": "#3e4e68",
+      "entity_id": "andarist",
+      "note": "Andarist prepares his new estate along Dorssan Ryl and journeys to the Citadel before returning to the tragedy awaiting Enesdia.",
+      "stops": ["Andarist’s Estate", "Citadel of Kharkanas", "Kharkanas", "Andarist’s Estate"],
+      "refs": [11, 9, 12],
       "visits": [
         {
-          "id": "fod-orfantal/v1",
-          "place": "Abara Delack",
-          "label": "Leaving Drukorlas estate",
-          "locator": "Ch. 3",
-          "note": "Nerys Drukorlat dispatches Orfantal east to keep his birth quiet.",
-          "refs": [0]
+          "id": "fd-andarist/ch02-tree-lined-track",
+          "place": "Andarist’s Estate",
+          "label": "The tree-lined track",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Andarist thanks Anomander on their way to meet the mason.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
         },
         {
-          "id": "fod-orfantal/v2",
-          "place": "Toras",
-          "label": "Caravan camp at Toras",
-          "locator": "Ch. 6",
-          "note": "Orfantal’s caravan camps near Toras under Haral and Gripp Galas.",
-          "refs": [1]
+          "id": "fd-andarist/ch09-corridor-approaching-the-grand-hall",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor approaching the Grand Hall",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "He follows Anomander and listens as Silchas proposes a visit to the tavern.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
         },
         {
-          "id": "fod-orfantal/v3",
-          "place": "Tulla Hold",
-          "label": "Ambush below Tulla Hold",
-          "locator": "Ch. 9",
-          "note": "Sukul Ankhadu visits the camp; Haral dies holding off Risp’s raiders.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-orfantal/v4",
+          "id": "fd-andarist/ch15-wedding-procession-bridge",
           "place": "Kharkanas",
-          "label": "Refuge with Hish Tulla",
-          "locator": "Ch. 13",
-          "note": "Gripp Galas delivers Orfantal safely to Hish in Kharkanas.",
-          "refs": [4]
+          "label": "The bridge on the wedding route",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Andarist waits in the first carriage.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-andarist/ch15-great-house-of-andarist",
+          "place": "Andarist’s Estate",
+          "label": "Great House of Andarist",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Andarist mourns Enesdia by the hearthstone.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
         }
       ]
     },
     {
       "name": "Sandalath Drukorlat",
-      "tint": "#78495c",
-      "time": "Ch. 3, 6, 13",
-      "refs": [0, 1, 4],
-      "stops": ["Abara Delack", "Dracons Hold"],
-      "note": "Dispatched by her mother Nerys from Abara Delack, Sandalath enters Dracons Hold as noble hostage and meets Ivis and the triplets.",
+      "major": true,
+      "tint": "#86386c",
+      "entity_id": "sandalath-drukorlat",
+      "note": "Sandalath Drukorlat leaves Kharkanas for Abara Delack and the impoverished Drukorlas estate before Ivis brings her to Dracons Hold.",
+      "stops": ["Citadel of Kharkanas", "Abara Delack", "Drukorlas Estate", "Abara Delack", "Dracons Hold"],
+      "refs": [10, 13],
       "visits": [
         {
-          "id": "fod-sandalath/v1",
+          "id": "fd-sandalath-drukorlat/ch03-palace-in-kharkanas",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel of Kharkanas",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "As a child Sandalath hurried down to eat among the warriors of the Citadel.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-sandalath-drukorlat/ch03-abara-delack",
           "place": "Abara Delack",
-          "label": "Sent from Abara Delack",
-          "locator": "Ch. 3",
-          "note": "Nerys Drukorlat sends her daughter north to bind House Dracons.",
-          "refs": [0]
+          "label": "Abara Delack",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "The poverty of home shocked her on her return.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
         },
         {
-          "id": "fod-sandalath/v2",
+          "id": "fd-sandalath-drukorlat/ch03-delack-steps",
+          "place": "Drukorlas Estate",
+          "label": "Delack steps",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Sandalath joins her mother and looks for her son.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-sandalath-drukorlat/ch03-centre-street-abara",
+          "place": "Abara Delack",
+          "label": "The centre street in Abara",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Sandalath thinks she sees Galdan and he remembers calling her name.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-sandalath-drukorlat/ch06-track-to-the-inscribed-gate",
           "place": "Dracons Hold",
-          "label": "Hostage at Dracons Hold",
-          "locator": "Ch. 6, 13",
-          "note": "Captain Ivis receives Sandalath inside Draconus’s haunted keep.",
-          "refs": [1, 4]
+          "label": "The track to the inscribed gate",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Ivis points out the absence of the lord as they approach.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
         }
       ]
     },
     {
-      "name": "Gripp Galas & Hish Tulla",
-      "tint": "#47695c",
-      "time": "Ch. 6, 9, 15, 20",
-      "refs": [1, 2, 4, 6],
-      "stops": ["Tulla Hold", "Kharkanas", "Andarist’s House", "Kharkanas"],
-      "note": "Gripp saves Orfantal near Tulla Hold, delivers him to Hish in Kharkanas, and rides with her to comfort grieving Andarist.",
+      "name": "Vatha Urusander",
+      "major": true,
+      "tint": "#a87018",
+      "entity_id": "urusander",
+      "note": "Vatha Urusander holds command at Neret Sorr and its growing Legion camp while rivals press him toward Father Light.",
+      "stops": ["Neret Sorr", "Urusander’s Camp at Neret Sorr", "Neret Sorr"],
+      "refs": [11, 14],
       "visits": [
         {
-          "id": "fod-gripp-hish/v1",
-          "place": "Tulla Hold",
-          "label": "Escape from the ravine",
-          "locator": "Ch. 9",
-          "note": "Gripp eludes Risp’s killers below Tulla Hold.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-gripp-hish/v2",
-          "place": "Kharkanas",
-          "label": "Hish Tulla’s household",
-          "locator": "Ch. 9",
-          "note": "Hish takes Orfantal into her care in Kharkanas.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-gripp-hish/v3",
-          "place": "Andarist’s House",
-          "label": "Mourning at the wedding house",
-          "locator": "Ch. 15",
-          "note": "Hish comforts Andarist after the slaughter of House Enes.",
-          "refs": [4]
-        },
-        {
-          "id": "fod-gripp-hish/v4",
-          "place": "Kharkanas",
-          "label": "Return to capital",
-          "locator": "Ch. 20",
-          "note": "Both return to Kharkanas as civil war erupts.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Risp & Riven Raiders",
-      "tint": "#8f3b32",
-      "time": "Ch. 9, 17",
-      "refs": [2, 5],
-      "stops": ["Tulla Hold", "Riven"],
-      "note": "Raal’s kinswoman Risp hunts Gripp below Tulla Hold before leading false-flag killers disguised as Dracons Houseblades at Riven.",
-      "visits": [
-        {
-          "id": "fod-risp/v1",
-          "place": "Tulla Hold",
-          "label": "Caravan slaughter near Tulla",
-          "locator": "Ch. 9",
-          "note": "Risp searches the ravine for survivors of Orfantal’s escort.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-risp/v2",
-          "place": "Riven",
-          "label": "False-flag massacre at Riven",
-          "locator": "Ch. 17",
-          "note": "Wearing Dracons emblems, the raiders butcher Riven to frame Draconus.",
-          "refs": [5]
-        }
-      ]
-    },
-    {
-      "name": "Spinnock Durav & Wardens",
-      "tint": "#3e646e",
-      "time": "Ch. 4, 18",
-      "refs": [1, 5],
-      "stops": ["Durav", "Wardens’ Fort", "Vitr Shore"],
-      "note": "From House Durav, Spinnock rides east with Calat Hustain and Finarra Stone to guard Glimmer Fate against the Sea of Vitr.",
-      "visits": [
-        {
-          "id": "fod-spinnock/v1",
-          "place": "Durav",
-          "label": "Son of House Durav",
-          "locator": "Ch. 4",
-          "note": "Spinnock Durav takes service with the Outer Reach Wardens.",
-          "refs": [1]
-        },
-        {
-          "id": "fod-spinnock/v2",
-          "place": "Wardens’ Fort",
-          "label": "Outer Reach garrison",
-          "locator": "Ch. 4, 18",
-          "note": "Calat Hustain’s Wardens hold their fort on barren Glimmer Fate.",
-          "refs": [1, 5]
-        },
-        {
-          "id": "fod-spinnock/v3",
-          "place": "Vitr Shore",
-          "label": "Patrol along the Vitr",
-          "locator": "Ch. 4",
-          "note": "Spinnock tests his blade against the caustic shore.",
-          "refs": [1]
-        }
-      ]
-    },
-    {
-      "name": "Urusander’s Legion Captains",
-      "tint": "#a67521",
-      "time": "Ch. 2, 7, 12, 19",
-      "refs": [0, 2, 3, 6],
-      "stops": ["Bahann", "Esthala", "Menand", "Lorat", "Neret Sorr"],
-      "note": "Disbanded veteran officers from Houses Bahann, Esthala, Menand, and Lorat rally to Neret Sorr as Syntara proclaims Father Light.",
-      "visits": [
-        {
-          "id": "fod-captains/v1",
-          "place": "Bahann",
-          "label": "House Bahann",
-          "locator": "Ch. 2",
-          "note": "Hallyd Bahann leaves his western hold to rejoin veteran comrades.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-captains/v2",
-          "place": "Esthala",
-          "label": "House Esthala",
-          "locator": "Ch. 2",
-          "note": "Lesser House officers chafe at highborn privilege along Dorssan Ryl.",
-          "refs": [0]
-        },
-        {
-          "id": "fod-captains/v3",
-          "place": "Menand",
-          "label": "House Menand",
-          "locator": "Ch. 7",
-          "note": "Infayen Menand marches from the southern holds toward the Legion.",
-          "refs": [2]
-        },
-        {
-          "id": "fod-captains/v4",
-          "place": "Lorat",
-          "label": "House Lorat",
-          "locator": "Ch. 12",
-          "note": "Tathe Lorat joins the veteran factions gathering east of Kharkanas.",
-          "refs": [3]
-        },
-        {
-          "id": "fod-captains/v5",
+          "id": "fd-urusander/ch02-upper-chamber",
           "place": "Neret Sorr",
-          "label": "Neret Sorr muster",
-          "locator": "Ch. 9, 19",
-          "note": "Syntara elevates reluctant Vatha Urusander to Father Light in Neret Sorr.",
-          "refs": [2, 6]
+          "label": "The upper chamber in Urusander’s tower",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Kadaspala paints Urusander in the new tower.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-urusander/ch18-urusanders-command-tent-at-neret-sorr",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Urusander’s command tent at Neret Sorr",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Sharenas describes him emerging from his tent to gaze at the flag.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        },
+        {
+          "id": "fd-urusander/ch18-campaign-room-at-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Campaign Room",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Summoned back to the keep, he enters and turns to Yeld.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
         }
       ]
+    },
+    {
+      "name": "Hunn Raal",
+      "major": true,
+      "tint": "#9c3224",
+      "entity_id": "hunn-raal",
+      "note": "Hunn Raal rides from Neret Sorr to the Vitr ward, Kharkanas, and the Hust Legion encampment to ignite civil war.",
+      "stops": ["Neret Sorr", "Calat’s Seasonal Headquarters", "Kharkanas", "The Hust Legion Encampment"],
+      "refs": [11, 6, 9, 7, 15],
+      "visits": [
+        {
+          "id": "fd-hunn-raal/ch02-upper-chamber",
+          "place": "Neret Sorr",
+          "label": "The upper chamber in Urusander’s tower",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Hunn Raal tries to end the sitting.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-hunn-raal/ch07-calats-seasonal-headquarters",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "Calat’s seasonal headquarters",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Hunn decides to carry the news to Kharkanas himself.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-hunn-raal/ch07-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 9; Forge of Darkness, Ch. 12",
+          "note": "Syntara seeks Hunn out in Kharkanas.",
+          "refs": [6, 9, 7],
+          "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch12" }
+        },
+        {
+          "id": "fd-hunn-raal/ch19-hust-command-tent",
+          "place": "The Hust Legion Encampment",
+          "label": "The Hust command tent",
+          "locator": "Forge of Darkness, Ch. 19",
+          "note": "Once Toras leaves, Hunn Raal tells Sevegg to arrange a quiet departure.",
+          "refs": [15],
+          "told": { "from": "forge-of-darkness/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Syntara",
+      "tint": "#b8841e",
+      "entity_id": "syntara",
+      "note": "High Priestess Syntara departs the Citadel of Kharkanas for Neret Sorr to consecrate Urusander’s cult of Light.",
+      "stops": ["Citadel of Kharkanas", "Kharkanas", "Neret Sorr"],
+      "refs": [9, 14],
+      "visits": [
+        {
+          "id": "fd-syntara/ch09-emral-lanears-reception-chamber",
+          "place": "Citadel of Kharkanas",
+          "label": "Emral Lanear’s reception chamber",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Syntara clears the room to talk with Emral.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-syntara/ch18-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Syntara recalls fleeing the city with twelve companions.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        },
+        {
+          "id": "fd-syntara/ch18-entrance-to-urusanders-keep",
+          "place": "Neret Sorr",
+          "label": "The entrance to Urusander’s keep",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Haradegar meets her at the entrance.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Korya Delath",
+      "major": true,
+      "tint": "#246e73",
+      "entity_id": "korya-delath",
+      "note": "Korya Delath leaves Abara Delack as Haut’s apprentice, travelling from Haut’s tower to Omtose Phellack and Varandas’s tower.",
+      "stops": [
+        "Abara Delack", "Haut’s Tower", "Omtose Phellack of the Jaghut", "Varandas’s Tower",
+        "Omtose Phellack of the Jaghut"
+      ],
+      "refs": [10, 4],
+      "visits": [
+        {
+          "id": "fd-korya-delath/ch03-abara-delack",
+          "place": "Abara Delack",
+          "label": "Abara Delack",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "As a child Korya left Abara by the raised road.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-korya-delath/ch03-hauts-tower",
+          "place": "Haut’s Tower",
+          "label": "Haut’s tower",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "That road brought her to Haut’s keep.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-korya-delath/ch16-abandoned-city-of-the-jaghut",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "Abandoned City of the Jaghut",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "Haut leads Korya among the abandoned towers.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "fd-korya-delath/ch16-varandass-tower",
+          "place": "Varandas’s Tower",
+          "label": "Varandas’s tower",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "After a lapse of memory she wakes on a stone floor.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "fd-korya-delath/ch16-clearing-before-the-tall-tower",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The clearing before the tall tower",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "Korya questions Arathan outside Gothos’s quarters.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Kadaspala",
+      "tint": "#7b4c24",
+      "entity_id": "kadaspala",
+      "note": "Painter Kadaspala flees Neret Sorr past a burnt Deniers’ camp and Andarist’s estate on his stricken road to Kharkanas.",
+      "stops": ["Neret Sorr", "Deniers’ Camp", "Andarist’s Estate", "Kharkanas"],
+      "refs": [11, 16, 17, 5],
+      "visits": [
+        {
+          "id": "fd-kadaspala/ch02-upper-chamber",
+          "place": "Neret Sorr",
+          "label": "The upper chamber in Urusander’s tower",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Kadaspala paints Urusander in the tower.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-kadaspala/ch13-deniers-camp",
+          "place": "Deniers’ Camp",
+          "label": "Deniers’ camp",
+          "locator": "Forge of Darkness, Ch. 13",
+          "note": "He finds three huts burned to ash.",
+          "refs": [16],
+          "told": { "from": "forge-of-darkness/ch13" }
+        },
+        {
+          "id": "fd-kadaspala/ch14-estate-clearing",
+          "place": "Andarist’s Estate",
+          "label": "The estate clearing",
+          "locator": "Forge of Darkness, Ch. 14",
+          "note": "He finds the carriage and his father’s dead guards.",
+          "refs": [17],
+          "told": { "from": "forge-of-darkness/ch14" }
+        },
+        {
+          "id": "fd-kadaspala/ch20-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Kadaspala remembers little of the journey to Kharkanas.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Calat Hustain",
+      "tint": "#2c6b4f",
+      "entity_id": "calat-hustain",
+      "note": "Warden commander Calat Hustain rides out from his seasonal headquarters in Glimmer Fate to inspect the south shore of the Vitr.",
+      "stops": ["Calat’s Seasonal Headquarters", "The South Shore of the Vitr"],
+      "refs": [6, 5],
+      "visits": [
+        {
+          "id": "fd-calat-hustain/ch07-calats-seasonal-headquarters",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "Calat’s seasonal headquarters",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Calat tells Finarra there is hope of saving her leg.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-calat-hustain/ch20-south-shore-of-the-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "The south shore of the Vitr",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Calat witnesses the suffering of the creatures on the shore.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Faror Hend",
+      "tint": "#4f6b3a",
+      "entity_id": "faror-hend",
+      "note": "Warden Faror Hend patrols the rocky strand of the Vitr and rides back across Glimmer Fate to Calat’s seasonal headquarters.",
+      "stops": ["The South Shore of the Vitr", "Glimmer Fate", "Calat’s Seasonal Headquarters"],
+      "refs": [8, 14],
+      "visits": [
+        {
+          "id": "fd-faror-hend/ch04-shore-at-the-honing-boulder",
+          "place": "The South Shore of the Vitr",
+          "label": "The shore at the honing boulder",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Faror watches the water as Spinnock sharpens his sword.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-faror-hend/ch04-glade-with-four-wolves",
+          "place": "Glimmer Fate",
+          "label": "The glade with four wolves",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Faror finds four more dead wolves.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-faror-hend/ch18-main-hall-of-the-longhouse",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "The main hall of the longhouse",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Finarra finds Faror with Spinnock among Wardens checking their gear.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Hish Tulla",
+      "tint": "#6b4a34",
+      "entity_id": "hish-tulla",
+      "note": "Hish Tulla moves between her hold, Andarist’s estate, and the Citadel of Kharkanas during the highborn crisis.",
+      "stops": [
+        "Kharkanas", "Andarist’s Estate", "Kharkanas", "Citadel of Kharkanas", "Great Hall of the Citadel",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [12, 5],
+      "visits": [
+        {
+          "id": "fd-hish-tulla/ch15-hish-tullas-study",
+          "place": "Kharkanas",
+          "label": "Hish Tulla’s study",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Hish puts aside Anomander’s invitation.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-hish-tulla/ch15-track-to-the-estate",
+          "place": "Andarist’s Estate",
+          "label": "The track to the estate",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Gripp gallops past Hish towards the estate.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-hish-tulla/ch20-main-thoroughfare-in-kharkanas",
+          "place": "Kharkanas",
+          "label": "The main thoroughfare in Kharkanas",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Hish rides with Orfantal through a subdued city.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-hish-tulla/ch20-bridge-to-the-citadel",
+          "place": "Citadel of Kharkanas",
+          "label": "The bridge to the Citadel",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "At the moat Gripp checks the little party.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-hish-tulla/ch20-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Gripp tells her he must leave with his lord.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-hish-tulla/ch20-citadel-gatehouse-2",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel gatehouse",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Hish faces Anomander and hears him release Gripp.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Kellaras",
+      "tint": "#3f5d4d",
+      "entity_id": "kellaras",
+      "note": "Kellaras rides through Old Forest to Hust Forge before returning to Kharkanas and the Citadel.",
+      "stops": ["Old Forest", "Hust Forge", "Kharkanas", "Citadel of Kharkanas", "Kharkanas", "Citadel of Kharkanas"],
+      "refs": [10, 13, 9, 12, 5],
+      "visits": [
+        {
+          "id": "fd-kellaras/ch03-old-forest",
+          "place": "Old Forest",
+          "label": "Old Forest",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "They enter the thinned forest.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-kellaras/ch06-henaralds-audience-chamber",
+          "place": "Hust Forge",
+          "label": "Henarald’s audience chamber",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Henarald gives Kellaras his promise to make a sword.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-kellaras/ch09-tavern-where-kellaras-is-delayed",
+          "place": "Kharkanas",
+          "label": "The tavern where Kellaras is delayed",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Silchas reports that Prazek and Dathenar have detained the captain here.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-kellaras/ch15-small-chamber-2",
+          "place": "Citadel of Kharkanas",
+          "label": "The small chamber",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Kellaras watches from the door as Henarald displays the sword.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-kellaras/ch15-wedding-procession-bridge",
+          "place": "Kharkanas",
+          "label": "The bridge on the wedding route",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Kellaras watches the procession start again.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-kellaras/ch20-citadel-gatehouse",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel gatehouse",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Kellaras waits armed for battle and rides south on his lord’s orders.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Galar Baras",
+      "tint": "#6e5536",
+      "entity_id": "galar-baras",
+      "note": "Captain Galar Baras travels from the Hust Legion camp to Kharkanas and Hust Forge before finding the southern camp laid waste.",
+      "stops": [
+        "The Hust Legion Encampment", "Kharkanas", "Citadel of Kharkanas", "Old Forest", "Hust Forge",
+        "Citadel of Kharkanas", "The Hust Legion Encampment"
+      ],
+      "refs": [10, 13, 12, 15],
+      "visits": [
+        {
+          "id": "fd-galar-baras/ch03-ground-at-the-stand-at-the-mines",
+          "place": "The Hust Legion Encampment",
+          "label": "The ground at the Stand at the",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Galar remembers Anomander crossing the battlefield to greet Toras.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-galar-baras/ch03-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Toras posts him to Kharkanas.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-galar-baras/ch03-palace-in-kharkanas",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel of Kharkanas",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Galar spends his days inside the Citadel.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-galar-baras/ch03-old-forest",
+          "place": "Old Forest",
+          "label": "Old Forest",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Galar wonders whether Toras will be at the Forge.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-galar-baras/ch06-main-hall-at-hust-forge",
+          "place": "Hust Forge",
+          "label": "The main hall at Hust Forge",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Kellaras spots Galar watching a woman of rank.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-galar-baras/ch15-citadel-corridors",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel corridors in Kharkanas",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Galar waits outside and then walks behind Anomander.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-galar-baras/ch19-parade-compound-at-hust-camp",
+          "place": "The Hust Legion Encampment",
+          "label": "The parade compound",
+          "locator": "Forge of Darkness, Ch. 19",
+          "note": "Galar finds Toras and shatters the jug.",
+          "refs": [15],
+          "told": { "from": "forge-of-darkness/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Hust Henarald",
+      "tint": "#845022",
+      "entity_id": "hust-henarald",
+      "note": "Master smith Hust Henarald leaves Hust Forge to answer Mother Dark’s summons inside the Citadel of Kharkanas.",
+      "stops": ["Hust Forge", "Citadel of Kharkanas"],
+      "refs": [13, 12],
+      "visits": [
+        {
+          "id": "fd-hust-henarald/ch06-henaralds-audience-chamber",
+          "place": "Hust Forge",
+          "label": "Henarald’s audience chamber",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Henarald speaks to Kellaras by lamplight.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-hust-henarald/ch15-small-chamber-2",
+          "place": "Citadel of Kharkanas",
+          "label": "The small chamber",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "He unwraps the sword for Anomander.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Haut",
+      "tint": "#2a5d75",
+      "entity_id": "haut",
+      "note": "Jaghut scholar Haut conducts Korya Delath from his northern tower into Omtose Phellack and Varandas’s tower.",
+      "stops": ["Haut’s Tower", "Omtose Phellack of the Jaghut", "Varandas’s Tower", "Omtose Phellack of the Jaghut"],
+      "refs": [10, 4],
+      "visits": [
+        {
+          "id": "fd-haut/ch03-hauts-tower",
+          "place": "Haut’s Tower",
+          "label": "Haut’s tower",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Haut sends Korya upstairs. When he emerges he is armed and armoured.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-haut/ch16-abandoned-city-of-the-jaghut",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "Abandoned City of the Jaghut",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "Haut approaches a tower among the abandoned buildings.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "fd-haut/ch16-entrance-to-varandass-tower",
+          "place": "Varandas’s Tower",
+          "label": "The entrance to Varandas’s tower",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "After a spell on the roof Haut rejoins Varandas with his axe.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        },
+        {
+          "id": "fd-haut/ch16-clearing-before-the-tall-tower",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The clearing before the tall tower",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "Haut asks a stranger whether Gothos is inside.",
+          "refs": [4],
+          "told": { "from": "forge-of-darkness/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Spinnock Durav",
+      "tint": "#336860",
+      "entity_id": "spinnock-durav",
+      "note": "Spinnock Durav rides between the Vitr shore, Glimmer Fate, and Calat’s seasonal headquarters while guarding the northern reach.",
+      "stops": [
+        "The South Shore of the Vitr", "Glimmer Fate", "Calat’s Seasonal Headquarters",
+        "The South Shore of the Vitr", "Glimmer Fate"
+      ],
+      "refs": [8, 6, 5],
+      "visits": [
+        {
+          "id": "fd-spinnock-durav/ch04-shore-at-the-honing-boulder",
+          "place": "The South Shore of the Vitr",
+          "label": "The shore at the honing boulder",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Spinnock hones his sword at the water’s edge.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-spinnock-durav/ch04-grass-path",
+          "place": "Glimmer Fate",
+          "label": "The grass path",
+          "locator": "Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7",
+          "note": "Spinnock rides out with Finarra bound to him.",
+          "refs": [8, 6],
+          "told": { "from": "forge-of-darkness/ch04", "through": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-spinnock-durav/ch07-lantern-gate",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "The lantern gate",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Spinnock sags as Finarra is lifted away.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-spinnock-durav/ch20-south-shore-of-the-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "The south shore of the Vitr",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "He rides down with Calat and calls for retreat.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-spinnock-durav/ch20-first-trail-into-the-fate",
+          "place": "Glimmer Fate",
+          "label": "The first trail into the Fate",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "His horse finds the nearest trail.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Finarra Stone",
+      "tint": "#5e4664",
+      "entity_id": "finarra-stone",
+      "note": "Bordersword veteran Finarra Stone fights along the Vitr strand before crossing Glimmer Fate to the Wardens’ headquarters.",
+      "stops": ["The South Shore of the Vitr", "Glimmer Fate", "Calat’s Seasonal Headquarters"],
+      "refs": [8, 6],
+      "visits": [
+        {
+          "id": "fd-finarra-stone/ch04-shore-at-the-honing-boulder",
+          "place": "The South Shore of the Vitr",
+          "label": "The shore at the honing boulder",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Finarra rides west out of sight of the other Wardens.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-finarra-stone/ch07-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "Glimmer Fate",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Spinnock carries the wounded captain through the grass.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-finarra-stone/ch07-lantern-gate",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "The lantern gate",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Someone cuts the ropes that bind her to Spinnock.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        }
+      ]
+    },
+    {
+      "name": "Sharenas Ankhadu",
+      "tint": "#964632",
+      "entity_id": "sharenas-ankhadu",
+      "note": "Captain Sharenas Ankhadu marches from Neret Sorr across Glimmer Fate to the south shore of the Vitr and back.",
+      "stops": ["Neret Sorr", "Calat’s Seasonal Headquarters", "Glimmer Fate", "The South Shore of the Vitr", "Neret Sorr"],
+      "refs": [8, 6, 7, 14],
+      "visits": [
+        {
+          "id": "fd-sharenas-ankhadu/ch04-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Sharenas rides out from Neret Sorr with Legion officers.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-sharenas-ankhadu/ch07-main-hall-of-the-longhouse",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "The main hall of the longhouse",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "She leaves the cousins after seeing Tulas go out.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-sharenas-ankhadu/ch07-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "Glimmer Fate",
+          "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 12",
+          "note": "She crosses the black grasses with the Wardens.",
+          "refs": [6, 7],
+          "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch12" }
+        },
+        {
+          "id": "fd-sharenas-ankhadu/ch07-high-bank-above-the-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "The high bank above the Vitr",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "She spots a shadow in the water.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-sharenas-ankhadu/ch18-gate-at-urusanders-keep",
+          "place": "Neret Sorr",
+          "label": "The gate at Urusander’s keep",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "Sharenas and Kagamandra ride through the gate.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Kagamandra Tulas",
+      "tint": "#75482e",
+      "entity_id": "kagamandra-tulas",
+      "note": "Kagamandra Tulas rides north from Neret Sorr with the Wardens to the Vitr shore before returning east.",
+      "stops": ["Neret Sorr", "Calat’s Seasonal Headquarters", "Glimmer Fate", "The South Shore of the Vitr", "Neret Sorr"],
+      "refs": [8, 6, 7, 14],
+      "visits": [
+        {
+          "id": "fd-kagamandra-tulas/ch04-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr",
+          "locator": "Forge of Darkness, Ch. 4",
+          "note": "Kagamandra leaves Neret Sorr in silence.",
+          "refs": [8],
+          "told": { "from": "forge-of-darkness/ch04" }
+        },
+        {
+          "id": "fd-kagamandra-tulas/ch07-main-hall-of-the-longhouse",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "The main hall of the longhouse",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Tulas leaves the room intent on finding Faror.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-kagamandra-tulas/ch07-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "Glimmer Fate",
+          "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 12",
+          "note": "Kagamandra drives the horses hard across Glimmer Fate.",
+          "refs": [6, 7],
+          "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch12" }
+        },
+        {
+          "id": "fd-kagamandra-tulas/ch07-high-bank-above-the-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "The high bank above the Vitr",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "He dismounts and follows Bered.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-kagamandra-tulas/ch18-gate-at-urusanders-keep",
+          "place": "Neret Sorr",
+          "label": "The gate at Urusander’s keep",
+          "locator": "Forge of Darkness, Ch. 18",
+          "note": "He emerges from the gate beside Sharenas.",
+          "refs": [14],
+          "told": { "from": "forge-of-darkness/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Endest Silann",
+      "tint": "#554b70",
+      "entity_id": "endest-silann",
+      "note": "Acolyte Endest Silann leaves the Citadel of Kharkanas for Andarist’s estate after the bloodletting.",
+      "stops": ["Citadel of Kharkanas", "Andarist’s Estate"],
+      "refs": [9, 5],
+      "visits": [
+        {
+          "id": "fd-endest-silann/ch09-platform-atop-the-old-tower",
+          "place": "Citadel of Kharkanas",
+          "label": "The platform atop the Old Tower",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Endest climbs after Cedorpul and watches T’riss approach.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-endest-silann/ch20-track-to-the-estate",
+          "place": "Andarist’s Estate",
+          "label": "The track to the estate",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "The priest and the First Son approach together on foot.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Renarr",
+      "tint": "#8c5c32",
+      "entity_id": "renarr",
+      "note": "Renarr journeys from Yannis Monastery into Neret Sorr to seek justice before Lord Urusander.",
+      "stops": ["Yannis Monastery", "Neret Sorr"],
+      "refs": [7],
+      "visits": [
+        {
+          "id": "fd-renarr/ch12-yannis-monastery",
+          "place": "Yannis Monastery",
+          "label": "Yannis Monastery",
+          "locator": "Forge of Darkness, Ch. 12",
+          "note": "Renarr says she has been away at Yan Monastery.",
+          "refs": [7],
+          "told": { "from": "forge-of-darkness/ch12" }
+        },
+        {
+          "id": "fd-renarr/ch12-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr",
+          "locator": "Forge of Darkness, Ch. 12",
+          "note": "Yeld reports talk of Renarr’s late return to town.",
+          "refs": [7],
+          "told": { "from": "forge-of-darkness/ch12" }
+        }
+      ]
+    },
+    {
+      "name": "Scara Bandaris",
+      "tint": "#66403a",
+      "entity_id": "scabandari",
+      "note": "Scara Bandaris moves from Great House of Enes to the northern garrison at Sedis Hold and south to Kharkanas.",
+      "stops": ["Great House of Enes", "Sedis Hold", "Kharkanas"],
+      "refs": [5, 13, 16, 12],
+      "visits": [
+        {
+          "id": "fd-scabandari/ch20-great-house-of-enes",
+          "place": "Great House of Enes",
+          "label": "Great House of Enes",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "In that account Jaen’s household offered him hospitality.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        },
+        {
+          "id": "fd-scabandari/ch06-sedis-hold",
+          "place": "Sedis Hold",
+          "label": "Sedis Hold",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Cryl learns that Scara has been posted to Sedis.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-scabandari/ch13-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Forge of Darkness, Ch. 13; Forge of Darkness, Ch. 15",
+          "note": "Scara takes the hostages to the Citadel with six soldiers.",
+          "refs": [16, 12],
+          "told": { "from": "forge-of-darkness/ch13", "through": "forge-of-darkness/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Orfantal",
+      "tint": "#346478",
+      "entity_id": "orfantal",
+      "note": "Young Orfantal flees Drukorlas estate past Tulla Hold on the long road into Kharkanas and the Citadel.",
+      "stops": ["Drukorlas Estate", "Tulla Hold", "Kharkanas", "Citadel of Kharkanas"],
+      "refs": [17, 9, 12, 5],
+      "visits": [
+        {
+          "id": "fd-orfantal-2/ch14-house-korlas",
+          "place": "Drukorlas Estate",
+          "label": "House Korlas",
+          "locator": "Forge of Darkness, Ch. 14",
+          "note": "Wreneck remembers Orfantal jumping out of a storeroom at home.",
+          "refs": [17],
+          "told": { "from": "forge-of-darkness/ch14" }
+        },
+        {
+          "id": "fd-orfantal-2/ch09-fork-below-tulla-hold",
+          "place": "Tulla Hold",
+          "label": "The fork below Tulla Hold",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Orfantal studies the fortress in the cliff.",
+          "refs": [9],
+          "told": { "from": "forge-of-darkness/ch09" }
+        },
+        {
+          "id": "fd-orfantal-2/ch15-hish-tullas-residence",
+          "place": "Kharkanas",
+          "label": "Hish Tulla’s residence",
+          "locator": "Forge of Darkness, Ch. 15",
+          "note": "Orfantal sleeps on a divan at Hish’s house.",
+          "refs": [12],
+          "told": { "from": "forge-of-darkness/ch15" }
+        },
+        {
+          "id": "fd-orfantal-2/ch20-bridge-to-the-citadel",
+          "place": "Citadel of Kharkanas",
+          "label": "The bridge to the Citadel",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "He tells Gripp he wishes his old horse were still alive.",
+          "refs": [5],
+          "told": { "from": "forge-of-darkness/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Osserc",
+      "tint": "#a47a24",
+      "entity_id": "osserc",
+      "note": "Osserc rides north from Neret Sorr across Glimmer Fate to Calat’s headquarters before returning to his father’s keep.",
+      "stops": ["Neret Sorr", "Calat’s Seasonal Headquarters", "Neret Sorr"],
+      "refs": [11, 6, 7],
+      "visits": [
+        {
+          "id": "fd-osserc/ch02-upper-chamber",
+          "place": "Neret Sorr",
+          "label": "The upper chamber in Urusander’s tower",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Osserc watches Kadaspala paint his father.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-osserc/ch07-calats-seasonal-headquarters",
+          "place": "Calat’s Seasonal Headquarters",
+          "label": "Calat’s seasonal headquarters",
+          "locator": "Forge of Darkness, Ch. 7",
+          "note": "Hunn wants Osserc to warn his father that the threat from the Vitr may bring a recall to service. First he wants Osserc to hear Calat’s plans.",
+          "refs": [6],
+          "told": { "from": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd-osserc/ch12-tithe-gate",
+          "place": "Neret Sorr",
+          "label": "Tithe Gate",
+          "locator": "Forge of Darkness, Ch. 12",
+          "note": "Osserc rides past saluting veterans and a single flag.",
+          "refs": [7],
+          "told": { "from": "forge-of-darkness/ch12" }
+        }
+      ]
+    },
+    {
+      "name": "Rint",
+      "tint": "#546240",
+      "entity_id": "rint",
+      "note": "Bordersword Rint escorts Draconus and Arathan across Bareth Solitude and the Azathanai village before returning via Riven Keep to Dracons Hold.",
+      "stops": ["Dracons Hold", "Bareth Solitude", "Azathanai Village", "Riven Keep", "Dracons Hold"],
+      "refs": [0, 2, 3, 18, 15],
+      "visits": [
+        {
+          "id": "fd-rint/ch01-keep-wall-seen-from-the-approach",
+          "place": "Dracons Hold",
+          "label": "The wall of Dracons Hold",
+          "locator": "Forge of Darkness, Ch. 1",
+          "note": "Rint leans on the keep wall opposite Raskan.",
+          "refs": [0],
+          "told": { "from": "forge-of-darkness/ch01" }
+        },
+        {
+          "id": "fd-rint/ch08-bareth-solitude",
+          "place": "Bareth Solitude",
+          "label": "Bareth Solitude",
+          "locator": "Forge of Darkness, Ch. 8",
+          "note": "Crossing the Solitude, Rint wishes the company could turn back.",
+          "refs": [2],
+          "told": { "from": "forge-of-darkness/ch08" }
+        },
+        {
+          "id": "fd-rint/ch11-azathanai-village",
+          "place": "Azathanai Village",
+          "label": "Azathanai village",
+          "locator": "Forge of Darkness, Ch. 11",
+          "note": "Rint asks whether to stop for the night in the village.",
+          "refs": [3],
+          "told": { "from": "forge-of-darkness/ch11" }
+        },
+        {
+          "id": "fd-rint/ch17-flat-ground-on-the-approach-to-riven",
+          "place": "Riven Keep",
+          "label": "The flat ground on the approach to",
+          "locator": "Forge of Darkness, Ch. 17",
+          "note": "He hears Traj call for war against House Dracons.",
+          "refs": [18],
+          "told": { "from": "forge-of-darkness/ch17" }
+        },
+        {
+          "id": "fd-rint/ch19-field-below-dracons-hold",
+          "place": "Dracons Hold",
+          "label": "The field below Dracons Hold",
+          "locator": "Forge of Darkness, Ch. 19",
+          "note": "The falling horse pins Rint and a lance strikes him under the collarbone.",
+          "refs": [15],
+          "told": { "from": "forge-of-darkness/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Enesdia",
+      "tint": "#8c4a64",
+      "entity_id": "enesdia",
+      "note": "Enesdia departs Great House of Enes in her wedding procession along Dorssan Ryl toward Andarist’s estate.",
+      "stops": ["Great House of Enes", "Andarist’s Estate"],
+      "refs": [11, 17],
+      "visits": [
+        {
+          "id": "fd-enesdia/ch02-enesdias-room",
+          "place": "Great House of Enes",
+          "label": "Enesdia’s room",
+          "locator": "Forge of Darkness, Ch. 2",
+          "note": "Enesdia looks at the scarlet dress in the mirror.",
+          "refs": [11],
+          "told": { "from": "forge-of-darkness/ch02" }
+        },
+        {
+          "id": "fd-enesdia/ch14-campfire-before-the-great-house",
+          "place": "Andarist’s Estate",
+          "label": "The campfire before the Great House",
+          "locator": "Forge of Darkness, Ch. 14",
+          "note": "She approaches Jaen at the fire.",
+          "refs": [17],
+          "told": { "from": "forge-of-darkness/ch14" }
+        }
+      ]
+    },
+    {
+      "name": "Toras Redone",
+      "tint": "#764628",
+      "entity_id": "toras-redone",
+      "note": "Commander Toras Redone patrols the Forulkan border, reports to Hust Forge, and returns to the Hust Legion encampment.",
+      "stops": ["The Hust Legion Encampment", "Forulkan Border", "Hust Forge", "The Hust Legion Encampment"],
+      "refs": [10, 13, 15],
+      "visits": [
+        {
+          "id": "fd-toras-redone/ch03-ground-at-the-stand-at-the-mines",
+          "place": "The Hust Legion Encampment",
+          "label": "The ground at the Stand at the",
+          "locator": "Forge of Darkness, Ch. 3",
+          "note": "Anomander comes to greet Toras after the battle.",
+          "refs": [10],
+          "told": { "from": "forge-of-darkness/ch03" }
+        },
+        {
+          "id": "fd-toras-redone/ch06-forulkan-border",
+          "place": "Forulkan Border",
+          "label": "Forulkan border",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "Toras says she has been patrolling the border.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-toras-redone/ch06-main-hall-at-hust-forge",
+          "place": "Hust Forge",
+          "label": "The main hall at Hust Forge",
+          "locator": "Forge of Darkness, Ch. 6",
+          "note": "She meets Galar’s gaze in the crowded hall.",
+          "refs": [13],
+          "told": { "from": "forge-of-darkness/ch06" }
+        },
+        {
+          "id": "fd-toras-redone/ch19-hust-command-tent",
+          "place": "The Hust Legion Encampment",
+          "label": "The Hust command tent",
+          "locator": "Forge of Darkness, Ch. 19",
+          "note": "Toras questions Hunn Raal about his drinking and leaves the tent.",
+          "refs": [15],
+          "told": { "from": "forge-of-darkness/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "House Purake",
+      "tint": "#7a2420",
+      "entity_id": "house-purake",
+      "note": "Anomander Rake, Silchas Ruin, Andarist, and their closest allies moving between Andarist’s estate, Dracons Hold, Kharkanas, and the Valley of Tarns.",
+      "stops": [
+        "The Hust Legion Encampment", "Andarist’s Estate", "Citadel of Kharkanas", "Kharkanas", "Andarist’s Estate",
+        "Citadel of Kharkanas", "Andarist’s Estate"
+      ],
+      "refs": [10, 11, 9, 12, 5],
+      "members": ["Anomander Rake", "Silchas Ruin", "Andarist", "Endest Silann"]
+    },
+    {
+      "name": "Urusander’s Legion",
+      "tint": "#a87018",
+      "entity_id": "urusanders-legion",
+      "note": "Vatha Urusander, Hunn Raal, Syntara, Sharenas Ankhadu, Kagamandra Tulas, and Renarr marshalling at Neret Sorr for the march on Kharkanas.",
+      "stops": ["Neret Sorr", "Urusander’s Camp at Neret Sorr", "Neret Sorr"],
+      "refs": [11, 14, 6, 9, 7, 15, 8],
+      "members": ["Vatha Urusander", "Hunn Raal", "Syntara", "Sharenas Ankhadu", "Kagamandra Tulas", "Renarr"]
+    },
+    {
+      "name": "House of Hustain & Hust Legion",
+      "tint": "#2c6b4f",
+      "entity_id": "hust-legion",
+      "note": "Calat Hustain, Hust Henarald, Kellaras, Galar Baras, Toras Redone, Faror Hend, Finarra Stone, and Spinnock Durav across the Vitr ward, Hust Forge, and the southern camp.",
+      "stops": ["Calat’s Seasonal Headquarters", "The South Shore of the Vitr"],
+      "refs": [6, 5, 13, 12, 10, 9, 15, 8, 14],
+      "members": [
+        "Calat Hustain", "Hust Henarald", "Kellaras", "Galar Baras", "Toras Redone", "Faror Hend", "Finarra Stone",
+        "Spinnock Durav"
+      ]
+    },
+    {
+      "name": "Jaghut host",
+      "tint": "#2a5d75",
+      "entity_id": "jaghut-army",
+      "note": "Hood, Haut, Korya Delath, and Arathan across Haut’s tower, Omtose Phellack of the Jaghut, and the encampment of Hood’s army in the western Odhan.",
+      "stops": ["Haut’s Tower", "Omtose Phellack of the Jaghut", "Varandas’s Tower", "Omtose Phellack of the Jaghut"],
+      "refs": [10, 4, 0, 1, 3],
+      "members": ["Haut", "Korya Delath", "Arathan"]
+    },
+    {
+      "name": "House Dracons",
+      "tint": "#4b3869",
+      "entity_id": "house-dracons",
+      "note": "Draconus, Arathan, and Sandalath Drukorlat between Dracons Hold, Abara Delack, Bareth Solitude, Omtose Phellack, and Kharkanas.",
+      "stops": [
+        "Dracons Hold", "Bareth Solitude", "Azathanai Village", "Omtose Phellack of the Jaghut",
+        "Citadel of Kharkanas", "Great Hall of the Citadel"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 10, 13],
+      "members": ["Draconus", "Arathan", "Sandalath Drukorlat"]
     }
-  ]
+  ],
+  "series": "The Kharkanas Trilogy"
 }

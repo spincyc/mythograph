@@ -1,97 +1,101 @@
 {
   "title": "Forge of Darkness",
+  "unit": "book",
   "series": "The Kharkanas Trilogy",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "limits": "Follows the Tiste civil war in Kurald Galain during the remote Elder era.",
   "sources": [
-    "Steven Erikson, Forge of Darkness (Tor), Ch. 1–26",
-    "Steven Erikson, Fall of Light (Tor), Ch. 26",
-    "Steven Erikson, Gardens of the Moon (Tor), Ch. 2",
-    "Steven Erikson, Memories of Ice (Tor), Ch. 24",
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 23"
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 9",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 14",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 20"
   ],
   "routes": [
     {
-      "name": "Forge of Darkness · Arc",
-      "time": "Before the Sundering",
-      "stops": ["Arathan meets his father", "Enesdia’s wedding"],
-      "refs": [0],
-      "note": "Draconus’s household and Enesdia’s ambushed wedding shatter Kharkanas into civil war.",
-      "visits": [
-        {
-          "id": "forge-of-darkness-arc/mal-arathan",
-          "place": "Arathan meets his father",
-          "label": "Before the civil war",
-          "locator": "Forge of Darkness, Ch. 1",
-          "note": "Summoned from his foster mother’s care into Dracons Hold’s cold halls, young Arathan studies his Azathanai father’s quiet dread before riding west.",
-          "refs": [0]
-        },
-        {
-          "id": "forge-of-darkness-arc/mal-forge-darkness",
-          "place": "Enesdia’s wedding",
-          "label": "Before the split",
-          "locator": "Forge of Darkness, Ch. 15",
-          "note": "Hirelings unleashed by Hunn Raal cut down bride Enesdia and Lord Jaen at the hearthstone, blinding Kadaspala and dividing the Purake brothers forever.",
-          "refs": [0]
-        }
-      ]
-    },
-    {
-      "name": "Anomander Rake",
-      "time": "Kharkanas to Darujhistan",
-      "stops": [
-        "Enesdia’s wedding", "Valley of Tarns", "Pale falls", "Coral falls", "Hood enters Darujhistan",
-        "Rake’s last duel"
+      "name": "Forge of Darkness",
+      "major": true,
+      "tint": "#6b4c7a",
+      "time": "Elder Age · Kurald Galain",
+      "note": "Uneasy quiet around Draconus’s citadel unravels through Mother Dark’s consecration, the slaughter of House Enes, and Hood’s muster against dying.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
       ],
-      "refs": [0, 1, 2, 3, 4],
-      "note": "From Kharkanas’s fracture to Moon’s Spawn and his self-sacrifice inside Dragnipur.",
+      "stops": [
+        "Draconus rides home",
+        "Mother Dark charges Anomander to win peace without his sword",
+        "Finding Enesdia dead, Kadaspala blinds himself",
+        "Hood declares mortality his enemy",
+        "Tens of thousands gather in answer to Hood’s call"
+      ],
       "visits": [
         {
-          "id": "anomander-rake/mal-forge-darkness",
-          "place": "Enesdia’s wedding",
-          "label": "Before the split",
-          "locator": "Forge of Darkness, Ch. 15",
-          "note": "Kneeling beside Enesdia’s corpse, Anomander baptizes Hust Henarald’s silent blade Vengeance while Andarist pleads in vain to name it Grief.",
-          "refs": [0]
+          "id": "forge-of-darkness/draconus-returns",
+          "place": "Draconus rides home",
+          "label": "Opening · Great House",
+          "locator": "Forge of Darkness, Ch. 1",
+          "note": "Returning at dawn from a gruelling ride across the realm, Draconus hands his stallion to stablehands and crosses his threshold without a word.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "forge-of-darkness/ch01"
+          }
         },
         {
-          "id": "anomander-rake/mal-fall-light",
-          "place": "Valley of Tarns",
-          "label": "End of Fall of Light",
-          "locator": "Fall of Light, Ch. 26",
-          "note": "Seeing Dracons captain Ivis dead and the highborn lines broken around the four tarns, Anomander lowers the Andii standard to end the slaughter.",
-          "refs": [1]
+          "id": "forge-of-darkness/mother-dark-charge",
+          "place": "Mother Dark charges Anomander to win peace without his sword",
+          "label": "Citadel · Consecration",
+          "locator": "Forge of Darkness, Ch. 9",
+          "note": "Newly elevated above mortal Tiste, Mother Dark appoints Emral High Priestess, spares Syntara’s faction, and bids Anomander keep peace bloodless.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "forge-of-darkness/ch09"
+          }
         },
         {
-          "id": "anomander-rake/mal-siege-pale",
-          "place": "Pale falls",
-          "label": "1163 BS",
-          "locator": "Gardens of the Moon, Ch. 2",
-          "note": "Atop battered Moon’s Spawn above Pale, the Son of Darkness answers Tayschrenn’s imperial sorcery with Kurald Galain before drifting south toward Darujhistan.",
-          "refs": [2]
+          "id": "forge-of-darkness/kadaspala-blinds",
+          "place": "Finding Enesdia dead, Kadaspala blinds himself",
+          "label": "House Enes · Massacre",
+          "locator": "Forge of Darkness, Ch. 14",
+          "note": "Arriving amid slain kin and fallen guards, Kadaspala discovers his sister’s body on the hearthstone and gouges out his own eyes in despair.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "forge-of-darkness/ch14"
+          }
         },
         {
-          "id": "anomander-rake/mal-pannion-coral",
-          "place": "Coral falls",
-          "label": "1164 BS",
-          "locator": "Memories of Ice, Ch. 24–25",
-          "note": "Sinking his ruined sky-fortress into Black Coral’s sea, Rake claims the Pannion capital as a shadowed refuge for his weary Tiste Andii.",
-          "refs": [3]
+          "id": "forge-of-darkness/hood-manacle",
+          "place": "Hood declares mortality his enemy",
+          "label": "Prison · Lord of Hate",
+          "locator": "Forge of Darkness, Ch. 16",
+          "note": "Tossed the iron key by Draconus, Hood unlocks one manacle and vows to summon the bereaved across every people for war on death.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "forge-of-darkness/ch16"
+          }
         },
         {
-          "id": "anomander-rake/mal-hood",
-          "place": "Hood enters Darujhistan",
-          "label": "Years post-Capustan",
-          "locator": "Toll the Hounds, Ch. 21",
-          "note": "Fulfilling an ancient pact inside Darujhistan’s alleys, Anomander cuts down incarnate Lord Hood with Dragnipur so Death’s legions can rally inside the blade.",
-          "refs": [4]
-        },
-        {
-          "id": "anomander-rake/mal-toll-hounds",
-          "place": "Rake’s last duel",
-          "label": "c. 1166 BS · disputed",
-          "locator": "Toll the Hounds, Ch. 5 & 23",
-          "note": "Turning Traveller’s own stroke onto Dragnipur’s edge, Rake sacrifices his life to shatter the chained wagon and reconcile Mother Dark with her children.",
-          "refs": [4]
+          "id": "forge-of-darkness/hood-muster",
+          "place": "Tens of thousands gather in answer to Hood’s call",
+          "label": "Realm of the Dead · Muster",
+          "locator": "Forge of Darkness, Ch. 20",
+          "note": "Jaghut, Dog-Runners, and Thel Akai answer Hood’s call by the tens of thousands as Arathan privately recalls Gothos weeping.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "forge-of-darkness/ch20"
+          }
         }
       ]
     }

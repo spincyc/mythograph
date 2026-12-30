@@ -1,0 +1,931 @@
+{
+  "title": "Dust of Dreams",
+  "unit": "book",
+  "limits": "In-city itineraries within Letheras during Dust of Dreams before the Fourteenth Army marches east into the Wastelands.",
+  "sources": [
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 11"
+  ],
+  "routes": [
+    {
+      "name": "Fiddler",
+      "entity_id": "fiddler",
+      "major": true,
+      "tint": "#9c281c",
+      "note": "Brys remembers Fiddler among the first soldiers in the palace. Fiddler seeks help from Brys for the sick.",
+      "refs": [0, 1, 2],
+      "stops": [
+        "Eternal Domicile", "Fiddler’s Tavern", "Night Market Bridge", "Malazan Barracks", "The College",
+        "Principal Bridge"
+      ],
+      "visits": [
+        {
+          "id": "fiddler/ch03-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Brys remembers Fiddler among the first soldiers in the palace.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "fiddler/ch01-tavern-where-fiddler-hides",
+          "place": "Fiddler’s Tavern",
+          "label": "Tavern where Fiddler hides",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Stormy flushes Fiddler out of hiding.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fiddler/ch01-bridge-landing-opposite-the-market",
+          "place": "Night Market Bridge",
+          "label": "Bridge landing opposite the market",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Smiles and Throatslitter tackle Fiddler at the bridge.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fiddler/ch01-malazan-barracks",
+          "place": "Malazan Barracks",
+          "label": "Malazan barracks in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "The soldiers haul him back to barracks.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fiddler/ch01-street-leading-to-hq",
+          "place": "The College",
+          "label": "Street leading to Malazan headquarters",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "He walks towards headquarters with Bottle.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fiddler/ch09-nearest-canal-bridge-to-the-river",
+          "place": "Principal Bridge",
+          "label": "The nearest canal bridge to the river",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Fiddler seeks help from Brys for the sick.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Bottle",
+      "entity_id": "bottle",
+      "major": true,
+      "tint": "#346e4c",
+      "note": "Bottle signals Koryk to join him outside the tavern. Bottle picks his way across the grounds to Deadsmell.",
+      "refs": [1, 3, 4, 2],
+      "stops": [
+        "Fiddler’s Tavern", "Night Market Bridge", "Malazan Barracks", "The College", "Down Markets",
+        "Malazan Barracks", "Old Palace", "Cedance", "Azath Grounds"
+      ],
+      "visits": [
+        {
+          "id": "bottle/ch01-street-outside-the-tavern-2",
+          "place": "Fiddler’s Tavern",
+          "label": "Street outside Fiddler’s hiding place",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bottle signals Koryk to join him outside the tavern.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "bottle/ch01-bridge-landing-opposite-the-market",
+          "place": "Night Market Bridge",
+          "label": "Bridge landing opposite the market",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bottle catches up with Fiddler at the bridge.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "bottle/ch01-malazan-barracks",
+          "place": "Malazan Barracks",
+          "label": "Malazan barracks in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "The soldiers haul Fiddler back to barracks.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "bottle/ch01-street-leading-to-hq",
+          "place": "The College",
+          "label": "Street leading to Malazan headquarters",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bottle accompanies the reluctant sergeant to headquarters.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "bottle/ch05-trading-round",
+          "place": "Down Markets",
+          "label": "The trading round",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Ebron and Bottle cross the busy trading round.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "bottle/ch07-malazan-barracks",
+          "place": "Malazan Barracks",
+          "label": "Malazan barracks in Letheras",
+          "locator": "Dust of Dreams, Ch. 7",
+          "note": "On his cot, Bottle wonders if the captain really asked about his dreams.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/ch07" }
+        },
+        {
+          "id": "bottle/ch07-palace-grounds",
+          "place": "Old Palace",
+          "label": "Palace grounds of the Old Palace",
+          "locator": "Dust of Dreams, Ch. 7",
+          "note": "Quick Ben summons Bottle to the crumbling palace.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/ch07" }
+        },
+        {
+          "id": "bottle/ch07-cedance",
+          "place": "Cedance",
+          "label": "Cedance",
+          "locator": "Dust of Dreams, Ch. 7",
+          "note": "Quick Ben shows Bottle the light rising from the Tiles.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/ch07" }
+        },
+        {
+          "id": "bottle/ch09-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Bottle picks his way across the grounds to Deadsmell.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Bugg",
+      "entity_id": "mael",
+      "aliases": ["Mael"],
+      "major": true,
+      "tint": "#1e6775",
+      "note": "Tehol finds Bugg preoccupied. He gives Tavore a dagger in a wooden case.",
+      "refs": [1, 3, 2, 5],
+      "stops": [
+        "Eternal Domicile", "Throne Room", "Seren Pedac’s House", "Throne Room", "Eternal Domicile", "Throne Room",
+        "Eternal Domicile"
+      ],
+      "visits": [
+        {
+          "id": "mael/ch01-chamber-where-bugg-holds-the-pot",
+          "place": "Eternal Domicile",
+          "label": "Chamber where Tehol shows his blanket",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Tehol finds Bugg preoccupied.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "mael/ch01-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bugg leads Tehol in.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "mael/ch01-serens-door",
+          "place": "Seren Pedac’s House",
+          "label": "Seren’s door",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "The chancellor introduces himself to Seren.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "mael/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "He pours water for Tehol and later reassures him about the Malazans.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "mael/ch09-royal-dining-hall",
+          "place": "Eternal Domicile",
+          "label": "Royal dining hall in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Bugg suggests a walk to escape the conversation at dinner.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        },
+        {
+          "id": "mael/ch11-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "Bugg signals for the Akrynnai emissary.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        },
+        {
+          "id": "mael/ch11-presence-chamber",
+          "place": "Eternal Domicile",
+          "label": "Presence chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "He gives Tavore a dagger in a wooden case.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Tehol Beddict",
+      "entity_id": "tehol-beddict",
+      "major": true,
+      "tint": "#8c1d18",
+      "note": "Tehol spins round for Bugg’s inspection. He rises to inspect the dagger Bugg gives Tavore.",
+      "refs": [1, 2, 5],
+      "stops": ["Eternal Domicile", "Throne Room", "Eternal Domicile", "Throne Room", "Eternal Domicile"],
+      "visits": [
+        {
+          "id": "tehol-beddict/ch01-chamber-where-bugg-holds-the-pot",
+          "place": "Eternal Domicile",
+          "label": "Chamber where Tehol shows his blanket",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Tehol spins round for Bugg’s inspection.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "tehol-beddict/ch01-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "He follows his chancellor in to meet the petitioners.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "tehol-beddict/ch09-royal-dining-hall",
+          "place": "Eternal Domicile",
+          "label": "Royal dining hall in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "He leaves Janath and Shurq to their conversation.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        },
+        {
+          "id": "tehol-beddict/ch11-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "Tehol sends for the envoy, who explains the gift.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        },
+        {
+          "id": "tehol-beddict/ch11-presence-chamber",
+          "place": "Eternal Domicile",
+          "label": "Presence chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "He rises to inspect the dagger Bugg gives Tavore.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Brys Beddict",
+      "entity_id": "brys-beddict",
+      "tint": "#2c5385",
+      "note": "He waits with Rucket and Janath for the king. Brys promises help against the Shivers.",
+      "refs": [1, 3, 2],
+      "stops": ["Throne Room", "The College", "Eternal Domicile", "Throne Room", "Principal Bridge"],
+      "visits": [
+        {
+          "id": "brys-beddict/ch01-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "He waits with Rucket and Janath for the king.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "brys-beddict/ch01-corridor-to-the-command-centre",
+          "place": "The College",
+          "label": "Corridor to the Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Lostara and Faradan let Brys pass.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "brys-beddict/ch05-approach-to-the-throne-room",
+          "place": "Eternal Domicile",
+          "label": "The approach to the throne room",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Brys pauses outside the throne room.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "brys-beddict/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Brys follows the queen inside.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "brys-beddict/ch09-nearest-canal-bridge-to-the-river",
+          "place": "Principal Bridge",
+          "label": "The nearest canal bridge to the river",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Brys promises help against the Shivers.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Tavore",
+      "entity_id": "tavore",
+      "major": true,
+      "tint": "#2e4663",
+      "note": "Tavore gives Lostara the names of those required at the reading. She waits with Lostara for Tehol.",
+      "refs": [1, 3, 5],
+      "stops": ["The College", "Throne Room", "Eternal Domicile"],
+      "visits": [
+        {
+          "id": "tavore/ch01-grand-lecture-medix",
+          "place": "The College",
+          "label": "Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Tavore gives Lostara the names of those required at the reading.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "tavore/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Tavore approaches the two thrones with her officers.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "tavore/ch11-presence-chamber",
+          "place": "Eternal Domicile",
+          "label": "Presence chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "She waits with Lostara for Tehol.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Quick Ben",
+      "entity_id": "quick-ben",
+      "tint": "#393e6b",
+      "note": "Brys recognizes Quick Ben at the reading. Quick Ben waits for Bottle on the lit platform.",
+      "refs": [0, 3, 4],
+      "stops": ["The College", "Malazan Barracks", "The College", "Throne Room", "Cedance"],
+      "visits": [
+        {
+          "id": "quick-ben/ch03-grand-lecture-medix",
+          "place": "The College",
+          "label": "Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Brys recognizes Quick Ben at the reading.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "quick-ben/ch03-roof-where-quick-ben-watches",
+          "place": "Malazan Barracks",
+          "label": "The roof where Quick Ben watches",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "The High Mage studies the southern sky.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "quick-ben/ch05-briefing-chamber-2",
+          "place": "The College",
+          "label": "Malazan briefing chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Quick Ben arrives to face the officers.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "quick-ben/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "He steps up beside Tavore to speak to Tehol.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "quick-ben/ch07-cedance",
+          "place": "Cedance",
+          "label": "Cedance",
+          "locator": "Dust of Dreams, Ch. 7",
+          "note": "Quick Ben waits for Bottle on the lit platform.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/ch07" }
+        }
+      ]
+    },
+    {
+      "name": "Lostara Yil",
+      "entity_id": "lostara-yil",
+      "tint": "#82384c",
+      "note": "Faradan interrupts Lostara’s work on her knife. Lostara examines the trophies while waiting for Tehol.",
+      "refs": [1, 3, 5],
+      "stops": ["The College", "Throne Room", "Eternal Domicile"],
+      "visits": [
+        {
+          "id": "lostara-yil/ch01-lostaras-room-2",
+          "place": "The College",
+          "label": "Lostara’s room in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Faradan interrupts Lostara’s work on her knife.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "lostara-yil/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Lostara follows Tavore to the thrones.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "lostara-yil/ch11-presence-chamber",
+          "place": "Eternal Domicile",
+          "label": "Presence chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "Lostara examines the trophies while waiting for Tehol.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Sinn",
+      "entity_id": "sinn",
+      "tint": "#a33c1f",
+      "note": "Sinn considers how to pass the wasp nest. She leads him inside.",
+      "refs": [1, 0, 3],
+      "stops": ["Azath Grounds", "Azath Doorway", "Azath Tower", "The College", "Azath Grounds", "Azath Tower"],
+      "visits": [
+        {
+          "id": "sinn/ch01-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Sinn considers how to pass the wasp nest.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "sinn/ch01-azath-doorway",
+          "place": "Azath Doorway",
+          "label": "Azath doorway in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Sinn stops with him at the threshold.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "sinn/ch01-azath-3",
+          "place": "Azath Tower",
+          "label": "Azath Tower of Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "She ducks inside after Grub.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "sinn/ch03-grand-lecture-medix",
+          "place": "The College",
+          "label": "Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Fiddler’s first missile hurls Sinn against the wall.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "sinn/ch05-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "She returns to the grounds with Grub.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "sinn/ch05-azath-3",
+          "place": "Azath Tower",
+          "label": "Azath Tower of Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "She leads him inside.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Grub",
+      "entity_id": "grub",
+      "tint": "#3d6b80",
+      "note": "Grub warns Sinn about the wasps. Grub follows her into the tower.",
+      "refs": [1, 0, 3],
+      "stops": ["Azath Grounds", "Azath Doorway", "Azath Tower", "The College", "Azath Grounds", "Azath Tower"],
+      "visits": [
+        {
+          "id": "grub/ch01-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Grub warns Sinn about the wasps.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "grub/ch01-azath-doorway",
+          "place": "Azath Doorway",
+          "label": "Azath doorway in Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Grub pushes through the rotten door.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "grub/ch01-azath-3",
+          "place": "Azath Tower",
+          "label": "Azath Tower of Letheras",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "He disappears into the tower.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "grub/ch03-grand-lecture-medix",
+          "place": "The College",
+          "label": "Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "A card pins Grub against the wall during the reading.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "grub/ch05-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "He returns to the Azath hand in hand with Sinn.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "grub/ch05-azath-3",
+          "place": "Azath Tower",
+          "label": "Azath Tower of Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Grub follows her into the tower.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Stormy",
+      "entity_id": "stormy",
+      "tint": "#8f491f",
+      "note": "The crowd parts before Stormy. He follows the others towards headquarters.",
+      "refs": [1],
+      "stops": ["Fiddler’s Tavern", "Night Market Bridge", "The College"],
+      "visits": [
+        {
+          "id": "stormy/ch01-street-outside-the-tavern-2",
+          "place": "Fiddler’s Tavern",
+          "label": "Street outside Fiddler’s hiding place",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "The crowd parts before Stormy.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "stormy/ch01-bridge-landing-opposite-the-market",
+          "place": "Night Market Bridge",
+          "label": "Bridge landing opposite the market",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Stormy hangs on to Fiddler’s arm.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "stormy/ch01-street-leading-to-hq",
+          "place": "The College",
+          "label": "Street leading to Malazan headquarters",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "He follows the others towards headquarters.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        }
+      ]
+    },
+    {
+      "name": "Gesler",
+      "entity_id": "gesler",
+      "tint": "#783f22",
+      "note": "Gesler sends Stormy in after Fiddler. Gesler trails Fiddler to headquarters.",
+      "refs": [1],
+      "stops": ["Fiddler’s Tavern", "Night Market Bridge", "The College"],
+      "visits": [
+        {
+          "id": "gesler/ch01-street-outside-the-tavern-2",
+          "place": "Fiddler’s Tavern",
+          "label": "Street outside Fiddler’s hiding place",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Gesler sends Stormy in after Fiddler.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "gesler/ch01-bridge-landing-opposite-the-market",
+          "place": "Night Market Bridge",
+          "label": "Bridge landing opposite the market",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "The hunters close on Fiddler at the bridge.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "gesler/ch01-street-leading-to-hq",
+          "place": "The College",
+          "label": "Street leading to Malazan headquarters",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Gesler trails Fiddler to headquarters.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        }
+      ]
+    },
+    {
+      "name": "Deadsmell",
+      "entity_id": "deadsmell",
+      "tint": "#4b5e4b",
+      "note": "Deadsmell rents a room from which he can watch headquarters. Next day Deadsmell walks the grounds worrying about Hood.",
+      "refs": [0, 2],
+      "stops": ["Deadsmell’s Inn", "Azath Tower", "Azath Grounds"],
+      "visits": [
+        {
+          "id": "deadsmell/ch03-deadsmells-rented-room",
+          "place": "Deadsmell’s Inn",
+          "label": "Deadsmell’s rented room",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Deadsmell rents a room from which he can watch headquarters.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "deadsmell/ch09-azath-door-in-deadsmells-account",
+          "place": "Azath Tower",
+          "label": "Azath door in Deadsmell’s account",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "He follows the dogs by magic and lets them inside.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        },
+        {
+          "id": "deadsmell/ch09-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Next day Deadsmell walks the grounds worrying about Hood.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Hedge",
+      "entity_id": "hedge",
+      "tint": "#8c5124",
+      "note": "Brys remembers Hedge among the first invaders to enter the palace. Hedge creeps up on Quick Ben afterwards.",
+      "refs": [0],
+      "stops": ["Eternal Domicile", "The College", "Malazan Barracks"],
+      "visits": [
+        {
+          "id": "hedge/ch03-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Brys remembers Hedge among the first invaders to enter the palace.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "hedge/ch03-grand-lecture-medix",
+          "place": "The College",
+          "label": "Grand Lecture Medix",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Hedge attends the reading with Fiddler.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "hedge/ch03-roof-where-quick-ben-watches",
+          "place": "Malazan Barracks",
+          "label": "The roof where Quick Ben watches",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Hedge creeps up on Quick Ben afterwards.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        }
+      ]
+    },
+    {
+      "name": "Janath Anar",
+      "entity_id": "janath",
+      "tint": "#8c3f60",
+      "note": "Janath waits with Brys and Rucket. She stands beside the king while Bugg presents Tavore’s gift.",
+      "refs": [1, 3, 2, 5],
+      "stops": ["Throne Room", "Eternal Domicile", "Throne Room", "Eternal Domicile", "Throne Room", "Eternal Domicile"],
+      "visits": [
+        {
+          "id": "janath/ch01-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Janath waits with Brys and Rucket.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "janath/ch05-approach-to-the-throne-room",
+          "place": "Eternal Domicile",
+          "label": "The approach to the throne room",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Brys lingers by the guards as she goes in.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "janath/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "She pounds Tehol’s back during a coughing fit.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "janath/ch09-royal-dining-hall",
+          "place": "Eternal Domicile",
+          "label": "Royal dining hall in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Shurq and Janath quarrel at table.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        },
+        {
+          "id": "janath/ch11-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "Janath confides in Bugg after the audience.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        },
+        {
+          "id": "janath/ch11-presence-chamber",
+          "place": "Eternal Domicile",
+          "label": "Presence chamber in Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "She stands beside the king while Bugg presents Tavore’s gift.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Shurq Elalle",
+      "entity_id": "shurq-elalle",
+      "tint": "#7a2f63",
+      "note": "Shurq crosses the canal with Ublala towards a night market. She walks past the crowd to the gangplank.",
+      "refs": [0, 2, 5],
+      "stops": ["Night Market Bridge", "Eternal Domicile", "Letheras Harbour"],
+      "visits": [
+        {
+          "id": "shurq-elalle/ch03-canal-bridge",
+          "place": "Night Market Bridge",
+          "label": "Canal bridge by the night market",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Shurq crosses the canal with Ublala towards a night market.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "shurq-elalle/ch09-royal-dining-hall",
+          "place": "Eternal Domicile",
+          "label": "Royal dining hall in Letheras",
+          "locator": "Dust of Dreams, Ch. 9",
+          "note": "Shurq meets Felash at the king’s table.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch09" }
+        },
+        {
+          "id": "shurq-elalle/ch11-docks-2",
+          "place": "Letheras Harbour",
+          "label": "Docks of Letheras",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "She walks past the crowd to the gangplank.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Ublala Pung",
+      "entity_id": "ublala-pung",
+      "tint": "#a85c23",
+      "note": "They cross the bridge on the way to the night market. Arbat’s voice keeps Ublala from the ship.",
+      "refs": [0, 3, 5],
+      "stops": ["Night Market Bridge", "Throne Room", "Tarthenal Cemetery"],
+      "visits": [
+        {
+          "id": "ublala-pung/ch03-canal-bridge",
+          "place": "Night Market Bridge",
+          "label": "Canal bridge by the night market",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "They cross the bridge on the way to the night market.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch03" }
+        },
+        {
+          "id": "ublala-pung/ch05-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Ublala begs Brys to arrest him.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "ublala-pung/ch11-sinking-cemetery",
+          "place": "Tarthenal Cemetery",
+          "label": "The sinking cemetery",
+          "locator": "Dust of Dreams, Ch. 11",
+          "note": "Arbat’s voice keeps Ublala from the ship.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Tehol & Bugg’s Household",
+      "tint": "#7d2a20",
+      "note": "King Tehol, Chancellor Bugg, Queen Janath, and Brys Beddict govern from the Eternal Domicile while consulting the Bonehunters before the march east.",
+      "refs": [1, 2, 5, 3],
+      "stops": ["Eternal Domicile", "Throne Room", "Old Palace", "The College", "Eternal Domicile"],
+      "members": ["Tehol Beddict", "Bugg", "Janath Anar", "Brys Beddict"]
+    },
+    {
+      "name": "Fourteenth Army in Letheras",
+      "tint": "#264e6b",
+      "note": "Adjunct Tavore, Fiddler, Bottle, Quick Ben, Lostara Yil, Stormy, Gesler, Deadsmell, and Hedge gather at the College, barracks, and night markets for Fiddler’s reading.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": [
+        "Malazan Barracks", "Fiddler’s Tavern", "Night Market Bridge", "Deadsmell’s Inn", "Azath Grounds",
+        "The College", "Eternal Domicile"
+      ],
+      "members": ["Fiddler", "Bottle", "Tavore", "Quick Ben", "Lostara Yil", "Stormy", "Gesler", "Deadsmell", "Hedge"]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

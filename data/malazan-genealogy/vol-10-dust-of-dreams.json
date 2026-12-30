@@ -1,0 +1,102 @@
+{
+  "title": "Dust of Dreams",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 11"
+  ],
+  "routes": [
+    {
+      "name": "Sandalath’s children & Lether’s kings",
+      "major": false,
+      "tint": "#7a4718",
+      "note": "Sandalath Drukorlat’s surviving children Korlat and Orfantal alongside Tehol and Brys Beddict and the Errant’s meddling.",
+      "stops": [
+        "Sandalath Drukorlat", "Draconus", "Tehol Beddict", "Rhulad", "Vatha Urusander", "Brys Beddict", "Errant",
+        "Trull Sengar"
+      ],
+      "visits": [
+        {
+          "id": "dust-of-dreams/sandalath-drukorlat",
+          "place": "Sandalath Drukorlat",
+          "label": "A son proclaimed Knight",
+          "locator": "Dust of Dreams, Ch. 18",
+          "note": "Sandalath sends her son Orfantal for help when they find Gallan blinded. Orfantal tells Sukul that Sandalath is his mother. In her confusion Sandalath demands to see her son and proclaims him Knight of Darkness.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch18" }
+        },
+        {
+          "id": "dust-of-dreams/draconus",
+          "place": "Draconus",
+          "label": "Consort to Mother Dark",
+          "locator": "Dust of Dreams, Ch. 13; Dust of Dreams, Ch. 20",
+          "note": "Silchas Ruin recalls Draconus claiming the title of Consort. In the account of Kharkanas, Syntara says he refused the throne beside Mother Dark.",
+          "refs": [1, 2],
+          "told": { "from": "dust-of-dreams/ch13", "through": "dust-of-dreams/ch20" }
+        },
+        {
+          "id": "dust-of-dreams/tehol-beddict",
+          "place": "Tehol Beddict",
+          "label": "Tehol Beddict · Dust of Dreams",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Tehol rules Lether as King Tehol the Only.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "dust-of-dreams/rhulad",
+          "place": "Rhulad",
+          "label": "Rhulad · Dust of Dreams",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Quick Ben tells Tehol that Icarium, the champion meant to fight Emperor Rhulad, left a wound in Letheras.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/ch05" }
+        },
+        {
+          "id": "dust-of-dreams/urusander",
+          "place": "Vatha Urusander",
+          "label": "The fates of Light and Dark",
+          "locator": "Dust of Dreams, Ch. 18",
+          "note": "Yedan thinks Father Light bound his fate to Mother Dark’s and so had to abandon his own people when she turned away.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch18" }
+        },
+        {
+          "id": "dust-of-dreams/brys-beddict",
+          "place": "Brys Beddict",
+          "label": "The King’s Sword",
+          "locator": "Dust of Dreams, Ch. 1; Dust of Dreams, Ch. 3; Dust of Dreams, Ch. 11",
+          "note": "Brys Beddict serves his brother Tehol as King’s Sword and offers Tavore his help in that capacity.",
+          "refs": [3, 5, 6],
+          "told": { "from": "dust-of-dreams/ch01", "through": "dust-of-dreams/ch11" }
+        },
+        {
+          "id": "dust-of-dreams/errant",
+          "place": "Errant",
+          "label": "The god behind Trull’s murder",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Sirryn Kanar strikes the fatal blow. Bugg says the Errant invited the murder, and Seren holds the god responsible.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "dust-of-dreams/trull-sengar",
+          "place": "Trull Sengar",
+          "label": "A charge of complicity",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bugg holds the Errant responsible for encouraging Trull Sengar’s murder.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch01" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "unit": "book"
+}

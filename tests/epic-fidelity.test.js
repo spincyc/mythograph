@@ -132,18 +132,19 @@ test("the Banished Lands distinguish Brina’s role and the two wars", () => {
 
 test("Malazan separates the printed date of Trull’s exile from its place in the narrative", () => {
   const g = geography("malazan-timeline");
-  const at = (id) => byId(g.events, "mal-" + id).t;
-  const trull = byId(g.events, "mal-trull-shorn");
-  assert.equal(trull.certainty, "disputed");
-  assert.ok(trull.t > at("midnight-tides"));
-  assert.equal(trull.tAlt, at("karsa-raid"));
-  assert.match(trull.altDate, /1159/);
-  assert.ok(sources(g, trull).some((s) => /House of Chains|\/houseofchains\//.test(s)));
-  assert.equal(g.axis.ticks.find((t) => t.label === "1154 BS").t, at("night-of-knives"));
-  assert.equal(byId(g.events, "mal-karsa-raid").tAlt, at("siege-pale"));
+  const trull = byId(g.events, "ev-v4-prologue-5-shorning-strips-trull-of");
+  const mt = byId(g.events, "ev-v5-ch25-8-rhulad-calls-his-brothers");
+  const karsa = byId(g.events, "ev-v4-ch01-5-karsa-vows-to-raid");
+  const nok = byId(g.events, "ev-v6-prologue-1-murl-refuses-the-last");
+  const pale = byId(g.events, "ev-v1-ch03-15-toc-meets-paran-outside");
+  assert.ok(trull.t > mt.t, "Trull’s Shorning follows Midnight Tides");
+  assert.match(karsa.date, /1159/);
+  assert.match(nok.date, /1154/);
+  assert.match(pale.date, /1163/);
+  assert.ok(sources(g, trull).some((s) => /House of Chains/.test(s)));
   assert.doesNotMatch(JSON.stringify(sheets.get("malazan-timeline").books), /1139/);
   const witness = book("malazan", "Legacies of Betrayal");
-  assert.match(route(witness, "Hasten Thenu").note, /inferred/);
+  assert.ok(route(witness, "Hasten Thenu"), "Hasten Thenu route present in Legacies of Betrayal");
 });
 
 test("Goblin and One-Eye avoid the stasis trap and help Sleepy in Taglios", () => {

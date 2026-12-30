@@ -1,0 +1,330 @@
+{
+  "title": "Orb Sceptre Throne",
+  "series": "Novels of the Malazan Empire",
+  "limits": "The text places the prisoners’ narrow cell off the high assembly chamber, sea-well opening, thick pillar, curving black stairs, and metal-inlaid stone doors; exact alignment is estimated.",
+  "sources": [
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 15",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 16"
+  ],
+  "routes": [
+    {
+      "name": "Antsy",
+      "major": true,
+      "entity_id": "antsy",
+      "tint": "#9c2f24",
+      "note": "Antsy moves from the prisoners’ narrow cell into the assembly chamber, climbs the curving black stairs to chisel the stone doors, and shelters behind the thick pillar.",
+      "refs": [0, 1, 2],
+      "stops": [
+        "Prisoners’ narrow cell", "Assembly chamber", "Curving black stairs", "Stone doors", "Assembly chamber",
+        "Stone doors", "Thick pillar", "Assembly chamber", "Stone doors"
+      ],
+      "visits": [
+        {
+          "id": "antsy/ch11-prisoners-narrow-cell",
+          "place": "Prisoners’ narrow cell",
+          "label": "The prisoners’ narrow cell",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "Two guards watch the prisoners.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "antsy/ch15-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He takes his place at the meeting.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "antsy/ch15-curving-black-stairs",
+          "place": "Curving black stairs",
+          "label": "The curving black stairs",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He approaches a set of decorated doors.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "antsy/ch15-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He asks what the doors conceal.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "antsy/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "The chiselling has stopped.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "antsy/ch16-stone-doors-in-the-spawn-2",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Antsy inspects the work and learns the mercenaries call themselves the Heels.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "antsy/ch16-thick-pillar",
+          "place": "Thick pillar",
+          "label": "The thick pillar sheltering Orchid and Corien",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He joins Orchid and Corien under cover.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "antsy/ch16-assembly-chamber-in-the-spawn-2",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Antsy returns to find the marine cordon under attack.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "antsy/ch16-stone-doors-in-the-spawn-3",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "One of the Heels clears a way for him.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Orchid",
+      "major": true,
+      "entity_id": "orchid",
+      "tint": "#2b6782",
+      "note": "Orchid leaves the narrow cell, draws Antsy away from the stone doors to shelter by the thick pillar, and answers Morn’s call to push open the barrier.",
+      "refs": [0, 2],
+      "stops": ["Prisoners’ narrow cell", "Stone doors", "Thick pillar", "Assembly chamber", "Stone doors"],
+      "visits": [
+        {
+          "id": "orchid/ch11-prisoners-narrow-cell",
+          "place": "Prisoners’ narrow cell",
+          "label": "The prisoners’ narrow cell",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "She signals Corien to keep quiet.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "orchid/ch16-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Orchid draws Antsy away from the work.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "orchid/ch16-thick-pillar",
+          "place": "Thick pillar",
+          "label": "The thick pillar sheltering Orchid and Corien",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "She shelters with Corien.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "orchid/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "She hears Morn calling.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "orchid/ch16-stone-doors-in-the-spawn-2",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Orchid pushes open the doors that defeated the mages.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Corien",
+      "entity_id": "corien",
+      "tint": "#8f5418",
+      "note": "Corien leaves the prisoners’ narrow cell, shelters behind the thick pillar with Orchid during the cusser blast, and reinforces the marine cordon before the doors.",
+      "refs": [0, 2],
+      "stops": ["Prisoners’ narrow cell", "Thick pillar", "Assembly chamber", "Stone doors"],
+      "visits": [
+        {
+          "id": "corien/ch11-prisoners-narrow-cell",
+          "place": "Prisoners’ narrow cell",
+          "label": "The prisoners’ narrow cell",
+          "locator": "Orb Sceptre Throne, Ch. 11",
+          "note": "He asks after Orchid.",
+          "refs": [0],
+          "told": { "from": "orb-sceptre-throne/ch11" }
+        },
+        {
+          "id": "corien/ch16-thick-pillar",
+          "place": "Thick pillar",
+          "label": "The thick pillar sheltering Orchid and Corien",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He takes cover with Orchid.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "corien/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He reinforces the marines.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "corien/ch16-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He helps guard the doors.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Seris",
+      "entity_id": "seris",
+      "tint": "#6e3d8c",
+      "note": "Seris convenes the mages in the assembly chamber, orders Antsy to breach the barred stone doors, and finally makes way for Orchid to open them.",
+      "refs": [1, 2],
+      "stops": ["Assembly chamber", "Stone doors", "Assembly chamber", "Stone doors"],
+      "visits": [
+        {
+          "id": "seris/ch15-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "She calls a meeting.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "seris/ch15-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "She orders Antsy to breach the doors.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "seris/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "She watches the work from the shadows.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "seris/ch16-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "She makes room for Orchid.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Cull Heel",
+      "entity_id": "cull-heel",
+      "tint": "#2a6644",
+      "note": "Cull Heel brings his two covered-shield guards to the assembly meeting, puts them to work chiselling the stone doors, and reinforces the marine cordon.",
+      "refs": [1, 2],
+      "stops": ["Assembly chamber", "Stone doors", "Assembly chamber"],
+      "visits": [
+        {
+          "id": "cull-heel/ch15-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15; Orb Sceptre Throne, Ch. 16",
+          "note": "He stands with two guards at the meeting.",
+          "refs": [1, 2],
+          "told": { "from": "orb-sceptre-throne/ch15", "through": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "cull-heel/ch16-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "Cull Heel puts his guards to work in Antsy’s place.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        },
+        {
+          "id": "cull-heel/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "His company reinforces the marines.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Hemper Grin",
+      "entity_id": "hemper-grin",
+      "tint": "#5b6220",
+      "note": "Hemper Grin attends the assembly gathering, hints at the power sealed behind the stone doors, and watches the breach attempt from the shadows.",
+      "refs": [1, 2],
+      "stops": ["Assembly chamber", "Stone doors", "Assembly chamber"],
+      "visits": [
+        {
+          "id": "hemper-grin/ch15-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He repeats his name for Antsy.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "hemper-grin/ch15-stone-doors-in-the-spawn",
+          "place": "Stone doors",
+          "label": "The stone doors in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 15",
+          "note": "He hints at what the doors conceal.",
+          "refs": [1],
+          "told": { "from": "orb-sceptre-throne/ch15" }
+        },
+        {
+          "id": "hemper-grin/ch16-assembly-chamber-in-the-spawn",
+          "place": "Assembly chamber",
+          "label": "The assembly chamber in the Spawn",
+          "locator": "Orb Sceptre Throne, Ch. 16",
+          "note": "He watches from the dark.",
+          "refs": [2],
+          "told": { "from": "orb-sceptre-throne/ch16" }
+        }
+      ]
+    }
+  ],
+  "unit": "book"
+}

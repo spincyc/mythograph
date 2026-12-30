@@ -1,1143 +1,1568 @@
 {
   "chart": "diagram",
-  "archetype": "cosmology",
-  "preferDark": true,
-  "kicker": "WARRENS, ELDER HOLDS & DECK OF DRAGONS · WORLD ERA",
-  "subtitle": "K’rul’s Blood, Elder Holds & the Deck",
+  "archetype": "board",
+  "subtitle": "Elder Holds, Warrens, Human Paths & Azath",
+  "cartouche": [700, 99],
+  "note": "Arranges the magical realms and powers attested across the Malazan books: primordial Azathanai law and the Vitr, the Letherii Elder Holds and Tiles, the Elder Warrens and their shattered realms, K’rul’s mortal paths, and the counter-forces of the Azath Houses, the Deck of Dragons, Soletaken paths, Chaos, and Otataral negation.",
   "sources": [
-    "Steven Erikson, Gardens of the Moon (Tor), Glossary",
-    "Steven Erikson, Memories of Ice (Tor), Ch. 7 & Glossary",
-    "Steven Erikson, House of Chains (Tor), Ch. 9–10, 25 & Glossary",
-    "Steven Erikson, Midnight Tides (Tor), Ch. 6–7 & Glossary",
-    "Steven Erikson, The Bonehunters (Tor), Ch. 2, 22 & Glossary",
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 23–24",
-    "Steven Erikson, Dust of Dreams (Tor), Ch. 3, 5 & 18",
-    "Steven Erikson, The Crippled God (Tor), Ch. 8",
-    "Ian C. Esslemont, Night of Knives (Tor), Glossary",
-    "Ian C. Esslemont, Return of the Crimson Guard (Tor), Glossary",
-    "Steven Erikson, No Life Forsaken (Tor), Ch. 11–12"
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 17",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 5",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), EPILOGUE",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 3",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Glossary",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), DRAMATIS PERSONAE",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 18",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 2",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 25",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Glossary",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), GLOSSARY",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 8",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 16"
   ],
-  "note": "Maps the concentric realms of K’rul’s Warrens (from the Outer Abyss of Chaos through Starvald Demelain and the Seven Elder Realms to fourteen mortal Paths, shattered Emurlahn shards, Letherii Elder Holds, and Icarium’s New Warrens) alongside the Deck of Dragons High House seat shifts across the Malazan World Era (Book of the Fallen, Empire, and Witness, 1154–1182 BS).",
-  "stops": [
+  "spec": [
+    { "mark": "band", "box": [64, 32, 432, 128], "tint": "ink", "line": "solid", "weight": 0.9 },
     {
-      "name": "K’rul’s Blood",
-      "at": [324, 444],
-      "major": true,
-      "note": "Arterial heart of the Azathanai Maker of Paths through which mortal Warrens flow (Memories of Ice, Ch. 7)."
+      "mark": "band",
+      "id": "stratum-primordial",
+      "box": [904, 32, 432, 128],
+      "label": "Primordial law and Vitr",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.05,
+      "size": 13.5,
+      "tint": "gold",
+      "means": "hold"
     },
     {
-      "name": "Starvald Demelain",
-      "at": [324, 376],
-      "major": true,
-      "note": "The First Warren and primordial realm of the Eleint dragons who shape K’rul’s blood (The Bonehunters, Ch. 2)."
+      "mark": "band",
+      "id": "stratum-holds",
+      "box": [28, 186, 266, 308],
+      "label": "Elder Holds and Tiles",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.15,
+      "size": 14,
+      "tint": "gold",
+      "means": "hold"
     },
     {
-      "name": "Kurald Emurlahn",
-      "at": [368, 326],
-      "major": true,
-      "note": "Shattered Elder Warren of Shadow split into Meanas, Drift Avalii, and The Nascent."
+      "mark": "band",
+      "id": "stratum-elder",
+      "box": [308, 186, 1064, 308],
+      "label": "Elder Warrens and shattered realms",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.15,
+      "size": 14,
+      "tint": "violet",
+      "means": "elder"
     },
     {
-      "name": "Kurald Galain",
-      "at": [242, 344],
-      "major": true,
-      "note": "Elder Warren of Darkness ruled by Mother Dark and the Tiste Andii."
+      "mark": "band",
+      "id": "stratum-order",
+      "box": [28, 522, 546, 174],
+      "label": "Azath and order",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.15,
+      "size": 14,
+      "tint": "blue",
+      "means": "order"
     },
     {
-      "name": "Kurald Thyrllan",
-      "at": [448, 412],
-      "major": true,
-      "note": "Elder Warren of Light home to Father Light and the Tiste Liosan."
+      "mark": "band",
+      "id": "stratum-negation",
+      "box": [28, 712, 546, 188],
+      "label": "Chaos and Otataral negation",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.15,
+      "size": 14,
+      "tint": "red",
+      "means": "negation"
     },
     {
-      "name": "Omtose Phellack",
-      "at": [336, 570],
-      "major": true,
-      "note": "Elder Warren of Ice shaped by the Jaghut."
+      "mark": "band",
+      "id": "stratum-human",
+      "box": [590, 522, 782, 378],
+      "label": "K’rul’s human paths",
+      "side": "top",
+      "anchor": "start",
+      "line": "solid",
+      "weight": 1.15,
+      "size": 14,
+      "tint": "teal",
+      "means": "human"
+    },
+    { "mark": "rule", "points": [[604,663], [1358,663]], "tint": "ink", "line": "dotted", "weight": 0.9 },
+    { "mark": "rule", "points": [[604,775], [1358,775]], "tint": "ink", "line": "dotted", "weight": 0.9 },
+    {
+      "mark": "shape",
+      "path": "M1315.5 41L1316.5 41L1316.5 57L1315.5 57Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
     },
     {
-      "name": "Imperial Warren",
-      "at": [110, 410],
-      "major": true,
-      "note": "Kallor’s scorched Jacuruku excised into K’rul’s blood (Memories of Ice, Prologue)."
+      "mark": "shape",
+      "path": "M1312 58.6L1313.6 57L1318.4 57L1320 58.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
     },
     {
-      "name": "High House Dark",
-      "at": [690, 214],
-      "major": true,
-      "note": "High House Dark — Mother Dark, Anomander Rake, and Quick Ben (Magus of Dark, Dust of Dreams Ch. 3)."
+      "mark": "shape",
+      "path": "M1307.6 42.8C1310.4 42.4 1313.2 41.6 1316 41.6C1318.8 41.6 1321.6 42.4 1324.4 42.8L1324.4 43.6C1321.6 43.3 1318.8 42.6 1316 42.6C1313.2 42.6 1310.4 43.3 1307.6 43.6L1307.6 42.8Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
     },
     {
-      "name": "High House Shadow",
-      "at": [690, 296],
-      "major": true,
-      "note": "High House Shadow — Ammanas (Shadowthrone), Cotillion (The Rope), and Trull Sengar."
+      "mark": "shape",
+      "path": "M1317.1 40.6C1317.1 40.9 1316.9 41.2 1316.8 41.4C1316.6 41.5 1316.3 41.7 1316 41.7C1315.7 41.7 1315.4 41.5 1315.2 41.4C1315.1 41.2 1314.9 40.9 1314.9 40.6C1314.9 40.3 1315.1 40 1315.2 39.8C1315.4 39.7 1315.7 39.5 1316 39.5C1316.3 39.5 1316.6 39.7 1316.8 39.8C1316.9 40 1317.1 40.3 1317.1 40.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
     },
     {
-      "name": "High House Death",
-      "at": [690, 542],
-      "major": true,
-      "note": "High House Death — Hood abdicates; Iskar Jarak (Whiskeyjack) stands as Guardian of the Dead."
+      "mark": "shape",
+      "path": "M1309 43.1L1307.8 46.6L1306.2 50.9L1306.6 51.1L1308.1 46.8L1309.4 43.3ZM1309 43.3L1310.3 46.8L1311.8 51.1L1312.2 50.9L1310.6 46.6L1309.4 43.1Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 3
     },
     {
-      "name": "High House War",
-      "at": [690, 624],
-      "major": true,
-      "note": "High House War — Fener falls; Togg, Fanderay, Treach/Trake (Mortal Sword: Gruntle), and the 14th Army."
+      "mark": "shape",
+      "path": "M1306 51L1312.4 51C1311.9 51.6 1311.6 52.4 1311 52.8C1310.5 53.1 1309.8 53.2 1309.2 53.2C1308.6 53.2 1307.9 53.1 1307.4 52.8C1306.8 52.4 1306.5 51.6 1306 51Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
     },
     {
-      "name": "High House Chains",
-      "at": [690, 706],
-      "major": true,
-      "note": "High House Chains — sanctioned by Ganoes Paran; Rhulad then Skinner hold King, Bidithal claimed Magi (House of Chains, Ch. 25)."
+      "mark": "shape",
+      "path": "M1309.2 51.2L1312.4 51C1311.9 51.6 1311.6 52.4 1311 52.8C1310.5 53.1 1309.8 53.1 1309.2 53.2L1309.2 51.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
     },
     {
-      "name": "Master of the Deck",
-      "at": [696, 814],
-      "major": true,
-      "note": "Ganoes Paran, Unaligned Arbiter who sanctions High House Chains."
-    }
-  ],
-  "spec": {
-    "split": 0.445,
-    "meta": {
-      "plateCode": "WARRENS, ELDER HOLDS & DECK OF DRAGONS · WORLD ERA",
-      "title": "THE WARRENS OF K’RUL & DECK OF DRAGONS",
-      "subtitle": "K’rul’s Blood, Elder Holds & the Deck",
-      "footerLeft": "Sources: Erikson & Esslemont · Book of the Fallen, Empire & Witness Glossaries"
+      "mark": "shape",
+      "path": "M1322.6 43.1L1321.4 46.6L1319.8 50.9L1320.2 51.1L1321.7 46.8L1323 43.3ZM1322.6 43.3L1323.9 46.8L1325.4 51.1L1325.8 50.9L1324.2 46.6L1323 43.1Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 3
     },
-    "metaRows": [
-      { "label": "SPAN", "value": "Malazan World Era · Fallen, Empire & Witness (1154–1182 BS)" },
-      { "label": "REALMS", "value": "Chaos · Starvald · Elder Holds · K’rul’s Blood · New Warrens" },
-      { "label": "HOUSES", "value": "7 High Houses · 7 Role Columns · 7 Unaligned Cards" }
-    ],
-    "astrolabe": {
-      "panelTitle": "I. REALMS OF K’RUL’S BLOOD",
-      "panelSubtitle": "Concentric Paths · Chaos, Elder Realms & Mortal Warrens",
-      "nodeRadiusFrac": 0.785,
-      "boundary": {
-        "rInFrac": 0.94,
-        "rOutFrac": 1,
-        "topLabel": "CHAOS  ·  THE OUTER ABYSS",
-        "bottomLabel": "ENTROPY  &  THE UNSHAPED VOID",
-        "color": "#c94957",
-        "flecks": true,
-        "note": "Unbounded primordial flux surrounding every realm and bleeding through riven warren gates."
-      },
-      "core": {
-        "id": "krul-core",
-        "title": ["K’RUL’S", "BLOOD"],
-        "subtitle": "Maker of Paths",
-        "rFrac": 0.162,
-        "color": "#e06370",
-        "style": "heart",
-        "badges": ["Azathanai Elder God", "Arterial Core"],
-        "note": "K’rul opened his own veins to order Chaos into navigable Warrens, tempering raw Elder Holds for mortal mages (Memories of Ice, Ch. 7)."
-      },
-      "cornerNotes": [
+    {
+      "mark": "shape",
+      "path": "M1319.6 51L1326 51C1325.5 51.6 1325.2 52.4 1324.6 52.8C1324.1 53.1 1323.4 53.2 1322.8 53.2C1322.2 53.2 1321.5 53.1 1321 52.8C1320.4 52.4 1320.1 51.6 1319.6 51Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1322.8 51.2L1326 51C1325.5 51.6 1325.2 52.4 1324.6 52.8C1324.1 53.1 1323.4 53.1 1322.8 53.2L1322.8 51.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M1310.2 50C1310.2 50.2 1310.1 50.5 1309.9 50.7C1309.7 50.9 1309.4 51 1309.2 51C1309 51 1308.7 50.9 1308.5 50.7C1308.3 50.5 1308.2 50.2 1308.2 50C1308.2 49.8 1308.3 49.5 1308.5 49.3C1308.7 49.1 1309 49 1309.2 49C1309.4 49 1309.7 49.1 1309.9 49.3C1310.1 49.5 1310.2 49.8 1310.2 50ZM1322 50.8L1322.2 48.6L1323.6 48.6L1323.8 50.8L1322 50.8Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M275.6 199.7C276.3 198.9 277.1 198.1 277.6 197.2C278.1 196.3 278.8 195.2 278.8 194.2C278.8 193.2 278.1 192.2 277.7 191.2L277.5 191.2C277.7 192.2 278.1 193.2 278 194.2C277.9 195.1 277.3 196 276.8 196.8C276.3 197.6 275.5 198.3 274.8 199.1L275.6 199.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M277.5 197C278.5 196.7 279.9 196.7 280.6 196.1C281.3 195.4 281.3 194.1 281.7 193L281.5 193C281.1 193.8 280.9 195 280.2 195.5C279.5 196.1 278.3 196 277.3 196.2L277.5 197Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M276.6 198.2C276.5 197.4 276.6 196.5 276.3 195.7C276.1 195.1 275.5 194.7 275.1 194.1L274.9 194.3C275.2 194.8 275.6 195.3 275.7 195.9C275.9 196.6 275.8 197.4 275.8 198.2L276.6 198.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M276 201L279.6 199.8L280.4 201.4L276.8 202.8L276 201Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M273.2 199.1C272.5 198.3 271.7 197.6 271.2 196.8C270.7 196 270.1 195.1 270 194.2C269.9 193.2 270.3 192.2 270.5 191.2L270.3 191.2C269.9 192.2 269.2 193.2 269.2 194.2C269.2 195.2 269.9 196.3 270.4 197.2C270.9 198.1 271.7 198.9 272.4 199.7L273.2 199.1Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M270.7 196.2C269.7 196 268.5 196.1 267.8 195.5C267.1 195 266.9 193.8 266.5 193L266.3 193C266.7 194.1 266.7 195.4 267.4 196.1C268.1 196.7 269.5 196.7 270.5 197L270.7 196.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M272.2 198.2C272.2 197.4 272.1 196.6 272.3 195.9C272.4 195.3 272.8 194.8 273.1 194.3L272.9 194.1C272.5 194.7 271.9 195.1 271.7 195.7C271.4 196.5 271.5 197.4 271.4 198.2L272.2 198.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M272 201L268.4 199.8L267.6 201.4L271.2 202.8L272 201Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M271.8 199L276.2 199C276.5 200.1 277.1 201.1 277 202.2C276.9 203.5 276.1 204.8 275.8 206.2C275.6 207.2 276 208.5 275.6 209.4C275.4 210 274.5 210.3 274 210.8C273.5 210.3 272.6 210 272.4 209.4C272 208.5 272.4 207.2 272.2 206.2C271.9 204.8 271.1 203.5 271 202.2C270.9 201.1 271.5 200.1 271.8 199Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M274.6 199L276.2 199C276.5 200.1 277.1 201.1 277 202.2C276.9 203.5 276.1 204.8 275.8 206.2C275.6 207.2 276 208.5 275.6 209.4C275.4 210 274.5 210.3 274 210.8C274.3 209.1 274.7 207.5 274.8 205.8C274.9 203.5 274.7 201.3 274.6 199Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M272.6 208.8L275.4 208.8C275.2 209.3 275.1 210 274.8 210.4C274.6 210.6 274.3 210.7 274 210.7C273.7 210.7 273.4 210.6 273.2 210.4C272.9 210 272.8 209.3 272.6 208.8ZM272.7 202.6C272.7 202.8 272.6 203 272.5 203.1C272.4 203.2 272.2 203.2 272.1 203.2C272 203.1 271.8 203 271.8 202.9C271.7 202.7 271.7 202.5 271.8 202.3C271.8 202.2 272 202.1 272.1 202C272.2 202 272.4 202 272.5 202.1C272.6 202.2 272.7 202.4 272.7 202.6ZM276.3 202.6C276.3 202.8 276.2 203 276.1 203.1C276 203.2 275.8 203.2 275.7 203.2C275.6 203.1 275.4 203 275.4 202.9C275.3 202.7 275.3 202.5 275.4 202.3C275.4 202.2 275.6 202.1 275.7 202C275.8 202 276 202 276.1 202.1C276.2 202.2 276.3 202.4 276.3 202.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1341 195.3C1342.5 194.7 1343.9 193.5 1345.4 193.5C1346.9 193.5 1348.6 194.4 1349.8 195.3C1350.5 195.8 1350.7 197 1351.1 197.9C1349.8 197.6 1348.5 197.4 1347.2 197C1345.1 196.5 1343.1 195.9 1341 195.3Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1347.2 211.6C1346.4 209.9 1345.3 208.4 1345 206.7C1344.7 205.2 1344.9 203.3 1345.4 201.9C1345.9 200.6 1347 199.3 1348 198.4C1349.2 197.3 1350.6 196.1 1352 195.7C1352.8 195.5 1353.8 196.3 1354.6 196.6C1356 197.1 1357.2 198.1 1358.6 198.4C1359.3 198.5 1360.2 197.7 1360.8 197.9C1361.6 198.2 1362.5 199 1362.8 199.7C1363 200.3 1362.6 201.1 1362.6 201.9C1361.2 202.1 1359.9 202.4 1358.6 202.5C1357.4 202.7 1356 202.3 1355.1 202.8C1354.2 203.2 1353.4 204.4 1353.3 205.4C1353.1 207.3 1353.9 209.5 1354.2 211.6L1347.2 211.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1347.2 211.6C1346.4 209.9 1345.3 208.4 1345 206.7C1344.7 205.3 1344.8 203.5 1345.4 202.3C1345.7 201.6 1346.8 201 1347.6 201C1348.6 201 1349.6 202 1350.7 202.3C1351.8 202.6 1353 202.6 1354.2 202.8C1353.9 203.6 1353.3 204.5 1353.3 205.4C1353.3 207.4 1353.9 209.5 1354.2 211.6L1347.2 211.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M1353.3 204.1C1354.8 204.4 1356.2 205.1 1357.7 205.2C1358.9 205.2 1360.1 204.7 1361.2 204.5C1360.9 205.1 1360.9 206 1360.4 206.3C1359.3 206.9 1357.7 207.2 1356.4 207.2C1355.2 207.2 1354.1 206.6 1352.9 206.3L1353.3 204.1Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1354.6 203C1356.8 202.4 1359.3 202.4 1361.7 202.1L1360.8 204.5C1359.6 204.7 1358.4 205 1357.3 205C1356.1 204.9 1354.9 204.4 1353.8 204.1C1354.1 203.7 1354.2 203.1 1354.6 203Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1356.2 202.4L1356.8 204.1L1357.5 202.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1357.7 202.4L1358.4 204.1L1359 202.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1359.3 202.4L1359.9 204.1L1360.6 202.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1360.8 202.4L1361.5 204.1L1362.1 202.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1347.2 199.2C1345.9 199.6 1344.3 199.7 1343.2 199.2C1342.4 198.9 1342 197.8 1341.4 197C1342.8 196.9 1344.1 196.6 1345.4 196.6C1347 196.6 1348.6 197 1350.2 197.3C1349.2 197.9 1348.3 198.9 1347.2 199.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1354.4 198.4L1356.4 198.1L1357.3 199.7C1356.6 199.7 1355.8 199.9 1355.3 199.7C1354.9 199.5 1354.7 198.8 1354.4 198.4Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1356.4 199C1356.4 199.1 1356.4 199.3 1356.3 199.4C1356.2 199.5 1356 199.5 1355.9 199.5C1355.7 199.5 1355.6 199.3 1355.5 199.2C1355.5 199.1 1355.5 198.9 1355.5 198.8C1355.6 198.7 1355.7 198.6 1355.9 198.5C1356 198.5 1356.2 198.6 1356.3 198.6C1356.4 198.7 1356.4 198.9 1356.4 199Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1353.8 197.7L1354.2 197.7L1354.8 197.6L1355.4 197.5L1355.9 197.6L1356.3 197.8L1356.8 198.1L1357.3 198.5L1357.8 198.8L1358.2 199L1358.2 199L1358 198.6L1357.6 198.2L1357.1 197.7L1356.6 197.2L1356 196.9L1355.3 196.9L1354.7 197.1L1354.1 197.4L1353.8 197.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1361.9 199.5C1361.8 199.6 1361.8 199.7 1361.7 199.7C1361.6 199.8 1361.5 199.8 1361.4 199.8C1361.3 199.8 1361.1 199.7 1361.1 199.6C1361 199.5 1361 199.4 1361.1 199.3C1361.1 199.2 1361.3 199.1 1361.4 199.1C1361.5 199.1 1361.6 199.1 1361.7 199.2C1361.8 199.2 1361.8 199.4 1361.9 199.5Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1345.4 201.4L1341.9 202.1L1345.2 203.9Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1345.3 203.9L1342.3 204.7L1345.5 206.3Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1345.1 206.3L1342.8 207.4L1345.8 208.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1345 208.7L1343.2 210L1346.1 211.1Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1350.7 203.2L1348 205L1349.8 205.8L1348.9 208C1349.8 207.5 1350.8 207.1 1351.6 206.5C1352.1 206.1 1352.4 205.5 1352.9 205L1350.7 203.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M550.2 530.7L557.8 530.7L558.6 544.7L549.4 544.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M554.8 530.7L557.8 530.7L558.6 544.7L555.1 544.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M548.9 526.9L550.8 526.9L550.8 528.2L553.1 528.2L553.1 526.9L555 526.9L555 528.2L557.2 528.2L557.2 526.9L559.1 526.9L558.8 530.7L549.3 530.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M555.1 528.2L557.2 528.2L557.2 526.9L559.1 526.9L558.8 530.7L555.1 530.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M552.7 544.7C552.7 543.7 552.4 542.6 552.7 541.7C552.8 541.1 553.6 540.7 554 540.2C554.4 540.7 555.2 541.1 555.3 541.7C555.6 542.6 555.3 543.7 555.3 544.7L552.7 544.7ZM553.2 535.2C553.2 534.6 553.1 533.9 553.2 533.3C553.3 533 553.7 532.8 554 532.6C554.3 532.8 554.7 533 554.8 533.3C554.9 533.9 554.8 534.6 554.8 535.2L553.2 535.2Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M544 735C546.4 732.3 549 729.8 551.2 727C552.8 724.9 553.4 721.8 555.2 720.2C556.3 719.2 558.4 719.4 560 719C560.8 720.1 562.2 721 562.4 722.2C562.6 723.7 562.2 725.9 561.2 727C559.8 728.4 557.2 728.9 555.2 729.8C551.5 731.5 547.7 733.3 544 735Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M544.8 734.6C547.3 732.7 549.9 730.9 552.4 729C553.7 728 554.6 726.1 556 725.8C557.5 725.4 559.5 726.6 561.2 727C559.2 727.9 557.2 728.9 555.2 729.8C551.7 731.4 548.3 733 544.8 734.6Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M558.8 718.2L559.5 721.3L562.2 719.6L560.5 722.3L563.6 723L560.5 723.7L562.2 726.4L559.5 724.7L558.8 727.8L558.1 724.7L555.4 726.4L557.1 723.7L554 723L557.1 722.3L555.4 719.6L558.1 721.3Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M559.8 723C559.8 723.2 559.7 723.5 559.5 723.7C559.3 723.9 559 724 558.8 724C558.6 724 558.3 723.9 558.1 723.7C557.9 723.5 557.8 723.2 557.8 723C557.8 722.8 557.9 722.5 558.1 722.3C558.3 722.1 558.6 722 558.8 722C559 722 559.3 722.1 559.5 722.3C559.7 722.5 559.8 722.8 559.8 723Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1352 548.7C1350.1 548.4 1347.6 547.9 1346.3 546.6C1345.3 545.7 1344.8 543.4 1345.2 542.1C1345.7 540.1 1348.2 538.6 1348.8 536.7C1349.3 535.3 1348.1 533.4 1348.7 532.1C1349.6 530.5 1351.8 529.4 1353.3 528C1353.6 529.9 1353.5 532 1354.2 533.8C1354.9 535.7 1357 537.2 1357.7 539.2C1358.4 540.8 1358.7 542.9 1358.3 544.5C1358 545.8 1356.7 547.1 1355.5 547.9C1354.6 548.5 1353.2 548.8 1352 548.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "solid",
+      "weight": 1.1
+    },
+    {
+      "mark": "shape",
+      "path": "M1352.7 548.7C1351.3 548.5 1349.5 548.1 1348.6 547.1C1347.9 546.4 1347.6 544.8 1347.8 543.8C1348.2 542.3 1350 541.2 1350.5 539.7C1350.8 538.7 1349.9 537.3 1350.4 536.4C1351 535.1 1352.6 534.3 1353.8 533.3C1353.9 534.7 1353.8 536.3 1354.3 537.6C1354.8 539 1356.2 540.2 1356.7 541.6C1357.2 542.8 1357.4 544.4 1357.1 545.6C1356.9 546.5 1356 547.5 1355.2 548.1C1354.5 548.5 1353.5 548.8 1352.7 548.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 1
+    },
+    {
+      "mark": "shape",
+      "path": "M1352.2 548.7C1351.5 548.6 1350.5 548.3 1350 547.8C1349.6 547.4 1349.4 546.5 1349.6 545.9C1349.8 545 1350.8 544.4 1351 543.6C1351.2 543 1350.8 542.2 1351 541.6C1351.4 540.9 1352.3 540.5 1352.9 539.9C1353 540.7 1352.9 541.6 1353.1 542.3C1353.4 543.2 1354.2 543.8 1354.4 544.6C1354.7 545.3 1354.8 546.2 1354.6 546.9C1354.5 547.5 1354 548 1353.6 548.3C1353.2 548.6 1352.7 548.7 1352.2 548.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "shape",
+      "path": "M1347.2 544.7L1347.3 544.1L1347.4 543.3L1347.5 542.3L1347.6 541.3L1347.9 540.4L1348.2 539.5L1348.7 538.5L1349.1 537.4L1349.6 536.6L1349.8 535.9L1349.8 535.9L1349.4 536.5L1348.8 537.3L1348.3 538.2L1347.7 539.3L1347.3 540.2L1347.1 541.2L1347 542.3L1347 543.3L1347.1 544.1L1347.2 544.7ZM1357.5 544.7L1357.6 544.2L1357.7 543.4L1357.8 542.5L1357.7 541.6L1357.5 540.7L1357.2 539.9L1356.6 539L1356 538.3L1355.5 537.7L1355.1 537.2L1355.1 537.2L1355.3 537.8L1355.8 538.5L1356.3 539.3L1356.7 540.1L1357 540.8L1357.2 541.6L1357.3 542.5L1357.3 543.4L1357.4 544.2L1357.5 544.7Z",
+      "fill": "ink",
+      "tint": "ink",
+      "line": "none",
+      "weight": 2
+    },
+    {
+      "mark": "key",
+      "at": [76, 41],
+      "title": "Strata and attested ties",
+      "columns": 2,
+      "width": 208,
+      "size": 12.6,
+      "items": [
+        { "text": "Elder Holds and primordial law", "tint": "gold", "means": "hold" },
+        { "text": "Elder Warrens and shards", "tint": "violet", "means": "elder" },
+        { "text": "K’rul’s human paths", "tint": "teal", "means": "human" },
+        { "text": "Azath, Deck and Soletaken", "tint": "blue", "means": "order" },
+        { "text": "Chaos and Otataral negation", "tint": "red", "means": "negation" },
+        { "text": "Human path row divider", "tint": "ink", "line": "dotted" },
+        { "text": "Source, branch or enclosure", "tint": "teal", "line": "solid", "arrow": true, "means": "branch" },
         {
-          "corner": "tl",
-          "title": "LETHER ELDER HOLDS",
-          "color": "#9ec2dc",
-          "lines": ["Tiles of the Holds (Letheras):", "Empty · Ice · Dragon · Beast · Azath"]
-        },
-        {
-          "corner": "tr",
-          "title": "SHATTERED CROWN",
-          "color": "#52d4cc",
-          "icon": "shard",
-          "lines": ["Emurlahn riven into shards:", "Meanas · Avalii · Nascent"]
-        },
-        {
-          "corner": "bl",
-          "title": "SEALED REALMS",
-          "color": "#d6c8a8",
-          "lines": ["Forkrul Assail & K’Chain", "stand outside mortal paths"]
-        },
-        {
-          "corner": "br",
-          "title": "AZATH & NEW WARRENS",
-          "color": "#e4bf74",
-          "icon": "diamond",
-          "lines": ["4 Azath Seals · Icarium’s New", "Warrens reshape the Deck"]
-        }
-      ],
-      "rings": [
-        {
-          "id": "starvald-demelain",
-          "rInFrac": 0.204,
-          "rOutFrac": 0.292,
-          "topLabel": "STARVALD DEMELAIN",
-          "bottomLabel": "FIRST WARREN · ELEINT DRAGONS",
-          "color": "#d8a8ff",
-          "badges": ["First Warren", "Eleint"],
-          "note": "Starvald Demelain, primordial realm of the Eleint dragons who serve as Shapers of K’rul’s Blood (The Bonehunters, Ch. 2)."
-        },
-        {
-          "id": "elder-holds",
-          "label": "Elder Hold",
-          "rInFrac": 0.348,
-          "rOutFrac": 0.582,
-          "sectors": [
-            {
-              "id": "kurald-galain",
-              "name": "KURALD GALAIN",
-              "aspect": "Darkness · Andii",
-              "a0": 209,
-              "a1": 249,
-              "color": "#a584eb",
-              "note": "Primordial Elder Warren of Darkness, native realm of Mother Dark and the Tiste Andii; feeds human Rashan.",
-              "relatedIds": ["rashan", "dark"]
-            },
-            {
-              "id": "kurald-emurlahn",
-              "name": "KURALD EMURLAHN",
-              "aspect": "Shattered Shadow · Edur",
-              "a0": 254,
-              "a1": 324,
-              "color": "#52d4cc",
-              "shattered": true,
-              "note": "Elder Warren of Shadow torn apart in ancient betrayal; its fragments survive as Meanas, Drift Avalii, and the flooded Nascent.",
-              "relatedIds": ["meanas", "drift-avalii", "nascent", "shadow"]
-            },
-            {
-              "id": "kurald-thyrllan",
-              "name": "KURALD THYRLLAN",
-              "aspect": "Light · Liosan",
-              "a0": 329,
-              "a1": 376,
-              "color": "#f2c45a",
-              "note": "Elder Warren of Light, homeland of Father Light and the Tiste Liosan; mirrored by the human Path of Light, Thyr.",
-              "relatedIds": ["thyr", "light"]
-            },
-            {
-              "id": "tellann",
-              "name": "TELLANN",
-              "aspect": "Fire · Imass",
-              "a0": 21,
-              "a1": 57,
-              "color": "#e87a58",
-              "note": "Elder Warren of Fire bound to the Imass Vow of Tellann; gives rise to the human Warren of High Telas.",
-              "relatedIds": ["high-telas"]
-            },
-            {
-              "id": "omtose-phellack",
-              "name": "OMTOSE PHELLACK",
-              "aspect": "Ice · Jaghut",
-              "a0": 63,
-              "a1": 112,
-              "color": "#9ec2dc",
-              "note": "Elder Warren of Ice wielded by the solitary Jaghut to halt decay; bears ancient Jaghut kinship to Hood’s Path.",
-              "relatedIds": ["hoods-path", "death"]
-            },
-            {
-              "id": "ahkrast-korvalain",
-              "name": "AHKRAST KORVALAIN",
-              "nameLines": ["AHKRAST", "KORVALAIN"],
-              "aspect": "Law · Forkrul Assail",
-              "a0": 117,
-              "a1": 163,
-              "color": "#d6c8a8",
-              "insulated": true,
-              "note": "Sealed Elder Warren of Law and adjudication wielded by the Forkrul Assail (Dust of Dreams, Ch. 5); insulated from human paths."
-            },
-            {
-              "id": "kaschan",
-              "name": "KASCHAN",
-              "aspect": "Gravity · K’Chain",
-              "a0": 168,
-              "a1": 204,
-              "color": "#c99a74",
-              "insulated": true,
-              "note": "Sealed Elder Warren of Gravity and sorcerous resonance employed by K’Chain Che’Malle Matrons and Sky Keeps."
-            }
-          ]
-        }
-      ],
-      "anchors": [
-        {
-          "id": "azath-deadhouse",
-          "name": "Deadhouse (Malaz City)",
-          "subtitle": "Azath Containment Seal",
-          "angle": 42,
-          "glyph": "diamond",
-          "note": "The Azath House of Malaz Island anchoring Kellanved, Dancer, and the Old Guard founders (Deadhouse Landing; House of Chains Ch. 5)."
-        },
-        {
-          "id": "azath-tremorlor",
-          "name": "Tremorlor (Raraku)",
-          "subtitle": "Azath Containment Seal",
-          "angle": 129,
-          "glyph": "diamond",
-          "note": "The Azath House hidden in Raraku’s holy desert, drawing in runaway Soletaken and D’ivers (Deadhouse Gates)."
-        },
-        {
-          "id": "azath-finnest",
-          "name": "Finnest House (Darujhistan)",
-          "subtitle": "Azath Containment Seal",
-          "angle": 225,
-          "glyph": "diamond",
-          "note": "Born from Jaghut Tyrant Raest’s Finnest acorn to imprison Raest and stabilize Darujhistan (Gardens of the Moon)."
-        },
-        {
-          "id": "azath-letheras",
-          "name": "Letheras Azath",
-          "subtitle": "Azath Containment Seal",
-          "angle": 311,
-          "glyph": "diamond",
-          "note": "Dying Azath tower in Letheras beneath which Silchas Ruin lay entombed (Midnight Tides, Ch. 5)."
-        }
-      ],
-      "nodes": [
-        {
-          "id": "rashan",
-          "name": "Rashan",
-          "aspect": "Darkness",
-          "angle": 236,
-          "kind": "human",
-          "color": "#a584eb",
-          "note": "Human Warren of Darkness descended from Kurald Galain with kinship to shattered Emurlahn (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "kurald-galain", "fromAngle": 236, "type": "derived" },
-            { "from": "kurald-emurlahn", "fromAngle": 257, "type": "shattered" }
-          ]
-        },
-        {
-          "id": "meanas",
-          "name": "Meanas",
-          "aspect": "Shadow · Illusion",
-          "angle": 263,
-          "kind": "human",
-          "color": "#52d4cc",
-          "note": "Mortal Path of Shadow and Illusion shaped by Eleint dragon Eloth and claimed by Ammanas and Cotillion (The Bonehunters, Ch. 2).",
-          "conduits": [
-            { "from": "kurald-emurlahn", "fromAngle": 268, "type": "shattered" }
-          ]
-        },
-        {
-          "id": "drift-avalii",
-          "name": "Drift Avalii",
-          "aspect": "Throne Shard",
-          "angle": 290,
-          "kind": "shard",
-          "color": "#52d4cc",
-          "note": "Sundered island-shard of Kurald Emurlahn guarding the Throne of Shadow, defended by Andarist and Traveller (House of Chains, Ch. 12).",
-          "conduits": [
-            { "from": "kurald-emurlahn", "fromAngle": 292, "type": "shattered" }
-          ]
-        },
-        {
-          "id": "nascent",
-          "name": "The Nascent",
-          "aspect": "Flooded Shard",
-          "angle": 317,
-          "kind": "shard",
-          "color": "#52d4cc",
-          "note": "Drowned fragment of Kurald Emurlahn inundated by a melted glacier; home to the scorched ship Silanda (Deadhouse Gates).",
-          "conduits": [
-            { "from": "kurald-emurlahn", "fromAngle": 315, "type": "shattered" }
-          ]
-        },
-        {
-          "id": "thyr",
-          "name": "Thyr",
-          "aspect": "Path of Light",
-          "angle": 347,
-          "kind": "human",
-          "color": "#f2c45a",
-          "note": "Human Warren of Light shaped from Elder Kurald Thyrllan with Eleint blood (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "kurald-thyrllan", "fromAngle": 350, "type": "derived" }
-          ]
-        },
-        {
-          "id": "high-telas",
-          "name": "High Telas",
-          "aspect": "Path of Fire",
-          "angle": 24,
-          "kind": "human",
-          "color": "#e87a58",
-          "note": "Mortal Warren of Fire descended from the Imass Elder Warren of Tellann (House of Chains Glossary).",
-          "conduits": [
-            { "from": "tellann", "fromAngle": 35, "type": "derived" }
-          ]
-        },
-        {
-          "id": "serc",
-          "name": "Serc",
-          "aspect": "Sky · Wind",
-          "angle": 53,
-          "kind": "human",
-          "color": "#88d0e8",
-          "note": "Human Warren of Sky, wind, and storm flight flowing directly through K’rul’s blood (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "core", "viaAngle": 59.4, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "hoods-path",
-          "name": "Hood’s Path",
-          "aspect": "Death · Jaghut",
-          "angle": 82,
-          "kind": "human",
-          "color": "#9ec2dc",
-          "note": "Warren of Death presided over by Jaghut Lord Hood until Toll the Hounds, when Iskar Jarak and the Bridgeburners assume Hood’s Gate.",
-          "conduits": [
-            { "from": "core", "viaAngle": 60.6, "type": "arterial" },
-            { "from": "omtose-phellack", "fromAngle": 86, "type": "kin" }
-          ]
-        },
-        {
-          "id": "denul",
-          "name": "Denul",
-          "aspect": "Healing · Life",
-          "angle": 108,
-          "kind": "human",
-          "color": "#6fd19c",
-          "note": "Mortal Path of Healing and vitality channeled by cadre healers across the Empire (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "core", "viaAngle": 113.5, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "ruse",
-          "name": "Ruse",
-          "aspect": "Sea · Mael",
-          "angle": 132,
-          "kind": "human",
-          "color": "#64b8d4",
-          "note": "Human Warren of the Sea resonant with Elder God Mael, serving marine mages and navigators (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "core", "viaAngle": 115.2, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "tennes",
-          "name": "Tennes",
-          "aspect": "Path of Land",
-          "angle": 154,
-          "kind": "human",
-          "color": "#92b978",
-          "note": "Human Warren of the Land and living earth, distinct from stone-aspected D’riss (Gardens of the Moon & Bonehunters Glossaries).",
-          "conduits": [
-            { "from": "core", "viaAngle": 164.2, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "driss",
-          "name": "D’riss",
-          "aspect": "Stone · Earth",
-          "angle": 175,
-          "kind": "human",
-          "color": "#d4a86e",
-          "note": "Path of Stone and deep earth used for fortification, subterranean passage, and tectonic wards (Gardens of the Moon Glossary).",
-          "conduits": [
-            { "from": "core", "viaAngle": 165.8, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "imperial-warren",
-          "name": "Imperial Warren",
-          "aspect": "Ash-Jacuruku",
-          "angle": 196,
-          "kind": "scar",
-          "color": "#df8b5b",
-          "note": "Kallor’s charred Jacuruku excised into K’rul’s blood to save the world; used by Imperial legions for rapid transit (Memories of Ice, Prologue).",
-          "conduits": [
-            { "from": "core", "viaAngle": 205.5, "type": "scar" }
-          ]
-        },
-        {
-          "id": "mockra",
-          "name": "Mockra",
-          "aspect": "Mind · Emotion",
-          "angle": 215,
-          "kind": "human",
-          "color": "#c89ce6",
-          "note": "Human Warren of the Mind shaped by Eleint blood, governing perception, memory, and psychic shields (The Bonehunters, Ch. 2).",
-          "conduits": [
-            { "from": "core", "viaAngle": 206.8, "type": "arterial" }
-          ]
-        },
-        {
-          "id": "icarium-warrens",
-          "name": "New Warrens",
-          "aspect": "Icarium · Runts",
-          "angle": 2,
-          "kind": "shard",
-          "color": "#7be3c3",
-          "refs": [6, 10],
-          "note": "Icarium Lifestealer forges new Warrens in Letheras (Dust of Dreams, Ch. 5); twenty years later their flux and Runts coin reshape the Deck (No Life Forsaken, Ch. 11–12).",
-          "conduits": [
-            { "from": "core", "viaAngle": 18, "type": "scar" }
-          ]
+          "text": "Resistance, blight or negation",
+          "tint": "red",
+          "line": "dashed",
+          "arrow": true,
+          "means": "resistance"
         }
       ]
     },
-    "spine": {
-      "title": "PRIMORDIAL SPINE · FROM ABYSS TO NEW WARRENS",
-      "steps": [
-        {
-          "step": "I",
-          "label": "Chaos",
-          "sub": "Outer Abyss",
-          "color": "#e06370",
-          "note": "Unbounded entropy encircling all realms."
-        },
-        {
-          "step": "II",
-          "label": "Starvald",
-          "sub": "Eleint First",
-          "color": "#d8a8ff",
-          "note": "First Warren of the Eleint dragons."
-        },
-        {
-          "step": "III",
-          "label": "Elder Holds",
-          "sub": "Tiles & 7 Realms",
-          "color": "#52d4cc",
-          "note": "Letherii Tiles of the Holds (Midnight Tides, Ch. 6–7) and 7 racial Elder Realms."
-        },
-        {
-          "step": "IV",
-          "label": "K’rul’s Blood",
-          "sub": "Arterial Heart",
-          "color": "#e4bf74",
-          "note": "K’rul’s sacrifice orders Chaos into navigable paths (Memories of Ice, Ch. 7)."
-        },
-        {
-          "step": "V",
-          "label": "Mortal paths",
-          "sub": "14 Paths & Shards",
-          "color": "#9ec2dc",
-          "note": "Human Warrens (including Tennes), Emurlahn shards, and excised Jacuruku."
-        },
-        {
-          "step": "VI",
-          "label": "New Warrens",
-          "sub": "Icarium · Witness",
-          "color": "#7be3c3",
-          "refs": [6, 10],
-          "note": "Icarium’s Letheras creation destabilizes the Deck by No Life Forsaken (Dust of Dreams, Ch. 5; No Life Forsaken, Ch. 11–12)."
-        }
-      ],
-      "footnote": "Letherii Cedance preserves older Tiles of the Holds under the Errant; Azath Seals anchor Chaos rifts; Icarium’s New Warrens surge in Witness."
+    {
+      "mark": "card",
+      "id": "azathanai-2",
+      "name": "Azathanai",
+      "title": "Azathanai",
+      "text": "Unwritten laws; some predate them",
+      "box": [916, 68, 198, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Krissen concludes that unwritten laws govern the Azathanai’s dealings over territory, sacred matters and freedom. K’rul believes some rules predate even the Azathanai.",
+      "locator": "Forge of Darkness, Ch. 17; Fall of Light, Ch. 5",
+      "refs": [0, 1],
+      "told": { "from": "forge-of-darkness/ch17", "through": "fall-of-light/ch05" }
     },
-    "matrix": {
-      "panelTitle": "II. THE DECK OF DRAGONS · HIGH HOUSES × CARD ROLES",
-      "panelSubtitle": "Living Seats, Turnover Chains & Unaligned Arbiter (Fallen · Empire · Witness)",
-      "rowHeaderTitle": "HIGH HOUSE",
-      "rowHeaderSub": "Warren · Aspect",
-      "columns": [
-        { "id": "king", "title": "KING", "sub": "Sovereign" },
-        { "id": "queen", "title": "QUEEN", "sub": "Consort" },
-        { "id": "knight", "title": "KNIGHT", "sub": "Champion" },
-        { "id": "magi", "title": "MAGI", "sub": "High Priest" },
-        { "id": "covert", "title": "ASSASSIN", "sub": "Rope · Reaver" },
-        { "id": "soldier", "title": "SOLDIER", "sub": "Host · Hounds" },
-        { "id": "office", "title": "HERALD", "sub": "Mason · Weaver" }
-      ],
-      "rows": [
-        {
-          "id": "dark",
-          "prefix": "High House",
-          "name": "DARK",
-          "sub": "Kurald Galain",
-          "color": "#a584eb",
-          "relatedIds": ["kurald-galain", "rashan"],
-          "note": "Oldest High House anchored in Kurald Galain; Mother Dark turns back to her children through Anomander Rake’s sacrifice in Toll the Hounds.",
-          "cells": {
-            "king": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Draconus unseated",
-              "locator": "Toll the Hounds, Ch. 23–24",
-              "refs": [5],
-              "note": "Draconus once stood beside Mother Dark before being bound inside Dragnipur; the throne of King remains vacant."
-            },
-            "queen": {
-              "state": "occupied",
-              "label": ["Mother Dark"],
-              "sub": "Returns to Andii",
-              "locator": "Toll the Hounds, Ch. 23–24",
-              "refs": [5],
-              "note": "Sovereign Goddess of Darkness; reconciles with the Tiste Andii upon Rake’s sacrifice at Darujhistan (Toll the Hounds, Ch. 23–24)."
-            },
-            "knight": {
-              "state": "occupied",
-              "label": ["Anomander", "Rake"],
-              "sub": "Son of Dark †",
-              "locator": "Gardens of the Moon, Glossary; Toll the Hounds, Ch. 23",
-              "refs": [0, 5],
-              "note": "Lord of Moon’s Spawn and wielder of Dragnipur; gives his life to restore Mother Dark and free Draconus."
-            },
-            "magi": {
-              "state": "contested",
-              "label": ["Quick Ben"],
-              "sub": "Magus of Dark (DoD)",
-              "locator": "Dust of Dreams, Ch. 3; The Bonehunters, Ch. 22",
-              "refs": [4, 6],
-              "note": "Fiddler deals Quick Ben Magus of Dark in Dust of Dreams, Ch. 3 (having dealt him Lifeslayer earlier in The Bonehunters, Ch. 22)."
-            },
-            "covert": { "state": "none" },
-            "soldier": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open seat",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "No ascendant holds the Soldier card of High House Dark across World Era Deck readings."
-            },
-            "office": {
-              "state": "vacant",
-              "badge": "WEAVER · MASON",
-              "label": "[Vacant]",
-              "sub": "Clip claims Herald",
-              "locator": "Toll the Hounds, Ch. 23–24",
-              "refs": [5],
-              "note": "Clip arrogantly claims the mantle of Herald of Dark before being undone inside Black Coral; Weaver and Mason stand vacant."
-            }
-          }
-        },
-        {
-          "id": "shadow",
-          "prefix": "High House",
-          "name": "SHADOW",
-          "sub": "Emurlahn · Meanas",
-          "color": "#52d4cc",
-          "relatedIds": ["kurald-emurlahn", "meanas", "drift-avalii"],
-          "note": "Reclaimed by former Malazan Emperor Kellanved (Ammanas) and Dancer (Cotillion) atop shattered fragments of Kurald Emurlahn.",
-          "cells": {
-            "king": {
-              "state": "occupied",
-              "label": ["Ammanas"],
-              "sub": "Shadowthrone",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Ascended Emperor Kellanved, plotting across continents to free Kaminsod and check Elder tyrants."
-            },
-            "queen": { "state": "none" },
-            "knight": {
-              "state": "turnover",
-              "transition": ["Vacant", "Trull Sengar"],
-              "sub": "Claimed · Slain †",
-              "locator": "The Bonehunters, Glossary; Dust of Dreams, Ch. 3",
-              "refs": [4, 6],
-              "note": "Tiste Edur spear-master Trull Sengar claims Knight of Shadow in Reaper’s Gale before his murder in Letheras."
-            },
-            "magi": {
-              "state": "occupied",
-              "label": ["Iskaral Pust"],
-              "sub": "High Priest",
-              "locator": "House of Chains, Glossary",
-              "refs": [2],
-              "note": "Scheming High Priest of Shadow stationed at the Temple of Shadow in Seven Cities."
-            },
-            "covert": {
-              "state": "occupied",
-              "badge": "THE ROPE",
-              "label": ["Cotillion"],
-              "sub": "Patron · Dancer",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Ascended Dancer, Patron of Assassins and steadfast counterweight to Ammanas’s schemes."
-            },
-            "soldier": {
-              "state": "occupied",
-              "badge": "HOUNDS",
-              "label": ["Hounds of", "Shadow"],
-              "sub": "Seven Pack",
-              "locator": "Gardens of the Moon, Glossary; House of Chains, Ch. 9",
-              "refs": [0, 2],
-              "note": "Baran, Blind, Doan, Ganrod, Gear, Rood, and Shan — immortal guardian beasts of High House Shadow."
-            },
-            "office": { "state": "none" }
-          }
-        },
-        {
-          "id": "light",
-          "prefix": "High House",
-          "name": "LIGHT",
-          "sub": "Kurald Thyrllan",
-          "color": "#f2c45a",
-          "relatedIds": ["kurald-thyrllan", "thyr"],
-          "note": "Aloof High House of Kurald Thyrllan and the Tiste Liosan, distant from mortal crises until the Shore battles.",
-          "cells": {
-            "king": {
-              "state": "occupied",
-              "label": ["Father Light"],
-              "sub": "Urusander · aloof",
-              "locator": "House of Chains, Glossary",
-              "refs": [2],
-              "note": "Vatha Urusander, elevated as Father Light and held aloof from mortal strife in Kurald Thyrllan."
-            },
-            "queen": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open throne",
-              "locator": "House of Chains, Glossary",
-              "refs": [2],
-              "note": "High House Light’s Queen throne remains unfilled in World Era Deck readings."
-            },
-            "knight": {
-              "state": "occupied",
-              "badge": "CHAMPION",
-              "label": ["Osserc"],
-              "sub": "Son of Light",
-              "locator": "House of Chains, Ch. 10 & Glossary",
-              "refs": [2],
-              "note": "Soletaken Eleint son of Father Light and ancient rival to Anomander Rake."
-            },
-            "magi": {
-              "state": "contested",
-              "badge": "PRIEST",
-              "label": ["L’oric"],
-              "sub": "Absent heir",
-              "locator": "House of Chains, Ch. 10 & Glossary",
-              "refs": [2],
-              "note": "Tiste Liosan son of Osserc who infiltrates the Whirlwind seeking his estranged father."
-            },
-            "covert": { "state": "none" },
-            "soldier": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Captain open",
-              "locator": "House of Chains, Glossary",
-              "refs": [2],
-              "note": "Captain and Soldier of High House Light remain unconfirmed in World Era readings."
-            },
-            "office": {
-              "state": "vacant",
-              "badge": "BUILDER · MAID",
-              "label": "[Vacant]",
-              "sub": "Hurl · Empire",
-              "locator": "Return of the Crimson Guard, Glossary",
-              "refs": [9],
-              "note": "Hurl stands briefly in Return of the Crimson Guard while Builder and Maiden remain vacant across the main cycle."
-            }
-          }
-        },
-        {
-          "id": "life",
-          "prefix": "High House",
-          "name": "LIFE",
-          "sub": "Denul · Dreams",
-          "color": "#6fd19c",
-          "relatedIds": ["denul"],
-          "note": "Quiet House anchored by T’riss (Queen of Dreams), linked to healing, vitality, and dream-paths.",
-          "cells": {
-            "king": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open throne",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "No King of High House Life steps forward during the Malazan World Era."
-            },
-            "queen": {
-              "state": "occupied",
-              "label": ["T’riss"],
-              "sub": "Queen of Dreams",
-              "locator": "Gardens of the Moon, Glossary; Night of Knives, Glossary",
-              "refs": [0, 8],
-              "note": "Azathanai Enchantress and Queen of Dreams guiding mortal champions through visions."
-            },
-            "knight": {
-              "state": "vacant",
-              "badge": "CHAMPION",
-              "label": "[Vacant]",
-              "sub": "Open seat",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Champion of High House Life stands unclaimed in attested World Era Deck readings."
-            },
-            "magi": {
-              "state": "vacant",
-              "badge": "PRIEST",
-              "label": "[Vacant]",
-              "sub": "Open seat",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Priest seat of High House Life remains unconfirmed in World Era Deck readings."
-            },
-            "covert": { "state": "none" },
-            "soldier": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open seat",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Soldier of High House Life remains unfilled across World Era Deck readings."
-            },
-            "office": {
-              "state": "occupied",
-              "badge": "WEAVER",
-              "label": ["Agayla"],
-              "sub": "Mistress of Sea",
-              "locator": "Night of Knives, Glossary; The Bonehunters, Glossary; Return of the Crimson Guard, Glossary",
-              "refs": [4, 8, 9],
-              "note": "Mistress of the Sea and Weaver of High House Life across Night of Knives, The Bonehunters, and Return of the Crimson Guard."
-            }
-          }
-        },
-        {
-          "id": "death",
-          "prefix": "High House",
-          "name": "DEATH",
-          "sub": "Hood’s Path",
-          "color": "#9ec2dc",
-          "relatedIds": ["hoods-path", "omtose-phellack"],
-          "note": "Presided over by Jaghut Lord Hood until Toll the Hounds; Iskar Jarak (Whiskeyjack) and the ascended Bridgeburners assume guardianship of Hood’s Gate.",
-          "cells": {
-            "king": {
-              "state": "turnover",
-              "badge": "KING · GUARDIAN",
-              "transition": ["Hood", "Iskar Jarak"],
-              "sub": "Whiskeyjack · Guard.",
-              "locator": "Toll the Hounds, Ch. 23–24; The Crippled God, Ch. 8",
-              "refs": [5, 7],
-              "note": "Hood abdicates Death’s Throne in Toll the Hounds; Iskar Jarak (Whiskeyjack) stands as Guardian of the Dead at Hood’s Gate."
-            },
-            "queen": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open throne",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "No Queen sits beside Hood in High House Death after his ancient loss."
-            },
-            "knight": {
-              "state": "turnover",
-              "transition": ["Dassem", "Baudin"],
-              "sub": "Inducted in death",
-              "locator": "Memories of Ice, Glossary; House of Chains, Glossary",
-              "refs": [1, 2],
-              "note": "Dassem Ultor renounced the Knighthood after the Chaining; Baudin is inducted by Hood after dying for Felisin in Deadhouse Gates."
-            },
-            "magi": {
-              "state": "vacant",
-              "label": "[Vacant]",
-              "sub": "Open seat",
-              "locator": "Gardens of the Moon, Glossary",
-              "refs": [0],
-              "note": "Magi of High House Death stands unclaimed in World Era readings, though Hood’s mortal priests still serve his temples."
-            },
-            "covert": { "state": "none" },
-            "soldier": {
-              "state": "occupied",
-              "label": ["Seguleh", "Second"],
-              "sub": "Undead blade",
-              "locator": "Memories of Ice, Glossary",
-              "refs": [1],
-              "note": "Undead Seguleh master serving as Soldier of High House Death."
-            },
-            "office": {
-              "state": "turnover",
-              "badge": "HERALD · MASON",
-              "transition": ["Gethol", "Toc Younger"],
-              "sub": "Mason: Whiskeyjack",
-              "locator": "Memories of Ice, Glossary; Dust of Dreams, Ch. 18",
-              "refs": [1, 6],
-              "note": "Gethol defects to Chains; Toc the Younger becomes Herald of Death; Paran consecrates Whiskeyjack as Mason in Memories of Ice."
-            }
-          }
-        },
-        {
-          "id": "war",
-          "prefix": "High House",
-          "name": "WAR",
-          "sub": "Beast Throne · New",
-          "color": "#e06b65",
-          "highlightTag": "NEW HOUSE",
-          "note": "Emerges after Fener’s forced fall (Deadhouse Gates): Togg and Fanderay claim the Beast Throne, Treach (Trake) ascends with Mortal Sword Gruntle, and the 14th Army stands as War’s host.",
-          "cells": {
-            "king": {
-              "state": "turnover",
-              "badge": "LORDS OF WAR",
-              "transition": ["Fener", "Togg"],
-              "sub": "Fener dragged down",
-              "locator": "Memories of Ice, Glossary",
-              "refs": [1],
-              "note": "Fener is dragged into the mortal realm by Heboric in Deadhouse Gates; Togg ascends to the Beast Throne alongside Fanderay."
-            },
-            "queen": {
-              "state": "occupied",
-              "badge": "LORDS OF WAR",
-              "label": ["Fanderay"],
-              "sub": "Beast Throne",
-              "locator": "Memories of Ice, Glossary",
-              "refs": [1],
-              "note": "She-Wolf of Winter reunited with Togg upon the Beast Throne, co-sovereign of High House War."
-            },
-            "knight": {
-              "state": "occupied",
-              "badge": "TIGER · SWORD",
-              "label": ["Treach / Trake"],
-              "sub": "Mortal Sw: Gruntle",
-              "locator": "Memories of Ice, Glossary; The Bonehunters, Glossary",
-              "refs": [1, 4],
-              "note": "Treach (Trake), First Hero and Soletaken Tiger, ascends upon dying at Capustan and names Gruntle Mortal Sword."
-            },
-            "magi": {
-              "state": "contested",
-              "badge": "DESTR. · ANVIL",
-              "label": ["Karnadas", "Itkovian"],
-              "sub": "Fener / Wolves",
-              "locator": "Memories of Ice, Glossary; Dust of Dreams, Ch. 3",
-              "refs": [1, 6],
-              "note": "War’s priestly triad: Mortal Sword (Brukhalian / Gruntle / Toc), Destriant (Karnadas / Setoc), and Shield Anvil (Itkovian / Krughava)."
-            },
-            "covert": {
-              "state": "contested",
-              "badge": "LIFE SLAYER",
-              "label": ["Icarium"],
-              "sub": "Wild aspect",
-              "locator": "The Bonehunters, Ch. 22; Dust of Dreams, Ch. 5; No Life Forsaken, Ch. 11–12",
-              "refs": [4, 6, 10],
-              "note": "Half-Jaghut, half-Toblakai wanderer whose rage registers as Life Slayer before he forges new Warrens in Letheras."
-            },
-            "soldier": {
-              "state": "occupied",
-              "badge": "ARMY",
-              "label": ["14th Army"],
-              "sub": "Bonehunters",
-              "locator": "Dust of Dreams, Ch. 3",
-              "refs": [6],
-              "note": "Adjunct Tavore’s 14th Malazan Army (the Bonehunters), sanctified as the living Army of High House War."
-            },
-            "office": {
-              "state": "occupied",
-              "badge": "GUARDIANS",
-              "label": ["Bridgeburners"],
-              "sub": "Iskar Jarak · Toc",
-              "locator": "The Bonehunters, Glossary; Toll the Hounds, Ch. 24",
-              "refs": [4, 5],
-              "note": "Ascended Bridgeburners led by Iskar Jarak stand as Guardians of the Dead; Toc served as Mortal Sword before Herald of Death."
-            }
-          }
-        },
-        {
-          "id": "chains",
-          "prefix": "High House",
-          "name": "CHAINS",
-          "sub": "Sanctioned House",
-          "color": "#df8b5b",
-          "highlightTag": "NEW HOUSE",
-          "relatedIds": ["imperial-warren", "master"],
-          "note": "Sanctioned into the Deck by Master of the Deck Ganoes Paran in Memories of Ice, binding Kaminsod (The Crippled God) to the rules of the Deck (The Crippled God, Ch. 8).",
-          "cells": {
-            "king": {
-              "state": "turnover",
-              "badge": "RULER · KING",
-              "transition": ["Rhulad", "Skinner"],
-              "sub": "Avowed successor",
-              "locator": "Midnight Tides, Glossary; Return of the Crimson Guard, Glossary",
-              "refs": [3, 9],
-              "note": "Kaminsod sits as House Ruler; Rhulad Sengar holds King in Chains until his death, succeeded by Avowed Skinner in Return of the Crimson Guard."
-            },
-            "queen": {
-              "state": "contested",
-              "badge": "CONSORT",
-              "label": ["Poliel"],
-              "sub": "Queen of Disease",
-              "locator": "The Bonehunters, Ch. 22 & Glossary",
-              "refs": [4],
-              "note": "Goddess of Pestilence who aligns with the Crippled God in Seven Cities until struck down by Paran and Soliel."
-            },
-            "knight": {
-              "state": "contested",
-              "label": ["Karsa Orlong"],
-              "sub": "Defiant Knight",
-              "locator": "House of Chains, Ch. 25 & Glossary",
-              "refs": [2],
-              "note": "Uryd Teblor warrior named Knight of Chains yet fiercely defies both Kaminsod and every pantheon."
-            },
-            "magi": {
-              "state": "turnover",
-              "transition": ["Bidithal", "[Vacant]"],
-              "sub": "Claimed / Slain (HoC)",
-              "locator": "House of Chains, Ch. 25",
-              "refs": [2],
-              "note": "Silgar proclaims Bidithal Magi of Chains in House of Chains, Ch. 25, moments before Karsa Orlong executes both."
-            },
-            "covert": {
-              "state": "occupied",
-              "badge": "REAVER",
-              "label": ["Kallor"],
-              "sub": "High King",
-              "locator": "Memories of Ice, Glossary",
-              "refs": [1],
-              "note": "Cursed immortal High King of burned Jacuruku who accepts the seat of Reaver in Chains."
-            },
-            "soldier": {
-              "state": "occupied",
-              "badge": "SEVEN FIRES",
-              "label": ["The Unbound"],
-              "sub": "7 T’lan Imass",
-              "locator": "House of Chains, Glossary",
-              "refs": [2],
-              "note": "Seven T’lan Imass severed from the Ritual and bound to the Crippled God’s service."
-            },
-            "office": {
-              "state": "turnover",
-              "badge": "HERALD · FOOL",
-              "transition": ["Gethol", "Vacant"],
-              "sub": "Leper · Fool open",
-              "locator": "Memories of Ice, Glossary; House of Chains, Ch. 25",
-              "refs": [1, 2],
-              "note": "Gethol leaves Death to act as Herald of Chains before his fall; Silgar claims Leper briefly before Karsa kills him (House of Chains, Ch. 25)."
-            }
-          }
-        }
-      ],
-      "footerStrip": {
-        "title": "THE UNALIGNED CARDS · SOVEREIGN REGALIA, CHANCE & ARBITER",
-        "items": [
-          {
-            "id": "master",
-            "card": "MASTER OF DECK",
-            "occupant": "Ganoes Paran",
-            "sub": "Sanctions Chains",
-            "highlight": true,
-            "glyph": "compass",
-            "note": "Ganoes Paran awakens as mortal Master of the Deck, capable of blessing, denying, and sanctioning entire High Houses."
-          },
-          {
-            "id": "oponn",
-            "card": "OPONN",
-            "occupant": "Twin Jesters",
-            "sub": "Lord & Lady",
-            "glyph": "coin",
-            "note": "Twin Jesters of Chance — Push (Lady) and Pull (Lord) — whose spinning coin tilts mortal destiny."
-          },
-          {
-            "id": "obelisk",
-            "card": "OBELISK",
-            "occupant": "Burn",
-            "sub": "Sleeping Earth",
-            "glyph": "obelisk",
-            "note": "Card of the Sleeping Goddess Burn, whose fevered dreams sustain the mortal world."
-          },
-          {
-            "id": "crown",
-            "card": "CROWN",
-            "occupant": "Regalia",
-            "sub": "Unclaimed",
-            "glyph": "crown",
-            "note": "Unaligned card of earthly and ascendant sovereignty."
-          },
-          {
-            "id": "orb",
-            "card": "ORB",
-            "occupant": "Regalia",
-            "sub": "World-Sphere",
-            "glyph": "orb",
-            "note": "Unaligned card signifying planetary convergence and mortal dominion."
-          },
-          {
-            "id": "sceptre",
-            "card": "SCEPTRE",
-            "occupant": "Regalia",
-            "sub": "Ruling Mandate",
-            "glyph": "sceptre",
-            "note": "Unaligned card of enacted authority and imperial mandate."
-          },
-          {
-            "id": "throne",
-            "card": "THRONE",
-            "occupant": "Regalia",
-            "sub": "Contested Seat",
-            "glyph": "throne",
-            "note": "Unaligned card of power’s seat — including the First Throne and Beast Throne."
-          }
-        ]
-      }
+    {
+      "mark": "card",
+      "id": "sea-of-vitr",
+      "name": "Vitr",
+      "title": "Vitr",
+      "text": "Sea of light: creation or ruin",
+      "box": [1126, 68, 198, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Kiska sees a sea of light against black sand. Maker calls the Vitr the source of creation. In the Wardens’ account T’riss insists it destroys what it touches.",
+      "locator": "Stonewielder, EPILOGUE; Orb Sceptre Throne, Ch. 1; Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7",
+      "refs": [2, 3, 4, 5],
+      "told": { "from": "stonewielder/epilogue", "through": "forge-of-darkness/ch07" }
     },
-    "legend": [
-      {
-        "title": "REALMS & CONDUIT KEY",
-        "weight": 1.12,
-        "items": [
-          { "swatch": "line", "color": "#e4bf74", "label": "Elder Hold to Warren" },
-          { "swatch": "line", "color": "#e06370", "label": "K’rul’s Blood Vein" },
-          { "swatch": "zigzag", "color": "#52d4cc", "label": "Shattered Emurlahn" },
-          { "swatch": "dashed", "color": "#df8b5b", "label": "Excised / New Flux" },
-          { "swatch": "dotted", "color": "#9ec2dc", "label": "Jaghut Kinship" },
-          { "swatch": "diamond", "color": "#e4bf74", "label": "Azath Seal" }
-        ]
-      },
-      {
-        "title": "DECK OF DRAGONS · CARD STATE KEY",
-        "weight": 1.28,
-        "items": [
-          { "swatch": "card-occupied", "color": "#a584eb", "label": "Occupied Seat" },
-          { "swatch": "card-turnover", "color": "#e4bf74", "label": "Turnover (Shift)" },
-          { "swatch": "card-contested", "color": "#e5a657", "label": "Contested / Triad" },
-          { "swatch": "card-vacant", "color": "#8899aa", "label": "[Vacant] Open Throne" },
-          { "swatch": "card-none", "color": "#556677", "label": "No Card in House" },
-          { "swatch": "text", "label": "† Falls in World Era" }
-        ]
-      },
-      {
-        "title": "WORLD ERA SPAN",
-        "weight": 0.66,
-        "items": [
-          { "swatch": "text", "label": "Malazan World Era (Fallen · Empire · Witness)" },
-          { "swatch": "text", "label": "Includes Lether Holds & Icarium’s Warrens" }
-        ]
-      }
-    ]
-  },
-  "dynamic": {
-    "defaultMode": "all",
-    "modes": [
-      { "id": "all", "label": "Full Trace" },
-      { "id": "upstream", "label": "Upstream Sources" },
-      { "id": "downstream", "label": "Downstream flow" }
-    ],
-    "lenses": [
-      { "id": "core", "label": "K’rul’s Blood Core", "group": "Realms & Rings" },
-      { "id": "starvald-demelain", "label": "Starvald Demelain", "group": "Realms & Rings" },
-      { "id": "elder-holds", "label": "Seven Elder Holds", "group": "Realms & Rings" },
-      { "id": "orbitals", "label": "Human warrens & shards", "group": "Realms & Rings" },
-      { "id": "anomalies", "label": "Shattered & New Flux", "group": "Realms & Rings" }
-    ],
-    "clickAction": "trace",
-    "presets": [
-      {
-        "id": "shattered-emurlahn",
-        "label": "Emurlahn shattered & Shadow",
-        "note": "Traces fractured Kurald Emurlahn downstream into Rashan, Meanas, Drift Avalii, The Nascent, and High House Shadow.",
-        "mode": "downstream",
-        "focusId": "kurald-emurlahn",
-        "filterIds": ["shattered"]
-      },
-      {
-        "id": "krul-arterial-warrens",
-        "label": "K’rul’s arterial human Warrens",
-        "note": "Isolates the human paths flowing directly from K’rul’s blood veins: Serc, Hood’s Path, Denul, Ruse, Tennes, D’riss, and Mockra.",
-        "focusId": "krul-core",
-        "filterIds": ["arterial"]
-      },
-      {
-        "id": "elder-holds-ring",
-        "label": "The Seven Elder Holds",
-        "note": "Spotlights the inner Elder ring — Galain, shattered Emurlahn, Thyrllan, Tellann, Omtose Phellack, and sealed Korvalain and Kaschan.",
-        "lens": "elder-holds"
-      },
-      {
-        "id": "high-house-death-kin",
-        "label": "High House Death & Ice Kinship",
-        "note": "Traces High House Death on the Deck of Dragons back to Hood’s Path, K’rul’s blood, and its Jaghut kinship with Omtose Phellack.",
-        "mode": "upstream",
-        "focusId": "death"
-      },
-      {
-        "id": "high-house-chains-scar",
-        "label": "High House Chains & New Warrens",
-        "note": "Connects sanctioned High House Chains, Master of the Deck Ganoes Paran, the excised Imperial Warren, and Icarium’s New Warrens.",
-        "focusId": "chains"
-      }
-    ]
-  }
+    {
+      "mark": "card",
+      "id": "beast-hold-3",
+      "name": "Beast Hold",
+      "title": "Beast Hold",
+      "text": "Imass spirit world; war against Abyss",
+      "box": [42, 218, 238, 62],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "In a reading of the Beast Hold, life is a war against the Abyss in which growth means conquest and stagnation brings siege. Paran recognizes the Beast Hold as the spirit world of the Imass before their Ritual. Its antlered throne haunts his dreams.",
+      "locator": "Midnight Tides, Ch. 7; Deadhouse Gates, Ch. 14; Memories of Ice, Ch. 5; Memories of Ice, Ch. 11",
+      "refs": [6, 7, 8, 9],
+      "told": { "from": "midnight-tides/ch07" }
+    },
+    {
+      "mark": "card",
+      "id": "empty-hold-3",
+      "name": "Empty Hold",
+      "title": "Empty Hold",
+      "text": "Spiral centre; Walker and Wanderer",
+      "box": [42, 290, 238, 56],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Walker and Wanderer both appear in the Empty Hold. Seren sees a subtle difference in what drives them. The Empty Hold lies at the centre of the spiral of realms in Letherii worship.",
+      "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 21",
+      "refs": [10, 11],
+      "told": { "from": "midnight-tides/ch01", "through": "midnight-tides/ch21" }
+    },
+    {
+      "mark": "card",
+      "id": "tiles-2",
+      "name": "Tiles of the Holds",
+      "title": "Tiles of the Holds",
+      "text": "Closed Holds leave casters blind",
+      "box": [42, 356, 238, 54],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Hulad reports a failed casting of the tiles when the closed Holds leave the caster blind to them.",
+      "locator": "Midnight Tides, Ch. 11",
+      "refs": [12],
+      "told": { "from": "midnight-tides/ch11" }
+    },
+    {
+      "mark": "card",
+      "id": "hold-of-the-azath-2",
+      "name": "Hold of the Azath",
+      "title": "Hold of the Azath",
+      "text": "Errant’s refuge for tyrants; Barrow",
+      "box": [42, 420, 238, 62],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "The Errant raises the Hold of the Azath to draw tyrants into a deadly refuge. Their removal reduces warfare. The Hold of the Azath is one of the realms shaped by the Errant. Its tiles include Barrow.",
+      "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 2",
+      "refs": [10, 13],
+      "told": { "from": "midnight-tides/ch01" }
+    },
+    {
+      "mark": "card",
+      "id": "ritual-of-tellann",
+      "name": "Ritual of Tellann",
+      "title": "Ritual of Tellann",
+      "text": "Dust travel across Jaghut ice",
+      "box": [322, 218, 188, 66],
+      "shape": "box",
+      "size": 14.8,
+      "weight": 1.2,
+      "note": "The speakers connect the immortality of the T’lan Imass to the need to cross the ice barriers raised by the Jaghut. The ritual lets them travel as dust.",
+      "locator": "Deadhouse Gates, Ch. 19",
+      "refs": [14],
+      "told": { "from": "deadhouse-gates/ch19" }
+    },
+    {
+      "mark": "card",
+      "id": "omtose-phellack-2",
+      "name": "Omtose Phellack",
+      "title": "Omtose Phellack",
+      "text": "Elder Warren of the Jaghut",
+      "box": [534, 218, 188, 66],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "K’rul warns Kruppe of an encounter between Tellann and Omtose Phellack, the Elder Warren of the Jaghut. Omtose Phellack is the Warren of the Jaghut who imprisoned the Tyrant.",
+      "locator": "Gardens of the Moon, Ch. 13; Gardens of the Moon, Glossary; Gardens of the Moon, Ch. 14",
+      "refs": [15, 16, 17],
+      "told": { "from": "gardens-of-the-moon/ch13", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "starvald-demelain-2",
+      "name": "Starvald Demelain",
+      "title": "Starvald Demelain",
+      "text": "Tiam’s First Warren; dragon home",
+      "box": [746, 218, 188, 66],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "The glossary identifies Starvald Demelain as the Tiam Warren and the First Warren. Tool describes Starvald Demelain as the home of dragons. The glossary calls it the First Warren.",
+      "locator": "Gardens of the Moon, Glossary; Gardens of the Moon, Ch. 10; Gardens of the Moon, Ch. 14",
+      "refs": [16, 18, 17],
+      "told": { "from": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "kurald-galain-2",
+      "name": "Kurald Galain",
+      "title": "Kurald Galain",
+      "text": "Elder Darkness of Tiste Andii",
+      "box": [958, 218, 188, 66],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Hairlock connects tremors in the Warrens with Kurald Galain, the Elder magic of Darkness used by the Tiste Andii. In the story Tool tells the Adjunct, Kurald Galain is the original Warren of Darkness of the Tiste Andii.",
+      "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Glossary; Gardens of the Moon, Ch. 14",
+      "refs": [19, 16, 17],
+      "told": { "from": "gardens-of-the-moon/ch02", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "kaschan-magic",
+      "name": "Kaschan warren",
+      "title": "Kaschan warren",
+      "text": "Weakens matter; lifts stone keeps",
+      "box": [1170, 218, 188, 66],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Fear describes inaudible words that weaken the bonds of matter and bend light. He credits this Kaschan sorcery with raising stone fortresses into the sky. Fear names the Elder Warren Kaschan as light shines from Stone Bowl.",
+      "locator": "Midnight Tides, Ch. 3",
+      "refs": [20],
+      "told": { "from": "midnight-tides/ch03" }
+    },
+    {
+      "mark": "card",
+      "id": "tellann-2",
+      "name": "Tellann",
+      "title": "Tellann",
+      "text": "T’lan Imass time and sorcery",
+      "box": [322, 310, 188, 64],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Tellann belongs to the T’lan Imass. Tool describes it to Lorn as both a time and a source of sorcery. Tellann is the Warren of the T’lan Imass. Tool detects it among the powers in the fire.",
+      "locator": "Gardens of the Moon, Ch. 13; Gardens of the Moon, Ch. 14; Gardens of the Moon, Glossary; Gardens of the Moon, Ch. 10",
+      "refs": [15, 17, 16, 18],
+      "told": { "from": "gardens-of-the-moon/ch13", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "refugium",
+      "name": "Refugium",
+      "title": "Refugium",
+      "text": "Enclosed by ice; called Tellann",
+      "box": [534, 310, 188, 64],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Omtose Phellack encloses the Refugium. Onrack calls the realm Tellann and appears there in living flesh.",
+      "locator": "Reaper’s Gale, Ch. 12; Reaper’s Gale, Ch. 14; Reaper’s Gale, Glossary; Dust of Dreams, Ch. 2",
+      "refs": [21, 22, 23, 24],
+      "told": { "from": "reapers-gale/ch12", "through": "dust-of-dreams/ch02" }
+    },
+    {
+      "mark": "card",
+      "id": "sealed-gate",
+      "name": "Sealed gate of Starvald",
+      "title": "Sealed gate of Starvald",
+      "text": "Hunger and ambition wear seal",
+      "box": [746, 310, 188, 64],
+      "shape": "box",
+      "size": 14.6,
+      "weight": 1.2,
+      "note": "Silchas Ruin warns that hunger and ambition can wear down the seal on Starvald Demelain. He hints at a price for bargaining the Gate open.",
+      "locator": "Dust of Dreams, Ch. 13; Dust of Dreams, Ch. 20",
+      "refs": [25, 26],
+      "told": { "from": "dust-of-dreams/ch13", "through": "dust-of-dreams/ch20" }
+    },
+    {
+      "mark": "card",
+      "id": "dragnipur-realm",
+      "name": "Realm within Dragnipur",
+      "title": "Realm within Dragnipur",
+      "text": "Prisoners chained in Rake’s sword",
+      "box": [958, 310, 188, 64],
+      "shape": "box",
+      "size": 14.6,
+      "weight": 1.2,
+      "note": "Paran follows the Hounds of Shadow into Dragnipur and finds them chained with the other prisoners in Rake’s sword.",
+      "locator": "Memories of Ice, Ch. 2; Memories of Ice, Ch. 4; Memories of Ice, Ch. 17; Memories of Ice, Ch. 21; Memories of Ice, Ch. 23",
+      "refs": [27, 28, 29, 30, 31],
+      "told": { "from": "memories-of-ice/ch02", "through": "memories-of-ice/ch23" }
+    },
+    {
+      "mark": "card",
+      "id": "kurald-liosan-2",
+      "name": "Kurald Liosan",
+      "title": "Kurald Liosan",
+      "text": "First separation of Light and Night",
+      "box": [1170, 310, 188, 64],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Silk invokes Kurald Liosan and asks to see the first separation of Light and Night. Hurl feels light strike with physical force.",
+      "locator": "Return of the Crimson Guard, Book I, Chapter 3",
+      "refs": [32],
+      "told": { "from": "return-of-the-crimson-guard/part01-ch03" }
+    },
+    {
+      "mark": "card",
+      "id": "azath-and-akhrast-korvalain",
+      "name": "Akhrast Korvalain",
+      "title": "Akhrast Korvalain",
+      "text": "Forkrul Assail warren; resists Azath",
+      "box": [322, 402, 188, 74],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "In Calm’s account even the power of the Azath fails to penetrate Akhrast Korvalain. Tavore identifies Akhrast Korvalain as the Elder Warren of the Forkrul Assail. Brys associates the name with the power that drained the Wastelands.",
+      "locator": "The Crippled God, Ch. 1; Dust of Dreams, Ch. 5; Dust of Dreams, Ch. 22; The Crippled God, Ch. 23",
+      "refs": [33, 34, 35, 36],
+      "told": { "from": "the-crippled-god/ch01" }
+    },
+    {
+      "mark": "card",
+      "id": "nascent",
+      "name": "Nascent",
+      "title": "Nascent",
+      "text": "Flooded world; Trull chained",
+      "box": [534, 402, 188, 74],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "The Tiste Edur call this flooded world the Nascent. Trull Sengar is chained to a wall on its edge.",
+      "locator": "House of Chains, Prologue; House of Chains, Ch. 6",
+      "refs": [37, 38],
+      "told": { "from": "house-of-chains/prologue", "through": "house-of-chains/ch06" }
+    },
+    {
+      "mark": "card",
+      "id": "kurald-emurlahn-2",
+      "name": "Kurald Emurlahn",
+      "title": "Kurald Emurlahn",
+      "text": "Elder Shadow; Meanas & Rashan",
+      "box": [746, 402, 188, 74],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Legana Breed attributes the survival of a severed head to Kurald Emurlahn binding the soul to flesh. Meanas Rashan is described as a branch accessible to mortals. Kurald Emurlahn is the Elder Warren of the Tiste Edur.",
+      "locator": "Deadhouse Gates, Ch. 9; Deadhouse Gates, Ch. 11; Deadhouse Gates, Glossary",
+      "refs": [39, 40, 41],
+      "told": { "from": "deadhouse-gates/ch09" }
+    },
+    {
+      "mark": "card",
+      "id": "shadowthrones-realm",
+      "name": "Warren of Shadow",
+      "title": "Warren of Shadow",
+      "text": "Realm ruled by Shadowthrone",
+      "box": [958, 402, 188, 74],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Shadowthrone rules the Warren of Shadow.",
+      "locator": "Gardens of the Moon, Dramatis Personae",
+      "refs": [42],
+      "told": { "from": "gardens-of-the-moon/dramatis-personae" }
+    },
+    {
+      "mark": "card",
+      "id": "kurald-thyrllan",
+      "name": "Kurald Thyrllan",
+      "title": "Kurald Thyrllan",
+      "text": "Elder Light; reaches via Thyr",
+      "box": [1170, 402, 188, 74],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "L’oric retains inner defences of Kurald Thyrllan strong enough to keep an iron knife from killing him. Kurald Thyrllan is the Elder Warren of Light. The Tiste Liosan call it home and its power reaches human mages through Thyr.",
+      "locator": "House of Chains, Ch. 24; House of Chains, Ch. 12; House of Chains, Ch. 21; House of Chains, Glossary",
+      "refs": [43, 44, 45, 46],
+      "told": { "from": "house-of-chains/ch24" }
+    },
+    {
+      "mark": "text",
+      "at": [604, 563],
+      "text": "Shadow, light and flame paths",
+      "style": "caption",
+      "anchor": "start",
+      "size": 12.6
+    },
+    {
+      "mark": "text",
+      "at": [604, 679],
+      "text": "Healing, sea, sky and mind",
+      "style": "caption",
+      "anchor": "start",
+      "size": 12.6
+    },
+    {
+      "mark": "text",
+      "at": [604, 791],
+      "text": "Stone, land, death and ash",
+      "style": "caption",
+      "anchor": "start",
+      "size": 12.6
+    },
+    {
+      "mark": "card",
+      "id": "telas-2",
+      "name": "Telas",
+      "title": "Telas",
+      "text": "Path of Fire; High Telas blasts",
+      "box": [604, 574, 178, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Alca and Smoky are mages of Telas, the warren of fire. Smoky can see in darkness and fill a hall with flames. The Path of Fire is Telas. Korlat recognises High Telas in the blast that strikes the wall.",
+      "locator": "Assail, DRAMATIS PERSONAE; Dancer’s Lament, Ch. 18; Forge of the High Mage, Ch. 2; Memories of Ice, Ch. 25; House of Chains, Glossary",
+      "refs": [47, 48, 49, 50, 46],
+      "told": { "from": "assail/dramatis-personae", "through": "forge-of-the-high-mage/ch02" }
+    },
+    {
+      "mark": "card",
+      "id": "meanas-2",
+      "name": "Meanas",
+      "title": "Meanas",
+      "text": "Illusion distinct from Shadow",
+      "box": [796, 574, 178, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Quick Ben calls Meanas an illusion in its own right and distinguishes it from the ancient Warren of Shadow.",
+      "locator": "Gardens of the Moon, Ch. 4; Gardens of the Moon, Glossary",
+      "refs": [51, 16],
+      "told": { "from": "gardens-of-the-moon/ch04", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "rashan-2",
+      "name": "Rashan",
+      "title": "Rashan",
+      "text": "Human Path of Darkness",
+      "box": [988, 574, 178, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Rashan is the Path of Darkness. Quick Ben folds it close around himself and advances in a moving patch of shadow. Rashan is the Path of Darkness among the Warrens open to humans.",
+      "locator": "Memories of Ice, Ch. 18; Memories of Ice, Glossary; Gardens of the Moon, Glossary",
+      "refs": [52, 53, 16],
+      "told": { "from": "memories-of-ice/ch18", "through": "memories-of-ice/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "thyr-2",
+      "name": "Thyr",
+      "title": "Thyr",
+      "text": "Path of Light shaped in words",
+      "box": [1180, 574, 178, 76],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Tattersail shapes power from Thyr, the path of light, with a whispered chain of words before she releases it. Tattersail shapes the power of the Thyr Warren into a spell before Calot joins the fight.",
+      "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Glossary",
+      "refs": [19, 16],
+      "told": { "from": "gardens-of-the-moon/ch02", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "denul-healing",
+      "name": "Denul",
+      "title": "Denul",
+      "text": "Healing of mind and body",
+      "box": [604, 690, 178, 72],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Kiska attributes Seal’s exhaustion after the night’s work to the strain of using Denul. Mallet explains how healing through Denul addresses mind and body together.",
+      "locator": "Night of Knives, Ch. 6; Gardens of the Moon, Ch. 4; Gardens of the Moon, Glossary",
+      "refs": [54, 51, 16],
+      "told": { "from": "night-of-knives/ch06" }
+    },
+    {
+      "mark": "card",
+      "id": "ruse-2",
+      "name": "Ruse",
+      "title": "Ruse",
+      "text": "Path of Sea; Marese ships",
+      "box": [796, 690, 178, 72],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Quick Ben finds Ruse, the Path of the Sea, the hardest warren to master. Devaleth says Marese priest-mages sail in ships ritually bound to their captains. Ruse is the human path to the magic of the sea.",
+      "locator": "Memories of Ice, Ch. 23; Memories of Ice, Glossary; Stonewielder, Ch. 5; Gardens of the Moon, Glossary; Stonewielder, Ch. 11",
+      "refs": [31, 53, 55, 16, 56],
+      "told": { "from": "memories-of-ice/ch23", "through": "stonewielder/ch05" }
+    },
+    {
+      "mark": "card",
+      "id": "serc-2",
+      "name": "Serc",
+      "title": "Serc",
+      "text": "Path of Sky; air pressure",
+      "box": [988, 690, 178, 72],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Serc is the Path of the Sky. Quick Ben can see currents of warm and cold air through it. He describes a spell that kills by changing the pressure around a victim. Human practitioners know Serc as the Path of the Sky.",
+      "locator": "Memories of Ice, Ch. 8; Memories of Ice, Ch. 18; Memories of Ice, Ch. 23; Memories of Ice, Glossary; Gardens of the Moon, Glossary",
+      "refs": [57, 52, 31, 53, 16],
+      "told": { "from": "memories-of-ice/ch08", "through": "memories-of-ice/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "mockra",
+      "name": "Mockra",
+      "title": "Mockra",
+      "text": "Path of Mind; inner sight",
+      "box": [1180, 690, 178, 72],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Mockra is the path of the mind. Calot draws on it as he joins Tattersail in battle. Calot draws power from Mockra at Pale. Ussü reaches this Warren with his inner sight and encounters the Lady.",
+      "locator": "Gardens of the Moon, Ch. 2; Blood and Bone, GLOSSARY; Stonewielder, Ch. 6",
+      "refs": [19, 58, 59],
+      "told": { "from": "gardens-of-the-moon/ch02", "through": "blood-and-bone/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "driss-3",
+      "name": "D’riss",
+      "title": "D’riss",
+      "text": "Path of Stone; magenta earth",
+      "box": [604, 802, 178, 82],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Crone recognises D’riss by the magenta colour of the earth magic spilling from the tent. Its path is stone. Tool recognizes D’riss, the Path of Stone, in the pillar of fire.",
+      "locator": "Gardens of the Moon, Ch. 10; Gardens of the Moon, Glossary",
+      "refs": [18, 16],
+      "told": { "from": "gardens-of-the-moon/ch10", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "tennes-2",
+      "name": "Tennes",
+      "title": "Tennes",
+      "text": "Path of Land; follows seasons",
+      "box": [796, 802, 178, 82],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Derudan draws on Tennes, the path of the land. Its power follows the turning of the seasons. Tool identifies Tennes, the Path of the Land, among the Warrens feeding the pillar of fire.",
+      "locator": "Gardens of the Moon, Ch. 23; Gardens of the Moon, Glossary; Gardens of the Moon, Ch. 10",
+      "refs": [60, 16, 18],
+      "told": { "from": "gardens-of-the-moon/ch23", "through": "gardens-of-the-moon/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "hoods-path",
+      "name": "Hood’s Path",
+      "title": "Hood’s Path",
+      "text": "Human access to Death’s warren",
+      "box": [988, 802, 178, 82],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Hood’s Path gives humans access to the warren of Death. Hood’s Path gives human practitioners access to the Warren of Death.",
+      "locator": "Memories of Ice, Glossary; Gardens of the Moon, Glossary",
+      "refs": [53, 16],
+      "told": { "from": "memories-of-ice/glossary" }
+    },
+    {
+      "mark": "card",
+      "id": "imperial-warren-2",
+      "name": "Imperial Warren",
+      "title": "Imperial Warren",
+      "text": "Unbroken dusk; ash and bones",
+      "box": [1180, 802, 178, 82],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Unbroken dusk in the Imperial Warren forces travellers to measure time by their need for food, drink and sleep. Topper welcomes his companion to the Imperial Warren.",
+      "locator": "Deadhouse Gates, Ch. 12; Gardens of the Moon, Ch. 1",
+      "refs": [61, 62],
+      "told": { "from": "deadhouse-gates/ch12" }
+    },
+    {
+      "mark": "card",
+      "id": "warren-of-the-azath",
+      "name": "Warren of the Azath",
+      "title": "Warren of the Azath",
+      "text": "Tiled maps leading anywhere",
+      "box": [42, 552, 156, 62],
+      "shape": "box",
+      "size": 14.5,
+      "weight": 1.2,
+      "note": "Looking at the tiled maps, Mappo marvels that the warren of the Azath might lead anywhere.",
+      "locator": "Deadhouse Gates, Ch. 22",
+      "refs": [63],
+      "told": { "from": "deadhouse-gates/ch22" }
+    },
+    {
+      "mark": "card",
+      "id": "self-risen-prison",
+      "name": "Self-risen prison",
+      "title": "Self-risen prison",
+      "text": "Rises to trap deadly power",
+      "box": [223, 552, 156, 62],
+      "shape": "box",
+      "size": 14.8,
+      "weight": 1.2,
+      "note": "The tower beside the three Jaghut towers rises of its own accord to imprison beings of deadly power.",
+      "locator": "Midnight Tides, Prologue",
+      "refs": [64],
+      "told": { "from": "midnight-tides/prologue" }
+    },
+    {
+      "mark": "card",
+      "id": "deadhouse-2",
+      "name": "The Deadhouse",
+      "title": "The Deadhouse",
+      "text": "Extends life; failed foes guard",
+      "box": [404, 552, 156, 62],
+      "shape": "box",
+      "size": 14.8,
+      "weight": 1.2,
+      "note": "Nok credits residence in the Deadhouse with extending the lives of Kellanved’s companions and protecting them from most diseases. Pralt says those who fail to master the House become its defenders.",
+      "locator": "House of Chains, Ch. 5; Night of Knives, Ch. 5; Reaper’s Gale, Ch. 8",
+      "refs": [65, 66, 67],
+      "told": { "from": "house-of-chains/ch05", "through": "reapers-gale/ch08" }
+    },
+    {
+      "mark": "card",
+      "id": "deck-of-dragons-readings",
+      "name": "Deck of Dragons",
+      "title": "Deck of Dragons",
+      "text": "Ascendant Houses; card game",
+      "box": [42, 624, 156, 62],
+      "shape": "box",
+      "size": 14.5,
+      "weight": 1.2,
+      "note": "The Deck of Dragons arranges Ascendants in Houses. Hairlock says the first House sets the direction of a reading. Fiddler invents a card game with the same figures.",
+      "locator": "Gardens of the Moon, Ch. 2; Gardens of the Moon, Ch. 20; Gardens of the Moon, Glossary; The Bonehunters, Ch. 8",
+      "refs": [19, 68, 16, 69],
+      "told": { "from": "gardens-of-the-moon/ch02", "through": "the-bonehunters/ch08" }
+    },
+    {
+      "mark": "card",
+      "id": "path-of-the-soletaken",
+      "name": "Path of the Soletaken",
+      "title": "Path of the Soletaken",
+      "text": "Ancient rival to Ascension",
+      "box": [223, 624, 156, 62],
+      "shape": "box",
+      "size": 14.5,
+      "weight": 1.2,
+      "note": "Heboric recalls that many young people late in the First Empire preferred the ancient and dangerous Path of the Soletaken to Ascension.",
+      "locator": "Deadhouse Gates, Ch. 12",
+      "refs": [61],
+      "told": { "from": "deadhouse-gates/ch12" }
+    },
+    {
+      "mark": "card",
+      "id": "divers-and-soletaken-wounds",
+      "name": "D’ivers & Soletaken",
+      "title": "D’ivers & Soletaken",
+      "text": "Fever, visions and madness",
+      "box": [404, 624, 156, 62],
+      "shape": "box",
+      "size": 14.5,
+      "weight": 1.2,
+      "note": "Wounds from D’ivers and Soletaken can bring fever, hallucinations and fits of madness that turn fatal.",
+      "locator": "Deadhouse Gates, Ch. 3",
+      "refs": [70],
+      "told": { "from": "deadhouse-gates/ch03" }
+    },
+    {
+      "mark": "card",
+      "id": "looking-upon-chaos",
+      "name": "Looking upon Chaos",
+      "title": "Looking upon Chaos",
+      "text": "Invites surrender; changed Mother Dark",
+      "box": [42, 744, 244, 62],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Haut warns that looking upon Chaos invites surrender to it. He has heard that Mother Dark entered it and came back changed.",
+      "locator": "Forge of Darkness, Ch. 8",
+      "refs": [71],
+      "told": { "from": "forge-of-darkness/ch08" }
+    },
+    {
+      "mark": "card",
+      "id": "chaos-14",
+      "name": "Chaos beyond the Spar",
+      "title": "Chaos beyond the Spar",
+      "text": "Churns beneath Spar; presses Shadow",
+      "box": [316, 744, 244, 62],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Chaos churns beneath the Spar and presses close to the scar in Shadow left by the Whorl. Calm considers Icarium a way into it.",
+      "locator": "The Crippled God, Ch. 2; The Crippled God, Ch. 5; The Crippled God, Ch. 21; The Crippled God, Ch. 22",
+      "refs": [72, 73, 74, 75],
+      "told": { "from": "the-crippled-god/ch02", "through": "the-crippled-god/ch22" }
+    },
+    {
+      "mark": "card",
+      "id": "otataral-ore-2",
+      "name": "Otataral ore",
+      "title": "Otataral ore",
+      "text": "Suppresses magic; steel prevails",
+      "box": [42, 824, 244, 64],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "Hattar says Otataral suppresses magic, leaving combatants to rely on knives and superior numbers.",
+      "locator": "Night of Knives, Ch. 5",
+      "refs": [66],
+      "told": { "from": "night-of-knives/ch05" }
+    },
+    {
+      "mark": "card",
+      "id": "korabas-2",
+      "name": "Korabas · Otataral Dragon",
+      "title": "Korabas · Otataral Dragon",
+      "text": "Consumes sorcery; fatal to life",
+      "box": [316, 824, 244, 64],
+      "shape": "box",
+      "size": 15,
+      "weight": 1.2,
+      "note": "The Otataral Dragon consumes sorcery. The Eleint cannot use their magic against Korabas, and contact with her kills living things because life itself depends on magic.",
+      "locator": "House of Chains, Ch. 12; The Crippled God, Ch. 16; The Crippled God, Ch. 22",
+      "refs": [44, 76, 75],
+      "told": { "from": "house-of-chains/ch12", "through": "the-crippled-god/ch22" }
+    },
+    {
+      "mark": "link",
+      "from": "azathanai-2",
+      "to": "stratum-elder",
+      "bend": "elbow",
+      "via": [[1015,168]],
+      "arrow": "end",
+      "weight": 1.55,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "sea-of-vitr",
+      "to": "stratum-elder",
+      "bend": "elbow",
+      "via": [[1225,168]],
+      "arrow": "end",
+      "weight": 1.55,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "beast-hold-3",
+      "to": "ritual-of-tellann",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "tellann-2",
+      "to": "ritual-of-tellann",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "omtose-phellack-2",
+      "to": "refugium",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "tellann-2",
+      "to": "refugium",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "starvald-demelain-2",
+      "to": "sealed-gate",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-galain-2",
+      "to": "dragnipur-realm",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-emurlahn-2",
+      "to": "nascent",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-emurlahn-2",
+      "to": "shadowthrones-realm",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-liosan-2",
+      "to": "kurald-thyrllan",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.5,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-emurlahn-2",
+      "to": "meanas-2",
+      "bend": "elbow",
+      "via": [[855,508]],
+      "arrow": "end",
+      "weight": 1.6,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-emurlahn-2",
+      "to": "rashan-2",
+      "bend": "elbow",
+      "via": [[912,508], [1077,508]],
+      "arrow": "end",
+      "weight": 1.6,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "kurald-thyrllan",
+      "to": "thyr-2",
+      "bend": "elbow",
+      "via": [[1269,508]],
+      "arrow": "end",
+      "weight": 1.6,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "hold-of-the-azath-2",
+      "to": "self-risen-prison",
+      "bend": "elbow",
+      "via": [[258,508]],
+      "arrow": "end",
+      "weight": 1.6,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "self-risen-prison",
+      "to": "warren-of-the-azath",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "self-risen-prison",
+      "to": "deadhouse-2",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "teal",
+      "line": "solid",
+      "means": "branch"
+    },
+    {
+      "mark": "link",
+      "from": "azath-and-akhrast-korvalain",
+      "to": "self-risen-prison",
+      "bend": "elbow",
+      "via": [[352,508]],
+      "arrow": "end",
+      "weight": 1.6,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "path-of-the-soletaken",
+      "to": "divers-and-soletaken-wounds",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "looking-upon-chaos",
+      "to": "chaos-14",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "chaos-14",
+      "to": "stratum-order",
+      "bend": "elbow",
+      "via": [[438,704]],
+      "arrow": "end",
+      "weight": 1.55,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "chaos-14",
+      "to": "stratum-human",
+      "bend": "elbow",
+      "via": [[582,775]],
+      "arrow": "end",
+      "weight": 1.55,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "korabas-2",
+      "to": "otataral-ore-2",
+      "bend": "straight",
+      "arrow": "end",
+      "weight": 1.45,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    },
+    {
+      "mark": "link",
+      "from": "korabas-2",
+      "to": "stratum-human",
+      "bend": "elbow",
+      "via": [[582,856]],
+      "arrow": "end",
+      "weight": 1.55,
+      "tint": "red",
+      "line": "dashed",
+      "means": "resistance"
+    }
+  ]
 }

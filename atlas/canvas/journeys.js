@@ -42,7 +42,7 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    if (disp?.networks !== false && journeyLayout.highlights?.length) {
+    if (!opts.badgesOnly && disp?.networks !== false && journeyLayout.highlights?.length) {
       ctx.save();
       ctx.lineWidth = 6;
       for (const h of journeyLayout.highlights) {
@@ -58,7 +58,7 @@
     }
 
     // 0. Soft dashed area-presence rings for landmarks contained inside enclosing regions/forests
-    if (showPresenceRings) {
+    if (!opts.badgesOnly && showPresenceRings) {
       for (const pr of journeyLayout.presenceRings || []) {
         const prRouteIdx = pr.route?._origIdx ?? pr.routeIdx;
         const dimmed = hoveredRoute >= 0 && prRouteIdx !== hoveredRoute;
@@ -86,7 +86,7 @@
 
     // 1. Route curves & directional chevrons. Where the painting itself shows a journey, its own
     // parts light up, and a second line over them would only cross the faces.
-    for (const leg of journeyLayout.legs) {
+    if (!opts.badgesOnly) for (const leg of journeyLayout.legs) {
       if (opts.painted?.has(leg.route?.name)) continue;
       const legRouteIdx = leg.route?._origIdx ?? leg.routeIdx;
       const dimmed = hoveredRoute >= 0 && legRouteIdx !== hoveredRoute;
@@ -153,7 +153,9 @@
       }
 
       // Pin at exact stop coordinate (skip duplicate solid pin for ring-anchored area badges)
-      if (b.card || c.timeline || c.diagram) {
+      if (opts.badgesOnly) {
+        // Focus overlay already drew the highlighted card frame; render only crisp step badges on top.
+      } else if (b.card || c.timeline || c.diagram) {
         ctx.beginPath();
         if (b.card) {
           const { x, y, w, h } = b.card;

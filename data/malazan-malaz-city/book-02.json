@@ -1,157 +1,631 @@
 {
-  "title": "Gardens of the Moon",
-  "series": "Malazan Book of the Fallen",
-  "limits": "1154 BS, the last year of Kellanved’s reign: Ganoes Paran watches the Mouse Quarter burn beside Mock’s Vane as Whiskeyjack, Fiddler, and Surly clash atop Mock’s Hold.",
+  "title": "Kellanved’s Reach",
+  "unit": "book",
+  "limits": "Tracks Malaz City movements in Kellanved’s Reach across Mock’s Hold, Smiley’s, and the burial field; mainland Quon Tali campaigns lie outside this survey.",
   "sources": [
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Prologue",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 4 & Ch. 9",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 24"
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 2",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 4",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 5",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 6",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 9",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 14",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 15",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 1",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 10",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 11",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 16",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 19",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 3",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 7",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 13",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 17",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 20",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 21",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Dramatis Personae"
   ],
   "routes": [
     {
-      "name": "Ganoes Paran at Mock’s Vane",
+      "name": "Tayschrenn",
+      "entity_id": "tayschrenn",
       "major": true,
-      "time": "1154 BS · Prologue",
-      "tint": "#b0652d",
-      "stops": ["Malaz Bay", "Centre Docks", "Rampart Way", "Mock’s Hold", "Mock’s Vane"],
-      "note": "Twelve-year-old Ganoes Paran arrives with his merchant father, climbs the limestone cliff switchbacks to Mock’s Hold, and leans beside the iron demon weathervane watching smoke rise over the Mouse.",
-      "refs": [0],
+      "tint": "#3f466e",
+      "note": "Tayschrenn goes straight to the bar hoping for news. He examines the wreckage of a magical experiment with a colleague.",
+      "refs": [7, 0, 1, 2, 3, 4, 8, 9, 5, 6, 10, 11],
+      "stops": [
+        "Smiley’s",
+        "Wu’s office",
+        "Abandoned burial field on Malaz",
+        "Wu’s office",
+        "Abandoned burial field on Malaz",
+        "Keep at Mock’s Hold",
+        "Wu’s office",
+        "Smiley’s",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold"
+      ],
       "visits": [
         {
-          "id": "gotm-paran/bay",
-          "place": "Malaz Bay",
-          "label": "Merchant crossing to Malaz Isle",
-          "locator": "Prologue",
-          "note": "On his third visit in three years, young Ganoes Paran crosses the strait from Unta while Korel campaign transports crowd the vital port.",
-          "refs": [0]
+          "id": "tayschrenn/ch02-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Tayschrenn goes straight to the bar hoping for news.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "gotm-paran/docks",
-          "place": "Centre Docks",
-          "label": "Harbour export tithe negotiations",
-          "locator": "Prologue",
-          "note": "While harbour officials confer with his wine-merchant father over island export tithes, fish-stink and harbour gusts drift up toward the cliff.",
-          "refs": [0]
+          "id": "tayschrenn/ch02-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "He reports how difficult it is to recruit locally.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "gotm-paran/rampart",
-          "place": "Rampart Way",
-          "label": "Climbing eighty armspans of limestone",
-          "locator": "Prologue",
-          "note": "The switch-back staircase carved into the sheer limestone cliff lifts visitors eighty armspans from the tattered lower city onto the Pinnacle.",
-          "refs": [0]
+          "id": "tayschrenn/ch02-inland-hill-with-standing-stones",
+          "place": "Abandoned burial field on Malaz",
+          "label": "The inland hill with standing stones",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Wandering uphill, Tayschrenn finds himself among standing stones.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "gotm-paran/hold",
+          "id": "tayschrenn/ch04-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 4",
+          "note": "He makes his way back through several layers of guards.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch04" }
+        },
+        {
+          "id": "tayschrenn/ch05-hill-outside-malaz",
+          "place": "Abandoned burial field on Malaz",
+          "label": "The hill outside Malaz",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "Tayschrenn assembles the newly formed cadre.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "tayschrenn/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "At a contentious gathering he explains the mages’ unusual arrangement.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "tayschrenn/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He arrives at a meeting to find the only chair taken.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "tayschrenn/ch09-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "The group leaves together by the stairs.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "tayschrenn/ch14-crenellated-wall-above-the-main-yard",
           "place": "Mock’s Hold",
-          "label": "Exploring courtyard and Old Keep",
-          "locator": "Prologue",
-          "note": "Bored by the heaved flagstones and pigeon-haunted Old Keep stables, Ganoes steps past the citadel chambers to the outer battlements.",
-          "refs": [0]
+          "label": "Crenellated wall above the main yard",
+          "locator": "Kellanved’s Reach, Ch. 14",
+          "note": "Tayschrenn watches the recruits drill from the wall.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch14" }
         },
         {
-          "id": "gotm-paran/vane",
-          "place": "Mock’s Vane",
-          "label": "Talking with Whiskeyjack and Fiddler",
-          "locator": "Prologue",
-          "note": "Beside the squealing, rust-stained iron demon bolted to a pike, Ganoes asks Commander Whiskeyjack if Dassem Ultor is dead and declares he will be a soldier.",
-          "refs": [0]
+          "id": "tayschrenn/ch14-second-floor-of-the-keep-at-mocks-hold",
+          "place": "Keep at Mock’s Hold",
+          "label": "Second floor of the keep at Mock’s",
+          "locator": "Kellanved’s Reach, Ch. 14",
+          "note": "He follows a guard upstairs at the commander’s summons.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch14" }
+        },
+        {
+          "id": "tayschrenn/ch15-tayschrenns-quarters-at-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Tayschrenn’s quarters at Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 15",
+          "note": "He examines the wreckage of a magical experiment with a colleague.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch15" }
         }
       ]
     },
     {
-      "name": "Whiskeyjack, Fiddler & Dujek’s Wing",
+      "name": "Dancer",
+      "entity_id": "dancer",
       "major": true,
-      "time": "1154 BS · Prologue",
-      "tint": "#4a5d73",
-      "stops": ["Mock’s Hold", "Rampart Way", "The Lightings", "Admiral Bridge", "The Mouse Quarter"],
-      "note": "After confronting Surly—now calling herself Laseen—on the battlements of Mock’s Hold, Bridgeburner commander Whiskeyjack sends Fiddler to dispatch Dujek’s wing and sappers down into the burning Mouse.",
-      "refs": [0, 1],
+      "tint": "#7c231c",
+      "note": "Dancer checks the empty hall and signals to Surly. Dancer joins the others and notices their escort.",
+      "refs": [7, 0, 12, 2, 13, 4, 8, 14, 6, 15, 11, 16, 17],
+      "stops": [
+        "Keep at Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold",
+        "Smiley’s", "Wu’s office", "Smiley’s", "Wu’s office", "Smiley’s"
+      ],
       "visits": [
         {
-          "id": "gotm-wj/hold",
+          "id": "dancer/ch01-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Dancer checks the empty hall and signals to Surly.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "dancer/ch01-upper-hall-5",
           "place": "Mock’s Hold",
-          "label": "Defying Surly on the parapet",
-          "locator": "Prologue",
-          "note": "Whiskeyjack warns young Ganoes to live quietly, learns from Fiddler that Surly has taken the Napan name Laseen, and refuses to yield to her Claws.",
-          "refs": [0]
+          "label": "Upper hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "They take up positions on either side of the door.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
         },
         {
-          "id": "gotm-wj/rampart",
-          "place": "Rampart Way",
-          "label": "Marching down the cliff stairs",
-          "locator": "Prologue",
-          "note": "Leaving Laseen’s cold smile behind on the battlements, Fiddler marches off to rouse Dujek and a wing of sappers down Rampart Way.",
-          "refs": [0]
+          "id": "dancer/ch01-kellanveds-chambers",
+          "place": "Keep at Mock’s Hold",
+          "label": "Kellanved’s chambers",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Dancer and Surly burst in on Kellanved.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
         },
         {
-          "id": "gotm-wj/lightings",
-          "place": "The Lightings",
-          "label": "Cutting through the upper city",
-          "locator": "Prologue",
-          "note": "Beneath the shadow of the Pinnacle, troops push south through smoke-choked streets as hot ash blows from the inland rim toward the bay.",
-          "refs": [0]
+          "id": "dancer/ch02-upper-chambers-of-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Upper chambers of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "The next day Kellanved shuts the door to speak with him alone.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "gotm-wj/bridge",
-          "place": "Admiral Bridge",
-          "label": "Crossing the silt-heavy river",
-          "locator": "Prologue",
-          "note": "Dujek’s relief wing crosses the sluggish, silt-heavy river that halves the Mouse Quarter on its slow crawl toward Malaz Harbour.",
-          "refs": [0]
+          "id": "dancer/ch02-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Dancer goes downstairs and tells Surly they are leaving.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "gotm-wj/mouse",
-          "place": "The Mouse Quarter",
-          "label": "Containing the abattoir fires",
-          "locator": "Prologue & Ch. 4",
-          "note": "Sappers fight to break the spreading blaze as an abattoir catches fire—an act that saves crippled craftsmen like Tak while bitter ash rains over the hovels.",
-          "refs": [0, 1]
+          "id": "dancer/ch09-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Dancer unlocks the deserted bar and lights the lamps.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dancer/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He follows Kellanved upstairs and finds him slumped over his desk.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dancer/ch09-kitchens-at-smileys",
+          "place": "Smiley’s",
+          "label": "Kitchens at Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Dancer searches for food and finds the kitchen empty.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dancer/ch09-kellanveds-office-2",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Dassem explains the marines’ duties as the office door opens.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dancer/ch09-street-outside-smileys",
+          "place": "Smiley’s",
+          "label": "The street outside Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Dancer joins the others and notices their escort.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
         }
       ]
     },
     {
-      "name": "Tattersail’s Cadre & the Purge",
-      "major": false,
-      "time": "1154 BS · Prologue & Recollections",
-      "tint": "#8e4a62",
-      "stops": ["Mock’s Hold", "Market Quarter", "The Mouse Quarter", "The Deadhouse"],
-      "note": "Enforcing Laseen’s new edict against unsanctioned sorcery, an untested mage cadre sweeps through the Mouse Quarter in panic, leaving trauma that haunts Tattersail and Lorn years later.",
-      "refs": [0, 1, 2],
+      "name": "Nedurian",
+      "entity_id": "nedurian",
+      "major": true,
+      "tint": "#4e6330",
+      "note": "Nedurian walks out of town past shops and long strips of grain. The tense guards upstairs alert him to trouble.",
+      "refs": [0, 12, 3, 4, 8, 5],
+      "stops": [
+        "Abandoned burial field on Malaz", "Mock’s Hold", "Keep at Mock’s Hold", "Rampart Way", "Mock’s Hold",
+        "Keep at Mock’s Hold"
+      ],
       "visits": [
         {
-          "id": "gotm-purge/orders",
+          "id": "nedurian/ch02-main-road-across-the-isle",
+          "place": "Abandoned burial field on Malaz",
+          "label": "Main road across Malaz Island",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Nedurian walks out of town past shops and long strips of grain.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "nedurian/ch03-granite-battlement",
           "place": "Mock’s Hold",
-          "label": "Laseen’s prohibition edict",
-          "locator": "Prologue & Ch. 9",
-          "note": "Acting in the Emperor’s absence, the Mistress of the Claw dispatches raw mage recruits awaiting command to crush unlicensed hedge-magic.",
-          "refs": [0, 1]
+          "label": "Granite battlement of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "He watches the recruits from above and signals his choice.",
+          "refs": [12],
+          "told": { "from": "kellanveds-reach/ch03" }
         },
         {
-          "id": "gotm-purge/market",
-          "place": "Market Quarter",
-          "label": "Sweeping past the trading lanes",
-          "locator": "Prologue",
-          "note": "Rumours of wax-witches selling coraval-shoal charms race across the central quarters as the untested cadre advances inland.",
-          "refs": [0]
+          "id": "nedurian/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "Nedurian listens to the captains argue across the table.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
         },
         {
-          "id": "gotm-purge/mouse",
-          "place": "The Mouse Quarter",
-          "label": "Sorcerous panic and arson",
-          "locator": "Prologue & Ch. 9",
-          "note": "Flashes and concussions darken midday skies as panicked mages lose control; a week later the survivors are cleared and the quarter burned.",
-          "refs": [0, 1]
+          "id": "nedurian/ch06-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "He heads down towards town from the keep.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
         },
         {
-          "id": "gotm-purge/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Memory of the Azath House",
-          "locator": "Ch. 24",
-          "note": "Far off in Darujhistan, elders later recall Malaz City’s Deadhouse as the Azath that chose two founders—Kellanved and Dancer.",
-          "refs": [2]
+          "id": "nedurian/ch14-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 14",
+          "note": "Back at the keep he works on recruitment and training.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch14" }
+        },
+        {
+          "id": "nedurian/ch14-second-floor-of-the-keep-at-mocks-hold",
+          "place": "Keep at Mock’s Hold",
+          "label": "Second floor of the keep at Mock’s",
+          "locator": "Kellanved’s Reach, Ch. 14",
+          "note": "The tense guards upstairs alert him to trouble.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch14" }
         }
       ]
+    },
+    {
+      "name": "Surly",
+      "entity_id": "laseen",
+      "tint": "#204e73",
+      "note": "Surly posts the brothers at the stairs. In the empty kitchen she asks about the mage’s mood.",
+      "refs": [7, 0, 3, 4, 8, 9, 10, 15, 11, 16, 17, 18],
+      "stops": [
+        "Keep at Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold",
+        "Wu’s office", "Keep at Mock’s Hold", "Wu’s office", "Smiley’s"
+      ],
+      "visits": [
+        {
+          "id": "laseen/ch01-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Surly posts the brothers at the stairs.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "laseen/ch01-upper-hall-5",
+          "place": "Mock’s Hold",
+          "label": "Upper hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "She takes one side of the door upstairs.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "laseen/ch01-kellanveds-chambers",
+          "place": "Keep at Mock’s Hold",
+          "label": "Kellanved’s chambers",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "She rushes inside with Dancer.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "laseen/ch01-stairs",
+          "place": "Mock’s Hold",
+          "label": "Stairs in Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "The brothers meet Surly downstairs.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "laseen/ch02-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Surly waits by a long table and challenges the coming departure.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "laseen/ch02-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "She uses the upstairs office as her own headquarters.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "laseen/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "She presides over the contentious dinner.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "laseen/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Surly returns with Cartheron for the command meeting.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "laseen/ch09-kitchens-at-smileys",
+          "place": "Smiley’s",
+          "label": "Kitchens at Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "In the empty kitchen she asks about the mage’s mood.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "entity_id": "dassem-ultor",
+      "tint": "#9a2a24",
+      "note": "Dassem sits beside the tomb when a veteran comes to see him. Dassem leaves the meeting with the others.",
+      "refs": [0, 12, 3, 4, 8, 11, 17],
+      "stops": [
+        "Abandoned burial field on Malaz", "Mock’s Hold", "Keep at Mock’s Hold", "Rampart Way", "Smiley’s",
+        "Wu’s office", "Smiley’s"
+      ],
+      "visits": [
+        {
+          "id": "dassem-ultor/ch02-black-tomb-on-malaz",
+          "place": "Abandoned burial field on Malaz",
+          "label": "Black tomb on Malaz",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Dassem sits beside the tomb when a veteran comes to see him.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "dassem-ultor/ch03-training-field-2",
+          "place": "Mock’s Hold",
+          "label": "Dassem’s training field at Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "He corrects the marines’ stances and inspects recruits.",
+          "refs": [12],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "dassem-ultor/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "Dassem listens to the dispute over command.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "dassem-ultor/ch06-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "He catches up with the veteran on the downhill walk.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "dassem-ultor/ch09-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He greets the assassin with a question about names.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dassem-ultor/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He joins the other leaders upstairs.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "dassem-ultor/ch09-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Dassem leaves the meeting with the others.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved",
+      "entity_id": "kellanved",
+      "tint": "#4a306e",
+      "note": "Dancer and Surly find Kellanved resting his feet on his desk. He sits behind his desk and receives the others for a council.",
+      "refs": [7, 0, 12, 2, 13, 4, 8, 14, 6, 15, 11, 16, 17],
+      "stops": ["Keep at Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Smiley’s", "Wu’s office"],
+      "visits": [
+        {
+          "id": "kellanved/ch01-kellanveds-chambers",
+          "place": "Keep at Mock’s Hold",
+          "label": "Kellanved’s chambers",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Dancer and Surly find Kellanved resting his feet on his desk.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "kellanved/ch02-upper-chambers-of-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Upper chambers of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "The day after their meeting he seeks a private word with Dancer.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "kellanved/ch02-kellanveds-chambers",
+          "place": "Keep at Mock’s Hold",
+          "label": "Kellanved’s chambers",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Dancer finds him asleep when he returns an hour later.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "kellanved/ch09-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Kellanved heads upstairs as Dancer lights the abandoned bar.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "kellanved/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He sits behind his desk and receives the others for a council.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Nightchill",
+      "entity_id": "nightchill",
+      "tint": "#335d80",
+      "note": "Nightchill approaches with a cane and offers her services. Feeling a surge of power she leaves by the stairs and disappears.",
+      "refs": [0, 2, 6, 11],
+      "stops": ["Abandoned burial field on Malaz", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "nightchill/ch02-inland-hill-with-standing-stones",
+          "place": "Abandoned burial field on Malaz",
+          "label": "The inland hill with standing stones",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Nightchill approaches with a cane and offers her services.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "nightchill/ch15-circular-stairs-at-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Circular stairs at Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 15",
+          "note": "Feeling a surge of power she leaves by the stairs and disappears.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Cartheron Crust",
+      "entity_id": "cartheron",
+      "tint": "#22665e",
+      "note": "Cartheron accepts orders to guard the stairs. He leaves with the others by the stairs.",
+      "refs": [7, 3, 13, 4, 8, 9, 10, 15, 11],
+      "stops": ["Keep at Mock’s Hold", "Mock’s Hold", "Wu’s office", "Smiley’s"],
+      "visits": [
+        {
+          "id": "cartheron/ch01-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Cartheron accepts orders to guard the stairs.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "cartheron/ch01-stairs",
+          "place": "Mock’s Hold",
+          "label": "Stairs in Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "He asks for the plan when the woman returns.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "cartheron/ch09-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Cartheron returns to port and attends the meeting upstairs.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "cartheron/ch09-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He leaves with the others by the stairs.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch09" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved’s Old Guard",
+      "entity_id": "old-guard",
+      "tint": "#6b231e",
+      "note": "Kellanved, Dancer, Surly, Tayschrenn, Dassem, and Cartheron consolidate rule across Mock’s Hold, Smiley’s office, and the island hills.",
+      "refs": [7, 0, 1, 2, 3, 4, 8, 9, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      "stops": ["Abandoned burial field on Malaz", "Keep at Mock’s Hold", "Rampart Way", "Smiley’s", "Wu’s office"],
+      "members": ["Tayschrenn", "Dancer", "Surly", "Dassem Ultor", "Kellanved", "Cartheron Crust"]
     }
-  ]
+  ],
+  "series": "Path to Ascendancy"
 }

@@ -114,6 +114,15 @@ The short-story index lists We Could Be Heroes under Jorg. Michael J. Sullivan l
 
 [That Thorn Guy · Story index](https://thatthornguy.com/short-stories-2/) · [Michael J. Sullivan · Unbroken update](https://riyria.blogspot.com/2026/01/unbroken-update.html) · [Mark Lawrence · The unfinished trilogy · 16 September 2026, paragraph on Peter Orullian](https://www.marklawrence.buzz/2026/09/the-unfinished-trilogy.html) · [FantLab · Unbroken · planned contents item 3](https://fantlab.ru/edition500206)
 
+<a id="upon-a-dark-of-evil-overlords"></a>
+### Upon a Dark of Evil Overlords
+
+Notice · Steven Erikson · [Reading guide](../../docs/readings/malazan.md#reading-090)
+
+PS Publishing issued the seventh Bauchelain and Korbal Broach novella in 2020. The Fantastic Fiction opening excerpt gives Reese’s childhood memory of Lamentable Moll; later Earbeford contract and Tearful Three events rest on community summaries, and full primary text is unavailable in the source corpus and omitted from Malazan atlas sheet scopes.
+
+[Fantastic Fiction · Upon a Dark of Evil Overlords, opening excerpt](https://www.fantasticfiction.com/e/steven-erikson/upon-a-dark-of-evil-overlords.htm)
+
 <a id="crunch"></a>
 ### Crunch
 

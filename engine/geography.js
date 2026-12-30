@@ -162,7 +162,7 @@ function geometry(spec, file, origin = file, options = {}) {
           "overlays",
         ]
       : genealogy
-        ? ["cartouche", "subtitle", "form", "vignettes", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "annotations", "dynamic"]
+        ? ["cartouche", "subtitle", "form", "vignettes", "panels", "bands", "houses", "nodes", "unions", "edges", "keyLabels", "keyArrows", "annotations", "dynamic"]
         : timeline
           ? [
               "cartouche",
@@ -541,6 +541,16 @@ function geometry(spec, file, origin = file, options = {}) {
       "oath",
       "patronage",
       "professed",
+      "command",
+      "service",
+      "office",
+      "membership",
+      "alliance",
+      "betrayal",
+      "enmity",
+      "worship",
+      "succession",
+      "rebirth",
       "composite",
       "possession",
       "reincarnation",
@@ -565,6 +575,7 @@ function geometry(spec, file, origin = file, options = {}) {
         Object.entries(g.keyLabels).map(([kind, label]) => [kind, string(label, loc + "." + kind)]),
       );
     }
+    if (Object.hasOwn(g, "keyArrows")) geography.keyArrows = boolean(g.keyArrows, at + ".keyArrows");
     if (Object.hasOwn(g, "houses")) {
       geography.houses = list(g.houses, at + ".houses").map((item, i) => {
         const loc = at + ".houses[" + i + "]";

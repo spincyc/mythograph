@@ -1,0 +1,103 @@
+{
+  "title": "Stonewielder",
+  "unit": "book",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Follows the Malazan Empire novels from the Shadow Moon of 1154 BS to Korel, Jacuruku, and Assail.",
+  "sources": [
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 8",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), Ch. 12",
+    "Ian C. Esslemont, Stonewielder (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Stonewielder",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "1167 BS · Korel and the Stormwall",
+      "note": "Ivanr’s defiance, Greymane’s return to command, and the sundering of the Stormwall shatter the Lady’s ancient hold over Korel.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Ivanr throws down his swords",
+        "Greymane accepts an imperial commission on Halat’s pledge",
+        "Greymane leads the Fourth Army in a charge",
+        "Greymane appeals to Burn",
+        "Ivanr refuses to rule and chooses a site for a monastery"
+      ],
+      "visits": [
+        {
+          "id": "stonewielder/ivanr-refusal",
+          "place": "Ivanr throws down his swords",
+          "label": "Abor · Champion’s defiance",
+          "locator": "Stonewielder, Ch. 1",
+          "note": "Refusing the Blessed Lady’s summons to serve upon the Stormwall, celebrated Jourilan duellist Ivanr endures prison and near-fatal beatings.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "stonewielder/ch01"
+          }
+        },
+        {
+          "id": "stonewielder/greymane-commission",
+          "place": "Greymane accepts an imperial commission on Halat’s pledge",
+          "label": "Fist · Return to arms",
+          "locator": "Stonewielder, Ch. 2",
+          "note": "Recalling two past fleets lost off Mare, disgraced general Greymane accepts an imperial commission once Halat pledges Moranth air cover.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "stonewielder/ch02"
+          }
+        },
+        {
+          "id": "stonewielder/fourth-army-charge",
+          "place": "Greymane leads the Fourth Army in a charge",
+          "label": "Korelri front · Assault",
+          "locator": "Stonewielder, Ch. 8",
+          "note": "Hoisting twin swords ahead of the imperial barricades, Greymane sends the massed Fourth Army surging into battle.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "stonewielder/ch08"
+          }
+        },
+        {
+          "id": "stonewielder/stormwall-sundered",
+          "place": "Greymane appeals to Burn",
+          "label": "Stormwall · Granite split",
+          "locator": "Stonewielder, Ch. 12",
+          "note": "Calling on Burn with two shattering strokes into the sea-wall’s base, Greymane cracks the granite as rising waves topple the lift towers.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "stonewielder/ch12"
+          }
+        },
+        {
+          "id": "stonewielder/ivanr-monastery",
+          "place": "Ivanr refuses to rule and chooses a site for a monastery",
+          "label": "Epilogue · Quiet garden",
+          "locator": "Stonewielder, EPILOGUE",
+          "note": "Declining political power over freed Korel, Ivanr asks only for a modest house, a garden, and meditative sword practice.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "stonewielder/epilogue"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Forge of Darkness",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 8",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 17"
+  ],
+  "routes": [
+    {
+      "name": "Vitr, Chaos and Azathanai law",
+      "tint": "#6a4e08",
+      "note": "Traces Forge of Darkness across the creative and destructive Vitr, Haut’s warning against looking upon Chaos, and the unwritten rules governing the Azathanai.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Vitr", "Looking upon Chaos", "Azathanai"],
+      "visits": [
+        {
+          "id": "fd/vitr",
+          "place": "Vitr",
+          "label": "Maker and T’riss dispute the Vitr",
+          "locator": "Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7",
+          "note": "Maker hails the Vitr as the wellspring of creation, whereas T’riss insists in the Wardens’ account that it annihilates all it touches.",
+          "refs": [0, 1],
+          "told": { "from": "forge-of-darkness/ch04", "through": "forge-of-darkness/ch07" }
+        },
+        {
+          "id": "fd/chaos",
+          "place": "Looking upon Chaos",
+          "label": "Haut warns against looking on Chaos",
+          "locator": "Forge of Darkness, Ch. 8",
+          "note": "Haut fears that gazing into Chaos invites surrender, repeating the tale that Mother Dark entered it and returned transformed.",
+          "refs": [2],
+          "told": { "from": "forge-of-darkness/ch08" }
+        },
+        {
+          "id": "fd/azathanai",
+          "place": "Azathanai",
+          "label": "Unwritten laws of the Azathanai",
+          "locator": "Forge of Darkness, Ch. 17",
+          "note": "Krissen discerns unspoken pacts over territory and freedom among Azathanai, while K’rul suspects older laws predate even their kind.",
+          "refs": [3],
+          "told": { "from": "forge-of-darkness/ch17" }
+        }
+      ]
+    }
+  ],
+  "series": "The Kharkanas Trilogy"
+}

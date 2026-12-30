@@ -1,0 +1,59 @@
+{
+  "title": "House of Chains",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 24"
+  ],
+  "routes": [
+    {
+      "name": "The flooded Nascent and Elder Light",
+      "tint": "#6a4e08",
+      "note": "Follows House of Chains from the flooded Nascent and the Deadhouse’s longevity to Korabas, Kurald Thyrllan’s link to Thyr, and L’oric’s inner defences.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Nascent", "The Deadhouse", "Korabas · Otataral Dragon", "Kurald Thyrllan"],
+      "visits": [
+        {
+          "id": "hc/nascent",
+          "place": "Nascent",
+          "label": "Flooded breach into the Nascent",
+          "locator": "House of Chains, Prologue",
+          "note": "For months a river pours through a rent between realms. Plague and storms accompany the flood. The breach closes overnight, returning the river to its course.",
+          "refs": [0],
+          "told": { "from": "house-of-chains/prologue" }
+        },
+        {
+          "id": "hc/deadhouse",
+          "place": "The Deadhouse",
+          "label": "Longevity inside the Deadhouse",
+          "locator": "House of Chains, Ch. 5",
+          "note": "Nok links the long lives and disease immunity of Kellanved’s inner circle to their years dwelling inside the Deadhouse.",
+          "refs": [1],
+          "told": { "from": "house-of-chains/ch05" }
+        },
+        {
+          "id": "hc/korabas",
+          "place": "Korabas · Otataral Dragon",
+          "label": "The Otataral Dragon’s negation",
+          "locator": "House of Chains, Ch. 12",
+          "note": "Korabas drinks sorcery dry so not even Eleint can wield magic against her, killing living things dependent on magic.",
+          "refs": [2],
+          "told": { "from": "house-of-chains/ch12" }
+        },
+        {
+          "id": "hc/thyrllan",
+          "place": "Kurald Thyrllan",
+          "label": "Elder Light and L’oric’s defences",
+          "locator": "House of Chains, Ch. 21; House of Chains, Ch. 24",
+          "note": "Kurald Thyrllan reaches mortal mages through Thyr, and L’oric’s inner defences of Thyrllan turn an iron blade from killing him.",
+          "refs": [3, 4],
+          "told": { "from": "house-of-chains/ch21", "through": "house-of-chains/ch24" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

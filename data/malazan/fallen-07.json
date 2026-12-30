@@ -1,333 +1,230 @@
 {
   "title": "Reaper’s Gale",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Reaper’s Gale (Tor), Prologue & Ch. 1–8", "Steven Erikson, Reaper’s Gale (Tor), Ch. 9–16",
-    "Steven Erikson, Reaper’s Gale (Tor), Ch. 17–24"
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Prologue"
   ],
   "routes": [
     {
-      "name": "Tavore Paran",
-      "stops": ["Theft", "Second Maiden Fort", "Lether River", "Letheras"],
-      "note": "After reprovisioning at Theft, she sets up at the island fort. The pirate Shurq guides the main force to the river for its approach on the capital.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS",
+      "name": "Fiddler",
+      "major": true,
+      "tint": "#1f6874",
+      "entity_id": "fiddler",
+      "time": "1165 BS",
+      "note": "Whiskeyjack entrusts Moranth munitions to the sappers. Fiddler takes prisoners after the squad shoots down an old man in robes.",
+      "refs": [0, 1],
+      "stops": ["Nathilog", "Letheras"],
       "visits": [
         {
-          "id": "fallen-07-tavore-paran/theft",
-          "place": "Theft",
-          "label": "Theft",
-          "locator": "Reaper’s Gale, Ch. 8",
-          "note": "Reprovisioning the outlaw fleet at Theft off northern Korel, Tavore receives Quick Ben’s warnings and sets course west for Lether.",
-          "refs": [0]
+          "id": "fallen-07-fiddler/s1-nathilog",
+          "place": "Nathilog",
+          "label": "Nathii farmland camp",
+          "locator": "Reaper’s Gale, Ch. 17",
+          "note": "Whiskeyjack entrusts Moranth munitions to the sappers.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch17" }
         },
         {
-          "id": "fallen-07-tavore-paran/second-maiden-fort",
-          "place": "Second Maiden Fort",
-          "label": "Second Maiden Fort",
-          "locator": "Reaper’s Gale, Ch. 12–13",
-          "note": "Seizing the offshore island fortress at Second Maiden Fort, Bonehunter marines slip ashore to ignite guerrilla warfare across southern Lether.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-07-tavore-paran/lether-river",
-          "place": "Lether River",
-          "label": "Lether River",
-          "locator": "Reaper’s Gale, Ch. 20–21",
-          "note": "Guided up the Lether River by undead pirate Shurq Elalle, the main fleet lands outside the capital as Beak prepares his final shield.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-07-tavore-paran/letheras",
+          "id": "fallen-07-fiddler/s2-letheras",
           "place": "Letheras",
-          "label": "Letheras",
-          "locator": "Reaper’s Gale, Ch. 22–24",
-          "note": "Shielded by Beak’s sacrifice outside the walls, Tavore’s legions enter Letheras as Karsa ends Rhulad and Tehol Beddict takes the crown.",
-          "refs": [2]
+          "label": "Broad palace corridor in Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler takes prisoners after the squad shoots down an old man in robes.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch24" }
         }
       ]
     },
     {
-      "name": "Shurq Elalle",
-      "stops": ["Second Maiden Fort", "Lether River", "Letheras"],
-      "note": "The blockade traps Undying Gratitude at the fort. Shurq then pilots the invasion fleet to the river mouth and is expected at court.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Keneb",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "He follows the first wave inland, gathers the dispersed squads on the plain and continues to the capital after Beak saves them.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Fiddler",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "The sergeant waves the Edur under Beak’s shield. Inside Letheras he helps Hedge and Quick Ben turn back Silchas Ruin.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Bottle",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "After the covert advance he survives the attack on the plain and weighs the cost of Beak’s intervention.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Gesler",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "His survivors meet Hellian’s in a village near the river. He watches the road to the capital open in ch. 22.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Stormy",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "He marches with Gesler and comes out of the marines’ shelter shining like gold.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Hellian",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "She strikes at local officials along a string of taverns, leaving her flask at Beak’s barrow before marching on.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Faradan Sort",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "With Beak she moves between isolated units. After the battle near Kravos Hill she asks Bottle to bless Beak’s barrow.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Beak",
-      "stops": ["Lether coast", "Beak’s barrow"],
-      "note": "He helps Sort find the scattered squads, then shields the marines and approaching Edur on the plain. The army builds his barrow there in ch. 22.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Urb",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "He accompanies Hellian on the advance through the villages. The endpoints follow her company.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Yan Tovis",
-      "stops": ["Letheras", "Boaral Keep", "Second Maiden Fort"],
-      "note": "Returning with the Edur fleet, Twilight rides toward Fent Reach, hears of her mother’s death near Boaral Keep and goes to claim the island throne.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Yedan Derryg",
-      "stops": ["Boaral Keep", "Second Maiden Fort"],
-      "note": "The Watch reunites with his half-sister on the coast and accompanies her to the sacred Isle.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Pully",
-      "stops": ["Boaral Keep", "Second Maiden Fort"],
-      "note": "The witch brings news of the succession to Twilight before the return to the island.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Skwish",
-      "stops": ["Boaral Keep", "Second Maiden Fort"],
-      "note": "She and Pully announce the death of the Shake queen to her heir on the coast.",
-      "refs": [2],
-      "time": "1166 BS"
+      "name": "Seren Pedac",
+      "tint": "#7e3c6b",
+      "entity_id": "seren-pedac",
+      "time": "1165 BS",
+      "note": "The fugitives hide for a time in hamlets and deserted homesteads. Seren recognizes Letheras as the portal closes behind them.",
+      "refs": [2, 3, 1],
+      "stops": ["Letheras", "Bluerose", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-07-seren-pedac/s1-letheras",
+          "place": "Letheras",
+          "label": "Places of refuge after Letheras",
+          "locator": "Reaper’s Gale, Ch. 14",
+          "note": "The fugitives hide for a time in hamlets and deserted homesteads.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch14" }
+        },
+        {
+          "id": "fallen-07-seren-pedac/s2-bluerose-2",
+          "place": "Bluerose",
+          "label": "Cave mouth at the top of",
+          "locator": "Reaper’s Gale, Ch. 4",
+          "note": "Seren retraces her steps and bumps into Fear just inside the entrance.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch04" }
+        },
+        {
+          "id": "fallen-07-seren-pedac/s3-letheras",
+          "place": "Letheras",
+          "label": "The ground behind the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Seren recognizes Letheras as the portal closes behind them.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
     },
     {
       "name": "Udinaas",
-      "stops": ["Bluerose Mountains", "Andara"],
-      "note": "Slave hunters catch him with Kettle near the mountains. Clip later guides them through Darkness to Andara and onward into the Refugium.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Kettle",
-      "stops": ["Bluerose Mountains", "Andara"],
-      "note": "After the mountain pursuit she passes through the Andii settlement. The end of her journey at the new Azath is outside this map.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Fear Sengar",
-      "stops": ["Bluerose Mountains", "Andara"],
-      "note": "He crosses the ruined city and follows Clip’s route in search of Scabandari’s soul. His confrontation with Ruin occurs in the Refugium.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Wither",
-      "stops": ["Bluerose Mountains", "Andara"],
-      "note": "The wraith travels east with the fugitives. Seren stops his attack on Udinaas beyond the mapped route.",
-      "refs": [0],
-      "time": "1166 BS"
+      "tint": "#a8661d",
+      "entity_id": "udinaas",
+      "time": "1165 BS",
+      "note": "Udinaas recalls Wither following him even before he left the north. Udinaas watches Kettle play beside the trees while Seren adjusts the saddle.",
+      "refs": [2, 3],
+      "stops": ["Hiroth Village", "Bluerose"],
+      "visits": [
+        {
+          "id": "fallen-07-udinaas/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Edur homeland",
+          "locator": "Reaper’s Gale, Ch. 14",
+          "note": "Udinaas recalls Wither following him even before he left the north.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch14" }
+        },
+        {
+          "id": "fallen-07-udinaas/s2-bluerose-2",
+          "place": "Bluerose",
+          "label": "Forest in the mountain pass",
+          "locator": "Reaper’s Gale, Ch. 4",
+          "note": "Udinaas watches Kettle play beside the trees while Seren adjusts the saddle.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch04" }
+        }
+      ]
     },
     {
       "name": "Silchas Ruin",
-      "stops": ["Bluerose Mountains", "Andara", "Letheras"],
-      "note": "He frees the captives in the mountains. After reaching the Refugium he flies at Letheras and is turned back over the city.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Seren Pedac",
-      "stops": ["Bluerose Mountains", "Andara", "Letheras"],
-      "note": "She helps guide the fugitives through the mountains. After meeting Trull in the Refugium she returns to her house in Letheras.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Clip",
-      "stops": ["Bluerose Mountains", "Andara", "Second Maiden Fort"],
-      "note": "The Onyx Order’s emissary guides the travellers to Andara. After the Refugium he appears at the island fort to find Nimander.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Bivatt",
-      "stops": ["Drene", "Drene shore", "Drene", "Awl’dan", "Drene", "Bast Fulmar", "Pradegar", "Q’uson Tapi"],
-      "note": "The prologue expedition finds abandoned canoes. Years later she returns to the plains with Handar, regroups at Drene and chases Redmask to the mudflats.",
-      "refs": [0, 1, 2],
-      "time": "~1163–1166 BS"
-    },
-    {
-      "name": "Letur Anict",
-      "stops": ["Drene", "Drene shore", "Drene"],
-      "note": "The Factor accompanies the coastal expedition. He later directs the new campaign against the Awl from Drene.",
-      "refs": [2],
-      "time": "~1163–1166 BS"
-    },
-    {
-      "name": "Brohl Handar",
-      "stops": ["Awl’dan", "Drene", "Bast Fulmar", "Pradegar", "Q’uson Tapi"],
-      "note": "After the opening raid the Edur overseer tries to curb the Factor. He rejoins Bivatt and faces the White Face Barghast beside her.",
-      "refs": [0, 1, 2],
-      "time": "1166 BS"
+      "tint": "#335886",
+      "entity_id": "silchas-ruin",
+      "time": "1165 BS",
+      "note": "The party shelters in remote hamlets and deserted homes as pursuit drives them north. A second exploding bolt drives the dragon into a building beside the Eternal Domicile.",
+      "refs": [2, 4, 1],
+      "stops": ["Letheras", "Bluerose", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-07-silchas-ruin/s1-letheras",
+          "place": "Letheras",
+          "label": "Places of refuge after Letheras",
+          "locator": "Reaper’s Gale, Ch. 14",
+          "note": "The party shelters in remote hamlets and deserted homes as pursuit drives them north.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch14" }
+        },
+        {
+          "id": "fallen-07-silchas-ruin/s2-bluerose-2",
+          "place": "Bluerose",
+          "label": "Disc of Concordance",
+          "locator": "Reaper’s Gale, Ch. 8",
+          "note": "Silchas faces the five Onyx Wizards and demands answers about Menandore.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch08" }
+        },
+        {
+          "id": "fallen-07-silchas-ruin/s3-letheras",
+          "place": "Letheras",
+          "label": "Building the dragon hits in Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "A second exploding bolt drives the dragon into a building beside the Eternal Domicile.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
     },
     {
       "name": "Redmask",
-      "stops": ["Drene", "Awl’dan", "Bast Fulmar", "Pradegar", "Q’uson Tapi"],
-      "note": "He strikes outside Drene before rallying the Awl. His victory in the valley is followed by retreat at Pradegar and disaster in the mud.",
-      "refs": [0, 1, 2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Toc the Younger",
-      "stops": ["Awl’dan", "Q’uson Tapi"],
-      "note": "Now called Toc Anaster, he stays in the Awl camp to teach the children. He covers their flight from the final battlefield.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Torrent",
-      "stops": ["Awl’dan", "Q’uson Tapi"],
-      "note": "He scouts for Redmask but is left behind with Toc. At Q’uson Tapi he leads the children away carrying Toc’s poems.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Sag’Churok",
-      "stops": ["Awl’dan", "Q’uson Tapi"],
-      "note": "The K’ell Hunter guards Redmask through the campaign before turning on him at the end.",
-      "refs": [1],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Gunth Mach",
-      "stops": ["Awl’dan", "Q’uson Tapi"],
-      "note": "Redmask’s other guardian accompanies the Awl and helps kill their leader on the plain.",
-      "refs": [2],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Shortnose",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "The heavy joins the scattered units in the advance and survives the stand outside Letheras.",
-      "refs": [0],
-      "time": "1166 BS"
-    },
-    {
-      "name": "Invasion fleet",
-      "stops": ["Theft", "Second Maiden Fort", "Lether River", "Letheras"],
-      "note": "Tavore uses the island base and a local pilot before bringing her main force up the river.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS",
-      "members": ["Tavore Paran", "Shurq Elalle"]
-    },
-    {
-      "name": "Keneb’s marines",
-      "stops": ["Lether coast", "Beak’s barrow", "Letheras"],
-      "note": "Dispersed landings give way to a single defence on the plain. Survivors continue into the capital.",
-      "refs": [2],
-      "time": "1166 BS",
-      "members": ["Keneb", "Faradan Sort", "Beak", "Fiddler", "Bottle", "Hellian", "Urb", "Gesler", "Stormy"]
-    },
-    {
-      "name": "Marine liaison party",
-      "stops": ["Lether coast", "Beak’s barrow"],
-      "note": "Sort relies on Beak to find squads operating in pairs behind enemy lines.",
-      "refs": [0],
-      "time": "1166 BS",
-      "members": ["Faradan Sort", "Beak"]
-    },
-    {
-      "name": "Shake succession party",
-      "stops": ["Boaral Keep", "Second Maiden Fort"],
-      "note": "News of the old queen’s death leads the new queen back to the Isle.",
-      "refs": [1],
-      "time": "1166 BS",
-      "members": ["Yan Tovis", "Yedan Derryg", "Pully", "Skwish"]
-    },
-    {
-      "name": "Seekers of Scabandari",
-      "stops": ["Bluerose Mountains", "Andara"],
-      "note": "The mountain pursuit ends with help from the Onyx Order. Their goal lies beyond ordinary geography.",
-      "refs": [2],
-      "time": "1166 BS",
-      "members": ["Udinaas", "Seren Pedac", "Kettle", "Fear Sengar", "Wither", "Silchas Ruin", "Clip"]
-    },
-    {
-      "name": "Drene coastal expedition",
-      "stops": ["Drene", "Drene shore"],
-      "note": "In the earlier expedition Bivatt and the Factor investigate the deserted war canoes.",
-      "refs": [0],
-      "time": "~1163–1164 BS · Prologue",
-      "members": ["Bivatt", "Letur Anict"]
-    },
-    {
-      "name": "Eastern Letherii Army",
-      "stops": ["Drene", "Bast Fulmar", "Pradegar", "Q’uson Tapi"],
-      "note": "Reinforced from Drene, the army recovers from defeat in the valley and pursues the retreating Awl.",
-      "refs": [0, 1, 2],
-      "time": "1166 BS",
-      "members": ["Bivatt", "Brohl Handar"]
-    },
-    {
-      "name": "Redmask’s Awl",
-      "stops": ["Awl’dan", "Bast Fulmar", "Pradegar", "Q’uson Tapi"],
-      "note": "The campaign shifts from the valley to the grasslands and finally the mud. The children remain behind the fighting.",
-      "refs": [0, 1, 2],
-      "time": "1166 BS",
-      "members": ["Redmask", "Sag’Churok", "Gunth Mach", "Toc the Younger", "Torrent"]
-    },
-    {
-      "name": "Eastern Letherii fronts",
+      "tint": "#2f704e",
+      "entity_id": "redmask",
       "time": "1165 BS",
-      "stops": ["Letheras", "Truce", "Bluerose", "Saphinand", "Bolkando"],
-      "refs": [0, 1, 2],
-      "note": "Edur garrisons, Bluerose horsemen, and Awl campaigns span Lether’s southern and eastern provinces toward Bolkando."
+      "note": "The story of Redmask’s banishment sends him east into the wastes. Redmask rides a Letherii horse along the road from Drene.",
+      "refs": [5, 6, 7],
+      "stops": ["Eastern Wastelands of Lether", "Awl’dan", "Drene"],
+      "visits": [
+        {
+          "id": "fallen-07-redmask/s1-wastelands-3",
+          "place": "Eastern Wastelands of Lether",
+          "label": "Eastern Wastelands of Lether",
+          "locator": "Reaper’s Gale, Ch. 2; Reaper’s Gale, Ch. 10",
+          "note": "The story of Redmask’s banishment sends him east into the wastes.",
+          "refs": [5, 6],
+          "told": { "from": "reapers-gale/ch02", "through": "reapers-gale/ch10" }
+        },
+        {
+          "id": "fallen-07-redmask/s2-awldan",
+          "place": "Awl’dan",
+          "label": "Low hill on the Awl’dan",
+          "locator": "Reaper’s Gale, Prologue; Reaper’s Gale, Ch. 2",
+          "note": "Ravens lead Redmask to the scene of a last stand.",
+          "refs": [7, 5],
+          "told": { "from": "reapers-gale/prologue", "through": "reapers-gale/ch02" }
+        },
+        {
+          "id": "fallen-07-redmask/s3-drene",
+          "place": "Drene",
+          "label": "North road out of Drene",
+          "locator": "Reaper’s Gale, Ch. 2",
+          "note": "Redmask rides a Letherii horse along the road from Drene.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch02" }
+        }
+      ]
+    },
+    {
+      "name": "Hedge",
+      "tint": "#6e4585",
+      "entity_id": "hedge",
+      "time": "1165 BS",
+      "note": "Whiskeyjack hands Hedge and Fiddler the unfamiliar grenades. Hedge arrives near the dead Azath behind the Old Palace.",
+      "refs": [0, 1],
+      "stops": ["Nathilog", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-07-hedge/s1-nathilog",
+          "place": "Nathilog",
+          "label": "Nathii farmland camp",
+          "locator": "Reaper’s Gale, Ch. 17",
+          "note": "Whiskeyjack hands Hedge and Fiddler the unfamiliar grenades.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch17" }
+        },
+        {
+          "id": "fallen-07-hedge/s2-letheras",
+          "place": "Letheras",
+          "label": "The ground behind the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Hedge arrives near the dead Azath behind the Old Palace.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Fourteenth Army & Bonehunters",
+      "tint": "#1f6874",
+      "entity_id": "bonehunters",
+      "time": "1165 BS",
+      "note": "Tavore Paran, Fiddler, and the Fourteenth Army marching from Seven Cities through Malaz City to Letheras and onward across Kolanse.",
+      "stops": ["Nathilog", "Letheras"],
+      "refs": [0, 1],
+      "members": ["Fiddler", "Hedge"]
     }
-  ],
-  "limits": "Theft appears in recollection. The landing covers many beaches. Beak’s barrow marks the field near Kravos Hill. The Awl battlefields are approximate. The Refugium, the sea floor and individual districts of Letheras have no separate coordinates."
+  ]
 }

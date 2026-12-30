@@ -1,0 +1,180 @@
+{
+  "title": "Crack’d Pot Trail",
+  "series": "Bauchelain and Korbal Broach",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
+  "sources": [
+    "Steven Erikson, Crack’d Pot Trail (Tor, 2011), “There will always be innocent victims in the pursuit of evil.”",
+    "Steven Erikson, Crack’d Pot Trail (Tor, 2011), The Travellers Are Described",
+    "Steven Erikson, Crack’d Pot Trail (Tor, 2011), A Recounting of the Twenty-third Night",
+    "Steven Erikson, Crack’d Pot Trail (Tor, 2011), A Recounting of the Twenty-fifth Day",
+    "Steven Erikson, Crack’d Pot Trail (Tor, 2011), A Recounting of the Twenty-fourth Day"
+  ],
+  "routes": [
+    {
+      "name": "Avas Didion Flicker",
+      "major": true,
+      "tint": "#335886",
+      "entity_id": "avas-didion-flicker",
+      "time": "World era",
+      "note": "He claims to have seen the Deadhouse on a walk through Malaz City. He places the start of his story at the fire on the twenty-third night.",
+      "refs": [0, 1, 2],
+      "stops": ["Malaz City", "Crack’d Pot Trail", "Great Dry", "Crack’d Pot Trail"],
+      "visits": [
+        {
+          "id": "necro-04-avas-didion-flicker/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "The streets of Malaz City in",
+          "locator": "Crack’d Pot Trail, “There will always be innocent victims in the pursuit of evil.”",
+          "note": "He claims to have seen the Deadhouse on a walk through Malaz City.",
+          "refs": [0],
+          "told": { "from": "crackd-pot-trail/there-will-always-be-innocent-victims-in-the-pur" }
+        },
+        {
+          "id": "necro-04-avas-didion-flicker/s2-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "The vacant Finder habitations",
+          "locator": "Crack’d Pot Trail, The Travellers Are Described",
+          "note": "The first night out from the Gates brings his party to deserted dwellings.",
+          "refs": [1],
+          "told": { "from": "crackd-pot-trail/the-travellers-are-described" }
+        },
+        {
+          "id": "necro-04-avas-didion-flicker/s3-great-dry",
+          "place": "Great Dry",
+          "label": "Great Dry",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-third Night",
+          "note": "A severed head rolls almost to his feet on the eleventh night.",
+          "refs": [2],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-third-night" }
+        },
+        {
+          "id": "necro-04-avas-didion-flicker/s4-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "The circle around the fire",
+          "locator": "Crack’d Pot Trail, “There will always be innocent victims in the pursuit of evil.”; Crack’d Pot Trail, The Travellers Are Described",
+          "note": "He places the start of his story at the fire on the twenty-third night.",
+          "refs": [0, 1],
+          "told": {
+            "from": "crackd-pot-trail/there-will-always-be-innocent-victims-in-the-pur",
+            "through": "crackd-pot-trail/the-travellers-are-described"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Steck Marynd",
+      "tint": "#2f704e",
+      "entity_id": "stranger-with-the-scimitar",
+      "time": "World era",
+      "note": "Flicker counts Steck’s snort as a vote in the first debate. He rides ahead towards the ridge and wheels at Tulgord’s call.",
+      "refs": [2, 3],
+      "stops": ["Great Dry", "Crack’d Pot Trail", "Great Dry", "Crack’d Pot Trail"],
+      "visits": [
+        {
+          "id": "necro-04-stranger-with-the-scimitar/s1-great-dry",
+          "place": "Great Dry",
+          "label": "Great Dry",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-third Night",
+          "note": "Flicker counts Steck’s snort as a vote in the first debate.",
+          "refs": [2],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-third-night" }
+        },
+        {
+          "id": "necro-04-stranger-with-the-scimitar/s2-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "The travelers’ hearth",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-third Night",
+          "note": "He sits with his crossbow and ends up pinning his own foot to the ground.",
+          "refs": [2],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-third-night" }
+        },
+        {
+          "id": "necro-04-stranger-with-the-scimitar/s3-great-dry",
+          "place": "Great Dry",
+          "label": "The first camp found by Steck",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-fifth Day",
+          "note": "He reads signs of Oggle’s killing at the fugitives’ camp.",
+          "refs": [3],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-fifth-day" }
+        },
+        {
+          "id": "necro-04-stranger-with-the-scimitar/s4-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "Crack’d Pot Trail",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-fifth Day",
+          "note": "He rides ahead towards the ridge and wheels at Tulgord’s call.",
+          "refs": [3],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-fifth-day" }
+        }
+      ]
+    },
+    {
+      "name": "Mister Must Ambertroshin",
+      "tint": "#6e4585",
+      "entity_id": "mister-must-ambertroshin",
+      "time": "World era",
+      "note": "He nods to the travellers from the high bench. He smokes on the driver’s seat while the others shelter in the shade.",
+      "refs": [1, 2, 4],
+      "stops": ["Crack’d Pot Trail", "Great Dry", "Crack’d Pot Trail"],
+      "visits": [
+        {
+          "id": "necro-04-mister-must-ambertroshin/s1-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "Gates of Nowhere",
+          "locator": "Crack’d Pot Trail, The Travellers Are Described",
+          "note": "He nods to the travellers from the high bench.",
+          "refs": [1],
+          "told": { "from": "crackd-pot-trail/the-travellers-are-described" }
+        },
+        {
+          "id": "necro-04-mister-must-ambertroshin/s2-great-dry",
+          "place": "Great Dry",
+          "label": "Great Dry",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-third Night",
+          "note": "He is among those present for the debate over food.",
+          "refs": [2],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-third-night" }
+        },
+        {
+          "id": "necro-04-mister-must-ambertroshin/s3-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "The shade by the carriage",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-fourth Day",
+          "note": "He smokes on the driver’s seat while the others shelter in the shade.",
+          "refs": [4],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-fourth-day" }
+        }
+      ]
+    },
+    {
+      "name": "Tulgord Vise",
+      "tint": "#994c2c",
+      "entity_id": "tulgord-vise",
+      "time": "World era",
+      "note": "Tulgord cuts down the first poet to be eaten. He studies the weight of the chamber pot and goes to see to his horse.",
+      "refs": [2, 4],
+      "stops": ["Great Dry", "Crack’d Pot Trail"],
+      "visits": [
+        {
+          "id": "necro-04-tulgord-vise/s1-great-dry",
+          "place": "Great Dry",
+          "label": "Great Dry",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-third Night",
+          "note": "Tulgord cuts down the first poet to be eaten.",
+          "refs": [2],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-third-night" }
+        },
+        {
+          "id": "necro-04-tulgord-vise/s2-crackd-pot-trail",
+          "place": "Crack’d Pot Trail",
+          "label": "The dawn camp on Cracked Pot",
+          "locator": "Crack’d Pot Trail, A Recounting of the Twenty-fourth Day",
+          "note": "He studies the weight of the chamber pot and goes to see to his horse.",
+          "refs": [4],
+          "told": { "from": "crackd-pot-trail/a-recounting-of-the-twenty-fourth-day" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,255 +1,268 @@
 {
   "title": "Toll the Hounds",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 1–8",
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 9–16",
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 17–24 & Epilogue",
-    "Steven Erikson, Toll the Hounds (Tor), Ch. 5 vs Steven Erikson, Memories of Ice (Tor), Ch. 16 (Harllo’s age conflict)"
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Epilogue",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 5"
   ],
   "routes": [
     {
-      "name": "Anomander Rake",
-      "stops": ["Black Coral", "Darujhistan"],
-      "note": "He leaves the Andii citadel to meet Hood in Darujhistan. The duel with Traveller sends Rake into Dragnipur.",
-      "refs": [0],
-      "time": "c. 1167 BS · disputed",
+      "name": "Nimander",
+      "major": true,
+      "tint": "#a8661d",
+      "entity_id": "nimander",
+      "time": "1167 BS",
+      "note": "Andarist trains Nimander’s generation for war on the island. Nimander watches Spinnock set out from the battlements.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Drift Avalii", "Second Maiden Fort", "Bastion", "Coral"],
       "visits": [
         {
-          "id": "fallen-08-anomander-rake/black-coral",
-          "place": "Black Coral",
-          "label": "Black Coral",
-          "locator": "Toll the Hounds, Ch. 4–14",
-          "note": "Sensing the weight of Dragnipur and Mother Dark’s long silence, Anomander Rake leaves Black Coral in Endest Silann’s care and rides north.",
-          "refs": [0]
+          "id": "fallen-08-nimander/s1-drift-avalii",
+          "place": "Drift Avalii",
+          "label": "Drift Avalii",
+          "locator": "Toll the Hounds, Ch. 8",
+          "note": "Andarist trains Nimander’s generation for war on the island.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch08" }
         },
         {
-          "id": "fallen-08-anomander-rake/darujhistan",
-          "place": "Darujhistan",
-          "label": "Darujhistan",
-          "locator": "Toll the Hounds, Ch. 21–24",
-          "note": "Meeting Hood and Traveller in Darujhistan’s streets, Rake yields his life to shatter Dragnipur and return Mother Dark to Kurald Galain.",
-          "refs": [2]
+          "id": "fallen-08-nimander/s2-second-maiden-fort",
+          "place": "Second Maiden Fort",
+          "label": "Second Maiden Fort",
+          "locator": "Toll the Hounds, Ch. 2",
+          "note": "On a street in Second Maiden Fort, Clip tells Nimander to bring his kin to him.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch02" }
+        },
+        {
+          "id": "fallen-08-nimander/s3-bastion",
+          "place": "Bastion",
+          "label": "Intersection by Bastion’s public buildings",
+          "locator": "Toll the Hounds, Ch. 10",
+          "note": "Some marks on the buildings remind Nimander of the wrecked machine.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch10" }
+        },
+        {
+          "id": "fallen-08-nimander/s4-city-of-coral",
+          "place": "Coral",
+          "label": "Battlement roof above Black Coral",
+          "locator": "Toll the Hounds, Epilogue",
+          "note": "Nimander watches Spinnock set out from the battlements.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/epilogue" }
         }
       ]
     },
     {
       "name": "Dassem Ultor",
-      "stops": ["Morn", "Lamatath Plain", "Dwelling Plain", "Darujhistan"],
-      "note": "Shipwrecked near Morn, Traveller follows the Hounds to the Kindaru, meets Samar and Karsa, and crosses the Dwelling Plain to face Rake.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed",
-      "aliases": ["Traveller"]
-    },
-    {
-      "name": "Karsa Orlong",
-      "stops": ["Lamatath Plain", "Dwelling Plain", "Darujhistan"],
-      "note": "After freeing the people of the great wagon, he joins Traveller and Samar for the northern road. He guards the fallen sword in the city.",
-      "refs": [2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Samar Dev",
-      "stops": ["Lamatath Plain", "Dwelling Plain", "Darujhistan"],
-      "note": "She follows Karsa’s trail on Havok, meets Traveller at a camp on the plain and rides north with both men.",
-      "refs": [3],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Kallor",
-      "stops": ["Lamatath Plain", "Sarn", "Bastion", "Crossroads outside Darujhistan"],
-      "note": "The High King joins the Andii wagon near Sarn, then goes north from Bastion. Spinnock delays him at the crossroads short of the city.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Spinnock Durav",
-      "stops": ["Black Coral", "Itkovian’s barrow", "Black Coral", "Crossroads outside Darujhistan"],
-      "note": "He brings Salind in from the camp. Later he journeys to the crossroads to keep Kallor out of Darujhistan.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Endest Silann",
-      "stops": ["Black Coral", "River Eryn", "Black Coral"],
-      "note": "The mage goes to the river said to resemble the Dorssan Ryl. He returns to defend the citadel during Rake’s absence.",
-      "refs": [2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Caladan Brood",
-      "stops": ["River Eryn", "Darujhistan", "Lake Azur"],
-      "note": "He meets Endest beside the river and later bars the sisters from taking Dragnipur. The lake stands for the vicinity of Rake’s new barrow.",
-      "refs": [3],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Crone",
-      "stops": ["Black Coral", "River Eryn"],
-      "note": "Rake sends the Great Raven to summon Endest from his pilgrimage.",
-      "refs": [0],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Seerdomin",
-      "stops": ["Black Coral", "Itkovian’s barrow", "Black Coral", "Itkovian’s barrow"],
-      "note": "His daily walk leads north from the gate to the Redeemer. After breaking the habit he returns to help the pilgrims.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Salind",
-      "stops": ["Itkovian’s barrow", "Black Coral", "Itkovian’s barrow", "Black Coral", "Itkovian’s barrow"],
-      "note": "She seeks Seerdomin at Scour Tavern. Spinnock later carries her back to the city for healing before her return to the camp.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Spindle",
-      "stops": ["Darujhistan", "Itkovian’s barrow"],
-      "note": "He leaves his retired comrades and makes a pilgrimage to the Redeemer’s barrow, where he works with Monkrat.",
-      "refs": [3],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Nimander Golit",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "He takes charge after Clip collapses. Beyond the villages south of Pilgrim Lake, the search leads into Bastion and ultimately to Rake’s city.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
+      "tint": "#335886",
+      "entity_id": "dassem-ultor",
+      "time": "1167 BS",
+      "note": "Traveller washes his head wound in the shallows. Traveller marches through the night and passes his mounted companions.",
+      "refs": [4, 5, 2, 6],
+      "stops": ["Coral", "Morn", "Callows", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-08-dassem-ultor/s1-city-of-coral",
+          "place": "Coral",
+          "label": "Shallows over coral sand at the",
+          "locator": "Toll the Hounds, Ch. 4",
+          "note": "Traveller washes his head wound in the shallows.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch04" }
+        },
+        {
+          "id": "fallen-08-dassem-ultor/s2-morn",
+          "place": "Morn",
+          "label": "Earthquake inlet at Morn",
+          "locator": "Toll the Hounds, Ch. 6",
+          "note": "Two days after the wreck Traveller is still hunting fresh water.",
+          "refs": [5],
+          "told": { "from": "toll-the-hounds/ch06" }
+        },
+        {
+          "id": "fallen-08-dassem-ultor/s3-callows",
+          "place": "Callows",
+          "label": "Lamatath Plain",
+          "locator": "Toll the Hounds, Ch. 10",
+          "note": "Traveller recounts the fate of the Skathandi as they ride on.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch10" }
+        },
+        {
+          "id": "fallen-08-dassem-ultor/s4-darujhistan",
+          "place": "Darujhistan",
+          "label": "Southern rises outside Darujhistan",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Traveller marches through the night and passes his mounted companions.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch22" }
+        }
+      ]
     },
     {
       "name": "Skintick",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "He spots Kallor on the road and investigates a ruined tower with Nimander before the confrontation in Black Coral.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Desra",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "She rides with the Andii and offers Kallor a drink of kelyk on the road to Bastion.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Kedeviss",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "She helps Nimander judge his companions as they carry Clip towards the Dying God’s temple.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Nenanda",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "He travels with Nimander’s kin on the wagon road through the ruined settlements to Black Coral.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Aranatha",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "She throws Kallor from the wagon. Her link to Mother Dark becomes clear at Black Coral.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
+      "tint": "#2f704e",
+      "entity_id": "skintick",
+      "time": "1167 BS",
+      "note": "Skintick learns at once how little mockery Andarist will tolerate. Skintick asks how close Clip can bring them to Black Coral.",
+      "refs": [0, 1, 7, 6],
+      "stops": ["Drift Avalii", "Second Maiden Fort", "Bastion", "Coral"],
+      "visits": [
+        {
+          "id": "fallen-08-skintick/s1-drift-avalii",
+          "place": "Drift Avalii",
+          "label": "Drift Avalii",
+          "locator": "Toll the Hounds, Ch. 8",
+          "note": "Skintick learns at once how little mockery Andarist will tolerate.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch08" }
+        },
+        {
+          "id": "fallen-08-skintick/s2-second-maiden-fort",
+          "place": "Second Maiden Fort",
+          "label": "Second Maiden Fort",
+          "locator": "Toll the Hounds, Ch. 2",
+          "note": "Skintick joins the gathering in the street at Second Maiden Fort.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch02" }
+        },
+        {
+          "id": "fallen-08-skintick/s3-bastion",
+          "place": "Bastion",
+          "label": "Outer chamber of the altar building",
+          "locator": "Toll the Hounds, Ch. 12",
+          "note": "Skintick takes his place between Kedeviss and Nenanda to fight the attackers.",
+          "refs": [7],
+          "told": { "from": "toll-the-hounds/ch12" }
+        },
+        {
+          "id": "fallen-08-skintick/s4-city-of-coral",
+          "place": "Coral",
+          "label": "The Cut off Black Coral",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Skintick asks how close Clip can bring them to Black Coral.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch22" }
+        }
+      ]
     },
     {
       "name": "Clip",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "Carried unconscious from Morsko, he becomes the means by which the Dying God reaches the Andii citadel.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed"
+      "tint": "#6e4585",
+      "entity_id": "clip",
+      "time": "1167 BS",
+      "note": "Clip joins the gathering in the street at Second Maiden Fort. Clip senses currents of Kurald Galain in the water.",
+      "refs": [1, 2, 6],
+      "stops": ["Second Maiden Fort", "Bastion", "Coral"],
+      "visits": [
+        {
+          "id": "fallen-08-clip/s1-second-maiden-fort",
+          "place": "Second Maiden Fort",
+          "label": "Second Maiden Fort",
+          "locator": "Toll the Hounds, Ch. 2",
+          "note": "Clip joins the gathering in the street at Second Maiden Fort.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch02" }
+        },
+        {
+          "id": "fallen-08-clip/s2-bastion",
+          "place": "Bastion",
+          "label": "Cobbled approach to Bastion",
+          "locator": "Toll the Hounds, Ch. 10",
+          "note": "The wagon carries Clip uphill past burned shanties.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch10" }
+        },
+        {
+          "id": "fallen-08-clip/s3-city-of-coral",
+          "place": "Coral",
+          "label": "The Cut off Black Coral",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Clip senses currents of Kurald Galain in the water.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Torvald Nom",
+      "tint": "#994c2c",
+      "entity_id": "torvald-nom",
+      "time": "1167 BS",
+      "note": "Malazan slavers took Torvald as far as Seven Cities. Torvald heads for the door with plans to deal through Scorch and Leff.",
+      "refs": [8, 9],
+      "stops": ["Seven Cities", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-08-torvald-nom/s1-seven-cities",
+          "place": "Seven Cities",
+          "label": "Seven Cities",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Malazan slavers took Torvald as far as Seven Cities.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "fallen-08-torvald-nom/s2-darujhistan",
+          "place": "Darujhistan",
+          "label": "Tiserra’s door",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Torvald heads for the door with plans to deal through Scorch and Leff.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch07" }
+        }
+      ]
     },
     {
       "name": "Crokus Younghand",
-      "stops": ["Darujhistan", "Eldra iron mine", "Darujhistan", "Lake Azur"],
-      "note": "Cutter returns to the Phoenix Inn and rides to the mine to avenge Murillio. After the fête he leaves aboard Spite’s ship along the lake’s western shore.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed",
-      "aliases": ["Cutter"]
-    },
-    {
-      "name": "Spite",
-      "stops": ["Darujhistan", "Lake Azur"],
-      "note": "She brings the party into port, challenges Envy in the city and takes Crokus aboard again on her departure.",
-      "refs": [0],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Harllo (younger)",
-      "stops": ["Darujhistan", "Eldra iron mine", "Darujhistan"],
-      "note": "Snell leaves him in the hills beyond Two-Ox Gate. Sold to the mine, he escapes through the tunnels and returns to Stonny.",
-      "refs": [1, 3],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Murillio",
-      "stops": ["Darujhistan", "Eldra iron mine"],
-      "note": "He follows the shepherd’s lead from the hills to the mine and dies there trying to buy Harllo’s freedom.",
-      "refs": [2],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Bellam Nom",
-      "stops": ["Darujhistan", "Eldra iron mine", "Darujhistan"],
-      "note": "After questioning Snell he joins the search and finds Harllo near the exit from the mine. The pin covers the tunnel system.",
-      "refs": [3],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Gorlas Vidikas",
-      "stops": ["Darujhistan", "Eldra iron mine"],
-      "note": "The councillor visits the mine, kills Murillio and is confronted there by Cutter.",
-      "refs": [0],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Dev’ad Anan Tol",
-      "stops": ["Eldra iron mine", "Darujhistan"],
-      "note": "Harllo gives the Imass a means of escaping the tunnels. He makes for the Finnest House to challenge Raest.",
-      "refs": [1],
-      "time": "c. 1167 BS · disputed"
-    },
-    {
-      "name": "Road to Darujhistan",
-      "stops": ["Lamatath Plain", "Dwelling Plain", "Darujhistan"],
-      "note": "Samar and Traveller find Karsa after the destruction of the great wagon. The three continue north.",
-      "refs": [2],
-      "time": "c. 1167 BS · disputed",
-      "members": ["Karsa Orlong", "Samar Dev", "Dassem Ultor"]
-    },
-    {
-      "name": "Nimander’s Andii",
-      "stops": ["Morsko", "Heath", "Kel Tor", "Sarn", "Bastion", "Black Coral"],
-      "note": "The wagon passes the settlements south of Pilgrim Lake. Kallor joins on the way to Bastion and leaves before Black Coral.",
-      "refs": [0, 1, 2],
-      "time": "c. 1167 BS · disputed",
-      "members": ["Nimander Golit", "Aranatha", "Desra", "Kedeviss", "Nenanda", "Skintick", "Clip", "Kallor"]
-    },
-    {
-      "name": "Pilgrims of the Redeemer",
-      "stops": ["Black Coral", "Itkovian’s barrow"],
-      "note": "The road north from the city gate passes the lesser mounds to reach the camp. Pilgrims and protectors use it at different times.",
-      "refs": [0],
-      "time": "c. 1167 BS · disputed",
-      "members": ["Salind", "Seerdomin", "Spinnock Durav", "Spindle"]
-    },
-    {
-      "name": "Departure on Lake Azur",
-      "stops": ["Darujhistan", "Lake Azur"],
-      "note": "The two depart along the western shore past the new barrow. No later landfall is marked.",
-      "refs": [1],
-      "time": "c. 1167 BS · disputed",
-      "members": ["Spite", "Crokus Younghand"]
-    },
-    {
-      "name": "Search for Harllo",
-      "stops": ["Darujhistan", "Eldra iron mine"],
-      "note": "The teacher and his pupil pursue different leads. Murillio reaches the mine first.",
-      "refs": [2],
-      "time": "c. 1167 BS · disputed",
-      "members": ["Bellam Nom", "Murillio"]
+      "tint": "#2d6d64",
+      "entity_id": "crokus",
+      "time": "1167 BS",
+      "note": "As a boy Crokus climbed up at night to look at the Thieves’ Road. Near Coll’s estate a younger man walks toward the inn Cutter has described.",
+      "refs": [9, 10, 8],
+      "stops": ["Darujhistan", "Seven Cities", "Darujhistan"],
+      "visits": [
+        {
+          "id": "fallen-08-crokus/s1-darujhistan",
+          "place": "Darujhistan",
+          "label": "Rooftops in Cutter’s memory",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "As a boy Crokus climbed up at night to look at the Thieves’ Road.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch07" }
+        },
+        {
+          "id": "fallen-08-crokus/s2-seven-cities",
+          "place": "Seven Cities",
+          "label": "Seven Cities",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Cutter tells Rallick about leaving with Apsalar and the Malazans.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "fallen-08-crokus/s3-darujhistan",
+          "place": "Darujhistan",
+          "label": "The street near Coll’s estate",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Near Coll’s estate a younger man walks toward the inn Cutter has described.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch03" }
+        }
+      ]
     }
-  ],
-  "limits": "Harllo is about five here. His conception during the siege of Capustan conflicts with the three years between the estimated dates of 1164 and 1167 BS. The mine, crossroads and pilgrim camp are approximate. Darujhistan combines the harbour, estates and streets. The Trygalle journey stops at its departure into the warrens. Scenes confined to Dragnipur have no independent position in Wu."
+  ]
 }

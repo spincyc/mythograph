@@ -1,135 +1,283 @@
 {
   "title": "Forge of the High Mage",
   "series": "Path to Ascendancy",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Forge of the High Mage (Tor), Prologue & Ch. 1–10",
-    "Ian C. Esslemont, Forge of the High Mage (Tor), Ch. 11–20 & Epilogue",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20 (seventy-year proclamation)"
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 1",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 16",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 18",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 3",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 11",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 21",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 26",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 20"
   ],
   "routes": [
     {
-      "name": "Kellanved",
-      "stops": ["Nom Purge", "Cawn", "Unta", "Falar"],
-      "note": "The Emperor redirects troops north and recruits privateers at the ports. His flagship disappears into Shadow with part of the sea. The other realm is outside this chart.",
-      "refs": [0, 1, 2],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Cartheron Crust",
-      "stops": ["Cawn", "Unta", "Falar"],
-      "note": "The admiral waits aboard the Twisted at Cawn while Kellanved recruits for the fleet. He commands the flagship on the northern expedition.",
-      "refs": [1],
-      "time": "After proclamation · Falar campaign"
+      "name": "Tayschrenn",
+      "major": true,
+      "tint": "#475978",
+      "entity_id": "tayschrenn",
+      "time": "After proclamation",
+      "note": "Tayschrenn tells Nightchill he gained no special advantage from entering the house. He walks out to face the mountains and Nightchill joins him.",
+      "refs": [0],
+      "stops": ["Deadhouse", "Purage"],
+      "visits": [
+        {
+          "id": "path-04-tayschrenn/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Tayschrenn tells Nightchill he gained no special advantage from entering the house.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-tayschrenn/s2-purage",
+          "place": "Purage",
+          "label": "Grassy hills of Purge",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "He walks out to face the mountains and Nightchill joins him.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        }
+      ]
     },
     {
       "name": "Dancer",
-      "stops": ["Falar", "Ice Wastes"],
-      "note": "He uses the Imperial Warren to travel to and from the flagship. Inland, he protects Ullara, goes to Dujek’s camp and returns to the Jhek with an escort.",
-      "refs": [2],
-      "time": "After proclamation · Falar campaign"
+      "tint": "#883a4a",
+      "entity_id": "dancer",
+      "time": "After proclamation",
+      "note": "Nightchill speaks of Dancer’s earlier time in the Dead House. After a week at anchor he asks what the enemy might send.",
+      "refs": [0, 1, 2],
+      "stops": ["Deadhouse", "Purage", "Delanss"],
+      "visits": [
+        {
+          "id": "path-04-dancer/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Nightchill speaks of Dancer’s earlier time in the Dead House.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-dancer/s2-purage",
+          "place": "Purage",
+          "label": "Imperial command tent in Nom Purge",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Dancer supports Choss’s argument for convening the council.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-dancer/s3-delanss",
+          "place": "Delanss",
+          "label": "Strait off Delanss Isle",
+          "locator": "Forge of the High Mage, Ch. 16; Forge of the High Mage, Ch. 18",
+          "note": "After a week at anchor he asks what the enemy might send.",
+          "refs": [1, 2],
+          "told": { "from": "forge-of-the-high-mage/ch16", "through": "forge-of-the-high-mage/ch18" }
+        }
+      ]
     },
     {
-      "name": "Dujek Onearm",
-      "stops": ["Nom Purge", "Eagle Summit Pass", "Ice Wastes"],
-      "note": "The Fist leads a force assembled from scattered units through the mountains toward Falar. His column passes below the Red Fort.",
+      "name": "Kellanved",
+      "tint": "#8e2820",
+      "entity_id": "kellanved",
+      "time": "After proclamation",
+      "note": "Kellanved’s travelling headquarters settles beside the meeting of two rivers in Nom Purge. The Emperor waits at anchor for more than a week.",
+      "refs": [0, 3, 1, 2],
+      "stops": ["Purage", "City of Cawn", "Unta", "Delanss"],
+      "visits": [
+        {
+          "id": "path-04-kellanved/s1-purage",
+          "place": "Purage",
+          "label": "Imperial tent city in Nom Purge",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Kellanved’s travelling headquarters settles beside the meeting of two rivers in Nom Purge.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-kellanved/s2-cawn",
+          "place": "City of Cawn",
+          "label": "Cawn harbour",
+          "locator": "Forge of the High Mage, Ch. 3",
+          "note": "The Emperor recruits seafarers at Cawn.",
+          "refs": [3],
+          "told": { "from": "forge-of-the-high-mage/ch03" }
+        },
+        {
+          "id": "path-04-kellanved/s3-unta",
+          "place": "Unta",
+          "label": "Unta",
+          "locator": "Forge of the High Mage, Ch. 3",
+          "note": "At Unta the number of respondents requires two meetings.",
+          "refs": [3],
+          "told": { "from": "forge-of-the-high-mage/ch03" }
+        },
+        {
+          "id": "path-04-kellanved/s4-delanss",
+          "place": "Delanss",
+          "label": "Strait off Delanss Isle",
+          "locator": "Forge of the High Mage, Ch. 16; Forge of the High Mage, Ch. 18",
+          "note": "The Emperor waits at anchor for more than a week.",
+          "refs": [1, 2],
+          "told": { "from": "forge-of-the-high-mage/ch16", "through": "forge-of-the-high-mage/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "tint": "#1f6874",
+      "entity_id": "dassem-ultor",
+      "time": "After proclamation",
+      "note": "Nightchill recalls Dassem among those admitted to the house. He studies the northern map and asks about Nok.",
       "refs": [0],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Tayschrenn",
-      "stops": ["Eagle Summit Pass", "Ice Wastes"],
-      "note": "The High Mage accompanies the march through the Great Fenn Range. He enters the moving mountain with Dassem and Nightchill to face the threat inside.",
-      "refs": [1],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Blues",
-      "stops": ["Red Fort", "Ice Wastes"],
-      "note": "He and Gwynn try to summon help when the army passes below them. He later sees how few Jhek remain and joins the reconnaissance for Ullara.",
-      "refs": [2],
-      "time": "After proclamation · Falar campaign"
+      "stops": ["Deadhouse", "Purage"],
+      "visits": [
+        {
+          "id": "path-04-dassem-ultor/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Nightchill recalls Dassem among those admitted to the house.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-dassem-ultor/s2-purage",
+          "place": "Purage",
+          "label": "Main briefing tent in Nom Purge",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "He studies the northern map and asks about Nok.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        }
+      ]
     },
     {
       "name": "Gianna",
-      "stops": ["Ictor", "Belade", "Off Belikan", "Sparrow Pass Cut"],
-      "note": "Giandra rescues children at the docks and sails with Brevin. After visiting Belade they skirt the port of Belikan. Repeated dives at the Cut uncover the secret of the Jhistal.",
-      "refs": [0, 1, 2],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Brevin",
-      "stops": ["Ictor", "Belade", "Off Belikan", "Sparrow Pass Cut"],
-      "note": "The captain gives the fugitives passage on the Sea Glimmer. Gianna offers to salvage wrecks in exchange. The ship avoids entering Belikan.",
-      "refs": [0, 1, 2],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Ranat",
-      "stops": ["Ictor", "Sparrow Pass Cut"],
-      "note": "One of the children rescued at Ictor, he sails with Gianna. The children help recover treasure from the wrecks.",
-      "refs": [2],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Imanaj D’Shren",
-      "stops": ["Aren", "War Isle", "Aren"],
-      "note": "He abandons the duties of Holy Champion. Shipwreck on War Isle delays his return to his mother’s court in Seven Cities.",
-      "refs": [0],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Ayal",
-      "stops": ["Ice Wastes", "Old Ilk"],
-      "note": "The shipwreck survivor and his twin escape the nest laden with treasure. They reach farmland outside the town in ch. 29.",
-      "refs": [1],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "Hyde",
-      "stops": ["Ice Wastes", "Old Ilk"],
-      "note": "Escaping north with Ayal, the twin learns the name of the nearby town from a farmhand. Look Bay lies beyond it.",
-      "refs": [2],
-      "time": "After proclamation · Falar campaign"
-    },
-    {
-      "name": "The Twisted",
-      "stops": ["Cawn", "Unta", "Falar"],
-      "note": "Recruiting at the two mainland ports precedes the expedition among the islands. The ship’s passage into Shadow interrupts the voyage.",
-      "refs": [0],
-      "time": "After proclamation · Falar campaign",
-      "members": ["Cartheron Crust", "Kellanved"]
-    },
-    {
-      "name": "Dujek’s field army",
-      "stops": ["Nom Purge", "Eagle Summit Pass", "Ice Wastes"],
-      "note": "The reorganized force crosses below the Guard’s mountain fortress and enters Jhek country.",
-      "refs": [1],
-      "time": "After proclamation · Falar campaign",
-      "members": ["Dujek Onearm", "Tayschrenn"]
-    },
-    {
-      "name": "The Sea Glimmer",
-      "stops": ["Ictor", "Belade", "Off Belikan", "Sparrow Pass Cut"],
-      "note": "The runaways leave Ictor by sea. Brevin follows the Delanss coast without entering Belikan and reaches the wrecks at the Cut.",
-      "refs": [0, 1, 2],
-      "time": "After proclamation · Falar campaign",
-      "members": ["Brevin", "Gianna", "Ranat"]
-    },
-    {
-      "name": "The twins’ escape",
-      "stops": ["Ice Wastes", "Old Ilk"],
-      "note": "Two members of Hessa’s shipwrecked crew emerge from the wilderness on the northwest side of the mainland.",
-      "refs": [0],
-      "time": "After proclamation · Falar campaign",
-      "members": ["Ayal", "Hyde"]
-    },
-    {
-      "name": "Falaran island campaign",
+      "tint": "#7e3c6b",
+      "entity_id": "gianna",
       "time": "After proclamation",
-      "stops": ["Unta", "Falair", "Walk", "Strike", "Delanss"],
-      "refs": [0, 1, 2],
-      "note": "Kellanved’s fleets and Tayschrenn push through Falair, Walk, and Strike toward Delanss."
+      "note": "When Gianna gets out she sees both siblings have raised their Warrens. The Glimmer passes well out from Belade and a darkened Muheres.",
+      "refs": [4, 5, 6],
+      "stops": ["Falar", "Delanss", "Falar", "Delanss", "Quon Tali"],
+      "visits": [
+        {
+          "id": "path-04-gianna/s1-falar",
+          "place": "Falar",
+          "label": "Lowest stern deck of Gianna’s escape",
+          "locator": "Forge of the High Mage, Ch. 11",
+          "note": "When Gianna gets out she sees both siblings have raised their Warrens.",
+          "refs": [4],
+          "told": { "from": "forge-of-the-high-mage/ch11" }
+        },
+        {
+          "id": "path-04-gianna/s2-delanss",
+          "place": "Delanss",
+          "label": "Small island near Delanss",
+          "locator": "Forge of the High Mage, Ch. 21",
+          "note": "She anchors in shelter and identifies the island for Torva.",
+          "refs": [5],
+          "told": { "from": "forge-of-the-high-mage/ch21" }
+        },
+        {
+          "id": "path-04-gianna/s3-falar",
+          "place": "Falar",
+          "label": "Cove by Delanss",
+          "locator": "Forge of the High Mage, Ch. 21",
+          "note": "A galley challenges them as they pass the cove.",
+          "refs": [5],
+          "told": { "from": "forge-of-the-high-mage/ch21" }
+        },
+        {
+          "id": "path-04-gianna/s4-delanss",
+          "place": "Delanss",
+          "label": "Strait off Delanss Isle",
+          "locator": "Forge of the High Mage, Ch. 26",
+          "note": "Gianna finds no call for blood sacrifice in the surviving accounts.",
+          "refs": [6],
+          "told": { "from": "forge-of-the-high-mage/ch26" }
+        },
+        {
+          "id": "path-04-gianna/s5-quon-tali",
+          "place": "Quon Tali",
+          "label": "Mainland coast of Lure Sea",
+          "locator": "Forge of the High Mage, Ch. 26",
+          "note": "The Glimmer passes well out from Belade and a darkened Muheres.",
+          "refs": [6],
+          "told": { "from": "forge-of-the-high-mage/ch26" }
+        }
+      ]
+    },
+    {
+      "name": "Cartheron Crust",
+      "tint": "#a8661d",
+      "entity_id": "cartheron",
+      "time": "After proclamation",
+      "note": "Cartheron stands among the Napans at the council. Shadow deposits him on an island and he orders everyone uphill.",
+      "refs": [0, 3, 1, 2, 7],
+      "stops": ["Purage", "City of Cawn", "Unta", "Delanss", "Falar"],
+      "visits": [
+        {
+          "id": "path-04-cartheron/s1-purage",
+          "place": "Purage",
+          "label": "Main briefing tent in Nom Purge",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Cartheron stands among the Napans at the council.",
+          "refs": [0],
+          "told": { "from": "forge-of-the-high-mage/ch01" }
+        },
+        {
+          "id": "path-04-cartheron/s2-cawn",
+          "place": "City of Cawn",
+          "label": "Cawn harbour",
+          "locator": "Forge of the High Mage, Ch. 3",
+          "note": "Cartheron surveys the neglected harbour.",
+          "refs": [3],
+          "told": { "from": "forge-of-the-high-mage/ch03" }
+        },
+        {
+          "id": "path-04-cartheron/s3-unta",
+          "place": "Unta",
+          "label": "Unta",
+          "locator": "Forge of the High Mage, Ch. 3",
+          "note": "The largest response comes at the capital.",
+          "refs": [3],
+          "told": { "from": "forge-of-the-high-mage/ch03" }
+        },
+        {
+          "id": "path-04-cartheron/s4-delanss",
+          "place": "Delanss",
+          "label": "Strait off Delanss Isle",
+          "locator": "Forge of the High Mage, Ch. 16; Forge of the High Mage, Ch. 18",
+          "note": "The ship waits at anchor between the island and the mainland.",
+          "refs": [1, 2],
+          "told": { "from": "forge-of-the-high-mage/ch16", "through": "forge-of-the-high-mage/ch18" }
+        },
+        {
+          "id": "path-04-cartheron/s5-falar",
+          "place": "Falar",
+          "label": "Island shore where the Twisted’s crew",
+          "locator": "Forge of the High Mage, Ch. 20",
+          "note": "Shadow deposits him on an island and he orders everyone uphill.",
+          "refs": [7],
+          "told": { "from": "forge-of-the-high-mage/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer & Kellanved",
+      "tint": "#883a4a",
+      "time": "After proclamation",
+      "note": "Dancer and Kellanved moving across Quon Tali, Li Heng, Nap, and Malaz Island during the rise of the Malazan Empire.",
+      "stops": ["Deadhouse", "Purage", "Delanss"],
+      "refs": [0, 1, 2, 3],
+      "members": ["Dancer", "Kellanved"]
     }
-  ],
-  "limits": "The imperial count begins at a claimed age of seventy, leaving absolute years disputed. The Falar campaign has separate land and naval routes. The ice marker includes the Jhek camps and the moving mountain. The Twisted visits Cawn and Unta to recruit vessels. The sequence of those calls is approximate. The Sea Glimmer passes offshore at Belikan and reaches the shallows of Sparrow Pass Cut."
+  ]
 }

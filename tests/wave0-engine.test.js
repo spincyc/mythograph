@@ -256,30 +256,18 @@ test("diagram:flow secondaryRibbon supports non-monotonic surges (10k->40k->50k)
   assert.equal(refMetric.delta, "-20k", "cliff drop delta reported cleanly in dynamic telemetry");
 });
 
-test("diagram:cosmology emits AtlasScene curved halo backing behind shattered realm labels (KURALD EMURLAHN)", () => {
-  const { worlds } = compileData({ ids: ["malazan-cosmology"] });
+test("diagram:cosmology emits AtlasScene curved halo backing behind arc realm labels", () => {
+  const { worlds } = compileData({ ids: ["wheel-of-time-cosmology"] });
   const w = worlds[0];
   for (const styleId of Object.keys(w.styles)) {
     const geom = diagram.prepare(w.geography);
     const scene = diagram.buildScene(w.styles[styleId], w.geography, geom, w);
     const labelCmds = scene.cmds.filter((cmd) => cmd.layer === "labels");
-    // arcText decomposes into per-glyph rotated text commands; verify rounded arc backing path sits directly before K-U-R-A-L-D E-M-U-R-L-A-H-N
-    const eIdx = labelCmds.findIndex(
-      (cmd, i) =>
-        cmd.op === "text" &&
-        cmd.text === "E" &&
-        labelCmds[i + 1]?.text === "M" &&
-        labelCmds[i + 2]?.text === "U" &&
-        labelCmds[i + 3]?.text === "R",
+    // arcText decomposes into per-glyph rotated text commands preceded by a rounded arc backing path
+    const pIdx = labelCmds.findIndex(
+      (cmd, i) => cmd.op === "path" && cmd.sw >= 10 && cmd.cap === "round" && labelCmds[i + 1]?.op === "text",
     );
-    assert.ok(eIdx >= 8, `found shattered realm EMURLAHN glyphs in ${styleId}`);
-    // Walk back past "KURALD " (7 glyphs, space skipped) to the backing arc path immediately preceding the label
-    let pIdx = eIdx - 1;
-    while (pIdx >= 0 && labelCmds[pIdx].op === "text") pIdx--;
-    assert.ok(pIdx >= 0, `found backing command before shattered realm arcText in ${styleId}`);
-    const prev = labelCmds[pIdx];
-    assert.equal(prev.op, "path", `arc backing path precedes shattered realm arcText in ${styleId}`);
-    assert.ok(prev.sw >= 10 && prev.cap === "round", `curved halo backing has rounded cushion stroke in ${styleId}`);
+    assert.ok(pIdx >= 0, `found rounded curved halo backing path before arcText in ${styleId}`);
     const svg = diagram(w.styles[styleId], w.geography, geom, w);
     assert.ok(!/="(?:NaN|undefined|Infinity)"/.test(svg), `clean SVG in ${styleId}`);
   }

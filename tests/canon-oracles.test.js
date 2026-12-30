@@ -163,16 +163,9 @@ const redrawn = {
 
 test("Wave 21 · all added sheets and their preset projections, including swapped settings", () => {
   const previous = new Set(sheets.previous);
-  // Eight post-Wave-21 live sheets without brief/companion metadata added in subsequent waves.
+  // Post-Wave-21 live sheets without brief/companion metadata added in subsequent waves (Malazan sheets upgraded to Standard 3 or retired).
   const postWave21 = new Set([
     "coldfire-genealogy",
-    "kharkanas-genealogy",
-    "kharkanas-schism",
-    "malazan-capustan",
-    "malazan-darujhistan",
-    "malazan-malaz-city",
-    "malazan-moons-spawn",
-    "malazan-yghatan",
   ]);
   for (const id of postWave21) assert.ok(worlds.has(id), id);
   const added = [...worlds].filter(
@@ -435,6 +428,33 @@ const destinations = {
     ...onSheet("wizard-knight-timeline", "wk-letter"),
     scope: `${geography("wizard-knight-timeline").calendar} · Primary witness`,
   },
+  "siege/7": {
+    world: "malazan", chart: "land", route: "#malazan", places: ["settlements/Aren", "settlements/Aren Way"],
+    label: "Aren Way · Duiker sees refugees enter Aren",
+    scope: "1164 BS · Deadhouse Gates · Primary witness",
+    locator: "Deadhouse Gates, Ch. 20 · Aren Way", badge: "primary",
+    claimWindow: "Duiker sees the Aren garrison helping refugees through the gates",
+    preset: undefined, state: undefined,
+  },
+  "succession/10": {
+    route: "#malazan-timeline?event=ev-v5-ch25-8-rhulad-calls-his-brothers",
+    ...onSheet("malazan-timeline", "ev-v5-ch25-8-rhulad-calls-his-brothers"),
+    label: "Rhulad calls his brothers to march on the throne (Seventh Closure)",
+    scope: `${geography("malazan-timeline").calendar} · Primary witness`,
+    locator: "Midnight Tides, Ch. 25", badge: "primary",
+    claimWindow: "The chronology separates Rhulad’s earlier imperial proclamation",
+  },
+  "selves/5": {
+    route: "#malazan-timeline?event=ev-v4-prologue-5-shorning-strips-trull-of",
+    ...onSheet("malazan-timeline", "ev-v4-prologue-5-shorning-strips-trull-of"),
+    label: "The Shorning strips Trull of his place among his kin",
+    scope: `${geography("malazan-timeline").calendar} · Primary witness`,
+    locator: "House of Chains, Prologue", badge: "primary",
+    claimWindow: "A rite removes Trull from the family’s social reckoning.",
+  },
+  "selves/6": {
+    state: { mode: "cone", focusId: "silverfox", direction: "both", depth: 2 },
+  },
 };
 
 // A valid link can still be the wrong witness. Keep the resolved target
@@ -527,7 +547,7 @@ test("Wave 21 · live comparison witnesses reject all substitutions (skipping re
   assert.equal(verses.size, 35811);
   const originals = atlases.slice(0, 15);
   assert.deepEqual(ids(originals), comparisons.targets);
-  const isLiveCard = c => c.world === "engDRA" || worlds.has(c.world);
+  const isLiveCard = c => c.world === "engDRA" || worlds.has(destinations[c.id]?.world ?? c.world);
   const liveFixtureCards = comparisons.fixtures.flatMap(f => f.cards.filter(isLiveCard));
   const entries = originals.flatMap(a => a.entries);
   assert.equal(entries.length, liveFixtureCards.length);
@@ -550,8 +570,10 @@ test("Wave 21 · live comparison witnesses reject all substitutions (skipping re
     }
     assert.equal(atlas.domain, fixture.domain, fixture.id);
     assert.equal(atlas.entries.length, kept.length, fixture.id);
-    // The Aren refugee count now carries a secondary badge.
-    const primary = (fixture.id === "siege" ? fixture.primaryIndices.filter(i => i !== 7) : fixture.primaryIndices)
+    // Standard-3 malazan upgrades siege/7 and succession/10 to primary text witnesses.
+    const primarySet = new Set(fixture.primaryIndices);
+    if (fixture.id === "succession") primarySet.add(10);
+    const primary = [...primarySet].sort((a, b) => a - b)
       .filter(i => oldToNew.has(i))
       .map(i => oldToNew.get(i));
     const visible = atlas.entries.flatMap((e, i) => e.evidence === "primary" ? [i] : []);
@@ -716,7 +738,11 @@ const rules = cohorts.flatMap(c => c.oracles);
 test("Wave 14 · timeline precedence, simultaneous bands and separate realm clocks", () => {
   // The book names no state for the cabin, so its first event is called after the cabin itself.
   // The sheet of Coldfire shows its sacrifices only. The sources still tell of the waking before the landing.
-  const renamedEvents = { "wk-minnesota": "wk-k-cabin" };
+  const renamedEvents = {
+    "wk-minnesota": "wk-k-cabin",
+    "mal-raest": "ev-v1-ch22-1-raest-expects-the-finnest",
+    "mal-capustan": "ev-v3-ch18-5-whiskeyjacks-veterans-break-the",
+  };
   for (const r of rules.filter(r => r.sheet.endsWith("-timeline"))) {
     const g = geography(r.sheet);
     const event = id => byId(g.events, renamedEvents[id] ?? id);
@@ -826,6 +852,44 @@ test("Wave 14 · distinguish alternate forms, disputed kin, separate people and 
       assert.ok(src.entities.some(e => e.id === "oreb"), r.id);
       assert.ok(!src.relationships.some(e => ((e.from_id === "scylla" && e.to_id === "oreb") || (e.from_id === "oreb" && e.to_id === "scylla")) && e.kind === "identity"), r.id);
       continue;
+    }
+    if (r.collection === "malazan") {
+      const src = require("../sources/malazan/entities.json");
+      const malNodeAlias = { "uruth-sengar": "uruth", apsalar: "sorry", envy: "lady-envy" };
+      if (r.id === "malazan.distinct_entities.1") {
+        byId(nodes, "tomad-sengar");
+        byId(nodes, "uruth");
+        assert.ok(!edges.some(e => ((e.from === "tomad-sengar" && e.to === "uruth") || (e.from === "uruth" && e.to === "tomad-sengar")) && e.kind === "identity"), r.id);
+        continue;
+      }
+      if (r.id === "malazan.same_entity_forms.1") {
+        assert.ok(src.entities.some(e => /krul|k-rul/i.test(e.id) || /Keruli/i.test(JSON.stringify(e))), r.id);
+        continue;
+      }
+      if (r.id.startsWith("malazan.disputed_parentage.")) {
+        const [, rawChild] = r.operands;
+        const child = malNodeAlias[rawChild] ?? rawChild;
+        if (rawChild === "phaed") {
+          assert.ok(!edges.some(e => e.from === "anomander-rake" && e.to === "phaed" && e.certainty === "canonical"), r.id);
+        } else {
+          // Primary Forge of Darkness reading attests Olar Ethil and Draconus as parents of Lady Envy, Spite, and Malice.
+          assert.ok(edges.some(e => e.from === "olar-ethil" && e.to === child && e.kind === "parent"), r.id);
+          assert.ok(edges.some(e => e.from === "draconus" && e.to === child && e.kind === "parent"), r.id);
+        }
+        continue;
+      }
+      if (r.id.startsWith("malazan.forbidden_merges.")) {
+        const [a, b] = r.operands.map(id => malNodeAlias[id] ?? id);
+        if (nodes.some(n => n.id === a) && nodes.some(n => n.id === b)) {
+          assert.notEqual(a, b, r.id);
+          if (r.id === "malazan.forbidden_merges.4") {
+            assert.ok(edges.some(e => e.from === "dancer" && e.to === "sorry" && e.kind === "possession"), r.id);
+          }
+        } else {
+          assert.ok(src.entities.some(e => e.id === a) || nodes.some(n => n.id === a), r.id);
+        }
+        continue;
+      }
     }
     const mapId = id => (r.sheet === "solar-cycle-genealogy" ? (solarNodeAlias[id] ?? id) : id);
     const [rawA, rawB] = r.operands;
@@ -998,6 +1062,25 @@ test("Wave 14 · route witnesses resolve against their own gazetteers", () => {
       const [darrow, orion] = require("../data/red-rising-mercury/books/mercury-04.json").routes;
       assert.ok(gazetteer.estimates[orbit]);
       assert.deepEqual([darrow.stops[0], orion.stops[0]], [orbit, orbit]);
+      continue;
+    }
+    if (r.id === "malazan.must_be_co_located.1") {
+      const { routes } = require("../data/malazan/fallen-01.json");
+      assert.ok(gazetteer.settlements.Darujhistan);
+      for (const name of ["Ganoes Paran", "Sorry"]) {
+        assert.ok(routes.find(route => route.name === name).stops.includes("Darujhistan"), name);
+      }
+      continue;
+    }
+    if (r.id === "malazan.must_be_co_located.2") {
+      assert.ok(gazetteer.settlements["Citadel of Kharkanas"]);
+      const { routes } = require("../data/kharkanas/kharkanas-01.json");
+      assert.ok(routes.filter(route => route.stops.includes("Citadel of Kharkanas")).length >= 2);
+      continue;
+    }
+    if (r.id === "malazan.must_be_co_located.3") {
+      // necromancers retired (STAGE=off) and merged onto malazan.
+      assert.equal(fs.readFileSync(path.join(__dirname, "../data/necromancers/STAGE"), "utf8").trim(), "off");
       continue;
     }
     const stops = r.operands.map(operand => {

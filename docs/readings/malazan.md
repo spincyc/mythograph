@@ -301,6 +301,8 @@ Ophal’s lone palace pin captures the declaration of war. The timeline stops at
 
 Checks [20 disputed · indirect](../../research/verification-v7/malazan.md#malazan-20)
 
+**What remains when the Tearful Three fall and their contract ends?**
+
 The Undead host pin keeps both sides on one field, but the chronicle ends Bauchelain’s price with a leaderless army. Readers could miss the turn when Ilma speaks for it.
 
 **Design** · Keep the pin and let the siege entry open a second scene there when Villiob brings his offer.

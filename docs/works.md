@@ -2,7 +2,7 @@
 
 # Research index
 
-The register holds 694 works in 32 subjects and 235 research groups. 679 of them have a drawing here, with 598 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 15 have research notes only.
+The register holds 694 works in 32 subjects and 235 research groups. 678 of them have a drawing here, with 597 on atlas sheets, 8 in individual figures and 73 in the Bible reader. The other 16 have research notes only.
 
 **Drawn as** says what was made for the work. It is a link where the work is [on the public site](../README.md#on-the-site). The address `#work/<id>` opens the others in a [local build of the whole library](../README.md#build-your-own-atlas), and `node tools/build.js --work <id>` builds that work alone.
 
@@ -474,38 +474,38 @@ A dash under **Basis** marks a reading of the work or a close account of it. The
 
 | Work | Author or credit | Drawn as | Basis | Sources |
 | --- | --- | --- | --- | --- |
-| Forge of Darkness | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L2) · [Evidence](readings/malazan.md#reading-071) · [Data](../data/plates/malazan.json) |
-| Fall of Light | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L3) · [Evidence](readings/malazan.md#reading-072) · [Data](../data/plates/malazan.json) |
-| Dancer's Lament | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L4) · [Evidence](readings/malazan.md#reading-073) · [Data](../data/plates/malazan.json) |
-| Deadhouse Landing | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L5) · [Evidence](readings/malazan.md#reading-074) · [Data](../data/plates/malazan.json) |
-| Kellanved's Reach | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L6) · [Evidence](readings/malazan.md#reading-075) · [Data](../data/plates/malazan.json) |
-| Forge of the High Mage | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L7) · [Evidence](readings/malazan.md#reading-076) · [Data](../data/plates/malazan.json) |
-| Night of Knives | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L8) · [Evidence](readings/malazan.md#reading-077) · [Data](../data/plates/malazan.json) |
-| Blood Follows | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L9) · [Evidence](readings/malazan.md#reading-078) · [Data](../data/plates/malazan.json) |
-| The Lees of Laughter’s End | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L10) · [Evidence](readings/malazan.md#reading-079) · [Data](../data/plates/malazan.json) |
-| The Wurms of Blearmouth | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L11) · [Evidence](readings/malazan.md#reading-080) · [Data](../data/plates/malazan.json) |
-| The Healthy Dead | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L12) · [Evidence](readings/malazan.md#reading-081) · [Data](../data/plates/malazan.json) |
-| Midnight Tides | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L13) · [Evidence](readings/malazan.md#reading-082) · [Data](../data/plates/malazan.json) |
-| Gardens of the Moon | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L14) · [Evidence](readings/malazan.md#reading-083) · [Data](../data/plates/malazan.json) |
-| Deadhouse Gates | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L15) · [Evidence](readings/malazan.md#reading-084) · [Data](../data/plates/malazan.json) |
-| Memories of Ice | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L16) · [Evidence](readings/malazan.md#reading-085) · [Data](../data/plates/malazan.json) |
-| House of Chains | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L17) · [Evidence](readings/malazan.md#reading-086) · [Data](../data/plates/malazan.json) |
-| The Bonehunters | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L18) · [Evidence](readings/malazan.md#reading-087) · [Data](../data/plates/malazan.json) |
-| Crack’d Pot Trail | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L19) · [Evidence](readings/malazan.md#reading-088) · [Data](../data/plates/malazan.json) |
-| The Fiends of Nightmaria | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L20) · [Evidence](readings/malazan.md#reading-089) · [Data](../data/plates/malazan.json) |
-| Upon a Dark of Evil Overlords | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L21) · [Evidence](readings/malazan.md#reading-090) · [Data](../data/plates/malazan.json) |
-| Return of the Crimson Guard | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L22) · [Evidence](readings/malazan.md#reading-091) · [Data](../data/plates/malazan.json) |
-| Reaper’s Gale | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L23) · [Evidence](readings/malazan.md#reading-092) · [Data](../data/plates/malazan.json) |
-| Stonewielder | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L24) · [Evidence](readings/malazan.md#reading-093) · [Data](../data/plates/malazan.json) |
-| Toll the Hounds | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L25) · [Evidence](readings/malazan.md#reading-094) · [Data](../data/plates/malazan.json) |
-| Orb Sceptre Throne | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L26) · [Evidence](readings/malazan.md#reading-095) · [Data](../data/plates/malazan.json) |
-| Dust of Dreams | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L27) · [Evidence](readings/malazan.md#reading-096) · [Data](../data/plates/malazan.json) |
-| The Crippled God | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L28) · [Evidence](readings/malazan.md#reading-097) · [Data](../data/plates/malazan.json) |
-| Blood and Bone | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L29) · [Evidence](readings/malazan.md#reading-098) · [Data](../data/plates/malazan.json) |
-| Assail | Ian C. Esslemont | Atlas | — | [Record](../data/works/malazan.json#L30) · [Evidence](readings/malazan.md#reading-099) · [Data](../data/plates/malazan.json) |
-| The God Is Not Willing | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L31) · [Evidence](readings/malazan.md#reading-100) · [Data](../data/plates/malazan.json) |
-| No Life Forsaken | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L32) · [Evidence](readings/malazan.md#reading-101) · [Data](../data/plates/malazan.json) |
-| Legacies of Betrayal | Steven Erikson | Atlas | — | [Record](../data/works/malazan.json#L33) · [Evidence](readings/malazan.md#reading-102) · [Data](../data/plates/malazan.json) |
+| Forge of Darkness | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/forge-of-darkness) | — | [Record](../data/works/malazan.json#L2) · [Evidence](readings/malazan.md#reading-071) · [Data](../data/plates/malazan.json) |
+| Fall of Light | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/fall-of-light) | — | [Record](../data/works/malazan.json#L3) · [Evidence](readings/malazan.md#reading-072) · [Data](../data/plates/malazan.json) |
+| Dancer's Lament | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/dancers-lament) | — | [Record](../data/works/malazan.json#L4) · [Evidence](readings/malazan.md#reading-073) · [Data](../data/plates/malazan.json) |
+| Deadhouse Landing | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/deadhouse-landing) | — | [Record](../data/works/malazan.json#L5) · [Evidence](readings/malazan.md#reading-074) · [Data](../data/plates/malazan.json) |
+| Kellanved's Reach | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/kellanveds-reach) | — | [Record](../data/works/malazan.json#L6) · [Evidence](readings/malazan.md#reading-075) · [Data](../data/plates/malazan.json) |
+| Forge of the High Mage | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/forge-of-the-high-mage) | — | [Record](../data/works/malazan.json#L7) · [Evidence](readings/malazan.md#reading-076) · [Data](../data/plates/malazan.json) |
+| Night of Knives | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/night-of-knives) | — | [Record](../data/works/malazan.json#L8) · [Evidence](readings/malazan.md#reading-077) · [Data](../data/plates/malazan.json) |
+| Blood Follows | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/blood-follows) | — | [Record](../data/works/malazan.json#L9) · [Evidence](readings/malazan.md#reading-078) · [Data](../data/plates/malazan.json) |
+| The Lees of Laughter’s End | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-lees-of-laughters-end) | — | [Record](../data/works/malazan.json#L10) · [Evidence](readings/malazan.md#reading-079) · [Data](../data/plates/malazan.json) |
+| The Wurms of Blearmouth | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-wurms-of-blearmouth) | — | [Record](../data/works/malazan.json#L11) · [Evidence](readings/malazan.md#reading-080) · [Data](../data/plates/malazan.json) |
+| The Healthy Dead | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-healthy-dead) | — | [Record](../data/works/malazan.json#L12) · [Evidence](readings/malazan.md#reading-081) · [Data](../data/plates/malazan.json) |
+| Midnight Tides | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/midnight-tides) | — | [Record](../data/works/malazan.json#L13) · [Evidence](readings/malazan.md#reading-082) · [Data](../data/plates/malazan.json) |
+| Gardens of the Moon | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/gardens-of-the-moon) | — | [Record](../data/works/malazan.json#L14) · [Evidence](readings/malazan.md#reading-083) · [Data](../data/plates/malazan.json) |
+| Deadhouse Gates | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/deadhouse-gates) | — | [Record](../data/works/malazan.json#L15) · [Evidence](readings/malazan.md#reading-084) · [Data](../data/plates/malazan.json) |
+| Memories of Ice | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/memories-of-ice) | — | [Record](../data/works/malazan.json#L16) · [Evidence](readings/malazan.md#reading-085) · [Data](../data/plates/malazan.json) |
+| House of Chains | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/house-of-chains) | — | [Record](../data/works/malazan.json#L17) · [Evidence](readings/malazan.md#reading-086) · [Data](../data/plates/malazan.json) |
+| The Bonehunters | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-bonehunters) | — | [Record](../data/works/malazan.json#L18) · [Evidence](readings/malazan.md#reading-087) · [Data](../data/plates/malazan.json) |
+| Crack’d Pot Trail | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/crackd-pot-trail) | — | [Record](../data/works/malazan.json#L19) · [Evidence](readings/malazan.md#reading-088) · [Data](../data/plates/malazan.json) |
+| The Fiends of Nightmaria | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-fiends-of-nightmaria) | — | [Record](../data/works/malazan.json#L20) · [Evidence](readings/malazan.md#reading-089) · [Data](../data/plates/malazan.json) |
+| Upon a Dark of Evil Overlords | Steven Erikson | — | Notices | [Record](../data/works/malazan.json#L21) · [Evidence](readings/malazan.md#reading-090) · [Data](../data/plates/malazan.json) |
+| Return of the Crimson Guard | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/return-of-the-crimson-guard) | — | [Record](../data/works/malazan.json#L22) · [Evidence](readings/malazan.md#reading-091) · [Data](../data/plates/malazan.json) |
+| Reaper’s Gale | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/reapers-gale) | — | [Record](../data/works/malazan.json#L23) · [Evidence](readings/malazan.md#reading-092) · [Data](../data/plates/malazan.json) |
+| Stonewielder | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/stonewielder) | — | [Record](../data/works/malazan.json#L24) · [Evidence](readings/malazan.md#reading-093) · [Data](../data/plates/malazan.json) |
+| Toll the Hounds | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/toll-the-hounds) | — | [Record](../data/works/malazan.json#L25) · [Evidence](readings/malazan.md#reading-094) · [Data](../data/plates/malazan.json) |
+| Orb Sceptre Throne | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/orb-sceptre-throne) | — | [Record](../data/works/malazan.json#L26) · [Evidence](readings/malazan.md#reading-095) · [Data](../data/plates/malazan.json) |
+| Dust of Dreams | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/dust-of-dreams) | — | [Record](../data/works/malazan.json#L27) · [Evidence](readings/malazan.md#reading-096) · [Data](../data/plates/malazan.json) |
+| The Crippled God | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-crippled-god) | — | [Record](../data/works/malazan.json#L28) · [Evidence](readings/malazan.md#reading-097) · [Data](../data/plates/malazan.json) |
+| Blood and Bone | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/blood-and-bone) | — | [Record](../data/works/malazan.json#L29) · [Evidence](readings/malazan.md#reading-098) · [Data](../data/plates/malazan.json) |
+| Assail | Ian C. Esslemont | [Atlas](https://spincyc.github.io/mythograph/#work/assail) | — | [Record](../data/works/malazan.json#L30) · [Evidence](readings/malazan.md#reading-099) · [Data](../data/plates/malazan.json) |
+| The God Is Not Willing | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/the-god-is-not-willing) | — | [Record](../data/works/malazan.json#L31) · [Evidence](readings/malazan.md#reading-100) · [Data](../data/plates/malazan.json) |
+| No Life Forsaken | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/no-life-forsaken) | — | [Record](../data/works/malazan.json#L32) · [Evidence](readings/malazan.md#reading-101) · [Data](../data/plates/malazan.json) |
+| Legacies of Betrayal | Steven Erikson | [Atlas](https://spincyc.github.io/mythograph/#work/legacies-of-betrayal) | — | [Record](../data/works/malazan.json#L33) · [Evidence](readings/malazan.md#reading-102) · [Data](../data/plates/malazan.json) |
 
 <a id="subject-border"></a>
 ## McCarthy’s borderlands

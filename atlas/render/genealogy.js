@@ -35,6 +35,16 @@ const AtlasGenealogy = ((base, scene) => {
     oath: { label: "Oath / Fealty", glyph: "❖", dash: [5, 2.5], width: 1.5, arrow: true, group: "union", layer: "structural" },
     patronage: { label: "Patronage", glyph: "§", dash: [4, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
     professed: { label: "Professed / Vow", glyph: "†", dash: [2.5, 2.5], width: 1.5, arrow: true, group: "divine", layer: "structural" },
+    command: { label: "Command", glyph: "♛", dash: null, width: 1.65, arrow: true, group: "union", layer: "structural" },
+    service: { label: "Service", glyph: "⛨", dash: [4.5, 2.5], width: 1.45, arrow: true, group: "union", layer: "structural" },
+    office: { label: "Office / Aspect", glyph: "▲", dash: [5, 2.2], width: 1.6, arrow: true, group: "divine", layer: "structural" },
+    membership: { label: "Membership", glyph: "▪", dash: [2.5, 2.5], width: 1.4, arrow: false, group: "union", layer: "structural" },
+    alliance: { label: "Alliance", glyph: "↔", dash: [5.5, 3], width: 1.5, arrow: false, group: "union", layer: "structural" },
+    betrayal: { label: "Betrayal", glyph: "⚡", dash: [6, 2.2, 1.8, 2.2], width: 1.75, arrow: true, group: "loop", layer: "structural" },
+    enmity: { label: "Enmity", glyph: "✕", dash: [3.5, 2.8], width: 1.6, arrow: false, group: "loop", layer: "structural" },
+    worship: { label: "Worship", glyph: "☼", dash: [2.5, 3], width: 1.45, arrow: true, group: "divine", layer: "structural" },
+    succession: { label: "Succession", glyph: "♕", dash: null, width: 1.6, arrow: true, group: "union", layer: "structural" },
+    rebirth: { label: "Rebirth", glyph: "↻", dash: [5, 2.5], width: 1.65, arrow: true, group: "special", layer: "structural" },
   };
 
   const UNION_GLYPH = {
@@ -59,7 +69,7 @@ const AtlasGenealogy = ((base, scene) => {
     political: {
       id: "political",
       label: "Dynastic & Institutional",
-      edges: new Set(["bond", "adoptive", "foster", "oath", "patronage", "professed", "marriage", "eugenics", "substitution", "secret-parent"]),
+      edges: new Set(["bond", "adoptive", "foster", "oath", "patronage", "professed", "command", "service", "office", "membership", "alliance", "betrayal", "enmity", "worship", "succession", "marriage", "eugenics", "substitution", "secret-parent"]),
       unions: new Set(["marriage", "breeding", "secret"]),
       capsules: false,
     },
@@ -4330,7 +4340,7 @@ const AtlasGenealogy = ((base, scene) => {
     divine: { glyph: "✶", label: "divine descent", f: "M0-6L1.3-2.2L5.2-3L2.6 0L5.2 3L1.3 2.2L0 6L-1.3 2.2L-5.2 3L-2.6 0L-5.2-3L-1.3-2.2Z" },
     composite: { glyph: "⊕", label: "joined in one", s: dot(0, 0, 5) + "M-5 0H5M0-5V5" },
     possession: { glyph: "✦", label: "ridden", s: "M-5.6 0Q0-6.4 5.6 0Q0 6.4-5.6 0Z", f: dot(0, 0, 1.7) },
-    reincarnation: { glyph: "↻", label: "reborn", s: "M4.6-1.6A4.9 4.9 0 1 0 4.7 1.6", f: "M6.6-3.8L4.9 1L1.9-2.6Z" },
+    reincarnation: { glyph: "↻", label: "reborn", s: "M4.5-1.5A4.8 4.8 0 1 0 4.5 1.5M2.1-3.3L4.9-1.5 2.7 1.1", f: "M6.6-3.8L4.9 1L1.9-2.6Z" },
     identity: { glyph: "≡", label: "the same person", s: "M-4.8-3.4H4.8M-4.8 0H4.8M-4.8 3.4H4.8" },
     substitution: { glyph: "⇄", label: "takes the place of", s: "M-5-2.2H4.6M2-4.8L4.8-2.2M5 2.2H-4.6M-2 4.8L-4.8 2.2" },
     "time-loop": { glyph: "∞", label: "returns through time", s: "M0 0C2.2-4.4 6-3.6 6 0S2.2 4.4 0 0S-6-3.6-6 0S-2.2 4.4 0 0" },
@@ -4342,6 +4352,16 @@ const AtlasGenealogy = ((base, scene) => {
     oath: { glyph: "❖", label: "oath", f: "M0-6L2-4L0-2L-2-4ZM0 2L2 4L0 6L-2 4ZM-6 0L-4-2L-2 0L-4 2ZM2 0L4-2L6 0L4 2Z" },
     patronage: { glyph: "§", label: "patron", t: "§" },
     professed: { glyph: "†", label: "vow", t: "†" },
+    command: { glyph: "♛", label: "commands", f: "M-4.8 4H4.8L5.2-2.6L2 0.4L0-4.2L-2 0.4L-5.2-2.6Z" },
+    service: { glyph: "⛨", label: "serves", s: "M-3.8-4.4H3.8V0.2Q3.8 4 0 5.2Q-3.8 4-3.8 0.2Z" },
+    office: { glyph: "▲", label: "holds office", f: "M0-5.4L5 4.4H-5Z" },
+    membership: { glyph: "▪", label: "member of", f: "M-3.6-3.6H3.6V3.6H-3.6Z" },
+    alliance: { glyph: "↔", label: "allied with", s: "M-5 0H5M-2.4-2.8L-5 0L-2.4 2.8M2.4-2.8L5 0L2.4 2.8" },
+    betrayal: { glyph: "⚡", label: "betrays", f: "M1.2-5.8L-4.2 0.4H0.4L-1.2 5.8L4.2-0.4H-0.4Z" },
+    enmity: { glyph: "✕", label: "enemy of", s: "M-4.2-4.2L4.2 4.2M4.2-4.2L-4.2 4.2" },
+    worship: { glyph: "☼", label: "worships", s: dot(0, 0, 2.8) + "M0-5.6V-3.6M0 3.6V5.6M-5.6 0H-3.6M3.6 0H5.6" },
+    succession: { glyph: "♕", label: "succeeds to office", s: "M-4.6 3.6H4.6L5-2.6L2 0.4L0-4L-2 0.4L-5-2.6Z" },
+    rebirth: { glyph: "↻", label: "reborn into", s: "M4.6-1.6A4.9 4.9 0 1 0 4.7 1.6", f: "M6.6-3.8L4.9 1L1.9-2.6Z" },
     bond: { glyph: "•", label: "bond", f: dot(0, 0, 2.6) },
     incest: { glyph: "×", label: "married within the blood", s: "M-3.6-3.6L3.6 3.6M3.6-3.6L-3.6 3.6" },
     "false-belief": { glyph: "≠", label: "believed, but false", s: "M-4.6-1.9H4.6M-4.6 1.9H4.6M2.6-5L-2.6 5" },
@@ -4751,7 +4771,7 @@ const AtlasGenealogy = ((base, scene) => {
   function drawEdgeLines(art, c, group, boost = 0) {
     for (const e of group) art.path(e.d, { stroke: c.paper, sw: 5 + boost, join: "round" });
     for (const e of group) {
-      const kind = e._kind, col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), dash = PLATE_DASH[e.certainty];
+      const kind = e._kind, col = plateInk(c, e.certainty === "false-belief" ? "false-belief" : kind), kindDash = kind === "betrayal" ? [7, 2.5, 1.8, 2.5] : kind === "enmity" ? [3.2, 2.8] : null, dash = PLATE_DASH[e.certainty] || kindDash;
       if (kind === "marriage" || kind === "identity") {
         art.path(e.d, { stroke: col, sw: 3 + boost, dash });
         art.path(e.d, { stroke: c.paper, sw: 1.3 });
@@ -4874,7 +4894,7 @@ const AtlasGenealogy = ((base, scene) => {
     const all = [...unions, ...edges];
     if (all.some((l) => l.certainty === "false-belief")) saw("false-belief");
     const items = Object.keys(PLATE_SIGN).filter((k) => words.has(k)).map((kind) => ({
-      kind, glyph: PLATE_SIGN[kind].glyph, label: words.get(kind) || PLATE_SIGN[kind].label, color: plateInk(c, kind), line: kind === "marriage" || kind === "identity" ? "double" : "single",
+      kind, glyph: PLATE_SIGN[kind].glyph, label: words.get(kind) || PLATE_SIGN[kind].label, color: plateInk(c, kind), line: kind === "marriage" || kind === "identity" ? "double" : "single", dash: kind === "betrayal" ? [7, 2.5, 1.8, 2.5] : kind === "enmity" ? [3.2, 2.8] : undefined,
     }));
     if (nodes.some((n) => n.kind === "god")) items.push({ kind: "god", glyph: "⬡", label: kl.god || "a god", color: c.divine, line: "card" });
     for (const [certainty, label] of [["inferred", "inferred"], ["disputed", "disputed"]]) {
@@ -4953,13 +4973,17 @@ const AtlasGenealogy = ((base, scene) => {
             drawShield(art, c, house, x, round(y - 6.4), plateTint(c, house));
             art.text(house.name, x + 16, base, { size: KEY.size, anchor: "start", fill: c.pen, layer: "hud" });
           } else {
-            const mid = x + KEY.sample / 2, d = `M${x} ${y}H${x + KEY.sample}`, sign = PLATE_SIGN[item.kind];
+            const hasArrowOnPlate = (source.edges || []).some((e) => (e._kind || kindsOf(source.keyLabels)(e.kind)) === item.kind && EDGE_META[e.kind]?.arrow);
+            const arrowed = Boolean(geo.keyArrows) && Boolean(EDGE_META[item.kind]?.arrow) && !VERTICAL_EDGE_KINDS.has(item.kind) && hasArrowOnPlate;
+            const mid = arrowed ? x + (KEY.sample - 5) / 2 : x + KEY.sample / 2;
+            const d = `M${x} ${y}H${arrowed ? x + KEY.sample - 3 : x + KEY.sample}`, sign = PLATE_SIGN[item.kind];
             if (item.line === "card") art.path(cardD({ x: x + 5, y: y - 6, w: 20, h: 12 }, 0, 4), { fill: c.card, stroke: item.color, sw: 0.9 });
             else {
               art.path(d, { stroke: item.color, sw: item.line === "double" ? 3 : 1.25, dash: item.dash });
               if (item.line === "double") art.path(d, { stroke: c.paper, sw: 1.3 });
+              if (arrowed) art.arrow(x + KEY.sample + 1, y, 0, { len: 6.2, halfW: 2.5, fill: item.color });
               if (sign?.s || sign?.f || sign?.t) {
-                art.circle(mid, y, PLATE.signR - 0.5, { fill: c.paper });
+                art.circle(mid, y, arrowed ? PLATE.signR - 1.2 : PLATE.signR - 0.5, { fill: c.paper });
                 drawSign(art, item.kind, [mid, y], item.color);
               }
             }
@@ -5583,6 +5607,16 @@ const AtlasGenealogy = ((base, scene) => {
     if (hasEdge("oath")) push("oath", "❖", kl.oath || "oath", edgeColor(c, "oath"));
     if (hasEdge("patronage")) push("patronage", "§", kl.patronage || "patronage", edgeColor(c, "patronage"));
     if (hasEdge("professed")) push("professed", "†", kl.professed || "professed", edgeColor(c, "professed"));
+    if (hasEdge("command")) push("command", "♛", kl.command || "command", edgeColor(c, "command"));
+    if (hasEdge("service")) push("service", "⛨", kl.service || "service", edgeColor(c, "service"));
+    if (hasEdge("office")) push("office", "▲", kl.office || "office", edgeColor(c, "office"));
+    if (hasEdge("membership")) push("membership", "▪", kl.membership || "membership", edgeColor(c, "membership"));
+    if (hasEdge("alliance")) push("alliance", "↔", kl.alliance || "alliance", edgeColor(c, "alliance"));
+    if (hasEdge("betrayal")) push("betrayal", "⚡", kl.betrayal || "betrayal", edgeColor(c, "betrayal"));
+    if (hasEdge("enmity")) push("enmity", "✕", kl.enmity || "enmity", edgeColor(c, "enmity"));
+    if (hasEdge("worship")) push("worship", "☼", kl.worship || "worship", edgeColor(c, "worship"));
+    if (hasEdge("succession")) push("succession", "♕", kl.succession || "succeeds to office", edgeColor(c, "succession"));
+    if (hasEdge("rebirth")) push("rebirth", "↻", kl.rebirth || "reborn into", edgeColor(c, "rebirth"));
     const incest = hasUnion("incest");
     const believed = eList.some((e) => e.certainty === "false-belief") || uList.some((u) => u.certainty === "false-belief");
     if (incest || believed) push("incest", "×", kl.incest || (incest && believed ? "incest or false belief" : incest ? "incest" : "false belief"), unionColor(c, "incest"));

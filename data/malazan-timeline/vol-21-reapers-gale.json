@@ -1,0 +1,101 @@
+{
+  "title": "Reaper’s Gale",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 24"
+  ],
+  "routes": [
+    {
+      "name": "Reaper’s Gale",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Lether · Bonehunters’ invasion",
+      "note": "Redmask’s Awl revolt, the Bonehunters’ landing, Beak’s luminous sacrifice, and Karsa’s duel with Rhulad topple Edur rule in Letheras.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stops": [
+        "Redmask claims command of the Awl",
+        "Tavore declares the Bonehunters will answer for Sepik",
+        "Beak lights every candle",
+        "Karsa severs Rhulad’s sword arm",
+        "Rucket presents Tehol as Emperor"
+      ],
+      "visits": [
+        {
+          "id": "reapers-gale/redmask-command",
+          "place": "Redmask claims command of the Awl",
+          "label": "Awl plains · Uprising",
+          "locator": "Reaper’s Gale, Ch. 6",
+          "note": "Sheathing his axe before the assembled clans, masked exile Redmask pledges to lead the Awl against Letherii encroachment.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "reapers-gale/ch06"
+          }
+        },
+        {
+          "id": "reapers-gale/bonehunters-vow",
+          "place": "Tavore declares the Bonehunters will answer for Sepik",
+          "label": "Sepik · Unwitnessed oath",
+          "locator": "Reaper’s Gale, Ch. 13",
+          "note": "Reaffirming the Fourteenth’s honour despite outlawry, Adjunct Tavore echoes T’amber’s counsel and asks the Bonehunters to witness each other.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "reapers-gale/ch13"
+          }
+        },
+        {
+          "id": "reapers-gale/beak-candles",
+          "place": "Beak lights every candle",
+          "label": "Approach to Letheras · Sacrifice",
+          "locator": "Reaper’s Gale, Ch. 22",
+          "note": "Holding back runaway Letherii sorcery with a solid dome of white light, shy mage Beak burns every one of his candles to save his comrades.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "reapers-gale/ch22"
+          }
+        },
+        {
+          "id": "reapers-gale/karsa-rhulad",
+          "place": "Karsa severs Rhulad’s sword arm",
+          "label": "Eternal Domicile · Challenge",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Taking Rhulad’s blade through his own thigh to trap the weapon, Karsa hacks clear through the Emperor’s shoulder and drops him to the sand.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "reapers-gale/ch24"
+          }
+        },
+        {
+          "id": "reapers-gale/tehol-emperor",
+          "place": "Rucket presents Tehol as Emperor",
+          "label": "Letheras · Liberation",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "With Rucket hailing Tehol Emperor and resurrected Brys questioning the Malazans, Tavore asks only for clear passage through the cheering streets.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "reapers-gale/ch24"
+          }
+        }
+      ]
+    }
+  ]
+}

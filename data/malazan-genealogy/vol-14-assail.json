@@ -1,0 +1,88 @@
+{
+  "title": "Assail",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 11",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 14",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 8"
+  ],
+  "routes": [
+    {
+      "name": "Silverfox’s souls on Assail",
+      "major": false,
+      "tint": "#21583f",
+      "note": "Tattersail, Nightchill, and Bellurdan endure within Silverfox alongside Anomander Rake’s legacy and Hood’s distant watch.",
+      "stops": ["Hood", "Bellurdan", "Nightchill", "Silverfox", "Anomander Rake", "Kellanved", "Tattersail"],
+      "visits": [
+        {
+          "id": "assail/lord-of-death",
+          "place": "Hood",
+          "label": "Hood · Assail",
+          "locator": "Assail, Ch. 11",
+          "note": "Shimmer wonders whether she has reached Hood’s realm when she encounters the dead among the leaning stones. Smoky denies it.",
+          "refs": [0],
+          "told": { "from": "assail/ch11" }
+        },
+        {
+          "id": "assail/bellurdan",
+          "place": "Bellurdan",
+          "label": "A voice within Silverfox",
+          "locator": "Assail, Ch. 2; Assail, Ch. 3; Assail, Ch. 11; Assail, Ch. 14",
+          "note": "Bellurdan’s soul is bound to Silverfox. She hears him demand action and sees his memory of a fire shared with a Jaghut.",
+          "refs": [1, 2, 0, 3],
+          "told": { "from": "assail/ch02", "through": "assail/ch14" }
+        },
+        {
+          "id": "assail/nightchill",
+          "place": "Nightchill",
+          "label": "An inner source of power",
+          "locator": "Assail, Ch. 2; Assail, Ch. 3; Assail, Ch. 14",
+          "note": "Bound to Silverfox’s soul, Nightchill advises patience and shares a memory of crossing a windswept waste beneath curtains of light.",
+          "refs": [1, 2, 3],
+          "told": { "from": "assail/ch02", "through": "assail/ch14" }
+        },
+        {
+          "id": "assail/silverfox",
+          "place": "Silverfox",
+          "label": "A voice of self-defence",
+          "locator": "Assail, Ch. 2; Assail, Ch. 3; Assail, Ch. 11; Assail, Ch. 14",
+          "note": "Silverfox counts Tattersail closest to her humanity. She hears the mage’s voice inside her urging her to defend herself.",
+          "refs": [1, 2, 0, 3],
+          "told": { "from": "assail/ch02", "through": "assail/ch14" }
+        },
+        {
+          "id": "assail/anomander-rake",
+          "place": "Anomander Rake",
+          "label": "A gift to Mother Dark",
+          "locator": "Assail, Ch. 8",
+          "note": "Fisher repeats the story that Anomander Rake gave himself to Mother Dark and wonders whether she could give him back.",
+          "refs": [4],
+          "told": { "from": "assail/ch08" }
+        },
+        {
+          "id": "assail/kellanved",
+          "place": "Kellanved",
+          "label": "Imperial service",
+          "locator": "Assail, Ch. 2",
+          "note": "Bellurdan served Kellanved before becoming part of Silverfox.",
+          "refs": [1],
+          "told": { "from": "assail/ch02" }
+        },
+        {
+          "id": "assail/tattersail",
+          "place": "Tattersail",
+          "label": "A cadre mage in life",
+          "locator": "Assail, Ch. 2",
+          "note": "Tattersail served Kellanved before she was bound to Silverfox.",
+          "refs": [1],
+          "told": { "from": "assail/ch02" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4]
+    }
+  ],
+  "unit": "book"
+}

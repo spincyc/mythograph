@@ -4,8 +4,11 @@ const diagram = require("../atlas/render/diagram");
 const { AtlasScene } = require("../atlas/render/diagram-00-scene");
 const { compile } = require("../tools/data");
 
-const stories = ["babel", "black-company", "expanse", "rifters", "blood-meridian", "malazan-chain"];
+const path = require("node:path");
+const stories = ["babel", "black-company", "expanse", "rifters", "blood-meridian"];
 const { worlds } = compile({ ids: stories.map(name => name + "-flow") });
+// malazan-chain-flow is retired (STAGE=off) but preserved on disk to prove measured-zero flow rendering.
+worlds.push(compile({ spec: path.join(__dirname, "../data/malazan-chain-flow/map.json"), reliefTier: "none" }).worlds[0]);
 
 function render(name, stage, change) {
   const world = worlds.find(w => w.id === name + "-flow");

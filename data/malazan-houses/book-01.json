@@ -1,0 +1,91 @@
+{
+  "title": "Fall of Light",
+  "unit": "book",
+  "series": "The Kharkanas Trilogy",
+  "limits": "Follows the ancient oaths, commands, and fractures linking Mother Dark, Draconus, Anomander Rake, Silchas Ruin, Caladan Brood, Urusander, and Osserc in Kharkanas.",
+  "sources": [
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 18",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 8",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 9",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 16",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 20",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 25",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 26"
+  ],
+  "routes": [
+    {
+      "name": "Elder oaths and broken shields",
+      "major": true,
+      "tint": "#5a3d7a",
+      "note": "Follows the ancient oaths, commands, and fractures linking Mother Dark, Draconus, Anomander Rake, Silchas Ruin, Caladan Brood, Urusander, and Osserc in Kharkanas.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": ["Mother Dark", "Draconus", "Caladan Brood", "Anomander Rake", "Silchas Ruin", "Vatha Urusander", "Osserc"],
+      "visits": [
+        {
+          "id": "kharkanas-oaths/mother-dark-peace",
+          "place": "Mother Dark",
+          "label": "Mother Dark forbids war",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "From Kurald Galain, Mother Dark commands her First Son not to march against Vatha Urusander’s Legion.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "kharkanas-oaths/draconus-consort",
+          "place": "Draconus",
+          "label": "Consort’s oath of service",
+          "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 9; Fall of Light, Ch. 18",
+          "note": "Draconus serves Mother Dark as her Consort; Hish cites that office when authority shifts in Anomander’s absence.",
+          "refs": [1, 2, 0],
+          "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch18" }
+        },
+        {
+          "id": "kharkanas-oaths/brood-dracons-keep",
+          "place": "Caladan Brood",
+          "label": "Promise at Dracons Keep",
+          "locator": "Fall of Light, Ch. 9; Fall of Light, Ch. 16",
+          "note": "Brood vows he will honour his pledge to Draconus again, bound both to the keep he raised and to Anomander’s hearthstone vow.",
+          "refs": [2, 3],
+          "told": { "from": "fall-of-light/ch09", "through": "fall-of-light/ch16" }
+        },
+        {
+          "id": "kharkanas-oaths/rake-champion",
+          "place": "Anomander Rake",
+          "label": "Champion and First Son",
+          "locator": "Fall of Light, Ch. 10; Fall of Light, Ch. 20; Fall of Light, Ch. 25",
+          "note": "Opposing factions alike look to Anomander as Mother Dark’s champion, even as civil war divides the Tiste.",
+          "refs": [4, 5, 6],
+          "told": { "from": "fall-of-light/ch10", "through": "fall-of-light/ch25" }
+        },
+        {
+          "id": "kharkanas-oaths/silchas-houseblades",
+          "place": "Silchas Ruin",
+          "label": "Silchas defies Draconus",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "Holding command while Anomander searches for Andarist, Silchas rides with the Houseblades and draws Draconus’s charge of deceit.",
+          "refs": [6],
+          "told": { "from": "fall-of-light/ch25" }
+        },
+        {
+          "id": "kharkanas-oaths/urusander-petition",
+          "place": "Vatha Urusander",
+          "label": "Father Light’s petition",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Urusander presses Mother Dark for justice on behalf of his soldiers while naming Osserc his heir to Light.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch26" }
+        },
+        {
+          "id": "kharkanas-oaths/osserc-heir",
+          "place": "Osserc",
+          "label": "Heir to Father Light",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Renarr reminds Hunn Raal that Urusander designated Osserc as his heir, setting the path toward High House Light.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch26" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,586 +1,1576 @@
 {
   "title": "Gardens of the Moon",
-  "series": "Malazan Book of the Fallen",
-  "limits": "Tracks the Darujhistan crisis from Book Two through the Epilogue. Events at Pale and on the northern Rhivi Plain lie beyond the city survey.",
+  "unit": "book",
+  "limits": "In-city Darujhistan movements from Gardens of the Moon; wider Genabackis marches lie outside the walls.",
   "sources": [
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 5–6",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 7",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 11–13",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 14–16",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 17–19",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 20–21",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Ch. 22–24",
-    "Steven Erikson, Gardens of the Moon (Tor, 2004), Epilogue"
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Epilogue",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 8"
   ],
   "routes": [
     {
       "name": "Crokus Younghand",
+      "entity_id": "crokus",
       "major": true,
-      "tint": "#2e6d9e",
-      "time": "Book Two – Epilogue · Coin Bearer’s flight",
-      "refs": [0, 1, 3, 4, 5, 6, 7],
-      "note": "Oponn’s coin draws young thief Crokus from a rooftop burglary at D’Arle Estate across all four tiers, out to the Gadrobi Hills, and into the battle for Baruk’s house.",
+      "tint": "#8c1d18",
+      "note": "Crokus studies the balconies from the estate roof. Crokus runs to Kruppe and Murillio for help.",
+      "refs": [0, 1, 2, 3, 4, 12, 5, 13, 6, 7, 8, 9, 14, 10, 11, 15],
       "stops": [
-        "D’Arle Estate", "Phoenix Inn", "Lakefront Quays", "High Gallows Hill", "Worrytown", "Jaghut Barrow",
-        "Phoenix Inn", "Simtal Estate", "Finnest House", "Baruk’s Estate", "Gadrobi Harbor"
+        "D’Arle estate",
+        "Tenement at the alley mouth",
+        "Phoenix Inn",
+        "Lakefront",
+        "Charms of Anise Street",
+        "Higher Estates District",
+        "Orr estate",
+        "East Gate by Worrytown",
+        "Worrytown",
+        "Tenement at the alley mouth",
+        "Phoenix Inn",
+        "D’Arle estate",
+        "Phoenix Inn",
+        "Tenement at the alley mouth",
+        "Gadrobi Hills",
+        "Darujhistan",
+        "Tenement at the alley mouth",
+        "Phoenix Inn",
+        "K’rul’s Bar",
+        "Simtal Estate",
+        "Baruk’s estate",
+        "Simtal Estate"
       ],
       "visits": [
         {
-          "id": "crokus/darle-rooftops",
-          "place": "D’Arle Estate",
-          "label": "Burglary along Old K’rul’s Avenue",
-          "locator": "Ch. 5",
-          "note": "Crokus burgles the D’Arle mansion, gazes upon sleeping Challice, and drops into an ambush of Tiste Andii hunters while fleeing across the rooftops.",
-          "refs": [0]
+          "id": "gm-crokus/ch05-estate-roof",
+          "place": "D’Arle estate",
+          "label": "Roof of the D’Arle estate",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Crokus studies the balconies from the estate roof.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
         },
         {
-          "id": "crokus/phoenix-refuge",
+          "id": "gm-crokus/ch05-mallets-tenement",
+          "place": "Tenement at the alley mouth",
+          "label": "Tenement at the alley mouth",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Crokus passes a woman at the entrance and gets inside.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
+        },
+        {
+          "id": "gm-crokus/ch05-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Refuge among Kruppe’s regulars",
-          "locator": "Ch. 5–6",
-          "note": "Wounded and clutching Oponn’s spinning coin, Crokus stumbles into the Phoenix Inn where Serrat halts her hunters to let the witness live.",
-          "refs": [0]
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Crokus recognizes the sign and enters the Phoenix Inn.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
         },
         {
-          "id": "crokus/lakefront-walk",
-          "place": "Lakefront Quays",
-          "label": "Mid-morning walk up from Lakefront",
-          "locator": "Ch. 7",
-          "note": "Crokus threads through silk merchants along Lakefront Street toward Third Tier Wall, eyeing the green-bronze roof of K’rul’s Belfry ahead.",
-          "refs": [1]
+          "id": "gm-crokus/ch07-lakefront-street",
+          "place": "Lakefront",
+          "label": "Lakefront Street",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus walks among shoppers on Lakefront Street.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
         },
         {
-          "id": "crokus/high-gallows",
-          "place": "High Gallows Hill",
-          "label": "Turban Orr’s carriage on Traitor’s Track",
-          "locator": "Ch. 7",
-          "note": "After passing through Clove Gate and Osserc Narrow, Crokus dodges Turban Orr’s plunging carriage beneath the flowered steps of High Gallows Hill.",
-          "refs": [1]
+          "id": "gm-crokus/ch07-charms-of-anise-street",
+          "place": "Charms of Anise Street",
+          "label": "Charms of Anise Street",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus turns up the crowded spice street.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
         },
         {
-          "id": "crokus/worrytown-exit",
+          "id": "gm-crokus/ch07-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus follows the carriage from Osserc Narrow into Higher Estates.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-crokus/ch07-orr-estate",
+          "place": "Orr estate",
+          "label": "Orr estate",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus follows the carriage as far as the Orr estate.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-crokus/ch07-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus finds troubled travellers arriving at the East Gate.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-crokus/ch07-worrytown",
           "place": "Worrytown",
-          "label": "Out East Gate into Jatem’s Worry",
-          "locator": "Ch. 7 & 14",
-          "note": "Crokus slips past refugees from Pale through East Gate into sagging Worrytown, later riding out again with Kruppe, Murillio, and Coll.",
-          "refs": [1, 3]
+          "label": "Worrytown",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus goes outside the city to Worrytown.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
         },
         {
-          "id": "crokus/hills-flight",
-          "place": "Jaghut Barrow",
-          "label": "Escaping the hills with Apsalar",
-          "locator": "Ch. 15–16",
-          "note": "Amid sorcerous chaos near the eastern barrow, Crokus rescues freed fisherman’s daughter Apsalar and leads her back toward Lake Azur’s southern shore.",
-          "refs": [3]
+          "id": "gm-crokus/ch11-mallets-tenement",
+          "place": "Tenement at the alley mouth",
+          "label": "Tenement at the alley mouth",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Crokus passes the woman smoking on the steps.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
         },
         {
-          "id": "crokus/phoenix-attic",
+          "id": "gm-crokus/ch11-street-outside-the-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Hiding Apsalar in the attic",
-          "locator": "Ch. 18",
-          "note": "Back inside the Daru District, Crokus shelters Apsalar in the Phoenix Inn’s narrow, sun-baked attic while assassins and Malazans close in.",
-          "refs": [4]
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Crokus comes round the corner toward the inn.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
         },
         {
-          "id": "crokus/simtal-fete",
-          "place": "Simtal Estate",
-          "label": "Sneaking into Lady Simtal’s fête",
-          "locator": "Ch. 21",
-          "note": "Leaving Apsalar at the rear garden wall, Crokus enters the masked Gedderone Fête hoping to see Challice D’Arle one last time.",
-          "refs": [5]
+          "id": "gm-crokus/ch12-wall-watched-by-crokus",
+          "place": "D’Arle estate",
+          "label": "High wall across from Crokus",
+          "locator": "Gardens of the Moon, Ch. 12",
+          "note": "Crokus climbs the wet stone wall.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch12" }
         },
         {
-          "id": "crokus/finnest-garden",
-          "place": "Finnest House",
-          "label": "Witnessing the newborn Azath",
-          "locator": "Ch. 22",
-          "note": "Hiding in Simtal’s dark wooded garden, Crokus watches Kalam and Paran strike a contract with Vorcan beside the growing house of roots.",
-          "refs": [6]
-        },
-        {
-          "id": "crokus/baruk-bricks",
-          "place": "Baruk’s Estate",
-          "label": "Felling Vorcan with two bricks",
-          "locator": "Ch. 24",
-          "note": "Racing to warn his uncle’s allies, Crokus scales Baruk’s back wall and knocks out High Mage Vorcan with two thrown bricks.",
-          "refs": [6]
-        },
-        {
-          "id": "crokus/lake-departure",
-          "place": "Gadrobi Harbor",
-          "label": "Sailing across Lake Azur",
-          "locator": "Epilogue",
-          "note": "Having cast off Oponn’s coin, Crokus boards a vessel at the harbor with Apsalar, Fiddler, and Kalam to escort her home.",
-          "refs": [7]
-        }
-      ]
-    },
-    {
-      "name": "Rallick Nom",
-      "major": true,
-      "tint": "#8e2d2d",
-      "time": "Book Two – Book Seven · Guild vendetta & Azath",
-      "refs": [0, 1, 4, 5, 6],
-      "note": "Guild assassin Rallick Nom conducts a slow campaign to ruin Lady Simtal for Coll’s sake, kills Ocelot atop K’rul’s Belfry, duels Turban Orr, and enters the Azath with Vorcan.",
-      "stops": [
-        "Simtal Estate", "Phoenix Inn", "Daru High Market", "Baruk’s Estate", "K’rul’s Belfry", "Worry Gate",
-        "Simtal Estate", "Finnest House"
-      ],
-      "visits": [
-        {
-          "id": "rallick/lim-balcony",
-          "place": "Simtal Estate",
-          "label": "Councilman Lim’s assassination",
-          "locator": "Ch. 6",
-          "note": "Crouched beneath Simtal’s garden cornice, Rallick slays Councilman Lim on the balcony and walks calmly down through Osserc’s Gate into Daru.",
-          "refs": [0]
-        },
-        {
-          "id": "rallick/phoenix-pact",
+          "id": "gm-crokus/ch13-street-outside-the-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Dawn cards with Coll and Murillio",
-          "locator": "Ch. 6",
-          "note": "At dawn inside the Phoenix Inn, Rallick plays cards beside drunken Coll while he and Murillio plot to strip Simtal of her stolen estate.",
-          "refs": [0]
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Rallick calls to Crokus near the entrance to the inn.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
         },
         {
-          "id": "rallick/sickle-gate",
-          "place": "Daru High Market",
-          "label": "Crossing Morul’s Street to Sickle Gate",
-          "locator": "Ch. 7",
-          "note": "Walking openly down Morul’s Street of Jewels past Sickle Gate’s guards, Rallick signals his dangerous quarry under Ocelot’s scrutiny.",
-          "refs": [1]
+          "id": "gm-crokus/ch13-mallets-tenement",
+          "place": "Tenement at the alley mouth",
+          "label": "Tenement at the alley mouth",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Crokus reaches the entrance to the tenement.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
         },
         {
-          "id": "rallick/otataral-dust",
-          "place": "Baruk’s Estate",
-          "label": "Receiving Baruk’s red powder",
-          "locator": "Ch. 17",
-          "note": "Baruk supplies Rallick with magic-deadening Otataral dust and warns him never to let the reddish powder touch his bare skin.",
-          "refs": [4]
+          "id": "gm-crokus/ch15-summit",
+          "place": "Gadrobi Hills",
+          "label": "Summit where Lorn meets the travellers",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "Crokus is one of the four travellers Lorn encounters at the summit.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch15" }
         },
         {
-          "id": "rallick/ocelot-belfry",
-          "place": "K’rul’s Belfry",
-          "label": "Ambushed by Ocelot in the belfry",
-          "locator": "Ch. 17–18",
-          "note": "Rubbed in Otataral dust, Rallick scales the dome north toward K’rul’s Belfry and slays Guildmaster Ocelot before his crossbow can kill Coll.",
-          "refs": [4]
+          "id": "gm-crokus/ch17-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Crokus brings his companion back through the crowds of Darujhistan.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
         },
         {
-          "id": "rallick/worry-watch",
-          "place": "Worry Gate",
-          "label": "Watching Coll return from Worrytown",
-          "locator": "Ch. 18",
-          "note": "From K’rul’s Hill above the eastern wall, Rallick ensures Coll passes safely inside Worry Gate off Jatem’s Worry Road.",
-          "refs": [4]
+          "id": "gm-crokus/ch17-mammots-place",
+          "place": "Tenement at the alley mouth",
+          "label": "Mammot’s place",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Crokus takes Apsalar to his uncle’s home.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
         },
         {
-          "id": "rallick/orr-duel",
+          "id": "gm-crokus/ch18-attic",
+          "place": "Phoenix Inn",
+          "label": "Attic of the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Crokus sleeps at the opposite end of the attic from Apsalar.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-crokus/ch19-kruls-belfry",
+          "place": "K’rul’s Bar",
+          "label": "Belfry above K’rul Temple",
+          "locator": "Gardens of the Moon, Ch. 19",
+          "note": "Crokus takes Apsalar to the deserted temple of K’rul.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch19" }
+        },
+        {
+          "id": "gm-crokus/ch21-estates-back-wall",
           "place": "Simtal Estate",
-          "label": "Duelling Turban Orr at the fête",
-          "locator": "Ch. 21",
-          "note": "With Anomander Rake stepping forward as his second, Rallick challenges Councilman Turban Orr on the terrace and kills him cleanly.",
-          "refs": [5]
+          "label": "Back wall of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Crokus leaves Apsalar at the back wall of the garden.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         },
         {
-          "id": "rallick/azath-sanctuary",
-          "place": "Finnest House",
-          "label": "Carrying wounded Vorcan into the Azath",
-          "locator": "Ch. 22–24",
-          "note": "Ordered to stall the newborn Azath with his Otataral aura, Rallick later lifts bleeding Vorcan over his shoulder and steps through its door.",
-          "refs": [6]
+          "id": "gm-crokus/ch23-estate-gate",
+          "place": "Baruk’s estate",
+          "label": "Gate of Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 23",
+          "note": "Fingers escorts Crokus away from the fight to a gate.",
+          "refs": [10],
+          "told": { "from": "gardens-of-the-moon/ch23" }
+        },
+        {
+          "id": "gm-crokus/ch24-simtal-gate",
+          "place": "Simtal Estate",
+          "label": "Simtal gate",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Crokus runs to Kruppe and Murillio for help.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
         }
       ]
     },
     {
       "name": "Kruppe",
+      "entity_id": "kruppe",
       "major": true,
-      "tint": "#b87a24",
-      "time": "Book Two – Book Seven · The Eel’s web",
-      "refs": [0, 1, 2, 3, 5, 6, 7],
-      "note": "Master spy and dreamer Kruppe threads between Two-Ox Gate, Marsh Gate, Baruk’s study, the Gadrobi Hills, and Lady Simtal’s Fête, orchestrating Coll’s restoration.",
+      "tint": "#9a5d14",
+      "note": "Kruppe dreams of leaving Darujhistan at sunset. Kruppe approaches Baruk and Anomander Rake.",
+      "refs": [0, 16, 1, 2, 3, 4, 12, 5, 13, 6, 8, 17, 9, 14, 10, 11],
       "stops": [
-        "Two-Ox Gate", "Phoenix Inn", "Marsh Gate", "Baruk’s Estate", "Worrytown", "Jaghut Barrow", "Simtal Estate",
+        "Darujhistan",
+        "Two-Ox Gate",
+        "Maiten River",
+        "Phoenix Inn",
+        "Marsh Gate",
+        "Cutter Lake Road",
+        "Worrytown",
+        "Baruk’s estate",
+        "Lakefront",
+        "Phoenix Inn",
+        "Tenement at the alley mouth",
+        "Baruk’s estate",
+        "Gadrobi Hills",
+        "Phoenix Inn",
+        "Baruk’s estate",
+        "Phoenix Inn",
+        "Higher Estates District",
+        "Simtal Estate"
+      ],
+      "visits": [
+        {
+          "id": "gm-kruppe/ch05-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Kruppe dreams of leaving Darujhistan at sunset.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
+        },
+        {
+          "id": "gm-kruppe/ch05-two-ox-gate",
+          "place": "Two-Ox Gate",
+          "label": "Two-Ox Gate",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "In the dream Kruppe takes Two-Ox Gate.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
+        },
+        {
+          "id": "gm-kruppe/ch05-maiten-river-bridge",
+          "place": "Maiten River",
+          "label": "Maiten River bridge",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Kruppe crosses the bridge before passing the herders’ camps.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
+        },
+        {
+          "id": "gm-kruppe/ch06-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Kruppe stretches out a turn at cards until dawn.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-kruppe/ch07-marsh-gate",
+          "place": "Marsh Gate",
+          "label": "Marsh Gate",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "In another dream Kruppe leaves by Marsh Gate.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-kruppe/ch07-cutter-lake-road",
+          "place": "Cutter Lake Road",
+          "label": "Cutter Lake Road",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "The dream takes Kruppe onto Cutter Lake Road.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-kruppe/ch07-boars-tears",
+          "place": "Worrytown",
+          "label": "Boar’s Tears",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Crokus interrupts Kruppe’s story at the tavern.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-kruppe/ch07-hallway",
+          "place": "Baruk’s estate",
+          "label": "Hallway outside Baruk’s study",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Baruk hears Kruppe coming down the hall.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-kruppe/ch11-salt-walk",
+          "place": "Lakefront",
+          "label": "Salt Walk",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Kruppe hides his spellcasting in broad gestures as he walks the market street.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-kruppe/ch11-inn-steps",
+          "place": "Phoenix Inn",
+          "label": "Steps of the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Kruppe stops on the steps with a honeyball.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-kruppe/ch12-mammots-study",
+          "place": "Tenement at the alley mouth",
+          "label": "Mammot’s study",
+          "locator": "Gardens of the Moon, Ch. 12",
+          "note": "Kruppe reads in Mammot’s study.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch12" }
+        },
+        {
+          "id": "gm-kruppe/ch12-baruks-study",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s study",
+          "locator": "Gardens of the Moon, Ch. 12",
+          "note": "Kruppe gets a quicker reception than he expects.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch12" }
+        },
+        {
+          "id": "gm-kruppe/ch15-summit",
+          "place": "Gadrobi Hills",
+          "label": "Summit where Lorn meets the travellers",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "Kruppe tries unsuccessfully to open a warren as Lorn attacks.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch15" }
+        },
+        {
+          "id": "gm-kruppe/ch17-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Murillio scans the inn’s crowd and Kruppe agrees their friends must be with Mammot.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
+        },
+        {
+          "id": "gm-kruppe/ch19-baruks-study",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s study",
+          "locator": "Gardens of the Moon, Ch. 19",
+          "note": "Kruppe protests at having to repeat his report to Baruk.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch19" }
+        },
+        {
+          "id": "gm-kruppe/ch21-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Kruppe rises from his table to leave for the fête.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-kruppe/ch21-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Kruppe nods to the guard as he enters the Higher Estates.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-kruppe/ch21-central-chamber",
+          "place": "Simtal Estate",
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Kruppe approaches Baruk and Anomander Rake.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Rallick Nom",
+      "entity_id": "rallick-nom",
+      "major": true,
+      "tint": "#3d4c68",
+      "note": "Rallick watches Lady Simtal from the top of her garden wall. Rallick carries Vorcan to the house and finds the door opening.",
+      "refs": [16, 1, 2, 3, 4, 6, 7, 8, 9, 14, 11],
+      "stops": [
+        "Simtal Estate", "Phoenix Inn", "Sickle Gate", "Higher Estates District", "Phoenix Inn", "K’rul’s Bar",
+        "Simtal Estate", "Finnest House"
+      ],
+      "visits": [
+        {
+          "id": "gm-rallick-nom/ch06-simtal-garden-wall",
+          "place": "Simtal Estate",
+          "label": "Garden wall at Lady Simtal’s estate",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Rallick watches Lady Simtal from the top of her garden wall.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-rallick-nom/ch06-street-outside-the-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Rallick approaches the dimly lit inn.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-rallick-nom/ch07-sickle-gate",
+          "place": "Sickle Gate",
+          "label": "Sickle Gate",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Rallick makes a point of being noticed by the guards.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-rallick-nom/ch07-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Rallick passes into the Higher Estates.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-rallick-nom/ch11-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Coll greets Rallick as he enters the bar.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-rallick-nom/ch18-kruls-belfry",
+          "place": "K’rul’s Bar",
+          "label": "Belfry above K’rul Temple",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Rallick inches up the belfry.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-rallick-nom/ch21-central-chamber",
+          "place": "Simtal Estate",
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "In a tiger mask Rallick watches the arrivals with Murillio.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-rallick-nom/ch24-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Rallick carries Vorcan to the house and finds the door opening.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Murillio",
+      "entity_id": "murillio",
+      "tint": "#8a366b",
+      "note": "Murillio endures Kruppe’s long turn at cards. Murillio spots Orr through the crowd.",
+      "refs": [16, 1, 2, 3, 4, 12, 5, 13, 6, 8, 17, 9, 11],
+      "stops": ["Phoenix Inn", "White Gold’s Round", "Phoenix Inn", "Gadrobi Hills", "Phoenix Inn", "Simtal Estate"],
+      "visits": [
+        {
+          "id": "gm-murillio/ch06-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Murillio endures Kruppe’s long turn at cards.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-murillio/ch07-white-golds-round",
+          "place": "White Gold’s Round",
+          "label": "White Gold’s Round",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Murillio stops to browse as cover for his errand.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        },
+        {
+          "id": "gm-murillio/ch11-kruppes-usual-table",
+          "place": "Phoenix Inn",
+          "label": "Kruppe’s usual table",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Murillio returns to the table after seeing what happened to Chert.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-murillio/ch15-summit",
+          "place": "Gadrobi Hills",
+          "label": "Summit where Lorn meets the travellers",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "Murillio wounds Lorn with his rapier during the fight on the summit.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch15" }
+        },
+        {
+          "id": "gm-murillio/ch17-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Murillio looks through the crowd at the inn.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
+        },
+        {
+          "id": "gm-murillio/ch21-central-chamber",
+          "place": "Simtal Estate",
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Murillio spots Orr through the crowd.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Ganoes Paran",
+      "entity_id": "ganoes-paran",
+      "major": true,
+      "tint": "#245c73",
+      "note": "At the edge of Worrytown Paran wonders if the guards will admit them. Paran crouches by Coll’s bed.",
+      "refs": [18, 19, 20, 21, 22, 23, 12, 5, 13, 7, 9, 14, 10, 11, 15],
+      "stops": [
+        "Worrytown", "East Gate by Worrytown", "Darujhistan", "East Gate by Worrytown", "Phoenix Inn",
+        "Simtal Estate", "Phoenix Inn"
+      ],
+      "visits": [
+        {
+          "id": "gm-ganoes-paran/ch18-worrytown",
+          "place": "Worrytown",
+          "label": "Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "At the edge of Worrytown Paran wonders if the guards will admit them.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch18-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Paran and Coll ride up to the guards.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch18-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Paran gets Coll through the gate.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch18-gate-by-worrytown-2",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Paran helps the waiting guard lift Coll from the saddle as Vildron approaches.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch18-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Paran drinks while he waits for news of Coll.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch22-garden-at-simtals-estate",
+          "place": "Simtal Estate",
+          "label": "The garden at Simtal’s estate",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "At Kalam’s signal Paran ducks among the trees.",
+          "refs": [14],
+          "told": { "from": "gardens-of-the-moon/ch22" }
+        },
+        {
+          "id": "gm-ganoes-paran/ch24-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Paran crouches by Coll’s bed.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Sorry",
+      "entity_id": "sorry",
+      "tint": "#5e365c",
+      "note": "Sorry points out the man leaving Baruk’s estate. Sorry tells Whiskeyjack that she wants to go home.",
+      "refs": [19, 24, 20, 21, 25, 2, 3, 4, 12, 5, 13, 6, 7, 8, 9, 14, 11, 15],
+      "stops": [
+        "Baruk’s estate",
+        "Darujhistan",
+        "Phoenix Inn",
+        "Lakefront",
+        "D’Arle estate",
+        "Phoenix Inn",
+        "East Gate by Worrytown",
+        "Gadrobi Hills",
+        "Darujhistan",
+        "Tenement at the alley mouth",
+        "Phoenix Inn",
+        "K’rul’s Bar",
+        "Simtal Estate",
         "Phoenix Inn"
       ],
       "visits": [
         {
-          "id": "kruppe/two-ox-dream",
-          "place": "Two-Ox Gate",
-          "label": "Fleeing westward in a dream",
-          "locator": "Ch. 5",
-          "note": "Coat tails flapping toward the sunset, Kruppe dreams himself hurrying through Two-Ox Gate onto a road where Elder God K’rul summons him to a hilltop inn.",
-          "refs": [0]
+          "id": "gm-sorry/ch11-street-by-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Street outside Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Sorry points out the man leaving Baruk’s estate.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
         },
         {
-          "id": "kruppe/phoenix-court",
+          "id": "gm-sorry/ch11-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Sorry pushes through the crowd in Darujhistan.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-sorry/ch11-inn-steps",
           "place": "Phoenix Inn",
-          "label": "Presiding over pastries and secrets",
-          "locator": "Ch. 5–6",
-          "note": "Holding court with Murillio, Coll, and Rallick at his favourite table, the plump raconteur watches Oponn’s spinning coin bring bleeding Crokus straight through the doors.",
-          "refs": [0]
+          "label": "Steps of the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Sorry kills Chert at the steps.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
         },
         {
-          "id": "kruppe/marsh-gate-dream",
-          "place": "Marsh Gate",
-          "label": "Dream-walk onto Cutter Lake Road",
-          "locator": "Ch. 7",
-          "note": "Beneath swirling silver-green dream skies, Kruppe hurries past Marsh Gate and turns down Cutter Lake Road as he senses great powers converging upon Darujhistan.",
-          "refs": [1]
+          "id": "gm-sorry/ch12-hut",
+          "place": "Lakefront",
+          "label": "Hut by the Second Tier Wall",
+          "locator": "Gardens of the Moon, Ch. 12",
+          "note": "Sorry appears wet from the rain at the hidden hut.",
+          "refs": [3],
+          "told": { "from": "gardens-of-the-moon/ch12" }
         },
         {
-          "id": "kruppe/baruk-study",
-          "place": "Baruk’s Estate",
-          "label": "Warning Baruk in his study",
-          "locator": "Ch. 7 & 11",
-          "note": "Letting his cherubic mask slip for a heartbeat in Baruk’s study, Kruppe shares intelligence of Malazan sappers tearing up street cobbles outside the estate gates.",
-          "refs": [1, 2]
+          "id": "gm-sorry/ch13-estate-garden",
+          "place": "D’Arle estate",
+          "label": "Garden of the D’Arle estate",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Sorry takes the guard’s place below the balcony.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
         },
         {
-          "id": "kruppe/worrytown-departure",
-          "place": "Worrytown",
-          "label": "Mule-ride past Worry Crossroads",
-          "locator": "Ch. 14",
-          "note": "Leading Crokus, Murillio, and armoured Coll out of the city on stubborn mules, Kruppe steers the mismatched quartet past Worrytown’s crossroads toward the eastern hills.",
-          "refs": [3]
+          "id": "gm-sorry/ch13-alley-by-the-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "The alley by the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "From concealment Sorry listens to Rallick warning Crokus.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
         },
         {
-          "id": "kruppe/gadrobi-hills",
-          "place": "Jaghut Barrow",
-          "label": "Sensing the awakened Tyrant",
-          "locator": "Ch. 15–16",
-          "note": "Out in the dusty Gadrobi Hills while Raest stirs beneath Lorn’s hand, Kruppe turns Murillio back toward Darujhistan to warn Baruk of the gathering storm.",
-          "refs": [3]
+          "id": "gm-sorry/ch14-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "Jammit’s Gate",
+          "locator": "Gardens of the Moon, Ch. 14",
+          "note": "Sorry leaves the city unhurried, sure she can track the Coin Bearer.",
+          "refs": [12],
+          "told": { "from": "gardens-of-the-moon/ch14" }
         },
         {
-          "id": "kruppe/simtal-fete-unmasking",
+          "id": "gm-sorry/ch15-gadrobi-hills",
+          "place": "Gadrobi Hills",
+          "label": "Gadrobi Hills",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "Resistance forces Sorry out of the warren in the hills.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch15" }
+        },
+        {
+          "id": "gm-sorry/ch17-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Darujhistan looks strangely familiar to Apsalar.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
+        },
+        {
+          "id": "gm-sorry/ch17-mammots-place",
+          "place": "Tenement at the alley mouth",
+          "label": "Mammot’s place",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Crokus takes Apsalar to his uncle’s home.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
+        },
+        {
+          "id": "gm-sorry/ch18-attic",
+          "place": "Phoenix Inn",
+          "label": "Attic of the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Meese brings Apsalar and Crokus across the roofs to an attic.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-sorry/ch19-kruls-belfry",
+          "place": "K’rul’s Bar",
+          "label": "Belfry above K’rul Temple",
+          "locator": "Gardens of the Moon, Ch. 19",
+          "note": "Crokus brings Apsalar to K’rul’s temple.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch19" }
+        },
+        {
+          "id": "gm-sorry/ch21-estates-back-wall",
           "place": "Simtal Estate",
-          "label": "Introduced to Rake as the Eel",
-          "locator": "Ch. 20–21",
-          "note": "After gifting carved masks for the fête, Kruppe arrives at Simtal’s salon where Baruk quietly introduces him to Anomander Rake as Darujhistan’s elusive Eel.",
-          "refs": [5]
+          "label": "Back wall of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Crokus leaves Apsalar beside the back wall.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         },
         {
-          "id": "kruppe/phoenix-aftermath",
+          "id": "gm-sorry/ch24-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Toasting survival at the old table",
-          "locator": "Ch. 24 & Epilogue",
-          "note": "With Coll restored, the Tyrant caged, and Darujhistan still free, Kruppe settles back into the Phoenix Inn to mourn fallen friends and savour sweet pastries.",
-          "refs": [6, 7]
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Sorry tells Whiskeyjack that she wants to go home.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Kalam",
+      "entity_id": "kalam",
+      "tint": "#4a4337",
+      "note": "Kalam comes out of Quip’s Bar. Kalam and the two saboteurs rejoin Whiskeyjack at the inn.",
+      "refs": [24, 20, 21, 25, 2, 3, 4, 7, 9, 14, 10, 11, 15],
+      "stops": [
+        "Quip’s Bar", "Lakefront", "Phoenix Inn", "Harbour of Gadrobi District", "Phoenix Inn", "Simtal Estate",
+        "Phoenix Inn"
+      ],
+      "visits": [
+        {
+          "id": "gm-kalam/ch11-quips-bar",
+          "place": "Quip’s Bar",
+          "label": "Quip’s Bar",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Kalam comes out of Quip’s Bar.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-kalam/ch11-hut",
+          "place": "Lakefront",
+          "label": "Hut by the Second Tier Wall",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Kalam reports to Quick Ben that the Guild has gone to ground.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-kalam/ch12-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 12; Gardens of the Moon, Ch. 13",
+          "note": "Kalam enters the Phoenix Inn openly carrying his distinctive knives.",
+          "refs": [3, 4],
+          "told": { "from": "gardens-of-the-moon/ch12", "through": "gardens-of-the-moon/ch13" }
+        },
+        {
+          "id": "gm-kalam/ch13-harbor",
+          "place": "Harbour of Gadrobi District",
+          "label": "Harbour of Gadrobi",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Kalam follows Quick Ben’s light toward the harbor.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
+        },
+        {
+          "id": "gm-kalam/ch18-inn-steps",
+          "place": "Phoenix Inn",
+          "label": "Steps of the Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Kalam pauses on the steps, feeling watched.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-kalam/ch22-garden-at-simtals-estate",
+          "place": "Simtal Estate",
+          "label": "The garden at Simtal’s estate",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "Kalam signals Paran to stay low in the garden.",
+          "refs": [14],
+          "told": { "from": "gardens-of-the-moon/ch22" }
+        },
+        {
+          "id": "gm-kalam/ch24-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Kalam and the two saboteurs rejoin Whiskeyjack at the inn.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Quick Ben",
+      "entity_id": "quick-ben",
+      "tint": "#4f3a78",
+      "note": "Quick Ben waits for Kalam in the hut. Quick Ben stands with Trotts to support Dujek.",
+      "refs": [24, 20, 21, 25, 2, 3, 4, 5, 7, 17, 9, 14, 11, 15],
+      "stops": [
+        "Lakefront", "Phoenix Inn", "Harbour of Gadrobi District", "Lakefront", "Quip’s Bar", "Simtal Estate",
+        "Phoenix Inn"
+      ],
+      "visits": [
+        {
+          "id": "gm-quick-ben/ch11-hut",
+          "place": "Lakefront",
+          "label": "Hut by the Second Tier Wall",
+          "locator": "Gardens of the Moon, Ch. 11",
+          "note": "Quick Ben waits for Kalam in the hut.",
+          "refs": [2],
+          "told": { "from": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-quick-ben/ch13-last-room",
+          "place": "Phoenix Inn",
+          "label": "Last room off the gallery at the",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Quick Ben sits in a circle of wax upstairs in the inn.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
+        },
+        {
+          "id": "gm-quick-ben/ch13-harbor",
+          "place": "Harbour of Gadrobi District",
+          "label": "Harbour of Gadrobi",
+          "locator": "Gardens of the Moon, Ch. 13",
+          "note": "Quick Ben lights the way toward the harbor.",
+          "refs": [4],
+          "told": { "from": "gardens-of-the-moon/ch13" }
+        },
+        {
+          "id": "gm-quick-ben/ch15-hut",
+          "place": "Lakefront",
+          "label": "Hut by the Second Tier Wall",
+          "locator": "Gardens of the Moon, Ch. 15",
+          "note": "Quick Ben watches the sticks that connect him with Hairlock.",
+          "refs": [5],
+          "told": { "from": "gardens-of-the-moon/ch15" }
+        },
+        {
+          "id": "gm-quick-ben/ch20-quips-back-room",
+          "place": "Quip’s Bar",
+          "label": "Back room of Quip’s Bar",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Quick Ben emerges to protest how close Lorn came to finding him.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-quick-ben/ch21-street-outside-the-estate",
+          "place": "Simtal Estate",
+          "label": "Street outside the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Quick Ben waits on the street while Stillis assigns the squad its post.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-quick-ben/ch24-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Quick Ben stands with Trotts to support Dujek.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Whiskeyjack",
+      "entity_id": "whiskeyjack",
+      "tint": "#6b231e",
+      "note": "Whiskeyjack watches Baruk’s gate while his squad digs up the road. Whiskeyjack signals Dujek from the room where Coll is sleeping.",
+      "refs": [18, 24, 20, 21, 1, 25, 2, 4, 7, 17, 9, 14, 11, 15],
+      "stops": ["Baruk’s estate", "Phoenix Inn", "Quip’s Bar", "Simtal Estate", "Phoenix Inn"],
+      "visits": [
+        {
+          "id": "gm-whiskeyjack/ch11-street-by-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Street outside Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 7; Gardens of the Moon, Ch. 11",
+          "note": "Whiskeyjack watches Baruk’s gate while his squad digs up the road.",
+          "refs": [1, 2],
+          "told": { "from": "gardens-of-the-moon/ch07", "through": "gardens-of-the-moon/ch11" }
+        },
+        {
+          "id": "gm-whiskeyjack/ch18-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Whiskeyjack arrives with Kalam and Mallet.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-whiskeyjack/ch20-quips-bar",
+          "place": "Quip’s Bar",
+          "label": "Quip’s Bar",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Whiskeyjack accepts Lorn’s authority over the mission.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-whiskeyjack/ch21-street-outside-the-estate",
+          "place": "Simtal Estate",
+          "label": "Street outside the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Whiskeyjack asks where to post his men.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-whiskeyjack/ch24-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Whiskeyjack signals Dujek from the room where Coll is sleeping.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
         }
       ]
     },
     {
       "name": "Anomander Rake",
+      "entity_id": "anomander-rake",
       "major": true,
-      "tint": "#3e3a6e",
-      "time": "Book Two – Book Seven · Lord of Moon’s Spawn",
-      "refs": [0, 2, 5, 6, 7],
-      "note": "Anomander Rake bargains with Baruk, attends Lady Simtal’s Fête in a dragon mask, seconds Rallick Nom, and intercepts the unleashed Galayn Demon Lord above Majesty Hill.",
-      "stops": ["Baruk’s Estate", "Simtal Estate", "K’rul’s Belfry", "Majesty Hill", "Baruk’s Estate"],
+      "tint": "#2b2d3b",
+      "note": "The Lord of Moon’s Spawn introduces himself in Baruk’s study. Rake reaches the roof of the belfry.",
+      "refs": [24, 16, 4, 5, 6, 17, 9, 14, 10, 11],
+      "stops": ["Baruk’s estate", "Simtal Estate", "K’rul’s Bar"],
       "visits": [
         {
-          "id": "rake/baruk-compact",
-          "place": "Baruk’s Estate",
-          "label": "Negotiating Darujhistan’s defence",
-          "locator": "Ch. 6 & 11",
-          "note": "Entering Baruk’s quiet study beside Great Raven Crone, the Son of Darkness weighs his alliance with the T’orrud Cabal against Malazan schemes and Oponn’s meddling.",
-          "refs": [0, 2]
+          "id": "gm-anomander-rake/ch06-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "The Lord of Moon’s Spawn introduces himself in Baruk’s study.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
         },
         {
-          "id": "rake/simtal-second",
+          "id": "gm-anomander-rake/ch21-simtal-gate",
           "place": "Simtal Estate",
-          "label": "Seconding Rallick Nom at the fête",
-          "locator": "Ch. 21",
-          "note": "Escorted by Baruk into Lady Simtal’s masked ball, Rake cuts short council debate by stepping forward as Rallick Nom’s second in the fatal duel with Turban Orr.",
-          "refs": [5]
+          "label": "Simtal gate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Rake emerges from the carriage ahead of Baruk.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         },
         {
-          "id": "rake/belfry-vigil",
-          "place": "K’rul’s Belfry",
-          "label": "Atop the square tower near Worry Gate",
-          "locator": "Ch. 22–23",
-          "note": "Guided by Baruk’s choice of high vantage, Rake perches upon K’rul’s Belfry while Silanah banks overhead, waiting for Adjunct Lorn to loose her final weapon.",
-          "refs": [6]
-        },
-        {
-          "id": "rake/galayn-clash",
-          "place": "Majesty Hill",
-          "label": "Cutting down the Galayn Demon Lord",
-          "locator": "Ch. 23",
-          "note": "When Lorn frees a Soletaken Galayn Lord onto the upper streets, Rake confronts the wing-spreading dragon with Dragnipur before it can tear the terraced city apart.",
-          "refs": [6]
-        },
-        {
-          "id": "rake/baruk-farewell",
-          "place": "Baruk’s Estate",
-          "label": "Counsel after the long night",
-          "locator": "Ch. 24 & Epilogue",
-          "note": "Returning to the alchemist’s battered house once the Tyrant and Galayn Lord fall, Rake measures the cost of victory and prepares Moon’s Spawn for new horizons.",
-          "refs": [6, 7]
+          "id": "gm-anomander-rake/ch23-belfry-roof",
+          "place": "K’rul’s Bar",
+          "label": "Belfry roof at K’rul’s temple",
+          "locator": "Gardens of the Moon, Ch. 23",
+          "note": "Rake reaches the roof of the belfry.",
+          "refs": [10],
+          "told": { "from": "gardens-of-the-moon/ch23" }
         }
       ]
     },
     {
-      "name": "Bridgeburners (Whiskeyjack, Quick Ben & Kalam)",
+      "name": "Baruk",
+      "entity_id": "baruk",
       "major": true,
-      "tint": "#7a3b2e",
-      "time": "Book Four – Epilogue · Covert sapper operation",
-      "refs": [2, 5, 6, 7],
-      "note": "Disguised as pavers, Whiskeyjack’s squad scouts Quip’s Bar, mines blue-gas intersections along Salt Walk, negotiates with Vorcan at Simtal’s garden, and refuses to detonate the city.",
-      "stops": ["Quip’s Bar", "Salt Walk", "Phoenix Inn", "Simtal Estate", "Majesty Hill", "Gadrobi Harbor"],
+      "tint": "#1e6e68",
+      "note": "Baruk considers Circle Breaker’s news in his study. Baruk mourns Mammot in his study.",
+      "refs": [16, 3, 6, 8, 9, 14, 10],
+      "stops": ["Baruk’s estate", "Simtal Estate", "Baruk’s estate"],
       "visits": [
         {
-          "id": "bb/quips-scout",
-          "place": "Quip’s Bar",
-          "label": "Scouting Lakefront beneath Second Tier",
-          "locator": "Ch. 11",
-          "note": "Kalam emerges from leaning sandstone Quip’s Bar as Grayfaces light the blue gaslamps, hunting whispers of Darujhistan’s shadowy Eel.",
-          "refs": [2]
+          "id": "gm-baruk/ch06-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Baruk considers Circle Breaker’s news in his study.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
         },
         {
-          "id": "bb/salt-walk-mines",
-          "place": "Salt Walk",
-          "label": "Mining blue-gas street intersections",
-          "locator": "Ch. 11",
-          "note": "Posed as street menders beneath Second Tier Wall, Whiskeyjack and his sappers lay Moranth munitions over Darujhistan’s underground gas mains.",
-          "refs": [2]
-        },
-        {
-          "id": "bb/phoenix-contact",
-          "place": "Phoenix Inn",
-          "label": "Tracking guild killers in Daru",
-          "locator": "Ch. 12 & 21",
-          "note": "Sorry locates an assassin at the Phoenix Inn, and Kalam later pressures the terrified innkeeper for word of the Guild Master.",
-          "refs": [2, 5]
-        },
-        {
-          "id": "bb/simtal-guard",
+          "id": "gm-baruk/ch21-simtal-gate",
           "place": "Simtal Estate",
-          "label": "Contracting Vorcan in the garden",
-          "locator": "Ch. 21–22",
-          "note": "While Whiskeyjack’s men stand disguised as house guards, Kalam and Paran offer Vorcan nine hundred thousand jakatas to eliminate the Cabal.",
-          "refs": [5, 6]
+          "label": "Simtal gate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Baruk arrives at the estate with his masked guest.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         },
         {
-          "id": "bb/majesty-demon",
-          "place": "Majesty Hill",
-          "label": "Fiddler and Hedge flee the demon",
-          "locator": "Ch. 23",
-          "note": "Beneath Majesty Hill, Fiddler and Hedge sprint past mined gas intersections as Quick Ben’s wards and Rake’s blade shatter the Galayn Lord.",
-          "refs": [6]
-        },
-        {
-          "id": "bb/harbor-sailing",
-          "place": "Gadrobi Harbor",
-          "label": "Kalam and Fiddler set sail",
-          "locator": "Epilogue",
-          "note": "With Adjunct Lorn dead and the city spared, Kalam and Fiddler slip out of Gadrobi Harbor with Crokus and Apsalar.",
-          "refs": [7]
+          "id": "gm-baruk/ch23-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 23",
+          "note": "Baruk mourns Mammot in his study.",
+          "refs": [10],
+          "told": { "from": "gardens-of-the-moon/ch23" }
         }
       ]
     },
     {
-      "name": "Adjunct Lorn & Tool",
-      "major": true,
-      "tint": "#586844",
-      "time": "Book Five – Book Seven · Awakening the Tyrant",
-      "refs": [3, 4, 5, 6],
-      "note": "Adjunct Lorn and T’lan Imass Onos Tool unearth Jaghut Tyrant Raest in the Gadrobi Hills, carry his Finnest acorn into Simtal’s garden, and die or fall defending the infant Azath.",
-      "stops": ["Jaghut Barrow", "Worrytown", "Simtal Estate", "Finnest House"],
+      "name": "Derudan",
+      "entity_id": "derudan",
+      "tint": "#3a6e5c",
+      "note": "Baruk introduces Derudan to Rake after the duel. Derudan joins Baruk in his study.",
+      "refs": [9, 14, 10, 11],
+      "stops": ["Simtal Estate", "Baruk’s estate"],
       "visits": [
         {
-          "id": "lorn/jaghut-barrow",
-          "place": "Jaghut Barrow",
-          "label": "Claiming Raest’s Finnest acorn",
-          "locator": "Ch. 14, 18–19",
-          "note": "Following Tool to the scarred hilltop standing stone, Adjunct Lorn unseals the Jaghut Tyrant’s barrow and claims the acorn housing Raest’s Omtose Phellack power before parting from the Imass.",
-          "refs": [3, 4]
-        },
-        {
-          "id": "lorn/worrytown-infiltration",
-          "place": "Worrytown",
-          "label": "Slipping unremarked through Worry Gate",
-          "locator": "Ch. 20",
-          "note": "Mingling with festival crowds outside the eastern wall as a shrieking priestess bolts past her, Lorn enters Darujhistan unrecognized with the Finnest concealed on her person.",
-          "refs": [5]
-        },
-        {
-          "id": "lorn/simtal-planting",
+          "id": "gm-derudan/ch21-duel-ground",
           "place": "Simtal Estate",
-          "label": "Burying the acorn and loosing the demon",
-          "locator": "Ch. 21 & 23",
-          "note": "Kneeling in Simtal’s shadowed rear undergrowth, Lorn plants the Tyrant’s acorn before waiting in a facing alley to unleash the Galayn Lord and fall to Meese and Irilta’s blades.",
-          "refs": [5, 6]
+          "label": "Duel ground on the terrace",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Baruk introduces Derudan to Rake after the duel.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         },
         {
-          "id": "lorn/tool-azath-vigil",
-          "place": "Finnest House",
-          "label": "Tool guards the sprouting Azath",
-          "locator": "Ch. 22",
-          "note": "Having shattered Raest’s body with his flint sword, Onos T’oolan tracks the buried Finnest into the wooded garden and stands battered beside the young house of roots.",
-          "refs": [6]
+          "id": "gm-derudan/ch23-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 23",
+          "note": "Derudan joins Baruk in his study.",
+          "refs": [10],
+          "told": { "from": "gardens-of-the-moon/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Mammot",
+      "entity_id": "mammot",
+      "tint": "#66583e",
+      "note": "Mammot looks up from his desk as Crokus passes. Mammot meets Baruk at the fête wearing a Jaghut mask.",
+      "refs": [0, 3, 6, 17, 9, 14],
+      "stops": ["Tenement at the alley mouth", "Baruk’s estate", "Jaghut barrow", "Baruk’s estate", "Simtal Estate"],
+      "visits": [
+        {
+          "id": "gm-mammot/ch05-mallets-tenement",
+          "place": "Tenement at the alley mouth",
+          "label": "Tenement at the alley mouth",
+          "locator": "Gardens of the Moon, Ch. 5",
+          "note": "Mammot looks up from his desk as Crokus passes.",
+          "refs": [0],
+          "told": { "from": "gardens-of-the-moon/ch05" }
+        },
+        {
+          "id": "gm-mammot/ch17-lower-chambers",
+          "place": "Baruk’s estate",
+          "label": "Lower chambers at Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Baruk shows Rake where Mammot lies on a cot.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
+        },
+        {
+          "id": "gm-mammot/ch17-jaghut-barrow",
+          "place": "Jaghut barrow",
+          "label": "Jaghut barrow",
+          "locator": "Gardens of the Moon, Ch. 17; Gardens of the Moon, Ch. 20",
+          "note": "Mammot’s exploration by warren brings him under the barrow’s sorcery.",
+          "refs": [6, 17],
+          "told": { "from": "gardens-of-the-moon/ch17", "through": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-mammot/ch20-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Mammot returns to Baruk and describes freeing himself.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-mammot/ch21-central-chamber",
+          "place": "Simtal Estate",
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Mammot meets Baruk at the fête wearing a Jaghut mask.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         }
       ]
     },
     {
       "name": "Circle Breaker",
-      "tint": "#446c72",
-      "time": "Book Two – Book Seven · Watch at Despot’s Barbican",
-      "refs": [0, 1, 4, 5, 6],
-      "note": "The lone guard stationed at Despot’s Barbican spies on Turban Orr’s midnight meetings, walks Charms of Anise Street at dawn, and earns safe passage out through Gadrobi Harbor.",
-      "stops": ["Despot’s Barbican", "Spice Quarter", "Lakefront Quays", "Simtal Estate", "Gadrobi Harbor"],
+      "entity_id": "circle-breaker",
+      "tint": "#3b5978",
+      "note": "Circle Breaker watches Orr beneath the lintel. Orr recognizes Circle Breaker beside the stairs.",
+      "refs": [16, 1, 6, 17, 9, 15],
+      "stops": [
+        "Despot’s Barbican", "Charms of Anise Street", "Lakefront", "Phoenix Inn", "East Gate by Worrytown",
+        "Simtal Estate"
+      ],
       "visits": [
         {
-          "id": "cb/barbican-watch",
+          "id": "gm-circle-breaker/ch06-despots-barbican",
           "place": "Despot’s Barbican",
-          "label": "Six years spying under the lintel",
-          "locator": "Ch. 6",
-          "note": "Leaning in City Watch mail beneath the cracked stone lintel, Circle Breaker eavesdrops on Turban Orr’s midnight walks with Councilman Feder and dispatches coded notes to Baruk.",
-          "refs": [0]
+          "label": "Despot’s Barbican",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Circle Breaker watches Orr beneath the lintel.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
         },
         {
-          "id": "cb/anise-dawn",
-          "place": "Spice Quarter",
-          "label": "Relieved at dawn down Charms of Anise",
-          "locator": "Ch. 7",
-          "note": "Dismissed an hour before sunrise when no conspirators appear, the lone watchman descends through the fragrant Spice Quarter lanes as distant mountain lightning flickers north.",
-          "refs": [1]
+          "id": "gm-circle-breaker/ch07-charms-of-anise-street",
+          "place": "Charms of Anise Street",
+          "label": "Charms of Anise Street",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Circle Breaker walks down the winding street before dawn.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
         },
         {
-          "id": "cb/lakefront-dead-drop",
-          "place": "Lakefront Quays",
-          "label": "Scraping a bronze scabbard toward Lakefront",
-          "locator": "Ch. 17",
-          "note": "Feeling Orr’s hunters closing in, Circle Breaker signals an Eel courier across the street, scrapes his bronze scabbard tip along stone walls, and slips down toward the quays.",
-          "refs": [4]
+          "id": "gm-circle-breaker/ch07-lakefront-street",
+          "place": "Lakefront",
+          "label": "Lakefront Street",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Circle Breaker leaves the pier after tearing up his scroll.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
         },
         {
-          "id": "cb/simtal-retirement",
-          "place": "Simtal Estate",
-          "label": "Receiving the Eel’s retirement scroll",
-          "locator": "Ch. 21",
-          "note": "Leaning beside a marble pillar inside Lady Simtal’s fête as guests crowd Orr’s corpse, Circle Breaker unrolls the silk-tied scroll releasing him from secret service.",
-          "refs": [5]
-        },
-        {
-          "id": "cb/enskalader-escape",
-          "place": "Gadrobi Harbor",
-          "label": "Boarding the longboat Enskalader",
-          "locator": "Ch. 21–24",
-          "note": "Following the Eel’s final instruction to the waterfront piers that very night, the retired agent flashes his sigil to board the river longboat Enskalader toward freedom.",
-          "refs": [5, 6]
-        }
-      ]
-    },
-    {
-      "name": "High Alchemist Baruk & Vorcan",
-      "tint": "#6e4472",
-      "time": "Book Two – Book Seven · Cabal & Guild clash",
-      "refs": [0, 2, 5, 6],
-      "note": "Baruk guards Darujhistan’s independence from the T’orrud Cabal’s tower until High Mage Vorcan takes Laseen’s contract, cuts through the mages, and is carried into the Azath.",
-      "stops": ["Baruk’s Estate", "Majesty Hill", "Simtal Estate", "Finnest House", "Baruk’s Estate", "Finnest House"],
-      "visits": [
-        {
-          "id": "baruk/estate-orr-visit",
-          "place": "Baruk’s Estate",
-          "label": "Refusing Turban Orr’s neutrality gambit",
-          "locator": "Ch. 6 & 11",
-          "note": "With Crone masked as a black hound before his hearth, Baruk rebuffs Councilman Orr’s plea to yield Darujhistan to Malazan annexation and rallies his fellow alchemists.",
-          "refs": [0, 2]
-        },
-        {
-          "id": "baruk/majesty-cabal",
-          "place": "Majesty Hill",
-          "label": "Countering Council intrigue on the hill",
-          "locator": "Ch. 6 & 21",
-          "note": "From behind Darujhistan’s ruling halls, Baruk and the T’orrud Cabal back Coll’s quiet return to council power so Orr’s pro-Imperial faction cannot deliver the city.",
-          "refs": [0, 5]
-        },
-        {
-          "id": "baruk/vorcan-simtal-arrival",
-          "place": "Simtal Estate",
-          "label": "Vorcan confronts Rallick after Orr’s duel",
-          "locator": "Ch. 22",
-          "note": "Stepping onto Simtal’s shadowed garden edge while Baruk departs the ball, Assassins’ Guild Master Vorcan questions Rallick about Orr’s failed wards and the pulse in the trees.",
-          "refs": [6]
-        },
-        {
-          "id": "baruk/vorcan-contract",
-          "place": "Finnest House",
-          "label": "Accepting the Malazan Cabal contract",
-          "locator": "Ch. 22",
-          "note": "Beside the wooden house sprouting in Simtal’s rear thicket, High Mage Vorcan accepts Kalam’s vast bounty to slay the T’orrud Cabal and orders Rallick to hold the Azath back.",
-          "refs": [6]
-        },
-        {
-          "id": "baruk/ash-circle-assault",
-          "place": "Baruk’s Estate",
-          "label": "Derudan’s ash circle and Crokus’s bricks",
-          "locator": "Ch. 23–24",
-          "note": "After slaying Mammot and Travale, Vorcan bursts into Baruk’s chamber where witch Derudan has traced a Tennes ash circle, only to be stunned on the back wall by Crokus’s thrown bricks.",
-          "refs": [6]
-        },
-        {
-          "id": "baruk/vorcan-azath-slumber",
-          "place": "Finnest House",
-          "label": "Carried unconscious into the Azath",
-          "locator": "Ch. 24",
-          "note": "Too gravely injured to survive healing on the street, the fallen Guild Master is borne back into Simtal’s dark garden on Rallick Nom’s shoulder to enter the Finnest House.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Murillio & Coll",
-      "tint": "#a86438",
-      "time": "Book Two – Book Seven · Reclaiming Simtal’s estate",
-      "refs": [0, 1, 3, 4, 5, 6],
-      "note": "Murillio uses Hinter’s Tower’s haunted tunnels off The Round, guards Coll on the Gadrobi road back through Worry Gate, and sees Coll restored to Simtal’s estate.",
-      "stops": ["Phoenix Inn", "The Round", "Hinter’s Tower", "Worrytown", "Simtal Estate"],
-      "visits": [
-        {
-          "id": "murillio/phoenix-vow",
+          "id": "gm-circle-breaker/ch17-kruppes-usual-table",
           "place": "Phoenix Inn",
-          "label": "Plotting Coll’s restoration at dawn",
-          "locator": "Ch. 6",
-          "note": "Watching drunken, impoverished former councilman Coll slump over cards in the Phoenix Inn, Murillio joins Rallick Nom in a quiet oath to break Lady Simtal’s hold on his stolen estate.",
-          "refs": [0]
+          "label": "Kruppe’s usual table",
+          "locator": "Gardens of the Moon, Ch. 17",
+          "note": "Circle Breaker gives Rallick a message and names Ocelot.",
+          "refs": [6],
+          "told": { "from": "gardens-of-the-moon/ch17" }
         },
         {
-          "id": "murillio/the-round-cloak",
-          "place": "The Round",
-          "label": "Entering the goldsmiths’ plaza in blue",
-          "locator": "Ch. 7",
-          "note": "Striding off Third Tier Road into the octagonal commercial plaza in a shimmering blue cloak, Murillio browses goldsmith shops while slipping past merchant eyes toward Krute’s back door.",
-          "refs": [1]
+          "id": "gm-circle-breaker/ch20-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Circle Breaker spots the traveller described to him.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
         },
         {
-          "id": "murillio/hinters-tunnel",
-          "place": "Hinter’s Tower",
-          "label": "Secret rendezvous in the haunted grounds",
-          "locator": "Ch. 7",
-          "note": "Crawling through a damp trapdoor from The Round into the overgrown yard of Hinter’s ruined sorcerer tower, Murillio meets Rallick beside the pond to coordinate their scheme.",
-          "refs": [1]
-        },
-        {
-          "id": "murillio/worry-road-rescue",
-          "place": "Worrytown",
-          "label": "Bleeding Coll brought to Worry Gate",
-          "locator": "Ch. 14 & 18",
-          "note": "After riding out past Worry Crossroads with Kruppe and being slashed on Jatem’s Worry by guild killers, half-conscious Coll is carried back through Worrytown by Captain Paran for Mallet to heal.",
-          "refs": [3, 4]
-        },
-        {
-          "id": "murillio/simtal-reclaimed",
+          "id": "gm-circle-breaker/ch21-central-chamber",
           "place": "Simtal Estate",
-          "label": "Lady Simtal’s fall and Coll’s return",
-          "locator": "Ch. 21 & 24",
-          "note": "Wearing Kruppe’s peacock mask at the fête, Murillio watches Turban Orr’s death shatter Lady Simtal’s defences before standing outside the estate gates after Coll reclaims his title and seat.",
-          "refs": [5, 6]
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Orr recognizes Circle Breaker beside the stairs.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
         }
       ]
+    },
+    {
+      "name": "Lorn",
+      "entity_id": "lorn",
+      "tint": "#7a2c3a",
+      "note": "Lorn prepares camp near the marker. Paran carries Lorn’s body into the inn.",
+      "refs": [19, 22, 23, 12, 5, 13, 7, 8, 17, 9, 10, 11],
+      "stops": [
+        "Gadrobi Hills", "Jaghut barrow", "Gadrobi Hills", "Worrytown", "East Gate by Worrytown", "Quip’s Bar",
+        "Simtal Estate", "Phoenix Inn"
+      ],
+      "visits": [
+        {
+          "id": "gm-lorn/ch14-marker-hill",
+          "place": "Gadrobi Hills",
+          "label": "Marker hill in the Gadrobi Hills",
+          "locator": "Gardens of the Moon, Ch. 14",
+          "note": "Lorn prepares camp near the marker.",
+          "refs": [12],
+          "told": { "from": "gardens-of-the-moon/ch14" }
+        },
+        {
+          "id": "gm-lorn/ch16-corridor-2",
+          "place": "Jaghut barrow",
+          "label": "Corridor into the Jaghut barrow",
+          "locator": "Gardens of the Moon, Ch. 16",
+          "note": "Lorn follows Tool into the passage.",
+          "refs": [13],
+          "told": { "from": "gardens-of-the-moon/ch16" }
+        },
+        {
+          "id": "gm-lorn/ch19-standing-stone",
+          "place": "Gadrobi Hills",
+          "label": "The standing stone",
+          "locator": "Gardens of the Moon, Ch. 19",
+          "note": "Lorn prepares the horses beside the broken marker.",
+          "refs": [8],
+          "told": { "from": "gardens-of-the-moon/ch19" }
+        },
+        {
+          "id": "gm-lorn/ch20-worrytown-main-street",
+          "place": "Worrytown",
+          "label": "Worrytown’s main street",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Lorn lets a running priestess pass as she heads for the gates.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-lorn/ch20-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Lorn enters Darujhistan in the festival crowd.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-lorn/ch20-quips-bar",
+          "place": "Quip’s Bar",
+          "label": "Quip’s Bar",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Lorn pauses in the doorway and sees three men with cards.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-lorn/ch21-garden-at-simtals-estate",
+          "place": "Simtal Estate",
+          "label": "The garden at Simtal’s estate",
+          "locator": "Gardens of the Moon, Ch. 21",
+          "note": "Lorn plants the Finnest.",
+          "refs": [9],
+          "told": { "from": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "gm-lorn/ch24-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Paran carries Lorn’s body into the inn.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Coll",
+      "entity_id": "coll",
+      "tint": "#8c5930",
+      "note": "Coll sleeps through the card game at the inn. Irilta sees Coll carried into the inn.",
+      "refs": [16, 2, 3, 12, 5, 13, 7],
+      "stops": ["Phoenix Inn", "Gadrobi Hills", "Worrytown", "East Gate by Worrytown", "Darujhistan", "Phoenix Inn"],
+      "visits": [
+        {
+          "id": "gm-coll/ch06-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Coll sleeps through the card game at the inn.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-coll/ch15-summit",
+          "place": "Gadrobi Hills",
+          "label": "Summit where Lorn meets the travellers",
+          "locator": "Gardens of the Moon, Ch. 15; Gardens of the Moon, Ch. 16; Gardens of the Moon, Ch. 18",
+          "note": "Lorn cuts Coll across the leg during her attack on the riders.",
+          "refs": [5, 13, 7],
+          "told": { "from": "gardens-of-the-moon/ch15", "through": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-coll/ch18-worrytown",
+          "place": "Worrytown",
+          "label": "Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Coll asks to be taken to the Phoenix Inn.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-coll/ch18-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "The guards wait as Coll approaches with Paran.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-coll/ch18-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Coll passes into Darujhistan.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        },
+        {
+          "id": "gm-coll/ch18-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Gardens of the Moon, Ch. 18",
+          "note": "Irilta sees Coll carried into the inn.",
+          "refs": [7],
+          "told": { "from": "gardens-of-the-moon/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Turban Orr",
+      "entity_id": "turban-orr",
+      "tint": "#754c24",
+      "note": "Orr waits under the lintel while the guard watches. Orr discusses Lim’s death from Simtal’s bed.",
+      "refs": [16, 1, 9],
+      "stops": ["Despot’s Barbican", "Majesty Hill", "Baruk’s estate", "Simtal Estate"],
+      "visits": [
+        {
+          "id": "gm-turban-orr/ch06-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "Despot’s Barbican",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Orr waits under the lintel while the guard watches.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-turban-orr/ch06-despots-park",
+          "place": "Majesty Hill",
+          "label": "Despot’s Park",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Circle Breaker reports Orr walking with Feder.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-turban-orr/ch06-estate-gate",
+          "place": "Baruk’s estate",
+          "label": "Gate of Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 6",
+          "note": "Roald announces Orr at the gate.",
+          "refs": [16],
+          "told": { "from": "gardens-of-the-moon/ch06" }
+        },
+        {
+          "id": "gm-turban-orr/ch07-simtals-bedroom",
+          "place": "Simtal Estate",
+          "label": "Simtal’s bedroom",
+          "locator": "Gardens of the Moon, Ch. 7",
+          "note": "Orr discusses Lim’s death from Simtal’s bed.",
+          "refs": [1],
+          "told": { "from": "gardens-of-the-moon/ch07" }
+        }
+      ]
+    },
+    {
+      "name": "Vorcan",
+      "entity_id": "vorcan",
+      "tint": "#4a2a4d",
+      "note": "Vorcan stops Rallick in the main chamber. Rallick carries Vorcan into the house.",
+      "refs": [14, 11],
+      "stops": ["Simtal Estate", "Baruk’s estate", "Simtal Estate", "Finnest House"],
+      "visits": [
+        {
+          "id": "gm-vorcan/ch22-central-chamber",
+          "place": "Simtal Estate",
+          "label": "Central chamber of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 22",
+          "note": "Vorcan stops Rallick in the main chamber.",
+          "refs": [14],
+          "told": { "from": "gardens-of-the-moon/ch22" }
+        },
+        {
+          "id": "gm-vorcan/ch24-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Vorcan attacks Baruk in his study.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        },
+        {
+          "id": "gm-vorcan/ch24-edge-of-the-glade",
+          "place": "Simtal Estate",
+          "label": "Edge of the glade at the Simtal",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Vorcan staggers back to Rallick with the Tiste Andii pursuing her.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        },
+        {
+          "id": "gm-vorcan/ch24-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Gardens of the Moon, Ch. 24",
+          "note": "Rallick carries Vorcan into the house.",
+          "refs": [11],
+          "told": { "from": "gardens-of-the-moon/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Raest",
+      "entity_id": "raest",
+      "tint": "#5c6e3d",
+      "note": "Raest wades through slush to the barrier. Raest takes Mammot as his next host.",
+      "refs": [17, 14, 10],
+      "stops": ["Jaghut barrow", "Gadrobi Hills", "Simtal Estate"],
+      "visits": [
+        {
+          "id": "gm-raest/ch20-jaghut-barrow",
+          "place": "Jaghut barrow",
+          "label": "Jaghut barrow",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Raest wades through slush to the barrier.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-raest/ch20-gadrobi-hills",
+          "place": "Gadrobi Hills",
+          "label": "Gadrobi Hills",
+          "locator": "Gardens of the Moon, Ch. 20",
+          "note": "Raest walks out of the tomb into daylight.",
+          "refs": [17],
+          "told": { "from": "gardens-of-the-moon/ch20" }
+        },
+        {
+          "id": "gm-raest/ch22-terrace",
+          "place": "Simtal Estate",
+          "label": "Terrace of the Simtal estate",
+          "locator": "Gardens of the Moon, Ch. 22; Gardens of the Moon, Ch. 23",
+          "note": "Raest takes Mammot as his next host.",
+          "refs": [14, 10],
+          "told": { "from": "gardens-of-the-moon/ch22", "through": "gardens-of-the-moon/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Phoenix Inn regulars",
+      "entity_id": "phoenix-inn-regulars",
+      "tint": "#9c3224",
+      "note": "Kruppe, Crokus, Murillio, Coll, and Rallick gather at the Phoenix Inn and cross Daru and Higher Estates through the Gedderone Fête.",
+      "refs": [0, 1, 2, 3, 4, 12, 5, 13, 6, 7, 8, 9, 14, 10, 11, 15, 16, 17],
+      "stops": ["Phoenix Inn", "Tenement at the alley mouth", "Daru District", "Simtal Estate", "Baruk’s estate"],
+      "members": ["Crokus Younghand", "Kruppe", "Murillio", "Coll", "Rallick Nom"]
+    },
+    {
+      "name": "Bridgeburners at K’rul’s Bar",
+      "entity_id": "bridgeburners",
+      "tint": "#225c6e",
+      "note": "Whiskeyjack’s Bridgeburners slip across Lakefront and the Phoenix Inn to undermine Darujhistan before the fête night.",
+      "refs": [18, 19, 20, 21, 22, 23, 12, 5, 13, 7, 9, 14, 10, 11, 15, 24, 25, 2, 3, 4, 6, 8, 17, 1],
+      "stops": ["Harbour of Gadrobi District", "Lakefront", "Quip’s Bar", "Phoenix Inn", "Simtal Estate"],
+      "members": ["Ganoes Paran", "Whiskeyjack", "Kalam", "Quick Ben", "Sorry"]
+    },
+    {
+      "name": "Cabal of Alchemists",
+      "entity_id": "torrud-cabal",
+      "tint": "#1e665c",
+      "note": "High Alchemist Baruk, Derudan, and Mammot convene between Baruk’s estate, the Jaghut barrow, and Simtal Estate against the Jaghut Tyrant.",
+      "refs": [16, 3, 6, 8, 9, 14, 10, 11, 0, 17],
+      "stops": ["Baruk’s estate", "Jaghut barrow", "Baruk’s estate", "Simtal Estate"],
+      "members": ["Baruk", "Derudan", "Mammot"]
     }
-  ]
+  ],
+  "series": "Malazan Book of the Fallen"
 }

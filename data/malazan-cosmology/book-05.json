@@ -1,0 +1,83 @@
+{
+  "title": "Midnight Tides",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 11"
+  ],
+  "routes": [
+    {
+      "name": "Elder Holds and Letherii Tiles",
+      "major": true,
+      "tint": "#623878",
+      "note": "Traces Midnight Tides across the self-risen Azath tower, the Empty Hold, the Errant’s Hold of the Azath, Kaschan sorcery, war in the Beast Hold, and closed Tiles.",
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "stops": [
+        "Self-risen prison", "Empty Hold", "Hold of the Azath", "Kaschan warren", "Beast Hold",
+        "Tiles of the Holds"
+      ],
+      "visits": [
+        {
+          "id": "mt/prison",
+          "place": "Self-risen prison",
+          "label": "The self-risen Azath tower",
+          "locator": "Midnight Tides, Prologue",
+          "note": "Beside three Jaghut towers, a prison rises of its own will to trap beings whose deadly power threatens the world.",
+          "refs": [0],
+          "told": { "from": "midnight-tides/prologue" }
+        },
+        {
+          "id": "mt/empty",
+          "place": "Empty Hold",
+          "label": "Spiral centre of the Empty Hold",
+          "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 21",
+          "note": "Letherii worship places the Empty Hold at the centre of the spiral, where Seren senses differing drives in Walker and Wanderer.",
+          "refs": [1, 2],
+          "told": { "from": "midnight-tides/ch01", "through": "midnight-tides/ch21" }
+        },
+        {
+          "id": "mt/azath",
+          "place": "Hold of the Azath",
+          "label": "Errant’s Hold of the Azath",
+          "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 2",
+          "note": "The Errant shapes the Hold of the Azath with tiles such as Barrow to draw tyrants into a deadly refuge.",
+          "refs": [1, 3],
+          "told": { "from": "midnight-tides/ch01", "through": "midnight-tides/ch02" }
+        },
+        {
+          "id": "mt/kaschan",
+          "place": "Kaschan warren",
+          "label": "Kaschan words raise stone fortresses",
+          "locator": "Midnight Tides, Ch. 3",
+          "note": "As light shines from Stone Bowl, Fear describes inaudible Kaschan words that weaken matter, bend light, and lift stone skyward.",
+          "refs": [4],
+          "told": { "from": "midnight-tides/ch03" }
+        },
+        {
+          "id": "mt/beast",
+          "place": "Beast Hold",
+          "label": "War in the Beast Hold",
+          "locator": "Midnight Tides, Ch. 7",
+          "note": "A Beast Hold reading frames life as ceaseless war against the Abyss, where growth means conquest and stagnation invites siege.",
+          "refs": [5],
+          "told": { "from": "midnight-tides/ch07" }
+        },
+        {
+          "id": "mt/tiles",
+          "place": "Tiles of the Holds",
+          "label": "Closed Holds blind tile casters",
+          "locator": "Midnight Tides, Ch. 11",
+          "note": "Hulad reports a failed casting when closed Holds cut the reader off and leave the tiles opaque.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch11" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

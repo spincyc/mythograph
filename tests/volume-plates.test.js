@@ -139,7 +139,7 @@ test("works known only from notices or records say so and keep their sources", (
   assert.deepEqual(book("crunch").aid.places.map(place => place[0]), ["London"]);
   assert.equal(book("crunch").basis, "register");
   const listed = books.filter(w => w.basis);
-  assert.equal(listed.length, 15);
+  assert.equal(listed.length, 16);
   for (const w of listed) {
     assert.equal(index.entries.find(e => e.id === w.id).form, "listed", w.id);
     assert.ok(w.aid.sources.length && w.marks.length, w.id);

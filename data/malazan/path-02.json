@@ -1,212 +1,651 @@
 {
   "title": "Deadhouse Landing",
   "series": "Path to Ascendancy",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Deadhouse Landing (Tor), Prologue & Ch. 1–9",
-    "Ian C. Esslemont, Deadhouse Landing (Tor), Ch. 10–19",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20 (seventy-year proclamation)"
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 1",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 3",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 7",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 15",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 16",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 17",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 19",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Epilogue",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 6",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 18",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 2",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Prologue",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 4",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 11",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 12",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 9",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 5"
   ],
   "routes": [
     {
-      "name": "Kellanved",
-      "stops": ["Malaz City", "Skullcup", "Malaz City", "Deadhouse"],
-      "note": "Wu establishes himself at Smiley’s. A storm in the warrens strands him in the mines in chs. 7–9. Later he and Dancer face the Hounds and enter the Deadhouse.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation",
+      "name": "Dancer",
+      "major": true,
+      "tint": "#6b5432",
+      "entity_id": "dancer",
+      "time": "Before proclamation",
+      "note": "In the office Dancer asks why Wu bought the place. He pours himself a drink when he learns what is missing.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": [
+        "Malaz City", "Deadhouse", "Malaz City", "Skullcup", "Malaz City", "Deadhouse", "Malaz City", "Deadhouse",
+        "Malaz City", "Mock’s Hold", "Malaz City"
+      ],
       "visits": [
         {
-          "id": "path-02-kellanved/malaz-city",
+          "id": "path-02-dancer/s1-malaz-city",
           "place": "Malaz City",
-          "label": "Malaz City",
-          "locator": "Deadhouse Landing, Ch. 6–7",
-          "note": "Establishing his tavern stronghold at Smiley’s in Malaz City’s harbour lanes, Wu adopts the name Kellanved among smugglers and Napan exiles.",
-          "refs": [0]
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "In the office Dancer asks why Wu bought the place.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
         },
         {
-          "id": "path-02-kellanved/skullcup",
+          "id": "path-02-dancer/s2-deadhouse",
+          "place": "Deadhouse",
+          "label": "Mound pulling Wu into the earth",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer hacks at the roots pulling Wu under.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "path-02-dancer/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer joins Surly downstairs and she questions him about hijacking.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "path-02-dancer/s4-skullcup",
           "place": "Skullcup",
           "label": "Skullcup",
-          "locator": "Deadhouse Landing, Ch. 7–9",
-          "note": "A violent storm in the warrens strands Kellanved and Dancer inside Otataral Island’s Skullcup mines until Hairlock helps break them free.",
-          "refs": [0]
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Dancer enters the stockade and hands over their gear.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch07" }
         },
         {
-          "id": "path-02-kellanved/malaz-city-2",
+          "id": "path-02-dancer/s5-malaz-city",
           "place": "Malaz City",
-          "label": "Malaz City",
-          "locator": "Deadhouse Landing, Ch. 12–15",
-          "note": "Returning across the sea to Malaz City, Kellanved outmanoeuvres Mock’s mercenaries alongside Surly, Dassem, and the Crust brothers.",
-          "refs": [1]
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Dancer guards the mage’s back against the Hounds.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
         },
         {
-          "id": "path-02-kellanved/deadhouse",
+          "id": "path-02-dancer/s6-deadhouse",
           "place": "Deadhouse",
-          "label": "Deadhouse",
-          "locator": "Deadhouse Landing, Ch. 16–18",
-          "note": "Facing the Hounds of Shadow at the Azath grounds, Kellanved, Dancer, and Surly claim the Deadhouse and break Mock’s grip on the island.",
-          "refs": [1]
+          "label": "The small parlour",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dancer identifies Kellanved’s attacker as his own pet.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-dancer/s7-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dancer brings Dassem up to explain his request.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-dancer/s8-deadhouse",
+          "place": "Deadhouse",
+          "label": "The side room off the entrance",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He sees the girl just before shadows carry the three away.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-dancer/s9-malaz-city",
+          "place": "Malaz City",
+          "label": "The muddy channel where Dancer falls",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dancer throws both men into the mud and makes for the wall alone.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "path-02-dancer/s10-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Dancer enters with the party to settle command.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "path-02-dancer/s11-malaz-city",
+          "place": "Malaz City",
+          "label": "The small table in Kellanved’s office",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "He pours himself a drink when he learns what is missing.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/epilogue" }
         }
       ]
     },
     {
-      "name": "Dancer",
-      "stops": ["Malaz City", "Skullcup", "Malaz City", "Deadhouse"],
-      "note": "He cares for Wu at Skullcup and escapes in the storm with Hairlock. Back on Malaz he explores the ancient house with his partner.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Laseen",
-      "stops": ["Nap", "Malaz City"],
-      "note": "Living in exile as Lady Sureth, or Surly, she joins the new arrivals at Smiley’s. Her party supplies much of their strength against Mock.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Cartheron Crust",
-      "stops": ["Nap", "Malaz City", "Malaz Harbour", "Off Cawn"],
-      "note": "The exiled admiral recruits hands for the Twisted and evades a pursuing Napan ship after finding Mock’s fleet caught off Cawn.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Urko Crust",
-      "stops": ["Nap", "Malaz City"],
-      "note": "The captain is among the exiles who join the tavern enterprise on Malaz.",
-      "refs": [1],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Hawl",
-      "stops": ["Nap", "Malaz City"],
-      "note": "The mage of Ruse belongs to Sureth’s party of displaced Napans.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Grinner",
-      "stops": ["Nap", "Malaz City"],
-      "note": "Sureth’s bodyguard follows her into exile and the alliance at Smiley’s.",
-      "refs": [0],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Choss",
-      "stops": ["Nap", "Malaz City", "Malaz Harbour", "Off Cawn", "Mock’s Hold"],
-      "note": "The former captain helps put the new crew to work. After the raid he shares command of a party sent against the Hold.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Tocaras",
-      "stops": ["Nap", "Malaz City", "Mock’s Hold"],
-      "note": "The exiled archer partners with Jack to lead one of the groups sent to seize the fortress.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Dujek Onearm",
-      "stops": ["Malaz City", "Malaz Harbour", "Off Cawn", "Mock’s Hold"],
-      "note": "The young marine works alongside Jack on the Twisted and leads local hires with Choss in the move on the hilltop.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Whiskeyjack",
-      "stops": ["Malaz City", "Malaz Harbour", "Off Cawn", "Mock’s Hold"],
-      "note": "Known as Jack, the new marine serves on the raid with Dujek and then shares command of an assault party with Tocaras.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation",
-      "aliases": ["Jack"]
-    },
-    {
-      "name": "Brendan",
-      "stops": ["Malaz Harbour", "Off Cawn"],
-      "note": "The helmsman steers the Twisted through the pursuit. Crust orders changes of course to keep the enemy from following them home.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Orthan",
-      "stops": ["Malaz Harbour", "Off Cawn"],
-      "note": "Cartheron takes him on for the expedition. The Twisted approaches Cawn by sea.",
-      "refs": [0],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Mock",
-      "stops": ["Mock’s Hold", "Malaz Harbour", "Off Cawn"],
-      "note": "The pirate ruler leaves his fortress to lead the fleet. His ships face an ambush off the city while others exploit his absence.",
-      "refs": [1],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Geffen",
-      "stops": ["Malaz City", "Mock’s Hold"],
-      "note": "He takes his gang into the lightly defended fortress while the fleet is away.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Leath",
-      "stops": ["Malaz City", "Mock’s Hold"],
-      "note": "One of Geffen’s men, he finds the guards unwilling to oppose the takeover.",
-      "refs": [0],
-      "time": "After Li Heng · before proclamation"
-    },
-    {
-      "name": "Tayschrenn",
-      "stops": ["Kartool", "Malaz City"],
-      "note": "After losing his patron Ithell, the priest faces judgement at the Civic Pit and flees to Malaz.",
-      "refs": [1],
-      "time": "After Li Heng · before proclamation"
+      "name": "Kellanved",
+      "tint": "#475978",
+      "entity_id": "kellanved",
+      "time": "Before proclamation",
+      "note": "Wu has news of his dealings with the owner. Packing for the move, Kellanved discovers the loss of his stone.",
+      "refs": [0, 1, 8, 2, 3, 4, 9, 6, 7],
+      "stops": [
+        "Malaz City", "Deadhouse", "Malaz City", "Skullcup", "Malaz City", "Deadhouse", "Malaz City", "Deadhouse",
+        "Malaz City", "Deadhouse", "Malaz City", "Mock’s Hold", "Malaz City"
+      ],
+      "visits": [
+        {
+          "id": "path-02-kellanved/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "Wu and Dancer’s table",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "Wu has news of his dealings with the owner.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "path-02-kellanved/s2-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "He opens the gate and walks up to the house.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "path-02-kellanved/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Wu reports progress on the gate and later introduces himself to Durard as Kellanved.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "path-02-kellanved/s4-skullcup",
+          "place": "Skullcup",
+          "label": "The desert beyond Skullcup",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "In the Otataral Desert, Dancer strikes Kellanved on the head, knocking him unconscious.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "path-02-kellanved/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 16",
+          "note": "Kellanved binds the Hounds in shadow. Two collapse, but the matriarch stands her ground.",
+          "refs": [3, 4],
+          "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-kellanved/s6-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse yard",
+          "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 16",
+          "note": "The two men disappear in shadow approaching the door.",
+          "refs": [3, 4],
+          "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-kellanved/s7-malaz-city",
+          "place": "Malaz City",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved finds the staff startled by his return.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-kellanved/s8-deadhouse",
+          "place": "Deadhouse",
+          "label": "The side room off the entrance",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved watches Dassem unwrap the blankets before they depart into shadow.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-kellanved/s9-malaz-city",
+          "place": "Malaz City",
+          "label": "The alley of shingle-stone buildings",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Kellanved tugs at Tayschrenn’s shirt and supports him as he walks.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "path-02-kellanved/s10-deadhouse",
+          "place": "Deadhouse",
+          "label": "Azath landing",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He struggles with the door and waits for Tayschrenn to repel the pursuit.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "path-02-kellanved/s11-malaz-city",
+          "place": "Malaz City",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He learns three days have passed and introduces Tayschrenn.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "path-02-kellanved/s12-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The open floor in the reception",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved steps out to challenge the captains.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "path-02-kellanved/s13-malaz-city",
+          "place": "Malaz City",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Packing for the move, Kellanved discovers the loss of his stone.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
     },
     {
       "name": "Dassem Ultor",
-      "stops": ["Li Heng", "Deadhouse"],
-      "note": "Challenged by fellow worshippers, the swordsman bargains with Hood for Nara’s life. He leaves Li Heng by caravan with the Azath as his goal.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation"
+      "tint": "#883a4a",
+      "entity_id": "dassem-ultor",
+      "time": "Before proclamation",
+      "note": "Dassem moves to the middle of the street to face Jaim. He offers to fight in Lee’s stead.",
+      "refs": [10, 3, 4, 5, 9, 6],
+      "stops": ["Li Heng", "Itko Kan", "Malaz City", "Deadhouse", "Malaz City", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "path-02-dassem-ultor/s1-li-heng",
+          "place": "Li Heng",
+          "label": "Street of the Gods",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Dassem moves to the middle of the street to face Jaim.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "path-02-dassem-ultor/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "Fire by Horst in the caravanserai",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He hurries to camp and sees outlaws searching the wagons.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "path-02-dassem-ultor/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "The altar quarter",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Grinner reports that Dassem visited the altar quarter.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-dassem-ultor/s4-deadhouse",
+          "place": "Deadhouse",
+          "label": "The side room off the entrance",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He leaves the girl under the House’s protection.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "path-02-dassem-ultor/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "Stonemason’s Bridge",
+          "locator": "Deadhouse Landing, Ch. 17; Deadhouse Landing, Ch. 18",
+          "note": "Dassem holds the bridge and gains two followers.",
+          "refs": [5, 9],
+          "told": { "from": "deadhouse-landing/ch17", "through": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "path-02-dassem-ultor/s6-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He offers to fight in Lee’s stead.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        }
+      ]
     },
     {
-      "name": "Nara",
-      "stops": ["Li Heng", "Deadhouse"],
-      "note": "Her illness prompts Dassem to take her toward Malaz by cart. The last point identifies the refuge Hood names.",
-      "refs": [0],
-      "time": "After Li Heng · before proclamation"
+      "name": "Cartheron Crust",
+      "tint": "#8e2820",
+      "entity_id": "cartheron",
+      "time": "Before proclamation",
+      "note": "Cartheron pauses at the top of the tower, looking at the smoke as Sureth goes first. Cartheron climbs onto a cart and spots the officer leading the column.",
+      "refs": [11, 12, 13, 5],
+      "stops": ["Dariyal", "Malaz City", "City of Cawn", "Malaz City"],
+      "visits": [
+        {
+          "id": "path-02-cartheron/s1-dariyal",
+          "place": "Dariyal",
+          "label": "Curtain tower at Dariyal",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "Cartheron pauses at the top of the tower, looking at the smoke as Sureth goes first.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "path-02-cartheron/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Street corners near Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "As the ruffians back away, Cartheron notices a youth who has silently appeared beside him.",
+          "refs": [12],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "path-02-cartheron/s3-cawn",
+          "place": "City of Cawn",
+          "label": "Mouth of the bay at Cawn",
+          "locator": "Deadhouse Landing, Ch. 11",
+          "note": "The fight inside the bay makes him order a turn.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch11" }
+        },
+        {
+          "id": "path-02-cartheron/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Barricade on Cartheron’s bridge",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Cartheron climbs onto a cart and spots the officer leading the column.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch17" }
+        }
+      ]
     },
     {
-      "name": "The partners at Smiley’s",
-      "stops": ["Malaz City", "Skullcup", "Malaz City", "Deadhouse"],
-      "note": "Shadow and the Imperial Warren carry the pair to the mine. They eventually return to Malaz and enter the Azath together.",
-      "refs": [0, 1, 2],
-      "time": "After Li Heng · before proclamation",
-      "members": ["Kellanved", "Dancer"]
+      "name": "Surly",
+      "tint": "#1f6874",
+      "entity_id": "laseen",
+      "time": "Before proclamation",
+      "note": "Princess Sureth faces Cartheron above the burning city. She answers Kellanved’s questions about the office.",
+      "refs": [11, 2, 14, 15, 3, 6, 7],
+      "stops": [
+        "Dariyal", "Malaz City", "Mock’s Hold", "Malaz City", "Quon Tali", "Malaz City", "Mock’s Hold",
+        "Malaz City"
+      ],
+      "visits": [
+        {
+          "id": "path-02-laseen/s1-dariyal",
+          "place": "Dariyal",
+          "label": "Topmost landing of the curtain tower",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "Princess Sureth faces Cartheron above the burning city.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "path-02-laseen/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Kitchen and pantries at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "She sends the brothers out before asking when Dancer expects to be back.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "path-02-laseen/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Meeting chamber where Geffen faces Surly",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Surly kills Geffen and limps away bleeding.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "path-02-laseen/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Southern tip of the Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "The mourners take a boat at the southern end of the wharves.",
+          "refs": [15],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "path-02-laseen/s5-quon-tali",
+          "place": "Quon Tali",
+          "label": "Burial dory for Amiss",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "Surly invites Nedurian aboard.",
+          "refs": [15],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "path-02-laseen/s6-malaz-city",
+          "place": "Malaz City",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Surly heads down the gangway after ordering everyone to help with repairs.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "path-02-laseen/s7-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Guran looks her over before choosing Lee.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "path-02-laseen/s8-malaz-city",
+          "place": "Malaz City",
+          "label": "Office door at Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "She answers Kellanved’s questions about the office.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
     },
     {
-      "name": "The Napan exiles",
-      "stops": ["Nap", "Malaz City"],
-      "note": "Sureth’s party of officers and retainers finds work at Smiley’s and becomes central to the takeover.",
-      "refs": [2],
-      "time": "After Li Heng · before proclamation",
-      "members": ["Laseen", "Cartheron Crust", "Urko Crust", "Choss", "Hawl", "Grinner", "Tocaras"]
+      "name": "Tayschrenn",
+      "tint": "#7e3c6b",
+      "entity_id": "tayschrenn",
+      "time": "Before proclamation",
+      "note": "He finds the temple in mourning and his approach to the Demidrek barred. Kellanved beckons Tayschrenn out of the hall.",
+      "refs": [8, 9, 6],
+      "stops": ["Kartool", "Malaz City", "Deadhouse", "Malaz City", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "path-02-tayschrenn/s1-kartool-2",
+          "place": "Kartool",
+          "label": "Main halls of D’rek’s temple",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "He finds the temple in mourning and his approach to the Demidrek barred.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "path-02-tayschrenn/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "The alley of shingle-stone buildings",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He crouches in a cold city, exhausted by the pursuit.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "path-02-tayschrenn/s3-deadhouse",
+          "place": "Deadhouse",
+          "label": "Azath landing",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Tayschrenn doubts the reality of the landing beneath him.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "path-02-tayschrenn/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He climbs to the Hold with Kellanved’s party.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "path-02-tayschrenn/s5-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved beckons Tayschrenn out of the hall.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch19" }
+        }
+      ]
     },
     {
-      "name": "The Twisted",
-      "stops": ["Malaz Harbour", "Off Cawn"],
-      "note": "The crew follows Mock’s fleet to the raid. A Napan pursuer forces them away from a direct return to Malaz.",
-      "refs": [0],
-      "time": "After Li Heng · before proclamation",
-      "members": ["Cartheron Crust", "Choss", "Whiskeyjack", "Dujek Onearm", "Brendan", "Orthan"]
+      "name": "Nedurian",
+      "tint": "#a8661d",
+      "entity_id": "nedurian",
+      "time": "Before proclamation",
+      "note": "The old mage claims to be fishing but studies Geffen’s new hire. The scarred mage spots something offshore and forces a path through the crowd.",
+      "refs": [1, 16, 15, 5],
+      "stops": ["Malaz City", "Quon Tali", "Malaz City"],
+      "visits": [
+        {
+          "id": "path-02-nedurian/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "The base of the public pier",
+          "locator": "Deadhouse Landing, Ch. 3; Deadhouse Landing, Ch. 9",
+          "note": "The old mage claims to be fishing but studies Geffen’s new hire.",
+          "refs": [1, 16],
+          "told": { "from": "deadhouse-landing/ch03", "through": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "path-02-nedurian/s2-quon-tali",
+          "place": "Quon Tali",
+          "label": "Burial dory for Amiss",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "He sits wrapped in a blanket in the bow.",
+          "refs": [15],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "path-02-nedurian/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "The scarred mage spots something offshore and forces a path through the crowd.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch17" }
+        }
+      ]
     },
     {
-      "name": "The assault on Mock’s Hold",
-      "stops": ["Malaz City", "Mock’s Hold"],
-      "note": "The captains divide the local force into two parties. Jack joins Tocaras and Dujek joins Choss.",
-      "refs": [1],
-      "time": "After Li Heng · before proclamation",
-      "members": ["Whiskeyjack", "Tocaras", "Dujek Onearm", "Choss"]
+      "name": "Tattersail",
+      "tint": "#335886",
+      "entity_id": "tattersail",
+      "time": "Before proclamation",
+      "note": "Tattersail considers a raid and crosses to an overlook. Agayla draws her inside with a hug.",
+      "refs": [17, 13, 15, 3],
+      "stops": ["Mock’s Hold", "City of Cawn", "Malaz City", "Mock’s Hold", "Malaz City", "Mock’s Hold", "Malaz City"],
+      "visits": [
+        {
+          "id": "path-02-tattersail/s1-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The battlements of the Hold",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Tattersail considers a raid and crosses to an overlook.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "path-02-tattersail/s2-cawn",
+          "place": "City of Cawn",
+          "label": "The bay off Cawn",
+          "locator": "Deadhouse Landing, Ch. 11",
+          "note": "The apparently easy attack is interrupted by a sighting astern.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch11" }
+        },
+        {
+          "id": "path-02-tattersail/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "Malaz Harbour",
+          "locator": "Deadhouse Landing, Ch. 11; Deadhouse Landing, Ch. 13",
+          "note": "Mock’s flagship, with Tattersail aboard, is among the first back.",
+          "refs": [13, 15],
+          "told": { "from": "deadhouse-landing/ch11", "through": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "path-02-tattersail/s4-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main terrace at Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail leaves dinner and sees a cyclone of power.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "path-02-tattersail/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "The street by the open shop",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail encounters men loading a wagon and later wakes hurt in the street.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "path-02-tattersail/s6-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail finds Viv in the bed.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "path-02-tattersail/s7-malaz-city",
+          "place": "Malaz City",
+          "label": "Agayla’s shop",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Agayla draws her inside with a hug.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer & Kellanved",
+      "tint": "#6b5432",
+      "time": "Before proclamation",
+      "note": "Dancer and Kellanved moving across Quon Tali, Li Heng, Nap, and Malaz Island during the rise of the Malazan Empire.",
+      "stops": [
+        "Malaz City", "Deadhouse", "Malaz City", "Skullcup", "Malaz City", "Deadhouse", "Malaz City", "Deadhouse",
+        "Malaz City", "Mock’s Hold", "Malaz City"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "members": ["Dancer", "Kellanved"]
     }
-  ],
-  "limits": "The imperial count begins at a claimed age of seventy, leaving absolute years disputed. The ambush occurred off Cawn. Its exact bearing is unknown. The passage to Skullcup crosses other realms. The exile from Nap precedes the alliance in Malaz and serves as background to the island story."
+  ]
 }

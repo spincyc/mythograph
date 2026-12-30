@@ -1,338 +1,297 @@
 {
   "title": "Midnight Tides",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Midnight Tides (Tor), Prologue & Ch. 1–9", "Steven Erikson, Midnight Tides (Tor), Ch. 10–18",
-    "Steven Erikson, Midnight Tides (Tor), Ch. 19–25"
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 25",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 13"
   ],
   "routes": [
     {
       "name": "Trull Sengar",
-      "stops": [
-        "Calach Bay", "Hiroth", "Calach Bay", "Hiroth", "Ice Fields", "Hiroth", "High Fort", "First Reach", "Brous",
-        "Brans Keep", "Letheras"
-      ],
-      "note": "He reports poachers, returns to the bay with Mosag and joins the sword quest in ch. 8. He scouts ahead of Fear’s army, fights at High Fort and confronts Serenity at Brous before the final assault.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Fear Sengar",
-      "stops": [
-        "Hiroth", "Calach Bay", "Hiroth", "Ice Fields", "Hiroth", "High Fort", "First Reach", "Brous", "Brans Keep",
-        "Letheras"
-      ],
-      "note": "He leads the northern expedition and later commands the inland army. In the capital he asks Seren to guide him in search of Scabandari.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Rhulad Sengar",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth", "Trate", "First Reach", "Brous", "Brans Keep", "Letheras"],
-      "note": "The young warrior returns from the ice as a corpse. Raised as emperor, he leads the attack on Trate and dies again at Brous before reaching the Eternal Domicile.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
+      "major": true,
+      "tint": "#1f6874",
+      "entity_id": "trull-sengar",
+      "time": "1159–1160 BS",
+      "note": "The Arapay give Trull and his companions a grudging welcome on the way north. Hannan Mosag leads the brothers towards the doors of the Eternal Domicile.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Hiroth Village", "Trate", "Hiroth Village", "Trate", "Hiroth Village", "Letheras"],
       "visits": [
         {
-          "id": "fallen-05-rhulad-sengar/hiroth",
-          "place": "Hiroth",
-          "label": "Hiroth",
-          "locator": "Midnight Tides, Ch. 1",
-          "note": "Tomad Sengar’s four sons leave the Hiroth villages under Warlock King Hannan Mosag’s command to claim an ancient weapon in the north.",
-          "refs": [0]
+          "id": "fallen-05-trull-sengar/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Arapay lands",
+          "locator": "Midnight Tides, Ch. 8",
+          "note": "The Arapay give Trull and his companions a grudging welcome on the way north.",
+          "refs": [0],
+          "told": { "from": "midnight-tides/ch08" }
         },
         {
-          "id": "fallen-05-rhulad-sengar/ice-fields",
-          "place": "Ice Fields",
-          "label": "Ice Fields",
-          "locator": "Midnight Tides, Ch. 8–9",
-          "note": "Amid the frozen wastes, Rhulad seizes the Crippled God’s sword from the ice and falls dead in the violent clash with Jheck shapeshifters.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-05-rhulad-sengar/hiroth-2",
-          "place": "Hiroth",
-          "label": "Hiroth",
-          "locator": "Midnight Tides, Ch. 11",
-          "note": "Laid out in hammered coin-armour back at Hiroth, Rhulad shrieks awake in seared flesh and claims the Edur throne over Hannan Mosag.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-05-rhulad-sengar/trate",
+          "id": "fallen-05-trull-sengar/s2-trate",
           "place": "Trate",
-          "label": "Trate",
-          "locator": "Midnight Tides, Ch. 16",
-          "note": "Leading united Tiste Edur legions south, the new Emperor smashes Lether’s northern port of Trate beneath Kurald Emurlahn sorcery.",
-          "refs": [1]
+          "label": "South end of the pass above",
+          "locator": "Midnight Tides, Ch. 15",
+          "note": "At the far end of the pass Trull’s company stops to eat.",
+          "refs": [1],
+          "told": { "from": "midnight-tides/ch15" }
         },
         {
-          "id": "fallen-05-rhulad-sengar/first-reach",
-          "place": "First Reach",
-          "label": "First Reach",
-          "locator": "Midnight Tides, Ch. 20",
-          "note": "Driving past First Reach’s broken frontier garrisons, Rhulad’s gold-plated host forces the Letherii field army back toward the interior.",
-          "refs": [2]
+          "id": "fallen-05-trull-sengar/s3-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Ground among the burned Edur at",
+          "locator": "Midnight Tides, Ch. 18",
+          "note": "Trull asks Hanradi’s sister to help him heal the demon.",
+          "refs": [2],
+          "told": { "from": "midnight-tides/ch18" }
         },
         {
-          "id": "fallen-05-rhulad-sengar/brous",
-          "place": "Brous",
-          "label": "Brous",
-          "locator": "Midnight Tides, Ch. 21",
-          "note": "Slain again by Iron Bars’s Crimson Guard steel near Brous, Rhulad resurrects even fiercer and breaks the defending line.",
-          "refs": [2]
+          "id": "fallen-05-trull-sengar/s4-trate",
+          "place": "Trate",
+          "label": "The bank of the Katter",
+          "locator": "Midnight Tides, Ch. 18",
+          "note": "Trull studies the rushing water with Lilac.",
+          "refs": [2],
+          "told": { "from": "midnight-tides/ch18" }
         },
         {
-          "id": "fallen-05-rhulad-sengar/brans-keep",
-          "place": "Brans Keep",
-          "label": "Brans Keep",
-          "locator": "Midnight Tides, Ch. 22–23",
-          "note": "Sweeping past Brans Keep outside the capital’s approaches, the Edur advance encircles Letheras’s outer canals and bridges.",
-          "refs": [2]
+          "id": "fallen-05-trull-sengar/s5-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Hill where Trull starts across to",
+          "locator": "Midnight Tides, Ch. 22",
+          "note": "Trull stands apart from the cheering at First Reach.",
+          "refs": [3],
+          "told": { "from": "midnight-tides/ch22" }
         },
         {
-          "id": "fallen-05-rhulad-sengar/letheras",
+          "id": "fallen-05-trull-sengar/s6-letheras",
           "place": "Letheras",
-          "label": "Letheras",
+          "label": "Grand entrance to the Eternal Domicile",
           "locator": "Midnight Tides, Ch. 25",
-          "note": "After Brys Beddict’s fatal duel in the throne room, Emperor Rhulad Sengar claims the Eternal Domicile over conquered Letheras.",
-          "refs": [2]
+          "note": "Hannan Mosag leads the brothers towards the doors of the Eternal Domicile.",
+          "refs": [4],
+          "told": { "from": "midnight-tides/ch25" }
         }
       ]
     },
     {
-      "name": "Binadas Sengar",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth", "Brans Keep"],
-      "note": "He guides the caravan toward the village before joining his brothers on the ice. His army approaches Brans Keep separately.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Theradas Buhn",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth", "Brans Keep", "Letheras"],
-      "note": "The Buhn brothers join the sword quest. Their later stops mark the reunited army and the search for Mayen.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Midik Buhn",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth", "Brans Keep", "Letheras"],
-      "note": "The Buhn brothers join the sword quest. Their later stops mark the reunited army and the search for Mayen.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Hannan Mosag",
-      "stops": ["Hiroth", "Calach Bay", "Hiroth", "Trate", "First Reach", "Brans Keep", "Letheras"],
-      "note": "The Warlock King summons a sea spirit at Calach Bay, yields to Rhulad and unleashes his magic at Brans Keep and in the capital.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Tomad Sengar",
-      "stops": ["Hiroth", "Brans Keep"],
-      "note": "The Sengar patriarch attends the tribal council. His wing of the invasion joins the others at Brans Keep.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Uruth Sengar",
-      "stops": ["Hiroth", "Letheras"],
-      "note": "She sends her sons to the Stone Bowl. In Letheras she alerts Trull to Mayen’s disappearance. Her intervening route is uncertain.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Mayen",
-      "stops": ["Hiroth", "Trate", "Letheras"],
-      "note": "Taken from Fear’s household into Rhulad’s, she is present at his revival in Trate and escapes into the capital.",
-      "refs": [0],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
       "name": "Udinaas",
-      "stops": ["Hiroth", "Trate", "First Reach", "Brans Keep", "Letheras"],
-      "note": "He prepares Rhulad for burial and becomes his confidant. At Letheras the Wyval draws him away from his master toward the Azath.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Feather Witch",
-      "stops": ["Hiroth", "Trate", "Letheras"],
-      "note": "The caster shares a vision of the Refugium with Udinaas and later reaches the throne room. She takes the fallen Champion’s fingers.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Wither",
-      "stops": ["Hiroth", "Letheras"],
-      "note": "The Andii shade haunts Udinaas and pleads for him when Seren’s party gathers.",
-      "refs": [0],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Hull Beddict",
-      "stops": ["Hiroth", "Trate", "First Reach", "Brans Keep", "Letheras"],
-      "note": "He reaches the Edur with Buruk’s caravan and switches allegiance. His advice helps the invasion. Two Nerek confront him as he tries to reach Tehol.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
+      "tint": "#7e3c6b",
+      "entity_id": "udinaas",
+      "time": "1159–1160 BS",
+      "note": "At Trull’s command Udinaas leads the effort to bring Rhulad to the House of the Dead. At the gates of Letheras Rhulad orders Udinaas to accompany Uruth.",
+      "refs": [5, 6, 7, 8],
+      "stops": ["Hiroth Village", "Trate", "Hiroth Village", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-05-udinaas/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "House of the Dead",
+          "locator": "Midnight Tides, Ch. 9",
+          "note": "At Trull’s command Udinaas leads the effort to bring Rhulad to the House of the Dead.",
+          "refs": [5],
+          "told": { "from": "midnight-tides/ch09" }
+        },
+        {
+          "id": "fallen-05-udinaas/s2-trate",
+          "place": "Trate",
+          "label": "Smoky intersection in Trate",
+          "locator": "Midnight Tides, Ch. 16",
+          "note": "Udinaas catches up with Rhulad’s warriors in a smoky intersection.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch16" }
+        },
+        {
+          "id": "fallen-05-udinaas/s3-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Throne chamber of Edur headquarters",
+          "locator": "Midnight Tides, Ch. 19",
+          "note": "Udinaas joins the gathering before Rhulad’s throne.",
+          "refs": [7],
+          "told": { "from": "midnight-tides/ch19" }
+        },
+        {
+          "id": "fallen-05-udinaas/s4-letheras",
+          "place": "Letheras",
+          "label": "Cobbled approach to Letheras",
+          "locator": "Midnight Tides, Ch. 24",
+          "note": "At the gates of Letheras Rhulad orders Udinaas to accompany Uruth.",
+          "refs": [8],
+          "told": { "from": "midnight-tides/ch24" }
+        }
+      ]
     },
     {
       "name": "Seren Pedac",
-      "stops": ["Trate", "Hiroth", "Kraig’s Landing", "Trate", "Old Katter", "Dresh", "Letheras"],
-      "note": "The Acquitor guides Buruk north and brings him back by barge. In ch. 16 Corlo’s warren carries her from Trate to the vicinity of Old Katter. She returns home with the Guard and agrees to guide Fear.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
+      "tint": "#a8661d",
+      "entity_id": "seren-pedac",
+      "time": "1159–1160 BS",
+      "note": "Seren leads Buruk towards the guild house but stops short of entering. Seren halts beside a field as Unnutal Hebaz leaves Letheras.",
+      "refs": [5, 6, 3],
+      "stops": ["Hiroth Village", "Trate", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-05-seren-pedac/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "The guild house",
+          "locator": "Midnight Tides, Ch. 9",
+          "note": "Seren leads Buruk towards the guild house but stops short of entering.",
+          "refs": [5],
+          "told": { "from": "midnight-tides/ch09" }
+        },
+        {
+          "id": "fallen-05-seren-pedac/s2-trate",
+          "place": "Trate",
+          "label": "Sward by the delta at Old",
+          "locator": "Midnight Tides, Ch. 16",
+          "note": "Seren recognizes Old Katter thirty leagues south of Trate.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch16" }
+        },
+        {
+          "id": "fallen-05-seren-pedac/s3-letheras",
+          "place": "Letheras",
+          "label": "Green field outside Letheras",
+          "locator": "Midnight Tides, Ch. 22",
+          "note": "Seren halts beside a field as Unnutal Hebaz leaves Letheras.",
+          "refs": [3],
+          "told": { "from": "midnight-tides/ch22" }
+        }
+      ]
     },
     {
-      "name": "Buruk the Pale",
-      "stops": ["Trate", "Hiroth", "Kraig’s Landing", "Trate"],
-      "note": "The merchant brings iron to the Edur and loses his wagons. He returns on foot to Kraig’s Landing, then travels home by barge.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
+      "name": "Fear Sengar",
+      "tint": "#335886",
+      "entity_id": "fear-sengar",
+      "time": "1159–1160 BS",
+      "note": "Fear steps forward when summoned and learns the price of loyalty. Fear finds Mayen dead with Udinaas’s knife in her chest.",
+      "refs": [9, 2, 10, 4],
+      "stops": ["Hiroth Village", "Trate", "Hiroth Village", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-05-fear-sengar/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Throne chamber of the Warlock King",
+          "locator": "Midnight Tides, Ch. 11",
+          "note": "Fear steps forward when summoned and learns the price of loyalty.",
+          "refs": [9],
+          "told": { "from": "midnight-tides/ch11" }
+        },
+        {
+          "id": "fallen-05-fear-sengar/s2-trate",
+          "place": "Trate",
+          "label": "The bank of the Katter",
+          "locator": "Midnight Tides, Ch. 18",
+          "note": "Fear brings a steel sword to the riverside.",
+          "refs": [2],
+          "told": { "from": "midnight-tides/ch18" }
+        },
+        {
+          "id": "fallen-05-fear-sengar/s3-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Centre of the Edur advance at",
+          "locator": "Midnight Tides, Ch. 23",
+          "note": "Fear takes the centre with the Hiroth.",
+          "refs": [10],
+          "told": { "from": "midnight-tides/ch23" }
+        },
+        {
+          "id": "fallen-05-fear-sengar/s4-letheras",
+          "place": "Letheras",
+          "label": "Dusty streets of Letheras",
+          "locator": "Midnight Tides, Ch. 25",
+          "note": "Fear finds Mayen dead with Udinaas’s knife in her chest.",
+          "refs": [4],
+          "told": { "from": "midnight-tides/ch25" }
+        }
+      ]
     },
     {
-      "name": "Iron Bars",
-      "stops": ["Trate", "Old Katter", "Dresh", "Letheras"],
-      "note": "After killing Rhulad in Trate he escorts Seren south. He battles the Pack and the Tarthenal gods in Letheras.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
+      "name": "Rhulad",
+      "tint": "#2f704e",
+      "entity_id": "rhulad",
+      "time": "1159–1160 BS",
+      "note": "After the game Rhulad interrupts and Tomad sends him to Hannan Mosag. Rhulad enters the throne room and demands Ezgara’s surrender.",
+      "refs": [11, 6, 7, 4],
+      "stops": ["Hiroth Village", "Trate", "Hiroth Village", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-05-rhulad/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Game circle of Tomad Sengar",
+          "locator": "Midnight Tides, Ch. 1",
+          "note": "After the game Rhulad interrupts and Tomad sends him to Hannan Mosag.",
+          "refs": [11],
+          "told": { "from": "midnight-tides/ch01" }
+        },
+        {
+          "id": "fallen-05-rhulad/s2-trate",
+          "place": "Trate",
+          "label": "Street of the rearguard in Trate",
+          "locator": "Midnight Tides, Ch. 16",
+          "note": "Rhulad leads twelve warriors against the rearguard in Trate.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch16" }
+        },
+        {
+          "id": "fallen-05-rhulad/s3-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Edur headquarters",
+          "locator": "Midnight Tides, Ch. 19",
+          "note": "Rhulad questions Hannan Mosag in his tent.",
+          "refs": [7],
+          "told": { "from": "midnight-tides/ch19" }
+        },
+        {
+          "id": "fallen-05-rhulad/s4-letheras",
+          "place": "Letheras",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Midnight Tides, Ch. 25",
+          "note": "Rhulad enters the throne room and demands Ezgara’s surrender.",
+          "refs": [4],
+          "told": { "from": "midnight-tides/ch25" }
+        }
+      ]
     },
     {
-      "name": "Corlo",
-      "stops": ["Trate", "Old Katter", "Dresh", "Letheras"],
-      "note": "The Guard mage leads the escape through Kurald Galain and helps Iron Bars at the Azath grounds.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Ahlrada Ahn",
-      "stops": ["High Fort", "Brans Keep"],
-      "note": "They scout with Trull before High Fort. Their rivalry with their commander resurfaces at Brans Keep.",
-      "refs": [0],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Canarth",
-      "stops": ["High Fort", "Brans Keep"],
-      "note": "They scout with Trull before High Fort. Their rivalry with their commander resurfaces at Brans Keep.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Nifadas",
-      "stops": ["Letheras", "Hiroth", "Letheras"],
-      "note": "The First Eunuch leads the embassy to the Edur. He is back with the king in the throne room at the conquest.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Quillas Diskanar",
-      "stops": ["Letheras", "Hiroth", "High Fort", "Letheras"],
-      "note": "The prince threatens Hull at the Great Meeting and falls into Edur hands at High Fort. He reaches the throne room as a captive.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Janall Diskanar",
-      "stops": ["Letheras", "High Fort", "Letheras"],
-      "note": "The queen travels to High Fort and is taken prisoner. Mosag brings her back to the capital.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Moroch Nevath",
-      "stops": ["Letheras", "High Fort", "Letheras"],
-      "note": "Separated from the royals in battle, he returns to face the court’s suspicions and fights at a bridge.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Gerun Eberict",
-      "stops": ["Letheras", "Hiroth", "Letheras"],
-      "note": "He travels with the embassy and returns to the chaos of an occupied city.",
-      "refs": [0],
-      "time": "c. 1161 BS · disputed"
-    },
-    {
-      "name": "Calach Bay expedition",
-      "stops": ["Hiroth", "Calach Bay", "Hiroth"],
-      "note": "The Warlock King brings Edur longboats to the poaching fleet, then returns to the village.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Hannan Mosag", "Trull Sengar", "Fear Sengar"]
-    },
-    {
-      "name": "Quest for the sword",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth"],
-      "note": "The six warriors meet the Jheck in the ice fields and carry Rhulad home with his hand locked on the sword.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Trull Sengar", "Fear Sengar", "Rhulad Sengar", "Binadas Sengar", "Midik Buhn", "Theradas Buhn"]
-    },
-    {
-      "name": "Buruk’s caravan",
-      "stops": ["Trate", "Hiroth", "Kraig’s Landing", "Trate"],
-      "note": "Binadas guides the party on the outward journey. Hull stays with the Edur while Seren and Buruk return to the port.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Buruk the Pale", "Seren Pedac", "Hull Beddict", "Binadas Sengar"]
-    },
-    {
-      "name": "Letherii embassy",
-      "stops": ["Letheras", "Hiroth", "Letheras"],
-      "note": "Nifadas heads the delegation to the Great Meeting. The prince’s separate journey takes him to High Fort.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Nifadas", "Quillas Diskanar", "Gerun Eberict"]
-    },
-    {
-      "name": "Fear’s army",
-      "stops": ["Hiroth", "High Fort", "First Reach", "Brans Keep", "Letheras"],
-      "note": "The inland wing breaks the royal army at High Fort. The Sengar brothers leave the column briefly for Brous.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Fear Sengar", "Trull Sengar", "Ahlrada Ahn", "Canarth"]
-    },
-    {
-      "name": "Rhulad’s army",
-      "stops": ["Hiroth", "Trate", "First Reach", "Brans Keep", "Letheras"],
-      "note": "The coastal wing seizes Trate before the combined assault on Brans Keep and the capital.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Rhulad Sengar", "Udinaas", "Hull Beddict", "Hannan Mosag", "Mayen", "Feather Witch"]
-    },
-    {
-      "name": "Crimson Guard escort",
-      "stops": ["Trate", "Old Katter", "Dresh", "Letheras"],
-      "note": "A warren carries the fugitives south of Trate. They investigate a farm southeast of Dresh before entering Letheras.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Iron Bars", "Corlo", "Seren Pedac"]
-    },
-    {
-      "name": "The Brous detour",
-      "stops": ["First Reach", "Brous", "Brans Keep"],
-      "note": "The three brothers leave the reunited army to examine a report of a demon at Brous. The encounter costs Rhulad another life.",
-      "refs": [2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Trull Sengar", "Fear Sengar", "Rhulad Sengar"]
-    },
-    {
-      "name": "The Buhn brothers",
-      "stops": ["Hiroth", "Ice Fields", "Hiroth", "Brans Keep", "Letheras"],
-      "note": "Their company helps retrieve the sword and later searches for Mayen in the captured capital.",
-      "refs": [0, 1, 2],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Midik Buhn", "Theradas Buhn"]
-    },
-    {
-      "name": "The royal prisoners",
-      "stops": ["High Fort", "Letheras"],
-      "note": "The queen and prince disappear during the battle. They are revealed as Mosag’s captives at the end of the conquest.",
-      "refs": [1],
-      "time": "c. 1161 BS · disputed",
-      "members": ["Janall Diskanar", "Quillas Diskanar"]
+      "name": "Hull Beddict",
+      "tint": "#6e4585",
+      "entity_id": "hull-beddict",
+      "time": "1159–1160 BS",
+      "note": "Hull tells Seren he could not change enough to share her life. Hull is stabbed from behind before he can reach Tehol.",
+      "refs": [12, 4],
+      "stops": ["Hiroth Village", "Letheras"],
+      "visits": [
+        {
+          "id": "fallen-05-hull-beddict/s1-hiroth-village",
+          "place": "Hiroth Village",
+          "label": "Footbridge to the Hiroth compound",
+          "locator": "Midnight Tides, Ch. 13",
+          "note": "Hull tells Seren he could not change enough to share her life.",
+          "refs": [12],
+          "told": { "from": "midnight-tides/ch13" }
+        },
+        {
+          "id": "fallen-05-hull-beddict/s2-letheras",
+          "place": "Letheras",
+          "label": "Street outside the warehouse opposite Tehol",
+          "locator": "Midnight Tides, Ch. 25",
+          "note": "Hull is stabbed from behind before he can reach Tehol.",
+          "refs": [4],
+          "told": { "from": "midnight-tides/ch25" }
+        }
+      ]
     }
-  ],
-  "limits": "This volume looks back to the Edur conquest. Hiroth marks the Warlock King’s village. The ice fields and farm southeast of Dresh are approximate. The two army wings join at First Reach, well inland of Fent Reach. Local action at the Azath Tower, old palace, Eternal Domicile and docks shares one Letheras point. The prologue’s ancient landscape, the Refugium, the deep sea and Withal’s island in the Crippled God’s realm are omitted."
+  ]
 }

@@ -2,9 +2,9 @@
 
 <!-- guide chronology -->
 
-For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 12,818 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
+For each work, open the linked sheet for its event list and numbered sources. The references below support each sheet’s choice of scale or sequence. Each of the 29,707 event records has a more specific locator and source list. A locator may be an episode, chapter, letter, passage or identifiable scene. No uniform calendar is assumed. Event positions can be estimates, parallel developments or editorial choices within a partial order.
 
-The reader’s **Links** view lets you inspect 2505 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
+The reader’s **Links** view lets you inspect 5278 connections, including 270 jumps, loops, backward movements, bootstrap links or crossings between worlds. A link citation may identify the two passages being compared. Inferred links are editorial readings of those passages.
 
 | Collection | Axis | Selections | Events | Links |
 | --- | --- | --- | ---: | ---: |
@@ -15,7 +15,7 @@ The reader’s **Links** view lets you inspect 2505 connections, including 270 j
 | [The Realm of the Elderlings](#elderlings) | braid | 16 books | 59 | 9 |
 | [Earthsea](#earthsea) | chronicle | 6 books | 35 | 8 |
 | [The Faithful and the Fallen](#banished) | braid | 7 books | 43 | 9 |
-| [Malazan](#malazan) | chronicle | 32 books | 76 | 22 |
+| [Malazan](#malazan) | chronicle | 31 books | 16965 | 2795 |
 | [The Black Company](#black-company) | braid | 10 books | 41 | 10 |
 | [The Second Apocalypse](#second-apocalypse) | chronicle | 7 books | 63 | 12 |
 | [The Chronicles of Thomas Covenant](#covenant) | warp · dilation | 10 books | 58 | 10 |

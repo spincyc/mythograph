@@ -196,7 +196,7 @@ def mobile(page):
     expect(page.locator("#finder")).not_to_be_visible()
     page.click("#back")
     open_collection(page, "Malazan")
-    page.locator('#mapTabs button[data-map-id="necromancers"]').click()
+    page.locator('#mapTabs button[data-map-id="malazan-darujhistan"]').click()
     page.locator("#books [data-book-pick]").first.click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.click("#next")

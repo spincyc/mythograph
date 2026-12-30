@@ -275,11 +275,11 @@ test("the 14 diagram archetypes in the original theme proof meet WCAG 2.2 AA for
   const diagram = require("../atlas/render/diagram");
   const { AtlasScene } = require("../atlas/render/diagram-00-scene");
   const { sheets, thresholds, profiles } = require("../research/craft-v2/theme-proofing-20.json");
-  // The proof also describes six proposed diagrams; coldfire-phase and dracula-testimony later upgraded to boards
-  // (boards came after this proof and tests/board.test.js checks their own palette and washes).
-  const { worlds } = compile({ ids: Object.keys(sheets).filter(id => !["coldfire-phase", "dracula-testimony"].includes(id)) });
+  // The proof also describes six proposed diagrams; coldfire-phase, dracula-testimony, and malazan-cosmology later upgraded to boards,
+  // and malazan-chain-flow retired in Malazan Stage 7 (boards came after this proof and tests/board.test.js checks their own palette and washes).
+  const { worlds } = compile({ ids: Object.keys(sheets).filter(id => !["coldfire-phase", "dracula-testimony", "malazan-chain-flow", "malazan-cosmology"].includes(id)) });
   const archetypes = new Set(worlds.map(w => w.geography.archetype));
-  assert.equal(worlds.length, 59);
+  assert.equal(worlds.length, 57);
   assert.equal(archetypes.size, 14);
   assert.deepEqual([...archetypes].sort(), diagram.registry.list().filter(a => a !== "board"));
   assert.equal(thresholds.text, 4.5);

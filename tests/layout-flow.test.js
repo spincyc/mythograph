@@ -4,7 +4,7 @@ const diagram = require("../atlas/render/diagram");
 const { compile } = require("../tools/data");
 const { review } = require("../tools/review");
 
-const stories = ["babel", "black-company", "expanse", "rifters", "blood-meridian", "malazan-chain"];
+const stories = ["babel", "black-company", "expanse", "rifters", "blood-meridian"];
 const { worlds } = compile({ ids: stories.map(name => name + "-flow") });
 const draw = (world, dynamicView) =>
   diagram.buildScene(world.styles.parchment, world.geography, null, world, { dynamicView });

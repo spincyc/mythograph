@@ -7,7 +7,8 @@ const { library } = require("../tools/data");
 const map = require("../atlas/cartography");
 const trips = require("../atlas/journeys");
 
-const genealogies = fs.readdirSync(path.join(__dirname, "../data")).filter((id) => id.endsWith("-genealogy"));
+const { discoverMaps } = require("../engine/spec");
+const genealogies = discoverMaps().map((ref) => ref.split("/")[0]).filter((id) => id.endsWith("-genealogy"));
 const model = library({
   ids: [...genealogies, "broken-earth-timeline", "dark-timeline", "three-body-timeline", "ulysses-timeline"],
   reliefTier: "none",

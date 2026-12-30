@@ -1,141 +1,522 @@
 {
   "title": "Night of Knives",
   "series": "Novels of the Malazan Empire",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Night of Knives (Tor), Prologue & Ch. 1–3",
-    "Ian C. Esslemont, Night of Knives (Tor), Ch. 4–6 & Epilogue"
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 1",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 4",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 3"
   ],
   "routes": [
     {
-      "name": "Kiska",
-      "stops": ["Malaz Harbour", "Malaz City", "Mock’s Hold", "Deadhouse", "Malaz City", "Malaz Harbour", "Malaz City"],
-      "note": "Kiska follows the arrivals, escapes the Southern Crescent and climbs Rampart Way. Her passage from the Hold goes astray in Shadow. After helping Tayschrenn to safety she returns to the wharf and then says farewell to Agayla.",
-      "refs": [0, 1],
-      "time": "1154 BS"
+      "name": "Temper",
+      "major": true,
+      "tint": "#994c2c",
+      "entity_id": "temper",
+      "time": "1154 BS",
+      "note": "At the fall of Ubaryd, Temper and Point hang back as Dassem confronts the Claws. Temper changes into his guard uniform after four challenges on the way in.",
+      "refs": [0, 1, 2, 3],
+      "stops": [
+        "Ubaryd", "Y’Ghatan", "Strike", "Mock’s Hold", "Malaz City", "Mock’s Hold", "Malaz City", "Deadhouse",
+        "Malaz City", "Deadhouse", "Malaz City", "Deadhouse", "Malaz City", "Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "empire-01-temper/s1-ubaryd",
+          "place": "Ubaryd",
+          "label": "Private chambers",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "At the fall of Ubaryd, Temper and Point hang back as Dassem confronts the Claws.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-temper/s2-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The passes through the Thalas Range",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "The three survivors travel north at night through the mountain passes.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "empire-01-temper/s3-strike",
+          "place": "Strike",
+          "label": "Strike",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Weeks later Temper and Ferrule learn that the Empire has declared them dead.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "empire-01-temper/s4-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Barracks hall",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The other guards pull Temper into the hall and fetch his cloak.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-temper/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "Temper’s table",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "With his usual bench taken, Temper sits at the table Coop indicates.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-temper/s6-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The main entrance",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Temper draws both swords when he sees four bodies at the Hold’s main gate.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "empire-01-temper/s7-malaz-city",
+          "place": "Malaz City",
+          "label": "The wall of fog",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Temper leaves his old escort behind as another cultist guides him into the fog.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s8-deadhouse",
+          "place": "Deadhouse",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Temper climbs to the gate where Pralt dismisses his escort.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s9-malaz-city",
+          "place": "Malaz City",
+          "label": "House grounds",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "The Jaghut knocks Temper from the walk onto the soil.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s10-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse wall",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Temper hauls himself over the wall gripping a broken branch.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s11-malaz-city",
+          "place": "Malaz City",
+          "label": "The front of the House",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Temper accepts the charge Faro offers him.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s12-deadhouse",
+          "place": "Deadhouse",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "At the barrier Temper directs Lubben to strike low while he goes high.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-temper/s13-malaz-city",
+          "place": "Malaz City",
+          "label": "Rampart Way",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper rests at every landing on the way back up to the Hold.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "empire-01-temper/s14-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The barracks",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Temper changes into his guard uniform after four challenges on the way in.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
     },
     {
-      "name": "Temper",
-      "stops": ["Mock’s Hold", "Malaz City", "Mock’s Hold", "Deadhouse", "Mock’s Hold"],
-      "note": "Off watch, Temper takes Coop to Seal. He returns up the hill for Corinn, takes Faro’s place at the gate and reports for duty next morning.",
-      "refs": [0, 1],
-      "time": "1154 BS"
+      "name": "Kiska",
+      "tint": "#2d6d64",
+      "entity_id": "kiska",
+      "time": "1154 BS",
+      "note": "During the arrests Agayla locks Kiska upstairs. Kiska watches soldiers confront her aunt below. Kiska hails Hattar from the wharf and asks whether her offer of service has been accepted.",
+      "refs": [4, 0, 2, 3],
+      "stops": [
+        "Malaz City", "Mock’s Hold", "Malaz City", "Quon Tali", "Malaz City", "Mock’s Hold", "Quon Tali",
+        "Malaz City", "Deadhouse", "Malaz City"
+      ],
+      "visits": [
+        {
+          "id": "empire-01-kiska/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "Agayla’s upstairs",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "During the arrests Agayla locks Kiska upstairs. Kiska watches soldiers confront her aunt below.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "empire-01-kiska/s2-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The main entrance",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "A second guard refuses Kiska’s offer of service at the Hold.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-kiska/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "Malaz Harbour",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Kiska goes down to the harbour to brood over her rejection.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-kiska/s4-quon-tali",
+          "place": "Quon Tali",
+          "label": "Kiska’s observation ship",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Watching a cutter from the next ship, Kiska suspects the crew are guards.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-kiska/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "The tower yard",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Fleeing a howl, Kiska dives over a wall. The ruined tower stands whole and the city has vanished.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "empire-01-kiska/s6-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The private dining room",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska asks Hattar about the red dust upstairs. She lights a fire and falls asleep by the wall.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-kiska/s7-quon-tali",
+          "place": "Quon Tali",
+          "label": "The misty street",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska hears fighting and calls out for Corinn in the mist.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-kiska/s8-malaz-city",
+          "place": "Malaz City",
+          "label": "The wall at Kiska’s fall",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska charges two green eyes and falls against the wall.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-kiska/s9-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse wall",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Kiska stops by a fallen figure and hears fighting ahead.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-kiska/s10-malaz-city",
+          "place": "Malaz City",
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska hails Hattar from the wharf and asks whether her offer of service has been accepted.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
     },
     {
       "name": "Tayschrenn",
-      "stops": ["Malaz Harbour", "Mock’s Hold", "Malaz City", "Deadhouse", "Malaz City", "Malaz Harbour"],
-      "note": "Travelling as Artan, the mage meets Kiska on his climb. He aids the island’s defenders and confronts the Jaghut before Hattar carries him away. His cutter sails in ch. 6.",
+      "tint": "#6b5432",
+      "entity_id": "tayschrenn",
+      "time": "1154 BS",
+      "note": "The hooded passenger descends the gangway after the guards. Tayschrenn bows and withdraws after Kiska returns the knife.",
+      "refs": [0, 2, 3],
+      "stops": ["Quon Tali", "Malaz City", "Mock’s Hold", "Malaz City", "Deadhouse", "Malaz City", "Quon Tali"],
+      "visits": [
+        {
+          "id": "empire-01-tayschrenn/s1-quon-tali",
+          "place": "Quon Tali",
+          "label": "The message cutter",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The hooded passenger descends the gangway after the guards.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "At a signal from the Seti the guards close around the passenger and head up the pier.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The dining hall door",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar blocks Tayschrenn’s way before agreeing to let him pass.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "The slope below the gate",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar supports Tayschrenn on the slope beneath the Deadhouse.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s5-deadhouse",
+          "place": "Deadhouse",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Tayschrenn goes on alone to the gate and joins the battle.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s6-malaz-city",
+          "place": "Malaz City",
+          "label": "Seal’s house",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska learns from Seal that the mage largely saw to his own recovery.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        },
+        {
+          "id": "empire-01-tayschrenn/s7-quon-tali",
+          "place": "Quon Tali",
+          "label": "The cutter’s cabin",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Tayschrenn bows and withdraws after Kiska returns the knife.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "tint": "#475978",
+      "entity_id": "dassem-ultor",
+      "time": "1154 BS",
+      "note": "Dassem finds the last Falah’d of Ubaryd in the hands of three Claws. Dassem and the two guards escape north through the mountains.",
       "refs": [0, 1],
-      "time": "1154 BS"
+      "stops": ["Ubaryd", "Y’Ghatan"],
+      "visits": [
+        {
+          "id": "empire-01-dassem-ultor/s1-ubaryd",
+          "place": "Ubaryd",
+          "label": "Private chambers",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "Dassem finds the last Falah’d of Ubaryd in the hands of three Claws.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-dassem-ultor/s2-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The passes through the Thalas Range",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Dassem and the two guards escape north through the mountains.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        }
+      ]
+    },
+    {
+      "name": "Ferrule",
+      "tint": "#883a4a",
+      "entity_id": "ferrule",
+      "time": "1154 BS",
+      "note": "Ferrule and his companions travel north a few leagues each night. On Strike the two survivors hear the official account of their deaths.",
+      "refs": [1],
+      "stops": ["Y’Ghatan", "Strike"],
+      "visits": [
+        {
+          "id": "empire-01-ferrule/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The passes through the Thalas Range",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Ferrule and his companions travel north a few leagues each night.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "empire-01-ferrule/s2-strike",
+          "place": "Strike",
+          "label": "Strike",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "On Strike the two survivors hear the official account of their deaths.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        }
+      ]
     },
     {
       "name": "Hattar",
-      "stops": ["Malaz Harbour", "Mock’s Hold", "Deadhouse", "Malaz City", "Malaz Harbour"],
-      "note": "The bodyguard intercepts Kiska below the Hold and later pulls his master clear of the gate. Both recover under Seal’s care.",
-      "refs": [0, 1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Kellanved",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "The shattered balcony and Kiska’s sighting at the grounds frame the Emperor’s apparent death. The intervening passage is unseen.",
-      "refs": [0],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Dancer",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "The assassin bargains with Temper at the Hold. He and Kellanved seek the Azath, but Kiska’s glimpse of the Emperor in the grounds leaves Dancer’s own passage uncertain.",
-      "refs": [1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Possum",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "Temper encounters the Claw on the hill and again amid the confusion at the Azath gate.",
-      "refs": [0],
-      "time": "1154 BS"
+      "tint": "#8e2820",
+      "entity_id": "hattar",
+      "time": "1154 BS",
+      "note": "The Seti is one of four guards who disembark first. Kiska sees Hattar trying to shave one-handed atop the ship’s quarters.",
+      "refs": [0, 2, 3],
+      "stops": ["Quon Tali", "Malaz City", "Mock’s Hold", "Malaz City", "Deadhouse", "Malaz City", "Quon Tali"],
+      "visits": [
+        {
+          "id": "empire-01-hattar/s1-quon-tali",
+          "place": "Quon Tali",
+          "label": "The message cutter",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The Seti is one of four guards who disembark first.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-hattar/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "The wharves",
+          "locator": "Night of Knives, Ch. 1",
+          "note": "The Seti signals his companions to move up the pier with their charge.",
+          "refs": [0],
+          "told": { "from": "night-of-knives/ch01" }
+        },
+        {
+          "id": "empire-01-hattar/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The dining hall door",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar resumes his watch at the door and briefly blocks Tayschrenn’s way.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-hattar/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "The slope below the gate",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar steadies the mage on the climb out of the fog.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-hattar/s5-deadhouse",
+          "place": "Deadhouse",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar runs into the battle to drag Tayschrenn clear.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-hattar/s6-malaz-city",
+          "place": "Malaz City",
+          "label": "The slope below the gate",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hattar helps Kiska carry Tayschrenn down the slope.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-hattar/s7-quon-tali",
+          "place": "Quon Tali",
+          "label": "The cutter’s cabin roof",
+          "locator": "Night of Knives, Ch. 6",
+          "note": "Kiska sees Hattar trying to shave one-handed atop the ship’s quarters.",
+          "refs": [3],
+          "told": { "from": "night-of-knives/ch06" }
+        }
+      ]
     },
     {
       "name": "Corinn",
-      "stops": ["Malaz City", "Mock’s Hold", "Deadhouse"],
-      "note": "The Bridgeburner leaves the inn, survives the ambush at the Hold and takes Lubben and Kiska into Thyr. She later shields Temper.",
-      "refs": [1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Lubben",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "The gatekeeper shelters Kiska, then goes with Corinn to the grounds and helps carry Temper away.",
-      "refs": [0],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Ash",
-      "stops": ["Malaz City", "Mock’s Hold"],
-      "note": "Ash leads the mercenaries away from the inn. Kiska finds him among the dead in the upper rooms.",
-      "refs": [1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Pralt",
-      "stops": ["Malaz City", "Deadhouse"],
-      "note": "The cult leader recruits Temper for an assault, then vanishes beyond the gate.",
-      "refs": [0],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Faro",
-      "stops": ["Malaz City", "Deadhouse"],
-      "note": "After the inn is cleared, Faro meets Temper again at the gate and hands on his responsibility.",
-      "refs": [1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Trenech",
-      "stops": ["Malaz City", "Deadhouse"],
-      "note": "He overpowers the guards at the inn and stands with Faro against the breach in the grounds.",
-      "refs": [0],
-      "time": "1154 BS"
-    },
-    {
-      "name": "Oleg Vikat",
-      "stops": ["Malaz City", "Deadhouse"],
-      "note": "Kiska meets the scholar in a garden. His later appearance at the Azath involves Shadow, so the link does not represent a walk.",
-      "refs": [1],
-      "time": "1154 BS"
-    },
-    {
-      "name": "The cutter’s passengers",
-      "stops": ["Malaz Harbour", "Mock’s Hold", "Deadhouse", "Malaz Harbour"],
-      "note": "The two visitors travel inland from the wharf. Kiska offers her services when she finds them preparing to depart.",
-      "refs": [0, 1],
+      "tint": "#1f6874",
+      "entity_id": "corinn",
       "time": "1154 BS",
-      "members": ["Tayschrenn", "Hattar", "Kiska"]
-    },
-    {
-      "name": "The gatekeeper’s party",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "Corinn opens Thyr below the upper rooms. The companions separate in transit and reach the grounds by different paths.",
-      "refs": [1],
-      "time": "1154 BS",
-      "members": ["Lubben", "Corinn", "Kiska"]
-    },
-    {
-      "name": "The returning rulers",
-      "stops": ["Mock’s Hold", "Deadhouse"],
-      "note": "The fortress confrontation conceals the pair’s purpose at the Azath. No street route is known.",
-      "refs": [0],
-      "time": "1154 BS",
-      "members": ["Kellanved", "Dancer"]
-    },
-    {
-      "name": "The old guardians",
-      "stops": ["Malaz City", "Deadhouse"],
-      "note": "Two figures from the inn oppose the escape of the Jaghut. Temper takes up the failing defence.",
-      "refs": [1],
-      "time": "1154 BS",
-      "members": ["Faro", "Trenech", "Temper"]
+      "note": "The tattooed woman recognizes Kiska and tells the commander the girl works independently. Corinn signals how briefly she can protect the two men.",
+      "refs": [4, 1, 2],
+      "stops": ["Malaz City", "Mock’s Hold", "Deadhouse", "Malaz City", "Deadhouse"],
+      "visits": [
+        {
+          "id": "empire-01-corinn/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "Southern Crescent",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "The tattooed woman recognizes Kiska and tells the commander the girl works independently.",
+          "refs": [4],
+          "told": { "from": "night-of-knives/ch03" }
+        },
+        {
+          "id": "empire-01-corinn/s2-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The upper hall by the private",
+          "locator": "Night of Knives, Ch. 4",
+          "note": "Dancer reveals Corinn lying in the hall. Temper lifts her onto his shoulder.",
+          "refs": [1],
+          "told": { "from": "night-of-knives/ch04" }
+        },
+        {
+          "id": "empire-01-corinn/s3-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse wall",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn finds Temper beside the wall.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-corinn/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "The front of the House",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn crouches by Temper as he asks her for protection.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        },
+        {
+          "id": "empire-01-corinn/s5-deadhouse",
+          "place": "Deadhouse",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Corinn signals how briefly she can protect the two men.",
+          "refs": [2],
+          "told": { "from": "night-of-knives/ch05" }
+        }
+      ]
     }
-  ],
-  "limits": "Three nearby points distinguish the harbour, the hilltop fortress and the Deadhouse. They are schematic at world scale. Malaz City covers other streets and inns. Y’Ghatan belongs to Temper’s memories. Shadow overlaps the city for a night."
+  ]
 }

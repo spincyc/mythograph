@@ -1,0 +1,78 @@
+{
+  "title": "The Crippled God",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Follows the final convergence in Kolanse where the Crippled God repudiates Skinner, Karsa answers as Knight for a night, and the Paran siblings unite.",
+  "sources": [
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 24"
+  ],
+  "routes": [
+    {
+      "name": "Kolanse and the Fallen One’s House",
+      "major": true,
+      "tint": "#9c6816",
+      "note": "Follows the final convergence in Kolanse where the Crippled God repudiates Skinner, Karsa answers as Knight for a night, and the Paran siblings unite.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Crippled God", "Skinner", "Karsa Orlong", "Tavore", "Ganoes Paran", "Quick Ben"],
+      "visits": [
+        {
+          "id": "chains-reckoning/fallen-one-vs-skinner",
+          "place": "Crippled God",
+          "label": "Usurper in his own House",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "The Fallen One denounces Skinner as a usurper of the House of Chains and counts himself among Skinner’s mortal enemies.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch21" }
+        },
+        {
+          "id": "chains-reckoning/skinner-king-chains",
+          "place": "Skinner",
+          "label": "Skinner claims Kingship",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Deck readers hail Skinner as King of the House of Chains even as the god who made the House repudiates him.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch21" }
+        },
+        {
+          "id": "chains-reckoning/karsa-knight-for-a-night",
+          "place": "Karsa Orlong",
+          "label": "Knight for a single night",
+          "locator": "The Crippled God, Ch. 23",
+          "note": "After scorning Chains across Seven Cities, Karsa tells Munug in Darujhistan that he will act as the Fallen One’s Knight for that one night.",
+          "refs": [1],
+          "told": { "from": "the-crippled-god/ch23" }
+        },
+        {
+          "id": "chains-reckoning/tavore-marines-kolanse",
+          "place": "Tavore",
+          "label": "Fiddler answers the Adjunct",
+          "locator": "The Crippled God, Ch. 4",
+          "note": "As captain of the remaining marines and heavies in Kolanse, Fiddler answers directly to Adjunct Tavore through the final march.",
+          "refs": [2],
+          "told": { "from": "the-crippled-god/ch04" }
+        },
+        {
+          "id": "chains-reckoning/paran-reunion-kolanse",
+          "place": "Ganoes Paran",
+          "label": "Master of the Deck reunited",
+          "locator": "The Crippled God, Ch. 24",
+          "note": "Wielding the Unaligned office of Master of the Deck, Ganoes removes his helm on the battlefield to embrace his sister.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/ch24" }
+        },
+        {
+          "id": "chains-reckoning/quick-ben-emperors-soldier",
+          "place": "Quick Ben",
+          "label": "Still the Emperor’s soldiers",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Paran tells Quick Ben on the eve of the final battle that both of them still march as Kellanved’s soldiers.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch21" }
+        }
+      ]
+    }
+  ]
+}

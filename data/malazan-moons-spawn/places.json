@@ -1,61 +1,274 @@
 {
   "settlements": {
-    "Great Ravens’ Rookeries": { "at": [692, 132], "offset": [0, -64], "major": true },
-    "High Portal & Ledge": { "at": [356, 272], "offset": [-36, -74], "major": true },
-    "Throne Hall": { "at": [688, 254], "offset": [0, -56], "major": true },
-    "High Priestess’s Sanctuary": { "at": [394, 392], "offset": [0, -40] },
-    "Warlocks’ Library": { "at": [529, 392], "offset": [0, -42] },
-    "Night-Hunters’ Gallery": { "at": [718, 392], "offset": [0, -44], "major": true },
-    "Silanah’s Cavern": { "at": [954, 316], "offset": [14, -30], "major": true },
-    "Siege-Riven Flank": { "at": [288, 384], "offset": [-54, -12] },
-    "K’Chain Nah’ruk Core": { "at": [652, 508], "offset": [0, -44], "major": true },
-    "Flooded Abyssal Vaults": { "at": [716, 594], "offset": [-18, 44] },
-    "Three Siege Hills": { "at": [204, 718], "offset": [-26, -42], "major": true },
-    "Pale’s Walls & Tunnels": { "at": [414, 812], "offset": [0, 72] },
-    "Baruk’s Estate": { "at": [624, 734], "offset": [-18, -32] },
-    "Darujhistan Belfry": { "at": [734, 710], "offset": [-54, -32], "major": true },
-    "High Air over Genabackis": { "at": [1168, 206], "offset": [10, -56] },
-    "Black Coral Keep": { "at": [926, 706], "offset": [0, -64], "major": true },
-    "Coral Bay Harbour": { "at": [1144, 744], "offset": [0, -34] },
-    "Ortnal’s Cut Abyss": { "at": [1166, 868], "offset": [0, -56], "major": true }
+    "Ledge on Moon’s Spawn": { "at": [214, 242], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Moon’s Spawn": { "at": [340, 354], "offset": [0, -14], "major": true, "kind": "illustrated", "minZoom": 16 },
+    "Watch ledge": { "at": [1178, 290], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Narrow way": { "at": [1096, 310], "offset": [0, -22], "kind": "illustrated", "minZoom": 2.4 },
+    "Stone sleeping plinth": { "at": [418, 354], "offset": [0, -48], "kind": "illustrated", "minZoom": 2.4 },
+    "Dark watch room": { "at": [470, 354], "offset": [0, 16], "kind": "illustrated", "minZoom": 16 },
+    "Dark antechamber": { "at": [548, 354], "offset": [0, -56], "kind": "illustrated", "minZoom": 2.4 },
+    "Reception hall": { "at": [642, 354], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Side chamber": { "at": [752, 354], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Rake’s throne room": { "at": [868, 354], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Dais of Rake’s throne room": { "at": [976, 316], "offset": [0, -24], "kind": "illustrated", "minZoom": 2.4 },
+    "Basalt halls": { "at": [438, 532], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Silent halls": { "at": [586, 532], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Prisoners’ narrow cell": { "at": [412, 708], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Thick pillar": { "at": [537, 708], "offset": [18, -32], "kind": "illustrated", "minZoom": 2.4 },
+    "Assembly chamber": { "at": [622, 708], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Curving black stairs": { "at": [812, 686], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 },
+    "Stone doors": { "at": [905, 666], "offset": [0, -14], "kind": "illustrated", "minZoom": 16 }
   },
   "titles": {
-    "UPPER CRAGS · 30,000 GREAT RAVENS": { "at": [692, 34], "size": 11.5, "kind": "tier" },
-    "SIEGE OF PALE · 1163 BS": { "at": [226, 928], "size": 11.5, "kind": "region" },
-    "DARUJHISTAN · LAKE AZUR": { "at": [684, 928], "size": 11.5, "kind": "region" },
-    "CORAL BAY & ORTNAL’S CUT · 1164 BS": { "at": [1154, 928], "size": 11.5, "kind": "region" },
-    "Throne of Sorrow & Bridgeburners’ tomb": { "at": [662, 322], "size": 10.2, "kind": "chamber" },
-    "Alien Short-Tail sorcery core": { "at": [652, 558], "size": 9.2, "kind": "chamber" }
+    "Ledge on Moon’s Spawn": { "at": [96, 208], "size": 16.6, "kind": "plain", "wrap": 12 },
+    "High ledge on Moon’s Spawn": { "at": [1252, 108], "size": 16.6, "kind": "plain", "wrap": 14 },
+    "Watch ledge": { "at": [1292, 260], "size": 16.8, "kind": "plain" },
+    "Spinnock’s high ledge": { "at": [1302, 412], "size": 16.6, "kind": "plain", "wrap": 12 },
+    "Dark watch room": { "at": [432, 228], "size": 16.6, "kind": "plain", "wrap": 11 },
+    "Reception hall": { "at": [642, 228], "size": 16.8, "kind": "plain", "wrap": 10 },
+    "Side chamber": { "at": [752, 228], "size": 16.8, "kind": "plain", "wrap": 10 },
+    "Rake’s throne room": { "at": [930, 218], "size": 17.6, "kind": "plain" },
+    "Basalt halls": { "at": [440, 404], "size": 17.2, "kind": "plain" },
+    "Silent halls": { "at": [586, 404], "size": 17, "kind": "plain" },
+    "City inside Moon’s Spawn": { "at": [784, 400], "size": 17.6, "kind": "plain" },
+    "Caverns of Moon’s Spawn": { "at": [1022, 412], "size": 16.8, "kind": "plain", "wrap": 13 },
+    "Prisoners’ narrow cell": { "at": [412, 590], "size": 16.6, "kind": "plain", "wrap": 11 },
+    "Assembly chamber": { "at": [614, 588], "size": 17.4, "kind": "plain" },
+    "Well in the main chamber": { "at": [718, 922], "size": 16.4, "kind": "plain" },
+    "Curving black stairs": { "at": [792, 616], "size": 16.6, "kind": "plain", "wrap": 11 },
+    "Stone doors": { "at": [905, 584], "size": 16.6, "kind": "plain" },
+    "Treasure vaults": { "at": [596, 770], "size": 17, "kind": "plain" },
+    "Empty tunnels": { "at": [840, 770], "size": 17, "kind": "plain" },
+    "Moon’s Spawn · The Floating Basalt Keep": { "at": [218, 60], "size": 20.4, "kind": "tier", "wrap": 22 },
+    "Malazan": { "at": [218, 114], "size": 16.8, "kind": "plain" },
+    "Steven Erikson and Ian C. Esslemont": { "at": [218, 134], "size": 16.4, "kind": "plain" }
   },
   "details": {
-    "Crone, matriarch of Great Ravens": { "at": [692, 152], "minZoom": 1.6, "offset": [0, -14] },
-    "Rake & Dragnipur on the ledge": { "at": [316, 282], "minZoom": 1.6, "offset": [-20, -14] },
-    "Tilted Throne of Sorrow": { "at": [824, 272], "minZoom": 1.6, "offset": [0, -24] },
-    "Whiskeyjack’s dais sarcophagus": { "at": [764, 272], "minZoom": 1.6, "offset": [0, -26] },
-    "Hedge, Trotts & Twist (warded)": { "at": [628, 286], "minZoom": 1.7, "offset": [0, -24] },
-    "Quick Ben’s pebble & Paran": { "at": [542, 294], "minZoom": 1.7, "offset": [0, -22] },
-    "Jekaral tended by High Priestess": { "at": [398, 402], "minZoom": 1.7, "offset": [0, -18] },
-    "Three elderly bookish warlocks": { "at": [514, 412], "minZoom": 1.7, "offset": [0, -18] },
-    "Serrat, Korlat, Orfantal & Horult": { "at": [714, 414], "minZoom": 1.7, "offset": [0, -16] },
-    "Silanah Redwings (Eleint)": { "at": [984, 378], "minZoom": 1.6, "offset": [0, -22] },
-    "Endest Silann holds back the sea": { "at": [636, 578], "minZoom": 1.6, "offset": [-14, -14] },
-    "Tayschrenn’s High Telas flame": { "at": [244, 496], "minZoom": 1.6, "offset": [-26, 0] },
-    "Calot’s shield over Tattersail": { "at": [110, 686], "minZoom": 1.7, "offset": [0, -16] },
-    "Nightchill, Bellurdan & A’Karonys": { "at": [206, 686], "minZoom": 1.7, "offset": [0, -16] },
-    "Bridgeburners’ collapsed saps": { "at": [404, 832], "minZoom": 1.6, "offset": [0, 18] },
-    "Darujhistan gas caverns": { "at": [714, 852], "minZoom": 1.7, "offset": [0, 14] },
-    "Rake veering above Darujhistan": { "at": [548, 650], "minZoom": 1.6, "offset": [0, -18] },
-    "Pannion Seer & crushed Matron": { "at": [950, 668], "minZoom": 1.7, "offset": [12, -16] },
-    "Cat-men’s lifted anchor nets": { "at": [1162, 722], "minZoom": 1.6, "offset": [0, -14] },
-    "Submerged sky keep silhouette": { "at": [1166, 862], "minZoom": 1.6, "offset": [0, 26] }
+    "Upper portal": { "at": [256, 208], "offset": [-10, -14], "kind": "landmark", "minZoom": 2.2 },
+    "High ledge on Moon’s Spawn": { "at": [1092, 170], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "Spinnock’s high ledge": { "at": [1176, 426], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "City inside Moon’s Spawn": { "at": [784, 532], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "Caverns of Moon’s Spawn": { "at": [1024, 510], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "Well in the main chamber": { "at": [718, 738], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "Treasure vaults": { "at": [596, 834], "offset": [0, -14], "kind": "landmark", "minZoom": 16 },
+    "Empty tunnels": { "at": [840, 834], "offset": [0, -14], "kind": "landmark", "minZoom": 16 }
   },
   "regions": {
-    "Rookeries & High Portal": [240, 28, 720, 290],
-    "Throne Hall & Funeral Sanctum": [440, 168, 444, 178],
-    "Inner City & Silanah’s Cavern": [324, 208, 774, 250],
-    "Nah’ruk Core & Flooded Keel": [432, 434, 520, 214],
-    "Siege of Pale & Tunnels": [16, 448, 486, 488],
-    "Darujhistan & Belfry": [484, 616, 366, 322],
-    "Black Coral & Ortnal’s Cut": [836, 540, 534, 404]
+    "Ledge on Moon’s Spawn": [42, 166, 338, 206],
+    "Rake’s throne room": [360, 178, 876, 198],
+    "City inside Moon’s Spawn": [346, 368, 892, 184],
+    "Assembly chamber": [348, 548, 690, 184],
+    "Treasure vaults": [454, 726, 514, 196]
+  },
+  "ids": {
+    "Ledge on Moon’s Spawn": "moons-ledge",
+    "Moon’s Spawn": "moons-spawn-2",
+    "Rake’s throne room": "rakes-throne-room",
+    "Dais of Rake’s throne room": "raised-dais",
+    "High ledge on Moon’s Spawn": "high-ledge-on-moons-spawn",
+    "Caverns of Moon’s Spawn": "moons-caverns",
+    "Upper portal": "moons-portal",
+    "Watch ledge": "watch-ledge",
+    "Narrow way": "narrow-way",
+    "Spinnock’s high ledge": "high-ledge",
+    "Stone sleeping plinth": "stone-sleeping-plinth",
+    "Dark watch room": "dark-watch-room",
+    "Dark antechamber": "dark-antechamber-in-moons-spawn",
+    "Reception hall": "adapted-reception-hall",
+    "Side chamber": "side-chamber-in-moons-spawn",
+    "Basalt halls": "basalt-halls",
+    "Silent halls": "silent-halls",
+    "City inside Moon’s Spawn": "city-inside-moons-spawn",
+    "Prisoners’ narrow cell": "prisoners-narrow-cell",
+    "Thick pillar": "thick-pillar",
+    "Assembly chamber": "assembly-chamber-in-the-spawn",
+    "Well in the main chamber": "well-in-the-main-chamber",
+    "Curving black stairs": "curving-black-stairs",
+    "Stone doors": "stone-doors-in-the-spawn",
+    "Treasure vaults": "treasure-vaults",
+    "Empty tunnels": "empty-tunnels"
+  },
+  "told": {
+    "Ledge on Moon’s Spawn": "gardens-of-the-moon/ch02",
+    "High ledge on Moon’s Spawn": "memories-of-ice/ch25",
+    "Watch ledge": "forge-of-the-high-mage/ch08",
+    "Spinnock’s high ledge": "toll-the-hounds/ch02",
+    "Dark watch room": "forge-of-the-high-mage/ch08",
+    "Reception hall": "forge-of-the-high-mage/ch05",
+    "Side chamber": "forge-of-the-high-mage/epilogue",
+    "Rake’s throne room": "memories-of-ice/ch25",
+    "Basalt halls": "forge-of-the-high-mage/ch05",
+    "Silent halls": "toll-the-hounds/prologue",
+    "City inside Moon’s Spawn": "gardens-of-the-moon/ch06",
+    "Caverns of Moon’s Spawn": "gardens-of-the-moon/ch17",
+    "Prisoners’ narrow cell": "orb-sceptre-throne/ch11",
+    "Assembly chamber": "orb-sceptre-throne/ch15",
+    "Well in the main chamber": "orb-sceptre-throne/ch15",
+    "Curving black stairs": "orb-sceptre-throne/ch15",
+    "Stone doors": "orb-sceptre-throne/ch15",
+    "Treasure vaults": "toll-the-hounds/ch13",
+    "Empty tunnels": "forge-of-the-high-mage/ch08"
+  },
+  "about": {
+    "Ledge on Moon’s Spawn": {
+      "note": "After Moon’s Spawn stops turning and the Great Ravens take flight, a silver-haired figure appears on the ledge near the top.",
+      "locator": "Gardens of the Moon, Ch. 2",
+      "told": { "from": "gardens-of-the-moon/ch02" }
+    },
+    "Moon’s Spawn": {
+      "note": "Moon’s Spawn carries a Tiste Andii city inside a floating mountain of basalt. It retreats south from Pale.",
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 2; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/dramatis-personae", "through": "gardens-of-the-moon/glossary" },
+      "holds": [
+        "Ledge on Moon’s Spawn",
+        "Rake’s throne room",
+        "Dais of Rake’s throne room",
+        "High ledge on Moon’s Spawn",
+        "Caverns of Moon’s Spawn",
+        "Upper portal",
+        "Watch ledge",
+        "Narrow way",
+        "Spinnock’s high ledge",
+        "Stone sleeping plinth",
+        "Dark watch room",
+        "Dark antechamber",
+        "Reception hall",
+        "Side chamber",
+        "Basalt halls",
+        "Silent halls",
+        "City inside Moon’s Spawn",
+        "Prisoners’ narrow cell",
+        "Thick pillar",
+        "Assembly chamber",
+        "Well in the main chamber",
+        "Curving black stairs",
+        "Stone doors",
+        "Treasure vaults",
+        "Empty tunnels"
+      ]
+    },
+    "Rake’s throne room": {
+      "note": "Paran uses a drawing of Moon’s Spawn to reach Rake’s throne room with Quick Ben. They find the sarcophagi of Bridgeburners and Twist under magical guard.",
+      "locator": "Memories of Ice, Ch. 25",
+      "told": { "from": "memories-of-ice/ch25" },
+      "holds": ["Dais of Rake’s throne room"]
+    },
+    "Dais of Rake’s throne room": {
+      "note": "The throne has been pushed aside to make room for three black wooden sarcophagi on the raised dais.",
+      "locator": "Memories of Ice, Ch. 25",
+      "told": { "from": "memories-of-ice/ch25" }
+    },
+    "High ledge on Moon’s Spawn": {
+      "note": "As Moon’s Spawn turns above the sea, a solitary figure comes into view on a high ledge.",
+      "locator": "Memories of Ice, Ch. 25",
+      "told": { "from": "memories-of-ice/ch25" }
+    },
+    "Caverns of Moon’s Spawn": {
+      "note": "Rake identifies Silanah as a dweller in the Moon’s caverns.",
+      "locator": "Gardens of the Moon, Ch. 17",
+      "told": { "from": "gardens-of-the-moon/ch17" }
+    },
+    "Upper portal": {
+      "note": "Tattersail sees a dark opening by the ledge as Moon’s Spawn comes to a halt.",
+      "locator": "Gardens of the Moon, Ch. 2",
+      "told": { "from": "gardens-of-the-moon/ch02" }
+    },
+    "Watch ledge": {
+      "note": "Anomandaris invites Endest out to a ledge with a rare view of the world far below.",
+      "locator": "Forge of the High Mage, Ch. 8",
+      "told": { "from": "forge-of-the-high-mage/ch08" }
+    },
+    "Narrow way": {
+      "note": "Endest follows a narrow passage towards starlight at an opening in the rock.",
+      "locator": "Forge of the High Mage, Ch. 8",
+      "told": { "from": "forge-of-the-high-mage/ch08" }
+    },
+    "Spinnock’s high ledge": {
+      "note": "Spinnock remembers watching storms of sorcery from a ledge of Moon’s Spawn during Rake’s hunt for a Crimson Guard wizard.",
+      "locator": "Toll the Hounds, Ch. 2",
+      "told": { "from": "toll-the-hounds/ch02" }
+    },
+    "Stone sleeping plinth": {
+      "note": "The watcher in Moon’s Spawn sits on the edge of his stone plinth while gathering his strength.",
+      "locator": "Forge of the High Mage, Ch. 5",
+      "told": { "from": "forge-of-the-high-mage/ch05" }
+    },
+    "Dark watch room": {
+      "note": "After sensing a distant pulse Endest leaves this dark room to seek his lord.",
+      "locator": "Forge of the High Mage, Ch. 8",
+      "told": { "from": "forge-of-the-high-mage/ch08" }
+    },
+    "Dark antechamber": {
+      "note": "Endest waits outside Anomander’s reception hall to report with Feral.",
+      "locator": "Forge of the High Mage, Epilogue",
+      "told": { "from": "forge-of-the-high-mage/epilogue" }
+    },
+    "Reception hall": {
+      "note": "Anomander uses a stone platform for his seat in the hall he converted for receptions. Endest finds it empty during his watch.",
+      "locator": "Forge of the High Mage, Ch. 5; Forge of the High Mage, Ch. 8; Forge of the High Mage, Epilogue",
+      "told": { "from": "forge-of-the-high-mage/ch05", "through": "forge-of-the-high-mage/epilogue" }
+    },
+    "Side chamber": {
+      "note": "Feral and Endest find their lord examining maps at a stone table.",
+      "locator": "Forge of the High Mage, Epilogue",
+      "told": { "from": "forge-of-the-high-mage/epilogue" }
+    },
+    "Basalt halls": {
+      "note": "The watcher paces the silent halls over polished basalt while his people sleep.",
+      "locator": "Forge of the High Mage, Ch. 5",
+      "told": { "from": "forge-of-the-high-mage/ch05" }
+    },
+    "Silent halls": {
+      "note": "Apsal’ara remembers walking the quiet halls of the city in Moon’s Spawn.",
+      "locator": "Toll the Hounds, Prologue",
+      "told": { "from": "toll-the-hounds/prologue" }
+    },
+    "City inside Moon’s Spawn": {
+      "note": "Baruk learns from Rake that the city inside Moon’s Spawn has children and priests among its inhabitants.",
+      "locator": "Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch06" },
+      "holds": ["Silent halls"]
+    },
+    "Prisoners’ narrow cell": {
+      "note": "The captors put Antsy, Corien and Orchid in abandoned living quarters with a burlap curtain and two guards at the opening.",
+      "locator": "Orb Sceptre Throne, Ch. 11; Orb Sceptre Throne, Ch. 13",
+      "told": { "from": "orb-sceptre-throne/ch11", "through": "orb-sceptre-throne/ch13" }
+    },
+    "Thick pillar": {
+      "note": "Antsy takes cover behind a thick pillar with Orchid and Corien.",
+      "locator": "Orb Sceptre Throne, Ch. 16",
+      "told": { "from": "orb-sceptre-throne/ch16" }
+    },
+    "Assembly chamber": {
+      "note": "The Malazans camp in rooms off a high assembly chamber with halls and stairs leading into darkness. Antsy spots Jallin there.",
+      "locator": "Orb Sceptre Throne, Ch. 15; Orb Sceptre Throne, Ch. 16",
+      "told": { "from": "orb-sceptre-throne/ch15", "through": "orb-sceptre-throne/ch16" },
+      "holds": ["Thick pillar", "Well in the main chamber", "Curving black stairs", "Stone doors"]
+    },
+    "Well in the main chamber": {
+      "note": "Antsy hears the sea through an opening in the chamber floor. The cusser slides into it as the Spawn tilts.",
+      "locator": "Orb Sceptre Throne, Ch. 15; Orb Sceptre Throne, Ch. 16",
+      "told": { "from": "orb-sceptre-throne/ch15", "through": "orb-sceptre-throne/ch16" }
+    },
+    "Curving black stairs": {
+      "note": "Antsy sees broad stairs of glittering black stone sweep up to double doors decorated with scenes of woods and fields.",
+      "locator": "Orb Sceptre Throne, Ch. 15",
+      "told": { "from": "orb-sceptre-throne/ch15" }
+    },
+    "Stone doors": {
+      "note": "Black stone doors with scenes of woods and fields in metal panels stand above curved stairs. Antsy chisels at the threshold.",
+      "locator": "Orb Sceptre Throne, Ch. 15; Orb Sceptre Throne, Ch. 16",
+      "told": { "from": "orb-sceptre-throne/ch15", "through": "orb-sceptre-throne/ch16" }
+    },
+    "Treasure vaults": {
+      "note": "Apsal’ara recalls finding enchanted weapons, armour and relics in the vaults of Moon’s Spawn.",
+      "locator": "Toll the Hounds, Ch. 13",
+      "told": { "from": "toll-the-hounds/ch13" }
+    },
+    "Empty tunnels": {
+      "note": "Endest walks alone through echoing tunnels to the reception hall.",
+      "locator": "Forge of the High Mage, Ch. 8",
+      "told": { "from": "forge-of-the-high-mage/ch08" }
+    }
   }
 }

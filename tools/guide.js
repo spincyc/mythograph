@@ -166,14 +166,22 @@ function companionTables(source, timelines, trees, diagrams) {
       }
       when = parts.join(" · ");
     }
-    const tree = trees.find(w => w.title === title);
-    const family = tree?.geography;
+    const groupTrees = trees.filter(w => w.title === title);
+    const treeCell = groupTrees.length
+      ? groupTrees.map(tree => {
+          const family = tree.geography;
+          const prefix = groupTrees.length > 1
+            ? `${tree.name.startsWith(title + " · ") ? tree.name.slice(title.length + 3) : tree.name} · `
+            : "";
+          return `[${prefix}${family.nodes.length} / ${family.unions?.length ?? 0} / ${family.edges?.length ?? 0}](../data/${tree.id}/geography.json)`;
+        }).join(" · ")
+      : "—";
     const links = diagrams.filter(w => w.title === title).map(w => {
       const name = w.name.startsWith(title + " · ") ? w.name.slice(title.length + 3) : w.name;
       return `[${w.geography.archetype} · ${name}](../data/${w.id}/map.json)`;
     });
     index.push(row([title, when,
-      family ? `[${family.nodes.length} / ${family.unions?.length ?? 0} / ${family.edges?.length ?? 0}](../data/${tree.id}/geography.json)` : "—",
+      treeCell,
       links.join(" · ") || "—", saved.get(tls[0]?.id)?.at(-1) ?? "—"]));
   }
   return { index: index.join("\n"), events: events.join("\n") };

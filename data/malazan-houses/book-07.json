@@ -1,0 +1,77 @@
+{
+  "title": "The Bonehunters",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Charts Tavore Paran’s command of the Fourteenth Army as Fiddler, Quick Ben, Kalam, and Apsalar stand beside her against Laseen’s court.",
+  "sources": [
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Glossary"
+  ],
+  "routes": [
+    {
+      "name": "Adjunct Tavore’s break in Malaz City",
+      "major": true,
+      "tint": "#286b82",
+      "note": "Charts Tavore Paran’s command of the Fourteenth Army as Fiddler, Quick Ben, Kalam, and Apsalar stand beside her against Laseen’s court.",
+      "refs": [0, 1, 2],
+      "stops": ["Tavore", "Fiddler", "Quick Ben", "Kalam", "Sorry", "Oponn"],
+      "visits": [
+        {
+          "id": "fourteenth-defiance/tavore-adjunct-duty",
+          "place": "Tavore",
+          "label": "Tavore’s charge as Adjunct",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Having executed Laseen’s cull of the nobility and crushed the Whirlwind, Tavore returns to Malaz City with the Fourteenth.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "fourteenth-defiance/fiddler-deck-reading",
+          "place": "Fiddler",
+          "label": "Fiddler’s reading on deck",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Aboard Froth Wolf, Tavore orders Fiddler to proceed with the Deck reading even when he offers to halt.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "fourteenth-defiance/quick-ben-adjunct-mage",
+          "place": "Quick Ben",
+          "label": "High Mage of the Fourteenth",
+          "locator": "The Bonehunters, Ch. 18; The Bonehunters, Ch. 22",
+          "note": "Joining Tavore’s personal retinue while fielding Shadowthrone’s accusations of past betrayal, Quick Ben shields the fleeing fleet.",
+          "refs": [1, 0],
+          "told": { "from": "the-bonehunters/ch18", "through": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "fourteenth-defiance/kalam-mocks-hold",
+          "place": "Kalam",
+          "label": "Kalam guards Tavore’s passage",
+          "locator": "The Bonehunters, Ch. 18; The Bonehunters, Ch. 22",
+          "note": "Escorting Tavore through Malaz City to Mock’s Hold, Kalam stands against the Claw when Laseen demands Wickan blood.",
+          "refs": [1, 0],
+          "told": { "from": "the-bonehunters/ch18", "through": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "fourteenth-defiance/apsalar-retinue",
+          "place": "Sorry",
+          "label": "Apsalar’s divided service",
+          "locator": "The Bonehunters, Ch. 18",
+          "note": "Still bound by her word to Dancer and Shadowthrone’s tasks, Apsalar takes a place in Tavore’s retinue aboard Froth Wolf.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch18" }
+        },
+        {
+          "id": "fourteenth-defiance/oponn-unaligned-deck",
+          "place": "Oponn",
+          "label": "Unaligned jesters on the table",
+          "locator": "The Bonehunters, Glossary",
+          "note": "As Fiddler lays out the Deck, the Unaligned cards—Oponn and Ganoes Paran’s Mastership—signal a breaking of imperial order.",
+          "refs": [2],
+          "told": { "from": "the-bonehunters/glossary" }
+        }
+      ]
+    }
+  ]
+}

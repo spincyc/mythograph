@@ -1,0 +1,82 @@
+{
+  "title": "The Fiends of Nightmaria",
+  "unit": "book",
+  "series": "Bauchelain and Korbal Broach",
+  "limits": "Places the six available Bauchelain and Korbal Broach novellas; Upon a Dark of Evil Overlords is omitted.",
+  "sources": [
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2021), Part One: ONE NIGHT IN FARROG",
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2021), Part Two: THE NEXT DAY OUTSIDE FARROG"
+  ],
+  "routes": [
+    {
+      "name": "The Fiends of Nightmaria",
+      "tint": "#9c6a22",
+      "time": "Farrog · One night",
+      "note": "A thieves’ palace jailbreak collides with headless horrors, Bauchelain’s heist of Farrog’s vault, and Pin Dollop’s doomed dawn charge.",
+      "refs": [
+        0,
+        1
+      ],
+      "stops": [
+        "Plaintly announces a rescue at the palace",
+        "Tulgord frees Brash from a swarm of headless dead",
+        "Emancipor sets carriage in motion",
+        "Pin Dollop charges while his legions flee"
+      ],
+      "visits": [
+        {
+          "id": "fiends-of-nightmaria/guild-rescue",
+          "place": "Plaintly announces a rescue at the palace",
+          "label": "Farrog · Thieves’ pact",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG",
+          "note": "Mocking whispers of necromancers in town, Plaintly rallies the guild to spring their captive master while Symon pins Barunko’s leg with steel.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "fiends-of-nightmaria/part01"
+          }
+        },
+        {
+          "id": "fiends-of-nightmaria/headless-swarm",
+          "place": "Tulgord frees Brash from a swarm of headless dead",
+          "label": "Palace hall · Brawl",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG",
+          "note": "As Apto scrambles onto a pedestal and Chanters snap knees, Tulgord cracks the spines of animated corpses dogpiling Brash.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "fiends-of-nightmaria/part01"
+          }
+        },
+        {
+          "id": "fiends-of-nightmaria/carriage-flight",
+          "place": "Emancipor sets carriage in motion",
+          "label": "Midnight · Vault plundered",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG",
+          "note": "With Farrog’s treasury stowed in Bauchelain’s private warren and Korbal’s stitched fiends loosed in the streets, Emancipor whips the team away.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "fiends-of-nightmaria/part01"
+          }
+        },
+        {
+          "id": "fiends-of-nightmaria/pin-dollop-charge",
+          "place": "Pin Dollop charges while his legions flee",
+          "label": "Next day · Lone charge",
+          "locator": "The Fiends of Nightmaria, Part Two: THE NEXT DAY OUTSIDE FARROG",
+          "note": "Thrown from his mount to discover his whole army bolting behind him, Pin Dollop ducks beneath a volley from thirty thousand bowmen.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "fiends-of-nightmaria/part02"
+          }
+        }
+      ]
+    }
+  ]
+}

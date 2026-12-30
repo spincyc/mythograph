@@ -1,0 +1,103 @@
+{
+  "title": "Toll the Hounds",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 24"
+  ],
+  "routes": [
+    {
+      "name": "Toll the Hounds",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Darujhistan and Black Coral",
+      "note": "Traveller’s hunt for Hood, Murillio’s death, the twin slaying of Death and Anomander Rake, and Mother Dark’s return reshape the cosmos.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Traveller declares his intention to kill Hood",
+        "Gorlas kills Murillio",
+        "Rake beheads Hood with Dragnipur",
+        "Dassem forces Dragnipur into Rake",
+        "Mother Dark stands revealed"
+      ],
+      "visits": [
+        {
+          "id": "toll-the-hounds/traveller-vow",
+          "place": "Traveller declares his intention to kill Hood",
+          "label": "Road to Darujhistan · Vow",
+          "locator": "Toll the Hounds, Ch. 6",
+          "note": "Spurred on by bickering Shadowthrone and Cotillion while Pallid and Lock prowl near, Traveller declares he means to kill Hood himself.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "toll-the-hounds/ch06"
+          }
+        },
+        {
+          "id": "toll-the-hounds/murillio-duel",
+          "place": "Gorlas kills Murillio",
+          "label": "Estate · Fatal duel",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Lunging first to end the bout on behalf of young Harllo, ageing duellist Murillio slips past his guard and falls to Gorlas Vidikas’s blade.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "toll-the-hounds/ch17"
+          }
+        },
+        {
+          "id": "toll-the-hounds/rake-beheads-hood",
+          "place": "Rake beheads Hood with Dragnipur",
+          "label": "Darujhistan · Death enters blade",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Before incarnate Hood can finish saying he has reconsidered their bargain, Anomander Rake severs his head with Dragnipur.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "toll-the-hounds/ch21"
+          }
+        },
+        {
+          "id": "toll-the-hounds/dassem-rake",
+          "place": "Dassem forces Dragnipur into Rake",
+          "label": "Gadrobi gate · Convergence",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Under Samar Dev’s horrified gaze, Dassem Ultor’s strike locks at right angles and drives Dragnipur’s inner edge straight back into Rake’s skull.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "toll-the-hounds/ch23"
+          }
+        },
+        {
+          "id": "toll-the-hounds/mother-dark-returns",
+          "place": "Mother Dark stands revealed",
+          "label": "Black Coral · Homecoming",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Rising in splendour from Aranatha’s form above the shrinking Dying God, Mother Dark speaks her forgiveness directly to Nimander.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "toll-the-hounds/ch24"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,97 +1,545 @@
 {
   "settlements": {
-    "Majesty Hill": { "at": [928, 372], "offset": [0, -24], "major": true, "kind": "capital" },
-    "Baruk’s Estate": { "at": [934, 280], "offset": [0, 32], "major": true, "kind": "fortress" },
-    "Despot’s Barbican": { "at": [858, 376], "offset": [0, 24], "kind": "fortress" },
-    "D’Arle Estate": { "at": [1012, 414], "offset": [0, -20], "minZoom": 1.2, "kind": "landmark" },
-    "K’rul’s Belfry": { "at": [1030, 472], "offset": [-14, -18], "major": true, "kind": "temple" },
-    "High Gallows Hill": { "at": [862, 464], "offset": [12, 4], "minZoom": 1.5, "kind": "landmark" },
-    "Nom Manor": { "at": [856, 528], "offset": [0, -24], "minZoom": 1.2, "kind": "fortress" },
-    "Simtal Estate": { "at": [915, 562], "offset": [12, -12], "major": true, "kind": "fortress" },
-    "Finnest House": { "at": [992, 616], "offset": [0, -24], "major": true, "kind": "temple" },
-    "Vidikas Estate": { "at": [866, 648], "offset": [0, 28], "kind": "landmark" },
-    "Hinter’s Tower": { "at": [994, 692], "offset": [-18, 12], "kind": "ruin" },
-    "Worry Gate": { "at": [1086, 476], "offset": [0, 24], "kind": "fortress" },
-    "Phoenix Inn": { "at": [592, 536], "offset": [12, -12], "major": true, "kind": "landmark" },
-    "Temple of Shadow": { "at": [516, 532], "offset": [0, -26], "kind": "temple" },
-    "Temple of Burn": { "at": [524, 668], "offset": [0, -26], "kind": "temple" },
-    "Daru High Market": { "at": [604, 662], "offset": [12, 12], "kind": "city" },
-    "The Round": { "at": [744, 608], "offset": [12, -12], "kind": "landmark" },
-    "Cutter Road Gate": { "at": [598, 774], "offset": [12, 12], "kind": "fortress" },
-    "Lakefront Quays": { "at": [620, 198], "offset": [0, -34], "major": true, "kind": "port" },
-    "Quip’s Bar": { "at": [562, 412], "offset": [-12, -10], "kind": "landmark" },
-    "Salt Walk": { "at": [656, 398], "offset": [10, -10], "minZoom": 1.5, "kind": "landmark" },
-    "Spice Quarter": { "at": [718, 294], "offset": [-12, -12], "kind": "city" },
-    "Borthen Park": { "at": [758, 366], "offset": [-12, 12], "minZoom": 1.5, "kind": "landmark" },
-    "Gadrobi Harbor": { "at": [348, 224], "offset": [-16, -34], "major": true, "kind": "port" },
-    "Lowstone Pier": { "at": [352, 166], "offset": [0, -18], "minZoom": 1.2, "kind": "port" },
-    "The Mole": { "at": [462, 174], "offset": [-28, -22], "kind": "port" },
-    "Blue Ball Tavern": { "at": [362, 394], "offset": [12, -18], "kind": "landmark" },
-    "Eldra Iron Mongers": { "at": [294, 412], "offset": [12, 24], "kind": "fortress" },
-    "Gadrobi Crossroads": { "at": [388, 476], "offset": [12, -12], "major": true, "kind": "battlefield" },
-    "Two-Ox Gate": { "at": [244, 505], "offset": [-14, -16], "major": true, "kind": "fortress" },
-    "Barathol’s Forge": { "at": [366, 594], "offset": [12, 10], "kind": "landmark" },
-    "Marsh Gate": { "at": [354, 768], "offset": [-12, 12], "kind": "fortress" },
-    "Great Barrow of Anomander Rake": { "at": [94, 344], "offset": [0, -28], "kind": "landmark" },
-    "Maiten Shanty Town": { "at": [152, 542], "offset": [-12, 14], "kind": "city" },
-    "Eldra Iron Mines Road": { "at": [74, 654], "offset": [12, 14], "kind": "landmark" },
-    "Worrytown": { "at": [1154, 476], "offset": [12, -12], "major": true, "kind": "city" },
-    "Jaghut Barrow": { "at": [1288, 396], "offset": [0, -24], "major": true, "kind": "ruin" },
-    "Gadrobi Ridge": { "at": [1274, 540], "offset": [12, 4], "kind": "landmark" },
-    "Four-Torch Crossroads": { "at": [1258, 728], "offset": [0, 28], "major": true, "kind": "battlefield" },
-    "Cutter Lake Road": { "at": [626, 876], "offset": [12, 4], "minZoom": 1.5, "kind": "landmark" },
-    "Lamatath Road": { "at": [828, 868], "offset": [12, -10], "kind": "landmark" }
+    "Darujhistan": { "at": [626, 488], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Darujhistan’s harbour": { "at": [636, 200], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "K’rul’s Bar": { "at": [996, 476], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Baruk’s estate": { "at": [934, 272], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Baruk’s tower": { "at": [974, 262], "offset": [0, 17], "minZoom": 1.95, "kind": "fortress" },
+    "Majesty Hill": { "at": [948, 366], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Great Hall": { "at": [942, 384], "offset": [0, 12], "minZoom": 2.2, "kind": "capital" },
+    "Finnest House": { "at": [1006, 610], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Phoenix Inn": { "at": [596, 536], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Vidikas estate": { "at": [876, 676], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Darujhistan Temple of Shadow": { "at": [498, 546], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Stonny’s duelling school": { "at": [664, 496], "offset": [12, 16], "minZoom": 1.85, "kind": "landmark" },
+    "Torvald and Tiserra’s home": { "at": [670, 694], "offset": [-12, 10], "minZoom": 1.9, "kind": "landmark" },
+    "Barathol’s row-house": { "at": [356, 594], "offset": [-12, 10], "minZoom": 1.85, "kind": "landmark" },
+    "Lake Azur": { "at": [536, 150], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Harbour of Gadrobi District": { "at": [352, 222], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Lowstone Pier": { "at": [398, 224], "offset": [0, 14], "minZoom": 1.95, "kind": "port" },
+    "Gadrobi District": { "at": [352, 354], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Lakefront": { "at": [612, 308], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Daru District": { "at": [640, 616], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Higher Estates District": { "at": [846, 452], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Simtal Estate": { "at": [918, 566], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Majesty Hall": { "at": [926, 356], "offset": [0, -11], "minZoom": 2.15, "kind": "capital" },
+    "Despot’s Barbican": { "at": [874, 368], "offset": [-10, -16], "minZoom": 2.85, "kind": "fortress" },
+    "Way of Justice": { "at": [916, 420], "offset": [0, 10], "minZoom": 2.4, "kind": "landmark" },
+    "Seguleh": { "at": [964, 352], "offset": [8, 4], "minZoom": 2.85, "kind": "fortress" },
+    "K’rul’s Belfry": { "at": [1008, 456], "offset": [8, 4], "minZoom": 2.35, "kind": "fortress" },
+    "D’Arle estate": { "at": [1020, 414], "offset": [8, 4], "minZoom": 1.95, "kind": "landmark" },
+    "Orr estate": { "at": [1022, 536], "offset": [10, 12], "minZoom": 2.05, "kind": "landmark" },
+    "Lim estate": { "at": [880, 604], "offset": [12, 6], "minZoom": 2.1, "kind": "landmark" },
+    "Hinter’s Tower": { "at": [988, 668], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "White Gold’s Round": { "at": [948, 674], "offset": [0, -18], "minZoom": 2.25, "kind": "landmark" },
+    "Lady Envy’s estate": { "at": [1054, 642], "offset": [-4, 18], "minZoom": 2.85, "kind": "landmark" },
+    "Quip’s Bar": { "at": [556, 402], "offset": [-12, -8], "minZoom": 1.85, "kind": "landmark" },
+    "Charms of Anise Street": { "at": [712, 286], "offset": [-10, -8], "minZoom": 2.1, "kind": "landmark" },
+    "Tenement at the alley mouth": { "at": [618, 458], "offset": [12, -6], "minZoom": 2, "kind": "landmark" },
+    "Cobbled street of the duel": { "at": [718, 616], "offset": [-12, -16], "minZoom": 1.85, "kind": "battlefield" },
+    "Warden Barracks": { "at": [442, 624], "offset": [-12, 8], "minZoom": 1.95, "kind": "fortress" },
+    "The gaol holding Antsy": { "at": [468, 678], "offset": [-12, 10], "minZoom": 2.15, "kind": "ruin" },
+    "Barathol’s smithy in Darujhistan": { "at": [398, 558], "offset": [-14, -10], "minZoom": 2.05, "kind": "landmark" },
+    "Temple of Burn in Darujhistan": { "at": [520, 668], "offset": [0, -14], "minZoom": 1.95, "kind": "temple" },
+    "Two-Ox Gate": { "at": [240, 504], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Marsh Gate": { "at": [364, 774], "offset": [-12, 14], "minZoom": 1.9, "kind": "fortress" },
+    "Cutter Gate": { "at": [608, 782], "offset": [14, 22], "minZoom": 2.15, "kind": "fortress" },
+    "East Gate by Worrytown": { "at": [1104, 476], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Estates Gate": { "at": [812, 368], "offset": [-14, 14], "minZoom": 1.95, "kind": "fortress" },
+    "Sickle Gate": { "at": [812, 574], "offset": [-12, -8], "minZoom": 2, "kind": "fortress" },
+    "The gas caverns": { "at": [736, 722], "offset": [-14, 12], "minZoom": 2.15, "kind": "fortress" },
+    "Daru High Market": { "at": [612, 672], "offset": [10, 4], "minZoom": 1.95, "kind": "landmark" },
+    "Maiten": { "at": [148, 540], "offset": [-12, 10], "minZoom": 1.85, "kind": "town" },
+    "Maiten River": { "at": [184, 514], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Eldra Iron Mongers": { "at": [206, 384], "offset": [-12, -8], "minZoom": 1.95, "kind": "fortress" },
+    "Worrytown": { "at": [1188, 480], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Gadrobi Hills": { "at": [1274, 354], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Jaghut barrow": { "at": [1288, 406], "offset": [12, 6], "minZoom": 16, "kind": "illustrated" },
+    "Pauper pits outside Darujhistan": { "at": [474, 838], "offset": [12, 8], "minZoom": 2, "kind": "ruin" },
+    "Cutter Lake Road": { "at": [618, 876], "offset": [12, 6], "minZoom": 1.95, "kind": "landmark" }
   },
-  "details": {
-    "Mole’s Reef": { "at": [518, 136], "minZoom": 1.6, "kind": "landmark", "offset": [10, -8] },
-    "Maiten River Bridge": { "at": [192, 514], "minZoom": 1.7, "kind": "bridge", "offset": [-10, -10] },
-    "Five Trade Streets": { "at": [446, 350], "minZoom": 1.8, "kind": "landmark", "offset": [8, -8] },
-    "Low Gallows": { "at": [354, 628], "minZoom": 1.8, "kind": "landmark", "offset": [10, -8] },
-    "Charms of Anise Street": { "at": [704, 274], "minZoom": 1.9, "kind": "landmark", "offset": [-10, -8] },
-    "Estates Gate": { "at": [802, 376], "minZoom": 1.8, "kind": "fort", "offset": [-10, -10] },
-    "Clove Gate": { "at": [800, 492], "minZoom": 1.8, "kind": "fort", "offset": [-10, -8] },
-    "Sickle Gate": { "at": [802, 566], "minZoom": 1.7, "kind": "fort", "offset": [-10, -8] },
-    "Osserc’s Gate": { "at": [806, 654], "minZoom": 1.8, "kind": "fort", "offset": [-10, -8] },
-    "Raven Gate": { "at": [768, 762], "minZoom": 1.7, "kind": "fort", "offset": [10, 10] },
-    "Foss Gate": { "at": [944, 738], "minZoom": 1.7, "kind": "fort", "offset": [10, 10] },
-    "Urs Gate": { "at": [1024, 274], "minZoom": 1.7, "kind": "fort", "offset": [10, -8] },
-    "Despot’s Park": { "at": [928, 332], "minZoom": 1.9, "kind": "landmark", "offset": [10, -8] },
-    "Great Hall": { "at": [956, 372], "minZoom": 2, "kind": "landmark", "offset": [10, 8] },
-    "Orr Estate": { "at": [1012, 524], "minZoom": 1.9, "kind": "landmark", "offset": [10, -8] },
-    "South Worrytown": { "at": [1142, 608], "minZoom": 1.6, "kind": "village", "offset": [10, 8] },
-    "Pauper Pits": { "at": [472, 814], "minZoom": 1.6, "kind": "ruin", "offset": [10, 10] },
-    "Chains Temple": { "at": [528, 604], "minZoom": 2, "kind": "landmark", "offset": [-10, -8] },
-    "Gajjet’s Bar": { "at": [678, 534], "minZoom": 2, "kind": "landmark", "offset": [10, -8] },
-    "Twisty Alley": { "at": [696, 656], "minZoom": 2.1, "kind": "landmark", "offset": [10, 8] },
-    "Morul’s Street of Jewels": { "at": [696, 566], "minZoom": 1.9, "kind": "landmark", "offset": [0, -10] },
-    "Trallit’s Walk": { "at": [574, 608], "minZoom": 2, "kind": "landmark", "offset": [10, 4] },
-    "Brownrun Flats": { "at": [154, 294], "minZoom": 1.8, "kind": "landmark", "offset": [-10, 8] },
-    "Foss Road": { "at": [1014, 856], "minZoom": 1.7, "kind": "landmark", "offset": [10, 4] }
-  },
+  "details": {},
   "titles": {
-    "Lake Azur": { "at": [614, 72], "angle": 0, "size": 24, "kind": "sea" },
-    "Brownrun Bay": { "at": [204, 234], "angle": 0, "size": 12, "kind": "sea" },
-    "Maiten River": { "at": [152, 774], "angle": -84, "size": 12, "kind": "river" },
-    "Gadrobi Brook": { "at": [1132, 864], "angle": -75, "size": 11.5, "kind": "river" },
-    "Gadrobi District": { "at": [362, 278], "angle": 0, "size": 12, "kind": "region" },
-    "Marsh District": { "at": [374, 704], "angle": 0, "size": 11.5, "kind": "region" },
-    "Lakefront District": { "at": [604, 294], "angle": 0, "size": 12.5, "kind": "region" },
-    "Daru District": { "at": [648, 594], "angle": 0, "size": 13.5, "kind": "region" },
-    "Higher Estates": { "at": [948, 492], "angle": 0, "size": 13, "kind": "region" },
-    "Gadrobi Hills": { "at": [1290, 306], "angle": -10, "size": 16, "kind": "range" },
-    "Dwelling Plain": { "at": [480, 888], "angle": 0, "size": 16, "kind": "plain" },
-    "To Rhivi Plain & Pale": { "at": [1282, 464], "angle": -8, "size": 10.5, "kind": "plain" },
-    "To Lamatath & Black Coral": { "at": [754, 918], "angle": 0, "size": 10.5, "kind": "plain" }
+    "Darujhistan’s harbour": { "at": [640, 140], "size": 15.5, "kind": "plain" },
+    "K’rul’s Bar": { "at": [964, 514], "size": 15.5, "kind": "plain" },
+    "Baruk’s estate": { "at": [920, 218], "size": 15.5, "kind": "plain" },
+    "Majesty Hill": { "at": [948, 312], "size": 16, "kind": "polity" },
+    "Finnest House": { "at": [1038, 584], "size": 15.5, "kind": "plain" },
+    "Phoenix Inn": { "at": [552, 574], "size": 16, "kind": "plain" },
+    "Vidikas estate": { "at": [876, 718], "size": 15.5, "kind": "plain" },
+    "Darujhistan Temple of Shadow": { "at": [488, 514], "size": 15, "kind": "plain", "wrap": 18 },
+    "Harbour of Gadrobi District": { "at": [426, 152], "size": 15, "kind": "plain", "wrap": 16 },
+    "Gadrobi District": { "at": [298, 348], "size": 16.5, "kind": "region", "wrap": 10 },
+    "Lakefront": { "at": [544, 294], "size": 16.5, "kind": "region" },
+    "Daru District": { "at": [656, 628], "size": 16.5, "kind": "region", "wrap": 10 },
+    "Higher Estates District": { "at": [926, 452], "size": 16.5, "kind": "region", "wrap": 14 },
+    "Simtal Estate": { "at": [900, 538], "size": 15.5, "kind": "plain" },
+    "Hinter’s Tower": { "at": [994, 706], "size": 15, "kind": "plain" },
+    "Two-Ox Gate": { "at": [314, 486], "size": 15.5, "kind": "plain" },
+    "East Gate by Worrytown": { "at": [1152, 432], "size": 15, "kind": "plain", "wrap": 14 },
+    "Worrytown": { "at": [1214, 516], "size": 16, "kind": "polity" },
+    "Jaghut barrow": { "at": [1288, 440], "size": 15, "kind": "plain" },
+    "Lake Azur": { "at": [724, 82], "size": 23, "kind": "sea" },
+    "Brownrun Bay": { "at": [164, 198], "size": 15, "kind": "sea" },
+    "Maiten River": { "at": [142, 728], "size": 15.5, "kind": "river", "along": [[134,832], [142,764], [154,692], [164,628]] },
+    "Gadrobi Hills": { "at": [1274, 322], "size": 17, "kind": "range", "angle": -8 },
+    "Dwelling Plain": { "at": [834, 864], "size": 16.5, "kind": "plain" },
+    "Darujhistan": { "at": [198, 62], "size": 23, "kind": "polity" },
+    "The City of Blue Fire": { "at": [198, 92], "size": 15.5, "kind": "plain" },
+    "Four rising tiers · Lake Azur": { "at": [198, 120], "size": 15, "kind": "plain" },
+    "Civic survey key": { "at": [1240, 47], "size": 15.5, "kind": "polity" },
+    "Outer and tier walls": { "at": [1258, 69], "size": 15, "kind": "plain" },
+    "Tiered scarp and stairs": { "at": [1258, 90], "size": 15, "kind": "plain" },
+    "Majesty Hall and estates": { "at": [1258, 111], "size": 15, "kind": "plain" },
+    "Parks and Azath grounds": { "at": [1258, 133], "size": 15, "kind": "plain" },
+    "Estimated city blocks": { "at": [1258, 155], "size": 15, "kind": "plain" }
   },
+  "within": {},
   "regions": {
-    "Whole City & Environs": [20, 16, 1360, 928],
-    "Higher Estates & Majesty Hill": [785, 210, 340, 540],
-    "Phoenix Inn & Daru District": [465, 420, 365, 370],
-    "Lakefront Quays & Spice Quarter": [450, 140, 410, 310],
-    "Gadrobi Harbor & Crossroads": [190, 150, 320, 480],
-    "Finnest House & Simtal Garden": [810, 500, 290, 250],
-    "Gadrobi Hills & Worrytown": [990, 240, 390, 560],
-    "Maiten & Rake’s Barrow": [20, 210, 310, 550]
+    "Whole city and environs": [20, 16, 1360, 928],
+    "Higher Estates and Majesty Hill": [790, 210, 345, 555],
+    "Daru District and Phoenix Inn": [455, 420, 385, 375],
+    "Lakefront and Darujhistan harbour": [300, 135, 520, 305],
+    "Gadrobi District and Maiten": [60, 200, 440, 590],
+    "Worrytown and Gadrobi Hills": [1030, 220, 350, 560]
   },
-  "within": { "Finnest House": "Simtal Estate" }
+  "ids": {
+    "Darujhistan": "darujhistan",
+    "Darujhistan’s harbour": "darujhistans-harbour",
+    "K’rul’s Bar": "kruls-bar",
+    "Baruk’s estate": "baruks-estate",
+    "Baruk’s tower": "baruks-tower",
+    "Majesty Hill": "majesty-hill",
+    "Finnest House": "finnest-house",
+    "Phoenix Inn": "phoenix-inn",
+    "Vidikas estate": "vidikas-estate",
+    "Darujhistan Temple of Shadow": "darujhistan-temple-of-shadow",
+    "Stonny’s duelling school": "duelling-school",
+    "Torvald and Tiserra’s home": "torvalds-home",
+    "Barathol’s row-house": "barathols-row-house",
+    "Great Hall": "great-hall-of-darujhistan",
+    "Lake Azur": "lake-azur",
+    "Harbour of Gadrobi District": "harbor",
+    "Lowstone Pier": "quayside",
+    "Gadrobi District": "gadrobi-district",
+    "Lakefront": "lakefront",
+    "Daru District": "daru-district",
+    "Higher Estates District": "estate-district-of-darujhistan",
+    "Simtal Estate": "simtal-estate",
+    "Majesty Hall": "majesty-hall",
+    "Despot’s Barbican": "despots-barbican",
+    "Way of Justice": "way-of-justice",
+    "Seguleh": "seguleh-quarters",
+    "K’rul’s Belfry": "kruls-belfry",
+    "D’Arle estate": "darle-estate",
+    "Orr estate": "orr-estate",
+    "Lim estate": "lim-estate",
+    "Hinter’s Tower": "hinters-tower",
+    "White Gold’s Round": "white-golds-round",
+    "Lady Envy’s estate": "estate-near-hinters-tower",
+    "Quip’s Bar": "quips-bar",
+    "Charms of Anise Street": "charms-of-anise-street",
+    "Tenement at the alley mouth": "mallets-tenement",
+    "Cobbled street of the duel": "cobbled-street-of-the-white-hounds",
+    "Warden Barracks": "warden-barracks",
+    "The gaol holding Antsy": "gaol-holding-antsy",
+    "Barathol’s smithy in Darujhistan": "barathols-smithy-2",
+    "Temple of Burn in Darujhistan": "darujhistan-temple-of-burn",
+    "Two-Ox Gate": "two-ox-gate",
+    "Marsh Gate": "marsh-gate",
+    "Cutter Gate": "cutter-gate",
+    "East Gate by Worrytown": "gate-by-worrytown",
+    "Estates Gate": "estates-gate",
+    "Sickle Gate": "sickle-gate",
+    "The gas caverns": "gas-caverns",
+    "Daru High Market": "daru-high-market",
+    "Maiten": "maiten",
+    "Maiten River": "maiten-river",
+    "Eldra Iron Mongers": "eldra-iron-mongers-2",
+    "Worrytown": "worrytown",
+    "Gadrobi Hills": "gadrobi-hills",
+    "Jaghut barrow": "jaghut-barrow",
+    "Pauper pits outside Darujhistan": "pauper-pits",
+    "Cutter Lake Road": "cutter-lake-road",
+    "Brownrun Bay": "brownrun-bay"
+  },
+  "told": {
+    "Darujhistan’s harbour": "toll-the-hounds/ch07",
+    "K’rul’s Bar": "gardens-of-the-moon/ch05",
+    "Baruk’s estate": "gardens-of-the-moon/ch06",
+    "Majesty Hill": "gardens-of-the-moon/ch05",
+    "Finnest House": "gardens-of-the-moon/ch22",
+    "Phoenix Inn": "gardens-of-the-moon/dramatis-personae",
+    "Vidikas estate": "toll-the-hounds/ch01",
+    "Darujhistan Temple of Shadow": "toll-the-hounds/ch03",
+    "Harbour of Gadrobi District": "gardens-of-the-moon/ch06",
+    "Gadrobi District": "gardens-of-the-moon/ch05",
+    "Lakefront": "gardens-of-the-moon/ch06",
+    "Daru District": "gardens-of-the-moon/ch05",
+    "Higher Estates District": "gardens-of-the-moon/ch05",
+    "Simtal Estate": "gardens-of-the-moon/dramatis-personae",
+    "Hinter’s Tower": "gardens-of-the-moon/ch07",
+    "Two-Ox Gate": "gardens-of-the-moon/ch05",
+    "East Gate by Worrytown": "gardens-of-the-moon/ch07",
+    "Worrytown": "gardens-of-the-moon/ch07",
+    "Jaghut barrow": "gardens-of-the-moon/ch10",
+    "Lake Azur": "gardens-of-the-moon/ch03",
+    "Brownrun Bay": "toll-the-hounds/ch03",
+    "Maiten River": "gardens-of-the-moon/ch05",
+    "Gadrobi Hills": "gardens-of-the-moon/ch07",
+    "Dwelling Plain": "gardens-of-the-moon/ch06",
+    "Darujhistan": "gardens-of-the-moon/dramatis-personae"
+  },
+  "about": {
+    "Darujhistan": {
+      "note": "Darujhistan, largest of the Free Cities, stands on the south shore of Lake Azur.",
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/dramatis-personae", "through": "gardens-of-the-moon/glossary" },
+      "holds": [
+        "Darujhistan’s harbour",
+        "K’rul’s Bar",
+        "Baruk’s estate",
+        "Baruk’s tower",
+        "Majesty Hill",
+        "Finnest House",
+        "Phoenix Inn",
+        "Vidikas estate",
+        "Darujhistan Temple of Shadow",
+        "Stonny’s duelling school",
+        "Torvald and Tiserra’s home",
+        "Barathol’s row-house",
+        "Great Hall",
+        "Harbour of Gadrobi District",
+        "Lowstone Pier",
+        "Gadrobi District",
+        "Lakefront",
+        "Daru District",
+        "Higher Estates District",
+        "Simtal Estate",
+        "Majesty Hall",
+        "Despot’s Barbican",
+        "Way of Justice",
+        "Seguleh",
+        "K’rul’s Belfry",
+        "D’Arle estate",
+        "Orr estate",
+        "Lim estate",
+        "Hinter’s Tower",
+        "White Gold’s Round",
+        "Lady Envy’s estate",
+        "Quip’s Bar",
+        "Charms of Anise Street",
+        "Tenement at the alley mouth",
+        "Cobbled street of the duel",
+        "Warden Barracks",
+        "The gaol holding Antsy",
+        "Barathol’s smithy in Darujhistan",
+        "Temple of Burn in Darujhistan",
+        "Two-Ox Gate",
+        "Marsh Gate",
+        "Cutter Gate",
+        "East Gate by Worrytown",
+        "Estates Gate",
+        "Sickle Gate",
+        "The gas caverns",
+        "Daru High Market"
+      ]
+    },
+    "Darujhistan’s harbour": {
+      "note": "A ship lies moored in Darujhistan’s harbour. A woman steps onto the dock to go looking for her sister.",
+      "locator": "Toll the Hounds, Ch. 7; Toll the Hounds, Ch. 19; Orb Sceptre Throne, Ch. 10",
+      "told": { "from": "toll-the-hounds/ch07", "through": "orb-sceptre-throne/ch10" }
+    },
+    "K’rul’s Bar": {
+      "note": "K’rul Temple faces a weed-choked court at the top of the avenue. Retired Bridgeburners become partners in K’rul’s Bar in the former temple.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Glossary; Toll the Hounds, Dramatis Personae; Toll the Hounds, Ch. 1",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "toll-the-hounds/ch01" },
+      "holds": ["K’rul’s Belfry"]
+    },
+    "Baruk’s estate": {
+      "note": "Notes for Baruk arrive through an ornamental murder hole in the rear gate of his estate.",
+      "locator": "Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch06" },
+      "holds": ["Baruk’s tower"]
+    },
+    "Baruk’s tower": {
+      "note": "From his tallest tower Baruk looks out over Darujhistan’s estate district and sees a city of glowing towers in its place.",
+      "locator": "Orb Sceptre Throne, Ch. 3",
+      "told": { "from": "orb-sceptre-throne/ch03" }
+    },
+    "Majesty Hill": {
+      "note": "A narrow park surrounds the flat summit of Majesty Hill, where the Council meets.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "gardens-of-the-moon/ch06" },
+      "holds": ["Great Hall", "Majesty Hall", "Way of Justice", "Seguleh"]
+    },
+    "Finnest House": {
+      "note": "Mud and grass slide from the stone walls as the house rises from the lake. Finnest House belongs to the Azath.",
+      "locator": "Gardens of the Moon, Ch. 22; Memories of Ice, Ch. 4; Memories of Ice, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch22", "through": "memories-of-ice/ch05" }
+    },
+    "Phoenix Inn": {
+      "note": "The Phoenix Inn in Darujhistan draws regulars including Crokus, Murillio and Kruppe.",
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 5; Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/dramatis-personae", "through": "gardens-of-the-moon/ch06" }
+    },
+    "Vidikas estate": {
+      "note": "Challice and Gorlas Vidikas live behind high walls around a garden. Gorlas entertains fellow councillors in an underground chamber.",
+      "locator": "Toll the Hounds, Ch. 1; Toll the Hounds, Ch. 7; Toll the Hounds, Ch. 15",
+      "told": { "from": "toll-the-hounds/ch01", "through": "toll-the-hounds/ch15" }
+    },
+    "Darujhistan Temple of Shadow": {
+      "note": "Sordiko Qualm heads the Darujhistan Temple of Shadow. Iskaral Pust rides a mule through the altar room as spiders pour up from the drain.",
+      "locator": "Toll the Hounds, Ch. 3; Toll the Hounds, Ch. 5; Toll the Hounds, Ch. 23",
+      "told": { "from": "toll-the-hounds/ch03", "through": "toll-the-hounds/ch23" }
+    },
+    "Stonny’s duelling school": {
+      "note": "Stonny Menackis owns the duelling school in the Daru. Its students practise with wooden weapons on the training ground.",
+      "locator": "Toll the Hounds, Dramatis Personae; Toll the Hounds, Ch. 7; Toll the Hounds, Ch. 9; Toll the Hounds, Ch. 11",
+      "told": { "from": "toll-the-hounds/dramatis-personae", "through": "toll-the-hounds/ch11" }
+    },
+    "Torvald and Tiserra’s home": {
+      "note": "Torvald Nom and Tiserra share a modest house with space for her pottery workshop.",
+      "locator": "Toll the Hounds, Ch. 11; Toll the Hounds, Ch. 13; Toll the Hounds, Ch. 24",
+      "told": { "from": "toll-the-hounds/ch11", "through": "toll-the-hounds/ch24" }
+    },
+    "Barathol’s row-house": {
+      "note": "Barathol crosses a small court from the forge to reach his house on the street of the whitesmiths. Scillara and little Chaur sleep upstairs.",
+      "locator": "Orb Sceptre Throne, Ch. 1; Orb Sceptre Throne, Ch. 8; Orb Sceptre Throne, Ch. 11",
+      "told": { "from": "orb-sceptre-throne/ch01", "through": "orb-sceptre-throne/ch11" }
+    },
+    "Great Hall": {
+      "note": "The largest surviving ancient wing of Majesty Hall becomes the Legate’s throne room. Visitors pass between great metal doors into a hall of pale marble.",
+      "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 12; Orb Sceptre Throne, Ch. 13; Orb Sceptre Throne, Ch. 20",
+      "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch20" }
+    },
+    "Lake Azur": {
+      "note": "Darujhistan sits on the southern shore of Lake Azur. Rumour sends Moon’s Spawn there after the siege.",
+      "locator": "Gardens of the Moon, Ch. 3; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch03", "through": "gardens-of-the-moon/glossary" }
+    },
+    "Harbour of Gadrobi District": {
+      "note": "Four tiers of the city rise east of Gadrobi District’s harbour.",
+      "locator": "Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch06" }
+    },
+    "Lowstone Pier": {
+      "note": "Scorch sits above the busy quay while Leff speaks from below as the fishing boats arrive. Crowds watch a foreign ship approach Lowstone Pier.",
+      "locator": "Toll the Hounds, Ch. 3",
+      "told": { "from": "toll-the-hounds/ch03" }
+    },
+    "Gadrobi District": {
+      "note": "Five sloping trade streets connect Gadrobi District to Lakefront through the marsh district.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "gardens-of-the-moon/ch06" },
+      "holds": ["Barathol’s row-house", "Harbour of Gadrobi District"]
+    },
+    "Lakefront": {
+      "note": "Lakefront District lies between the trade streets and the gates into Daru District.",
+      "locator": "Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch06" }
+    },
+    "Daru District": {
+      "note": "Twelve gates connect Daru District with Lakefront. Another twelve give access to the upper city.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "gardens-of-the-moon/ch06" }
+    },
+    "Higher Estates District": {
+      "note": "The Higher Estates occupy the highest tier of Darujhistan, where nobles and sorcerers live.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Ch. 6; Gardens of the Moon, Ch. 21",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "gardens-of-the-moon/ch21" }
+    },
+    "Simtal Estate": {
+      "note": "The Simtal estate has a walled garden. Rallick strikes at Lim on Lady Simtal’s balcony.",
+      "locator": "Gardens of the Moon, Dramatis Personae; Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/dramatis-personae", "through": "gardens-of-the-moon/ch06" }
+    },
+    "Majesty Hall": {
+      "note": "The Council meets each day in Majesty Hall, the Old Palace.",
+      "locator": "Gardens of the Moon, Ch. 6; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch06", "through": "gardens-of-the-moon/glossary" },
+      "holds": ["Great Hall", "Seguleh"]
+    },
+    "Despot’s Barbican": {
+      "note": "Despot’s Barbican is a surviving gate of the old castle on Majesty Hill. Circle Breaker watches it until before dawn.",
+      "locator": "Gardens of the Moon, Ch. 6; Gardens of the Moon, Ch. 7; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch06", "through": "gardens-of-the-moon/glossary" }
+    },
+    "Way of Justice": {
+      "note": "Wardens guard the gate to the Way of Justice. The walls along the climb up Majesty Hill echo with marching feet.",
+      "locator": "Orb Sceptre Throne, Ch. 10; Orb Sceptre Throne, Ch. 12",
+      "told": { "from": "orb-sceptre-throne/ch10", "through": "orb-sceptre-throne/ch12" }
+    },
+    "Seguleh": {
+      "note": "Jan rests in rooms set aside for the Seguleh until one of the Hundredth brings him a summons.",
+      "locator": "Orb Sceptre Throne, Ch. 16; Orb Sceptre Throne, Ch. 18",
+      "told": { "from": "orb-sceptre-throne/ch16", "through": "orb-sceptre-throne/ch18" }
+    },
+    "K’rul’s Belfry": {
+      "note": "Four rose marble posts rise at the corners of the platform in K’rul’s square belfry.",
+      "locator": "Gardens of the Moon, Ch. 5; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch05", "through": "gardens-of-the-moon/glossary" }
+    },
+    "D’Arle estate": {
+      "note": "The D’Arle estate stands near the crest of Old K’rul’s Avenue.",
+      "locator": "Gardens of the Moon, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch05" }
+    },
+    "Orr estate": {
+      "note": "Four guards stand at the gate of the Orr estate after the carriage passes through.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "Lim estate": {
+      "note": "The assassins already know the Lim estate and expect little extra security now that Lim is Legate.",
+      "locator": "Orb Sceptre Throne, Ch. 7",
+      "told": { "from": "orb-sceptre-throne/ch07" }
+    },
+    "Hinter’s Tower": {
+      "note": "Goldsmiths rely on the fear of Hinter’s Tower to discourage thieves from approaching through the ruins.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "White Gold’s Round": {
+      "note": "Goldsmiths’ shops face White Gold’s Round, the circular street around Hinter’s Tower.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "Lady Envy’s estate": {
+      "note": "Sordiko Qualm brings Iskaral Pust to the gates of an estate near Hinter’s Tower. Spite later attacks her sister’s estate with sorcery.",
+      "locator": "Toll the Hounds, Ch. 13; Toll the Hounds, Ch. 21; Toll the Hounds, Epilogue",
+      "told": { "from": "toll-the-hounds/ch13", "through": "toll-the-hounds/epilogue" }
+    },
+    "Quip’s Bar": {
+      "note": "Quip’s Bar leans against the Second Tier Wall on the Lakefront side. Sailors and fishers frequent it. Buke recalls Gruntle drinking here for days during the murders in the Gadrobi District.",
+      "locator": "Gardens of the Moon, Ch. 11; Memories of Ice, Ch. 4",
+      "told": { "from": "gardens-of-the-moon/ch11", "through": "memories-of-ice/ch04" }
+    },
+    "Charms of Anise Street": {
+      "note": "A solitary man walks down Charms of Anise Street with the Lakefront below him.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "Tenement at the alley mouth": {
+      "note": "Crokus runs up the tenement steps past an old woman and finds children crowding the stairs.",
+      "locator": "Gardens of the Moon, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch05" }
+    },
+    "Cobbled street of the duel": {
+      "note": "Rake faces Traveller on a cobbled street. The Seguleh Second takes the lance from Cutter and charges the white Hounds there.",
+      "locator": "Toll the Hounds, Ch. 23; Toll the Hounds, Ch. 24",
+      "told": { "from": "toll-the-hounds/ch23", "through": "toll-the-hounds/ch24" }
+    },
+    "Warden Barracks": {
+      "note": "Blend and her companions arrive to visit Barathol. Antsy gets arrested at the Warden Barracks after joking about a jailbreak.",
+      "locator": "Toll the Hounds, Ch. 19",
+      "told": { "from": "toll-the-hounds/ch19" }
+    },
+    "The gaol holding Antsy": {
+      "note": "The gaol holding Antsy and Barathol collapses as Hounds fight in the cells. Barathol calls for help when Antsy climbs from the rubble.",
+      "locator": "Toll the Hounds, Ch. 17; Toll the Hounds, Ch. 21; Toll the Hounds, Ch. 23",
+      "told": { "from": "toll-the-hounds/ch17", "through": "toll-the-hounds/ch23" }
+    },
+    "Barathol’s smithy in Darujhistan": {
+      "note": "Barathol sets up a smithy in a disused bakery with gas-fired ovens. The City Guard closes the shop when it arrests him.",
+      "locator": "Toll the Hounds, Ch. 11; Toll the Hounds, Ch. 17",
+      "told": { "from": "toll-the-hounds/ch11", "through": "toll-the-hounds/ch17" }
+    },
+    "Temple of Burn in Darujhistan": {
+      "note": "Mappo finds graffiti on the limestone walls of the Temple of Burn. A smoking fissure opens where he expects the altar.",
+      "locator": "Toll the Hounds, Ch. 5; Toll the Hounds, Ch. 7",
+      "told": { "from": "toll-the-hounds/ch05", "through": "toll-the-hounds/ch07" }
+    },
+    "Two-Ox Gate": {
+      "note": "A dream takes the traveller out of Darujhistan through Two-Ox Gate at sunset.",
+      "locator": "Gardens of the Moon, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch05" }
+    },
+    "Marsh Gate": {
+      "note": "Kruppe leaves the city through Marsh Gate in his dream.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "Cutter Gate": {
+      "note": "Cutter Gate is among the entrances Iskaral Pust considers while trying to recall Shadowthrone’s message.",
+      "locator": "Toll the Hounds, Ch. 19",
+      "told": { "from": "toll-the-hounds/ch19" }
+    },
+    "East Gate by Worrytown": {
+      "note": "The East Gate leads to Worrytown. Sorry leaves by Jammit’s Gate and the assassin anticipates an ambush at Worry Gate.",
+      "locator": "Gardens of the Moon, Ch. 7; Gardens of the Moon, Ch. 14; Gardens of the Moon, Ch. 17",
+      "told": { "from": "gardens-of-the-moon/ch07", "through": "gardens-of-the-moon/ch17" }
+    },
+    "Estates Gate": {
+      "note": "Gruntle takes the ramp down into Lakefront after passing through Estates Gate south of Borthen Park.",
+      "locator": "Toll the Hounds, Ch. 3",
+      "told": { "from": "toll-the-hounds/ch03" }
+    },
+    "Sickle Gate": {
+      "note": "Rallick passes the guards at Sickle Gate at the end of Morul’s Street of Jewels.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "The gas caverns": {
+      "note": "The Grayfaces tend the works that draw gas from caverns below the city and feed the street lights.",
+      "locator": "Gardens of the Moon, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch05" }
+    },
+    "Daru High Market": {
+      "note": "Snell thinks of a man at the Daru High Market who pays for children on behalf of wealthy buyers.",
+      "locator": "Toll the Hounds, Ch. 17",
+      "told": { "from": "toll-the-hounds/ch17" }
+    },
+    "Maiten": {
+      "note": "Maiten sprawls west of Darujhistan, where the road from Two-Ox Gate runs through shanties within smelling distance of Brownrun Bay.",
+      "locator": "Toll the Hounds, Ch. 7; Toll the Hounds, Ch. 9; Orb Sceptre Throne, Ch. 3",
+      "told": { "from": "toll-the-hounds/ch07", "through": "orb-sceptre-throne/ch03" }
+    },
+    "Maiten River": {
+      "note": "The dream road from Darujhistan crosses the Maiten River before the Gadrobi camps.",
+      "locator": "Gardens of the Moon, Ch. 5",
+      "told": { "from": "gardens-of-the-moon/ch05" }
+    },
+    "Eldra Iron Mongers": {
+      "note": "The walled Eldra Iron Mongers complex north of Two-Ox Gate houses three sets of forges. Waste drains from the foundry into the Maiten River.",
+      "locator": "Toll the Hounds, Ch. 3; Toll the Hounds, Ch. 21",
+      "told": { "from": "toll-the-hounds/ch03", "through": "toll-the-hounds/ch21" }
+    },
+    "Worrytown": {
+      "note": "Worrytown is a cluster of dilapidated buildings just outside the eastern wall of Darujhistan.",
+      "locator": "Gardens of the Moon, Ch. 7; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch07", "through": "gardens-of-the-moon/glossary" }
+    },
+    "Gadrobi Hills": {
+      "note": "Refugees from Pale cross the Gadrobi Hills east of Darujhistan.",
+      "locator": "Gardens of the Moon, Ch. 7; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch07", "through": "gardens-of-the-moon/glossary" },
+      "holds": ["Jaghut barrow"]
+    },
+    "Jaghut barrow": {
+      "note": "A Jaghut Tyrant lies imprisoned under a barrow in the Gadrobi Hills east of Darujhistan.",
+      "locator": "Gardens of the Moon, Ch. 10; Gardens of the Moon, Ch. 11; Gardens of the Moon, Ch. 12",
+      "told": { "from": "gardens-of-the-moon/ch10", "through": "gardens-of-the-moon/ch12" }
+    },
+    "Pauper pits outside Darujhistan": {
+      "note": "Murillio searches the pauper pits outside the southern wall of Darujhistan for any sign of Harllo among the unclaimed dead.",
+      "locator": "Toll the Hounds, Ch. 15",
+      "told": { "from": "toll-the-hounds/ch15" }
+    },
+    "Cutter Lake Road": {
+      "note": "Kruppe turns left from South Road onto Cutter Lake Road in his dream.",
+      "locator": "Gardens of the Moon, Ch. 7",
+      "told": { "from": "gardens-of-the-moon/ch07" }
+    },
+    "Brownrun Bay": {
+      "note": "Discharge from the Eldra ironworks stains Brownrun Bay and spreads into Lake Azure. Snell smells the bay as he runs through Maiten.",
+      "locator": "Toll the Hounds, Ch. 3; Toll the Hounds, Ch. 9",
+      "told": { "from": "toll-the-hounds/ch03", "through": "toll-the-hounds/ch09" }
+    },
+    "Dwelling Plain": {
+      "note": "Crone flies over the grass of the Dwelling Plain toward Darujhistan.",
+      "locator": "Gardens of the Moon, Ch. 6",
+      "told": { "from": "gardens-of-the-moon/ch06" }
+    }
+  }
 }

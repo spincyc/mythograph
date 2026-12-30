@@ -1,25 +1,192 @@
 {
   "chart": "land",
+  "climate": "north",
   "allEstimated": true,
+  "symbolScale": 0.72,
+  "forestDensity": 0.78,
+  "compass": [1288, 844],
+  "note": "Reference realm map of ancient Kurald Galain in the Elder epoch before the Sundering, placing Kharkanas Citadel between Dracons Hold, Tulla Hold, Neret Sorr, Yedan Monastery, Deniers’ forest, and Omtose Phellack with toggleable civil-war faction overlays. Relative distances outside named marches are estimated.",
   "sources": [
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1–3",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 4–6",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 7–9",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 10–12",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 13–15",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 16–18",
-    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 19–20",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 1–3",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4–6",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 7–10",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 11–14",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 15–18",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 19–22",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23–26"
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), PRELUDE",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 2",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 9",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 6",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 18",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 10",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 12",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 3",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 20",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 1",
+    "Steven Erikson, Forge of Darkness (Tor, 2012), Ch. 5",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 26",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 24",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 25",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 3",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 18",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 7",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 8",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 6",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 14",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 2"
   ],
-  "note": "Central holds along Dorssan Ryl keep the regional bearings of the printed Kharkanas map, with Hust Hold beside Old Forest north-west of Kharkanas and the iron mines and Hust Legion south. Western Jaghut lands and the north-eastern Sea of Vitr shore are placed schematically from compass bearings and riding times in Forge of Darkness and Fall of Light.",
-  "compass": [1286, 848],
-  "cartouche": [452, 796],
-  "symbolScale": 0.9,
-  "scale": { "label": "Estimated bearings only", "width": 132 }
+  "structures": [
+    {
+      "kind": "facet",
+      "tint": "#f5ebd2",
+      "points": [
+        [902,636.4], [904.6,639.7], [908.8,639.2], [908.3,643.4], [911.6,646], [908.3,648.6], [908.8,652.8],
+        [904.6,652.3], [902,655.6], [899.4,652.3], [895.2,652.8], [895.7,648.6], [892.4,646], [895.7,643.4],
+        [895.2,639.2], [899.4,639.7]
+      ]
+    },
+    {
+      "kind": "facet",
+      "tint": "#b07d34",
+      "points": [
+        [907.4,646], [906.7,648.7], [904.7,650.7], [902,651.4], [899.3,650.7], [897.3,648.7], [896.6,646],
+        [897.3,643.3], [899.3,641.3], [902,640.6], [904.7,641.3], [906.7,643.3]
+      ]
+    },
+    {
+      "kind": "facet",
+      "tint": "#2f251c",
+      "points": [
+        [904.4,646], [903.9,647.4], [902.7,648.3], [901.3,648.3], [900.1,647.4], [899.6,646], [900.1,644.6],
+        [901.3,643.7], [902.7,643.7], [903.9,644.6]
+      ]
+    },
+    { "points": [[116,801], [432,801], [432,929], [116,929]], "kind": "shade" },
+    { "points": [[112,796], [428,796], [428,924], [112,924]], "kind": "facet", "tint": "#f3e6c6" },
+    {
+      "points": [
+        [112,796.8], [427.8,796.6], [427.7,923.3], [112.2,923.5], [112.8,796], [111.3,796], [111.8,924.5],
+        [428.3,924.7], [428.2,795.4], [112,795.3]
+      ],
+      "kind": "pen"
+    },
+    {
+      "points": [
+        [116.5,800.8], [423.4,800.7], [423.4,919.2], [116.6,919.3], [116.8,800.5], [116.2,800.5], [116.4,919.7],
+        [423.6,919.8], [423.6,800.3], [116.5,800.2]
+      ],
+      "kind": "pen"
+    },
+    { "points": [[112,790], [118,796], [112,802], [106,796]], "kind": "facet", "tint": "#b58a3c" },
+    { "points": [[428,790], [434,796], [428,802], [422,796]], "kind": "facet", "tint": "#b58a3c" },
+    { "points": [[112,918], [118,924], [112,930], [106,924]], "kind": "facet", "tint": "#b58a3c" },
+    { "points": [[428,918], [434,924], [428,930], [422,924]], "kind": "facet", "tint": "#b58a3c" }
+  ],
+  "overlays": [
+    {
+      "id": "civil-war-fronts",
+      "label": "Kharkanas civil war & Legion fronts",
+      "note": "Major fronts of the Tiste civil war: Urusander’s Legion advancing west from Neret Sorr to the Valley of Tarns and Kharkanas, the reformed Hust Legion southern front, and Shake monastic watches.",
+      "defaultOn": false,
+      "kind": "front",
+      "color": "#8f3428",
+      "polygons": [
+        {
+          "points": [[1124,412], [1202,404], [1274,434], [1280,510], [1224,548], [1152,538], [1114,482]],
+          "opacity": 0.11,
+          "hatch": "diag",
+          "smooth": true
+        },
+        {
+          "points": [[736,444], [836,442], [906,514], [960,602], [954,686], [874,698], [780,644], [734,554]],
+          "fill": "#3a4d6b",
+          "stroke": "#3a4d6b",
+          "opacity": 0.09,
+          "hatch": "dots",
+          "smooth": true,
+          "label": "Citadel defense"
+        }
+      ],
+      "lines": [
+        {
+          "points": [[1184,468], [1150,532], [1124,592], [1068,628], [984,642], [902,646]],
+          "width": 2.2,
+          "smooth": true,
+          "label": "Urusander’s Legion advance"
+        },
+        {
+          "points": [[802,560], [760,742], [754,798], [866,750], [976,682], [1068,628]],
+          "width": 1.85,
+          "dash": [6, 3],
+          "smooth": true,
+          "label": "Hust Legion southern front"
+        },
+        {
+          "points": [[1062,504], [988,536], [946,592], [902,646]],
+          "width": 1.65,
+          "dash": [4, 2.5],
+          "smooth": true,
+          "label": "Shake monastic line"
+        }
+      ],
+      "markers": [
+        { "at": [1068, 628], "kind": "front", "r": 5.5 },
+        { "at": [918, 616], "kind": "fort", "r": 5 }
+      ]
+    },
+    {
+      "id": "azathanai-vitr-margin",
+      "label": "Azathanai thresholds & Vitr margin",
+      "note": "Elder boundaries framing Kurald Galain: the boiling northeastern Sea of Vitr margin, the western Omtose Phellack glacial border across the Jaghut Odhan, and Azathanai and Starvald crossings.",
+      "defaultOn": false,
+      "kind": "barrier",
+      "color": "#2b6782",
+      "polygons": [
+        {
+          "points": [[918,128], [1048,162], [1192,178], [1368,182], [1382,248], [1246,266], [1096,276], [948,256], [898,198]],
+          "opacity": 0.12,
+          "hatch": "dots",
+          "smooth": true
+        },
+        {
+          "points": [[42,108], [262,128], [278,294], [240,466], [236,668], [196,764], [46,748], [34,434]],
+          "fill": "#5b6f7c",
+          "stroke": "#5b6f7c",
+          "opacity": 0.1,
+          "hatch": "vert",
+          "smooth": true
+        }
+      ],
+      "lines": [
+        {
+          "points": [[934,52], [954,126], [1028,180], [1114,196], [1152,209.1], [1282,200], [1388,200]],
+          "width": 2.1,
+          "smooth": true,
+          "label": "Vitr sea boundary"
+        },
+        {
+          "points": [[292,126], [278,224], [248,332], [230,444], [228,574], [218,728]],
+          "width": 1.9,
+          "dash": [6, 3],
+          "smooth": true,
+          "label": "Omtose Phellack border"
+        },
+        {
+          "points": [[252,418], [348,466], [564,344], [886,268], [1152,221.1]],
+          "width": 1.6,
+          "dash": [3, 3.5],
+          "smooth": true,
+          "label": "Azathanai & Starvald crossings"
+        }
+      ],
+      "markers": [
+        { "at": [252, 418], "kind": "portal", "r": 5 },
+        { "at": [86, 314], "kind": "portal", "r": 4.8 },
+        { "at": [1152, 221.1], "kind": "portal", "r": 5.2 }
+      ]
+    }
+  ]
 }

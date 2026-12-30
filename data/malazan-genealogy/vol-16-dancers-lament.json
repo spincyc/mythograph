@@ -1,0 +1,71 @@
+{
+  "title": "Dancer’s Lament",
+  "series": "Path to Ascendancy",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), DRAMATIS PERSONAE",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 2",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 21",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 5",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 11",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 18"
+  ],
+  "routes": [
+    {
+      "name": "Dorin Rav, Wu & Nightchill",
+      "major": false,
+      "tint": "#8c2d23",
+      "note": "Young Dancer, Kellanved, Dassem Ultor, and Nightchill crossing paths in Li Heng before the empire’s founding.",
+      "stops": ["Hood", "Dancer", "Dassem Ultor", "Kellanved", "Nightchill"],
+      "visits": [
+        {
+          "id": "dancers-lament/lord-of-death",
+          "place": "Hood",
+          "label": "Hood · Dancer’s Lament",
+          "locator": "Dancer’s Lament, DRAMATIS PERSONAE",
+          "note": "Dassem claims to be Hood’s Sword. When the mages leave the shrine, Koroll vouches for Hood’s presence there.",
+          "refs": [0, 1],
+          "told": { "from": "dancers-lament/dramatis-personae", "through": "dancers-lament/ch02" }
+        },
+        {
+          "id": "dancers-lament/dancer",
+          "place": "Dancer",
+          "label": "Partners",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu calls Dorin his partner. Dorin comes to know the mage well enough to anticipate his habits.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch21" }
+        },
+        {
+          "id": "dancers-lament/dassem-ultor",
+          "place": "Dassem Ultor",
+          "label": "A message at sword point",
+          "locator": "Dancer’s Lament, Ch. 5",
+          "note": "Dassem orders Dorin to report to his employers. Dorin lets him assume he works for Pung.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch05" }
+        },
+        {
+          "id": "dancers-lament/kellanved",
+          "place": "Kellanved",
+          "label": "A target’s taunt",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "Wu mocks Dorin for failing to kill him, saying that was the job Dorin had taken.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "dancers-lament/nightchill",
+          "place": "Nightchill",
+          "label": "Under Nightchill’s protection",
+          "locator": "Dancer’s Lament, Ch. 18",
+          "note": "Nightchill pulls Dorin to the ground and shields him with her body. As the roar recedes she helps him stand.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch18" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "unit": "book"
+}

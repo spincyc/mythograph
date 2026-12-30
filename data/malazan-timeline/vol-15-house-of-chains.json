@@ -1,0 +1,103 @@
+{
+  "title": "House of Chains",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 25",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 26"
+  ],
+  "routes": [
+    {
+      "name": "House of Chains",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "1159–1164 BS · Genabackis and Raraku",
+      "note": "Trull Sengar’s exile and Karsa Orlong’s blood-soaked journey converge with Adjunct Tavore’s Fourteenth Army in the heart of Raraku.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "The Shorning strips Trull of his place among his kin",
+        "Karsa breaks his chains",
+        "Karsa refuses to become the eighth Teblor god",
+        "Karsa intercepts and kills Bidithal",
+        "Tavore kills Felisin"
+      ],
+      "visits": [
+        {
+          "id": "house-of-chains/trull-shorning",
+          "place": "The Shorning strips Trull of his place among his kin",
+          "label": "Prologue · Nascent shore",
+          "locator": "House of Chains, Prologue",
+          "note": "Scoring his brow and severing his warrior braid, Trull’s own kin banish him to the flooded Nascent unmourned and unnamed.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "house-of-chains/prologue"
+          }
+        },
+        {
+          "id": "house-of-chains/karsa-chains",
+          "place": "Karsa breaks his chains",
+          "label": "Silver Lake · Slave pits",
+          "locator": "House of Chains, Ch. 2",
+          "note": "Heaving against his shackles until the timber post cracks lengthwise, Karsa twists an iron rod through the links to shatter his bonds.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "house-of-chains/ch02"
+          }
+        },
+        {
+          "id": "house-of-chains/karsa-refuses-gods",
+          "place": "Karsa refuses to become the eighth Teblor god",
+          "label": "Seven Cities · Rejecting Chains",
+          "locator": "House of Chains, Ch. 14",
+          "note": "Blaming Urugal for binding restless ghosts behind him, Karsa recognizes the Crippled God’s knighthood offer and rejects the eighth seat.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "house-of-chains/ch14"
+          }
+        },
+        {
+          "id": "house-of-chains/bidithal-slain",
+          "place": "Karsa intercepts and kills Bidithal",
+          "label": "Raraku · Reckoning",
+          "locator": "House of Chains, Ch. 25",
+          "note": "Scattering the High Mage’s shadow wraiths, Karsa executes Bidithal in brutal vengeance for the girls maimed under his rule.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "house-of-chains/ch25"
+          }
+        },
+        {
+          "id": "house-of-chains/tavore-felisin",
+          "place": "Tavore kills Felisin",
+          "label": "Raraku basin · Sisters’ duel",
+          "locator": "House of Chains, Ch. 26",
+          "note": "Beating aside the weakened prophetess’s sword, Tavore runs her unrecognized sister through with otataral steel in the quiet dark.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "house-of-chains/ch26"
+          }
+        }
+      ]
+    }
+  ]
+}

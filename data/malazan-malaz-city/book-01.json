@@ -1,346 +1,2726 @@
 {
   "title": "Deadhouse Landing",
-  "series": "Path to Ascendancy",
-  "limits": "Pre-Empire Malaz City (~1058 BS): Wu and Dancer claim Smiley’s Tavern, probe the Deadhouse, withstand Geffen and the Napan raid across the river bridges, and seize Mock’s Hold.",
+  "unit": "book",
+  "limits": "Tracks Malaz City movements in Deadhouse Landing across Smiley’s, the waterfront piers, the Deadhouse grounds, the river bridges, and Mock’s Hold; voyages off Malaz Island lie outside this city survey.",
   "sources": [
-    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Prologue & Ch. 1–4",
-    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 5–12",
-    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13–17",
-    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 18–19 & Epilogue"
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 1",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 2",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 3",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 5",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 6",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 7",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 15",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 16",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 17",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 18",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 19",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Epilogue",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 8",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 9",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 12",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 14",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 4",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 13",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Prologue",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 10",
+    "Ian C. Esslemont, Deadhouse Landing (Tor, 2017), Ch. 11"
   ],
   "routes": [
     {
-      "name": "Wu & Dancer — Seizing Malaz",
+      "name": "Dancer",
+      "entity_id": "dancer",
       "major": true,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#2b5b84",
+      "tint": "#7c231c",
+      "note": "Dancer wants to leave the waterfront bar. He pours himself a drink when he learns what is missing.",
+      "refs": [0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 6, 7, 8, 9, 10, 11],
       "stops": [
-        "Smiley’s Tavern", "The Deadhouse", "Centre Docks", "The Deadhouse", "Smiley’s Tavern", "Rampart Way",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Deadhouse yard",
+        "South coast of Malaz",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Malaz waterfront",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "The fountain square",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Smiley’s",
+        "Wu’s office",
+        "Old Upper",
+        "Deadhouse",
+        "Deadhouse yard",
+        "Smiley’s",
+        "Old Stone Bridge",
+        "Stonemason’s Bridge",
+        "Smiley’s",
+        "Wu’s office",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Smiley’s",
+        "Wu’s office"
+      ],
+      "visits": [
+        {
+          "id": "dancer/ch01-wu-and-dancers-table",
+          "place": "Smiley’s",
+          "label": "Wu and Dancer’s table",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "Dancer wants to leave the waterfront bar.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "dancer/ch01-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "In the office Dancer asks why Wu bought the place.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "dancer/ch02-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Dancer doubles back and finds Surly awake.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "dancer/ch02-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Dancer joins Wu to examine the stolen pouches.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "dancer/ch03-street-outside-the-azath",
+          "place": "Deadhouse yard",
+          "label": "The street outside the Azath",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer tracks Wu to the Azath.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-yard-path-at-the-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "He follows Wu along the wet flags.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-mound-drawing-wu",
+          "place": "Deadhouse yard",
+          "label": "Mound pulling Wu into the earth",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer hacks at the roots pulling Wu under.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-wet-beach-on-malaz",
+          "place": "South coast of Malaz",
+          "label": "Beach where Dancer returns to Malaz",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "His leap brings him down on wet sand.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Attackers burst in as Dancer heads upstairs.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer shuts himself in with Wu.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch03-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Dancer joins Surly downstairs and she questions him about hijacking.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "dancer/ch05-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Dancer finds sand in the empty office.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "dancer/ch05-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "He discovers how few hands can help recover the liquor.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "dancer/ch05-alley-of-geffens-thugs",
+          "place": "Malaz waterfront",
+          "label": "Alley behind the waterfront bar",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Dancer attacks Geffen’s thugs with batons.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "dancer/ch05-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Shrift lets Dancer and Amiss back inside.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "dancer/ch05-kellanveds-office-2",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Dancer finds the office still empty.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "dancer/ch06-dancers-table-at-smileys",
+          "place": "Smiley’s",
+          "label": "Dancer’s table at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "He sharpens blades while waiting for Wu.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch06-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Dancer hears of Wu’s progress with the gate.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch06-dancers-table-at-smileys-2",
+          "place": "Smiley’s",
+          "label": "Dancer’s table at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Dancer returns to the last of his blades.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch06-kellanveds-desk",
+          "place": "Wu’s office",
+          "label": "Kellanved’s desk",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Dancer wakes Wu and learns he wants a new name.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch06-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Dancer goes down before the noon visit.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch06-office-door-3",
+          "place": "Wu’s office",
+          "label": "Office door at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "He ushers Durard into the office and hears the name Kellanved.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "dancer/ch07-kitchen-and-pantries",
+          "place": "Smiley’s",
+          "label": "Kitchen and pantries at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Dancer finds her with the Crust brothers.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "dancer/ch07-kellanveds-office-2",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Dancer returns ready for Shadow.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "dancer/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Dancer guards the mage’s back against the Hounds.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "dancer/ch15-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He approaches the guardians with the mage.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "dancer/ch16-small-parlour",
+          "place": "Deadhouse",
+          "label": "The small parlour",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dancer identifies Kellanved’s attacker as his own pet.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dancer/ch16-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "The Napans start at Dancer’s return.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dancer/ch16-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dancer brings Dassem up to explain his request.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dancer/ch16-old-fieldstone-shack",
+          "place": "Old Upper",
+          "label": "The old fieldstone shack",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He watches Dassem load a bundle into a cart.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dancer/ch17-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dancer returns from Shadow with his two companions.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dancer/ch17-street-outside-the-azath",
+          "place": "Deadhouse yard",
+          "label": "The street outside the Azath",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "A flash hurls Dancer into a wall.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dancer/ch17-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dancer orders barricades on the bridges.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dancer/ch17-street-on-the-defenders-side",
+          "place": "Old Stone Bridge",
+          "label": "Street on the defenders’ side",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dancer retreats and sees the enemy marching away.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dancer/ch17-muddy-channel-where-dancer-falls",
+          "place": "Stonemason’s Bridge",
+          "label": "The muddy channel where Dancer falls",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dancer throws both men into the mud and makes for the wall alone.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dancer/ch18-street-outside-smileys",
+          "place": "Smiley’s",
+          "label": "The street outside Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Wounded and staggering, he reaches the bar at dawn.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "dancer/ch19-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Dancer meets Tayschrenn.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dancer/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He climbs the stairs favouring his injured leg.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dancer/ch19-stone-arch-at-the-inner-bailey",
+          "place": "Mock’s Hold",
+          "label": "The stone arch at the inner bailey",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Dancer waits while Kellanved greets Lubben.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dancer/ch19-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Dancer enters with the party to settle command.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dancer/ch19-walls-of-the-reception-hall",
+          "place": "Mock’s Hold",
+          "label": "The walls of the reception hall",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He makes way for the duel and watches Lee.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dancer/epilogue-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Dancer runs to the office when he hears a cry.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "dancer/epilogue-small-table-in-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "The small table in Kellanved’s office",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "He pours himself a drink when he learns what is missing.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved",
+      "entity_id": "kellanved",
+      "major": true,
+      "tint": "#4a306e",
+      "note": "Wu has news of his dealings with the owner. He watches the recovered stone spin on the desk.",
+      "refs": [0, 1, 2, 16, 4, 5, 12, 13, 14, 15, 6, 7, 8, 9, 10, 11],
+      "stops": [
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Deadhouse yard",
+        "South coast of Malaz",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Centre District",
+        "Pier of the Twisted",
+        "Malaz Harbour",
+        "Smiley’s",
+        "Wu’s office",
+        "The fountain square",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Smiley’s",
+        "Wu’s office",
+        "Old Upper",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Deadhouse yard",
+        "Obo’s tower",
+        "Deadhouse",
+        "Deadhouse yard",
+        "Smiley’s",
+        "Wu’s office",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Smiley’s",
+        "Wu’s office"
+      ],
+      "visits": [
+        {
+          "id": "kellanved/ch01-wu-and-dancers-table",
+          "place": "Smiley’s",
+          "label": "Wu and Dancer’s table",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "Wu has news of his dealings with the owner.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "kellanved/ch01-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "Wu shows Dancer his new acquisition.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "kellanved/ch02-alley-of-the-ambush-2",
+          "place": "Smiley’s",
+          "label": "The alley of the ambush",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Wu waits in hiding with Dancer.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "kellanved/ch02-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Wu produces the stolen pouches.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "kellanved/ch03-street-outside-the-azath",
+          "place": "Deadhouse yard",
+          "label": "The street outside the Azath",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Wu stands out in the open before the Azath.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch03-yard-path-at-the-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "He opens the gate and walks up to the house.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch03-deadhouse-yard",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse yard",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Wu leaves the path and something trips him.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch03-wet-beach-on-malaz",
+          "place": "South coast of Malaz",
+          "label": "Beach where Dancer returns to Malaz",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Wu emerges in the surf on Malaz.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch03-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Wu gets a scolding for dripping on the floor.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch03-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Wu paces in the office and later falls asleep.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "kellanved/ch04-entrance-to-smileys",
+          "place": "Smiley’s",
+          "label": "The entrance to Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Wu slips out when Cartheron turns away.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "kellanved/ch04-nerrus-public-shrine",
+          "place": "Centre District",
+          "label": "Public shrine of Lady Nerrus",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "He asks Cartheron to identify the shrine.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "kellanved/ch04-wharf-of-the-twisted",
+          "place": "Pier of the Twisted",
+          "label": "Wharf where Wu finds the Twisted",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Wu asks the children about unlucky ships.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "kellanved/ch04-alley-between-stacked-cargo",
+          "place": "Malaz Harbour",
+          "label": "Passage through the stacked cargo",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "He points out the Twisted from among the crates.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "kellanved/ch06-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Wu comes home covered in dust.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "kellanved/ch06-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Wu reports progress on the gate and later introduces himself to Durard as Kellanved.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "kellanved/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 16",
+          "note": "Kellanved binds the Hounds in shadow. Two collapse, but the matriarch stands her ground.",
+          "refs": [6, 7],
+          "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch15-deadhouse-yard",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse yard",
+          "locator": "Deadhouse Landing, Ch. 15; Deadhouse Landing, Ch. 16",
+          "note": "The two men disappear in shadow approaching the door.",
+          "refs": [6, 7],
+          "told": { "from": "deadhouse-landing/ch15", "through": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved challenges the guardian in the dark.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved finds the staff startled by his return.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He hears Dassem’s request.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-old-fieldstone-shack",
+          "place": "Old Upper",
+          "label": "The old fieldstone shack",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dassem takes Kellanved to an old dwelling.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved leads the way and opens the gate.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch16-side-room-off-the-entrance-hall",
+          "place": "Deadhouse",
+          "label": "The side room off the entrance hall",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Kellanved watches Dassem unwrap the blankets before they depart into shadow.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "kellanved/ch17-street-outside-the-azath",
+          "place": "Deadhouse yard",
+          "label": "The street outside the Azath",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Kellanved orders his companions away as the wind rises.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "kellanved/ch18-alley-of-shingle-stone-buildings",
+          "place": "Obo’s tower",
+          "label": "The alley of shingle-stone buildings",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Kellanved tugs at Tayschrenn’s shirt and supports him as he walks.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "kellanved/ch18-azath-landing",
+          "place": "Deadhouse",
+          "label": "Azath landing",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He struggles with the door and waits for Tayschrenn to repel the pursuit.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "kellanved/ch19-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved pushes between the two at the gate.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "kellanved/ch19-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He learns three days have passed and introduces Tayschrenn.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "kellanved/ch19-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved brings the mage upstairs to meet Dancer.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "kellanved/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He labours up the steps.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "kellanved/ch19-open-floor-in-the-reception-hall",
+          "place": "Mock’s Hold",
+          "label": "The open floor in the reception hall",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved steps out to challenge the captains.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "kellanved/epilogue-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Packing for the move, Kellanved discovers the loss of his stone.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "kellanved/epilogue-kellanveds-desk",
+          "place": "Wu’s office",
+          "label": "Kellanved’s desk",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "He watches the recovered stone spin on the desk.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Surly",
+      "entity_id": "laseen",
+      "major": true,
+      "tint": "#204e73",
+      "note": "The princess serves drinks on Malaz. Surly briefs Lee and sends her away with money.",
+      "refs": [18, 0, 1, 2, 16, 4, 5, 13, 14, 17, 6, 7, 8, 9, 10, 11],
+      "stops": [
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Pier of the Twisted",
+        "Smiley’s",
+        "Mock’s Hold",
+        "Hanged Man Inn",
+        "Smiley’s",
+        "Malaz waterfront",
+        "Pier of the Twisted",
+        "Smiley’s",
+        "Wu’s office",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Wu’s office",
+        "Smiley’s"
+      ],
+      "visits": [
+        {
+          "id": "laseen/ch01-wu-and-dancers-table",
+          "place": "Smiley’s",
+          "label": "Wu and Dancer’s table",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "The princess serves drinks on Malaz.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "laseen/ch01-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 1",
+          "note": "She steps just inside to ask if her staff will stay.",
+          "refs": [0],
+          "told": { "from": "deadhouse-landing/ch01" }
+        },
+        {
+          "id": "laseen/ch02-common-room-at-smileys",
+          "place": "Smiley’s",
+          "label": "The common room at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Surly confronts Dancer on his return before dawn.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "laseen/ch06-kellanveds-desk",
+          "place": "Wu’s office",
+          "label": "Kellanved’s desk",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Surly delivers food to the negotiators.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "laseen/ch07-kitchen-and-pantries",
+          "place": "Smiley’s",
+          "label": "Kitchen and pantries at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "She sends the brothers out before asking when Dancer expects to be back.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "laseen/ch07-pier-4",
+          "place": "Pier of the Twisted",
+          "label": "Pier facing the Twisted",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "She inspects the Twisted and walks off with Cartheron.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "laseen/ch09-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "Surly paces the common room, furious over the ship.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "laseen/ch12-meeting-chamber",
+          "place": "Mock’s Hold",
+          "label": "Meeting chamber where Geffen faces Surly",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Surly kills Geffen and limps away bleeding.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "laseen/ch12-booth-at-the-hanged-man",
+          "place": "Hanged Man Inn",
+          "label": "The booth at the Hanged Man",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Urko brings the wounded Surly to the Hanged Man.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "laseen/ch12-rear-of-smileys",
+          "place": "Smiley’s",
+          "label": "Rear of Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Urko still supports Surly as they emerge from the back.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "laseen/ch13-southern-tip-of-malaz-waterfront",
+          "place": "Malaz waterfront",
+          "label": "Southern tip of the Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "The mourners take a boat at the southern end of the wharves.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "laseen/ch15-twisted-pier-2",
+          "place": "Pier of the Twisted",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Surly heads down the gangway after ordering everyone to help with repairs.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "laseen/ch18-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Wounded herself, Sureth picks Cartheron up.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "laseen/ch19-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "She comes upstairs to thank the mage.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "laseen/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Surly climbs with Kellanved’s party.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "laseen/ch19-top-landing-at-the-hold",
+          "place": "Mock’s Hold",
+          "label": "The top landing at the Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "The company reaches the top landing.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "laseen/ch19-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Guran looks her over before choosing Lee.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "laseen/ch19-open-floor-in-the-reception-hall",
+          "place": "Mock’s Hold",
+          "label": "The open floor in the reception hall",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Surly comes forward to congratulate Lee.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "laseen/epilogue-office-door-3",
+          "place": "Wu’s office",
+          "label": "Office door at Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "She answers Kellanved’s questions about the office.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "laseen/epilogue-kitchen-at-smileys",
+          "place": "Smiley’s",
+          "label": "The kitchen at Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Surly briefs Lee and sends her away with money.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Cartheron Crust",
+      "entity_id": "cartheron",
+      "tint": "#22665e",
+      "note": "Cartheron arrives on a battered ship. Four guards stay with Cartheron during the march on the Hold.",
+      "refs": [18, 2, 16, 5, 13, 19, 20, 6, 7, 8, 9, 10, 11],
+      "stops": [
+        "Malaz Harbour",
+        "Centre Docks",
+        "Smiley’s",
+        "Centre District",
+        "Pier of the Twisted",
+        "Malaz Harbour",
+        "Smiley’s",
+        "Pier of the Twisted",
+        "Malaz Harbour",
+        "Smiley’s",
+        "Malaz Harbour",
+        "Warehouses",
+        "Malaz waterfront",
+        "Smiley’s",
+        "Pier of the Twisted",
+        "Smiley’s",
+        "Old Stone Bridge",
+        "Smiley’s"
+      ],
+      "visits": [
+        {
+          "id": "cartheron/ch04-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Cartheron arrives on a battered ship.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-avarice-landing-pier",
+          "place": "Centre Docks",
+          "label": "Pier where Cartheron and Dujek land",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Cartheron goes ashore on the first launch.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-street-corners-near-smileys",
+          "place": "Smiley’s",
+          "label": "Street corners near Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "As the ruffians back away, Cartheron notices a youth who has silently appeared beside him.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-nerrus-public-shrine",
+          "place": "Centre District",
+          "label": "Public shrine of Lady Nerrus",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "He identifies the statue of Nerrus.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-wharf-of-the-twisted",
+          "place": "Pier of the Twisted",
+          "label": "Wharf where Wu finds the Twisted",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Cartheron follows Wu past the dock workers.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-alley-between-stacked-cargo",
+          "place": "Malaz Harbour",
+          "label": "Passage through the stacked cargo",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "He loses the mage among the barrels.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch04-entrance-to-smileys-3",
+          "place": "Smiley’s",
+          "label": "The entrance to Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 4",
+          "note": "Cartheron dodges the gangs and finds Shrift on watch.",
+          "refs": [16],
+          "told": { "from": "deadhouse-landing/ch04" }
+        },
+        {
+          "id": "cartheron/ch07-pier-4",
+          "place": "Pier of the Twisted",
+          "label": "Pier facing the Twisted",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Cartheron inspects the Twisted and follows Surly aside.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "cartheron/ch09-strand-under-the-twisted",
+          "place": "Malaz Harbour",
+          "label": "The strand under the Twisted",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "The brothers puzzle over two unresponsive men.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "cartheron/ch09-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "Surly confronts him about their investment.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "cartheron/ch10-recruits-line",
+          "place": "Malaz Harbour",
+          "label": "The recruits’ line",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "Cartheron interviews the few who will sail with him.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "cartheron/ch15-foggy-warehouse-streets",
+          "place": "Warehouses",
+          "label": "The foggy warehouse streets",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Cartheron loses Urko to a hound in the mist.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "cartheron/ch15-narrow-lane-of-the-halberd-bearers",
+          "place": "Malaz waterfront",
+          "label": "The narrow lane of the halberd bearer",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He follows Faro and his companion.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "cartheron/ch16-bar-where-urko-gives-his-account",
+          "place": "Smiley’s",
+          "label": "Bar counter at Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Cartheron takes a beer after helping carry Nedurian.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "cartheron/ch17-twisted-pier",
+          "place": "Pier of the Twisted",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Cartheron recognizes Tarel’s flagship.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "cartheron/ch17-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "He returns and readies his kit.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "cartheron/ch17-barricade-on-cartherons-bridge",
+          "place": "Old Stone Bridge",
+          "label": "Barricade on Cartheron’s bridge",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Cartheron climbs onto a cart and spots the officer leading the column.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "cartheron/ch19-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Four guards stay with Cartheron during the march on the Hold.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Urko",
+      "entity_id": "urko",
+      "tint": "#8f4e1c",
+      "note": "Urko emerges with two unconscious men. Urko guards Lee’s exit and checks the alley.",
+      "refs": [0, 2, 16, 5, 13, 19, 14, 17, 6, 7, 8, 9, 10, 11],
+      "stops": [
+        "Smiley’s",
+        "Pier of the Twisted",
+        "Malaz Harbour",
+        "Hanged Man Inn",
+        "Smiley’s",
+        "Malaz waterfront",
+        "Pier of the Twisted",
+        "Warehouses",
+        "Admiral Bridge",
+        "Stonemason’s Bridge",
+        "The fountain square",
+        "Smiley’s",
+        "Pier of the Twisted",
+        "Smiley’s",
+        "Old Stone Bridge",
+        "Smiley’s",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s"
+      ],
+      "visits": [
+        {
+          "id": "urko/ch03-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Urko emerges with two unconscious men.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "urko/ch07-pier-4",
+          "place": "Pier of the Twisted",
+          "label": "Pier facing the Twisted",
+          "locator": "Deadhouse Landing, Ch. 7",
+          "note": "Urko scoffs at the Twisted’s condition.",
+          "refs": [5],
+          "told": { "from": "deadhouse-landing/ch07" }
+        },
+        {
+          "id": "urko/ch10-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "Urko admires the refitted vessel.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "urko/ch12-booth-at-the-hanged-man",
+          "place": "Hanged Man Inn",
+          "label": "The booth at the Hanged Man",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Urko supports Surly into a booth where Nedurian joins them.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "urko/ch12-rear-of-smileys",
+          "place": "Smiley’s",
+          "label": "Rear of Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Urko comes back with Surly and helps her forward.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "urko/ch13-row-of-waterfront-dives",
+          "place": "Malaz waterfront",
+          "label": "Row of waterfront dives on Malaz",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "Urko pulls the cart carrying Amiss’s body.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "urko/ch15-twisted-pier",
+          "place": "Pier of the Twisted",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Urko accompanies Surly onto the pier.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "urko/ch15-foggy-warehouse-streets",
+          "place": "Warehouses",
+          "label": "The foggy warehouse streets",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Urko seizes a hound by the neck and disappears into the fog.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "urko/ch15-malaz-river",
+          "place": "Admiral Bridge",
+          "label": "Malaz River",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Urko tells Nightchill he had to let go in the river.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "urko/ch15-stone-channel-side",
+          "place": "Stonemason’s Bridge",
+          "label": "The stone channel side",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nightchill pulls Urko up the stonework.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "urko/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He finds the Napans and carries the unconscious mage away.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "urko/ch16-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Urko describes the night after bringing Nedurian inside.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "urko/ch17-twisted-pier",
+          "place": "Pier of the Twisted",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "He expects the flagship to be full of marines.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "urko/ch17-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Urko returns ready to fight.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "urko/ch17-urkos-bridge",
+          "place": "Old Stone Bridge",
+          "label": "Urko’s bridge",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Urko commands one of the lower crossings.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "urko/ch18-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He gets up to help the battered Dancer.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "urko/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Urko goes up with the main party.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "urko/ch19-inner-bailey",
+          "place": "Mock’s Hold",
+          "label": "The inner bailey",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Urko takes the lead with Dassem.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "urko/epilogue-stairs-in-smileys",
+          "place": "Smiley’s",
+          "label": "The stairs in Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Urko climbs the stairs in his work apron.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "urko/epilogue-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "He asks for a captaincy.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "urko/epilogue-rear-kitchen-door",
+          "place": "Smiley’s",
+          "label": "The rear kitchen door",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Urko guards Lee’s exit and checks the alley.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Nedurian",
+      "entity_id": "nedurian",
+      "tint": "#4e6330",
+      "note": "He fishes from the wharf while watching for trouble. Nedurian watches the battle from the coast.",
+      "refs": [18, 2, 3, 13, 14, 17, 6, 7, 8, 9],
+      "stops": [
+        "Malaz Harbour",
+        "Malaz waterfront",
+        "Oar and Anchor",
+        "Old Stone Bridge",
+        "Malaz Harbour",
+        "Golden Gyrfalcon",
+        "Agayla’s shop",
+        "Centre District",
+        "Centre Docks",
+        "Malaz Harbour",
+        "Hanged Man Inn",
+        "Malaz waterfront",
+        "Smiley’s",
+        "Malaz Harbour",
+        "Malaz waterfront",
+        "Pier of the Twisted",
+        "Smiley’s",
+        "Agayla’s shop",
+        "The fountain square",
+        "Smiley’s",
+        "The fountain square",
+        "Smiley’s",
+        "Malaz waterfront",
+        "Smiley’s",
+        "Agayla’s shop",
+        "South coast of Malaz"
+      ],
+      "visits": [
+        {
+          "id": "nedurian/prologue-malaz-city-harbour-wharf",
+          "place": "Malaz Harbour",
+          "label": "Malaz City harbour wharf",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "He fishes from the wharf while watching for trouble.",
+          "refs": [18],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "nedurian/prologue-malaz-waterfront",
+          "place": "Malaz waterfront",
+          "label": "Malaz waterfront",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "He walks inland through the waterfront district.",
+          "refs": [18],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "nedurian/prologue-oar-and-anchor",
+          "place": "Oar and Anchor",
+          "label": "Oar and Anchor",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "He usually heads here for supper at dusk.",
+          "refs": [18],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "nedurian/prologue-bridge-on-nedurians-walk",
+          "place": "Old Stone Bridge",
+          "label": "Bridge on Nedurian’s walk",
+          "locator": "Deadhouse Landing, Prologue",
+          "note": "On a bridge he senses a change in the wind.",
+          "refs": [18],
+          "told": { "from": "deadhouse-landing/prologue" }
+        },
+        {
+          "id": "nedurian/ch03-high-wharf",
+          "place": "Malaz Harbour",
+          "label": "The high wharf",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "A stranger interrupts his fishing.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "nedurian/ch03-golden-gyrfalcon",
+          "place": "Golden Gyrfalcon",
+          "label": "Golden Gyrfalcon",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Geffen’s men escort him to the gambling house.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "nedurian/ch03-agaylas-loom-room",
+          "place": "Agayla’s shop",
+          "label": "Back room with Agayla’s loom",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "Nedurian follows her behind the counter.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "nedurian/ch05-malaz-market-square",
+          "place": "Centre District",
+          "label": "Square in the market quarter",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Agayla interrupts his snack.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "nedurian/ch05-docks-of-malaz-city",
+          "place": "Centre Docks",
+          "label": "Docks of Malaz",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Nedurian sees Agayla searching the crowd.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "nedurian/ch09-base-of-the-public-pier",
+          "place": "Malaz Harbour",
+          "label": "The base of the public pier",
+          "locator": "Deadhouse Landing, Ch. 3; Deadhouse Landing, Ch. 9",
+          "note": "The old mage claims to be fishing but studies Geffen’s new hire.",
+          "refs": [2, 13],
+          "told": { "from": "deadhouse-landing/ch03", "through": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "nedurian/ch12-booth-at-the-hanged-man",
+          "place": "Hanged Man Inn",
+          "label": "The booth at the Hanged Man",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Nedurian sits down uninvited and offers magical help.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "nedurian/ch12-neighbours-shop-front",
+          "place": "Malaz waterfront",
+          "label": "The neighbour’s shop-front",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "He watches toughs fly out of Smiley’s.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "nedurian/ch12-entrance-to-smileys",
+          "place": "Smiley’s",
+          "label": "The entrance to Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Tocaras meets him with a drawn sword.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "nedurian/ch13-malaz-city-harbour-wharf",
+          "place": "Malaz Harbour",
+          "label": "Malaz City harbour wharf",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "He watches the survivors reach port.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "nedurian/ch13-row-of-waterfront-dives",
+          "place": "Malaz waterfront",
+          "label": "Row of waterfront dives on Malaz",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "The Napans invite Nedurian to a burial.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "nedurian/ch15-twisted-pier-2",
+          "place": "Pier of the Twisted",
+          "label": "Pier of the Twisted",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nedurian follows her back down the gangway.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch15-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He abandons a game with Grinner when shadows move strangely.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch15-reach-lane",
+          "place": "Agayla’s shop",
+          "label": "Reach lane",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nedurian seeks out Agayla and learns of the gateway.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch15-tinsmiths-shop-malaz",
+          "place": "The fountain square",
+          "label": "Tinsmith’s shop in Malaz City",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nedurian waits inside for the claws to recede.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch15-smileys-2",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "He reaches safety only to be sent back out.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nedurian faints as the battle builds.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nedurian/ch16-table-opposite-the-dal-hon-visitor",
+          "place": "Smiley’s",
+          "label": "The table opposite the Dal Hon visitor",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Nedurian greets Kellanved and returns to his table.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "nedurian/ch17-malaz-waterfront",
+          "place": "Malaz waterfront",
+          "label": "Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "The scarred mage spots something offshore and forces a path through the crowd.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "nedurian/ch17-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Hawl sends Nedurian out again almost immediately.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "nedurian/ch17-reach-lane",
+          "place": "Agayla’s shop",
+          "label": "Reach lane",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Agayla tells him to stay out of the fight.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "nedurian/ch18-south-coast-2",
+          "place": "South coast of Malaz",
+          "label": "South coast of Malaz",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Nedurian watches the battle from the coast.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Lee",
+      "entity_id": "lee-2",
+      "tint": "#7b345c",
+      "note": "The courier loses her shipment to Dancer. She walks down to the docks for the night.",
+      "refs": [1, 2, 3, 13, 19, 14, 7, 8, 9, 10, 11],
+      "stops": [
+        "Smiley’s",
+        "Malaz waterfront",
+        "Centre Docks",
+        "Malaz Harbour",
+        "Centre Docks",
+        "Golden Gyrfalcon",
+        "Deadhouse yard",
+        "Golden Gyrfalcon",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Golden Gyrfalcon",
+        "Malaz waterfront",
+        "Stonemason’s Bridge",
+        "Smiley’s",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Wu’s office",
+        "Smiley’s",
+        "Wu’s office",
+        "Smiley’s",
+        "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "lee-2/ch02-alley-of-the-ambush-2",
+          "place": "Smiley’s",
+          "label": "The alley of the ambush",
+          "locator": "Deadhouse Landing, Ch. 2; Deadhouse Landing, Ch. 3",
+          "note": "The courier loses her shipment to Dancer.",
+          "refs": [1, 2],
+          "told": { "from": "deadhouse-landing/ch02", "through": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "lee-2/ch05-alley-of-geffens-thugs",
+          "place": "Malaz waterfront",
+          "label": "Alley behind the waterfront bar",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "She pressures a proprietor to take liquor until Dancer intervenes.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "lee-2/ch09-public-pier",
+          "place": "Centre Docks",
+          "label": "The public pier",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "Lee waits for a mainland assassin.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "lee-2/ch09-base-of-the-public-pier",
+          "place": "Malaz Harbour",
+          "label": "The base of the public pier",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "She walks beside the newcomer.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "lee-2/ch09-cobbled-way-from-the-pier",
+          "place": "Centre Docks",
+          "label": "The cobbled way from the pier",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "She notices his silent tread on the way to Geffen’s tavern.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "lee-2/ch10-golden-gyrfalcon",
+          "place": "Golden Gyrfalcon",
+          "label": "Golden Gyrfalcon",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "Geffen sends her after his new hire.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "lee-2/ch10-low-wall-by-edgewalker",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse wall",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "Lee leans against the wall, avoiding the sight of the house.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "lee-2/ch12-golden-gyrfalcon",
+          "place": "Golden Gyrfalcon",
+          "label": "Golden Gyrfalcon",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "She joins the gathering before the assault.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-entrance-to-smileys",
+          "place": "Smiley’s",
+          "label": "The entrance to Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "She posts her teams for a raid.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "She inspects the papers upstairs.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-street-outside-smileys",
+          "place": "Smiley’s",
+          "label": "The street outside Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Outside, she decides to go to the Hold.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Lee leads a breathless climb through the rain.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-hold-entry-tunnel",
+          "place": "Mock’s Hold",
+          "label": "Hold entry tunnel where Lee posts guards",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Lee posts Went under the arch despite Lubben’s protest.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "She finds a celebration in progress and asks for Geffen.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch12-bedroom-geffen-searches",
+          "place": "Mock’s Hold",
+          "label": "Bedroom Geffen searches",
+          "locator": "Deadhouse Landing, Ch. 12",
+          "note": "Lee finds him searching beneath an armoire.",
+          "refs": [14],
+          "told": { "from": "deadhouse-landing/ch12" }
+        },
+        {
+          "id": "lee-2/ch16-lees-table",
+          "place": "Golden Gyrfalcon",
+          "label": "Lee’s table",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "She waits out the storm at the Gyrfalcon.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "lee-2/ch17-malaz-waterfront",
+          "place": "Malaz waterfront",
+          "label": "Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Lee watches Mock receive the Napans.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "lee-2/ch17-alley-overlooking-stonemason-bridge",
+          "place": "Stonemason’s Bridge",
+          "label": "The alley overlooking Stonemason Bridge",
+          "locator": "Deadhouse Landing, Ch. 17; Deadhouse Landing, Ch. 18",
+          "note": "She watches the lone defender through the night.",
+          "refs": [8, 9],
+          "told": { "from": "deadhouse-landing/ch17", "through": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "lee-2/ch18-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Her entrance startles Urko.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "lee-2/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "She joins Kellanved’s party on the stairs.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "lee-2/ch19-inner-bailey",
+          "place": "Mock’s Hold",
+          "label": "The inner bailey",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Lee crosses the court with the main party.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "lee-2/ch19-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Guran selects her for the fight.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "lee-2/ch19-open-floor-in-the-reception-hall",
+          "place": "Mock’s Hold",
+          "label": "The open floor in the reception hall",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Lee kills Guran and accepts Surly’s congratulations.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "lee-2/epilogue-office-door-3",
+          "place": "Wu’s office",
+          "label": "Office door at Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Lee crowds the doorway after Kellanved cries out.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "lee-2/epilogue-lower-floor-beneath-the-office",
+          "place": "Smiley’s",
+          "label": "The lower floor beneath the office",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "She withdraws with the others.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "lee-2/epilogue-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Lee brings up the missing stone.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "lee-2/epilogue-kitchen-at-smileys",
+          "place": "Smiley’s",
+          "label": "The kitchen at Smiley’s",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "Surly gives her a private assignment.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        },
+        {
+          "id": "lee-2/epilogue-docks-of-malaz-city",
+          "place": "Centre Docks",
+          "label": "Docks of Malaz",
+          "locator": "Deadhouse Landing, Epilogue",
+          "note": "She walks down to the docks for the night.",
+          "refs": [11],
+          "told": { "from": "deadhouse-landing/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "entity_id": "dassem-ultor",
+      "tint": "#9a2a24",
+      "note": "Dassem arrives on Malaz seeking a favour. Dassem studies the exits.",
+      "refs": [1, 16, 3, 12, 13, 17, 6, 7, 8, 9, 10],
+      "stops": [
+        "Smiley’s", "Old Upper", "Smiley’s", "Wu’s office", "Old Upper", "Deadhouse", "Deadhouse yard", "Smiley’s",
+        "Stonemason’s Bridge", "Smiley’s", "Rampart Way", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "dassem-ultor/ch16-entrance-to-smileys",
+          "place": "Smiley’s",
+          "label": "The entrance to Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dassem arrives on Malaz seeking a favour.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch16-altar-quarter",
+          "place": "Old Upper",
+          "label": "The altar quarter",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Grinner reports that Dassem visited the altar quarter.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch16-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He comes back to wait.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch16-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dassem asks to put something in the Deadhouse.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch16-old-fieldstone-shack-2",
+          "place": "Old Upper",
+          "label": "The old fieldstone shack",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "He brings a bundle out to the cart.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch16-yard-path-at-the-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 16",
+          "note": "Dassem carries the blankets up the path.",
+          "refs": [7],
+          "told": { "from": "deadhouse-landing/ch16" }
+        },
+        {
+          "id": "dassem-ultor/ch17-street-outside-the-azath",
+          "place": "Deadhouse yard",
+          "label": "The street outside the Azath",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Dassem runs towards the bar.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dassem-ultor/ch17-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "He volunteers to meet the soldiers alone.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "dassem-ultor/ch17-stonemasons-bridge",
+          "place": "Stonemason’s Bridge",
+          "label": "Stonemason’s Bridge",
+          "locator": "Deadhouse Landing, Ch. 17; Deadhouse Landing, Ch. 18",
+          "note": "Dassem holds the bridge and gains two followers.",
+          "refs": [8, 9],
+          "told": { "from": "deadhouse-landing/ch17", "through": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "dassem-ultor/ch18-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He returns to Smiley’s splashed with blood.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "dassem-ultor/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He leads the climb.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dassem-ultor/ch19-top-landing-at-the-hold",
+          "place": "Mock’s Hold",
+          "label": "The top landing at the Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "The party reaches the Hold.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dassem-ultor/ch19-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He offers to fight in Lee’s stead.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "dassem-ultor/ch19-walls-of-the-reception-hall",
+          "place": "Mock’s Hold",
+          "label": "The walls of the reception hall",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Dassem studies the exits.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Tattersail",
+      "entity_id": "tattersail",
+      "tint": "#664082",
+      "note": "Viv wakes Sail at mid-morning. Agayla draws her inside with a hug.",
+      "refs": [1, 3, 4, 19, 20, 17, 6],
+      "stops": [
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Wall of Mock’s Hold",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Malaz Bay",
+        "Malaz Harbour",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Lightings",
+        "Centre District",
+        "Lightings",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Agayla’s shop"
+      ],
+      "visits": [
+        {
+          "id": "tattersail/ch02-mocks-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "Mock’s sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Viv wakes Sail at mid-morning.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "tattersail/ch02-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "She confronts her old teacher downstairs.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "tattersail/ch05-battlements-of-the-hold",
+          "place": "Wall of Mock’s Hold",
+          "label": "The battlements of the Hold",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Tattersail considers a raid and crosses to an overlook.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "tattersail/ch05-mocks-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "Mock’s sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "She finds Mock dressing and tightens his corset.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "tattersail/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "A servant interrupts the private meal she insisted on.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "tattersail/ch10-malaz-bay",
+          "place": "Malaz Bay",
+          "label": "Malaz Bay",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "The tide carries them out.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "tattersail/ch13-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "Deadhouse Landing, Ch. 11; Deadhouse Landing, Ch. 13",
+          "note": "Mock’s flagship, with Tattersail aboard, is among the first back.",
+          "refs": [20, 17],
+          "told": { "from": "deadhouse-landing/ch11", "through": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "tattersail/ch15-main-terrace",
+          "place": "Mock’s Hold",
+          "label": "Main terrace at Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail leaves dinner and sees a cyclone of power.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She tears her dress to run downhill.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-manor-house-district",
+          "place": "Lightings",
+          "label": "Manor house district",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She passes through the manor district into mist.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-street-by-the-open-shop",
+          "place": "Centre District",
+          "label": "The street by the open shop",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail encounters men loading a wagon and later wakes hurt in the street.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-manor-house-district-2",
+          "place": "Lightings",
+          "label": "Manor house district",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She staggers back through the district.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-rampart-way-2",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She climbs to the Hold before dawn.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-mocks-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "Mock’s sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Tattersail finds Viv in the bed.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "tattersail/ch15-agaylas-shop",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s shop",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Agayla draws her inside with a hug.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Nightchill",
+      "entity_id": "nightchill",
+      "tint": "#335d80",
+      "note": "The new arrival gives her name as Nightchill. Kallor drags Nightchill until the netting catches him.",
+      "refs": [3, 13, 17, 6, 8, 9],
+      "stops": [
+        "Centre Docks",
+        "Abandoned burial field on Malaz",
+        "Deadhouse yard",
+        "Deadhouse",
+        "Deadhouse yard",
+        "Mock’s Hold",
+        "South coast of Malaz",
+        "Stonemason’s Bridge",
+        "The fountain square",
+        "Deadhouse yard",
+        "South coast of Malaz"
+      ],
+      "visits": [
+        {
+          "id": "nightchill/ch05-pier-of-the-latest-arrival",
+          "place": "Centre Docks",
+          "label": "Pier of the latest arrival",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "The new arrival gives her name as Nightchill.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "nightchill/ch09-hills-outside-malaz",
+          "place": "Abandoned burial field on Malaz",
+          "label": "The hills outside Malaz",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "She stays in the hills to avoid a difficult visit.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "nightchill/ch09-low-wall-by-edgewalker",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse wall",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "She pauses at the fieldstone wall.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "nightchill/ch09-azath-landing",
+          "place": "Deadhouse",
+          "label": "Azath landing",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "Her knock brings silence and a disturbing vision.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "nightchill/ch09-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 9",
+          "note": "She confronts two figures watching the gate.",
+          "refs": [13],
+          "told": { "from": "deadhouse-landing/ch09" }
+        },
+        {
+          "id": "nightchill/ch13-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "Nightchill seeks Tattersail in the Hold.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "nightchill/ch15-south-coast-2",
+          "place": "South coast of Malaz",
+          "label": "South coast of Malaz",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Sister of Cold Nights sees lightning behind her and heads for the city.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nightchill/ch15-stone-bridge-6",
+          "place": "Stonemason’s Bridge",
+          "label": "Stone bridge where Nightchill finds Urko",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She sees a man climbing out of the channel.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nightchill/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Urko leaves her as she approaches Agayla.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nightchill/ch15-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Sister of Cold Nights questions the guardians.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "nightchill/ch18-gravel-strand",
+          "place": "South coast of Malaz",
+          "label": "The gravel strand",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Kallor drags Nightchill until the netting catches him.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Agayla",
+      "entity_id": "agayla",
+      "tint": "#2f6e52",
+      "note": "Agayla encounters her former pupil Sail. Agayla watches the duel without calling on her powers.",
+      "refs": [1, 2, 3, 6, 8, 9],
+      "stops": [
+        "Keep at Mock’s Hold", "Agayla’s shop", "Centre District", "Centre Docks", "Agayla’s shop",
+        "The fountain square", "Deadhouse yard", "Agayla’s shop", "South coast of Malaz"
+      ],
+      "visits": [
+        {
+          "id": "agayla/ch02-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Agayla encounters her former pupil Sail.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "agayla/ch03-agaylas-shop",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s shop",
+          "locator": "Deadhouse Landing, Ch. 3",
+          "note": "She leaves her loom to greet Nedurian.",
+          "refs": [2],
+          "told": { "from": "deadhouse-landing/ch03" }
+        },
+        {
+          "id": "agayla/ch05-malaz-market-square",
+          "place": "Centre District",
+          "label": "Square in the market quarter",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "Agayla summons Nedurian from his bench.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "agayla/ch05-road-to-malaz-docks",
+          "place": "Centre Docks",
+          "label": "Street to the main docks",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "She sets a brisk pace to the waterfront.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "agayla/ch15-reach-lane",
+          "place": "Agayla’s shop",
+          "label": "Reach lane",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "She sends the neighbours indoors as the storm gathers.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "agayla/ch15-fountain-square",
+          "place": "The fountain square",
+          "label": "The fountain square",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Nightchill joins Agayla to observe the gateway.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "agayla/ch15-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Agayla demands to know if the pair entered the House.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "agayla/ch15-agaylas-shop",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s shop",
+          "locator": "Deadhouse Landing, Ch. 15",
+          "note": "Agayla welcomes Tattersail back.",
+          "refs": [6],
+          "told": { "from": "deadhouse-landing/ch15" }
+        },
+        {
+          "id": "agayla/ch18-south-coast-2",
+          "place": "South coast of Malaz",
+          "label": "South coast of Malaz",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Agayla watches the duel without calling on her powers.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Tayschrenn",
+      "entity_id": "tayschrenn",
+      "tint": "#3f466e",
+      "note": "He crouches in a cold city, exhausted by the pursuit. He climbs with the newly acclaimed admiral.",
+      "refs": [1, 16, 4, 12, 19, 15, 7, 9, 10],
+      "stops": [
+        "Obo’s tower", "Deadhouse", "Deadhouse yard", "Smiley’s", "Wu’s office", "Rampart Way", "Mock’s Hold",
+        "Keep at Mock’s Hold", "Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "tayschrenn/ch18-alley-of-shingle-stone-buildings",
+          "place": "Obo’s tower",
+          "label": "The alley of shingle-stone buildings",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "He crouches in a cold city, exhausted by the pursuit.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "tayschrenn/ch18-azath-landing",
+          "place": "Deadhouse",
+          "label": "Azath landing",
+          "locator": "Deadhouse Landing, Ch. 18",
+          "note": "Tayschrenn doubts the reality of the landing beneath him.",
+          "refs": [9],
+          "told": { "from": "deadhouse-landing/ch18" }
+        },
+        {
+          "id": "tayschrenn/ch19-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Tayschrenn slips between the angry guardians.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "His rescuer introduces him to the Napans.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-kellanveds-office",
+          "place": "Wu’s office",
+          "label": "Kellanved’s office",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Tayschrenn takes wine and meets Dancer.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He climbs to the Hold with Kellanved’s party.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-top-landing-at-the-hold",
+          "place": "Mock’s Hold",
+          "label": "The top landing at the Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "The stair brings them to the outer walls.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "Kellanved beckons Tayschrenn out of the hall.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        },
+        {
+          "id": "tayschrenn/ch19-stairs-from-the-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "The stairs from the sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 19",
+          "note": "He climbs with the newly acclaimed admiral.",
+          "refs": [10],
+          "told": { "from": "deadhouse-landing/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Mock",
+      "entity_id": "admiral-mock",
+      "tint": "#6e522c",
+      "note": "Mock talks about ruling Malaz as king. The captains give competing accounts of a fall from the parapet.",
+      "refs": [1, 16, 3, 4, 19, 20, 17, 6, 8, 9, 10],
+      "stops": [
+        "Wall of Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold", "Malaz Bay", "Malaz Harbour",
+        "Mock’s Hold", "Malaz waterfront", "Wall of Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "admiral-mock/ch02-east-wall-battlements",
+          "place": "Wall of Mock’s Hold",
+          "label": "The east wall battlements",
+          "locator": "Deadhouse Landing, Ch. 2",
+          "note": "Mock talks about ruling Malaz as king.",
+          "refs": [1],
+          "told": { "from": "deadhouse-landing/ch02" }
+        },
+        {
+          "id": "admiral-mock/ch05-mocks-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "Mock’s sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 5",
+          "note": "He learns of the Napan delegation while dressing.",
+          "refs": [3],
+          "told": { "from": "deadhouse-landing/ch05" }
+        },
+        {
+          "id": "admiral-mock/ch06-main-reception-hall",
+          "place": "Keep at Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "Mock receives visitors during dinner with Sail.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "admiral-mock/ch06-stairs-from-the-sleeping-quarters",
+          "place": "Mock’s Hold",
+          "label": "The stairs from the sleeping quarters",
+          "locator": "Deadhouse Landing, Ch. 6",
+          "note": "He staggers towards the stairs.",
+          "refs": [4],
+          "told": { "from": "deadhouse-landing/ch06" }
+        },
+        {
+          "id": "admiral-mock/ch10-malaz-bay",
+          "place": "Malaz Bay",
+          "label": "Malaz Bay",
+          "locator": "Deadhouse Landing, Ch. 10",
+          "note": "The flagship eases into the bay.",
+          "refs": [19],
+          "told": { "from": "deadhouse-landing/ch10" }
+        },
+        {
+          "id": "admiral-mock/ch13-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "The wounded flagship makes port.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "admiral-mock/ch13-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s Hold",
+          "locator": "Deadhouse Landing, Ch. 13",
+          "note": "Mock credits his sorceress for saving the raiders.",
+          "refs": [17],
+          "told": { "from": "deadhouse-landing/ch13" }
+        },
+        {
+          "id": "admiral-mock/ch17-malaz-waterfront",
+          "place": "Malaz waterfront",
+          "label": "Malaz waterfront",
+          "locator": "Deadhouse Landing, Ch. 17",
+          "note": "Mock demands the release of his crews.",
+          "refs": [8],
+          "told": { "from": "deadhouse-landing/ch17" }
+        },
+        {
+          "id": "admiral-mock/ch19-parapet-in-the-captains-account",
+          "place": "Wall of Mock’s Hold",
+          "label": "The parapet in the captain’s account",
+          "locator": "Deadhouse Landing, Ch. 18; Deadhouse Landing, Ch. 19",
+          "note": "The captains give competing accounts of a fall from the parapet.",
+          "refs": [9, 10],
+          "told": { "from": "deadhouse-landing/ch18", "through": "deadhouse-landing/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Kellanved’s Old Guard",
+      "entity_id": "old-guard",
+      "tint": "#6b231e",
+      "note": "Kellanved, Dancer, Surly, Cartheron, Urko, Dassem, and Tayschrenn move between Smiley’s, the waterfront piers, the Deadhouse, and Stonemason’s Bridge to take Mock’s Hold.",
+      "refs": [0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 6, 7, 8, 9, 10, 11, 16, 18, 17, 19, 20],
+      "stops": [
+        "Smiley’s", "Pier of the Twisted", "Deadhouse yard", "Deadhouse", "Stonemason’s Bridge", "Rampart Way",
         "Mock’s Hold"
       ],
-      "note": "Wu and Dancer turn Smiley’s into their base, walk the Deadhouse yard despite its guardians, acquire the ship Twisted at the wharf, and climb Rampart Way to oust Mock’s captains.",
-      "refs": [0, 1, 2, 3],
-      "visits": [
-        {
-          "id": "dl-wu/smileys-base",
-          "place": "Smiley’s Tavern",
-          "label": "Buying the waterfront bar",
-          "locator": "Ch. 1–2",
-          "note": "Wu refuses to change the bar’s ridiculous name while Dancer circles the alleys to shake pursuit and Urko cooks in back.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-wu/deadhouse-probe",
-          "place": "The Deadhouse",
-          "label": "Walking the haunted yard",
-          "locator": "Ch. 3–4",
-          "note": "Word spreads along the quays that the odd Dal Honese mage has walked straight into the Deadhouse grounds unharmed.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-wu/twisted-wharf",
-          "place": "Centre Docks",
-          "label": "Acquiring the Twisted",
-          "locator": "Ch. 4",
-          "note": "Wu strolls to the lonely far end of the pier with Cartheron trailing behind and points his walking stick at the shunned ship Twisted.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-wu/deadhouse-passage",
-          "place": "The Deadhouse",
-          "label": "Bringing Tayschrenn through",
-          "locator": "Ch. 17–18",
-          "note": "Kellanved pulls exhausted Tayschrenn out through the Azath House so pursuing priests believe him entombed, pushing past scowling Faro and Trenech.",
-          "refs": [2, 3]
-        },
-        {
-          "id": "dl-wu/smileys-muster",
-          "place": "Smiley’s Tavern",
-          "label": "Muster before the climb",
-          "locator": "Ch. 19",
-          "note": "With Geffen dead and half Lee’s crew allied to them, Kellanved leaves wounded Cartheron under guard at Smiley’s and gathers fifty fighters.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-wu/rampart-climb",
-          "place": "Rampart Way",
-          "label": "Puffing up the switchbacks",
-          "locator": "Ch. 19",
-          "note": "Kellanved, Dancer, Dassem, Tayschrenn, Surly, and Lee wind up the cliff staircase while Lubben yields the arched gate tunnel above.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-wu/mocks-hall",
-          "place": "Mock’s Hold",
-          "label": "Claiming command of Malaz",
-          "locator": "Ch. 19 & Epilogue",
-          "note": "Claiming captain’s rank through ownership of the Twisted, Kellanved names himself admiral; Lee slays Guran in the hall and the crew packs out of Smiley’s.",
-          "refs": [3]
-        }
-      ]
-    },
-    {
-      "name": "Sureth & the Napan Crew",
-      "major": true,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#8b3a3a",
-      "stops": ["Malaz Bay", "Centre Docks", "Smiley’s Tavern", "Coop’s Hanged Man Inn", "Rampart Way", "Mock’s Hold"],
-      "note": "Exiled Napans Sureth, Cartheron, Urko, and Hawl land in Malaz Harbour, turn Smiley’s into an underworld rival to Geffen, recruit Nedurian at Coop’s, and ascend to Mock’s Hold.",
-      "refs": [0, 1, 2, 3],
-      "visits": [
-        {
-          "id": "dl-surly/bay-arrival",
-          "place": "Malaz Bay",
-          "label": "Honest Avarice enters harbour",
-          "locator": "Ch. 4",
-          "note": "After surviving an ambush at sea, Cartheron drops anchor in Malaz Harbour and scans the depleted privateer fleet.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-surly/docks-watch",
-          "place": "Centre Docks",
-          "label": "Pier toughs and repairs",
-          "locator": "Ch. 4 & Ch. 15",
-          "note": "Cartheron carries his kitbag up the pier past Geffen’s lounging street toughs, and later heats pitch beside the Twisted as Surly marches out with guards.",
-          "refs": [0, 2]
-        },
-        {
-          "id": "dl-surly/smileys-stand",
-          "place": "Smiley’s Tavern",
-          "label": "Holding the boarded-up bar",
-          "locator": "Ch. 4, 13 & 17",
-          "note": "Surly keeps watch behind Smiley’s windows beside Urko and Nedurian, refusing to flee when Napan raiders storm the town.",
-          "refs": [0, 2]
-        },
-        {
-          "id": "dl-surly/coops-parley",
-          "place": "Coop’s Hanged Man Inn",
-          "label": "Meeting Nedurian at Coop’s",
-          "locator": "Ch. 12",
-          "note": "Urko and a scarred serving-girl slip into Coop’s low-ceilinged booth, where retired mage Nedurian offers his services to Smiley’s faction.",
-          "refs": [1]
-        },
-        {
-          "id": "dl-surly/rampart-ascent",
-          "place": "Rampart Way",
-          "label": "Marching up in force",
-          "locator": "Ch. 19",
-          "note": "Surly climbs Rampart Way alongside Kellanved, Dancer, and Lee after breaking Geffen’s grip on the waterfront black market.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-surly/hold-council",
-          "place": "Mock’s Hold",
-          "label": "Watching Lee’s duel",
-          "locator": "Ch. 19",
-          "note": "Inside Mock’s great hall Surly nods silent consent for Lee to answer Captain Guran’s knife challenge on Kellanved’s behalf.",
-          "refs": [3]
-        }
-      ]
-    },
-    {
-      "name": "Dassem Ultor at the Bridges",
-      "major": true,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#6d5232",
-      "stops": ["Smiley’s Tavern", "Stonemason’s Bridge", "Smiley’s Tavern", "Rampart Way", "Mock’s Hold"],
-      "note": "Choosing the narrowest river span, Dassem Ultor holds Stonemason’s Bridge single-handedly through the storm against Napan columns before leading the final march up Rampart Way.",
-      "refs": [2, 3],
-      "visits": [
-        {
-          "id": "dl-dassem/war-council",
-          "place": "Smiley’s Tavern",
-          "label": "Picking the narrowest span",
-          "locator": "Ch. 17",
-          "note": "As wind-devils lash the streets and Jack marks three south-channel bridges as choke points, Dassem asks which arch is narrowest.",
-          "refs": [2]
-        },
-        {
-          "id": "dl-dassem/bridge-stand",
-          "place": "Stonemason’s Bridge",
-          "label": "Solo vigil on the arch",
-          "locator": "Ch. 17–18",
-          "note": "Standing alone a quarter way up the wet stone arch while Lee’s gang watches from an alley, Dassem turns back two Napan columns until pink dawn.",
-          "refs": [2, 3]
-        },
-        {
-          "id": "dl-dassem/return-smileys",
-          "place": "Smiley’s Tavern",
-          "label": "Winning Lee’s defection",
-          "locator": "Ch. 18",
-          "note": "Blood-crusted yet unbroken after dawn, Dassem walks back to the shattered common room of Smiley’s with Lee’s crew swearing to his side.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-dassem/rampart-lead",
-          "place": "Rampart Way",
-          "label": "Vanguard on the cliff stairs",
-          "locator": "Ch. 19",
-          "note": "Dassem leads the main party up the rain-slick switchbacks of Rampart Way ahead of wounded Dancer and puffing Kellanved.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-dassem/hold-challenge",
-          "place": "Mock’s Hold",
-          "label": "Offering to fight Guran",
-          "locator": "Ch. 19",
-          "note": "When Captain Guran selects Lee as Kellanved’s champion in the great hall, Dassem steps forward to take her place until she insists on fighting.",
-          "refs": [3]
-        }
-      ]
-    },
-    {
-      "name": "Tattersail & Mock’s Fall",
-      "major": false,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#7a4d7b",
-      "stops": ["Mock’s Hold", "Rampart Way", "The Deadhouse", "The Lightings", "Mock’s Hold"],
-      "note": "After Agayla hangs a dark woven banner in Mock’s hall, Tattersail flees Mock’s banquet down Rampart Way, meets Agayla by the Deadhouse square, and returns at dawn to leave him.",
-      "refs": [0, 1, 2],
-      "visits": [
-        {
-          "id": "dl-sail/east-battlements",
-          "place": "Mock’s Hold",
-          "label": "Parley on the east wall",
-          "locator": "Ch. 2 & Ch. 5",
-          "note": "Tattersail joins pirate admiral Mock on the east battlements above the harbour and later recoils from Agayla’s ominous woven hall-hanging.",
-          "refs": [0, 1]
-        },
-        {
-          "id": "dl-sail/rampart-flight",
-          "place": "Rampart Way",
-          "label": "Tearing her gown in flight",
-          "locator": "Ch. 15",
-          "note": "Sensing a storm of power below, Tattersail bolts from Mock’s dinner table, rips the hem off her dress, and races down Rampart Way.",
-          "refs": [2]
-        },
-        {
-          "id": "dl-sail/deadhouse-square",
-          "place": "The Deadhouse",
-          "label": "Watching the Azath gate",
-          "locator": "Ch. 15",
-          "note": "Beside Agayla in the small square facing the Deadhouse, Tattersail watches Wu speak with short guardian Faro before a shockwave knocks her out.",
-          "refs": [2]
-        },
-        {
-          "id": "dl-sail/manor-return",
-          "place": "The Lightings",
-          "label": "Predawn walk through the manors",
-          "locator": "Ch. 15",
-          "note": "Waking sodden with dew in the silent street, Tattersail nurses a splitting headache through the Manor House district toward the cliff.",
-          "refs": [2]
-        },
-        {
-          "id": "dl-sail/hold-parting",
-          "place": "Mock’s Hold",
-          "label": "Ending ties with Mock",
-          "locator": "Ch. 15",
-          "note": "Slipping past sleepy predawn guards to the top floor, Tattersail discards the ruined gown and tells a shaken Mock they are finished.",
-          "refs": [2]
-        }
-      ]
-    },
-    {
-      "name": "Nedurian, Geffen & the Mages",
-      "major": false,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#4f6d4a",
-      "stops": ["Centre Docks", "Golden Gyrfalcon", "Market Quarter", "Agayla’s Shop", "Obo’s Tower"],
-      "note": "Retired mage Nedurian fishes at the high wharf until Geffen’s thugs drag him to the Golden Gyrfalcon; later Agayla fetches him from the Market Quarter to meet fearsome Obo.",
-      "refs": [0, 1, 2],
-      "visits": [
-        {
-          "id": "dl-ned/wharf-line",
-          "place": "Centre Docks",
-          "label": "Fishing off the high wharf",
-          "locator": "Prologue & Ch. 3",
-          "note": "Nedurian drops a fishing line from the harbour wharf and senses Mock’s Vane shiver far above before Geffen’s brawlers corner him.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-ned/gyrfalcon",
-          "place": "Golden Gyrfalcon",
-          "label": "Reading a haunted dagger",
-          "locator": "Ch. 3",
-          "note": "Escorted upstairs past seven guards at Geffen’s coarse waterfront gambling hall, Nedurian examines a strange dagger that terrifies the crime boss.",
-          "refs": [0]
-        },
-        {
-          "id": "dl-ned/market-bench",
-          "place": "Market Quarter",
-          "label": "Apple on the market bench",
-          "locator": "Ch. 5",
-          "note": "Sitting in the sunny square of the Market Quarter listening to old gossips, Nedurian spots Agayla glaring from up the cobbled street.",
-          "refs": [1]
-        },
-        {
-          "id": "dl-ned/reach-lane",
-          "place": "Agayla’s Shop",
-          "label": "Watching the darkening bay",
-          "locator": "Ch. 17",
-          "note": "Before Agayla’s shop on the east-west cobbled lane down to the waterfront, Nedurian sees a blur of Warren fury skimming in from northeast.",
-          "refs": [2]
-        },
-        {
-          "id": "dl-ned/obo-meeting",
-          "place": "Obo’s Tower",
-          "label": "Summoned before Obo",
-          "locator": "Ch. 5",
-          "note": "Pacing briskly beside Agayla, Nedurian meets the bald, bony scarecrow Obo—a name spoken only in whispers among mainland mages.",
-          "refs": [1]
-        }
-      ]
-    },
-    {
-      "name": "Tayschrenn & the Overland Flank",
-      "major": false,
-      "time": "Pre-Empire (~1058 BS)",
-      "tint": "#445d6e",
-      "stops": ["Malaz River Mouth", "The Deadhouse", "Smiley’s Tavern", "Old Upper", "Mock’s Hold"],
-      "note": "As a wounded rival crawls out of the salt-marsh delta at dawn, Kellanved leads Tayschrenn from the Deadhouse to Smiley’s while Dujek and Jack circle overland behind Mock’s Hold.",
-      "refs": [3],
-      "visits": [
-        {
-          "id": "dl-flank/salt-marsh",
-          "place": "Malaz River Mouth",
-          "label": "Dawn stir in the salt marsh",
-          "locator": "Ch. 18",
-          "note": "Seabirds burst over the swampy river delta as a mud-caked, throat-wounded combatant hauls himself onto a sandbar and vanishes into darkness.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-flank/azath-exit",
-          "place": "The Deadhouse",
-          "label": "Stepping out into sunlight",
-          "locator": "Ch. 18",
-          "note": "Tayschrenn wakes leaning against the gritty Deadhouse wall beside Kellanved, who hustles him past the halberd-bearing guardian at the gate.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-flank/smileys-plan",
-          "place": "Smiley’s Tavern",
-          "label": "Dividing the assault force",
-          "locator": "Ch. 19",
-          "note": "At Smiley’s Kellanved sends Jack and Tocaras with twenty fighters and Dujek and Choss with twenty more to flank the citadel from inland.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-flank/old-upper",
-          "place": "Old Upper",
-          "label": "Overland march behind the city",
-          "locator": "Ch. 19",
-          "note": "Setting out before nightfall, Dujek and Jack lead their flanking companies overland past the western terraces to climb behind Mock’s Hold.",
-          "refs": [3]
-        },
-        {
-          "id": "dl-flank/hold-rear",
-          "place": "Mock’s Hold",
-          "label": "Closing the rear approaches",
-          "locator": "Ch. 19",
-          "note": "Securing the landward rim above the Hold, the flanking columns seal off escape as Kellanved’s main party walks into the hall.",
-          "refs": [3]
-        }
-      ]
+      "members": ["Dancer", "Kellanved", "Surly", "Cartheron Crust", "Urko", "Dassem Ultor", "Tayschrenn"]
     }
-  ]
+  ],
+  "series": "Path to Ascendancy"
 }

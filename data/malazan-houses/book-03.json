@@ -1,0 +1,85 @@
+{
+  "title": "Gardens of the Moon",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Follows the power struggle between High House Shadow, Laseen’s High Mage, Anomander Rake, and the Ninth Squad from Itko Kan to Darujhistan.",
+  "sources": [
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Gardens of the Moon (Tor, The Malazan Empire, 2013), Ch. 21"
+  ],
+  "routes": [
+    {
+      "name": "Shadow’s war on Laseen at Pale",
+      "major": true,
+      "tint": "#8f2d38",
+      "note": "Follows the power struggle between High House Shadow, Laseen’s High Mage, Anomander Rake, and the Ninth Squad from Itko Kan to Darujhistan.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "stops": ["High House Shadow", "Dancer", "Sorry", "Whiskeyjack", "Tayschrenn", "Anomander Rake"],
+      "visits": [
+        {
+          "id": "pale-and-shadow/shadow-ascended",
+          "place": "High House Shadow",
+          "label": "Shadow claims its throne",
+          "locator": "Gardens of the Moon, Ch. 4; Gardens of the Moon, Glossary",
+          "note": "Shadowthrone and Cotillion command High House Shadow together, turning the newly claimed House against the Empire they founded.",
+          "refs": [0, 1],
+          "told": { "from": "gardens-of-the-moon/ch04", "through": "gardens-of-the-moon/glossary" }
+        },
+        {
+          "id": "pale-and-shadow/rope-targets-laseen",
+          "place": "Dancer",
+          "label": "Cotillion aims at the Empress",
+          "locator": "Gardens of the Moon, Ch. 1; Gardens of the Moon, Ch. 3",
+          "note": "Cotillion reminds Ammanas that their quarrel rests with Laseen and the throne she usurped.",
+          "refs": [2, 3],
+          "told": { "from": "gardens-of-the-moon/ch01", "through": "gardens-of-the-moon/ch03" }
+        },
+        {
+          "id": "pale-and-shadow/rope-rides-sorry",
+          "place": "Sorry",
+          "label": "The Rope rides Sorry",
+          "locator": "Gardens of the Moon, Ch. 11; Gardens of the Moon, Ch. 15; Gardens of the Moon, Ch. 16; Gardens of the Moon, Ch. 23",
+          "note": "Possessing the fisher-girl from Itko Kan, Cotillion places Sorry inside the Malazan ranks to strike at Laseen’s officers.",
+          "refs": [4, 5, 6, 7],
+          "told": { "from": "gardens-of-the-moon/ch11", "through": "gardens-of-the-moon/ch23" }
+        },
+        {
+          "id": "pale-and-shadow/ninth-takes-sorry",
+          "place": "Whiskeyjack",
+          "label": "Whiskeyjack commands the Ninth",
+          "locator": "Gardens of the Moon, Ch. 3; Gardens of the Moon, Ch. 8",
+          "note": "Demoted from army command to sergeant, Whiskeyjack absorbs Sorry into the Ninth Squad while distrusting High Command.",
+          "refs": [3, 8],
+          "told": { "from": "gardens-of-the-moon/ch03", "through": "gardens-of-the-moon/ch08" }
+        },
+        {
+          "id": "pale-and-shadow/tayschrenn-at-pale",
+          "place": "Tayschrenn",
+          "label": "High Mage versus Moon’s Spawn",
+          "locator": "Gardens of the Moon, Ch. 6; Gardens of the Moon, Ch. 21",
+          "note": "Serving Laseen above Pale, Tayschrenn unleashes sorcery against Moon’s Spawn while culling rival cadre mages.",
+          "refs": [9, 10],
+          "told": { "from": "gardens-of-the-moon/ch06", "through": "gardens-of-the-moon/ch21" }
+        },
+        {
+          "id": "pale-and-shadow/rake-knight-dark",
+          "place": "Anomander Rake",
+          "label": "Knight of High House Dark",
+          "locator": "Gardens of the Moon, Ch. 15; Gardens of the Moon, Glossary",
+          "note": "Rake answers Tayschrenn’s assault from Moon’s Spawn, defending Darujhistan as Knight of High House Dark.",
+          "refs": [5, 1],
+          "told": { "from": "gardens-of-the-moon/ch15", "through": "gardens-of-the-moon/glossary" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Orb Sceptre Throne",
+  "unit": "book",
+  "limits": "Follows Kiska’s staff across the black sands and shore rocks back to Darujhistan.",
+  "sources": [
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 9",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 14",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 17",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), Ch. 21",
+    "Ian C. Esslemont, Orb Sceptre Throne (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Kiska’s staff",
+      "major": true,
+      "tint": "#6a4e08",
+      "note": "Kiska flings her overheated staff onto shore rocks against Yathengar, recovers it unseen, and keeps it in Darujhistan.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stops": [
+        "Kiska’s staff · Too hot to hold",
+        "Kiska’s staff · On the black sands again",
+        "Kiska’s staff"
+      ],
+      "visits": [
+        {
+          "id": "orb-sceptre-throne-cust-v11-1-kiskas-/s12-too-hot-to-hold",
+          "place": "Kiska’s staff · Too hot to hold",
+          "label": "Too hot to hold",
+          "locator": "Orb Sceptre Throne, Ch. 9",
+          "note": "Striking Yathengar on the shore, Kiska flings away her searing-hot staff.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "orb-sceptre-throne/ch09"
+          }
+        },
+        {
+          "id": "orb-sceptre-throne-cust-v11-1-kiskas-/s13-on-the-black-sands-a",
+          "place": "Kiska’s staff · On the black sands again",
+          "label": "On the black sands again",
+          "locator": "Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 14; Orb Sceptre Throne, Ch. 17",
+          "note": "Recovered out of sight, the staff rides across Kiska’s shoulders once more.",
+          "refs": [
+            0,
+            1,
+            2
+          ],
+          "told": {
+            "from": "orb-sceptre-throne/ch09",
+            "through": "orb-sceptre-throne/ch17"
+          }
+        },
+        {
+          "id": "orb-sceptre-throne-cust-v11-1-kiskas-/final-state",
+          "place": "Kiska’s staff",
+          "label": "Held by Kiska",
+          "locator": "Orb Sceptre Throne, Ch. 2; Orb Sceptre Throne, Ch. 9; Orb Sceptre Throne, Ch. 14; Orb Sceptre Throne, Ch. 17; Orb Sceptre Throne, Ch. 21; Orb Sceptre Throne, EPILOGUE",
+          "note": "Back in Darujhistan, Kiska still carries her staff when leaving to meet Topper.",
+          "refs": [
+            3,
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "told": {
+            "from": "orb-sceptre-throne/ch02",
+            "through": "orb-sceptre-throne/epilogue"
+          }
+        }
+      ]
+    }
+  ],
+  "series": "Novels of the Malazan Empire"
+}

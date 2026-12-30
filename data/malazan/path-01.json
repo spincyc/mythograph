@@ -1,125 +1,310 @@
 {
   "title": "Dancer’s Lament",
   "series": "Path to Ascendancy",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Dancer’s Lament (Tor), Prelude & Ch. 1–11",
-    "Ian C. Esslemont, Dancer’s Lament (Tor), Ch. 12–22 & Epilogue",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20 (seventy-year proclamation)"
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 1",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 8",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 20",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 22",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Prelude",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 11",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 21",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 6",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 7",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 2",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 19",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Epilogue"
   ],
   "routes": [
     {
-      "name": "Dancer",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "Dorin Rav meets Wu beneath the plains, passes the caravan dead and enters Li Heng. His bid to master the underworld ends in expulsion and a plan to head downriver.",
-      "refs": [0],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Kellanved",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "The Dal Hon mage calls himself Wu. After the cave encounter he pursues the powers of Shadow and a partnership in the city. He proposes Cawn after exile.",
-      "refs": [1, 2],
-      "time": "Before the empire",
-      "aliases": ["Wu"]
-    },
-    {
-      "name": "Dassem Ultor",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "In chs. 1–2 he buries those killed on the caravan road and takes Nara with him to the city. He opens a disused temple to the worship of Hood.",
-      "refs": [2],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Nara",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "The child survives the caravan attack and travels with Dassem after the burials.",
-      "refs": [0],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Chulalorn III",
-      "stops": ["Itko Kan", "Li Heng"],
-      "note": "The Kanese king brings his army against the inland city. The chart uses his home city for the army’s origin.",
-      "refs": [1],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Ryllandaras",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "The caravan hunter bargains with Shalmanat beyond the walls. The city mages use the Guard’s pursuit to draw him into a tunnel.",
-      "refs": [2],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Petra",
-      "stops": ["Li Heng", "Seti Plains"],
-      "note": "She duels before the northwest wall and goes out with the Guard in search of the man-jackal.",
-      "refs": [0],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Malkir Herengar",
-      "stops": ["Li Heng", "Seti Plains"],
-      "note": "The prince comes to the siege with the Guard to hunt Ryllandaras. The exact location of their fatal encounter is uncertain.",
-      "refs": [1],
-      "time": "Before the empire"
-    },
-    {
-      "name": "The new partnership",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "The two strangers cross paths beneath the plains. Their alliance takes shape in the city, where the authorities eventually drive them out.",
-      "refs": [2],
-      "time": "Before the empire",
-      "members": ["Dancer", "Kellanved"]
-    },
-    {
-      "name": "The caravan survivors",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "Dassem stays behind to bury the dead before bringing the lone surviving child into Li Heng.",
-      "refs": [0],
-      "time": "Before the empire",
-      "members": ["Dassem Ultor", "Nara"]
-    },
-    {
-      "name": "The Guard and the prince",
-      "stops": ["Li Heng", "Seti Plains"],
-      "note": "The escort appears before the walls and sends hunters after Ryllandaras. Only part of the company is traced on the plains.",
-      "refs": [1],
-      "time": "Before the empire",
-      "members": ["Malkir Herengar", "Petra"]
-    },
-    {
-      "name": "The Kanese siege force",
-      "stops": ["Itko Kan", "Li Heng"],
-      "note": "The king’s troops encamp outside Li Heng. Haral and Iko work among the wounded.",
-      "refs": [2],
-      "time": "Before the empire"
-    },
-    {
-      "name": "Trunk Road vanguard",
-      "time": "Before the empire",
-      "stops": ["Quon", "Li Heng"],
-      "refs": [0],
-      "note": "Dorin Rav walks Quon’s ancient Trunk Road eastward from Quon toward besieged Li Heng.",
+      "name": "Dorin Rav",
+      "major": true,
+      "tint": "#2f704e",
+      "entity_id": "dancer",
+      "time": "Before the Empire",
+      "note": "Dorin is sold into apprenticeship in Tali. Dorin waits out the patrols, then follows Wu to a small door.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Tali", "Seti Plains", "Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng"],
       "visits": [
         {
-          "id": "path-01-trunk-road-vanguard/quon",
-          "place": "Quon",
-          "label": "Quon",
+          "id": "path-01-dancer/s1-tali",
+          "place": "Tali",
+          "label": "Tali",
           "locator": "Dancer’s Lament, Ch. 1",
-          "note": "Talian assassin Dorin Rav sets out from Quon along the ancient Trunk Road on a contract bound for besieged Li Heng.",
-          "refs": [0]
+          "note": "Dorin is sold into apprenticeship in Tali.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
         },
         {
-          "id": "path-01-trunk-road-vanguard/li-heng",
+          "id": "path-01-dancer/s2-seti-plains",
+          "place": "Seti Plains",
+          "label": "Wrecked caravan site",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Dorin leaves the road to investigate smoke rising from a caravan.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "path-01-dancer/s3-li-heng",
           "place": "Li Heng",
-          "label": "Li Heng",
-          "locator": "Dancer’s Lament, Ch. 14–22",
-          "note": "Outlasting Li Heng’s mage-wars beside enigmatic Dal Hon sorcerer Wu, Dorin survives Silk’s plots before both fugitives slip east.",
-          "refs": [1]
+          "label": "Rafall’s chambers",
+          "locator": "Dancer’s Lament, Ch. 8",
+          "note": "The disturbance in Rafall’s rooms appears to follow Dorin’s decision to confront him.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch08" }
+        },
+        {
+          "id": "path-01-dancer/s4-itko-kan",
+          "place": "Itko Kan",
+          "label": "Second ring of Kanese pickets",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Dorin slips through the second ring of sentries.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-dancer/s5-li-heng",
+          "place": "Li Heng",
+          "label": "Royal dressing room in Chulalorn’s pavilion",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Dorin peers past the hanging to identify the king.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-dancer/s6-itko-kan",
+          "place": "Itko Kan",
+          "label": "Alleys among the Kanese tents",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Dorin encounters Wu amid the confusion.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-dancer/s7-li-heng",
+          "place": "Li Heng",
+          "label": "Tent cut open on the way",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Dorin takes the chest and slits the tent.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-dancer/s8-itko-kan",
+          "place": "Itko Kan",
+          "label": "Abandoned outer pickets of the Kanese",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Wu conceals their escape past the pickets in shadow.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-dancer/s9-li-heng",
+          "place": "Li Heng",
+          "label": "Corridor to the temple in Heng",
+          "locator": "Dancer’s Lament, Ch. 22",
+          "note": "Dorin waits out the patrols, then follows Wu to a small door.",
+          "refs": [3],
+          "told": { "from": "dancers-lament/ch22" }
         }
       ]
+    },
+    {
+      "name": "Wu",
+      "tint": "#6e4585",
+      "entity_id": "kellanved",
+      "time": "Before the Empire",
+      "note": "Dorin finds Wu beside him and realizes the mage has been following him. At the Jaghut’s invitation Wu steps forward while Dorin hesitates. Wu opens the cell from outside and returns Dorin’s gear.",
+      "refs": [4, 5, 2, 6],
+      "stops": ["Seti Plains", "Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng"],
+      "visits": [
+        {
+          "id": "path-01-kellanved/s1-seti-plains",
+          "place": "Seti Plains",
+          "label": "The frost-covered chamber",
+          "locator": "Dancer’s Lament, Prelude",
+          "note": "Dorin finds Wu beside him and realizes the mage has been following him. At the Jaghut’s invitation Wu steps forward while Dorin hesitates.",
+          "refs": [4],
+          "told": { "from": "dancers-lament/prelude" }
+        },
+        {
+          "id": "path-01-kellanved/s2-li-heng",
+          "place": "Li Heng",
+          "label": "Covered gatehouse to the Central Round",
+          "locator": "Dancer’s Lament, Ch. 11",
+          "note": "As they near the gate, Dassem asks again about the work and Wu calls it bodyguarding.",
+          "refs": [5],
+          "told": { "from": "dancers-lament/ch11" }
+        },
+        {
+          "id": "path-01-kellanved/s3-itko-kan",
+          "place": "Itko Kan",
+          "label": "Alleys among the Kanese tents",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Wu tries to guide Dorin through the panicked crowd.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-kellanved/s4-li-heng",
+          "place": "Li Heng",
+          "label": "Tent cut open on the way",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Wu gives Dorin the chest and passes through the slit in the tent.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-kellanved/s5-itko-kan",
+          "place": "Itko Kan",
+          "label": "Intersection occupied by a Kanese patrol",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Wu encounters a patrol and turns away from the approaching hound.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-kellanved/s6-li-heng",
+          "place": "Li Heng",
+          "label": "Hall beyond Dorin’s cell",
+          "locator": "Dancer’s Lament, Ch. 21",
+          "note": "Wu opens the cell from outside and returns Dorin’s gear.",
+          "refs": [6],
+          "told": { "from": "dancers-lament/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Silk",
+      "tint": "#994c2c",
+      "entity_id": "silk",
+      "time": "Before the Empire",
+      "note": "Silk examines the barred windows and cold fireplace for signs of how someone entered the offices. After hearing of trouble in the Kanese camp, Silk returns to the palace, deals with city messengers and dozes on the throne.",
+      "refs": [0, 7, 8, 1, 2],
+      "stops": ["Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng", "Seti Plains", "Li Heng"],
+      "visits": [
+        {
+          "id": "path-01-silk/s1-li-heng",
+          "place": "Li Heng",
+          "label": "The dead matron’s offices",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Silk examines the barred windows and cold fireplace for signs of how someone entered the offices.",
+          "refs": [0],
+          "told": { "from": "dancers-lament/ch01" }
+        },
+        {
+          "id": "path-01-silk/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "The Kanese infirmary quarter",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk waits among the wounded until his rescuers leave.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "path-01-silk/s3-li-heng",
+          "place": "Li Heng",
+          "label": "Camp followers’ tents near Heng",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk covers his face and goes to the rear of the camp.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "path-01-silk/s4-itko-kan",
+          "place": "Itko Kan",
+          "label": "Small campfire among the Kanese labourers",
+          "locator": "Dancer’s Lament, Ch. 6",
+          "note": "Silk overhears talk of a monster in the camp.",
+          "refs": [7],
+          "told": { "from": "dancers-lament/ch06" }
+        },
+        {
+          "id": "path-01-silk/s5-li-heng",
+          "place": "Li Heng",
+          "label": "The merchant daughter’s room",
+          "locator": "Dancer’s Lament, Ch. 7",
+          "note": "Silk receives a wordless summons while with a merchant’s daughter.",
+          "refs": [8],
+          "told": { "from": "dancers-lament/ch07" }
+        },
+        {
+          "id": "path-01-silk/s6-seti-plains",
+          "place": "Seti Plains",
+          "label": "Hill of the beacon on the",
+          "locator": "Dancer’s Lament, Ch. 8",
+          "note": "Silk sits beside Shalmanat on the hill she chooses for a fire.",
+          "refs": [1],
+          "told": { "from": "dancers-lament/ch08" }
+        },
+        {
+          "id": "path-01-silk/s7-li-heng",
+          "place": "Li Heng",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "After hearing of trouble in the Kanese camp, Silk returns to the palace, deals with city messengers and dozes on the throne.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Iko",
+      "tint": "#2d6d64",
+      "entity_id": "shimmer",
+      "time": "Before the Empire",
+      "note": "Iko studies the watchers during the dance and looks back at Silk as she leaves. The boy ambushes Iko by the opening and later tells her the guards call her Shimmer.",
+      "refs": [9, 10, 2, 11],
+      "stops": ["Li Heng", "Itko Kan", "Li Heng", "Itko Kan"],
+      "visits": [
+        {
+          "id": "path-01-shimmer/s1-li-heng",
+          "place": "Li Heng",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Dancer’s Lament, Ch. 2",
+          "note": "Iko studies the watchers during the dance and looks back at Silk as she leaves.",
+          "refs": [9],
+          "told": { "from": "dancers-lament/ch02" }
+        },
+        {
+          "id": "path-01-shimmer/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "The Kanese infirmary quarter",
+          "locator": "Dancer’s Lament, Ch. 19",
+          "note": "Iko gets more survivors moving towards the infirmary.",
+          "refs": [10],
+          "told": { "from": "dancers-lament/ch19" }
+        },
+        {
+          "id": "path-01-shimmer/s3-li-heng",
+          "place": "Li Heng",
+          "label": "Chulalorn’s quarters",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Iko pushes through to find the king and three sisters dead.",
+          "refs": [2],
+          "told": { "from": "dancers-lament/ch20" }
+        },
+        {
+          "id": "path-01-shimmer/s4-itko-kan",
+          "place": "Itko Kan",
+          "label": "Maze exit at Kan",
+          "locator": "Dancer’s Lament, Epilogue",
+          "note": "The boy ambushes Iko by the opening and later tells her the guards call her Shimmer.",
+          "refs": [11],
+          "told": { "from": "dancers-lament/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Dancer & Kellanved",
+      "tint": "#2f704e",
+      "time": "Before the Empire",
+      "note": "Dancer and Kellanved moving across Quon Tali, Li Heng, Nap, and Malaz Island during the rise of the Malazan Empire.",
+      "stops": ["Tali", "Seti Plains", "Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng", "Itko Kan", "Li Heng"],
+      "refs": [0, 1, 2, 3, 4, 5, 6],
+      "members": ["Dorin Rav", "Wu"]
     }
-  ],
-  "limits": "Dorin and Wu meet before the founding of the empire. The later imperial count incorporates Kellanved’s claimed age, so it cannot date their first meeting. The siege camp, city wards and tunnels share Li Heng’s point. The outward journey downriver toward Cawn is a plan when the pair leave the city. Later travel across the plains belongs to the following volumes."
+  ]
 }

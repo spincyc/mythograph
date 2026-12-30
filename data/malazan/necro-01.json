@@ -1,0 +1,234 @@
+{
+  "title": "Blood Follows",
+  "series": "Bauchelain and Korbal Broach",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
+  "sources": [
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 15",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 20",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 19",
+    "Steven Erikson, Blood Follows (Tor, Bauchelain and Korbal Broach, 2009), Section 4"
+  ],
+  "routes": [
+    {
+      "name": "Emancipor Reese",
+      "major": true,
+      "tint": "#a8661d",
+      "entity_id": "emancipor-reese",
+      "time": "World era",
+      "note": "He asks the dockmen about ships and leaves with a recommendation for the Suncurl. He reaches Bauchelain, leans on the rail and hears doubts about the ship.",
+      "refs": [0, 1],
+      "stops": ["Lamentable Moll", "Theft", "Suncurl"],
+      "visits": [
+        {
+          "id": "necro-01-emancipor-reese/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "The table shared by Emancipor, Kreege",
+          "locator": "Blood Follows, Section 15",
+          "note": "He asks the dockmen about ships and leaves with a recommendation for the Suncurl.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        },
+        {
+          "id": "necro-01-emancipor-reese/s2-theft-2",
+          "place": "Theft",
+          "label": "The bay at Moll",
+          "locator": "Blood Follows, Section 20",
+          "note": "The ship has already cleared the bay when he wakes.",
+          "refs": [1],
+          "told": { "from": "blood-follows/section-20" }
+        },
+        {
+          "id": "necro-01-emancipor-reese/s3-suncurl",
+          "place": "Suncurl",
+          "label": "The deck near the prow of",
+          "locator": "Blood Follows, Section 20",
+          "note": "He reaches Bauchelain, leans on the rail and hears doubts about the ship.",
+          "refs": [1],
+          "told": { "from": "blood-follows/section-20" }
+        }
+      ]
+    },
+    {
+      "name": "Bauchelain",
+      "tint": "#335886",
+      "entity_id": "bauchelain",
+      "time": "World era",
+      "note": "He joins Broach, stops the mounted pursuit by magic and accepts expulsion from Moll. By the rail he offers Reese help with seasickness and points out Broach astern.",
+      "refs": [2, 1],
+      "stops": ["Lamentable Moll", "Suncurl"],
+      "visits": [
+        {
+          "id": "necro-01-bauchelain/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "Fishmonger’s Round",
+          "locator": "Blood Follows, Section 19",
+          "note": "He joins Broach, stops the mounted pursuit by magic and accepts expulsion from Moll.",
+          "refs": [2],
+          "told": { "from": "blood-follows/section-19" }
+        },
+        {
+          "id": "necro-01-bauchelain/s2-suncurl",
+          "place": "Suncurl",
+          "label": "The deck near the prow of",
+          "locator": "Blood Follows, Section 20",
+          "note": "By the rail he offers Reese help with seasickness and points out Broach astern.",
+          "refs": [1],
+          "told": { "from": "blood-follows/section-20" }
+        }
+      ]
+    },
+    {
+      "name": "Korbal Broach",
+      "tint": "#2f704e",
+      "entity_id": "korbal-broach",
+      "time": "World era",
+      "note": "He takes human form, strikes down the maid and advances on Sharn until Bauchelain intervenes. Bauchelain points out Broach flying among the gulls behind their ship.",
+      "refs": [2, 1],
+      "stops": ["Lamentable Moll", "Suncurl"],
+      "visits": [
+        {
+          "id": "necro-01-korbal-broach/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "Fishmonger’s Round",
+          "locator": "Blood Follows, Section 19",
+          "note": "He takes human form, strikes down the maid and advances on Sharn until Bauchelain intervenes.",
+          "refs": [2],
+          "told": { "from": "blood-follows/section-19" }
+        },
+        {
+          "id": "necro-01-korbal-broach/s2-suncurl",
+          "place": "Suncurl",
+          "label": "The wake of the Suncurl",
+          "locator": "Blood Follows, Section 20",
+          "note": "Bauchelain points out Broach flying among the gulls behind their ship.",
+          "refs": [1],
+          "told": { "from": "blood-follows/section-20" }
+        }
+      ]
+    },
+    {
+      "name": "The crew of Suncurl",
+      "tint": "#6e4585",
+      "entity_id": "crew-of-suncurl",
+      "time": "World era",
+      "note": "Dully says their ship came from Stratem. They work the Suncurl as she pitches in the Troughs.",
+      "refs": [0, 1],
+      "stops": ["Stratem", "Lamentable Moll", "Suncurl"],
+      "visits": [
+        {
+          "id": "necro-01-crew-of-suncurl/s1-stratem",
+          "place": "Stratem",
+          "label": "Stratem",
+          "locator": "Blood Follows, Section 15",
+          "note": "Dully says their ship came from Stratem.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        },
+        {
+          "id": "necro-01-crew-of-suncurl/s2-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "Trader’s Dock",
+          "locator": "Blood Follows, Section 15",
+          "note": "The dockmen report the ship back in the water after repairs.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        },
+        {
+          "id": "necro-01-crew-of-suncurl/s3-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "Blood Follows, Section 20",
+          "note": "They work the Suncurl as she pitches in the Troughs.",
+          "refs": [1],
+          "told": { "from": "blood-follows/section-20" }
+        }
+      ]
+    },
+    {
+      "name": "Dully of Lamentable Moll",
+      "tint": "#994c2c",
+      "entity_id": "dully",
+      "time": "World era",
+      "note": "He and Kreege take the bodies refused by the priests to the crabs. He recommends the Suncurl to Reese just before Kreege chokes on his beer.",
+      "refs": [3, 0],
+      "stops": ["Lamentable Moll", "Suncurl", "Lamentable Moll"],
+      "visits": [
+        {
+          "id": "necro-01-dully/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "The strand where the dockmen dispose",
+          "locator": "Blood Follows, Section 4",
+          "note": "He and Kreege take the bodies refused by the priests to the crabs.",
+          "refs": [3],
+          "told": { "from": "blood-follows/section-04" }
+        },
+        {
+          "id": "necro-01-dully/s2-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "Blood Follows, Section 15",
+          "note": "Dully recalls helping unload the ship and arranging a good price on iron nails.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        },
+        {
+          "id": "necro-01-dully/s3-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "The table shared by Emancipor, Kreege",
+          "locator": "Blood Follows, Section 15",
+          "note": "He recommends the Suncurl to Reese just before Kreege chokes on his beer.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        }
+      ]
+    },
+    {
+      "name": "Kreege",
+      "tint": "#2d6d64",
+      "entity_id": "kreege",
+      "time": "World era",
+      "note": "He describes carrying the bodies out to the strand. He recovers from choking on his beer to recommend the ship.",
+      "refs": [3, 0],
+      "stops": ["Lamentable Moll", "Suncurl", "Lamentable Moll"],
+      "visits": [
+        {
+          "id": "necro-01-kreege/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "The strand where the dockmen dispose",
+          "locator": "Blood Follows, Section 4",
+          "note": "He describes carrying the bodies out to the strand.",
+          "refs": [3],
+          "told": { "from": "blood-follows/section-04" }
+        },
+        {
+          "id": "necro-01-kreege/s2-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "Blood Follows, Section 15",
+          "note": "He helps Dully unload the ship and deal in nails.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        },
+        {
+          "id": "necro-01-kreege/s3-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "The table shared by Emancipor, Kreege",
+          "locator": "Blood Follows, Section 15",
+          "note": "He recovers from choking on his beer to recommend the ship.",
+          "refs": [0],
+          "told": { "from": "blood-follows/section-15" }
+        }
+      ]
+    },
+    {
+      "name": "Bauchelain & Korbal Broach",
+      "tint": "#a8661d",
+      "time": "World era",
+      "note": "Bauchelain, Korbal Broach, and their manservant Emancipor Reese fleeing across Theft, Stratem, the Free Lands, and southern Genabackis.",
+      "stops": ["Lamentable Moll", "Theft", "Suncurl"],
+      "refs": [0, 1, 2],
+      "members": ["Emancipor Reese", "Bauchelain", "Korbal Broach"]
+    }
+  ]
+}

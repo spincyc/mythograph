@@ -395,7 +395,9 @@ function sourceRule({ g, facts, add, list, quote }) {
     compare(g.nodes, "entities", { name: "name" });
     const name = id => facts.byId.entities?.get(id)?.name || id, unions = facts.entities?.unions || [], pair = ids => [...ids].sort().join(" "), ties = new Set((facts.entities?.relationships || []).map(r => [r.from_id, r.to_id, r.kind].join(" ")));
     for (const u of g.unions || []) {
-      const own = unions.filter(k => pair(k.partner_ids || []) === pair(u.partners || [])), stray = own.length ? (u.children || []).filter(c => !own.some(k => (k.child_ids || []).includes(c))) : [];
+      const own = unions.filter(k => pair(k.partner_ids || []) === pair(u.partners || []));
+      const attestedChild = c => own.some(k => (k.child_ids || []).includes(c)) || ((u.partners || []).length >= 2 && u.partners.every(p => ties.has([p, c, "parent"].join(" ")) || ties.has([p, c, "biological"].join(" "))));
+      const stray = own.length ? (u.children || []).filter(c => !attestedChild(c)) : [];
       if (stray.length) wrong.push(`${stray.map(name).join(" and ")} ${stray.length > 1 ? "are children" : "is a child"} of ${u.partners.map(name).join(" and ")} here, and not in the sources`);
       else if (!own.length && (u.partners || []).every(p => facts.byId.entities?.has(p))) wrong.push(`${u.partners.map(name).join(" and ")} are a couple here, and not in the sources`);
     }

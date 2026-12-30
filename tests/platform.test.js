@@ -1428,7 +1428,7 @@ test("Genealogy and timeline geometry across collections and companions", () => 
   assert.ok(pNoOv.ground.length < pWithOv.ground.length, "genealogyOverlays=false hides Layer 2 ontological edges");
 
   // Legacy non-standard-3 genealogy with overlay edges still renders fusion/riding medallions
-  const legGen = library({ ids: ["kharkanas-genealogy"], reliefTier: "none" });
+  const legGen = library({ ids: ["black-company-genealogy"], reliefTier: "none" });
   const legData = { ...legGen.worlds[0], assets: legGen.shared };
   const legWithOv = map.plate(legData, "relief", { displayOpts: { genealogyOverlays: true } });
   const legNoOv = map.plate(legData, "relief", { displayOpts: { genealogyOverlays: false } });
@@ -1601,8 +1601,8 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
     "ulysses-matrix",
     "moby-dick-matrix",
     "blood-meridian-flow",
-    "malazan-chain-flow",
-    "malazan-cosmology",
+    "black-company-flow",
+    "elric-cosmology",
     "second-apocalypse-cosmology",
     "earthsea-epistemic",
     "piranesi-epistemic",
@@ -1753,7 +1753,7 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
 
   // Verify lazy site build, thumbnails, manifest metadata, and library plates with diagram sheets
   const siteModel = library({
-    ids: ["ulysses", "ulysses-timeline", "ulysses-matrix", "malazan", "malazan-cosmology", "malazan-chain-flow"],
+    ids: ["ulysses", "ulysses-timeline", "ulysses-matrix", "elric", "elric-cosmology", "black-company-flow"],
     reliefTier: "none",
   });
   const siteDir = path.join(dir, "diagram-site");
@@ -1762,11 +1762,11 @@ test("Diagram v3 engine ships all 8 archetypes across 16 live plates with 3-them
   assert.equal(manifest.styles.diagram.parchment.label, "Folio");
   assert.equal(manifest.styles.diagram.relief.label, "Obsidian");
   assert.equal(manifest.styles.diagram.ink.label, "Ink");
-  const malCos = manifest.worlds.find((w) => w.id === "malazan-cosmology");
-  assert.equal(malCos.chart, "diagram");
-  assert.equal(malCos.archetype, "cosmology");
-  assert.equal(malCos.preferDark, true);
-  for (const id of ["ulysses-matrix", "malazan-cosmology", "malazan-chain-flow"]) {
+  const elricCos = manifest.worlds.find((w) => w.id === "elric-cosmology");
+  assert.equal(elricCos.chart, "diagram");
+  assert.equal(elricCos.archetype, "cosmology");
+  assert.equal(elricCos.preferDark, true);
+  for (const id of ["ulysses-matrix", "elric-cosmology", "black-company-flow"]) {
     const thumb = fs.readFileSync(path.join(siteDir, "thumbs", id + ".svg"), "utf8");
     assert.match(thumb, /<svg/);
     assert.ok(Buffer.byteLength(thumb, "utf8") < plateBudget.diagram * 1024, id + " site thumbnail exceeds budget");

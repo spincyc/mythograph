@@ -1,31 +1,85 @@
 {
   "title": "Night of Knives",
+  "unit": "book",
   "series": "Novels of the Malazan Empire",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
-  "sources": ["Ian C. Esslemont, Night of Knives (Tor), Prologue & Ch. 1–6"],
+  "limits": "Follows the Malazan Empire novels from the Shadow Moon of 1154 BS to Korel, Jacuruku, and Assail.",
+  "sources": [
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), A PATH WITHIN SHADOW",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Night of Knives (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
   "routes": [
     {
-      "name": "Night of Knives · Arc",
-      "time": "1154 BS",
-      "stops": ["Kiska’s warning", "Surly takes power"],
-      "refs": [0],
-      "note": "Under the Shadow Moon of 1154 BS, Kellanved and Dancer ascend while Surly claims the throne.",
+      "name": "Night of Knives",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "1154 BS · Shadow Moon",
+      "note": "Under Malaz City’s Shadow Moon, Edgewalker watches for usurpers, Temper fights a Hound, Surly takes the throne, and Shadow gains new rulers.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stops": [
+        "Edgewalker suspects a challenge to the Throne",
+        "Temper wounds the Hound",
+        "Surly claims the Imperial Throne",
+        "Edgewalker welcomes two to Shadow House"
+      ],
       "visits": [
         {
-          "id": "night-of-knives-arc/mal-kiska",
-          "place": "Kiska’s warning",
-          "label": "Shadow Moon eve",
-          "locator": "Night of Knives, Ch. 1–3",
-          "note": "As storm-riders and undead spill out of Malaz City’s dark alleys on Shadow Moon eve, scout Kiska and grizzled Temper race toward the harbour and Deadhouse.",
-          "refs": [0]
+          "id": "night-of-knives/edgewalker-omen",
+          "place": "Edgewalker suspects a challenge to the Throne",
+          "label": "Prologue · Shadow realm",
+          "locator": "Night of Knives, A PATH WITHIN SHADOW",
+          "note": "Alerted by Jhedel to two encroaching presences as the Conjunction nears, Edgewalker hurries toward Shadow House expecting a bid for the throne.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "night-of-knives/a-path-within-shadow"
+          }
         },
         {
-          "id": "night-of-knives-arc/mal-night-of-knives",
-          "place": "Surly takes power",
-          "label": "1154 BS · Year 96",
-          "locator": "Night of Knives, Ch. 6; GotM, Prologue",
-          "note": "Amid Claw ambushes around Mock’s Hold, Kellanved and Dancer step beyond mortality while former Claw mistress Surly proclaims herself Empress Laseen.",
-          "refs": [0]
+          "id": "night-of-knives/temper-hound",
+          "place": "Temper wounds the Hound",
+          "label": "Malaz alleys · Third bell",
+          "locator": "Night of Knives, Ch. 3",
+          "note": "Hauled down dark cobbles with a mangled arm, veteran soldier Temper jams his dirk upward into the jaws of a charging Hound.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "night-of-knives/ch03"
+          }
+        },
+        {
+          "id": "night-of-knives/surly-empress",
+          "place": "Surly claims the Imperial Throne",
+          "label": "Mock’s Hold · Succession",
+          "locator": "Night of Knives, Ch. 5",
+          "note": "Hailed Empress by Tayschrenn at Topper’s cue, Surly folds the Claw straight under her personal authority to settle the succession.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "night-of-knives/ch05"
+          }
+        },
+        {
+          "id": "night-of-knives/shadow-house-arrival",
+          "place": "Edgewalker welcomes two to Shadow House",
+          "label": "Epilogue · New ascendancy",
+          "locator": "Night of Knives, EPILOGUE",
+          "note": "Watching an armed double materialize behind him as its fallen twin dissolves, Edgewalker hears the name Cotillion and sees shadow-forged steel.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "night-of-knives/epilogue"
+          }
         }
       ]
     }

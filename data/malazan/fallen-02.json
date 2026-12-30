@@ -1,826 +1,833 @@
 {
   "title": "Deadhouse Gates",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Deadhouse Gates (Tor), Prologue & Ch. 1–8",
-    "Steven Erikson, Deadhouse Gates (Tor), Ch. 9–16",
-    "Steven Erikson, Deadhouse Gates (Tor), Ch. 17–24 & Epilogue"
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 11"
   ],
   "routes": [
     {
-      "name": "Coltaine",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The Fist escorts the refugees from Hissar. He sends Duiker ahead and makes his final stand on a barrow outside Aren.",
-      "refs": [0, 1, 2],
+      "name": "Duiker",
+      "major": true,
+      "tint": "#6e4585",
+      "entity_id": "duiker",
       "time": "1164 BS",
+      "note": "A broken arrow tells Duiker that Wickans ambushed the mutineers here. Duiker is the last of the prisoners nailed to the cedars along Aren Way.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "stops": [
+        "Hissar", "Dryj Spring", "Hissar", "Sekala River", "Gelor Ridge", "Ubaryd", "River Vathar", "Aren",
+        "Aren Way", "Aren", "Aren Way"
+      ],
       "visits": [
         {
-          "id": "fallen-02-coltaine/hissar",
+          "id": "fallen-02-duiker/s1-hissar",
           "place": "Hissar",
-          "label": "Hissar",
-          "locator": "Deadhouse Gates, Ch. 2–6",
-          "note": "Pormqual recalls the Sahul Fleet; Coltaine breaks out of burning Hissar with five thousand Wickans, the Seventh, and ~10,000 refugees.",
-          "refs": [0]
+          "label": "First square of the Estates",
+          "locator": "Deadhouse Gates, Ch. 6",
+          "note": "A broken arrow tells Duiker that Wickans ambushed the mutineers here.",
+          "refs": [0],
+          "told": { "from": "deadhouse-gates/ch06" }
         },
         {
-          "id": "fallen-02-coltaine/bat-rol",
-          "place": "Bat’rol",
-          "label": "Bat’rol",
-          "locator": "Deadhouse Gates, Ch. 7",
-          "note": "South of Hissar near Bat’rol, fleeing Seven Cities provincials swell the column to forty thousand behind Coltaine’s screening outriders.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-coltaine/dryj-spring",
+          "id": "fallen-02-duiker/s2-dryj-spring",
           "place": "Dryj Spring",
-          "label": "Dryj Spring",
-          "locator": "Deadhouse Gates, Ch. 7–8",
-          "note": "Coltaine fells Dryj Spring’s palms, drains its oasis water, and shatters pursuing Tithansi raiders in a midnight horseshoe ambush.",
-          "refs": [0]
+          "label": "South road to Dryj Spring",
+          "locator": "Deadhouse Gates, Ch. 8",
+          "note": "Duiker turns aside from burning wagons and meets fleeing Tithansi.",
+          "refs": [1],
+          "told": { "from": "deadhouse-gates/ch08" }
         },
         {
-          "id": "fallen-02-coltaine/sekala-river",
+          "id": "fallen-02-duiker/s3-hissar",
+          "place": "Hissar",
+          "label": "Trail of the refugees",
+          "locator": "Deadhouse Gates, Ch. 8",
+          "note": "Duiker resumes the pursuit beneath a cloud of capemoths.",
+          "refs": [1],
+          "told": { "from": "deadhouse-gates/ch08" }
+        },
+        {
+          "id": "fallen-02-duiker/s4-sekala-river",
           "place": "Sekala River",
-          "label": "Sekala River",
+          "label": "The east edge of the island",
           "locator": "Deadhouse Gates, Ch. 10",
-          "note": "160 leagues out, Malazan sappers sink an underwater wagon-and-stone bridge across the 500-pace Sekala oxbow while infantry holds the bluff.",
-          "refs": [1]
+          "note": "Duiker runs across the front of the refugee column as the ground splits.",
+          "refs": [2],
+          "told": { "from": "deadhouse-gates/ch10" }
         },
         {
-          "id": "fallen-02-coltaine/samon-tel",
-          "place": "Samon Tel",
-          "label": "Samon Tel",
-          "locator": "Deadhouse Gates, Ch. 12",
-          "note": "Caron Tepasi refugees swell the starving train to nearly fifty thousand beneath the goat-crowned slopes of Samon Tel and Samon Valley.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-02-coltaine/p-atha-river",
-          "place": "P’atha River",
-          "label": "P’atha River",
-          "locator": "Deadhouse Gates, Ch. 12–13",
-          "note": "Dry channels of the P’atha force the wounded across exposed silt while Kamist Reloe’s elite regiments close from the heights ahead.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-02-coltaine/gelor-ridge",
+          "id": "fallen-02-duiker/s5-gelor-ridge",
           "place": "Gelor Ridge",
-          "label": "Gelor Ridge",
+          "label": "Central clearing in the nobles’ camp",
           "locator": "Deadhouse Gates, Ch. 13",
-          "note": "Coltaine storms Gelor Ridge to shatter Kamist Reloe’s host while the Weasel Clan holds the Shallows against four-to-one odds.",
-          "refs": [1]
+          "note": "After List names Pullyk Alar, Duiker reaches the clearing with him.",
+          "refs": [3],
+          "told": { "from": "deadhouse-gates/ch13" }
         },
         {
-          "id": "fallen-02-coltaine/vathar-river",
-          "place": "Vathar River",
-          "label": "Vathar River",
-          "locator": "Deadhouse Gates, Ch. 16–19",
-          "note": "Korbolo Dom’s false safe-passage ambush kills 20,000+ refugees, 700 soldiers, and Sormo E’nath; the Silanda pulls wounded off the ford.",
-          "refs": [1]
+          "id": "fallen-02-duiker/s6-ubaryd",
+          "place": "Ubaryd",
+          "label": "Imperial Road near Ubaryd",
+          "locator": "Deadhouse Gates, Ch. 15",
+          "note": "Duiker rides past the wagons of wounded toward Lull’s company.",
+          "refs": [4],
+          "told": { "from": "deadhouse-gates/ch15" }
         },
         {
-          "id": "fallen-02-coltaine/vathar-forest",
-          "place": "Vathar Forest",
-          "label": "Vathar Forest",
-          "locator": "Deadhouse Gates, Ch. 18",
-          "note": "Corporal List hears echoes of ancient Jaghut-Imass battles as starving survivors hack through ambush lines inside Vathar Forest.",
-          "refs": [2]
+          "id": "fallen-02-duiker/s7-river-vathar",
+          "place": "River Vathar",
+          "label": "Trader track to the Vathar",
+          "locator": "Deadhouse Gates, Ch. 16",
+          "note": "Butterflies swirl up around Duiker and the riders at the forest edge. As they ride on, bracken and dead trees give way to scattered stands of young cedars.",
+          "refs": [5],
+          "told": { "from": "deadhouse-gates/ch16" }
         },
         {
-          "id": "fallen-02-coltaine/sanimon",
-          "place": "Sanimon",
-          "label": "Sanimon",
-          "locator": "Deadhouse Gates, Ch. 19–20",
-          "note": "Khundryl Burned Tears break the encirclement at Sanimon Valley; ~5,000 soldiers pool 41,000 silver jakatas to hire Kherahn Dhobri escorts.",
-          "refs": [2]
+          "id": "fallen-02-duiker/s8-aren",
+          "place": "Aren",
+          "label": "Open ground beyond the pickets at",
+          "locator": "Deadhouse Gates, Ch. 19",
+          "note": "Duiker watches a team of horses burst through a rent in the air.",
+          "refs": [6],
+          "told": { "from": "deadhouse-gates/ch19" }
         },
         {
-          "id": "fallen-02-coltaine/geleen-plain",
-          "place": "Geleen Plain",
-          "label": "Geleen Plain",
-          "locator": "Deadhouse Gates, Ch. 20",
-          "note": "Pressing out across the arid grass of Geleen Plain, the Wickan Fist sends Duiker and the civilians racing ahead while forming his rearguard.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-coltaine/tathimon",
-          "place": "Tathimon",
-          "label": "Tathimon",
-          "locator": "Deadhouse Gates, Ch. 20",
-          "note": "Down to roughly eleven hundred fighters, the starving rearguard checks Korbolo Dom’s vanguard along Tathimon Ridge to buy time for the refugees.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-coltaine/aren-way",
+          "id": "fallen-02-duiker/s9-aren-way",
           "place": "Aren Way",
           "label": "Aren Way",
-          "locator": "Deadhouse Gates, Ch. 21",
-          "note": "Five hundred paces outside closed Aren gates, Coltaine falls; Squint fires a mercy arrow from the battlements as crows lift his soul.",
-          "refs": [2]
+          "locator": "Deadhouse Gates, Ch. 20",
+          "note": "Duiker sees the garrison helping refugees through the gates.",
+          "refs": [7],
+          "told": { "from": "deadhouse-gates/ch20" }
+        },
+        {
+          "id": "fallen-02-duiker/s10-aren",
+          "place": "Aren",
+          "label": "Basin outside Aren",
+          "locator": "Deadhouse Gates, Ch. 22",
+          "note": "Duiker rides past the fallen on the barrows as the pursuit enters a basin.",
+          "refs": [8],
+          "told": { "from": "deadhouse-gates/ch22" }
+        },
+        {
+          "id": "fallen-02-duiker/s11-aren-way",
+          "place": "Aren Way",
+          "label": "Aren Way",
+          "locator": "Deadhouse Gates, Ch. 22",
+          "note": "Duiker is the last of the prisoners nailed to the cedars along Aren Way.",
+          "refs": [8],
+          "told": { "from": "deadhouse-gates/ch22" }
         }
       ]
     },
     {
-      "name": "Duiker",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Balahn", "Aren Way", "Aren", "Aren Way"
-      ],
-      "note": "The historian follows the Seventh through rebel lines. In ch. 20 he leads the civilians into Aren. In ch. 22 he rides out with Pormqual.",
-      "refs": [0, 1, 2],
+      "name": "Coltaine",
+      "tint": "#994c2c",
+      "entity_id": "coltaine",
       "time": "1164 BS",
+      "note": "Coltaine rides toward the exercise with his Lancers. Coltaine fights among the last engineers and marines until the enemy overwhelms him.",
+      "refs": [9, 1, 2, 3, 4, 5, 10],
+      "stops": ["Hissar", "Dryj Spring", "Hissar", "Sekala River", "Gelor Ridge", "Ubaryd", "River Vathar", "Aren"],
       "visits": [
         {
-          "id": "fallen-02-duiker/hissar",
+          "id": "fallen-02-coltaine/s1-hissar",
           "place": "Hissar",
-          "label": "Hissar",
-          "locator": "Deadhouse Gates, Ch. 6",
-          "note": "Imperial Historian Duiker abandons Hissar’s doomed walls to ride beside Coltaine and record the Seventh Army’s retreat.",
-          "refs": [0]
+          "label": "Ruined monastery south of Hissar",
+          "locator": "Deadhouse Gates, Ch. 3",
+          "note": "Coltaine rides toward the exercise with his Lancers.",
+          "refs": [9],
+          "told": { "from": "deadhouse-gates/ch03" }
         },
         {
-          "id": "fallen-02-duiker/bat-rol",
-          "place": "Bat’rol",
-          "label": "Bat’rol",
-          "locator": "Deadhouse Gates, Ch. 7",
-          "note": "Chronicling the swollen wagon lines past Bat’rol, Duiker witnesses the uneasy truce between Malazan nobles and Wickan cattle-dogs.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-duiker/dryj-spring",
+          "id": "fallen-02-coltaine/s2-dryj-spring",
           "place": "Dryj Spring",
           "label": "Dryj Spring",
           "locator": "Deadhouse Gates, Ch. 8",
-          "note": "Beside Dryj’s ruined well, Duiker studies how Coltaine turns scarcity itself into a tactical trap against Whirlwind cavalry.",
-          "refs": [0]
+          "note": "Coltaine leaves infantry to guard the watering stop.",
+          "refs": [1],
+          "told": { "from": "deadhouse-gates/ch08" }
         },
         {
-          "id": "fallen-02-duiker/sekala-river",
+          "id": "fallen-02-coltaine/s3-hissar",
+          "place": "Hissar",
+          "label": "Sialk Odhan",
+          "locator": "Deadhouse Gates, Ch. 8",
+          "note": "Coltaine leads a night attack on the Tithansi.",
+          "refs": [1],
+          "told": { "from": "deadhouse-gates/ch08" }
+        },
+        {
+          "id": "fallen-02-coltaine/s4-sekala-river",
           "place": "Sekala River",
-          "label": "Sekala River",
+          "label": "Western earthworks at the Sekala",
           "locator": "Deadhouse Gates, Ch. 10",
-          "note": "Perched near the Sekala bluffs, the historian watches sappers guide thirty thousand citizens over submerged planks through rushing muddy water.",
-          "refs": [1]
+          "note": "Coltaine’s riders strike the Tithansi flank.",
+          "refs": [2],
+          "told": { "from": "deadhouse-gates/ch10" }
         },
         {
-          "id": "fallen-02-duiker/samon-tel",
-          "place": "Samon Tel",
-          "label": "Samon Tel",
-          "locator": "Deadhouse Gates, Ch. 12",
-          "note": "Below Samon’s white goats, Duiker tends a nameless marine and measures the column’s dwindling rations against two hundred remaining leagues.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-02-duiker/p-atha-river",
-          "place": "P’atha River",
-          "label": "P’atha River",
-          "locator": "Deadhouse Gates, Ch. 13",
-          "note": "Crossing the cracked P’atha bed under rebel arrows, Duiker shelters beside infantry shields while Wickan warlocks duel Kamist Reloe’s mages.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-02-duiker/gelor-ridge",
+          "id": "fallen-02-coltaine/s5-gelor-ridge",
           "place": "Gelor Ridge",
           "label": "Gelor Ridge",
           "locator": "Deadhouse Gates, Ch. 13",
-          "note": "Looking up toward Gelor’s smoke-veiled crest, Duiker records the Weasel Clan’s desperate stand guarding the refugee Shallows below.",
-          "refs": [1]
+          "note": "Coltaine signals the recall of the Foolish Dog from the crest.",
+          "refs": [3],
+          "told": { "from": "deadhouse-gates/ch13" }
         },
         {
-          "id": "fallen-02-duiker/vathar-river",
-          "place": "Vathar River",
-          "label": "Vathar River",
+          "id": "fallen-02-coltaine/s6-ubaryd",
+          "place": "Ubaryd",
+          "label": "Crossroads near Ubaryd",
+          "locator": "Deadhouse Gates, Ch. 15",
+          "note": "Coltaine listens to Sulmar’s case for diverting the column.",
+          "refs": [4],
+          "told": { "from": "deadhouse-gates/ch15" }
+        },
+        {
+          "id": "fallen-02-coltaine/s7-river-vathar",
+          "place": "River Vathar",
+          "label": "Awning at the Vathar",
           "locator": "Deadhouse Gates, Ch. 16",
-          "note": "Caught in Korbolo Dom’s betrayal at Vathar Ford, Duiker watches Sormo E’nath fall and helps haul maimed veterans aboard the scorched Silanda.",
-          "refs": [1]
+          "note": "Coltaine walks down to meet Duiker and Gesler.",
+          "refs": [5],
+          "told": { "from": "deadhouse-gates/ch16" }
         },
         {
-          "id": "fallen-02-duiker/vathar-forest",
-          "place": "Vathar Forest",
-          "label": "Vathar Forest",
-          "locator": "Deadhouse Gates, Ch. 18",
-          "note": "Deep in haunted timber beyond the river, Duiker listens to Corporal List’s ghostly visions while burying starved infants along the track.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/sanimon",
-          "place": "Sanimon",
-          "label": "Sanimon",
-          "locator": "Deadhouse Gates, Ch. 19–20",
-          "note": "Coltaine hangs a glass soul-bottle around Duiker’s neck in Sanimon Valley and orders him forward with the Dhobri escort.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/geleen-plain",
-          "place": "Geleen Plain",
-          "label": "Geleen Plain",
-          "locator": "Deadhouse Gates, Ch. 20",
-          "note": "Marching beside Captain Lull across Geleen Plain, Duiker hears the veteran’s blunt verdict on why soldiers endure empire’s follies.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/balahn",
-          "place": "Balahn",
-          "label": "Balahn",
-          "locator": "Deadhouse Gates, Ch. 20",
-          "note": "Near Balahn, Duiker defies pompous nobles Nethpara and Pullyk Alar to keep the battered civilian column moving straight for safety.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/aren-way",
-          "place": "Aren Way",
-          "label": "Aren Way",
-          "locator": "Deadhouse Gates, Ch. 20",
-          "note": "Driving the weary crowd up the final dusty approach of Aren Way, Duiker forces the harbour city’s commanders to unbar the gates.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/aren",
+          "id": "fallen-02-coltaine/s8-aren",
           "place": "Aren",
-          "label": "Aren",
-          "locator": "Deadhouse Gates, Ch. 20–21",
-          "note": "Duiker delivers ~30,000 civilians inside Aren and stands helpless atop the ramparts watching Coltaine die five hundred paces away.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-duiker/aren-way-2",
-          "place": "Aren Way",
-          "label": "Aren Way",
-          "locator": "Deadhouse Gates, Ch. 22–24",
-          "note": "Crucified beside Pormqual’s ten thousand surrendered garrison troops, Duiker dies before Baruk’s demons Irp and Rudd claim his bottled soul.",
-          "refs": [2]
+          "label": "Nearest burial mound to Aren",
+          "locator": "Deadhouse Gates, Ch. 21",
+          "note": "Coltaine fights among the last engineers and marines until the enemy overwhelms him.",
+          "refs": [10],
+          "told": { "from": "deadhouse-gates/ch21" }
         }
       ]
-    },
-    {
-      "name": "Bult",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "Coltaine’s uncle leads Wickan riders at Gelor and stays with the rearguard.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "List",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The corporal shares the history of the Vathar woods with Duiker. He declines a place among the departing refugees.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Lull",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The Marine captain survives a wound at Gelor and bids Duiker farewell as the column divides.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Sormo E’nath",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River"
-      ],
-      "note": "The Wickan warlock advises Coltaine until the Vathar crossing.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Nil",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The young warlocks sustain the cavalry charge at Gelor and accompany the survivors to Aren.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Nether",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The young warlocks sustain the cavalry charge at Gelor and accompany the survivors to Aren.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Nethpara",
-      "stops": [
-        "Hissar", "Dryj Spring", "Sekala River", "P’atha River", "Vathar River", "Vathar Forest", "Sanimon",
-        "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The nobles challenge Duiker’s authority on the final approach. Stops describe the civilian column.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Pullyk Alar",
-      "stops": [
-        "Hissar", "Dryj Spring", "Sekala River", "P’atha River", "Vathar River", "Vathar Forest", "Sanimon",
-        "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The nobles challenge Duiker’s authority on the final approach. Stops describe the civilian column.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Pormqual",
-      "stops": ["Aren", "Aren Way"],
-      "note": "The High Fist leads his remaining soldiers out of the city and surrenders to Dom.",
-      "refs": [1],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Mallick Rel",
-      "stops": ["Hissar", "Aren", "Aren Way"],
-      "note": "The Jhistal observes Coltaine’s arrival at Hissar. In Aren he advises Pormqual and helps bring about the surrender.",
-      "refs": [2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Tavore Paran",
-      "stops": ["Unta", "Aren"],
-      "note": "The Adjunct oversees the cull at Unta and reaches the palace at Aren after the catastrophe. The intervening voyage is omitted.",
-      "refs": [0],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Felisin Paran",
-      "stops": [
-        "Unta", "Skullcup", "Sinker Lake", "Otataral Island", "Raraku", "Pan’potsun Hills", "Raraku", "Balahn",
-        "Aren Way", "Raraku"
-      ],
-      "note": "The youngest Paran escapes Skullcup. Cast from the Silanda’s passage, she takes up Sha’ik’s mantle and brings the rebellion through the Whirlwind to Balahn in ch. 24.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "visits": [
-        {
-          "id": "fallen-02-felisin-paran/unta",
-          "place": "Unta",
-          "label": "Unta",
-          "locator": "Deadhouse Gates, Prologue & Ch. 1",
-          "note": "During the noble cull in Unta, Adjunct Tavore sends her sister Felisin in chains aboard a prisoner transport bound for Seven Cities.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-felisin-paran/skullcup",
-          "place": "Skullcup",
-          "label": "Skullcup",
-          "locator": "Deadhouse Gates, Ch. 3–4",
-          "note": "Stripped of privilege in Skullcup’s red-dust quarry, Felisin bargains with Beneth until Heboric and Baudin force her to flee.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-felisin-paran/sinker-lake",
-          "place": "Sinker Lake",
-          "label": "Sinker Lake",
-          "locator": "Deadhouse Gates, Ch. 6",
-          "note": "Exhausted fugitives cross the brine-crusted rim of Sinker Lake while the dust-choked prison uprising burns across the ridge behind them.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-felisin-paran/otataral-island",
-          "place": "Otataral Island",
-          "label": "Otataral Island",
-          "locator": "Deadhouse Gates, Ch. 7",
-          "note": "Sheltering among coastal scrub on Otataral’s southern arm, the trio meets Heboric’s jade-touched vision before Kulp’s skiff carries them away.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-02-felisin-paran/raraku",
-          "place": "Raraku",
-          "label": "Raraku",
-          "locator": "Deadhouse Gates, Ch. 14",
-          "note": "Cast back from the Silanda’s warren voyage, Felisin enters Raraku’s margins as Baudin dies shielding her from a D’ivers swarm.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-02-felisin-paran/pan-potsun-hills",
-          "place": "Pan’potsun Hills",
-          "label": "Pan’potsun Hills",
-          "locator": "Deadhouse Gates, Ch. 17",
-          "note": "Wandering past Pan’potsun’s eroded hills with Leoman and Toblakai at her back, Felisin finds the fallen seer’s oasis camp.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-felisin-paran/raraku-2",
-          "place": "Raraku",
-          "label": "Raraku",
-          "locator": "Deadhouse Gates, Ch. 19",
-          "note": "Opening the Book of Dryjhna beneath Raraku’s whispering storm, Felisin surrenders to the Whirlwind Goddess and rises as Sha’ik Reborn.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-felisin-paran/balahn",
-          "place": "Balahn",
-          "label": "Balahn",
-          "locator": "Deadhouse Gates, Ch. 24",
-          "note": "Leading the Whirlwind’s vanguard out through the wall of sand, Sha’ik Reborn advances south past Balahn to confront Korbolo Dom.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-felisin-paran/aren-way",
-          "place": "Aren Way",
-          "label": "Aren Way",
-          "locator": "Deadhouse Gates, Ch. 24",
-          "note": "Looking upon the crucified lines flanking Aren Way, Felisin claims supreme command over the rebels and rebukes Korbolo Dom’s butchery.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-02-felisin-paran/raraku-3",
-          "place": "Raraku",
-          "label": "Raraku",
-          "locator": "Deadhouse Gates, Epilogue",
-          "note": "Withdrawing back behind Raraku’s storm-wall, Sha’ik gathers the fractured apocalypse host to await Adjunct Tavore’s coming army.",
-          "refs": [2]
-        }
-      ]
-    },
-    {
-      "name": "Heboric Light Touch",
-      "stops": [
-        "Unta", "Skullcup", "Sinker Lake", "Otataral Island", "Raraku", "Pan’potsun Hills", "Raraku", "Balahn",
-        "Aren Way", "Raraku"
-      ],
-      "note": "He touches the jade giant on Otataral Island. At the far end of the march he recognizes Duiker on the Aren Way.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Baudin",
-      "stops": ["Unta", "Skullcup", "Sinker Lake", "Otataral Island", "Raraku"],
-      "note": "Felisin’s covert protector crosses Sinker Lake with the escapees and dies in Raraku after the encounter with Gryllen.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Kulp",
-      "stops": ["Hissar", "Otataral Island", "Raraku", "Pan’potsun Hills"],
-      "note": "Duiker recruits the mage near Hissar. After the rescue he escapes from the burning ship into Raraku with the prisoners.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Gesler",
-      "stops": ["Hissar", "Otataral Island", "Vathar River", "Aren", "Aren Way"],
-      "note": "From a fishing village near Hissar they sail on the Ripath, take over the Silanda in a warren and evacuate wounded from the Vathar. They later search the road for Duiker.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Stormy",
-      "stops": ["Hissar", "Otataral Island", "Vathar River", "Aren", "Aren Way"],
-      "note": "From a fishing village near Hissar they sail on the Ripath, take over the Silanda in a warren and evacuate wounded from the Vathar. They later search the road for Duiker.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Truth",
-      "stops": ["Hissar", "Otataral Island", "Vathar River", "Aren", "Aren Way"],
-      "note": "From a fishing village near Hissar they sail on the Ripath, take over the Silanda in a warren and evacuate wounded from the Vathar. They later search the road for Duiker.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
     },
     {
       "name": "Fiddler",
-      "stops": [
-        "Karakarang", "Rutu Jelba", "Ehrlitan", "Trob", "G’danisban", "Raraku", "Tesem", "Raraku", "Tremorlor",
-        "Deadhouse", "Mock’s Hold"
-      ],
-      "note": "He disguises his companions as pilgrims. A Spiritwalker’s song helps them reach Tremorlor and the Azath passage to the Deadhouse.",
-      "refs": [0, 1, 2],
-      "time": "1163–1164 BS"
-    },
-    {
-      "name": "Crokus Younghand",
-      "stops": [
-        "Karakarang", "Rutu Jelba", "Ehrlitan", "Trob", "G’danisban", "Raraku", "Tesem", "Raraku", "Tremorlor",
-        "Deadhouse", "Mock’s Hold"
-      ],
-      "note": "He crosses rebel territory with Apsalar, parts with Moby at the Azath House and emerges in Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1163–1164 BS"
-    },
-    {
-      "name": "Apsalar",
-      "stops": [
-        "Karakarang", "Rutu Jelba", "Ehrlitan", "Trob", "G’danisban", "Raraku", "Tesem", "Raraku", "Tremorlor",
-        "Deadhouse", "Mock’s Hold"
-      ],
-      "note": "She recognizes her father at Tesem, pursues him into the desert and negotiates their return to Itko Kan after reaching Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1163–1164 BS"
-    },
-    {
-      "name": "Rellock",
-      "stops": ["Tesem", "Raraku", "Tremorlor", "Deadhouse", "Mock’s Hold"],
-      "note": "Known as Servant at Pust’s temple, he leads the pursuit into the desert and rejoins his daughter.",
-      "refs": [0, 1, 2],
+      "tint": "#2d6d64",
+      "entity_id": "fiddler",
       "time": "1164 BS",
-      "aliases": ["Servant"]
-    },
-    {
-      "name": "Moby",
-      "stops": ["Karakarang", "Rutu Jelba", "Ehrlitan", "G’danisban", "Tremorlor"],
-      "note": "Crokus’s familiar repeatedly disappears. He returns at the maze and stays to guard Tremorlor.",
-      "refs": [0, 1, 2],
-      "time": "1163–1164 BS"
-    },
-    {
-      "name": "Kalam Mekhar",
-      "stops": [
-        "Karakarang", "Rutu Jelba", "Ehrlitan", "Ladro Keep", "Raraku", "Orbala Odhan", "Aren", "Malaz Harbour",
-        "Malaz City", "Mock’s Hold"
-      ],
-      "note": "He carries the holy book to Sha’ik, guides Keneb’s family through the Imperial Warren and sails on the Ragstopper for his audience at Mock’s Hold.",
-      "refs": [0, 1, 2],
-      "time": "1163–1164 BS"
-    },
-    {
-      "name": "Lostara Yil",
-      "stops": ["Ehrlitan", "Ladro Keep", "Raraku", "Orbala Odhan", "Samon Tel", "Aren"],
-      "note": "The Red Blade follows Kalam to Sha’ik and continues with Pearl through the Imperial Warren. Samon Tel marks their intervention near the march.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Pearl",
-      "stops": ["Orbala Odhan", "Samon Tel", "Aren", "Malaz Harbour"],
-      "note": "He travels with Lostara, then accompanies Kalam aboard the Ragstopper disguised as Salk Elan.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "aliases": ["Salk Elan"]
-    },
-    {
-      "name": "Minala",
-      "stops": ["Orbala Odhan", "Aren", "Malaz Harbour", "Malaz City", "Mock’s Hold"],
-      "note": "After escaping through the Imperial Warren with her family she follows Kalam by sea and rides to his aid.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Keneb",
-      "stops": ["Orbala Odhan", "Aren"],
-      "note": "Kalam guides the family to Aren. The captain receives Duiker, then recognizes the danger within Pormqual’s command.",
-      "refs": [2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Icarium",
-      "stops": ["Pan’potsun Odhan", "Tesem", "Raraku", "Tesem", "Raraku", "Tremorlor", "Dojal Odhan", "Aren Way"],
-      "note": "He pursues his past with Mappo, protects the party in the maze and wakes beyond the Azath passage with his memories lost.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Mappo Runt",
-      "stops": ["Pan’potsun Odhan", "Tesem", "Raraku", "Tesem", "Raraku", "Tremorlor", "Dojal Odhan", "Aren Way"],
-      "note": "The Trell refuses to surrender Icarium to the House. They emerge on the Dojal Odhan before reaching the Aren Way.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Iskaral Pust",
-      "stops": ["Tesem", "Raraku", "Tremorlor", "Tesem"],
-      "note": "The priest of Shadow draws the shapeshifters toward Tremorlor, then returns to his temple by a different exit.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Korbolo Dom",
-      "stops": ["Orbala Odhan", "Vathar River", "Sanimon", "Aren Way"],
-      "note": "He opposes the Vathar crossing, pursues the Chain and accepts the surrender outside Aren.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Chain of Dogs",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The line follows the refugees through the Geleen Plain. Coltaine and the remaining fighting force separate from them after Sanimon.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": [
-        "Coltaine", "Duiker", "Bult", "Sormo E’nath", "Lull", "List", "Nil", "Nether", "Temul", "Nethpara",
-        "Pullyk Alar", "Bent", "Roach"
-      ]
-    },
-    {
-      "name": "Coltaine’s rearguard",
-      "stops": ["Sanimon", "Geleen Plain", "Tathimon", "Aren Way"],
-      "note": "The final fighting withdrawal ends within sight of the walls.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Coltaine", "Bult", "Lull", "List"]
-    },
-    {
-      "name": "Skullcup escapees",
-      "stops": ["Unta", "Skullcup", "Sinker Lake", "Otataral Island", "Raraku", "Pan’potsun Hills"],
-      "note": "They swim to caves, cross the island and transfer ships in a warren. The hills mark the buried city, identified during the search in House of Chains.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Felisin Paran", "Heboric Light Touch", "Baudin"]
-    },
-    {
-      "name": "The Ripath rescue",
-      "stops": ["Hissar", "Otataral Island", "Vathar River", "Aren"],
-      "note": "Kulp leaves the party in transit. The three marines keep the Silanda and take on wounded downstream.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Kulp", "Gesler", "Stormy", "Truth"]
-    },
-    {
-      "name": "Pilgrims from Ehrlitan",
-      "stops": ["Ehrlitan", "Trob", "G’danisban", "Raraku", "Tesem", "Raraku", "Tremorlor", "Deadhouse", "Mock’s Hold"],
-      "note": "After splitting from Kalam they ride through G’danisban, shelter at Tesem and seek an Azath route across the sea.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Fiddler", "Crokus Younghand", "Apsalar", "Rellock"]
-    },
-    {
-      "name": "Seekers of Tremorlor",
-      "stops": ["Tesem", "Raraku", "Tremorlor"],
-      "note": "Their roads converge in the maze. The House offers several exits and a permanent post for Moby.",
-      "refs": [0],
-      "time": "1164 BS",
-      "members": ["Mappo Runt", "Icarium", "Fiddler", "Iskaral Pust", "Crokus Younghand", "Apsalar", "Rellock", "Moby"]
-    },
-    {
-      "name": "Army of the Apocalypse",
-      "stops": ["Raraku", "Balahn", "Aren Way", "Raraku"],
-      "note": "Sha’ik opens a passage to Balahn. Finding Aren still held, she calls Dom back to the Holy Desert.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Felisin Paran", "Heboric Light Touch", "Korbolo Dom"]
-    },
-    {
-      "name": "Cartheron Crust",
-      "stops": ["Aren", "Malaz Harbour"],
-      "note": "The Ragstopper’s captain shakes off the glamour as his vessel comes under attack. Palet nearly gives away his identity.",
-      "refs": [2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Palet",
-      "stops": ["Aren", "Malaz Harbour"],
-      "note": "The acting first mate sees the captain return to himself during the harbour fight.",
-      "refs": [0],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Apt",
-      "stops": ["Raraku", "Orbala Odhan", "Samon Tel", "Malaz Harbour", "Deadhouse", "Mock’s Hold"],
-      "note": "The Aptorian follows Kalam, rescues the children into Shadow and intervenes at Samon Tel. She returns at the harbour and guides the travelers from the Deadhouse.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Panek",
-      "stops": ["Malaz Harbour", "Deadhouse", "Mock’s Hold"],
-      "note": "Riding with Apt, the rescued child reaches the Ragstopper and helps guide Fiddler’s companions to the keep.",
-      "refs": [2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Temul",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Balahn", "Aren Way", "Aren"
-      ],
-      "note": "The young Wickan shows Duiker how the Foolish Dog cavalry train before Gelor. He later arrives at Aren with the survivors.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Ragstopper crossing",
-      "stops": ["Aren", "Malaz Harbour"],
-      "note": "The passengers expect Unta. The vessel anchors outside Malaz City, where Pearl turns on Kalam.",
-      "refs": [1],
-      "time": "1164 BS",
-      "members": ["Kalam Mekhar", "Pearl", "Cartheron Crust", "Palet"]
-    },
-    {
-      "name": "Azath travelers",
-      "stops": ["Tremorlor", "Deadhouse", "Mock’s Hold"],
-      "note": "The party crosses between houses and passes briefly through Shadow on the way to the keep.",
-      "refs": [2],
-      "time": "1164 BS",
-      "members": ["Fiddler", "Crokus Younghand", "Apsalar", "Rellock", "Apt", "Panek"]
-    },
-    {
-      "name": "Tene Baralta",
-      "stops": ["Ehrlitan", "Ladro Keep", "Raraku", "Pan’potsun"],
-      "note": "He follows the Book of Dryjhna, dispatches Lostara after Kalam and withdraws with the surviving Red Blades.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Red Blades pursuit",
-      "stops": ["Ehrlitan", "Ladro Keep", "Raraku"],
-      "note": "They use Kalam to locate Sha’ik. Baralta and Lostara take different roads after the ambush.",
-      "refs": [1],
-      "time": "1164 BS",
-      "members": ["Tene Baralta", "Lostara Yil"]
-    },
-    {
-      "name": "Selv",
-      "stops": ["Orbala Odhan", "Aren"],
-      "note": "Keneb’s wife and children shelter with Kalam on the flight to Aren. The odhan’s position is uncertain.",
-      "refs": [2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Keneb’s family",
-      "stops": ["Orbala Odhan", "Aren"],
-      "note": "A stone from Quick Ben opens the Imperial Warren on the Orbala Odhan, whose exact position is uncertain. Kalam leads the family out near Aren.",
-      "refs": [0],
-      "time": "1164 BS",
-      "members": ["Kalam Mekhar", "Keneb", "Selv", "Minala"]
-    },
-    {
-      "name": "Kamist Reloe",
-      "stops": ["Bat’rol", "Sekala River", "Gelor Ridge", "Aren Way"],
-      "note": "He pursues the Seventh across the rivers, loses overall command to Dom and tries to disperse the crows at the last stand.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Bent",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The Wickan cattle dog carries Roach during the retreat. Both remain with the rearguard until Truth finds them and asks Mappo for help.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "Roach",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The lapdog follows the Chain with Bent and survives the last stand thanks to Mappo’s elixirs.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS"
-    },
-    {
-      "name": "The two dogs",
-      "stops": [
-        "Hissar", "Bat’rol", "Dryj Spring", "Sekala River", "Samon Tel", "P’atha River", "Gelor Ridge",
-        "Vathar River", "Vathar Forest", "Sanimon", "Geleen Plain", "Tathimon", "Aren Way"
-      ],
-      "note": "The route follows their column. Their own movements become clear when the dogs are found together near the burial mounds.",
-      "refs": [0, 1, 2],
-      "time": "1164 BS",
-      "members": ["Bent", "Roach"]
-    },
-    {
-      "name": "Otataral escapees",
-      "time": "1164 BS",
-      "stops": ["Skullcup", "Dosin Pali"],
-      "refs": [2],
-      "note": "Felisin, Heboric, and Baudin break free of the Skullcup mines and reach the port coast near Dosin Pali.",
+      "note": "Fiddler reaches the Imperial port. Apsalar stops Fiddler from throwing a munition.",
+      "refs": [11, 9, 12, 4, 13, 14],
+      "stops": ["Karakarang", "Rutu Jelba", "Ehrlitan", "G’danisban", "Raraku", "Tremorlor", "Deadhouse", "Malaz City"],
       "visits": [
         {
-          "id": "fallen-02-otataral-escapees/skullcup",
-          "place": "Skullcup",
-          "label": "Skullcup",
-          "locator": "Deadhouse Gates, Ch. 3–5",
-          "note": "Baudin and Heboric spirit young Felisin Paran out of the Skullcup otataral mines amidst the island’s fiery slave revolt.",
-          "refs": [0]
+          "id": "fallen-02-fiddler/s1-karakarang",
+          "place": "Karakarang",
+          "label": "Karakarang",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Fiddler reaches the Imperial port.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
         },
         {
-          "id": "fallen-02-otataral-escapees/dosin-pali",
-          "place": "Dosin Pali",
-          "label": "Dosin Pali",
-          "locator": "Deadhouse Gates, Ch. 7",
-          "note": "Mage Kulp’s stolen boat draws the fugitives off Otataral’s southern shore near Dosin Pali straight into the flooded Nascent warren.",
-          "refs": [0]
+          "id": "fallen-02-fiddler/s2-rutu-jelba",
+          "place": "Rutu Jelba",
+          "label": "Rutu Jelba",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Fiddler spends a week waiting for passage.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-fiddler/s3-ehrlitan",
+          "place": "Ehrlitan",
+          "label": "The caravan square",
+          "locator": "Deadhouse Gates, Ch. 3",
+          "note": "Fiddler questions merchants as the caravans gather.",
+          "refs": [9],
+          "told": { "from": "deadhouse-gates/ch03" }
+        },
+        {
+          "id": "fallen-02-fiddler/s4-gdanisban",
+          "place": "G’danisban",
+          "label": "Central square of G’danisban",
+          "locator": "Deadhouse Gates, Ch. 5",
+          "note": "Fiddler catches up to his companions among the bodies.",
+          "refs": [12],
+          "told": { "from": "deadhouse-gates/ch05" }
+        },
+        {
+          "id": "fallen-02-fiddler/s5-raraku",
+          "place": "Raraku",
+          "label": "Ancient island in Raraku",
+          "locator": "Deadhouse Gates, Ch. 15",
+          "note": "Fiddler crouches by Mappo and watches Icarium climb.",
+          "refs": [4],
+          "told": { "from": "deadhouse-gates/ch15" }
+        },
+        {
+          "id": "fallen-02-fiddler/s6-tremorlor",
+          "place": "Tremorlor",
+          "label": "First bend in the maze",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "Fiddler hesitates before the bend and sees Rood’s hackles rise.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-fiddler/s7-deadhouse",
+          "place": "Deadhouse",
+          "label": "Round room of the Deadhouse",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Fiddler hurts his ankle in the fall and smells salt air.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-fiddler/s8-malaz-city",
+          "place": "Malaz City",
+          "label": "Street by the arched gate of",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Apsalar stops Fiddler from throwing a munition.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
         }
       ]
     },
     {
-      "name": "Korbolo Dom’s advance",
+      "name": "Felisin Paran",
+      "tint": "#6b5432",
+      "entity_id": "felisin-paran",
       "time": "1164 BS",
-      "stops": ["Ubaryd", "Vathar River", "Aren Way"],
-      "refs": [0],
-      "note": "Renegade Fist Korbolo Dom merges his host near Ubaryd, springs the Vathar ambush, and marches to Aren Way."
+      "note": "Felisin stumbles ahead of Heboric as the line starts moving. The guards open the East Gate farther ahead. Sha’ik passes under the altered gate with Heboric and Leoman.",
+      "refs": [15, 0, 13, 16],
+      "stops": ["Unta", "Skullcup", "Raraku", "Aren Way"],
+      "visits": [
+        {
+          "id": "fallen-02-felisin-paran/s1-unta",
+          "place": "Unta",
+          "label": "East Gate of Judgment’s Round",
+          "locator": "Deadhouse Gates, Prologue",
+          "note": "Felisin stumbles ahead of Heboric as the line starts moving. The guards open the East Gate farther ahead.",
+          "refs": [15],
+          "told": { "from": "deadhouse-gates/prologue" }
+        },
+        {
+          "id": "fallen-02-felisin-paran/s2-skullcup",
+          "place": "Skullcup",
+          "label": "Baudin’s cave at Sinker Lake",
+          "locator": "Deadhouse Gates, Ch. 6",
+          "note": "Felisin follows Baudin’s rope through the submerged entrance.",
+          "refs": [0],
+          "told": { "from": "deadhouse-gates/ch06" }
+        },
+        {
+          "id": "fallen-02-felisin-paran/s3-raraku",
+          "place": "Raraku",
+          "label": "Edge of Sha’ik’s oasis",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "Felisin takes a flower bracelet from the child sentry’s basket.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-felisin-paran/s4-aren-way",
+          "place": "Aren Way",
+          "label": "Gate of Aren Way",
+          "locator": "Deadhouse Gates, Ch. 24",
+          "note": "Sha’ik passes under the altered gate with Heboric and Leoman.",
+          "refs": [16],
+          "told": { "from": "deadhouse-gates/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Kalam",
+      "tint": "#475978",
+      "entity_id": "kalam",
+      "time": "1164 BS",
+      "note": "Kalam works passage from Genabackis with his companions. Kalam enters the darkness at a woman’s invitation.",
+      "refs": [11, 17, 12, 3, 14],
+      "stops": ["Genabackis", "Karakarang", "Rutu Jelba", "Ehrlitan", "Raraku", "Aren", "Malaz City", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "fallen-02-kalam/s1-genabackis",
+          "place": "Genabackis",
+          "label": "Genabackis",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Kalam works passage from Genabackis with his companions.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-kalam/s2-karakarang",
+          "place": "Karakarang",
+          "label": "Karakarang",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "A Moranth trader brings Kalam to the Imperial port.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-kalam/s3-rutu-jelba",
+          "place": "Rutu Jelba",
+          "label": "Wharf district of Rutu Jelba",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Kalam searches the wharves by night for passage.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-kalam/s4-ehrlitan",
+          "place": "Ehrlitan",
+          "label": "Ruined tower on Jen’rahb",
+          "locator": "Deadhouse Gates, Ch. 2",
+          "note": "Ten paces from the tower, Kalam notices a light and goes to the doorway.",
+          "refs": [17],
+          "told": { "from": "deadhouse-gates/ch02" }
+        },
+        {
+          "id": "fallen-02-kalam/s5-raraku",
+          "place": "Raraku",
+          "label": "False path into Raraku",
+          "locator": "Deadhouse Gates, Ch. 5",
+          "note": "Kalam leaves a deceptive trail at the meeting of three gorges.",
+          "refs": [12],
+          "told": { "from": "deadhouse-gates/ch05" }
+        },
+        {
+          "id": "fallen-02-kalam/s6-aren",
+          "place": "Aren",
+          "label": "Squall Inn",
+          "locator": "Deadhouse Gates, Ch. 13",
+          "note": "Kalam takes a seat across from the one conscious customer.",
+          "refs": [3],
+          "told": { "from": "deadhouse-gates/ch13" }
+        },
+        {
+          "id": "fallen-02-kalam/s7-malaz-city",
+          "place": "Malaz City",
+          "label": "Cliff stairs to Mock’s Hold",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Kalam tries to persuade Minala to slow at the stairs.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-kalam/s8-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Kalam enters the darkness at a woman’s invitation.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Heboric",
+      "tint": "#883a4a",
+      "entity_id": "heboric-2",
+      "time": "1164 BS",
+      "note": "Heboric holds Felisin as the crowd breaks through the soldiers. Heboric draws close to examine the nearest corpse.",
+      "refs": [15, 18, 19, 16],
+      "stops": ["Unta", "Skullcup", "Raraku", "Aren Way"],
+      "visits": [
+        {
+          "id": "fallen-02-heboric-2/s1-unta",
+          "place": "Unta",
+          "label": "Colonnade Avenue",
+          "locator": "Deadhouse Gates, Prologue",
+          "note": "Heboric holds Felisin as the crowd breaks through the soldiers.",
+          "refs": [15],
+          "told": { "from": "deadhouse-gates/prologue" }
+        },
+        {
+          "id": "fallen-02-heboric-2/s2-skullcup",
+          "place": "Skullcup",
+          "label": "The desert beyond Skullcup",
+          "locator": "Deadhouse Gates, Ch. 7",
+          "note": "Heboric sets out with the others for another night in the desert.",
+          "refs": [18],
+          "told": { "from": "deadhouse-gates/ch07" }
+        },
+        {
+          "id": "fallen-02-heboric-2/s3-raraku",
+          "place": "Raraku",
+          "label": "Basalt ridges in Raraku",
+          "locator": "Deadhouse Gates, Ch. 17",
+          "note": "Heboric and the Toblakai watch Felisin speak with Leoman at the basalt outcrops.",
+          "refs": [19],
+          "told": { "from": "deadhouse-gates/ch17" }
+        },
+        {
+          "id": "fallen-02-heboric-2/s4-aren-way",
+          "place": "Aren Way",
+          "label": "First tree beyond the gate of",
+          "locator": "Deadhouse Gates, Ch. 24",
+          "note": "Heboric draws close to examine the nearest corpse.",
+          "refs": [16],
+          "told": { "from": "deadhouse-gates/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Crokus Younghand",
+      "tint": "#8e2820",
+      "entity_id": "crokus",
+      "time": "1164 BS",
+      "note": "Crokus works his passage from Genabackis with the group. Crokus takes charge of the stallion.",
+      "refs": [11, 12, 20, 13, 14],
+      "stops": [
+        "Genabackis", "Karakarang", "Rutu Jelba", "Ehrlitan", "G’danisban", "Raraku", "Tremorlor", "Deadhouse",
+        "Malaz City", "Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "fallen-02-crokus/s1-genabackis",
+          "place": "Genabackis",
+          "label": "Genabackis",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Crokus works his passage from Genabackis with the group.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-crokus/s2-karakarang",
+          "place": "Karakarang",
+          "label": "Karakarang",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "The Moranth ship brings Crokus to Karakarang.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-crokus/s3-rutu-jelba",
+          "place": "Rutu Jelba",
+          "label": "Rutu Jelba",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Crokus lies low for a week.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-crokus/s4-ehrlitan",
+          "place": "Ehrlitan",
+          "label": "Landing beach near Ehrlitan",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Crokus questions Kalam on the approach to the village.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-crokus/s5-gdanisban",
+          "place": "G’danisban",
+          "label": "Army camp at G’danisban",
+          "locator": "Deadhouse Gates, Ch. 5",
+          "note": "The road brings Crokus inside the camp before he knows it.",
+          "refs": [12],
+          "told": { "from": "deadhouse-gates/ch05" }
+        },
+        {
+          "id": "fallen-02-crokus/s6-raraku",
+          "place": "Raraku",
+          "label": "Contested hills on Sha’ik’s trail",
+          "locator": "Deadhouse Gates, Ch. 12",
+          "note": "Crokus travels with Icarium through contested hills.",
+          "refs": [20],
+          "told": { "from": "deadhouse-gates/ch12" }
+        },
+        {
+          "id": "fallen-02-crokus/s7-tremorlor",
+          "place": "Tremorlor",
+          "label": "Maze entrance at Tremorlor",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "After Apsalar silences Pust, Crokus addresses her uncertainly. She assures him that she is speaking for herself.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-crokus/s8-deadhouse",
+          "place": "Deadhouse",
+          "label": "Main chamber of the Deadhouse",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Crokus studies the chamber’s furnishings before leaving.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-crokus/s9-malaz-city",
+          "place": "Malaz City",
+          "label": "Street by the arched gate of",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Crokus steps out with the others and encounters a demon.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-crokus/s10-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Keep courtyard at Mock’s Hold",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Crokus takes charge of the stallion.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Mappo",
+      "tint": "#1f6874",
+      "entity_id": "mappo",
+      "time": "1164 BS",
+      "note": "Mappo watches from the rim. Mappo runs after the cart with a hand in his pack.",
+      "refs": [11, 4, 13, 16],
+      "stops": ["Pan’potsun", "Raraku", "Tremorlor", "Aren Way"],
+      "visits": [
+        {
+          "id": "fallen-02-mappo/s1-panpotsun",
+          "place": "Pan’potsun",
+          "label": "Mesa edge in the Pan’potsun Odhan",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Mappo watches from the rim.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-mappo/s2-raraku",
+          "place": "Raraku",
+          "label": "Circle of sand",
+          "locator": "Deadhouse Gates, Ch. 15",
+          "note": "Mappo stops behind Icarium in front of the machine.",
+          "refs": [4],
+          "told": { "from": "deadhouse-gates/ch15" }
+        },
+        {
+          "id": "fallen-02-mappo/s3-tremorlor",
+          "place": "Tremorlor",
+          "label": "Side tunnels in the maze",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "Mappo clings to Icarium, trying to pull him back during the retreat.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-mappo/s4-aren-way",
+          "place": "Aren Way",
+          "label": "Aren Way",
+          "locator": "Deadhouse Gates, Ch. 24",
+          "note": "Mappo runs after the cart with a hand in his pack.",
+          "refs": [16],
+          "told": { "from": "deadhouse-gates/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Icarium",
+      "tint": "#7e3c6b",
+      "entity_id": "icarium",
+      "time": "1164 BS",
+      "note": "Icarium flicks a pebble over the rim. Mappo lays Icarium down beneath a tarp.",
+      "refs": [11, 20, 13, 16],
+      "stops": ["Pan’potsun", "Raraku", "Tremorlor", "Aren Way"],
+      "visits": [
+        {
+          "id": "fallen-02-icarium/s1-panpotsun",
+          "place": "Pan’potsun",
+          "label": "Mesa edge in the Pan’potsun Odhan",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Icarium flicks a pebble over the rim.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-icarium/s2-raraku",
+          "place": "Raraku",
+          "label": "Contested hills on Sha’ik’s trail",
+          "locator": "Deadhouse Gates, Ch. 12",
+          "note": "Icarium helps protect the travellers from the fighting.",
+          "refs": [20],
+          "told": { "from": "deadhouse-gates/ch12" }
+        },
+        {
+          "id": "fallen-02-icarium/s3-tremorlor",
+          "place": "Tremorlor",
+          "label": "Side tunnels in the maze",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "Icarium retreats with Mappo trying to hold him back.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-icarium/s4-aren-way",
+          "place": "Aren Way",
+          "label": "Roadside camp by Aren Way",
+          "locator": "Deadhouse Gates, Ch. 24",
+          "note": "Mappo lays Icarium down beneath a tarp.",
+          "refs": [16],
+          "told": { "from": "deadhouse-gates/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Apsalar",
+      "tint": "#a8661d",
+      "entity_id": "sorry",
+      "time": "1164 BS",
+      "note": "Apsalar leaves Genabackis aboard a trader. Apsalar reassures Kalam during the rescue.",
+      "refs": [11, 17, 12, 0, 13, 14],
+      "stops": [
+        "Genabackis", "Karakarang", "Rutu Jelba", "Ehrlitan", "G’danisban", "Raraku", "Tremorlor", "Deadhouse",
+        "Malaz City", "Mock’s Hold"
+      ],
+      "visits": [
+        {
+          "id": "fallen-02-sorry/s1-genabackis",
+          "place": "Genabackis",
+          "label": "Genabackis",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Apsalar leaves Genabackis aboard a trader.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-sorry/s2-karakarang",
+          "place": "Karakarang",
+          "label": "Karakarang",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "The ship takes Apsalar to Karakarang.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-sorry/s3-rutu-jelba",
+          "place": "Rutu Jelba",
+          "label": "Rutu Jelba",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Apsalar waits in Rutu Jelba for passage.",
+          "refs": [11],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "fallen-02-sorry/s4-ehrlitan",
+          "place": "Ehrlitan",
+          "label": "Overgrown garden in Ehrlitan",
+          "locator": "Deadhouse Gates, Ch. 2",
+          "note": "Crokus says Apsalar is in the garden in Ehrlitan.",
+          "refs": [17],
+          "told": { "from": "deadhouse-gates/ch02" }
+        },
+        {
+          "id": "fallen-02-sorry/s5-gdanisban",
+          "place": "G’danisban",
+          "label": "Canal road at G’danisban",
+          "locator": "Deadhouse Gates, Ch. 5",
+          "note": "Apsalar questions Fiddler on the approach to the gate.",
+          "refs": [12],
+          "told": { "from": "deadhouse-gates/ch05" }
+        },
+        {
+          "id": "fallen-02-sorry/s6-raraku",
+          "place": "Raraku",
+          "label": "Hill trail into Raraku",
+          "locator": "Deadhouse Gates, Ch. 6",
+          "note": "Apsalar wonders whether the Whirlwind conceals a calm interior.",
+          "refs": [0],
+          "told": { "from": "deadhouse-gates/ch06" }
+        },
+        {
+          "id": "fallen-02-sorry/s7-tremorlor",
+          "place": "Tremorlor",
+          "label": "Maze at Tremorlor",
+          "locator": "Deadhouse Gates, Ch. 18",
+          "note": "Apsalar moves on with the group before the wall closes.",
+          "refs": [13],
+          "told": { "from": "deadhouse-gates/ch18" }
+        },
+        {
+          "id": "fallen-02-sorry/s8-deadhouse",
+          "place": "Deadhouse",
+          "label": "Round room of the Deadhouse",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Apsalar notices Fiddler injured his ankle again.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-sorry/s9-malaz-city",
+          "place": "Malaz City",
+          "label": "Street by the arched gate of",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Apsalar stays Fiddler’s hand.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "fallen-02-sorry/s10-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Keep courtyard at Mock’s Hold",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Apsalar reassures Kalam during the rescue.",
+          "refs": [14],
+          "told": { "from": "deadhouse-gates/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Kulp",
+      "tint": "#335886",
+      "entity_id": "kulp",
+      "time": "1164 BS",
+      "note": "After Kulp describes the new drills, Duiker raises the rivalry between the Seventh and the Wickans as they enter the Malazan Quarter. Kulp identifies the Whirlwind just before the sand swallows them.",
+      "refs": [9, 21],
+      "stops": ["Hissar", "Raraku"],
+      "visits": [
+        {
+          "id": "fallen-02-kulp/s1-hissar",
+          "place": "Hissar",
+          "label": "Malazan Quarter",
+          "locator": "Deadhouse Gates, Ch. 3",
+          "note": "After Kulp describes the new drills, Duiker raises the rivalry between the Seventh and the Wickans as they enter the Malazan Quarter.",
+          "refs": [9],
+          "told": { "from": "deadhouse-gates/ch03" }
+        },
+        {
+          "id": "fallen-02-kulp/s2-raraku",
+          "place": "Raraku",
+          "label": "Raraku",
+          "locator": "Deadhouse Gates, Ch. 11",
+          "note": "Kulp identifies the Whirlwind just before the sand swallows them.",
+          "refs": [21],
+          "told": { "from": "deadhouse-gates/ch11" }
+        }
+      ]
+    },
+    {
+      "name": "Chain of Dogs",
+      "tint": "#6e4585",
+      "entity_id": "coltaines-chain-of-dogs",
+      "time": "1164 BS",
+      "note": "Coltaine, Duiker, and the Seventh Army escorting refugees across eastern Seven Cities from Hissar to the gates of Aren.",
+      "stops": [
+        "Hissar", "Dryj Spring", "Hissar", "Sekala River", "Gelor Ridge", "Ubaryd", "River Vathar", "Aren",
+        "Aren Way", "Aren", "Aren Way"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "members": ["Duiker", "Coltaine"]
     }
-  ],
-  "limits": "The first two ports in Fiddler’s recollection precede his landing near Ehrlitan. The Chain’s stops mark battle areas and river crossings. The location of the Orbala Odhan south of Raraku is conjectural. The Pan’potsun Hills stand for the buried city on Raraku’s fringe. The refugees and rearguard separate after Sanimon. Tremorlor marks the approach to the Azath maze. The house, the Silanda and the Imperial Warren link places by supernatural passages."
+  ]
 }

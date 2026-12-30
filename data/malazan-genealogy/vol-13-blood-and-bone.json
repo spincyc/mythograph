@@ -1,0 +1,81 @@
+{
+  "title": "Blood and Bone",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 4",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 5",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 6",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 2",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 10",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Old gods & estranged kin",
+      "major": false,
+      "tint": "#5b336e",
+      "note": "Mother Dark, Anomander Rake, Gothos, Osserc, Spite, and Hood recalled across Jacuruku’s fractured history.",
+      "stops": ["Hood", "Anomander Rake", "Mother Dark", "Osserc", "L’oric", "Spite"],
+      "visits": [
+        {
+          "id": "blood-and-bone/lord-of-death",
+          "place": "Hood",
+          "label": "Hood · Blood and Bone",
+          "locator": "Blood and Bone, Ch. 3",
+          "note": "With dead hummingbirds raining down on the deck, Shimmer invokes Hood as she demands an explanation from Rutana.",
+          "refs": [0],
+          "told": { "from": "blood-and-bone/ch03" }
+        },
+        {
+          "id": "blood-and-bone/anomander-rake",
+          "place": "Anomander Rake",
+          "label": "Anomander Rake · Blood and Bone",
+          "locator": "Blood and Bone, Ch. 4",
+          "note": "As T’riss tries to foresee who will change first, she is identified as a former companion of Anomandaris.",
+          "refs": [1, 2],
+          "told": { "from": "blood-and-bone/ch04", "through": "blood-and-bone/ch05" }
+        },
+        {
+          "id": "blood-and-bone/mother-dark",
+          "place": "Mother Dark",
+          "label": "Mother Dark · Blood and Bone",
+          "locator": "Blood and Bone, Ch. 6",
+          "note": "Moon tells Saeng he paid his respects to Mother Dark after wandering into Tiste lands, where he first saw the sun.",
+          "refs": [3],
+          "told": { "from": "blood-and-bone/ch06" }
+        },
+        {
+          "id": "blood-and-bone/osserc",
+          "place": "Osserc",
+          "label": "An adversary at the table",
+          "locator": "Blood and Bone, Ch. 2; Blood and Bone, Ch. 4",
+          "note": "Osserc settles opposite Gothos to wait him out. Gothos thinks the Azath chose him precisely because he can provoke Osserc.",
+          "refs": [4, 1],
+          "told": { "from": "blood-and-bone/ch02", "through": "blood-and-bone/ch04" }
+        },
+        {
+          "id": "blood-and-bone/loric",
+          "place": "L’oric",
+          "label": "Lifted out of danger",
+          "locator": "Blood and Bone, Ch. 10",
+          "note": "Osric takes dragon form and snatches L’oric away from the approaching hounds.",
+          "refs": [5],
+          "told": { "from": "blood-and-bone/ch10" }
+        },
+        {
+          "id": "blood-and-bone/spite",
+          "place": "Spite",
+          "label": "An alliance nearing its end",
+          "locator": "Blood and Bone, EPILOGUE",
+          "note": "Spite warns L’oric that their alliance will soon end and her restraint may go with it.",
+          "refs": [6],
+          "told": { "from": "blood-and-bone/epilogue" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "unit": "book"
+}

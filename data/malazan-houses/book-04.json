@@ -1,0 +1,80 @@
+{
+  "title": "Deadhouse Gates",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Charts the loyalties and betrayals stretching from Coltaine’s Wickan Seventh to Kalam’s confrontation with Laseen and Mallick Rel’s priesthood.",
+  "sources": [
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 23"
+  ],
+  "routes": [
+    {
+      "name": "Chain of Dogs and Unta’s court",
+      "major": false,
+      "tint": "#8f2d38",
+      "note": "Charts the loyalties and betrayals stretching from Coltaine’s Wickan Seventh to Kalam’s confrontation with Laseen and Mallick Rel’s priesthood.",
+      "refs": [0, 1, 2, 3, 4, 5],
+      "stops": ["Kellanved", "Coltaine", "Kalam", "Laseen", "Mallick Rel", "Mael"],
+      "visits": [
+        {
+          "id": "seven-cities-rift/kellanved-shadow-king",
+          "place": "Kellanved",
+          "label": "Emperor turned Shadow King",
+          "locator": "Deadhouse Gates, Dramatis Personae; Deadhouse Gates, Glossary",
+          "note": "Even after ascending to rule High House Shadow, Kellanved still commands the old loyalty of veterans across Seven Cities.",
+          "refs": [0, 1],
+          "told": { "from": "deadhouse-gates/dramatis-personae", "through": "deadhouse-gates/glossary" }
+        },
+        {
+          "id": "seven-cities-rift/coltaine-old-loyalty",
+          "place": "Coltaine",
+          "label": "Coltaine’s hard-won fidelity",
+          "locator": "Deadhouse Gates, Ch. 1; Deadhouse Gates, Ch. 3",
+          "note": "Duiker marvels that Kellanved won Coltaine’s devotion after fighting him, binding the Wickan Fist to the Empire’s defence.",
+          "refs": [2, 3],
+          "told": { "from": "deadhouse-gates/ch01", "through": "deadhouse-gates/ch03" }
+        },
+        {
+          "id": "seven-cities-rift/kalam-hunts-laseen",
+          "place": "Kalam",
+          "label": "Kalam marches on Malaz City",
+          "locator": "Deadhouse Gates, Ch. 5; Deadhouse Gates, Ch. 23",
+          "note": "Convinced that killing Laseen will save the Empire, Kalam crosses Seven Cities and the sea to face her in Mock’s Hold.",
+          "refs": [4, 5],
+          "told": { "from": "deadhouse-gates/ch05", "through": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "seven-cities-rift/laseen-confesses-usurpation",
+          "place": "Laseen",
+          "label": "Laseen owns the usurpation",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Speaking from behind a wall in Malaz City, Laseen admits betraying Dancer and Kellanved while claiming Dujek’s outlawry is a ruse.",
+          "refs": [5],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "seven-cities-rift/mallick-jhistal",
+          "place": "Mallick Rel",
+          "label": "Mallick Rel’s Jhistal tie",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Advising High Fist Pormqual in Aren, Mallick Rel leverages his Jhistal priesthood to Mael as the Seventh is betrayed before the walls.",
+          "refs": [2],
+          "told": { "from": "deadhouse-gates/ch01" }
+        },
+        {
+          "id": "seven-cities-rift/mael-sea-rites",
+          "place": "Mael",
+          "label": "Elder god behind the Jhistal",
+          "locator": "Deadhouse Gates, Ch. 1",
+          "note": "Mallick Rel boasts that the Elder sea god relies on Jhistal rites even as his intrigues poison Imperial command.",
+          "refs": [2],
+          "told": { "from": "deadhouse-gates/ch01" }
+        }
+      ]
+    }
+  ]
+}

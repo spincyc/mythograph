@@ -1,69 +1,505 @@
 [
-  { "from": "Dracons Hold", "to": "Bareth Solitude", "via": [[654,336], [534,384], [452,428]], "mode": "land" },
-  { "from": "Bareth Solitude", "to": "Azathanai Village", "via": [[326,436]], "mode": "land" },
-  { "from": "Azathanai Village", "to": "Omtose Phellack", "via": [[206,386]], "mode": "land" },
-  { "from": "Omtose Phellack", "to": "Tower of Hate", "via": [[140,428]], "mode": "land" },
   {
-    "from": "Omtose Phellack",
-    "to": "Kharkanas",
-    "via": [[312,464], [520,492], [728,564], [872,622]],
-    "mode": "land"
+    "from": "Dracons Hold",
+    "to": "Bareth Solitude",
+    "mode": "land",
+    "via": [
+      [669.6,292.8], [644.6,314.7], [613.6,326.8], [581.8,336.9], [551.1,350.2], [520.9,364.5], [491.4,380],
+      [462,396], [434.8,415.8], [406.9,434.7], [378.9,453.5]
+    ]
   },
-  { "from": "Tower of Hate", "to": "Kharkanas", "via": [[318,526], [568,558], [802,616]], "mode": "land" },
-  { "from": "Azathanai Village", "to": "Riven", "via": [[328,356], [404,304]], "mode": "land" },
-  { "from": "Riven", "to": "Dracons Hold", "via": [[558,224], [668,228], [732,256]], "mode": "land" },
-  { "from": "Dracons Hold", "to": "Abara Delack", "via": [[644,316], [568,362]], "mode": "land" },
-  { "from": "Abara Delack", "to": "Riven", "via": [[502,338]], "mode": "land" },
-  { "from": "Haut’s Keep", "to": "Spar of Andii", "via": [[172,344], [174,496]], "mode": "land" },
-  { "from": "Spar of Andii", "to": "Omtose Phellack", "via": [[164,482]], "mode": "land" },
-  { "from": "Omtose Phellack", "to": "Hood’s Camp", "via": [[144,536]], "mode": "land" },
-  { "from": "Tower of Hate", "to": "Hood’s Camp", "via": [[142,616]], "mode": "land" },
-  { "from": "Haut’s Keep", "to": "Omtose Phellack", "via": [[174,276]], "mode": "land" },
-  { "from": "Abara Delack", "to": "Toras", "via": [[568,434]], "mode": "land" },
-  { "from": "Toras", "to": "Tulla Hold", "via": [[648,496]], "mode": "land" },
-  { "from": "Tulla Hold", "to": "Kharkanas", "via": [[786,564], [888,616]], "mode": "land" },
-  { "from": "Kharkanas", "to": "Andarist’s House", "via": [[912,594], [858,524]], "mode": "land" },
-  { "from": "Tulla Hold", "to": "Riven", "via": [[598,424], [526,338]], "mode": "land" },
-  { "from": "Enes Hold", "to": "Andarist’s House", "via": [[806,396]], "mode": "land" },
-  { "from": "Durav", "to": "Enes Hold", "via": [[798,368]], "mode": "land" },
-  { "from": "Purake Hold", "to": "Andarist’s House", "via": [[824,472]], "mode": "land" },
-  { "from": "Purake Hold", "to": "Kharkanas", "via": [[884,558], [936,618]], "mode": "land" },
-  { "from": "Neret Sorr", "to": "Andarist’s House", "via": [[1096,464], [954,456]], "mode": "land" },
-  { "from": "Kharkanas", "to": "Vanut Hold", "via": [[954,636]], "mode": "land" },
-  { "from": "Vanut Hold", "to": "Hust Hold", "via": [[902,592]], "mode": "land" },
-  { "from": "Hust Hold", "to": "Kharkanas", "via": [[926,616]], "mode": "land" },
-  { "from": "Hust Hold", "to": "The Mines", "via": [[832,632]], "mode": "land" },
-  { "from": "The Mines", "to": "Hust Legion Camp", "via": [[802,744]], "mode": "land" },
-  { "from": "Kharkanas", "to": "Hust Legion Camp", "via": [[912,728]], "mode": "land" },
-  { "from": "Hust Legion Camp", "to": "Valley of Tarns", "via": [[954,748], [1038,686]], "mode": "land" },
-  { "from": "Hust Legion Camp", "to": "Misharn", "via": [[958,796]], "mode": "land" },
-  { "from": "Misharn", "to": "Haran", "via": [[1112,764]], "mode": "land" },
-  { "from": "Haran", "to": "Lorat", "via": [[1086,714]], "mode": "land" },
-  { "from": "Lorat", "to": "Kharkanas", "via": [[1014,680]], "mode": "land" },
-  { "from": "Menand", "to": "Kharkanas", "via": [[984,706]], "mode": "land" },
-  { "from": "Menand", "to": "Lorat", "via": [[1016,730]], "mode": "land" },
-  { "from": "Lorat", "to": "Neret Sorr", "via": [[1142,626], [1192,558]], "mode": "land" },
-  { "from": "Vitr Shore", "to": "Wardens’ Fort", "via": [[1156,282]], "mode": "land" },
-  { "from": "Wardens’ Fort", "to": "Yannis", "via": [[1126,412]], "mode": "land" },
-  { "from": "Yannis", "to": "Yedan", "via": [[1064,552]], "mode": "land" },
-  { "from": "Yedan", "to": "Kharkanas", "via": [[1006,614]], "mode": "land" },
-  { "from": "Yannis", "to": "Neret Sorr", "via": [[1164,512]], "mode": "land" },
-  { "from": "Neret Sorr", "to": "Wardens’ Fort", "via": [[1164,392]], "mode": "land" },
-  { "from": "Neret Sorr", "to": "Valley of Tarns", "via": [[1162,558]], "mode": "land" },
-  { "from": "Valley of Tarns", "to": "Kharkanas", "via": [[1042,642]], "mode": "land" },
-  { "from": "Neret Sorr", "to": "Kharkanas", "via": [[1142,566], [1052,624]], "mode": "land" },
-  { "from": "Neret Sorr", "to": "Tulla Hold", "via": [[1042,516], [858,524]], "mode": "land" },
-  { "from": "Bahann", "to": "Esthala", "via": [[684,372]], "mode": "land" },
-  { "from": "Esthala", "to": "Kharkanas", "via": [[768,496], [886,594]], "mode": "land" },
-  { "from": "Bahann", "to": "Neret Sorr", "via": [[868,372], [1068,434]], "mode": "land" },
-  { "from": "Durav", "to": "Wardens’ Fort", "via": [[942,344]], "mode": "land" },
-  { "from": "Sedis", "to": "Dracons Hold", "via": [[692,206]], "mode": "land" },
-  { "from": "Sedis", "to": "Vitr Shore", "via": [[892,184], [1096,226]], "mode": "land" },
-  { "from": "Vitr Shore", "to": "Ruined Temple", "via": [[1182,198]], "mode": "land" },
-  { "from": "Youth Forest", "to": "Manaleth", "via": [[948,456]], "mode": "land" },
-  { "from": "Manaleth", "to": "Yedan", "via": [[1002,536]], "mode": "land" },
-  { "from": "Andarist’s House", "to": "Youth Forest", "via": [[868,428]], "mode": "land" },
-  { "from": "Youth Forest", "to": "Dracons Hold", "via": [[848,344]], "mode": "land" },
-  { "from": "Dracons Hold", "to": "Kharkanas", "via": [[828,468], [912,586]], "mode": "land" },
-  { "from": "Hust Hold", "to": "Valley of Tarns", "via": [[984,594]], "mode": "land" }
+  { "from": "Bareth Solitude", "to": "Azathanai Village", "mode": "land", "via": [[314.1,454.9], [282.6,437.2]] },
+  {
+    "from": "Azathanai Village",
+    "to": "Omtose Phellack of the Jaghut",
+    "mode": "land",
+    "via": [[225.4,405.1], [199.2,391.5], [175.2,374.2]]
+  },
+  {
+    "from": "Omtose Phellack of the Jaghut",
+    "to": "Citadel of Kharkanas",
+    "mode": "land",
+    "via": [
+      [175.2,374.2], [199.2,391.5], [225.4,405.1], [252,418], [282.6,437.2], [314.1,454.9], [348,466],
+      [378.9,453.5], [406.9,434.7], [434.8,415.8], [462,396], [482.2,419.4], [506.4,438.8], [529.9,459],
+      [553,479.8], [574.8,501.9], [598,522], [626.5,521.6], [655.2,519.3], [684,520], [714.2,527.7], [743.7,537.9],
+      [772.9,548.7], [802,560], [828.4,580.4], [854,602], [878,624], [902,646]
+    ]
+  },
+  { "from": "Citadel of Kharkanas", "to": "Great Hall of the Citadel", "mode": "land", "via": [[926,620]] },
+  { "from": "The South Shore of the Vitr", "to": "Glimmer Fate", "mode": "land", "via": [[1078,226]] },
+  {
+    "from": "Glimmer Fate",
+    "to": "Yannis Monastery",
+    "mode": "land",
+    "via": [
+      [1022,278], [1062,308], [1080.9,334.9], [1103.8,359.6], [1123.6,386.9], [1143.5,414.1], [1163.7,441.1],
+      [1184,468], [1153.2,476], [1122.5,484.4], [1092.2,493.9]
+    ]
+  },
+  {
+    "from": "Yannis Monastery",
+    "to": "Youth Forest",
+    "mode": "land",
+    "via": [[1034.4,493.3], [1006.9,482.5], [979.1,472.4], [950.5,464.9], [921.8,457.6]]
+  },
+  {
+    "from": "Youth Forest",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [[952,510], [988,536], [966,563], [946.2,591.8], [924.2,619]]
+  },
+  { "from": "Kharkanas", "to": "Citadel of Kharkanas", "mode": "land", "via": [[910,631]] },
+  {
+    "from": "The Hust Legion Encampment",
+    "to": "Andarist’s Estate",
+    "mode": "land",
+    "via": [
+      [755.8,708.9], [747.5,676.6], [732.2,647], [722,616], [747.6,596.7], [775.6,579.6], [802,560], [786.4,527.5],
+      [771.5,494.6]
+    ]
+  },
+  {
+    "from": "Andarist’s Estate",
+    "to": "Citadel of Kharkanas",
+    "mode": "land",
+    "via": [[771.5,494.6], [786.4,527.5], [802,560], [828.4,580.4], [854,602], [878,624], [902,646]]
+  },
+  {
+    "from": "Kharkanas",
+    "to": "Andarist’s Estate",
+    "mode": "land",
+    "via": [[878,624], [854,602], [828.4,580.4], [802,560], [786.4,527.5], [771.5,494.6]]
+  },
+  {
+    "from": "Citadel of Kharkanas",
+    "to": "Abara Delack",
+    "mode": "land",
+    "via": [
+      [902,646], [878,624], [854,602], [828.4,580.4], [802,560], [772.9,548.7], [743.7,537.9], [714.2,527.7],
+      [684,520], [655.2,519.3], [626.5,521.6], [598,522], [574.8,501.9], [553,479.8], [529.9,459], [506.4,438.8],
+      [482.2,419.4]
+    ]
+  },
+  { "from": "Abara Delack", "to": "Drukorlas Estate", "mode": "land", "via": [[478,410]] },
+  {
+    "from": "Abara Delack",
+    "to": "Dracons Hold",
+    "mode": "land",
+    "via": [[491.4,380], [520.9,364.5], [551.1,350.2], [581.8,336.9], [613.6,326.8], [644.6,314.7], [669.6,292.8]]
+  },
+  { "from": "Neret Sorr", "to": "Urusander’s Camp at Neret Sorr", "mode": "land", "via": [[1200,485]] },
+  {
+    "from": "Neret Sorr",
+    "to": "Calat’s Seasonal Headquarters",
+    "mode": "land",
+    "via": [[1163.7,441.1], [1143.5,414.1], [1123.6,386.9], [1103.8,359.6], [1080.9,334.9], [1062,308], [1080,281.9]]
+  },
+  {
+    "from": "Calat’s Seasonal Headquarters",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [
+      [1080,281.9], [1062,308], [1080.9,334.9], [1103.8,359.6], [1123.6,386.9], [1143.5,414.1], [1163.7,441.1],
+      [1184,468], [1153.2,476], [1122.5,484.4], [1092.2,493.9], [1062,504], [1036.6,513], [1011.5,523], [988,536],
+      [966,563], [946.2,591.8], [924.2,619]
+    ]
+  },
+  {
+    "from": "Kharkanas",
+    "to": "The Hust Legion Encampment",
+    "mode": "land",
+    "via": [
+      [895.7,677.2], [879.5,704.4], [857.8,727.7], [833.9,748.8], [809,768.5], [783,786.9], [754,798],
+      [755.5,770.3]
+    ]
+  },
+  {
+    "from": "Kharkanas",
+    "to": "Neret Sorr",
+    "mode": "land",
+    "via": [
+      [924.2,619], [946.2,591.8], [966,563], [988,536], [1011.5,523], [1036.6,513], [1062,504], [1092.2,493.9],
+      [1122.5,484.4], [1153.2,476]
+    ]
+  },
+  {
+    "from": "Abara Delack",
+    "to": "Haut’s Tower",
+    "mode": "land",
+    "via": [
+      [434.8,415.8], [406.9,434.7], [378.9,453.5], [348,466], [314.1,454.9], [282.6,437.2], [252,418],
+      [225.4,405.1], [199.2,391.5], [175.2,374.2], [152,356], [151.7,323.4], [156.6,291.4], [174.6,264.3],
+      [189.8,235.6]
+    ]
+  },
+  {
+    "from": "Haut’s Tower",
+    "to": "Omtose Phellack of the Jaghut",
+    "mode": "land",
+    "via": [[189.8,235.6], [174.6,264.3], [156.6,291.4], [151.7,323.4]]
+  },
+  { "from": "Omtose Phellack of the Jaghut", "to": "Varandas’s Tower", "mode": "land", "via": [[185,335]] },
+  {
+    "from": "Neret Sorr",
+    "to": "Deniers’ Camp",
+    "mode": "land",
+    "via": [
+      [1153.2,476], [1122.5,484.4], [1092.2,493.9], [1062,504], [1034.4,493.3], [1006.9,482.5], [979.1,472.4],
+      [950.5,464.9], [921.8,457.6], [896,444], [894.7,407.7], [876,376]
+    ]
+  },
+  { "from": "Deniers’ Camp", "to": "Andarist’s Estate", "mode": "land", "via": [[777,439]] },
+  {
+    "from": "Calat’s Seasonal Headquarters",
+    "to": "The South Shore of the Vitr",
+    "mode": "land",
+    "via": [[1125,236.7]]
+  },
+  {
+    "from": "Glimmer Fate",
+    "to": "Calat’s Seasonal Headquarters",
+    "mode": "land",
+    "via": [[1022,278], [1062,308], [1080,281.9]]
+  },
+  { "from": "Old Forest", "to": "Hust Forge", "mode": "land", "via": [[747.6,596.7], [775.6,579.6]] },
+  { "from": "Hust Forge", "to": "Kharkanas", "mode": "land", "via": [[828.4,580.4], [854,602], [878,624]] },
+  {
+    "from": "Citadel of Kharkanas",
+    "to": "Old Forest",
+    "mode": "land",
+    "via": [[902,646], [878,624], [854,602], [828.4,580.4], [802,560], [775.6,579.6], [747.6,596.7]]
+  },
+  {
+    "from": "Hust Forge",
+    "to": "Citadel of Kharkanas",
+    "directed": true,
+    "mode": "land",
+    "via": [[828.4,580.4], [854,602], [878,624], [902,646]]
+  },
+  {
+    "from": "Citadel of Kharkanas",
+    "to": "The Hust Legion Encampment",
+    "mode": "land",
+    "via": [
+      [902,646], [895.7,677.2], [879.5,704.4], [857.8,727.7], [833.9,748.8], [809,768.5], [783,786.9], [754,798],
+      [755.5,770.3]
+    ]
+  },
+  {
+    "from": "The South Shore of the Vitr",
+    "to": "Neret Sorr",
+    "mode": "land",
+    "via": [
+      [1125,236.7], [1104,260], [1080,281.9], [1062,308], [1080.9,334.9], [1103.8,359.6], [1123.6,386.9],
+      [1143.5,414.1], [1163.7,441.1]
+    ]
+  },
+  {
+    "from": "Yannis Monastery",
+    "to": "Neret Sorr",
+    "mode": "land",
+    "via": [[1092.2,493.9], [1122.5,484.4], [1153.2,476]]
+  },
+  {
+    "from": "Great House of Enes",
+    "to": "Sedis Hold",
+    "mode": "land",
+    "via": [[701.8,303.3], [692,268], [673.4,238.9], [651.8,211.8], [629.5,185.4], [605.2,160.8], [577.3,140.3]]
+  },
+  {
+    "from": "Sedis Hold",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [
+      [577.3,140.3], [605.2,160.8], [629.5,185.4], [651.8,211.8], [673.4,238.9], [692,268], [701.8,303.3],
+      [714,338], [724,369.2], [734.1,400.3], [744.6,431.3], [756,462], [771.5,494.6], [786.4,527.5], [802,560],
+      [828.4,580.4], [854,602], [878,624]
+    ]
+  },
+  {
+    "from": "Drukorlas Estate",
+    "to": "Tulla Hold",
+    "mode": "land",
+    "via": [[462,396], [482.2,419.4], [506.4,438.8], [529.9,459], [553,479.8], [574.8,501.9]]
+  },
+  {
+    "from": "Tulla Hold",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [
+      [626.5,521.6], [655.2,519.3], [684,520], [714.2,527.7], [743.7,537.9], [772.9,548.7], [802,560],
+      [828.4,580.4], [854,602], [878,624]
+    ]
+  },
+  {
+    "from": "Azathanai Village",
+    "to": "Riven Keep",
+    "mode": "land",
+    "via": [
+      [282.6,437.2], [314.1,454.9], [348,466], [378.9,453.5], [406.9,434.7], [434.8,415.8], [462,396], [453.5,362],
+      [450.2,327], [443.2,292.5]
+    ]
+  },
+  {
+    "from": "Riven Keep",
+    "to": "Dracons Hold",
+    "mode": "land",
+    "via": [
+      [443.2,292.5], [450.2,327], [453.5,362], [462,396], [491.4,380], [520.9,364.5], [551.1,350.2], [581.8,336.9],
+      [613.6,326.8], [644.6,314.7], [669.6,292.8]
+    ]
+  },
+  {
+    "from": "Great House of Enes",
+    "to": "Andarist’s Estate",
+    "mode": "land",
+    "via": [[724,369.2], [734.1,400.3], [744.6,431.3]]
+  },
+  {
+    "from": "The Hust Legion Encampment",
+    "to": "Forulkan Border",
+    "mode": "land",
+    "via": [[755.5,770.3], [754,798], [772,854]]
+  },
+  {
+    "from": "Forulkan Border",
+    "to": "Hust Forge",
+    "mode": "land",
+    "via": [
+      [772,854], [754,798], [755.5,770.3], [760,742], [755.8,708.9], [747.5,676.6], [732.2,647], [722,616],
+      [747.6,596.7], [775.6,579.6]
+    ]
+  },
+  {
+    "from": "Hust Forge",
+    "to": "The Hust Legion Encampment",
+    "directed": true,
+    "mode": "land",
+    "via": [[775.6,579.6], [747.6,596.7], [722,616], [732.2,647], [747.5,676.6], [755.8,708.9]]
+  },
+  { "from": "Andarist’s Estate", "to": "Deniers’ Forest", "mode": "land", "via": [[798,416]] },
+  {
+    "from": "Deniers’ Forest",
+    "to": "Dracons Hold",
+    "mode": "land",
+    "via": [[852.5,356.5], [826.8,339.9], [800.5,324.4], [774,309.2], [746.9,295], [719.4,281.6]]
+  },
+  {
+    "from": "Deniers’ Forest",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [[894.7,407.7], [896,444], [952,510], [988,536], [966,563], [946.2,591.8], [924.2,619]]
+  },
+  {
+    "from": "Kharkanas",
+    "to": "Valley of Tarns",
+    "mode": "land",
+    "via": [[935.5,644.6], [968.9,643.1], [1002.3,640.2], [1035.4,635.5]]
+  },
+  {
+    "from": "Valley of Tarns",
+    "to": "Urusander’s Camp at Neret Sorr",
+    "mode": "land",
+    "via": [[1098.5,612.6], [1124.8,590.9], [1139.5,560.3], [1151.8,528.4], [1167.7,498.1], [1184,468]]
+  },
+  {
+    "from": "Neret Sorr",
+    "to": "Valley of Tarns",
+    "mode": "land",
+    "via": [[1167.7,498.1], [1151.8,528.4], [1139.5,560.3], [1124.8,590.9], [1098.5,612.6]]
+  },
+  {
+    "from": "Valley of Tarns",
+    "to": "Citadel of Kharkanas",
+    "mode": "land",
+    "via": [[1035.4,635.5], [1002.3,640.2], [968.9,643.1], [935.5,644.6], [902,646]]
+  },
+  {
+    "from": "Omtose Phellack of the Jaghut",
+    "to": "The Encampment of Hood’s Army",
+    "mode": "land",
+    "via": [
+      [145.8,387.2], [139.3,418.3], [139.4,450], [146.2,481], [151.8,512.3], [149.5,543.9], [145.1,575.4],
+      [150.3,606.4], [166.6,633.7], [181.9,661.5]
+    ]
+  },
+  {
+    "from": "Valley of Tarns",
+    "to": "Great Hall of the Citadel",
+    "mode": "land",
+    "via": [[1035.4,635.5], [1002.3,640.2], [968.9,643.1], [935.5,644.6], [902,646], [918,616]]
+  },
+  { "from": "Andarist’s Estate", "to": "The Estate of Hish Tulla", "mode": "land", "via": [[720,490]] },
+  {
+    "from": "Drukorlas Estate",
+    "to": "Dracons Hold",
+    "directed": true,
+    "mode": "land",
+    "via": [
+      [462,396], [491.4,380], [520.9,364.5], [551.1,350.2], [581.8,336.9], [613.6,326.8], [644.6,314.7],
+      [669.6,292.8]
+    ]
+  },
+  {
+    "from": "Dracons Hold",
+    "to": "Citadel of Kharkanas",
+    "mode": "land",
+    "via": [
+      [701.8,303.3], [714,338], [724,369.2], [734.1,400.3], [744.6,431.3], [756,462], [771.5,494.6], [786.4,527.5],
+      [802,560], [828.4,580.4], [854,602], [878,624], [902,646]
+    ]
+  },
+  { "from": "Glimmer Fate", "to": "The Winter Fort of the Wardens", "mode": "land", "via": [[1022,278]] },
+  {
+    "from": "Kharkanas",
+    "to": "The Estate of Hish Tulla",
+    "mode": "land",
+    "via": [[878,624], [854,602], [828.4,580.4], [802,560], [772.9,548.7], [743.7,537.9], [714.2,527.7]]
+  },
+  {
+    "from": "The Estate of Hish Tulla",
+    "to": "Citadel of Kharkanas",
+    "directed": true,
+    "mode": "land",
+    "via": [[714.2,527.7], [743.7,537.9], [772.9,548.7], [802,560], [828.4,580.4], [854,602], [878,624], [902,646]]
+  },
+  { "from": "The Estate of Hish Tulla", "to": "Tulla Hold", "mode": "land", "via": [[655.2,519.3], [626.5,521.6]] },
+  {
+    "from": "Hust Forge",
+    "to": "The Camp of the Reformed Hust Legion",
+    "mode": "land",
+    "via": [[775.6,579.6], [747.6,596.7], [722,616], [732.2,647], [747.5,676.6], [755.8,708.9], [760,742], [755.5,770.3]]
+  },
+  {
+    "from": "The Camp of the Reformed Hust Legion",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [[783,786.9], [809,768.5], [833.9,748.8], [857.8,727.7], [879.5,704.4], [895.7,677.2]]
+  },
+  { "from": "Yedan Monastery", "to": "Yannis Monastery", "mode": "land", "via": [[1011.5,523], [1036.6,513]] },
+  {
+    "from": "Yannis Monastery",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [[1036.6,513], [1011.5,523], [988,536], [966,563], [946.2,591.8], [924.2,619]]
+  },
+  { "from": "Kharkanas", "to": "Great Hall of the Citadel", "mode": "land", "via": [[918,616]] },
+  {
+    "from": "Dracons Hold",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [
+      [701.8,303.3], [714,338], [724,369.2], [734.1,400.3], [744.6,431.3], [756,462], [771.5,494.6], [786.4,527.5],
+      [802,560], [828.4,580.4], [854,602], [878,624]
+    ]
+  },
+  {
+    "from": "The South Shore of the Vitr",
+    "to": "Kharkanas",
+    "mode": "land",
+    "via": [
+      [1125,236.7], [1104,260], [1080,281.9], [1062,308], [1080.9,334.9], [1103.8,359.6], [1123.6,386.9],
+      [1143.5,414.1], [1163.7,441.1], [1184,468], [1153.2,476], [1122.5,484.4], [1092.2,493.9], [1062,504],
+      [1036.6,513], [1011.5,523], [988,536], [966,563], [946.2,591.8], [924.2,619]
+    ]
+  },
+  {
+    "from": "Hust Forge",
+    "to": "Valley of Tarns",
+    "mode": "land",
+    "via": [[828.4,580.4], [854,602], [878,624], [902,646], [935.5,644.6], [968.9,643.1], [1002.3,640.2], [1035.4,635.5]]
+  },
+  {
+    "from": "Neret Sorr",
+    "to": "Vanut Hold",
+    "mode": "land",
+    "via": [
+      [1153.2,476], [1122.5,484.4], [1092.2,493.9], [1062,504], [1036.6,513], [1011.5,523], [988,536], [966,563],
+      [946.2,591.8], [924.2,619], [902,646], [878,624]
+    ]
+  },
+  {
+    "from": "Vanut Hold",
+    "to": "The Estate of Hish Tulla",
+    "mode": "land",
+    "via": [[828.4,580.4], [802,560], [772.9,548.7], [743.7,537.9], [714.2,527.7]]
+  },
+  {
+    "from": "The Estate of Hish Tulla",
+    "to": "Neret Sorr",
+    "mode": "land",
+    "via": [
+      [714.2,527.7], [743.7,537.9], [772.9,548.7], [802,560], [828.4,580.4], [854,602], [878,624], [902,646],
+      [924.2,619], [946.2,591.8], [966,563], [988,536], [1011.5,523], [1036.6,513], [1062,504], [1092.2,493.9],
+      [1122.5,484.4], [1153.2,476]
+    ]
+  },
+  {
+    "from": "Urusander’s Camp at Neret Sorr",
+    "to": "Deniers’ Forest",
+    "mode": "land",
+    "via": [
+      [1184,468], [1153.2,476], [1122.5,484.4], [1092.2,493.9], [1062,504], [1034.4,493.3], [1006.9,482.5],
+      [979.1,472.4], [950.5,464.9], [921.8,457.6], [896,444], [894.7,407.7]
+    ]
+  },
+  { "from": "Kagamandra’s Family Estate", "to": "Neret Sorr", "directed": true, "mode": "land", "via": [[1092,406]] },
+  {
+    "from": "Neret Sorr",
+    "to": "Glimmer Fate",
+    "mode": "land",
+    "via": [[1163.7,441.1], [1143.5,414.1], [1123.6,386.9], [1103.8,359.6], [1080.9,334.9], [1062,308], [1022,278]]
+  },
+  { "from": "Glimmer Fate", "to": "Kagamandra’s Family Estate", "mode": "land", "via": [[982,298]] },
+  { "from": "Deniers’ Camp", "to": "Deniers’ Forest", "mode": "land", "via": [[837,396]] },
+  { "from": "Manaleth Keep", "to": "Valley of Tarns", "mode": "land", "via": [[984,564], [996,616], [1032,634]] },
+  {
+    "from": "Dracons Hold",
+    "to": "Drukorlas Estate",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "The Hust Legion Encampment",
+    "to": "Urusander’s Camp at Neret Sorr",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "Calat’s Seasonal Headquarters",
+    "to": "The Camp of the Reformed Hust Legion",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "Citadel of Kharkanas",
+    "to": "The Estate of Hish Tulla",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "Citadel of Kharkanas",
+    "to": "Hust Forge",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "The Hust Legion Encampment",
+    "to": "Hust Forge",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "Calat’s Seasonal Headquarters",
+    "to": "Yedan Monastery",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  },
+  {
+    "from": "Neret Sorr",
+    "to": "Kagamandra’s Family Estate",
+    "directed": true,
+    "break": "The chronicle resumes at a new stage in the next volume."
+  }
 ]

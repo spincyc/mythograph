@@ -1,19 +1,18 @@
 {
   "version": 1,
+  "standard": 3,
+  "tier": "structure",
   "id": "malazan-cosmology",
-  "name": "Malazan · Warrens & Deck of Dragons",
+  "name": "Holds, Warrens & the Azath",
   "title": "Malazan",
-  "author": "Steven Erikson & Ian C. Esslemont",
-  "category": "Fantasy",
+  "author": "Steven Erikson and Ian C. Esslemont",
+  "category": "Epic fantasy",
+  "layout": "dense",
+  "preview": [14, 14, 1372, 932],
   "geography": "geography.json",
-  "places": {
-    "regions": {
-      "Astrolabe of K’rul’s Blood": [22, 96, 608, 660],
-      "Shattered Emurlahn & Shadow Shards": [155, 138, 390, 315],
-      "Deck of Dragons · High Houses": [630, 96, 748, 660],
-      "High Houses Death, War & Chains": [630, 466, 748, 290],
-      "Primordial Spine & Unaligned Cards": [22, 748, 1356, 170]
-    }
-  },
-  "books": []
+  "places": "places.json",
+  "books": [
+    "book-01.json", "book-02.json", "book-03.json", "book-04.json", "book-05.json", "book-06.json", "book-07.json",
+    "book-08.json", "book-09.json", "book-10.json", "book-11.json"
+  ]
 }

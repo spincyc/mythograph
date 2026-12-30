@@ -1,579 +1,1592 @@
 {
   "title": "Fall of Light",
-  "series": "The Kharkanas Trilogy",
+  "unit": "book",
+  "limits": "Tracks the civil-war marches of Fall of Light between Kharkanas, Neret Sorr, the Valley of Tarns, Hust Forge, and Omtose Phellack.",
   "sources": [
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 1–3",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4–6",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 7–10",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 11–14",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 15–18",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 19–22",
-    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23–26"
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 2",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 9",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 20",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 24",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 25",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 18",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 1",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 7",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 26",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 11",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 19",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 6",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 23",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 8",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 16",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 13",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 14",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 15",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 21",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 22",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 17",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 3"
   ],
-  "limits": "Tracks the civil war through the Valley of Tarns and Citadel climax, Scabandari’s Vitr march, and Hood’s western muster.",
   "routes": [
     {
-      "name": "Vatha Urusander",
+      "name": "Anomander Rake",
       "major": true,
-      "tint": "#a67521",
-      "time": "Ch. 1, 7, 11, 24–26",
-      "refs": [0, 2, 3, 6],
-      "stops": ["Neret Sorr", "Wardens’ Fort", "Neret Sorr", "Valley of Tarns", "Kharkanas"],
-      "note": "Father Light crushes the Wardens, breaks the Andii at Tarns, weds Mother Dark in the Citadel, and dies beneath Renarr’s dagger.",
+      "tint": "#7a2420",
+      "entity_id": "anomander-rake",
+      "note": "Anomander Rake rides from Andarist’s estate through Deniers’ forest to Dracons Hold and returns via Kharkanas to the Valley of Tarns.",
+      "stops": ["Andarist’s Estate", "Deniers’ Forest", "Dracons Hold", "Deniers’ Forest", "Kharkanas", "Valley of Tarns"],
+      "refs": [0, 1, 2, 3, 4],
       "visits": [
         {
-          "id": "fol-urusander/v1",
-          "place": "Neret Sorr",
-          "label": "Reluctant commander",
-          "locator": "Ch. 1, 7",
-          "note": "At Neret Sorr, Urusander accepts responsibility for his radicalized Legion.",
-          "refs": [0, 2]
+          "id": "fl-anomander-rake/ch02-great-house-of-andarist",
+          "place": "Andarist’s Estate",
+          "label": "Great House of Andarist",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Endest remembers Anomander accepting a name from Brood before they set off north.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
         },
         {
-          "id": "fol-urusander/v2",
-          "place": "Wardens’ Fort",
-          "label": "Breaking of the Wardens",
-          "locator": "Ch. 1",
-          "note": "Urusander’s force shatters the Outer Reach Wardens in winter.",
-          "refs": [0]
+          "id": "fl-anomander-rake/ch02-deniers-forest",
+          "place": "Deniers’ Forest",
+          "label": "Deniers’ forest",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "The pair head into the burned forest.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
         },
         {
-          "id": "fol-urusander/v3",
-          "place": "Neret Sorr",
-          "label": "Return to Neret Sorr",
-          "locator": "Ch. 11",
-          "note": "Syntara and Hunn Raal build a militant court around him.",
-          "refs": [3]
+          "id": "fl-anomander-rake/ch09-track-to-the-inscribed-gate",
+          "place": "Dracons Hold",
+          "label": "The track to the inscribed gate",
+          "locator": "Fall of Light, Ch. 9",
+          "note": "The companions come within sight of Dracons Keep.",
+          "refs": [1],
+          "told": { "from": "fall-of-light/ch09" }
         },
         {
-          "id": "fol-urusander/v4",
-          "place": "Valley of Tarns",
-          "label": "Victory at Tarns",
-          "locator": "Ch. 24–26",
-          "note": "Urusander’s Legion overwhelms the Houseblades and rebuilt Hust Legion.",
-          "refs": [6]
+          "id": "fl-anomander-rake/ch20-glade-of-the-dead-near-kharkanas",
+          "place": "Deniers’ Forest",
+          "label": "The glade of the Liosan dead",
+          "locator": "Fall of Light, Ch. 20",
+          "note": "Anomander confronts Ivis over the Liosan dead.",
+          "refs": [2],
+          "told": { "from": "fall-of-light/ch20" }
         },
         {
-          "id": "fol-urusander/v5",
+          "id": "fl-anomander-rake/ch24-cobbled-road-into-kharkanas",
           "place": "Kharkanas",
-          "label": "Hollow wedding & assassination",
-          "locator": "Ch. 26",
-          "note": "After clasping Mother Dark’s hand in the Throne Room, Urusander is stabbed beneath his shoulder blade by Renarr.",
-          "refs": [6]
+          "label": "Forest Track Road",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "He rides at the head of the column.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-anomander-rake/ch25-valley-of-tarns",
+          "place": "Valley of Tarns",
+          "label": "Valley of Tarns",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "Kellaras reports Anomander’s departure for Tarns with Silchas.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
         }
       ]
     },
     {
-      "name": "Renarr",
+      "name": "Vatha Urusander",
       "major": true,
-      "tint": "#9c3832",
-      "time": "Ch. 1, 11, 24, 26",
-      "refs": [0, 3, 6],
-      "stops": ["Neret Sorr", "Valley of Tarns", "Kharkanas"],
-      "note": "Adopted daughter of Father Light who follows him from Neret Sorr to the Citadel and kills him with a dagger for justice.",
+      "tint": "#a87018",
+      "entity_id": "urusander",
+      "note": "Vatha Urusander moves between Neret Sorr, his Legion camp, and the Valley of Tarns before entering the Citadel of Kharkanas.",
+      "stops": [
+        "Valley of Tarns", "Urusander’s Camp at Neret Sorr", "Neret Sorr", "Valley of Tarns",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [5, 6, 7, 4, 8],
       "visits": [
         {
-          "id": "fol-renarr/v1",
-          "place": "Neret Sorr",
-          "label": "Counter-chronicle in Neret Sorr",
-          "locator": "Ch. 1, 11",
-          "note": "Renarr watches Syntara’s court and doubts Urusander’s search for justice.",
-          "refs": [0, 3]
-        },
-        {
-          "id": "fol-renarr/v2",
+          "id": "fl-urusander/ch18-valley-of-tarns",
           "place": "Valley of Tarns",
-          "label": "March after Tarns",
-          "locator": "Ch. 24–26",
-          "note": "She enters the fallen capital a step behind Father Light.",
-          "refs": [6]
+          "label": "Valley of Tarns",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Kellaras says Urusander first mustered his Legion here.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
         },
         {
-          "id": "fol-renarr/v3",
-          "place": "Kharkanas",
-          "label": "Dagger in the Citadel",
-          "locator": "Ch. 26",
-          "note": "After the hollow marriage, Renarr sinks her knife beneath Urusander’s left shoulder blade in his quarters.",
-          "refs": [6]
+          "id": "fl-urusander/ch01-legion-command-tent",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Legion command tent",
+          "locator": "Fall of Light, Ch. 1",
+          "note": "Renarr finds the commander seated beside Serap.",
+          "refs": [6],
+          "told": { "from": "fall-of-light/ch01" }
+        },
+        {
+          "id": "fl-urusander/ch07-rear-of-urusanders-keep",
+          "place": "Neret Sorr",
+          "label": "The rear of Urusander’s keep",
+          "locator": "Fall of Light, Ch. 7",
+          "note": "Sharenas finds Urusander outside the back wall.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch07" }
+        },
+        {
+          "id": "fl-urusander/ch25-legion-officers-position",
+          "place": "Valley of Tarns",
+          "label": "Legion officers’ position",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "He joins his captains as the army forms ranks.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
+        },
+        {
+          "id": "fl-urusander/ch26-throne-room-of-kharkanas",
+          "place": "Citadel of Kharkanas",
+          "label": "The throne room of Kharkanas",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Mother Dark rises at Urusander’s entrance.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
       "name": "Hunn Raal",
       "major": true,
-      "tint": "#b87a24",
-      "time": "Ch. 1, 7, 11, 17, 24–26",
-      "refs": [0, 2, 3, 4, 6],
-      "stops": ["Neret Sorr", "Yannis", "Neret Sorr", "Valley of Tarns", "Kharkanas"],
-      "note": "Self-proclaimed Mortal Sword of Light who strikes the Shake, marches to Tarns, and is forced by Mother Dark to yield his sceptre.",
+      "tint": "#9c3224",
+      "entity_id": "hunn-raal",
+      "note": "Hunn Raal drives Urusander’s Legion from Neret Sorr through the Valley of Tarns into the Citadel of Kharkanas.",
+      "stops": [
+        "Urusander’s Camp at Neret Sorr", "Neret Sorr", "Urusander’s Camp at Neret Sorr", "Neret Sorr",
+        "Valley of Tarns", "Citadel of Kharkanas"
+      ],
+      "refs": [6, 7, 9, 10, 4, 8],
       "visits": [
         {
-          "id": "fol-hunn-raal/v1",
+          "id": "fl-hunn-raal/ch01-legion-command-tent",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Legion command tent",
+          "locator": "Fall of Light, Ch. 1",
+          "note": "Raal steps out of the command tent.",
+          "refs": [6],
+          "told": { "from": "fall-of-light/ch01" }
+        },
+        {
+          "id": "fl-hunn-raal/ch07-syntaras-dining-chamber",
           "place": "Neret Sorr",
-          "label": "Mortal Sword of Light",
-          "locator": "Ch. 1, 11",
-          "note": "Hunn Raal claims Elemental Light sorcery and dominates the Legion.",
-          "refs": [0, 3]
+          "label": "Syntara’s dining chamber",
+          "locator": "Fall of Light, Ch. 7",
+          "note": "He asks Syntara about the departing maid.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch07" }
         },
         {
-          "id": "fol-hunn-raal/v2",
-          "place": "Yannis",
-          "label": "Raid on the Shake",
-          "locator": "Ch. 17",
-          "note": "Legion raiders murder the Shake elders at Yannis Monastery.",
-          "refs": [4]
+          "id": "fl-hunn-raal/ch11-legion-camp",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Urusander’s camp at Neret Sorr",
+          "locator": "Fall of Light, Ch. 11",
+          "note": "Syntara reports his return to camp.",
+          "refs": [9],
+          "told": { "from": "fall-of-light/ch11" }
         },
         {
-          "id": "fol-hunn-raal/v3",
+          "id": "fl-hunn-raal/ch19-neret-sorr",
           "place": "Neret Sorr",
-          "label": "Host assembled",
-          "locator": "Ch. 19",
-          "note": "Raal marshals the captains at Neret Sorr for the western push.",
-          "refs": [5]
+          "label": "Neret Sorr",
+          "locator": "Fall of Light, Ch. 19",
+          "note": "Infayen sees Raal descending alone into town.",
+          "refs": [10],
+          "told": { "from": "fall-of-light/ch19" }
         },
         {
-          "id": "fol-hunn-raal/v4",
+          "id": "fl-hunn-raal/ch25-legion-officers-position",
           "place": "Valley of Tarns",
-          "label": "Battle of Tarns",
-          "locator": "Ch. 24–26",
-          "note": "He rides in triumph as Light breaks the highborn ranks.",
-          "refs": [6]
+          "label": "Legion officers’ position",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "Raal greets Urusander among the captains.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
         },
         {
-          "id": "fol-hunn-raal/v5",
-          "place": "Kharkanas",
-          "label": "Sceptre surrendered",
-          "locator": "Ch. 26",
-          "note": "Under Mother Dark’s cold gaze in the Throne Room, Raal yields the sceptre of Light to Urusander.",
-          "refs": [6]
+          "id": "fl-hunn-raal/ch26-row-of-braziers",
+          "place": "Citadel of Kharkanas",
+          "label": "The row of braziers",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Renarr finds Raal beside the braziers at the wedding.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
-      "name": "Anomander & Caladan Brood",
+      "name": "Draconus",
       "major": true,
-      "tint": "#354b72",
-      "time": "Ch. 2, 4, 9, 16, 24–26",
-      "refs": [0, 1, 2, 4, 6],
-      "stops": ["Andarist’s House", "Youth Forest", "Dracons Hold", "Kharkanas", "Valley of Tarns"],
-      "note": "Seeking estranged Andarist, Anomander and Brood cross Youth Forest, witness Dracons Hold burn, and lower the Andii standard at Tarns.",
+      "tint": "#4b3869",
+      "entity_id": "draconus",
+      "note": "Draconus returns to the Citadel of Kharkanas and marches east to intervene in the battle at the Valley of Tarns.",
+      "stops": ["Citadel of Kharkanas", "Valley of Tarns"],
+      "refs": [3, 8],
       "visits": [
         {
-          "id": "fol-anomander-brood/v1",
-          "place": "Andarist’s House",
-          "label": "Trail of Andarist",
-          "locator": "Ch. 2",
-          "note": "Anomander and Caladan Brood search north from the deserted wedding house.",
-          "refs": [0]
+          "id": "fl-draconus/ch24-chamber-of-night",
+          "place": "Citadel of Kharkanas",
+          "label": "Chamber of Night",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Draconus emerges to speak with Silchas and later summons Grizzin Farl.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
         },
         {
-          "id": "fol-anomander-brood/v2",
-          "place": "Youth Forest",
-          "label": "Denier winter woods",
-          "locator": "Ch. 4",
-          "note": "They cross snowbound Youth Forest amid Denier pogroms.",
-          "refs": [1]
+          "id": "fl-draconus/ch26-valley-of-tarns",
+          "place": "Valley of Tarns",
+          "label": "Valley of Tarns",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "The storm breaks as they ride hard for Tarns.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
+        }
+      ]
+    },
+    {
+      "name": "Arathan",
+      "major": true,
+      "tint": "#215a8c",
+      "entity_id": "arathan",
+      "note": "Arathan departs Gothos’s tower in Omtose Phellack to join the gathering host at the encampment of Hood’s army.",
+      "stops": ["Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army"],
+      "refs": [11, 12],
+      "visits": [
+        {
+          "id": "fl-arathan/ch06-gothoss-tower",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "Gothos’s tower",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "Arathan can see the fires of Hood’s army from the tower.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
         },
         {
-          "id": "fol-anomander-brood/v3",
+          "id": "fl-arathan/ch23-hoods-hearth",
+          "place": "The Encampment of Hood’s Army",
+          "label": "Hood’s hearth",
+          "locator": "Fall of Light, Ch. 23",
+          "note": "He finds only Gethol at Hood’s fire.",
+          "refs": [12],
+          "told": { "from": "fall-of-light/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Silchas Ruin",
+      "major": true,
+      "tint": "#5d6c7a",
+      "entity_id": "silchas-ruin",
+      "note": "Silchas Ruin shuttles between Kharkanas, the Citadel, and the fortified ridges of the Valley of Tarns to meet the Legion.",
+      "stops": [
+        "Kharkanas", "Citadel of Kharkanas", "Kharkanas", "Citadel of Kharkanas", "Valley of Tarns",
+        "Great Hall of the Citadel", "Citadel of Kharkanas", "Kharkanas", "Valley of Tarns"
+      ],
+      "refs": [0, 13, 5, 3, 4],
+      "visits": [
+        {
+          "id": "fl-silchas-ruin/ch02-tavern-where-grizzin-sits",
+          "place": "Kharkanas",
+          "label": "The tavern where Grizzin sits",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Grizzin Farl tells Silchas why he remains in the city.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch02-corridor-outside-the-chamber-of-night",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor outside the Chamber of Night",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Silchas stops the armoured Kellaras.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch10-tavern-table-of-grizzin-and-silchas",
+          "place": "Kharkanas",
+          "label": "The tavern table where Silchas sits",
+          "locator": "Fall of Light, Ch. 10",
+          "note": "He pulls a chair close to Grizzin.",
+          "refs": [13],
+          "told": { "from": "fall-of-light/ch10" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch18-ancestral-purake-chamber",
+          "place": "Citadel of Kharkanas",
+          "label": "The ancestral Purake chamber",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Silchas studies Kadaspala’s map.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch24-southern-crest-at-tarns",
+          "place": "Valley of Tarns",
+          "label": "The southern crest at Tarns",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "He surveys the battlefield from the southern crest.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch24-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "He strides into the hall and calls Kellaras to follow.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch24-corridor-outside-the-chamber-of-night",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor outside the Chamber of Night",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "He pauses at the door at the end of the corridor.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch24-cobbled-road-into-kharkanas",
+          "place": "Kharkanas",
+          "label": "Forest Track Road",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Silchas canters out on a white horse.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-silchas-ruin/ch25-valley-of-tarns",
+          "place": "Valley of Tarns",
+          "label": "Valley of Tarns",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "Kellaras reports that the brothers have ridden to Tarns.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
+        }
+      ]
+    },
+    {
+      "name": "Andarist",
+      "tint": "#3e4e68",
+      "entity_id": "andarist",
+      "note": "Grieving Andarist leaves his ruined estate along Dorssan Ryl for the estate of Hish Tulla.",
+      "stops": ["Andarist’s Estate", "The Estate of Hish Tulla"],
+      "refs": [14, 2],
+      "visits": [
+        {
+          "id": "fl-andarist/ch08-andarists-estate",
+          "place": "Andarist’s Estate",
+          "label": "Andarist’s estate",
+          "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 20",
+          "note": "Gripp describes Andarist’s flight from the slaughter.",
+          "refs": [14, 2],
+          "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch20" }
+        },
+        {
+          "id": "fl-andarist/ch20-estate-of-hish-tulla",
+          "place": "The Estate of Hish Tulla",
+          "label": "The estate of Hish Tulla",
+          "locator": "Fall of Light, Ch. 20",
+          "note": "He seeks privacy on Hish’s remote estate.",
+          "refs": [2],
+          "told": { "from": "fall-of-light/ch20" }
+        }
+      ]
+    },
+    {
+      "name": "Sandalath Drukorlat",
+      "major": true,
+      "tint": "#86386c",
+      "entity_id": "sandalath-drukorlat",
+      "note": "Sandalath leaves Drukorlas estate and Dracons Hold behind to return at last to the Citadel of Kharkanas.",
+      "stops": ["Drukorlas Estate", "Dracons Hold", "Citadel of Kharkanas"],
+      "refs": [15, 1, 8],
+      "visits": [
+        {
+          "id": "fl-sandalath-drukorlat/ch16-stables-in-sandalaths-memory",
+          "place": "Drukorlas Estate",
+          "label": "The burnt stables at House Korlas",
+          "locator": "Fall of Light, Ch. 16",
+          "note": "She remembers the horses and Wreneck during the fire at the stables.",
+          "refs": [15],
+          "told": { "from": "fall-of-light/ch16" }
+        },
+        {
+          "id": "fl-sandalath-drukorlat/ch09-open-platform-on-sandalaths-tower",
           "place": "Dracons Hold",
-          "label": "Burning of Dracons Hold",
-          "locator": "Ch. 9, 16",
-          "note": "Olar Ethil entombs Envy and Spite as Sandalath flees with newborn Korlat.",
-          "refs": [2, 4]
+          "label": "The open platform",
+          "locator": "Fall of Light, Ch. 9; Fall of Light, Ch. 16",
+          "note": "She recalls watching the battle from the top of the tower.",
+          "refs": [1, 15],
+          "told": { "from": "fall-of-light/ch09", "through": "fall-of-light/ch16" }
         },
         {
-          "id": "fol-anomander-brood/v4",
-          "place": "Kharkanas",
-          "label": "Regrouping outside Kharkanas",
-          "locator": "Ch. 24",
-          "note": "Anomander, Brood, and Ivis’s Houseblades camp before the capital.",
-          "refs": [6]
-        },
-        {
-          "id": "fol-anomander-brood/v5",
-          "place": "Valley of Tarns",
-          "label": "Standard lowered",
-          "locator": "Ch. 26",
-          "note": "After Ivis falls and Draconus vanishes, Anomander lowers his banner to yield Vengeance to Andarist.",
-          "refs": [6]
+          "id": "fl-sandalath-drukorlat/ch26-room-where-prok-drinks",
+          "place": "Citadel of Kharkanas",
+          "label": "The room where Prok drinks",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Prok recalls her leaving with the child to see her son.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
-      "name": "Silchas Ruin & Citadel Council",
-      "tint": "#4f5e80",
-      "time": "Ch. 2, 18, 24–26",
-      "refs": [0, 4, 6],
-      "stops": ["Kharkanas", "Valley of Tarns", "Kharkanas", "Valley of Tarns"],
-      "note": "Silchas surveys the Valley of Tarns with Rise Herat and Emral Lanear before leading the rebuilt Hust Legion into battle.",
+      "name": "Syntara",
+      "tint": "#b8841e",
+      "entity_id": "syntara",
+      "note": "High Priestess Syntara advances with the Light host from Neret Sorr past the Valley of Tarns to Kharkanas.",
+      "stops": ["Neret Sorr", "Valley of Tarns", "Citadel of Kharkanas"],
+      "refs": [7, 4, 8],
       "visits": [
         {
-          "id": "fol-silchas-council/v1",
-          "place": "Kharkanas",
-          "label": "Citadel intrigue",
-          "locator": "Ch. 2",
-          "note": "Emral Lanear and Rise Herat plot to sacrifice Draconus as Mother Dark retreats.",
-          "refs": [0]
+          "id": "fl-syntara/ch07-syntaras-dining-chamber",
+          "place": "Neret Sorr",
+          "label": "Syntara’s dining chamber",
+          "locator": "Fall of Light, Ch. 7",
+          "note": "Syntara discusses the new maid with Raal.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch07" }
         },
         {
-          "id": "fol-silchas-council/v2",
+          "id": "fl-syntara/ch25-legion-officers-position",
           "place": "Valley of Tarns",
-          "label": "Survey of the valley",
-          "locator": "Ch. 24",
-          "note": "Silchas inspects the basin where Urusander first mustered his Legion.",
-          "refs": [6]
+          "label": "Legion officers’ position",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "She advances past Raal to Urusander’s side.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
         },
         {
-          "id": "fol-silchas-council/v3",
-          "place": "Kharkanas",
-          "label": "Final muster at Kharkanas",
-          "locator": "Ch. 24",
-          "note": "Silchas rides back to coordinate the capital’s defence.",
-          "refs": [6]
-        },
-        {
-          "id": "fol-silchas-council/v4",
-          "place": "Valley of Tarns",
-          "label": "Line breaks at Tarns",
-          "locator": "Ch. 26",
-          "note": "Silchas fights alongside the Hust until the Andii field collapses.",
-          "refs": [6]
+          "id": "fl-syntara/ch26-approach-to-the-dais",
+          "place": "Citadel of Kharkanas",
+          "label": "The approach to the dais",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Syntara waits at the foot of the dais with Emral Lanear.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
-      "name": "Draconus & Endest Silann",
-      "tint": "#5c3b5e",
-      "time": "Ch. 2, 18, 26",
-      "refs": [0, 4, 6],
-      "stops": ["Kharkanas", "Valley of Tarns"],
-      "note": "Leaving Mother Dark beside his unfinished wagon and chains, Draconus rides with priest Endest Silann to fight at Tarns and vanishes.",
-      "visits": [
-        {
-          "id": "fol-draconus-endest/v1",
-          "place": "Kharkanas",
-          "label": "Chamber of Night & wagon",
-          "locator": "Ch. 2, 18",
-          "note": "Mother Dark sees through Endest’s bleeding palms and embraces Draconus by his chained wagon.",
-          "refs": [0, 4]
-        },
-        {
-          "id": "fol-draconus-endest/v2",
-          "place": "Valley of Tarns",
-          "label": "Charge at Tarns",
-          "locator": "Ch. 26",
-          "note": "Draconus leads his Houseblades beside dying Ivis, then disappears from the field.",
-          "refs": [6]
-        }
-      ]
-    },
-    {
-      "name": "Rebuilt Hust Legion",
+      "name": "Korya Delath",
       "major": true,
-      "tint": "#8c5230",
-      "time": "Ch. 3, 21, 24–26",
-      "refs": [0, 5, 6],
-      "stops": ["Hust Hold", "The Mines", "Hust Legion Camp", "Misharn", "Haran", "Lorat", "Valley of Tarns"],
-      "note": "Toras Redone, Galar Baras, Prazek Goul, and Dathenar march convict-conscripted Hust soldiers north-east past Misharn and Haran to Tarns.",
+      "tint": "#246e73",
+      "entity_id": "korya-delath",
+      "note": "Korya Delath moves between Hood’s army encampment and the silent streets of Omtose Phellack of the Jaghut.",
+      "stops": [
+        "The Encampment of Hood’s Army", "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army",
+        "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army"
+      ],
+      "refs": [11, 16, 12],
       "visits": [
         {
-          "id": "fol-hust-legion/v1",
-          "place": "Hust Hold",
-          "label": "Toras Redone’s recovery",
-          "locator": "Ch. 21",
-          "note": "Galar Baras rides from Hust Hold with Toras Redone to resume command.",
-          "refs": [5]
+          "id": "fl-korya-delath/ch06-boulder-by-the-stove",
+          "place": "The Encampment of Hood’s Army",
+          "label": "The boulder by the stove",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "Korya watches the three warriors from a boulder.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
         },
         {
-          "id": "fol-hust-legion/v2",
-          "place": "The Mines",
-          "label": "Mine convicts armed",
-          "locator": "Ch. 3, 8",
-          "note": "Convicts drawn from the Hust mines fill the poisoned Legion’s ranks.",
-          "refs": [0, 2]
+          "id": "fl-korya-delath/ch13-curtained-doorway-of-the-store",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The curtained doorway",
+          "locator": "Fall of Light, Ch. 13",
+          "note": "Korya steps past the curtain.",
+          "refs": [16],
+          "told": { "from": "fall-of-light/ch13" }
         },
         {
-          "id": "fol-hust-legion/v3",
-          "place": "Hust Legion Camp",
-          "label": "Hust camp drilled",
-          "locator": "Ch. 21",
-          "note": "Sergeants Prazek and Dathenar drill the raw soldiers south of Kharkanas.",
-          "refs": [5]
+          "id": "fl-korya-delath/ch23-hoods-camp",
+          "place": "The Encampment of Hood’s Army",
+          "label": "The encampment of Hood’s army",
+          "locator": "Fall of Light, Ch. 23",
+          "note": "She interrupts a gathering of Jaghut.",
+          "refs": [12],
+          "told": { "from": "fall-of-light/ch23" }
         },
         {
-          "id": "fol-hust-legion/v4",
-          "place": "Misharn",
-          "label": "March across Misharn",
-          "locator": "Ch. 24",
-          "note": "The column skirts the southern plain of Misharn.",
-          "refs": [6]
+          "id": "fl-korya-delath/ch23-yard-of-the-house-in-gethols-story",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The yard of the Omtose Azath",
+          "locator": "Fall of Light, Ch. 23",
+          "note": "Korya studies the mangled yard with Ifayle.",
+          "refs": [12],
+          "told": { "from": "fall-of-light/ch23" }
         },
         {
-          "id": "fol-hust-legion/v5",
-          "place": "Haran",
-          "label": "Past Haran",
-          "locator": "Ch. 24",
-          "note": "The Hust Legion swings east of Haran along the lower Dorssan Ryl.",
-          "refs": [6]
-        },
-        {
-          "id": "fol-hust-legion/v6",
-          "place": "Lorat",
-          "label": "Past Lorat",
-          "locator": "Ch. 24",
-          "note": "Faror Hend brings capital orders directing the Legion north toward Tarns.",
-          "refs": [6]
-        },
-        {
-          "id": "fol-hust-legion/v7",
-          "place": "Valley of Tarns",
-          "label": "Stand at Valley of Tarns",
-          "locator": "Ch. 26",
-          "note": "The convict Hust hold until Urusander’s veterans break the field.",
-          "refs": [6]
+          "id": "fl-korya-delath/ch23-hoods-hearth",
+          "place": "The Encampment of Hood’s Army",
+          "label": "Hood’s hearth",
+          "locator": "Fall of Light, Ch. 23",
+          "note": "Gethol acknowledges the pair behind Arathan.",
+          "refs": [12],
+          "told": { "from": "fall-of-light/ch23" }
         }
       ]
     },
     {
-      "name": "Kellaras, Hish Tulla & Gripp",
-      "tint": "#47695c",
-      "time": "Ch. 8, 18, 24–26",
-      "refs": [2, 4, 6],
-      "stops": ["Tulla Hold", "Kharkanas", "Valley of Tarns"],
-      "note": "From cliffside Tulla Hold, Kellaras, Hish, Gripp Galas, and Pelk reach Kharkanas before Kellaras rides out to Tarns.",
+      "name": "Hood",
+      "major": true,
+      "tint": "#3a5060",
+      "entity_id": "lord-of-death",
+      "note": "Hood rallies his war on Death between the fallen tower of his encampment and Gothos’s tower in Omtose Phellack.",
+      "stops": ["The Encampment of Hood’s Army", "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army"],
+      "refs": [11, 16, 12],
       "visits": [
         {
-          "id": "fol-kellaras-hish/v1",
-          "place": "Tulla Hold",
-          "label": "Departure from Tulla",
-          "locator": "Ch. 8",
-          "note": "Hish Tulla leaves her estate after hosting disillusioned Sharenas Ankhadu.",
-          "refs": [2]
+          "id": "fl-lord-of-death/ch06-hoods-camp-2",
+          "place": "The Encampment of Hood’s Army",
+          "label": "Hood’s camp inside the ruined tower",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "Hood sits alone beside his tent in a ruined tower.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
         },
         {
-          "id": "fol-kellaras-hish/v2",
+          "id": "fl-lord-of-death/ch06-omtose-phellack-4",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "Omtose Phellack of the Jaghut",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "He leaves his companions to mind the fire and heads south.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
+        },
+        {
+          "id": "fl-lord-of-death/ch13-hoods-hearth",
+          "place": "The Encampment of Hood’s Army",
+          "label": "Hood’s hearth",
+          "locator": "Fall of Light, Ch. 13; Fall of Light, Ch. 23",
+          "note": "Haut finds him back at the fire where the Jaghut later gather.",
+          "refs": [16, 12],
+          "told": { "from": "fall-of-light/ch13", "through": "fall-of-light/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Calat Hustain",
+      "tint": "#2c6b4f",
+      "entity_id": "calat-hustain",
+      "note": "Calat Hustain withdraws from the Vitr shore across Glimmer Fate to the winter fort of the Wardens.",
+      "stops": ["The South Shore of the Vitr", "Glimmer Fate", "The Winter Fort of the Wardens", "Glimmer Fate"],
+      "refs": [17, 14, 18],
+      "visits": [
+        {
+          "id": "fl-calat-hustain/ch08-sea-of-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "Vitr",
+          "locator": "Fall of Light, Ch. 4; Fall of Light, Ch. 8",
+          "note": "Faror recalls Calat taking a company to the Vitr.",
+          "refs": [17, 14],
+          "told": { "from": "fall-of-light/ch04", "through": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-calat-hustain/ch04-edge-of-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "The edge of Glimmer Fate",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Calat receives Kagamandra before continuing south.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
+        },
+        {
+          "id": "fl-calat-hustain/ch14-winter-fort-of-the-wardens",
+          "place": "The Winter Fort of the Wardens",
+          "label": "The winter fort of the Wardens",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He makes it back to the winter fort.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
+        },
+        {
+          "id": "fl-calat-hustain/ch14-clearing-beyond-the-winter-fort",
+          "place": "Glimmer Fate",
+          "label": "The clearing beyond the winter fort",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "Calat and two companions go out to the dragon.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
+        }
+      ]
+    },
+    {
+      "name": "Kellaras",
+      "major": true,
+      "tint": "#3f5d4d",
+      "entity_id": "kellaras",
+      "note": "Kellaras rides from Hust Forge and the Citadel of Kharkanas to Hish Tulla’s estate and back to the besieged city.",
+      "stops": [
+        "Hust Forge",
+        "Citadel of Kharkanas",
+        "Great Hall of the Citadel",
+        "Citadel of Kharkanas",
+        "Kharkanas",
+        "The Estate of Hish Tulla",
+        "Citadel of Kharkanas",
+        "Great Hall of the Citadel",
+        "Citadel of Kharkanas",
+        "Kharkanas",
+        "Citadel of Kharkanas",
+        "Valley of Tarns"
+      ],
+      "refs": [14, 0, 5, 3, 8],
+      "visits": [
+        {
+          "id": "fl-kellaras/ch08-hust-forge",
+          "place": "Hust Forge",
+          "label": "Hust Forge",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "At supper he recalls a journey to Henarald’s forge with Galar.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-kellaras/ch02-corridor-outside-the-chamber-of-night",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor outside the Chamber of Night",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Silchas stops Kellaras in the corridor.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-kellaras/ch02-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "He feels the power in the floor as he crosses the pattern.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-kellaras/ch02-citadel-gatehouse",
+          "place": "Citadel of Kharkanas",
+          "label": "Citadel gatehouse",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "A guard opens the gate for him.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-kellaras/ch02-bridge-of-dathenars-recollection",
           "place": "Kharkanas",
-          "label": "Defence of Kharkanas",
-          "locator": "Ch. 18, 24",
-          "note": "Gripp and Pelk find Hish preparing for war in the capital.",
-          "refs": [4, 6]
+          "label": "The outer bridge at Kharkanas",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "He hurries across the icy bridge.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
         },
         {
-          "id": "fol-kellaras-hish/v3",
+          "id": "fl-kellaras/ch08-estate-of-hish-tulla",
+          "place": "The Estate of Hish Tulla",
+          "label": "The estate of Hish Tulla",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "He enters the Tulla grounds.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-kellaras/ch18-ancestral-purake-chamber",
+          "place": "Citadel of Kharkanas",
+          "label": "The ancestral Purake chamber",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He finds Silchas studying a map.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-kellaras/ch24-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Kellaras follows the steward out to meet Silchas.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-kellaras/ch24-corridor-outside-the-chamber-of-night",
+          "place": "Citadel of Kharkanas",
+          "label": "The corridor outside the Chamber of Night",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "He accompanies Silchas to the warped door.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-kellaras/ch24-cobbled-road-into-kharkanas",
+          "place": "Kharkanas",
+          "label": "Forest Track Road",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Kellaras rides out from the city with Silchas.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-kellaras/ch24-wedding-procession-bridge",
+          "place": "Citadel of Kharkanas",
+          "label": "The inner bridge at the Citadel",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Kellaras crosses the inner bridge on his return.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-kellaras/ch26-valley-of-tarns",
           "place": "Valley of Tarns",
-          "label": "Riding out to Tarns",
-          "locator": "Ch. 24–26",
-          "note": "Kellaras rides beside Silchas Ruin into the Valley of Tarns.",
-          "refs": [6]
+          "label": "Valley of Tarns",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "A witness reports Kellaras setting out behind Draconus for Tarns.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
+        }
+      ]
+    },
+    {
+      "name": "Hish Tulla",
+      "tint": "#6b4a34",
+      "entity_id": "hish-tulla",
+      "note": "Hish Tulla leaves her lowland estate past Tulla Hold to rejoin the defense of Kharkanas.",
+      "stops": ["The Estate of Hish Tulla", "Tulla Hold", "Kharkanas"],
+      "refs": [14, 2, 3],
+      "visits": [
+        {
+          "id": "fl-hish-tulla/ch08-estate-of-hish-tulla",
+          "place": "The Estate of Hish Tulla",
+          "label": "The estate of Hish Tulla",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "Kellaras sees Hish Tulla beside Gripp on the estate.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-hish-tulla/ch20-tulla-hold",
+          "place": "Tulla Hold",
+          "label": "Tulla Hold",
+          "locator": "Fall of Light, Ch. 20",
+          "note": "Sukul recalls Hish’s unhappy return.",
+          "refs": [2],
+          "told": { "from": "fall-of-light/ch20" }
+        },
+        {
+          "id": "fl-hish-tulla/ch24-arming-room-at-the-estate",
+          "place": "Kharkanas",
+          "label": "The arming room at the estate",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Her servants help her into armour when Gripp and Pelk arrive.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Galar Baras",
+      "tint": "#6e5536",
+      "entity_id": "galar-baras",
+      "note": "Galar Baras rides back and forth between Hust Forge and the camp of the reformed Hust Legion in the mining hills.",
+      "stops": ["Hust Forge", "The Camp of the Reformed Hust Legion", "Hust Forge", "The Camp of the Reformed Hust Legion"],
+      "refs": [14, 19, 20],
+      "visits": [
+        {
+          "id": "fl-galar-baras/ch08-hust-forge",
+          "place": "Hust Forge",
+          "label": "Hust Forge",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "Kellaras recalls travelling with Galar to Henarald’s forge.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-galar-baras/ch08-command-tent-where-rance-meets-the-captains",
+          "place": "The Camp of the Reformed Hust Legion",
+          "label": "The command tent of the reformed Hust",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "Faror finds Galar sitting apart on a travel chest.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-galar-baras/ch15-hust-forge",
+          "place": "Hust Forge",
+          "label": "Hust Forge",
+          "locator": "Fall of Light, Ch. 15",
+          "note": "He returns to Hust Forge seeking Toras Redone.",
+          "refs": [19],
+          "told": { "from": "fall-of-light/ch15" }
+        },
+        {
+          "id": "fl-galar-baras/ch21-hust-pickets",
+          "place": "The Camp of the Reformed Hust Legion",
+          "label": "The Hust pickets",
+          "locator": "Fall of Light, Ch. 21",
+          "note": "They canter towards the picket line.",
+          "refs": [20],
+          "told": { "from": "fall-of-light/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Faror Hend",
+      "tint": "#4f6b3a",
+      "entity_id": "faror-hend",
+      "note": "Faror Hend marches north from the reformed Hust Legion camp toward the walls of Kharkanas.",
+      "stops": ["The Camp of the Reformed Hust Legion", "Kharkanas"],
+      "refs": [14, 3],
+      "visits": [
+        {
+          "id": "fl-faror-hend/ch08-farors-tent",
+          "place": "The Camp of the Reformed Hust Legion",
+          "label": "Faror’s tent",
+          "locator": "Fall of Light, Ch. 8",
+          "note": "Faror lies awake in her tent.",
+          "refs": [14],
+          "told": { "from": "fall-of-light/ch08" }
+        },
+        {
+          "id": "fl-faror-hend/ch24-south-gate-of-kharkanas",
+          "place": "Kharkanas",
+          "label": "The south gate of Kharkanas",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "She rides into Kharkanas without stopping.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Toras Redone",
+      "tint": "#764628",
+      "entity_id": "toras-redone",
+      "note": "Toras Redone breaks free of Hust Forge, rallies the reformed Hust Legion camp, and marches on Kharkanas.",
+      "stops": ["Hust Forge", "The Camp of the Reformed Hust Legion", "Kharkanas"],
+      "refs": [19, 20, 3],
+      "visits": [
+        {
+          "id": "fl-toras-redone/ch15-locked-room-holding-toras-redone",
+          "place": "Hust Forge",
+          "label": "Toras’s room at the forge",
+          "locator": "Fall of Light, Ch. 15",
+          "note": "Galar finds Toras beside a shuttered window in the inner wing.",
+          "refs": [19],
+          "told": { "from": "fall-of-light/ch15" }
+        },
+        {
+          "id": "fl-toras-redone/ch21-hust-pickets",
+          "place": "The Camp of the Reformed Hust Legion",
+          "label": "The Hust pickets",
+          "locator": "Fall of Light, Ch. 21",
+          "note": "She turns to Galar on the approach to the pickets.",
+          "refs": [20],
+          "told": { "from": "fall-of-light/ch21" }
+        },
+        {
+          "id": "fl-toras-redone/ch24-south-gate-of-kharkanas",
+          "place": "Kharkanas",
+          "label": "The south gate of Kharkanas",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "She reaches the gate with Faror.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Finarra Stone",
+      "tint": "#5e4664",
+      "entity_id": "finarra-stone",
+      "note": "Finarra Stone leaves Yedan Monastery through Yannis Monastery to bring her warnings to the Citadel of Kharkanas.",
+      "stops": [
+        "Yedan Monastery", "Yannis Monastery", "Kharkanas", "Citadel of Kharkanas", "Great Hall of the Citadel",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [17, 18, 5],
+      "visits": [
+        {
+          "id": "fl-finarra-stone/ch04-caplos-cell",
+          "place": "Yedan Monastery",
+          "label": "Caplo’s cell",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Finarra examines the wounded assassin with Resh present.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
+        },
+        {
+          "id": "fl-finarra-stone/ch14-sheccantos-bedchamber",
+          "place": "Yannis Monastery",
+          "label": "Sheccanto’s bedchamber",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "She stands back as Resh listens to Sheccanto.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
+        },
+        {
+          "id": "fl-finarra-stone/ch18-main-gate-of-kharkanas",
+          "place": "Kharkanas",
+          "label": "The main gate of Kharkanas",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Caplo stops her from scolding the guard.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-finarra-stone/ch18-front-doors-of-the-citadel",
+          "place": "Citadel of Kharkanas",
+          "label": "The front doors of the Citadel",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "She dismounts with the monks and enters behind them.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-finarra-stone/ch18-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Finarra sees priests gathered around a bleeding man.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-finarra-stone/ch18-terondai-3",
+          "place": "Citadel of Kharkanas",
+          "label": "Terondai",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "She steps onto the Terondai after Resh.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Warlock Resh",
+      "tint": "#2e6478",
+      "entity_id": "warlock-resh",
+      "note": "Warlock Resh leads the Shake escort from Yedan and Yannis monasteries across the frozen approaches into Kharkanas.",
+      "stops": [
+        "Yedan Monastery", "Yannis Monastery", "Kharkanas", "Citadel of Kharkanas", "Great Hall of the Citadel",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [17, 18, 5],
+      "visits": [
+        {
+          "id": "fl-warlock-resh/ch04-yedan-2",
+          "place": "Yedan Monastery",
+          "label": "Yedan Monastery",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Resh and Caplo leave the monastery behind.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
+        },
+        {
+          "id": "fl-warlock-resh/ch14-sheccantos-bedchamber",
+          "place": "Yannis Monastery",
+          "label": "Sheccanto’s bedchamber",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He leans close to hear Sheccanto.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
+        },
+        {
+          "id": "fl-warlock-resh/ch18-main-gate-of-kharkanas",
+          "place": "Kharkanas",
+          "label": "The main gate of Kharkanas",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Resh rides forward to meet the uninquiring guard.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-warlock-resh/ch18-front-doors-of-the-citadel",
+          "place": "Citadel of Kharkanas",
+          "label": "The front doors of the Citadel",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He questions Caplo about the gathering and dismounts.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-warlock-resh/ch18-hall-of-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "Great Hall of the Citadel",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He goes through the circle of priests to the wounded man.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-warlock-resh/ch18-terondai-3",
+          "place": "Citadel of Kharkanas",
+          "label": "Terondai",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He steps onto the Terondai and studies the marks near its centre.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Endest Silann",
+      "tint": "#554b70",
+      "entity_id": "endest-silann",
+      "note": "Endest Silann walks from Andarist’s estate to the Citadel of Kharkanas and out along the road to the Valley of Tarns.",
+      "stops": [
+        "Andarist’s Estate", "Citadel of Kharkanas", "Kharkanas", "Great Hall of the Citadel",
+        "Citadel of Kharkanas", "Valley of Tarns", "Citadel of Kharkanas", "Valley of Tarns"
+      ],
+      "refs": [0, 5, 3, 4],
+      "visits": [
+        {
+          "id": "fl-endest-silann/ch02-great-house-of-andarist",
+          "place": "Andarist’s Estate",
+          "label": "Great House of Andarist",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Endest watches the pair depart from the threshold, left alone with blood drying on his hands.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-endest-silann/ch02-inner-garden",
+          "place": "Citadel of Kharkanas",
+          "label": "The inner garden",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "In the garden he watches the boy and dog play.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-endest-silann/ch18-street-above-the-floodplain",
+          "place": "Kharkanas",
+          "label": "The street above the floodplain",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He walks up past the statues on the estate walls.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-endest-silann/ch18-floor-at-the-terondai",
+          "place": "Great Hall of the Citadel",
+          "label": "The floor of the Grand Hall",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "Finarra sees him bleeding on the floor within a circle of priests.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-endest-silann/ch18-room-where-lanear-smokes",
+          "place": "Citadel of Kharkanas",
+          "label": "Emral Lanear’s private chamber",
+          "locator": "Fall of Light, Ch. 18",
+          "note": "He interrupts Orfantal’s unseen vigil.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch18" }
+        },
+        {
+          "id": "fl-endest-silann/ch24-priests-stopping-place-at-tarns",
+          "place": "Valley of Tarns",
+          "label": "The priests’ stopping place",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "The priests catch up to Lanear and the historian.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-endest-silann/ch24-side-corridor-in-the-keep",
+          "place": "Citadel of Kharkanas",
+          "label": "The side corridor in the keep",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "The priests approach Kellaras at the entrance to a corridor.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-endest-silann/ch25-endests-position",
+          "place": "Valley of Tarns",
+          "label": "Endest’s position",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "Endest resists the assault from across the valley.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
+        }
+      ]
+    },
+    {
+      "name": "Renarr",
+      "tint": "#8c5c32",
+      "entity_id": "renarr",
+      "note": "Renarr follows Urusander’s camp from Neret Sorr to the Valley of Tarns and into Kharkanas.",
+      "stops": ["Urusander’s Camp at Neret Sorr", "Neret Sorr", "Valley of Tarns", "Citadel of Kharkanas"],
+      "refs": [6, 7, 4, 8],
+      "visits": [
+        {
+          "id": "fl-renarr/ch01-legion-camp-3",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Legion camp",
+          "locator": "Fall of Light, Ch. 1",
+          "note": "She threads her way between the tents.",
+          "refs": [6],
+          "told": { "from": "fall-of-light/ch01" }
+        },
+        {
+          "id": "fl-renarr/ch07-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr",
+          "locator": "Fall of Light, Ch. 7",
+          "note": "She crosses the freezing town on her way to the keep.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch07" }
+        },
+        {
+          "id": "fl-renarr/ch25-legion-officers-position",
+          "place": "Valley of Tarns",
+          "label": "Legion officers’ position",
+          "locator": "Fall of Light, Ch. 25",
+          "note": "She checks her horse just short of Urusander’s position.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch25" }
+        },
+        {
+          "id": "fl-renarr/ch26-throne-room-of-kharkanas",
+          "place": "Citadel of Kharkanas",
+          "label": "The throne room of Kharkanas",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Renarr follows her father into the throne room.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
+        }
+      ]
+    },
+    {
+      "name": "Haut",
+      "tint": "#2a5d75",
+      "entity_id": "haut",
+      "note": "Haut travels between Hood’s army encampment and Omtose Phellack of the Jaghut as the Jaghut host prepares to march.",
+      "stops": [
+        "The Encampment of Hood’s Army", "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army",
+        "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army"
+      ],
+      "refs": [11, 16, 12],
+      "visits": [
+        {
+          "id": "fl-haut/ch06-hoods-camp",
+          "place": "The Encampment of Hood’s Army",
+          "label": "The encampment of Hood’s army",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "Burrugast says the party has just left the army.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
+        },
+        {
+          "id": "fl-haut/ch06-square-by-gothoss-chamber",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The square by Gothos’s chamber",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "Haut crosses the square in armour.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
+        },
+        {
+          "id": "fl-haut/ch06-broken-slope-of-the-boulder",
+          "place": "The Encampment of Hood’s Army",
+          "label": "The broken slope of the boulder",
+          "locator": "Fall of Light, Ch. 6",
+          "note": "After leaving Gothos he climbs the broken side of the boulder.",
+          "refs": [11],
+          "told": { "from": "fall-of-light/ch06" }
+        },
+        {
+          "id": "fl-haut/ch13-ground-outside-the-azath-yard",
+          "place": "Omtose Phellack of the Jaghut",
+          "label": "The ground outside the Azath yard",
+          "locator": "Fall of Light, Ch. 13",
+          "note": "Near the Azath he sees Gethol emerge and later argues with Korya.",
+          "refs": [16],
+          "told": { "from": "fall-of-light/ch13" }
+        },
+        {
+          "id": "fl-haut/ch23-hoods-camp",
+          "place": "The Encampment of Hood’s Army",
+          "label": "The encampment of Hood’s army",
+          "locator": "Fall of Light, Ch. 23",
+          "note": "Korya finds him among his companions.",
+          "refs": [12],
+          "told": { "from": "fall-of-light/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Caladan Brood",
+      "tint": "#5a5232",
+      "entity_id": "caladan-brood",
+      "note": "Caladan Brood rides with Anomander from Andarist’s estate through Deniers’ forest and Dracons Hold to Kharkanas and the Valley of Tarns.",
+      "stops": ["Andarist’s Estate", "Deniers’ Forest", "Dracons Hold", "Kharkanas", "Valley of Tarns"],
+      "refs": [0, 1, 3, 8],
+      "visits": [
+        {
+          "id": "fl-caladan-brood/ch02-great-house-of-andarist",
+          "place": "Andarist’s Estate",
+          "label": "Great House of Andarist",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Brood gives Anomander a new name before leaving the house with him.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-caladan-brood/ch02-deniers-forest",
+          "place": "Deniers’ Forest",
+          "label": "Deniers’ forest",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "He heads north through the burned forest.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch02" }
+        },
+        {
+          "id": "fl-caladan-brood/ch09-track-to-the-inscribed-gate",
+          "place": "Dracons Hold",
+          "label": "The track to the inscribed gate",
+          "locator": "Fall of Light, Ch. 9",
+          "note": "Brood falls silent as they approach the keep.",
+          "refs": [1],
+          "told": { "from": "fall-of-light/ch09" }
+        },
+        {
+          "id": "fl-caladan-brood/ch24-cobbled-road-into-kharkanas",
+          "place": "Kharkanas",
+          "label": "Forest Track Road",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Brood talks with Anomander outside the city.",
+          "refs": [3],
+          "told": { "from": "fall-of-light/ch24" }
+        },
+        {
+          "id": "fl-caladan-brood/ch26-anomanders-position-above-the-valley",
+          "place": "Valley of Tarns",
+          "label": "Anomander’s position above the valley",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "Kellaras turns to find Brood standing behind them above the valley.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
+        }
+      ]
+    },
+    {
+      "name": "Queen of Dreams",
+      "tint": "#8a4876",
+      "entity_id": "queen-of-dreams",
+      "note": "The Queen of Dreams passes from the south shore of the Vitr through Kharkanas and Hust Forge to the Valley of Tarns.",
+      "stops": ["The South Shore of the Vitr", "Kharkanas", "Hust Forge", "Valley of Tarns"],
+      "refs": [21, 19, 8],
+      "visits": [
+        {
+          "id": "fl-queen-of-dreams/ch22-sea-of-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "Vitr",
+          "locator": "Fall of Light, Ch. 22",
+          "note": "K’rul says she escaped the Vitr inside Korabas.",
+          "refs": [21],
+          "told": { "from": "fall-of-light/ch22" }
+        },
+        {
+          "id": "fl-queen-of-dreams/ch22-kharkanas",
+          "place": "Kharkanas",
+          "label": "Kharkanas",
+          "locator": "Fall of Light, Ch. 22",
+          "note": "He says she entered Kharkanas and took the name T’riss.",
+          "refs": [21],
+          "told": { "from": "fall-of-light/ch22" }
+        },
+        {
+          "id": "fl-queen-of-dreams/ch15-frozen-fountain",
+          "place": "Hust Forge",
+          "label": "The frozen fountain",
+          "locator": "Fall of Light, Ch. 15; Fall of Light, Ch. 22",
+          "note": "Her host remembers T’riss sitting beside him at the fountain.",
+          "refs": [19, 21],
+          "told": { "from": "fall-of-light/ch15", "through": "fall-of-light/ch22" }
+        },
+        {
+          "id": "fl-queen-of-dreams/ch26-field-at-tarns",
+          "place": "Valley of Tarns",
+          "label": "The field at Tarns",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "She tells Wreneck that she and Threadbare are his witnesses.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
       "name": "Sharenas Ankhadu",
-      "tint": "#9c6b3b",
-      "time": "Ch. 4, 7–8",
-      "refs": [1, 2],
-      "stops": ["Neret Sorr", "Tulla Hold"],
-      "note": "Disgusted by cousin Hunn Raal’s crimes, Sharenas kills Serap and visits Hish Tulla where sister Sukul is held hostage.",
+      "tint": "#964632",
+      "entity_id": "sharenas-ankhadu",
+      "note": "Sharenas Ankhadu rides from Neret Sorr past Vanut Hold and Hish Tulla’s estate before moving west into Deniers’ forest.",
+      "stops": [
+        "Neret Sorr", "Vanut Hold", "The Estate of Hish Tulla", "Neret Sorr", "Urusander’s Camp at Neret Sorr",
+        "Deniers’ Forest"
+      ],
+      "refs": [14, 2, 22, 7, 9],
       "visits": [
         {
-          "id": "fol-sharenas/v1",
+          "id": "fl-sharenas-ankhadu/ch08-neret-sorr",
           "place": "Neret Sorr",
-          "label": "Break with Hunn Raal",
-          "locator": "Ch. 4, 7",
-          "note": "Sharenas slays Serap in revulsion at Raal’s treacheries in Neret Sorr.",
-          "refs": [1, 2]
+          "label": "Neret Sorr",
+          "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 20",
+          "note": "Sharenas carries a message from Neret Sorr.",
+          "refs": [14, 2],
+          "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch20" }
         },
         {
-          "id": "fol-sharenas/v2",
-          "place": "Tulla Hold",
-          "label": "Hosted at Tulla Hold",
-          "locator": "Ch. 8",
-          "note": "Hish Tulla receives Sharenas near her hostage sister Sukul.",
-          "refs": [2]
+          "id": "fl-sharenas-ankhadu/ch17-vanut-hold",
+          "place": "Vanut Hold",
+          "label": "Vanut Hold",
+          "locator": "Fall of Light, Ch. 17",
+          "note": "Degalla recalls an unexpected visit from Sharenas.",
+          "refs": [22],
+          "told": { "from": "fall-of-light/ch17" }
+        },
+        {
+          "id": "fl-sharenas-ankhadu/ch08-estate-of-hish-tulla",
+          "place": "The Estate of Hish Tulla",
+          "label": "The estate of Hish Tulla",
+          "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 20",
+          "note": "Hish hosted Sharenas when she brought word from Urusander.",
+          "refs": [14, 2],
+          "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch20" }
+        },
+        {
+          "id": "fl-sharenas-ankhadu/ch07-rear-of-urusanders-keep",
+          "place": "Neret Sorr",
+          "label": "The rear of Urusander’s keep",
+          "locator": "Fall of Light, Ch. 7",
+          "note": "Sharenas finds the commander behind the keep after a long ride.",
+          "refs": [7],
+          "told": { "from": "fall-of-light/ch07" }
+        },
+        {
+          "id": "fl-sharenas-ankhadu/ch07-legion-camp",
+          "place": "Urusander’s Camp at Neret Sorr",
+          "label": "Urusander’s camp at Neret Sorr",
+          "locator": "Fall of Light, Ch. 7; Fall of Light, Ch. 11",
+          "note": "Sharenas walks down to the Legion camp.",
+          "refs": [7, 9],
+          "told": { "from": "fall-of-light/ch07", "through": "fall-of-light/ch11" }
+        },
+        {
+          "id": "fl-sharenas-ankhadu/ch20-battlefield-where-sharenas-feeds",
+          "place": "Deniers’ Forest",
+          "label": "The battlefield at the forest edge",
+          "locator": "Fall of Light, Ch. 20",
+          "note": "Sharenas recognizes dead soldiers from the company she drew into the forest.",
+          "refs": [2],
+          "told": { "from": "fall-of-light/ch20" }
         }
       ]
     },
     {
-      "name": "Finarra Stone, Resh & Caplo",
-      "tint": "#3e706a",
-      "time": "Ch. 4, 14, 18, 25",
-      "refs": [1, 3, 4, 6],
-      "stops": ["Wardens’ Fort", "Yannis", "Yedan", "Kharkanas"],
-      "note": "Wielding Henarald’s silent sword, Finarra rides from the Wardens to the Shake monasteries and follows warlock Resh into the Terondai.",
+      "name": "Kagamandra Tulas",
+      "tint": "#75482e",
+      "entity_id": "kagamandra-tulas",
+      "note": "Kagamandra Tulas rides from his family estate through Neret Sorr to Glimmer Fate and back.",
+      "stops": ["Kagamandra’s Family Estate", "Neret Sorr", "Glimmer Fate", "Kagamandra’s Family Estate"],
+      "refs": [18, 17],
       "visits": [
         {
-          "id": "fol-finarra-resh/v1",
-          "place": "Wardens’ Fort",
-          "label": "Wardens scattered",
-          "locator": "Ch. 4",
-          "note": "After the Outer Reach defeat, Finarra rides south-west.",
-          "refs": [1]
+          "id": "fl-kagamandra-tulas/ch14-kagamandras-family-estate",
+          "place": "Kagamandra’s Family Estate",
+          "label": "Kagamandra’s family estate",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He remembers riding far from home in his youth.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
         },
         {
-          "id": "fol-finarra-resh/v2",
-          "place": "Yannis",
-          "label": "Monks of Yannis",
-          "locator": "Ch. 14",
-          "note": "She witnesses the Shake priesthood under Legion pressure.",
-          "refs": [3]
+          "id": "fl-kagamandra-tulas/ch04-neret-sorr",
+          "place": "Neret Sorr",
+          "label": "Neret Sorr",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "He recalls leaving Neret Sorr after Sharenas urged him to seek Faror.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
         },
         {
-          "id": "fol-finarra-resh/v3",
-          "place": "Yedan",
-          "label": "Joining Resh & Caplo",
-          "locator": "Ch. 14, 18",
-          "note": "Finarra joins warlock Resh and assassin Caplo Dreem leaving Yedan.",
-          "refs": [3, 4]
+          "id": "fl-kagamandra-tulas/ch04-edge-of-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "The edge of Glimmer Fate",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "He catches the Wardens at the edge of the grass.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
         },
         {
-          "id": "fol-finarra-resh/v4",
-          "place": "Kharkanas",
-          "label": "Entering the Terondai",
-          "locator": "Ch. 25",
-          "note": "While Caplo hunts Draconus, Finarra follows Resh through the Gate of Darkness.",
-          "refs": [6]
+          "id": "fl-kagamandra-tulas/ch14-gate-of-howls",
+          "place": "Kagamandra’s Family Estate",
+          "label": "The gate of Howls",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He dismounts while Trout clears the gate.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
         }
       ]
     },
     {
-      "name": "Yedan Narad & Glyph",
-      "tint": "#2b6e65",
-      "time": "Ch. 4, 17",
-      "refs": [1, 4],
-      "stops": ["Youth Forest", "Manaleth", "Yedan"],
-      "note": "Amid Denier pogroms in Youth Forest, hunter Glyph names deserter Narad the Watch and speaks the shoreline’s old name: Emurlahn.",
+      "name": "Spinnock Durav",
+      "tint": "#336860",
+      "entity_id": "spinnock-durav",
+      "note": "Spinnock Durav rides from the south shore of the Vitr across Glimmer Fate to the winter fort of the Wardens.",
+      "stops": ["The South Shore of the Vitr", "Glimmer Fate", "The Winter Fort of the Wardens", "Glimmer Fate"],
+      "refs": [17, 18],
       "visits": [
         {
-          "id": "fol-narad-glyph/v1",
-          "place": "Youth Forest",
-          "label": "Denier camp in Youth Forest",
-          "locator": "Ch. 4",
-          "note": "Glyph names Narad Yedan and teaches the word Emurlahn for a narrow shore.",
-          "refs": [1]
+          "id": "fl-spinnock-durav/ch04-sea-of-vitr",
+          "place": "The South Shore of the Vitr",
+          "label": "Vitr",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Bursa thinks it was Spinnock who shouted the warning on the shore.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
         },
         {
-          "id": "fol-narad-glyph/v2",
-          "place": "Manaleth",
-          "label": "Past Manaleth",
-          "locator": "Ch. 17",
-          "note": "Denier survivors skirt the eastern edge of the woods.",
-          "refs": [4]
+          "id": "fl-spinnock-durav/ch04-edge-of-glimmer-fate",
+          "place": "Glimmer Fate",
+          "label": "The edge of Glimmer Fate",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Spinnock rides beside Bursa as the company resumes its southward journey.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
         },
         {
-          "id": "fol-narad-glyph/v3",
-          "place": "Yedan",
-          "label": "Shadow on the Shake road",
-          "locator": "Ch. 17",
-          "note": "Their flight nears Yedan as Legion raids shatter the Shake elders.",
-          "refs": [4]
+          "id": "fl-spinnock-durav/ch14-walkway-on-the-winter-fort-wall",
+          "place": "The Winter Fort of the Wardens",
+          "label": "The walkway on the winter fort wall",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He patrols the wall and returns to Bursa.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
+        },
+        {
+          "id": "fl-spinnock-durav/ch14-clearing-beyond-the-winter-fort",
+          "place": "Glimmer Fate",
+          "label": "The clearing beyond the winter fort",
+          "locator": "Fall of Light, Ch. 14",
+          "note": "He goes outside with Calat and offers the visitor his cloak.",
+          "refs": [18],
+          "told": { "from": "fall-of-light/ch14" }
         }
       ]
     },
     {
-      "name": "Scabandari & K’rul",
-      "major": true,
-      "tint": "#476a4b",
-      "time": "Ch. 22",
-      "refs": [5],
-      "stops": ["Sedis", "Vitr Shore", "Ruined Temple"],
-      "note": "Deserter Scabandari tracks Osserc north past the acidic Vitr, joins K’rul and Skillen Droe at the ruined temple, and faces the Grey Shore.",
+      "name": "Narad",
+      "tint": "#645044",
+      "entity_id": "narad",
+      "note": "Narad moves from the burnt Deniers’ camp deeper into Deniers’ forest with Glyph’s hunters.",
+      "stops": ["Deniers’ Camp", "Deniers’ Forest"],
+      "refs": [23, 17],
       "visits": [
         {
-          "id": "fol-scabandari-krul/v1",
-          "place": "Sedis",
-          "label": "Desertion from Sedis",
-          "locator": "Ch. 22",
-          "note": "Scabandari leaves the northern frontier in pursuit of Osserc.",
-          "refs": [5]
+          "id": "fl-narad/ch03-cairn-over-glyphs-family",
+          "place": "Deniers’ Camp",
+          "label": "The cairn over Glyph’s family",
+          "locator": "Fall of Light, Ch. 3",
+          "note": "Narad is building a cairn when Glyph finds him.",
+          "refs": [23],
+          "told": { "from": "fall-of-light/ch03" }
         },
         {
-          "id": "fol-scabandari-krul/v2",
-          "place": "Vitr Shore",
-          "label": "Along the caustic Vitr",
-          "locator": "Ch. 22",
-          "note": "Eleint pour through Starvald Demelain above the silver sea.",
-          "refs": [5]
-        },
-        {
-          "id": "fol-scabandari-krul/v3",
-          "place": "Ruined Temple",
-          "label": "Pact at the ruined temple",
-          "locator": "Ch. 22",
-          "note": "K’rul and Skillen Droe meet Scabandari; rescuing Osserc from Ardata, he turns toward the Grey Shore.",
-          "refs": [5]
+          "id": "fl-narad/ch04-narads-fire",
+          "place": "Deniers’ Forest",
+          "label": "Narad’s fire",
+          "locator": "Fall of Light, Ch. 4",
+          "note": "Narad tends the fire as hunters gather.",
+          "refs": [17],
+          "told": { "from": "fall-of-light/ch04" }
         }
       ]
     },
     {
-      "name": "Arathan, Gethol & Hood",
-      "major": true,
-      "tint": "#6a4a7a",
-      "time": "Ch. 6, 13, 23",
-      "refs": [1, 3, 6],
-      "stops": ["Tower of Hate", "Omtose Phellack", "Tower of Hate", "Hood’s Camp"],
-      "note": "From Gothos’s tower Arathan greets freed Gethol after five centuries underground and marches to Hood’s vast army against Death.",
+      "name": "Sergeant Threadbare",
+      "tint": "#4f5b42",
+      "entity_id": "sergeant-threadbare",
+      "note": "Sergeant Threadbare rides south from Manaleth Keep toward the battle in the Valley of Tarns.",
+      "stops": ["Manaleth Keep", "Valley of Tarns"],
+      "refs": [22, 8],
       "visits": [
         {
-          "id": "fol-arathan-hood/v1",
-          "place": "Tower of Hate",
-          "label": "Gothos’s keeper",
-          "locator": "Ch. 6",
-          "note": "Arathan serves Gothos while Thel Akai, Dog-Runners, and Ilnap gather westward.",
-          "refs": [1]
+          "id": "fl-sergeant-threadbare/ch17-manaleth-gate",
+          "place": "Manaleth Keep",
+          "label": "Manaleth gate",
+          "locator": "Fall of Light, Ch. 17",
+          "note": "Threadbare treats a wounded scout who reached the keep gate.",
+          "refs": [22],
+          "told": { "from": "fall-of-light/ch17" }
         },
         {
-          "id": "fol-arathan-hood/v2",
-          "place": "Omtose Phellack",
-          "label": "Empty City omens",
-          "locator": "Ch. 13",
-          "note": "Arathan and Korya’s party pass through Omtose Phellack.",
-          "refs": [3]
-        },
-        {
-          "id": "fol-arathan-hood/v3",
-          "place": "Tower of Hate",
-          "label": "Return of Gethol",
-          "locator": "Ch. 23",
-          "note": "Gothos’s brother Gethol emerges after five centuries beneath the earth.",
-          "refs": [6]
-        },
-        {
-          "id": "fol-arathan-hood/v4",
-          "place": "Hood’s Camp",
-          "label": "Hood’s war on Death",
-          "locator": "Ch. 6, 23",
-          "note": "Arathan joins the polyglot army mustering under Hood’s banner.",
-          "refs": [1, 6]
+          "id": "fl-sergeant-threadbare/ch26-field-at-tarns",
+          "place": "Valley of Tarns",
+          "label": "The field at Tarns",
+          "locator": "Fall of Light, Ch. 26",
+          "note": "She gives Wreneck her name as a witness.",
+          "refs": [8],
+          "told": { "from": "fall-of-light/ch26" }
         }
       ]
     },
     {
-      "name": "Sandalath & Newborn Korlat",
-      "tint": "#78495c",
-      "time": "Ch. 16, 20, 25–26",
-      "refs": [4, 5, 6],
-      "stops": ["Dracons Hold", "Kharkanas"],
-      "note": "Impregnated by Draconus’s poisoned Finnest as Dracons Hold burns, Sandalath escapes with rapidly growing Korlat to Orfantal in Kharkanas.",
-      "visits": [
-        {
-          "id": "fol-sandalath-korlat/v1",
-          "place": "Dracons Hold",
-          "label": "Birth in burning Dracons",
-          "locator": "Ch. 16",
-          "note": "Sandalath walks out of the blazing keep carrying Eleint-touched infant Korlat.",
-          "refs": [4]
-        },
-        {
-          "id": "fol-sandalath-korlat/v2",
-          "place": "Kharkanas",
-          "label": "Orfantal’s care in Kharkanas",
-          "locator": "Ch. 25–26",
-          "note": "Brother Orfantal receives newborn Korlat at the Citadel.",
-          "refs": [6]
-        }
-      ]
+      "name": "House Purake",
+      "tint": "#7a2420",
+      "entity_id": "house-purake",
+      "note": "Anomander Rake, Silchas Ruin, Andarist, and their closest allies moving between Andarist’s estate, Dracons Hold, Kharkanas, and the Valley of Tarns.",
+      "stops": ["Andarist’s Estate", "Deniers’ Forest", "Dracons Hold", "Deniers’ Forest", "Kharkanas", "Valley of Tarns"],
+      "refs": [0, 1, 2, 3, 4, 13, 5, 14, 8],
+      "members": ["Anomander Rake", "Silchas Ruin", "Andarist", "Caladan Brood", "Endest Silann"]
+    },
+    {
+      "name": "Urusander’s Legion",
+      "tint": "#a87018",
+      "entity_id": "urusanders-legion",
+      "note": "Vatha Urusander, Hunn Raal, Syntara, Sharenas Ankhadu, Kagamandra Tulas, and Renarr marshalling at Neret Sorr for the march on Kharkanas.",
+      "stops": [
+        "Valley of Tarns", "Urusander’s Camp at Neret Sorr", "Neret Sorr", "Valley of Tarns",
+        "Citadel of Kharkanas"
+      ],
+      "refs": [5, 6, 7, 4, 8, 9, 10, 14, 2, 22, 18, 17],
+      "members": ["Vatha Urusander", "Hunn Raal", "Syntara", "Sharenas Ankhadu", "Kagamandra Tulas", "Renarr"]
+    },
+    {
+      "name": "House of Hustain & Hust Legion",
+      "tint": "#2c6b4f",
+      "entity_id": "hust-legion",
+      "note": "Calat Hustain, Hust Henarald, Kellaras, Galar Baras, Toras Redone, Faror Hend, Finarra Stone, and Spinnock Durav across the Vitr ward, Hust Forge, and the southern camp.",
+      "stops": ["The South Shore of the Vitr", "Glimmer Fate", "The Winter Fort of the Wardens", "Glimmer Fate"],
+      "refs": [17, 14, 18, 0, 5, 3, 8, 19, 20],
+      "members": ["Calat Hustain", "Kellaras", "Galar Baras", "Toras Redone", "Faror Hend", "Finarra Stone", "Spinnock Durav"]
+    },
+    {
+      "name": "Jaghut host",
+      "tint": "#2a5d75",
+      "entity_id": "jaghut-army",
+      "note": "Hood, Haut, Korya Delath, and Arathan across Haut’s tower, Omtose Phellack of the Jaghut, and the encampment of Hood’s army in the western Odhan.",
+      "stops": ["The Encampment of Hood’s Army", "Omtose Phellack of the Jaghut", "The Encampment of Hood’s Army"],
+      "refs": [11, 16, 12],
+      "members": ["Hood", "Haut", "Korya Delath", "Arathan"]
+    },
+    {
+      "name": "House Dracons",
+      "tint": "#4b3869",
+      "entity_id": "house-dracons",
+      "note": "Draconus, Arathan, and Sandalath Drukorlat between Dracons Hold, Abara Delack, Bareth Solitude, Omtose Phellack, and Kharkanas.",
+      "stops": ["Citadel of Kharkanas", "Valley of Tarns"],
+      "refs": [3, 8, 11, 12, 15, 1],
+      "members": ["Draconus", "Arathan", "Sandalath Drukorlat"]
     }
-  ]
+  ],
+  "series": "The Kharkanas Trilogy"
 }

@@ -1,84 +1,454 @@
 {
   "settlements": {
-    "Haut’s Keep": { "at": [205, 198], "offset": [11, 4], "major": true, "kind": "fortress" },
-    "Omtose Phellack": { "at": [142, 355], "offset": [11, -6], "major": true, "kind": "ruin" },
-    "Azathanai Village": { "at": [275, 422], "offset": [0, -14], "kind": "landmark" },
-    "Bareth Solitude": { "at": [385, 450], "offset": [0, 20], "kind": "landmark" },
-    "Tower of Hate": { "at": [138, 502], "offset": [11, 4], "major": true, "kind": "fortress" },
-    "Spar of Andii": { "at": [195, 610], "offset": [11, 4], "kind": "landmark" },
-    "Hood’s Camp": { "at": [145, 725], "offset": [11, 4], "major": true, "kind": "camp" },
-    "Sedis": { "at": [604, 134], "offset": [0, -17], "kind": "fortress" },
-    "Riven": { "at": [476, 266], "offset": [11, 4], "major": true, "kind": "city" },
-    "Abara Delack": { "at": [518, 398], "offset": [11, 4], "major": true, "kind": "city" },
-    "Toras": { "at": [615, 468], "offset": [0, 15], "kind": "landmark" },
-    "Bahann": { "at": [676, 344], "offset": [-11, 4], "kind": "landmark" },
-    "Esthala": { "at": [692, 398], "offset": [-11, 4], "kind": "landmark" },
-    "Tulla Hold": { "at": [680, 526], "offset": [-11, 4], "major": true, "kind": "fortress" },
-    "Dracons Hold": { "at": [768, 286], "offset": [11, -8], "major": true, "kind": "fortress" },
-    "Enes Hold": { "at": [792, 342], "offset": [11, 4], "kind": "fortress" },
-    "Durav": { "at": [806, 396], "offset": [-11, 4], "kind": "landmark" },
-    "Andarist’s House": { "at": [812, 448], "offset": [-11, 4], "kind": "landmark" },
-    "Purake Hold": { "at": [838, 496], "offset": [-11, 10], "major": true, "kind": "fortress" },
-    "Hust Hold": { "at": [878, 566], "offset": [-11, 0], "major": true, "kind": "fortress" },
-    "Vanut Hold": { "at": [926, 616], "offset": [10, -8], "kind": "fortress" },
-    "Kharkanas": { "at": [982, 658], "offset": [12, 2], "major": true, "kind": "capital" },
-    "The Mines": { "at": [785, 688], "offset": [-11, 4], "kind": "landmark" },
-    "Hust Legion Camp": { "at": [822, 795], "offset": [11, 4], "major": true, "kind": "camp" },
-    "Lorat": { "at": [1045, 702], "offset": [11, 4], "kind": "landmark" },
-    "Menand": { "at": [986, 756], "offset": [-11, 4], "kind": "landmark" },
-    "Haran": { "at": [1128, 728], "offset": [11, 4], "kind": "landmark" },
-    "Misharn": { "at": [1094, 798], "offset": [11, 4], "kind": "landmark" },
-    "Youth Forest": { "at": [922, 412], "offset": [56, -24], "kind": "camp" },
-    "Manaleth": { "at": [975, 502], "offset": [11, 4], "kind": "landmark" },
-    "Yedan": { "at": [1028, 568], "offset": [-11, -8], "kind": "temple" },
-    "Yannis": { "at": [1102, 534], "offset": [11, -8], "kind": "temple" },
-    "Valley of Tarns": { "at": [1092, 622], "offset": [16, 18], "major": true, "kind": "battlefield" },
-    "Neret Sorr": { "at": [1224, 488], "offset": [11, 4], "major": true, "kind": "city" },
-    "Wardens’ Fort": { "at": [1086, 294], "offset": [-11, -8], "major": true, "kind": "fortress" },
-    "Vitr Shore": { "at": [1225, 272], "offset": [-11, 14], "major": true, "kind": "landmark" },
-    "Ruined Temple": { "at": [1142, 128], "offset": [-11, 4], "major": true, "kind": "ruin" }
+    "Dracons Hold": { "at": [692, 268], "offset": [14, -4], "major": true, "kind": "fortress" },
+    "Tulla Hold": { "at": [598, 522], "offset": [-14, 4], "major": true, "kind": "fortress" },
+    "Neret Sorr": { "at": [1184, 468], "offset": [14, 4], "major": true, "kind": "city" },
+    "Abara Delack": { "at": [462, 396], "offset": [14, 4], "major": true, "kind": "city" },
+    "Riven Keep": { "at": [436, 258], "offset": [-14, 4], "major": true, "kind": "fortress" },
+    "Sedis Hold": { "at": [548, 122], "offset": [0, -16], "major": true, "kind": "fortress" },
+    "Omtose Phellack of the Jaghut": { "at": [152, 356], "offset": [14, 3], "major": true, "kind": "ruin" },
+    "Andarist’s Estate": { "at": [756, 462], "offset": [-14, 4], "major": true, "kind": "fortress" },
+    "Hust Forge": { "at": [802, 560], "offset": [-14, 4], "major": true, "kind": "fortress" },
+    "Yedan Monastery": { "at": [988, 536], "offset": [14, 4], "major": true, "kind": "temple" },
+    "Valley of Tarns": { "at": [1068, 628], "offset": [14, 8], "major": true, "kind": "battlefield" },
+    "The Camp of the Reformed Hust Legion": { "at": [754, 798], "offset": [14, 4], "major": true, "kind": "camp" },
+    "Bareth Solitude": { "at": [348, 466], "offset": [0, 18], "major": true, "kind": "pass" },
+    "Haut’s Tower": { "at": [198, 204], "offset": [-14, 4], "major": true, "kind": "fortress" },
+    "The Encampment of Hood’s Army": { "at": [196, 690], "offset": [14, 4], "major": true, "kind": "camp" },
+    "The Winter Fort of the Wardens": { "at": [1062, 308], "offset": [-14, -6], "major": true, "kind": "fortress" },
+    "The South Shore of the Vitr": { "at": [1152, 221.1], "offset": [12, 14], "major": true, "kind": "port" },
+    "Citadel of Kharkanas": { "at": [918, 616], "offset": [12, -8], "minZoom": 1.8, "kind": "fortress" },
+    "Great Hall of the Citadel": { "at": [934, 624], "offset": [12, -6], "minZoom": 2.6, "kind": "temple" },
+    "Yannis Monastery": { "at": [1062, 504], "offset": [10, -8], "minZoom": 1.8, "kind": "temple" },
+    "Vanut Hold": { "at": [854, 602], "offset": [-10, -8], "minZoom": 1.8, "kind": "fortress" },
+    "Great House of Enes": { "at": [714, 338], "offset": [-12, 4], "minZoom": 1.8, "kind": "fortress" },
+    "Azathanai Village": { "at": [252, 418], "offset": [10, -10], "minZoom": 1.6, "kind": "city" },
+    "Drukorlas Estate": { "at": [494, 424], "offset": [10, 6], "minZoom": 1.9, "kind": "fortress" },
+    "The Estate of Hish Tulla": { "at": [684, 520], "offset": [0, -14], "minZoom": 1.9, "kind": "fortress" },
+    "Calat’s Seasonal Headquarters": { "at": [1104, 260], "offset": [-12, 8], "minZoom": 1.8, "kind": "fortress" },
+    "Urusander’s Camp at Neret Sorr": { "at": [1216, 502], "offset": [10, 6], "minZoom": 1.8, "kind": "camp" },
+    "The Hust Legion Encampment": { "at": [760, 742], "offset": [-10, 4], "minZoom": 1.8, "kind": "camp" },
+    "Kagamandra’s Family Estate": { "at": [994, 344], "offset": [10, 4], "minZoom": 2, "kind": "fortress" },
+    "Deniers’ Camp": { "at": [798, 416], "offset": [10, 4], "minZoom": 2, "kind": "camp" },
+    "Varandas’s Tower": { "at": [218, 314], "offset": [10, 4], "minZoom": 2, "kind": "fortress" },
+    "Manaleth Keep": { "at": [952, 510], "offset": [10, 4], "minZoom": 2, "kind": "fortress" }
   },
-  "titles": {
-    "Arudine Hills": { "at": [196, 74], "angle": 2, "size": 14.5, "kind": "range" },
-    "Herelech River": { "at": [255, 290], "angle": -36, "size": 11.5, "kind": "river" },
-    "Jaghut Odhan": { "at": [262, 692], "angle": 0, "size": 15, "kind": "region" },
-    "Riven West Marches": { "at": [440, 138], "angle": -14, "size": 14.5, "kind": "range" },
-    "Dorssan Ryl": { "at": [754, 212], "angle": 66, "size": 13, "kind": "river" },
-    "Old Forest": { "at": [850, 632], "angle": 2, "size": 11, "kind": "forest" },
-    "The Forgings": { "at": [816, 662], "angle": 16, "size": 12, "kind": "plain" },
-    "Suruth Common": { "at": [936, 718], "angle": 4, "size": 11, "kind": "forest" },
-    "Glimmer Fate": { "at": [1006, 206], "angle": 8, "size": 16, "kind": "plain" },
-    "Sea of Vitr": { "at": [1328, 174], "angle": 0, "size": 19, "kind": "sea" },
-    "Kurald Galain": { "at": [918, 294], "angle": 0, "size": 17, "kind": "polity" },
-    "← Western Sea · Ilnap Strand": { "at": [145, 892], "angle": 0, "size": 11.5, "kind": "sea" },
-    "↑ Grey Shore": { "at": [1106, 44], "angle": 0, "size": 12, "kind": "region" },
-    "↓ Forulkan Border": { "at": [815, 916], "angle": 0, "size": 12.5, "kind": "region" }
+  "estimates": {
+    "Kharkanas": { "at": [902, 646], "minZoom": 16 },
+    "Deniers’ Forest": { "at": [876, 376], "minZoom": 16 },
+    "Youth Forest": { "at": [896, 444], "minZoom": 16 },
+    "Old Forest": { "at": [722, 616], "minZoom": 16 },
+    "Glimmer Fate": { "at": [960, 250], "minZoom": 16 },
+    "Forulkan Border": { "at": [786, 908], "minZoom": 16 }
   },
   "details": {
-    "Citadel of Darkness": { "at": [974, 646], "minZoom": 2, "kind": "fort", "offset": [-10, -8] },
-    "Grand Bridge": { "at": [966, 666], "minZoom": 1.9, "kind": "bridge", "offset": [-10, 12] },
-    "Azathanai Bridge": { "at": [762, 304], "minZoom": 1.9, "kind": "bridge", "offset": [-10, 10] },
-    "Hust Foundry": { "at": [866, 580], "minZoom": 2, "kind": "fort", "offset": [-10, 10] },
-    "Purake Gate": { "at": [832, 482], "minZoom": 2.2, "kind": "fort", "offset": [-8, -6] },
-    "Tulla Crossing": { "at": [672, 508], "minZoom": 2.2, "kind": "bridge", "offset": [-8, -6] },
-    "Minehead": { "at": [776, 704], "minZoom": 2.1, "kind": "landmark", "offset": [-8, 10] },
-    "Dreth (frontispiece)": { "at": [858, 528], "minZoom": 2.4, "kind": "landmark", "offset": [8, 4] },
-    "Drukorlas Estate": { "at": [532, 418], "minZoom": 2, "kind": "fort", "offset": [8, 10] },
-    "Riven Keep": { "at": [464, 250], "minZoom": 2, "kind": "fort", "offset": [-8, -6] },
-    "Bareth Rim": { "at": [342, 404], "minZoom": 2.1, "kind": "pass", "offset": [8, -6] },
-    "Tarn Overlook": { "at": [1114, 596], "minZoom": 2.2, "kind": "pass", "offset": [8, -6] },
-    "Jaghut Cairn": { "at": [152, 326], "minZoom": 2.2, "kind": "ruin", "offset": [8, -6] },
-    "Misharn Watch": { "at": [1124, 796], "minZoom": 2.3, "kind": "fort", "offset": [8, 4] },
-    "Outer Reach Post": { "at": [1148, 256], "minZoom": 2, "kind": "fort", "offset": [8, -6] },
-    "Delack Ford": { "at": [516, 376], "minZoom": 2.2, "kind": "bridge", "offset": [8, -6] }
+    "Hall of Portraits": { "at": [884, 614], "minZoom": 2.8, "kind": "town", "offset": [-8, -4] },
+    "Suruth Common": { "at": [902, 696], "minZoom": 2, "kind": "town", "offset": [8, 3] },
+    "Tower of Hate": { "at": [112, 514], "minZoom": 1.9, "kind": "fort", "offset": [8, 3] },
+    "Hust Mines": { "at": [806, 692], "minZoom": 1.9, "kind": "town", "offset": [8, 3] },
+    "Toras Keep": { "at": [538, 456], "minZoom": 2, "kind": "fort", "offset": [8, 3] },
+    "Misharn Plain": { "at": [1038, 796], "minZoom": 2, "kind": "town", "offset": [8, 3] },
+    "House Durav": { "at": [634, 468], "minZoom": 2.1, "kind": "fort", "offset": [8, 3] },
+    "Azath House at Omtose Phellack": { "at": [86, 314], "minZoom": 2, "kind": "fort", "offset": [8, 3] },
+    "Fallen Tower": { "at": [232, 722], "minZoom": 2, "kind": "fort", "offset": [8, 3] }
+  },
+  "titles": {
+    "Kharkanas": { "at": [818, 654], "size": 20, "kind": "polity" },
+    "Deniers’ Forest": { "at": [876, 376], "size": 15.2, "kind": "forest" },
+    "Youth Forest": { "at": [896, 444], "size": 15.2, "kind": "forest" },
+    "Old Forest": { "at": [676, 634], "size": 15.2, "kind": "forest" },
+    "Glimmer Fate": { "at": [960, 250], "size": 16.5, "kind": "plain" },
+    "Forulkan Border": { "at": [786, 908], "size": 16.5, "kind": "region" },
+    "Sea of Vitr": { "at": [1192, 96], "size": 21, "kind": "sea" },
+    "Dorssan Ryl": { "at": [1192, 738], "size": 15, "kind": "river", "along": [[1136,730], [1192,738], [1248,744]] },
+    "Herelech River": {
+      "at": [488.3, 620.4],
+      "size": 15,
+      "kind": "river",
+      "along": [[459.6,569.7], [475.7,596.3], [488.3,620.4], [499.7,645.2], [504.9,666.4]]
+    },
+    "Arudine Hills": { "at": [178, 88], "size": 15.5, "kind": "range" },
+    "The Lands of the Jheleck": { "at": [444, 56], "size": 16.5, "kind": "region" },
+    "Tulla Hills": { "at": [576, 622], "size": 15, "kind": "range" },
+    "Odhan of the Jaghut": { "at": [284, 594], "size": 16.5, "kind": "region" },
+    "Purake Lands": { "at": [860, 514], "size": 16.5, "kind": "region" },
+    "Kurald Galain": { "at": [270, 830], "size": 23, "kind": "polity" },
+    "Ancient Tiste lands": { "at": [270, 855], "size": 15.2, "kind": "plain" },
+    "Malazan · Steven Erikson": { "at": [270, 880], "size": 14.8, "kind": "plain" },
+    "Positions are estimated": { "at": [270, 905], "size": 14.8, "kind": "plain" }
+  },
+  "within": {
+    "Citadel of Kharkanas": "Kharkanas",
+    "Great Hall of the Citadel": "Citadel of Kharkanas",
+    "The Winter Fort of the Wardens": "Glimmer Fate",
+    "Calat’s Seasonal Headquarters": "Glimmer Fate"
   },
   "regions": {
-    "Kharkanas & Dorssan Ryl": [640, 240, 440, 560],
-    "Western Jaghut Lands": [36, 76, 460, 720],
-    "Riven West Marches": [350, 80, 380, 390],
-    "Eastern Light & Vitr": [890, 60, 480, 620],
-    "Hust Mines & South": [640, 560, 560, 360]
+    "Kharkanas & Dorssan Ryl": [580, 224, 444, 520],
+    "Western Jaghut lands": [32, 64, 428, 712],
+    "Riven & western marches": [312, 76, 396, 420],
+    "Neret Sorr & Vitr shore": [872, 64, 492, 624],
+    "Hust Forge & southern border": [600, 540, 580, 396]
   },
-  "estimates": {},
-  "within": {}
+  "ids": {
+    "Dracons Hold": "dracons-hold",
+    "Tulla Hold": "tulla-hold",
+    "Neret Sorr": "neret-sorr",
+    "Abara Delack": "abara-delack",
+    "Riven Keep": "riven-keep",
+    "Sedis Hold": "sedis-hold",
+    "Omtose Phellack of the Jaghut": "omtose-phellack-4",
+    "Andarist’s Estate": "andarists-estate",
+    "Hust Forge": "hust-forge",
+    "Yedan Monastery": "yedan-2",
+    "Valley of Tarns": "valley-of-tarns",
+    "The Camp of the Reformed Hust Legion": "hust-encampment",
+    "Bareth Solitude": "bareth-solitude",
+    "Haut’s Tower": "hauts-tower",
+    "The Encampment of Hood’s Army": "hoods-camp",
+    "The Winter Fort of the Wardens": "winter-fort-of-the-wardens",
+    "The South Shore of the Vitr": "south-shore-of-the-vitr",
+    "Citadel of Kharkanas": "palace-in-kharkanas",
+    "Great Hall of the Citadel": "hall-of-the-terondai",
+    "Yannis Monastery": "yannis-monastery",
+    "Vanut Hold": "vanut-hold",
+    "Great House of Enes": "great-house-of-enes",
+    "Azathanai Village": "azathanai-village",
+    "Drukorlas Estate": "drukorlas-estate",
+    "The Estate of Hish Tulla": "estate-of-hish-tulla",
+    "Calat’s Seasonal Headquarters": "calats-seasonal-headquarters",
+    "Urusander’s Camp at Neret Sorr": "legion-camp",
+    "The Hust Legion Encampment": "hust-legion-encampment",
+    "Kagamandra’s Family Estate": "kagamandras-family-estate",
+    "Deniers’ Camp": "deniers-camp",
+    "Varandas’s Tower": "varandass-tower",
+    "Manaleth Keep": "manaleth-keep",
+    "Kharkanas": "kharkanas",
+    "Deniers’ Forest": "deniers-forest",
+    "Youth Forest": "youth-forest",
+    "Old Forest": "old-forest",
+    "Glimmer Fate": "glimmer-fate",
+    "Forulkan Border": "forulkan-border",
+    "Hall of Portraits": "hall-of-portraits",
+    "Suruth Common": "suruth-common",
+    "Tower of Hate": "pearl-bright-tower-korya-sees",
+    "Hust Mines": "hust-mines",
+    "Toras Keep": "toras-keep",
+    "Misharn Plain": "misharn-plain",
+    "House Durav": "home-of-house-durav",
+    "Azath House at Omtose Phellack": "azath-house-3",
+    "Fallen Tower": "fallen-tower",
+    "Sea of Vitr": "sea-of-vitr",
+    "Dorssan Ryl": "dorssan-ryl",
+    "Herelech River": "herelech-river",
+    "Arudine Hills": "arudine-hills",
+    "The Lands of the Jheleck": "lands-of-the-jheleck",
+    "Tulla Hills": "hills-about-tulas-hold",
+    "Odhan of the Jaghut": "odhan-of-the-jaghut",
+    "Purake Lands": "purake-lands",
+    "Kurald Galain": "kurald-galain"
+  },
+  "told": {
+    "Kharkanas": "toll-the-hounds/ch02",
+    "Deniers’ Forest": "fall-of-light/ch02",
+    "Youth Forest": "forge-of-darkness/ch09",
+    "Old Forest": "forge-of-darkness/ch03",
+    "Glimmer Fate": "forge-of-darkness/ch04",
+    "Forulkan Border": "forge-of-darkness/ch06",
+    "Sea of Vitr": "stonewielder/epilogue",
+    "Dorssan Ryl": "toll-the-hounds/ch08",
+    "Herelech River": "forge-of-darkness/ch08",
+    "Arudine Hills": "forge-of-darkness/ch03",
+    "The Lands of the Jheleck": "forge-of-darkness/ch17",
+    "Tulla Hills": "forge-of-darkness/ch06",
+    "Odhan of the Jaghut": "forge-of-darkness/ch01",
+    "Purake Lands": "forge-of-darkness/ch02",
+    "Kurald Galain": "gardens-of-the-moon/ch14"
+  },
+  "about": {
+    "Dracons Hold": {
+      "note": "Ivis brings Sandalath through the gates of Dracons Hold while its lord is away in the west.",
+      "locator": "Forge of Darkness, Ch. 1; Forge of Darkness, Ch. 6",
+      "told": { "from": "forge-of-darkness/ch01", "through": "forge-of-darkness/ch06" }
+    },
+    "Tulla Hold": {
+      "note": "Hish Tulla’s hold is cut into a cliff above a fork in the trail. Sukul calls Rancept to the High Tower to look east.",
+      "locator": "Forge of Darkness, Ch. 9; Forge of Darkness, Ch. 10; Forge of Darkness, Ch. 20",
+      "told": { "from": "forge-of-darkness/ch09", "through": "forge-of-darkness/ch20" }
+    },
+    "Neret Sorr": {
+      "note": "Neret Sorr grew around a hilltop fortress. When Serap rides in, a murder investigation blocks the way to the keep.",
+      "locator": "Forge of Darkness, Ch. 2; Forge of Darkness, Ch. 12; Forge of Darkness, Ch. 18",
+      "told": { "from": "forge-of-darkness/ch02", "through": "forge-of-darkness/ch18" }
+    },
+    "Abara Delack": {
+      "note": "Korya comes from Abara. The village of Abara Delack, where Draconus sends Sagander to recover, fills with Legion soldiers.",
+      "locator": "Forge of Darkness, Ch. 3; Forge of Darkness, Ch. 5; Forge of Darkness, Ch. 14",
+      "told": { "from": "forge-of-darkness/ch03", "through": "forge-of-darkness/ch14" }
+    },
+    "Riven Keep": {
+      "note": "A single tower rises above the keep where Rint says his wife lives. When he returns, only part of one tower wall stands.",
+      "locator": "Forge of Darkness, Ch. 8; Forge of Darkness, Ch. 17",
+      "told": { "from": "forge-of-darkness/ch08", "through": "forge-of-darkness/ch17" }
+    },
+    "Sedis Hold": {
+      "note": "Sedis Hold has a permanent garrison against renewed Jheleck raids. Scara intends to wait there and yield if Silchas finds him.",
+      "locator": "Forge of Darkness, Ch. 6; Forge of Darkness, Ch. 20",
+      "told": { "from": "forge-of-darkness/ch06", "through": "forge-of-darkness/ch20" }
+    },
+    "Omtose Phellack of the Jaghut": {
+      "note": "One of the raised roads visible from Haut’s keep leads to Omtose Phellack, the Empty City Sagander hopes to see.",
+      "locator": "Forge of Darkness, Ch. 1; Forge of Darkness, Ch. 3",
+      "told": { "from": "forge-of-darkness/ch01", "through": "forge-of-darkness/ch03" }
+    },
+    "Andarist’s Estate": {
+      "note": "Two days of wedding preparations are planned on Andarist’s new estate. Grizzin approaches the house and finds the dead.",
+      "locator": "Forge of Darkness, Ch. 14; Forge of Darkness, Ch. 15",
+      "told": { "from": "forge-of-darkness/ch14", "through": "forge-of-darkness/ch15" }
+    },
+    "Hust Forge": {
+      "note": "Spinnock Durav’s sword was quenched at the Hust Forge. Kellaras hears the bellows through the walls of its Great House. The forge supplies soldiers in the borderlands.",
+      "locator": "Toll the Hounds, Ch. 4; Forge of Darkness, Ch. 3; Forge of Darkness, Ch. 6; Forge of Darkness, Ch. 19",
+      "told": { "from": "toll-the-hounds/ch04", "through": "forge-of-darkness/ch19" }
+    },
+    "Yedan Monastery": {
+      "note": "Resh sends riders to Yedan and hears its Great Well is boiling. Hunters seek help at Yedan and Yannis. Faror places Finarra at Yedan. Finarra watches over the wounded Caplo during a stay of several weeks at an unnamed monastery.",
+      "locator": "Forge of Darkness, Ch. 9; Fall of Light, Ch. 3; Fall of Light, Ch. 4; Fall of Light, Ch. 8; Forge of Darkness, Ch. 18",
+      "told": { "from": "forge-of-darkness/ch09", "through": "fall-of-light/ch08" }
+    },
+    "Valley of Tarns": {
+      "note": "Silchas chooses the Valley of Tarns to face the Legion. Gorges bound an old riverbed between ridges, with burned forest to the west.",
+      "locator": "Fall of Light, Ch. 18; Fall of Light, Ch. 24",
+      "told": { "from": "fall-of-light/ch18", "through": "fall-of-light/ch24" }
+    },
+    "The Camp of the Reformed Hust Legion": {
+      "note": "Faror returns to the Hust camp where prisoners promised freedom for service are to receive weapons.",
+      "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 15",
+      "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch15" }
+    },
+    "Bareth Solitude": {
+      "note": "Arathan pictures an ancient sea as he rides the low limestone ridges of the Bareth Solitude beyond Abara Delack.",
+      "locator": "Forge of Darkness, Ch. 5",
+      "told": { "from": "forge-of-darkness/ch05" }
+    },
+    "Haut’s Tower": {
+      "note": "Korya moves from Abara to Haut’s keep, the northernmost of the Jaghut strongholds.",
+      "locator": "Forge of Darkness, Ch. 3",
+      "told": { "from": "forge-of-darkness/ch03" }
+    },
+    "The Encampment of Hood’s Army": {
+      "note": "Hood’s army grows outside the ruined city. Arathan sees fires burning without fuel and water flowing from boulders.",
+      "locator": "Fall of Light, Ch. 6; Fall of Light, Ch. 23",
+      "told": { "from": "fall-of-light/ch06", "through": "fall-of-light/ch23" },
+      "holds": ["Fallen Tower"]
+    },
+    "The Winter Fort of the Wardens": {
+      "note": "From the wooden walkway along the fort wall Bursa watches a dragon lying in a gap in the tall grass.",
+      "locator": "Fall of Light, Ch. 4; Fall of Light, Ch. 14",
+      "told": { "from": "fall-of-light/ch04", "through": "fall-of-light/ch14" }
+    },
+    "The South Shore of the Vitr": {
+      "note": "The Wardens go west to check Finarra’s account. Spinnock later finds scores of dead and dying creatures along the Vitr.",
+      "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 20",
+      "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch20" }
+    },
+    "Citadel of Kharkanas": {
+      "note": "The Citadel of Kharkanas combines palace, temple and keep. Its towers rise north of Suruth Common. Inside, portraits of highborn Tiste line the Inner Avenue.",
+      "locator": "Toll the Hounds, Ch. 4; Toll the Hounds, Ch. 12; Dust of Dreams, Ch. 18; The Crippled God, Ch. 12; Forge of Darkness, Ch. 2; Fall of Light, Ch. 26",
+      "told": { "from": "toll-the-hounds/ch04", "through": "fall-of-light/ch26" },
+      "holds": ["Great Hall of the Citadel", "Hall of Portraits"]
+    },
+    "Great Hall of the Citadel": {
+      "note": "Yedan finds the marble pillars of the Great Hall cracked and the mosaic underfoot covered in white dust.",
+      "locator": "Dust of Dreams, Ch. 18; Fall of Light, Ch. 25",
+      "told": { "from": "dust-of-dreams/ch18", "through": "fall-of-light/ch25" }
+    },
+    "Yannis Monastery": {
+      "note": "The brothers come in from the fields to welcome T’riss to the courtyard of Yan Monastery.",
+      "locator": "Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 9",
+      "told": { "from": "forge-of-darkness/ch07", "through": "forge-of-darkness/ch09" }
+    },
+    "Vanut Hold": {
+      "note": "Rain freezes on Vanut Keep’s battlements. The watch reports three travellers on the road below.",
+      "locator": "Fall of Light, Ch. 17",
+      "told": { "from": "fall-of-light/ch17" }
+    },
+    "Great House of Enes": {
+      "note": "Cryl spends eleven years in Jaen’s house as a hostage. The wedding party leaves Enes House by a road along the Dorssan Ryl.",
+      "locator": "Forge of Darkness, Ch. 2; Forge of Darkness, Ch. 14",
+      "told": { "from": "forge-of-darkness/ch02", "through": "forge-of-darkness/ch14" }
+    },
+    "Azathanai Village": {
+      "note": "Arathan rides Besra past scattered ruins and blackened enclosures where no livestock remain.",
+      "locator": "Forge of Darkness, Ch. 11",
+      "told": { "from": "forge-of-darkness/ch11" }
+    },
+    "Drukorlas Estate": {
+      "note": "Sandalath returns to Abara to find the Drukorlas house and grounds impoverished by the wars.",
+      "locator": "Forge of Darkness, Ch. 3; Forge of Darkness, Ch. 14",
+      "told": { "from": "forge-of-darkness/ch03", "through": "forge-of-darkness/ch14" }
+    },
+    "The Estate of Hish Tulla": {
+      "note": "Kellaras rides onto the Tulla estate through a gateway between vine-covered walls. The house stands among outbuildings and fruit trees.",
+      "locator": "Fall of Light, Ch. 8; Fall of Light, Ch. 10",
+      "told": { "from": "fall-of-light/ch08", "through": "fall-of-light/ch10" }
+    },
+    "Calat’s Seasonal Headquarters": {
+      "note": "The North Road leads to Calat’s seasonal fort. Spinnock brings Finarra through its walls of bound grass and clay.",
+      "locator": "Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7; Forge of Darkness, Ch. 18",
+      "told": { "from": "forge-of-darkness/ch04", "through": "forge-of-darkness/ch18" }
+    },
+    "Urusander’s Camp at Neret Sorr": {
+      "note": "Tents of Urusander’s Legion nearly hide Neret Sorr. A picket rides out to meet Syntara near the camp.",
+      "locator": "Forge of Darkness, Ch. 18",
+      "told": { "from": "forge-of-darkness/ch18" }
+    },
+    "The Hust Legion Encampment": {
+      "note": "The Hust Legion camps in the borderlands south of the Forge. Galar finds soldiers motionless in the tents after Hunn Raal’s visit.",
+      "locator": "Forge of Darkness, Ch. 19",
+      "told": { "from": "forge-of-darkness/ch19" }
+    },
+    "Kagamandra’s Family Estate": {
+      "note": "Kagamandra Tulas’s family estate is said to reach far into wild country.",
+      "locator": "Forge of Darkness, Ch. 15",
+      "told": { "from": "forge-of-darkness/ch15" }
+    },
+    "Deniers’ Camp": {
+      "note": "Kadaspala finds three burnt huts and the bodies of Deniers, including children, beside the forest trail.",
+      "locator": "Forge of Darkness, Ch. 13",
+      "told": { "from": "forge-of-darkness/ch13" }
+    },
+    "Varandas’s Tower": {
+      "note": "Korya assumes the square tower is empty but wakes to find Varandas at work inside.",
+      "locator": "Forge of Darkness, Ch. 16",
+      "told": { "from": "forge-of-darkness/ch16" }
+    },
+    "Manaleth Keep": {
+      "note": "Esk reports sighting Manaleth from the southern flank. Threadbare’s horse knows the way back to its stables.",
+      "locator": "Fall of Light, Ch. 17",
+      "told": { "from": "fall-of-light/ch17" }
+    },
+    "Kharkanas": {
+      "note": "Dorssan Ryl loops around half of Kharkanas, the First City of Dark. Endest Silann remembers its roofs through the Outer Gate and the flames of the dying city.",
+      "locator": "Toll the Hounds, Ch. 2; Toll the Hounds, Ch. 4; Toll the Hounds, Ch. 8; Toll the Hounds, Ch. 24; Forge of Darkness, Ch. 2",
+      "told": { "from": "toll-the-hounds/ch02", "through": "forge-of-darkness/ch02" },
+      "holds": ["Citadel of Kharkanas", "Great Hall of the Citadel", "Hall of Portraits", "Suruth Common"]
+    },
+    "Deniers’ Forest": {
+      "note": "Narad watches hunters gather at Glyph’s summons in the ruined forest where soldiers hunted Deniers.",
+      "locator": "Fall of Light, Ch. 2; Fall of Light, Ch. 4; Fall of Light, Ch. 7",
+      "told": { "from": "fall-of-light/ch02", "through": "fall-of-light/ch07" }
+    },
+    "Youth Forest": {
+      "note": "Youth Forest lies along the escort’s route from the monastery. Its easternmost arm has dwindled.",
+      "locator": "Forge of Darkness, Ch. 9",
+      "told": { "from": "forge-of-darkness/ch09" }
+    },
+    "Old Forest": {
+      "note": "Galar and Kellaras ride through the thinning Old Forest before they come in sight of Hust Forge.",
+      "locator": "Forge of Darkness, Ch. 3",
+      "told": { "from": "forge-of-darkness/ch03" }
+    },
+    "Glimmer Fate": {
+      "note": "The black grass of Glimmer Fate rises to a horse’s shoulder. Spinnock rides through it with the wounded Finarra.",
+      "locator": "Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7",
+      "told": { "from": "forge-of-darkness/ch04", "through": "forge-of-darkness/ch07" },
+      "holds": ["The Winter Fort of the Wardens", "Calat’s Seasonal Headquarters"]
+    },
+    "Forulkan Border": {
+      "note": "Toras reports patrolling the Forulkan border in the south.",
+      "locator": "Forge of Darkness, Ch. 6",
+      "told": { "from": "forge-of-darkness/ch06" }
+    },
+    "Hall of Portraits": {
+      "note": "Kadaspala’s portrait of Draconus has a place of honour in the Citadel. Endest and Rise disagree over which High Priestess a portrait there depicts.",
+      "locator": "Forge of Darkness, Ch. 1; Forge of Darkness, Ch. 2; Forge of Darkness, Ch. 20",
+      "told": { "from": "forge-of-darkness/ch01", "through": "forge-of-darkness/ch20" }
+    },
+    "Suruth Common": {
+      "note": "Blackwood trees surround Suruth Common, the last piece of the old forest in Kharkanas. The Citadel towers rise to the north.",
+      "locator": "Toll the Hounds, Ch. 12",
+      "told": { "from": "toll-the-hounds/ch12" }
+    },
+    "Tower of Hate": {
+      "note": "Arathan takes the tall white Tower of Hate for marble. His Jaghut host says it is opal, and their talk leads Arathan to suspect it is solid.",
+      "locator": "Forge of Darkness, Ch. 16; Forge of Darkness, Ch. 20",
+      "told": { "from": "forge-of-darkness/ch16", "through": "forge-of-darkness/ch20" }
+    },
+    "Hust Mines": {
+      "note": "The south Borderswords save the Hust mines during the Forulkan invasion. Finarra fights in their defence under her father.",
+      "locator": "Forge of Darkness, Ch. 3; Forge of Darkness, Ch. 4",
+      "told": { "from": "forge-of-darkness/ch03", "through": "forge-of-darkness/ch04" }
+    },
+    "Toras Keep": {
+      "note": "The gate of Toras Keep faces the clearing where the caravan halts for the night.",
+      "locator": "Forge of Darkness, Ch. 6",
+      "told": { "from": "forge-of-darkness/ch06" }
+    },
+    "Misharn Plain": {
+      "note": "Haral introduces Sukul as the sister of Sharenas Ankhadu, who fought at Misharn Plain.",
+      "locator": "Forge of Darkness, Ch. 9",
+      "told": { "from": "forge-of-darkness/ch09" }
+    },
+    "House Durav": {
+      "note": "Cryl anticipates feeling like a stranger at the family table when he returns to House Durav.",
+      "locator": "Forge of Darkness, Ch. 2",
+      "told": { "from": "forge-of-darkness/ch02" }
+    },
+    "Azath House at Omtose Phellack": {
+      "note": "Arathan says the Azath House appeared on the western edge of Omtose Phellack. He knocks on its door without raising an echo.",
+      "locator": "Fall of Light, Ch. 13",
+      "told": { "from": "fall-of-light/ch13" }
+    },
+    "Fallen Tower": {
+      "note": "The foundations of a collapsed tower enclose the tent and the hearth where Hood sits.",
+      "locator": "Fall of Light, Ch. 6",
+      "told": { "from": "fall-of-light/ch06" }
+    },
+    "Sea of Vitr": {
+      "note": "Kiska sees a sea of light against black sand. Maker calls the Vitr the source of creation. In the Wardens’ account T’riss insists it destroys what it touches.",
+      "locator": "Stonewielder, EPILOGUE; Orb Sceptre Throne, Ch. 1; Forge of Darkness, Ch. 4; Forge of Darkness, Ch. 7",
+      "told": { "from": "stonewielder/epilogue", "through": "forge-of-darkness/ch07" }
+    },
+    "Dorssan Ryl": {
+      "note": "Dorssan Ryl winds around half of Kharkanas. Endest remembers its black surface before the coming of light.",
+      "locator": "Toll the Hounds, Ch. 8; Toll the Hounds, Ch. 10",
+      "told": { "from": "toll-the-hounds/ch08", "through": "toll-the-hounds/ch10" }
+    },
+    "Herelech River": {
+      "note": "Draconus expects to reach the Herelech River by midday and says it runs year round.",
+      "locator": "Forge of Darkness, Ch. 8",
+      "told": { "from": "forge-of-darkness/ch08" }
+    },
+    "Arudine Hills": {
+      "note": "Barely a league north of Haut’s keep, the Arudine Hills run east and west. In the west they bend northward, forming the southern end of the Thel Akai valley.",
+      "locator": "Forge of Darkness, Ch. 3",
+      "told": { "from": "forge-of-darkness/ch03" }
+    },
+    "The Lands of the Jheleck": {
+      "note": "Rusk reminds Rint that the Borderswords cross Jheleck territory by permission of its people.",
+      "locator": "Forge of Darkness, Ch. 17",
+      "told": { "from": "forge-of-darkness/ch17" }
+    },
+    "Tulla Hills": {
+      "note": "Pale crags press close to the road in the Tulla Hills. Renth sets out to find Hunn Raal’s units there.",
+      "locator": "Forge of Darkness, Ch. 6; Forge of Darkness, Ch. 9; Forge of Darkness, Ch. 10",
+      "told": { "from": "forge-of-darkness/ch06", "through": "forge-of-darkness/ch10" }
+    },
+    "Odhan of the Jaghut": {
+      "note": "Sagander looks forward to travelling to the Odhan of the Jaghut and perhaps as far as the Empty City.",
+      "locator": "Forge of Darkness, Ch. 1",
+      "told": { "from": "forge-of-darkness/ch01" }
+    },
+    "Purake Lands": {
+      "note": "Anomander reminds his companion that the land where they ride belongs to Purake.",
+      "locator": "Forge of Darkness, Ch. 2",
+      "told": { "from": "forge-of-darkness/ch02" }
+    },
+    "Kurald Galain": {
+      "note": "In the story Tool tells the Adjunct, Kurald Galain is the original Warren of Darkness of the Tiste Andii.",
+      "locator": "Gardens of the Moon, Ch. 14; Gardens of the Moon, Glossary",
+      "told": { "from": "gardens-of-the-moon/ch14", "through": "gardens-of-the-moon/glossary" }
+    }
+  }
 }

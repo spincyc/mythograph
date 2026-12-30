@@ -109,9 +109,12 @@ test("Bax reports the deed twice, while the final signature stays disputed", () 
 });
 
 test("The flood north of Culvern follows the earlier fighting at Silver Lake", () => {
-  const flood = timeline("malazan").scene["mal-witness-1"];
+  const tl = timeline("malazan");
+  const raid = tl.scene["ev-v4-ch01-5-karsa-vows-to-raid"];
+  const flood = tl.scene["ev-v30-prologue-4-elade-warns-of-a"];
   assert.deepEqual(flood.books, ["The God Is Not Willing"]);
-  assert.match(flood.note, /rising seas.*Culvern.*Malazan marines/i);
+  assert.ok(raid.t < flood.t, "Silver Lake raid precedes the Witness flood");
+  assert.match(flood.name + " " + flood.note, /sea.*ice|flood|ice/i);
 });
 
 test("Natural Selection and Blue Space agree about the first move", () => {

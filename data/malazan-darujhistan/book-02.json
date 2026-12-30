@@ -1,406 +1,1486 @@
 {
   "title": "Toll the Hounds",
-  "series": "Malazan Book of the Fallen",
-  "limits": "Focuses on the Darujhistan threads culminating in the final night of the Gedderone Fête. Black Coral, Bastion, and the far Lamatath Plain lie outside this urban survey.",
+  "unit": "book",
+  "limits": "In-city Darujhistan movements from Toll the Hounds; Black Coral and Nimander’s road lie off-sheet.",
   "sources": [
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 1–3",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 5–7",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 9–13",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 15–17",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 19–21",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Ch. 22–24",
-    "Steven Erikson, Toll the Hounds (Tor, 2008), Epilogue"
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Epilogue",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 16"
   ],
   "routes": [
     {
-      "name": "Anomander Rake & Hood",
+      "name": "Crokus Younghand",
+      "entity_id": "crokus",
       "major": true,
-      "tint": "#282c58",
-      "time": "Book Four · Convergence of Night and Death",
-      "refs": [4, 5, 6],
-      "note": "Rake glides over Gadrobi Ridge to Worry Gate, slays manifest Hood in a Gadrobi intersection, and yields his own life to Traveller so Brood raises his barrow west of Two-Ox Gate.",
+      "tint": "#8c1d18",
+      "note": "Near Coll’s estate a younger man walks toward the inn Cutter has described. Cutter watches the procession end as the ship sails west.",
+      "refs": [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 2, 3],
+      "stops": ["Simtal Estate", "Phoenix Inn", "Lakefront", "Cobbled street of the duel", "Lake Azur"],
+      "visits": [
+        {
+          "id": "th-crokus/ch03-street-near-colls-estate",
+          "place": "Simtal Estate",
+          "label": "The street near Coll’s estate",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Near Coll’s estate a younger man walks toward the inn Cutter has described.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-crokus/ch05-street-outside-the-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Cutter hangs back watching strangers enter the Phoenix Inn.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-crokus/ch23-lakefront",
+          "place": "Lakefront",
+          "label": "Lakefront",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Cutter approaches from the waterfront with the lance.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-crokus/ch23-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Cutter dismounts and walks toward the body on the cobbles.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-crokus/ch24-lake-azur",
+          "place": "Lake Azur",
+          "label": "Lake Azur",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Cutter watches the procession end as the ship sails west.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Antsy",
+      "entity_id": "antsy",
+      "major": true,
+      "tint": "#8f3224",
+      "note": "Antsy leaves the bar to buy wine. Antsy catches Cutter as Barathol charges a Hound.",
+      "refs": [12, 1, 4, 6, 7, 8, 10, 2, 3],
       "stops": [
-        "Gadrobi Ridge", "Worrytown", "Worry Gate", "Gadrobi Crossroads", "Two-Ox Gate",
-        "Great Barrow of Anomander Rake"
+        "K’rul’s Bar",
+        "Simtal Estate",
+        "Finnest House",
+        "K’rul’s Bar",
+        "Higher Estates District",
+        "Daru District",
+        "Warden Barracks",
+        "The gaol holding Antsy",
+        "Baruk’s estate",
+        "Finnest House",
+        "Cobbled street of the duel"
       ],
       "visits": [
         {
-          "id": "rake/hills-flight",
-          "place": "Gadrobi Ridge",
-          "label": "Silent dragon over the eastern hills",
-          "locator": "Ch. 21",
-          "note": "Beneath a moonless, smoke-wreathed sky, Anomander Rake soars westward in draconic shape over the Gadrobi Hills toward the trader road.",
-          "refs": [4]
+          "id": "th-antsy/ch01-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Antsy leaves the bar to buy wine.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
         },
         {
-          "id": "rake/worrytown-walk",
-          "place": "Worrytown",
-          "label": "Walking between darkened shanties",
-          "locator": "Ch. 21",
-          "note": "Returning to human form on the gravel road, the Son of Darkness strides calmly between Worrytown’s leaning huts toward the barred walls.",
-          "refs": [4]
+          "id": "th-antsy/ch15-simtal-estate",
+          "place": "Simtal Estate",
+          "label": "Simtal Estate",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Antsy realizes he has forgotten to check for pursuit.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "rake/worry-gate",
-          "place": "Worry Gate",
-          "label": "Passing the silent eastern gate",
-          "locator": "Ch. 21–22",
-          "note": "Finding no guards along the eastern battlements, Rake passes through Worry Gate and descends into the frightened lower tiers.",
-          "refs": [4, 5]
-        },
-        {
-          "id": "rake/gadrobi-sacrifice",
-          "place": "Gadrobi Crossroads",
-          "label": "Slaying Hood and facing Traveller",
-          "locator": "Ch. 21–23",
-          "note": "At an unremarkable Gadrobi intersection, Rake beheads Hood into Dragnipur and intentionally falls to Traveller’s blade to open Mother Dark’s return.",
-          "refs": [4, 5]
-        },
-        {
-          "id": "rake/two-ox-procession",
-          "place": "Two-Ox Gate",
-          "label": "Tens of thousands follow the ox cart",
-          "locator": "Ch. 24",
-          "note": "To the ringing of city bells and cries of Great Ravens, Caladan Brood guides the ox cart bearing Rake out through Two-Ox Gate.",
-          "refs": [5]
-        },
-        {
-          "id": "rake/great-barrow",
-          "place": "Great Barrow of Anomander Rake",
-          "label": "Brood raises the lakeside capstone barrow",
-          "locator": "Ch. 24 & Epilogue",
-          "note": "Beyond Two-Ox Gate near Lake Azur, Brood wakes Tennes to shape a burial hill and split the earth with a vast capstone.",
-          "refs": [5, 6]
-        }
-      ]
-    },
-    {
-      "name": "Traveller, Karsa Orlong & Samar Dev",
-      "major": true,
-      "tint": "#9c3b24",
-      "time": "Book Four · Vengeance at the crossroads",
-      "refs": [5],
-      "note": "Approaching along Lamatath Road under Darujhistan’s crimson glow, Traveller enters the city to confront Anomander Rake while Karsa slays a Hound of Light and Samar Dev guards the Azath.",
-      "stops": ["Lamatath Road", "Cutter Road Gate", "Gadrobi Crossroads", "Finnest House", "Worrytown"],
-      "visits": [
-        {
-          "id": "traveller/plain-march",
-          "place": "Lamatath Road",
-          "label": "Marching north under crimson skies",
-          "locator": "Ch. 22",
-          "note": "With Darujhistan’s blue glow turned pulsing crimson to the north, Traveller marches relentlessly across the Dwelling Plain ahead of Karsa and Samar Dev.",
-          "refs": [5]
-        },
-        {
-          "id": "traveller/south-gate",
-          "place": "Cutter Road Gate",
-          "label": "Pushing past fleeing refugees",
-          "locator": "Ch. 22",
-          "note": "Turning aside from a shattered southern portal, Traveller and Karsa press through panicked crowds into the burning lower streets.",
-          "refs": [5]
-        },
-        {
-          "id": "traveller/rake-duel",
-          "place": "Gadrobi Crossroads",
-          "label": "Dragnipur against Vengeance",
-          "locator": "Ch. 23",
-          "note": "In a blinding clash watched by five Hounds of Shadow, Traveller kills Anomander Rake and weeps upon realizing the Lord’s chosen sacrifice.",
-          "refs": [5]
-        },
-        {
-          "id": "traveller/finnest-aftermath",
+          "id": "th-antsy/ch15-battered-gateway",
           "place": "Finnest House",
-          "label": "Samar Dev and Karsa near the Azath",
-          "locator": "Ch. 23",
-          "note": "After Karsa beheads a marauding Hound of Light, Samar Dev tends the stunned survivors as the Finnest House anchors the night.",
-          "refs": [5]
+          "label": "Battered gateway of Finnest House",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Antsy pauses at the gate, fearing an early grave.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "traveller/hills-departure",
-          "place": "Worrytown",
-          "label": "Leaving alone into the Gadrobi Hills",
-          "locator": "Ch. 24",
-          "note": "Past Worrytown’s shanties, Dassem Ultor climbs the first ridge of the Gadrobi Hills alone while Darujhistan’s funeral bells toll behind him.",
-          "refs": [5]
-        }
-      ]
-    },
-    {
-      "name": "Spinnock Durav & High King Kallor",
-      "major": true,
-      "tint": "#4c5f3e",
-      "time": "Book Four · Stand at the four torches",
-      "refs": [4, 5],
-      "note": "Sighting Darujhistan northwest from Lamatath Road, Kallor is barred all night by Spinnock Durav at the Four-Torch Crossroads before retiring bitterly to a Worrytown tavern.",
-      "stops": ["Lamatath Road", "Four-Torch Crossroads", "Gadrobi Ridge", "Worrytown"],
-      "visits": [
-        {
-          "id": "spinnock/kallor-lamatath",
-          "place": "Lamatath Road",
-          "label": "Sighting the Gadrobi Hills from the plain",
-          "locator": "Ch. 20",
-          "note": "Halting at the northern edge of the grassy plain, High King Kallor studies the worn ridges of the Gadrobi Hills ahead and turns northwest toward Darujhistan’s distant glow.",
-          "refs": [4]
+          "id": "th-antsy/ch15-room-with-picker",
+          "place": "K’rul’s Bar",
+          "label": "Room where Picker lies at K’rul’s",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Antsy paces behind Blend, blaming himself.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "spinnock/four-torch-duel",
-          "place": "Four-Torch Crossroads",
-          "label": "Holding the High King until Rake’s hour",
-          "locator": "Ch. 22–23",
-          "note": "Beneath four iron torches framing the country junction, Tiste Andii champion Spinnock Durav trades shattering blows all night against Kallor’s notched greatsword until he feels Anomander Rake fall.",
-          "refs": [5]
+          "id": "th-antsy/ch19-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Antsy leaves the Estate District with two companions.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
         },
         {
-          "id": "spinnock/orfantal-ridge",
-          "place": "Gadrobi Ridge",
-          "label": "Kallor slays the dragon Orfantal",
-          "locator": "Ch. 23",
-          "note": "Snatched skyward in dragon talons above the Gadrobi Hills after breaking past Spinnock, bleeding Kallor wrenches his sword free and thrusts deep into Orfantal’s throat.",
-          "refs": [5]
+          "id": "th-antsy/ch19-daru-district",
+          "place": "Daru District",
+          "label": "Daru District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Antsy enters the busy Daru District.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
         },
         {
-          "id": "spinnock/worrytown-tavern",
-          "place": "Worrytown",
-          "label": "Drinking alone as funeral bells toll",
-          "locator": "Ch. 24",
-          "note": "Refusing to watch the grieving procession inside Darujhistan, mail-clad Kallor broods alone inside a dingy Worrytown tavern over the hollow cost of his survival.",
-          "refs": [5]
-        }
-      ]
-    },
-    {
-      "name": "Cutter, Challice & Gorlas Vidikas",
-      "tint": "#7a5182",
-      "time": "Book One – Book Four · Return, fire & reckoning",
-      "refs": [1, 2, 3, 4, 5],
-      "note": "Returning to the Phoenix Inn, Cutter visits the headstone yard near Challice’s High Markets, kills Gorlas Vidikas after Murillio’s murder, and reaches the Finnest House as Vidikas Estate burns.",
-      "stops": ["Phoenix Inn", "Daru High Market", "Vidikas Estate", "Gadrobi Crossroads", "Finnest House"],
-      "visits": [
-        {
-          "id": "cutter/phoenix-return",
-          "place": "Phoenix Inn",
-          "label": "Haunted homecoming and Rallick’s wound",
-          "locator": "Ch. 5 & 13",
-          "note": "Returning to Darujhistan no longer the innocent thief Crokus, Cutter half-carries bleeding Rallick Nom back through the Phoenix Inn doorway and later collapses upstairs in exhaustion.",
-          "refs": [1, 2]
+          "id": "th-antsy/ch19-warden-barracks",
+          "place": "Warden Barracks",
+          "label": "Warden Barracks",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Antsy follows Blend to the barracks.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
         },
         {
-          "id": "cutter/headstone-market",
-          "place": "Daru High Market",
-          "label": "Headstone yard six streets from Challice",
-          "locator": "Ch. 11",
-          "note": "While restless Lady Challice saunters through the nearby High Markets below the gallows, Cutter stands six streets away staring at carved stone gods in a mason’s monument yard.",
-          "refs": [2]
+          "id": "th-antsy/ch23-alley-behind-the-gaol",
+          "place": "The gaol holding Antsy",
+          "label": "Alley behind the Darujhistan gaol",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Antsy clambers out of the wrecked gaol and hears Barathol asking for help.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
         },
         {
-          "id": "cutter/vidikas-reckoning",
-          "place": "Vidikas Estate",
-          "label": "Affair, Gorlas’s death and tower flames",
-          "locator": "Ch. 15, 21 & 23",
-          "note": "After a bitter liaison with Challice and avenging Murillio by cutting down Gorlas Vidikas on the western ridge, Cutter rides toward Vidikas Estate as Challice climbs its burning tower.",
-          "refs": [3, 4, 5]
+          "id": "th-antsy/ch23-estate-postern",
+          "place": "Baruk’s estate",
+          "label": "Postern at Baruk’s estate",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Antsy rings at the postern and pleads with Baruk for help.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
         },
         {
-          "id": "cutter/gadrobi-hounds",
-          "place": "Gadrobi Crossroads",
-          "label": "Losing the lance amid Hounds of Light",
-          "locator": "Ch. 23–24",
-          "note": "Dismounting amidst panic in the lower streets where Great Ravens wheel over Rake’s fall, Cutter loses his lance to the undead Seguleh Second and draws knives against charging Hounds of Light.",
-          "refs": [5]
-        },
-        {
-          "id": "cutter/finnest-survival",
+          "id": "th-antsy/ch23-clearing-with-the-stone-arch",
           "place": "Finnest House",
-          "label": "Dragged clear into the Azath’s refuge",
-          "locator": "Ch. 24",
-          "note": "Pulled back from a Hound’s lunge by Antsy while Barathol’s war-axe meets the beast, Cutter survives the convergence and rejoins Scillara beside the sheltering Azath grounds.",
-          "refs": [5]
+          "label": "Clearing with the stone arch",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Antsy stops at the clearing and warns Barathol about the path.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-antsy/ch24-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Antsy catches Cutter as Barathol charges a Hound.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
         }
       ]
     },
     {
-      "name": "Murillio & Harllo",
-      "tint": "#b87a24",
-      "time": "Book Two – Book Four · The western mines",
-      "refs": [1, 2, 3, 4, 5],
-      "note": "After young Harllo runs out through Two-Ox Gate past Maiten to the western Eldra iron mines, Murillio follows to free him and falls in Gorlas Vidikas’s rigged duel before Harllo escapes home.",
-      "stops": ["Phoenix Inn", "Two-Ox Gate", "Maiten Shanty Town", "Eldra Iron Mines Road", "Two-Ox Gate"],
+      "name": "Picker",
+      "entity_id": "picker",
+      "major": true,
+      "tint": "#265d75",
+      "note": "Dester begins tailing Picker at the back door. Picker returns to find Blend waiting in tears.",
+      "refs": [12, 1, 4, 6, 7, 8, 10, 13, 3],
+      "stops": ["K’rul’s Bar", "Simtal Estate", "Finnest House", "K’rul’s Bar", "Cobbled street of the duel", "K’rul’s Bar"],
       "visits": [
         {
-          "id": "harllo/phoenix-promise",
-          "place": "Phoenix Inn",
-          "label": "Murillio vows to find Stonny’s son",
-          "locator": "Ch. 9",
-          "note": "Stepping between Stonny and an angry caller at the inn, aging swordsman Murillio learns young Harllo has vanished and quietly consults Kruppe before riding out to search.",
-          "refs": [2]
+          "id": "th-picker/ch01-postern-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Back postern at K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Dester begins tailing Picker at the back door.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
         },
         {
-          "id": "harllo/two-ox-flight",
-          "place": "Two-Ox Gate",
-          "label": "Fleeing Snell out the western portal",
-          "locator": "Ch. 7 & 9",
-          "note": "Sprinting out through Two-Ox Gate onto the raised western cobbles, little Harllo is pursued down the hillside track by his vicious foster-brother Snell and left for slavers.",
-          "refs": [1, 2]
+          "id": "th-picker/ch15-simtal-estate",
+          "place": "Simtal Estate",
+          "label": "Simtal Estate",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Picker rounds the estate toward the back wall.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "harllo/maiten-road-search",
-          "place": "Maiten Shanty Town",
-          "label": "Following slaver tracks past Maiten",
-          "locator": "Ch. 7 & 15",
-          "note": "Past the crooked timber huts beyond the Maiten bridge, captive Harllo is hauled west in a mine cart while Murillio scours the pauper pits and western roads for word of the boy.",
-          "refs": [1, 3]
+          "id": "th-picker/ch15-battered-gateway",
+          "place": "Finnest House",
+          "label": "Battered gateway of Finnest House",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Picker warns Antsy to stay on the path.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "harllo/eldra-mines-duel",
-          "place": "Eldra Iron Mines Road",
-          "label": "Chuffs tunnels and Murillio’s fatal duel",
-          "locator": "Ch. 9, 13 & 17",
-          "note": "Befriended by overseer Bainisk in the subterranean Eldra workings of Chuffs, Harllo waits as Murillio arrives to ransom him and falls to Gorlas Vidikas’s rigged rapier duel on the ridge.",
-          "refs": [2, 3]
+          "id": "th-picker/ch15-room-with-picker",
+          "place": "K’rul’s Bar",
+          "label": "Room where Picker lies at K’rul’s",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "A healer examines Picker, whose spirit is still missing.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
         },
         {
-          "id": "harllo/two-ox-homecoming",
-          "place": "Two-Ox Gate",
-          "label": "Returning through the funeral crowd",
-          "locator": "Ch. 24",
-          "note": "Slipping back through Two-Ox Gate against tens of thousands following Rake’s ox cart, Harllo reaches Stonny’s doorstep and finally wins his mother’s tearful gaze.",
-          "refs": [5]
+          "id": "th-picker/ch24-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Picker approaches Karsa and tells him he must kill a god.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
+        },
+        {
+          "id": "th-picker/ch24-kruls-bar-2",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Picker returns to find Blend waiting in tears.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
         }
       ]
     },
     {
-      "name": "Barathol Mekhar, Scillara & Chaur",
-      "tint": "#3e7068",
-      "time": "Book One – Book Four · Harbor, forge & Hounds",
-      "refs": [0, 1, 2, 3, 5],
-      "note": "Landing at Lowstone Pier, Barathol sets up his smithy in Gadrobi District while Scillara guides Duiker to the Phoenix Inn; on the final night they battle Hounds of Light toward Finnest House.",
-      "stops": ["Lowstone Pier", "Phoenix Inn", "Barathol’s Forge", "Finnest House"],
+      "name": "Blend",
+      "entity_id": "blend",
+      "tint": "#4a5e44",
+      "note": "Blend sits by the door ready to trip intruders. Blend returns to Picker’s bedside and weeps.",
+      "refs": [12, 1, 4, 6, 7, 8, 10, 11, 3],
+      "stops": [
+        "K’rul’s Bar", "Higher Estates District", "Daru District", "Warden Barracks", "The gaol holding Antsy",
+        "K’rul’s Bar"
+      ],
       "visits": [
         {
-          "id": "barathol/lowstone-arrival",
+          "id": "th-blend/ch01-front-door-of-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "The front door of K’rul’s bar",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Blend sits by the door ready to trip intruders.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-blend/ch19-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Blend sets off with Antsy and Scillara.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-blend/ch19-daru-district",
+          "place": "Daru District",
+          "label": "Daru District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Blend follows the wall through the morning crowds.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-blend/ch19-warden-barracks",
+          "place": "Warden Barracks",
+          "label": "Warden Barracks",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Blend spots an annexe at the front of the barracks.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-blend/ch19-barathols-cell",
+          "place": "The gaol holding Antsy",
+          "label": "Barathol’s cell",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Blend and Scillara finally gain admission to Barathol’s cell.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-blend/ch19-room-with-picker",
+          "place": "K’rul’s Bar",
+          "label": "Room where Picker lies at K’rul’s",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Blend returns to Picker’s bedside and weeps.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Torvald Nom",
+      "entity_id": "torvald-nom",
+      "major": true,
+      "tint": "#a66418",
+      "note": "Torvald sculls between barges that threaten to crush his boat. Torvald heads away with Rallick, trading jokes about Tiserra.",
+      "refs": [0, 1, 4, 5, 6, 7, 8, 10, 11, 2, 3, 14],
+      "stops": [
+        "Lake Azur", "Lowstone Pier", "Torvald and Tiserra’s home", "Phoenix Inn", "Torvald and Tiserra’s home",
+        "Darujhistan", "Torvald and Tiserra’s home", "Phoenix Inn", "Darujhistan"
+      ],
+      "visits": [
+        {
+          "id": "th-torvald-nom/ch03-walrus-skin-coracle",
+          "place": "Lake Azur",
+          "label": "Walrus-skin coracle at Darujhistan",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Torvald sculls between barges that threaten to crush his boat.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-torvald-nom/ch03-quayside",
           "place": "Lowstone Pier",
-          "label": "Disembarking from Spite’s vessel",
-          "locator": "Ch. 3",
-          "note": "Crowds along Lowstone Pier hush as Sister Spite’s strange foreign ship eases to the pilings, setting Barathol, Scillara, gentle Chaur, and Cutter ashore in festival-lit Darujhistan.",
-          "refs": [0]
+          "label": "Darujhistan quayside near Lowstone Pier",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Torvald crosses the quay looking for an alley.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
         },
         {
-          "id": "barathol/phoenix-duiker",
+          "id": "th-torvald-nom/ch05-tiserras-door",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Tiserra’s door",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Torvald shows up grinning after his long absence.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-torvald-nom/ch07-phoenix-inn",
           "place": "Phoenix Inn",
-          "label": "Scillara brings the historian to the inn",
-          "locator": "Ch. 5 & 9",
-          "note": "Leaving Barathol to hunt for an honest trade, Scillara walks Imperial historian Duiker to the Phoenix Inn and learns why K’rul’s old marines stare at Barathol as if seeing Kalam’s ghost.",
-          "refs": [1, 2]
+          "label": "Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Torvald looks around the taproom until he spots Kruppe.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch07" }
         },
         {
-          "id": "barathol/gadrobi-smithy",
-          "place": "Barathol’s Forge",
-          "label": "Anvil, arrest and Chaur’s stone",
-          "locator": "Ch. 15, 17 & 23",
-          "note": "Having opened a whitesmith’s forge in Gadrobi and been briefly jailed by city order, Barathol is freed by rampaging Hounds while Chaur retrieves his master’s war-axe and hurls a stone at Pallid.",
-          "refs": [3, 5]
+          "id": "th-torvald-nom/ch11-torvalds-home",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Torvald and Tiserra’s home",
+          "locator": "Toll the Hounds, Ch. 9; Toll the Hounds, Ch. 11",
+          "note": "Torvald prepares to leave for work under his wife’s disapproving gaze.",
+          "refs": [5, 6],
+          "told": { "from": "toll-the-hounds/ch09", "through": "toll-the-hounds/ch11" }
         },
         {
-          "id": "barathol/finnest-defence",
-          "place": "Finnest House",
-          "label": "Sweeping axe before the Azath thicket",
-          "locator": "Ch. 23–24",
-          "note": "Guiding an uneasy ox along Coll’s garden lane into the primordial thicket behind Finnest House, Barathol later charges a white Hound with his broad axe to avenge Chaur’s wound.",
-          "refs": [5]
+          "id": "th-torvald-nom/ch11-streets-of-darujhistan",
+          "place": "Darujhistan",
+          "label": "The streets of Darujhistan",
+          "locator": "Toll the Hounds, Ch. 11",
+          "note": "Torvald hurries through the blue-lit streets.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch11" }
+        },
+        {
+          "id": "th-torvald-nom/ch15-tiserras-workroom",
+          "place": "Torvald and Tiserra’s home",
+          "label": "Tiserra’s workroom",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Torvald hears about his wife’s dream at the door.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-torvald-nom/ch15-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Torvald barely acknowledges Sulty as he enters.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-torvald-nom/ch24-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Torvald heads away with Rallick, trading jokes about Tiserra.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
         }
       ]
     },
     {
-      "name": "Picker, Blend & Antsy (K’rul’s Bar)",
-      "tint": "#8a4a3a",
-      "time": "Book One – Book Three · Cellar secrets",
-      "refs": [0, 2, 3],
-      "note": "Stalked through the alley south of Borthen Park on her run from the Lakefront market, Picker returns to K’rul’s Bar, uncovers twelve pickled Seguleh, and questions Raest at Finnest House.",
-      "stops": ["Lakefront Quays", "Borthen Park", "K’rul’s Belfry", "Finnest House"],
+      "name": "Barathol",
+      "entity_id": "barathol",
+      "tint": "#734224",
+      "note": "Barathol starts for the night markets with his companions. Barathol finds Scillara on the roof and kisses her.",
+      "refs": [0, 1, 5, 6, 7, 8, 9, 10, 2, 3],
+      "stops": [
+        "Lowstone Pier",
+        "Darujhistan",
+        "Barathol’s smithy in Darujhistan",
+        "K’rul’s Bar",
+        "Barathol’s smithy in Darujhistan",
+        "Darujhistan",
+        "The gaol holding Antsy",
+        "Baruk’s estate",
+        "Finnest House",
+        "Cobbled street of the duel",
+        "K’rul’s Bar"
+      ],
       "visits": [
         {
-          "id": "picker/lakefront-flatbread",
-          "place": "Lakefront Quays",
-          "label": "Pushing through festival crowds for flatbread",
-          "locator": "Ch. 1",
-          "note": "Cursing her bar’s shortage of Rhivi flatbread on a raucous fête night, retired marine Picker elbows through drunken Lakefront stalls while Assassin Dester Thrin picks up her trail.",
-          "refs": [0]
+          "id": "th-barathol/ch03-quayside",
+          "place": "Lowstone Pier",
+          "label": "Darujhistan quayside near Lowstone Pier",
+          "locator": "Toll the Hounds, Ch. 3; Toll the Hounds, Ch. 5",
+          "note": "Barathol starts for the night markets with his companions.",
+          "refs": [0, 1],
+          "told": { "from": "toll-the-hounds/ch03", "through": "toll-the-hounds/ch05" }
         },
         {
-          "id": "picker/borthen-ambush",
-          "place": "Borthen Park",
-          "label": "Cutting down Dester Thrin in the alley",
-          "locator": "Ch. 1",
-          "note": "Cutting past Borthen Park into the narrow dark passage beside Third Tier Wall Armoury, Picker turns the tables on her black-cloaked stalker and leaves him bleeding on the cobbles.",
-          "refs": [0]
+          "id": "th-barathol/ch09-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 9",
+          "note": "Barathol and Mallet set out to find suitable premises.",
+          "refs": [5],
+          "told": { "from": "toll-the-hounds/ch09" }
         },
         {
-          "id": "picker/kruls-cellar-seguleh",
-          "place": "K’rul’s Belfry",
-          "label": "Sharpers in the taproom and pickled Seguleh",
-          "locator": "Ch. 11, 13 & 15",
-          "note": "After Antsy hurls Moranth sharpers into attacking Guild killers and the survivors bury comrades beneath the dirt floor, Picker and Duiker examine a preserved Seguleh warrior pulled from cellar casks.",
-          "refs": [2, 3]
+          "id": "th-barathol/ch11-front-room-at-the-bakery",
+          "place": "Barathol’s smithy in Darujhistan",
+          "label": "Front room of Barathol’s bakery",
+          "locator": "Toll the Hounds, Ch. 11",
+          "note": "Barathol works in the heat of his makeshift smithy.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch11" }
         },
         {
-          "id": "picker/raest-parley",
+          "id": "th-barathol/ch11-street-outside-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "The street outside K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 11",
+          "note": "Barathol joins the fight outside K’rul’s armed with a knife.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch11" }
+        },
+        {
+          "id": "th-barathol/ch15-outside-barathols-smithy",
+          "place": "Barathol’s smithy in Darujhistan",
+          "label": "Entrance to Barathol’s smithy",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Barathol follows a Guild man outside after punching him through the door.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-barathol/ch17-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Barathol watches in shock as Chaur routs their escort.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch17" }
+        },
+        {
+          "id": "th-barathol/ch17-gaol-holding-antsy",
+          "place": "The gaol holding Antsy",
+          "label": "The gaol holding Antsy",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Reinforcements overpower Barathol and the guards carry him to gaol.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch17" }
+        },
+        {
+          "id": "th-barathol/ch23-estate-postern",
+          "place": "Baruk’s estate",
+          "label": "Postern at Baruk’s estate",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Barathol checks Chaur’s breathing and begs Baruk to save him.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-barathol/ch23-clearing-with-the-stone-arch",
           "place": "Finnest House",
-          "label": "Calling upon Lord Raest behind Coll’s estate",
-          "locator": "Ch. 15",
-          "note": "Walking through Coll’s rear grounds to seek Ganoes Paran’s counsel, Picker and nervous Sergeant Antsy are admitted indoors by the gaunt, dry-humoured Jaghut lich Raest.",
-          "refs": [3]
+          "label": "Clearing with the stone arch",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Barathol stops at the clearing and learns where Antsy has brought him.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-barathol/ch24-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Barathol pulls Cutter out of the path of the Hound that injured Chaur.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
+        },
+        {
+          "id": "th-barathol/ch24-temple-roof-scillara-climbs",
+          "place": "K’rul’s Bar",
+          "label": "Temple roof Scillara climbs",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Barathol finds Scillara on the roof and kisses her.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
         }
       ]
     },
     {
-      "name": "Mappo Runt, Iskaral Pust & Gaz",
-      "tint": "#5c4d3c",
-      "time": "Book One – Book Four · Temples, alleys & contracts",
-      "refs": [0, 1, 2, 3, 4],
-      "note": "While Gaz prowls alleys around the Blue Ball Tavern for Hood’s altar, Pust invades Sordiko Qualm’s Temple of Shadow, Mappo visits the Temple of Burn, and Humble Measure schemes at Eldra.",
-      "stops": ["Blue Ball Tavern", "Temple of Shadow", "Temple of Burn", "Lakefront Quays", "Eldra Iron Mongers"],
+      "name": "Scillara",
+      "entity_id": "scillara",
+      "tint": "#9c4764",
+      "note": "Scillara walks the waterfront in the company of two friends. Scillara has gone out hours before the night’s upheaval.",
+      "refs": [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 3],
+      "stops": [
+        "Lowstone Pier",
+        "K’rul’s Bar",
+        "Higher Estates District",
+        "Daru District",
+        "Phoenix Inn",
+        "K’rul’s Bar",
+        "Barathol’s smithy in Darujhistan",
+        "K’rul’s Bar",
+        "Higher Estates District",
+        "Daru District",
+        "Warden Barracks",
+        "The gaol holding Antsy",
+        "K’rul’s Bar"
+      ],
       "visits": [
         {
-          "id": "mappo/gaz-blue-ball",
-          "place": "Blue Ball Tavern",
-          "label": "Gaz stalks back alleys above the docks",
-          "locator": "Ch. 5",
-          "note": "Storming away from his wife Thordy toward the reeking tenements around the Blue Ball Tavern, grim killer Gaz hunts lone victims down Gadrobi lanes to feed Hood’s hidden altar.",
-          "refs": [1]
+          "id": "th-scillara/ch03-quayside",
+          "place": "Lowstone Pier",
+          "label": "Darujhistan quayside near Lowstone Pier",
+          "locator": "Toll the Hounds, Ch. 3; Toll the Hounds, Ch. 5",
+          "note": "Scillara walks the waterfront in the company of two friends.",
+          "refs": [0, 1],
+          "told": { "from": "toll-the-hounds/ch03", "through": "toll-the-hounds/ch05" }
         },
         {
-          "id": "mappo/pust-shadow-temple",
-          "place": "Temple of Shadow",
-          "label": "Pust claims Sordiko Qualm’s octagonal shrine",
-          "locator": "Ch. 5",
-          "note": "Fleeing snarling shadows down an alley, High Priest Iskaral Pust bangs upon the niche-carved octagonal Temple of Shadow and demands seniority over startled priestess Sordiko Qualm.",
-          "refs": [1]
+          "id": "th-scillara/ch07-room-where-picker-wakes",
+          "place": "K’rul’s Bar",
+          "label": "The room where Picker wakes",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Blend says Scillara brought Chaur into the room first.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch07" }
         },
         {
-          "id": "mappo/burn-temple-warning",
-          "place": "Temple of Burn",
-          "label": "Descending rainwater stairs to Burn’s Gate",
-          "locator": "Ch. 5 & 7",
-          "note": "Led past graffiti-scrawled limestone walls down flooded steps, Trell warrior Mappo Runt hears the sorrowful High Priest warn of poison, cold, and Ardatha’s web on his quest for Icarium.",
-          "refs": [1]
+          "id": "th-scillara/ch09-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 9; Toll the Hounds, Ch. 11",
+          "note": "Scillara takes the historian’s arm on the way to the Phoenix Inn.",
+          "refs": [5, 6],
+          "told": { "from": "toll-the-hounds/ch09", "through": "toll-the-hounds/ch11" }
         },
         {
-          "id": "mappo/lakefront-escort",
-          "place": "Lakefront Quays",
-          "label": "Skirting the terrace wall toward Lakefront",
-          "locator": "Ch. 7",
-          "note": "Guided away from the temple quarter by Burn’s dolorous priest, Mappo descends into Lakefront District beneath Second Tier Wall before turning west toward the Gadrobi docks.",
-          "refs": [1]
+          "id": "th-scillara/ch09-daru-district",
+          "place": "Daru District",
+          "label": "Daru District",
+          "locator": "Toll the Hounds, Ch. 9; Toll the Hounds, Ch. 11",
+          "note": "Scillara and Duiker pass through Third Tier Wall.",
+          "refs": [5, 6],
+          "told": { "from": "toll-the-hounds/ch09", "through": "toll-the-hounds/ch11" }
         },
         {
-          "id": "mappo/humble-measure-eldra",
-          "place": "Eldra Iron Mongers",
-          "label": "Vault records and iron-trade schemes",
-          "locator": "Ch. 3 & 17",
-          "note": "Inside the walled forge compound north of Two-Ox Gate, half-Rhivi iron magnate Humble Measure consults six-century crypt records and plots with ambitious council factions to bend Darujhistan.",
-          "refs": [0, 3]
+          "id": "th-scillara/ch09-street-outside-the-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 9; Toll the Hounds, Ch. 11",
+          "note": "Scillara crosses to the inn hoping to embarrass Cutter.",
+          "refs": [5, 6],
+          "told": { "from": "toll-the-hounds/ch09", "through": "toll-the-hounds/ch11" }
+        },
+        {
+          "id": "th-scillara/ch13-main-room-at-kruls",
+          "place": "K’rul’s Bar",
+          "label": "Main room at K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 13",
+          "note": "Scillara sits with Duiker in the bloody taproom.",
+          "refs": [7],
+          "told": { "from": "toll-the-hounds/ch13" }
+        },
+        {
+          "id": "th-scillara/ch17-front-room-at-the-bakery",
+          "place": "Barathol’s smithy in Darujhistan",
+          "label": "Front room of Barathol’s bakery",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Scillara visits Barathol in his shop.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch17" }
+        },
+        {
+          "id": "th-scillara/ch19-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Scillara smokes at K’rul’s while Blend watches.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-scillara/ch19-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Scillara heads out with Antsy and Blend to visit Barathol.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-scillara/ch19-daru-district",
+          "place": "Daru District",
+          "label": "Daru District",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Scillara enters the crowded Daru District.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-scillara/ch19-warden-barracks-annexe",
+          "place": "Warden Barracks",
+          "label": "Annexe at the Warden Barracks",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Scillara follows Blend to the annexe, where Antsy gets himself arrested.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-scillara/ch19-barathols-cell",
+          "place": "The gaol holding Antsy",
+          "label": "Barathol’s cell",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Scillara and Blend finally gain admission to the smith’s cell.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-scillara/ch21-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Scillara has gone out hours before the night’s upheaval.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
         }
       ]
+    },
+    {
+      "name": "Kruppe",
+      "entity_id": "kruppe",
+      "major": true,
+      "tint": "#9a5d14",
+      "note": "Kruppe remembers hearing the bard at K’rul’s Bar earlier that night. Kruppe rides out into the city.",
+      "refs": [15, 12, 0, 1, 4, 5, 6, 8, 9, 10, 11, 2, 3, 14],
+      "stops": ["K’rul’s Bar", "Phoenix Inn", "Baruk’s estate", "Phoenix Inn", "Darujhistan"],
+      "visits": [
+        {
+          "id": "th-kruppe/prologue-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Prologue",
+          "note": "Kruppe remembers hearing the bard at K’rul’s Bar earlier that night.",
+          "refs": [15],
+          "told": { "from": "toll-the-hounds/prologue" }
+        },
+        {
+          "id": "th-kruppe/ch01-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Kruppe offers the debt collectors his help at the Phoenix.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-kruppe/ch11-baruks-estate",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s estate",
+          "locator": "Toll the Hounds, Ch. 11",
+          "note": "The estate gate opens for Kruppe.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch11" }
+        },
+        {
+          "id": "th-kruppe/ch15-kruppes-usual-table",
+          "place": "Phoenix Inn",
+          "label": "Kruppe’s usual table",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Torvald joins Kruppe at his table.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-kruppe/ch23-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Kruppe rides out into the city.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Rallick Nom",
+      "entity_id": "rallick-nom",
+      "tint": "#3d4c68",
+      "note": "Rallick remembers carrying a wounded Vorcan to the Azath. Rallick breaks away before the party reaches the Phoenix.",
+      "refs": [0, 1, 4, 6, 7, 9, 10, 11, 2, 3],
+      "stops": ["Finnest House", "Phoenix Inn", "Darujhistan"],
+      "visits": [
+        {
+          "id": "th-rallick-nom/ch03-finnest-house",
+          "place": "Finnest House",
+          "label": "Finnest House",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Rallick remembers carrying a wounded Vorcan to the Azath.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-rallick-nom/ch05-street-outside-the-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "The street outside the Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Rallick takes a knife wound when he comes up behind Cutter.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-rallick-nom/ch21-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Rallick breaks away before the party reaches the Phoenix.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Murillio",
+      "entity_id": "murillio",
+      "tint": "#8a366b",
+      "note": "Irilta gets the bleeding Murillio onto the counter. Murillio passes beneath the arch on his way west.",
+      "refs": [12, 0, 5, 6, 8, 9],
+      "stops": [
+        "Phoenix Inn", "Stonny’s duelling school", "Phoenix Inn", "Stonny’s duelling school",
+        "Pauper pits outside Darujhistan", "Stonny’s duelling school", "Darujhistan", "Two-Ox Gate"
+      ],
+      "visits": [
+        {
+          "id": "th-murillio/ch01-phoenix-inn-counter",
+          "place": "Phoenix Inn",
+          "label": "Bar counter at the Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Irilta gets the bleeding Murillio onto the counter.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-murillio/ch09-sword-practice-courtyard",
+          "place": "Stonny’s duelling school",
+          "label": "Practice courtyard at the duelling school",
+          "locator": "Toll the Hounds, Ch. 9",
+          "note": "Murillio enters the practice ground as the pupils spar.",
+          "refs": [5],
+          "told": { "from": "toll-the-hounds/ch09" }
+        },
+        {
+          "id": "th-murillio/ch09-phoenix-inn",
+          "place": "Phoenix Inn",
+          "label": "Phoenix Inn",
+          "locator": "Toll the Hounds, Ch. 9",
+          "note": "Murillio returns to the inn with a new job.",
+          "refs": [5],
+          "told": { "from": "toll-the-hounds/ch09" }
+        },
+        {
+          "id": "th-murillio/ch11-duelling-school",
+          "place": "Stonny’s duelling school",
+          "label": "Stonny’s duelling school",
+          "locator": "Toll the Hounds, Ch. 11",
+          "note": "Murillio stays at the school after class to listen to Stonny.",
+          "refs": [6],
+          "told": { "from": "toll-the-hounds/ch11" }
+        },
+        {
+          "id": "th-murillio/ch15-pauper-pits",
+          "place": "Pauper pits outside Darujhistan",
+          "label": "Pauper pits outside Darujhistan",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Murillio remembers searching the paupers’ pits for Harllo.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-murillio/ch15-duelling-school",
+          "place": "Stonny’s duelling school",
+          "label": "Stonny’s duelling school",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Murillio turns down Stonny’s offer of a share in the school.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-murillio/ch17-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Murillio hires a worn horse for the day.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch17" }
+        },
+        {
+          "id": "th-murillio/ch17-two-ox-gate",
+          "place": "Two-Ox Gate",
+          "label": "Two-Ox Gate",
+          "locator": "Toll the Hounds, Ch. 17",
+          "note": "Murillio passes beneath the arch on his way west.",
+          "refs": [9],
+          "told": { "from": "toll-the-hounds/ch17" }
+        }
+      ]
+    },
+    {
+      "name": "Baruk",
+      "entity_id": "baruk",
+      "tint": "#1e6e68",
+      "note": "Baruk talks with Crone in his study. Baruk waits with the other surviving members of the Cabal.",
+      "refs": [12, 1, 6, 8, 10, 2, 3, 14],
+      "stops": [
+        "Baruk’s estate", "Hinter’s Tower", "Darujhistan", "Darujhistan Temple of Shadow", "Baruk’s estate",
+        "Cobbled street of the duel", "Baruk’s estate"
+      ],
+      "visits": [
+        {
+          "id": "th-baruk/ch01-baruks-study",
+          "place": "Baruk’s estate",
+          "label": "Baruk’s study",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Baruk talks with Crone in his study.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-baruk/ch15-yard-outside-hinters-tower",
+          "place": "Hinter’s Tower",
+          "label": "The yard outside Hinter’s tower",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "Baruk arranges for Chillbais to watch Hinter’s tower.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-baruk/ch15-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 15",
+          "note": "On his way home Baruk wonders whether Vorcan might try to kill him again.",
+          "refs": [8],
+          "told": { "from": "toll-the-hounds/ch15" }
+        },
+        {
+          "id": "th-baruk/ch19-darujhistan-temple-of-shadow",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Darujhistan Temple of Shadow",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Baruk holds the door open against a hostile bhokaral.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        },
+        {
+          "id": "th-baruk/ch23-estate-postern",
+          "place": "Baruk’s estate",
+          "label": "Postern at Baruk’s estate",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Baruk turns away visitors at his gate.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-baruk/ch24-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Baruk stands in front of his carriage beside the warrior with the hammer.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
+        },
+        {
+          "id": "th-baruk/epilogue-baruks-ritual-chamber",
+          "place": "Baruk’s estate",
+          "label": "Ritual chamber at Baruk’s estate",
+          "locator": "Toll the Hounds, Epilogue",
+          "note": "Baruk waits with the other surviving members of the Cabal.",
+          "refs": [14],
+          "told": { "from": "toll-the-hounds/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Chillbais",
+      "entity_id": "chillbais",
+      "tint": "#4c5c6b",
+      "note": "Chillbais crashes into the mulch and hears roots reaching for him. Chillbais tumbles into the crowd and flies up over the wall.",
+      "refs": [12, 1, 5, 6, 16, 13],
+      "stops": ["Finnest House", "Simtal Estate", "Darujhistan", "Baruk’s estate", "East Gate by Worrytown"],
+      "visits": [
+        {
+          "id": "th-chillbais/ch01-wild-ground-before-the-azath",
+          "place": "Finnest House",
+          "label": "Yard of Finnest House",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Chillbais crashes into the mulch and hears roots reaching for him.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-chillbais/ch01-garden-at-simtals-estate",
+          "place": "Simtal Estate",
+          "label": "The garden at Simtal’s estate",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Chillbais launches himself over the garden.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-chillbais/ch01-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Chillbais beats his wings over the blue city.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-chillbais/ch01-iron-window",
+          "place": "Baruk’s estate",
+          "label": "Iron window in Baruk’s study",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Chillbais squeezes through the iron frame.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        },
+        {
+          "id": "th-chillbais/ch22-eastern-portal",
+          "place": "East Gate by Worrytown",
+          "label": "Eastern portal used by Traveller",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Chillbais tumbles into the crowd and flies up over the wall.",
+          "refs": [13],
+          "told": { "from": "toll-the-hounds/ch22" }
+        }
+      ]
+    },
+    {
+      "name": "Challice D’Arle",
+      "entity_id": "challice",
+      "tint": "#a8526e",
+      "note": "Challice tells Cutter she felt bound to Gorlas after he saved her in the garden. Challice returns home by carriage through the festivities.",
+      "refs": [12, 4, 5, 6, 7, 8, 9, 10, 11, 2],
+      "stops": ["Simtal Estate", "Vidikas estate"],
+      "visits": [
+        {
+          "id": "th-challice/ch13-garden-at-simtals-estate",
+          "place": "Simtal Estate",
+          "label": "The garden at Simtal’s estate",
+          "locator": "Toll the Hounds, Ch. 13",
+          "note": "Challice tells Cutter she felt bound to Gorlas after he saved her in the garden.",
+          "refs": [7],
+          "told": { "from": "toll-the-hounds/ch13" }
+        },
+        {
+          "id": "th-challice/ch01-vidikas-estate",
+          "place": "Vidikas estate",
+          "label": "Vidikas estate",
+          "locator": "Toll the Hounds, Ch. 1",
+          "note": "Challice returns home by carriage through the festivities.",
+          "refs": [12],
+          "told": { "from": "toll-the-hounds/ch01" }
+        }
+      ]
+    },
+    {
+      "name": "Iskaral Pust",
+      "entity_id": "iskaral-pust",
+      "tint": "#6b5a2e",
+      "note": "Pust scurries into the shadows on the waterfront. Pust sharpens knives on the floor.",
+      "refs": [0, 1, 5, 7, 9, 10, 2, 3],
+      "stops": ["Lowstone Pier", "Darujhistan Temple of Shadow", "Lady Envy’s estate", "Darujhistan Temple of Shadow"],
+      "visits": [
+        {
+          "id": "th-iskaral-pust/ch03-quayside",
+          "place": "Lowstone Pier",
+          "label": "Darujhistan quayside near Lowstone Pier",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Pust scurries into the shadows on the waterfront.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-iskaral-pust/ch05-darujhistan-shadow-temple-landing",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Shadow temple landing in Darujhistan",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Pust comes to the bronze doors to claim the temple.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-iskaral-pust/ch13-gates-near-hinters-tower",
+          "place": "Lady Envy’s estate",
+          "label": "The gates near Hinter’s Tower",
+          "locator": "Toll the Hounds, Ch. 13",
+          "note": "Pust hurries through the closing gates.",
+          "refs": [7],
+          "told": { "from": "toll-the-hounds/ch13" }
+        },
+        {
+          "id": "th-iskaral-pust/ch19-altar-chamber-4",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Altar chamber of Darujhistan’s Temple of Shadow",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Pust sharpens knives on the floor.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Sordiko Qualm",
+      "entity_id": "sordiko-qualm",
+      "tint": "#4a3e63",
+      "note": "The High Priestess opens the door a crack. Sordiko meets Baruk in the passage and asks him to follow.",
+      "refs": [1, 5, 7, 10, 2],
+      "stops": ["Darujhistan Temple of Shadow", "Lady Envy’s estate", "Darujhistan Temple of Shadow"],
+      "visits": [
+        {
+          "id": "th-sordiko-qualm/ch05-darujhistan-shadow-temple-landing",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Shadow temple landing in Darujhistan",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "The High Priestess opens the door a crack.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-sordiko-qualm/ch13-gates-near-hinters-tower",
+          "place": "Lady Envy’s estate",
+          "label": "The gates near Hinter’s Tower",
+          "locator": "Toll the Hounds, Ch. 13",
+          "note": "Sordiko rings and thanks Thurule for opening the gates.",
+          "refs": [7],
+          "told": { "from": "toll-the-hounds/ch13" }
+        },
+        {
+          "id": "th-sordiko-qualm/ch19-darujhistan-shadow-temple-corridor",
+          "place": "Darujhistan Temple of Shadow",
+          "label": "Corridor in the Temple of Shadow",
+          "locator": "Toll the Hounds, Ch. 19",
+          "note": "Sordiko meets Baruk in the passage and asks him to follow.",
+          "refs": [10],
+          "told": { "from": "toll-the-hounds/ch19" }
+        }
+      ]
+    },
+    {
+      "name": "Anomander Rake",
+      "entity_id": "anomander-rake",
+      "major": true,
+      "tint": "#2b2d3b",
+      "note": "Rake flies west low over the hills. Dassem’s blow drives Dragnipur into Rake’s face.",
+      "refs": [17, 18, 19, 20, 21, 22, 23, 24, 11, 2, 3],
+      "stops": [
+        "Gadrobi Hills", "Worrytown", "East Gate by Worrytown", "Higher Estates District", "Daru District",
+        "Lakefront", "Cobbled street of the duel"
+      ],
+      "visits": [
+        {
+          "id": "th-anomander-rake/ch21-gadrobi-hills",
+          "place": "Gadrobi Hills",
+          "label": "Gadrobi Hills",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Rake flies west low over the hills.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch21-worrytown",
+          "place": "Worrytown",
+          "label": "Worrytown",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Rake walks through the shanties to the barred gate.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch21-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "The doors swing open for Rake.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch21-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Rake comes down from the Estates.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch21-daru-district",
+          "place": "Daru District",
+          "label": "Daru District",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "The Son of Darkness crosses the wedge of Daru.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch21-main-avenue-beside-the-lake",
+          "place": "Lakefront",
+          "label": "Main avenue beside the lake",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Rake meets Hood on the avenue and cuts off his head.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-anomander-rake/ch23-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Dassem’s blow drives Dragnipur into Rake’s face.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Dassem Ultor",
+      "entity_id": "dassem-ultor",
+      "major": true,
+      "tint": "#2d4c70",
+      "note": "Traveller passes under the arch as Chillbais watches. Dassem confronts Rake and strikes the fatal blow.",
+      "refs": [18, 19, 20, 21, 22, 23, 25, 24, 16, 13, 2, 3],
+      "stops": ["East Gate by Worrytown", "Cobbled street of the duel"],
+      "visits": [
+        {
+          "id": "th-dassem-ultor/ch22-eastern-portal",
+          "place": "East Gate by Worrytown",
+          "label": "Eastern portal used by Traveller",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Traveller passes under the arch as Chillbais watches.",
+          "refs": [13],
+          "told": { "from": "toll-the-hounds/ch22" }
+        },
+        {
+          "id": "th-dassem-ultor/ch23-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Dassem confronts Rake and strikes the fatal blow.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Karsa Orlong",
+      "entity_id": "karsa-orlong",
+      "tint": "#7d2c1f",
+      "note": "Karsa clears a path to the gate. Karsa insists on watching the duel without intervening.",
+      "refs": [20, 21, 22, 23, 25, 24, 16, 13, 2],
+      "stops": ["East Gate by Worrytown", "Cobbled street of the duel"],
+      "visits": [
+        {
+          "id": "th-karsa-orlong/ch22-eastern-portal",
+          "place": "East Gate by Worrytown",
+          "label": "Eastern portal used by Traveller",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Karsa clears a path to the gate.",
+          "refs": [13],
+          "told": { "from": "toll-the-hounds/ch22" }
+        },
+        {
+          "id": "th-karsa-orlong/ch23-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Karsa insists on watching the duel without intervening.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Samar Dev",
+      "entity_id": "samar-dev",
+      "tint": "#2d6e5c",
+      "note": "Samar Dev hurries through the gate behind Traveller. Samar Dev watches Picker return to Blend from a table in K’rul’s Bar.",
+      "refs": [19, 20, 21, 22, 23, 25, 24, 16, 13, 2, 3],
+      "stops": ["East Gate by Worrytown", "Cobbled street of the duel", "K’rul’s Bar"],
+      "visits": [
+        {
+          "id": "th-samar-dev/ch22-eastern-portal",
+          "place": "East Gate by Worrytown",
+          "label": "Eastern portal used by Traveller",
+          "locator": "Toll the Hounds, Ch. 22",
+          "note": "Samar Dev hurries through the gate behind Traveller.",
+          "refs": [13],
+          "told": { "from": "toll-the-hounds/ch22" }
+        },
+        {
+          "id": "th-samar-dev/ch23-cobbled-street-of-the-white-hounds",
+          "place": "Cobbled street of the duel",
+          "label": "Cobbled street of the duel",
+          "locator": "Toll the Hounds, Ch. 23",
+          "note": "Samar Dev learns Traveller’s name as she watches him face Rake.",
+          "refs": [2],
+          "told": { "from": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "th-samar-dev/ch24-kruls-bar",
+          "place": "K’rul’s Bar",
+          "label": "K’rul’s Bar",
+          "locator": "Toll the Hounds, Ch. 24",
+          "note": "Samar Dev watches Picker return to Blend from a table in K’rul’s Bar.",
+          "refs": [3],
+          "told": { "from": "toll-the-hounds/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Mappo",
+      "entity_id": "mappo",
+      "tint": "#63523a",
+      "note": "Mappo startles the first watchman he meets. Mappo squeezes through the tavern door.",
+      "refs": [0, 1, 4, 7, 23, 25, 24, 16, 3],
+      "stops": ["Gadrobi District", "Temple of Burn in Darujhistan", "Lakefront", "Quip’s Bar"],
+      "visits": [
+        {
+          "id": "th-mappo/ch05-gadrobi-district",
+          "place": "Gadrobi District",
+          "label": "Gadrobi District",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Mappo startles the first watchman he meets.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-mappo/ch05-temple-landing-2",
+          "place": "Temple of Burn in Darujhistan",
+          "label": "Temple landing at Burn’s shrine",
+          "locator": "Toll the Hounds, Ch. 5",
+          "note": "Mappo splashes across a flooded landing.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch05" }
+        },
+        {
+          "id": "th-mappo/ch07-lakefront",
+          "place": "Lakefront",
+          "label": "Lakefront",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Mappo retraces his steps along Second Tier Wall.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch07" }
+        },
+        {
+          "id": "th-mappo/ch07-quips-taproom",
+          "place": "Quip’s Bar",
+          "label": "Taproom of Quip’s Bar",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Mappo squeezes through the tavern door.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch07" }
+        }
+      ]
+    },
+    {
+      "name": "Gruntle",
+      "entity_id": "gruntle",
+      "tint": "#8a4b24",
+      "note": "Gruntle leads the remains of the caravan into the crowded quarter. Gruntle visits Stonny while she watches her new pupils.",
+      "refs": [0, 1, 4, 7, 23, 25, 24, 16, 3],
+      "stops": [
+        "Worrytown", "East Gate by Worrytown", "Despot’s Barbican", "Estates Gate", "Darujhistan",
+        "Stonny’s duelling school"
+      ],
+      "visits": [
+        {
+          "id": "th-gruntle/ch03-south-worrytown",
+          "place": "Worrytown",
+          "label": "South Worrytown",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Gruntle leads the remains of the caravan into the crowded quarter.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-gruntle/ch03-gate-by-worrytown",
+          "place": "East Gate by Worrytown",
+          "label": "East Gate by Worrytown",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "The gate watcher recognizes Gruntle beneath the arch.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-gruntle/ch03-despots-barbican",
+          "place": "Despot’s Barbican",
+          "label": "Despot’s Barbican",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Gruntle passes the barbican on the way to Sirik.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-gruntle/ch03-estates-gate",
+          "place": "Estates Gate",
+          "label": "Estates Gate",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "Gruntle takes the gate south of the park into Lakefront.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-gruntle/ch03-darujhistan",
+          "place": "Darujhistan",
+          "label": "Darujhistan",
+          "locator": "Toll the Hounds, Ch. 3",
+          "note": "The tattooed guard sits over spiced wine and winces at a child’s laughter.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch03" }
+        },
+        {
+          "id": "th-gruntle/ch07-sword-practice-courtyard",
+          "place": "Stonny’s duelling school",
+          "label": "Practice courtyard at the duelling school",
+          "locator": "Toll the Hounds, Ch. 7",
+          "note": "Gruntle visits Stonny while she watches her new pupils.",
+          "refs": [4],
+          "told": { "from": "toll-the-hounds/ch07" }
+        }
+      ]
+    },
+    {
+      "name": "Hood",
+      "entity_id": "lord-of-death",
+      "tint": "#3d4a54",
+      "note": "The god walks east out of the district where he took form. Hood walks up to Rake and loses his head to Dragnipur.",
+      "refs": [1, 11, 13, 3],
+      "stops": ["Gadrobi District", "Lakefront", "Higher Estates District", "Lakefront"],
+      "visits": [
+        {
+          "id": "th-lord-of-death/ch21-gadrobi-district",
+          "place": "Gadrobi District",
+          "label": "Gadrobi District",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "The god walks east out of the district where he took form.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-lord-of-death/ch21-lakefront",
+          "place": "Lakefront",
+          "label": "Lakefront",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Hood crosses Lakefront on his way to the Estates.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-lord-of-death/ch21-estate-district-of-darujhistan",
+          "place": "Higher Estates District",
+          "label": "Higher Estates District",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Hood climbs into the Estates to meet Rake.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        },
+        {
+          "id": "th-lord-of-death/ch21-main-avenue-beside-the-lake",
+          "place": "Lakefront",
+          "label": "Main avenue beside the lake",
+          "locator": "Toll the Hounds, Ch. 21",
+          "note": "Hood walks up to Rake and loses his head to Dragnipur.",
+          "refs": [11],
+          "told": { "from": "toll-the-hounds/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Phoenix Inn regulars",
+      "entity_id": "phoenix-inn-regulars",
+      "tint": "#9c3224",
+      "note": "Kruppe, Cutter, Murillio, and Rallick reconvene at the Phoenix Inn as grief, duels, and convergence sweep Darujhistan.",
+      "refs": [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 2, 3, 15, 12, 14],
+      "stops": ["Finnest House", "Phoenix Inn", "Stonny’s duelling school", "Baruk’s estate", "Cobbled street of the duel"],
+      "members": ["Crokus Younghand", "Kruppe", "Murillio", "Rallick Nom"]
+    },
+    {
+      "name": "Bridgeburners at K’rul’s Bar",
+      "entity_id": "bridgeburners",
+      "tint": "#225c6e",
+      "note": "Retired Bridgeburners Picker, Antsy, and Blend run K’rul’s Bar while intervening at the Warden Barracks, gaol, and cobbled duel street.",
+      "refs": [12, 1, 4, 6, 7, 8, 10, 2, 3, 13, 11, 0, 5, 9],
+      "stops": [
+        "K’rul’s Bar", "Simtal Estate", "Finnest House", "Warden Barracks", "The gaol holding Antsy",
+        "Cobbled street of the duel"
+      ],
+      "members": ["Antsy", "Picker", "Blend", "Barathol"]
+    },
+    {
+      "name": "Cabal of Alchemists",
+      "entity_id": "torrud-cabal",
+      "tint": "#1e665c",
+      "note": "Baruk and his demon messenger Chillbais keep watch from Baruk’s estate over Finnest House, Hinter’s Tower, and the East Gate.",
+      "refs": [12, 1, 6, 8, 10, 2, 3, 14, 5, 16, 13],
+      "stops": [
+        "Baruk’s estate", "Finnest House", "Hinter’s Tower", "Darujhistan Temple of Shadow",
+        "East Gate by Worrytown"
+      ],
+      "members": ["Baruk", "Chillbais"]
     }
-  ]
+  ],
+  "series": "Malazan Book of the Fallen"
 }

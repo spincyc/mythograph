@@ -1,39 +1,101 @@
 {
   "title": "Fall of Light",
+  "unit": "book",
   "series": "The Kharkanas Trilogy",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
-  "sources": ["Steven Erikson, Fall of Light (Tor), Ch. 10 & 26"],
+  "limits": "Follows the Tiste civil war in Kurald Galain during the remote Elder era.",
+  "sources": [
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 2",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 22",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 24",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 26"
+  ],
   "routes": [
     {
-      "name": "Fall of Light · Arc",
-      "time": "Tiste civil war",
-      "stops": ["March on Kharkanas", "Valley of Tarns", "Renarr kills Urusander"],
-      "refs": [0],
-      "note": "Urusander’s Legion fights at the Valley of Tarns; Mother Dark names him Father Light before Renarr strikes.",
+      "name": "Fall of Light",
+      "major": true,
+      "tint": "#6b4c7a",
+      "time": "Elder Age · Tiste civil war",
+      "note": "Anomander assumes the name Rake, Ardata seals draconic bindings with K’rul, and the Tiste schism ends in bloodshed at Tarns.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Anomander accepts the name Rake",
+        "Endest shows the wounds through which Mother Dark watches",
+        "Ardata agrees to bind the dragons to the gates",
+        "Anomander takes command despite Mother Dark’s ban",
+        "Renarr kills Urusander"
+      ],
       "visits": [
         {
-          "id": "fall-of-light-arc/mal-legion",
-          "place": "March on Kharkanas",
-          "label": "Winter of civil war",
+          "id": "fall-of-light/anomander-rake",
+          "place": "Anomander accepts the name Rake",
+          "label": "Early march · Brood’s counsel",
+          "locator": "Fall of Light, Ch. 2",
+          "note": "Turning aside Caladan Brood’s plea for peaceful restraint, Anomander embraces the burden of strength bound to his new surname.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "fall-of-light/ch02"
+          }
+        },
+        {
+          "id": "fall-of-light/endest-stigmata",
+          "place": "Endest shows the wounds through which Mother Dark watches",
+          "label": "Kharkanas · Silent watch",
           "locator": "Fall of Light, Ch. 10",
-          "note": "Through deepening snows east of Dorssan Ryl, Vatha Urusander’s radicalized veterans advance on the capital as Denier refugees flee into Youth Forest.",
-          "refs": [0]
+          "note": "Kneeling before Priest Endest’s bleeding palms, Silchas learns that Mother Dark looks out upon her fractured children without speaking.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "fall-of-light/ch10"
+          }
         },
         {
-          "id": "fall-of-light-arc/mal-fall-light",
-          "place": "Valley of Tarns",
-          "label": "End of Fall of Light",
-          "locator": "Fall of Light, Ch. 26",
-          "note": "In the tarn-dotted basin where his Legion first mustered, Father Light overwhelms the Houseblades and convict-filled Hust while Draconus disappears.",
-          "refs": [0]
+          "id": "fall-of-light/ardata-bargain",
+          "place": "Ardata agrees to bind the dragons to the gates",
+          "label": "Second Temple · Pact",
+          "locator": "Fall of Light, Ch. 22",
+          "note": "Promised passage to her lost beloved T’riss, Ardata consents to forge bindings for the draconic gate-wardens and restore Korabas.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "fall-of-light/ch22"
+          }
         },
         {
-          "id": "fall-of-light-arc/mal-urusander-slain",
+          "id": "fall-of-light/anomander-command",
+          "place": "Anomander takes command despite Mother Dark’s ban",
+          "label": "Eve of Tarns · Defiance",
+          "locator": "Fall of Light, Ch. 24",
+          "note": "Overruling Mother Dark’s prohibition, Anomander resolves to unsheathe his blade while Silchas marshals the Purake Houseblades.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "fall-of-light/ch24"
+          }
+        },
+        {
+          "id": "fall-of-light/urusander-slain",
           "place": "Renarr kills Urusander",
-          "label": "After elevation · Ch. 26",
+          "label": "Climax · Urusander’s end",
           "locator": "Fall of Light, Ch. 26",
-          "note": "Minutes after Mother Dark forces Hunn Raal to surrender the sceptre during their hollow Citadel marriage, adopted daughter Renarr drives a knife beneath Urusander’s shoulder blade.",
-          "refs": [0]
+          "note": "Promising an accounting of her own, Renarr sinks her blade into Urusander’s back; he collapses against the window smiling.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "fall-of-light/ch26"
+          }
         }
       ]
     }

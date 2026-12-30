@@ -1,654 +1,509 @@
 {
   "title": "The Bonehunters",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, The Bonehunters (Tor), Prologue & Ch. 1–8", "Steven Erikson, The Bonehunters (Tor), Ch. 9–16",
-    "Steven Erikson, The Bonehunters (Tor), Ch. 17–24"
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 17"
   ],
   "routes": [
     {
-      "name": "Tavore Paran",
-      "stops": [
-        "Raraku", "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Mock’s Hold",
-        "Malaz City", "Malaz Harbour"
-      ],
-      "note": "After the pursuit west she orders the assault on Y’Ghatan. Nok takes the army off the plague coast. At Mock’s Hold she refuses to surrender the Wickans and the Khundryl.",
-      "refs": [0, 1, 2],
+      "name": "Tavore",
+      "major": true,
+      "tint": "#7e3c6b",
+      "entity_id": "tavore",
       "time": "1164–1165 BS",
+      "note": "Kalam dates Fiddler’s march with Tavore from Aren. She suspects they are under observation after the attack below the stairs.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Aren", "Y’Ghatan", "Malaz City", "Mock’s Hold", "Malaz City"],
       "visits": [
         {
-          "id": "fallen-06-tavore-paran/raraku",
-          "place": "Raraku",
-          "label": "Raraku",
-          "locator": "The Bonehunters, Ch. 1",
-          "note": "Fifty-eight days after Sha’ik’s fall, the Fourteenth Army breaks camp beside the newborn Raraku Sea to hunt Leoman’s remnants west.",
-          "refs": [0]
+          "id": "fallen-06-tavore/s1-aren",
+          "place": "Aren",
+          "label": "Aren",
+          "locator": "The Bonehunters, Ch. 2",
+          "note": "Kalam dates Fiddler’s march with Tavore from Aren.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch02" }
         },
         {
-          "id": "fallen-06-tavore-paran/y-ghatan",
+          "id": "fallen-06-tavore/s2-yghatan",
           "place": "Y’Ghatan",
-          "label": "Y’Ghatan",
+          "label": "The Malazan camp outside Y’Ghatan",
           "locator": "The Bonehunters, Ch. 7",
-          "note": "Leoman ignites olive-oil cisterns across Y’Ghatan; emerging from the ashes and Bottle’s tunnels, the survivors rename themselves the Bonehunters.",
-          "refs": [0]
+          "note": "She leaves the twins to go for a walk.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch07" }
         },
         {
-          "id": "fallen-06-tavore-paran/kokakal-sea",
-          "place": "Kokakal Sea",
-          "label": "Kokakal Sea",
-          "locator": "The Bonehunters, Ch. 13",
-          "note": "Admiral Nok’s transports lift the plague-hunted Bonehunters off Seven Cities’ northern coast into the choppy waters of the Kokakal Sea.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-06-tavore-paran/sepik",
-          "place": "Sepik",
-          "label": "Sepik",
-          "locator": "The Bonehunters, Ch. 16–17",
-          "note": "Anchoring off plague-ravaged Sepik Island, Tavore’s fleet rescues Heboric’s companions while jade meteors streak across the night sky.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-06-tavore-paran/catal-sea",
-          "place": "Catal Sea",
-          "label": "Catal Sea",
-          "locator": "The Bonehunters, Ch. 19–20",
-          "note": "Navigating past the Catal Sea under Empress Laseen’s summons, the Adjunct drills her veterans for an uncertain reception at home.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-06-tavore-paran/dryjhna-ocean",
-          "place": "Dryjhna Ocean",
-          "label": "Dryjhna Ocean",
-          "locator": "The Bonehunters, Ch. 21",
-          "note": "Sailing south across the wide Dryjhna Ocean toward Quon Tali, the transports outrun Tiste Edur raiders hunting the Imperial fleet.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-06-tavore-paran/malaz-harbour",
-          "place": "Malaz Harbour",
-          "label": "Malaz Harbour",
-          "locator": "The Bonehunters, Ch. 22",
-          "note": "Entering Malaz Harbour at dusk, Tavore leaves her army aboard the ships and walks ashore with T’amber and Kalam to face Empress Laseen.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-06-tavore-paran/mock-s-hold",
-          "place": "Mock’s Hold",
-          "label": "Mock’s Hold",
-          "locator": "The Bonehunters, Ch. 23",
-          "note": "Inside Mock’s Hold, Tavore rejects Mallick Rel’s demand to sacrifice the Wickans and breaks openly with the Malazan throne.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-06-tavore-paran/malaz-city",
+          "id": "fallen-06-tavore/s3-malaz-city",
           "place": "Malaz City",
-          "label": "Malaz City",
-          "locator": "The Bonehunters, Ch. 23",
-          "note": "Fighting down Malaz City’s mob-filled lanes through Claw ambushes, Kalam and T’amber carve a bloody path back toward the waterfront.",
-          "refs": [2]
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Two escorts take the party through the crowd.",
+          "refs": [2],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "fallen-06-tavore-paran/malaz-harbour-2",
-          "place": "Malaz Harbour",
-          "label": "Malaz Harbour",
-          "locator": "The Bonehunters, Ch. 23–24",
-          "note": "Carrying dying T’amber to the piers, Tavore sails out of Malaz Harbour with the outlawed Bonehunters bound for distant Lether.",
-          "refs": [2]
+          "id": "fallen-06-tavore/s4-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The antechamber of the tribunal",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She watches the Red Blade commander send two soldiers away.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fallen-06-tavore/s5-malaz-city",
+          "place": "Malaz City",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She suspects they are under observation after the attack below the stairs.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
         }
       ]
     },
     {
-      "name": "Keneb",
-      "stops": ["Raraku", "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "He delays the march for the missing marines, then helps hold the fleet together when the empress summons Tavore.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "T’amber",
-      "stops": [
-        "Raraku", "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Mock’s Hold",
-        "Malaz City"
-      ],
-      "note": "The Adjunct’s companion stays beside her through the audience at Mock’s Hold and falls during the retreat to the ships.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
       "name": "Fiddler",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Malaz City",
-        "Malaz Harbour"
-      ],
-      "note": "Corabb helps him through the buried city. In Malaz City the sergeant returns to the Mouse Quarter and plays for Braven Tooth.",
-      "refs": [0, 1, 2],
+      "tint": "#a8661d",
+      "entity_id": "fiddler",
       "time": "1164–1165 BS",
-      "aliases": ["Strings"]
-    },
-    {
-      "name": "Bottle",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Malaz City",
-        "Malaz Harbour"
-      ],
-      "note": "His link to a rat gives the trapped soldiers a way out. At sea he helps Quick Ben. In port he follows Agayla’s directions to find Withal.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Gesler",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Malaz City",
-        "Malaz Harbour"
-      ],
-      "note": "He emerges with the trapped marines and resumes duty on the Silanda. He goes ashore with Fiddler in Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Lostara Yil",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Mock’s Hold",
-        "Malaz City", "Malaz Harbour"
-      ],
-      "note": "She secures the docks with the Red Blades and kills Baralta after the audience. She finds Pearl before returning to the fleet with Cartheron.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Sinn",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz City"],
-      "note": "She holds back the flames at the breach and later helps recover the missing soldiers. The fleet marks her onward journey.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Faradan Sort",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz City"],
-      "note": "She goes back to find her marines before taking ship with the reunited army.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Tene Baralta",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Mock’s Hold"],
-      "note": "Burned during the assault, the Red Blades commander later sits with the empress at Mock’s Hold.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Corabb Bhilan Thenu’alas",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "He refuses to leave with Leoman. His escape through the buried streets beside Fiddler brings him into the army he was fighting.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Hellian",
-      "stops": [
-        "Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean",
-        "Malaz Harbour", "Malaz City", "Malaz Harbour"
-      ],
-      "note": "Sent from Kartool to the Fourteenth, she crawls out under Y’Ghatan. The hunt for Banaschar ends in a Malaz City tavern.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Stormy",
-      "stops": ["Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Malaz City", "Malaz Harbour"],
-      "note": "His detour with Quick Ben is through the Imperial Warren. On shore leave he returns a stone sword to Legana Breed.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Kalam Mekhar",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Mock’s Hold",
-        "Malaz City", "Deadhouse"
-      ],
-      "note": "After scouting the siege approaches he sails with Tavore, escorts her to Mock’s Hold and ends the night inside the Deadhouse.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Quick Ben",
-      "stops": [
-        "Y’Ghatan", "G’danisban", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour",
-        "Quon Tali"
-      ],
-      "note": "From the siege approaches he investigates the Imperial Warren. A rescue at Poliel’s temple interrupts the campaign. Shadowthrone later sends him from the fleet to the First Throne.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Apsalar",
-      "stops": [
-        "Ehrlitan", "Otataral Sea", "Kansu", "G’danisban", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean",
-        "Malaz Harbour", "Malaz City"
-      ],
-      "note": "She visits Urko on the coast, lands at Kansu with Paran and reaches Poliel’s temple. In Malaz City her last encounter with Pearl ends her service to Cotillion.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Ganoes Paran",
-      "stops": ["Darujhistan", "Kansu", "G’danisban", "Aren"],
-      "note": "He travels by magical passages and ship. At G’danisban he confronts Poliel and inherits the Host. He turns back short of Hanar Ara to march on Aren.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Leoman",
-      "stops": ["Raraku", "Y’Ghatan"],
-      "note": "He leads the remnant of the rebellion west, takes control at the gate and escapes the burning city through the intervention of the Queen of Dreams.",
-      "refs": [2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Pearl",
+      "note": "Beyond the wrecked palace Strings directs the survivors toward a temple. Fiddler follows the T’lan Imass with the crossbows distributed.",
+      "refs": [1, 3],
       "stops": ["Y’Ghatan", "Malaz City"],
-      "note": "Believing Lostara lost, he abandons the campaign. His next assignment takes him to the imperial court.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Cuttle",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Cuttle escapes beneath Y’Ghatan and returns with the army to the main jetty at Malaz City, defending it from the crowd in ch. 23.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Koryk",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Koryk escapes beneath Y’Ghatan and returns with the army to the main jetty at Malaz City, defending it from the crowd in ch. 23.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Smiles",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Smiles escapes beneath Y’Ghatan and returns with the army to the main jetty at Malaz City, defending it from the crowd in ch. 23.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Tarr",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "He makes it out beneath the city and helps hold back the crowd at the Malaz jetty.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Deadsmell",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "The healer survives the tunnels. He tends Shortnose when the crowd breaks against the marines at the waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Galt",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Galt survives the buried city and steps into the gap after Shortnose falls on the jetty.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Lobe",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Lobe survives the buried city and steps into the gap after Shortnose falls on the jetty.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Brethless",
-      "stops": ["Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan"],
-      "note": "Brethless transfers with Hellian from the Kartool guard via Malaz City, Nap and Unta. The squad survives the tunnels in ch. 7.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Touchy",
-      "stops": ["Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan"],
-      "note": "Touchy transfers with Hellian from the Kartool guard via Malaz City, Nap and Unta. The squad survives the tunnels in ch. 7.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Urb",
-      "stops": ["Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan"],
-      "note": "Urb transfers with Hellian from the Kartool guard via Malaz City, Nap and Unta. The squad survives the tunnels in ch. 7.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Hellian’s squad",
-      "stops": ["Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan"],
-      "note": "Transferred after the Kartool investigation, the four reach the Fourteenth on the road to Y’Ghatan and escape the burning city through the ruins.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS",
-      "members": ["Hellian", "Brethless", "Touchy", "Urb"]
-    },
-    {
-      "name": "Banaschar",
-      "stops": ["Malaz Isle", "Kartool", "Malaz City", "Malaz Harbour"],
-      "note": "He discovers the dead priests at Kartool. In Malaz City he looks for Tayschrenn and encounters Hellian again.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Withal",
-      "stops": ["Malaz City", "Malaz Harbour"],
-      "note": "Bottle finds the swordsmith known as Foreigner in the port and brings him to the departing army.",
-      "refs": [1],
-      "time": "1165 BS",
-      "aliases": ["Foreigner"]
-    },
-    {
-      "name": "Sandalath Drukorlat",
-      "stops": ["Malaz City", "Malaz Harbour"],
-      "note": "She joins Withal on Tavore’s ships with the survivors of Drift Avalii.",
-      "refs": [2],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Shadowthrone",
-      "stops": ["Malaz City", "Deadhouse", "Quon Tali"],
-      "note": "He arranges sanctuary for Kalam in the Deadhouse, then appears at the First Throne to help the injured.",
-      "refs": [0],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Nok",
-      "stops": ["Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "He takes the Fourteenth aboard and brings it back to imperial waters. He stays loyal to the empire when Tavore leaves.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Nil",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Nil returns with the Wickans. The request for passage home comes after the crisis at Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Nether",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Nether returns with the Wickans. The request for passage home comes after the crisis at Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Temul",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Temul returns with the Wickans. The request for passage home comes after the crisis at Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Karsa Orlong",
-      "stops": ["Ugarat", "Jhag Odhan", "Anibar forest", "Olphara Peninsula"],
-      "note": "He brings Samar to Ugarat, crosses the grassland and answers Boatfinder’s appeal. He accepts the Edur challenge and leaves by sea.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Samar Dev",
-      "stops": ["Ugarat", "Jhag Odhan", "Anibar forest", "Olphara Peninsula"],
-      "note": "After Karsa rescues her she goes west with him. The peninsula marks their encounter with the raiders before the voyage to Lether.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Boatfinder",
-      "stops": ["Anibar forest", "Olphara Peninsula"],
-      "note": "The Anibar guide brings the two travellers to the peninsula where the coastal raids are taking place.",
-      "refs": [1],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Icarium",
-      "stops": ["Raraku", "Olphara Peninsula", "Drift Avalii", "Quon Tali"],
-      "note": "Separated from Mappo after leaving the new sea, he follows Veed to the Edur. After Drift Avalii he reaches the First Throne by a gate in ch. 24.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Taralack Veed",
-      "stops": ["Olphara Peninsula", "Drift Avalii", "Quon Tali"],
-      "note": "He leads Icarium up the Kokakal shore and accompanies him on the expedition against the First Throne.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Crokus Younghand",
-      "stops": ["Raraku", "Sialk Odhan", "Otataral Sea"],
-      "note": "Travelling as Cutter, he survives an ambush near Barathol’s village and sails on Sanal’s Grief. Spite rescues him short of Otataral Island.",
-      "refs": [1],
-      "time": "1164–1165 BS",
-      "aliases": ["Cutter"]
-    },
-    {
-      "name": "Scillara",
-      "stops": ["Raraku", "Sialk Odhan", "Otataral Sea"],
-      "note": "She crosses the odhan, gives birth in the smith’s village and boards the carrack to carry Heboric home.",
-      "refs": [2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Heboric Light Touch",
-      "stops": ["Raraku", "Sialk Odhan", "Otataral Sea"],
-      "note": "The ambush ends his life on land. His companions take his remains out to sea, where he intervenes in the fall of the jade statues.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Greyfrog",
-      "stops": ["Raraku", "Sialk Odhan"],
-      "note": "The demon guards the travellers on the odhan. The ambush and his reunion with L’oric are near an unnamed village.",
-      "refs": [1],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Felisin Younger",
-      "stops": ["Raraku", "Sialk Odhan", "Hanar Ara"],
-      "note": "The Unbound take her from the road to the buried city, where pilgrims gather around a new Sha’ik.",
-      "refs": [2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Mappo Runt",
-      "stops": ["Raraku", "Otataral Sea"],
-      "note": "Starting by the new sea, he loses Icarium in an ambush. The next secure marine position is Spite’s rescue of Cutter’s party.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Fourteenth Army",
-      "stops": ["Raraku", "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "The pursuit of Leoman gives way to evacuation. The Perish open a passage from the western seas to Quon Tali before the final diversion to Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS",
-      "members": [
-        "Tavore Paran", "T’amber", "Keneb", "Fiddler", "Gesler", "Stormy", "Bottle", "Hellian", "Lostara Yil",
-        "Kalam Mekhar", "Quick Ben", "Sinn", "Faradan Sort", "Corabb Bhilan Thenu’alas"
+      "visits": [
+        {
+          "id": "fallen-06-fiddler/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The palace at Y’Ghatan",
+          "locator": "The Bonehunters, Ch. 7",
+          "note": "Beyond the wrecked palace Strings directs the survivors toward a temple.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch07" }
+        },
+        {
+          "id": "fallen-06-fiddler/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Street parallel to Malaz harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler follows the T’lan Imass with the crossbows distributed.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
       ]
     },
     {
-      "name": "Perish Grey Helms",
-      "stops": ["Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Their warships join the fleet and the priests provide a shortcut through a warren.",
-      "refs": [2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Run’Thurvian",
-      "stops": ["Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "The Destriant advises Tavore about the hazards of sailing around the continent.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Delegation to Mock’s Hold",
-      "stops": ["Malaz Harbour", "Mock’s Hold", "Malaz City"],
-      "note": "The three go from the waterfront to the empress. Only Tavore makes it back aboard that night.",
-      "refs": [1],
-      "time": "1165 BS",
-      "members": ["Tavore Paran", "T’amber", "Kalam Mekhar"]
-    },
-    {
-      "name": "Wickan contingent",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "They remain aboard under quarantine colours during the confrontation at the docks.",
-      "refs": [0, 1, 2],
+      "name": "Bottle",
+      "tint": "#335886",
+      "entity_id": "bottle",
       "time": "1164–1165 BS",
-      "members": ["Nil", "Nether", "Temul"]
+      "note": "Bottle sees the ambush close on Borduke and warns Koryk of the cusser. Unable to cross the concourse he finds a ship with Crust.",
+      "refs": [1, 4, 3],
+      "stops": ["Y’Ghatan", "Olphara Peninsula", "Malaz City", "Quon Tali"],
+      "visits": [
+        {
+          "id": "fallen-06-bottle/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "Ambush street at Y’Ghatan",
+          "locator": "The Bonehunters, Ch. 7",
+          "note": "Bottle sees the ambush close on Borduke and warns Koryk of the cusser.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch07" }
+        },
+        {
+          "id": "fallen-06-bottle/s2-olphara-peninsula",
+          "place": "Olphara Peninsula",
+          "label": "The seas north of Olphara",
+          "locator": "The Bonehunters, Ch. 19",
+          "note": "He paces the deck north of the peninsula.",
+          "refs": [4],
+          "told": { "from": "the-bonehunters/ch19" }
+        },
+        {
+          "id": "fallen-06-bottle/s3-malaz-city",
+          "place": "Malaz City",
+          "label": "Agayla’s doorway",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Bottle reaches Agayla’s door through the fighting.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fallen-06-bottle/s4-quon-tali",
+          "place": "Quon Tali",
+          "label": "Passenger craft carrying Grub",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Unable to cross the concourse he finds a ship with Crust.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
     },
     {
-      "name": "Anibar expedition",
-      "stops": ["Anibar forest", "Olphara Peninsula"],
-      "note": "Boatfinder meets the travellers in the northern forest and leads them toward the raiders on the peninsula.",
-      "refs": [0],
+      "name": "Ganoes Paran",
+      "tint": "#2f704e",
+      "entity_id": "ganoes-paran",
       "time": "1164–1165 BS",
-      "members": ["Karsa Orlong", "Samar Dev", "Boatfinder"]
+      "note": "Before this voyage Paran received an unexpected breakfast guest in Darujhistan. He turns the Host onto the road to Aren.",
+      "refs": [5, 6, 7, 8],
+      "stops": ["Darujhistan", "Raraku", "G’danisban", "Raraku", "G’danisban", "Aren"],
+      "visits": [
+        {
+          "id": "fallen-06-ganoes-paran/s1-darujhistan",
+          "place": "Darujhistan",
+          "label": "Finnest House",
+          "locator": "The Bonehunters, Ch. 8",
+          "note": "Before this voyage Paran received an unexpected breakfast guest in Darujhistan.",
+          "refs": [5],
+          "told": { "from": "the-bonehunters/ch08" }
+        },
+        {
+          "id": "fallen-06-ganoes-paran/s2-raraku",
+          "place": "Raraku",
+          "label": "Shore at Paran’s camp",
+          "locator": "The Bonehunters, Ch. 8",
+          "note": "He backs away from the rising dead, then forces himself forward.",
+          "refs": [5],
+          "told": { "from": "the-bonehunters/ch08" }
+        },
+        {
+          "id": "fallen-06-ganoes-paran/s3-gdanisban",
+          "place": "G’danisban",
+          "label": "Desert valley on the way to",
+          "locator": "The Bonehunters, Ch. 13",
+          "note": "In the desert valley he takes his leave of Ganath.",
+          "refs": [6],
+          "told": { "from": "the-bonehunters/ch13" }
+        },
+        {
+          "id": "fallen-06-ganoes-paran/s4-raraku",
+          "place": "Raraku",
+          "label": "Flooded gap on the Raraku road",
+          "locator": "The Bonehunters, Ch. 13",
+          "note": "Soldiers flank him in the flooded gap.",
+          "refs": [6],
+          "told": { "from": "the-bonehunters/ch13" }
+        },
+        {
+          "id": "fallen-06-ganoes-paran/s5-gdanisban",
+          "place": "G’danisban",
+          "label": "Dujek’s command tent near G’danisban",
+          "locator": "The Bonehunters, Ch. 15",
+          "note": "Paran approaches Sweetcreek and Hurlochel outside the command tent.",
+          "refs": [7],
+          "told": { "from": "the-bonehunters/ch15" }
+        },
+        {
+          "id": "fallen-06-ganoes-paran/s6-aren",
+          "place": "Aren",
+          "label": "The road for Aren",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "He turns the Host onto the road to Aren.",
+          "refs": [8],
+          "told": { "from": "the-bonehunters/ch21" }
+        }
+      ]
     },
     {
-      "name": "Refugees from Raraku",
-      "stops": ["Raraku", "Sialk Odhan"],
-      "note": "The party sets out toward Otataral Island before an ambush splits it apart.",
-      "refs": [1],
+      "name": "Kalam",
+      "tint": "#6e4585",
+      "entity_id": "kalam",
       "time": "1164–1165 BS",
-      "members": ["Crokus Younghand", "Scillara", "Heboric Light Touch", "Greyfrog", "Felisin Younger"]
+      "note": "Kalam recognizes Y’Ghatan beyond the deserted camp. Shadowthrone leaves the assassin at the door.",
+      "refs": [9, 2, 3],
+      "stops": ["Y’Ghatan", "Malaz City", "Mock’s Hold", "Malaz City", "Deadhouse"],
+      "visits": [
+        {
+          "id": "fallen-06-kalam/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The Malazan camp outside Y’Ghatan",
+          "locator": "The Bonehunters, Ch. 10",
+          "note": "Kalam recognizes Y’Ghatan beyond the deserted camp.",
+          "refs": [9],
+          "told": { "from": "the-bonehunters/ch10" }
+        },
+        {
+          "id": "fallen-06-kalam/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He marches under escort toward the watch line.",
+          "refs": [2],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "fallen-06-kalam/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The antechamber of the tribunal",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "A Claw leads the party upstairs to the antechamber.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fallen-06-kalam/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Alley to the wall of Raven",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam lets Tavore pass in the street before following T’amber’s detour into the alley on the left.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fallen-06-kalam/s5-deadhouse",
+          "place": "Deadhouse",
+          "label": "Front threshold of the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Shadowthrone leaves the assassin at the door.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
     },
     {
-      "name": "Ahlrada Ahn",
-      "stops": ["Drift Avalii", "Quon Tali"],
-      "note": "He persuades the warlock to pursue the First Throne after the deception on Drift Avalii.",
-      "refs": [2],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Sathbaro Rangar",
-      "stops": ["Drift Avalii", "Quon Tali"],
-      "note": "He takes the expedition through a gate from the island campaign to the First Throne and dies in the assault.",
-      "refs": [0],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Edur throne expedition",
-      "stops": ["Drift Avalii", "Quon Tali"],
-      "note": "Deceived by Shadowthrone on the moving island, the Edur change their objective. The new route passes through Chaos.",
-      "refs": [1],
-      "time": "1165 BS",
-      "members": ["Ahlrada Ahn", "Sathbaro Rangar", "Icarium", "Taralack Veed"]
-    },
-    {
-      "name": "Onearm’s Host",
-      "stops": ["G’danisban", "Aren"],
-      "note": "The plague takes Dujek. Paran leads the survivors toward Hanar Ara, then turns for Aren after receiving Mathok’s surrender.",
-      "refs": [2],
+      "name": "Apsalar",
+      "tint": "#994c2c",
+      "entity_id": "sorry",
       "time": "1164–1165 BS",
-      "members": ["Ganoes Paran", "Mathok"]
+      "note": "Apsalar approaches Ehrlitan on foot through blowing dust. She gives Kalam’s knives to Shadowthrone near the bridge.",
+      "refs": [10, 9, 7, 3],
+      "stops": ["Ehrlitan", "Y’Ghatan", "G’danisban", "Malaz City"],
+      "visits": [
+        {
+          "id": "fallen-06-sorry/s1-ehrlitan",
+          "place": "Ehrlitan",
+          "label": "Scrub road to Ehrlitan",
+          "locator": "The Bonehunters, Ch. 1",
+          "note": "Apsalar approaches Ehrlitan on foot through blowing dust.",
+          "refs": [10],
+          "told": { "from": "the-bonehunters/ch01" }
+        },
+        {
+          "id": "fallen-06-sorry/s2-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The road around Y’Ghatan",
+          "locator": "The Bonehunters, Ch. 10",
+          "note": "She rides the road around Y’Ghatan with three men on foot.",
+          "refs": [9],
+          "told": { "from": "the-bonehunters/ch10" }
+        },
+        {
+          "id": "fallen-06-sorry/s3-gdanisban",
+          "place": "G’danisban",
+          "label": "Temple hallway in G’danisban",
+          "locator": "The Bonehunters, Ch. 15",
+          "note": "Apsalar cuts into the attacking beast in the temple.",
+          "refs": [7],
+          "told": { "from": "the-bonehunters/ch15" }
+        },
+        {
+          "id": "fallen-06-sorry/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Bridge to the Mouse near Apsalar",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She gives Kalam’s knives to Shadowthrone near the bridge.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
     },
     {
-      "name": "Mathok",
-      "stops": ["Hanar Ara", "Aren"],
-      "note": "After bringing the sacred book to Felisin he surrenders on the road to her city. The second mark follows his new command toward Aren.",
-      "refs": [0],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Red Blades",
-      "stops": ["Malaz Harbour", "Mock’s Hold"],
-      "note": "The detachment takes the jetty before its commander attends the empress at Mock’s Hold.",
-      "refs": [1],
-      "time": "1165 BS",
-      "members": ["Tene Baralta", "Lostara Yil"]
-    },
-    {
-      "name": "Cartheron Crust",
-      "stops": ["Malaz City", "Malaz Harbour"],
-      "note": "He ferries the last passengers to the flagship and takes the Wickans aboard for the journey home.",
-      "refs": [2],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Grub",
-      "stops": [
-        "Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour", "Malaz City",
-        "Malaz Harbour"
-      ],
-      "note": "He helps Keneb decide to wait for the missing marines. Later he joins Bottle on Cartheron’s boat back to the flagship.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Legana Breed",
-      "stops": ["Malaz City", "Malaz Harbour"],
-      "note": "The Imass retrieves his sword from Stormy and accompanies the veterans to the docks.",
-      "refs": [1],
-      "time": "1165 BS"
-    },
-    {
-      "name": "Shortnose",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Shortnose escapes through the tunnels and later stands in the front rank on the Malaz waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Mayfly",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Mayfly escapes through the tunnels and later stands in the front rank on the Malaz waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Uru Hela",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Uru Hela escapes through the tunnels and later stands in the front rank on the Malaz waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Flashwit",
-      "stops": ["Y’Ghatan", "Kokakal Sea", "Sepik", "Catal Sea", "Dryjhna Ocean", "Malaz Harbour"],
-      "note": "Flashwit escapes through the tunnels and later stands in the front rank on the Malaz waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1164–1165 BS"
-    },
-    {
-      "name": "Cartheron’s passengers",
-      "stops": ["Malaz City", "Malaz Harbour"],
-      "note": "The late arrivals reach the Froth Wolf just before the outlawed fleet departs.",
-      "refs": [0],
-      "time": "1165 BS",
-      "members": ["Cartheron Crust", "Bottle", "Lostara Yil", "Grub", "Withal", "Sandalath Drukorlat"]
-    },
-    {
-      "name": "Kartool city guard",
-      "stops": ["Kartool", "Malaz City", "Nap", "Unta", "Y’Ghatan"],
-      "note": "The witnesses at the temple pass through Malaz City, Nap and Unta before joining the Fourteenth.",
-      "refs": [0, 1, 2],
+      "name": "Karsa Orlong",
+      "tint": "#2d6d64",
+      "entity_id": "karsa-orlong",
       "time": "1164–1165 BS",
-      "members": ["Hellian", "Urb", "Brethless", "Touchy"]
+      "note": "The pair reach the compound gates with the guards in pursuit. He returns to the hearth without his quarry.",
+      "refs": [10, 11, 12],
+      "stops": ["Ugarat", "Jhag Odhan", "Olphara Peninsula"],
+      "visits": [
+        {
+          "id": "fallen-06-karsa-orlong/s1-ugarat",
+          "place": "Ugarat",
+          "label": "Double gates at the Inn of",
+          "locator": "The Bonehunters, Ch. 1",
+          "note": "The pair reach the compound gates with the guards in pursuit.",
+          "refs": [10],
+          "told": { "from": "the-bonehunters/ch01" }
+        },
+        {
+          "id": "fallen-06-karsa-orlong/s2-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "Western road to the Jhag Odhan",
+          "locator": "The Bonehunters, Ch. 5",
+          "note": "He welcomes the quiet of the road out.",
+          "refs": [11],
+          "told": { "from": "the-bonehunters/ch05" }
+        },
+        {
+          "id": "fallen-06-karsa-orlong/s3-olphara-peninsula",
+          "place": "Olphara Peninsula",
+          "label": "Forest hearth at the gather camp",
+          "locator": "The Bonehunters, Ch. 14",
+          "note": "He returns to the hearth without his quarry.",
+          "refs": [12],
+          "told": { "from": "the-bonehunters/ch14" }
+        }
+      ]
     },
     {
-      "name": "Seven Cities pacification",
-      "time": "1164 BS",
-      "stops": ["Yath Alban", "Y’Ghatan", "Sarpachiya", "Sarsa", "Aren"],
-      "refs": [0, 1, 2],
-      "note": "Imperial patrols sweep from Yath Alban and Y’Ghatan through Sarpachiya and Sarsa back toward Aren."
+      "name": "Gesler",
+      "tint": "#6b5432",
+      "entity_id": "gesler",
+      "time": "1164–1165 BS",
+      "note": "He finds the sappers trying to clear a path through the fire. Gesler approaches a street running parallel to the harbour.",
+      "refs": [1, 3],
+      "stops": ["Y’Ghatan", "Malaz City"],
+      "visits": [
+        {
+          "id": "fallen-06-gesler/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The street outside the palace",
+          "locator": "The Bonehunters, Ch. 7",
+          "note": "He finds the sappers trying to clear a path through the fire.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch07" }
+        },
+        {
+          "id": "fallen-06-gesler/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Street parallel to Malaz harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Gesler approaches a street running parallel to the harbour.",
+          "refs": [3],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
     },
     {
-      "name": "Ehrlitan road sweep",
-      "time": "1164 BS",
-      "stops": ["Ehrlitan", "Karashimesh", "G’danisban"],
-      "refs": [0],
-      "note": "Malazan columns secure the coastal and inland highways linking Ehrlitan, Karashimesh, and G’danisban."
+      "name": "Quick Ben",
+      "tint": "#475978",
+      "entity_id": "quick-ben",
+      "time": "1164–1165 BS",
+      "note": "He argues with Stormy after meeting Apsalar. Trull pulls the wounded mage into the throne room.",
+      "refs": [9, 7, 13],
+      "stops": ["Y’Ghatan", "G’danisban", "Quon Tali"],
+      "visits": [
+        {
+          "id": "fallen-06-quick-ben/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "Road to the gate at Y’Ghatan",
+          "locator": "The Bonehunters, Ch. 10",
+          "note": "He argues with Stormy after meeting Apsalar.",
+          "refs": [9],
+          "told": { "from": "the-bonehunters/ch10" }
+        },
+        {
+          "id": "fallen-06-quick-ben/s2-gdanisban",
+          "place": "G’danisban",
+          "label": "Temple of Soliel",
+          "locator": "The Bonehunters, Ch. 15",
+          "note": "In Soliel’s sanctuary he prepares to leave before his sister wakes.",
+          "refs": [7],
+          "told": { "from": "the-bonehunters/ch15" }
+        },
+        {
+          "id": "fallen-06-quick-ben/s3-quon-tali",
+          "place": "Quon Tali",
+          "label": "Throne room of the First Throne",
+          "locator": "The Bonehunters, Ch. 24",
+          "note": "Trull pulls the wounded mage into the throne room.",
+          "refs": [13],
+          "told": { "from": "the-bonehunters/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Anibar",
+      "tint": "#883a4a",
+      "entity_id": "anibar",
+      "time": "1164–1165 BS",
+      "note": "Boatfinder recalls his people trading from the plains with the Ugari. He says the Anibar fled west and north to the forests after Iskar Jarak’s warning.",
+      "refs": [14],
+      "stops": ["Jhag Odhan", "Anibar Forest"],
+      "visits": [
+        {
+          "id": "fallen-06-anibar/s1-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "Anibar plains",
+          "locator": "The Bonehunters, Ch. 12",
+          "note": "Boatfinder recalls his people trading from the plains with the Ugari.",
+          "refs": [14],
+          "told": { "from": "the-bonehunters/ch12" }
+        },
+        {
+          "id": "fallen-06-anibar/s2-anibar-forest",
+          "place": "Anibar Forest",
+          "label": "Anibar forest",
+          "locator": "The Bonehunters, Ch. 12",
+          "note": "He says the Anibar fled west and north to the forests after Iskar Jarak’s warning.",
+          "refs": [14],
+          "told": { "from": "the-bonehunters/ch12" }
+        }
+      ]
+    },
+    {
+      "name": "Tiste Edur",
+      "tint": "#8e2820",
+      "entity_id": "tiste-edur",
+      "time": "1164–1165 BS",
+      "note": "Minala reports attacks on the approach to the First Throne. The warriors surge through the breach against the young defenders.",
+      "refs": [15, 8, 13],
+      "stops": ["Quon Tali", "Drift Avalii", "Quon Tali"],
+      "visits": [
+        {
+          "id": "fallen-06-tiste-edur/s1-quon-tali",
+          "place": "Quon Tali",
+          "label": "The chasm of the fallen company",
+          "locator": "The Bonehunters, Ch. 17",
+          "note": "Minala reports attacks on the approach to the First Throne.",
+          "refs": [15],
+          "told": { "from": "the-bonehunters/ch17" }
+        },
+        {
+          "id": "fallen-06-tiste-edur/s2-drift-avalii",
+          "place": "Drift Avalii",
+          "label": "Drift Avalii",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "An expedition enters a gate and finds no opposition on the island.",
+          "refs": [8],
+          "told": { "from": "the-bonehunters/ch21" }
+        },
+        {
+          "id": "fallen-06-tiste-edur/s3-quon-tali",
+          "place": "Quon Tali",
+          "label": "Widening beyond Onrack’s position",
+          "locator": "The Bonehunters, Ch. 24",
+          "note": "The warriors surge through the breach against the young defenders.",
+          "refs": [13],
+          "told": { "from": "the-bonehunters/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Fourteenth Army & Bonehunters",
+      "tint": "#7e3c6b",
+      "entity_id": "bonehunters",
+      "time": "1164–1165 BS",
+      "note": "Tavore Paran, Fiddler, and the Fourteenth Army marching from Seven Cities through Malaz City to Letheras and onward across Kolanse.",
+      "stops": ["Aren", "Y’Ghatan", "Malaz City", "Mock’s Hold", "Malaz City"],
+      "refs": [0, 1, 2, 3, 4, 9, 7, 13],
+      "members": ["Tavore", "Fiddler", "Bottle", "Gesler", "Quick Ben", "Kalam"]
     }
-  ],
-  "limits": "The fleet track includes a magical crossing. Its sea marks identify encounters, not sailing directions. Quon Tali represents the First Throne beneath an unidentified city. The unnamed hamlet, warren interiors and individual streets are omitted."
+  ]
 }

@@ -1,0 +1,103 @@
+{
+  "title": "Blood and Bone",
+  "unit": "book",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Follows the Malazan Empire novels from the Shadow Moon of 1154 BS to Korel, Jacuruku, and Assail.",
+  "sources": [
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 9",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 14",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), Ch. 15",
+    "Ian C. Esslemont, Blood and Bone (Tor, The Malazan Empire Series, 2017), EPILOGUE"
+  ],
+  "routes": [
+    {
+      "name": "Blood and Bone",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "Jacuruku · Himatan jungle",
+      "note": "Thaumaturgs, Crimson Guard exiles, Spite, and Ardata converge in Jacuruku’s jungle around the Fallen One’s shard and Osserc’s gate.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Spite breaks the last bonds and flings out a black casket",
+        "Spite emerges from the remains of the Worm of Autumn",
+        "Skinner kills priest and claims shard",
+        "Ardata calls back the spiders that make up Skinner’s mail",
+        "The gate opens at the recognition of Osserc"
+      ],
+      "visits": [
+        {
+          "id": "blood-and-bone/spite-casket",
+          "place": "Spite breaks the last bonds and flings out a black casket",
+          "label": "Chaining pit · Black casket",
+          "locator": "Blood and Bone, Ch. 3",
+          "note": "Sinking into gravel to pry free the buried prize, Spite flings out a smoking casket that scorches Crazy-eye dead when he grabs it.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "blood-and-bone/ch03"
+          }
+        },
+        {
+          "id": "blood-and-bone/worm-of-autumn",
+          "place": "Spite emerges from the remains of the Worm of Autumn",
+          "label": "Himatan · Silver flare",
+          "locator": "Blood and Bone, Ch. 9",
+          "note": "Swallowed mid-lunge by the monstrous Worm of Autumn, Spite blasts out in a sheet of silver brilliance that leaves the beast lifeless.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "blood-and-bone/ch09"
+          }
+        },
+        {
+          "id": "blood-and-bone/skinner-shard",
+          "place": "Skinner kills priest and claims shard",
+          "label": "Temple ruins · Stolen shard",
+          "locator": "Blood and Bone, Ch. 14",
+          "note": "Snapping the priest’s neck rather than surrender the Fallen One’s fragment, Skinner tells Mara he intends to bargain with the prize.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "blood-and-bone/ch14"
+          }
+        },
+        {
+          "id": "blood-and-bone/skinner-spiders",
+          "place": "Ardata calls back the spiders that make up Skinner’s mail",
+          "label": "Jungle clearing · Skinner’s end",
+          "locator": "Blood and Bone, Ch. 15",
+          "note": "At Ardata’s gesture, Skinner’s living armour dissolves into black spiders that devour him whole, stirring grim anger even among rival Avowed.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "blood-and-bone/ch15"
+          }
+        },
+        {
+          "id": "blood-and-bone/thyrllan-gate",
+          "place": "The gate opens at the recognition of Osserc",
+          "label": "Epilogue · Light’s threshold",
+          "locator": "Blood and Bone, EPILOGUE",
+          "note": "Watching a fire pillar halt above Osserc as a voice demands entry, L’oric recognizes Kurald Thyrllan widening and warns Spite to run.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "blood-and-bone/epilogue"
+          }
+        }
+      ]
+    }
+  ]
+}

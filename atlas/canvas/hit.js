@@ -297,6 +297,9 @@
 
     if ((hit?.kind === "gnode" || hit?.kind === "gedge" || hit?.kind === "gunion") && drawGenealogyHover) {
       drawGenealogyHover(ctx, c, hit, unit, opts);
+      if (journeyLayout && opts.showBadges !== false && drawJourneysLayer) {
+        drawJourneysLayer(ctx, c, journeyLayout, unit, { ...opts, badgesOnly: true });
+      }
     } else if (hit?.kind === "gportal" && hit.portal) {
       const p = hit.portal;
       if (Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.w) && Number.isFinite(p.h)) {

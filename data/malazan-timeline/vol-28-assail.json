@@ -1,0 +1,87 @@
+{
+  "title": "Assail",
+  "unit": "book",
+  "series": "Novels of the Malazan Empire",
+  "limits": "Follows the Malazan Empire novels from the Shadow Moon of 1154 BS to Korel, Jacuruku, and Assail.",
+  "sources": [
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 3",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 7",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 13",
+    "Ian C. Esslemont, Assail (Tor, The Malazan Empire Series, 2017), Ch. 15"
+  ],
+  "routes": [
+    {
+      "name": "Assail",
+      "major": true,
+      "tint": "#2a7556",
+      "time": "Assail · Northern ice",
+      "note": "Silverfox’s T’lan Imass, Kyle’s quest, and Cartheron’s expedition break the Iceblood tyranny and forge the Crimson Guard’s Red Clan.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stops": [
+        "Tolb calls on Silverfox to deny the Kerluhm their war",
+        "Kyle strikes the figure at its base and the storm breaks",
+        "The Imass withdraw as the Raising of Phellack begins",
+        "Silverfox welcomes the Guard"
+      ],
+      "visits": [
+        {
+          "id": "assail/silverfox-gathering",
+          "place": "Tolb calls on Silverfox to deny the Kerluhm their war",
+          "label": "Southern coast · Gathering",
+          "locator": "Assail, Ch. 3",
+          "note": "Assigning Bonecasters to confront Omtose Phellack in the northern heights, Silverfox heeds Tolb’s plea to halt bloodshed and calls a council.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "assail/ch03"
+          }
+        },
+        {
+          "id": "assail/kyle-storm",
+          "place": "Kyle strikes the figure at its base and the storm breaks",
+          "label": "Highlands · Storm broken",
+          "locator": "Assail, Ch. 7",
+          "note": "Rolling beneath towering ice-wrought arms to hack the figure’s base with Whiteblade, Kyle endures the rebound blast as the tempest clears.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "assail/ch07"
+          }
+        },
+        {
+          "id": "assail/phellack-raising",
+          "place": "The Imass withdraw as the Raising of Phellack begins",
+          "label": "Siege wall · Ritual alarm",
+          "locator": "Assail, Ch. 13",
+          "note": "Sensing a vast Jaghut working awaken among the peaks, Ut’el turns the entire Imass army north while Orosenn urges mortals to flee.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "assail/ch13"
+          }
+        },
+        {
+          "id": "assail/red-clan",
+          "place": "Silverfox welcomes the Guard",
+          "label": "Climax · Red Clan welcomed",
+          "locator": "Assail, Ch. 15",
+          "note": "With Kilava confirming Tellann answered the Avowed’s ancient Vow, Tolb greets Prince K’azz’s Crimson Guard as the new Red Clan.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "assail/ch15"
+          }
+        }
+      ]
+    }
+  ]
+}

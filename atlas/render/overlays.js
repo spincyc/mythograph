@@ -558,8 +558,8 @@ const AtlasOverlays = ((base) => {
     const rx = round(pillH * 0.34);
     const px = round(x - estW * 0.5);
     const py = round(y - size * 0.95);
-    const pillOp = st.dark ? 0.8 : st.ink ? 0.88 : st.relief ? 0.86 : 0.78;
-    const borderOp = st.ink ? 0.42 : st.relief ? 0.52 : 0.36;
+    const pillOp = st.dark ? 0.92 : st.ink ? 0.96 : st.relief ? 0.95 : 0.94;
+    const borderOp = st.ink ? 0.72 : st.relief ? 0.78 : 0.7;
     const pill =
       `<rect x="${px}" y="${py}" width="${round(estW)}" height="${round(pillH)}" rx="${rx}"` +
       ` fill="${st.labelHalo}" fill-opacity="${pillOp}" stroke="${st.stroke}" stroke-width="${round(0.65 * scale)}" stroke-opacity="${borderOp}"${rot}/>`;
@@ -1141,7 +1141,7 @@ const AtlasOverlays = ((base) => {
     ctx.save();
     ctx.translate(x, y);
     if (Math.abs(angle) > 0.5) ctx.rotate((angle * Math.PI) / 180);
-    ctx.font = `italic 600 ${size}px ${face}`;
+    ctx.font = `italic 700 ${size}px ${face}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.lineJoin = "round";
@@ -1156,8 +1156,8 @@ const AtlasOverlays = ((base) => {
     const pillR = pillH * 0.34;
     const px = -estW * 0.5;
     const py = -size * 0.95;
-    const pillOp = st.dark ? 0.8 : st.ink ? 0.88 : st.relief ? 0.86 : 0.78;
-    const borderOp = st.ink ? 0.42 : st.relief ? 0.52 : 0.36;
+    const pillOp = st.dark ? 0.92 : st.ink ? 0.96 : st.relief ? 0.95 : 0.94;
+    const borderOp = st.ink ? 0.72 : st.relief ? 0.78 : 0.7;
     ctx.beginPath();
     if (typeof ctx.roundRect === "function") ctx.roundRect(px, py, estW, pillH, pillR);
     else ctx.rect(px, py, estW, pillH);
@@ -1290,7 +1290,7 @@ const AtlasOverlays = ((base) => {
             hasExplicitLabel = true;
             const [lx, ly] = polygonLabelPoint(pg.points);
             if (!view || ptVisFn(lx, ly, 80, view)) {
-              pendingLabels.push({ label: pg.label, x: lx, y: ly + 4 * strokeScale, size: 12.6 * strokeScale, angle: 0, tracking: 0.45 });
+              pendingLabels.push({ label: pg.label, x: lx, y: ly + 4 * strokeScale, size: (pg.labelSize ?? 17.2) * strokeScale, angle: 0, tracking: 0.38 });
             }
           }
         }
@@ -1388,7 +1388,7 @@ const AtlasOverlays = ((base) => {
                 label: ln.label,
                 x: place.x,
                 y: place.y,
-                size: 11.8 * strokeScale,
+                size: (ln.labelSize ?? 16.4) * strokeScale,
                 angle: place.angle,
                 tracking: 0.32,
               });
@@ -1414,7 +1414,7 @@ const AtlasOverlays = ((base) => {
               label: mk.label,
               x: mx,
               y: my - r - 6.4 * strokeScale,
-              size: 11.4 * strokeScale,
+              size: (mk.labelSize ?? 15.8) * strokeScale,
               angle: 0,
               tracking: 0.24,
             });
@@ -1431,7 +1431,7 @@ const AtlasOverlays = ((base) => {
               label: ov.label,
               x: place.x,
               y: place.y,
-              size: 11.8 * strokeScale,
+              size: 15.2 * strokeScale,
               angle: place.angle,
               tracking: 0.32,
             });
@@ -1443,7 +1443,7 @@ const AtlasOverlays = ((base) => {
               label: ov.label,
               x: lx,
               y: ly + 4 * strokeScale,
-              size: 12.2 * strokeScale,
+              size: 15.6 * strokeScale,
               angle: 0,
               tracking: 0.4,
             });

@@ -1,170 +1,454 @@
 {
   "title": "Kellanved’s Reach",
   "series": "Path to Ascendancy",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 1–10",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 11–21",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20 (seventy-year proclamation)"
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 2",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 3",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 5",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 9",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 10",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 17",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 19",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 21",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 1",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 6",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 11",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 15",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 16",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 4",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 8",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 20"
   ],
   "routes": [
     {
-      "name": "Kellanved",
-      "stops": ["Malaz City", "Sea of Glass", "Genabackis", "Cawn", "Li Heng"],
-      "note": "The hunt through Shadow and Tellann takes him to the First Throne. A forced diversion strands him with Twist’s exiles. After escaping by warren he secures Cawn’s riverboats for the move on Li Heng.",
-      "refs": [0, 1, 2],
-      "time": "Founding of the empire",
+      "name": "Dancer",
+      "major": true,
+      "tint": "#2f704e",
+      "entity_id": "dancer",
+      "time": "Founding of the Empire",
+      "note": "The next day Kellanved shuts the door to speak with him alone. Two days later he stands beside the throne as the merchants make their case.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": [
+        "Mock’s Hold", "Li Heng", "Seti Plains", "Malaz City", "Dariyal", "Stratem", "Genabackis", "Dariyal",
+        "City of Cawn", "Li Heng"
+      ],
       "visits": [
         {
-          "id": "path-03-kellanved/malaz-city",
-          "place": "Malaz City",
-          "label": "Malaz City",
-          "locator": "Kellanved’s Reach, Ch. 6",
-          "note": "Malaz Island’s command council prepares the crossing onto mainland Quon Tali while Kellanved hunts the First Throne through Shadow.",
-          "refs": [0]
+          "id": "path-03-dancer/s1-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Upper chambers of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "The next day Kellanved shuts the door to speak with him alone.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
         },
         {
-          "id": "path-03-kellanved/sea-of-glass",
-          "place": "Sea of Glass",
-          "label": "Sea of Glass",
-          "locator": "Kellanved’s Reach, Ch. 10–14",
-          "note": "A forced warren detour strands Kellanved and Dancer in the southern wasteland’s vitrified sands alongside Twist’s Moranth exiles.",
-          "refs": [1]
-        },
-        {
-          "id": "path-03-kellanved/genabackis",
-          "place": "Genabackis",
-          "label": "Genabackis",
-          "locator": "Kellanved’s Reach, Ch. 17",
-          "note": "Escaping the wastes by warren and Moranth quorl, Kellanved touches Genabackis’s highlands before snapping back to Quon Tali’s war.",
-          "refs": [1]
-        },
-        {
-          "id": "path-03-kellanved/cawn",
-          "place": "Cawn",
-          "label": "Cawn",
-          "locator": "Kellanved’s Reach, Ch. 19–20",
-          "note": "Reappearing along the eastern river at Cawn, Kellanved commands riverboats and undead T’lan Imass for the decisive strike upriver.",
-          "refs": [1]
-        },
-        {
-          "id": "path-03-kellanved/li-heng",
+          "id": "path-03-dancer/s2-li-heng",
           "place": "Li Heng",
-          "label": "Li Heng",
-          "locator": "Kellanved’s Reach, Ch. 20",
-          "note": "After the Protectress falls from Li Heng’s spire, Kellanved proclaims the Malazan Empire while audaciously claiming to be seventy years old.",
-          "refs": [2]
+          "label": "The hamlet on the Idryn",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "After asking directions, Dancer and Kellanved walk through the small hamlet on the Idryn’s south bank to the waterfront.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "path-03-dancer/s3-seti-plains",
+          "place": "Seti Plains",
+          "label": "Seti Plains",
+          "locator": "Kellanved’s Reach, Ch. 5",
+          "note": "Dancer enjoys the walk north along the diminishing escarpment, despite his doubts about the search.",
+          "refs": [2],
+          "told": { "from": "kellanveds-reach/ch05" }
+        },
+        {
+          "id": "path-03-dancer/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He follows Kellanved upstairs and finds him slumped over his desk.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "path-03-dancer/s5-dariyal",
+          "place": "Dariyal",
+          "label": "Grounds of the Napan palace",
+          "locator": "Kellanved’s Reach, Ch. 10",
+          "note": "At the checkpoints Dancer suspects that Surly has sympathisers throughout the city.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch10" }
+        },
+        {
+          "id": "path-03-dancer/s6-stratem",
+          "place": "Stratem",
+          "label": "Desert of the salt pans",
+          "locator": "Kellanved’s Reach, Ch. 17",
+          "note": "The banishment leaves Dancer in a desert. He navigates by the stars, hauling a sledge.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch17" }
+        },
+        {
+          "id": "path-03-dancer/s7-genabackis",
+          "place": "Genabackis",
+          "label": "Kellanved’s resting place inland",
+          "locator": "Kellanved’s Reach, Ch. 17",
+          "note": "Dancer finds Kellanved inland and sees Twist kneel to him.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch17" }
+        },
+        {
+          "id": "path-03-dancer/s8-dariyal",
+          "place": "Dariyal",
+          "label": "Marshalling grounds of the Napan palace",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "In Dariyal he warns Kellanved against using the army to get past the walls.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-dancer/s9-cawn",
+          "place": "City of Cawn",
+          "label": "Broad wharf at Cawn",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "At dawn Dancer goes ashore and looks past the delegation at smoke rising over Cawn.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-dancer/s10-li-heng",
+          "place": "Li Heng",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 21",
+          "note": "Two days later he stands beside the throne as the merchants make their case.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch21" }
         }
       ]
     },
     {
-      "name": "Dancer",
-      "stops": ["Malaz City", "Sea of Glass", "Genabackis", "Li Heng"],
-      "note": "The Throne lies in Tellann. After a forced detour, Dancer escapes the wastes aboard the Moranth raft. His return to Li Heng brings him to Shalmanat’s palace.",
-      "refs": [0, 1, 2],
-      "time": "Founding of the empire"
+      "name": "Kellanved",
+      "tint": "#6e4585",
+      "entity_id": "kellanved",
+      "time": "Founding of the Empire",
+      "note": "The day after their meeting he seeks a private word with Dancer. After hearing the merchants and his advisers, Kellanved proposes a return to Shadow.",
+      "refs": [0, 1, 3, 4, 5, 6, 7],
+      "stops": [
+        "Mock’s Hold", "Li Heng", "Seti Plains", "Malaz City", "Dariyal", "Stratem", "Genabackis", "Dariyal",
+        "City of Cawn", "Li Heng"
+      ],
+      "visits": [
+        {
+          "id": "path-03-kellanved/s1-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Upper chambers of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "The day after their meeting he seeks a private word with Dancer.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "path-03-kellanved/s2-li-heng",
+          "place": "Li Heng",
+          "label": "North bank at the Idryn crossing",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "He points his stick west and leads the way from the landing.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "path-03-kellanved/s3-seti-plains",
+          "place": "Seti Plains",
+          "label": "Seti Plains",
+          "locator": "Kellanved’s Reach, Ch. 3",
+          "note": "Kellanved suspects the Escarpment may explain the point’s pull.",
+          "refs": [1],
+          "told": { "from": "kellanveds-reach/ch03" }
+        },
+        {
+          "id": "path-03-kellanved/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He sits behind his desk and receives the others for a council.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "path-03-kellanved/s5-dariyal",
+          "place": "Dariyal",
+          "label": "Reception hall behind the gold doors",
+          "locator": "Kellanved’s Reach, Ch. 10",
+          "note": "Kellanved faces the witch without Tayschrenn’s help. She takes him away in darkness.",
+          "refs": [4],
+          "told": { "from": "kellanveds-reach/ch10" }
+        },
+        {
+          "id": "path-03-kellanved/s6-stratem",
+          "place": "Stratem",
+          "label": "Sandy coast at the Moranth camp",
+          "locator": "Kellanved’s Reach, Ch. 17",
+          "note": "On the shore the pair take their places with the Moranth as the raft goes into the water.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch17" }
+        },
+        {
+          "id": "path-03-kellanved/s7-genabackis",
+          "place": "Genabackis",
+          "label": "Kellanved’s resting place inland",
+          "locator": "Kellanved’s Reach, Ch. 17",
+          "note": "Dancer finds him inland. Twist pledges the service of the Black Moranth.",
+          "refs": [5],
+          "told": { "from": "kellanveds-reach/ch17" }
+        },
+        {
+          "id": "path-03-kellanved/s8-dariyal",
+          "place": "Dariyal",
+          "label": "Marshalling grounds of the Napan palace",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "Kellanved asks where the troops have gone.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-kellanved/s9-cawn",
+          "place": "City of Cawn",
+          "label": "Broad wharf at Cawn",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "The pair disembark behind the first soldiers at dawn.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-kellanved/s10-li-heng",
+          "place": "Li Heng",
+          "label": "The audience chamber of Li Heng",
+          "locator": "Kellanved’s Reach, Ch. 21",
+          "note": "After hearing the merchants and his advisers, Kellanved proposes a return to Shadow.",
+          "refs": [7],
+          "told": { "from": "kellanveds-reach/ch21" }
+        }
+      ]
     },
     {
-      "name": "Twist",
-      "stops": ["Genabackis", "Sea of Glass", "Genabackis"],
-      "note": "Shipwrecked after exile, the Moranth commander takes the strangers aboard his raft. Kellanved honours their bargain in ch. 17.",
-      "refs": [2],
-      "time": "Founding of the empire"
+      "name": "Tayschrenn",
+      "tint": "#994c2c",
+      "entity_id": "tayschrenn",
+      "time": "Founding of the Empire",
+      "note": "Tayschrenn examines the execution slabs and lifts one from the captive. He boards the first vessel and seeks out Dancer.",
+      "refs": [8, 0, 9, 3, 10, 11, 12, 6],
+      "stops": [
+        "Itko Kan", "Malaz City", "Mock’s Hold", "Malaz City", "Dariyal", "Mock’s Hold", "Dariyal", "Malaz City",
+        "Li Heng"
+      ],
+      "visits": [
+        {
+          "id": "path-03-tayschrenn/s1-itko-kan",
+          "place": "Itko Kan",
+          "label": "Itko Kan–Dal Hon foothills",
+          "locator": "Kellanved’s Reach, Ch. 1",
+          "note": "Tayschrenn examines the execution slabs and lifts one from the captive.",
+          "refs": [8],
+          "told": { "from": "kellanveds-reach/ch01" }
+        },
+        {
+          "id": "path-03-tayschrenn/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Door to Surly’s office",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "He notices the matching brooches on the unfamiliar guards.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "path-03-tayschrenn/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "At a contentious gathering he explains the mages’ unusual arrangement.",
+          "refs": [9],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "path-03-tayschrenn/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "He arrives at a meeting to find the only chair taken.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "path-03-tayschrenn/s5-dariyal",
+          "place": "Dariyal",
+          "label": "Best room in the Dariyal bordello",
+          "locator": "Kellanved’s Reach, Ch. 11",
+          "note": "The two visitors interrupt a fellow mage and beat a hasty retreat.",
+          "refs": [10],
+          "told": { "from": "kellanveds-reach/ch11" }
+        },
+        {
+          "id": "path-03-tayschrenn/s6-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Tayschrenn’s quarters at Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 15",
+          "note": "He examines the wreckage of a magical experiment with a colleague.",
+          "refs": [11],
+          "told": { "from": "kellanveds-reach/ch15" }
+        },
+        {
+          "id": "path-03-tayschrenn/s7-dariyal",
+          "place": "Dariyal",
+          "label": "Napan palace",
+          "locator": "Kellanved’s Reach, Ch. 16",
+          "note": "Tayschrenn is at the guarded meeting in the palace.",
+          "refs": [12],
+          "told": { "from": "kellanveds-reach/ch16" }
+        },
+        {
+          "id": "path-03-tayschrenn/s8-malaz-city",
+          "place": "Malaz City",
+          "label": "Tayschrenn’s ship out of Malaz",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "He travels aboard another ship before the change to shallow craft.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-tayschrenn/s9-li-heng",
+          "place": "Li Heng",
+          "label": "Lead cargo boat on the Idryn",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "He boards the first vessel and seeks out Dancer.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        }
+      ]
     },
     {
-      "name": "Balak",
-      "stops": ["Genabackis", "Sea of Glass"],
-      "note": "He nurses the stranded pair back to health. It is unclear whether he survives the final crossing with Twist.",
-      "refs": [0],
-      "time": "Founding of the empire"
+      "name": "Heboric",
+      "tint": "#2d6d64",
+      "entity_id": "heboric-2",
+      "time": "Founding of the Empire",
+      "note": "Four emissaries stop him on the southern coast. He approaches the throne to answer a question about the imperial title.",
+      "refs": [13, 14, 15],
+      "stops": ["City of Quon", "Itko Kan", "Li Heng"],
+      "visits": [
+        {
+          "id": "path-03-heboric-2/s1-western-quon",
+          "place": "City of Quon",
+          "label": "Southern strand on Quon Tali",
+          "locator": "Kellanved’s Reach, Ch. 4",
+          "note": "Four emissaries stop him on the southern coast.",
+          "refs": [13],
+          "told": { "from": "kellanveds-reach/ch04" }
+        },
+        {
+          "id": "path-03-heboric-2/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "Main trader road of Itko Kan",
+          "locator": "Kellanved’s Reach, Ch. 8",
+          "note": "He walks beside Lady Warin as she questions him about religion.",
+          "refs": [14],
+          "told": { "from": "kellanveds-reach/ch08" }
+        },
+        {
+          "id": "path-03-heboric-2/s3-li-heng",
+          "place": "Li Heng",
+          "label": "The throne of Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "He approaches the throne to answer a question about the imperial title.",
+          "refs": [15],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
     },
     {
-      "name": "Laseen",
-      "stops": ["Malaz City", "Nap"],
-      "note": "Lady Sureth returns from exile to outmanoeuvre her brother and settle the succession on the Napan Isles.",
-      "refs": [1],
-      "time": "Founding of the empire"
+      "name": "Surly",
+      "tint": "#6b5432",
+      "entity_id": "laseen",
+      "time": "Founding of the Empire",
+      "note": "Surly waits by a long table and challenges the coming departure. Once the gate blocking the approach to Heng collapses, Kellanved orders Surly to gain a foothold in the Outer Round.",
+      "refs": [0, 9, 3, 10, 6, 15],
+      "stops": ["Mock’s Hold", "Malaz City", "Mock’s Hold", "Malaz City", "Dariyal", "City of Cawn", "Li Heng"],
+      "visits": [
+        {
+          "id": "path-03-laseen/s1-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Surly waits by a long table and challenges the coming departure.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "path-03-laseen/s2-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "She uses the upstairs office as her own headquarters.",
+          "refs": [0],
+          "told": { "from": "kellanveds-reach/ch02" }
+        },
+        {
+          "id": "path-03-laseen/s3-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main reception hall of Mock’s Hold",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "She presides over the contentious dinner.",
+          "refs": [9],
+          "told": { "from": "kellanveds-reach/ch06" }
+        },
+        {
+          "id": "path-03-laseen/s4-malaz-city",
+          "place": "Malaz City",
+          "label": "Kellanved’s office",
+          "locator": "Kellanved’s Reach, Ch. 9",
+          "note": "Surly returns with Cartheron for the command meeting.",
+          "refs": [3],
+          "told": { "from": "kellanveds-reach/ch09" }
+        },
+        {
+          "id": "path-03-laseen/s5-dariyal",
+          "place": "Dariyal",
+          "label": "Tarel’s sleeping chamber",
+          "locator": "Kellanved’s Reach, Ch. 11",
+          "note": "She gets into her brother’s locked room and demands his abdication.",
+          "refs": [10],
+          "told": { "from": "kellanveds-reach/ch11" }
+        },
+        {
+          "id": "path-03-laseen/s6-cawn",
+          "place": "City of Cawn",
+          "label": "Broad wharf at Cawn",
+          "locator": "Kellanved’s Reach, Ch. 19",
+          "note": "Surly stands among the soldiers on the wharf.",
+          "refs": [6],
+          "told": { "from": "kellanveds-reach/ch19" }
+        },
+        {
+          "id": "path-03-laseen/s7-li-heng",
+          "place": "Li Heng",
+          "label": "Outer River Gate",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Once the gate blocking the approach to Heng collapses, Kellanved orders Surly to gain a foothold in the Outer Round.",
+          "refs": [15],
+          "told": { "from": "kellanveds-reach/ch20" }
+        }
+      ]
     },
     {
-      "name": "Tarel",
-      "stops": ["Nap", "Rueth Isle"],
-      "note": "Sureth forces the king to abdicate. His retirement takes him to the villa of House Garell on the nearby island.",
-      "refs": [2],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Cartheron Crust",
-      "stops": ["Malaz City", "Nap"],
-      "note": "The captain appears in the Napan capital Dariyal, where he gives Jack a new name at a waterfront inn.",
-      "refs": [0],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Whiskeyjack",
-      "stops": ["Malaz City", "Nap"],
-      "note": "The young recruit known as Jack receives his better-known name from Cartheron in Dariyal.",
-      "refs": [1],
-      "time": "Founding of the empire",
-      "aliases": ["Jack"]
-    },
-    {
-      "name": "Ullara",
-      "stops": ["Li Heng", "Seti Plains", "Red Fort", "Ice Wastes"],
-      "note": "She leaves with her birds, parts with the Seti escort and abandons her cart in the Fenn mountains. Gwynn helps her leave the fort. Four Jhek receive her on the ice.",
-      "refs": [0, 1, 2],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Greymane",
-      "stops": ["Two-River Fort", "Quon Tali’s west coast"],
-      "note": "Orjin Samarr leads his mercenaries north after the Purge defeat, joins forces with Jeral and evades pursuit through the mountains. An admiral meets the survivors at the coast.",
-      "refs": [0],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Jeral",
-      "stops": ["Two-River Fort", "Quon Tali’s west coast"],
-      "note": "The Prevost admits Orjin to the fort, breaks with Nom Purge and helps lead the escape. She introduces the commander by his new name.",
-      "refs": [1],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Yune",
-      "stops": ["Two-River Fort", "Quon Tali’s west coast"],
-      "note": "The shaman of Orjin’s troop identifies the undying warrior in a cave during the flight toward the waiting ships.",
-      "refs": [2],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "Malle of Gris",
-      "stops": ["Gris", "Jurda"],
-      "note": "The Grisian campaign to relieve the besieged castle brings the allied army into conflict with the League and the Guard.",
-      "refs": [0],
-      "time": "Founding of the empire"
-    },
-    {
-      "name": "The First Throne seekers",
-      "stops": ["Malaz City", "Sea of Glass", "Genabackis"],
-      "note": "The partners meet Jadeen in Tellann and the Crippled God on an unidentified island. The map resumes in the desert where the Moranth find them.",
-      "refs": [1],
-      "time": "Founding of the empire",
-      "members": ["Kellanved", "Dancer"]
-    },
-    {
-      "name": "The Black Moranth exiles",
-      "stops": ["Genabackis", "Sea of Glass", "Genabackis"],
-      "note": "Twist’s company escapes its shipwreck by raft and warren. The survival of individual passengers is uncertain.",
-      "refs": [2],
-      "time": "Founding of the empire",
-      "members": ["Twist", "Balak"]
-    },
-    {
-      "name": "Orjin’s coalition",
-      "stops": ["Two-River Fort", "Quon Tali’s west coast"],
-      "note": "The mercenaries, former Purge regulars and their highland guides evade pursuit through the pass and seek evacuation by sea.",
-      "refs": [0],
-      "time": "Founding of the empire",
-      "members": ["Greymane", "Jeral", "Yune"]
+      "name": "Dancer & Kellanved",
+      "tint": "#2f704e",
+      "time": "Founding of the Empire",
+      "note": "Dancer and Kellanved moving across Quon Tali, Li Heng, Nap, and Malaz Island during the rise of the Malazan Empire.",
+      "stops": [
+        "Mock’s Hold", "Li Heng", "Seti Plains", "Malaz City", "Dariyal", "Stratem", "Genabackis", "Dariyal",
+        "City of Cawn", "Li Heng"
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "members": ["Dancer", "Kellanved"]
     }
-  ],
-  "limits": "The imperial count starts at seventy because Kellanved claims that age at the proclamation. The length of his reign remains disputed. The First Throne lies in Tellann. The Sea of Glass is the desert south of Stratem, reached after a forced detour through Chaos. Genabackis marks an unidentified shore. The northern Ice Wastes here are on Quon Tali, distinct from the ice fields on Lether."
+  ]
 }

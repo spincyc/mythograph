@@ -1,0 +1,101 @@
+{
+  "title": "Dust of Dreams",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 23"
+  ],
+  "routes": [
+    {
+      "name": "Dust of Dreams",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "Letherii Wastelands · Eastward march",
+      "note": "Tavore leads the Bonehunters into the Wastelands as Tool falls among the Barghast, Draconus returns, and the Nah’ruk strike.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stops": [
+        "Tavore announces the march east",
+        "Tool dies imploring Bakal",
+        "Quick Ben announces the release of Draconus",
+        "Masan says Tavore plans to free the Crippled God",
+        "Brys sends pikes among the Nah’ruk"
+      ],
+      "visits": [
+        {
+          "id": "dust-of-dreams/march-east",
+          "place": "Tavore announces the march east",
+          "label": "Letheras · Wastelands march",
+          "locator": "Dust of Dreams, Ch. 3",
+          "note": "Ignoring Brys Beddict’s caution about the lethal eastern wastes, Adjunct Tavore resolves to join her allies beyond the frontier without escort.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "dust-of-dreams/ch03"
+          }
+        },
+        {
+          "id": "dust-of-dreams/tool-murdered",
+          "place": "Tool dies imploring Bakal",
+          "label": "Barghast camp · Betrayal",
+          "locator": "Dust of Dreams, Ch. 12",
+          "note": "Speechless beneath the painted warriors crowding over him, mortal Onos Tool locks eyes on Bakal in a silent plea to halt the slaughter.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "dust-of-dreams/ch12"
+          }
+        },
+        {
+          "id": "dust-of-dreams/draconus-returns",
+          "place": "Quick Ben announces the release of Draconus",
+          "label": "Wastelands · Broken blade",
+          "locator": "Dust of Dreams, Ch. 19",
+          "note": "Linking Dragnipur’s shattering to Shadow’s rulers and sensing nearby T’lan Imass, Quick Ben alarms Bottle into rushing word to Tavore.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "dust-of-dreams/ch19"
+          }
+        },
+        {
+          "id": "dust-of-dreams/free-the-god",
+          "place": "Masan says Tavore plans to free the Crippled God",
+          "label": "Campfire · True objective",
+          "locator": "Dust of Dreams, Ch. 19",
+          "note": "Correcting Sinter’s assumption that the army marches to slay the god in Kolanse, Masan reveals the mages’ guess: Tavore means to break his chains.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "dust-of-dreams/ch19"
+          }
+        },
+        {
+          "id": "dust-of-dreams/nahruk-battle",
+          "place": "Brys sends pikes among the Nah’ruk",
+          "label": "Climax · K’Chain Nah’ruk",
+          "locator": "Dust of Dreams, Ch. 23",
+          "note": "As supposedly fallen marines spring up hurling armour-eating munitions, Brys drives his Letherii pikes straight into the shattered Nah’ruk line.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "dust-of-dreams/ch23"
+          }
+        }
+      ]
+    }
+  ]
+}

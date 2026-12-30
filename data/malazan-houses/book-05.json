@@ -1,0 +1,93 @@
+{
+  "title": "Memories of Ice",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Traces the uneasy pact between Dujek’s outlawed Host and Caladan Brood’s warlords as Kallor defects to the Crippled God’s new House.",
+  "sources": [
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Book One: The Spark and the Ashes",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 25",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 14"
+  ],
+  "routes": [
+    {
+      "name": "Genabackis truce and House of Chains",
+      "major": false,
+      "tint": "#286b82",
+      "note": "Traces the uneasy pact between Dujek’s outlawed Host and Caladan Brood’s warlords as Kallor defects to the Crippled God’s new House.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "stops": ["Dujek Onearm", "Caladan Brood", "Kallor", "Crippled God", "House of Chains", "K’rul", "Silverfox"],
+      "visits": [
+        {
+          "id": "pannion-alliance/dujek-outlaw-ruse",
+          "place": "Dujek Onearm",
+          "label": "Outlawed under secret orders",
+          "locator": "Memories of Ice, Book One: The Spark and the Ashes; Memories of Ice, Ch. 23",
+          "note": "Though publicly declared renegade by Laseen, Dujek confides to Whiskeyjack that Onearm’s Host still acts on imperial orders.",
+          "refs": [0, 1],
+          "told": { "from": "memories-of-ice/part01", "through": "memories-of-ice/ch23" }
+        },
+        {
+          "id": "pannion-alliance/brood-twelve-years",
+          "place": "Caladan Brood",
+          "label": "Twelve-year enemies parley",
+          "locator": "Memories of Ice, Ch. 3",
+          "note": "After twelve years of war on Genabackis, Brood meets Dujek face to face to forge a joint campaign against the Pannion Domin.",
+          "refs": [2],
+          "told": { "from": "memories-of-ice/ch03" }
+        },
+        {
+          "id": "pannion-alliance/kallor-broods-deputy",
+          "place": "Kallor",
+          "label": "Kallor breaks from Brood",
+          "locator": "Memories of Ice, Dramatis Personae; Memories of Ice, Ch. 3; Memories of Ice, Ch. 21",
+          "note": "Kept as Brood’s tactical deputy on the march toward Coral, Kallor turns against Silverfox, slays Whiskeyjack, and flees.",
+          "refs": [3, 2, 4],
+          "told": { "from": "memories-of-ice/dramatis-personae", "through": "memories-of-ice/ch21" }
+        },
+        {
+          "id": "pannion-alliance/chained-god-new-house",
+          "place": "Crippled God",
+          "label": "A House for the prisoner",
+          "locator": "Memories of Ice, Ch. 13; Memories of Ice, Ch. 18",
+          "note": "Hood recognizes Chains as the Crippled God’s own creation, loosed into the Deck of Dragons to gather the broken and ambitious.",
+          "refs": [5, 6],
+          "told": { "from": "memories-of-ice/ch13", "through": "memories-of-ice/ch18" }
+        },
+        {
+          "id": "pannion-alliance/chains-offers-kingship",
+          "place": "House of Chains",
+          "label": "Chains recruits Kallor",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "Fleeing Korlat and Tayschrenn after Coral, Kallor accepts the Crippled God’s allegiance and steps into the House of Chains.",
+          "refs": [7],
+          "told": { "from": "memories-of-ice/ch25" }
+        },
+        {
+          "id": "pannion-alliance/krul-draconus-curse",
+          "place": "K’rul",
+          "label": "K’rul remembers Kallor",
+          "locator": "Memories of Ice, Prologue",
+          "note": "In deep antiquity K’rul joined Draconus and their sister to curse Kallor and draw Jacuruku’s ruin into a new warren.",
+          "refs": [8],
+          "told": { "from": "memories-of-ice/prologue" }
+        },
+        {
+          "id": "pannion-alliance/silverfox-elder-memories",
+          "place": "Silverfox",
+          "label": "Silverfox draws on K’rul",
+          "locator": "Memories of Ice, Ch. 13; Memories of Ice, Ch. 14; Memories of Ice, Ch. 25",
+          "note": "Shaping the Mhybe’s dreamworld, Silverfox draws on K’rul’s memories to shelter the aging woman beside the Elder god.",
+          "refs": [5, 9, 7],
+          "told": { "from": "memories-of-ice/ch13", "through": "memories-of-ice/ch25" }
+        }
+      ]
+    }
+  ]
+}

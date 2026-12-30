@@ -1,0 +1,101 @@
+{
+  "title": "Deadhouse Gates",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 11"
+  ],
+  "routes": [
+    {
+      "name": "Felisin’s adoption & Laseen’s throne",
+      "major": true,
+      "tint": "#244c72",
+      "note": "Paran grief in Unta, Felisin adopting Felisin Younger in Raraku, Gothos’s parentage of Icarium, and Laseen seizing Kellanved’s empire.",
+      "stops": [
+        "Felisin Paran", "Paran’s mother", "Paran’s father", "Tavore", "Gothos", "Laseen", "Felisin Younger",
+        "Ganoes Paran"
+      ],
+      "visits": [
+        {
+          "id": "deadhouse-gates/felisin-paran",
+          "place": "Felisin Paran",
+          "label": "Loss of a father",
+          "locator": "Deadhouse Gates, Prologue; Deadhouse Gates, Ch. 24",
+          "note": "Felisin remembers that even their father’s death failed to bring the sisters together.",
+          "refs": [0, 1],
+          "told": { "from": "deadhouse-gates/prologue", "through": "deadhouse-gates/ch24" }
+        },
+        {
+          "id": "deadhouse-gates/parans-mother",
+          "place": "Paran’s mother",
+          "label": "Her mother’s name",
+          "locator": "Deadhouse Gates, Prologue; Deadhouse Gates, Ch. 24",
+          "note": "Felisin bore her mother’s name before passing it on to her own adopted daughter.",
+          "refs": [0, 1],
+          "told": { "from": "deadhouse-gates/prologue", "through": "deadhouse-gates/ch24" }
+        },
+        {
+          "id": "deadhouse-gates/parans-father",
+          "place": "Paran’s father",
+          "label": "The Paran marriage",
+          "locator": "Deadhouse Gates, Prologue; Deadhouse Gates, Ch. 24",
+          "note": "After her father’s death Felisin thinks her mother is with her husband again.",
+          "refs": [0, 1],
+          "told": { "from": "deadhouse-gates/prologue", "through": "deadhouse-gates/ch24" }
+        },
+        {
+          "id": "deadhouse-gates/tavore",
+          "place": "Tavore",
+          "label": "Tavore’s mother",
+          "locator": "Deadhouse Gates, Prologue; Deadhouse Gates, Ch. 24",
+          "note": "Felisin remembers accusing her sister Tavore of causing the deaths of both their parents.",
+          "refs": [0, 1],
+          "told": { "from": "deadhouse-gates/prologue", "through": "deadhouse-gates/ch24" }
+        },
+        {
+          "id": "deadhouse-gates/gothos",
+          "place": "Gothos",
+          "label": "The Jaghut’s son",
+          "locator": "Deadhouse Gates, Ch. 23",
+          "note": "Gothos says his son Icarium wounded a warren trying to free him from the Azath.",
+          "refs": [2],
+          "told": { "from": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "deadhouse-gates/laseen",
+          "place": "Laseen",
+          "label": "The betrayal of Kellanved",
+          "locator": "Deadhouse Gates, Ch. 1; Deadhouse Gates, Ch. 23",
+          "note": "Laseen succeeds Kellanved on the imperial throne. She calls the usurpation a betrayal.",
+          "refs": [3, 2],
+          "told": { "from": "deadhouse-gates/ch01", "through": "deadhouse-gates/ch23" }
+        },
+        {
+          "id": "deadhouse-gates/felisin-younger",
+          "place": "Felisin Younger",
+          "label": "A daughter named Felisin",
+          "locator": "Deadhouse Gates, Ch. 21; Deadhouse Gates, Ch. 24",
+          "note": "Sha’ik adopts a girl and gives her the name Felisin, once her own and her mother’s.",
+          "refs": [4, 1],
+          "told": { "from": "deadhouse-gates/ch21", "through": "deadhouse-gates/ch24" }
+        },
+        {
+          "id": "deadhouse-gates/ganoes-paran",
+          "place": "Ganoes Paran",
+          "label": "The Paran siblings",
+          "locator": "Deadhouse Gates, Prologue; Deadhouse Gates, Ch. 11",
+          "note": "Tavore identifies Ganoes Paran, the Master of the Deck, as her brother.",
+          "refs": [0, 5],
+          "told": { "from": "deadhouse-gates/prologue", "through": "deadhouse-gates/ch11" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "unit": "book"
+}

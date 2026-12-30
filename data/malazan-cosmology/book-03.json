@@ -1,0 +1,102 @@
+{
+  "title": "Memories of Ice",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, Memories of Ice (Tor, The Malazan Empire, 2013), Ch. 25"
+  ],
+  "routes": [
+    {
+      "name": "Poisoned warrens and the Beast Hold",
+      "major": true,
+      "tint": "#1b5f5c",
+      "note": "Traces Memories of Ice across Dragnipur, the Beast Hold’s antlered throne, decaying Omtose Phellack, poisoned Denul, Kurald Galain, Hood’s Path, D’riss, Ruse, Serc, and Telas.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7],
+      "stops": [
+        "Realm within Dragnipur", "Omtose Phellack", "Denul", "Kurald Galain", "Hood’s Path", "D’riss", "Ruse",
+        "Tellann"
+      ],
+      "visits": [
+        {
+          "id": "mi/dragnipur",
+          "place": "Realm within Dragnipur",
+          "label": "Paran follows Hounds into Dragnipur",
+          "locator": "Memories of Ice, Ch. 2; Memories of Ice, Ch. 4",
+          "note": "Entering Rake’s sword, Paran finds the Hounds of Shadow chained alongside older prisoners hauling the colossal wagon.",
+          "refs": [0, 1],
+          "told": { "from": "memories-of-ice/ch02", "through": "memories-of-ice/ch04" }
+        },
+        {
+          "id": "mi/omtose",
+          "place": "Omtose Phellack",
+          "label": "Gethol senses decay inside Omtose Phellack",
+          "locator": "Memories of Ice, Ch. 8",
+          "note": "The cold eases his pain but Gethol feels the ice warren failing after ages of incursions by the T’lan Imass.",
+          "refs": [2],
+          "told": { "from": "memories-of-ice/ch08" }
+        },
+        {
+          "id": "mi/denul",
+          "place": "Denul",
+          "label": "Mallet crosses poisoned Denul",
+          "locator": "Memories of Ice, Ch. 11",
+          "note": "Mallet feels his hand on his friend’s throat again. The poison can no longer touch him as he walks back to his body.",
+          "refs": [3],
+          "told": { "from": "memories-of-ice/ch11" }
+        },
+        {
+          "id": "mi/galain",
+          "place": "Kurald Galain",
+          "label": "Korlat sees poison in Kurald Galain",
+          "locator": "Memories of Ice, Ch. 18",
+          "note": "A grey streak crosses the darkness as Korlat leads Whiskeyjack by the hand. She blames the Crippled God and assures her lover that Rake will act when the moment is right.",
+          "refs": [4],
+          "told": { "from": "memories-of-ice/ch18" }
+        },
+        {
+          "id": "mi/hood",
+          "place": "Hood’s Path",
+          "label": "Quick Ben in Hood’s warren",
+          "locator": "Memories of Ice, Ch. 18",
+          "note": "Quick Ben sees the dying moments of generation after generation. He realizes that the souls themselves have gone through Hood’s Gate. The undead guards fail to see him enter the courtyard.",
+          "refs": [4],
+          "told": { "from": "memories-of-ice/ch18" }
+        },
+        {
+          "id": "mi/driss",
+          "place": "D’riss",
+          "label": "Quick Ben watches Bauchelain through the walls",
+          "locator": "Memories of Ice, Ch. 18",
+          "note": "Using D’riss, Quick Ben reaches the central chamber unseen. He overhears Bauchelain tell Emancipor to send the guards back to the wall. Talamandas asks to stay hidden in the stone.",
+          "refs": [4],
+          "told": { "from": "memories-of-ice/ch18" }
+        },
+        {
+          "id": "mi/ruse",
+          "place": "Ruse",
+          "label": "Quick Ben on Ruse and Serc",
+          "locator": "Memories of Ice, Ch. 23; Memories of Ice, Glossary",
+          "note": "Quick Ben ranks the sea-warren Ruse hardest to master and reads warm and cold air currents through Serc’s Path of the Sky.",
+          "refs": [5, 6],
+          "told": { "from": "memories-of-ice/ch23", "through": "memories-of-ice/glossary" }
+        },
+        {
+          "id": "mi/tellann",
+          "place": "Tellann",
+          "label": "Silverfox recalls her dreamed Tellann",
+          "locator": "Memories of Ice, Ch. 25",
+          "note": "She meant to restore her mother’s youth in a world dreamed with K’rul and Kruppe. She had gathered spirits to become gods and heal the Imass. She believes the courage of the people around her has undone those plans.",
+          "refs": [7],
+          "told": { "from": "memories-of-ice/ch25" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

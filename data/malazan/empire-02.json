@@ -1,279 +1,374 @@
 {
   "title": "Return of the Crimson Guard",
   "series": "Novels of the Malazan Empire",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Ian C. Esslemont, Return of the Crimson Guard (Tor), Prologue & Book I",
-    "Ian C. Esslemont, Return of the Crimson Guard (Tor), Book II",
-    "Ian C. Esslemont, Return of the Crimson Guard (Tor), Book III & Epilogue"
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 1",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 5",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 5",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 2",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 2",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Epilogue",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 1",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 3",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 4",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 5",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book II, Chapter 6",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book I, Chapter 4",
+    "Ian C. Esslemont, Return of the Crimson Guard (Tor, The Malazan Empire Series, 2017), Book III, Chapter 4"
   ],
   "routes": [
     {
       "name": "Kyle",
-      "stops": ["The Spur", "Kurzan", "Fortress Haven", "Canton’s Landing", "Dolmens of Tien", "Li Heng"],
-      "note": "The Bael scout sails with Second Company, flees after witnessing Stoop’s death and joins Traveller’s voyage. Shadow delivers him to the bridge with the Duke.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
+      "major": true,
+      "tint": "#994c2c",
+      "entity_id": "kyle",
+      "time": "1165 BS",
+      "note": "He follows Stalker down to the men waiting above the breach. He emerges under the stars and joins K’azz below the caves.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Weeping Plains", "Stratem", "Jacuruku", "Li Heng"],
+      "visits": [
+        {
+          "id": "empire-02-kyle/s1-weeping-plains",
+          "place": "Weeping Plains",
+          "label": "Cellar beneath Kyle’s watch post",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 1",
+          "note": "He follows Stalker down to the men waiting above the breach.",
+          "refs": [0],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch01" }
+        },
+        {
+          "id": "empire-02-kyle/s2-stratem",
+          "place": "Stratem",
+          "label": "The gravel landing",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 5",
+          "note": "Kyle cuts himself free of a grip on his arm and lands hard on gravel.",
+          "refs": [1],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch05" }
+        },
+        {
+          "id": "empire-02-kyle/s3-jacuruku",
+          "place": "Jacuruku",
+          "label": "The bay of the Dolmans",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 5",
+          "note": "The Kite passes a ruined city and rounds the headland into a bay lined with pillars.",
+          "refs": [2],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch05" }
+        },
+        {
+          "id": "empire-02-kyle/s4-li-heng",
+          "place": "Li Heng",
+          "label": "Layered cliffs above the Idryn",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 2",
+          "note": "He emerges under the stars and joins K’azz below the caves.",
+          "refs": [3],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch02" }
+        }
+      ]
     },
     {
-      "name": "Stalker",
-      "stops": ["The Spur", "Kurzan", "Fortress Haven", "Canton’s Landing", "Dolmens of Tien", "Li Heng"],
-      "note": "From the assault on Shen’s tower to the bridge over the Idryn, Stalker protects Kyle and helps recover the Duke.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Badlands",
-      "stops": ["Fortress Haven", "Canton’s Landing", "Dolmens of Tien", "Li Heng"],
-      "note": "One of the Lost brothers who flee with Kyle. They find a boat on Stratem and reach the battle by way of Shadow.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Coots",
-      "stops": ["Fortress Haven", "Canton’s Landing", "Dolmens of Tien", "Li Heng"],
-      "note": "He shares the brothers’ flight and joins the defence against the Kanese after the search on Jacuruku.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Dassem Ultor",
-      "stops": ["Canton’s Landing", "Dolmens of Tien"],
-      "note": "Travelling as Traveller, he builds a boat with Ereko. After Jacuruku he separates from Kyle in Shadow.",
-      "refs": [1],
-      "time": "1165–1166 BS",
-      "aliases": ["Traveller"]
+      "name": "Traveller",
+      "tint": "#2d6d64",
+      "entity_id": "dassem-ultor",
+      "time": "1165 BS",
+      "note": "Ereko breaks the prisoner’s chain and carries him over the wall. Hood addresses him as Dessembrae while he bears witness to a soldier’s death.",
+      "refs": [4, 2, 5],
+      "stops": ["Stormwall", "Remnant Isle", "Stratem", "Jacuruku", "Quon Tali"],
+      "visits": [
+        {
+          "id": "empire-02-dassem-ultor/s1-stormwall",
+          "place": "Stormwall",
+          "label": "Stormwall",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2",
+          "note": "Ereko breaks the prisoner’s chain and carries him over the wall.",
+          "refs": [4],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02" }
+        },
+        {
+          "id": "empire-02-dassem-ultor/s2-remnant-isle",
+          "place": "Remnant Isle",
+          "label": "The shore boulders",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2",
+          "note": "On waking he gives Ereko the name Traveller.",
+          "refs": [4],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02" }
+        },
+        {
+          "id": "empire-02-dassem-ultor/s3-stratem",
+          "place": "Stratem",
+          "label": "The boulder camp",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2",
+          "note": "Traveller pretends to sleep and flings himself clear as arrows strike his bedding.",
+          "refs": [4],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02" }
+        },
+        {
+          "id": "empire-02-dassem-ultor/s4-jacuruku",
+          "place": "Jacuruku",
+          "label": "The ground before Ereko",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 5",
+          "note": "He challenges Kallor over the fallen Ereko and later kneels beside his friend.",
+          "refs": [2],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch05" }
+        },
+        {
+          "id": "empire-02-dassem-ultor/s5-quon-tali",
+          "place": "Quon Tali",
+          "label": "Battlefield south of the Imperial compound",
+          "locator": "Return of the Crimson Guard, Epilogue",
+          "note": "Hood addresses him as Dessembrae while he bears witness to a soldier’s death.",
+          "refs": [5],
+          "told": { "from": "return-of-the-crimson-guard/epilogue" }
+        }
+      ]
     },
     {
       "name": "Ereko",
-      "stops": ["Canton’s Landing", "Dolmens of Tien"],
-      "note": "The Thel Akai sails for Jacuruku and saves Traveller on the beach. Kallor catches up with him at the Dolmens.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "K’azz D’Avore",
-      "stops": ["Dolmens of Tien", "Li Heng"],
-      "note": "The missing commander joins the travellers as Jan and reveals his identity in Shadow before arriving above the bridge.",
-      "refs": [0],
-      "time": "1165–1166 BS",
-      "aliases": ["Jan"]
-    },
-    {
-      "name": "Shimmer",
-      "stops": ["The Spur", "Kurzan", "Fortress Haven", "Unta", "Cawn", "Li Heng"],
-      "note": "After taking ships for Stratem she joins the reunited Guard. She enters the imperial palace and marches inland from the burning port.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Greymane",
-      "stops": ["The Spur", "Fortress Haven", "Unta", "Cawn", "Li Heng"],
-      "note": "The former Malazan leads the stair assault on Bael. Later he fights in the capital, marches with the Guard and duels Skinner.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Stoop",
-      "stops": ["The Spur", "Kurzan", "Fortress Haven"],
-      "note": "He serves with the Bael company until the gathering on Stratem. His later encounters with Kyle are as a spirit.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Skinner",
-      "stops": ["Fortress Haven", "Unta", "Cawn", "Li Heng"],
-      "note": "He seizes command on Stratem, raids the palace, burns Cawn and faces both Greymane and the returned Duke.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Cowl",
-      "stops": ["The Spur", "Fortress Haven", "Unta", "Li Heng", "Deadhouse"],
-      "note": "After Bael, the mage conspires with Skinner. The final pursuit by Topper leads through the Imperial Warren to Malaz City.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Topper",
-      "stops": ["Li Heng", "Deadhouse"],
-      "note": "The Ragman hunts Cowl from the campaign through the Imperial Warren. Their last encounter is outside the Azath.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Laseen",
-      "stops": ["Unta", "Li Heng"],
-      "note": "She survives the attack on the capital and takes the Fourth Army west to confront the Talian League.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Korbolo Dom",
-      "stops": ["Unta", "Li Heng"],
-      "note": "He joins the westward march and commands the centre during the battle with the League.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Taya",
-      "stops": ["Unta", "Li Heng"],
-      "note": "After watching Laseen fight in the capital, she follows the army west under cover and waits in the imperial camp.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Nait",
-      "stops": ["Unta", "Li Heng"],
-      "note": "Harbour duty turns into a retreat to the arsenal. As Sergeant Jumpy he leads sappers in the field and helps seal the rent.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Heuk",
-      "stops": ["Unta", "Li Heng"],
-      "note": "The mage serves alongside Nait’s squad through the battle and the crisis over Yath’s ritual.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Braven Tooth",
-      "stops": ["Malaz City", "Unta", "Li Heng"],
-      "note": "He brings veterans to train recruits in the capital and accompanies them west. He also faces the man-jackal.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Temp",
-      "stops": ["Malaz City", "Unta", "Li Heng"],
-      "note": "The veteran drills the new troops and fights alongside his old comrades against Ryllandaras.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Toc the Elder",
-      "stops": ["Seti Plains", "Li Heng"],
-      "note": "He joins the Seti on the plains and directs the attack on the city alongside the League.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Urko Crust",
-      "stops": ["Cawn", "Li Heng"],
-      "note": "The Old Guard commander draws on the port’s supplies before leading the League in the field.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Ghelel",
-      "stops": ["Seti Plains", "Li Heng", "Broke Earth Falls"],
-      "note": "Amaron and Molk take the heir across the plains. Caught between rival armies, she escapes the camp with Molk toward the falls.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Molk",
-      "stops": ["Seti Plains", "Li Heng", "Broke Earth Falls"],
-      "note": "He guides Ghelel through the League’s lines and finds a way out after the reversal near the city.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Rillish Jal Keth",
-      "stops": ["Wickan Plains", "Golden Hills", "Li Heng"],
-      "note": "After his command falls he heads to safety among the Wickans and accompanies their intervention in the west.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Chord",
-      "stops": ["Wickan Plains", "Golden Hills"],
-      "note": "He accompanies the wounded Rillish to the Wickan refuge, where the survivors meet Nil and Nether.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Nil",
-      "stops": ["Golden Hills", "Li Heng"],
-      "note": "From the Wickan gathering he comes to the field and helps close the breach opened by Yath.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Nether",
-      "stops": ["Golden Hills", "Li Heng"],
-      "note": "She escorts the survivors into Wickan territory and later joins forces with other mages against Yath.",
-      "refs": [0],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Yathengar",
-      "stops": ["Otataral Island", "Li Heng"],
-      "note": "The mine escape leads to the ship Forlorn. His warren transit opens a dangerous breach at the battle.",
-      "refs": [1],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Blues",
-      "stops": ["Otataral Island", "Li Heng"],
-      "note": "He sails from the mine rescue aboard Forlorn and helps oppose Yath at the far end of the passage.",
-      "refs": [2],
-      "time": "1165–1166 BS"
-    },
-    {
-      "name": "Second Company",
-      "stops": ["The Spur", "Kurzan", "Fortress Haven"],
-      "note": "The company overcomes Shen, takes ships and returns to the muster on Stratem at the end of the Diaspora.",
-      "refs": [0],
-      "time": "1165–1166 BS",
-      "members": ["Shimmer", "Stoop", "Kyle", "Stalker", "Greymane", "Cowl"]
-    },
-    {
-      "name": "The search for the Duke",
-      "stops": ["Fortress Haven", "Canton’s Landing", "Dolmens of Tien", "Li Heng"],
-      "note": "Four deserters meet the boat builders on the west coast. The six part ways after Jacuruku and the Duke reaches the bridge with Kyle’s party.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS",
-      "members": ["Kyle", "Badlands", "Stalker", "Coots", "Ereko", "Dassem Ultor", "K’azz D’Avore"]
-    },
-    {
-      "name": "The reunited Crimson Guard",
-      "stops": ["Fortress Haven", "Unta", "Cawn", "Li Heng"],
-      "note": "After a supernatural delay at sea, the Guard raids the capital, resupplies by force and faces the imperial army on the plains.",
-      "refs": [0, 1, 2],
-      "time": "1165–1166 BS",
-      "members": ["Skinner", "Shimmer", "Greymane", "Cowl"]
-    },
-    {
-      "name": "The Fourth Army",
-      "stops": ["Unta", "Li Heng"],
-      "note": "The army leaves the capital for the battle with the Talian League, then faces the Guard.",
-      "refs": [0],
-      "time": "1165–1166 BS",
-      "members": ["Laseen", "Korbolo Dom", "Nait", "Heuk", "Temp", "Braven Tooth"]
-    },
-    {
-      "name": "The Wickan relief force",
-      "stops": ["Golden Hills", "Li Heng"],
-      "note": "Wickan riders appear through a warren on the field. Their mages later help close the breach.",
-      "refs": [1],
-      "time": "1165–1166 BS",
-      "members": ["Nil", "Nether", "Rillish Jal Keth"]
-    },
-    {
-      "name": "The Forlorn",
-      "stops": ["Otataral Island", "Li Heng"],
-      "note": "Prisoners and rescuers leave the mines. The ship reaches the battle through a tear in the warrens.",
-      "refs": [2],
-      "time": "1165–1166 BS",
-      "members": ["Blues", "Yathengar"]
-    },
-    {
-      "name": "Malaz Strait courier",
+      "tint": "#6b5432",
+      "entity_id": "ereko",
       "time": "1165 BS",
-      "stops": ["Malaz City", "Jakata", "Unta"],
-      "refs": [0],
-      "note": "Imperial dispatches cross from Malaz City via Jakata toward Unta during the Crimson Guard’s return."
+      "note": "After years on the Stormwall, Ereko watches a new prisoner lowered to a distant ledge. Ereko opens his arms to Kallor and takes his blows. He bids his friends farewell as his body turns to stone.",
+      "refs": [4, 6, 2],
+      "stops": ["Stormwall", "Remnant Isle", "Stratem", "Jacuruku"],
+      "visits": [
+        {
+          "id": "empire-02-ereko/s1-stormwall",
+          "place": "Stormwall",
+          "label": "Stormwall",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2",
+          "note": "After years on the Stormwall, Ereko watches a new prisoner lowered to a distant ledge.",
+          "refs": [4],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02" }
+        },
+        {
+          "id": "empire-02-ereko/s2-remnant-isle",
+          "place": "Remnant Isle",
+          "label": "The shore boulders",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 2",
+          "note": "He waits among boulders until Traveller revives.",
+          "refs": [4],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch02" }
+        },
+        {
+          "id": "empire-02-ereko/s3-stratem",
+          "place": "Stratem",
+          "label": "Strand at Canton’s Landing",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 1",
+          "note": "Ereko and Traveller approach the scouts who have barely moved their boat.",
+          "refs": [6],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch01" }
+        },
+        {
+          "id": "empire-02-ereko/s4-jacuruku",
+          "place": "Jacuruku",
+          "label": "The ground before Ereko",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 5",
+          "note": "Ereko opens his arms to Kallor and takes his blows. He bids his friends farewell as his body turns to stone.",
+          "refs": [2],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Hurl",
+      "tint": "#475978",
+      "entity_id": "hurl",
+      "time": "1165 BS",
+      "note": "Hurl grew up helping her father etch metal until a noble’s unpaid debt ruined the family. Among the Seti dead Hurl considers sending most of the cavalry back.",
+      "refs": [7, 8, 9],
+      "stops": ["City of Cawn", "Li Heng", "Seti Plains"],
+      "visits": [
+        {
+          "id": "empire-02-hurl/s1-cawn",
+          "place": "City of Cawn",
+          "label": "City of Cawn",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 3",
+          "note": "Hurl grew up helping her father etch metal until a noble’s unpaid debt ruined the family.",
+          "refs": [7],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch03" }
+        },
+        {
+          "id": "empire-02-hurl/s2-li-heng",
+          "place": "Li Heng",
+          "label": "Rectangular chamber below the chute",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 4",
+          "note": "Hurl sees what may be layers of linked wards on the limestone blocks and passes three broken barriers.",
+          "refs": [8],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch04" }
+        },
+        {
+          "id": "empire-02-hurl/s3-seti-plains",
+          "place": "Seti Plains",
+          "label": "The field of Seti dead",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 5",
+          "note": "Among the Seti dead Hurl considers sending most of the cavalry back.",
+          "refs": [9],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch05" }
+        }
+      ]
+    },
+    {
+      "name": "Ghelel Rhik Tayliin",
+      "tint": "#883a4a",
+      "entity_id": "ghelel-rhik-tayliin",
+      "time": "1165 BS",
+      "note": "Ghelel insists on seeing the captured Claw beneath her ancestral fortress. At the water’s edge she offers coin for passage upriver and follows a boy to find his father.",
+      "refs": [7, 6, 10],
+      "stops": ["City of Quon", "Li Heng", "Seti Plains", "Li Heng"],
+      "visits": [
+        {
+          "id": "empire-02-ghelel-rhik-tayliin/s1-western-quon",
+          "place": "City of Quon",
+          "label": "The stairs beneath the fortress",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 3",
+          "note": "Ghelel insists on seeing the captured Claw beneath her ancestral fortress.",
+          "refs": [7],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch03" }
+        },
+        {
+          "id": "empire-02-ghelel-rhik-tayliin/s2-li-heng",
+          "place": "Li Heng",
+          "label": "Quartermaster’s tent near Heng",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 1",
+          "note": "Ghelel asks about the Marchland Sentries and is told to try Captain Leen in the command tent.",
+          "refs": [6],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch01" }
+        },
+        {
+          "id": "empire-02-ghelel-rhik-tayliin/s3-seti-plains",
+          "place": "Seti Plains",
+          "label": "Seti Plains",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 1",
+          "note": "Ghelel studies Heng’s walls before a pursuit across the grassland.",
+          "refs": [6],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch01" }
+        },
+        {
+          "id": "empire-02-ghelel-rhik-tayliin/s4-li-heng",
+          "place": "Li Heng",
+          "label": "Idryn shore",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 6",
+          "note": "At the water’s edge she offers coin for passage upriver and follows a boy to find his father.",
+          "refs": [10],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch06" }
+        }
+      ]
+    },
+    {
+      "name": "Stalker",
+      "tint": "#8e2820",
+      "entity_id": "stalker-2",
+      "time": "1165 BS",
+      "note": "Stalker keeps the two scouts back as the column descends. Kyle and his companions join K’azz outside the caves.",
+      "refs": [0, 11, 2, 3],
+      "stops": ["Weeping Plains", "Stratem", "Jacuruku", "Li Heng"],
+      "visits": [
+        {
+          "id": "empire-02-stalker-2/s1-weeping-plains",
+          "place": "Weeping Plains",
+          "label": "Cellar beneath Kyle’s watch post",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 1",
+          "note": "Stalker keeps the two scouts back as the column descends.",
+          "refs": [0],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch01" }
+        },
+        {
+          "id": "empire-02-stalker-2/s2-stratem",
+          "place": "Stratem",
+          "label": "Trench’s base",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 4",
+          "note": "He takes point on the move into the village and questions the choice of camp.",
+          "refs": [11],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch04" }
+        },
+        {
+          "id": "empire-02-stalker-2/s3-jacuruku",
+          "place": "Jacuruku",
+          "label": "Innermost ring of the Dolmens",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 5",
+          "note": "Stalker asks whether to cross the plaza with its shifting paths. At Traveller’s direction the party follows the rim, to Kyle’s relief.",
+          "refs": [2],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch05" }
+        },
+        {
+          "id": "empire-02-stalker-2/s4-li-heng",
+          "place": "Li Heng",
+          "label": "Layered cliffs above the Idryn",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 2",
+          "note": "Kyle and his companions join K’azz outside the caves.",
+          "refs": [3],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch02" }
+        }
+      ]
+    },
+    {
+      "name": "Storo",
+      "tint": "#1f6874",
+      "entity_id": "storo",
+      "time": "1165 BS",
+      "note": "Storo recalls sending in Silk to mine the tower before leading an attack. Storo makes no effort to hide, though the sappers nearly lose him in the crowded market.",
+      "refs": [7],
+      "stops": ["Genabackis", "Li Heng"],
+      "visits": [
+        {
+          "id": "empire-02-storo/s1-genabackis",
+          "place": "Genabackis",
+          "label": "The tower outside Owndos",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 3",
+          "note": "Storo recalls sending in Silk to mine the tower before leading an attack.",
+          "refs": [7],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch03" }
+        },
+        {
+          "id": "empire-02-storo/s2-li-heng",
+          "place": "Li Heng",
+          "label": "Night market of the Outer Round",
+          "locator": "Return of the Crimson Guard, Book I, Chapter 3",
+          "note": "Storo makes no effort to hide, though the sappers nearly lose him in the crowded market.",
+          "refs": [7],
+          "told": { "from": "return-of-the-crimson-guard/part01-ch03" }
+        }
+      ]
+    },
+    {
+      "name": "Ho",
+      "tint": "#7e3c6b",
+      "entity_id": "ho",
+      "time": "1165 BS",
+      "note": "Su interrupts Ho’s meal with word that the newcomers have been caught and that she thinks Yath plans to kill them. As the palanquin departs Ho tells Heuk of his plans for retirement.",
+      "refs": [8, 12],
+      "stops": ["Seven Cities", "City of Cawn"],
+      "visits": [
+        {
+          "id": "empire-02-ho/s1-seven-cities",
+          "place": "Seven Cities",
+          "label": "Ho’s alcove",
+          "locator": "Return of the Crimson Guard, Book II, Chapter 4",
+          "note": "Su interrupts Ho’s meal with word that the newcomers have been caught and that she thinks Yath plans to kill them.",
+          "refs": [8],
+          "told": { "from": "return-of-the-crimson-guard/part02-ch04" }
+        },
+        {
+          "id": "empire-02-ho/s2-cawn",
+          "place": "City of Cawn",
+          "label": "Cawn command camp",
+          "locator": "Return of the Crimson Guard, Book III, Chapter 4",
+          "note": "As the palanquin departs Ho tells Heuk of his plans for retirement.",
+          "refs": [12],
+          "told": { "from": "return-of-the-crimson-guard/part03-ch04" }
+        }
+      ]
+    },
+    {
+      "name": "Crimson Guard",
+      "tint": "#994c2c",
+      "entity_id": "crimson-guardsmen",
+      "time": "1165 BS",
+      "note": "Avowed and Disavowed of the Crimson Guard crossing Stratem, Quon Tali, Korel, Jacuruku, and Assail in their long war against the Empire.",
+      "stops": ["Weeping Plains", "Stratem", "Jacuruku", "Li Heng"],
+      "refs": [0, 1, 2, 3, 11, 7],
+      "members": ["Kyle", "Stalker", "Storo"]
     }
-  ],
-  "limits": "Li Heng stands for the city, nearby plain and pilgrim bridge. The Shoals, Shadow and the Imperial Warren interrupt several apparent sea or land journeys. The Stormwall is still a prospective destination for the captured Avowed."
+  ]
 }

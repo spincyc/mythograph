@@ -32,7 +32,7 @@ test("the published library omits retired figures and visual studies while keepi
   // Raw historical files under data/figures/ remain intact on disk.
   assert.ok(figures.size > 0);
   for (const w of register.filter(w => destination(w) === "sheet")) assert.ok(sheets.has(w.atlas || w.sheet), w.id);
-  assert.equal(withdrawn.length, 15);
+  assert.equal(withdrawn.length, 16);
   for (const w of withdrawn) assert.ok(!w.atlas && !w.sheet && !w.bible && !figures.has(w.id), w.id);
 });
 

@@ -1,31 +1,100 @@
 {
   "title": "Forge of the High Mage",
+  "unit": "book",
   "series": "Path to Ascendancy",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
-  "sources": ["Ian C. Esslemont, Forge of the High Mage (Tor), Prologue, Ch. 2 & Epilogue"],
+  "limits": "Traces Kellanved and Dancer from Li Heng and Malaz Isle through the rise of the Empire.",
+  "sources": [
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 1",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 14",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 24",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 28",
+    "Ian C. Esslemont, Forge of the High Mage (Tor, 2024), Ch. 29"
+  ],
   "routes": [
     {
-      "name": "Forge of the High Mage · Arc",
-      "time": "Falar campaign",
-      "stops": ["Orders for Falar", "Tayschrenn marches north"],
-      "refs": [0],
-      "note": "Jhistal priests drown Kynarl as Kellanved, Tayschrenn, and Cartheron Crust campaign across Falar.",
+      "name": "Forge of the High Mage",
+      "tint": "#2c688a",
+      "time": "Kellanved’s reign · Korel and Fist",
+      "note": "Imperial overreach in Korel and the Jhistal threat test Tayschrenn’s mastery of the Warrens while Mallick Rel pockets forbidden rites.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Kellanved refuses reinforcements for Korel",
+        "Tayschrenn unleashes all his power to defend his scouts",
+        "Mallick takes the only copies of the ritual",
+        "Geddin recognizes Nok’s fleet and Kellanved declares the south lost",
+        "Tayschrenn breaks the ritual"
+      ],
       "visits": [
         {
-          "id": "forge-of-the-high-mage-arc/mal-falar",
-          "place": "Orders for Falar",
-          "label": "After proclamation",
-          "locator": "Forge of the High Mage, Prologue & Ch. 2",
-          "note": "From Walk Sea’s olive swells, Jhistal blood-rites drag Kynarl’s palace under the waves just as imperial transports mass for the Falaran islands.",
-          "refs": [0]
+          "id": "forge-of-the-high-mage/korel-refusal",
+          "place": "Kellanved refuses reinforcements for Korel",
+          "label": "Opening · Northern camp",
+          "locator": "Forge of the High Mage, Ch. 1",
+          "note": "Brushing past Choss’s warning over surrounded regiments and unfinished fronts, Kellanved leaves the Korelri expedition to pull back unassisted.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "forge-of-the-high-mage/ch01"
+          }
         },
         {
-          "id": "forge-of-the-high-mage-arc/mal-forge-high-mage",
-          "place": "Tayschrenn marches north",
-          "label": "Falar campaign",
-          "locator": "Forge of the High Mage, Epilogue",
-          "note": "Hardened by blood and sorcery across Falar, High Mage Tayschrenn secures northern dominance while Endest Silann carries stark tidings back to Moon’s Spawn.",
-          "refs": [0]
+          "id": "forge-of-the-high-mage/tayschrenn-unleashed",
+          "place": "Tayschrenn unleashes all his power to defend his scouts",
+          "label": "Korel · Unchecked power",
+          "locator": "Forge of the High Mage, Ch. 14",
+          "note": "Furious after a lone Hunter slaughters half his escort, Tayschrenn drops every restraint and looses a blast that knocks himself cold.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "forge-of-the-high-mage/ch14"
+          }
+        },
+        {
+          "id": "forge-of-the-high-mage/mallick-ritual",
+          "place": "Mallick takes the only copies of the ritual",
+          "label": "Jhistal · Stolen scrolls",
+          "locator": "Forge of the High Mage, Ch. 24",
+          "note": "Holding Glinith to their bargain, Mallick Rel confiscates the sole manuscripts of the sea-god rite, confident sheer will empowers them.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "forge-of-the-high-mage/ch24"
+          }
+        },
+        {
+          "id": "forge-of-the-high-mage/nok-evacuation",
+          "place": "Geddin recognizes Nok’s fleet and Kellanved declares the south lost",
+          "label": "Mainland shore · Retreat",
+          "locator": "Forge of the High Mage, Ch. 28",
+          "note": "Revealing he ordered Nok south from the start to pull garrisons off Fist, Kellanved writes off the campaign over Cartheron’s outrage.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "forge-of-the-high-mage/ch28"
+          }
+        },
+        {
+          "id": "forge-of-the-high-mage/fleet-ritual-broken",
+          "place": "Tayschrenn breaks the ritual",
+          "label": "Climax · High Mage’s shield",
+          "locator": "Forge of the High Mage, Ch. 29",
+          "note": "Striking outward from the imperial flagship, Tayschrenn shatters the Ruse circle trying to crush the fleet and fends off lone challengers.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "forge-of-the-high-mage/ch29"
+          }
         }
       ]
     }

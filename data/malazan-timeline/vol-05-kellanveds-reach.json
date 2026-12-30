@@ -1,31 +1,98 @@
 {
   "title": "Kellanved’s Reach",
+  "unit": "book",
   "series": "Path to Ascendancy",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
-  "sources": ["Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 12 & 20"],
+  "limits": "Traces Kellanved and Dancer from Li Heng and Malaz Isle through the rise of the Empire.",
+  "sources": [
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 2",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 6",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 15",
+    "Ian C. Esslemont, Kellanved’s Reach (Tor, 2019), Ch. 20"
+  ],
   "routes": [
     {
-      "name": "Kellanved’s Reach · Arc",
-      "time": "Empire founding",
-      "stops": ["Army of Dust & Bone", "Empire proclaimed"],
-      "refs": [0],
-      "note": "Kellanved commands the T’lan Imass across Quon Tali and proclaims the Empire, claiming age seventy.",
+      "name": "Kellanved’s Reach",
+      "tint": "#2c688a",
+      "time": "~1084 BS · Quon Tali",
+      "note": "From Dal Hon’s grasslands to the First Throne and Li Heng’s walls, Kellanved and Surly forge the Malazan Empire.",
+      "refs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stops": [
+        "Kellanved tells Dancer Shadow is home",
+        "Surly proposes the titles Fist and High Fist",
+        "Kellanved sits on the throne and declines to give orders",
+        "Shalmanat goes over the balcony after an ultimatum from the Imass",
+        "Kellanved takes the throne"
+      ],
       "visits": [
         {
-          "id": "kellanved-s-reach-arc/mal-dust",
-          "place": "Army of Dust & Bone",
-          "label": "Before proclamation",
-          "locator": "Kellanved’s Reach, Ch. 12",
-          "note": "Reappearing upriver at Cawn with undead Imass at his heel, Kellanved shatters mainland resistance while Dassem Ultor and Orjin Samarr bleed on the flanks.",
-          "refs": [0]
+          "id": "kellanveds-reach/dal-hon-shard",
+          "place": "Kellanved tells Dancer Shadow is home",
+          "label": "Dal Hon · Shadow kinship",
+          "locator": "Kellanved’s Reach, Ch. 2",
+          "note": "Recalling a fragment of broken Emurlahn drifting across his birthplace, Kellanved explains to Dancer why the Hounds recognized him.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "kellanveds-reach/ch02"
+          }
         },
         {
-          "id": "kellanved-s-reach-arc/mal-kellanveds-reach",
-          "place": "Empire proclaimed",
-          "label": "c. 1058 BS · contested",
-          "locator": "Kellanved’s Reach, Ch. 20; GotM, Prologue",
-          "note": "With Li Heng humbled, the self-proclaimed seventy-year-old Emperor establishes Year One—leaving chroniclers unable to reconcile his boast with 1154 BS’s ninety-sixth year.",
-          "refs": [0]
+          "id": "kellanveds-reach/fist-titles",
+          "place": "Surly proposes the titles Fist and High Fist",
+          "label": "Command · Imperial ranks",
+          "locator": "Kellanved’s Reach, Ch. 6",
+          "note": "Confirming Dujek’s promotion and planning Nok’s naval post, Surly coins the titles Fist and High Fist to mirror her Claw.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "kellanveds-reach/ch06"
+          }
+        },
+        {
+          "id": "kellanveds-reach/first-throne",
+          "place": "Kellanved sits on the throne and declines to give orders",
+          "label": "Ancient seat · Imass trial",
+          "locator": "Kellanved’s Reach, Ch. 15",
+          "note": "Claiming the stone seat without issuing a single command, Kellanved wins cautious deference from Onos as Tem goes to summon the clans.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "kellanveds-reach/ch15"
+          }
+        },
+        {
+          "id": "kellanveds-reach/shalmanat-fall",
+          "place": "Shalmanat goes over the balcony after an ultimatum from the Imass",
+          "label": "Li Heng · Imass ultimatum",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Cornered on her terrace by four undead Imass led by a wolf-skulled warrior, Shalmanat leaps into a blinding flash below.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "kellanveds-reach/ch20"
+          }
+        },
+        {
+          "id": "kellanveds-reach/imperial-throne",
+          "place": "Kellanved takes the throne",
+          "label": "Coronation · Protector of Heng",
+          "locator": "Kellanved’s Reach, Ch. 20",
+          "note": "Counting Malaz, Nap, Cawn, and Li Heng under one banner, Kellanved claims an emperor’s throne and drafts reluctant Heboric as chronicler.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "kellanveds-reach/ch20"
+          }
         }
       ]
     }

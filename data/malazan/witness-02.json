@@ -1,103 +1,151 @@
 {
   "title": "No Life Forsaken",
   "series": "The Tales of Witness",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, No Life Forsaken (Tor), Prologue & Ch. 1–5",
-    "Steven Erikson, No Life Forsaken (Tor), Ch. 6–10", "Steven Erikson, No Life Forsaken (Tor), Ch. 11–14"
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 5",
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 14",
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 7",
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 13",
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 1",
+    "Steven Erikson, No Life Forsaken (Tor, 2025), Ch. 9"
   ],
   "routes": [
     {
       "name": "Bornu Blatt",
-      "stops": ["Hanar Ara", "Melok’s hamlet", "Azath Cave", "Cullar"],
-      "note": "After Va’Shaik appoints him Inquisitor, the librarian confronts Melok in chapter 6. He takes a shortcut past the cave in chapter 7 and visits the Temple of Toblakai in Cullar in chapter 11.",
-      "refs": [0, 1, 2],
-      "time": "~1178–1179 BS"
+      "major": true,
+      "tint": "#6b5432",
+      "entity_id": "bornu-blatt",
+      "time": "Witness era",
+      "note": "Bornu offers the goddess’s attendants work in the library. The weight of the goddess’s presence cracks Bornu’s ribs.",
+      "refs": [0, 1],
+      "stops": ["Raraku", "G’danisban"],
+      "visits": [
+        {
+          "id": "witness-02-bornu-blatt/s1-raraku",
+          "place": "Raraku",
+          "label": "The hallway outside the goddess’s chamber",
+          "locator": "No Life Forsaken, Ch. 5",
+          "note": "Bornu offers the goddess’s attendants work in the library.",
+          "refs": [0],
+          "told": { "from": "no-life-forsaken/ch05" }
+        },
+        {
+          "id": "witness-02-bornu-blatt/s2-gdanisban",
+          "place": "G’danisban",
+          "label": "The stone wall stopping Bornu",
+          "locator": "No Life Forsaken, Ch. 14",
+          "note": "The weight of the goddess’s presence cracks Bornu’s ribs.",
+          "refs": [1],
+          "told": { "from": "no-life-forsaken/ch14" }
+        }
+      ]
     },
     {
       "name": "Gilakas",
-      "stops": ["Melok’s hamlet", "Azath Cave"],
-      "note": "In chapter 6 the Claw agent doubles back from the hamlet to investigate the pursuit of Mute. At the cave he learns where the passages lead.",
-      "refs": [1],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Gracer",
-      "stops": ["Melok’s hamlet", "Azath Cave", "Cullar"],
-      "note": "Gracer leaves Melok’s cult and follows Bornu into the cave. In Cullar she stays outside the hostel and intervenes when a procession comes under attack.",
-      "refs": [2],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Stult",
-      "stops": ["Melok’s hamlet", "Azath Cave"],
-      "note": "After Melok flees, Stult chooses to travel with Bornu and Gracer. Chapter 7 places the pilgrim with the party at the cave.",
-      "refs": [0],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Mute",
-      "stops": ["Melok’s hamlet", "Azath Cave"],
-      "note": "The child escapes Melok’s followers near the hamlet. By chapter 7 Mute is travelling with the Inquisitor’s party through the limestone hills.",
-      "refs": [1],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Felisin Younger",
-      "stops": ["Hanar Ara", "G’danisban"],
-      "note": "Restored as Va’Shaik in Hanar Ara, Felisin Younger travels to G’danisban where she meets her death (Ch. 5 & 14).",
-      "refs": [2],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Aravath",
-      "stops": ["Cullar", "G’danisban"],
-      "note": "First Witness Aravath spreads the Karsi cult of Toblakai from Cullar toward G’danisban (Ch. 11–14).",
-      "refs": [0],
-      "time": "~1178–1179 BS"
-    },
-    {
-      "name": "Jalan Arenfall",
-      "stops": ["Aren", "G’danisban"],
-      "note": "The High Fist moves his command from Aren Outside the Fall to Imperium House. His meetings range from the roof in chapter 1 to an underground map room in chapter 3.",
-      "refs": [1],
-      "time": "~1178–1179 BS"
+      "tint": "#475978",
+      "entity_id": "gilakas",
+      "time": "Witness era",
+      "note": "Gilakas remembers standing outside Malaz City’s Deadhouse. Gilakas watches Stult from the gate wall until Ibinish arrives.",
+      "refs": [2, 3],
+      "stops": ["Deadhouse", "Raraku", "G’danisban"],
+      "visits": [
+        {
+          "id": "witness-02-gilakas/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "No Life Forsaken, Ch. 7",
+          "note": "Gilakas remembers standing outside Malaz City’s Deadhouse.",
+          "refs": [2],
+          "told": { "from": "no-life-forsaken/ch07" }
+        },
+        {
+          "id": "witness-02-gilakas/s2-raraku",
+          "place": "Raraku",
+          "label": "Hanar Ara",
+          "locator": "No Life Forsaken, Ch. 13",
+          "note": "Gilakas recalls what he learned on his journey from Hanar Ara.",
+          "refs": [3],
+          "told": { "from": "no-life-forsaken/ch13" }
+        },
+        {
+          "id": "witness-02-gilakas/s3-gdanisban",
+          "place": "G’danisban",
+          "label": "The east gate of G’danisban",
+          "locator": "No Life Forsaken, Ch. 13",
+          "note": "Gilakas watches Stult from the gate wall until Ibinish arrives.",
+          "refs": [3],
+          "told": { "from": "no-life-forsaken/ch13" }
+        }
+      ]
     },
     {
       "name": "Inkaras Sollit",
-      "stops": ["Unta", "G’danisban"],
-      "note": "The Adjunct arrives unannounced from the imperial capital. The line links the two postings. No intermediate stops are known.",
-      "refs": [2],
-      "time": "~1178–1179 BS"
+      "tint": "#883a4a",
+      "entity_id": "inkaras-sollit",
+      "time": "Witness era",
+      "note": "Inkaras recalls being born in Jakata. The Malazans pass a furious Ban Ryk on the way to Shamalle.",
+      "refs": [4, 5],
+      "stops": ["Malaz Island", "G’danisban"],
+      "visits": [
+        {
+          "id": "witness-02-inkaras-sollit/s1-malaz",
+          "place": "Malaz Island",
+          "label": "Jakata",
+          "locator": "No Life Forsaken, Ch. 1",
+          "note": "Inkaras recalls being born in Jakata.",
+          "refs": [4],
+          "told": { "from": "no-life-forsaken/ch01" }
+        },
+        {
+          "id": "witness-02-inkaras-sollit/s2-gdanisban",
+          "place": "G’danisban",
+          "label": "Temple of Va’Shaik",
+          "locator": "No Life Forsaken, Ch. 9",
+          "note": "The Malazans pass a furious Ban Ryk on the way to Shamalle.",
+          "refs": [5],
+          "told": { "from": "no-life-forsaken/ch09" }
+        }
+      ]
     },
     {
-      "name": "Harapa Le’en",
-      "stops": ["Hanar Ara", "G’danisban", "Y’Ghatan"],
-      "note": "High Priest Harapa Le’en rides from Hanar Ara through G’danisban toward Y’Ghatan’s smoking ruins.",
-      "refs": [0],
-      "time": "~1178–1179 BS"
+      "name": "Va’Shaik",
+      "tint": "#8e2820",
+      "entity_id": "vashaik",
+      "time": "Witness era",
+      "note": "The severed head tells Bornu that the T’lan Imass brought Va’Shaik to the rock temple at Hanar Ara. Shamalle speaks of Va’Shaik’s presence as she opens a portal.",
+      "refs": [0, 2, 5],
+      "stops": ["Raraku", "G’danisban"],
+      "visits": [
+        {
+          "id": "witness-02-vashaik/s1-raraku",
+          "place": "Raraku",
+          "label": "The temple in Hanar Ara",
+          "locator": "No Life Forsaken, Ch. 5; No Life Forsaken, Ch. 7",
+          "note": "The severed head tells Bornu that the T’lan Imass brought Va’Shaik to the rock temple at Hanar Ara.",
+          "refs": [0, 2],
+          "told": { "from": "no-life-forsaken/ch05", "through": "no-life-forsaken/ch07" }
+        },
+        {
+          "id": "witness-02-vashaik/s2-gdanisban",
+          "place": "G’danisban",
+          "label": "The temple courtyard of Va’Shaik",
+          "locator": "No Life Forsaken, Ch. 9",
+          "note": "Shamalle speaks of Va’Shaik’s presence as she opens a portal.",
+          "refs": [5],
+          "told": { "from": "no-life-forsaken/ch09" }
+        }
+      ]
     },
     {
-      "name": "Bornu’s travelling party",
-      "stops": ["Hanar Ara", "Melok’s hamlet", "Azath Cave", "Cullar"],
-      "note": "The party grows along the way. Gracer and Stult join after Melok flees, and Mute is with them at the cave. Bornu and Gracer can be traced onward to Cullar.",
-      "refs": [0, 1, 2],
-      "time": "~1178–1179 BS",
-      "members": ["Bornu Blatt", "Gilakas", "Gracer", "Stult", "Mute"]
-    },
-    {
-      "name": "Hasten Thenu (Quick Ben)",
-      "time": "~1180 BS",
-      "stops": ["Raraku Sea", "G’danisban"],
-      "refs": [2],
-      "note": "Walking undercover as Corporal Hasten Thenu, Quick Ben leaves the Imperial Warren near Raraku for G’danisban."
-    },
-    {
-      "name": "Captain Dunsparrow",
-      "time": "~1180 BS",
-      "stops": ["Aren", "G’danisban"],
-      "refs": [0],
-      "note": "Whiskeyjack’s half-sister leads XXXIst Legion 14th Company marines across Seven Cities."
+      "name": "Witness squads",
+      "tint": "#6b5432",
+      "time": "Witness era",
+      "note": "Malazan marines and locals caught in the aftermath of Karsa Orlong across northern Genabackis and Seven Cities.",
+      "stops": ["Raraku", "G’danisban"],
+      "refs": [0, 1, 2, 3],
+      "members": ["Bornu Blatt", "Gilakas"]
     }
-  ],
-  "limits": "The map combines street scenes at city scale. The postings from Aren and Unta precede the opening. Accounts disagree on which road leads to Melok’s hamlet. Azath Cave is east of G’danisban. Cullar is placed schematically on Bornu’s onward route, with no firm distance or bearing. Later patrols and the Imperial Warren are omitted."
+  ]
 }

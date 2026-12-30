@@ -1,0 +1,100 @@
+{
+  "title": "The Fiends of Nightmaria",
+  "series": "Bauchelain and Korbal Broach",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
+  "sources": [
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2021), Part Two: THE NEXT DAY OUTSIDE FARROG",
+    "Steven Erikson, The Fiends of Nightmaria (Tor, 2021), Part One: ONE NIGHT IN FARROG"
+  ],
+  "routes": [
+    {
+      "name": "Emancipor Reese",
+      "major": true,
+      "tint": "#7e3c6b",
+      "entity_id": "emancipor-reese",
+      "time": "World era",
+      "note": "Bauchelain reminds him of their winter stay. He leads Ophal inside and drinks heavily before leaving to prepare the carriage.",
+      "refs": [0, 1],
+      "stops": ["Forgotten Holding", "Farrog"],
+      "visits": [
+        {
+          "id": "necro-06-emancipor-reese/s1-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "Blearmouth",
+          "locator": "The Fiends of Nightmaria, Part Two: THE NEXT DAY OUTSIDE FARROG",
+          "note": "Bauchelain reminds him of their winter stay.",
+          "refs": [0],
+          "told": { "from": "fiends-of-nightmaria/part02" }
+        },
+        {
+          "id": "necro-06-emancipor-reese/s2-farrog",
+          "place": "Farrog",
+          "label": "The throne room of Farrog",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG",
+          "note": "He leads Ophal inside and drinks heavily before leaving to prepare the carriage.",
+          "refs": [1],
+          "told": { "from": "fiends-of-nightmaria/part01" }
+        }
+      ]
+    },
+    {
+      "name": "Bauchelain",
+      "tint": "#a8661d",
+      "entity_id": "bauchelain",
+      "time": "World era",
+      "note": "He recalls a pleasant winter until the hunters found them. He lectures Reese from the throne until news of a god’s escape brings him to his feet.",
+      "refs": [0, 1],
+      "stops": ["Forgotten Holding", "Farrog"],
+      "visits": [
+        {
+          "id": "necro-06-bauchelain/s1-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "Blearmouth",
+          "locator": "The Fiends of Nightmaria, Part Two: THE NEXT DAY OUTSIDE FARROG",
+          "note": "He recalls a pleasant winter until the hunters found them.",
+          "refs": [0],
+          "told": { "from": "fiends-of-nightmaria/part02" }
+        },
+        {
+          "id": "necro-06-bauchelain/s2-farrog",
+          "place": "Farrog",
+          "label": "The throne of Farrog",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG",
+          "note": "He lectures Reese from the throne until news of a god’s escape brings him to his feet.",
+          "refs": [1],
+          "told": { "from": "fiends-of-nightmaria/part01" }
+        }
+      ]
+    },
+    {
+      "name": "Korbal Broach",
+      "tint": "#335886",
+      "entity_id": "korbal-broach",
+      "time": "World era",
+      "note": "Bauchelain recalls their winter in Blearmouth before the hunters picked up their trail. Reese reports that Korbal flew off as a crow. A day later they see him ahead.",
+      "refs": [0, 1],
+      "stops": ["Forgotten Holding", "Farrog"],
+      "visits": [
+        {
+          "id": "necro-06-korbal-broach/s1-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "Blearmouth",
+          "locator": "The Fiends of Nightmaria, Part Two: THE NEXT DAY OUTSIDE FARROG",
+          "note": "Bauchelain recalls their winter in Blearmouth before the hunters picked up their trail.",
+          "refs": [0],
+          "told": { "from": "fiends-of-nightmaria/part02" }
+        },
+        {
+          "id": "necro-06-korbal-broach/s2-farrog",
+          "place": "Farrog",
+          "label": "Farrog",
+          "locator": "The Fiends of Nightmaria, Part One: ONE NIGHT IN FARROG; The Fiends of Nightmaria, Part Two: THE NEXT DAY OUTSIDE FARROG",
+          "note": "Reese reports that Korbal flew off as a crow. A day later they see him ahead.",
+          "refs": [1, 0],
+          "told": { "from": "fiends-of-nightmaria/part01", "through": "fiends-of-nightmaria/part02" }
+        }
+      ]
+    }
+  ]
+}

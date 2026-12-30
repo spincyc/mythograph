@@ -1,0 +1,59 @@
+{
+  "title": "Dust of Dreams",
+  "unit": "book",
+  "sources": [
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 20"
+  ],
+  "routes": [
+    {
+      "name": "The sealed Gate and Forkrul Assail",
+      "tint": "#235480",
+      "note": "Tracks Dust of Dreams through the Refugium, Akhrast Korvalain’s drained Wastelands, Sandalath’s failing Rashan, and Silchas Ruin’s warning over Starvald Demelain’s sealed Gate.",
+      "refs": [0, 1, 2, 3, 4],
+      "stops": ["Refugium", "Akhrast Korvalain", "Rashan", "Sealed gate of Starvald"],
+      "visits": [
+        {
+          "id": "dd/refugium",
+          "place": "Refugium",
+          "label": "Refugium enclosed inside Omtose Phellack",
+          "locator": "Dust of Dreams, Ch. 2",
+          "note": "Within Omtose Phellack’s walls of ice lies the Refugium, where Onrack walks in living flesh and names the realm Tellann.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch02" }
+        },
+        {
+          "id": "dd/akhrast",
+          "place": "Akhrast Korvalain",
+          "label": "Akhrast Korvalain drains the Wastelands",
+          "locator": "Dust of Dreams, Ch. 5; Dust of Dreams, Ch. 22",
+          "note": "Tavore names Akhrast Korvalain as the Forkrul Assail Elder Warren, which Brys links to the scouring of the Wastelands.",
+          "refs": [1, 2],
+          "told": { "from": "dust-of-dreams/ch05", "through": "dust-of-dreams/ch22" }
+        },
+        {
+          "id": "dd/rashan",
+          "place": "Rashan",
+          "label": "Sandalath takes Withal through a failing Rashan",
+          "locator": "Dust of Dreams, Ch. 13",
+          "note": "The warren Sandalath enters outside Letheras starts breaking apart around them. Their frightened horses emerge on a slope above the shore.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch13" }
+        },
+        {
+          "id": "dd/gate",
+          "place": "Sealed gate of Starvald",
+          "label": "Silchas warns of Starvald’s seal",
+          "locator": "Dust of Dreams, Ch. 13; Dust of Dreams, Ch. 20",
+          "note": "Silchas Ruin cautions that hunger and ambition erode the seal on Starvald Demelain and hints at a steep price to bargain it open.",
+          "refs": [3, 4],
+          "told": { "from": "dust-of-dreams/ch13", "through": "dust-of-dreams/ch20" }
+        }
+      ]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

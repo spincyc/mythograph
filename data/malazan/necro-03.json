@@ -1,0 +1,42 @@
+{
+  "title": "The Healthy Dead",
+  "series": "Bauchelain and Korbal Broach",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
+  "sources": [
+    "Steven Erikson, The Healthy Dead (Tor, Bauchelain and Korbal Broach, 2009), Section 11",
+    "Steven Erikson, The Healthy Dead (Tor, Bauchelain and Korbal Broach, 2009), Section 13"
+  ],
+  "routes": [
+    {
+      "name": "Emancipor Reese",
+      "major": true,
+      "tint": "#a8661d",
+      "entity_id": "emancipor-reese",
+      "time": "World era",
+      "note": "Reese dates his drunken call on Bauchelain to four years before. He sees the king in perpetual motion and protests Invett’s treatment of the servant.",
+      "refs": [0, 1],
+      "stops": ["Lamentable Moll", "Quaint"],
+      "visits": [
+        {
+          "id": "necro-03-emancipor-reese/s1-lamentable-moll",
+          "place": "Lamentable Moll",
+          "label": "Sorrowman’s Hostel",
+          "locator": "The Healthy Dead, Section 11",
+          "note": "Reese dates his drunken call on Bauchelain to four years before.",
+          "refs": [0],
+          "told": { "from": "healthy-dead/section-11" }
+        },
+        {
+          "id": "necro-03-emancipor-reese/s2-quaint",
+          "place": "Quaint",
+          "label": "The exercise room described by Necrotus",
+          "locator": "The Healthy Dead, Section 13",
+          "note": "He sees the king in perpetual motion and protests Invett’s treatment of the servant.",
+          "refs": [1],
+          "told": { "from": "healthy-dead/section-13" }
+        }
+      ]
+    }
+  ]
+}

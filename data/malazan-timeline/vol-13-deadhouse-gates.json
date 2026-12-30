@@ -1,0 +1,103 @@
+{
+  "title": "Deadhouse Gates",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Aligns Book of the Fallen campaigns across Genabackis, Seven Cities, Lether, and Kolanse in story order.",
+  "sources": [
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, Deadhouse Gates (Tor, The Malazan Empire, 2013), Ch. 22"
+  ],
+  "routes": [
+    {
+      "name": "Deadhouse Gates",
+      "major": true,
+      "tint": "#8c3b2e",
+      "time": "1163–1164 BS · Seven Cities",
+      "note": "Dryjhna’s Whirlwind engulfs Seven Cities as Kalam carries the Holy Book, Tremorlor opens, Coltaine completes the Chain of Dogs, and Aren falls to betrayal.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "stops": [
+        "Kalam takes the Holy Book of Dryjhna",
+        "Duiker sees Hissar in flames",
+        "Moby opens Tremorlor to the company",
+        "Squint’s arrow kills Coltaine",
+        "Mallick Rel delivers the army and Korbolo Dom has Pormqual killed"
+      ],
+      "visits": [
+        {
+          "id": "deadhouse-gates/holy-book",
+          "place": "Kalam takes the Holy Book of Dryjhna",
+          "label": "Ehrlitan · Whirlwind spark",
+          "locator": "Deadhouse Gates, Ch. 2",
+          "note": "Seeking safe passage west by delivering Dryjhna’s Holy Book to Sha’ik, Kalam memorizes Mebra’s trail cautions and vanishes from the tower.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "deadhouse-gates/ch02"
+          }
+        },
+        {
+          "id": "deadhouse-gates/hissar-burning",
+          "place": "Duiker sees Hissar in flames",
+          "label": "Hissar · Rebellion erupts",
+          "locator": "Deadhouse Gates, Ch. 6",
+          "note": "Turning his back on the escape boat Gesler’s marines fight to reach, historian Duiker hunts for his horse to ride back to Coltaine’s column.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "deadhouse-gates/ch06"
+          }
+        },
+        {
+          "id": "deadhouse-gates/tremorlor-gate",
+          "place": "Moby opens Tremorlor to the company",
+          "label": "Raraku · Azath threshold",
+          "locator": "Deadhouse Gates, Ch. 20",
+          "note": "Surrounded at the House’s gate, Fiddler feels little bhok’arala claws on his fingers as Moby taps the door wide open.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "deadhouse-gates/ch20"
+          }
+        },
+        {
+          "id": "deadhouse-gates/coltaine-falls",
+          "place": "Squint’s arrow kills Coltaine",
+          "label": "Aren walls · Chain’s end",
+          "locator": "Deadhouse Gates, Ch. 21",
+          "note": "With ten thousand crows swirling over the cross, archer Squint looses a mercy shot straight through the flock into Coltaine’s brow.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "deadhouse-gates/ch21"
+          }
+        },
+        {
+          "id": "deadhouse-gates/aren-way-betrayal",
+          "place": "Mallick Rel delivers the army and Korbolo Dom has Pormqual killed",
+          "label": "Aren Way · Pormqual’s doom",
+          "locator": "Deadhouse Gates, Ch. 22",
+          "note": "Struck down by Mallick Rel after naming Blistig’s held garrison, Duiker hears Korbolo Dom plot to bait Tavore as Pormqual is executed.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "deadhouse-gates/ch22"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "sheet": "malazan-relics",
+  "rounds": [
+    {
+      "round": 1,
+      "picture": "c1003a931b3d6edd",
+      "words": "ef3ce1f2b094db04",
+      "maker": "W5-12",
+      "judge": "Thaddeus",
+      "scores": {
+        "composition": 7,
+        "craft": 5,
+        "legibility": 5,
+        "insight": 6
+      },
+      "faults": [
+        {
+          "what": "In monochrome Ink, Named bearer nodes are filled with sparse band hatching (1-2 thin vertical lines in Otataral, Imperial, and mortal arms; faint diagonal lines in Elder and Ascendant blades) instead of the solid black dot shown in the key. At 1x print scale, hatched Named bearer circles look nearly hollow and are very difficult to distinguish from Set down, hidden, or missing hollow rings.",
+          "where": "malazan-relics-ink.png — all four bands (most severe in Bands 2 and 3) vs. the bottom key",
+          "misleads": true
+        },
+        {
+          "what": "Heavy cross-hatching fills the entire interior of both teal bands in monochrome Ink, running directly across the artifact title cards (without an opaque white paper backing) and behind italic subtitles and small node labels, degrading resting legibility; vertical and diagonal hatching similarly cuts through the cards in the middle two bands.",
+          "where": "malazan-relics-ink.png — Imass Flint Swords (top right), Tomes and Relics of Fate (bottom), and artifact card boxes across all bands",
+          "misleads": false
+        },
+        {
+          "what": "Five custody ribbons link consecutive identical bearers with solid arrows that the key defines as Direct transfer: Tool -> Tool (both flint sword rows), Rake -> Rake (Grief and Vengeance), Rhulad -> Rhulad -> Rhulad (three consecutive nodes on Rhulad's sword), and Kalam -> Kalam (Kalam's long-knives). Without book, stage, or event annotations on the resting plate, self-loops contradict the key and read like uncollapsed scene mentions rather than ownership transfers.",
+          "where": "All styles — Tool's flint sword (stops 2-3), Tool's Barghast flint (stops 7-8), Grief and Vengeance (stops 5-6), Rhulad's sword (stops 5-7), and Kalam's long-knives (stops 14-15)",
+          "misleads": true
+        },
+        {
+          "what": "Solid (Named bearer) vs. hollow (Set down, hidden, or missing) node encoding is applied inconsistently: Seller on Chance, Paran's sword is drawn hollow while The hawker directly below it on Kalam's long-knives is drawn solid; on Lorn's Otataral sword, Shareholder is solid while Shareholders immediately after it is hollow; unnamed groups (Wickan guards, Three wraiths, Moranth) are also encoded as Named bearer.",
+          "where": "All styles — Chance, Paran's sword (stop 1: Seller), Kalam's long-knives (stop 1: The hawker; stop 11: Three wraiths), Lorn's Otataral sword (stops 9-10: Shareholder -> Shareholders), Tavore's otataral sword (stop 4: Wickan guards), and Kiska's staff (stop 1: Moranth)",
+          "misleads": true
+        },
+        {
+          "what": "Several custody chains pad real ownership transfers with transient physical positions during scenes (Chance cycles Paran 4x through Horse falls, The planks, Knees, Beside Paran; Tavore's sword cycles Tavore 5x through Stone box, Out of sight, Tent; Kiska's staff cycles Kiska 6x; Osserc's Whiteblade packs 19 stops cycling Kyle 7x through Bridge, Stalks, Grass, Wash). Because every row stretches uniformly across the width with no book or era landmarks, minor scene drops receive the same visual weight as multi-millennium transfers and compress Osserc's Whiteblade into stubby arrows.",
+          "where": "All styles — Osserc's Whiteblade (19 stops), Chance, Paran's sword, Tavore's otataral sword, and Kiska's staff",
+          "misleads": false
+        },
+        {
+          "what": "Naming, capitalization, and ending cues clash across the plate: Chance's card subtitle says Given to Cotillion while its final node says Dancer without connecting the names; Kalam's long-knives labels Apsalar as Sorry and Shadowthrone as Kellanved after Pearl (anachronistic for that Malaz City sequence); adjacent rows mismatch capitalization (Lorn's Otataral sword vs. Tavore's otataral sword); and Rhulad's sword uses the ambiguous subtitle Struck at Withal's forge while ending in a hollow Set down ring rather than an X.",
+          "where": "All styles — Chance, Paran's sword (card vs. final node), Kalam's long-knives (stops 9-10: Sorry, Kellanved), Lorn's Otataral sword vs. Tavore's otataral sword (left cards), and Rhulad's sword (card subtitle and final node)",
+          "misleads": true
+        },
+        {
+          "what": "The Chance, Paran's sword ribbon draws 10 nodes beginning at Seller, yet the featured journey reports 9 stops and starts 1 of 9 on node #2 (Paran), stranding Seller outside the tour even though stop 1's note describes Paran buying the sword. The popover also repeats the exact same single sentence and chapter citation verbatim in both its journey-step block and element block, pushing the source citation to the clipped bottom edge on phone.",
+          "where": "malazan-relics-reader-desktop.png (9 stops pill), malazan-relics-reader-desktop-journey-Chance--Paran-s-sword.png, and malazan-relics-reader-phone-journey-Chance--Paran-s-sword.png",
+          "misleads": false
+        },
+        {
+          "what": "Minor frame-grid and label-phase polish issues: the top-right Imass Flint Swords band stops short of the right edge of the three full-width bands below it, the left edge of the Title block does not align with the left edge of the bottom Key box, and Kalam's long-knives is the only row of 14 whose first node label (The hawker) sits below the line instead of above.",
+          "where": "All styles — top-left Title block, top-right Imass Flint Swords right border, bottom Key box edges, and Kalam's long-knives stop 1",
+          "misleads": false
+        }
+      ],
+      "verdict": "return",
+      "return_to": "draw",
+      "pictures": {
+        "malazan-relics-parchment.png": "64cf4cf1eeb12a95",
+        "malazan-relics-parchment-nw.png": "e9f31f8bb4c72dfa",
+        "malazan-relics-parchment-ne.png": "4ae368ec2295623b",
+        "malazan-relics-parchment-sw.png": "d1eaeea2d3f5ac86",
+        "malazan-relics-parchment-se.png": "d7736fbb7244bc27",
+        "malazan-relics-relief.png": "379bea2976467bae",
+        "malazan-relics-ink.png": "9bfce0d892b87567",
+        "malazan-relics-reader-desktop.png": "2e0c5fd8a34b2ce6",
+        "malazan-relics-reader-desktop-journey-Chance--Paran-s-sword.png": "9a447c18eb37662a",
+        "malazan-relics-reader-phone.png": "e75e704edb3deea6",
+        "malazan-relics-reader-phone-journey-Chance--Paran-s-sword.png": "d8e50c300d2934f3"
+      }
+    },
+    {
+      "round": 2,
+      "picture": "5f585393a07a2f6e",
+      "words": "c19e0b5ec9a79503",
+      "maker": "W5-12",
+      "judge": "Valerian",
+      "scores": {
+        "composition": 9,
+        "craft": 8,
+        "legibility": 9,
+        "insight": 8
+      },
+      "answered": [
+        {
+          "fault": "In monochrome Ink, Named bearer nodes are filled with sparse band hatching (1-2 thin vertical lines in Otataral, Imperial, and mortal arms; faint diagonal lines in Elder and Ascendant blades) instead of the solid black dot shown in the key. At 1x print scale, hatched Named bearer circles look nearly hollow and are very difficult to distinguish from Set down, hidden, or missing hollow rings.",
+          "now": "Fixed. In monochrome Ink every Named bearer node is now a crisp solid black circle (and Group or unnamed holder nodes are solid black diamonds), unmistakably distinct from hollow white-filled rings and X marks at 1x print scale."
+        },
+        {
+          "fault": "Heavy cross-hatching fills the entire interior of both teal bands in monochrome Ink, running directly across the artifact title cards (without an opaque white paper backing) and behind italic subtitles and small node labels, degrading resting legibility; vertical and diagonal hatching similarly cuts through the cards in the middle two bands.",
+          "now": "Fixed. In monochrome Ink, diagonal, vertical, and cross-hatching are confined strictly to the slim band header strips and key swatches; all four band interiors, artifact cards, subtitles, icons, and node labels sit cleanly on pure white paper."
+        },
+        {
+          "fault": "Five custody ribbons link consecutive identical bearers with solid arrows that the key defines as Direct transfer: Tool -> Tool (both flint sword rows), Rake -> Rake (Grief and Vengeance), Rhulad -> Rhulad -> Rhulad (three consecutive nodes on Rhulad's sword), and Kalam -> Kalam (Kalam's long-knives). Without book, stage, or event annotations on the resting plate, self-loops contradict the key and read like uncollapsed scene mentions rather than ownership transfers.",
+          "now": "Fixed. Zero consecutive identical bearers remain across all 14 rows; every transfer now moves between distinct bearers, resting places/gaps, or destruction endpoints."
+        },
+        {
+          "fault": "Solid (Named bearer) vs. hollow (Set down, hidden, or missing) node encoding is applied inconsistently: Seller on Chance, Paran's sword is drawn hollow while The hawker directly below it on Kalam's long-knives is drawn solid; on Lorn's Otataral sword, Shareholder is solid while Shareholders immediately after it is hollow; unnamed groups (Wickan guards, Three wraiths, Moranth) are also encoded as Named bearer.",
+          "now": "Largely fixed. A new Group or unnamed holder solid diamond symbol has been added to the key and applied consistently to Seller, The hawker, Shareholder (with the duplicate Shareholders node removed), Wickan guards, Three wraiths, Moranth, Barahn, and Nacht. One minor holdover remains: The escort on Kiska's staff is still drawn as a hollow ring rather than a diamond."
+        },
+        {
+          "fault": "Several custody chains pad real ownership transfers with transient physical positions during scenes (Chance cycles Paran 4x through Horse falls, The planks, Knees, Beside Paran; Tavore's sword cycles Tavore 5x through Stone box, Out of sight, Tent; Kiska's staff cycles Kiska 6x; Osserc's Whiteblade packs 19 stops cycling Kyle 7x through Bridge, Stalks, Grass, Wash). Because every row stretches uniformly across the width with no book or era landmarks, minor scene drops receive the same visual weight as multi-millennium transfers and compress Osserc's Whiteblade into stubby arrows.",
+          "now": "Fixed as to scene-level padding and compression: Chance is trimmed to 5 stops, Tavore's Otataral sword to 6 stops, Kiska's staff to 9 stops, and Osserc's Whiteblade from 19 cramped stops to 13 well-spaced named bearers with all transient terrain stops removed. Ribbons still span the band width uniformly as topological sequences without book or era dividers, which now reads cleanly."
+        },
+        {
+          "fault": "Naming, capitalization, and ending cues clash across the plate: Chance's card subtitle says Given to Cotillion while its final node says Dancer without connecting the names; Kalam's long-knives labels Apsalar as Sorry and Shadowthrone as Kellanved after Pearl (anachronistic for that Malaz City sequence); adjacent rows mismatch capitalization (Lorn's Otataral sword vs. Tavore's otataral sword); and Rhulad's sword uses the ambiguous subtitle Struck at Withal's forge while ending in a hollow Set down ring rather than an X.",
+          "now": "Fixed across all four items: Chance's final node now reads Cotillion matching its subtitle; Kalam's long-knives now labels Apsalar and Shadowthrone cleanly; both Otataral swords capitalize Otataral; and Rhulad's sword now reads Forged by Withal; struck on anvil and ends in an X (Shattered, broken, or struck) at Withal's forge."
+        },
+        {
+          "fault": "The Chance, Paran's sword ribbon draws 10 nodes beginning at Seller, yet the featured journey reports 9 stops and starts 1 of 9 on node #2 (Paran), stranding Seller outside the tour even though stop 1's note describes Paran buying the sword. The popover also repeats the exact same single sentence and chapter citation verbatim in both its journey-step block and element block, pushing the source citation to the clipped bottom edge on phone.",
+          "now": "Fixed. The Chance, Paran's sword tour now reports 5 stops matching all 5 drawn nodes and opens at 1 of 5 on node #1 (Seller) with distinct, non-redundant copy between the journey-step note and the element note; desktop and phone popovers both read cleanly with full citation visibility (and a clean scroll cue on phone)."
+        },
+        {
+          "fault": "Minor frame-grid and label-phase polish issues: the top-right Imass Flint Swords band stops short of the right edge of the three full-width bands below it, the left edge of the Title block does not align with the left edge of the bottom Key box, and Kalam's long-knives is the only row of 14 whose first node label (The hawker) sits below the line instead of above.",
+          "now": "Fixed. The right edge of Imass Flint Swords aligns flush with all three full-width bands and the bottom Key box, the Title block aligns flush on the left with all lower bands and the Key box, and all 14 rows now place their first node label consistently above the line."
+        }
+      ],
+      "faults": [
+        {
+          "what": "The escort on Kiska's staff is encoded as a hollow Set down, cached, or missing ring instead of a solid Group or unnamed holder diamond (unlike Wickan guards, Moranth, Barahn, and Three wraiths), and the slightly enlarged terminal Named bearer dots on rows ending with a living holder (Dassem, Kyle, Cotillion, Kalam, Kiska) are not noted in the key.",
+          "where": "Otataral, Imperial, and mortal arms band (Kiska's staff node 3) and terminal Named bearer nodes across Elder and Ascendant blades and Otataral, Imperial, and mortal arms",
+          "misleads": false
+        },
+        {
+          "what": "At the right edge where an even-stop row ending with a below-line label sits above an odd-stop row ending with an above-line label, vertical clearance is snug (~3-5 px between Withal's forge and Kyle, Summit clearing and Cotillion, and Pages scattered and Jadeen's feet), though no glyphs touch or overlap.",
+          "where": "Right-hand column of Elder and Ascendant blades (rows 5-6), Otataral, Imperial, and mortal arms (rows 8-9), and Tomes and relics of fate (rows 13-14)",
+          "misleads": false
+        },
+        {
+          "what": "Grief and Vengeance labels node 4 Andarist and node 5 Beside Darist without bridging the Drift Avalii alias on the resting plate, and uniformly spaced ribbons do not visually separate multi-millennium spans from short campaign hand-offs.",
+          "where": "Elder and Ascendant blades band (Grief and Vengeance nodes 4-5) and full-plate custody ribbons",
+          "misleads": false
+        }
+      ],
+      "verdict": "accept",
+      "return_to": null,
+      "pictures": {
+        "malazan-relics-parchment.png": "5522857b9803b086",
+        "malazan-relics-parchment-nw.png": "2e3f811cb626aca5",
+        "malazan-relics-parchment-ne.png": "ccd6da53fb2bb276",
+        "malazan-relics-parchment-sw.png": "f0e35a51a77e2cc6",
+        "malazan-relics-parchment-se.png": "f0714a2f5dee8a16",
+        "malazan-relics-relief.png": "831dcbaa98655967",
+        "malazan-relics-ink.png": "ab89ce23e6a0a606",
+        "malazan-relics-reader-desktop.png": "402b566d00d2744b",
+        "malazan-relics-reader-desktop-journey-Chance--Paran-s-sword.png": "7bc1bce4131c84df",
+        "malazan-relics-reader-phone.png": "c0ed9c75a9de9b8e",
+        "malazan-relics-reader-phone-journey-Chance--Paran-s-sword.png": "05d3b1f35adbab68"
+      }
+    }
+  ]
+}

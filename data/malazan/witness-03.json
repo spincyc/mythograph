@@ -1,176 +1,336 @@
 {
   "title": "Legacies of Betrayal",
   "series": "The Tales of Witness",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Legacies of Betrayal (Tor), Prologue & Ch. 1–5",
-    "Steven Erikson, Legacies of Betrayal (Tor), Ch. 6–12 & Epilogue"
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), Ch. 1",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), Ch. 2",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), Ch. 9",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), EPILOGUE",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), Ch. 4",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), PROLOGUE",
+    "Steven Erikson, Legacies of Betrayal (Tor, 2026), Ch. 7"
   ],
   "routes": [
     {
       "name": "Hasten Thenu",
-      "stops": ["Thalas Hills", "Gila Outpost"],
-      "note": "The broken chain tattoo links the unnamed host in the hills to the corporal at Gila. He leaves the camp by warren. The connection to his return is inferred.",
-      "refs": [0],
-      "time": "17 years after the burning of Y’Ghatan"
+      "major": true,
+      "tint": "#1f6874",
+      "entity_id": "hasten-thenu",
+      "time": "Witness era",
+      "note": "Harapa finds an unnamed desert traveller waiting beside two horses. The legion lands at the port where Hasten hoped to arrive safely.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Y’Ghatan", "Gila Outpost", "Jhag Odhan", "Gila Outpost", "Y’Ghatan", "Nathilog"],
+      "visits": [
+        {
+          "id": "witness-03-hasten-thenu/s1-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The wayside camp in the Thalas",
+          "locator": "Legacies of Betrayal, Ch. 1; Legacies of Betrayal, Ch. 2",
+          "note": "Harapa finds an unnamed desert traveller waiting beside two horses.",
+          "refs": [0, 1],
+          "told": { "from": "legacies-of-betrayal/ch01", "through": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-hasten-thenu/s2-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "The courtyard at Gila",
+          "locator": "Legacies of Betrayal, Ch. 1",
+          "note": "Hasten rejoins the squad by the stables. Brage tells him to wait until morning to find Dunsparrow.",
+          "refs": [0],
+          "told": { "from": "legacies-of-betrayal/ch01" }
+        },
+        {
+          "id": "witness-03-hasten-thenu/s3-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "The trader track along the Jhag",
+          "locator": "Legacies of Betrayal, Ch. 2",
+          "note": "He materializes on horseback beside Dunsparrow.",
+          "refs": [1],
+          "told": { "from": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-hasten-thenu/s4-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "The courtyard at Gila",
+          "locator": "Legacies of Betrayal, Ch. 2",
+          "note": "Still mounted by the damaged building, Hasten hears Shiny repeat Kesp’s report of a demon. He rides on, apparently to speak to the Jaghut again.",
+          "refs": [1],
+          "told": { "from": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-hasten-thenu/s5-yghatan",
+          "place": "Y’Ghatan",
+          "label": "Cuffing’s vault",
+          "locator": "Legacies of Betrayal, Ch. 9",
+          "note": "Cuffing finds Hasten standing over what looks like a bound and gagged Pust.",
+          "refs": [2],
+          "told": { "from": "legacies-of-betrayal/ch09" }
+        },
+        {
+          "id": "witness-03-hasten-thenu/s6-nathilog",
+          "place": "Nathilog",
+          "label": "The piers of Nathilog",
+          "locator": "Legacies of Betrayal, Ch. 9; Legacies of Betrayal, EPILOGUE",
+          "note": "The legion lands at the port where Hasten hoped to arrive safely.",
+          "refs": [2, 3],
+          "told": { "from": "legacies-of-betrayal/ch09", "through": "legacies-of-betrayal/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Brage",
+      "tint": "#7e3c6b",
+      "entity_id": "brage",
+      "time": "Witness era",
+      "note": "The captain orders Brage and the others back to the gate moments before the dhenrabi lunges. She recognizes the charge as a flight and orders weapons down.",
+      "refs": [4, 2, 3],
+      "stops": ["Gila Outpost", "Y’Ghatan", "Nathilog"],
+      "visits": [
+        {
+          "id": "witness-03-brage/s1-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "The compound gate at Gila",
+          "locator": "Legacies of Betrayal, Ch. 4",
+          "note": "The captain orders Brage and the others back to the gate moments before the dhenrabi lunges.",
+          "refs": [4],
+          "told": { "from": "legacies-of-betrayal/ch04" }
+        },
+        {
+          "id": "witness-03-brage/s2-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The irregular dancing ground",
+          "locator": "Legacies of Betrayal, Ch. 9",
+          "note": "She meets Dunsparrow by the dancers and explains why the marines must defend the town.",
+          "refs": [2],
+          "told": { "from": "legacies-of-betrayal/ch09" }
+        },
+        {
+          "id": "witness-03-brage/s3-nathilog",
+          "place": "Nathilog",
+          "label": "Nathii Plain",
+          "locator": "Legacies of Betrayal, EPILOGUE",
+          "note": "She recognizes the charge as a flight and orders weapons down.",
+          "refs": [3],
+          "told": { "from": "legacies-of-betrayal/epilogue" }
+        }
+      ]
     },
     {
       "name": "Dunsparrow",
-      "stops": ["Gila Outpost", "Y’Ghatan"],
-      "note": "The captain chose the remote posting west of Sarpachiya. She leads the marines on the mission toward the burning city.",
-      "refs": [1],
-      "time": "17 years after the burning of Y’Ghatan"
-    },
-    {
-      "name": "Kesp Bandan",
-      "stops": ["Gila Outpost", "Jhag border ruins", "Gila Outpost"],
-      "note": "In the prologue the corporal rides west after a wisp of smoke. The three Jaghut at the fire talk him into escorting them to his captain.",
-      "refs": [0],
-      "time": "Prologue"
+      "tint": "#a8661d",
+      "entity_id": "dunsparrow",
+      "time": "Witness era",
+      "note": "She sets out with five recruits from the recruiting officer. With the enemy still distant, she asks Hasten if he is lonely.",
+      "refs": [1, 4, 2, 3],
+      "stops": ["G’danisban", "Jhag Odhan", "Gila Outpost", "Y’Ghatan", "Nathilog"],
+      "visits": [
+        {
+          "id": "witness-03-dunsparrow/s1-gdanisban",
+          "place": "G’danisban",
+          "label": "G’danisban",
+          "locator": "Legacies of Betrayal, Ch. 2",
+          "note": "She sets out with five recruits from the recruiting officer.",
+          "refs": [1],
+          "told": { "from": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-dunsparrow/s2-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "The trader track along the Jhag",
+          "locator": "Legacies of Betrayal, Ch. 2",
+          "note": "She rides on, joined briefly by Hasten with word of three Jaghut.",
+          "refs": [1],
+          "told": { "from": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-dunsparrow/s3-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "Between the hole and the compound",
+          "locator": "Legacies of Betrayal, Ch. 4",
+          "note": "On the way back to the compound she agrees to let Brage lead the discussion with Hasten.",
+          "refs": [4],
+          "told": { "from": "legacies-of-betrayal/ch04" }
+        },
+        {
+          "id": "witness-03-dunsparrow/s4-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The old gate of Y’Ghatan",
+          "locator": "Legacies of Betrayal, Ch. 9",
+          "note": "She brings the squad to Kesp and Filbin as the marines call on their warrens.",
+          "refs": [2],
+          "told": { "from": "legacies-of-betrayal/ch09" }
+        },
+        {
+          "id": "witness-03-dunsparrow/s5-nathilog",
+          "place": "Nathilog",
+          "label": "Nathii Plain",
+          "locator": "Legacies of Betrayal, EPILOGUE",
+          "note": "With the enemy still distant, she asks Hasten if he is lonely.",
+          "refs": [3],
+          "told": { "from": "legacies-of-betrayal/epilogue" }
+        }
+      ]
     },
     {
       "name": "Shiny Horribal",
-      "stops": ["Gila Outpost", "Jhag border ruins", "Gila Outpost"],
-      "note": "One of two survivors of Sixth Squad, Shiny joins the three-sapper patrol on the grassland west of Gila.",
-      "refs": [1],
-      "time": "Prologue"
-    },
-    {
-      "name": "Dully Scape",
-      "stops": ["Gila Outpost", "Jhag border ruins", "Gila Outpost"],
-      "note": "One of the three sappers with Kesp on the Jhag Odhan. The roster identifies the trio who go out to investigate the fire.",
-      "refs": [0],
-      "time": "Prologue"
+      "tint": "#335886",
+      "entity_id": "shiny-horribal",
+      "time": "Witness era",
+      "note": "He is the sapper drawn from the remnants of Sixth Squad for Kesp’s patrol. He bargains the owners down and sells the spare horses that same day.",
+      "refs": [5, 0, 1, 6],
+      "stops": ["Jhag Odhan", "Gila Outpost", "Y’Ghatan"],
+      "visits": [
+        {
+          "id": "witness-03-shiny-horribal/s1-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "Jhag Odhan",
+          "locator": "Legacies of Betrayal, PROLOGUE; Legacies of Betrayal, Ch. 1; Legacies of Betrayal, Ch. 2",
+          "note": "He is the sapper drawn from the remnants of Sixth Squad for Kesp’s patrol.",
+          "refs": [5, 0, 1],
+          "told": { "from": "legacies-of-betrayal/prologue", "through": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-shiny-horribal/s2-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "Shiny’s own room",
+          "locator": "Legacies of Betrayal, Ch. 1",
+          "note": "Hasten comes in just after Shiny puts down the sharper he was shaving and takes away his stash.",
+          "refs": [0],
+          "told": { "from": "legacies-of-betrayal/ch01" }
+        },
+        {
+          "id": "witness-03-shiny-horribal/s3-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The barn occupied by horse-traders",
+          "locator": "Legacies of Betrayal, Ch. 7",
+          "note": "He bargains the owners down and sells the spare horses that same day.",
+          "refs": [6],
+          "told": { "from": "legacies-of-betrayal/ch07" }
+        }
+      ]
     },
     {
       "name": "Yell Rubb",
-      "stops": ["Gila Outpost", "Jhag border ruins", "Gila Outpost"],
-      "note": "Yell answers Kesp when the corporal halts the patrol on a rise, short of the Jaghut campfire.",
-      "refs": [1],
-      "time": "Prologue"
-    },
-    {
-      "name": "Indigg",
-      "stops": ["Jhag border ruins", "Gila Outpost"],
-      "note": "From the north, Indigg returns to her ruined settlement. The signal that draws the Malazans is part of her search for Bliss Rolly.",
-      "refs": [0],
-      "time": "Prologue"
-    },
-    {
-      "name": "Cyan",
-      "stops": ["Jhag border ruins", "Gila Outpost"],
-      "note": "She approaches from the west and joins the argument over where imperial authority ends. The patrol agrees to escort the visitors.",
-      "refs": [1],
-      "time": "Prologue"
-    },
-    {
-      "name": "Cobal",
-      "stops": ["Jhag border ruins", "Gila Outpost"],
-      "note": "She comes from the southwest to the ruins and lights the fire that attracts Kesp and the sappers.",
-      "refs": [0],
-      "time": "Prologue"
-    },
-    {
-      "name": "Harapa Le’en",
-      "stops": ["Thalas Hills", "Y’Ghatan"],
-      "note": "The High Priest takes an old herders’ road as penance. He plans to address the pilgrims outside Y’Ghatan, now called the Flames of the Flail.",
-      "refs": [1],
-      "time": "17 years after the burning of Y’Ghatan"
-    },
-    {
-      "name": "Vest Dyan",
-      "stops": ["Thalas Hills", "Y’Ghatan"],
-      "note": "The Inquisitor drives Harapa’s carriage, stops for the night at a stranger’s camp and steers back onto the track after dawn. The last pin marks their destination.",
-      "refs": [0],
-      "time": "17 years after the burning of Y’Ghatan"
-    },
-    {
-      "name": "Kesp’s mounted patrol",
-      "stops": ["Gila Outpost", "Jhag border ruins", "Gila Outpost"],
-      "note": "The prologue puts the fire less than a league west of the outpost. Their discovery turns an errand about fire safety into an escort mission.",
-      "refs": [1],
-      "time": "Prologue",
-      "members": ["Kesp Bandan", "Shiny Horribal", "Dully Scape", "Yell Rubb"]
-    },
-    {
-      "name": "The three Jaghut",
-      "stops": ["Jhag border ruins", "Gila Outpost"],
-      "note": "Three different approaches meet at Indigg’s ruined tower. The visitors want to find Bliss Rolly, but the patrol can take them only as far as their captain.",
-      "refs": [0],
-      "time": "Prologue",
-      "members": ["Indigg", "Cyan", "Cobal"]
-    },
-    {
-      "name": "Fifth and Sixth Squads",
-      "stops": ["Gila Outpost", "Y’Ghatan"],
-      "note": "Sixth’s two survivors join Fifth at Gila. The combined force sets out for Y’Ghatan with new allies. The line records the mission’s objective.",
-      "refs": [1],
-      "time": "17 years after the burning of Y’Ghatan",
-      "members": ["Hasten Thenu", "Shiny Horribal", "Dunsparrow", "Kesp Bandan", "Dully Scape", "Yell Rubb"]
-    },
-    {
-      "name": "Mandrabaladrogan recruits",
-      "stops": ["Gila Outpost", "Y’Ghatan"],
-      "note": "Five recruits join the marines from an old imperial ally. Their approach to Gila is uncharted. The line follows the joint mission toward Y’Ghatan.",
-      "refs": [0],
-      "time": "17 years after the burning of Y’Ghatan"
-    },
-    {
-      "name": "Harapa’s carriage",
-      "stops": ["Thalas Hills", "Y’Ghatan"],
-      "note": "The carriage stops at the wayside camp in the Thalas Hills before continuing toward the settlement around the burning ruins.",
-      "refs": [1],
-      "time": "17 years after the burning of Y’Ghatan",
-      "members": ["Harapa Le’en", "Vest Dyan"]
-    },
-    {
-      "name": "The redeployment to Genabackis",
-      "stops": ["Y’Ghatan", "Genabackis"],
-      "note": "Reader accounts place Dunsparrow’s force and its allies in Genabackis after the Seven Cities campaign. The last pin indicates the continent. The crossing and individual fates remain uncertain.",
-      "refs": [0],
-      "time": "Later in Legacies of Betrayal",
-      "members": ["Dunsparrow", "Hasten Thenu", "Kesp Bandan", "Shiny Horribal", "Dully Scape", "Yell Rubb"]
-    },
-    {
-      "name": "XXXIst Legion 14th Company",
-      "time": "c. 1181–1182 BS",
-      "stops": ["Y’Ghatan", "Ehrlitan", "Nathilog", "Silver Lake"],
-      "refs": [0, 1],
-      "note": "Captain Dunsparrow and Hasten Thenu sail from Seven Cities to land at Nathilog and rescue Teblor from Mael’s flood.",
+      "tint": "#2f704e",
+      "entity_id": "yell-rubb",
+      "time": "Witness era",
+      "note": "Yell joins the mob storming the mayor’s house and leaves to enlist the next morning. His captain’s laughter astonishes him even as the minefield erupts.",
+      "refs": [6, 5, 4, 2, 3],
+      "stops": ["Stratem", "Itko Kan", "Jhag Odhan", "Gila Outpost", "Y’Ghatan", "Nathilog"],
       "visits": [
         {
-          "id": "witness-03-xxxist-legion-14th-company/y-ghatan",
+          "id": "witness-03-yell-rubb/s1-stratem",
+          "place": "Stratem",
+          "label": "Yell’s remembered village",
+          "locator": "Legacies of Betrayal, Ch. 7",
+          "note": "Yell joins the mob storming the mayor’s house and leaves to enlist the next morning.",
+          "refs": [6],
+          "told": { "from": "legacies-of-betrayal/ch07" }
+        },
+        {
+          "id": "witness-03-yell-rubb/s2-itko-kan",
+          "place": "Itko Kan",
+          "label": "The doorway in Itko Kan",
+          "locator": "Legacies of Betrayal, Ch. 7",
+          "note": "He and Dully remember a sharper falling back into a doorway in Itko Kan.",
+          "refs": [6],
+          "told": { "from": "legacies-of-betrayal/ch07" }
+        },
+        {
+          "id": "witness-03-yell-rubb/s3-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "Jhag Odhan",
+          "locator": "Legacies of Betrayal, PROLOGUE",
+          "note": "He rides behind Kesp towards a plume of smoke.",
+          "refs": [5],
+          "told": { "from": "legacies-of-betrayal/prologue" }
+        },
+        {
+          "id": "witness-03-yell-rubb/s4-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "The ground between ridge and gate",
+          "locator": "Legacies of Betrayal, Ch. 4",
+          "note": "He scrambles clear and briefly takes comfort in the absence of a sea.",
+          "refs": [4],
+          "told": { "from": "legacies-of-betrayal/ch04" }
+        },
+        {
+          "id": "witness-03-yell-rubb/s5-yghatan",
           "place": "Y’Ghatan",
-          "label": "Y’Ghatan",
-          "locator": "Legacies of Betrayal, Ch. 1–8",
-          "note": "Seventeen years after the firestorm, Captain Dunsparrow and Corporal Hasten Thenu hold Y’Ghatan’s smoking ruins as three Jaghut arrive.",
-          "refs": [0]
-        },
-        {
-          "id": "witness-03-xxxist-legion-14th-company/ehrlitan",
-          "place": "Ehrlitan",
-          "label": "Ehrlitan",
+          "label": "The abandoned wagon opposite Bliss Inn",
           "locator": "Legacies of Betrayal, Ch. 9",
-          "note": "Unmasking Hasten Thenu as Quick Ben, Dunsparrow embarks the 14th Company from Seven Cities’ northern coast for Genabackis.",
-          "refs": [1]
+          "note": "He dives for cover, rolls and ends up beneath the wreckage with Dully and Shiny.",
+          "refs": [2],
+          "told": { "from": "legacies-of-betrayal/ch09" }
         },
         {
-          "id": "witness-03-xxxist-legion-14th-company/nathilog",
+          "id": "witness-03-yell-rubb/s6-nathilog",
           "place": "Nathilog",
-          "label": "Nathilog",
-          "locator": "Legacies of Betrayal, Epilogue",
-          "note": "Disembarking past Nathilog’s piers onto Nathii Plain, the marines ground their weapons to meet terrified Teblor fleeing Mael’s rising sea.",
-          "refs": [1]
-        },
-        {
-          "id": "witness-03-xxxist-legion-14th-company/silver-lake",
-          "place": "Silver Lake",
-          "label": "Silver Lake",
-          "locator": "Legacies of Betrayal, Epilogue",
-          "note": "Advancing north toward Silver Lake’s flooded highlands, the 14th Company pulls stranded Teblor families clear of the surging tidal wall.",
-          "refs": [1]
+          "label": "Nathii Plain",
+          "locator": "Legacies of Betrayal, EPILOGUE",
+          "note": "His captain’s laughter astonishes him even as the minefield erupts.",
+          "refs": [3],
+          "told": { "from": "legacies-of-betrayal/epilogue" }
         }
       ]
+    },
+    {
+      "name": "Dully Scape",
+      "tint": "#6e4585",
+      "entity_id": "dully-scape",
+      "time": "Witness era",
+      "note": "He rides with Kesp as one of the two sappers from Brage’s squad. Dully crosses with the legion that disembarks at Nathilog.",
+      "refs": [5, 1, 4, 2, 3],
+      "stops": ["Jhag Odhan", "Gila Outpost", "Y’Ghatan", "Nathilog"],
+      "visits": [
+        {
+          "id": "witness-03-dully-scape/s1-jhag-odhan",
+          "place": "Jhag Odhan",
+          "label": "Jhag Odhan",
+          "locator": "Legacies of Betrayal, PROLOGUE; Legacies of Betrayal, Ch. 2",
+          "note": "He rides with Kesp as one of the two sappers from Brage’s squad.",
+          "refs": [5, 1],
+          "told": { "from": "legacies-of-betrayal/prologue", "through": "legacies-of-betrayal/ch02" }
+        },
+        {
+          "id": "witness-03-dully-scape/s2-gila-outpost",
+          "place": "Gila Outpost",
+          "label": "The ground between ridge and gate",
+          "locator": "Legacies of Betrayal, Ch. 4",
+          "note": "Running clear of the stable he suggests simply dodging the dhenrabi.",
+          "refs": [4],
+          "told": { "from": "legacies-of-betrayal/ch04" }
+        },
+        {
+          "id": "witness-03-dully-scape/s3-yghatan",
+          "place": "Y’Ghatan",
+          "label": "The abandoned wagon opposite Bliss Inn",
+          "locator": "Legacies of Betrayal, Ch. 9",
+          "note": "He overtakes Yell on the sprint back and is trapped under the shattered wagon.",
+          "refs": [2],
+          "told": { "from": "legacies-of-betrayal/ch09" }
+        },
+        {
+          "id": "witness-03-dully-scape/s4-nathilog",
+          "place": "Nathilog",
+          "label": "The piers of Nathilog",
+          "locator": "Legacies of Betrayal, EPILOGUE",
+          "note": "Dully crosses with the legion that disembarks at Nathilog.",
+          "refs": [3],
+          "told": { "from": "legacies-of-betrayal/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Witness squads",
+      "tint": "#1f6874",
+      "time": "Witness era",
+      "note": "Malazan marines and locals caught in the aftermath of Karsa Orlong across northern Genabackis and Seven Cities.",
+      "stops": ["Y’Ghatan", "Gila Outpost", "Jhag Odhan", "Gila Outpost", "Y’Ghatan", "Nathilog"],
+      "refs": [0, 1, 2, 3, 4],
+      "members": ["Hasten Thenu", "Brage", "Dunsparrow"]
     }
-  ],
-  "limits": "Gila lies seven leagues west of Sarpachiya. The ruins pin also covers the Jaghut camp near the border. The Thalas Hills are approximate. Lines to Y’Ghatan show the expedition and pilgrimage objectives. The final deployment rests on reader reports. They do not establish every individual arrival. The opening measures time from the burning of Y’Ghatan. The absolute dates in the other volumes do not securely fix the year."
+  ]
 }

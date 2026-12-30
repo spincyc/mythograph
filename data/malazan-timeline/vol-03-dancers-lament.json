@@ -1,113 +1,100 @@
 {
   "title": "Dancer’s Lament",
+  "unit": "book",
   "series": "Path to Ascendancy",
-  "limits": "The arc follows attested primary-text scenes in chronological sequence; disputed Burn’s Sleep headers remain explicitly marked.",
+  "limits": "Traces Kellanved and Dancer from Li Heng and Malaz Isle through the rise of the Empire.",
   "sources": [
-    "Ian C. Esslemont, Dancer’s Lament (Tor), Ch. 1–22",
-    "Ian C. Esslemont, Deadhouse Landing (Tor), Ch. 7",
-    "Ian C. Esslemont, Kellanved’s Reach (Tor), Ch. 20",
-    "Ian C. Esslemont, Forge of the High Mage (Tor), Ch. 2",
-    "Ian C. Esslemont, Night of Knives (Tor), Ch. 6"
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 1",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 9",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 13",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 20",
+    "Ian C. Esslemont, Dancer’s Lament (Tor, 2016), Ch. 22"
   ],
   "routes": [
     {
-      "name": "Dancer’s Lament · Arc",
-      "time": "Before the empire",
-      "stops": ["Dorin meets Wu", "Driven out of Li Heng"],
-      "refs": [0],
-      "note": "Dorin Rav trails Dal Hon mage Wu along the Trunk Road into besieged Li Heng.",
-      "visits": [
-        {
-          "id": "dancer-s-lament-arc/mal-dancers-lament",
-          "place": "Dorin meets Wu",
-          "label": "Before the empire",
-          "locator": "Dancer’s Lament, Ch. 1–10",
-          "note": "Hired on an assassin’s contract along Quon Tali’s Trunk Road, young Dorin Rav falls in beside an eccentric Dal Hon sorcerer heading straight for besieged Li Heng.",
-          "refs": [0]
-        },
-        {
-          "id": "dancer-s-lament-arc/mal-expelled",
-          "place": "Driven out of Li Heng",
-          "label": "After the siege",
-          "locator": "Dancer’s Lament, Ch. 22",
-          "note": "After mage-duels and betrayal tear Li Heng’s factions apart, Wu and Dorin slip clear of Silk’s wrath while Duke Courian D’Avore gathers the Crimson Guard.",
-          "refs": [0]
-        }
-      ]
-    },
-    {
-      "name": "Kellanved",
-      "time": "Li Heng to 1154 BS",
-      "stops": [
-        "Dorin meets Wu", "Driven out of Li Heng", "Exiles on Malaz", "Taking Malaz Island", "Army of Dust & Bone",
-        "Empire proclaimed", "Orders for Falar", "Surly takes power"
+      "name": "Dancer’s Lament",
+      "tint": "#2c688a",
+      "time": "~1058 BS · Li Heng",
+      "note": "Young assassin Dorin and wandering mage Wu outlast the Kanese siege of Li Heng, unleash Emurlahn’s hounds, and forge their partnership.",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
       ],
-      "refs": [0, 1, 2, 3, 4],
-      "note": "Wu rises from Li Heng exile to Emperor Kellanved before ascending under the Shadow Moon.",
+      "stops": [
+        "Ullara calls her departing guest Dancer",
+        "Koroll tells the story of Emurlahn’s guardians",
+        "Wu opens a way off the crumbling roof",
+        "Dorin kills Chulalorn",
+        "Dorin keeps the name Dancer"
+      ],
       "visits": [
         {
-          "id": "kellanved/mal-dancers-lament",
-          "place": "Dorin meets Wu",
-          "label": "Before the empire",
-          "locator": "Dancer’s Lament, Ch. 1–10",
-          "note": "Walking as the erratic Dal Hon wanderer Wu, the future emperor tests Dorin Rav’s loyalty amidst Li Heng’s factional ambush.",
-          "refs": [0]
+          "id": "dancers-lament/ullara-naming",
+          "place": "Ullara calls her departing guest Dancer",
+          "label": "Opening · Road to Heng",
+          "locator": "Dancer’s Lament, Ch. 1",
+          "note": "Too far behind to be heard by the departing killer, Ullara cries out a new name for him that scatters the birds before she breaks down.",
+          "refs": [
+            0
+          ],
+          "told": {
+            "from": "dancers-lament/ch01"
+          }
         },
         {
-          "id": "kellanved/mal-expelled",
-          "place": "Driven out of Li Heng",
-          "label": "After the siege",
+          "id": "dancers-lament/emurlahn-hounds",
+          "place": "Koroll tells the story of Emurlahn’s guardians",
+          "label": "Li Heng · Shadow breach",
+          "locator": "Dancer’s Lament, Ch. 9",
+          "note": "Warning of the hounds patrolling the sealed Edur warren, Koroll spurs Ho to hunt whichever intruder pried the realm open.",
+          "refs": [
+            1
+          ],
+          "told": {
+            "from": "dancers-lament/ch09"
+          }
+        },
+        {
+          "id": "dancers-lament/wu-warren-escape",
+          "place": "Wu opens a way off the crumbling roof",
+          "label": "Siege · Shattered roof",
+          "locator": "Dancer’s Lament, Ch. 13",
+          "note": "With a hound toppling the stonework beneath Dorin’s blades, Wu tears open an uncertain portal to pull them both clear.",
+          "refs": [
+            2
+          ],
+          "told": {
+            "from": "dancers-lament/ch13"
+          }
+        },
+        {
+          "id": "dancers-lament/chulalorn-assassination",
+          "place": "Dorin kills Chulalorn",
+          "label": "Kanese camp · Regicide",
+          "locator": "Dancer’s Lament, Ch. 20",
+          "note": "Winning a split-second knife throw against the besieging monarch, Dorin leaves a talismanic bird’s foot resting on Chulalorn’s breast.",
+          "refs": [
+            3
+          ],
+          "told": {
+            "from": "dancers-lament/ch20"
+          }
+        },
+        {
+          "id": "dancers-lament/name-dancer",
+          "place": "Dorin keeps the name Dancer",
+          "label": "Departure · New identity",
           "locator": "Dancer’s Lament, Ch. 22",
-          "note": "Outlasting the Protectress’s servants without seizing the city, Wu turns east toward the coast with Dancer as his indispensable partner.",
-          "refs": [0]
-        },
-        {
-          "id": "kellanved/mal-napans",
-          "place": "Exiles on Malaz",
-          "label": "After Li Heng",
-          "locator": "Deadhouse Landing, Prologue",
-          "note": "Setting up quarters above Smiley’s tavern in Malaz City, Wu recruits desperate Napan refugees and sea-captains fleeing mainland wars.",
-          "refs": [1]
-        },
-        {
-          "id": "kellanved/mal-deadhouse-landing",
-          "place": "Taking Malaz Island",
-          "label": "During Mock’s rule",
-          "locator": "Deadhouse Landing, Ch. 7–19",
-          "note": "Claiming the name Kellanved alongside Dancer and Surly, he braves the Hounds at the Deadhouse gate and topples island tyrant Mock.",
-          "refs": [1]
-        },
-        {
-          "id": "kellanved/mal-dust",
-          "place": "Army of Dust & Bone",
-          "label": "Before proclamation",
-          "locator": "Kellanved’s Reach, Ch. 12",
-          "note": "Having tracked the First Throne through Shadow, Kellanved unleashes silent T’lan Imass warriors across Quon Tali’s stunned kingdoms.",
-          "refs": [2]
-        },
-        {
-          "id": "kellanved/mal-kellanveds-reach",
-          "place": "Empire proclaimed",
-          "label": "c. 1058 BS · contested",
-          "locator": "Kellanved’s Reach, Ch. 20; GotM, Prologue",
-          "note": "Standing atop conquered Li Heng, Kellanved declares the Malazan Empire and slyly claims age seventy, tangling every later imperial calendar.",
-          "refs": [2]
-        },
-        {
-          "id": "kellanved/mal-falar",
-          "place": "Orders for Falar",
-          "label": "After proclamation",
-          "locator": "Forge of the High Mage, Prologue & Ch. 2",
-          "note": "While Jhistal priests submerge Kynarl in Walk Sea, the Emperor sends Tayschrenn and Cartheron Crust northward to bend the Falaran archipelago.",
-          "refs": [3]
-        },
-        {
-          "id": "kellanved/mal-night-of-knives",
-          "place": "Surly takes power",
-          "label": "1154 BS · Year 96",
-          "locator": "Night of Knives, Ch. 6; GotM, Prologue",
-          "note": "Rather than cling to Malaz’s mortal throne under the Shadow Moon, Kellanved slips through the Deadhouse into Shadow as Ammanas while Surly seizes the crown.",
-          "refs": [4]
+          "note": "Glancing back toward Heng’s skyline, Dorin recalls Ullara’s parting cry and adopts Dancer as his own name from that day forward.",
+          "refs": [
+            4
+          ],
+          "told": {
+            "from": "dancers-lament/ch22"
+          }
         }
       ]
     }

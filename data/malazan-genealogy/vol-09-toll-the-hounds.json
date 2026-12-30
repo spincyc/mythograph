@@ -1,0 +1,101 @@
+{
+  "title": "Toll the Hounds",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 21"
+  ],
+  "routes": [
+    {
+      "name": "Sons of Rake & Gothos in Darujhistan",
+      "major": false,
+      "tint": "#21583f",
+      "note": "Anomander Rake’s sons Nimander and Skintick, Gothos’s Tyrant son Raest, Bellurdan’s vow to Nightchill, and Dragnipur’s inheritance.",
+      "stops": ["Anomander Rake", "Gothos", "Bellurdan", "Draconus", "Nimander", "Torvald Nom", "Nightchill", "Dancer"],
+      "visits": [
+        {
+          "id": "toll-the-hounds/anomander-rake",
+          "place": "Anomander Rake",
+          "label": "A father’s likeness",
+          "locator": "Toll the Hounds, Ch. 8",
+          "note": "Gothos names Rake as Skintick’s father when explaining how children differ from their parents. Nimander counts Skintick as a brother.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch08" }
+        },
+        {
+          "id": "toll-the-hounds/gothos",
+          "place": "Gothos",
+          "label": "The Tyrant’s father",
+          "locator": "Toll the Hounds, Ch. 8",
+          "note": "Gothos calls Raest an arrogant son and says he felt no sorrow at his fall.",
+          "refs": [0],
+          "told": { "from": "toll-the-hounds/ch08" }
+        },
+        {
+          "id": "toll-the-hounds/bellurdan",
+          "place": "Bellurdan",
+          "label": "Blood sworn",
+          "locator": "Toll the Hounds, Ch. 12",
+          "note": "Aranatha invokes Bellurdan as Nightchill’s husband, bound to her by a blood oath.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch12" }
+        },
+        {
+          "id": "toll-the-hounds/draconus",
+          "place": "Draconus",
+          "label": "The inheritor of Dragnipur",
+          "locator": "Toll the Hounds, Ch. 22; Toll the Hounds, Ch. 23",
+          "note": "Draconus thinks of Rake as his heir in spirit. Rake carries the sword that killed its maker.",
+          "refs": [2, 3],
+          "told": { "from": "toll-the-hounds/ch22", "through": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "toll-the-hounds/nimander",
+          "place": "Nimander",
+          "label": "Cousins and brothers",
+          "locator": "Toll the Hounds, Ch. 2; Toll the Hounds, Ch. 6; Toll the Hounds, Ch. 10",
+          "note": "Nimander and Skintick call each other cousin on the road. Nimander later counts Skintick as a brother.",
+          "refs": [4, 5, 6],
+          "told": { "from": "toll-the-hounds/ch02", "through": "toll-the-hounds/ch10" }
+        },
+        {
+          "id": "toll-the-hounds/torvald-nom",
+          "place": "Torvald Nom",
+          "label": "The Nom cousins",
+          "locator": "Toll the Hounds, Dramatis Personae; Toll the Hounds, Ch. 21; Toll the Hounds, Ch. 23",
+          "note": "Torvald finds his cousin Rallick staring at the broken moon.",
+          "refs": [7, 8, 3],
+          "told": { "from": "toll-the-hounds/dramatis-personae", "through": "toll-the-hounds/ch23" }
+        },
+        {
+          "id": "toll-the-hounds/nightchill",
+          "place": "Nightchill",
+          "label": "An oath to Nightchill",
+          "locator": "Toll the Hounds, Ch. 12",
+          "note": "Aranatha calls on Bellurdan by his blood oath to Nightchill when she summons him.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch12" }
+        },
+        {
+          "id": "toll-the-hounds/dancer",
+          "place": "Dancer",
+          "label": "An old friendship survives",
+          "locator": "Toll the Hounds, Ch. 6",
+          "note": "Traveller recognizes his old friend Dancer in Cotillion. Shadowthrone says the two gods pulled Dassem from Mael’s reach.",
+          "refs": [5],
+          "told": { "from": "toll-the-hounds/ch06" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "unit": "book"
+}

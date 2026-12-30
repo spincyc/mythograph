@@ -1,0 +1,99 @@
+{
+  "title": "Fall of Light",
+  "series": "The Kharkanas Trilogy",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 16",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 20",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 4",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 5",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 10",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 9",
+    "Steven Erikson, Fall of Light (Tor, 2016), Ch. 12"
+  ],
+  "routes": [
+    {
+      "name": "Darkness, Azathanai & Jaghut kin",
+      "major": false,
+      "tint": "#21583f",
+      "note": "Draconus’s making of Mother Dark, Olar Ethil’s hold over Sandalath, Arathan’s half-sisters, and Hood’s kinship with Raest.",
+      "stops": ["Olar Ethil", "Sandalath Drukorlat", "Draconus", "Arathan", "Lady Envy", "Spite", "Orfantal", "Hood"],
+      "visits": [
+        {
+          "id": "fall-of-light/olar-ethil",
+          "place": "Olar Ethil",
+          "label": "Last of three",
+          "locator": "Fall of Light, Ch. 16",
+          "note": "Olar Ethil recalls giving birth to Malice after the twins.",
+          "refs": [0],
+          "told": { "from": "fall-of-light/ch16" }
+        },
+        {
+          "id": "fall-of-light/sandalath-drukorlat",
+          "place": "Sandalath Drukorlat",
+          "label": "A borrowed voice",
+          "locator": "Fall of Light, Ch. 16; Fall of Light, Ch. 20",
+          "note": "A presence speaks through Sandalath to taunt Draconus. The claim to fire and the glee Ivis remembers point to Olar Ethil.",
+          "refs": [0, 1],
+          "told": { "from": "fall-of-light/ch16", "through": "fall-of-light/ch20" }
+        },
+        {
+          "id": "fall-of-light/draconus",
+          "place": "Draconus",
+          "label": "The making of a goddess",
+          "locator": "Fall of Light, Ch. 4; Fall of Light, Ch. 5; Fall of Light, Ch. 10",
+          "note": "Grizzin says Draconus made Mother Dark a goddess. The Terondai is among the gifts that prompt questions about the extent of her power.",
+          "refs": [2, 3, 4],
+          "told": { "from": "fall-of-light/ch04", "through": "fall-of-light/ch10" }
+        },
+        {
+          "id": "fall-of-light/arathan",
+          "place": "Arathan",
+          "label": "Half-sister through Draconus",
+          "locator": "Fall of Light, Ch. 9",
+          "note": "Arathan counts Malice among his half-sisters and considers her name a curse.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch09" }
+        },
+        {
+          "id": "fall-of-light/lady-envy",
+          "place": "Lady Envy",
+          "label": "Half-brother of Envy",
+          "locator": "Fall of Light, Ch. 9; Fall of Light, Ch. 16",
+          "note": "Envy watches the courtyard from a room that belonged to her younger half-brother Arathan.",
+          "refs": [5, 0],
+          "told": { "from": "fall-of-light/ch09", "through": "fall-of-light/ch16" }
+        },
+        {
+          "id": "fall-of-light/spite",
+          "place": "Spite",
+          "label": "Half-sister through Draconus",
+          "locator": "Fall of Light, Ch. 9",
+          "note": "Spite shares a father with Arathan. She and the other girls take great amusement in him.",
+          "refs": [5],
+          "told": { "from": "fall-of-light/ch09" }
+        },
+        {
+          "id": "fall-of-light/orfantal",
+          "place": "Orfantal",
+          "label": "The aunt Orfantal acknowledges",
+          "locator": "Fall of Light, Ch. 10",
+          "note": "Orfantal accepts a correction and calls the woman he misses his aunt. He told Sukul privately that Sandalath was his mother.",
+          "refs": [4],
+          "told": { "from": "fall-of-light/ch10" }
+        },
+        {
+          "id": "fall-of-light/lord-of-death",
+          "place": "Hood",
+          "label": "Kin among the Jaghut",
+          "locator": "Fall of Light, Ch. 12",
+          "note": "Hanako calls Hood one of Raest’s kin. Raest refuses to answer Hood’s summons.",
+          "refs": [6],
+          "told": { "from": "fall-of-light/ch12" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "unit": "book"
+}

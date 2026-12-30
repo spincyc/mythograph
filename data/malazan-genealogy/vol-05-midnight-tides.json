@@ -1,0 +1,102 @@
+{
+  "title": "Midnight Tides",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Midnight Tides (Tor, The Malazan Empire, 2013), Ch. 4"
+  ],
+  "routes": [
+    {
+      "name": "Houses Sengar & Beddict of Lether",
+      "major": true,
+      "tint": "#7a4718",
+      "note": "Tomad and Uruth Sengar’s four sons, Mayen passing from Fear to Rhulad, and the three estranged Beddict brothers.",
+      "stops": [
+        "Fear Sengar", "Tomad Sengar", "Uruth", "Binadas Sengar", "Rhulad", "The Beddict brothers’ father",
+        "Hull Beddict", "Tehol Beddict"
+      ],
+      "visits": [
+        {
+          "id": "midnight-tides/fear-sengar",
+          "place": "Fear Sengar",
+          "label": "Betrothal by the sword",
+          "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 3; Midnight Tides, Ch. 5",
+          "note": "Mayen accepts the blade Fear made for her and takes it home as his betrothed.",
+          "refs": [0, 1, 2],
+          "told": { "from": "midnight-tides/ch01", "through": "midnight-tides/ch05" }
+        },
+        {
+          "id": "midnight-tides/tomad-sengar",
+          "place": "Tomad Sengar",
+          "label": "First son of Tomad",
+          "locator": "Midnight Tides, Dramatis Personae; Midnight Tides, Ch. 1",
+          "note": "Fear is the eldest of Tomad Sengar’s four sons.",
+          "refs": [3, 0],
+          "told": { "from": "midnight-tides/dramatis-personae", "through": "midnight-tides/ch01" }
+        },
+        {
+          "id": "midnight-tides/uruth",
+          "place": "Uruth",
+          "label": "The Sengar marriage",
+          "locator": "Midnight Tides, Ch. 1; Midnight Tides, Ch. 7",
+          "note": "Uruth is Tomad Sengar’s wife. The two remain in the village when their sons leave.",
+          "refs": [0, 4],
+          "told": { "from": "midnight-tides/ch01", "through": "midnight-tides/ch07" }
+        },
+        {
+          "id": "midnight-tides/binadas",
+          "place": "Binadas Sengar",
+          "label": "A father’s secret",
+          "locator": "Midnight Tides, Dramatis Personae; Midnight Tides, Ch. 1; Midnight Tides, Ch. 23",
+          "note": "Tomad Sengar recalls how he and his third son Binadas plotted to find Trull.",
+          "refs": [3, 0, 5],
+          "told": { "from": "midnight-tides/dramatis-personae", "through": "midnight-tides/ch23" }
+        },
+        {
+          "id": "midnight-tides/rhulad",
+          "place": "Rhulad",
+          "label": "Tomad’s youngest",
+          "locator": "Midnight Tides, Dramatis Personae; Midnight Tides, Ch. 1",
+          "note": "Rhulad is the last of Tomad Sengar’s four sons.",
+          "refs": [3, 0],
+          "told": { "from": "midnight-tides/dramatis-personae", "through": "midnight-tides/ch01" }
+        },
+        {
+          "id": "midnight-tides/father-of-the-beddict-brothers",
+          "place": "The Beddict brothers’ father",
+          "label": "A father’s teaching",
+          "locator": "Midnight Tides, Ch. 4",
+          "note": "Tehol sees their father in the way Brys stands and handles a weapon. Their father taught him that skill.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch04" }
+        },
+        {
+          "id": "midnight-tides/hull-beddict",
+          "place": "Hull Beddict",
+          "label": "A father’s rejection",
+          "locator": "Midnight Tides, Ch. 4",
+          "note": "Brys says that Hull was once the ideal eldest son, but their father came to count him dead.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch04" }
+        },
+        {
+          "id": "midnight-tides/tehol-beddict",
+          "place": "Tehol Beddict",
+          "label": "An unfathomable son",
+          "locator": "Midnight Tides, Ch. 4",
+          "note": "Brys remembers that their father found Tehol especially hard to understand.",
+          "refs": [6],
+          "told": { "from": "midnight-tides/ch04" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "unit": "book"
+}

@@ -1,0 +1,100 @@
+{
+  "title": "The Bonehunters",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Dramatis Personae",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 4"
+  ],
+  "routes": [
+    {
+      "name": "Rake’s sons & imperial shadows",
+      "major": false,
+      "tint": "#8c2d23",
+      "note": "Anomander Rake’s son Nimander, Withal and Sandalath’s marriage, Dancer’s lingering mark on Apsalar, and Malaz Island’s succession.",
+      "stops": ["Nimander", "Withal", "Dancer", "Kellanved", "Spite", "Tomad Sengar", "Lady Envy", "Sorry"],
+      "visits": [
+        {
+          "id": "the-bonehunters/nimander",
+          "place": "Nimander",
+          "label": "Son of Anomander Rake",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "Nimander Golit is a son of Anomander Rake. He tells his visitor that he was one of several sons.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch21" }
+        },
+        {
+          "id": "the-bonehunters/withal",
+          "place": "Withal",
+          "label": "Withal and Sandalath",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Withal introduces Sandalath Drukorlat as his wife. She later calls him her husband before the throne.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "the-bonehunters/dancer",
+          "place": "Dancer",
+          "label": "The possession Apsalar remembers",
+          "locator": "The Bonehunters, Ch. 1; The Bonehunters, Ch. 3; The Bonehunters, Ch. 14",
+          "note": "Apsalar attributes her training as an assassin to Cotillion’s possession. She now chooses how far to serve him.",
+          "refs": [2, 3, 4],
+          "told": { "from": "the-bonehunters/ch01", "through": "the-bonehunters/ch14" }
+        },
+        {
+          "id": "the-bonehunters/kellanved",
+          "place": "Kellanved",
+          "label": "Control of Malaz Island",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kellanved displaces Mock and takes control of Malaz Island before his rise as Emperor.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "the-bonehunters/spite",
+          "place": "Spite",
+          "label": "The quarrelling twins",
+          "locator": "The Bonehunters, Dramatis Personae",
+          "note": "Spite and Lady Envy are twin sisters whose father fears what they could do together.",
+          "refs": [5],
+          "told": { "from": "the-bonehunters/dramatis-personae" }
+        },
+        {
+          "id": "the-bonehunters/tomad-sengar",
+          "place": "Tomad Sengar",
+          "label": "A fleet for his youngest son",
+          "locator": "The Bonehunters, Ch. 17",
+          "note": "Tomad Sengar commands part of the imperial fleet under Rhulad, his youngest son.",
+          "refs": [6],
+          "told": { "from": "the-bonehunters/ch17" }
+        },
+        {
+          "id": "the-bonehunters/lady-envy",
+          "place": "Lady Envy",
+          "label": "Braven Tooth’s tale of revenge",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "Braven Tooth says Envy took Rake’s son as a lover. His account depends on a genealogy in which Nimander is Phaed’s father, though Nimander remembers her as his sister.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch21" }
+        },
+        {
+          "id": "the-bonehunters/sorry",
+          "place": "Sorry",
+          "label": "A promise to Dancer",
+          "locator": "The Bonehunters, Ch. 4",
+          "note": "Apsalar brings Dancer’s greetings and says she must finish her tasks for him because she gave her word.",
+          "refs": [7],
+          "told": { "from": "the-bonehunters/ch04" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "unit": "book"
+}

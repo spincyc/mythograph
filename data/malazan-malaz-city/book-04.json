@@ -1,426 +1,1451 @@
 {
   "title": "The Bonehunters",
-  "series": "Malazan Book of the Fallen",
-  "limits": "Return of the Fourteenth Army (~1164 BS, Ch. 22–24 & Epilogue): Tavore confronts Laseen in Mock’s Hold while Kalam, T’amber, Apsalar, Fiddler, and Hellian fight through mob-filled streets to Mouse Docks.",
+  "unit": "book",
+  "limits": "Tracks the Fourteenth Army’s confrontation and night flight in The Bonehunters from Centre Docks and Mock’s Hold through Lightings, Raven Hill, Admiral Bridge, Lower, Smiley’s, and the Deadhouse.",
   "sources": [
-    "Steven Erikson, The Bonehunters (Tor, 2007), Ch. 22",
-    "Steven Erikson, The Bonehunters (Tor, 2007), Ch. 23",
-    "Steven Erikson, The Bonehunters (Tor, 2007), Ch. 24 & Epilogue"
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 22",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 2",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 8",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 19",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 17",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Epilogue",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 12",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, The Bonehunters (Tor, The Malazan Empire, 2013), Ch. 4"
   ],
   "routes": [
     {
-      "name": "Tavore & T’amber — Flight to the Ships",
+      "name": "Kalam",
+      "entity_id": "kalam",
       "major": true,
-      "time": "~1164 BS · Ch. 22–23",
-      "tint": "#9c2f2f",
+      "tint": "#8c1d18",
+      "note": "Kalam disembarks with the two women. Shadowthrone leaves the assassin at the door.",
+      "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1],
       "stops": [
-        "Malaz Bay", "Centre Docks", "Rampart Way", "Mock’s Hold", "Well of Plenty", "Raven Hill Park",
-        "Admiral Bridge", "Mouse Docks", "Malaz Bay"
+        "Froth Wolf’s jetty",
+        "Centre Docks",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Rampart concourse",
+        "Lightings",
+        "Well of Plenty",
+        "Raven Hill Park",
+        "Admiral Bridge",
+        "Obo’s tower",
+        "Deadhouse yard",
+        "Deadhouse"
       ],
-      "note": "After refusing Empress Laseen’s demand to surrender the Wickans, Adjunct Tavore and dying T’amber descend Mock’s secret Well of Plenty, race past Raven Hill, wade the foul river, and break out at Mouse Docks.",
-      "refs": [0, 1, 2],
       "visits": [
         {
-          "id": "bh-tav/bay",
-          "place": "Malaz Bay",
-          "label": "Fourteenth fleet enters harbour",
-          "locator": "Ch. 22",
-          "note": "As Malaz Harbour looms ahead, Tavore places Fist Keneb in command and orders every transport save the Froth Wolf to hold anchor in the bay.",
-          "refs": [0]
+          "id": "kalam/ch22-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Kalam disembarks with the two women.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-tav/docks",
+          "id": "kalam/ch22-escorts-route-through-the-crowd",
           "place": "Centre Docks",
-          "label": "Froth Wolf moors at the jetty",
-          "locator": "Ch. 22",
-          "note": "Twisted rope fenders compress against the stone jetty as the Froth Wolf ties up and Tavore, T’amber, and Kalam step ashore into rising riot.",
-          "refs": [0]
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He marches under escort toward the watch line.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-tav/rampart",
+          "id": "kalam/ch23-rampart-way",
           "place": "Rampart Way",
-          "label": "Silent climb in woodsmoke mist",
-          "locator": "Ch. 23",
-          "note": "Climbing rows of blood-stained steps above the Upper Estates, Tavore passes through bitter mist while the sickly moon lights Old Lookout and Mud Island.",
-          "refs": [1]
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam approaches the stairs to Mock’s Hold.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/hold",
+          "id": "kalam/ch23-gatehouse-of-mocks-hold",
           "place": "Mock’s Hold",
-          "label": "Defying Laseen and Mallick Rel",
-          "locator": "Ch. 23",
-          "note": "Inside the citadel hall, Empress Laseen and Jhistal priest Mallick Rel demand the Wickans’ heads; Tavore refuses and walks out carrying her otataral sword.",
-          "refs": [1]
+          "label": "The gatehouse of Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He enters through the gatehouse.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/well",
+          "id": "kalam/ch23-antechamber-of-the-tribunal",
+          "place": "Keep at Mock’s Hold",
+          "label": "The antechamber of the tribunal",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "A Claw leads the party upstairs to the antechamber.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Outside the hearing he agrees to lead them back.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-rampart-way-2",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "On the stairs he warns Tavore when to move aside.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-concourse-below-rampart-way",
+          "place": "Rampart concourse",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He recovers his knife below the stairs.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam takes a westward route away from the ambushes.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-abandoned-estate-courtyard",
           "place": "Well of Plenty",
-          "label": "Secret shaft in Mock’s old estate",
-          "locator": "Ch. 23",
-          "note": "Bypassing Claw ambushes on Rampart Way, Kalam leads Tavore and T’amber west along the cliff to an abandoned Mock estate with a hidden descent.",
-          "refs": [1]
+          "label": "Courtyard of Mock’s family estate",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He guides the women into a neglected courtyard.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/raven-hill",
+          "id": "kalam/ch23-tambers-detour",
           "place": "Raven Hill Park",
-          "label": "Detouring around Claw Hands",
-          "locator": "Ch. 23",
-          "note": "Following the old orchard wall to Raven Hill Road, T’amber veers left into a narrow alley beside the low park wall to dodge ambushers.",
-          "refs": [1]
+          "label": "Alley to the wall of Raven Hill",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam lets Tavore pass in the street before following T’amber’s detour into the alley on the left.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/admiral",
+          "id": "kalam/ch23-admiral-bridge",
           "place": "Admiral Bridge",
-          "label": "Dropping into the dark river trench",
-          "locator": "Ch. 23",
-          "note": "Past the shadowed arch of Admiral Bridge, T’amber climbs down the sagging stone retaining wall and pulls Tavore into the shallow, befouled river.",
-          "refs": [1]
+          "label": "Admiral Bridge",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He breaks the acorn on Admiral Bridge to summon Quick Ben.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/mouse-docks",
-          "place": "Mouse Docks",
-          "label": "T’amber’s last stand at the pier",
-          "locator": "Ch. 23",
-          "note": "Hauling Tavore up the gravel bank onto the concourse, T’amber cuts down swarming attackers until swords pierce her, buying time for the Froth Wolf.",
-          "refs": [1]
+          "id": "kalam/ch23-kalams-tenement-roof",
+          "place": "Obo’s tower",
+          "label": "Tenement roof in the Mouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam jumps to another roof with assassins behind him.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-tav/escape",
-          "place": "Malaz Bay",
-          "label": "Drawing out into dark water",
-          "locator": "Ch. 23 & Epilogue",
-          "note": "Safe aboard the Froth Wolf beside Keneb and the Wickan leaders Nil, Nether, and Temul, Tavore leads the outlawed Fourteenth out into the unlit bay.",
-          "refs": [1, 2]
+          "id": "kalam/ch23-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Wraiths carry Kalam through the Azath gate.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kalam/ch23-deadhouse-front-threshold",
+          "place": "Deadhouse",
+          "label": "Front threshold of the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Shadowthrone leaves the assassin at the door.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         }
       ]
     },
     {
-      "name": "Kalam Mekhar — The Last Run",
+      "name": "Tavore",
+      "entity_id": "tavore",
       "major": true,
-      "time": "~1164 BS · Ch. 23",
-      "tint": "#263b52",
+      "tint": "#1c5775",
+      "note": "Tavore disembarks with T’amber and Kalam. Fiddler drags her towards the jetty.",
+      "refs": [2, 4, 5, 15, 8, 10, 11, 12, 0, 1],
       "stops": [
-        "Centre Docks", "Rampart Way", "Mock’s Hold", "Well of Plenty", "Raven Hill Park", "Admiral Bridge",
-        "The Mouse Quarter", "The Deadhouse"
+        "Froth Wolf’s jetty",
+        "Centre Docks",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Rampart concourse",
+        "Lightings",
+        "Well of Plenty",
+        "Raven Hill Park",
+        "Admiral Bridge",
+        "Old Stone Bridge",
+        "Centre Docks",
+        "Froth Wolf’s jetty"
       ],
-      "note": "Spurning Laseen’s offer to rule the Claw, Kalam guides Tavore down the Well of Plenty, carves through elite Hands around Raven Hill and the Mouse rooftops, and is dragged across the Deadhouse threshold.",
-      "refs": [1, 2],
       "visits": [
         {
-          "id": "bh-kal/docks",
+          "id": "tavore/ch22-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Tavore disembarks with T’amber and Kalam.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "tavore/ch22-escorts-route-through-the-crowd",
           "place": "Centre Docks",
-          "label": "Sensing the mob closing in",
-          "locator": "Ch. 23",
-          "note": "Looking back from the harbour approaches, Kalam notes furtive torch-bearing crowds surging toward Centre Docks under invisible Mockra sorcery.",
-          "refs": [1]
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Two escorts take the party through the crowd.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-kal/rampart",
+          "id": "tavore/ch23-rampart-way",
           "place": "Rampart Way",
-          "label": "Blood-stained steps up the cliff",
-          "locator": "Ch. 23",
-          "note": "Kalam climbs beside Tavore past the Upper Estates, wary of the twin Claws standing in place of the regular garrison at Lubben’s gate.",
-          "refs": [1]
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She climbs Rampart Way.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-kal/hold",
+          "id": "tavore/ch23-keep-courtyard",
           "place": "Mock’s Hold",
-          "label": "Refusing command of the Claw",
-          "locator": "Ch. 23",
-          "note": "Sweating against a citadel wall after Laseen offers him the Clawmaster’s mantle, Kalam rejects her bargain and vows to bring Tavore to the ships.",
-          "refs": [1]
+          "label": "Keep courtyard at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Tavore strides across the courtyard ahead of Kalam.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-kal/well",
+          "id": "tavore/ch23-antechamber-of-the-tribunal",
+          "place": "Keep at Mock’s Hold",
+          "label": "The antechamber of the tribunal",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She watches the Red Blade commander send two soldiers away.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tavore/ch23-gatehouse-of-mocks-hold-2",
+          "place": "Mock’s Hold",
+          "label": "The gatehouse of Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Tavore and her companions return to the gatehouse.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tavore/ch23-rampart-way-2",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She leads the descent towards the fighting.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tavore/ch23-concourse-below-rampart-way",
+          "place": "Rampart concourse",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She suspects they are under observation after the attack below the stairs.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tavore/ch23-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She takes the westward route with Kalam.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tavore/ch23-abandoned-estate-courtyard",
           "place": "Well of Plenty",
-          "label": "Descending the pirate hoard shaft",
-          "locator": "Ch. 23",
-          "note": "Leading the party west where the cliff drops sheer, Kalam lowers them through the abandoned Mock family estate known as the Well of Plenty.",
-          "refs": [1]
+          "label": "Courtyard of Mock’s family estate",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Tavore listens to the history of an old well.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-kal/raven-hill",
+          "id": "tavore/ch23-raven-hill-park-wall",
           "place": "Raven Hill Park",
-          "label": "Close-in slaughter by the park wall",
-          "locator": "Ch. 23",
-          "note": "Dodging crossbow bolts along the orchard and park walls, Kalam cuts through two Claw Hands in twelve brutal heartbeats before pushing south.",
-          "refs": [1]
+          "label": "Wall of Raven Hill park",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "The Claws close on T’amber ahead of her at the wall.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-kal/admiral",
+          "id": "tavore/ch23-admiral-bridge",
           "place": "Admiral Bridge",
-          "label": "Warmth of the Azath acorn",
-          "locator": "Ch. 23",
-          "note": "Halfway across Admiral Bridge, Kalam feels the smooth acorn tucked inside his sash grow warm and impatient while he parts from Tavore.",
-          "refs": [1]
+          "label": "Admiral Bridge",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Near Admiral Bridge Kalam directs her to the river.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-kal/mouse",
-          "place": "The Mouse Quarter",
-          "label": "Rooftop battle and paralt poison",
-          "locator": "Ch. 23",
-          "note": "Sprinting up an estate wall onto Mouse rooftops, Kalam cuts down Pearl’s finest Hands with thrown long-knives until Pearl’s poisoned quarrel drops him.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-kal/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Dragged across the Azath threshold",
-          "locator": "Ch. 23 & Epilogue",
-          "note": "Collapsed on the cobbles as Kartoolian paralt burns through his veins, Kalam is lifted by the Deadhouse guardian and dragged inside to live.",
-          "refs": [1, 2]
-        }
-      ]
-    },
-    {
-      "name": "Pearl & Apsalar — The Shadow Dance",
-      "major": true,
-      "time": "~1164 BS · Ch. 22–23",
-      "tint": "#6e3b6e",
-      "stops": ["Mock’s Hold", "Rampart Way", "The Lightings", "Raven Hill Park", "Admiral Bridge", "The Mouse Quarter"],
-      "note": "Clawmaster Pearl deploys elite Hands from Mock’s Hold to trap Kalam south of Admiral Bridge, while Apsalar sweeps south from Rampart Way in a deadly Shadow Dance and avenges Kalam in the Mouse.",
-      "refs": [0, 1],
-      "visits": [
-        {
-          "id": "bh-pa/hold",
-          "place": "Mock’s Hold",
-          "label": "Watching the fleet from the parapet",
-          "locator": "Ch. 22",
-          "note": "As Mock’s Vane squeals in still air, Pearl watches the Fourteenth’s transports round into Malaz Bay and accepts Mallick Rel’s order to kill Banaschar.",
-          "refs": [0]
-        },
-        {
-          "id": "bh-pa/rampart",
-          "place": "Rampart Way",
-          "label": "Postern door and Rampart Gate",
-          "locator": "Ch. 22–23",
-          "note": "Pearl slips down the postern path to dispatch a Hand at the Gate; hours later Apsalar strikes five Claws dead at the foot of Rampart Way.",
-          "refs": [0, 1]
-        },
-        {
-          "id": "bh-pa/lightings",
-          "place": "The Lightings",
-          "label": "Corpses among silent estates",
-          "locator": "Ch. 23",
-          "note": "Walking down from the concourse, Lostara Yil passes unlit estates turned into a necropolis of slain assassins left in Apsalar’s wake.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-pa/raven-hill",
-          "place": "Raven Hill Park",
-          "label": "A street filled with dead Claws",
-          "locator": "Ch. 23",
-          "note": "Heading south beside Raven Hill Park, Apsalar dances through more than a hundred imperial assassins before Shadowthrone praises her craft.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-pa/admiral",
-          "place": "Admiral Bridge",
-          "label": "Two elite Hands south of the span",
-          "locator": "Ch. 23",
-          "note": "Pearl positions his two strongest non-mage Hands just south of Admiral Bridge at the edge of the Mouse to match Kalam’s brawn.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-pa/mouse",
-          "place": "The Mouse Quarter",
-          "label": "Pearl’s death by otataral and paralt",
-          "locator": "Ch. 23",
-          "note": "Carrying Kalam’s otataral knives that block his Warren, Pearl is crippled by Apsalar, stabbed with his own poisoned bolt, and left dying in an alley.",
-          "refs": [1]
-        }
-      ]
-    },
-    {
-      "name": "Fiddler, Gesler & Stormy",
-      "major": true,
-      "time": "~1164 BS · Ch. 22–23",
-      "tint": "#b8762c",
-      "stops": [
-        "Centre Docks", "Tak’s Workshop", "Braven Tooth’s House", "Smiley’s Tavern", "Centre Docks", "Mouse Docks",
-        "Malaz Bay"
-      ],
-      "note": "Fiddler splits west to Tak’s burning-mouse shop for a cusser-crossbow while Gesler and Stormy cross the first bridge to Braven Tooth’s; joined by Legana Breed, they pass Smiley’s and fight to the fleet.",
-      "refs": [0, 1],
-      "visits": [
-        {
-          "id": "bh-fid/docks-split",
-          "place": "Centre Docks",
-          "label": "Parting ways off the jetty",
-          "locator": "Ch. 22",
-          "note": "Watching a drunken sergeant foil an alley murder near the wharf, Gesler and Stormy head south over the first bridge while Fiddler strikes west.",
-          "refs": [0]
-        },
-        {
-          "id": "bh-fid/taks",
-          "place": "Tak’s Workshop",
-          "label": "Burning mouse sign and new fiddle",
-          "locator": "Ch. 22",
-          "note": "On the bay side of Raven Hill Park, crippled craftsman Tak hands Fiddler a shoulder-braced grenado crossbow, clay sharper cradles, and a four-copper fiddle.",
-          "refs": [0]
-        },
-        {
-          "id": "bh-fid/braven",
-          "place": "Braven Tooth’s House",
-          "label": "Reunion with T’lan Imass Legana Breed",
-          "locator": "Ch. 22–23",
-          "note": "Down in Lower near Obo’s Tower, Fiddler rejoins Gesler, Stormy, and Master Sergeant Braven Tooth when undead warrior Legana Breed smashes in the door.",
-          "refs": [0, 1]
-        },
-        {
-          "id": "bh-fid/smileys",
-          "place": "Smiley’s Tavern",
-          "label": "Warning off the demon’s ale",
-          "locator": "Ch. 23",
-          "note": "Marching north on the street parallel to the harbourfront south of the bridge, Fiddler steers Hellian past Smiley’s, muttering the demon pours no plain ale.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-fid/centre-fight",
-          "place": "Centre Docks",
-          "label": "Blasting the mob with cussers",
-          "locator": "Ch. 23",
-          "note": "Hearing Perish allies pushed back to the jetty, Fiddler, Gesler, and Stormy loose sharper and cusser quarrels to shatter the frenzied crowd.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-fid/mouse-docks",
-          "place": "Mouse Docks",
-          "label": "Turning south to the escape pier",
-          "locator": "Ch. 23",
-          "note": "With Centre Docks choked by a thousand corpses, the survivors divert south to Mouse Docks as the Froth Wolf and Silanda edge off the pilings.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-fid/bay-sail",
-          "place": "Malaz Bay",
-          "label": "Climbing aboard the departing fleet",
-          "locator": "Ch. 23",
-          "note": "Regaining the ships alongside Bottle, Lostara, and Grub, Fiddler and the veterans pull clear of Malaz Harbour into the open bay.",
-          "refs": [1]
-        }
-      ]
-    },
-    {
-      "name": "Hellian, Banaschar & Bottle",
-      "major": false,
-      "time": "~1164 BS · Ch. 22–23",
-      "tint": "#497d5b",
-      "stops": [
-        "Centre Docks", "Old Stone Bridge", "The Deadhouse", "Smiley’s Tavern", "Agayla’s Shop",
-        "Coop’s Hanged Man Inn", "Mouse Docks"
-      ],
-      "note": "Hellian saves ex-priest Banaschar from Claws near the bridge and steers him past the Deadhouse into Smiley’s, while Bottle meets Agayla, ducks into Coop’s, and leads stragglers to Mouse Docks.",
-      "refs": [0, 1],
-      "visits": [
-        {
-          "id": "bh-hb/docks",
-          "place": "Centre Docks",
-          "label": "Slipping ashore from the Froth Wolf",
-          "locator": "Ch. 22",
-          "note": "Cursing the rattle of anchor chains and Mockra-maddened crowds, Sergeant Hellian and mage Bottle each slip ashore off Centre Docks.",
-          "refs": [0]
-        },
-        {
-          "id": "bh-hb/bridge",
+          "id": "tavore/ch23-sunken-bank",
           "place": "Old Stone Bridge",
-          "label": "Declaring the bridge a trap",
-          "locator": "Ch. 22",
-          "note": "Dragging her rattled captive Banaschar out of an alley onto a wider street, Hellian spots the bridge to her left and abruptly turns right.",
-          "refs": [0]
+          "label": "Sunken bank at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "T’amber pulls her up the bank by the cloak.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-hb/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Skirting the brooding low wall",
-          "locator": "Ch. 22",
-          "note": "Banaschar curses softly at the dark building behind the low wall they pass, recognizing the Deadhouse as Hellian rejects Coop’s as a Claw trap.",
-          "refs": [0]
+          "id": "tavore/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She sees T’amber fall before explosions knock her down.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         },
         {
-          "id": "bh-hb/smileys",
-          "place": "Smiley’s Tavern",
-          "label": "Hiding where rats go to die",
-          "locator": "Ch. 22",
-          "note": "Threading a crooked alley beside the Deadhouse, Hellian marches Banaschar into Smiley’s despite his dread of ale brewed on Azath runoff.",
-          "refs": [0]
-        },
-        {
-          "id": "bh-hb/agayla",
-          "place": "Agayla’s Shop",
-          "label": "Agayla inspects Bottle’s wax doll",
-          "locator": "Ch. 23",
-          "note": "Halfway to Raven Hill Park through roiling Mockra sorcery, Bottle runs into fierce island witch Agayla, who snatches the doll from his cloak.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-hb/coops",
-          "place": "Coop’s Hanged Man Inn",
-          "label": "Sheltering down Coop’s steep steps",
-          "locator": "Ch. 23",
-          "note": "Following fleeing shadows toward the docks, Bottle descends the steep stairwell into the murky common room of Coop’s Hanged Man Inn.",
-          "refs": [1]
-        },
-        {
-          "id": "bh-hb/mouse-docks",
-          "place": "Mouse Docks",
-          "label": "Delivering survivors to the fleet",
-          "locator": "Ch. 23",
-          "note": "Grub, Lostara Yil, Bottle, Hellian, and Banaschar converge at Mouse Docks, crowding aboard the Froth Wolf before it pulls out to sea.",
-          "refs": [1]
+          "id": "tavore/ch23-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler drags her towards the jetty.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         }
       ]
     },
     {
-      "name": "Shadowthrone, Oponn & Tayschrenn",
-      "major": false,
-      "time": "~1164 BS · Ch. 22–23 & Epilogue",
-      "tint": "#4a436b",
-      "stops": ["Obo’s Tower", "The Deadhouse", "Coop’s Hanged Man Inn", "Mock’s Hold", "Malaz Bay"],
-      "note": "Twin gods Oponn watch from Obo’s Tower until Shadowthrone prompts Obo to blast them off; at dawn Temper steps outside Coop’s by the Deadhouse while Shadowthrone taunts Tayschrenn atop Mock’s Hold.",
-      "refs": [0, 1, 2],
+      "name": "Fiddler",
+      "entity_id": "fiddler",
+      "major": true,
+      "tint": "#a65e14",
+      "note": "He watches a disturbance ashore with Gesler and Stormy. Fiddler hauls the Adjunct toward her ship.",
+      "refs": [2, 3, 4, 5, 15, 6, 7, 8, 9, 10, 11, 12, 14, 0, 1],
+      "stops": [
+        "Malaz waterfront", "Centre District", "Raven Hill Park", "Tak’s shop", "Braven Tooth’s house",
+        "Malaz waterfront", "Smiley’s", "Bridge to Centre Docks", "Centre Docks", "Froth Wolf’s jetty"
+      ],
       "visits": [
         {
-          "id": "bh-st/obo",
-          "place": "Obo’s Tower",
-          "label": "Obo blasts Oponn from his roof",
-          "locator": "Ch. 22–23",
-          "note": "Twin gods Oponn perch atop Obo’s illusion-ruined tower south of the river until Shadowthrone tips off Obo, who erupts the roof in a fireball.",
-          "refs": [0, 1]
+          "id": "fiddler/ch22-harbourfront",
+          "place": "Malaz waterfront",
+          "label": "Centre Docks harbourfront",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He watches a disturbance ashore with Gesler and Stormy.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-st/deadhouse",
-          "place": "The Deadhouse",
-          "label": "Claiming Kalam from the street",
-          "locator": "Ch. 23 & Epilogue",
-          "note": "Shadowthrone’s long scheme leaves poisoned Kalam inside the Deadhouse’s protection as dawn drains the streets of sorcery.",
-          "refs": [1, 2]
+          "id": "fiddler/ch22-centre-district",
+          "place": "Centre District",
+          "label": "Centre District",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Fiddler goes into the Centre District alone.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-st/coops",
-          "place": "Coop’s Hanged Man Inn",
-          "label": "Temper, Braven Tooth, and Fist Aragan",
-          "locator": "Ch. 23 & Epilogue",
-          "note": "Before dawn Temper steps out of Coop’s eyeing the Deadhouse, greets Braven Tooth, and returns inside where Fist Aragan sits in the darkest booth.",
-          "refs": [1, 2]
+          "id": "fiddler/ch22-street-by-raven-hill-park",
+          "place": "Raven Hill Park",
+          "label": "The street by Raven Hill Park",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He recognizes streets by the park.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-st/hold",
-          "place": "Mock’s Hold",
-          "label": "Parley beside the tower fissure",
-          "locator": "Epilogue",
-          "note": "High Mage Tayschrenn stands beside a year-old crack canting Mock’s highest tower as Shadowthrone whispers in the cold dawn wind.",
-          "refs": [2]
+          "id": "fiddler/ch22-taks-shop",
+          "place": "Tak’s shop",
+          "label": "Tak’s shop",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "In Tak’s shop he tries a cusser in a launcher.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
         },
         {
-          "id": "bh-st/bay",
-          "place": "Malaz Bay",
-          "label": "Watching Tavore’s fleet depart",
-          "locator": "Epilogue",
-          "note": "From Mock’s highest tower Tayschrenn watches the Adjunct’s ships draw silently away from Malaz Harbour into the dark outer bay.",
-          "refs": [2]
+          "id": "fiddler/ch23-braven-tooths-house",
+          "place": "Braven Tooth’s house",
+          "label": "Braven Tooth’s house",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler sets down his crossbows by the sleeping veteran.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fiddler/ch23-wider-street-2",
+          "place": "Malaz waterfront",
+          "label": "Street parallel to Malaz harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler follows the T’lan Imass with the crossbows distributed.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fiddler/ch23-intersection-at-smileys",
+          "place": "Smiley’s",
+          "label": "Intersection beside Smiley’s",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "At an intersection he confronts Hellian.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fiddler/ch23-bridge-to-centre-docks",
+          "place": "Bridge to Centre Docks",
+          "label": "Bridge to Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He rushes after Gesler and Stormy at the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fiddler/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler reaches Tavore in the fighting.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "fiddler/ch23-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler hauls the Adjunct toward her ship.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
         }
       ]
+    },
+    {
+      "name": "Banaschar",
+      "entity_id": "banaschar",
+      "tint": "#6c4228",
+      "note": "Back at Coop’s, Banaschar studies the castaways. Tavore sees a drunken prisoner struggling to stay upright during the withdrawal.",
+      "refs": [16, 17, 12, 14, 0, 1, 18],
+      "stops": [
+        "Hanged Man Inn", "Malaz waterfront", "Old Stone Bridge", "Deadhouse yard", "Smiley’s",
+        "Bridge to Centre Docks", "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "banaschar/ch21-coops",
+          "place": "Hanged Man Inn",
+          "label": "Hanged Man Inn",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "Back at Coop’s, Banaschar studies the castaways.",
+          "refs": [14],
+          "told": { "from": "the-bonehunters/ch21" }
+        },
+        {
+          "id": "banaschar/ch22-alley-hellian-takes",
+          "place": "Malaz waterfront",
+          "label": "Hellian’s winding alley",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Hellian drags him down what seems to be a winding alley.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "banaschar/ch22-wider-street",
+          "place": "Old Stone Bridge",
+          "label": "Street by the bridge on Hellian’s route",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She pulls him towards a bridge as he denies responsibility for the massacre.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "banaschar/ch22-low-wall-by-edgewalker",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse wall",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Banaschar recognizes the Deadhouse beside them.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "banaschar/ch22-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+          "note": "They take refuge in Smiley’s, where Banaschar tells her about the proprietor.",
+          "refs": [0, 1],
+          "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "banaschar/ch23-bridge-to-centre-docks",
+          "place": "Bridge to Centre Docks",
+          "label": "Bridge to Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He follows Fiddler’s party towards the ships with Hellian.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "banaschar/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Tavore sees a drunken prisoner struggling to stay upright during the withdrawal.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Hellian",
+      "entity_id": "hellian",
+      "tint": "#9c3658",
+      "note": "She watches the fleet anchor outside Malaz City. Tavore sees the drunken marine struggling to keep her prisoner upright.",
+      "refs": [16, 4, 5, 15, 6, 7, 8, 11, 13, 0, 1],
+      "stops": [
+        "Malaz Harbour", "Malaz Bay", "Malaz waterfront", "Old Stone Bridge", "Deadhouse yard", "Smiley’s",
+        "Bridge to Centre Docks", "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "hellian/ch22-malaz-harbour",
+          "place": "Malaz Harbour",
+          "label": "Malaz Harbour",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She watches the fleet anchor outside Malaz City.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "hellian/ch22-malaz-bay",
+          "place": "Malaz Bay",
+          "label": "Malaz Bay",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She sheds her armour during a desperate swim.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "hellian/ch22-alley-hellian-takes",
+          "place": "Malaz waterfront",
+          "label": "Hellian’s winding alley",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Hellian drags him away, bouncing off the walls.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "hellian/ch22-wider-street",
+          "place": "Old Stone Bridge",
+          "label": "Street by the bridge on Hellian’s route",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She hauls him towards a bridge.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "hellian/ch22-low-wall-by-edgewalker",
+          "place": "Deadhouse yard",
+          "label": "Deadhouse wall",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She discovers she has taken her prisoner the wrong way.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "hellian/ch22-smileys",
+          "place": "Smiley’s",
+          "label": "Smiley’s",
+          "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+          "note": "Inside Smiley’s she studies three suspicious patrons.",
+          "refs": [0, 1],
+          "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "hellian/ch23-bridge-to-centre-docks",
+          "place": "Bridge to Centre Docks",
+          "label": "Bridge to Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She joins Fiddler’s party on the way to the docks.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "hellian/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Tavore sees the drunken marine struggling to keep her prisoner upright.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Lostara Yil",
+      "entity_id": "lostara-yil",
+      "tint": "#2c6b4e",
+      "note": "She climbs the ladder immediately behind Baralta. Lostara crouches with Grub and surveys the dead at Centre Docks.",
+      "refs": [2, 15, 19, 8, 10, 13, 0, 1],
+      "stops": [
+        "Froth Wolf’s jetty",
+        "Centre Docks",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Rampart concourse",
+        "Stonemason’s Bridge",
+        "Raven Hill Park",
+        "Malaz waterfront"
+      ],
+      "visits": [
+        {
+          "id": "lostara-yil/ch22-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She climbs the ladder immediately behind Baralta.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "lostara-yil/ch22-escorts-route-through-the-crowd",
+          "place": "Centre Docks",
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She walks beside Kalam through the hostile crowd.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "lostara-yil/ch23-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "The Red Blades ascend the stairs with Tavore.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-keep-courtyard",
+          "place": "Mock’s Hold",
+          "label": "Keep courtyard at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She continues with her commander through the courtyard.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-tribunal-chamber",
+          "place": "Keep at Mock’s Hold",
+          "label": "Tribunal chamber in Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Lostara catches her breath at the tribunal and leaves with Baralta.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-baraltas-quarters",
+          "place": "Mock’s Hold",
+          "label": "Baralta’s quarters",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She reminds him of an order she regrets obeying and cuts his throat.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-rampart-way-2",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She comes down from Mock’s Hold.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-concourse-below-rampart-way",
+          "place": "Rampart concourse",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She meets a young guide across the concourse.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-grubs-first-bridge",
+          "place": "Stonemason’s Bridge",
+          "label": "First bridge on Grub’s route",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Grub takes her west at the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-corpse-filled-street",
+          "place": "Raven Hill Park",
+          "label": "Street of the dead Claws",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She sees dead Claws all along the street near Raven Hill Park.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "lostara-yil/ch23-warehouse-alley-mouth",
+          "place": "Malaz waterfront",
+          "label": "The warehouse alley mouth",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Lostara crouches with Grub and surveys the dead at Centre Docks.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Pearl",
+      "entity_id": "pearl-2",
+      "tint": "#54346c",
+      "note": "From a window of Mock’s Hold he watches rain and remembers fire. His warren fails him as he runs between the warehouses.",
+      "refs": [2, 4, 15, 17, 12, 0, 1],
+      "stops": [
+        "Mock’s Hold", "Hanged Man Inn", "Wall of Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Mock’s Hold",
+        "Keep at Mock’s Hold", "Malaz waterfront", "Obo’s tower", "Malaz waterfront"
+      ],
+      "visits": [
+        {
+          "id": "pearl-2/ch17-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 17",
+          "note": "From a window of Mock’s Hold he watches rain and remembers fire.",
+          "refs": [17],
+          "told": { "from": "the-bonehunters/ch17" }
+        },
+        {
+          "id": "pearl-2/ch19-door-to-banaschars-room",
+          "place": "Hanged Man Inn",
+          "label": "The door to Banaschar’s room",
+          "locator": "The Bonehunters, Ch. 19",
+          "note": "At the door he announces the Empress’s arrival is imminent.",
+          "refs": [12],
+          "told": { "from": "the-bonehunters/ch19" }
+        },
+        {
+          "id": "pearl-2/ch22-harbour-parapet",
+          "place": "Wall of Mock’s Hold",
+          "label": "Harbour parapet at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Pearl watches the fleet from the parapet at Mock’s Hold.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "pearl-2/ch22-causeway-at-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Causeway at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He follows Laseen over the causeway.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "pearl-2/ch22-main-keep",
+          "place": "Keep at Mock’s Hold",
+          "label": "The main keep",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He descends the keep brooding on the ex-priest’s fate.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "pearl-2/ch22-main-floor-of-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Main floor of Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Pearl stops near the postern, considering a confrontation with Tayschrenn. Two Claws approach him there for the order to kill.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "pearl-2/ch23-tribunal-chamber",
+          "place": "Keep at Mock’s Hold",
+          "label": "Tribunal chamber in Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He rejoins Laseen, Mallick Rel and Korbolo Dom.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "pearl-2/ch23-street-of-the-crushed-body",
+          "place": "Malaz waterfront",
+          "label": "Street where Pearl examines the body",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Pearl surveys a crushed body in the street.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "pearl-2/ch23-kalams-tenement-roof",
+          "place": "Obo’s tower",
+          "label": "Tenement roof in the Mouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He collects Kalam’s weapons and orders the Hands to muster.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "pearl-2/ch23-warehouse-alley",
+          "place": "Malaz waterfront",
+          "label": "Alley between the warehouses where Pearl falls",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "His warren fails him as he runs between the warehouses.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "T’amber",
+      "entity_id": "tamber",
+      "tint": "#346a75",
+      "note": "She follows Tavore ashore. A sword takes her through the body on the concourse.",
+      "refs": [15, 8, 10, 0, 1],
+      "stops": [
+        "Froth Wolf’s jetty",
+        "Centre Docks",
+        "Rampart Way",
+        "Mock’s Hold",
+        "Keep at Mock’s Hold",
+        "Mock’s Hold",
+        "Rampart Way",
+        "Rampart concourse",
+        "Lightings",
+        "Well of Plenty",
+        "Raven Hill Park",
+        "Admiral Bridge",
+        "Old Stone Bridge",
+        "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "tamber/ch22-jetty-froth-wolf-approaches",
+          "place": "Froth Wolf’s jetty",
+          "label": "Froth Wolf’s jetty",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She follows Tavore ashore.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "tamber/ch22-escorts-route-through-the-crowd",
+          "place": "Centre Docks",
+          "label": "Escort’s route through the Malaz crowd",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She walks under escort through the crowd.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "tamber/ch23-rampart-way",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She climbs the stairs behind Tavore.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-gatehouse-of-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "The gatehouse of Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "T’amber passes through the gatehouse before Baralta.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-antechamber-of-the-tribunal",
+          "place": "Keep at Mock’s Hold",
+          "label": "The antechamber of the tribunal",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She continues with the party when the escort stops.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-gatehouse-of-mocks-hold-2",
+          "place": "Mock’s Hold",
+          "label": "The gatehouse of Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Back at the gate she sees marines holding the jetty.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-rampart-way-2",
+          "place": "Rampart Way",
+          "label": "Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She follows Tavore down the stairs.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-concourse-below-rampart-way",
+          "place": "Rampart concourse",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She explains how she took a wound while defending the Adjunct.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-lightings",
+          "place": "Lightings",
+          "label": "Lightings",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "T’amber joins the westward flight.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-abandoned-estate-courtyard",
+          "place": "Well of Plenty",
+          "label": "Courtyard of Mock’s family estate",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Wounded again, she enters an abandoned courtyard.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-west-street-at-raven-hill",
+          "place": "Raven Hill Park",
+          "label": "Western street by Raven Hill Park",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Despite her wounds she takes the lead again along the wall.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-admiral-bridge",
+          "place": "Admiral Bridge",
+          "label": "Admiral Bridge",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Kalam stops her short of crossing the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-sunken-bank",
+          "place": "Old Stone Bridge",
+          "label": "Sunken bank at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "T’amber kills a guard and drags Tavore up the bank.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "tamber/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "A sword takes her through the body on the concourse.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Shadowthrone",
+      "entity_id": "kellanved",
+      "tint": "#4a306e",
+      "note": "Apsalar hands him Kalam’s weapons by the bridge. He joins Tayschrenn above the city.",
+      "refs": [2, 20, 9, 17, 14, 1, 21, 18],
+      "stops": ["Malaz waterfront", "Obo’s tower", "Deadhouse yard", "Deadhouse", "Deadhouse yard", "Mock’s Hold"],
+      "visits": [
+        {
+          "id": "kellanved/ch23-warehouse-alley",
+          "place": "Malaz waterfront",
+          "label": "Alley between the warehouses where Pearl falls",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Apsalar hands him Kalam’s weapons by the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kellanved/ch23-obos-tower",
+          "place": "Obo’s tower",
+          "label": "Obo’s tower",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He walks to Obo’s door and alerts him to the twins.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kellanved/ch23-wrought-iron-gate",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He opens the Deadhouse gate.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kellanved/ch23-yard-path-at-the-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He ushers his servants past the mounds.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kellanved/ch23-wrought-iron-gate-2",
+          "place": "Deadhouse yard",
+          "label": "Iron gate of the Deadhouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Back at the gate he watches the guardian take Kalam.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "kellanved/epilogue-highest-tower-2",
+          "place": "Mock’s Hold",
+          "label": "Highest tower of Mock’s Hold",
+          "locator": "The Bonehunters, Epilogue",
+          "note": "He joins Tayschrenn above the city.",
+          "refs": [18],
+          "told": { "from": "the-bonehunters/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Gesler",
+      "entity_id": "gesler",
+      "tint": "#7a4c20",
+      "note": "Ashore he watches a disturbance with Stormy and Fiddler. He charges the crowd and helps cover Fiddler’s retreat.",
+      "refs": [3, 4, 5, 15, 6, 7, 8, 10, 11, 12, 14, 0, 1],
+      "stops": [
+        "Malaz waterfront", "Old Stone Bridge", "Braven Tooth’s house", "Malaz waterfront", "Smiley’s",
+        "Bridge to Centre Docks", "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "gesler/ch22-harbourfront",
+          "place": "Malaz waterfront",
+          "label": "Centre Docks harbourfront",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Ashore he watches a disturbance with Stormy and Fiddler.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "gesler/ch22-first-bridge",
+          "place": "Old Stone Bridge",
+          "label": "Bridge on Gesler and Stormy’s route",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He turns south with Stormy to cross the river.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "gesler/ch23-braven-tooths-house",
+          "place": "Braven Tooth’s house",
+          "label": "Braven Tooth’s house",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He brings wine and later refills the cups.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "gesler/ch23-wider-street-2",
+          "place": "Malaz waterfront",
+          "label": "Street parallel to Malaz harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Gesler approaches a street running parallel to the harbour.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "gesler/ch23-intersection-at-smileys",
+          "place": "Smiley’s",
+          "label": "Intersection beside Smiley’s",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler waves him ahead at the intersection.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "gesler/ch23-bridge-to-centre-docks",
+          "place": "Bridge to Centre Docks",
+          "label": "Bridge to Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He crouches low crossing the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "gesler/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He charges the crowd and helps cover Fiddler’s retreat.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Stormy",
+      "entity_id": "stormy",
+      "tint": "#5c4a32",
+      "note": "He watches a fight on the waterfront. He runs into the crowd and helps shield the withdrawal.",
+      "refs": [3, 4, 5, 6, 7, 8, 10, 11, 12, 0, 1],
+      "stops": [
+        "Malaz waterfront", "Old Stone Bridge", "Braven Tooth’s house", "Malaz waterfront", "Smiley’s",
+        "Bridge to Centre Docks", "Centre Docks"
+      ],
+      "visits": [
+        {
+          "id": "stormy/ch22-harbourfront",
+          "place": "Malaz waterfront",
+          "label": "Centre Docks harbourfront",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He watches a fight on the waterfront.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "stormy/ch22-first-bridge",
+          "place": "Old Stone Bridge",
+          "label": "Bridge on Gesler and Stormy’s route",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "He parts from Fiddler and heads south with Gesler.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "stormy/ch23-braven-tooths-house",
+          "place": "Braven Tooth’s house",
+          "label": "Braven Tooth’s house",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Stormy arrives with bread and later takes up his flint sword.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "stormy/ch23-wider-street-2",
+          "place": "Malaz waterfront",
+          "label": "Street parallel to Malaz harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He approaches the wider street carrying a loaded crossbow.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "stormy/ch23-intersection-at-smileys",
+          "place": "Smiley’s",
+          "label": "Intersection beside Smiley’s",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He goes on as Fiddler stops to speak with Hellian.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "stormy/ch23-bridge-to-centre-docks",
+          "place": "Bridge to Centre Docks",
+          "label": "Bridge to Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Stormy crosses the bridge beside Gesler.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "stormy/ch23-centre-docks-concourse",
+          "place": "Centre Docks",
+          "label": "Concourse at Centre Docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He runs into the crowd and helps shield the withdrawal.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Bottle",
+      "entity_id": "bottle",
+      "tint": "#3d6e42",
+      "note": "Bottle reaches Agayla’s door through the fighting. Bottle descends into Coop’s.",
+      "refs": [2, 3, 4, 5, 15, 6, 7, 8, 9, 11, 12, 14, 0, 1],
+      "stops": ["Agayla’s shop", "Mouse Quarter", "Mouse Docks", "Hanged Man Inn"],
+      "visits": [
+        {
+          "id": "bottle/ch23-agaylas-doorway",
+          "place": "Agayla’s shop",
+          "label": "Agayla’s doorway",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Bottle reaches Agayla’s door through the fighting.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "bottle/ch23-bottles-mouse-alley",
+          "place": "Mouse Quarter",
+          "label": "Alley where Bottle finds five bodies",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He stumbles across bodies in the Mouse.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "bottle/ch23-bottles-street-to-the-docks",
+          "place": "Mouse Docks",
+          "label": "Bottle’s street to the docks",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He turns down a street toward a tavern.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "bottle/ch23-coops",
+          "place": "Hanged Man Inn",
+          "label": "Hanged Man Inn",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Bottle descends into Coop’s.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Apsalar",
+      "entity_id": "sorry",
+      "tint": "#4a345c",
+      "note": "Apsalar recovers a bloody quarrel from the rooftop. She gives Kalam’s knives to Shadowthrone near the bridge.",
+      "refs": [22, 3, 23, 4, 5, 6, 7, 8, 9, 11, 12, 0, 1],
+      "stops": ["Obo’s tower", "Malaz waterfront", "Admiral Bridge"],
+      "visits": [
+        {
+          "id": "sorry/ch23-kalams-tenement-roof",
+          "place": "Obo’s tower",
+          "label": "Tenement roof in the Mouse",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Apsalar recovers a bloody quarrel from the rooftop.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "sorry/ch23-harbourfront",
+          "place": "Malaz waterfront",
+          "label": "Centre Docks harbourfront",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Dancing through Shadow she attacks the massed Claws.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "sorry/ch23-bridge-near-apsalar",
+          "place": "Admiral Bridge",
+          "label": "Bridge to the Mouse near Apsalar",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "She gives Kalam’s knives to Shadowthrone near the bridge.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Laseen",
+      "entity_id": "laseen",
+      "tint": "#204e73",
+      "note": "Laseen finds Pearl watching the ships from the parapet. She joins Rel and Dom at the table where she will receive Tavore.",
+      "refs": [0, 1],
+      "stops": ["Wall of Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold"],
+      "visits": [
+        {
+          "id": "laseen/ch22-harbour-parapet",
+          "place": "Wall of Mock’s Hold",
+          "label": "Harbour parapet at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "Laseen finds Pearl watching the ships from the parapet.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "laseen/ch22-causeway-at-mocks-hold",
+          "place": "Mock’s Hold",
+          "label": "Causeway at Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22",
+          "note": "She leads him over the causeway.",
+          "refs": [0],
+          "told": { "from": "the-bonehunters/ch22" }
+        },
+        {
+          "id": "laseen/ch22-tribunal-chamber",
+          "place": "Keep at Mock’s Hold",
+          "label": "Tribunal chamber in Mock’s Hold",
+          "locator": "The Bonehunters, Ch. 22; The Bonehunters, Ch. 23",
+          "note": "She joins Rel and Dom at the table where she will receive Tavore.",
+          "refs": [0, 1],
+          "told": { "from": "the-bonehunters/ch22", "through": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Braven Tooth",
+      "entity_id": "braven-tooth",
+      "tint": "#6e5538",
+      "note": "Braven Tooth says he spent most of a bell with the castaways. He meets Temper outside Coop’s before dawn.",
+      "refs": [17, 14, 0, 1],
+      "stops": ["Hanged Man Inn", "Braven Tooth’s house", "Hanged Man Inn"],
+      "visits": [
+        {
+          "id": "braven-tooth/ch21-long-table-at-the-back",
+          "place": "Hanged Man Inn",
+          "label": "The long table at the back",
+          "locator": "The Bonehunters, Ch. 21",
+          "note": "Braven Tooth says he spent most of a bell with the castaways.",
+          "refs": [14],
+          "told": { "from": "the-bonehunters/ch21" }
+        },
+        {
+          "id": "braven-tooth/ch23-braven-tooths-house",
+          "place": "Braven Tooth’s house",
+          "label": "Braven Tooth’s house",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Fiddler surprises him in his rooms.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "braven-tooth/ch23-street-outside-coops",
+          "place": "Hanged Man Inn",
+          "label": "Street outside Coop’s",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He meets Temper outside Coop’s before dawn.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Grub",
+      "entity_id": "grub",
+      "tint": "#2e5c6b",
+      "note": "He steps into Lostara’s path below Rampart Way. Grub crouches at the exit and signals Lostara to join him.",
+      "refs": [4, 15, 10, 1],
+      "stops": ["Rampart concourse", "Stonemason’s Bridge", "Raven Hill Park", "Malaz waterfront"],
+      "visits": [
+        {
+          "id": "grub/ch23-concourse-below-rampart-way",
+          "place": "Rampart concourse",
+          "label": "The concourse below Rampart Way",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He steps into Lostara’s path below Rampart Way.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "grub/ch23-grubs-first-bridge",
+          "place": "Stonemason’s Bridge",
+          "label": "First bridge on Grub’s route",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "At the bridge he turns her west.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "grub/ch23-corpse-filled-street",
+          "place": "Raven Hill Park",
+          "label": "Street of the dead Claws",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "He hums as he guides her past slain Claws.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        },
+        {
+          "id": "grub/ch23-warehouse-alley-mouth",
+          "place": "Malaz waterfront",
+          "label": "The warehouse alley mouth",
+          "locator": "The Bonehunters, Ch. 23",
+          "note": "Grub crouches at the exit and signals Lostara to join him.",
+          "refs": [1],
+          "told": { "from": "the-bonehunters/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Fourteenth Army · Bonehunters",
+      "entity_id": "bonehunters",
+      "tint": "#8c261c",
+      "note": "Tavore, Kalam, Fiddler, T’amber, Hellian, Lostara Yil, Gesler, Stormy, Bottle, and Banaschar break out from Mock’s Hold and Lower to Froth Wolf’s jetty.",
+      "refs": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 15, 16, 17, 18, 19],
+      "stops": [
+        "Froth Wolf’s jetty",
+        "Rampart Way",
+        "Keep at Mock’s Hold",
+        "Lightings",
+        "Well of Plenty",
+        "Raven Hill Park",
+        "Admiral Bridge",
+        "Obo’s tower",
+        "Braven Tooth’s house",
+        "Smiley’s",
+        "Bridge to Centre Docks",
+        "Centre Docks"
+      ],
+      "members": [
+        "Tavore", "Kalam", "Fiddler", "T’amber", "Hellian", "Lostara Yil", "Gesler", "Stormy", "Bottle",
+        "Banaschar"
+      ]
+    },
+    {
+      "name": "Claw & Imperial Court",
+      "entity_id": "malazan-court",
+      "tint": "#284c6b",
+      "note": "Empress Laseen and Clawmaster Pearl hold tribunal atop Mock’s Hold before Pearl stalks Kalam and Tavore down toward the harbour warehouses.",
+      "refs": [2, 4, 15, 17, 12, 0, 1],
+      "stops": ["Wall of Mock’s Hold", "Mock’s Hold", "Keep at Mock’s Hold", "Obo’s tower", "Malaz waterfront"],
+      "members": ["Laseen", "Pearl"]
     }
-  ]
+  ],
+  "series": "Malazan Book of the Fallen"
 }

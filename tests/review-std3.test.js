@@ -168,13 +168,13 @@ test("every sheet but the older ones gets the strict list, whether or not it say
 
 test("the review says how many faults an older sheet is allowed to keep, and how to list them", () => {
   const run = (...args) => spawnSync(process.execPath, ["tools/review.js", ...args], { cwd: root, encoding: "utf8" });
-  const said = run("malazan-genealogy");
+  const said = run("middle-earth-genealogy");
   assert.equal(said.status, 0);
   assert.match(said.stdout, /\d+ known faults that newer sheets may not have: Type under 11 \d+/);
-  assert.match(said.stdout, /node tools\/review\.js malazan-genealogy --strict --all/);
-  const row = JSON.parse(run("malazan-genealogy", "--json").stdout).find(r => r.level === "known");
+  assert.match(said.stdout, /node tools\/review\.js middle-earth-genealogy --strict --all/);
+  const row = JSON.parse(run("middle-earth-genealogy", "--json").stdout).find(r => r.level === "known");
   assert.equal(row.n, Object.values(row.kinds).reduce((a, b) => a + b, 0));
-  const [world] = compile({ ids: ["malazan-genealogy"], reliefTier: "none" }).worlds;
+  const [world] = compile({ ids: ["middle-earth-genealogy"], reliefTier: "none" }).worlds;
   assert.ok(!review(world).some(f => f.level === "known"), "they are no findings");
   assert.equal(inspect(world).known["Type under 11"], row.kinds["Type under 11"]);
 });

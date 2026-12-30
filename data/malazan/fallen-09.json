@@ -1,570 +1,201 @@
 {
   "title": "Dust of Dreams",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, Dust of Dreams (Tor), Prologue & Ch. 1–8", "Steven Erikson, Dust of Dreams (Tor), Ch. 9–16",
-    "Steven Erikson, Dust of Dreams (Tor), Ch. 17–24"
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 4",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Dust of Dreams (Tor, The Malazan Empire, 2013), Ch. 20"
   ],
   "routes": [
     {
-      "name": "Tavore Paran",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "She orders the reading in Letheras and accepts Bugg’s gift. The eastern march includes a barge journey before the collision with the Nah’ruk.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS",
+      "name": "Fiddler",
+      "major": true,
+      "tint": "#883a4a",
+      "entity_id": "fiddler",
+      "time": "1168 BS",
+      "note": "Fiddler remembers a man taking him fishing as a boy. Fiddler tells Tarr and Cuttle to take training outside the city.",
+      "refs": [0, 1],
+      "stops": ["Malaz City", "Letheras"],
       "visits": [
         {
-          "id": "fallen-09-tavore-paran/letheras",
+          "id": "fallen-09-fiddler/s1-malaz-city",
+          "place": "Malaz City",
+          "label": "Docks of Malaz City",
+          "locator": "Dust of Dreams, Ch. 16",
+          "note": "Fiddler remembers a man taking him fishing as a boy.",
+          "refs": [0],
+          "told": { "from": "dust-of-dreams/ch16" }
+        },
+        {
+          "id": "fallen-09-fiddler/s2-letheras",
           "place": "Letheras",
-          "label": "Letheras",
-          "locator": "Dust of Dreams, Ch. 3",
-          "note": "Before leaving King Tehol’s capital, Tavore attends Fiddler’s Deck reading where Quick Ben is named Magus of Dark.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-09-tavore-paran/d-rhasilhani",
-          "place": "D’rhasilhani",
-          "label": "D’rhasilhani",
-          "locator": "Dust of Dreams, Ch. 8–12",
-          "note": "Advancing across the Bolkando border past D’rhasilhani, the Bonehunters and Brys Beddict’s Letherii barges enter the eastern frontier.",
-          "refs": [1]
-        },
-        {
-          "id": "fallen-09-tavore-paran/the-wastelands",
-          "place": "The Wastelands",
-          "label": "The Wastelands",
-          "locator": "Dust of Dreams, Ch. 17–21",
-          "note": "Striding into the scorched emptiness of the Wastelands, Tavore refuses every counsel to turn back while Kalyth seeks the Che’Malle nest.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-09-tavore-paran/nah-ruk-battlefield",
-          "place": "Nah’ruk battlefield",
-          "label": "Nah’ruk battlefield",
-          "locator": "Dust of Dreams, Ch. 23–24",
-          "note": "Floating K’Chain Nah’ruk Sky Keeps shatter the column with lightning until allied Che’Malle K’ell Hunters tear into the assault.",
-          "refs": [2]
+          "label": "Parade grounds in Letheras",
+          "locator": "Dust of Dreams, Ch. 5",
+          "note": "Fiddler tells Tarr and Cuttle to take training outside the city.",
+          "refs": [1],
+          "told": { "from": "dust-of-dreams/ch05" }
         }
       ]
     },
     {
-      "name": "Fiddler",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He deals the Deck before the army leaves Letheras, then leads his squad across the wastes.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Keneb",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He accompanies the eastern march and dies leading a charge against the approaching Nah’ruk in ch. 23.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Lostara Yil",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The Adjunct’s aide stays with Tavore on the march and performs a Shadow Dance to defend her in the battle.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Quick Ben",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He explains the danger in Kolanse at the command meeting and later confronts the advancing Nah’ruk.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Ruthan Gudd",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He marches east with the army and takes on a mantle of ice in the battle.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
       "name": "Bottle",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "After discussing the failing warrens in the capital he travels with the marines and disappears in the fighting.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Blistig",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The Fist’s doubts about the campaign deepen on the long journey beyond the Letherii frontier.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Brys Beddict",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He warns Tavore before the reading, holds exercises with her army and leads the Letherii escort into the wastes.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Aranict",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The Atri-Ceda marches beside Brys with the Letherii force escorting the Bonehunters.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Hedge",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "He recruits a new band of Bridgeburners in Letheras for the campaign east.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Banaschar",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "The former priest travels with Tavore’s household on the eastern expedition.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Telorast",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "Transformed during the reading, the dragon leaves the city and later accompanies Olar Ethil.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Curdle",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "She flees Letheras with Telorast and meets the bonecaster in the wastes.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Errant",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "He intrudes on Fiddler’s reading and later gathers the Elder Gods in the east.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Ublala Pung",
-      "stops": ["Letheras", "The Wastelands"],
-      "note": "After visiting a Tarthenal tomb, he leaves the city and eventually encounters Draconus in the wastes.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Sinn",
-      "stops": ["Letheras", "Nah’ruk battlefield"],
-      "note": "She and Grub enter a new warren from the dead Azath and reappear during the clash between the K’Chain armies.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Grub",
-      "stops": ["Letheras", "Nah’ruk battlefield"],
-      "note": "He follows the dogs into the Azath with Sinn. Their path back to the fighting lies outside Wu.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Krughava",
-      "stops": ["D’rhasilhani", "Bolkando", "The Wastelands"],
-      "note": "The Mortal Sword brings the Grey Helms ashore, wary of their escort through the mountain passes. They hurry toward the Bonehunters.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Tanakalian",
-      "stops": ["D’rhasilhani", "Bolkando", "The Wastelands"],
-      "note": "After hearing the Destriant’s warning at sea the Shield Anvil continues with the Perish through Bolkando.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Gall",
-      "stops": ["Bolkando", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The Khundryl leader rides to the gates of the capital, negotiates with Abrastal and takes his cavalry to the aid of the Bonehunters.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Hanavat",
-      "stops": ["Bolkando", "The Wastelands"],
-      "note": "Gall returns to his wife after negotiations with the queen. The second mark represents the Khundryl camp on the march.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Abrastal",
-      "stops": ["Bolkando", "The Wastelands"],
-      "note": "The queen settles the dispute with Gall. A warning from her daughter prompts a faster march toward the Malazan army.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Spax",
-      "stops": ["Bolkando", "The Wastelands"],
-      "note": "He leads the Gilk in the queen’s service and advises her as the allies move inland.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Felash",
-      "stops": ["Letheras", "Bolkando"],
-      "note": "The princess completes a covert mission in Letheras and seeks passage home. Bolkando marks her intended coast, with no precise landfall.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Shurq Elalle",
-      "stops": ["Letheras", "Bolkando"],
-      "note": "She takes the princess aboard Undying Gratitude for Bolkando. The route marks the voyage’s broad destination.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Sandalath Drukorlat",
-      "stops": ["Letheras", "Second Maiden Fort"],
-      "note": "She leaves Letheras to question the Shake. The island represents the abandoned Shake shore where she arrives and takes Gallan’s Road.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Withal",
-      "stops": ["Letheras", "Second Maiden Fort"],
-      "note": "He follows Sandalath through Rashan to the abandoned shore and then into Kharkanas.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Rutt",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "He leads the line of children west across the plain and into the desert, carrying Held all the way to the crystal city.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Held",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "Rutt carries the infant at the head of the column. The route follows his arms, without assuming a time of death.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Badalle",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "She records the march in verse and turns her voice against the pursuers at Icarias.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Saddic",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "The child who collects the remains of lost toys accompanies Badalle and Rutt across the desert.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Brayderal",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "She travels among the children into the crystal city. Badalle begins to suspect her allegiance.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Onos T’oolan",
-      "stops": ["Barghast camp", "The Wastelands", "Barghast camp"],
-      "note": "Tool leaves with a hundred warriors to investigate a ruined camp. His death and return as First Sword precede his search for Hetan.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Cafal",
-      "stops": ["Barghast camp", "The Wastelands", "Barghast camp"],
-      "note": "He investigates Setoc’s connection to the wolves and later tries to arrange his sister’s escape.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Hetan",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "She flees the moving camp after the failure of Cafal’s rescue plan and dies alone.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Bakal",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "He attempts to help Hetan escape to her brother but is killed before the plan can succeed.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Maral Eb",
-      "stops": ["Barghast camp", "Akrynnai battlefield"],
-      "note": "He gathers the remaining Barghast for a confrontation with the Akrynnai that ends with Draconus’s arrival.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Draconus",
-      "stops": ["Akrynnai battlefield", "The Wastelands"],
-      "note": "Released from Dragnipur, he appears between the two armies and later walks with Ublala and Ralata.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Torrent",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "The adopted Awl scouts for the Gadra. After encountering Olar Ethil he catches up to the children and the Trygalle survivors.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Setoc",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "After journeying with Cafal she helps the children escape and finds Mappo’s party.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Stavi",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "The girl escapes the Barghast with her sister and little brother. Toc and Setoc bring them into the wastes.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Storii",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "She rides with her siblings on Toc’s horse and joins the surviving guild travellers.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Absi",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "Hetan’s son escapes with his sisters and summons the ghost of an Ay in the wastes.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Kalyth",
-      "stops": ["Ampelas Rooted", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "Sent from Acyl Nest to find human champions, she recruits the two marines who take command in the battle.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Gu’Rull",
-      "stops": ["Ampelas Rooted", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The winged assassin scouts ahead, attacks the Trygalle and snatches two men from the Malazan camp.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Sag’Churok",
-      "stops": ["Ampelas Rooted", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "After the Awl campaign he reports to the Matron and guards Kalyth on the search for human leaders.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Gunth Mach",
-      "stops": ["Ampelas Rooted", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The Matron’s heir accompanies the Destriant into the wastes and survives to face the Nah’ruk.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Kor Thuran",
-      "stops": ["Ampelas Rooted", "The Wastelands"],
-      "note": "One of the hunters escorting Kalyth, he dies during the Nah’ruk pursuit.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Rythok",
-      "stops": ["Ampelas Rooted", "The Wastelands"],
-      "note": "He sets out from the nest with Kalyth and falls before the search for champions is complete.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Gesler",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "Taken from his tent in the wastes, he joins Kalyth as Mortal Sword and returns to the fighting with a new army.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Stormy",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "Gu’Rull carries him away from the Bonehunters. He becomes Shield Anvil and helps turn back the Nah’ruk.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Icarium",
-      "stops": ["The Wastelands", "Kalse Rooted", "Nah’ruk battlefield"],
-      "note": "The solitary wanderer reaches the abandoned keep, recognizes his own design and takes it aloft against the Nah’ruk.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Taxilian",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Taxilian is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Rautos Hivanar",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Rautos Hivanar is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Feather Witch",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Breath, the voice of Feather Witch is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Sheb",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Sheb is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Asane",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Asane is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [0],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Last",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Last is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [1],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Nappet",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "Nappet is one of the seven voices travelling within Icarium. The traces follow his body to the abandoned keep.",
-      "refs": [2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Shortnose",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "He marches with Gesler before the disappearance of the two commanders. Keneb redistributes the squad ahead of the Nah’ruk clash.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS"
-    },
-    {
-      "name": "Bonehunters",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "The march from the capital continues by barge and then across the wastes. The army meets the Nah’ruk in ch. 23.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS",
-      "members": [
-        "Tavore Paran", "Fiddler", "Keneb", "Lostara Yil", "Quick Ben", "Ruthan Gudd", "Bottle", "Blistig",
-        "Gesler", "Stormy", "Hedge", "Banaschar"
+      "tint": "#8e2820",
+      "entity_id": "bottle",
+      "time": "1168 BS",
+      "note": "Bottle hangs back behind Koryk and Balm when Gesler calls them all to the door. Leaving his body behind, Bottle takes control of wyval above the fighting.",
+      "refs": [2, 3],
+      "stops": ["Letheras", "Eastern Wastelands of Lether"],
+      "visits": [
+        {
+          "id": "fallen-09-bottle/s1-letheras",
+          "place": "Letheras",
+          "label": "Door of the besieged tavern",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Bottle hangs back behind Koryk and Balm when Gesler calls them all to the door.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fallen-09-bottle/s2-wastelands-3",
+          "place": "Eastern Wastelands of Lether",
+          "label": "Sky above the battle with the",
+          "locator": "Dust of Dreams, Ch. 23",
+          "note": "Leaving his body behind, Bottle takes control of wyval above the fighting.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch23" }
+        }
       ]
     },
     {
-      "name": "Letherii escort",
-      "stops": ["Letheras", "D’rhasilhani", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "After joint exercises, Brys takes a Letherii contingent east to accompany and study the Malazan army.",
-      "refs": [0, 1, 2],
-      "time": "1167–1168 BS",
-      "members": ["Brys Beddict", "Aranict"]
+      "name": "Kalyth",
+      "tint": "#1f6874",
+      "entity_id": "kalyth",
+      "time": "1168 BS",
+      "note": "She starts down towards the familiar machinery of Root. Gesler sees her with the Che’Malle as two children approach.",
+      "refs": [4, 5, 6],
+      "stops": ["Kalse Rooted", "Eastern Wastelands of Lether", "Kalse Rooted", "Eastern Wastelands of Lether"],
+      "visits": [
+        {
+          "id": "fallen-09-kalyth/s1-kalse-rooted",
+          "place": "Kalse Rooted",
+          "label": "Eyes in Ampelas",
+          "locator": "Dust of Dreams, Prologue",
+          "note": "She starts down towards the familiar machinery of Root.",
+          "refs": [4],
+          "told": { "from": "dust-of-dreams/prologue" }
+        },
+        {
+          "id": "fallen-09-kalyth/s2-wastelands-3",
+          "place": "Eastern Wastelands of Lether",
+          "label": "Eastern Wastelands of Lether",
+          "locator": "Dust of Dreams, Ch. 4",
+          "note": "On the march from the Nest she finds little to eat but meat.",
+          "refs": [5],
+          "told": { "from": "dust-of-dreams/ch04" }
+        },
+        {
+          "id": "fallen-09-kalyth/s3-kalse-rooted",
+          "place": "Kalse Rooted",
+          "label": "The plain below Ampelas",
+          "locator": "Dust of Dreams, Ch. 24",
+          "note": "She recognizes the Matron’s Sentinel among the advancing troops.",
+          "refs": [6],
+          "told": { "from": "dust-of-dreams/ch24" }
+        },
+        {
+          "id": "fallen-09-kalyth/s4-wastelands-3",
+          "place": "Eastern Wastelands of Lether",
+          "label": "Broken plain of the Nah’ruk advance",
+          "locator": "Dust of Dreams, Ch. 24",
+          "note": "Gesler sees her with the Che’Malle as two children approach.",
+          "refs": [6],
+          "told": { "from": "dust-of-dreams/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Stormy",
+      "tint": "#7e3c6b",
+      "entity_id": "stormy",
+      "time": "1168 BS",
+      "note": "Stormy stumbles back through the smoke with a bloody nose. Stormy charges with the Ve’Gath and finds the army surrounded.",
+      "refs": [2, 6],
+      "stops": ["Letheras", "Kalse Rooted", "Eastern Wastelands of Lether"],
+      "visits": [
+        {
+          "id": "fallen-09-stormy/s1-letheras",
+          "place": "Letheras",
+          "label": "Door of the besieged tavern",
+          "locator": "Dust of Dreams, Ch. 1",
+          "note": "Stormy stumbles back through the smoke with a bloody nose.",
+          "refs": [2],
+          "told": { "from": "dust-of-dreams/ch01" }
+        },
+        {
+          "id": "fallen-09-stormy/s2-kalse-rooted",
+          "place": "Kalse Rooted",
+          "label": "The plain below Ampelas",
+          "locator": "Dust of Dreams, Ch. 24",
+          "note": "Stormy struggles to get into the saddle.",
+          "refs": [6],
+          "told": { "from": "dust-of-dreams/ch24" }
+        },
+        {
+          "id": "fallen-09-stormy/s3-wastelands-3",
+          "place": "Eastern Wastelands of Lether",
+          "label": "Broken plain of the Nah’ruk advance",
+          "locator": "Dust of Dreams, Ch. 24",
+          "note": "Stormy charges with the Ve’Gath and finds the army surrounded.",
+          "refs": [6],
+          "told": { "from": "dust-of-dreams/ch24" }
+        }
+      ]
     },
     {
       "name": "Perish Grey Helms",
-      "stops": ["D’rhasilhani", "Bolkando", "The Wastelands"],
-      "note": "The fleet sails along the coast before the column heads inland under escort. The Destriant dies at sea.",
-      "refs": [0],
-      "time": "1167–1168 BS",
-      "members": ["Krughava", "Tanakalian"]
-    },
-    {
-      "name": "Khundryl Burned Tears",
-      "stops": ["Bolkando", "The Wastelands", "Nah’ruk battlefield"],
-      "note": "After a dispute over supplies the Khundryl make peace with the queen. Riders hurry ahead when the Bonehunters need relief.",
-      "refs": [1],
-      "time": "1167–1168 BS",
-      "members": ["Gall", "Hanavat"]
-    },
-    {
-      "name": "Bolkando and the Gilk",
-      "stops": ["Bolkando", "The Wastelands"],
-      "note": "The queen takes Spax into her confidence as she moves to aid the armies to the north.",
-      "refs": [2],
-      "time": "1167–1168 BS",
-      "members": ["Abrastal", "Spax"]
-    },
-    {
-      "name": "Pursuit of the Shake",
-      "stops": ["Letheras", "Second Maiden Fort"],
-      "note": "The pair follow the refugees through another realm, with the three nachts behind.",
-      "refs": [0],
-      "time": "1167–1168 BS",
-      "members": ["Sandalath Drukorlat", "Withal"]
-    },
-    {
-      "name": "The Snake",
-      "stops": ["Elan Plain", "Glass Desert", "Icarias"],
-      "note": "The children flee the Quitters westward. Their first shelter after the desert crossing is the empty crystal city.",
-      "refs": [1],
+      "tint": "#a8661d",
+      "entity_id": "perish-grey-helms",
       "time": "1168 BS",
-      "members": ["Rutt", "Held", "Badalle", "Saddic", "Brayderal"]
+      "note": "Krughava recalls how close the Perish came to taking the capital. Pickets clear a way for the queen through the Perish lines.",
+      "refs": [7, 3],
+      "stops": ["Bolkando", "Saphinand"],
+      "visits": [
+        {
+          "id": "fallen-09-perish-grey-helms/s1-bolkando",
+          "place": "Bolkando",
+          "label": "Bolkando capital",
+          "locator": "Dust of Dreams, Ch. 20",
+          "note": "Krughava recalls how close the Perish came to taking the capital.",
+          "refs": [7],
+          "told": { "from": "dust-of-dreams/ch20" }
+        },
+        {
+          "id": "fallen-09-perish-grey-helms/s2-saphinand",
+          "place": "Saphinand",
+          "label": "Perish camp near the Saphinand tracks",
+          "locator": "Dust of Dreams, Ch. 23",
+          "note": "Pickets clear a way for the queen through the Perish lines.",
+          "refs": [3],
+          "told": { "from": "dust-of-dreams/ch23" }
+        }
+      ]
     },
     {
-      "name": "White Face Barghast",
-      "stops": ["Barghast camp", "Akrynnai battlefield"],
-      "note": "The survivors gather under Maral Eb. Draconus arrives before the two armies can settle their struggle.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Hetan’s children",
-      "stops": ["Barghast camp", "The Wastelands"],
-      "note": "Three children escape their clan with help from the dead herald and find the Trygalle survivors.",
-      "refs": [0],
+      "name": "Fourteenth Army & Bonehunters",
+      "tint": "#883a4a",
+      "entity_id": "bonehunters",
       "time": "1168 BS",
-      "members": ["Stavi", "Storii", "Absi", "Setoc", "Torrent"]
-    },
-    {
-      "name": "Kalyth’s escort",
-      "stops": ["Ampelas Rooted", "The Wastelands"],
-      "note": "Six guardians set out with Kalyth from the Matron’s nest. Two hunters die on the road.",
-      "refs": [1],
-      "time": "1167–1168 BS",
-      "members": ["Kalyth", "Gu’Rull", "Sag’Churok", "Gunth Mach", "Kor Thuran", "Rythok"]
-    },
-    {
-      "name": "K’Chain Che’Malle",
-      "stops": ["The Wastelands", "Nah’ruk battlefield"],
-      "note": "The three human champions bring the Che’Malle into the battle against their ancient enemy.",
-      "refs": [2],
-      "time": "1168 BS",
-      "members": ["Kalyth", "Gesler", "Stormy", "Sag’Churok", "Gunth Mach", "Gu’Rull"]
-    },
-    {
-      "name": "The seven travellers",
-      "stops": ["The Wastelands", "Kalse Rooted"],
-      "note": "The apparent company is inside Icarium. Only one body crosses the wastes to Kalse Rooted.",
-      "refs": [0],
-      "time": "1167–1168 BS",
-      "members": ["Icarium", "Taxilian", "Rautos Hivanar", "Feather Witch", "Sheb", "Asane", "Last", "Nappet"]
+      "note": "Tavore Paran, Fiddler, and the Fourteenth Army marching from Seven Cities through Malaz City to Letheras and onward across Kolanse.",
+      "stops": ["Malaz City", "Letheras"],
+      "refs": [0, 1, 2, 3, 6],
+      "members": ["Fiddler", "Bottle", "Stormy"]
     }
-  ],
-  "limits": "The Wastelands cover many widely separated camps. Their markers and the two battle sites are approximate. The twin keeps are marked at their original sites. The Shake and the party following them leave Wu for Kharkanas. The Refugium and scenes inside the Azath are omitted."
+  ]
 }

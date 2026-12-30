@@ -1,0 +1,247 @@
+{
+  "title": "The Wurms of Blearmouth",
+  "series": "Bauchelain and Korbal Broach",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
+  "sources": ["Steven Erikson, The Wurms of Blearmouth (Tor, 2014), Begin Reading"],
+  "routes": [
+    {
+      "name": "Bauchelain",
+      "major": true,
+      "tint": "#2d6d64",
+      "entity_id": "bauchelain",
+      "time": "World era",
+      "note": "He says he often hid in the kitchen and learned to bake there. He rides beside Reese and explains the carriage’s weight.",
+      "refs": [0],
+      "stops": ["Stratem", "Suncurl", "Forgotten Holding", "Elingarth"],
+      "visits": [
+        {
+          "id": "necro-05-bauchelain/s1-stratem",
+          "place": "Stratem",
+          "label": "The kitchen of Bauchelain’s childhood",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He says he often hid in the kitchen and learned to bake there.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-bauchelain/s2-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "Bauchelain survives the wreck.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-bauchelain/s3-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The main hall of Wurms Keep",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He follows Korbal inside and suggests an apology for the broken golem.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-bauchelain/s4-elingarth",
+          "place": "Elingarth",
+          "label": "The black carriage leaving Blearmouth",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He rides beside Reese and explains the carriage’s weight.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Emancipor Reese",
+      "tint": "#6b5432",
+      "entity_id": "emancipor-reese",
+      "time": "World era",
+      "note": "He survives the wreck of the Suncurl. He drives the heavy carriage with Bauchelain beside him.",
+      "refs": [0],
+      "stops": ["Suncurl", "Forgotten Holding", "Elingarth"],
+      "visits": [
+        {
+          "id": "necro-05-emancipor-reese/s1-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He survives the wreck of the Suncurl.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-emancipor-reese/s2-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The stone stair from the cells",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He turns towards the steps, then looks back at the sound of laughter.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-emancipor-reese/s3-elingarth",
+          "place": "Elingarth",
+          "label": "The black carriage leaving Blearmouth",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He drives the heavy carriage with Bauchelain beside him.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Korbal Broach",
+      "tint": "#475978",
+      "entity_id": "korbal-broach",
+      "time": "World era",
+      "note": "Bauchelain says Korbal took wing when the ship sank. Korbal’s voice comes from above after the golem crashes through the door.",
+      "refs": [0],
+      "stops": ["Suncurl", "Forgotten Holding"],
+      "visits": [
+        {
+          "id": "necro-05-korbal-broach/s1-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "Bauchelain says Korbal took wing when the ship sank.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-korbal-broach/s2-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The stairs off the wide hall",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "Korbal’s voice comes from above after the golem crashes through the door.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Heck Urse",
+      "tint": "#883a4a",
+      "entity_id": "heck-urse",
+      "time": "World era",
+      "note": "He sails with Sater. He rejoins the healed Gust and promises him a share of the spoils.",
+      "refs": [0],
+      "stops": ["Suncurl", "Forgotten Holding", "Elingarth", "Forgotten Holding"],
+      "visits": [
+        {
+          "id": "necro-05-heck-urse/s1-suncurl",
+          "place": "Suncurl",
+          "label": "Suncurl",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He sails with Sater.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-heck-urse/s2-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The surf at the comber’s beach",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He jumps back in as Whuffine shoves them into the waves.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-heck-urse/s3-elingarth",
+          "place": "Elingarth",
+          "label": "The outer sea at Blearmouth",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "They paddle by hand through the swells.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-heck-urse/s4-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The bench in the dining hall",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He rejoins the healed Gust and promises him a share of the spoils.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Birds Mottle",
+      "tint": "#8e2820",
+      "entity_id": "birds-mottle",
+      "time": "World era",
+      "note": "She rises to inspect Whuffine when the lifeboat grounds. At dawn she watches the Chanters pass and leaves Hordilo in bed.",
+      "refs": [0],
+      "stops": ["Forgotten Holding", "Elingarth", "Forgotten Holding"],
+      "visits": [
+        {
+          "id": "necro-05-birds-mottle/s1-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The grounding point",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "She rises to inspect Whuffine when the lifeboat grounds.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-birds-mottle/s2-elingarth",
+          "place": "Elingarth",
+          "label": "The outer sea at Blearmouth",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "The three paddle away by hand.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-birds-mottle/s3-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The room with the dirty window",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "At dawn she watches the Chanters pass and leaves Hordilo in bed.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Spilgit Purrble",
+      "tint": "#1f6874",
+      "entity_id": "spilgit-purrble",
+      "time": "World era",
+      "note": "He remembers training as a tax collector in Elin. He offers to escort the strangers to the inn, where Reese can warm up and eat.",
+      "refs": [0],
+      "stops": ["Elingarth", "Forgotten Holding"],
+      "visits": [
+        {
+          "id": "necro-05-spilgit-purrble/s1-elingarth",
+          "place": "Elingarth",
+          "label": "Elin",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He remembers training as a tax collector in Elin.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        },
+        {
+          "id": "necro-05-spilgit-purrble/s2-forgotten-holding",
+          "place": "Forgotten Holding",
+          "label": "The comber’s beach at Blearmouth",
+          "locator": "The Wurms of Blearmouth, Begin Reading",
+          "note": "He offers to escort the strangers to the inn, where Reese can warm up and eat.",
+          "refs": [0],
+          "told": { "from": "wurms-of-blearmouth/section-01" }
+        }
+      ]
+    },
+    {
+      "name": "Bauchelain & Korbal Broach",
+      "tint": "#2d6d64",
+      "time": "World era",
+      "note": "Bauchelain, Korbal Broach, and their manservant Emancipor Reese fleeing across Theft, Stratem, the Free Lands, and southern Genabackis.",
+      "stops": ["Stratem", "Suncurl", "Forgotten Holding", "Elingarth"],
+      "refs": [0],
+      "members": ["Bauchelain", "Emancipor Reese", "Korbal Broach"]
+    }
+  ]
+}

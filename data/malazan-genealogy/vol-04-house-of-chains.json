@@ -1,0 +1,100 @@
+{
+  "title": "House of Chains",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Bloodlines, marriages, adoptions, possessions, rebirths, and imperial successions across twenty Malazan volumes: Mother Dark, Draconus, Olar Ethil, Anomander Rake, Silchas Ruin, Andarist, Vatha Urusander, Grizzin Farl, Kilmandaros, and Hust Henarald; Gothos, Icarium, Raest, Hood, Toc, and Silverfox; Houses Sengar and Beddict; House Paran and the imperial throne from Mock through Kellanved and Laseen to Mallick Rel; and Karsa Orlong, the Nom cousins, and Vorcan.",
+  "sources": [
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 12"
+  ],
+  "routes": [
+    {
+      "name": "Fathers of Light, Edur & Sha’ik",
+      "major": true,
+      "tint": "#21583f",
+      "note": "Vatha Urusander’s son Osserc, Osserc’s son L’oric, Tomad Sengar’s exiled son Trull, Felisin’s heir, and the Nom cousins.",
+      "stops": ["Trull Sengar", "Uruth", "Vatha Urusander", "L’oric", "Felisin Paran", "Torvald Nom", "Andarist", "Osserc"],
+      "visits": [
+        {
+          "id": "house-of-chains/trull-sengar",
+          "place": "Trull Sengar",
+          "label": "Son of the patriarch",
+          "locator": "House of Chains, Prologue",
+          "note": "Trull belongs to the household of his father Tomad Sengar until the Shorning severs his family ties.",
+          "refs": [0],
+          "told": { "from": "house-of-chains/prologue" }
+        },
+        {
+          "id": "house-of-chains/uruth",
+          "place": "Uruth",
+          "label": "Son of the matriarch",
+          "locator": "House of Chains, Prologue",
+          "note": "Trull’s mother is Uruth of the Sengar family. His sentence cuts him off from his parents as well as his brothers.",
+          "refs": [0],
+          "told": { "from": "house-of-chains/prologue" }
+        },
+        {
+          "id": "house-of-chains/urusander",
+          "place": "Vatha Urusander",
+          "label": "Son of Father Light",
+          "locator": "House of Chains, Ch. 9",
+          "note": "The seneschal calls Osric the son of Father Light. Gallan’s account identifies Osserc as Lord Urusander’s son.",
+          "refs": [1],
+          "told": { "from": "house-of-chains/ch09" }
+        },
+        {
+          "id": "house-of-chains/loric",
+          "place": "L’oric",
+          "label": "Father and son",
+          "locator": "House of Chains, Ch. 13; House of Chains, Ch. 21",
+          "note": "L’oric calls on the Queen of Dreams in the name of his father Osric. Osric sees the boy’s mother in him.",
+          "refs": [2, 3],
+          "told": { "from": "house-of-chains/ch13", "through": "house-of-chains/ch21" }
+        },
+        {
+          "id": "house-of-chains/felisin-paran",
+          "place": "Felisin Paran",
+          "label": "Sha’ik’s adopted daughter",
+          "locator": "House of Chains, Ch. 7; House of Chains, Ch. 13; House of Chains, Ch. 18",
+          "note": "Felisin once felt safe under Sha’ik’s protection. Later she claims Sha’ik called herself her mother for amusement, a judgment L’oric rejects.",
+          "refs": [4, 2, 5],
+          "told": { "from": "house-of-chains/ch07", "through": "house-of-chains/ch18" }
+        },
+        {
+          "id": "house-of-chains/torvald-nom",
+          "place": "Torvald Nom",
+          "label": "The quiet cousin",
+          "locator": "House of Chains, Ch. 3",
+          "note": "Torvald speaks of an unusually silent cousin in the assassins’ trade. Back in Darujhistan he hears his cousin Rallick has also returned.",
+          "refs": [6],
+          "told": { "from": "house-of-chains/ch03" }
+        },
+        {
+          "id": "house-of-chains/andarist",
+          "place": "Andarist",
+          "label": "Rake’s younger brother",
+          "locator": "House of Chains, Ch. 12",
+          "note": "Cutter recognizes Darist as Anomander Rake’s younger brother. Andarist himself addresses Anomander as brother in Gallan’s account.",
+          "refs": [7],
+          "told": { "from": "house-of-chains/ch12" }
+        },
+        {
+          "id": "house-of-chains/osserc",
+          "place": "Osserc",
+          "label": "Blood kin",
+          "locator": "House of Chains, Ch. 21",
+          "note": "Watching Osric take dragon form, L’oric reflects that his father and Anomander Rake are blood relatives.",
+          "refs": [3],
+          "told": { "from": "house-of-chains/ch21" }
+        }
+      ],
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "unit": "book"
+}

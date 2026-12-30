@@ -1,494 +1,501 @@
 {
   "title": "The Crippled God",
   "series": "Malazan Book of the Fallen",
+  "unit": "book",
+  "limits": "Continental coastlines outside named bearings and sea crossings are estimated. Warren realms lie off the terrestrial chart and appear as portal crossings or breaks.",
   "sources": [
-    "Steven Erikson, The Crippled God (Tor), Prologue & Ch. 1–8",
-    "Steven Erikson, The Crippled God (Tor), Ch. 9–16",
-    "Steven Erikson, The Crippled God (Tor), Ch. 17–24 & Epilogue"
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Epilogue I",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 14",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 23",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 13",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 16",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, The Crippled God (Tor, The Malazan Empire, 2013), Ch. 17"
   ],
   "routes": [
     {
-      "name": "Tavore Paran",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill", "Bonehunters’ last stand", "The Spire"],
-      "note": "She crosses the desert, plants her sword on the hill and leads the regulars west to their last stand. After Ganoes reaches her she attends the burials.",
-      "refs": [0, 1, 2],
+      "name": "Tavore",
+      "major": true,
+      "tint": "#335886",
+      "entity_id": "tavore",
       "time": "1168 BS",
+      "note": "Lostara watches the Adjunct after the trail of bones runs out. Tavore assures Brys the trouble at the barrow was a misunderstanding.",
+      "refs": [0, 1],
+      "stops": ["Glass Desert", "Spire"],
       "visits": [
         {
-          "id": "fallen-10-tavore-paran/the-wastelands",
-          "place": "The Wastelands",
-          "label": "The Wastelands",
-          "locator": "The Crippled God, Ch. 2–5",
-          "note": "Gathering broken companies from the Nah’ruk wreckage in the Wastelands, Tavore marches her silent survivors straight toward Kolanse.",
-          "refs": [0]
-        },
-        {
-          "id": "fallen-10-tavore-paran/glass-desert",
+          "id": "fallen-10-tavore/s1-glass-desert",
           "place": "Glass Desert",
           "label": "Glass Desert",
-          "locator": "The Crippled God, Ch. 10–14",
-          "note": "When thirst nearly kills the column inside the shimmering Glass Desert, Mael’s hidden waters well up beneath the salt to save the army.",
-          "refs": [1]
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Lostara watches the Adjunct after the trail of bones runs out.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
         },
         {
-          "id": "fallen-10-tavore-paran/marines-hill",
-          "place": "Marines’ hill",
-          "label": "Marines’ hill",
-          "locator": "The Crippled God, Ch. 23",
-          "note": "Planting her sword atop the scarred ridge near Kolanse, Tavore entrusts the hill to Fiddler’s veterans before drawing the enemy west.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-10-tavore-paran/bonehunters-last-stand",
-          "place": "Bonehunters’ last stand",
-          "label": "Bonehunters’ last stand",
-          "locator": "The Crippled God, Ch. 24",
-          "note": "Surrounded by Forkrul Assail regiments on the plain, Tavore’s regulars hold their iron square until Ganoes Paran’s Host breaks through.",
-          "refs": [2]
-        },
-        {
-          "id": "fallen-10-tavore-paran/the-spire",
-          "place": "The Spire",
-          "label": "The Spire",
-          "locator": "The Crippled God, Ch. 24",
-          "note": "Atop Kolanse’s Barrow and Spire, Cotillion strikes the chained heart to release Kaminsod homeward as the Forkrul Assail collapse.",
-          "refs": [2]
+          "id": "fallen-10-tavore/s2-spire",
+          "place": "Spire",
+          "label": "Coast below the ruined Spire",
+          "locator": "The Crippled God, Epilogue I",
+          "note": "Tavore assures Brys the trouble at the barrow was a misunderstanding.",
+          "refs": [1],
+          "told": { "from": "the-crippled-god/epilogue-i" }
         }
       ]
     },
     {
       "name": "Fiddler",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill", "The Spire", "Malaz City"],
-      "note": "He gives water to the children, commands the hill and meets Korlat at the funeral. The second epilogue jumps forward to a fishing rod on the Malaz waterfront.",
-      "refs": [0, 1, 2],
-      "time": "1168 BS & Epilogue"
-    },
-    {
-      "name": "Banaschar",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill"],
-      "note": "He returns Bugg’s knife to Tavore in the desert and accompanies her to the hill, where he calls on D’rek.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Lostara Yil",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "After the crossing she joins the Adjunct’s last charge with Henar and Ruthan.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Ruthan Gudd",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "He catches up to the column with Bottle, crosses the desert and fights at Tavore’s side in ch. 24.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Blistig",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "The water crisis nearly breaks him on the crossing. He continues with the regulars into the final battle.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Gall",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "The Khundryl shelter the children of the Snake. Mortally wounded in the final charge, he strikes the Pure who has passed him by.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Kindly",
-      "stops": ["The Wastelands", "Glass Desert"],
-      "note": "He confronts Blistig over the distribution of water as the army approaches exhaustion.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Hanavat",
-      "stops": ["The Wastelands", "Glass Desert"],
-      "note": "She welcomes the children into the Khundryl camp. Rutt and Badalle come to her when she gives birth.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Bottle",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill"],
-      "note": "He and Ruthan catch up with the survivors. He resumes his place with the marines on the crossing and in the hill defence.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Hedge",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill"],
-      "note": "He brings his new Bridgeburners across the wastes and joins the dwindling defenders on the hill.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Corabb Bhilan Thenu’alas",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill"],
-      "note": "Having once fought the Malazans, he now helps defend the chained god at the summit.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Badalle",
-      "stops": ["Icarias", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "She travels west from the crystal city, meets the oncoming army and turns east with it. Her call summons the Shards to defend Tavore.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Rutt",
-      "stops": ["Icarias", "Glass Desert"],
-      "note": "He leads the children out of the crystal city toward the Bonehunters. The Khundryl take him in.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Held",
-      "stops": ["Icarias", "Glass Desert"],
-      "note": "Rutt still carries the infant when he reaches the soldiers. The pin marks their meeting, not a death site.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Saddic",
-      "stops": ["Icarias", "Glass Desert"],
-      "note": "He carries his collection of toys on the return to the desert, where the children finally meet the army.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Ganoes Paran",
-      "stops": ["Aren", "North Citadel", "Kolanse pass", "Bonehunters’ last stand", "Kolanse City"],
-      "note": "His Host passes by warren from Aren to North Citadel. He marches south through the contested pass, reaches his sister and proceeds to the city for the funerals.",
-      "refs": [0, 1, 2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Kalam Mekhar",
-      "stops": ["Deadhouse", "North Citadel", "Kolanse pass", "Marines’ hill"],
-      "note": "Shadowthrone releases him from the Deadhouse. He helps lift the siege, infiltrates the pass with Quick Ben and reaches Fiddler’s hill in time.",
-      "refs": [0, 1, 2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Quick Ben",
-      "stops": ["North Citadel", "Kolanse pass", "Marines’ hill"],
-      "note": "He joins Paran’s Host, assists Kalam at the pass and reaches the marines during the last assault.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Brys Beddict",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "He takes the Letherii around the desert, meets the Che’Malle and commands the diversion outside Kolanse City.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Aranict",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "She stays with Brys on the southern march and nearly follows him into the sea when he fights Diligence.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Abrastal",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "She brings the Bolkando army around the desert and redeploys her allies on the approach to Kolanse City.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Spax",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "He accompanies the queen’s army with the Gilk, who are sent to the aid of the Perish.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Tanakalian",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "He displaces Krughava, turns the Grey Helms toward the Assail and takes the centre before Kolanse City.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Krughava",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "Stripped of command, she rides with Grub to the allied lines and returns to confront Tanakalian.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Grub",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "He travels east with the Che’Malle before riding with Krughava to the city approaches in ch. 23.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Setoc",
-      "stops": ["The Wastelands", "Kolanse City"],
-      "note": "She leaves the children, joins the Grey Helms as Destriant and faces Krughava at the centre of the line.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Faint",
-      "stops": ["The Wastelands", "Kolanse City"],
-      "note": "The Trygalle survivors reach the allied army. She offers her blood to Mael when Brys and Aranict are in peril.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Amby Bole",
-      "stops": ["The Wastelands", "Kolanse City"],
-      "note": "He joins the allied force with the surviving shareholders and pulls Brys and Aranict to safety.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Gesler",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "He takes command of the allied assault with Stormy. Pursuing Sinn, he reaches the summit and confronts Reverence.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Stormy",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "He leads the Che’Malle to the stair and sacrifices himself trying to stop Sinn from reaching the heart.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Sinn",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "She goes east with the Che’Malle but breaks away and races up the stair toward the imprisoned heart.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Bent",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "The cattle dog follows Gesler into battle and guards his body until Kalyth approaches.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Kalyth",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "The Destriant travels with the two commanders. Later she tells Korlat how they died.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Gu’Rull",
-      "stops": ["The Spire", "Marines’ hill"],
-      "note": "The assassin takes the heart from the summit and flies with the ravens to the marines’ hill, where he restores it to its body.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "The Crippled God",
-      "stops": ["The Spire", "Marines’ hill"],
-      "note": "Only the god’s heart makes the journey from the altar. The ravens form his new body beside Tavore’s sword.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Onos T’oolan",
-      "stops": ["The Wastelands", "The Spire"],
-      "note": "The First Sword’s Imass join the Che’Malle on the way to the Spire. He finds his family after the fighting.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Torrent",
-      "stops": ["The Wastelands", "Kolanse Bay"],
-      "note": "He refuses to leave the children with Olar Ethil. After a warren crossing he follows her onto the ice in the bay.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Olar Ethil",
-      "stops": ["The Wastelands", "Kolanse Bay"],
-      "note": "The bonecaster takes the children east. Torrent lures her onto the frozen bay, away from them.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Stavi",
-      "stops": ["The Wastelands", "The Spire"],
-      "note": "Stavi travels with Torrent and Olar Ethil through a warren. Torrent sends the children inland before going onto the ice himself.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Storii",
-      "stops": ["The Wastelands", "The Spire"],
-      "note": "Storii travels with Torrent and Olar Ethil through a warren. Torrent sends the children inland before going onto the ice himself.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Absi",
-      "stops": ["The Wastelands", "The Spire"],
-      "note": "Absi travels with Torrent and Olar Ethil through a warren. Torrent sends the children inland before going onto the ice himself.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Hood",
-      "stops": ["Kolanse Bay", "The Spire"],
-      "note": "His ship reaches the bay and ice closes over it. He makes for the summit and kills Reverence.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Calm",
-      "stops": ["Elan Plain", "The Spire", "Elan Plain"],
-      "note": "She binds Icarium in the old Elan country, meets the other Pures at the Spire and returns west to her captive.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Brother Diligence",
-      "stops": ["The Spire", "Kolanse City"],
-      "note": "From the gathering on the Spire he moves to the city approaches and attempts to direct the Perish.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Mappo Runt",
-      "stops": ["The Wastelands", "Icarias", "Elan Plain"],
-      "note": "He leaves the others to find Icarium. Visions of the children confront him at Icarias. He reaches his friend just as Calm returns.",
-      "refs": [0],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Ublala Pung",
-      "stops": ["The Wastelands", "Elan Plain"],
-      "note": "He parts from Draconus and travels with Ralata to the old Elan lands, where he frees Icarium.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Ralata",
-      "stops": ["The Wastelands", "Elan Plain"],
-      "note": "She accompanies Ublala after Draconus leaves. The two join Icarium at the end of his captivity.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Cotillion",
-      "stops": ["Marines’ hill", "Itko Kan"],
-      "note": "He releases the god’s spirit on the hill. The next marker is a later glimpse of him watching Crokus return home.",
-      "refs": [0],
-      "time": "1168 BS & Epilogue"
-    },
-    {
-      "name": "Nimander Golit",
-      "stops": ["Black Coral", "The Spire"],
-      "note": "His Andii leave Black Coral for Kharkanas. The next pin marks the aftermath of the battles when he sends Korlat to the funerals.",
-      "refs": [1],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Shortnose",
-      "stops": ["The Wastelands", "Glass Desert"],
-      "note": "Wounded by the Nah’ruk, he changes squads and helps pull a loaded cart across the Glass Desert.",
-      "refs": [2],
-      "time": "1168 BS"
-    },
-    {
-      "name": "Bonehunters",
-      "stops": ["The Wastelands", "Glass Desert"],
-      "note": "The army takes the direct crossing. After they emerge, the regulars and marines fight on separate ground.",
-      "refs": [0],
+      "tint": "#2f704e",
+      "entity_id": "fiddler",
       "time": "1168 BS",
-      "members": [
-        "Tavore Paran", "Fiddler", "Lostara Yil", "Ruthan Gudd", "Bottle", "Hedge", "Blistig", "Banaschar",
-        "Kindly"
+      "note": "Tarr remembers Fiddler helping bring order to the ranks at Aren. A scout shows Fiddler figures walking out of the dark.",
+      "refs": [0, 2],
+      "stops": ["Aren", "Glass Desert"],
+      "visits": [
+        {
+          "id": "fallen-10-fiddler/s1-aren",
+          "place": "Aren",
+          "label": "Aren",
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Tarr remembers Fiddler helping bring order to the ranks at Aren.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
+        },
+        {
+          "id": "fallen-10-fiddler/s2-glass-desert",
+          "place": "Glass Desert",
+          "label": "Glass Desert",
+          "locator": "The Crippled God, Ch. 14",
+          "note": "A scout shows Fiddler figures walking out of the dark.",
+          "refs": [2],
+          "told": { "from": "the-crippled-god/ch14" }
+        }
       ]
     },
     {
-      "name": "Bonehunter regulars",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "Tavore leads the regulars west of the hill. The Host reaches them as the last defenders close ranks.",
-      "refs": [1],
+      "name": "Brys Beddict",
+      "tint": "#6e4585",
+      "entity_id": "brys-beddict",
       "time": "1168 BS",
-      "members": ["Tavore Paran", "Lostara Yil", "Ruthan Gudd", "Blistig"]
+      "note": "The prince sees his own death in visions after his rebirth. Lera Epar sees Brys and his allies ascending the scorched stairs of the Spire.",
+      "refs": [3, 4, 5],
+      "stops": ["Letheras", "Glass Desert", "Bolkando", "Kolanse", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-brys-beddict/s1-letheras",
+          "place": "Letheras",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "The Crippled God, Ch. 10",
+          "note": "The prince sees his own death in visions after his rebirth.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/ch10" }
+        },
+        {
+          "id": "fallen-10-brys-beddict/s2-glass-desert",
+          "place": "Glass Desert",
+          "label": "The verge of the Glass Desert",
+          "locator": "The Crippled God, Ch. 10",
+          "note": "Brys rides near the vanguard beside the desert.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/ch10" }
+        },
+        {
+          "id": "fallen-10-brys-beddict/s3-bolkando",
+          "place": "Bolkando",
+          "label": "The reception outside the queen’s tent",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Brys finds Abrastal and Spax waiting in full regalia.",
+          "refs": [4],
+          "told": { "from": "the-crippled-god/ch21" }
+        },
+        {
+          "id": "fallen-10-brys-beddict/s4-kolanse",
+          "place": "Kolanse",
+          "label": "First berm facing the Letherii",
+          "locator": "The Crippled God, Ch. 23",
+          "note": "Brys loses his horse as the wedge climbs the berm.",
+          "refs": [5],
+          "told": { "from": "the-crippled-god/ch23" }
+        },
+        {
+          "id": "fallen-10-brys-beddict/s5-spire",
+          "place": "Spire",
+          "label": "The stairs up the Spire",
+          "locator": "The Crippled God, Ch. 23",
+          "note": "Lera Epar sees Brys and his allies ascending the scorched stairs of the Spire.",
+          "refs": [5],
+          "told": { "from": "the-crippled-god/ch23" }
+        }
+      ]
     },
     {
-      "name": "Marines and heavies",
-      "stops": ["The Wastelands", "Glass Desert", "Marines’ hill"],
-      "note": "Fiddler takes the survivors to the hill to guard the chained god. Kalam and Quick Ben arrive late in the defence.",
-      "refs": [2],
+      "name": "Quick Ben",
+      "tint": "#994c2c",
+      "entity_id": "quick-ben",
       "time": "1168 BS",
-      "members": ["Fiddler", "Bottle", "Hedge", "Corabb Bhilan Thenu’alas", "Kalam Mekhar", "Quick Ben"]
+      "note": "Quick Ben leads the others past the overgrown mounds. Quick Ben crosses the killing field with Kalam.",
+      "refs": [6, 4],
+      "stops": ["Deadhouse", "Quon Tali", "Deadhouse", "Quon Tali", "North Keep"],
+      "visits": [
+        {
+          "id": "fallen-10-quick-ben/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Yard path at the Deadhouse",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Quick Ben leads the others past the overgrown mounds.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-quick-ben/s2-quon-tali",
+          "place": "Quon Tali",
+          "label": "Hitching rail at the flooded tavern",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Temper sends Quick Ben back to shut the door.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-quick-ben/s3-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Quick Ben hurries back to the house.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-quick-ben/s4-quon-tali",
+          "place": "Quon Tali",
+          "label": "Hitching rail at the flooded tavern",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Quick Ben returns to hear Temper’s warning.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-quick-ben/s5-strongest-fortress-in-estobanse",
+          "place": "North Keep",
+          "label": "Killing field outside North Keep",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Quick Ben crosses the killing field with Kalam.",
+          "refs": [4],
+          "told": { "from": "the-crippled-god/ch21" }
+        }
+      ]
     },
     {
-      "name": "Khundryl Burned Tears",
-      "stops": ["The Wastelands", "Glass Desert", "Bonehunters’ last stand"],
-      "note": "The Khundryl adopt the children. The surviving riders charge alongside the regulars.",
+      "name": "Kalam",
+      "tint": "#2d6d64",
+      "entity_id": "kalam",
+      "time": "1168 BS",
+      "note": "Minala says Shadowthrone brought the dying Kalam to the door. Kalam crosses the battlefield with Quick Ben.",
+      "refs": [6, 4],
+      "stops": ["Deadhouse", "Quon Tali", "North Keep"],
+      "visits": [
+        {
+          "id": "fallen-10-kalam/s1-deadhouse",
+          "place": "Deadhouse",
+          "label": "Deadhouse",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Minala says Shadowthrone brought the dying Kalam to the door.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-kalam/s2-quon-tali",
+          "place": "Quon Tali",
+          "label": "Hitching rail at the flooded tavern",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Kalam waits with Temper while Quick Ben shuts the door.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-kalam/s3-strongest-fortress-in-estobanse",
+          "place": "North Keep",
+          "label": "Killing field outside North Keep",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Kalam crosses the battlefield with Quick Ben.",
+          "refs": [4],
+          "told": { "from": "the-crippled-god/ch21" }
+        }
+      ]
+    },
+    {
+      "name": "Ganoes Paran",
+      "tint": "#6b5432",
+      "entity_id": "ganoes-paran",
+      "time": "1168 BS",
+      "note": "Paran crosses the rubble to face Belie and escapes through a card. Ganoes keeps close to his sister as the others join her.",
+      "refs": [6, 1],
+      "stops": ["North Keep", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-ganoes-paran/s1-strongest-fortress-in-estobanse",
+          "place": "North Keep",
+          "label": "Killing field outside North Keep",
+          "locator": "The Crippled God, Ch. 18",
+          "note": "Paran crosses the rubble to face Belie and escapes through a card.",
+          "refs": [6],
+          "told": { "from": "the-crippled-god/ch18" }
+        },
+        {
+          "id": "fallen-10-ganoes-paran/s2-spire",
+          "place": "Spire",
+          "label": "Coast below the ruined Spire",
+          "locator": "The Crippled God, Epilogue I",
+          "note": "Ganoes keeps close to his sister as the others join her.",
+          "refs": [1],
+          "told": { "from": "the-crippled-god/epilogue-i" }
+        }
+      ]
+    },
+    {
+      "name": "Silchas Ruin",
+      "tint": "#475978",
+      "entity_id": "silchas-ruin",
+      "time": "1168 BS",
+      "note": "Rud recalls flying above the siege in Estobanse. Silchas accompanies Fiddler’s troops to the sea.",
+      "refs": [7, 1],
+      "stops": ["Estobanse", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-silchas-ruin/s1-estobanse",
+          "place": "Estobanse",
+          "label": "Estobanse",
+          "locator": "The Crippled God, Ch. 6",
+          "note": "Rud recalls flying above the siege in Estobanse.",
+          "refs": [7],
+          "told": { "from": "the-crippled-god/ch06" }
+        },
+        {
+          "id": "fallen-10-silchas-ruin/s2-spire",
+          "place": "Spire",
+          "label": "Coast below the ruined Spire",
+          "locator": "The Crippled God, Epilogue I",
+          "note": "Silchas accompanies Fiddler’s troops to the sea.",
+          "refs": [1],
+          "told": { "from": "the-crippled-god/epilogue-i" }
+        }
+      ]
+    },
+    {
+      "name": "Aranict",
+      "tint": "#883a4a",
+      "entity_id": "aranict",
+      "time": "1168 BS",
+      "note": "Aranict rides apart from the main column near the desert. Aranict climbs the Spire beside the other leaders.",
+      "refs": [3, 4, 5],
+      "stops": ["Glass Desert", "Bolkando", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-aranict/s1-glass-desert",
+          "place": "Glass Desert",
+          "label": "The verge of the Glass Desert",
+          "locator": "The Crippled God, Ch. 10",
+          "note": "Aranict rides apart from the main column near the desert.",
+          "refs": [3],
+          "told": { "from": "the-crippled-god/ch10" }
+        },
+        {
+          "id": "fallen-10-aranict/s2-bolkando",
+          "place": "Bolkando",
+          "label": "Bolkando camp receiving the Letherii",
+          "locator": "The Crippled God, Ch. 21",
+          "note": "Aranict accompanies Brys to the Bolkando camp.",
+          "refs": [4],
+          "told": { "from": "the-crippled-god/ch21" }
+        },
+        {
+          "id": "fallen-10-aranict/s3-spire",
+          "place": "Spire",
+          "label": "The stairs up the Spire",
+          "locator": "The Crippled God, Ch. 23",
+          "note": "Aranict climbs the Spire beside the other leaders.",
+          "refs": [5],
+          "told": { "from": "the-crippled-god/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Lostara Yil",
+      "tint": "#8e2820",
+      "entity_id": "lostara-yil",
+      "time": "1168 BS",
+      "note": "Lostara remembers the king complaining about the plain dagger. Lostara imagines music from Fiddler’s broken instrument.",
       "refs": [0],
-      "time": "1168 BS",
-      "members": ["Gall", "Hanavat"]
+      "stops": ["Letheras", "Glass Desert"],
+      "visits": [
+        {
+          "id": "fallen-10-lostara-yil/s1-letheras",
+          "place": "Letheras",
+          "label": "Presence chamber in Letheras",
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Lostara remembers the king complaining about the plain dagger.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
+        },
+        {
+          "id": "fallen-10-lostara-yil/s2-glass-desert",
+          "place": "Glass Desert",
+          "label": "Glass Desert",
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Lostara imagines music from Fiddler’s broken instrument.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
+        }
+      ]
     },
     {
-      "name": "The Snake",
+      "name": "Gesler",
+      "tint": "#1f6874",
+      "entity_id": "gesler",
+      "time": "1168 BS",
+      "note": "Gesler remembers saving two dogs on the Aren Way. Gesler reaches the summit and gives his life to save Bent.",
+      "refs": [8, 0, 5, 1],
+      "stops": ["Aren Way", "Aren", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-gesler/s1-aren-way",
+          "place": "Aren Way",
+          "label": "Aren Way",
+          "locator": "The Crippled God, Ch. 13",
+          "note": "Gesler remembers saving two dogs on the Aren Way.",
+          "refs": [8],
+          "told": { "from": "the-crippled-god/ch13" }
+        },
+        {
+          "id": "fallen-10-gesler/s2-aren",
+          "place": "Aren",
+          "label": "Aren",
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Tarr remembers Gesler helping to steady the recruits.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
+        },
+        {
+          "id": "fallen-10-gesler/s3-spire",
+          "place": "Spire",
+          "label": "The platform on the Spire",
+          "locator": "The Crippled God, Ch. 23; The Crippled God, Epilogue I",
+          "note": "Gesler reaches the summit and gives his life to save Bent.",
+          "refs": [5, 1],
+          "told": { "from": "the-crippled-god/ch23", "through": "the-crippled-god/epilogue-i" }
+        }
+      ]
+    },
+    {
+      "name": "Stormy",
+      "tint": "#7e3c6b",
+      "entity_id": "stormy",
+      "time": "1168 BS",
+      "note": "Tarr counts Stormy among the veterans he wanted to follow. Stormy reaches the base of the Spire with his clothing burnt to a shell.",
+      "refs": [0, 5],
+      "stops": ["Aren", "Spire"],
+      "visits": [
+        {
+          "id": "fallen-10-stormy/s1-aren",
+          "place": "Aren",
+          "label": "Aren",
+          "locator": "The Crippled God, Ch. 20",
+          "note": "Tarr counts Stormy among the veterans he wanted to follow.",
+          "refs": [0],
+          "told": { "from": "the-crippled-god/ch20" }
+        },
+        {
+          "id": "fallen-10-stormy/s2-spire",
+          "place": "Spire",
+          "label": "The base of the Spire",
+          "locator": "The Crippled God, Ch. 23",
+          "note": "Stormy reaches the base of the Spire with his clothing burnt to a shell.",
+          "refs": [5],
+          "told": { "from": "the-crippled-god/ch23" }
+        }
+      ]
+    },
+    {
+      "name": "Mappo",
+      "tint": "#a8661d",
+      "entity_id": "mappo",
+      "time": "1168 BS",
+      "note": "Mappo finds Icarium mending pottery outside the city he destroyed. Mappo sees movement reflected in the crystal walls.",
+      "refs": [9, 2, 10],
+      "stops": ["Stratem", "Glass Desert", "Icarias"],
+      "visits": [
+        {
+          "id": "fallen-10-mappo/s1-stratem",
+          "place": "Stratem",
+          "label": "Road outside Shikimesh",
+          "locator": "The Crippled God, Ch. 9",
+          "note": "Mappo finds Icarium mending pottery outside the city he destroyed.",
+          "refs": [9],
+          "told": { "from": "the-crippled-god/ch09" }
+        },
+        {
+          "id": "fallen-10-mappo/s2-glass-desert",
+          "place": "Glass Desert",
+          "label": "Glass Desert",
+          "locator": "The Crippled God, Ch. 14",
+          "note": "Mappo sets off at a steady jog.",
+          "refs": [2],
+          "told": { "from": "the-crippled-god/ch14" }
+        },
+        {
+          "id": "fallen-10-mappo/s3-icarias",
+          "place": "Icarias",
+          "label": "The broad avenue in Icarias",
+          "locator": "The Crippled God, Ch. 16",
+          "note": "Mappo sees movement reflected in the crystal walls.",
+          "refs": [10],
+          "told": { "from": "the-crippled-god/ch16" }
+        }
+      ]
+    },
+    {
+      "name": "Badalle",
+      "tint": "#335886",
+      "entity_id": "badalle",
+      "time": "1168 BS",
+      "note": "Saddic follows Badalle down the steps and through the corridors. Badalle watches the soldiers approach Rutt.",
+      "refs": [11, 12],
       "stops": ["Icarias", "Glass Desert"],
-      "note": "The children leave the crystal city and meet the eastbound column. The Khundryl offer them shelter.",
-      "refs": [1],
-      "time": "1168 BS",
-      "members": ["Rutt", "Held", "Badalle", "Saddic"]
+      "visits": [
+        {
+          "id": "fallen-10-badalle/s1-icarias",
+          "place": "Icarias",
+          "label": "Hidden corridors in Icarias",
+          "locator": "The Crippled God, Ch. 5",
+          "note": "Saddic follows Badalle down the steps and through the corridors.",
+          "refs": [11],
+          "told": { "from": "the-crippled-god/ch05" }
+        },
+        {
+          "id": "fallen-10-badalle/s2-glass-desert",
+          "place": "Glass Desert",
+          "label": "Glass Desert",
+          "locator": "The Crippled God, Ch. 17",
+          "note": "Badalle watches the soldiers approach Rutt.",
+          "refs": [12],
+          "told": { "from": "the-crippled-god/ch17" }
+        }
+      ]
     },
     {
-      "name": "Onearm’s Host",
-      "stops": ["Aren", "North Citadel", "Kolanse pass", "Bonehunters’ last stand", "Kolanse City"],
-      "note": "The Fifth Army arrives by warren, breaks the siege, forces the pass and rescues the regulars before attending the burials.",
-      "refs": [0, 1, 2],
+      "name": "Fourteenth Army & Bonehunters",
+      "tint": "#335886",
+      "entity_id": "bonehunters",
       "time": "1168 BS",
-      "members": ["Ganoes Paran", "Quick Ben", "Kalam Mekhar"]
-    },
-    {
-      "name": "Southern alliance",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "The Letherii, Bolkando and Gilk detour south to pin the city defenders while the main assault heads for the Spire.",
-      "refs": [0],
-      "time": "1168 BS",
-      "members": ["Brys Beddict", "Aranict", "Abrastal", "Spax"]
-    },
-    {
-      "name": "Perish Grey Helms",
-      "stops": ["The Wastelands", "Southern desert route", "Kolanse City"],
-      "note": "Leadership changes on the march. The three leaders fall on the approaches and the survivors turn on the Assail.",
-      "refs": [1],
-      "time": "1168 BS",
-      "members": ["Krughava", "Tanakalian", "Setoc"]
-    },
-    {
-      "name": "K’Chain Che’Malle",
-      "stops": ["The Wastelands", "Southern desert route", "The Spire"],
-      "note": "The Che’Malle lead the assault on the peninsula, joining forces with the Imass on the approach.",
-      "refs": [2],
-      "time": "1168 BS",
-      "members": ["Gesler", "Stormy", "Kalyth", "Bent", "Sinn", "Gu’Rull"]
-    },
-    {
-      "name": "The heart and the ravens",
-      "stops": ["The Spire", "Marines’ hill"],
-      "note": "The assassin carries the heart by air. The ravens descend at the planted sword to form a body around it.",
-      "refs": [0],
-      "time": "1168 BS",
-      "members": ["Gu’Rull", "The Crippled God"]
+      "note": "Tavore Paran, Fiddler, and the Fourteenth Army marching from Seven Cities through Malaz City to Letheras and onward across Kolanse.",
+      "stops": ["Glass Desert", "Spire"],
+      "refs": [0, 1, 2, 6, 4],
+      "members": ["Tavore", "Fiddler", "Quick Ben", "Kalam", "Lostara Yil"]
     }
-  ],
-  "limits": "The pass, desert routes and separate battle sites are estimates. The city pin includes its approaches. Warren transfers and epilogue time jumps do not imply overland travel. The Shake, Lightfall, the Refugium and the Imperial Warren are outside this map."
+  ]
 }

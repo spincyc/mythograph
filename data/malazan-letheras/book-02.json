@@ -1,0 +1,1965 @@
+{
+  "title": "Reaper’s Gale",
+  "unit": "book",
+  "limits": "In-city itineraries within Letheras during Reaper’s Gale; the Bonehunters’ march across Lether stays on the continental map.",
+  "sources": [
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 1",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 3",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 5",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 9",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 11",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 15",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 18",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 24",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Epilogue",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 6",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 7",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 20",
+    "Steven Erikson, Reaper’s Gale (Tor, The Malazan Empire, 2013), Ch. 2"
+  ],
+  "routes": [
+    {
+      "name": "Tehol Beddict",
+      "entity_id": "tehol-beddict",
+      "major": true,
+      "tint": "#8c1d18",
+      "note": "Tehol settles back on his bed after asking Bugg for a box. Tehol contemplates his long list of reforms.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "stops": [
+        "Tehol’s House",
+        "Quillas Canal",
+        "Quillas Bridge",
+        "Adventure Alley",
+        "Tehol’s House",
+        "Ruined Temple",
+        "Tehol’s House",
+        "Quillas Bridge",
+        "Tolls Repository",
+        "Eternal Domicile",
+        "Tehol’s House",
+        "Huldo’s",
+        "Quillas Canal",
+        "Tehol’s House",
+        "Patriotists’ HQ",
+        "Throne Room"
+      ],
+      "visits": [
+        {
+          "id": "tehol-beddict/ch01-place-by-tehols-bed",
+          "place": "Tehol’s House",
+          "label": "The place by Tehol’s bed",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tehol settles back on his bed after asking Bugg for a box.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "tehol-beddict/ch03-canal-walkway-2",
+          "place": "Quillas Canal",
+          "label": "Canal walkway where Tehol finds the fish",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "A capabara climbs out of the canal and dies beside Tehol.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "tehol-beddict/ch03-lesser-bridge",
+          "place": "Quillas Bridge",
+          "label": "Lesser bridge over Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Tehol crosses Quillas Canal.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "tehol-beddict/ch03-adventure-alley",
+          "place": "Adventure Alley",
+          "label": "Adventure Alley",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Tehol visits the alley in search of the outlawed Guild.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "tehol-beddict/ch05-tehols-roof",
+          "place": "Tehol’s House",
+          "label": "Tehol’s roof",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "Tehol tells Bugg which of his eyes understands what he sees.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "tehol-beddict/ch09-street-by-the-ruined-temple",
+          "place": "Ruined Temple",
+          "label": "The street by the ruined temple",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Tehol waits for Bugg and then walks out in front of the ruin.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "tehol-beddict/ch09-tehols-roof",
+          "place": "Tehol’s House",
+          "label": "Tehol’s roof",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Tehol tries to hide behind Bugg when Janath wakes.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "tehol-beddict/ch11-bridge-across-quillas-canal",
+          "place": "Quillas Bridge",
+          "label": "The bridge across Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Tehol makes Ublala practise skulking on the bridge.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "tehol-beddict/ch11-alley-near-the-tolls-repository",
+          "place": "Tolls Repository",
+          "label": "The alley near the Tolls Repository",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Tehol crouches in the alley and signals Ublala to follow.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "tehol-beddict/ch11-streets-near-the-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "The streets near the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Tehol hugs the wall as he nears the palace.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "tehol-beddict/ch11-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Tehol returns home out of breath.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "tehol-beddict/ch15-huldos",
+          "place": "Huldo’s",
+          "label": "Huldo’s",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Tehol sends Bugg for a couch from the kitchen.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "tehol-beddict/ch15-canal-paving",
+          "place": "Quillas Canal",
+          "label": "Canal paving where Karsa meets Icarium",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Tehol drops his blanket while welcoming Icarium.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "tehol-beddict/ch18-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Tehol wants to know what happened to his hens.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "tehol-beddict/ch24-patriotists-headquarters",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ headquarters",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Tanal finds Tehol bruised and dirty at headquarters.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "tehol-beddict/epilogue-dais-4",
+          "place": "Throne Room",
+          "label": "Royal dais in the Eternal Domicile",
+          "locator": "Reaper’s Gale, Epilogue",
+          "note": "Tehol contemplates his long list of reforms.",
+          "refs": [8],
+          "told": { "from": "reapers-gale/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Bugg",
+      "entity_id": "mael",
+      "aliases": ["Mael"],
+      "major": true,
+      "tint": "#1e6775",
+      "note": "Tehol orders Bugg to make a box without a lid. The visitor who appears to be Bugg bends Seren’s iron bar and tries his hands instead.",
+      "refs": [0, 1, 2, 9, 10, 3, 5, 6, 7, 8],
+      "stops": [
+        "Tehol’s House",
+        "Quillas Canal",
+        "Tehol’s House",
+        "Rautos’s Inn",
+        "Hivanar Estate",
+        "River Vaults",
+        "Tehol’s House",
+        "Ruined Temple",
+        "Tehol’s House",
+        "Huldo’s",
+        "Quillas Canal",
+        "Challengers’ Compound",
+        "Tehol’s House",
+        "Gerun Eberict’s Estate",
+        "Patriotists’ HQ",
+        "Throne Room",
+        "Seren Pedac’s House"
+      ],
+      "visits": [
+        {
+          "id": "mael/ch01-place-by-tehols-bed",
+          "place": "Tehol’s House",
+          "label": "The place by Tehol’s bed",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tehol orders Bugg to make a box without a lid.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "mael/ch03-canal-walkway-2",
+          "place": "Quillas Canal",
+          "label": "Canal walkway where Tehol finds the fish",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Bugg blames cold water for the dying fish.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "mael/ch05-tehols-roof",
+          "place": "Tehol’s House",
+          "label": "Tehol’s roof",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "Bugg looks away from the river to answer Tehol.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "mael/ch06-rautoss-inn",
+          "place": "Rautos’s Inn",
+          "label": "Rautos’s inn",
+          "locator": "Reaper’s Gale, Ch. 6",
+          "note": "Bugg shows Venitt the renovations at the inn.",
+          "refs": [9],
+          "told": { "from": "reapers-gale/ch06" }
+        },
+        {
+          "id": "mael/ch07-wall-near-the-hivanar-estate",
+          "place": "Hivanar Estate",
+          "label": "Wall near the Hivanar estate",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Bugg leans against a wall near the Hivanar estate.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "mael/ch07-last-chamber-under-the-river",
+          "place": "River Vaults",
+          "label": "Last chamber under the river",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Bugg breaks Janath’s chain with one hand.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "mael/ch07-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Tehol recognizes a scholar from his youth in Bugg’s arms.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "mael/ch09-street-by-the-ruined-temple",
+          "place": "Ruined Temple",
+          "label": "The street by the ruined temple",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Bugg catches up with Tehol in front of the ruin.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "mael/ch09-tehols-roof",
+          "place": "Tehol’s House",
+          "label": "Tehol’s roof",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Bugg listens as Janath tells Tehol what his company means to her.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "mael/ch15-huldos",
+          "place": "Huldo’s",
+          "label": "Huldo’s",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Bugg hurries to fetch a couch and returns with two servers.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "mael/ch15-canal-paving",
+          "place": "Quillas Canal",
+          "label": "Canal paving where Karsa meets Icarium",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Bugg turns to follow the passing Tarthenal with his eyes.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "mael/ch15-street-near-the-compound",
+          "place": "Challengers’ Compound",
+          "label": "Street near the champions’ compound",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Bugg follows the warrior until he encounters the prisoners and sends them to safety.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "mael/ch18-alley-outside-tehols-room",
+          "place": "Tehol’s House",
+          "label": "The alley outside Tehol’s room",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Ublala and a dead steer block Bugg’s way home.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "mael/ch18-altar-site",
+          "place": "Gerun Eberict’s Estate",
+          "label": "Altar site in the former temple",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Mael regains his body and finds himself pinned beneath the rubble.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "mael/ch24-janaths-private-cell",
+          "place": "Patriotists’ HQ",
+          "label": "Janath’s private cell",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Bugg reports finding Janath alive after she was left chained beside Tanal.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "mael/epilogue-dais-4",
+          "place": "Throne Room",
+          "label": "Royal dais in the Eternal Domicile",
+          "locator": "Reaper’s Gale, Epilogue",
+          "note": "Bugg teases the new emperor and then announces a walk.",
+          "refs": [8],
+          "told": { "from": "reapers-gale/epilogue" }
+        },
+        {
+          "id": "mael/epilogue-threshold-of-serens-house",
+          "place": "Seren Pedac’s House",
+          "label": "Threshold of Seren’s house",
+          "locator": "Reaper’s Gale, Epilogue",
+          "note": "The visitor who appears to be Bugg bends Seren’s iron bar and tries his hands instead.",
+          "refs": [8],
+          "told": { "from": "reapers-gale/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Karsa Orlong",
+      "entity_id": "karsa-orlong",
+      "major": true,
+      "tint": "#8c2c1b",
+      "note": "Karsa throws a guard into the stevedores. Karsa takes Rhulad’s blade in his thigh and vanishes with it.",
+      "refs": [10, 4, 5, 7],
+      "stops": ["Letheras Harbour", "Challengers’ Compound", "Quillas Canal", "Challengers’ Compound", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "karsa-orlong/ch07-karsas-landing-in-letheras",
+          "place": "Letheras Harbour",
+          "label": "Karsa’s landing in Letheras",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Karsa throws a guard into the stevedores.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "karsa-orlong/ch11-compound-7",
+          "place": "Challengers’ Compound",
+          "label": "Challengers’ compound in Letheras",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Karsa throws Gadalanak against the compound wall.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "karsa-orlong/ch15-market-street-2",
+          "place": "Quillas Canal",
+          "label": "Market street beside Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Samar spots Karsa ahead of Icarium.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "karsa-orlong/ch15-street-near-the-compound",
+          "place": "Challengers’ Compound",
+          "label": "Street near the champions’ compound",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Karsa vows vengeance for the survivors of Sepik.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "karsa-orlong/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Karsa takes Rhulad’s blade in his thigh and vanishes with it.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Samar Dev",
+      "entity_id": "samar-dev",
+      "major": true,
+      "tint": "#2d6e5e",
+      "note": "Samar follows Karsa onto the landing. Samar is taken away with the Chancellor. A woman in the group calls out in Malazan to surrender.",
+      "refs": [10, 3, 4, 5, 11, 7],
+      "stops": [
+        "Letheras Harbour", "Burl Square", "Ruined Temple", "Challengers’ Compound", "Quillas Canal",
+        "Challengers’ Compound", "Imperial Arena", "Eternal Domicile"
+      ],
+      "visits": [
+        {
+          "id": "samar-dev/ch07-karsas-landing-in-letheras",
+          "place": "Letheras Harbour",
+          "label": "Karsa’s landing in Letheras",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Samar follows Karsa onto the landing.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "samar-dev/ch09-courtyard-restaurant-2",
+          "place": "Burl Square",
+          "label": "Courtyard restaurant where Taxilian meets Samar Dev",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Taxilian joins Samar for wine.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "samar-dev/ch09-street-by-the-ruined-temple",
+          "place": "Ruined Temple",
+          "label": "The street by the ruined temple",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Samar examines the broken stone rats.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "samar-dev/ch11-compound-7",
+          "place": "Challengers’ Compound",
+          "label": "Challengers’ compound in Letheras",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Samar watches Gadalanak hit the ground and roll into the wall.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "samar-dev/ch15-market-street-2",
+          "place": "Quillas Canal",
+          "label": "Market street beside Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Samar hurries past the monk.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "samar-dev/ch20-compound-7",
+          "place": "Challengers’ Compound",
+          "label": "Challengers’ compound in Letheras",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Samar watches the burial party bring back Gadalanak.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "samar-dev/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "From the benches Samar releases her spirits to help Karsa.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "samar-dev/ch24-broad-palace-corridor",
+          "place": "Eternal Domicile",
+          "label": "Broad palace corridor in Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Samar is taken away with the Chancellor. A woman in the group calls out in Malazan to surrender.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Fiddler",
+      "entity_id": "fiddler",
+      "major": true,
+      "tint": "#9c281c",
+      "note": "Fiddler and Cuttle examine the trap under the wall. Fiddler posts guards and goes to his grieving friends.",
+      "refs": [7],
+      "stops": ["West Postern", "Wall Tunnel", "Malazan Barracks", "Burned Hall", "Eternal Domicile", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "fiddler/ch24-depression-at-the-door",
+          "place": "West Postern",
+          "label": "Depression at the door beneath the wall",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler and Cuttle examine the trap under the wall.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "fiddler/ch24-tunnel-4",
+          "place": "Wall Tunnel",
+          "label": "Tunnel beneath the walls of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler scouts the tunnel alone.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "fiddler/ch24-fiddlers-alley",
+          "place": "Malazan Barracks",
+          "label": "Fiddler’s alley",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler’s squad hides after destroying a weapons wagon.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "fiddler/ch24-public-building-roof-opposite-the-eternal-domicile",
+          "place": "Burned Hall",
+          "label": "Public building roof opposite the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler takes the squad onto a roof and faces a white dragon.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "fiddler/ch24-palace-intersection-reached-by-cuttle",
+          "place": "Eternal Domicile",
+          "label": "Palace intersection reached by Cuttle",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler follows Cuttle to the junction.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "fiddler/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler posts guards and goes to his grieving friends.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Quick Ben",
+      "entity_id": "quick-ben",
+      "tint": "#393e6b",
+      "note": "Quick Ben asks where they have emerged. Quick Ben leaves the grieving Hedge to examine a fallen Letherii.",
+      "refs": [7],
+      "stops": ["Azath Grounds", "Burned Hall", "Eternal Domicile", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "quick-ben/ch24-ground-behind-the-old-palace",
+          "place": "Azath Grounds",
+          "label": "The ground behind the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Quick Ben asks where they have emerged.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "quick-ben/ch24-burned-public-building",
+          "place": "Burned Hall",
+          "label": "Burned public building opposite the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Hedge traces Fiddler to the building opposite the gate.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "quick-ben/ch24-palace-intersection-reached-by-cuttle",
+          "place": "Eternal Domicile",
+          "label": "Palace intersection reached by Cuttle",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "The wizard disapproves of the bloodshed on the way to the junction.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "quick-ben/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Quick Ben leaves the grieving Hedge to examine a fallen Letherii.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Keneb",
+      "entity_id": "keneb",
+      "tint": "#5c4a33",
+      "note": "Keneb waits inside the tunnel for Fiddler’s report. Keneb orders Masan Gilani to fetch the cavalry.",
+      "refs": [7],
+      "stops": ["Wall Tunnel", "West Gate"],
+      "visits": [
+        {
+          "id": "keneb/ch24-tunnel-4",
+          "place": "Wall Tunnel",
+          "label": "Tunnel beneath the walls of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Keneb waits inside the tunnel for Fiddler’s report.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "keneb/ch24-gate-keneb-plans-to-seize",
+          "place": "West Gate",
+          "label": "West Gate of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Keneb orders Masan Gilani to fetch the cavalry.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Cuttle",
+      "entity_id": "cuttle",
+      "tint": "#7d5432",
+      "note": "Cuttle and Fiddler examine the trapped entrance. Cuttle notices coins embedded in the dead Emperor.",
+      "refs": [7],
+      "stops": ["West Postern", "Wall Tunnel", "Malazan Barracks", "Burned Hall", "Eternal Domicile", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "cuttle/ch24-depression-at-the-door",
+          "place": "West Postern",
+          "label": "Depression at the door beneath the wall",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Cuttle and Fiddler examine the trapped entrance.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "cuttle/ch24-tunnel-4",
+          "place": "Wall Tunnel",
+          "label": "Tunnel beneath the walls of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Cuttle joins Keneb inside the tunnel.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "cuttle/ch24-fiddlers-alley",
+          "place": "Malazan Barracks",
+          "label": "Fiddler’s alley",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Cuttle looks for the officer in command.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "cuttle/ch24-public-building-roof-opposite-the-eternal-domicile",
+          "place": "Burned Hall",
+          "label": "Public building roof opposite the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Fiddler puts Cuttle first for the assault.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "cuttle/ch24-palace-intersection-reached-by-cuttle",
+          "place": "Eternal Domicile",
+          "label": "Palace intersection reached by Cuttle",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Cuttle suggests turning left.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "cuttle/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Cuttle notices coins embedded in the dead Emperor.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Trull Sengar",
+      "entity_id": "trull-sengar",
+      "tint": "#3c4b6e",
+      "note": "Trull challenges Rhulad to let go of the sword. Sirryn kills Trull as he mourns Rhulad.",
+      "refs": [1, 7],
+      "stops": ["Throne Room", "Azath Grounds", "Seren Pedac’s House", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "trull-sengar/ch03-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Trull challenges Rhulad to let go of the sword.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "trull-sengar/ch24-ground-behind-the-old-palace",
+          "place": "Azath Grounds",
+          "label": "The ground behind the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Trull arrives in Letheras still in pain from his wounds.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "trull-sengar/ch24-stripped-room",
+          "place": "Seren Pedac’s House",
+          "label": "Stripped room where Trull stays with Seren",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Trull takes up his spear to seek his family.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "trull-sengar/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Sirryn kills Trull as he mourns Rhulad.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Rhulad",
+      "entity_id": "rhulad",
+      "major": true,
+      "tint": "#9e2b25",
+      "note": "Nisall recalls Rhulad’s death and return. Rhulad bleeds to death after Karsa severs his sword arm.",
+      "refs": [1, 10, 5, 6, 11, 7],
+      "stops": ["Throne Room", "Eternal Domicile", "Throne Room", "Imperial Arena", "Throne Room", "Imperial Arena"],
+      "visits": [
+        {
+          "id": "rhulad/ch03-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Nisall recalls Rhulad’s death and return.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "rhulad/ch03-sleeping-chamber",
+          "place": "Eternal Domicile",
+          "label": "Emperor’s sleeping chamber",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Rhulad pleads in his sleep while Nisall watches.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "rhulad/ch07-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 7; Reaper’s Gale, Ch. 15; Reaper’s Gale, Ch. 18",
+          "note": "Rhulad holds audiences as his fears mount.",
+          "refs": [10, 5, 6],
+          "told": { "from": "reapers-gale/ch07", "through": "reapers-gale/ch18" }
+        },
+        {
+          "id": "rhulad/ch20-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Rhulad stands over the third challenger.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "rhulad/ch24-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Rhulad paces before his throne still stained with blood.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "rhulad/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Rhulad bleeds to death after Karsa severs his sword arm.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Hannan Mosag",
+      "entity_id": "hannan-mosag",
+      "tint": "#47355c",
+      "note": "Nisall remembers Rhulad denying Mosag the throne. Mosag crawls towards Settle Lake dreaming of his restored power.",
+      "refs": [1, 2, 10, 4, 5, 6, 7],
+      "stops": [
+        "Throne Room", "Azath Grounds", "Feather Witch’s Shrine", "Eternal Domicile", "Old Palace", "Throne Room",
+        "Eternal Domicile", "Settle Lake"
+      ],
+      "visits": [
+        {
+          "id": "hannan-mosag/ch03-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Nisall remembers Rhulad denying Mosag the throne.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "hannan-mosag/ch05-azath-grounds",
+          "place": "Azath Grounds",
+          "label": "Azath grounds in Letheras",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "Mosag searches the ruined yard for a prisoner.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "hannan-mosag/ch07-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Mosag surprises Feather Witch in the doorway.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "hannan-mosag/ch11-chamber-under-the-palace",
+          "place": "Eternal Domicile",
+          "label": "Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Mosag opens his eyes to find Bruthen there.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "hannan-mosag/ch15-bricked-tunnel",
+          "place": "Old Palace",
+          "label": "Bricked tunnel beneath the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Mosag takes Bruthen through three barriers.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "hannan-mosag/ch18-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "The Chancellor finds Mosag already before Rhulad.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "hannan-mosag/ch18-palace-corridor",
+          "place": "Eternal Domicile",
+          "label": "Palace corridor where the mages wait",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Mosag brushes off the Chancellor.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "hannan-mosag/ch24-last-street-before-the-alley",
+          "place": "Settle Lake",
+          "label": "Settle Lake",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Mosag crawls towards Settle Lake dreaming of his restored power.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Tanal Yathvanar",
+      "entity_id": "tanal-yathvanar",
+      "tint": "#733737",
+      "note": "Tanal gives Karos a puzzle of interlocking bronze pins. Tanal crosses the dusty corridor inside the main block.",
+      "refs": [0, 10, 3, 6, 11, 7],
+      "stops": [
+        "Patriotists’ HQ", "Patriotist Compound", "Patriotists’ HQ", "River Vaults", "Patriotists’ HQ",
+        "Tehol’s House", "Patriotists’ HQ", "Patriotist Compound", "Patriotists’ HQ"
+      ],
+      "visits": [
+        {
+          "id": "tanal-yathvanar/ch01-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tanal gives Karos a puzzle of interlocking bronze pins.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "tanal-yathvanar/ch01-patriotist-compound",
+          "place": "Patriotist Compound",
+          "label": "Patriotist compound",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tanal goes out into the yard where the prisoners wait.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "tanal-yathvanar/ch01-patriotists-headquarters",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ headquarters",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tanal slows to match the Invigilator’s pace.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "tanal-yathvanar/ch07-first-domed-chamber-under-the-river",
+          "place": "River Vaults",
+          "label": "First domed chamber under the river",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Tanal passes a well already full of remains.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "tanal-yathvanar/ch09-entrance-to-the-patriotists-headquarters",
+          "place": "Patriotists’ HQ",
+          "label": "Entrance to the Patriotists’ headquarters",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Tanal returns to headquarters after finding Janath gone.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "tanal-yathvanar/ch18-alley-outside-tehols-room",
+          "place": "Tehol’s House",
+          "label": "The alley outside Tehol’s room",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Tanal and his armoured guards approach Tehol’s doorway.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "tanal-yathvanar/ch20-janaths-cell",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ HQ",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Tanal brags to Janath about his part in Karos’s fortune.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "tanal-yathvanar/ch24-patriotist-compound",
+          "place": "Patriotist Compound",
+          "label": "Patriotist compound",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Tanal considers handing Tehol to the crowd.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "tanal-yathvanar/ch24-dusty-corridor-inside-the-patriotists-main-block",
+          "place": "Patriotists’ HQ",
+          "label": "Dusty corridor inside the Patriotists’ main block",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Tanal crosses the dusty corridor inside the main block.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Karos Invictad",
+      "entity_id": "karos-invictad",
+      "tint": "#592323",
+      "note": "Karos turns the bronze puzzle in his hands. Karos accuses Tanal of informing on him and wounds him.",
+      "refs": [0, 6],
+      "stops": ["Patriotists’ HQ", "Patriotist Compound", "Patriotists’ HQ", "Eternal Domicile", "Patriotists’ HQ"],
+      "visits": [
+        {
+          "id": "karos-invictad/ch01-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Karos turns the bronze puzzle in his hands.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "karos-invictad/ch01-patriotist-compound",
+          "place": "Patriotist Compound",
+          "label": "Patriotist compound",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Karos comes outside to meet the Edur liaison.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "karos-invictad/ch01-patriotists-headquarters",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ headquarters",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Karos walks back inside with Tanal.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "karos-invictad/ch18-chancellors-office-in-the-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Chancellor’s office in the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Karos waits beside the Chancellor’s desk.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "karos-invictad/ch18-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Karos accuses Tanal of informing on him and wounds him.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Rautos Hivanar",
+      "entity_id": "rautos-hivanar",
+      "tint": "#7c6026",
+      "note": "Rautos reads the family’s flood records. A huge hinged piece pins Rautos by the legs.",
+      "refs": [0, 2, 7],
+      "stops": ["Hivanar Estate", "Patriotists’ HQ", "Hivanar Estate", "Rautos’s Inn"],
+      "visits": [
+        {
+          "id": "rautos-hivanar/ch01-hivanar-library",
+          "place": "Hivanar Estate",
+          "label": "Hivanar library",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Rautos reads the family’s flood records.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "rautos-hivanar/ch01-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Tanal finds Rautos already seated opposite Karos.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "rautos-hivanar/ch05-muddy-bank-2",
+          "place": "Hivanar Estate",
+          "label": "Muddy bank at the Hivanar estate",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "Rautos watches the river as the crews finish work.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "rautos-hivanar/ch24-back-yard-of-rautoss-inn",
+          "place": "Rautos’s Inn",
+          "label": "Back yard of Rautos’s inn",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "A huge hinged piece pins Rautos by the legs.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Icarium",
+      "entity_id": "icarium",
+      "tint": "#4c6343",
+      "note": "Icarium travels upriver with Twilight and Veed. Outside Scale House Icarium cuts his forearms and walks into the light.",
+      "refs": [10, 3, 5, 7],
+      "stops": [
+        "Lether River", "Letheras Harbour", "Challengers’ Compound", "Quillas Canal", "Challengers’ Compound",
+        "Ruined Temple"
+      ],
+      "visits": [
+        {
+          "id": "icarium/ch07-lether-river",
+          "place": "Lether River",
+          "label": "Lether River",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Icarium travels upriver with Twilight and Veed.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "icarium/ch07-central-imperial-dock-of-letheras",
+          "place": "Letheras Harbour",
+          "label": "Central imperial dock of Letheras",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "The ground shakes as Icarium steps onto the dock.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "icarium/ch09-sparring-compound",
+          "place": "Challengers’ Compound",
+          "label": "The sparring compound",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Icarium walks alone in the sparring compound.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "icarium/ch15-market-stalls-opposite-quillas-canal",
+          "place": "Quillas Canal",
+          "label": "Market stalls opposite Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Icarium walks beside Veed through the market.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "icarium/ch24-sparring-compound",
+          "place": "Challengers’ Compound",
+          "label": "The sparring compound",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Veed tracks Icarium across the practice yard.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "icarium/ch24-street-by-the-ruined-temple",
+          "place": "Ruined Temple",
+          "label": "The street by the ruined temple",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Outside Scale House Icarium cuts his forearms and walks into the light.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Janath Anar",
+      "entity_id": "janath",
+      "tint": "#8c3f60",
+      "note": "Tanal leaves Janath unconscious on his bed. Janath arrives in her Chancellor’s robes.",
+      "refs": [0, 12, 10, 3, 11, 8],
+      "stops": ["Patriotists’ HQ", "River Vaults", "Tehol’s House", "Patriotist Compound", "Patriotists’ HQ", "Throne Room"],
+      "visits": [
+        {
+          "id": "janath/ch01-tanals-bedroom",
+          "place": "Patriotists’ HQ",
+          "label": "Tanal’s bedroom",
+          "locator": "Reaper’s Gale, Ch. 1; Reaper’s Gale, Ch. 2",
+          "note": "Tanal leaves Janath unconscious on his bed.",
+          "refs": [0, 12],
+          "told": { "from": "reapers-gale/ch01", "through": "reapers-gale/ch02" }
+        },
+        {
+          "id": "janath/ch07-first-domed-chamber-under-the-river",
+          "place": "River Vaults",
+          "label": "First domed chamber under the river",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Tanal carries Janath past a well full of bones.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "janath/ch07-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 7; Reaper’s Gale, Ch. 9",
+          "note": "Bugg brings Janath to the home of a former student.",
+          "refs": [10, 3],
+          "told": { "from": "reapers-gale/ch07", "through": "reapers-gale/ch09" }
+        },
+        {
+          "id": "janath/ch20-patriotist-compound",
+          "place": "Patriotist Compound",
+          "label": "Patriotist compound",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Janath remembers little of the journey back to the compound.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "janath/ch20-janaths-cell",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ HQ",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Janath learns the rule for getting food in her cell.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "janath/epilogue-side-entrance-by-the-dais-in-letheras",
+          "place": "Throne Room",
+          "label": "Side entrance by the dais in Letheras",
+          "locator": "Reaper’s Gale, Epilogue",
+          "note": "Janath arrives in her Chancellor’s robes.",
+          "refs": [8],
+          "told": { "from": "reapers-gale/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Ublala Pung",
+      "entity_id": "ublala-pung",
+      "tint": "#a85c23",
+      "note": "Ublala comes to Tehol with news of a tattooed warrior. Ublala attacks five men camped in the cemetery.",
+      "refs": [10, 4, 5, 6, 7],
+      "stops": [
+        "Tehol’s House", "Quillas Bridge", "Tolls Repository", "Eternal Domicile", "Challengers’ Compound",
+        "Tehol’s House", "Tarthenal Cemetery"
+      ],
+      "visits": [
+        {
+          "id": "ublala-pung/ch07-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Ublala comes to Tehol with news of a tattooed warrior.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "ublala-pung/ch11-bridge-across-quillas-canal",
+          "place": "Quillas Bridge",
+          "label": "The bridge across Quillas Canal",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Ublala tries to sneak across the bridge with Tehol.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "ublala-pung/ch11-alley-near-the-tolls-repository",
+          "place": "Tolls Repository",
+          "label": "The alley near the Tolls Repository",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Ublala has no idea where the champions are quartered.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "ublala-pung/ch11-streets-near-the-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "The streets near the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Ublala makes his way towards the palace with Tehol.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "ublala-pung/ch11-compound-7",
+          "place": "Challengers’ Compound",
+          "label": "Challengers’ compound in Letheras",
+          "locator": "Reaper’s Gale, Ch. 11; Reaper’s Gale, Ch. 15",
+          "note": "Ublala breaks into the champions’ compound.",
+          "refs": [4, 5],
+          "told": { "from": "reapers-gale/ch11", "through": "reapers-gale/ch15" }
+        },
+        {
+          "id": "ublala-pung/ch18-tehols-house",
+          "place": "Tehol’s House",
+          "label": "Tehol’s house",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Ublala admits he has only sent word to the islands.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "ublala-pung/ch24-old-tarthenal-cemetery",
+          "place": "Tarthenal Cemetery",
+          "label": "The old Tarthenal cemetery",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Ublala attacks five men camped in the cemetery.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Feather Witch",
+      "entity_id": "feather-witch",
+      "tint": "#6b2b4a",
+      "note": "Feather Witch stocked the hidden rooms before the voyage. Feather Witch greets her god among the rising waters.",
+      "refs": [10, 5, 6],
+      "stops": ["Old Palace", "Feather Witch’s Shrine", "Fifth Wing", "Feather Witch’s Shrine"],
+      "visits": [
+        {
+          "id": "feather-witch/ch07-crypts-beneath-the-old-palace",
+          "place": "Old Palace",
+          "label": "Crypts beneath the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Feather Witch stocked the hidden rooms before the voyage.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "feather-witch/ch07-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "Mosag interrupts her inspection of a pouch.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "feather-witch/ch15-hiding-cell",
+          "place": "Fifth Wing",
+          "label": "Hiding cell of Feather Witch",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Feather Witch hides in a cell near Tomad and her former mistress Uruth.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "feather-witch/ch18-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "Feather Witch greets her god among the rising waters.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        }
+      ]
+    },
+    {
+      "name": "Bruthen Trana",
+      "entity_id": "bruthen-trana",
+      "tint": "#3b5978",
+      "note": "Bruthen remembers slipping in after the duel to examine Rhulad’s wounds. Hannan Mosag takes Bruthen through three brick barriers.",
+      "refs": [1, 0, 2, 3, 4, 5],
+      "stops": [
+        "Throne Room",
+        "Champions’ Cemetery",
+        "Patriotist Compound",
+        "Eternal Domicile",
+        "Champions’ Cemetery",
+        "Eternal Domicile",
+        "Patriotists’ HQ",
+        "Eternal Domicile",
+        "Old Palace",
+        "Feather Witch’s Shrine",
+        "Old Palace"
+      ],
+      "visits": [
+        {
+          "id": "bruthen-trana/ch03-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Bruthen remembers slipping in after the duel to examine Rhulad’s wounds.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "bruthen-trana/ch03-champions-cemetery",
+          "place": "Champions’ Cemetery",
+          "label": "The champions’ cemetery",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Months before his prayer, Bruthen finds a cup in the urn.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "bruthen-trana/ch01-patriotist-compound",
+          "place": "Patriotist Compound",
+          "label": "Patriotist compound",
+          "locator": "Reaper’s Gale, Ch. 1",
+          "note": "Bruthen Trana inspects eighteen prisoners from the shade.",
+          "refs": [0],
+          "told": { "from": "reapers-gale/ch01" }
+        },
+        {
+          "id": "bruthen-trana/ch03-chancellors-office-in-the-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Chancellor’s office in the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Bruthen asks to join the petitioners to reach Rhulad.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "bruthen-trana/ch03-cobble-path",
+          "place": "Champions’ Cemetery",
+          "label": "Cobble path to the champions’ cemetery",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Bruthen climbs the broken path outside the wall.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "bruthen-trana/ch05-corridor-to-nisalls-door",
+          "place": "Eternal Domicile",
+          "label": "The corridor to Nisall’s door",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "Bruthen waits at Nisall’s door.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "bruthen-trana/ch09-patriotists-headquarters",
+          "place": "Patriotists’ HQ",
+          "label": "Patriotists’ headquarters",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Bruthen forces his way past the Patriotist guards.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "bruthen-trana/ch11-chamber-under-the-palace",
+          "place": "Eternal Domicile",
+          "label": "Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Bruthen receives instructions from Hannan Mosag.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "bruthen-trana/ch11-tunnels-under-the-old-palace",
+          "place": "Old Palace",
+          "label": "The tunnels under the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Bruthen descends under the Old Palace.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "bruthen-trana/ch11-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Bruthen Trana tears the pouch from Feather Witch’s neck.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "bruthen-trana/ch15-bricked-tunnel",
+          "place": "Old Palace",
+          "label": "Bricked tunnel beneath the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Hannan Mosag takes Bruthen through three brick barriers.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        }
+      ]
+    },
+    {
+      "name": "Seren Pedac",
+      "entity_id": "seren-pedac",
+      "tint": "#2b7367",
+      "note": "Seren recognizes Letheras as the portal closes behind them. Seren and Trull reach her looted home.",
+      "refs": [7],
+      "stops": ["Azath Grounds", "Seren Pedac’s House"],
+      "visits": [
+        {
+          "id": "seren-pedac/ch24-ground-behind-the-old-palace",
+          "place": "Azath Grounds",
+          "label": "The ground behind the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Seren recognizes Letheras as the portal closes behind them.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "seren-pedac/ch24-serens-house",
+          "place": "Seren Pedac’s House",
+          "label": "Seren Pedac’s house",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Seren and Trull reach her looted home.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Brys Beddict",
+      "entity_id": "brys-beddict",
+      "tint": "#2c5385",
+      "note": "Brys dies of poison in the throne room before a spell of sleep and pain. Brys stands beside his brother’s dais.",
+      "refs": [7, 8],
+      "stops": ["Throne Room", "Settle Lake", "Patriotists’ HQ", "Throne Room"],
+      "visits": [
+        {
+          "id": "reapers-gale-brys-beddict/ch24-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Brys dies of poison in the throne room before a spell of sleep and pain.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "brys-beddict/ch24-settle-lake",
+          "place": "Settle Lake",
+          "label": "Settle Lake",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Brys surfaces in the meltwater.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "brys-beddict/ch24-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Brys kills Karos Invictad.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "brys-beddict/epilogue-dais-4",
+          "place": "Throne Room",
+          "label": "Royal dais in the Eternal Domicile",
+          "locator": "Reaper’s Gale, Epilogue",
+          "note": "Brys stands beside his brother’s dais.",
+          "refs": [8],
+          "told": { "from": "reapers-gale/epilogue" }
+        }
+      ]
+    },
+    {
+      "name": "Varat Taun",
+      "entity_id": "varat-taun",
+      "tint": "#5c6470",
+      "note": "Varat curls up in the corner until the monk helps him recover. Varat leads the marines back and identifies the Emperor.",
+      "refs": [3, 11, 7],
+      "stops": [
+        "Domicile’s Annexe", "Challengers’ Compound", "Throne Room", "Imperial Arena", "Eternal Domicile",
+        "Imperial Arena"
+      ],
+      "visits": [
+        {
+          "id": "varat-taun/ch09-unfurnished-room",
+          "place": "Domicile’s Annexe",
+          "label": "Unfurnished room in the Domicile’s Annexe",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "Varat curls up in the corner until the monk helps him recover.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "varat-taun/ch20-room-above-the-compound",
+          "place": "Challengers’ Compound",
+          "label": "Room above the champions’ compound",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "Varat turns from the window to report two deaths.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "varat-taun/ch24-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Varat learns that Icarium has escaped.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "varat-taun/ch24-arena",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Varat takes Samar into custody and escorts the Chancellor away.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "varat-taun/ch24-broad-palace-corridor",
+          "place": "Eternal Domicile",
+          "label": "Broad palace corridor in Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Varat tells the marines that Rhulad is dead.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "varat-taun/ch24-arena-2",
+          "place": "Imperial Arena",
+          "label": "Imperial arena of Letheras",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Varat leads the marines back and identifies the Emperor.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Rucket",
+      "entity_id": "rucket",
+      "tint": "#6e4e2a",
+      "note": "Rucket waves Tehol to the table of plans. Ormly questions Rucket’s disguise in the old tomb.",
+      "refs": [1, 4, 5, 7],
+      "stops": ["Adventure Alley", "Rucket’s Crypt", "Huldo’s", "Rucket’s Crypt"],
+      "visits": [
+        {
+          "id": "rucket/ch03-long-chamber",
+          "place": "Adventure Alley",
+          "label": "Long chamber beyond the beehive tomb",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "Rucket waves Tehol to the table of plans.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "rucket/ch11-ruckets-burial-crypt",
+          "place": "Rucket’s Crypt",
+          "label": "Rucket’s burial crypt",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Rucket explains the paperwork of running an insurgency.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "rucket/ch15-huldos",
+          "place": "Huldo’s",
+          "label": "Huldo’s",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "Rucket crosses the crowded restaurant in disguise.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "rucket/ch24-ruckets-burial-crypt",
+          "place": "Rucket’s Crypt",
+          "label": "Rucket’s burial crypt",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Ormly questions Rucket’s disguise in the old tomb.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Ormly",
+      "entity_id": "ormly",
+      "tint": "#615838",
+      "note": "Ormly finds Rucket eating in the crypt. Ormly announces that help is coming.",
+      "refs": [4, 7],
+      "stops": ["Rucket’s Crypt", "Creeper District", "Settle Lake", "Patriotists’ HQ"],
+      "visits": [
+        {
+          "id": "ormly/ch11-ruckets-burial-crypt",
+          "place": "Rucket’s Crypt",
+          "label": "Rucket’s burial crypt",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "Ormly finds Rucket eating in the crypt.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "ormly/ch24-creeper-district",
+          "place": "Creeper District",
+          "label": "Creeper District",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Ormly hires criers to spread the word about Tehol.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "ormly/ch24-bank-of-settle-lake",
+          "place": "Settle Lake",
+          "label": "The bank of Settle Lake",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Ormly offers the severed finger to Brys.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "ormly/ch24-invigilators-office",
+          "place": "Patriotists’ HQ",
+          "label": "Invigilator’s office",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "Ormly announces that help is coming.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Errant",
+      "entity_id": "errant",
+      "tint": "#4a433d",
+      "note": "The Errant cannot read the moving Tiles of the Holds. The Errant watches Trull leave Seren’s house.",
+      "refs": [1, 2, 10, 3, 4, 5, 6, 11, 7],
+      "stops": [
+        "Cedance",
+        "Azath Tower",
+        "Eternal Domicile",
+        "Fifth Wing",
+        "Letheras Harbour",
+        "Old Palace",
+        "Feather Witch’s Shrine",
+        "Cedance",
+        "Old Palace",
+        "Eternal Domicile",
+        "Throne Room",
+        "Old Palace",
+        "Feather Witch’s Shrine",
+        "Gerun Eberict’s Estate",
+        "Feather Witch’s Shrine",
+        "Old Palace",
+        "Feather Witch’s Shrine",
+        "Old Palace",
+        "Feather Witch’s Shrine",
+        "Seren Pedac’s House"
+      ],
+      "visits": [
+        {
+          "id": "errant/ch03-suspended-walkway",
+          "place": "Cedance",
+          "label": "Suspended walkway in the Cedance",
+          "locator": "Reaper’s Gale, Ch. 3",
+          "note": "The Errant cannot read the moving Tiles of the Holds.",
+          "refs": [1],
+          "told": { "from": "reapers-gale/ch03" }
+        },
+        {
+          "id": "errant/ch05-azath-3",
+          "place": "Azath Tower",
+          "label": "Azath Tower of Letheras",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "The Errant follows Hannan Mosag to the dead Azath.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "errant/ch05-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "The Errant returns to the palace to think.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "errant/ch05-fifth-wing",
+          "place": "Fifth Wing",
+          "label": "Fifth Wing",
+          "locator": "Reaper’s Gale, Ch. 5",
+          "note": "The Errant steps back into the flooded fifth wing.",
+          "refs": [2],
+          "told": { "from": "reapers-gale/ch05" }
+        },
+        {
+          "id": "errant/ch07-warehouse-wall",
+          "place": "Letheras Harbour",
+          "label": "Warehouse wall by the imperial quays",
+          "locator": "Reaper’s Gale, Ch. 7",
+          "note": "The Errant watches the Edur and a Letherii officer disembark.",
+          "refs": [10],
+          "told": { "from": "reapers-gale/ch07" }
+        },
+        {
+          "id": "errant/ch09-disused-corridor",
+          "place": "Old Palace",
+          "label": "The disused corridor",
+          "locator": "Reaper’s Gale, Ch. 9",
+          "note": "The Errant hesitates before the wall sealing his old temple.",
+          "refs": [3],
+          "told": { "from": "reapers-gale/ch09" }
+        },
+        {
+          "id": "errant/ch11-entrance-to-the-secret-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "The entrance to the secret chamber",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "The Errant detects heat at the entrance.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "errant/ch11-suspended-walkway",
+          "place": "Cedance",
+          "label": "Suspended walkway in the Cedance",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "The Errant issues a challenge on the bridge over the Cedance.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "errant/ch11-corridor-after-the-cedance",
+          "place": "Old Palace",
+          "label": "The corridor after the Cedance",
+          "locator": "Reaper’s Gale, Ch. 11",
+          "note": "The Errant reels against a wall as power drains from him.",
+          "refs": [4],
+          "told": { "from": "reapers-gale/ch11" }
+        },
+        {
+          "id": "errant/ch15-corridors-of-the-eternal-domicile",
+          "place": "Eternal Domicile",
+          "label": "Corridors of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "The Errant turns eyes aside as he walks the corridors.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "errant/ch15-throne-room-3",
+          "place": "Throne Room",
+          "label": "Throne room of the Eternal Domicile",
+          "locator": "Reaper’s Gale, Ch. 15",
+          "note": "The Errant takes his place between the tapestries to watch the court.",
+          "refs": [5],
+          "told": { "from": "reapers-gale/ch15" }
+        },
+        {
+          "id": "errant/ch18-tunnels-under-the-old-palace",
+          "place": "Old Palace",
+          "label": "The tunnels under the Old Palace",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "The Errant passes through the wall and walks through water without disturbing it.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "errant/ch18-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "The Errant takes shape across from Feather Witch’s altar.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "errant/ch18-geruns-estate",
+          "place": "Gerun Eberict’s Estate",
+          "label": "Gerun Eberict’s estate",
+          "locator": "Reaper’s Gale, Ch. 18",
+          "note": "The Errant stops before the abandoned estate.",
+          "refs": [6],
+          "told": { "from": "reapers-gale/ch18" }
+        },
+        {
+          "id": "errant/ch20-flooded-altar",
+          "place": "Feather Witch’s Shrine",
+          "label": "The flooded altar",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "The Errant hears Feather Witch’s plans for their cult.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "errant/ch20-dark-corridor-beyond-feather-witch",
+          "place": "Old Palace",
+          "label": "Dark corridor beyond Feather Witch",
+          "locator": "Reaper’s Gale, Ch. 20",
+          "note": "The Errant considers how easily he trapped Mael.",
+          "refs": [11],
+          "told": { "from": "reapers-gale/ch20" }
+        },
+        {
+          "id": "errant/ch24-feather-witchs-chamber",
+          "place": "Feather Witch’s Shrine",
+          "label": "Feather Witch’s chamber",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "The Errant demands to know where the second finger is.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "errant/ch24-flooded-corridor",
+          "place": "Old Palace",
+          "label": "Flooded corridor outside the Errant’s temple",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "The Errant leaves through water reaching his hips.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "errant/ch24-temple-floodwater",
+          "place": "Feather Witch’s Shrine",
+          "label": "Temple floodwater around Feather Witch",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "The Errant holds Feather Witch under the water.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        },
+        {
+          "id": "errant/ch24-alley-opposite-the-yard",
+          "place": "Seren Pedac’s House",
+          "label": "Alley opposite the yard at Seren’s house",
+          "locator": "Reaper’s Gale, Ch. 24",
+          "note": "The Errant watches Trull leave Seren’s house.",
+          "refs": [7],
+          "told": { "from": "reapers-gale/ch24" }
+        }
+      ]
+    },
+    {
+      "name": "Tehol & Bugg’s Household",
+      "tint": "#7d2a20",
+      "note": "Tehol Beddict, Bugg, Janath Anar, and Ublala Pung evade Patriotist agents across the canals, sub-river chambers, and rooftops until Letheras’s liberation.",
+      "refs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11],
+      "stops": [
+        "Tehol’s House", "Adventure Alley", "Hivanar Estate", "River Vaults", "Patriotists’ HQ",
+        "Tarthenal Cemetery", "Eternal Domicile"
+      ],
+      "members": ["Tehol Beddict", "Bugg", "Janath Anar", "Ublala Pung"]
+    },
+    {
+      "name": "House Sengar & Edur Occupiers",
+      "tint": "#47395e",
+      "note": "Emperor Rhulad, Trull Sengar, Hannan Mosag, and Bruthen Trana hold the imperial palaces and arena as Edur rule fractures from within.",
+      "refs": [1, 10, 5, 6, 11, 7, 2, 4, 0, 3],
+      "stops": [
+        "Throne Room", "Eternal Domicile", "Champions’ Cemetery", "Azath Tower", "Seren Pedac’s House",
+        "Imperial Arena"
+      ],
+      "members": ["Rhulad", "Trull Sengar", "Hannan Mosag", "Bruthen Trana"]
+    },
+    {
+      "name": "Fourteenth Army in Letheras",
+      "tint": "#264e6b",
+      "note": "Fiddler, Quick Ben, Keneb, Tavore, and Cuttle breach the West Gate and wall tunnels, seize rooftops opposite the Eternal Domicile, and overthrow Edur rule.",
+      "refs": [7],
+      "stops": [
+        "West Postern", "Wall Tunnel", "West Gate", "Malazan Barracks", "Burned Hall", "Eternal Domicile",
+        "Imperial Arena"
+      ],
+      "members": ["Fiddler", "Quick Ben", "Keneb", "Cuttle"]
+    }
+  ],
+  "series": "Malazan Book of the Fallen"
+}

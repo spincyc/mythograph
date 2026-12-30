@@ -1,0 +1,41 @@
+{
+  "title": "Toll the Hounds",
+  "series": "Malazan Book of the Fallen",
+  "limits": "The text recalls silent interior halls, deep treasure vaults, and Endest sustaining the fortress beneath Coral Bay; exact vault layout is estimated.",
+  "sources": [
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Prologue",
+    "Steven Erikson, Toll the Hounds (Tor, The Malazan Empire, 2013), Ch. 13"
+  ],
+  "routes": [
+    {
+      "name": "Lady of Thieves",
+      "major": true,
+      "entity_id": "apsalara",
+      "tint": "#7c4b8a",
+      "note": "The Lady of Thieves slips through the silent interior halls to the treasure vaults before Anomander Rake intercepts and strikes her down.",
+      "refs": [0, 1],
+      "stops": ["Silent halls", "Moon’s Spawn"],
+      "visits": [
+        {
+          "id": "apsalara/prologue-silent-halls",
+          "place": "Silent halls",
+          "label": "Silent halls in Moon’s Spawn",
+          "locator": "Toll the Hounds, Prologue; Toll the Hounds, Ch. 13",
+          "note": "Apsal’ara recalls creeping through the city in Moon’s Spawn.",
+          "refs": [0, 1],
+          "told": { "from": "toll-the-hounds/prologue", "through": "toll-the-hounds/ch13" }
+        },
+        {
+          "id": "apsalara/ch13-moons-spawn-2",
+          "place": "Moon’s Spawn",
+          "label": "Moon’s Spawn",
+          "locator": "Toll the Hounds, Ch. 13",
+          "note": "Rake catches the thief after she finds the vaults and cuts her down when she attacks.",
+          "refs": [1],
+          "told": { "from": "toll-the-hounds/ch13" }
+        }
+      ]
+    }
+  ],
+  "unit": "book"
+}

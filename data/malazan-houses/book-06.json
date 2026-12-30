@@ -1,0 +1,69 @@
+{
+  "title": "House of Chains",
+  "unit": "book",
+  "series": "Malazan Book of the Fallen",
+  "limits": "Follows Ganoes Paran’s Unaligned office as Master of the Deck against the Crippled God’s House of Chains and Karsa Orlong’s reluctant Knighthood.",
+  "sources": [
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 10",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Glossary",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 21",
+    "Steven Erikson, House of Chains (Tor, The Malazan Empire, 2013), Ch. 9"
+  ],
+  "routes": [
+    {
+      "name": "Master of the Deck against Chains",
+      "major": false,
+      "tint": "#9c6816",
+      "note": "Follows Ganoes Paran’s Unaligned office as Master of the Deck against the Crippled God’s House of Chains and Karsa Orlong’s reluctant Knighthood.",
+      "refs": [0, 1, 2, 3],
+      "stops": ["Ganoes Paran", "Unaligned", "Karsa Orlong", "House of Chains", "Korbolo Dom"],
+      "visits": [
+        {
+          "id": "unaligned-and-chains/paran-opposes-chains",
+          "place": "Ganoes Paran",
+          "label": "A force for order",
+          "locator": "House of Chains, Ch. 10; House of Chains, Glossary",
+          "note": "L’oric judges that Ganoes Paran’s authority over the Deck sets him directly against the Crippled God’s rising House.",
+          "refs": [0, 1],
+          "told": { "from": "house-of-chains/ch10", "through": "house-of-chains/glossary" }
+        },
+        {
+          "id": "unaligned-and-chains/unaligned-master",
+          "place": "Unaligned",
+          "label": "Master among the Unaligned",
+          "locator": "House of Chains, Glossary",
+          "note": "Deck readings place Paran’s office as Master of the Deck among the Unaligned alongside Oponn, Orb, Sceptre, and Throne.",
+          "refs": [1],
+          "told": { "from": "house-of-chains/glossary" }
+        },
+        {
+          "id": "unaligned-and-chains/karsa-rejects-knighthood",
+          "place": "Karsa Orlong",
+          "label": "Knight of Chains named",
+          "locator": "House of Chains, Ch. 21",
+          "note": "Named Knight of Chains by Siballe and Silgar, Karsa scorns serving the Crippled God until his final reckoning.",
+          "refs": [2],
+          "told": { "from": "house-of-chains/ch21" }
+        },
+        {
+          "id": "unaligned-and-chains/chains-sanctioned",
+          "place": "House of Chains",
+          "label": "The new House takes hold",
+          "locator": "House of Chains, Ch. 9; House of Chains, Glossary",
+          "note": "Sanctioned within the Deck, the House of Chains draws gods and mortals alike into the Fallen One’s ranks.",
+          "refs": [3, 1],
+          "told": { "from": "house-of-chains/ch09", "through": "house-of-chains/glossary" }
+        },
+        {
+          "id": "unaligned-and-chains/korbolo-oath-broken",
+          "place": "Korbolo Dom",
+          "label": "Korbolo’s broken imperial oath",
+          "locator": "House of Chains, Ch. 21",
+          "note": "In Raraku, Febryl recalls Korbolo Dom’s sworn oath to Laseen even as his past slaughter of Coltaine poisons the Empire.",
+          "refs": [2],
+          "told": { "from": "house-of-chains/ch21" }
+        }
+      ]
+    }
+  ]
+}
